@@ -1,0 +1,192 @@
+include "./GengarSpecial.asm"
+
+// Gengar vertical-slice integration on a matched native Dedede container.
+// Keep the donor main/character binaries and config offsets together.
+
+scope Gengar {
+    scope Action {
+        // Dedede/Kirby multi-jump states must remain at 0xDF-0xE3.
+        constant Jump2(0x0DF)
+        constant Jump3(0x0E0)
+        constant Jump4(0x0E1)
+        constant Jump5(0x0E2)
+        constant Jump6(0x0E3)
+
+        constant USP_Ground_Begin(0x0E4)
+        constant USP_Ground_Move(0x0E5)
+        constant USP_Ground_End(0x0E6)
+        constant NSP_Ground_Begin(0x0E7)
+        constant NSP_Ground_Charge(0x0E8)
+        constant USP_Air_Begin(0x0E9)
+        constant NSP_Ground_Shoot(0x0ED)
+        constant NSP_Air_Begin(0x0F0)
+        constant NSP_Air_Charge(0x0F1)
+        constant USP_Air_Move(0x0F2)
+        constant USP_Air_End(0x0F3)
+        constant NSP_Air_Shoot(0x0F5)
+        constant DSP_Ground(0x0F8)
+        constant DSP_Air(0x0FB)
+        constant JabLoopStart(0x0FC)
+        constant JabLoop(0x0FD)
+        constant JabLoopEnd(0x0FE)
+    }
+
+    // Mewtwo's combat scripts, played on Dedede's animation skeleton. Keeping
+    // the donor animation files prevents joint-count mismatches while the
+    // custom Gengar animation bank is authored.
+    // The +EXTRA processor inserts every file in moveset/ before this source,
+    // using its filename as the symbol. Compose throw prefixes around those
+    // generated symbols instead of inserting the binaries a second time.
+    GRAB_SCRIPT:; Moveset.THROW_DATA(GRAB_RELEASE_DATA); Moveset.GO_TO(GRAB)
+    FTHROW_SCRIPT:; Moveset.CONCURRENT_STREAM(THROW_CONCURRENT); Moveset.THROW_DATA(FORWARD_THROW_DATA); Moveset.GO_TO(FORWARD_THROW)
+    BTHROW_SCRIPT:; Moveset.CONCURRENT_STREAM(THROW_CONCURRENT); Moveset.THROW_DATA(BACK_THROW_DATA); Moveset.GO_TO(BACK_THROW)
+
+    // Route foundational states to external Dedede animations, matching the
+    // native donor skeleton used by the current gameplay-first baseline.
+    Character.edit_action_parameters(GENGAR, Action.Entry,           File.DEDEDE_IDLE,          Dedede.IDLE,              -1)
+    Character.edit_action_parameters(GENGAR, 0x006,                  File.DEDEDE_IDLE,          Dedede.IDLE,              -1)
+    Character.edit_action_parameters(GENGAR, Action.ReviveWait,      File.DEDEDE_IDLE,          Dedede.IDLE,              -1)
+    Character.edit_action_parameters(GENGAR, Action.Idle,            File.DEDEDE_IDLE,          Dedede.IDLE,              -1)
+    Character.edit_action_parameters(GENGAR, Action.Walk1,           File.DEDEDE_WALK_1,        -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.Walk2,           File.DEDEDE_WALK_2,        -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.Walk3,           File.DEDEDE_WALK_3,        -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.Dash,            File.DEDEDE_DASH,          Dedede.DASH,              -1)
+    Character.edit_action_parameters(GENGAR, Action.Run,             File.DEDEDE_RUN,           Dedede.RUN,               -1)
+    Character.edit_action_parameters(GENGAR, Action.RunBrake,        File.DEDEDE_RUN_BRAKE,     -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.Turn,            File.DEDEDE_TURN,          Dedede.TURN,              -1)
+    Character.edit_action_parameters(GENGAR, Action.TurnRun,         File.DEDEDE_TURN_RUN,      -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.JumpSquat,       File.DEDEDE_LANDING,       -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.ShieldJumpSquat, File.DEDEDE_LANDING,       -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.JumpF,           File.DEDEDE_JUMP_F,        Dedede.JUMP,              -1)
+    Character.edit_action_parameters(GENGAR, Action.JumpB,           File.DEDEDE_JUMP_B,        Dedede.JUMP,              -1)
+    Character.edit_action_parameters(GENGAR, Action.Fall,            File.DEDEDE_FALL,          -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.FallAerial,      File.DEDEDE_FALL_AERIAL,   -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.Crouch,          File.DEDEDE_CROUCH,        Dedede.CROUCH,            -1)
+    Character.edit_action_parameters(GENGAR, Action.CrouchIdle,      File.DEDEDE_CROUCH_IDLE,   Dedede.CROUCH_IDLE,       -1)
+    Character.edit_action_parameters(GENGAR, Action.CrouchEnd,       File.DEDEDE_CROUCH_END,    -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.LandingLight,    File.DEDEDE_LANDING,       -1,                       -1)
+    Character.edit_action_parameters(GENGAR, Action.LandingHeavy,    File.DEDEDE_LANDING,       -1,                       -1)
+
+    Character.edit_action_parameters(GENGAR, Action.Grab,       File.DEDEDE_GRAB,         GRAB_SCRIPT,  0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.GrabPull,   File.DEDEDE_GRAB_PULL,    GRAB_PULL,    0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.ThrowF,     File.DEDEDE_THROW_F,      FTHROW_SCRIPT, 0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.ThrowB,     File.DEDEDE_THROW_B,      BTHROW_SCRIPT, 0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.Jab1,       File.DEDEDE_JAB_1,        JAB_1,        0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.Jab2,       0,                        0x80000000,   0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.DashAttack, File.DEDEDE_DASH_ATTACK,  DASH_ATTACK,  0x40000000)
+    Character.edit_action_parameters(GENGAR, Action.FTiltHigh,  File.DEDEDE_F_TILT,       FORWARD_TILT_HIGH, 0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.FTilt,      File.DEDEDE_F_TILT,       FORWARD_TILT,      0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.FTiltLow,   File.DEDEDE_F_TILT,       FORWARD_TILT_LOW,  0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.UTilt,      File.DEDEDE_U_TILT,       UP_TILT,           0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.DTilt,      File.DEDEDE_D_TILT,       DOWN_TILT,         0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.FSmashHigh, File.DEDEDE_F_SMASH,      FORWARD_SMASH_HIGH, 0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.FSmash,     File.DEDEDE_F_SMASH,      FORWARD_SMASH,      0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.FSmashLow,  File.DEDEDE_F_SMASH,      FORWARD_SMASH_LOW,  0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.USmash,     File.DEDEDE_U_SMASH,      UP_SMASH,           0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.DSmash,     File.DEDEDE_D_SMASH,      DOWN_SMASH,         0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirN, File.DEDEDE_ATTACK_AIR_N, NEUTRAL_AERIAL,     0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirF, File.DEDEDE_ATTACK_AIR_F, FORWARD_AERIAL,     0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirB, File.DEDEDE_ATTACK_AIR_B, BACK_AERIAL,        0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirU, File.DEDEDE_ATTACK_AIR_U, UP_AERIAL,          0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirD, File.DEDEDE_ATTACK_AIR_D, DOWN_AERIAL,        0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.LandingAirN, File.DEDEDE_LANDING,     NEUTRAL_AERIAL_LANDING, 0x00000000)
+    Character.edit_action_parameters(GENGAR, Action.LandingAirF, File.DEDEDE_LANDING,     FORWARD_AERIAL_LANDING, 0x00000000)
+
+    // Dedede/Kirby six-jump state table. The shared physics hook added by
+    // kirby_jumps supplies Gengar's per-jump height decay.
+    Character.edit_action_parameters(GENGAR, Action.JumpAerialF, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.JumpAerialB, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.Jump2, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.Jump3, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.Jump4, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.Jump5, File.DEDEDE_JUMP_AERIAL_1, JUMP_2, 0x0F000000)
+    Character.edit_action_parameters(GENGAR, Action.Jump6, File.DEDEDE_JUMP_AERIAL_2, JUMP_2, 0x0F000000)
+    Character.edit_action(GENGAR, Action.Jump2, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, Action.Jump3, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, Action.Jump4, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, Action.Jump5, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, Action.Jump6, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+
+    // Existing Captain action slots through 0xEE.
+    Character.edit_action_parameters(GENGAR, Action.NSP_Ground_Begin,  File.DEDEDE_NSP_BEGIN, NSPG_BEGIN,  0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.NSP_Ground_Charge, File.DEDEDE_NSP_LOOP,  NSPG_CHARGE, 0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.NSP_Ground_Shoot,  File.DEDEDE_NSP_SPIT,  NSPG_SHOOT,  0x10000000)
+    Character.edit_action_parameters(GENGAR, Action.USP_Ground_Begin, File.DEDEDE_USP_BEGIN, USP_BEGIN, 0)
+    Character.edit_action_parameters(GENGAR, Action.USP_Ground_End,   File.DEDEDE_USP_LAND,  USP_END,   0)
+    Character.edit_action_parameters(GENGAR, Action.USP_Air_Begin,    File.DEDEDE_USP_BEGIN, USP_BEGIN, 0)
+    Character.edit_action(GENGAR, Action.NSP_Ground_Begin,  0x12, GengarNSP.begin_main_, 0x8015D464, 0x800D8BB4, GengarNSP.ground_begin_collision_)
+    Character.edit_action(GENGAR, Action.NSP_Ground_Charge, 0x12, GengarNSP.charge_main_, GengarNSP.ground_charge_interrupt_, 0x800D8BB4, GengarNSP.ground_charge_collision_)
+    Character.edit_action(GENGAR, Action.NSP_Ground_Shoot,  0x12, GengarNSP.shoot_main_, 0, 0x800D8BB4, GengarNSP.ground_shoot_collision_)
+    Character.edit_action(GENGAR, Action.USP_Ground_Begin, 0x11, GengarUSP.begin_main_, 0, 0x800D8BB4, GengarUSP.ground_begin_collision_)
+    Character.edit_action(GENGAR, Action.USP_Ground_Move,  0x11, GengarUSP.move_main_,  0, GengarUSP.move_physics_, GengarUSP.ground_move_collision_)
+    Character.edit_action(GENGAR, Action.USP_Ground_End,   0x11, GengarUSP.ground_end_main_, 0, 0x800D8BB4, GengarUSP.end_collision_)
+    Character.edit_action(GENGAR, Action.USP_Air_Begin, 0x11, GengarUSP.begin_main_, 0, 0x800D91EC, GengarUSP.air_begin_collision_)
+
+    // Captain's parent table ends at 0xEE, so additions must be emitted in
+    // exact numeric order. Unused slots are intentional padding.
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_EF,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_BEGIN,   -1, File.DEDEDE_NSP_BEGIN, NSPA_BEGIN,  0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_CHARGE,  -1, File.DEDEDE_NSP_LOOP,  NSPA_CHARGE, 0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_USP_AIR_MOVE,    -1, File.DEDEDE_USP_LOOP,   0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_USP_AIR_END,     -1, File.DEDEDE_USP_LAND,  USP_END,     0)
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_F4,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_SHOOT,   -1, File.DEDEDE_NSP_SPIT,  NSPA_SHOOT,  0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_F6,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_F7,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_DSP_GROUND,      -1, File.DEDEDE_DSP_BEGIN, DSP,         0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_F9,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_UNUSED_FA,       -1, File.DEDEDE_IDLE,      0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_DSP_AIR,         -1, File.DEDEDE_DSP_BEGIN, DSP,         0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_JAB_LOOP_START,  -1, File.DEDEDE_JAB_2,     JAB_LOOP_START, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_JAB_LOOP,        -1, File.DEDEDE_JAB_2,     JAB_LOOP,       0)
+    Character.add_new_action_params(GENGAR, GENGAR_JAB_LOOP_END,    -1, File.DEDEDE_JAB_2,     0x80000000,    0)
+
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_EF,      -1, ActionParams.GENGAR_UNUSED_EF,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_BEGIN,  -1, ActionParams.GENGAR_NSP_AIR_BEGIN,  0x12, GengarNSP.begin_main_, 0x8015D464, 0x800D90E0, GengarNSP.air_begin_collision_)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_CHARGE, -1, ActionParams.GENGAR_NSP_AIR_CHARGE, 0x12, GengarNSP.charge_main_, GengarNSP.air_charge_interrupt_, 0x800D91EC, GengarNSP.air_charge_collision_)
+    Character.add_new_action(GENGAR, GENGAR_USP_AIR_MOVE,   -1, ActionParams.GENGAR_USP_AIR_MOVE,   0x11, GengarUSP.move_main_, 0, GengarUSP.move_physics_, GengarUSP.air_move_collision_)
+    Character.add_new_action(GENGAR, GENGAR_USP_AIR_END,    -1, ActionParams.GENGAR_USP_AIR_END,    0x11, GengarUSP.air_end_main_, 0, 0x800D91EC, GengarUSP.end_collision_)
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_F4,      -1, ActionParams.GENGAR_UNUSED_F4,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_SHOOT,  -1, ActionParams.GENGAR_NSP_AIR_SHOOT,  0x12, GengarNSP.shoot_main_, 0, 0x800D91EC, GengarNSP.air_shoot_collision_)
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_F6,      -1, ActionParams.GENGAR_UNUSED_F6,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_F7,      -1, ActionParams.GENGAR_UNUSED_F7,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_DSP_GROUND,     -1, ActionParams.GENGAR_DSP_GROUND,     0x1E, 0x800D94C4, 0, 0x800D8BB4, GengarDSP.ground_collision_)
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_F9,      -1, ActionParams.GENGAR_UNUSED_F9,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_UNUSED_FA,      -1, ActionParams.GENGAR_UNUSED_FA,      0,    0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_DSP_AIR,        -1, ActionParams.GENGAR_DSP_AIR,        0x1E, 0x800D94E8, 0, 0x800D91EC, GengarDSP.air_collision_)
+    Character.add_new_action(GENGAR, GENGAR_JAB_LOOP_START, -1, ActionParams.GENGAR_JAB_LOOP_START, 0x4, 0x8014F0D0, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_JAB_LOOP,       -1, ActionParams.GENGAR_JAB_LOOP,       0x4, 0x8014F2A8, 0x8014F388, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_JAB_LOOP_END,   -1, ActionParams.GENGAR_JAB_LOOP_END,   0x4, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+
+    // Mewtwo's first jab normally enters a rapid-jab subsystem through a
+    // character-ID patch. Gengar uses the general action replacement table.
+    rapid_jab_action_map:
+    dh Action.Jab2; dh Action.JabLoopStart
+    dh 0xFFFF; dh 0xFFFF
+    Character.table_patch_start(action_replace_map, Character.id.GENGAR, 0x4)
+    dw rapid_jab_action_map
+    OS.patch_end()
+
+    Character.table_patch_start(ground_nsp, Character.id.GENGAR, 0x4)
+    dw GengarNSP.ground_begin_initial_
+    OS.patch_end()
+    Character.table_patch_start(air_nsp, Character.id.GENGAR, 0x4)
+    dw GengarNSP.air_begin_initial_
+    OS.patch_end()
+    Character.table_patch_start(ground_usp, Character.id.GENGAR, 0x4)
+    dw GengarUSP.ground_begin_initial_
+    OS.patch_end()
+    Character.table_patch_start(air_usp, Character.id.GENGAR, 0x4)
+    dw GengarUSP.air_begin_initial_
+    OS.patch_end()
+    Character.table_patch_start(ground_dsp, Character.id.GENGAR, 0x4)
+    dw GengarDSP.ground_initial_
+    OS.patch_end()
+    Character.table_patch_start(air_dsp, Character.id.GENGAR, 0x4)
+    dw GengarDSP.air_initial_
+    OS.patch_end()
+
+    // Keep costume selection deterministic while Gengar-specific palettes are
+    // authored. These are Dedede's six valid donor costumes.
+    Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
+}

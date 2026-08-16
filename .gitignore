@@ -41,6 +41,7 @@ extra_stages/*/*_compiled.*
 extra_stages/*/*/*_compiled.*
 incremental_extra.csv
 build/*
+/artifacts/
 /main.asm
 *.xdelta3
 *.xdelta
