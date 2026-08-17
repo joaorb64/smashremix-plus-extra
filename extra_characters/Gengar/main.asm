@@ -1,9 +1,28 @@
 // Gameplay-first VS baseline. The custom Dedede/Gengar action layer below is
 // retained for later reintroduction, but disabled until its spawn corruption
 // is isolated action by action.
-if 0 {
+scope Gengar {
+    scope Action {
+        // Captain's native table ends at 0xEE. Keep Gengar's private special
+        // states contiguous so no Captain or multi-jump state is overwritten.
+        constant NSP_Ground_Begin(0x0EF)
+        constant NSP_Ground_Charge(0x0F0)
+        constant NSP_Ground_Shoot(0x0F1)
+        constant NSP_Air_Begin(0x0F2)
+        constant NSP_Air_Charge(0x0F3)
+        constant NSP_Air_Shoot(0x0F4)
+        constant USP_Ground_Begin(0x0F5)
+        constant USP_Ground_Move(0x0F6)
+        constant USP_Ground_End(0x0F7)
+        constant USP_Air_Begin(0x0F8)
+        constant USP_Air_Move(0x0F9)
+        constant USP_Air_End(0x0FA)
+    }
+}
+
 include "./GengarSpecial.asm"
 
+if 0 {
 // Gengar vertical-slice integration on a matched native Dedede container.
 // Keep the donor main/character binaries and config offsets together.
 
@@ -200,6 +219,55 @@ scope GengarVSBaseline {
     // The Stadium Gengar visual pair plus the untouched Captain parent action
     // table is the smallest verified combination that enters a VS match.
     Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
+
+    // Gengar-owned fixed-strength Shadow Ball states. These extend Captain's
+    // table after 0xEE instead of replacing Falcon's special-action records.
+    // Reuse finite, skeleton-compatible Captain animations; GengarSpecial
+    // supplies all movement, projectile, and collision behavior. Charge slots
+    // remain inert numeric padding, and Teleport stays gated off until neutral
+    // B passes its live interruption/repetition gates.
+    // add_new_action_params can only clone entries from the parent's extra
+    // action table (0xDC+). Cloning common actions such as Action.Jab1 reads
+    // before Captain's table and produces an invalid animation pointer.
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_GROUND_BEGIN,  Action.CAPTAIN.Jab3, -1, 0x80000000, 0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_GROUND_CHARGE, Action.CAPTAIN.Jab3, -1, 0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_GROUND_SHOOT,  Action.CAPTAIN.Jab3, -1, 0x80000000, 0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_BEGIN,     Action.CAPTAIN.Jab3, -1, 0x80000000, 0x10000000)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_CHARGE,    Action.CAPTAIN.Jab3, -1, 0x80000000, 0)
+    Character.add_new_action_params(GENGAR, GENGAR_NSP_AIR_SHOOT,     Action.CAPTAIN.Jab3, -1, 0x80000000, 0x10000000)
+
+    Character.add_new_action(GENGAR, GENGAR_NSP_GROUND_BEGIN,  -1, ActionParams.GENGAR_NSP_GROUND_BEGIN,  0x12, GengarNSP.fixed_begin_main_, 0, 0x800D8BB4, GengarNSP.ground_begin_collision_)
+    Character.add_new_action(GENGAR, GENGAR_NSP_GROUND_CHARGE, -1, ActionParams.GENGAR_NSP_GROUND_CHARGE, 0, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
+    Character.add_new_action(GENGAR, GENGAR_NSP_GROUND_SHOOT,  -1, ActionParams.GENGAR_NSP_GROUND_SHOOT,  0x12, GengarNSP.shoot_main_, 0, 0x800D8BB4, GengarNSP.ground_shoot_collision_)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_BEGIN,     -1, ActionParams.GENGAR_NSP_AIR_BEGIN,     0x12, GengarNSP.fixed_begin_main_, 0, 0x800D90E0, GengarNSP.air_begin_collision_)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_CHARGE,    -1, ActionParams.GENGAR_NSP_AIR_CHARGE,    0, 0x800D94E8, 0, 0x800D91EC, 0x800DE934)
+    Character.add_new_action(GENGAR, GENGAR_NSP_AIR_SHOOT,     -1, ActionParams.GENGAR_NSP_AIR_SHOOT,     0x12, GengarNSP.shoot_main_, 0, 0x800D91EC, GengarNSP.air_shoot_collision_)
+
+    Character.table_patch_start(ground_nsp, Character.id.GENGAR, 0x4)
+    dw GengarNSP.ground_begin_initial_
+    OS.patch_end()
+    Character.table_patch_start(air_nsp, Character.id.GENGAR, 0x4)
+    dw GengarNSP.air_begin_initial_
+    OS.patch_end()
+    Character.edit_action_parameters(GENGAR, Action.Jab1,       -1, Gengar.JAB_1,               -1)
+    Character.edit_action_parameters(GENGAR, Action.DashAttack, -1, Gengar.DASH_ATTACK,         -1)
+    Character.edit_action_parameters(GENGAR, Action.FTiltHigh,  -1, Gengar.FORWARD_TILT_HIGH,   -1)
+    Character.edit_action_parameters(GENGAR, Action.FTilt,      -1, Gengar.FORWARD_TILT,        -1)
+    Character.edit_action_parameters(GENGAR, Action.FTiltLow,   -1, Gengar.FORWARD_TILT_LOW,    -1)
+    Character.edit_action_parameters(GENGAR, Action.UTilt,      -1, Gengar.UP_TILT,             -1)
+    Character.edit_action_parameters(GENGAR, Action.DTilt,      -1, Gengar.DOWN_TILT,           -1)
+    Character.edit_action_parameters(GENGAR, Action.FSmashHigh, -1, Gengar.FORWARD_SMASH_HIGH,  -1)
+    Character.edit_action_parameters(GENGAR, Action.FSmash,     -1, Gengar.FORWARD_SMASH,       -1)
+    Character.edit_action_parameters(GENGAR, Action.FSmashLow,  -1, Gengar.FORWARD_SMASH_LOW,   -1)
+    Character.edit_action_parameters(GENGAR, Action.USmash,     -1, Gengar.UP_SMASH,            -1)
+    Character.edit_action_parameters(GENGAR, Action.DSmash,     -1, Gengar.DOWN_SMASH,          -1)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirN, -1, Gengar.NEUTRAL_AERIAL,      -1)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirF, -1, Gengar.FORWARD_AERIAL,      -1)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirB, -1, Gengar.BACK_AERIAL,         -1)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirU, -1, Gengar.UP_AERIAL,           -1)
+    Character.edit_action_parameters(GENGAR, Action.AttackAirD, -1, Gengar.DOWN_AERIAL,         -1)
+    Character.edit_action_parameters(GENGAR, Action.LandingAirN, -1, Gengar.NEUTRAL_AERIAL_LANDING, -1)
+    Character.edit_action_parameters(GENGAR, Action.LandingAirF, -1, Gengar.FORWARD_AERIAL_LANDING, -1)
 
     // Gengar is registered with the shared Kirby/Dedede multi-jump hooks, which
     // select actions 0xDF-0xE3 for jumps 2-6. Those IDs are Captain-special

@@ -32,7 +32,10 @@ kirby_jumps:
   height_multiplier_6: 36.0
   jump_decay: 80.0
 
-files: ["0x0", "0x0", "0x0", "0x0"]
+# Files 6-9. Shadow Ball's projectile/hitbox resource is Mewtwo's file 8;
+# declaring it here gives Gengar its own runtime pointer even when Mewtwo is
+# not one of the fighters in the match.
+files: ["0x0", "0x0", "0xCC6", "0x0"]
 
 attributes:
   # Mewtwo-inspired movement baseline; combat action remapping follows in

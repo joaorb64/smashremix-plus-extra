@@ -1,7 +1,7 @@
 00EB Captain donor resource
 014D Captain donor resource
 015E Captain donor resource
-${CHARACTER}
+${FILE_8}
 ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
