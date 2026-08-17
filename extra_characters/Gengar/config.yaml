@@ -37,6 +37,7 @@ files: ["0x0", "0x0", "0x0", "0x0"]
 attributes:
   # Mewtwo-inspired movement baseline; combat action remapping follows in
   # main.asm after the donor-only build is proven stable.
+  num_jumps: 6
   weight: 0.92
   base_jump_height: 26
   aerial_jump_height: 0.75

@@ -200,4 +200,35 @@ scope GengarVSBaseline {
     // The Stadium Gengar visual pair plus the untouched Captain parent action
     // table is the smallest verified combination that enters a VS match.
     Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
+
+    // Gengar is registered with the shared Kirby/Dedede multi-jump hooks, which
+    // select actions 0xDF-0xE3 for jumps 2-6. Those IDs are Captain-special
+    // states in the active donor table and can move Gengar back toward the
+    // ground. Replace only those five states with private copies of Gengar's
+    // working aerial-jump parameters and the standard Kirby/Dedede callbacks.
+    // Keep the rest of the custom action layer above disabled for VS stability.
+    Character.add_new_action_params(GENGAR, GENGAR_VS_JUMP_2, Action.JumpAerialF, -1, -1, -1)
+    Character.add_new_action_params(GENGAR, GENGAR_VS_JUMP_3, Action.JumpAerialF, -1, -1, -1)
+    Character.add_new_action_params(GENGAR, GENGAR_VS_JUMP_4, Action.JumpAerialF, -1, -1, -1)
+    Character.add_new_action_params(GENGAR, GENGAR_VS_JUMP_5, Action.JumpAerialF, -1, -1, -1)
+    Character.add_new_action_params(GENGAR, GENGAR_VS_JUMP_6, Action.JumpAerialF, -1, -1, -1)
+
+    // Point the existing Captain action slots at the isolated records above.
+    // edit_action cannot change this field, so write only each parameter ID.
+    macro set_jump_params(name, action, params) {
+        pushvar origin, base
+        origin {Character.{name}_action_array_origin} + (({action} - 0x0DC) * 0x14)
+        dh ({params} << 6)
+        pullvar base, origin
+    }
+    set_jump_params(GENGAR, 0x0DF, ActionParams.GENGAR_VS_JUMP_2)
+    set_jump_params(GENGAR, 0x0E0, ActionParams.GENGAR_VS_JUMP_3)
+    set_jump_params(GENGAR, 0x0E1, ActionParams.GENGAR_VS_JUMP_4)
+    set_jump_params(GENGAR, 0x0E2, ActionParams.GENGAR_VS_JUMP_5)
+    set_jump_params(GENGAR, 0x0E3, ActionParams.GENGAR_VS_JUMP_6)
+    Character.edit_action(GENGAR, 0x0DF, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, 0x0E0, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, 0x0E1, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, 0x0E2, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
+    Character.edit_action(GENGAR, 0x0E3, -1, 0x8013FB00, 0x8013FB2C, 0x8013FC4C, 0x800DE978)
 }

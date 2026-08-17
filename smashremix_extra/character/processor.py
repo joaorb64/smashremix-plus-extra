@@ -1426,11 +1426,19 @@ class CharacterProcessor:
 
         for attr_name, attr_pos in attr_values.items():
             if attr_name in config.get("attributes", {}):
-                print(attr_name, config.get("attributes").get(
-                    attr_name), hex_util.float_to_ieee754_hex(config.get("attributes").get(attr_name)))
+                attr_value = config.get("attributes").get(attr_name)
+                if attr_name == "num_jumps":
+                    # Unlike the surrounding movement attributes, the jump
+                    # count is a big-endian integer (Captain is 00000002).
+                    # Encoding it as an IEEE-754 float makes the low byte zero,
+                    # so the engine never grants the configured extra jumps.
+                    attr_hex = int(attr_value).to_bytes(4, 'big').hex().upper()
+                else:
+                    attr_hex = hex_util.float_to_ieee754_hex(attr_value)
+                print(attr_name, attr_value, attr_hex)
                 # Replace value in final data
                 data[attr_offset+attr_pos:attr_offset +
-                     attr_pos+4] = bytes.fromhex(hex_util.float_to_ieee754_hex(config.get("attributes").get(attr_name)))
+                     attr_pos+4] = bytes.fromhex(attr_hex)
 
         if config.get("attributes", {}).get("hurtboxes"):
             hurtboxes = config.get("attributes").get("hurtboxes")
