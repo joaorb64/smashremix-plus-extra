@@ -1,3 +1,7 @@
+// Gameplay-first VS baseline. The custom Dedede/Gengar action layer below is
+// retained for later reintroduction, but disabled until its spawn corruption
+// is isolated action by action.
+if 0 {
 include "./GengarSpecial.asm"
 
 // Gengar vertical-slice integration on a matched native Dedede container.
@@ -188,5 +192,12 @@ scope Gengar {
 
     // Keep costume selection deterministic while Gengar-specific palettes are
     // authored. These are Dedede's six valid donor costumes.
+    Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
+}
+}
+
+scope GengarVSBaseline {
+    // The Stadium Gengar visual pair plus the untouched Captain parent action
+    // table is the smallest verified combination that enters a VS match.
     Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
 }

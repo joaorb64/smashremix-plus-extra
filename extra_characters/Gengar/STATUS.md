@@ -1,122 +1,70 @@
 # Gengar status
 
-Last updated: 2026-08-16
+Last updated: 2026-08-17
 
-## Current baseline
+## Working VS baseline
 
-Gengar now uses the Pokémon Stadium 2 mesh and its six original textures on
-the VS character-select screen. The complete model was imported through
-GoldenEditor as a matched main/character resource pair and verified live.
+Gengar now enters and remains active in a VS match against a CPU without an
+exception. The active fighter uses the complete Pokémon Stadium 2 Gengar mesh
+and textures, not a donor character model.
 
-- Base action ABI: Captain Falcon
-- Visual container: Pokémon Stadium 2 textured GoldenEditor pair
-- Main offsets: `0164 / 0000`
-- Character offsets: `5474 / D874`
-- `character.bin` size: 70,832 bytes
-- Character relocation chains: 612 entries at `0x5474`, 4 at `0xD874`
-- Character compression level: 0
-- CSS geometry correction: 1.65x scale, 180-degree yaw, Y offset `-400`
-- Corrected `character.bin` SHA-256: `4e8dd1eb350a4172d87c83bc699146feb297e9ded8ccc58005de352dc32a29fa`
-- CSS bonus order: Gengar is index 0 in `CharacterSelect.bonus_chars`
-- Build selection: always discover the fighter ID from the current
-  `output.log`; IDs change with build composition
+- focused-build fighter ID: `0x4D` (rediscover after every build);
+- active visual pair: Stadium 2 Gengar GoldenEditor main/character resources;
+- main offsets: `0164 / 0000`;
+- character offsets: `5474 / D874`;
+- active `character.bin` SHA-256:
+  `4e8dd1eb350a4172d87c83bc699146feb297e9ded8ccc58005de352dc32a29fa`;
+- parent gameplay ABI: Captain Falcon;
+- custom Gengar/Dedede action layer: retained in `main.asm`, temporarily
+  disabled while its spawn corruption is isolated.
 
-The CSS model retains all 680 Stadium triangles, its six material assignments,
-original UVs, and the supplied purple-body, shaded-detail, eye, mouth, and
-teeth textures. Gameplay remains unverified.
+The model is currently rigid and uses the safe parent action table, so visual
+deformation and move behavior are not polished. The important verified
+milestone is that the on-screen fighter is Gengar and can spawn, move, take
+damage, attack, and continue a VS match without crashing.
 
-## Verified
+## Root cause
 
-- The focused Gengar ROM builds successfully.
-- A clean Project64 process boots through the Remix notice to Mode Select.
-- The script can enter VS setup and reach character select without manual
-  input.
-- Gengar loads and rotates continuously while Project64 remains responsive.
-- A clean focused build and clean emulator launch verified the Stadium model
-  and all intended face/body texture regions on CSS.
-- The corrected model is character-sized, faces forward with intact facial
-  geometry, and places its feet directly on the CSS spotlight.
+The Stadium visual pair was originally combined with a large set of Dedede
+animation parameters and custom Gengar action callbacks in one step. Those
+layers were not ABI-compatible during fighter initialization:
 
-Reference captures:
+- a mismatched Captain model plus Dedede actions faulted in hurtbox processing
+  at `0x800E8A8C`;
+- a native Dedede pair plus the same custom spawn/action layer corrupted map
+  collision state and faulted near `0x800F5F84` in
+  `mpCollisionCheckCeilLineCollisionSame`;
+- the Stadium Gengar pair with the custom action layer disabled spawns and
+  plays successfully.
 
-- `artifacts/gengar-stadium2-css-passing.png`
+This proves the immediate VS crash was in the custom action/animation
+integration, not an unavoidable failure of the visible Gengar mesh.
 
-The conversion and import procedure is documented in
-`STADIUM2_MODEL_INTEGRATION.md`.
+## Deterministic validation
 
-The post-import presentation correction is reproducible with
-`scripts/adjust_gengar_css_geometry.py`. It is guarded by the SHA-256 of the
-verified GoldenEditor binary and patches the complete 1,262-record Stadium
-vertex stream. Transforming only the 1,210 exact SMD-coordinate matches leaves
-52 seam vertices behind and visibly tears the eyes and mouth.
-
-## Project64 interaction
-
-For the complete Gengar CSS check, run from the repository root:
+Run from the repository root:
 
 ```powershell
-& .\scripts\launch_gengar_css.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\launch_gengar_vs.ps1
 ```
 
-The launcher performs the required workflow:
+The script clean-launches Project64, verifies Gengar's purple model on CSS,
+selects Gengar as P1, enables a level-3 CPU as P2, selects Peach's Castle,
+waits through fighter spawn, captures the live match, and rejects the known
+exception-screen pattern.
 
-1. Stops every existing `Project64` process so an orphan cannot steal focus.
-2. Launches `ssb64asm_extra.z64` in a clean Project64 instance.
-3. Waits for the initial title sequence and sends the two required Start
-   inputs around the Remix notice.
-4. Selects VS Mode, enters VS Start, and opens character select.
-5. Moves P1's token to the bonus bookend.
-6. Captures the player panel and checks for Gengar's purple model; it corrects
-   the final analog cursor position if the first pulse lands on an adjacent
-   character.
-7. Writes `artifacts/gengar-css-latest.png` and fails if Project64 stops
-   responding or Gengar is not detected.
+Verified live on 2026-08-17:
 
-For individual inputs use `scripts/control_project64.ps1`. It first brings
-Project64 forward **and clicks inside the emulated framebuffer**, then sends
-scan-code input. The click is essential: foregrounding the top-level window
-alone does not reliably focus Project64's DirectInput render surface. Short
-synthetic inputs sent without that click can be ignored, leaving the title to
-enter attract mode and making later inputs appear to crash or navigate
-randomly.
+1. Gengar appeared on CSS with the `GENGAR` nameplate.
+2. Gengar and a CPU spawned on Peach's Castle and reached `GO!`.
+3. Gengar accepted movement/attack input.
+4. CPU combat continued with Gengar at 53% damage.
+5. Project64 remained responsive with no TLB exception.
 
-Bindings: arrows = analog stick, Enter = Start, X = A, C = B, Z = Z,
-A = L, S = R, and Home/End/PageDown/Delete = C buttons.
+## Next restoration order
 
-Capture and inspect transitions before sending another input. Character-select
-movement is analog and frame-polled, not a discrete grid; one-millisecond
-pulses can be missed and long blind pulses can overshoot. On the bonus bookend,
-holding Z/R cycles backward/forward through `bonus_chars`.
-
-## Not yet verified
-
-- Entering or playing a VS match; the known versus-mode crash is explicitly
-  outside the completed CSS visual milestone
-- Correct-current-ID spawn in a live match after a fresh focused build
-- Walking, running, normals, aerials, grabs, throws, damage, death, and respawn
-- All six aerial jumps and their height decay
-- Neutral special charge/release, up special, and down special
-- Release ROM rebuilt after all focused testing is removed
-
-Do not describe Gengar as playable until the gameplay checks pass.
-
-## Next action
-
-Keep the verified Stadium CSS pair fixed while diagnosing the separate VS
-match crash. Use the fighter ID from each new focused build.
-
-## Custom-model boundary
-
-Earlier regenerated GoldenEditor containers were unsafe. The Stadium pair is
-the first complete textured regeneration validated on CSS; preserve its two
-binaries, dependency lists, and offsets as one unit. The older blockout tools
-remain rollback/research-only:
-
-- `scripts/map_stable_gengar_vertices.py` maps Blender vertices into the stable
-  binary.
-- `scripts/polish_stable_gengar_face.py` applies the current face polish and
-  validates file size and relocation chains.
-- `scripts/restore_verified_gengar_visual.py` is rollback-only; running it
-  replaces the polished `character.bin` with the older stable blockout.
-
-Do not patch shared `extra_imports/StaticPart.asm` to hide malformed model data.
+Keep this working visual/runtime combination as the baseline. Reintroduce the
+disabled action layer incrementally: foundational action parameters first,
+then attacks, jumps, and specials one group at a time, with a live VS spawn
+test after each group. Do not replace the active Gengar visual with a donor
+model and call that a completed character.

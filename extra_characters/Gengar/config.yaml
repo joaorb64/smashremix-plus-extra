@@ -1,11 +1,10 @@
-# Pokemon Stadium 2 CSS visual pair generated as one matched GoldenEditor pass.
-# Keep these offsets and dependency lists paired with the staged binaries.
+# Stadium 2 Gengar visual pair, tested first against the untouched Captain
+# parent action table so model/runtime faults stay separate from custom moves.
 offsets:
   main: ["0164", "0000"]
   character: ["5474", "D874"]
 
-# Keep the textured Stadium model uncompressed; this also avoids the legacy
-# compressor's pathological runtime on larger GoldenEditor geometry.
+# Keep the textured Stadium model uncompressed.
 character_compression_level: 0
 
 definitions:
