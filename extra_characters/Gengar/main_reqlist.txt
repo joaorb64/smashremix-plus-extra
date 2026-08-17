@@ -1,6 +1,6 @@
-00EB donor resource
-1000 donor resource
-0FFF donor resource
+00EB verified visual dependency
+014D verified visual dependency
+015E verified visual dependency
 ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
@@ -62,62 +62,13 @@ ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-${CHARACTER}
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-103C donor resource
-015C donor resource
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
+014E verified visual dependency
 END OF REQ LIST

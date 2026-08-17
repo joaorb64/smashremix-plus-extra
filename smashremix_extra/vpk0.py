@@ -123,7 +123,7 @@ def _lzss(data: bytes, window: int = 4096, min_len: int = 2) -> List[_Token]:
                 if lst is None:
                     htable[k] = [p]
                 else:
-                    if len(lst) >= 64:
+                    if len(lst) >= 1:
                         lst.pop(0)
                     lst.append(p)
 

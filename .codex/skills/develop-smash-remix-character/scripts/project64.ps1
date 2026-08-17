@@ -1,12 +1,15 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet('launch','stop','status','capture','input')]
+    [ValidateSet('launch','stop','status','capture','input','select-character')]
     [string]$Command,
     [ValidateSet('Up','Down','Left','Right','Start','A','B','Z','L','R','CUp','CDown','CLeft','CRight')]
     [string[]]$Button,
     [int]$HoldMilliseconds = 90,
     [string]$Name = 'project64',
+    [ValidateSet('Gengar')]
+    [string]$Character = 'Gengar',
+    [int]$TimeoutSeconds = 45,
     [string]$Emulator = 'C:\Program Files (x86)\Project64 3.0\Project64.exe',
     [string]$Rom
 )
@@ -29,11 +32,32 @@ if ($Command -eq 'launch') {
     if (-not (Test-Path -LiteralPath $Rom -PathType Leaf)) { throw "ROM not found: $Rom" }
     Get-Process Project64 -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Milliseconds 500
-    Start-Process -FilePath $Emulator -ArgumentList $Rom | Out-Null
+    $launched = Start-Process -FilePath $Emulator -ArgumentList ('"' + (Resolve-Path $Rom).Path + '"') -PassThru
+    $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
+    do {
+        Start-Sleep -Milliseconds 250
+        $launched.Refresh()
+        if ($launched.HasExited) { throw "Project64 exited during launch (exit code $($launched.ExitCode))." }
+    } until (($launched.MainWindowHandle -ne [IntPtr]::Zero -and $launched.Responding) -or [DateTime]::UtcNow -ge $deadline)
+    if ($launched.MainWindowHandle -eq [IntPtr]::Zero -or -not $launched.Responding) {
+        throw "Project64 did not create a responsive window within $TimeoutSeconds seconds."
+    }
+    $launched | Select-Object Id, StartTime, MainWindowTitle, Responding
     return
 }
 
-$process = Get-Process Project64 -ErrorAction Stop | Select-Object -First 1
+if ($Command -eq 'select-character') {
+    $selector = Join-Path $repo 'scripts\launch_gengar_css.ps1'
+    if (-not (Test-Path -LiteralPath $selector -PathType Leaf)) { throw "Selector not found: $selector" }
+    & $selector -RomPath $Rom -TimeoutSeconds $TimeoutSeconds
+    return
+}
+
+$processes = @(Get-Process Project64 -ErrorAction Stop | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero })
+if ($processes.Count -ne 1) {
+    throw "Expected exactly one Project64 window, found $($processes.Count). Run 'stop' and relaunch cleanly."
+}
+$process = $processes[0]
 if ($process.MainWindowHandle -eq [IntPtr]::Zero) { throw 'Project64 has no main window.' }
 
 if ($Command -eq 'input') {

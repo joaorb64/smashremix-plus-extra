@@ -42,6 +42,11 @@ extra_stages/*/*/*_compiled.*
 incremental_extra.csv
 build/*
 /artifacts/
+/extra_stages/_*/
+/extra_characters/*/verified_file_*.bin
+/extra_characters/*/verified_file_*_reqlist.txt
+/gengar_*.png
+/pj_*.png
 /main.asm
 *.xdelta3
 *.xdelta

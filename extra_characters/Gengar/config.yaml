@@ -1,8 +1,12 @@
-# Native Dedede donor metadata. Keep main.bin, character.bin, and these
-# offsets as one matched set; mixed model metadata crashes during fighter load.
+# Project64-verified Gengar visual pair. Keep these offsets matched to the
+# stable binaries while polishing geometry inside this container.
 offsets:
-  main: ["026C", "0000"]
-  character: ["0008", "3FFFC"]
+  main: ["0164", "0000"]
+  character: ["1054", "7654"]
+
+# The large GoldenEditor model is safe as an uncompressed SSB resource and
+# avoids the legacy compressor's pathological runtime on this geometry.
+character_compression_level: 0
 
 definitions:
   # Dedede is implemented on Captain Falcon's primary action ABI.

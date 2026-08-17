@@ -131,7 +131,7 @@ class CharacterProcessor:
             internal_file_resource_offset=config["offsets"]["character"][1],
             reqlist_path=f"{output_path}/character_reqlist.txt" if os.path.exists(
                 f"{output_path}/character_reqlist.txt") else None,
-            compression_level=2
+            compression_level=config.get("character_compression_level", 2)
         )
 
         req_list_count = 0

@@ -1,0 +1,5 @@
+gengar_purple.bmp
+gengar_highlight.bmp
+gengar_red.bmp
+gengar_black.bmp
+gengar_teeth.bmp

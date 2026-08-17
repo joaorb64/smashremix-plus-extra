@@ -38,6 +38,42 @@ public static class Project64Input {
     [DllImport("user32.dll")]
     public static extern bool SetForegroundWindow(IntPtr window);
 
+    [DllImport("user32.dll")]
+    private static extern bool GetClientRect(IntPtr window, out RECT rect);
+
+    [DllImport("user32.dll")]
+    private static extern bool ClientToScreen(IntPtr window, ref POINT point);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetCursorPos(int x, int y);
+
+    [DllImport("user32.dll")]
+    private static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extraInfo);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT { public int left, top, right, bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct POINT { public int x, y; }
+
+    public static void FocusGameSurface(IntPtr window) {
+        RECT rect;
+        if (!GetClientRect(window, out rect))
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Could not read Project64 client bounds");
+        // The emulated framebuffer begins below Project64's menu bar. Click well
+        // inside it so DirectInput associates subsequent keys with the game.
+        POINT point = new POINT {
+            x = rect.left + ((rect.right - rect.left) / 2),
+            y = rect.top + Math.Max(80, ((rect.bottom - rect.top) / 2))
+        };
+        if (!ClientToScreen(window, ref point))
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Could not locate Project64 render surface");
+        if (!SetCursorPos(point.x, point.y))
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "Could not move the pointer into Project64");
+        mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero);
+        mouse_event(0x0004, 0, 0, 0, UIntPtr.Zero);
+    }
+
     private const uint INPUT_KEYBOARD = 1;
     private const uint KEYEVENTF_EXTENDEDKEY = 0x0001;
     private const uint KEYEVENTF_SCANCODE = 0x0008;
@@ -80,12 +116,21 @@ $bindings = @{
     CRight = @{ Scan = 0x53; Extended = $true }  # Delete
 }
 
-$process = Get-Process Project64 -ErrorAction Stop | Select-Object -First 1
+$processes = @(Get-Process Project64 -ErrorAction Stop | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero })
+if ($processes.Count -ne 1) {
+    throw "Expected exactly one Project64 window, found $($processes.Count). Stop all instances and relaunch cleanly."
+}
+$process = $processes[0]
 if ($process.MainWindowHandle -eq [IntPtr]::Zero) {
     throw 'Project64 does not have a main window.'
 }
 
-[Project64Input]::SetForegroundWindow($process.MainWindowHandle) | Out-Null
+if (-not $process.Responding) { throw 'Project64 is not responding; input was not sent.' }
+if (-not [Project64Input]::SetForegroundWindow($process.MainWindowHandle)) {
+    throw 'Windows refused to foreground Project64; input was not sent.'
+}
+Start-Sleep -Milliseconds 80
+[Project64Input]::FocusGameSurface($process.MainWindowHandle)
 Start-Sleep -Milliseconds 80
 foreach ($name in $Button) {
     $binding = $bindings[$name]

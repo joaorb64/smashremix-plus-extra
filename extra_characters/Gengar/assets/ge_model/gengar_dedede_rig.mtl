@@ -1,0 +1,39 @@
+newmtl m0ClampSClampT
+Ka 0 0 0
+Kd 1 1 1
+illum 0
+Ns 64
+d 1.000000
+map_Kd gengar_purple.bmp
+
+newmtl m1ClampSClampT
+Ka 0 0 0
+Kd 1 1 1
+illum 0
+Ns 64
+d 1.000000
+map_Kd gengar_highlight.bmp
+
+newmtl m2ClampSClampT
+Ka 0 0 0
+Kd 1 1 1
+illum 0
+Ns 64
+d 1.000000
+map_Kd gengar_red.bmp
+
+newmtl m3ClampSClampT
+Ka 0 0 0
+Kd 1 1 1
+illum 0
+Ns 64
+d 1.000000
+map_Kd gengar_black.bmp
+
+newmtl m4ClampSClampT
+Ka 0 0 0
+Kd 1 1 1
+illum 0
+Ns 64
+d 1.000000
+map_Kd gengar_teeth.bmp
