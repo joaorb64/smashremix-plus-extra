@@ -1,11 +1,11 @@
-# Project64-verified Gengar visual pair. Keep these offsets matched to the
-# stable binaries while polishing geometry inside this container.
+# Pokemon Stadium 2 CSS visual pair generated as one matched GoldenEditor pass.
+# Keep these offsets and dependency lists paired with the staged binaries.
 offsets:
   main: ["0164", "0000"]
-  character: ["1054", "7654"]
+  character: ["5474", "D874"]
 
-# The large GoldenEditor model is safe as an uncompressed SSB resource and
-# avoids the legacy compressor's pathological runtime on this geometry.
+# Keep the textured Stadium model uncompressed; this also avoids the legacy
+# compressor's pathological runtime on larger GoldenEditor geometry.
 character_compression_level: 0
 
 definitions:

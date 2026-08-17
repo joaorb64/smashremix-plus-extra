@@ -4,26 +4,24 @@ Last updated: 2026-08-16
 
 ## Current baseline
 
-Gengar now has a custom low-poly visual model that loads reliably on the VS
-character-select screen. It uses the exact verified container structure from
-the stable visual blockout; polish is applied by changing vertex coordinates
-in place without regenerating hierarchy, display-list topology, pointers, or
-relocation tables.
+Gengar now uses the Pokémon Stadium 2 mesh and its six original textures on
+the VS character-select screen. The complete model was imported through
+GoldenEditor as a matched main/character resource pair and verified live.
 
 - Base action ABI: Captain Falcon
-- Visual container: verified Gengar blockout pair
+- Visual container: Pokémon Stadium 2 textured GoldenEditor pair
 - Main offsets: `0164 / 0000`
-- Character offsets: `1054 / 7654`
-- `character.bin` size: 43,744 bytes
-- Character relocation chains: 503 entries at `0x1054`, 4 at `0x7654`
+- Character offsets: `5474 / D874`
+- `character.bin` size: 70,832 bytes
+- Character relocation chains: 612 entries at `0x5474`, 4 at `0xD874`
 - Character compression level: 0
 - CSS bonus order: Gengar is index 0 in `CharacterSelect.bonus_chars`
 - Build selection: always discover the fighter ID from the current
   `output.log`; IDs change with build composition
 
-The current CSS model has a purple spiked silhouette, broad angular red eyes,
-and a white grin. The package also contains Mewtwo-inspired attacks and
-specials plus six decaying aerial jumps, but gameplay remains unverified.
+The CSS model retains all 680 Stadium triangles, its six material assignments,
+original UVs, and the supplied purple-body, shaded-detail, eye, mouth, and
+teeth textures. Gameplay remains unverified.
 
 ## Verified
 
@@ -31,16 +29,16 @@ specials plus six decaying aerial jumps, but gameplay remains unverified.
 - A clean Project64 process boots through the Remix notice to Mode Select.
 - The script can enter VS setup and reach character select without manual
   input.
-- Gengar loads, animates/rotates, and remains responsive on character select.
-- Two consecutive clean emulator launches loaded and visually confirmed the
-  current Gengar model.
-- Container-preserving visual edits do not reproduce the former
-  character-select crash.
+- Gengar loads and rotates continuously while Project64 remains responsive.
+- A clean focused build and clean emulator launch verified the Stadium model
+  and all intended face/body texture regions on CSS.
 
 Reference captures:
 
-- `artifacts/gengar-css-clean-run-8.png`
-- `artifacts/gengar-css-clean-run-9.png`
+- `artifacts/gengar-stadium2-css-passing.png`
+
+The conversion and import procedure is documented in
+`STADIUM2_MODEL_INTEGRATION.md`.
 
 ## Project64 interaction
 
@@ -94,17 +92,15 @@ Do not describe Gengar as playable until the gameplay checks pass.
 
 ## Next action
 
-Keep the current model/container pair fixed while diagnosing the separate VS
-match crash. Use the fighter ID from the new build's `output.log`, enter a match
-with a minimal scoped ROM, and work through the gameplay checklist in
-`.codex/skills/develop-smash-remix-character/references/emulator.md`.
+Keep the verified Stadium CSS pair fixed while diagnosing the separate VS
+match crash. Use the fighter ID from each new focused build.
 
 ## Custom-model boundary
 
-Fully regenerated GoldenEditor containers remain unsafe. They crashed when
-Gengar was selected because their hierarchy/runtime metadata did not match the
-engine's expectations. The accepted workflow is to preserve the verified
-binary layout and patch mapped vertex coordinates only:
+Earlier regenerated GoldenEditor containers were unsafe. The Stadium pair is
+the first complete textured regeneration validated on CSS; preserve its two
+binaries, dependency lists, and offsets as one unit. The older blockout tools
+remain rollback/research-only:
 
 - `scripts/map_stable_gengar_vertices.py` maps Blender vertices into the stable
   binary.
@@ -113,7 +109,4 @@ binary layout and patch mapped vertex coordinates only:
 - `scripts/restore_verified_gengar_visual.py` is rollback-only; running it
   replaces the polished `character.bin` with the older stable blockout.
 
-Do not patch shared `extra_imports/StaticPart.asm` to hide malformed model data,
-and do not replace the active pair with a newly generated GoldenEditor pair
-without separately proving its hierarchy, hidden parts, joint mappings,
-display lists, and relocation chains.
+Do not patch shared `extra_imports/StaticPart.asm` to hide malformed model data.

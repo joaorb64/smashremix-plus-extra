@@ -1,6 +1,6 @@
-00EB verified visual dependency
-014D verified visual dependency
-015E verified visual dependency
+00EB Captain donor resource
+014D Captain donor resource
+015E Captain donor resource
 ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
@@ -62,13 +62,13 @@ ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
 ${CHARACTER}
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
-014E verified visual dependency
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
+014E Captain donor resource
 END OF REQ LIST

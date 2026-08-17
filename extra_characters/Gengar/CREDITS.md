@@ -1,10 +1,12 @@
 # Gengar asset and reference credits
 
-This gameplay-first package includes a native Dedede `main.bin` and
-`character.bin` placeholder pair extracted from the locally owned Smash Remix
-development ROM, following the binary-asset convention used by other +EXTRA
-character packages. It does not include the unstable custom Gengar model or
-GoldenEditor research assets.
+The Character Select Screen model uses the supplied Pokémon Stadium 2 Gengar
+mesh and its six original 32x32 textures. Pokémon Stadium 2 and Gengar are
+copyright Nintendo, Creatures, and Game Freak. The files are included here for
+this noncommercial Smash Remix character project.
+
+The model was retargeted to the package's Dedede-compatible 26-part joint
+contract and imported as a matched GoldenEditor main/character resource pair.
 
 Visual and motion references planned for the custom model:
 

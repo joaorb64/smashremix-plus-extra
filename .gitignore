@@ -65,6 +65,10 @@ __pycache__
 
 # Backup files
 *.bak
+*.blend1
+
+# Reproducible GoldenEditor exports (generated from the committed Stadium SMD)
+/extra_characters/Gengar/Gengar_Stadium2_Assets/goldeneditor_ready/
 
 # Compressed files
 *.zip

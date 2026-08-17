@@ -40,8 +40,8 @@ function Test-GengarPanel {
     $bitmap = [System.Drawing.Bitmap]::FromFile([System.IO.Path]::GetFullPath($ImagePath))
     try {
         $purple = 0
-        # Gengar's body produces hundreds of dark-purple samples here; Dedede,
-        # Goemon and an empty panel produce effectively none.
+        # Both the old blockout and the smaller Stadium 2 mesh produce a dense
+        # dark-purple cluster here; Dedede, Goemon and an empty panel do not.
         for ($y = 280; $y -lt 445; $y += 2) {
             for ($x = 45; $x -lt 185; $x += 2) {
                 $pixel = $bitmap.GetPixel($x, $y)
@@ -50,7 +50,8 @@ function Test-GengarPanel {
                     $pixel.B -gt ($pixel.G * 1.5)) { $purple++ }
             }
         }
-        return $purple -gt 500
+        # The rotating Stadium model falls as low as ~100 samples edge-on.
+        return $purple -gt 80
     } finally {
         $bitmap.Dispose()
     }
