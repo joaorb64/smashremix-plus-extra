@@ -15,6 +15,8 @@ GoldenEditor as a matched main/character resource pair and verified live.
 - `character.bin` size: 70,832 bytes
 - Character relocation chains: 612 entries at `0x5474`, 4 at `0xD874`
 - Character compression level: 0
+- CSS geometry correction: 1.65x scale, 180-degree yaw, Y offset `-400`
+- Corrected `character.bin` SHA-256: `4e8dd1eb350a4172d87c83bc699146feb297e9ded8ccc58005de352dc32a29fa`
 - CSS bonus order: Gengar is index 0 in `CharacterSelect.bonus_chars`
 - Build selection: always discover the fighter ID from the current
   `output.log`; IDs change with build composition
@@ -32,6 +34,8 @@ teeth textures. Gameplay remains unverified.
 - Gengar loads and rotates continuously while Project64 remains responsive.
 - A clean focused build and clean emulator launch verified the Stadium model
   and all intended face/body texture regions on CSS.
+- The corrected model is character-sized, faces forward with intact facial
+  geometry, and places its feet directly on the CSS spotlight.
 
 Reference captures:
 
@@ -39,6 +43,12 @@ Reference captures:
 
 The conversion and import procedure is documented in
 `STADIUM2_MODEL_INTEGRATION.md`.
+
+The post-import presentation correction is reproducible with
+`scripts/adjust_gengar_css_geometry.py`. It is guarded by the SHA-256 of the
+verified GoldenEditor binary and patches the complete 1,262-record Stadium
+vertex stream. Transforming only the 1,210 exact SMD-coordinate matches leaves
+52 seam vertices behind and visibly tears the eyes and mouth.
 
 ## Project64 interaction
 

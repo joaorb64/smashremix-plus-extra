@@ -88,6 +88,20 @@ The two binaries, dependency lists, and `config.yaml` offsets are one matched
 unit. Git history retains the old blockout as the rollback baseline; duplicate
 binary archives are intentionally not kept in the package.
 
+## CSS presentation correction
+
+The initial GoldenEditor pass preserved the mesh but presented it too small,
+above the spotlight, and facing away from the camera. The guarded
+`scripts/adjust_gengar_css_geometry.py` post-process transforms the complete
+contiguous stream of 1,262 N64 vertex records. It scales the mesh by 1.65,
+applies a Y offset of -400, and rotates it 180 degrees around Y while leaving
+normals, display lists, textures, pointers, dependency lists, and relocation
+chains unchanged. The complete stream is essential: an earlier exact-coordinate
+filter omitted 52 seam vertices and visibly stretched the eyes and mouth.
+
+The corrected `character.bin` SHA-256 is
+`4e8dd1eb350a4172d87c83bc699146feb297e9ded8ccc58005de352dc32a29fa`.
+
 ## Runtime proof
 
 The focused Gengar build completed with current fighter ID `0x4D`. A clean
