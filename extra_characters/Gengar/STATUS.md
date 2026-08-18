@@ -1,11 +1,50 @@
 # Gengar status
 
+## Stock icon and VS emblem (2026-08-18)
+
+- `stock_icon.png` is the authoritative 16x16 source for Gengar's CI4 stock
+  sprite. `scripts/patch_gengar_stock_icon.py` installs its indexed texture
+  and palette into the runtime-verified character container without changing
+  model geometry.
+- The stock payload is at `character.bin:0x11188`; its six costume palettes
+  begin at `0x111D8`. The percent-HUD emblem is `ftSprites + 0x08`, represented
+  by the cross-file resource pointer at `main.bin:0x3A8`. The patch appends
+  Pikachu's self-contained Poké Ball texture/footer to `character.bin`, adds
+  its two pointers to the relocation chain, and retargets that resource.
+- Patched SHA-256 values are character
+  `2d5065e8367c3ea39530f20aeee6804cc0c00af5908ac3df70b16660605e1cc3`
+  and main
+  `1e017db4fcfc5261cdcb3b2ab4fcdb04b301d10407412410f413f89f96577085`.
+- A focused build reported fighter ID `0x4D`. Live VS validation on Peach's
+  Castle shows four Gengar face stocks and Pikachu's Poké Ball behind the
+  large damage percentage. Evidence is `artifacts/gengar-pokeball-confirm.png`.
+
+### What worked and what to avoid
+
+- Worked: trace the live `attributes + 0x340` `ftSprites` pointer. Its first
+  two fields identify the stock footer/palette array, while `+0x08` identifies
+  the damage-HUD emblem. Matching Captain's known stock texture from the
+  shared stock-icons file located Gengar's real payload deterministically.
+- Worked: convert the authored 16x16 image into the native 8x16 CI4 storage,
+  whose visible window is 8x10, and update every costume palette.
+- Worked: transplant Pikachu's complete 24x24 Poké Ball image/footer and
+  rebuild the relocation chain instead of borrowing a pointer to an unloaded
+  character file.
+- Avoid: `character.bin:0xFEB8` is unrelated sprite data. Recoloring it can
+  make Captain's helmet look superficially Gengar-like without changing the
+  stock silhouette.
+- Avoid: `attributes + 0x344` / `main.bin:0x47C` is not the HUD series emblem.
+  Changing its first word did not produce a Poké Ball and was reverted.
+- Avoid: a successful build is not visual proof. Inspect a magnified VS HUD
+  capture; the stock silhouettes are subtle and the percentage obscures much
+  of the emblem.
+
 ## CSS model fix (2026-08-18)
 
 - The crashing `52AC / BDAC` GoldenEditor replacement remains rejected. Its
   recursive display lists caused the real `+` hover access violation.
 - The fix preserves the runtime-proven `5474 / D874` container and patches it
-  deterministically. Current SHA-256 values are main
+  deterministically. Its pre-HUD-patch SHA-256 values were main
   `242d411a5f22f6ac689dd9e39114d75f22b08309919b6debb724fd5f50621368`
   and character
   `cd8da768fa24fe76d584dcf909f016eff080c5754bc8f2d7829d26a884513c2e`.
@@ -55,7 +94,7 @@ inspection of the captured frame rather than its exit code alone.
 - main offsets: `0164 / 0000`;
 - character offsets: `5474 / D874`;
 - active `character.bin` SHA-256:
-  `cd8da768fa24fe76d584dcf909f016eff080c5754bc8f2d7829d26a884513c2e`;
+  `2d5065e8367c3ea39530f20aeee6804cc0c00af5908ac3df70b16660605e1cc3`;
 - parent gameplay ABI: Captain Falcon;
 - custom normal-move command scripts: wired to the Captain-compatible action
   table while retaining the known-good parent animation IDs;

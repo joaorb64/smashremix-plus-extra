@@ -8,6 +8,10 @@ this noncommercial Smash Remix character project.
 The model was retargeted to the package's Dedede-compatible 26-part joint
 contract and imported as a matched GoldenEditor main/character resource pair.
 
+The 16x16 Gengar stock-icon artwork was supplied directly by the project
+owner. The VS damage-HUD Poké Ball is transplanted from Pikachu's native
+Smash 64 character resources.
+
 Visual and motion references planned for the custom model:
 
 - Official Gengar Pokédex: https://www.pokemon.com/us/pokedex/gengar
