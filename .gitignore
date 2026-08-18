@@ -69,6 +69,11 @@ __pycache__
 
 # Reproducible GoldenEditor exports (generated from the committed Stadium SMD)
 /extra_characters/Gengar/Gengar_Stadium2_Assets/goldeneditor_ready/
+/extra_characters/Gengar/Gengar_Stadium2_Assets/goldeneditor_captain_ready/
+/extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_css_blink_authoring.blend
+/extra_characters/Gengar/assets/ge_model_captain/
+/extra_characters/Gengar/animations/CSS-final.bin
+/extra_characters/Gengar/animations/CSS-sparse.bin
 
 # Compressed files
 *.zip

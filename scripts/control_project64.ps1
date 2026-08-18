@@ -39,6 +39,9 @@ public static class Project64Input {
     public static extern bool SetForegroundWindow(IntPtr window);
 
     [DllImport("user32.dll")]
+    public static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
     private static extern bool GetClientRect(IntPtr window, out RECT rect);
 
     [DllImport("user32.dll")]
@@ -126,11 +129,12 @@ if ($process.MainWindowHandle -eq [IntPtr]::Zero) {
 }
 
 if (-not $process.Responding) { throw 'Project64 is not responding; input was not sent.' }
-if (-not [Project64Input]::SetForegroundWindow($process.MainWindowHandle)) {
+[Project64Input]::FocusGameSurface($process.MainWindowHandle)
+Start-Sleep -Milliseconds 80
+if ((-not [Project64Input]::SetForegroundWindow($process.MainWindowHandle)) -and
+    [Project64Input]::GetForegroundWindow() -ne $process.MainWindowHandle) {
     throw 'Windows refused to foreground Project64; input was not sent.'
 }
-Start-Sleep -Milliseconds 80
-[Project64Input]::FocusGameSurface($process.MainWindowHandle)
 Start-Sleep -Milliseconds 80
 foreach ($name in $Button) {
     $binding = $bindings[$name]

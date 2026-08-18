@@ -220,6 +220,33 @@ scope GengarVSBaseline {
     // table is the smallest verified combination that enters a VS match.
     Character.set_default_costumes(Character.id.GENGAR, 0, 1, 2, 3, 4, 5, 0)
 
+    // CSS-only face control. Captain's special part 0x0C already has a valid
+    // variant table in character.bin. Open eyes are embedded in body Part00
+    // so CPU panels cannot expose a hole. Variant 0 clears the eyelid overlay;
+    // variant 1 draws the closed eyelid geometry over those eyes.
+    // The animation resource remains independently replaceable; this command
+    // stream owns only blink timing.
+    scope CSS_MODEL {
+        constant BODY_SHOW(0xA0000000)
+        constant OPEN_EYES(0xA0600000)
+        constant CLOSED_EYES(0xA0600001)
+    }
+
+    CSS_LOOP:
+    dw CSS_MODEL.OPEN_EYES
+    Moveset.WAIT(48)                 // frames 0-47: neutral / closing beat
+    dw CSS_MODEL.CLOSED_EYES
+    Moveset.WAIT(3)                  // frames 48-50: fully closed
+    dw CSS_MODEL.OPEN_EYES
+    Moveset.WAIT(39)                 // frames 51-89: neutral
+    Moveset.GO_TO(CSS_LOOP)
+
+    // CSS.bin is compiled against the accepted 26-joint hierarchy and keys
+    // only part 0. The command stream independently swaps part 0x0C variants.
+    // This changes menu action 0 only; gameplay actions continue using the
+    // working Captain-parent animation table.
+    Character.edit_menu_action_parameters(GENGAR, 0x0, File.GENGAR_ANIM_CSS, CSS_LOOP, -1)
+
     // Gengar-owned fixed-strength Shadow Ball states. These extend Captain's
     // table after 0xEE instead of replacing Falcon's special-action records.
     // Reuse finite, skeleton-compatible Captain animations; GengarSpecial

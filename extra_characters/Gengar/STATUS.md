@@ -1,6 +1,46 @@
 # Gengar status
 
-Last updated: 2026-08-17
+## CSS model fix (2026-08-18)
+
+- The crashing `52AC / BDAC` GoldenEditor replacement remains rejected. Its
+  recursive display lists caused the real `+` hover access violation.
+- The fix preserves the runtime-proven `5474 / D874` container and patches it
+  deterministically. Current SHA-256 values are main
+  `242d411a5f22f6ac689dd9e39114d75f22b08309919b6debb724fd5f50621368`
+  and character
+  `cd8da768fa24fe76d584dcf909f016eff080c5754bc8f2d7829d26a884513c2e`.
+- Tongue triangles are disabled. Corrected open eyes remain in body Part00 so
+  panels that do not run P1's command stream cannot expose a face hole. The
+  accepted eye pass preserves the original mesh/UVs and vertically corrects
+  and enlarges the original indexed artwork.
+- Body and the always-visible open eyes are model part 0. Special model part
+  `0x0C` uses empty overlay variant 0 and closed-lid overlay variant 1,
+  selected by `A0600000` and `A0600001`.
+  `0x7FFFF` is not a universal hide sentinel and must not be used here.
+- `animations/CSS.bin` is 908 bytes, SHA-256
+  `f55b5ba7c091d4bd13ec206dc32f63143201d029f8c0092ce34fbe7b6bc68e20`.
+  It keys body part 0 for a 90-frame, 1.5%-height rise, one-degree rock, and
+  maximum 1.01 scale. The independent command stream displays open eyes for
+  frames 0-47, closed eyes for 48-50, and open eyes for 51-89.
+- The final display-list audit reports zero local `DE` calls, 38 valid
+  segment-`0E` calls, zero invalid targets, and zero cycles.
+- A clean focused build entered the actual bonus `+`, displayed the GENGAR
+  nameplate/model for 70 consecutive captures, and left Project64 responsive.
+  Evidence is `artifacts/gengar-final-blink-contact.png`. This specifically
+  replaces the earlier invalid tests that drifted to another character.
+- The accepted eye correction, without the rejected heap override, was rebuilt
+  as ROM SHA-256
+  `9e06ee1d0b23693966511836d7aac5f55542058a64ffab0b4140f9293d88128d`
+  and live-verified at `artifacts/gengar-clean-commit-css.png`. A later
+  face-space atlas experiment was rejected and is not present.
+- The current `launch_gengar_vs.ps1` run timed out at the title screen because
+  its Start input did not advance; Project64 remained responsive. Do not
+  report that harness timeout as either a model crash or a VS-pass result.
+
+The repeatable implementation and extension procedure is in
+`CSS_MODEL_ANIMATION_WORKFLOW.md`.
+
+Last updated: 2026-08-18
 
 ## Working VS baseline and partially restored moves
 
@@ -15,7 +55,7 @@ inspection of the captured frame rather than its exit code alone.
 - main offsets: `0164 / 0000`;
 - character offsets: `5474 / D874`;
 - active `character.bin` SHA-256:
-  `4e8dd1eb350a4172d87c83bc699146feb297e9ded8ccc58005de352dc32a29fa`;
+  `cd8da768fa24fe76d584dcf909f016eff080c5754bc8f2d7829d26a884513c2e`;
 - parent gameplay ABI: Captain Falcon;
 - custom normal-move command scripts: wired to the Captain-compatible action
   table while retaining the known-good parent animation IDs;
