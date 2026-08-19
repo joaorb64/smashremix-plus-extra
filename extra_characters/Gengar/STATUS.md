@@ -1,5 +1,37 @@
 # Gengar status
 
+## Current project direction: structural Mewtwo clone (2026-08-18)
+
+Gengar's production target is now a **structural clone of Mewtwo**. The first
+new baseline should behave and animate exactly like Mewtwo, including normals,
+aerials, grabs, throws, rapid jab, Shadow Ball, Teleport, Disable, damage,
+items, death, and respawn. Only after that complete clone passes should the
+Stadium 2 Gengar model, presentation assets, altered movement attributes, and
+selected custom animations be migrated onto it.
+
+This supersedes the previous plan to extend the current Captain-derived hybrid
+one subsystem at a time. Do not continue independently porting Mewtwo charge or
+Teleport callbacks onto the Captain parent, and do not promote the failed
+Captain-rig vertical slice. The existing committed package remains the rollback
+and asset-recovery baseline, not the desired final architecture.
+
+The appender does not currently accept `MTWO` as `base_character`; Mewtwo is
+itself defined on Yoshi's primary contract and supplies a comprehensive action,
+animation, moveset, and special override layer. A Gengar clone must therefore
+reproduce that matched Mewtwo layer for Gengar's ID (or add narrowly scoped
+tooling support for it), including behavior that explicitly checks
+`Character.id.MTWO`. Changing `config.yaml` alone is not sufficient.
+
+The migration gates and acceptance matrix are in
+`MEWTWO_CLONE_MIGRATION.md`.
+
+### Superseded research
+
+`RUNTIME_RIG_AUDIT.md`, `RIG_CONTRACT.md`, the Captain-derived Blender rig
+prototype, and the one-arm vertical-slice scripts are retained as historical
+research only. Their mesh analysis may be reusable, but their runtime joint
+mapping is not authoritative for the Mewtwo-clone production model.
+
 ## Stock icon and VS emblem (2026-08-18)
 
 - `stock_icon.png` is the authoritative 16x16 source for Gengar's CI4 stock
@@ -197,11 +229,11 @@ above:
 4. Fixed-strength Shadow Ball spawned, traveled, and cleaned up.
 5. Repeated and aerial neutral-B use remained responsive with no TLB exception.
 
-## Next restoration order
+## Next implementation order
 
-Keep this working visual/runtime combination and fixed-strength neutral-B as
-the baseline. Add charging next with Gengar-owned state and a
-skeleton-compatible attachment point, validating interruption and repeated use
-after each state. Then audit and register the copied Teleport states one at a
-time. Add custom animations only after both specials are stable. Do not replace
-the active Gengar visual with a donor model and call that a completed character.
+Do not add another feature to the Captain-derived package. Wind down the failed
+rig experiment, inventory Mewtwo's complete dependencies and ID-specific
+branches, and build a separate unchanged Mewtwo clone in the Gengar slot. The
+clone is the first promotion gate; importing the Gengar model, adjusting
+physics, restoring Gengar presentation, and authoring animations are later
+independent gates described in `MEWTWO_CLONE_MIGRATION.md`.
