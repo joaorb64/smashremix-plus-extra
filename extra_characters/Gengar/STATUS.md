@@ -1,5 +1,69 @@
 # Gengar status
 
+## Phase 2 structural Mewtwo clone (2026-08-18)
+
+Phase 2 is implemented and stops at the unchanged-Mewtwo boundary. The active
+package now uses a matched native Mewtwo main/character pair, Yoshi's primary
+`0x0F6` ABI, Mewtwo's shield and auxiliary resources, all 209 standard action
+parameter overrides, 15 existing action callback rows (including the two entry
+rows), four Teleport parameter records, six added Teleport states, ten menu
+actions, Mewtwo moveset labels, Shadow Ball/Teleport/Disable entry tables,
+rapid-jab tables, lifecycle cleanup, AI, Kirby-copy, charge-smash, DK-mode,
+environment-color and tag-team integrations. The old `GengarSpecial.asm` is
+removed from the Phase 2 candidate; it remains recoverable from the committed
+rollback baseline.
+
+Native donor extraction from `original.z64` used Mewtwo file IDs `0xB7B` and
+`0xB7C`:
+
+- `main.bin`: 2,192 bytes, offsets `01C0 / 0000`, SHA-256
+  `8306E10A1AA1619B6F28F78868E7B8887D8B918E990917F60BC883C31EE259B8`;
+- `character.bin`: 99,552 bytes, offsets `0004 / 3FFFC`, SHA-256
+  `CB44CF23A4DBD4BB3F2B2EAD1D2CE7E2552A8703D4B46150F8745E97053C0C9F`.
+
+The final clean focused build completed in 2:14, reported fighter ID `0x4D`,
+and produced a 65,536,000-byte ROM at 2026-08-19 02:38:58 UTC with SHA-256
+`4E14809111571B1D642980BE63965AD4B1645D95A4EAB358361A5E8261CB80FC`.
+`src/InputDelay.asm` was restored from the canonical Remix copy before that
+build; both hash to
+`A7BF31D8878F167F6038B6847D9A2F455515E92D619D2F78A7E4752CFE4F80D6`.
+
+### Runtime gates and evidence
+
+Passed with positive visual evidence:
+
+- CSS: the GENGAR slot displays the unchanged Mewtwo model; final clean-build
+  evidence `artifacts/phase2-final-css-confirm.png`, SHA-256
+  `9D2A0F6ECBC001302837198FE8298BE50B8B2EB2DF9DC8930500404CB1804CB7`;
+- VS spawn: unchanged Mewtwo model spawned on Peach's Castle against a CPU and
+  Project64 remained responsive; final clean-build evidence
+  `artifacts/phase2-final-vs.png`, SHA-256
+  `0434B63857C6DDE30522B446BA0B8FB932655952DA6F301B62130B18B11A62DF`;
+- movement/jumping and representative attacks/aerial input executed without an
+  exception (`artifacts/phase2-movement-normals.png`);
+- damage, four deaths, respawns and the results screen completed normally;
+- Disable produced its target electrical/stun interaction and remained
+  responsive (`artifacts/phase2-disable-mid.png`);
+- Shadow Ball entered charge with the attached blue projectile visible and
+  survived interruption/death cleanup (`artifacts/phase2-shadowball-release2.png`).
+
+Unverified or ambiguous rather than claimed:
+
+- unobstructed Shadow Ball release/travel: release input was issued and the
+  attached ball disappeared without an exception, but the projectile was not
+  caught in a frame clear enough to prove travel;
+- Teleport: ground/aerial attempts remained responsive, but CPU interaction
+  and offstage movement obscured the begin/move/end sequence;
+- grab/throw, rapid-jab loop/end, items, shield/roll, ledges, Kirby copy,
+  tag-team swap, data screen and the full AI behavior matrix were not isolated
+  reliably by the current harness;
+- the legacy CSS/VS launchers still assert a dense purple Gengar model and
+  therefore report failure for the intentional Mewtwo visual. Manual staged
+  captures were used; those launcher failures are not runtime crashes.
+
+No Project64 exception screen or emulator hang occurred, so the two-crash
+limit was never consumed. Phase 3 model retargeting has not begun.
+
 ## Current project direction: structural Mewtwo clone (2026-08-18)
 
 Gengar's production target is now a **structural clone of Mewtwo**. The first

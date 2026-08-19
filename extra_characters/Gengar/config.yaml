@@ -1,21 +1,28 @@
-# Stadium 2 Gengar visual pair, tested first against the untouched Captain
-# parent action table so model/runtime faults stay separate from custom moves.
+# Phase 2 unchanged structural Mewtwo clone. The committed Captain-derived
+# package remains the Git rollback baseline; no Gengar visuals or physics are
+# intentionally carried into this candidate.
 offsets:
-  main: ["0164", "0000"]
-  character: ["5474", "D874"]
-
-# Keep the textured Stadium model uncompressed.
-character_compression_level: 0
+  main: ["01C0", "0000"]
+  character: ["0004", "3FFFC"]
 
 definitions:
-  # Dedede is implemented on Captain Falcon's primary action ABI.
-  base_character: CAPTAIN
+  # Remix Mewtwo is a comprehensive override layer on Yoshi's primary ABI.
+  base_character: YOSHI
   series_logo_css: POKEMON
   series_logo_model: POKEMON
   select_pose: 0
 
 name: "Gengar"
-num_costumes: 6
+num_costumes: 8
+
+# Match Mewtwo's non-primary resources exactly: file 6 is empty, file 7 is
+# the Mewtwo up-smash graphic, file 8 is Shadow Ball, and file 9 is empty.
+files: ["0x0", "0xD6C", "0xCC6", "0x0"]
+shield_pose: "0xB7D"
+
+# Shadow Ball must be resident when Mewtwo is absent and across Tag Team
+# swaps. The processor adds Yoshi's 0x0F6 preload itself.
+tag_team_preloads: ["0xCC6", "0xCC7"]
 
 results:
   name: "Gengar"
@@ -23,32 +30,25 @@ results:
   name_x: 36
   wins_x: 174
 
-# Kirby-style repeated aerial jumps. These intentionally decay so Gengar
-# floats well without making Mewtwo's eventual Teleport recovery irrelevant.
-kirby_jumps:
-  height_multiplier_3: 58.0
-  height_multiplier_4: 50.0
-  height_multiplier_5: 43.0
-  height_multiplier_6: 36.0
-  jump_decay: 80.0
+data_screen:
+  # Remix-added fighters do not expose named native pointer constants here;
+  # reproduce the visible Mewtwo special/jab sequence explicitly.
+  use_existing_special_actions: 0
+  use_existing_jab_actions: 0
+  actions:
+    [
+      ["USP", "Gengar.Action.TeleportStart", "0x3C"],
+      ["USP", "Gengar.Action.TeleportEnd", "0x29A"],
+      ["NSP", "Gengar.Action.ShadowBallStart", "0x3C"],
+      ["NSP", "Gengar.Action.ShadowBallCharge", "0x3C"],
+      ["NSP", "Gengar.Action.ShadowBallShoot", "0x29A"],
+      ["DSP", "Gengar.Action.Disable", "0x29A"],
+      ["JAB", "Gengar.Action.JabLoopStart", "0x3C"],
+      ["JAB", "Gengar.Action.JabLoop", "0x3C"],
+      ["JAB", "Gengar.Action.JabLoopEnd", "0x29A"],
+    ]
 
-# Files 6-9. Shadow Ball's projectile/hitbox resource is Mewtwo's file 8;
-# declaring it here gives Gengar its own runtime pointer even when Mewtwo is
-# not one of the fighters in the match.
-files: ["0x0", "0x0", "0xCC6", "0x0"]
-
-attributes:
-  # Mewtwo-inspired movement baseline; combat action remapping follows in
-  # main.asm after the donor-only build is proven stable.
-  num_jumps: 6
-  weight: 0.92
-  base_jump_height: 26
-  aerial_jump_height: 0.75
-  jump_height_multi: 0.82
-  gravity: 2.4
-  max_fall_speed: 58
-  fast_fall_speed: 70
-  air_acceleration: 0.055
-  max_air_speed: 32
-  dash_speed: 50
-  run_speed: 44
+12cb:
+  anim: File.MTWO_DOWN_STND_U
+  moveset: defeated_moveset_kirby
+  flags: 0
