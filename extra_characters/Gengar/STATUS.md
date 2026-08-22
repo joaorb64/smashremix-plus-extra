@@ -1,5 +1,25 @@
 # Gengar status
 
+## Character-select presentation correction (2026-08-22)
+
+Gengar's rigid Stadium body is now centered on the character-select rotation
+axis and placed on the spotlight without changing gameplay animation or model
+data. The correction runs only for Gengar's menu action 0 and only while part
+1, the rigid body attachment joint, is animated. It preserves Mewtwo's stable
+32-joint animation, then sets the CSS body translation to X/Z `0.0` and Y
+`50.0`, and clears the inherited X/Y/Z joint rotation.
+
+The correction extends the existing joint-animation hook in
+`src/Slippy/Slippy.asm`; the Gengar character ID, menu-action, and part-1 checks
+run before any transform is changed, so Slippy and gameplay actions retain
+their original behavior. The obsolete 26-joint Gengar CSS animation must not
+be used with this 32-joint Mewtwo-based package because it crashes when the CSS
+model loads.
+
+A focused build completed with fighter ID `0x4D`, and the checked CSS launcher
+reached and captured Gengar without an emulator fault. The user verified that
+the rotation axis and final spotlight placement are corrected.
+
 ## Phase 3B replaced by rigid visual milestone (2026-08-22)
 
 The articulated body-plus-jab-arm approach is rejected research. Its useful
