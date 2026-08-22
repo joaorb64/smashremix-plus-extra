@@ -18,6 +18,7 @@ from smashremix_extra.character.processor import CharacterProcessor
 from smashremix_extra.stage.processor import StageProcessor
 from smashremix_extra.audio.processor import AudioProcessor
 from smashremix_extra.injector import ROMInjector, MODIFIED_FILES
+from smashremix_extra.build_cleanup import cleanup_generated_build_path
 
 
 class CharacterAppender:
@@ -117,7 +118,7 @@ class CharacterAppender:
 
         # Delete the build folder if it exists and create a new one
         if os.path.exists("build"):
-            shutil.rmtree("build")
+            cleanup_generated_build_path("build")
         os.makedirs("build", exist_ok=True)
 
     def prepare_files(self):
