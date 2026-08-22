@@ -1,5 +1,193 @@
 # Gengar status
 
+## Phase 3B replaced by rigid visual milestone (2026-08-22)
+
+The articulated body-plus-jab-arm approach is rejected research. Its useful
+findings are retained in `PHASE3_MEWTWO_MODEL_INSPECTION.md`: the Mewtwo
+hierarchy/arm-chain mapping, the part-0 coordinate-space correction, and the
+evidence that reconstructed materials inherited unsafe render state. No
+articulated candidate remains active.
+
+The package was restored to the exact Phase 2 rollback baseline before the new
+work: main SHA-256
+`8306E10A1AA1619B6F28F78868E7B8887D8B918E990917F60BC883C31EE259B8`
+and character SHA-256
+`CB44CF23A4DBD4BB3F2B2EAD1D2CE7E2552A8703D4B46150F8745E97053C0C9F`.
+Native Jab 1 remains
+`8CCCA28B8CE06B56D7F1778521DCF2F6D8730F2B92BE651372D2E2837C338E2E`.
+
+The replacement Phase 3B milestone is rigid. It keeps both native 32-joint
+descriptor hierarchies byte-identical, disables 58 high/low native Mewtwo
+display payloads in place, and retargets only high/low part 1 to a complete
+copy of the runtime-proven Stadium payload from commit `29343c0`. The donor
+character SHA-256 is
+`CD8DA768FA24FE76D584DCF909F016EFF080C5754BC8F2D7829D26A884513C2E`.
+Its original body display list, all 680 triangles, vertices, UVs, normals, six
+materials, textures, palettes, and 616 relocation fields are copied intact and
+rebased by `scripts/build_gengar_rigid_visual.py`.
+
+The deterministic static candidate is 170,384 bytes, SHA-256
+`F71304B466A9340F3782F0E717739DE26F6B02BCDFF2C051D0350FB13401FDC5`.
+It appends at `0x184E0`, retargets part 1 to `0x1D8D8`, validates 57 reachable
+body dependency pointers, terminates at the expected transplanted `DF`, and
+passes the full relocation/bounds/hierarchy audit.
+
+The rigid Phase 3B gate **passed**. A fresh focused build reported fighter ID
+`0x4D`; the resulting ROM SHA-256 is
+`1D5FC1410B624A5760D3D314A835975B541267E2498B2A118B925A2A734C2EE5`.
+Project64 showed one complete, correctly textured Stadium Gengar on CSS and in
+VS with no visible Mewtwo geometry. The payload remained intact through
+movement, ten repeated jabs, continuous CPU damage interruption, four deaths
+and respawns, and the results screen. The ten-jab run raised Mario from 28% to
+38%, confirming the unchanged native jab hitbox remained functional. Shadow
+Ball charge produced its projectile and representative Up-B and Down-B inputs
+remained responsive; Project64 never faulted or stopped responding. The user
+accepted the model and textures, noting only minor orientation issues. Those
+are deferred to presentation; no limb-articulation claim is made.
+
+Roadmap order is now: rigid visual, presentation, physics, root/body animation
+authoring loop, then optional advanced articulation. Articulation is not part
+of the current milestone and no limb-motion claim will be made.
+
+## Phase 3B Stage 1 flat-color diagnostic (2026-08-22)
+
+Stage 1 passed on Candidate 7. The final flat geometry retained the full
+TopN-space reconstruction, displayed one contiguous compact Stadium body with
+the colored arm sections meeting at the shoulder, and retained the already
+observed native Jab 1 articulation/return on unchanged chain 11–14. Character
+SHA-256 was `D6FEC095F3F7B2AC323D14C34904282F4EF5B186CB114AE676077CDFA68AEA41`;
+ROM SHA-256 was `332A0E033CA40ED568A0E142CA6F4984094242D81E215EF67F5A5A481C287774`.
+Stage 2 begins with body `Texture_0` only; arm sections remain flat.
+
+The first purple-only candidate had character SHA-256
+`94E3A0A2AF0C1F1F5C0D900B8E209F06E57B6ADA4EAA11B30D71086742EE9C64`
+and ROM SHA-256
+`E552C043A1EF5D49E3F32AB147907917A9FB20399BE300DB064A4546A9CFFD65`.
+The user positively selected the correct slot; Project64 remained responsive,
+but the imported body was bright green. This rejects inherited shaded texture
+modulation. The next candidate changes only the self-contained material state:
+unlit `G_CC_DECALRGBA`, followed by explicit texture/lighting restoration.
+
+Candidate 4 tested only the omitted-part-0 hypothesis. It used full TopN-space
+cumulative binds, passed reconstruction at `0.500000` units, built as fighter
+`0x4D`, and produced character SHA-256
+`6584B21FDEA609BF6C17CFAE848B57AFF0EA11E84E15997E1110F509A1098E8F`
+and ROM SHA-256
+`96B1A36FB141E0CD5A754B853D57D5FC96B9AFD7BFE5087956445A17536E6434`.
+Runtime supported the hypothesis: the correct slot loaded, the imported purple
+body moved to the fighter's ground-relative position, VS spawned, and death and
+respawn remained responsive. Stage 1 did not pass because preserved native
+descendants overdraw most of part 1, preventing a clean continuity/shoulder
+judgment. The next flat candidate changes only diagnostic depth isolation.
+
+Candidate 5 tested that isolation with generic F3DEX depth words. Character
+SHA-256 was `28CDA8196A134584E27E8DCCEE3C3E40A21DB4A258DC5F59F4D23EC59600A564`;
+ROM SHA-256 was `5F2F7D68FE3FA199B011C347D3E1B260AD04435BE41544E7F7EB8901DDD12E13`.
+It remained responsive through CSS, VS, death and respawn, but native pieces
+still overdrew the flat body, so the hypothesis was rejected. Native Mewtwo
+uses `E2001E01 00000001` and render mode `E200001C 00553048`; the next
+candidate changes only those diagnostic words and their pixel-depth restore,
+preserving Candidate 4 geometry.
+
+Candidate 6 used the corrected native depth-source encoding. Character SHA-256
+was `ECB8E522FA8F7E578BAEDCF87885C83C0BFA526C0BFF32F6043E4BF2DAA6DCD9`;
+ROM SHA-256 was `19CD874565F6571B0F8FBC11B674CB33B9FBA0D1BB52E26ED06AD5F482C923FA`.
+It loaded responsively but did not prevent descendant overdraw. The tested
+native render word lacks depth update; Candidate 7 changes only that word to
+the opaque Z-compare/Z-update mode while retaining the corrected opcode.
+
+The earlier stable visual-failure stop was revoked; neither candidate crashed.
+Stage 1 now isolates coordinate spaces from materials. A texture-free
+primitive-color candidate has passed static reconstruction for part 1 and arm
+parts 11–14 with maximum signed-16 quantization error `0.500000` model units.
+Exact local/cumulative/inverse matrices and source/local/reconstructed bounds
+are recorded in `PHASE3_MEWTWO_MODEL_INSPECTION.md`. Runtime evidence is
+pending; Stage 2 textures have not begun.
+
+## Phase 3B candidate 1 model-load failure (2026-08-22)
+
+Candidate 2 added only the two missing RDP tile syncs per texture setup. Static
+audit passed; character SHA-256 was
+`81308BD057C85A424024AC8D26AC7610E44C23FD7B2D835BE77BE8BEF91E88E2`,
+fighter ID was `0x4D`, and ROM SHA-256 was
+`B77997293694258904BF5FA954380BE9693BA6407C93CB5DE87D19494481A4BD`.
+The correct GENGAR slot still rendered compact fragmented green geometry among
+the preserved Mewtwo pieces. After two visual failures through the same direct
+display-list encoder approach, the Phase 2 binary baseline was restored and no
+third candidate was produced. Neither attempt crashed, so the crash budget
+remains unconsumed. Phase 3B is **not passed** and Phase 4 was not started.
+
+The Windows generated-build cleanup defect was fixed and committed separately
+as `b8bfd72`; its three focused regression tests pass. The unchanged Phase 2
+clone then rebuilt with fighter ID `0x4D` and baseline ROM SHA-256
+`4E14809111571B1D642980BE63965AD4B1645D95A4EAB358361A5E8261CB80FC`.
+Fresh Project64 evidence passed CSS, VS spawn, ten jabs, damage interaction,
+and Shadow Ball charge.
+
+The first deterministic Phase 3B candidate passed its static audit and loaded
+without an exception, but the correct slot showed a fragmented bright-green
+payload among the preserved Mewtwo pieces rather than coherent purple Gengar
+geometry. Character hash
+was `6D5FB2AADBF94207AD99A240A8E873A0682A00FE73093AE480A50F0BBD752B9D`;
+ROM hash was `EDCE071582F5A3701C37EBEF97CCFBCF6BC65367FB85AB8B7146E7121D25F1EA`.
+The exact five pointers and audit/runtime evidence are in
+`PHASE3_MEWTWO_MODEL_INSPECTION.md`. Candidate 2 is restricted to restoring
+the omitted, runtime-proven RDP tile syncs. Phase 3B is not yet passed and
+Phase 4 has not started.
+
+## Phase 3B stopped at mandatory baseline (2026-08-22)
+
+Resume attempt: the target resolved to
+`C:\Users\jack\smashremix-plus-extra\build\ssb-decomp-re`, strictly inside the
+disposable workspace `build` directory. No Git, Python/appender, Project64,
+GoldenEditor, or other build-tree process was active. The one authorized
+unchanged-build retry reproduced the same `WinError 5` on the exact pack index.
+Windows Restart Manager reported no process holding that file, and
+`openfiles.exe` could not inspect local handles because system object tracking
+is disabled. A read-only check found the index marked `ReadOnly, Archive`; its
+ACL grants the user full control. Because no lock holder could be identified
+safely, no process was terminated and the post-release retry was not performed.
+This remains an environment blocker, consumes no model/runtime crash attempt,
+and leaves the Phase 3B gate not passed.
+
+Phase 3B did not begin model conversion. The required read-only inspector
+passed and reproduced the immutable Phase 2 hashes, 32-joint hierarchy, parent
+order, part-1 body owner, and jab chain `11 -> 12 -> 13 -> 14`. The subsequent
+fresh focused Gengar build failed before character injection because the
+appender could not recreate its disposable `build` directory:
+
+```text
+PermissionError: [WinError 5] Access is denied:
+build\ssb-decomp-re\.git\objects\pack\pack-e96df310763fddcfc0a34ee98be7332d3be40a74.idx
+```
+
+This was a mandatory baseline failure, so the basic VS baseline was not run
+and no model resource, candidate ROM, or Phase 3B conversion script was
+created. No current fighter ID or fresh ROM hash was produced. The rollback
+resources remained byte-identical after the failed build: `main.bin` SHA-256
+`8306E10A1AA1619B6F28F78868E7B8887D8B918E990917F60BC883C31EE259B8`
+and `character.bin` SHA-256
+`CB44CF23A4DBD4BB3F2B2EAD1D2CE7E2552A8703D4B46150F8745E97053C0C9F`.
+Native Mewtwo Jab 1 file `0xBEE` remained
+`8CCCA28B8CE06B56D7F1778521DCF2F6D8730F2B92BE651372D2E2837C338E2E`.
+The Phase 3 vertical-slice gate is **not passed**; Phase 4 was not started.
+
+## Phase 3 Mewtwo-model inspection attempt (2026-08-18)
+
+Phase 3 was stopped before modifying model resources because Mewtwo's complete
+joint/part/attachment mapping could not be positively exported and Captain
+indices are explicitly invalid for this migration. A fresh focused build and
+Project64 reproduction passed the unchanged-Mewtwo CSS, VS spawn, movement,
+damage/respawn, jab, and Shadow Ball charge gates. The bounded Shadow Ball
+travel and Teleport captures remained ambiguous without a crash. Fighter ID
+was `0x4D`; the ROM SHA-256 remained
+`4E14809111571B1D642980BE63965AD4B1645D95A4EAB358361A5E8261CB80FC`.
+
+No production model binary was changed, no experimental ROM was promoted, and
+Phase 4 was not started. The Phase 3 gate is **not passed**. Exact evidence,
+inspected native offsets, editor behavior, hashes, and unresolved mapping fields
+are recorded in `PHASE3_MEWTWO_MODEL_INSPECTION.md`.
+
 ## Phase 2 structural Mewtwo clone (2026-08-18)
 
 Phase 2 is implemented and stops at the unchanged-Mewtwo boundary. The active
@@ -301,3 +489,12 @@ branches, and build a separate unchanged Mewtwo clone in the Gengar slot. The
 clone is the first promotion gate; importing the Gengar model, adjusting
 physics, restoring Gengar presentation, and authoring animations are later
 independent gates described in `MEWTWO_CLONE_MIGRATION.md`.
+# Focused Phase 3 body/jab-arm inspection (2026-08-18)
+
+Native binary inspection now proves 32 created Mewtwo model joints beneath
+TopN, body geometry owner part 1, and Jab 1 striking-arm chain
+`11 -> 12 -> 13 -> 14` with animation tracks 11(null), 12 (`+0x4E8`), 13
+(`+0x5CC`), and 14 (`+0x680`). Display-list ownership and the bounded
+two-piece disposable import plan are recorded in
+`PHASE3_MEWTWO_MODEL_INSPECTION.md`. The Phase 2 binaries remain unchanged; no
+candidate ROM/model was produced and Phase 4 was not started.

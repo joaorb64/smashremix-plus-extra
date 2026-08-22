@@ -135,37 +135,24 @@ Gate B, live behavior:
 The agent owns this smoke test. The owner should not be the first person to
 discover a crashing clone.
 
-### Phase 3: inspect and prototype Gengar on Mewtwo's skeleton
+### Phase 3: install the complete rigid Gengar visual
 
-Only after Phase 2 passes, inspect Mewtwo's real model hierarchy, hidden and
-special parts, hurtbox consumers, shield pose, hand/item references, projectile
-anchors, and animation joint order.
+Keep Mewtwo's 32-joint hierarchy and complete gameplay contract unchanged.
+Install the complete runtime-proven Stadium mesh and its matched display-list,
+vertex, texture, palette, material, and relocation closure as one rigid visual
+owned by part 1. Disable visible native Mewtwo payloads without deleting or
+reinterpreting their structural joints or attachment semantics.
 
-Prototype the Stadium mesh against that exact contract. Start with body plus
-one arm and run it immediately with an existing Mewtwo animation. Do not reuse
-Captain-derived runtime indices merely because Blender work already exists.
+The earlier body-plus-one-arm prototype is rejected research. Its coordinate-
+space and material findings remain documented, but articulation is not a gate
+for the production visual.
 
-Gate: an unchanged Mewtwo action visibly articulates one Gengar arm in a clean
-VS match without corrupting the model or breaking baseline gameplay.
+Gate: one complete correctly textured Gengar appears alone on CSS and remains
+intact through the Phase 2 gameplay smoke tests. No limb articulation is
+claimed. This gate passed on 2026-08-22; exact hashes and runtime evidence are
+recorded in `STATUS.md` and `PHASE3_MEWTWO_MODEL_INSPECTION.md`.
 
-### Phase 4: complete the minimum Gengar mesh mapping
-
-Add one independently tested group at a time:
-
-1. second arm;
-2. hands, if separate controls materially improve grabs/items;
-3. feet;
-4. face and blink variants;
-5. mouth/tongue only if required by planned animations.
-
-Run static audits and a live Mewtwo-animation test after every group. Preserve
-Mewtwo's required joint order and attachment semantics. Do not add speculative
-controls solely to fill unused parts.
-
-Gate: the Gengar model survives the full Phase 2 smoke matrix while using
-unchanged Mewtwo animations and moves.
-
-### Phase 5: migrate presentation assets
+### Phase 4: migrate presentation assets
 
 Port the already-proven Gengar portrait, flash portrait, nameplates, stock
 icon, Pokemon series emblem, costume palettes, CSS scale, and appropriate blink
@@ -175,7 +162,7 @@ a time and retain the Mewtwo-gameplay smoke baseline.
 Gate: Gengar is visually identified correctly on CSS and in VS, with correct
 HUD assets, while the full clone behavior remains stable.
 
-### Phase 6: adjust attributes
+### Phase 5: adjust attributes and physics
 
 Change only documented character attributes such as gravity, air speed, fall
 speed, jump height, weight, dash speed, and run speed. Do not combine attribute
@@ -184,11 +171,11 @@ changes with animations or special-state changes.
 Gate: the owner approves the movement feel after the agent proves that all
 movement transitions, specials, recovery, damage, and respawn remain stable.
 
-### Phase 7: establish animation authoring
+### Phase 6: establish root/body animation authoring
 
 Create one authoritative Blender file using the runtime-proven Mewtwo joint
-contract and Gengar mesh mapping. Establish a deterministic animation exporter
-and validator.
+contract and rigid Gengar body. Establish a deterministic root/body animation
+exporter and validator without requiring limb partitioning.
 
 Begin by round-tripping one low-risk animation while retaining Mewtwo's action,
 callbacks, and moveset data. Good initial candidates are idle or taunt; jab is
@@ -198,6 +185,18 @@ should change.
 Gate: the owner can edit the Blender action, export it, run one validation/build
 command, launch the ROM, and see the change while every other action continues
 to use Mewtwo's known-good animation.
+
+### Phase 7: optional advanced articulation
+
+Only after presentation, physics, and the root/body authoring loop pass may a
+new task reconsider limb mapping. Treat the rejected body-plus-arm work as
+diagnostic evidence, not a candidate to resume. Any articulated design must
+independently prove coordinate conversion, self-contained materials, required
+attachment semantics, and a reversible migration from the passing rigid
+visual.
+
+Gate: optional and separately scoped. The rigid visual remains the rollback
+baseline and is not blocked by the absence of articulated limbs.
 
 ## Failure policy
 
@@ -214,8 +213,9 @@ to use Mewtwo's known-good animation.
 
 ## Definition of the foundation milestone
 
-The foundation is complete when Gengar's model runs on the complete Mewtwo
-contract, all uncustomized actions retain Mewtwo's working behavior and
-animations, presentation assets identify Gengar correctly, and one custom
+The foundation is complete when the rigid Gengar model runs on the complete
+Mewtwo contract, all uncustomized actions retain Mewtwo's working behavior and
+animations, presentation assets identify Gengar correctly, and one root/body
 animation can be edited and round-tripped without reimporting or repartitioning
-the model.
+the model. Advanced limb articulation is optional and is not part of the
+foundation gate.
