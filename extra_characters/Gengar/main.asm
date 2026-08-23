@@ -11,7 +11,10 @@ scope Gengar {
     Character.edit_action_parameters(GENGAR,  Action.Revive1,             File.MTWO_DOWN_BNCE_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive2,             File.MTWO_DOWN_STND_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ReviveWait,          File.MTWO_IDLE,             -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.Idle,                File.MTWO_IDLE,             -1,                                0x00000000)
+    // Gengar's rigid body is owned by joint 1. The custom idle preserves
+    // Mewtwo's motion while removing its ~50-degree joint-1 yaw so Gengar is
+    // perpendicular to the gameplay camera in either facing direction.
+    Character.edit_action_parameters(GENGAR,  Action.Idle,                File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk1,               File.MTWO_WALK_1,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk2,               File.MTWO_WALK_2,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk3,               File.MTWO_WALK_3,           -1,                                0x00000000)

@@ -1,5 +1,22 @@
 # Gengar status
 
+## Gameplay idle facing alignment (2026-08-22)
+
+Gengar now uses `animations/IDLE.bin`, a Gengar-owned copy of Mewtwo's native
+idle animation with only joint 1's Y rotation cleared. The complete rigid
+Gengar body is attached to joint 1; Mewtwo's roughly +50-degree idle yaw made
+the body face partly toward the camera when facing left and partly away when
+facing right. All 31 joint-1 `RotY` events are now zero, while every other
+animation component remains byte-identical to the native idle.
+
+`scripts/create_gengar_idle_animation.py` deterministically extracts native
+file `0xB7E`, verifies its SHA-256, applies the scoped edit, and regenerates the
+committed animation. A focused build passed with fighter ID `0x4D` and ROM
+SHA-256 `A54084299268911395D99CA707D633F60E43FA4E6DE6AC1F1B4A79AEBD1FBDA0`.
+The automated VS launcher stopped on CSS because of its documented
+false-positive behavior, so final in-match visual confirmation remains
+pending; the build result is compilation evidence only.
+
 ## Character-select presentation correction (2026-08-22)
 
 Gengar's rigid Stadium body is now centered on the character-select rotation
