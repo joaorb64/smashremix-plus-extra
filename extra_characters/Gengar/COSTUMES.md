@@ -6,7 +6,7 @@ Gengar has eight costume IDs:
 
 | ID | Name | Body color |
 |---:|---|---|
-| 0 | Standard | Stadium purple (`#5A3963`) |
+| 0 | Standard | Brightened purple (`#805889`) |
 | 1 | Game Boy | Near-black (`#100D16`) with lavender warm accents |
 | 2 | Pink | `#B93682` |
 | 3 | Red | `#8F2433` |
@@ -16,8 +16,8 @@ Gengar has eight costume IDs:
 | 7 | White | `#CBC4D2` |
 
 This first pass is palette-only. It does not change geometry, UVs, texture
-indexes, normals, or the standard costume. The colors are starting points and
-can be tuned later in the generator.
+indexes, or normals. The colors are starting points and can be tuned later in
+the generator.
 
 ## Why Gengar needs a custom path
 
@@ -68,9 +68,9 @@ After regeneration, use the focused build and Project64 workflow documented in
 
 - Focused fighter ID: `0x4D` (IDs are build-dependent)
 - Generated `character.bin` SHA-256:
-  `fb78d13c1c7b6b5e9c50c534d7fd7764d79337eac380314846a8f0416c047cbd`
+  `44c4cb7f81ad112631e7def92609638decde4b3e94869d7092888f8cb906aa3d`
 - Clean focused ROM SHA-256:
-  `1a6a57bb409bfcee3d458bc4c17112b1d3ab913e3ae97998f34371965b91e25`
+  `c0aa974f60f17ad6e0803a35a1bb1f2d3f202fc843e2a2d752f14845ca7c8b6e`
 - Build result: passed
 - Live result: costume cycling displayed different palette colors without an
   error or crash.

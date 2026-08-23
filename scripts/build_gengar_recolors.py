@@ -2,10 +2,10 @@
 """Add eight deterministic recolors to the verified rigid Gengar resource.
 
 The active Gengar body is a transplanted Stadium display list whose six CI
-textures point directly at fixed palettes.  This builder keeps the geometry,
-texture indexes, UVs, normals, and standard costume byte-identical.  For
-costumes 1-7 it appends a copy of the display-list command stream plus small
-recolored palette payloads.  Runtime code in Gengar/main.asm selects the
+textures point directly at fixed palettes. This builder keeps the geometry,
+texture indexes, UVs, and normals unchanged. It brightens costume 0 in place;
+for costumes 1-7 it appends a copy of the display-list command stream plus
+small recolored palette payloads. Runtime code in Gengar/main.asm selects the
 appropriate display list on the per-fighter part-1 DObj.
 """
 
@@ -22,7 +22,8 @@ CHARACTER = ROOT / "extra_characters/Gengar/character.bin"
 OUTPUT = CHARACTER
 
 BASE_SHA256 = "f71304b466a9340f3782f0e717739de26f6b02bcdff2c051d0350fb13401fdc5"
-GENERATED_SHA256 = "fb78d13c1c7b6b5e9c50c534d7fd7764d79337eac380314846a8f0416c047cbd"
+GENERATED_SHA256 = "44c4cb7f81ad112631e7def92609638decde4b3e94869d7092888f8cb906aa3d"
+LEGACY_GENERATED_SHA256 = "fb78d13c1c7b6b5e9c50c534d7fd7764d79337eac380314846a8f0416c047cbd"
 RELOCATION_HEAD = 0x0004
 SENTINEL = 0x3FFFC
 STANDARD_DL = 0x1D8D8
@@ -39,7 +40,7 @@ PALETTES = (
     (0x1E91C, 0x28078, 16),
 )
 
-# Costume IDs 1-7. Costume 0 remains the byte-identical Stadium purple.
+# Costume IDs 1-7. Costume 0 uses STANDARD_BODY_RGB below.
 COSTUMES = (
     ("gameboy", 0x100D16),
     ("pink", 0xB93682),
@@ -89,6 +90,7 @@ def rgba888(value: int) -> tuple[int, int, int, int]:
 
 
 STANDARD_PURPLE = rgba5551(0x5A3963)
+STANDARD_BODY_RGB = 0x805889
 GAMEBOY_ACCENT = rgba5551(0xB49AC8)
 
 
@@ -113,7 +115,7 @@ def baseline(source: bytes) -> bytes:
     digest = sha256(source)
     if digest == BASE_SHA256:
         return source
-    if digest != GENERATED_SHA256:
+    if digest not in (GENERATED_SHA256, LEGACY_GENERATED_SHA256):
         raise RuntimeError(
             "expected the verified base or generated Gengar character.bin; "
             f"found {digest}"
@@ -125,6 +127,11 @@ def baseline(source: bytes) -> bytes:
     if not original_fields:
         raise RuntimeError("generated resource has no baseline relocation fields")
     data[original_fields[-1]:original_fields[-1] + 2] = (SENTINEL // 4).to_bytes(2, "big")
+    bright_standard = rgba5551(STANDARD_BODY_RGB)
+    for _, palette_offset, count in PALETTES:
+        for offset in range(palette_offset, palette_offset + count * 2, 2):
+            if int.from_bytes(data[offset:offset + 2], "big") == bright_standard:
+                data[offset:offset + 2] = STANDARD_PURPLE.to_bytes(2, "big")
     candidate = bytes(data)
     if sha256(candidate) != BASE_SHA256:
         raise RuntimeError("could not reconstruct the verified recolor baseline")
@@ -156,6 +163,11 @@ def build(source: bytes) -> tuple[bytes, list[int]]:
         raise RuntimeError("a known palette pointer is absent from the body display list")
 
     data = bytearray(source)
+    for _, palette_offset, count in PALETTES:
+        source_palette = source[palette_offset:palette_offset + count * 2]
+        data[palette_offset:palette_offset + count * 2] = recolor_palette(
+            source_palette, STANDARD_BODY_RGB, gameboy=False
+        )
     variant_offsets = [STANDARD_DL]
     new_fields: list[int] = []
 
