@@ -1,5 +1,13 @@
 # Gengar status
 
+## Stadium lighting-normal correction (2026-08-23)
+
+The rigid Stadium body's 1,262 existing vertex normals are now rotated 180
+degrees around Y to match the earlier presentation rotation applied to vertex
+positions. This corrects the strong facing-dependent lighting inversion seen
+most clearly on the green costume. Source normal smoothing is preserved; no
+normals are recalculated.
+
 ## Palette costumes implemented (2026-08-23)
 
 The first-pass palette recolor system is implemented and live-validated.

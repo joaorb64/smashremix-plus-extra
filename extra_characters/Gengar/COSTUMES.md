@@ -16,8 +16,10 @@ Gengar has eight costume IDs:
 | 7 | White | `#CBC4D2` |
 
 This first pass is palette-only. It does not change geometry, UVs, texture
-indexes, or normals. The colors are starting points and can be tuned later in
-the generator.
+indexes, or normal smoothing. The builder does rotate the 1,262 preserved
+Stadium vertex normals 180 degrees around Y so they match the presentation
+rotation already applied to the vertex positions. The colors are starting
+points and can be tuned later in the generator.
 
 ## Why Gengar needs a custom path
 
@@ -68,9 +70,9 @@ After regeneration, use the focused build and Project64 workflow documented in
 
 - Focused fighter ID: `0x4D` (IDs are build-dependent)
 - Generated `character.bin` SHA-256:
-  `44c4cb7f81ad112631e7def92609638decde4b3e94869d7092888f8cb906aa3d`
+  `c0368d89f5fcc3f19489900494c1642191c5d0b0449f093318cfc454a17e8b44`
 - Clean focused ROM SHA-256:
-  `c0aa974f60f17ad6e0803a35a1bb1f2d3f202fc843e2a2d752f14845ca7c8b6e`
+  `a1266001b1e05d0a9a3f8908f36ab6696431c267ab8321c6a43583a4f03230f8`
 - Build result: passed
 - Live result: costume cycling displayed different palette colors without an
   error or crash.

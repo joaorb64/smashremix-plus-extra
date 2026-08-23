@@ -22,7 +22,8 @@ CHARACTER = ROOT / "extra_characters/Gengar/character.bin"
 OUTPUT = CHARACTER
 
 BASE_SHA256 = "f71304b466a9340f3782f0e717739de26f6b02bcdff2c051d0350fb13401fdc5"
-GENERATED_SHA256 = "44c4cb7f81ad112631e7def92609638decde4b3e94869d7092888f8cb906aa3d"
+GENERATED_SHA256 = "c0368d89f5fcc3f19489900494c1642191c5d0b0449f093318cfc454a17e8b44"
+PALETTE_GENERATED_SHA256 = "44c4cb7f81ad112631e7def92609638decde4b3e94869d7092888f8cb906aa3d"
 LEGACY_GENERATED_SHA256 = "fb78d13c1c7b6b5e9c50c534d7fd7764d79337eac380314846a8f0416c047cbd"
 RELOCATION_HEAD = 0x0004
 SENTINEL = 0x3FFFC
@@ -110,12 +111,41 @@ def recolor_palette(source: bytes, body_rgb: int, *, gameboy: bool) -> bytes:
     return struct.pack(f">{len(values)}H", *values)
 
 
+def body_vertex_offsets(source: bytes | bytearray) -> set[int]:
+    offsets: set[int] = set()
+    for command in range(STANDARD_DL, STANDARD_DL_END, 8):
+        word0, word1 = struct.unpack_from(">II", source, command)
+        if word0 >> 24 != 0x01:
+            continue
+        count = (word0 >> 12) & 0xFF
+        vertex_offset = (word1 & 0xFFFF) * 4
+        offsets.update(vertex_offset + index * 16 for index in range(count))
+    if len(offsets) != 1262:
+        raise RuntimeError(f"expected 1262 rigid body vertices, found {len(offsets)}")
+    if min(offsets) < 0 or max(offsets) + 16 > len(source):
+        raise RuntimeError("rigid body vertex range escapes character.bin")
+    return offsets
+
+
+def rotate_body_normals_y_180(data: bytearray) -> None:
+    """Match normals to the 180-degree Y rotation previously applied to positions."""
+    for offset in body_vertex_offsets(data):
+        nx, ny, nz = struct.unpack_from(">bbb", data, offset + 12)
+        if nx == -128 or nz == -128:
+            raise RuntimeError(f"non-invertible signed normal at 0x{offset:X}")
+        struct.pack_into(">bbb", data, offset + 12, -nx, ny, -nz)
+
+
 def baseline(source: bytes) -> bytes:
     """Return the verified pre-recolor resource, accepting our generated file."""
     digest = sha256(source)
     if digest == BASE_SHA256:
         return source
-    if digest not in (GENERATED_SHA256, LEGACY_GENERATED_SHA256):
+    if digest not in (
+        GENERATED_SHA256,
+        PALETTE_GENERATED_SHA256,
+        LEGACY_GENERATED_SHA256,
+    ):
         raise RuntimeError(
             "expected the verified base or generated Gengar character.bin; "
             f"found {digest}"
@@ -127,6 +157,8 @@ def baseline(source: bytes) -> bytes:
     if not original_fields:
         raise RuntimeError("generated resource has no baseline relocation fields")
     data[original_fields[-1]:original_fields[-1] + 2] = (SENTINEL // 4).to_bytes(2, "big")
+    if digest == GENERATED_SHA256:
+        rotate_body_normals_y_180(data)
     bright_standard = rgba5551(STANDARD_BODY_RGB)
     for _, palette_offset, count in PALETTES:
         for offset in range(palette_offset, palette_offset + count * 2, 2):
@@ -163,6 +195,7 @@ def build(source: bytes) -> tuple[bytes, list[int]]:
         raise RuntimeError("a known palette pointer is absent from the body display list")
 
     data = bytearray(source)
+    rotate_body_normals_y_180(data)
     for _, palette_offset, count in PALETTES:
         source_palette = source[palette_offset:palette_offset + count * 2]
         data[palette_offset:palette_offset + count * 2] = recolor_palette(
