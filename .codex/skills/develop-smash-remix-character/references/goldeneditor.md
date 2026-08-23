@@ -44,18 +44,11 @@ GoldenEditor 4.3 exposes only original-roster slots. Prepare a disposable ROM
 that mirrors the complete donor main/model pair into an original character
 slot; never edit the production ROM directly.
 
-For the Gengar Stadium 2 assets, run the preparation script first:
-
-```powershell
-python .\scripts\prepare_gengar_stadium2_model.py
-```
-
-It generates the ignored `goldeneditor_ready` directory documented in
-`extra_characters/Gengar/STADIUM2_MODEL_INTEGRATION.md`. When the legacy
-`ObjToAn8` converter rejects a path, copy that complete generated directory
-under `C:\Users\jack\Tools\GoldEditor43\full` and select the copies there.
-Keep the OBJ, MTL, texture lists, and PNGs together. ROMs used in the editor
-must be disposable build artifacts and must not be committed.
+Prepare imports in a disposable directory and keep the OBJ, MTL, texture
+lists, and PNGs together. When the legacy `ObjToAn8` converter rejects a path,
+copy that complete directory under `C:\Users\jack\Tools\GoldEditor43\full`
+and select the copies there. ROMs used in the editor must be disposable build
+artifacts and must not be committed.
 
 ## Import in the GUI
 

@@ -56,7 +56,7 @@ Validate progressively:
 
 1. fresh ROM boots;
 2. current-ID fighter spawns without an exception;
-3. walk/run and six jumps;
+3. walk/run and the character's expected jumps;
 4. normals/aerials/grab/throws;
 5. neutral-B/up-B/down-B;
 6. damage/death/respawn;

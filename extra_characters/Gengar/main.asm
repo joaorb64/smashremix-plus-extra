@@ -465,8 +465,4 @@ scope Gengar {
     dw  Mewtwo.Action.action_string_table
     OS.patch_end()
 
-    // Set special Jump2 physics
-    Character.table_patch_start(ness_jump, Character.id.GENGAR, 0x1)
-    db      OS.TRUE;     OS.patch_end();
-
 }

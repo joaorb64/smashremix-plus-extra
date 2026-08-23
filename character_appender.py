@@ -349,10 +349,7 @@ class CharacterAppender:
             filepath="src/CharacterSelect.asm",
             line="\n".join(
                 [f"\tdb Character.id.{name.upper()}" for name in self.char_proc.bonus_chars]),
-            # Put newly built characters first.  Besides making them easier to
-            # find, this makes focused --single_character CSS tests load the
-            # subject immediately when the bonus bookend is hovered.
-            inserter=lineinfile.AfterFirst(r"bonus_chars:")
+            inserter=lineinfile.AfterFirst(r"db Character.id.PIANO")
         )
 
         num_bonus_chars = 0
