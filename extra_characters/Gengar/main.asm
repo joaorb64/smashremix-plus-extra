@@ -295,8 +295,11 @@ scope Gengar {
     Character.table_patch_start(menu_zoom, Character.id.GENGAR, 0x4)
     float32 0.9
     OS.patch_end()
-    Character.set_default_costumes(Character.id.GENGAR, 0, 2, 3, 1, 2, 3, 1)
-    Character.set_costume_shield_colors(GENGAR, PURPLE, GREEN, RED, BLUE, YELLOW, CYAN, PINK, NA)
+    // C buttons: standard, blue, Slimer green, Game Boy.
+    // Teams: red, blue, Slimer green; yellow uses the gold costume.
+    Character.set_default_costumes(Character.id.GENGAR, 0, 4, 6, 1, 3, 4, 6)
+    Teams.add_team_costume(YELLOW, GENGAR, 0x5)
+    Character.set_costume_shield_colors(GENGAR, PURPLE, PURPLE, PINK, RED, BLUE, YELLOW, GREEN, WHITE)
 
     // Match normal Mewtwo's lifecycle and support tables (not Polygon
     // Mewtwo's polygon_setup shortcuts).
@@ -316,8 +319,91 @@ scope Gengar {
     dw Mewtwo.charge_gfx_routine_
     OS.patch_end()
     Character.table_patch_start(initial_script, Character.id.GENGAR, 0x4)
-    dw 0x800D7DEC
+    dw costume_initial_script_
     OS.patch_end()
+
+    // The rigid Stadium body is a raw display list, so its palettes are not
+    // addressable through the stock material-costume tables. Each costume has
+    // a private command stream in character.bin which shares geometry and CI
+    // texture indexes but points at its own small palette payloads. Select the
+    // stream on part 1's per-fighter DObj so mirror matches can use different
+    // colors simultaneously.
+    scope costume_initial_script_: {
+        addiu   sp, sp, -0x0010
+        sw      ra, 0x0004(sp)
+        or      a0, r0, r0                      // current DObj starts at standard
+        jal     apply_costume_
+        nop
+        lw      ra, 0x0004(sp)
+        addiu   sp, sp, 0x0010
+        j       0x800D7F0C                      // continue stock initial routine
+        nop
+    }
+
+    // v1 - fighter struct; a0 - costume ID currently installed on the DObj.
+    // Safe to call for every character; only Gengar is modified. Used both by
+    // the spawn initial script and CSS costume update.
+    scope apply_costume_: {
+        lw      t0, 0x0008(v1)                  // t0 = character ID
+        lli     at, Character.id.GENGAR
+        bne     t0, at, _return
+        nop
+
+        lbu     t1, 0x0010(v1)                  // t1 = costume ID
+        sltiu   at, t1, 0x0008
+        beqzl   at, pc() + 8
+        or      t1, r0, r0                      // invalid costume -> standard
+        sll     t1, t1, 0x0002
+        li      t2, costume_dl_offsets
+        addu    t2, t2, t1
+        lw      t1, 0x0000(t2)                  // t1 = selected resource offset
+
+        lw      t0, 0x08FC(v1)                  // t0 = part 1 DObj
+        beqz    t0, _return
+        nop
+        lw      t0, 0x0050(t0)                  // t0 = part 1 DObjDLLink
+        beqz    t0, _return
+        nop
+        // Capture the relocated character.bin base whenever the currently
+        // installed costume is standard. The spawn wrapper guarantees that
+        // the live link begins at STANDARD_DL, and later 0 -> 1 transitions
+        // safely refresh the same per-player value.
+        lbu     t3, 0x000D(v1)                  // t3 = player port
+        sll     t3, t3, 0x0002
+        li      at, costume_resource_bases
+        addu    at, at, t3
+        bnez    a0, _load_resource_base
+        lw      t2, 0x0004(t0)                  // t2 = current Gfx pointer
+        li      t3, 0x0001D8D8
+        subu    t2, t2, t3                      // t2 = character.bin RAM base
+        b       _have_resource_base
+        sw      t2, 0x0000(at)
+
+        _load_resource_base:
+        lw      t2, 0x0000(at)
+
+        _have_resource_base:
+        addu    t2, t2, t1
+        sw      t2, 0x0004(t0)                  // install per-fighter costume DL
+
+        _return:
+        jr      ra
+        nop
+    }
+
+    costume_dl_offsets:
+    dw 0x0001D8D8                              // 0 standard purple
+    dw 0x00029990                              // 1 Game Boy black/lavender
+    dw 0x0002ABE8                              // 2 pink
+    dw 0x0002BE40                              // 3 red
+    dw 0x0002D098                              // 4 blue
+    dw 0x0002E2F0                              // 5 yellow
+    dw 0x0002F548                              // 6 Slimer green
+    dw 0x000307A0                              // 7 white
+
+    align(4)
+    costume_resource_bases:
+    fill 0x10
     Character.table_patch_start(remix_1p_end_bgm, Character.id.GENGAR, 0x2)
     dh {MIDI.id.KANTO_WILD_BATTLE}
     OS.patch_end()

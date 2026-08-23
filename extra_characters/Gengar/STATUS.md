@@ -1,5 +1,14 @@
 # Gengar status
 
+## Palette costumes implemented (2026-08-23)
+
+The first-pass palette recolor system is implemented and live-validated.
+Gengar now supports standard purple, Game Boy black/lavender, pink, red, blue,
+yellow, Slimer green, and white while retaining the rigid Stadium geometry and
+CI texture indexes. C-left/right cycles costumes and C-up/down retains the
+stock shade behavior. See `COSTUMES.md` for the architecture, IDs, palette
+values, regeneration procedure, and verification hashes.
+
 ## Gameplay idle facing alignment (2026-08-22)
 
 Gengar now uses `animations/IDLE.bin`, a Gengar-owned copy of Mewtwo's native
