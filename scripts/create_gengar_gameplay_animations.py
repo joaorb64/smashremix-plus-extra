@@ -52,6 +52,7 @@ MOTION_FACTORS = {
     "JUMP_AERIAL_B": 0.10,
 }
 GENGAR_ROOT_FACING = 0
+GENGAR_IDLE_ROOT_ROTATION = {0: 0, 1: GENGAR_ROOT_FACING, 2: 0}
 # Small action-specific absolute pose adjustments in FigaTree angle units
 # (~200 units/radian). These layer Gengar silhouettes over the bounded donor
 # timing while keeping every joint within the validated compact range.
@@ -105,9 +106,9 @@ def transform_track(data: bytearray, joint: int, deltas: dict[int, int]) -> int:
             break
         if opcode in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14) and toggle:
             position += 2
-        # Flags name channels low-to-high, while payloads are serialized in
-        # descending channel order (ScaleZ ... RotX).
-        active = [index for index in reversed(range(10)) if flags & (1 << index)]
+        # FigaTree payloads follow the channel flags from low to high
+        # (RotX ... ScaleZ), matching the verified rigid-idle correction.
+        active = [index for index in range(10) if flags & (1 << index)]
         if opcode in (2, 3, 6, 7, 8, 9, 10):
             for component in deltas.keys() & set(active):
                 field = position + active.index(component) * 2
@@ -148,7 +149,7 @@ def damp_rotation_excursions(data: bytearray, joint: int, factor: float,
             break
         if opcode in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14) and toggle:
             position += 2
-        active = [index for index in reversed(range(10)) if flags & (1 << index)]
+        active = [index for index in range(10) if flags & (1 << index)]
         if opcode in (2, 3, 6, 7, 8, 9, 10):
             for component in {0, 1, 2} & set(active):
                 field = position + active.index(component) * 2
@@ -210,7 +211,8 @@ def validate_pointer_chain(data: bytes) -> None:
 
 
 def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
-             motion_factor: float, pose_offsets: dict[int, dict[int, int]]) -> tuple[int, int, int]:
+             motion_factor: float, pose_offsets: dict[int, dict[int, int]],
+             root_rotation: dict[int, int] | None = None) -> tuple[int, int, int]:
     patched = 0
     # Joint 1 is the fighter body/root channel and uses animation-space motion,
     # not descriptor-local child translation units. Retarget only child joints.
@@ -222,7 +224,8 @@ def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
     # The Stadium mesh conversion already turns its authored forward axis into
     # Smash space. A second half-turn here presented the newly unified body
     # island backwards on CSS and in gameplay.
-    rotations = damp_rotation_excursions(data, 1, motion_factor, {1: GENGAR_ROOT_FACING})
+    rotations = damp_rotation_excursions(
+        data, 1, motion_factor, root_rotation or {1: GENGAR_ROOT_FACING})
     # Both arm sockets descend through Mewtwo's joint-2 chest spacer, while
     # Gengar's continuous torso is rendered by joint 1. Letting the donor
     # chest rotate invisibly moves both arms away from their fixed body seams.
@@ -243,7 +246,8 @@ def main() -> None:
         data = bytearray(table[file_id].extract("data"))
         factor = MOTION_FACTORS.get(name, 0.10)
         translations, rotations, authored = retarget(
-            data, native_model, gengar_model, factor, POSE_OFFSETS.get(name, {}))
+            data, native_model, gengar_model, factor, POSE_OFFSETS.get(name, {}),
+            GENGAR_IDLE_ROOT_ROTATION if name == "IDLE" else None)
         path = OUTPUT / f"{name}.bin"
         validate_pointer_chain(data)
         path.write_bytes(data)

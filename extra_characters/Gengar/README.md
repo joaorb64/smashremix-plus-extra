@@ -1,68 +1,104 @@
 # Gengar
 
-Gengar is currently a stable **rigid visual clone of Remix Mewtwo**. It uses
-Mewtwo's 32-joint model and gameplay contracts, hides the native Mewtwo
-geometry, and attaches the complete Pokemon Stadium 2 Gengar body to part 1.
-The body does not articulate: attacks and hitboxes still follow the invisible
-Mewtwo skeleton.
+Gengar is an articulated visual clone of Remix Mewtwo. It preserves Mewtwo's
+32-joint hierarchy and gameplay ABI while replacing the visible model with the
+complete Pokemon Stadium 2 mesh. The runtime model uses six rigid anatomical
+islands: torso/head, left arm, right arm, tongue, left foot and right foot.
 
-## Current implementation
+This is the baseline for custom animation work. The initial articulated model
+was committed as `dd74f80`; corrected anatomical limb sockets were committed
+as `9db0006`.
 
-- `main.bin` and the base of `character.bin` are a matched native Mewtwo donor
-  pair extracted from Remix files `0xB7B` and `0xB7C`.
-- `main.asm` maps Mewtwo's actions, specials, AI, cleanup, Kirby-copy and
-  support tables to Gengar.
-- `build_gengar_rigid_visual.py` transplants the proven Stadium body while
-  preserving and auditing the Mewtwo hierarchy and relocation chain.
-- `build_gengar_recolors.py` adds eight palette costumes without duplicating
-  geometry. The committed `character.bin` hash is
-  `C0368D89F5FCC3F19489900494C1642191C5D0B0449F093318CFC454A17E8B44`.
-- `create_gengar_idle_animation.py` creates the owned idle animation used to
-  correct the rigid body's facing.
-- `config.yaml`, both binaries, both requirement lists, `main.asm`, movesets
-  and animations are one matched package. Do not replace one in isolation.
+## Runtime model contract
 
-Costumes 0-7 are standard purple, Game Boy, pink, red, blue, yellow, Slimer
-green and white. C-left/right changes costume; C-up/down changes shade.
+- The 32 native joints, their order, parents and descriptor layout are
+  immutable. Mewtwo animations, hurtboxes, hidden-part logic and auxiliary
+  data depend on that ABI.
+- All 680 Stadium source triangles are retained. Continuous head, face, mouth
+  and torso geometry belongs to runtime joint 1.
+- The complete arms belong to joints 3 and 11, the tongue to joint 15, and the
+  feet to joints 19 and 25.
+- Smash 64 transforms a whole display-object triangle with one joint; it does
+  not support the SMD's per-corner skinning. Never split a continuous surface
+  across runtime joints by vertex weight or triangle-majority alone.
+- The four welded arm/foot interfaces are capped on both sides with 84
+  generated triangles. Posing a limb therefore reveals a closed attachment
+  surface instead of the background.
+- Limb pivots come from the geometric centers of those cut loops. Using the
+  nearest SMD bone pivot makes the arms orbit above their shoulders and appear
+  uneven or detached.
+- Mewtwo joint 2 is a structural spacer for Gengar. Its donor rotation is
+  neutralized in owned animations because both arms descend through it while
+  Gengar's visible torso remains on joint 1.
 
-## Build
+The Blender scene and N64 generator share `scripts/gengar_mesh_partition.py`.
+Blender assigns all three corners of a triangle to its runtime owner, so the
+authoring preview cannot conceal a seam that will tear in game.
+
+## Important files
+
+- `character.bin` is the generated articulated model on Mewtwo's native ABI.
+- `Gengar_Stadium2_Assets/gengar_runtime.blend` is the canonical editable
+  Blender scene with the 32 runtime bones and seven starter actions.
+- `animations/*.bin` contains owned timing-safe animations for idle, run,
+  jumps, neutral-B, down-B and up-B.
+- `main.asm` assigns those owned animation resources to their actions.
+- `scripts/gengar_mesh_partition.py` defines triangle ownership, attachment
+  topology and cap construction.
+- `scripts/build_gengar_articulated_model.py` retargets pivots, emits display
+  lists and relocation metadata, and audits all 764 runtime triangles.
+- `scripts/create_gengar_gameplay_animations.py` retargets native Mewtwo
+  FigaTree streams while bounding donor motion and neutralizing incompatible
+  spacer transforms.
+- `scripts/create_gengar_runtime_blend.py` regenerates the Blender scene from
+  the same partition and runtime descriptors.
+
+Treat `character.bin`, the Blender file, the animation bank, `main.asm` and the
+three generator scripts as one matched system. Do not replace one in isolation.
+
+## Regeneration
 
 From the repository root:
 
 ```powershell
+python scripts/build_gengar_articulated_model.py
+python scripts/create_gengar_gameplay_animations.py
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' --background --python scripts/create_gengar_runtime_blend.py
 powershell -ExecutionPolicy Bypass -File .codex/skills/develop-smash-remix-character/scripts/build-character.ps1 -Character Gengar
 ```
 
-Use the fighter ID printed by that build. IDs and ROM hashes from older builds
-are not reusable. A successful build proves compilation and injection only;
-use `VALIDATION.md` for runtime gates.
+The static model audit must report:
 
-The current rigid and recolor generators contain strict hashes and structural
-checks. The rigid generator obtains its proven intermediate donor from commit
-`29343c0`; keep full Git history when regenerating it. The recolor generator
-accepts the current committed output and deterministically reconstructs its
-verified base before rebuilding.
+- 680 source triangles;
+- 84 cap triangles;
+- 764 total triangles;
+- populated joints `[1, 3, 11, 15, 19, 25]`;
+- cut-edge counts `{(1,3): 8, (1,11): 8, (1,19): 14, (1,25): 12}`.
 
-## Known limitations
+Use the fighter ID printed by the current build. A successful build proves
+compilation and injection only; follow `VALIDATION.md` for runtime gates.
 
-- The Gengar body is rigid and does not visibly follow Mewtwo's limbs.
-- Hitboxes, grabs, item attachment and other joint-based behavior may not line
-  up visually with the body.
-- Multi-jump support is not implemented.
-- Emulator navigation is not a reliable automated gameplay test.
-- The extended validation items listed in `VALIDATION.md` remain unproven.
+## Current limitations
 
-Do not resume the old Captain/Dedede hybrid or the rejected articulated-jab
-prototype. See `LESSONS.md` before changing the model, action layout, jumps or
-shared Remix runtime.
+- The six islands are rigid. Arms and feet can rotate independently, but they
+  do not bend internally at elbows, wrists, knees or toes.
+- Mouth and eyes are presently part of the torso/head island. Independent
+  facial motion will require overlays, material animation or another closed
+  geometry design rather than splitting the face surface.
+- Many owned animations are bounded retargets of native Mewtwo timing, not
+  finished hand-authored Gengar motion.
+- Hitboxes, grabs and item attachment still use Mewtwo's underlying gameplay
+  skeleton and need move-by-move visual validation.
+- Costume recolor generation predates the articulated resource and must not be
+  run against this model until it is updated for the new display lists.
 
 ## Credits
 
-The rigid body uses the supplied Pokemon Stadium 2 Gengar mesh and its six
-original 32x32 textures. Pokemon Stadium 2 and Gengar are copyright Nintendo,
-Creatures and Game Freak; they are included for this noncommercial project.
-The project owner supplied the 16x16 stock icon. The VS damage-HUD Poke Ball
-comes from Pikachu's native Smash 64 resources.
+The model uses the supplied Pokemon Stadium 2 Gengar mesh and its six original
+32x32 textures. Pokemon Stadium 2 and Gengar are copyright Nintendo, Creatures
+and Game Freak; they are included for this noncommercial project. The project
+owner supplied the 16x16 stock icon. The VS damage-HUD Poke Ball comes from
+Pikachu's native Smash 64 resources.
 
 Motion reference links, not vendored assets:
 

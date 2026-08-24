@@ -20,11 +20,11 @@ SOURCE_TO_RUNTIME = {
     **{source: 3 for source in range(30, 36)},
     **{source: 11 for source in range(24, 30)},
     **{source: 15 for source in range(15, 20)},
-    **{source: 19 for source in range(5, 10)},
-    **{source: 25 for source in range(10, 15)},
+    **{source: 25 for source in range(5, 10)},
+    **{source: 19 for source in range(10, 15)},
 }
 EXPECTED_SOURCE_TRIANGLES = 680
-EXPECTED_CUT_EDGES = {(1, 3): 8, (1, 11): 8, (1, 19): 12, (1, 25): 14}
+EXPECTED_CUT_EDGES = {(1, 3): 8, (1, 11): 8, (1, 19): 14, (1, 25): 12}
 
 
 @dataclass(frozen=True)

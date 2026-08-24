@@ -39,7 +39,7 @@ def main():
             if opcode in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14) and toggle:
                 duration = struct.unpack_from(">h", data, position)[0]
                 position += 2
-            active = [i for i in reversed(range(10)) if flags & (1 << i)]
+            active = [i for i in range(10) if flags & (1 << i)]
             values = []
             if opcode in (2, 3, 6, 7, 8, 9, 10):
                 values = list(struct.unpack_from(">" + "h" * len(active), data, position))

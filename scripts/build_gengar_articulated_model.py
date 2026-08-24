@@ -45,8 +45,8 @@ RUNTIME_PIVOT_SOURCE = {
     7: 20, 8: 21, 9: 21, 10: 36,
     11: 24, 12: 25, 13: 27, 14: 29,
     15: 15, 16: 16, 17: 17, 18: 18,
-    19: 5, 20: 6, 21: 6, 22: 7, 23: 8, 24: 9,
-    25: 10, 26: 11, 27: 11, 28: 12, 29: 13, 30: 14,
+    19: 10, 20: 11, 21: 11, 22: 12, 23: 13, 24: 14,
+    25: 5, 26: 6, 27: 6, 28: 7, 29: 8, 30: 9,
 }
 SCALE = 8.25
 MAX_ERROR = 1.0
@@ -344,7 +344,25 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
             data.extend(command(0xD9FFFFFF, 0x00020000))
         data.extend(command(0xDF000000, 0))
         installed_display = min(native_displays) if hide_generated else displays[joint]
-        for wrapper in wrappers(baseline, joint):
+        installed_wrappers = wrappers(baseline, joint)
+        # Some native hierarchy joints (notably Mewtwo joint 25) are transform
+        # nodes without a DObj wrapper. A populated Gengar island still needs
+        # a wrapper in both descriptors or its generated display is orphaned.
+        for head in (HIGH_DESC, LOW_DESC):
+            descriptor_field = head + joint * 44 + 4
+            if target(baseline, descriptor_field):
+                continue
+            align(data)
+            wrapper = len(data)
+            data.extend(bytes(8))
+            data[descriptor_field + 2:descriptor_field + 4] = (wrapper // 4).to_bytes(2, "big")
+            new_fields.append(descriptor_field)
+            new_fields.append(wrapper + 4)
+            installed_wrappers.append(wrapper)
+        if len(installed_wrappers) != 2:
+            raise RuntimeError(
+                f"joint {joint} has {len(installed_wrappers)} installed wrappers, expected 2")
+        for wrapper in installed_wrappers:
             data[wrapper + 6:wrapper + 8] = (installed_display // 4).to_bytes(2, "big")
 
     if len(data) >= SENTINEL:

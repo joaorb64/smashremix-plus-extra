@@ -35,10 +35,25 @@ relocations alone do not make mismatched skeletons safe.
 
 ### Reconstructed articulated body
 
-The body-plus-jab-arm experiments found useful Mewtwo joint mappings, but
-reconstructed materials inherited unsafe render state and the candidates were
-not production-ready. Full articulation is a new architecture project, not a
-small extension of the rigid milestone.
+The early body-plus-jab-arm experiments failed because they combined unsafe
+render state with incomplete triangle ownership. The later production path
+succeeded by preserving Mewtwo's exact 32-joint ABI, emitting self-contained
+display lists and treating triangle ownership as a topology problem.
+
+The Stadium mesh is continuously skinned, but Smash 64 transforms an entire
+triangle with one DObj. Assigning corners or neighboring triangles to many
+runtime joints created large holes as soon as those joints moved. The stable
+design collapses continuous regions into six rigid anatomical islands and
+caps both sides of every welded limb cut loop.
+
+Blender must preview the same per-triangle ownership as the ROM. A per-vertex
+armature preview can look correct while concealing runtime tearing.
+
+Pivots must be derived from the actual attachment-loop centroids. Nearby SMD
+bone pivots placed the arms roughly correctly at bind but made them orbit and
+hang during animation. Also neutralize donor transforms on invisible spacer
+joints when visible parent and child geometry no longer share that donor part;
+Mewtwo joint 2 displaced both Gengar arms relative to the joint-1 torso.
 
 ### Multi-jump patching
 
@@ -58,6 +73,11 @@ and require user confirmation for gameplay claims.
 ## Stop conditions for future agents
 
 - Do not treat assembly or a ROM build as runtime proof.
+- Do not split a continuous visible surface across independently moving rigid
+  joints without caps or intentional overlap.
+- Do not let Blender use skinning that the runtime representation cannot emit.
+- Preserve the six-island ownership, cut-loop counts and geometric sockets
+  unless a replacement design supplies equivalent closure guarantees.
 - Do not weaken shared validation to accept malformed character data.
 - Do not add a second speculative fix before observing the first change live.
 - After repeated equivalent failures, revert to the last proven gate and
