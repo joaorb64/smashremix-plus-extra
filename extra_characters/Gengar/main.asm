@@ -6,30 +6,29 @@ scope Gengar {
     // Modify Action Parameters             // Action                   // Animation                // Moveset Data             // Flags
     Character.edit_action_parameters(GENGAR,  Action.DeadU,               File.MTWO_TUMBLE,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ScreenKO,            File.MTWO_TUMBLE,           -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.Entry,               File.MTWO_IDLE,             -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  0x006,                      File.MTWO_IDLE,             -1,                                0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.Entry,               File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
+    Character.edit_action_parameters(GENGAR,  0x006,                      File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive1,             File.MTWO_DOWN_BNCE_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive2,             File.MTWO_DOWN_STND_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ReviveWait,          File.MTWO_IDLE,             -1,                                0x00000000)
-    // Gengar's rigid body is owned by joint 1. The custom idle preserves
-    // Mewtwo's motion while removing its ~50-degree joint-1 yaw so Gengar is
-    // perpendicular to the gameplay camera in either facing direction.
+    // The owned idle preserves Mewtwo's timing and rotations while removing
+    // donor-only body yaw and translation offsets from the retargeted rig.
     Character.edit_action_parameters(GENGAR,  Action.Idle,                File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk1,               File.MTWO_WALK_1,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk2,               File.MTWO_WALK_2,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk3,               File.MTWO_WALK_3,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  0x00E,                      File.MTWO_WALK_END,         -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Dash,                File.MTWO_DASH,             -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.Run,                 File.MTWO_RUN,              Mewtwo.RUN_LOOP,                   0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.Run,                 File.GENGAR_ANIM_RUN,       Mewtwo.RUN_LOOP,                   0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.RunBrake,            File.MTWO_RUN_BRAKE,        -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Turn,                File.MTWO_TURN,             -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.TurnRun,             File.MTWO_TURN_RUN,         Mewtwo.RUN_TURN,                   0x40000000)
     Character.edit_action_parameters(GENGAR,  Action.JumpSquat,           File.MTWO_LANDING,          -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ShieldJumpSquat,     File.MTWO_LANDING,          -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.JumpF,               File.MTWO_JUMP_F,           Mewtwo.JUMP_1,                     0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.JumpB,               File.MTWO_JUMP_B,           Mewtwo.JUMP_1,                     0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.JumpAerialF,         File.MTWO_JUMP_AERIAL_F,    Mewtwo.JUMP_2,                     0x40000000)
-    Character.edit_action_parameters(GENGAR,  Action.JumpAerialB,         File.MTWO_JUMP_AERIAL_B,    Mewtwo.JUMP_2,                     0x40000000)
+    Character.edit_action_parameters(GENGAR,  Action.JumpF,               File.GENGAR_ANIM_JUMP_F,    Mewtwo.JUMP_1,                     0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.JumpB,               File.GENGAR_ANIM_JUMP_B,    Mewtwo.JUMP_1,                     0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.JumpAerialF,         File.GENGAR_ANIM_JUMP_AERIAL_F, Mewtwo.JUMP_2,                  0x40000000)
+    Character.edit_action_parameters(GENGAR,  Action.JumpAerialB,         File.GENGAR_ANIM_JUMP_AERIAL_B, Mewtwo.JUMP_2,                  0x40000000)
     Character.edit_action_parameters(GENGAR,  Action.Fall,                File.MTWO_FALL,             -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.FallAerial,          File.MTWO_FALL_AERIAL,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Crouch,              File.MTWO_CROUCH_BEGIN,     -1,                                0x00000000)
@@ -205,14 +204,14 @@ scope Gengar {
     Character.edit_action_parameters(GENGAR,  Action.LandingAirX,         File.MTWO_LANDING,          -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  0xDC,                       File.MTWO_ENTRY_R,          Mewtwo.ENTRY,                      0x40000000)
     Character.edit_action_parameters(GENGAR,  0xDD,                       File.MTWO_ENTRY_L,          Mewtwo.ENTRY,                      0x40000000)
-    Character.edit_action_parameters(GENGAR,  0xDE,                       File.MTWO_NSPG_BEGIN,       Mewtwo.NSPG_BEGIN,                 0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xDF,                       File.MTWO_NSPG_CHARGE,      Mewtwo.NSPG_CHARGE,                0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE0,                       File.MTWO_NSPG_SHOOT,       Mewtwo.NSPG_SHOOT,                 0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE1,                       File.MTWO_NSPA_BEGIN,       Mewtwo.NSPA_BEGIN,                 0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE2,                       File.MTWO_NSPA_CHARGE,      Mewtwo.NSPA_CHARGE,                0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE4,                       File.MTWO_NSPA_SHOOT,       Mewtwo.NSPA_SHOOT,                 0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE5,                       File.MTWO_DSPG,             Mewtwo.DSP,                        0x10000000)
-    Character.edit_action_parameters(GENGAR,  0xE6,                       File.MTWO_DSPA,             Mewtwo.DSP,                        0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xDE,                       File.GENGAR_ANIM_NSPG_BEGIN, Mewtwo.NSPG_BEGIN,               0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xDF,                       File.GENGAR_ANIM_NSPG_CHARGE, Mewtwo.NSPG_CHARGE,             0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE0,                       File.GENGAR_ANIM_NSPG_SHOOT, Mewtwo.NSPG_SHOOT,               0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE1,                       File.GENGAR_ANIM_NSPA_BEGIN, Mewtwo.NSPA_BEGIN,               0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE2,                       File.GENGAR_ANIM_NSPA_CHARGE, Mewtwo.NSPA_CHARGE,             0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE4,                       File.GENGAR_ANIM_NSPA_SHOOT, Mewtwo.NSPA_SHOOT,               0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE5,                       File.GENGAR_ANIM_DSPG,      Mewtwo.DSP,                        0x10000000)
+    Character.edit_action_parameters(GENGAR,  0xE6,                       File.GENGAR_ANIM_DSPA,      Mewtwo.DSP,                        0x10000000)
     Character.edit_action_parameters(GENGAR,  0xE7,                       File.MTWO_JAB_2,            Mewtwo.JAB_LOOP_START,             0x00000000)
     Character.edit_action_parameters(GENGAR,  0xE8,                       File.MTWO_JAB_2_LOOP,       Mewtwo.JAB_LOOP,                   0x00000000)
     Character.edit_action_parameters(GENGAR,  0xE9,                       File.MTWO_JAB_2_END,        0x80000000,                 0x00000000)
@@ -235,10 +234,10 @@ scope Gengar {
     Character.edit_action(GENGAR, 0xE9,               0x4,              0x800D94C4,                   0,                                  0x800D8BB4,                     0x800DDF44)                         //RapidJabEnd
 
     // Add Action Parameters                // Action Name      // Base Action  // Animation                // Moveset Data             // Flags
-    Character.add_new_action_params(GENGAR,   USP_Ground_Begin,   -1,             File.MTWO_USPG_BEGIN,       Mewtwo.USP_BEGIN,                  0)
-    Character.add_new_action_params(GENGAR,   USP_Ground_End,     -1,             File.MTWO_USPG_END,         Mewtwo.USP_END,                    0)
-    Character.add_new_action_params(GENGAR,   USP_Air_Begin,      -1,             File.MTWO_USPA_BEGIN,       Mewtwo.USP_BEGIN,                  0)
-    Character.add_new_action_params(GENGAR,   USP_Air_End,        -1,             File.MTWO_USPA_END,         Mewtwo.USP_END,                    0)
+    Character.add_new_action_params(GENGAR,   USP_Ground_Begin,   -1,             File.GENGAR_ANIM_USPG_BEGIN, Mewtwo.USP_BEGIN,                 0)
+    Character.add_new_action_params(GENGAR,   USP_Ground_End,     -1,             File.GENGAR_ANIM_USPG_END,  Mewtwo.USP_END,                   0)
+    Character.add_new_action_params(GENGAR,   USP_Air_Begin,      -1,             File.GENGAR_ANIM_USPA_BEGIN, Mewtwo.USP_BEGIN,                 0)
+    Character.add_new_action_params(GENGAR,   USP_Air_End,        -1,             File.GENGAR_ANIM_USPA_END,  Mewtwo.USP_END,                   0)
 
     // Add Actions                   // Action Name     // Base Action  //Parameters                        // Staling ID   // Main ASM                     // Interrupt/Other ASM          // Movement/Physics ASM             // Collision ASM
     Character.add_new_action(GENGAR,   USP_Ground_Begin,  -1,             ActionParams.USP_Ground_Begin,      0x11,           MewtwoUSP.begin_main_,          0,                              0x800D8BB4,                         MewtwoUSP.ground_begin_collision_)
@@ -249,7 +248,7 @@ scope Gengar {
     Character.add_new_action(GENGAR,   USP_Air_End,       -1,             ActionParams.USP_Air_End,           0x11,           MewtwoUSP.air_end_main_,        0,                              0x800D91EC,                         MewtwoUSP.end_collision_)
 
     // Modify Menu Action Parameters                // Action       // Animation                 // Moveset Data             // Flags
-    Character.edit_menu_action_parameters(GENGAR,     0x0,            File.MTWO_IDLE,             -1,                         -1)
+    Character.edit_menu_action_parameters(GENGAR,     0x0,            File.GENGAR_ANIM_IDLE,      -1,                         -1)
     Character.edit_menu_action_parameters(GENGAR,     0x1,            File.MTWO_VICTORY_1,        Mewtwo.VICTORY_1,                  -1)
     Character.edit_menu_action_parameters(GENGAR,     0x2,            File.MTWO_VICTORY_2,        Mewtwo.VICTORY_2,                  -1)
     Character.edit_menu_action_parameters(GENGAR,     0x3,            File.MTWO_VICTORY_3,        Mewtwo.VICTORY_3,                  -1)
@@ -344,6 +343,10 @@ scope Gengar {
     // Safe to call for every character; only Gengar is modified. Used both by
     // the spawn initial script and CSS costume update.
     scope apply_costume_: {
+        // Articulated candidates do not use the legacy rigid-body DL offsets.
+        jr      ra
+        nop
+
         lw      t0, 0x0008(v1)                  // t0 = character ID
         lli     at, Character.id.GENGAR
         bne     t0, at, _return
