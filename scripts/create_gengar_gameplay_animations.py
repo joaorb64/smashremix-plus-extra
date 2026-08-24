@@ -223,7 +223,13 @@ def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
     # Smash space. A second half-turn here presented the newly unified body
     # island backwards on CSS and in gameplay.
     rotations = damp_rotation_excursions(data, 1, motion_factor, {1: GENGAR_ROOT_FACING})
-    rotations += sum(damp_rotation_excursions(data, joint, motion_factor) for joint in range(2, 31))
+    # Both arm sockets descend through Mewtwo's joint-2 chest spacer, while
+    # Gengar's continuous torso is rendered by joint 1. Letting the donor
+    # chest rotate invisibly moves both arms away from their fixed body seams.
+    # Keep this structural spacer at bind rotation; arm-root tracks remain
+    # available for actual shoulder animation around the geometric sockets.
+    rotations += damp_rotation_excursions(data, 2, motion_factor, {0: 0, 1: 0, 2: 0})
+    rotations += sum(damp_rotation_excursions(data, joint, motion_factor) for joint in range(3, 31))
     authored = sum(transform_track(data, joint, offsets) for joint, offsets in pose_offsets.items())
     return patched, rotations, authored
 

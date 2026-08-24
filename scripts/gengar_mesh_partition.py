@@ -92,10 +92,12 @@ def load_partition(smd: Path) -> tuple[list[Triangle], dict]:
         raise RuntimeError(f"unexpected rigid cut topology: {actual}")
 
     caps = []
+    cut_centroids = {}
     for pair, boundary in sorted(cut_edges.items()):
         loop_positions = sorted({position for edge, _incidence in boundary for position in edge})
         centroid = tuple(sum(position[axis] for position in loop_positions) / len(loop_positions)
                          for axis in range(3))
+        cut_centroids[pair] = centroid
         for owner in pair:
             for _edge, incidence in boundary:
                 adjacent = next(item for item in incidence if item[1] == owner)
@@ -117,6 +119,7 @@ def load_partition(smd: Path) -> tuple[list[Triangle], dict]:
         "cap_triangles": len(caps),
         "total_triangles": len(all_triangles),
         "cut_edges": actual,
+        "cut_centroids": cut_centroids,
         "populated_joints": sorted({triangle.owner for triangle in all_triangles}),
     }
     return all_triangles, stats

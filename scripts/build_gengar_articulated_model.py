@@ -154,8 +154,16 @@ def source_pivots():
             for index, matrix in world.items()}
 
 
-def retarget_visual_pivots(data: bytearray) -> None:
+def retarget_visual_pivots(data: bytearray, partition: dict) -> None:
     pivots = source_pivots()
+    # Welded limb geometry must rotate around the center of its actual cut
+    # loop, not merely the nearest authored SMD bone. Otherwise a correct arm
+    # swings around a point above/inside its shoulder and appears to hang or
+    # detach. These loop centers are symmetric geometry-derived sockets.
+    socket_pivots = {
+        limb: (centroid[0] * SCALE, centroid[2] * SCALE, -centroid[1] * SCALE)
+        for (_body, limb), centroid in partition["cut_centroids"].items()
+    }
     for head in (HIGH_DESC, LOW_DESC):
         world = []
         for index in range(JOINT_COUNT):
@@ -163,7 +171,7 @@ def retarget_visual_pivots(data: bytearray) -> None:
             values = list(struct.unpack_from(">9f", data, offset + 8))
             parent = EXPECTED_PARENTS[index]
             if index in RUNTIME_PIVOT_SOURCE:
-                desired = pivots[RUNTIME_PIVOT_SOURCE[index]]
+                desired = socket_pivots.get(index, pivots[RUNTIME_PIVOT_SOURCE[index]])
                 if parent is None:
                     local_translation = desired
                 else:
@@ -214,10 +222,10 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
     table = SSBtbl.fromROM(N64(ROM.read_bytes()))
     baseline = table[BASE_FILE_ID].extract("data")
     baseline = bytearray(baseline)
-    retarget_visual_pivots(baseline)
+    owned, partition = parse_smd()
+    retarget_visual_pivots(baseline, partition)
     baseline = bytes(baseline)
     binds = bind_matrices(baseline)
-    owned, partition = parse_smd()
     populated = sorted(owned)
 
     original_fields = chain(baseline, RELOCATION_HEAD)
