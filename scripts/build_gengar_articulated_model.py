@@ -22,33 +22,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from SSB import N64, SSBtbl  # noqa: E402
 from scripts.gengar_mesh_partition import load_partition  # noqa: E402
+from scripts.gengar_runtime_layout import (  # noqa: E402
+    CHARACTER as OUTPUT, CHARACTER_FILE_ID as BASE_FILE_ID,
+    DESCRIPTOR_OFFSET as HIGH_DESC, JOINT_COUNT,
+    LOW_DESCRIPTOR_OFFSET as LOW_DESC, PACKAGE, PARENTS as EXPECTED_PARENTS,
+    RUNTIME_PIVOT_SOURCE, RUNTIME_TEXTURES as TEXTURES, SCALE, SMD,
+)
 
 ROM = ROOT / "smashremix/roms/original.z64"
-PACKAGE = ROOT / "extra_characters/Gengar"
-SMD = PACKAGE / "Gengar_Stadium2_Assets/gengar.smd"
-TEXTURES = PACKAGE / "assets/runtime_textures"
-OUTPUT = PACKAGE / "character.bin"
-BASE_FILE_ID = 0xB7C
-HIGH_DESC, LOW_DESC = 0x42D0, 0x88C8
-JOINT_COUNT = 32
 RELOCATION_HEAD = 0x0004
 SENTINEL = 0x3FFFC
-EXPECTED_PARENTS = (
-    None, 0, 1, 2, 3, 4, 5, 2, 7, 8, 9, 2, 11, 12, 13, 1,
-    15, 16, 17, 1, 19, 20, 21, 22, 23, 1, 25, 26, 27, 28, 29, 0,
-)
-# Runtime visual control -> Stadium bind pivot. Structural spacers intentionally
-# share the nearest anatomical pivot; indices and parents remain immutable.
-RUNTIME_PIVOT_SOURCE = {
-    1: 1, 2: 1,
-    3: 30, 4: 31, 5: 33, 6: 35,
-    7: 20, 8: 21, 9: 21, 10: 36,
-    11: 24, 12: 25, 13: 27, 14: 29,
-    15: 15, 16: 16, 17: 17, 18: 18,
-    19: 10, 20: 11, 21: 11, 22: 12, 23: 13, 24: 14,
-    25: 5, 26: 6, 27: 6, 28: 7, 29: 8, 30: 9,
-}
-SCALE = 8.25
 MAX_ERROR = 1.0
 
 
@@ -160,10 +143,14 @@ def retarget_visual_pivots(data: bytearray, partition: dict) -> None:
     # loop, not merely the nearest authored SMD bone. Otherwise a correct arm
     # swings around a point above/inside its shoulder and appears to hang or
     # detach. These loop centers are symmetric geometry-derived sockets.
-    socket_pivots = {
-        limb: (centroid[0] * SCALE, centroid[2] * SCALE, -centroid[1] * SCALE)
-        for (_body, limb), centroid in partition["cut_centroids"].items()
-    }
+    socket_pivots = {}
+    for pair, centroid in partition["cut_centroids"].items():
+        # Ownership pairs are emitted in parent-side/child-side runtime order.
+        # Structural spacer joints may sit between those visible controls, so
+        # direct parent lookup is insufficient for shoulder cuts.
+        child = max(pair)
+        socket_pivots[child] = (
+            centroid[0] * SCALE, centroid[2] * SCALE, -centroid[1] * SCALE)
     for head in (HIGH_DESC, LOW_DESC):
         world = []
         for index in range(JOINT_COUNT):
@@ -255,7 +242,7 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
     for display in native_displays:
         data[display:display + 8] = command(0xDF000000, 0)
 
-    new_fields, displays, errors = [], {}, {}
+    new_fields, displays, display_bytes, errors = [], {}, {}, {}
     for joint in populated:
         inverse = inverse_affine(binds[joint])
         batches = []
@@ -352,6 +339,7 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
             data.extend(command(0xD7000000, 0))
             data.extend(command(0xD9FFFFFF, 0x00020000))
         data.extend(command(0xDF000000, 0))
+        display_bytes[joint] = len(data) - displays[joint]
         installed_display = min(native_displays) if hide_generated else displays[joint]
         installed_wrappers = wrappers(baseline, joint)
         # Some native hierarchy joints (notably Mewtwo joint 25) are transform
@@ -388,7 +376,8 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
         if target(data, field) >= len(data):
             raise RuntimeError(f"pointer escapes candidate at 0x{field:X}")
     return bytes(data), {
-        "populated": populated, "displays": displays, "errors": errors,
+        "populated": populated, "displays": displays, "display_bytes": display_bytes,
+        "errors": errors,
         "triangles": {joint: sum(len(v) for v in owned[joint].values()) for joint in populated},
         "partition": partition,
         "relocations": len(fields), "native_displays_hidden": len(native_displays),

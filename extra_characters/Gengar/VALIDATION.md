@@ -11,11 +11,15 @@ an animation.
 2. Run `python scripts/build_gengar_articulated_model.py` and require the
    triangle, joint and cut-loop contract listed in `README.md`.
 3. Run `python scripts/create_gengar_gameplay_animations.py`; every output must
-   pass its FigaTree pointer-chain validation.
-4. Regenerate `gengar_runtime.blend` and require 32 runtime joints, 764
-   triangles, 2,292 duplicated rigid vertices and seven editable actions.
-5. Run the focused build documented in `README.md`.
-6. Require exit code zero, `Added Character: GENGAR`, the current fighter ID,
+   pass its FigaTree pointer-chain validation, every animation named by
+   `main.asm` must exist, and `main.asm` must contain no `File.MTWO_` reference.
+4. Regenerate `gengar_runtime.blend` and require 32 runtime joints, 922
+   triangles, 2,766 duplicated rigid vertices, eight generated actions, and
+   the preserved custom idle action.
+5. Run `python scripts/report_gengar_runtime.py`; require the on-disk character
+   to match regeneration and inspect both ownership-mismatch lists.
+6. Run the focused build documented in `README.md`.
+7. Require exit code zero, `Added Character: GENGAR`, the current fighter ID,
    and a newly written 65,536,000-byte ROM.
 
 Do not run `build_gengar_recolors.py` as an articulated-model validation step;
@@ -29,11 +33,24 @@ evidence. Confirm the `GENGAR` name and visible model before entering a match.
 
 Restart Project64 with the newly built ROM and inspect Gengar at close range:
 
+- Select Gengar and use taunt. Both forearms, hands, lower legs and feet must
+  move around their intended pivots, remain attached, and return exactly to
+  neutral.
 - CSS idle faces forward or three-quarter forward and has a continuous
   head/torso silhouette.
 - Both arms enter the body at matching shoulder heights; neither hangs from an
   offset pivot or exposes background at the socket.
-- Both feet remain closed at their body interfaces.
+- Donor-derived actions retain their native command streams; do not blanket-
+  rewrite their child rotations while validating the model. Custom idle keys
+  only its authored shoulder motion and leaves unanimated children on the
+  descriptor bind.
+- Sample every punch family (jab chain, tilts, smashes, aerials, grabs and item
+  attacks), plus shield-on/off and all falls. Both shoulder seams must remain
+  attached through the full motion; every state now uses a Gengar-owned
+  animation with the structural chest spacer normalized.
+- Both lengthened complete legs remain closed at their hip interfaces; feet
+  stay outside the body through CSS/gameplay idle, jumps, falls, damage,
+  attacks, and landings.
 - Idle, run, forward/back jump and both double jumps preserve all geometry.
 - Neutral-B, down-B and both phases of up-B execute without holes or detached
   anatomical islands.
@@ -64,3 +81,12 @@ model retained all 680 source triangles, added 84 seam caps, loaded on CSS and
 in VS, executed the requested owned animation states without an exception, and
 completed death/respawn/results checks. This is evidence for that checkpoint,
 not blanket proof of later animation edits.
+
+## Current unverified articulated candidate
+
+The candidate populates elbows, wrists, knees and ankles and maps taunt to the
+Blender-exported `GENGAR_ARTICULATION_TEST` action. Static checks prove both
+descriptor sets point every populated child at its generated display, all
+interfaces are capped, and the FigaTree targets all eight intended controls.
+Runtime behavior remains unverified until the user performs the taunt and
+gameplay checklist; Project64 must not be operated by the build agent.

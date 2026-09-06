@@ -13,8 +13,10 @@ that exactly match the representation used by the game.
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import re
 import struct
 from pathlib import Path
 
@@ -26,36 +28,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.gengar_mesh_partition import load_partition
-CHARACTER = ROOT / "extra_characters/Gengar/character.bin"
-SMD = ROOT / "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar.smd"
-OUTPUT = ROOT / "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_runtime.blend"
-RUNTIME_TEXTURES = ROOT / "extra_characters/Gengar/assets/runtime_textures"
-CHARACTER_FILE_ID = 0xB7C
-DESCRIPTOR = 0x42D0
-JOINTS = 32
-SCALE = 8.25
-
-PARENTS = (
-    None, 0, 1, 2, 3, 4, 5, 2, 7, 8, 9, 2, 11, 12, 13, 1,
-    15, 16, 17, 1, 19, 20, 21, 22, 23, 1, 25, 26, 27, 28, 29, 0,
+from scripts.gengar_runtime_layout import (
+    CHARACTER, CHARACTER_FILE_ID, DESCRIPTOR_OFFSET as DESCRIPTOR,
+    JOINT_COUNT as JOINTS, JOINT_NAMES as NAMES, PARENTS,
+    RUNTIME_BLEND as OUTPUT, RUNTIME_TEXTURES, SCALE, SMD, bone_name,
 )
 
-# Stadium source regions -> immutable Mewtwo runtime controls.  Empty/end SMD
-# bones have no vertices.  The model is intentionally rigid-segmented because
-# that is the representation emitted for the N64 DObj hierarchy.
-NAMES = {
-    0: "model_root", 1: "body", 2: "chest",
-    3: "arm_r_socket", 4: "arm_r", 5: "hand_r", 6: "hand_r_tip",
-    7: "head", 8: "face_anchor", 9: "jaw", 10: "face_detail",
-    11: "arm_l_socket", 12: "arm_l", 13: "hand_l", 14: "hand_l_tip",
-    15: "tongue_base", 16: "tongue_mid", 17: "tongue_tip", 18: "tongue_end",
-    19: "foot_l_socket", 20: "foot_l_aux", 21: "foot_l", 22: "toe_l",
-    23: "toe_l_tip", 24: "foot_l_end", 25: "foot_r_socket", 26: "foot_r_aux",
-    27: "foot_r", 28: "toe_r", 29: "toe_r_tip", 30: "foot_r_end",
-    31: "item_heavy",
-}
-
 ACTION_POSES = {
+    "GENGAR_ARTICULATION_TEST": (48, {
+        4: (0, 0, -70), 5: (0, 0, -35),
+        12: (0, 0, 70), 13: (0, 0, 35),
+        20: (-60, 0, 0), 21: (35, 0, 0),
+        26: (60, 0, 0), 27: (-35, 0, 0),
+    }),
     "GENGAR_IDLE": (90, {3: (0, 0, -10), 11: (0, 0, 10)}),
     "GENGAR_RUN": (24, {3: (0, 0, -18), 11: (0, 0, 18), 19: (-16, 0, 0), 25: (16, 0, 0)}),
     "GENGAR_JUMP": (30, {15: (12, 0, 0), 19: (-24, 0, 0), 25: (24, 0, 0)}),
@@ -64,6 +49,15 @@ ACTION_POSES = {
     "GENGAR_DOWN_B": (36, {3: (22, 0, 0), 11: (-22, 0, 0), 19: (-26, 0, 0), 25: (26, 0, 0)}),
     "GENGAR_UP_B": (36, {3: (0, 0, 38), 11: (0, 0, -38)}),
 }
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--action-library", type=Path)
+    parser.add_argument("--action", action="append", default=[],
+                        help="action name to preserve from --action-library")
+    return parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 
 def u32(data: bytes, offset: int) -> int:
@@ -136,13 +130,40 @@ def create_editable_actions(rig, bone_names) -> None:
             bone = rig.pose.bones[bone_names[joint]]
             bone.rotation_mode = "XYZ"
             for frame, scale in ((0, 0.0), (end_frame // 2, 1.0), (end_frame, 0.0)):
-                bone.rotation_euler = tuple(value / 200.0 * scale for value in units)
+                bone.rotation_euler = tuple(value / 512.0 * scale for value in units)
                 bone.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone.name)
             bone.rotation_euler = (0.0, 0.0, 0.0)
     rig.animation_data.action = None
 
 
+def import_actions(rig, library: Path, names: list[str]) -> None:
+    if not names:
+        raise RuntimeError("--action-library requires at least one --action")
+    wanted = tuple(names)
+    with bpy.data.libraries.load(str(library), link=False) as (available, requested):
+        missing = sorted(set(wanted) - set(available.actions))
+        if missing:
+            raise RuntimeError(f"missing actions in {library}: {missing}")
+        requested.actions = list(wanted)
+    imported = {action.name: action for action in requested.actions if action is not None}
+    if set(imported) != set(wanted):
+        raise RuntimeError(f"failed to import requested actions: {wanted}; got {sorted(imported)}")
+    for action in imported.values():
+        for layer in action.layers:
+            for strip in layer.strips:
+                for channelbag in strip.channelbags:
+                    for curve in channelbag.fcurves:
+                        match = re.search(r'pose\.bones\["j(\d\d)_[^"]+"\]', curve.data_path)
+                        if match:
+                            old = match.group(0)
+                            new = f'pose.bones["{bone_name(int(match.group(1)))}"]'
+                            curve.data_path = curve.data_path.replace(old, new)
+        action.use_fake_user = True
+    rig.animation_data.action = imported[wanted[-1]]
+
+
 def build() -> None:
+    args = parse_args()
     clear_scene()
     _local, world = runtime_bind()
 
@@ -155,7 +176,7 @@ def build() -> None:
     bones = []
     bone_names = []
     for index in range(JOINTS):
-        bone = armature.edit_bones.new(f"j{index:02d}_{NAMES[index]}")
+        bone = armature.edit_bones.new(bone_name(index))
         bone_names.append(bone.name)
         head = world[index].translation
         direction = world[index].to_3x3() @ Vector((0.0, 12.0, 0.0))
@@ -230,6 +251,8 @@ def build() -> None:
     modifier.object = rig
     model.parent = rig
     create_editable_actions(rig, bone_names)
+    if args.action_library:
+        import_actions(rig, args.action_library.resolve(), args.action)
 
     rig["gengar_runtime_joint_count"] = JOINTS
     rig["gengar_character_source_file"] = CHARACTER_FILE_ID
@@ -238,9 +261,9 @@ def build() -> None:
     bpy.context.scene["gengar_partition"] = str(partition)
     bpy.context.scene.frame_start = 0
     bpy.context.scene.frame_end = 89
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT))
-    print(f"wrote {OUTPUT}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(args.output.resolve()))
+    print(f"wrote {args.output.resolve()}")
     print(f"runtime joints: {JOINTS}; triangles: {len(faces)}; vertices: {len(source_vertices)}; "
           f"actions: {len(ACTION_POSES)}")
 

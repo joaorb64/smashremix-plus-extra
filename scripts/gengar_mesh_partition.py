@@ -15,16 +15,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-SOURCE_TO_RUNTIME = {
-    **{source: 1 for source in (1, 2, 3, 4, 20, 21, 36)},
-    **{source: 3 for source in range(30, 36)},
-    **{source: 11 for source in range(24, 30)},
-    **{source: 15 for source in range(15, 20)},
-    **{source: 25 for source in range(5, 10)},
-    **{source: 19 for source in range(10, 15)},
-}
-EXPECTED_SOURCE_TRIANGLES = 680
-EXPECTED_CUT_EDGES = {(1, 3): 8, (1, 11): 8, (1, 19): 14, (1, 25): 12}
+from scripts.gengar_runtime_layout import (
+    EXPECTED_CUT_EDGES, EXPECTED_SOURCE_TRIANGLES, LEG_LENGTH_SCALE,
+    SOURCE_TO_RUNTIME,
+)
 
 
 @dataclass(frozen=True)
@@ -51,6 +45,82 @@ def _normal(a, b, c):
     return tuple(value / length for value in cross)
 
 
+def _edges(triangles):
+    edges = defaultdict(list)
+    for triangle_index, triangle in enumerate(triangles):
+        positions = [_position(corner) for corner in triangle.corners]
+        for start, end in ((0, 1), (1, 2), (2, 0)):
+            key = tuple(sorted((positions[start], positions[end])))
+            edges[key].append((triangle_index, triangle.owner, start, end))
+    return edges
+
+
+def articulate_limbs(source: list[Triangle]) -> list[Triangle]:
+    """Assign intentional rigid anatomy using Gengar-space geometry only."""
+    # Preserve every triangle touching a torso/limb socket on the proximal
+    # owner. This keeps central hips with the body and prevents a lower segment
+    # from bypassing its parent in the visible adjacency graph.
+    socket_triangles = set()
+    for _edge, incidence in _edges(source).items():
+        owners = {item[1] for item in incidence}
+        if 1 in owners and owners & {3, 11, 19, 25}:
+            socket_triangles.update(item[0] for item in incidence if item[1] != 1)
+    result = []
+    for index, triangle in enumerate(source):
+        owner = triangle.owner
+        x = sum(corner[1] for corner in triangle.corners) / 3.0
+        z = sum(corner[3] for corner in triangle.corners) / 3.0
+        if index in socket_triangles:
+            pass
+        elif owner in (3, 11):
+            distance = abs(x)
+            root = owner
+            owner = root if distance < 24.5 else root + 1 if distance < 27.5 else root + 2
+        elif owner in (19, 25):
+            root = owner
+            owner = root if z >= 6.5 else root + 1 if z >= 1.0 else root + 2
+        corners = tuple((owner, *corner[1:]) for corner in triangle.corners)
+        result.append(Triangle(owner, triangle.material, corners))
+    return result
+
+
+def lengthen_legs(source: list[Triangle]) -> list[Triangle]:
+    """Extend both legs below fixed hip loops without opening their seams."""
+    original_edges = _edges(source)
+    hip_vertices = {}
+    for root in (19, 25):
+        positions = {
+            position
+            for edge, incidence in original_edges.items()
+            if {item[1] for item in incidence} == {1, root}
+            for position in edge
+        }
+        if not positions:
+            raise RuntimeError(f"missing body/leg hip boundary for joint {root}")
+        hip_vertices[root] = positions
+    anchors = {root: sum(position[2] for position in positions) / len(positions)
+               for root, positions in hip_vertices.items()}
+    leg_root = {19: 19, 25: 25}
+    transformed = []
+    for triangle in source:
+        root = leg_root.get(triangle.owner)
+        if root is None:
+            transformed.append(triangle)
+            continue
+        corners = []
+        for corner in triangle.corners:
+            owner, x, y, z, nx, ny, nz, u, v = corner
+            if _position(corner) not in hip_vertices[root]:
+                z = anchors[root] + (z - anchors[root]) * LEG_LENGTH_SCALE
+                # Inverse-transpose correction for a Z-only scale.
+                normal_length = math.sqrt(nx * nx + ny * ny + (nz / LEG_LENGTH_SCALE) ** 2) or 1.0
+                nx, ny, nz = (nx / normal_length, ny / normal_length,
+                              (nz / LEG_LENGTH_SCALE) / normal_length)
+            corners.append((owner, x, y, z, nx, ny, nz, u, v))
+        transformed.append(Triangle(triangle.owner, triangle.material, tuple(corners)))
+    return transformed
+
+
 def load_partition(smd: Path) -> tuple[list[Triangle], dict]:
     lines = smd.read_text(encoding="utf-8").splitlines()
     cursor = lines.index("triangles") + 1
@@ -75,12 +145,10 @@ def load_partition(smd: Path) -> tuple[list[Triangle], dict]:
     if len(source) != EXPECTED_SOURCE_TRIANGLES:
         raise RuntimeError(f"expected {EXPECTED_SOURCE_TRIANGLES} source triangles, found {len(source)}")
 
-    edges = defaultdict(list)
-    for triangle_index, triangle in enumerate(source):
-        positions = [_position(corner) for corner in triangle.corners]
-        for start, end in ((0, 1), (1, 2), (2, 0)):
-            key = tuple(sorted((positions[start], positions[end])))
-            edges[key].append((triangle_index, triangle.owner, start, end))
+    source = lengthen_legs(source)
+    source = articulate_limbs(source)
+
+    edges = _edges(source)
 
     cut_edges = defaultdict(list)
     for edge, incidence in edges.items():

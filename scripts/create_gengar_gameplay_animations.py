@@ -10,6 +10,7 @@ Rotations, interpolation commands, stream layout, and timing remain intact.
 from __future__ import annotations
 
 import hashlib
+import re
 import struct
 import sys
 from pathlib import Path
@@ -17,12 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from SSB import N64, SSBtbl  # noqa: E402
+from scripts.gengar_runtime_layout import (  # noqa: E402
+    ANIMATIONS as OUTPUT, CHARACTER, CHARACTER_FILE_ID as MODEL_FILE_ID,
+    DESCRIPTOR_OFFSET as DESCRIPTOR, JOINT_COUNT,
+    VISIBLE_CHILD_JOINTS,
+)
 
 ROM = ROOT / "smashremix/roms/original.z64"
-OUTPUT = ROOT / "extra_characters/Gengar/animations"
-CHARACTER = ROOT / "extra_characters/Gengar/character.bin"
-MODEL_FILE_ID = 0xB7C
-DESCRIPTOR = 0x42D0
 SOURCES = {
     "IDLE": 0xB7E,
     "RUN": 0xB84,
@@ -30,6 +32,15 @@ SOURCES = {
     "JUMP_B": 0xB89,
     "JUMP_AERIAL_F": 0xB8A,
     "JUMP_AERIAL_B": 0xB8B,
+    "FALL": 0xB8C,
+    "FALL_AERIAL": 0xB8D,
+    "FALL_SPECIAL": 0xBA8,
+    "SHIELD_ON": 0xBDE,
+    "SHIELD_OFF": 0xBDF,
+    "JAB_1": 0xBEE,
+    "JAB_2": 0xBEF,
+    "JAB_2_LOOP": 0xC17,
+    "JAB_2_END": 0xC18,
     "USPG_BEGIN": 0xC0B,
     "USPG_END": 0xC0C,
     "USPA_BEGIN": 0xC0D,
@@ -43,6 +54,23 @@ SOURCES = {
     "NSPA_CHARGE": 0xC15,
     "NSPA_SHOOT": 0xC16,
 }
+
+
+def inherited_sources() -> dict[str, int]:
+    """Discover Mewtwo's complete animation ABI from its canonical sources."""
+    file_text = (ROOT / "smashremix/src/File.asm").read_text(encoding="utf-8")
+    ids = {
+        match.group(1): int(match.group(2), 16)
+        for match in re.finditer(
+            r"constant (MTWO_[A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)", file_text
+        )
+    }
+    mewtwo_text = (ROOT / "smashremix/src/Mewtwo/Mewtwo.asm").read_text(encoding="utf-8")
+    names = sorted(set(re.findall(r"File\.(MTWO_[A-Z0-9_]+)", mewtwo_text)))
+    missing = sorted(name for name in names if name not in ids)
+    if missing:
+        raise RuntimeError(f"Mewtwo animation constants missing file IDs: {missing}")
+    return {name.removeprefix("MTWO_"): ids[name] for name in names}
 MOTION_FACTORS = {
     "IDLE": 0.04,
     "RUN": 0.12,
@@ -50,6 +78,12 @@ MOTION_FACTORS = {
     "JUMP_B": 0.08,
     "JUMP_AERIAL_F": 0.10,
     "JUMP_AERIAL_B": 0.10,
+    "FALL": 0.08,
+    "FALL_AERIAL": 0.08,
+    "FALL_SPECIAL": 0.08,
+    "SHIELD_ON": 0.06,
+    "SHIELD_OFF": 0.06,
+    "JAB_1": 0.10,
 }
 GENGAR_ROOT_FACING = 0
 GENGAR_IDLE_ROOT_ROTATION = {0: 0, 1: GENGAR_ROOT_FACING, 2: 0}
@@ -81,7 +115,7 @@ POSE_OFFSETS = {
 def track_bounds(data: bytearray, joint: int) -> tuple[int, int] | None:
     pointers = []
     # The files in this bank use Mewtwo's complete 32-entry figatree table.
-    for index in range(32):
+    for index in range(JOINT_COUNT):
         word = struct.unpack_from(">I", data, index * 4)[0]
         pointers.append((word & 0xFFFF) * 4 if word else None)
     start = pointers[joint]
@@ -134,7 +168,7 @@ def transform_track(data: bytearray, joint: int, deltas: dict[int, int]) -> int:
 
 def damp_rotation_excursions(data: bytearray, joint: int, factor: float,
                              overrides: dict[int, int] | None = None) -> int:
-    """Scale rotation motion around the track's initial absolute pose."""
+    """Scale rotation motion and apply absolute channel overrides."""
     limits = track_bounds(data, joint)
     if limits is None:
         return 0
@@ -150,8 +184,9 @@ def damp_rotation_excursions(data: bytearray, joint: int, factor: float,
         if opcode in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14) and toggle:
             position += 2
         active = [index for index in range(10) if flags & (1 << index)]
+        components = {0, 1, 2} | set(overrides or {})
         if opcode in (2, 3, 6, 7, 8, 9, 10):
-            for component in {0, 1, 2} & set(active):
+            for component in components & set(active):
                 field = position + active.index(component) * 2
                 value = struct.unpack_from(">h", data, field)[0]
                 if overrides and component in overrides:
@@ -165,7 +200,7 @@ def damp_rotation_excursions(data: bytearray, joint: int, factor: float,
                     patched += 1
             position += len(active) * 2
         elif opcode in (4, 5):
-            for component in {0, 1, 2} & set(active):
+            for component in components & set(active):
                 field = position + active.index(component) * 4
                 value, tangent = struct.unpack_from(">hh", data, field)
                 if overrides and component in overrides:
@@ -186,12 +221,50 @@ def damp_rotation_excursions(data: bytearray, joint: int, factor: float,
     return patched
 
 
+def rebase_rotation_track(data: bytearray, joint: int,
+                          bind_rotation: tuple[float, float, float]) -> int:
+    """Rebase donor absolute rotations onto Gengar's descriptor bind pose."""
+    limits = track_bounds(data, joint)
+    if limits is None:
+        return 0
+    position, end = limits
+    baseline: dict[int, int] = {}
+    targets = {axis: round(bind_rotation[axis] * 512.0) for axis in range(3)}
+    patched = 0
+    while position < end:
+        command = struct.unpack_from(">H", data, position)[0]
+        opcode, flags, toggle = command >> 11, (command >> 1) & 0x3FF, command & 1
+        position += 2
+        if opcode == 0:
+            break
+        if opcode in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14) and toggle:
+            position += 2
+        active = [index for index in range(10) if flags & (1 << index)]
+        stride = 2 if opcode in (2, 3, 6, 7, 8, 9, 10) else 4 if opcode in (4, 5) else 0
+        if stride:
+            for axis in {0, 1, 2} & set(active):
+                field = position + active.index(axis) * stride
+                value = struct.unpack_from(">h", data, field)[0]
+                baseline.setdefault(axis, value)
+                rebased = targets[axis] + value - baseline[axis]
+                if not -32768 <= rebased <= 32767:
+                    raise RuntimeError(f"joint-{joint} rebased rotation exceeds s16")
+                struct.pack_into(">h", data, field, rebased)
+                patched += 1
+            position += len(active) * stride
+        elif opcode in (12, 13):
+            position += 2
+    if position > end:
+        raise RuntimeError(f"joint-{joint} animation track escaped its pointer range")
+    return patched
+
+
 def bind_translation(data: bytes, joint: int) -> tuple[float, float, float]:
     return struct.unpack_from(">3f", data, DESCRIPTOR + joint * 44 + 8)
 
 
 def validate_pointer_chain(data: bytes) -> None:
-    populated = [joint for joint in range(32) if struct.unpack_from(">I", data, joint * 4)[0]]
+    populated = [joint for joint in range(JOINT_COUNT) if struct.unpack_from(">I", data, joint * 4)[0]]
     offsets = []
     for index, joint in enumerate(populated):
         word = struct.unpack_from(">I", data, joint * 4)[0]
@@ -203,7 +276,7 @@ def validate_pointer_chain(data: bytes) -> None:
         elif link < 32:
             raise RuntimeError(f"last joint {joint} has non-terminal link {link}")
         offset = (word & 0xFFFF) * 4
-        if offset < 128 or offset >= len(data) or offset % 4:
+        if offset < JOINT_COUNT * 4 or offset >= len(data) or offset % 4:
             raise RuntimeError(f"joint {joint} has invalid track offset 0x{offset:X}")
         offsets.append(offset)
     if offsets != sorted(offsets) or len(offsets) != len(set(offsets)):
@@ -211,7 +284,7 @@ def validate_pointer_chain(data: bytes) -> None:
 
 
 def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
-             motion_factor: float, pose_offsets: dict[int, dict[int, int]],
+             motion_factor: float | None, pose_offsets: dict[int, dict[int, int]],
              root_rotation: dict[int, int] | None = None) -> tuple[int, int, int]:
     patched = 0
     # Joint 1 is the fighter body/root channel and uses animation-space motion,
@@ -224,15 +297,29 @@ def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
     # The Stadium mesh conversion already turns its authored forward axis into
     # Smash space. A second half-turn here presented the newly unified body
     # island backwards on CSS and in gameplay.
-    rotations = damp_rotation_excursions(
-        data, 1, motion_factor, root_rotation or {1: GENGAR_ROOT_FACING})
+    rotations = 0
+    if motion_factor is not None:
+        rotations += damp_rotation_excursions(
+            data, 1, motion_factor, root_rotation or {1: GENGAR_ROOT_FACING})
     # Both arm sockets descend through Mewtwo's joint-2 chest spacer, while
     # Gengar's continuous torso is rendered by joint 1. Letting the donor
     # chest rotate invisibly moves both arms away from their fixed body seams.
-    # Keep this structural spacer at bind rotation; arm-root tracks remain
-    # available for actual shoulder animation around the geometric sockets.
-    rotations += damp_rotation_excursions(data, 2, motion_factor, {0: 0, 1: 0, 2: 0})
-    rotations += sum(damp_rotation_excursions(data, joint, motion_factor) for joint in range(3, 31))
+    # Keep this structural spacer at its Gengar bind transform; arm-root tracks
+    # remain available for actual shoulder animation around geometric sockets.
+    spacer = bind_translation(gengar_model, 2)
+    rotations += damp_rotation_excursions(
+        data, 2, 1.0,
+        {0: 0, 1: 0, 2: 0, 4: round(spacer[0]), 5: round(spacer[1]), 6: round(spacer[2])})
+    # Donor FigaTrees contain absolute Mewtwo limb poses. Rebase their first
+    # keyed pose to Gengar's descriptor bind while preserving keyed motion.
+    articulated = (3, 4, 5, 11, 12, 13, 19, 20, 21, 25, 26, 27)
+    rotations += sum(rebase_rotation_track(
+        data, joint, struct.unpack_from(">3f", gengar_model,
+                                        DESCRIPTOR + joint * 44 + 20))
+        for joint in articulated)
+    if motion_factor is not None:
+        rotations += sum(damp_rotation_excursions(data, joint, motion_factor)
+                         for joint in range(3, 31) if joint not in VISIBLE_CHILD_JOINTS)
     authored = sum(transform_track(data, joint, offsets) for joint, offsets in pose_offsets.items())
     return patched, rotations, authored
 
@@ -242,9 +329,11 @@ def main() -> None:
     native_model = table[MODEL_FILE_ID].extract("data")
     gengar_model = CHARACTER.read_bytes()
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    for name, file_id in SOURCES.items():
+    all_sources = inherited_sources()
+    all_sources.update(SOURCES)
+    for name, file_id in all_sources.items():
         data = bytearray(table[file_id].extract("data"))
-        factor = MOTION_FACTORS.get(name, 0.10)
+        factor = MOTION_FACTORS.get(name)
         translations, rotations, authored = retarget(
             data, native_model, gengar_model, factor, POSE_OFFSETS.get(name, {}),
             GENGAR_IDLE_ROOT_ROTATION if name == "IDLE" else None)
@@ -254,7 +343,7 @@ def main() -> None:
         print(f"{name:<15} source=0x{file_id:X} bytes={len(data):5} "
               f"retargeted-translations={translations:3} "
               f"damped-rotations={rotations:4} "
-              f"motion-factor={factor:.2f} "
+              f"motion-factor={'native' if factor is None else f'{factor:.2f}'} "
               f"authored-values={authored:3} "
               f"sha256={hashlib.sha256(data).hexdigest()}")
 
