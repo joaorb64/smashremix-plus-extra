@@ -69,6 +69,29 @@ table/resource offsets and dependency chains. Byte equality with an earlier
 failing import is evidence that repeating the GUI sequence will not fix the
 runtime mismatch.
 
+## Animation-import cautions
+
+Do not assume the Model Editor's visible ROM textbox reloads a ROM. In the
+observed 4.4 build, changing that text and pressing the character **Edit**
+button continued to display cached data from the previously loaded ROM. The
+file picker is the actual load operation. If UI automation crashes in that
+picker, stop automating it; do not treat changed textbox text, INI state, or a
+new filename as proof that the donor was loaded.
+
+For a disposable original-slot mirror, preserve the source slot's storage
+contract as well as its offsets. In particular, original character/model
+resources such as Captain Falcon file `0x14C` are raw, not VPK-compressed.
+Injecting a replacement with the wrong compression state may produce a ROM
+that rebuilds successfully while GoldenEditor still cannot consume the
+replacement correctly.
+
+When a character has a repository-native Blender-to-animation exporter, prefer
+that repeatable path over GUI automation. For Gengar, see the custom-animation
+section in `extra_characters/Gengar/LESSONS.md` and use
+`scripts/export_gengar_action_figatree.py`. GoldenEditor's FBX support is still
+useful for interactive imports, but a successful FBX conversion does not by
+itself establish correct game timing or looping.
+
 ## Fast troubleshooting
 
 - No executable found: search for `runwaysetupeditor.exe` or `GoldEditor43`,
@@ -84,3 +107,7 @@ runtime mismatch.
 - Before trusting a prior session, inspect `full\geeditor.ini`; its
   `lastLoadedSSBFile` and `ObjectCombo` values reveal the last ROM and slot but
   are historical state, not proof of a valid current import.
+- Model view does not change after editing the ROM textbox: cached ROM data is
+  still loaded; use the picker manually or switch to a deterministic exporter.
+- Animation plays once and freezes: inspect each FigaTree opcode-13 relative
+  branch. A copied fixed negative value can loop only a stationary tail.

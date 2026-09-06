@@ -11,8 +11,7 @@ scope Gengar {
     Character.edit_action_parameters(GENGAR,  Action.Revive1,             File.MTWO_DOWN_BNCE_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive2,             File.MTWO_DOWN_STND_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ReviveWait,          File.MTWO_IDLE,             -1,                                0x00000000)
-    // The owned idle preserves Mewtwo's timing and rotations while removing
-    // donor-only body yaw and translation offsets from the retargeted rig.
+    // Custom Blender-authored idle, baked to Gengar's runtime joint tracks.
     Character.edit_action_parameters(GENGAR,  Action.Idle,                File.GENGAR_ANIM_IDLE_CUSTOM, -1,                              0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk1,               File.MTWO_WALK_1,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk2,               File.MTWO_WALK_2,           -1,                                0x00000000)

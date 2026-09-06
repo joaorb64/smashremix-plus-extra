@@ -20,6 +20,54 @@ history. The rules below are the useful result of the removed experiments.
 
 ## Failed paths to avoid
 
+### Custom Blender animation export
+
+Gengar's proven custom-idle path is now a direct Blender-to-FigaTree bake,
+implemented by `scripts/export_gengar_action_figatree.py`. Use the action on
+`GengarRuntimeRig`; do not hand-convert a few visible keyframes or layer pose
+offsets onto a donor animation and call that an import. The exporter evaluates
+the Blender pose at every game sample and writes tracks for the body and both
+arm sockets.
+
+Important timing and loop rules:
+
+- Smash evaluates animation at 60 Hz. The authored Blender action is 30 fps,
+  so sample Blender at `game_frame / 2`. Mapping one Blender frame to one game
+  frame makes the result play twice as fast.
+- Gengar inherits Mewtwo's 200-frame idle-cycle boundary. The 90-frame Blender
+  motion occupies game frames 0-180; hold its closing pose through frame 200.
+- FigaTree opcode 13 is a relative branch, not a generic `loop` marker. Its
+  signed argument is relative to the argument field itself. To return to the
+  beginning of a track, write `-(bytes_before_opcode_13 + 2)`. Copying a donor
+  value such as `-100` into a larger baked track loops only its final bytes and
+  looks exactly like a frozen animation.
+- Validate every populated track independently: `opcode_13_argument_address +
+  signed_argument` must equal that track's pointer-table start address.
+
+`Action.Idle` is the in-match standing animation. Menu action `0x0` is the CSS
+idle. Gengar's entry actions `Action.Entry` and `0x006` also use the custom idle
+so the first visible pose is consistent. All four references currently point
+to `File.GENGAR_ANIM_IDLE_CUSTOM`.
+
+The repeatable workflow is:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' `
+  --background '.\extra_characters\Gengar\Gengar_Stadium2_Assets\gengar_runtime_custom_idle.blend' `
+  --python '.\scripts\export_gengar_action_figatree.py' -- `
+  'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM.bin'
+
+python -c "from pathlib import Path; from scripts.create_gengar_gameplay_animations import validate_pointer_chain; p=Path(r'extra_characters/Gengar/animations/IDLE_CUSTOM.bin'); validate_pointer_chain(p.read_bytes())"
+
+powershell -ExecutionPolicy Bypass -File `
+  .codex\skills\develop-smash-remix-character\scripts\build-character.ps1 `
+  -Character Gengar
+```
+
+Pointer-chain validation proves structure, not correct playback. A human must
+still verify speed, visible motion, the loop boundary, CSS idle, and in-match
+`Action.Idle` in the emulator.
+
 ### Captain/Dedede hybrid
 
 The Stadium visual pair was combined with Captain and Dedede actions,
