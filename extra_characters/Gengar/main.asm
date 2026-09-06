@@ -232,6 +232,10 @@ scope Gengar {
     Character.edit_action(GENGAR, 0xE7,               0x4,              0x8014F0D0,                   0,                                  0x800D8BB4,                     0x800DDF44)                         //RapidJabStart
     Character.edit_action(GENGAR, 0xE8,               0x4,              0x8014F2A8,                   0x8014F388,                         0x800D8BB4,                     0x800DDF44)                         //RapidJabLoop
     Character.edit_action(GENGAR, 0xE9,               0x4,              0x800D94C4,                   0,                                  0x800D8BB4,                     0x800DDF44)                         //RapidJabEnd
+    // Keep Mewtwo's forward-air behavior, but reveal Gengar's tongue while
+    // this action is active. The action-change cleanup below hides it again
+    // on landing, interruption, damage, or normal animation completion.
+    Character.edit_action(GENGAR, Action.AttackAirF,  -1,               forward_air_main_,           -1,                                 -1,                             -1)
 
     // Add Action Parameters                // Action Name      // Base Action  // Animation                // Moveset Data             // Flags
     Character.add_new_action_params(GENGAR,   USP_Ground_Begin,   -1,             File.GENGAR_ANIM_USPG_BEGIN, Mewtwo.USP_BEGIN,                 0)
@@ -315,11 +319,87 @@ scope Gengar {
     dh 0x1B
     OS.patch_end()
     Character.table_patch_start(gfx_routine_end, Character.id.GENGAR, 0x4)
-    dw Mewtwo.charge_gfx_routine_
+    dw gfx_routine_end_
     OS.patch_end()
     Character.table_patch_start(initial_script, Character.id.GENGAR, 0x4)
     dw costume_initial_script_
     OS.patch_end()
+
+    // Joint 15 is runtime part 19 because fighter model part IDs include the
+    // engine's four-part prefix. Its default Gfx pointer targets a one-command
+    // ended display list; the visible tongue begins eight bytes later.
+    constant TONGUE_DOBJ_OFFSET(0x0934)
+
+    scope show_tongue_: {
+        lw      t0, TONGUE_DOBJ_OFFSET(a0)       // t0 = tongue DObj
+        beqz    t0, _end
+        nop
+        lw      t0, 0x0050(t0)                  // t0 = DObjDLLink
+        beqz    t0, _end
+        nop
+        lw      t1, 0x0004(t0)                  // t1 = current Gfx pointer
+        beqz    t1, _end
+        nop
+        lw      t2, 0x0000(t1)
+        lui     at, 0xDF00                       // hidden list begins with G_ENDDL
+        bne     t2, at, _end                     // already showing
+        nop
+        addiu   t1, t1, 0x0008                   // real tongue display
+        sw      t1, 0x0004(t0)
+        _end:
+        jr      ra
+        nop
+    }
+
+    scope hide_tongue_: {
+        lw      t0, TONGUE_DOBJ_OFFSET(a0)       // t0 = tongue DObj
+        beqz    t0, _end
+        nop
+        lw      t0, 0x0050(t0)                  // t0 = DObjDLLink
+        beqz    t0, _end
+        nop
+        lw      t1, 0x0004(t0)                  // t1 = current Gfx pointer
+        beqz    t1, _end
+        nop
+        lw      t2, 0x0000(t1)
+        lui     at, 0xDF00
+        beq     t2, at, _end                     // already hidden
+        nop
+        addiu   t1, t1, -0x0008                  // preceding hidden list
+        sw      t1, 0x0004(t0)
+        _end:
+        jr      ra
+        nop
+    }
+
+    scope forward_air_main_: {
+        addiu   sp, sp, -0x0018
+        sw      ra, 0x0014(sp)
+        sw      a0, 0x0010(sp)
+        lw      a0, 0x0084(a0)                  // a0 = player struct
+        jal     show_tongue_
+        nop
+        lw      a0, 0x0010(sp)                  // a0 = player object
+        jal     0x800D94E8                      // standard aerial animation main
+        nop
+        lw      ra, 0x0014(sp)
+        addiu   sp, sp, 0x0018
+        jr      ra
+        nop
+    }
+
+    // Called by the engine when an action changes or a GFX routine ends.
+    // Always restore the hidden tongue, then retain Mewtwo's charge-flash
+    // behavior exactly as before.
+    scope gfx_routine_end_: {
+        lw      a0, 0x0020(sp)                  // a0 = player object
+        lw      a0, 0x0084(a0)                  // a0 = player struct
+        jal     hide_tongue_
+        sw      a3, 0x001C(sp)
+        lw      a3, 0x001C(sp)
+        j       Mewtwo.charge_gfx_routine_
+        nop
+    }
 
     // The rigid Stadium body is a raw display list, so its palettes are not
     // addressable through the stock material-costume tables. Each costume has

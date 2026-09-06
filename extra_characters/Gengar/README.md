@@ -18,6 +18,9 @@ as `9db0006`.
   and torso geometry belongs to runtime joint 1.
 - The complete arms belong to joints 3 and 11, the tongue to joint 15, and the
   feet to joints 19 and 25.
+- Joint 15 installs a one-command hidden display by default. Its visible tongue
+  display follows immediately; the joint index, hierarchy and animation ABI are
+  unchanged.
 - Smash 64 transforms a whole display-object triangle with one joint; it does
   not support the SMD's per-corner skinning. Never split a continuous surface
   across runtime joints by vertex weight or triangle-majority alone.
@@ -80,6 +83,13 @@ compilation and injection only; follow `VALIDATION.md` for runtime gates.
 
 ## Current limitations
 
+- The tongue is intentionally hidden by default. Future animation work should
+  reveal it selectively during moves such as forward air, then hide it again
+  on completion or interruption. The current `forward_air_main_` experiment is
+  not connected because forward air (`0xD2`) is a shared action and
+  `Character.edit_action` rejects shared-action callback overrides. Mewtwo's
+  withheld/special-part data must also be reconciled before enabling the tongue;
+  its `0x10000000` animation flag can expose donor geometry such as Mewtwo's head.
 - The six islands are rigid. Arms and feet can rotate independently, but they
   do not bend internally at elbows, wrists, knees or toes.
 - Mouth and eyes are presently part of the torso/head island. Independent

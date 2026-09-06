@@ -276,7 +276,16 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
             raise RuntimeError(f"joint {joint} round-trip error {max_error}")
         errors[joint] = max_error
         align(data)
-        displays[joint] = len(data)
+        # The tongue is present on the normal Mewtwo-compatible joint 15, but
+        # it should not render in Gengar's default pose. Install a tiny ended
+        # display list for that joint and place the real tongue display exactly
+        # one command later. Gengar's forward-air runtime hook can then toggle
+        # the live DObjDLLink without changing the skeleton or model hierarchy.
+        if joint == 15:
+            displays[joint] = len(data)
+            data.extend(command(0xDF000000, 0))
+        else:
+            displays[joint] = len(data)
         if flat:
             colors = ((128, 64, 176, 255), (180, 90, 220, 255), (105, 45, 145, 255))
             color = colors[joint % len(colors)]
@@ -383,6 +392,8 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
         "triangles": {joint: sum(len(v) for v in owned[joint].values()) for joint in populated},
         "partition": partition,
         "relocations": len(fields), "native_displays_hidden": len(native_displays),
+        "tongue_hidden_display": displays.get(15),
+        "tongue_visible_display": (displays.get(15) + 8) if 15 in displays else None,
     }
 
 
@@ -403,6 +414,8 @@ def main() -> None:
     print(f"partition: {info['partition']}")
     print(f"maximum errors: {info['errors']}")
     print(f"relocations: {info['relocations']}; native displays hidden: {info['native_displays_hidden']}")
+    print(f"tongue displays: hidden=0x{info['tongue_hidden_display']:X} "
+          f"visible=0x{info['tongue_visible_display']:X}")
     print("STATIC ARTICULATED MODEL AUDIT PASSED")
 
 
