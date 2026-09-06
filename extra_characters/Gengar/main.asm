@@ -6,14 +6,14 @@ scope Gengar {
     // Modify Action Parameters             // Action                   // Animation                // Moveset Data             // Flags
     Character.edit_action_parameters(GENGAR,  Action.DeadU,               File.MTWO_TUMBLE,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ScreenKO,            File.MTWO_TUMBLE,           -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  Action.Entry,               File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
-    Character.edit_action_parameters(GENGAR,  0x006,                      File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.Entry,               File.GENGAR_ANIM_IDLE_CUSTOM, -1,                              0x00000000)
+    Character.edit_action_parameters(GENGAR,  0x006,                      File.GENGAR_ANIM_IDLE_CUSTOM, -1,                              0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive1,             File.MTWO_DOWN_BNCE_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Revive2,             File.MTWO_DOWN_STND_D,      -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.ReviveWait,          File.MTWO_IDLE,             -1,                                0x00000000)
     // The owned idle preserves Mewtwo's timing and rotations while removing
     // donor-only body yaw and translation offsets from the retargeted rig.
-    Character.edit_action_parameters(GENGAR,  Action.Idle,                File.GENGAR_ANIM_IDLE,      -1,                                0x00000000)
+    Character.edit_action_parameters(GENGAR,  Action.Idle,                File.GENGAR_ANIM_IDLE_CUSTOM, -1,                              0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk1,               File.MTWO_WALK_1,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk2,               File.MTWO_WALK_2,           -1,                                0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Walk3,               File.MTWO_WALK_3,           -1,                                0x00000000)
@@ -248,7 +248,7 @@ scope Gengar {
     Character.add_new_action(GENGAR,   USP_Air_End,       -1,             ActionParams.USP_Air_End,           0x11,           MewtwoUSP.air_end_main_,        0,                              0x800D91EC,                         MewtwoUSP.end_collision_)
 
     // Modify Menu Action Parameters                // Action       // Animation                 // Moveset Data             // Flags
-    Character.edit_menu_action_parameters(GENGAR,     0x0,            File.GENGAR_ANIM_IDLE,      -1,                         -1)
+    Character.edit_menu_action_parameters(GENGAR,     0x0,            File.GENGAR_ANIM_IDLE_CUSTOM, -1,                         -1)
     Character.edit_menu_action_parameters(GENGAR,     0x1,            File.MTWO_VICTORY_1,        Mewtwo.VICTORY_1,                  -1)
     Character.edit_menu_action_parameters(GENGAR,     0x2,            File.MTWO_VICTORY_2,        Mewtwo.VICTORY_2,                  -1)
     Character.edit_menu_action_parameters(GENGAR,     0x3,            File.MTWO_VICTORY_3,        Mewtwo.VICTORY_3,                  -1)
