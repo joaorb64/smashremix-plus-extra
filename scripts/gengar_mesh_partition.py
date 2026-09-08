@@ -65,6 +65,31 @@ def articulate_limbs(source: list[Triangle]) -> list[Triangle]:
         owners = {item[1] for item in incidence}
         if 1 in owners and owners & {3, 11, 19, 25}:
             socket_triangles.update(item[0] for item in incidence if item[1] != 1)
+    def clip(corners, threshold, keep_above):
+        result = []
+        for start, end in zip(corners, corners[1:] + corners[:1]):
+            start_in = (start[3] >= threshold) == keep_above
+            end_in = (end[3] >= threshold) == keep_above
+            if start_in:
+                result.append(start)
+            if start_in != end_in:
+                amount = (threshold - start[3]) / (end[3] - start[3])
+                values = tuple(start[i] + (end[i] - start[i]) * amount
+                               for i in range(1, len(start)))
+                result.append((start[0], *values))
+        return result
+
+    def triangles_for(owner, material, polygon):
+        return [Triangle(owner, material, tuple(
+            (owner, *corner[1:]) for corner in (polygon[0], polygon[i], polygon[i + 1])))
+            for i in range(1, len(polygon) - 1)]
+
+    def split_at(triangle, threshold, above_owner, below_owner):
+        above = clip(list(triangle.corners), threshold, True)
+        below = clip(list(triangle.corners), threshold, False)
+        return (triangles_for(above_owner, triangle.material, above) +
+                triangles_for(below_owner, triangle.material, below))
+
     result = []
     for index, triangle in enumerate(source):
         owner = triangle.owner
@@ -77,8 +102,18 @@ def articulate_limbs(source: list[Triangle]) -> list[Triangle]:
             root = owner
             owner = root if distance < 24.5 else root + 1 if distance < 27.5 else root + 2
         elif owner in (19, 25):
+            # Cut triangles at the anatomical planes. Centroid classification
+            # left most visible foot triangles owned by the rotating shin.
+            # Exact clipping ensures no lower-leg geometry extends below the
+            # ankle and gives both rigid islands the same closed boundary.
             root = owner
-            owner = root if z >= 6.5 else root + 1 if z >= 1.0 else root + 2
+            knee_split = split_at(triangle, 6.5, root, root + 1)
+            for piece in knee_split:
+                if piece.owner == root:
+                    result.append(piece)
+                else:
+                    result.extend(split_at(piece, 1.0, root + 1, root + 2))
+            continue
         corners = tuple((owner, *corner[1:]) for corner in triangle.corners)
         result.append(Triangle(owner, triangle.material, corners))
     return result

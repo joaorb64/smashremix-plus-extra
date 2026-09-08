@@ -24,10 +24,22 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
         self.assertEqual(stats["populated_joints"],
                          [1, 3, 4, 5, 11, 12, 13, 15, 19, 20, 21, 25, 26, 27])
         self.assertEqual(stats["cut_edges"], EXPECTED_CUT_EDGES)
-        self.assertEqual(stats["source_triangles"], 680)
-        self.assertEqual(stats["cap_triangles"], 242)
-        self.assertEqual(stats["total_triangles"], 922)
-        self.assertEqual(len(triangles), 922)
+        self.assertEqual(stats["source_triangles"], 812)
+        self.assertEqual(stats["cap_triangles"], 294)
+        self.assertEqual(stats["total_triangles"], 1106)
+        self.assertEqual(len(triangles), 1106)
+
+    def test_ankle_planes_have_no_cross_owned_geometry(self):
+        triangles, _stats = load_partition(SMD)
+        for lower, foot in ((20, 21), (26, 27)):
+            lower_z = [corner[3] for triangle in triangles
+                       if triangle.owner == lower and not triangle.cap
+                       for corner in triangle.corners]
+            foot_z = [corner[3] for triangle in triangles
+                      if triangle.owner == foot and not triangle.cap
+                      for corner in triangle.corners]
+            self.assertGreaterEqual(min(lower_z), 1.0 - 1e-6)
+            self.assertLessEqual(max(foot_z), 1.0 + 1e-6)
 
     def test_display_parts_reference_populated_joints(self):
         populated = set(load_partition(SMD)[1]["populated_joints"])
@@ -54,15 +66,13 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
                   if struct.unpack_from(">I", data, joint * 4)[0]]
         self.assertEqual(joints, [0, 4, 5, 12, 13, 20, 21, 26, 27])
 
-    def test_custom_idles_leave_unanimated_children_on_descriptor_bind(self):
-        required = {0, 1, 3, 11, 19, 25}
-        omitted = {4, 5, 12, 13, 20, 21, 26, 27}
+    def test_custom_idles_cover_authored_articulated_limbs(self):
+        required = {0, 1, 3, 4, 5, 11, 12, 13, 19, 20, 21, 25, 26, 27}
         for name in ("IDLE_CUSTOM.bin", "IDLE_CUSTOM_CSS.bin"):
             data = (ANIMATIONS / name).read_bytes()
             joints = {joint for joint in range(JOINT_COUNT)
                       if struct.unpack_from(">I", data, joint * 4)[0]}
             self.assertTrue(required <= joints, (name, sorted(required - joints)))
-            self.assertFalse(joints & omitted, (name, sorted(joints & omitted)))
 
     def test_donor_fallbacks_retain_native_child_tracks(self):
         # Some native files omit shoulder-root tracks, but their articulated
@@ -77,7 +87,9 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
     def test_blender_bridge_uses_engine_rotation_units(self):
         exporter = Path("scripts/export_gengar_action_figatree.py").read_text(encoding="utf-8")
         importer = Path("scripts/create_gengar_runtime_blend.py").read_text(encoding="utf-8")
-        self.assertIn("ANGLE_UNITS_PER_RADIAN = 512.0", exporter)
+        contract = Path("scripts/gengar_transform_contract.py").read_text(encoding="utf-8")
+        self.assertIn("ROTATION_PACK_FACTOR = 512.0", contract)
+        self.assertIn("pack_rotation", exporter)
         self.assertIn("value / 512.0", importer)
         self.assertNotIn("value / 200.0", importer)
 

@@ -62,7 +62,7 @@ authoring preview cannot conceal a seam that will tear in game.
 - `scripts/gengar_mesh_partition.py` defines triangle ownership, attachment
   topology and cap construction.
 - `scripts/build_gengar_articulated_model.py` retargets pivots, emits display
-  lists and relocation metadata, and audits all 922 candidate triangles.
+  lists and relocation metadata, and audits all 1,106 candidate triangles.
 - `scripts/create_gengar_gameplay_animations.py` discovers the complete native
   Mewtwo animation ABI, retargets its timing-safe FigaTree streams, and
   neutralizes incompatible spacer transforms in every generated action.
@@ -88,9 +88,9 @@ powershell -ExecutionPolicy Bypass -File .codex/skills/develop-smash-remix-chara
 
 The static model audit must report:
 
-- 680 source triangles;
-- 242 cap triangles;
-- 922 total triangles;
+- 680 input triangles, split into 812 rigid surface triangles at joint planes;
+- 294 cap triangles;
+- 1,106 total triangles;
 - populated joints `[1, 3, 4, 5, 11, 12, 13, 15, 19, 20, 21, 25, 26, 27]`;
 - twelve validated shoulder, elbow, wrist, hip, knee and ankle cut interfaces.
 

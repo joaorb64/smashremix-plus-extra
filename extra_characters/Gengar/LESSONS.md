@@ -49,8 +49,9 @@ Important timing and loop rules:
 - Derive duration from the action range by default. Use `--game-duration` only
   when an action intentionally needs a longer hold; never silently truncate.
 - The runtime Blender generator defines the rotation conversion as
-  `game_units / 200.0`. Export with the exact inverse, `radians * 200.0`, not
-  a guessed binary-angle conversion such as `2048 / pi`.
+  `game_units / 512.0`. Export with the exact inverse, `radians * 512.0`.
+  The original-game `ftAnimGetTargetValue` decoder independently confirms
+  rotation `/512`, translation `/4`, and scale `/4096`.
 - FigaTree opcode 13 is a relative branch, not a generic `loop` marker. Its
   signed argument is relative to the argument field itself. To return to the
   beginning of a track, write `-(bytes_before_opcode_13 + 2)`. Copying a donor
@@ -72,12 +73,13 @@ The repeatable workflow is:
   --background '.\extra_characters\Gengar\Gengar_Stadium2_Assets\gengar_runtime_custom_idle.blend' `
   --python '.\scripts\export_gengar_action_figatree.py' -- `
   'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM.bin' `
-  --loop
+  --loop --plant-feet --leg-articulation-scale 2.0
 
 & 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' `
   --background '.\extra_characters\Gengar\Gengar_Stadium2_Assets\gengar_runtime_custom_idle.blend' `
   --python '.\scripts\export_gengar_action_figatree.py' -- `
-  'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM_CSS.bin'
+  'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM_CSS.bin' `
+  --plant-feet --leg-articulation-scale 2.0
 
 python -c "from pathlib import Path; from scripts.create_gengar_gameplay_animations import validate_pointer_chain; p=Path(r'extra_characters/Gengar/animations/IDLE_CUSTOM.bin'); validate_pointer_chain(p.read_bytes())"
 

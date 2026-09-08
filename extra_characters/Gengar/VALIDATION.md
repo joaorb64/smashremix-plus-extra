@@ -13,8 +13,8 @@ an animation.
 3. Run `python scripts/create_gengar_gameplay_animations.py`; every output must
    pass its FigaTree pointer-chain validation, every animation named by
    `main.asm` must exist, and `main.asm` must contain no `File.MTWO_` reference.
-4. Regenerate `gengar_runtime.blend` and require 32 runtime joints, 922
-   triangles, 2,766 duplicated rigid vertices, eight generated actions, and
+4. Regenerate `gengar_runtime.blend` and require 32 runtime joints, 1,106
+   triangles, 3,318 duplicated rigid vertices, eight generated actions, and
    the preserved custom idle action.
 5. Run `python scripts/report_gengar_runtime.py`; require the on-disk character
    to match regeneration and inspect both ownership-mismatch lists.

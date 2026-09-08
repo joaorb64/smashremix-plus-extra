@@ -22,7 +22,9 @@ SCALE = 8.25
 LEG_LENGTH_SCALE = 1.30
 RIG_NAME = "GengarRuntimeRig"
 MODEL_ROOT_TRANSFORM = (0, 0, 0, 0, 1520, 0, 4096, 4096, 4096)
-DEFAULT_BODY_TRANSLATION = (58.0, -372.0, 151.0)
+# Deprecated CLI spelling retained for compatibility. These are packed native
+# idle values, not runtime-space translation coordinates.
+DEFAULT_BODY_TRANSLATION = (58, -372, 151)
 
 PARENTS = (
     None, 0, 1, 2, 3, 4, 5, 2, 7, 8, 9, 2, 11, 12, 13, 1,
@@ -60,8 +62,8 @@ EXPECTED_CUT_EDGES = {
     (1, 19): 14, (1, 25): 12,
     (3, 4): 10, (4, 5): 7,
     (11, 12): 10, (12, 13): 7,
-    (19, 20): 11, (20, 21): 12,
-    (25, 26): 11, (26, 27): 11,
+    (19, 20): 14, (20, 21): 21,
+    (25, 26): 14, (26, 27): 22,
 }
 
 # Runtime visual control -> Stadium bind pivot. Cut-loop centroids override
