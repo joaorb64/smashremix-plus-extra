@@ -1,211 +1,222 @@
-# Lessons from Gengar development
+# Lessons from Gengar model development
 
-Git tag `gengar-rigid-pre-cleanup` preserves the complete pre-cleanup files and
-history. The rules below are the useful result of the removed experiments.
+The exploration history is preserved, not erased. Commit
+`98616d7a697463fe22cfb69f2f11c77a3e0b64a7` checkpoints the complete prior
+working state, and tag `gengar-rigid-pre-cleanup` preserves the runtime-tested
+rigid control. The 922- and 1,106-triangle pairs are explicitly legacy
+candidates. Their exact paths, hashes and byte sizes live in
+`model-abi-v1.json` so an old experiment cannot silently become the current
+asset.
 
-## Paths that worked
+## Put the engine ABI before the mesh
 
-- Start with an unchanged, matched native donor pair and prove CSS, spawn,
-  movement, damage, death and respawn before changing visuals.
-- Keep model hierarchy, animations, hidden parts, hurtboxes and auxiliary
-  pointers compatible. Change one layer at a time.
-- Prefer a structurally coherent donor over mixing attractive pieces from
-  unrelated characters.
-- Preserve exact hashes, relocation chains, bounds and expected display-list
-  termination in binary generators.
-- Use the human operator for emulator confirmation. Automate clean launching,
-  capture and input delivery, but not interpretation beyond what is observable.
-- Keep experimental changes inside the character package until shared runtime
-  support is demonstrated to be necessary.
+The fixed contract is Mewtwo's 32-joint engine-facing hierarchy: same indices,
+order, parents, kind/depth descriptors and gameplay-facing meanings. Model
+geometry can use selected joints, but the other joints still service hurtboxes,
+effects, hitboxes, hidden/model parts, slope-foot logic and item attachment.
+Correct relocations alone cannot make a 26-joint replacement compatible with
+32-joint animations and consumers.
 
-## Failed paths to avoid
+Joint 31 is the fixed light-item attachment. The heavy-item attachment is a
+dynamic engine joint 36 / descriptor 32 outside the fixed array; forcing it
+into index 31 would change two separate gameplay contracts.
 
-### Custom Blender animation export
+One machine-readable contract prevents Blender, the binary generator and
+documentation from maintaining subtly different skeletons. Compatibility
+modules should derive from `model-abi-v1.json`; they must not become a second
+source of truth.
 
-Gengar's proven custom-idle path is now a direct Blender-to-FigaTree bake,
-implemented by `scripts/export_gengar_action_figatree.py`. Use the action on
-`GengarRuntimeRig`; do not hand-convert a few visible keyframes or layer pose
-offsets onto a donor animation and call that an import. The exporter evaluates
-the Blender pose at every game sample, discovers animated `jNN_*` bones, and
-writes rotation plus authored local-translation tracks only where needed.
+## Runtime ownership is per triangle
 
-Do not export `PoseBone.location` or Blender's pose-local matrix directly.
-The Blender rig and runtime descriptor have different oriented bind spaces.
-For each sampled joint, first calculate Blender's evaluated deformation as
-`pose_matrix @ blender_bind_matrix^-1`, apply that deformation to the runtime
-bind-world matrix, then recover the runtime local matrix relative to the
-already-converted parent. Finally calculate the animation basis as
-`runtime_bind_local^-1 @ desired_runtime_local`. Export rotation from that
-basis and translation from `desired_runtime_local`. This reproduces the
-evaluated rigid-island motion, including the counter-motion authored to keep
-the feet planted, without applying the model bind rotation twice.
+Smash 64 transforms an entire display-object triangle with one joint. A
+smooth-skinned authoring preview can conceal a tear that the runtime must show.
+The validation scene therefore duplicates corners and assigns every triangle
+fully to exactly one runtime joint, matching the emitted `Vtx` records.
 
-Important timing and loop rules:
+Do not infer anatomical sections directly from Stadium skin weights. Several
+source-bone families influence triangles across most of a limb. First classify
+the limb side while preserving source-triangle lineage. Model ABI v1 creates
+three rigid sections per arm with exact symmetric absolute-source-X clipping:
+upper arm to forearm at `25.443329`, then forearm to hand at `27.6`. It needs
+no source-triangle owner exceptions. The legs are clipped at the two source-Z
+planes. The result has three rigid sections per arm and leg, one consolidated
+body/head/face region and one tongue region.
 
-- Smash evaluates animation at 60 Hz. Read Blender's actual scene FPS and use
-  `source_frame = start + game_frame * source_fps / game_fps`; do not assume
-  the scene is 30 fps. The current custom-idle scene is 24 fps, so its 90-frame
-  action naturally occupies 225 game frames.
-- Derive duration from the action range by default. Use `--game-duration` only
-  when an action intentionally needs a longer hold; never silently truncate.
-- The runtime Blender generator defines the rotation conversion as
-  `game_units / 512.0`. Export with the exact inverse, `radians * 512.0`.
-  The original-game `ftAnimGetTargetValue` decoder independently confirms
-  rotation `/512`, translation `/4`, and scale `/4096`.
-- FigaTree opcode 13 is a relative branch, not a generic `loop` marker. Its
-  signed argument is relative to the argument field itself. To return to the
-  beginning of a track, write `-(bytes_before_opcode_13 + 2)`. Copying a donor
-  value such as `-100` into a larger baked track loops only its final bytes and
-  looks exactly like a frozen animation.
-- Validate every populated track independently: `opcode_13_argument_address +
-  signed_argument` must equal that track's pointer-table start address.
+Triangle clipping also needs a deterministic diagonal rule. For each clipped
+quad, select the diagonal that maximizes the minimum nearest-local integer
+cross squared across its two triangles, then maximize their total cross
+squared, and use the original fan diagonal as the stable tie-break. This makes
+the choice serve the packed runtime mesh, not merely the floating-point source
+preview.
 
-`Action.Idle` is the in-match standing animation. Gengar's entry actions
-`Action.Entry` and `0x006` also use the looping custom idle so the first visible
-pose is consistent. Menu action `0x0` is the CSS idle and intentionally points
-to the separate, non-looping `File.GENGAR_ANIM_IDLE_CUSTOM_CSS`. Do not point
-the CSS entry back at the looping gameplay file.
+Do not weld the source mesh as a cleanup step. A prior weld changed topology
+and obscured provenance. The current candidate performs no global weld, clips
+only the declared arm and leg boundaries, and accounts for every one of the
+680 source triangles. Exact clipping planes and diagonal selection are
+auditable contract decisions, not hidden topology edits.
 
-The repeatable workflow is:
+## A cut is not closed until both owners are capped
 
-```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' `
-  --background '.\extra_characters\Gengar\Gengar_Stadium2_Assets\gengar_runtime_custom_idle.blend' `
-  --python '.\scripts\export_gengar_action_figatree.py' -- `
-  'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM.bin' `
-  --loop --plant-feet --leg-articulation-scale 2.0
+Caps can hide a hole, but only a verified boundary graph proves the interface
+is well formed. For each of the 12 Model ABI v1 interfaces:
 
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' `
-  --background '.\extra_characters\Gengar\Gengar_Stadium2_Assets\gengar_runtime_custom_idle.blend' `
-  --python '.\scripts\export_gengar_action_figatree.py' -- `
-  'GENGAR_IDLE.001' '.\extra_characters\Gengar\animations\IDLE_CUSTOM_CSS.bin' `
-  --plant-feet --leg-articulation-scale 2.0
+- source-space incidence must form one connected degree-2 loop;
+- the loop edge count and centroid must equal the manifest;
+- both owners receive one fan triangle per rim edge;
+- cap winding reverses the adjacent surface edge;
+- the cap inherits its adjacent material and uses the specified UV rule; and
+- the same closure must survive each owner's independent local-s16 transform.
 
-python -c "from pathlib import Path; from scripts.create_gengar_gameplay_animations import validate_pointer_chain; p=Path(r'extra_characters/Gengar/animations/IDLE_CUSTOM.bin'); validate_pointer_chain(p.read_bytes())"
+Pivots come from the exact attachment-loop centroids. Nearby donor or SMD bone
+pivots can look plausible at bind while making a limb orbit, hang or expose a
+socket once rotated.
 
-powershell -ExecutionPolicy Bypass -File `
-  .codex\skills\develop-smash-remix-character\scripts\build-character.ps1 `
-  -Character Gengar
-```
+## Quantization is part of topology
 
-Pointer-chain validation proves structure, not correct playback. A human must
-still verify speed, visible motion, the loop boundary, CSS idle, and in-match
-`Action.Idle` in the emulator.
+Source-space nonzero area does not guarantee a nonzero N64 triangle. Plain
+nearest-integer local quantization collapses 32 triangles in this candidate:
+16 surface triangles and 16 caps. Model ABI v1 records 17 shared-position
+overrides. Fourteen are the exact minimum set that removes those degeneracies;
+three further individually necessary minimum-error overrides prevent distinct
+elbow/wrist rim vertices from merging on the integer lattice. Every override
+moves one coordinate by exactly one unit. The validator proves:
 
-### Captain/Dedede hybrid
+- every repeated owner/source position receives one identical lattice point;
+- the declared overrides are the only differences from nearest rounding;
+- reverting any of the first 14 recreates a degenerate triangle, while
+  reverting any of the other 3 breaks quantized rim topology;
+- the selected output has zero degenerate triangles; and
+- the selected output has minimum integer cross squared one and every
+  quantized owner rim remains a closed degree-2 cycle.
 
-The Stadium visual pair was combined with Captain and Dedede actions,
-animations and custom callbacks. These contracts were incompatible during
-hurtbox and map-collision processing and caused runtime faults. Do not revive
-this package or port Mewtwo specials onto it incrementally.
+An unexplained vertex nudge is not an acceptable fix. A quantization exception
+belongs in the model contract with its source key, nearest value, selected value
+and a test proving necessity and minimality.
 
-### Direct skeleton/model replacement
+## Bind parity comes before animation
 
-GoldenEditor replacements with a 26-joint Gengar hierarchy crashed when used
-with Mewtwo's 32-joint animations and hidden-part expectations. Correct
-relocations alone do not make mismatched skeletons safe.
+Animation must never compensate for a bad model bind. Both high- and low-detail
+descriptor tables, the Blender armature and all representative vertices must
+derive from the same bind-local matrices. Hidden structural joints must be
+checked even when they own no geometry because a visible descendant can still
+inherit their transform.
 
-### Reconstructed articulated body
+The first Model ABI v1 Blender milestone deliberately contains zero actions,
+zero control bones and no IK. That makes bind and geometry parity observable
+without an animation layer masking errors. Add Blender-only controls later,
+but never serialize them as runtime joints.
 
-The early body-plus-jab-arm experiments failed because they combined unsafe
-render state with incomplete triangle ownership. The later production path
-succeeded by preserving Mewtwo's exact 32-joint ABI, emitting self-contained
-display lists and treating triangle ownership as a topology problem.
+## Raw Blender determinism differs from semantic determinism
 
-The Stadium mesh is continuously skinned, but Smash 64 transforms an entire
-triangle with one DObj. Assigning corners or neighboring triangles to many
-runtime joints created large holes as soon as those joints moved. The stable
-design collapses continuous regions into six rigid anatomical islands and
-caps both sides of every welded limb cut loop.
+Repeated Blender processes can produce different raw `.blend` bytes because
+the container includes non-semantic session bookkeeping. During candidacy,
+regenerate in a temporary directory and compare bones, parents, bind matrices,
+mesh triangles, ownership, materials, UVs, quantized positions and stored
+normals. Keep a raw hash as an observation of the checked-in file. Pin that raw
+hash for candidate drift detection alongside the semantic geometry, ownership
+and bind hashes, then reconfirm every pin at freeze. A candidate pin does not
+make an ABI frozen and does not supply runtime evidence.
 
-Blender must preview the same per-triangle ownership as the ROM. A per-vertex
-armature preview can look correct while concealing runtime tearing.
+`character.bin` has a stricter contract: repeated generation must be
+byte-identical. Its relocation chain, descriptor tables, display wrappers and
+decoded `Vtx` payloads are all independently audited.
 
-Pivots must be derived from the actual attachment-loop centroids. Nearby SMD
-bone pivots placed the arms roughly correctly at bind but made them orbit and
-hang during animation. Also neutralize donor transforms on invisible spacer
-joints when visible parent and child geometry no longer share that donor part;
-Mewtwo joint 2 displaced both Gengar arms relative to the joint-1 torso.
+## Articulation must be qualified in stages
 
-The later capped knee/ankle and elbow experiments were also rejected after
-live testing. They looked correct in the custom idle because that action only
-drives joints 19/25 and 3/11. Inherited Mewtwo airborne animations then drove
-the newly visible leg children and folded the feet into the body; fall, shield
-and attack animations similarly distorted forearm geometry on joints 4/12.
-Caps prevent holes, but cannot make an incompatible animation transform
-anatomically correct. Keep complete legs on 19/25 and complete arms on 3/11
-until every action that drives their children has a Gengar-owned replacement.
+Caps and correct bind matrices do not prove that a motion range is
+anatomically useful. The enforced order for this candidate was right arm,
+left-arm mirror, right leg, left-leg mirror, then full-model extremes. A stage
+could not be collected until every earlier stage passed.
 
-Do not fix the spacer mismatch with a short allowlist of visibly broken moves.
-An audit of Gengar's remaining native references found joint-2 rotation tracks
-throughout the donor action surface, including attacks, damage, movement, item
-and menu states. Generate a complete Gengar-owned bank from the canonical
-Mewtwo file table, preserve native timing and all valid limb-root motion, and
-lock joint 2 to Gengar's bind rotation and translation in every file. Enforce
-the boundary by rejecting any
-`File.MTWO_` reference in `main.asm`.
+Attachment continuity is also not collision evidence. Evaluate the exact
+packed pose, use a BVH as the broad phase, and check strict interior
+segment-triangle crossings, positive-area coplanar overlap and supported
+closed-part containment for all visible-owner pairs except declared adjacent
+articulation interfaces and deliberate body/tongue contact. Open-owner pairs
+also require every intermediate packed one-unit step to pass. A pose has not
+passed merely because its seam is closed and a rendered endpoint looks
+plausible.
 
-Owning every animation file is not enough if a custom file omits newly visible
-descendants. The first 19–21/25–27 leg build normalized all donor-derived files,
-but `IDLE_CUSTOM` and `IDLE_CUSTOM_CSS` only contained tracks for 0, 1, 3, 11,
-19, and 25. The CSS path consequently folded the visible feet. Rebuild custom
-FigaTrees with explicit constant bind tracks for 20, 21, 26, and 27 whenever
-those structural joints gain geometry; validate this invariant separately from
-the donor-bank generator.
+That distinction exposed the superseded inward shoulder endpoints: right
+`-25°` and mirrored left `+25°` drove the forearm/hand into the body. Reject
+failed endpoints instead of treating them as approximate limits. The final
+offline envelope is shoulder Z `[-8°, 60°]`, elbow Z `[-45°, 20°]`, and wrist
+Z `[-20°, 30°]` on the right, with sign-mirrored left ranges; hip X
+`[-70°, 70°]`, knee X `[-15°, 120°]`, and ankle X `[-60°, 45°]` on the right,
+again with the declared left mirror.
 
-Once the legs are split, do not retain the old custom idle motion on 19/25.
-Those hip tracks were authored for one-piece rigid legs and tuck the entire new
-descendant chain under the body. For CSS/gameplay idle, replace all six visible
-leg tracks (19–21 and 25–27) with explicit Gengar bind tracks; preserve the
-custom torso and arm motion independently.
+The five reports evaluated 18,415 packed one-unit sweep samples with zero
+failures, including isolated endpoints, chain poses and seven full-model
+diagnostics. This supports the exact status
+`offline-static-and-blender-qualified-runtime-unverified`. It deliberately
+does not set `runtime_qualified`: editor, spawn, runtime mechanics and fighter
+lifecycle remain separate gates.
 
-FigaTree damping must use the target model's bind orientation as its center.
-The first articulated-leg pass damped excursions around each donor track's
-first value, preserving absolute Mewtwo knee/foot rotations near 700–1,000
-angle units. This shortened the legs at rest and folded the feet in air. Give
-visible leg children neutral descriptor rotations and scale every donor key,
-including the first, around that Gengar-local center.
+Earlier articulated experiments folded feet and forearms during inherited
+Mewtwo actions. The lesson is not to keep every limb permanently rigid; it is
+to separate model qualification from animation compatibility. Use small,
+owned mechanical tracks, neutralize non-target geometry channels, return to
+bind between poses, and inspect the runtime before allowing a wider animation
+surface.
 
-The Stadium source leg is extremely compressed: its geometry extends only
-about 12.6 source units below the hip. Lengthen both complete legs as one
-continuous deformation anchored at the exact hip boundary. Moving individual
-child joints opens or corrupts the internal seams; deforming the whole leg
-preserves every shared vertex.
+The runtime animation-lock mask affects geometry roots including joints 3, 11,
+19 and 25 unless the action's enabling flag is set. A diagnostic file can be
+structurally valid yet show no intended motion if its action metadata keeps a
+target locked. Change only the phase-local diagnostic action while qualifying
+ranges; do not reinterpret normal action behavior as model evidence.
 
-Do not equate Stadium leg bone ownership with anatomical sections. Bones 5–9
-and 10–14 each influence triangles spanning nearly the full leg height, so
-mapping individual source bones to upper/lower/foot creates interleaved hanging
-strips. First identify the side from the source bone family, then assign whole
-triangles by geometric height bands. A later geometric-band experiment removed
-those strips but produced the same live CSS and double-jump corruption, proving
-the remaining fault was the child runtime/DObj transform contract rather than
-the cut topology. Keep complete legs on 19/25 for the production model.
+FigaTree pointer-chain validity establishes structure, not visual playback.
+Opcode 13 branches relative to its argument field; every looping track must
+resolve back to its own pointer-table start. Rotation uses runtime units `/512`,
+translation `/4`, and scale `/4096`. These conversion facts remain relevant to
+later animation work, but they are outside the animation-free model-pair gate.
 
-### Multi-jump patching
+## GoldenEditor requires a matched disposable mirror
 
-Kirby's jump selector uses actions `0xDF-0xE3`; current Gengar uses that range
-for Shadow Ball. Attempts to patch setup/selection hooks caused wrong actions,
-teleporting, uncontrolled movement and crashes, then still failed to grant the
-required jumps. Do not retry without live traces of action ID, jumps used,
-maximum jumps and next selected action for both a known-good jumper and
-Gengar. Resolve the action-ID conflict before changing shared jump logic.
+GoldenEditor exposes original-roster slots and caches model state. Mirror the
+fresh Gengar main/model pair into a disposable original slot while preserving
+the target storage contract and offsets. Use the actual file picker; changing
+the visible ROM textbox is not proof that the editor reloaded data. Never edit
+the production ROM, and never treat a successful import or render as gameplay
+evidence.
 
-### Emulator overclaiming
+## Runtime evidence is progressive and build-specific
 
-Reaching CSS, an exit code of zero, or a screenshot of Gengar high in the air
-does not prove match spawn, a move, or multiple jumps. Inspect every transition
-and require user confirmation for gameplay claims.
+Start from a fresh focused build, record the fighter ID and ROM hash from that
+build, restart Project64, and capture one transition at a time. CSS, spawn,
+idle, movement, jump/fall, shield, damage, death and respawn are distinct gates.
+An exit code, responsive emulator, airborne screenshot or prior candidate's
+result cannot substitute for the requested state.
 
-## Stop conditions for future agents
+Static model work should exhaust contract audits, decoded display checks,
+packed-pose collision reports and headless Blender parity before reaching for
+Project64. Under the current workflow preference, emulator-based visual
+confirmation is a last resort for genuinely runtime-only evidence. Leaving a
+live gate pending is more accurate than inferring it from unreliable visual
+automation.
 
-- Do not treat assembly or a ROM build as runtime proof.
-- Do not split a continuous visible surface across independently moving rigid
-  joints without caps or intentional overlap.
-- Do not let Blender use skinning that the runtime representation cannot emit.
-- Preserve the six-island ownership, cut-loop counts and geometric sockets
-  unless a replacement design supplies equivalent closure guarantees.
-- Do not weaken shared validation to accept malformed character data.
-- Do not add a second speculative fix before observing the first change live.
-- After repeated equivalent failures, revert to the last proven gate and
-  record the finding here instead of accumulating another active prototype.
+Keep evidence under ignored `artifacts/`. Do not commit ROMs, logs,
+screenshots, generated build trees, GoldenEditor mirrors or backups. If a
+temporary input harness is used, restore `src/InputDelay.asm` from
+`smashremix/src/InputDelay.asm`, verify equality, rebuild and retest the clean
+ROM.
+
+## Stop conditions
+
+- Do not change the 32-joint topology in place after Model ABI v1 freezes;
+  create an explicit ABI v2.
+- Do not split a visible surface without a contract-pinned, two-owner closed
+  boundary.
+- Do not allow fractional or mixed ownership in the runtime-parity Blender
+  mesh.
+- Do not accept untracked topology changes, unexplained quantization nudges or
+  output-count drift.
+- Do not alter animation to hide a bind, pivot, ownership or cap defect.
+- Keep the enforced qualification order: right arm, left arm, right leg, left
+  leg, then full model.
+- Do not describe offline-qualified ranges as runtime-supported until their
+  live runtime gates pass.
+- Do not treat assembly, GoldenEditor, static rendering or an older ROM as
+  current runtime proof.
+- Do not weaken shared runtime validation to accept malformed character data.
 - Never reuse a fighter ID, ROM hash or screenshot from an older build.

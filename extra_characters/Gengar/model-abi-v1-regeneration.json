@@ -1,0 +1,24 @@
+{
+  "abi": "gengar-model-abi-v1",
+  "blend_container_note": "Blender may rewrite non-semantic session bytes between processes; the canonical hash identifies the checked-in container, while the headless audit and contract semantic hashes prove parity.",
+  "canonical_blend_bytes": 184986,
+  "canonical_blend_container_sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1",
+  "canonical_character_sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7",
+  "contract_definition_sha256": "74eb086bffd8a7e8979e83f48852e2034a3ba86be18f466e62692ae47dbd556a",
+  "contract_sha256": "6a36db7b396aa29cc1c83889b9bce3c0f91646fb6f89ba18db874a0dc52eb3bf",
+  "covered_gates": [
+    "shared_contract_consumption",
+    "paired_candidate_generated",
+    "deterministic_regeneration"
+  ],
+  "deterministic_character_rebuilds": 2,
+  "evidence_kinds": [
+    "paired_generator_audit"
+  ],
+  "generated_character_bytes": 183416,
+  "generated_character_sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7",
+  "passed": true,
+  "schema": "gengar-model-gate-evidence-v1",
+  "semantic_regeneration": "passed",
+  "status": "candidate"
+}

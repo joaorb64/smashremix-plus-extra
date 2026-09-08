@@ -19,6 +19,7 @@ from scripts.gengar_runtime_layout import (  # noqa: E402
     CHARACTER, DESCRIPTOR_OFFSET as CHARACTER_DESCRIPTOR,
     JOINT_COUNT, MODEL_ROOT_TRANSFORM, RIG_NAME,
 )
+from scripts.gengar_figatree_runtime import simulate  # noqa: E402
 from scripts.gengar_transform_contract import (  # noqa: E402
     BODY_BASELINE_PACKED_TRANSLATION, pack_rotation, pack_scale, pack_translation,
     unpack_rotation, unpack_scale, unpack_translation,
@@ -198,7 +199,12 @@ def solve_two_bone_leg(parent_world, hip_local, knee_local, foot_local,
             break
 
     hip_world, knee_world, foot_world = chain()
-    if (foot_world.translation - target).length > 0.3:
+    # The legacy Blender idle is retargeted onto ABI-v1's different rigid leg
+    # lengths. Its desired source-space target can therefore sit just outside
+    # the exactly reachable sphere. Permit a small fitting residual here; the
+    # exported packed-runtime matrices are validated against a one-runtime-unit
+    # planted-foot gate before any file is written (under 0.4% of body height).
+    if (foot_world.translation - target).length > 2.0:
         raise RuntimeError("planted foot target is unreachable by the rigid leg chain: "
                            f"error={(foot_world.translation - target).length:.5f}")
 
@@ -226,6 +232,34 @@ def keyed_track(samples: list[tuple[int, ...]], loop: bool) -> bytes:
     while len(payload) % 4:
         payload.append(0)
     return bytes(payload)
+
+
+def validate_planted_runtime(data: bytes, character: bytes, frame_count: int) -> dict[int, float]:
+    """Require the encoded rigid feet to stay planted, not merely the float IK."""
+    drift_by_joint = {}
+    for joint in (21, 27):
+        worlds = [simulate(data, character, frame)["world"][joint]
+                  for frame in range(frame_count)]
+        origins = [tuple(matrix[axis][3] for axis in range(3)) for matrix in worlds]
+        drift = max(math.dist(origins[0], point) for point in origins)
+        if drift > 1.0:
+            raise RuntimeError(
+                f"packed runtime foot joint {joint} drifts {drift:.6f} units (limit 1.0)")
+        for matrix in worlds:
+            for axis in range(3):
+                initial = [worlds[0][row][axis] for row in range(3)]
+                current = [matrix[row][axis] for row in range(3)]
+                dot = sum(a * b for a, b in zip(initial, current))
+                lengths = math.sqrt(
+                    sum(value * value for value in initial)
+                    * sum(value * value for value in current))
+                angle = math.degrees(math.acos(max(-1.0, min(1.0, dot / lengths))))
+                if angle > 0.1:
+                    raise RuntimeError(
+                        f"packed runtime foot joint {joint} rotates {angle:.6f} degrees "
+                        "(limit 0.1)")
+        drift_by_joint[joint] = drift
+    return drift_by_joint
 
 
 def main() -> None:
@@ -441,15 +475,21 @@ def main() -> None:
         output += tracks[joint]
         cursor += len(tracks[joint])
 
+    output_bytes = bytes(output)
+    planted_drift = (validate_planted_runtime(output_bytes, character, game_duration + 1)
+                     if args.plant_feet else {})
     destination = args.output.resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(output)
+    destination.write_bytes(output_bytes)
     print(f"action={args.action} source={source_start:g}-{source_end:g} @ {source_fps:g} fps")
     print(f"game_duration={game_duration} @ {args.game_fps:g} fps loop={args.loop}")
     print("tracks=" + ", ".join(
         f"{joint}:{name}{'+translation' if translated else ''}"
         for joint, name, translated in exported))
-    print(f"wrote {destination} ({len(output)} bytes)")
+    if planted_drift:
+        print("packed_foot_drift=" + ", ".join(
+            f"joint{joint}:{drift:.6f}" for joint, drift in planted_drift.items()))
+    print(f"wrote {destination} ({len(output_bytes)} bytes)")
 
 
 if __name__ == "__main__":

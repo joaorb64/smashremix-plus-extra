@@ -176,8 +176,10 @@ scope Gengar {
     Character.edit_action_parameters(GENGAR,  Action.ThrownDK,            File.GENGAR_ANIM_THROWN_DK,        -1,                                0x80000000)
     Character.edit_action_parameters(GENGAR,  Action.Thrown1,             File.GENGAR_ANIM_THROWN_1,         -1,                                0x80000000)
     Character.edit_action_parameters(GENGAR,  Action.Thrown2,             File.GENGAR_ANIM_THROWN_2,         -1,                                0x80000000)
-    // Full Gengar-owned articulation gate: elbows, wrists, knees and ankles.
-    Character.edit_action_parameters(GENGAR,  Action.Taunt,               File.GENGAR_ANIM_ARTICULATION_TEST, -1,                           0x00000000)
+    // Model ABI v1 qualification gate: arm-only until its runtime gate passes.
+    // Bit 0 releases Mewtwo's animation-locked roots; the FigaTree explicitly
+    // supplies bind tracks for every released root and compatibility toe tip.
+    Character.edit_action_parameters(GENGAR,  Action.Taunt,               File.GENGAR_ANIM_ARTICULATION_TEST, -1,                           0x00000001)
     Character.edit_action_parameters(GENGAR,  Action.Jab1,                File.GENGAR_ANIM_JAB_1,     Mewtwo.JAB_1,                      0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.Jab2,                0,                          0x80000000,                        0x00000000)
     Character.edit_action_parameters(GENGAR,  Action.DashAttack,          File.GENGAR_ANIM_DASH_ATTACK,      Mewtwo.DASH_ATTACK,                0x40000000)

@@ -16,8 +16,10 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import struct
+import traceback
 from pathlib import Path
 
 import bpy
@@ -28,10 +30,18 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.gengar_mesh_partition import load_partition
+from scripts.gengar_model_contract import (
+    CONTRACT, refuse_frozen_contract_write, refuse_frozen_output_write,
+    refuse_unpaired_canonical_output_write,
+)
+from scripts.gengar_model_geometry import (
+    converted, inverse_affine, local_matrix as tuple_local_matrix,
+    matmul as tuple_matmul, transform,
+)
 from scripts.gengar_runtime_layout import (
-    CHARACTER, CHARACTER_FILE_ID, DESCRIPTOR_OFFSET as DESCRIPTOR,
-    JOINT_COUNT as JOINTS, JOINT_NAMES as NAMES, PARENTS,
-    RUNTIME_BLEND as OUTPUT, RUNTIME_TEXTURES, SCALE, SMD, bone_name,
+    BIND_LOCAL, CHARACTER_FILE_ID, EXPECTED_COUNTS,
+    JOINT_COUNT as JOINTS, MATERIALS, PARENTS,
+    RUNTIME_BLEND as OUTPUT, RUNTIME_TEXTURES, SMD, bone_name,
 )
 
 ACTION_POSES = {
@@ -54,14 +64,17 @@ ACTION_POSES = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--with-diagnostic-actions", action="store_true",
+                        help="legacy-only: include starter pose cycles in a non-canonical scene")
     parser.add_argument("--action-library", type=Path)
     parser.add_argument("--action", action="append", default=[],
                         help="action name to preserve from --action-library")
+    parser.add_argument(
+        "--refresh-runtime-textures",
+        action="store_true",
+        help="explicitly replace checked-in N64 texture encodings (candidate only)",
+    )
     return parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-
-
-def u32(data: bytes, offset: int) -> int:
-    return struct.unpack_from(">I", data, offset)[0]
 
 
 def local_matrix(values: tuple[float, ...]) -> Matrix:
@@ -75,36 +88,37 @@ def local_matrix(values: tuple[float, ...]) -> Matrix:
     )
 
 
-def runtime_bind() -> tuple[list[Matrix], list[Matrix]]:
-    data = CHARACTER.read_bytes()
-    local, world, actual_parents = [], [], []
-    for index in range(JOINTS):
-        offset = DESCRIPTOR + index * 44
-        depth = u32(data, offset) & 0xFFF
-        parent = None if depth == 0 else next(
-            prior for prior in range(index - 1, -1, -1)
-            if (u32(data, DESCRIPTOR + prior * 44) & 0xFFF) == depth - 1
-        )
-        actual_parents.append(parent)
-        matrix = local_matrix(struct.unpack_from(">9f", data, offset + 8))
+def runtime_bind() -> tuple[list[Matrix], list[Matrix], list[tuple]]:
+    """Build Blender and tuple matrices directly from the ABI manifest."""
+    local, world, tuple_world = [], [], []
+    for index, values in enumerate(BIND_LOCAL):
+        matrix = local_matrix(values)
+        tuple_matrix = tuple_local_matrix(values)
+        parent = PARENTS[index]
         local.append(matrix)
         world.append(matrix if parent is None else world[parent] @ matrix)
-    if tuple(actual_parents) != PARENTS:
-        raise RuntimeError("native Mewtwo hierarchy no longer matches the Gengar ABI")
-    return local, world
+        tuple_world.append(
+            tuple_matrix if parent is None else tuple_matmul(tuple_world[parent], tuple_matrix))
+    return local, world, tuple_world
 
 
-def parse_smd():
+def parse_smd(tuple_world):
     vertices, faces, materials, runtime_joints = [], [], [], []
     triangles, partition = load_partition(SMD)
+    inverses = [inverse_affine(matrix) for matrix in tuple_world]
     for triangle in triangles:
         face = []
         for corner in triangle.corners:
-            _owner, x, y, z, nx, ny, nz, u, v = corner
+            owner = triangle.owner
+            packed, _error = converted(corner, inverses[owner], tuple_world[owner])
+            x, y, z, _flag, s, t, nx, ny, nz, _alpha = struct.unpack(
+                ">hhhHhhbbbB", packed)
+            position = transform(tuple_world[owner], (x, y, z))
+            normal = transform(tuple_world[owner], (nx / 127, ny / 127, nz / 127), point=False)
+            normal = Vector(normal).normalized()
             face.append(len(vertices))
-            vertices.append((Vector((x * SCALE, z * SCALE, -y * SCALE)),
-                             Vector((nx, nz, -ny)), (u, 1.0 - v)))
-            runtime_joints.append(triangle.owner)
+            vertices.append((Vector(position), normal, (s / 1024, 1.0 - t / 1024)))
+            runtime_joints.append(owner)
         faces.append(tuple(face))
         materials.append(triangle.material)
     return vertices, faces, materials, runtime_joints, partition
@@ -164,8 +178,15 @@ def import_actions(rig, library: Path, names: list[str]) -> None:
 
 def build() -> None:
     args = parse_args()
+    refuse_frozen_output_write(args.output, "blender")
+    refuse_unpaired_canonical_output_write(args.output, "blender")
+    if args.refresh_runtime_textures:
+        refuse_frozen_contract_write("refresh the canonical runtime textures")
+    if ((args.with_diagnostic_actions or args.action_library)
+            and args.output.resolve() == OUTPUT.resolve()):
+        raise RuntimeError("the canonical Gengar Model ABI v1 scene must remain animation-free")
     clear_scene()
-    _local, world = runtime_bind()
+    _local, world, tuple_world = runtime_bind()
 
     armature = bpy.data.armatures.new("GengarRuntimeArmature")
     rig = bpy.data.objects.new("GengarRuntimeRig", armature)
@@ -178,30 +199,45 @@ def build() -> None:
     for index in range(JOINTS):
         bone = armature.edit_bones.new(bone_name(index))
         bone_names.append(bone.name)
-        head = world[index].translation
-        direction = world[index].to_3x3() @ Vector((0.0, 12.0, 0.0))
-        if direction.length < 0.001:
-            direction = Vector((0.0, 12.0, 0.0))
-        bone.head, bone.tail = head, head + direction.normalized() * 12.0
+        # Establish Blender's +Y bone basis before assigning the runtime
+        # matrix.  A freshly-created EditBone points along +Z; assigning the
+        # matrix first bakes a spurious +90-degree X rotation into every rest
+        # transform.
+        bone.head = (0.0, 0.0, 0.0)
+        bone.tail = (0.0, 12.0, 0.0)
         bone.use_connect = False
+        bones.append(bone)
+    for index, bone in enumerate(bones):
         if PARENTS[index] is not None:
             bone.parent = bones[PARENTS[index]]
-        bones.append(bone)
+        bone.matrix = world[index]
+        bone.length = 12.0
     bpy.ops.object.mode_set(mode="OBJECT")
 
-    source_vertices, faces, material_ids, runtime_joints, partition = parse_smd()
+    source_vertices, faces, material_ids, runtime_joints, partition = parse_smd(tuple_world)
+    if len(faces) != EXPECTED_COUNTS["runtime_triangles"]:
+        raise RuntimeError("runtime triangle count differs from the contract")
+    if len(source_vertices) != EXPECTED_COUNTS["runtime_vertices"]:
+        raise RuntimeError("runtime vertex count differs from the contract")
     mesh = bpy.data.meshes.new("GengarArticulatedMesh")
     mesh.from_pydata([tuple(v[0]) for v in source_vertices], [], faces)
     mesh.update()
+    for polygon in mesh.polygons:
+        polygon.use_smooth = True
+    mesh.normals_split_custom_set([
+        tuple(source_vertices[mesh.loops[loop].vertex_index][1])
+        for loop in range(len(mesh.loops))
+    ])
     model = bpy.data.objects.new("GengarArticulated", mesh)
     bpy.context.collection.objects.link(model)
-    for material in range(6):
+    for material_contract in MATERIALS:
+        material = material_contract["id"]
         mat = bpy.data.materials.new(f"Texture_{material}")
         mat.diffuse_color = (0.35, 0.18, 0.45, 1.0) if material == 0 else (0.8, 0.8, 0.8, 1.0)
         mesh.materials.append(mat)
         image = bpy.data.images.load(str(SMD.parent / f"Texture_{material}.png"), check_existing=False)
-        if tuple(image.size) != (32, 32):
-            raise RuntimeError(f"Texture_{material}.png is not 32x32")
+        if tuple(image.size) != tuple(material_contract["size"]):
+            raise RuntimeError(f"Texture_{material}.png size differs from the contract")
         pixels = list(image.pixels)
         encoded = bytearray()
         rgba_values = []
@@ -214,8 +250,6 @@ def build() -> None:
                 value = ((r >> 3) << 11) | ((g >> 3) << 6) | ((b >> 3) << 1) | (a >= 128)
                 rgba_values.append(int(value))
                 encoded.extend(int(value).to_bytes(2, "big"))
-        RUNTIME_TEXTURES.mkdir(parents=True, exist_ok=True)
-        (RUNTIME_TEXTURES / f"Texture_{material}.rgba16").write_bytes(encoded)
         palette = []
         indexes = []
         for value in rgba_values:
@@ -225,18 +259,45 @@ def build() -> None:
         bits = 4 if len(palette) <= 16 else 8
         if len(palette) > 256:
             raise RuntimeError(f"Texture_{material} has {len(palette)} RGBA5551 colors")
+        expected_bits = int(material_contract["n64_format"].removeprefix("CI"))
+        if bits != expected_bits or len(palette) != material_contract["palette_colors"]:
+            raise RuntimeError(f"Texture_{material} encoding differs from the contract")
         if bits == 4:
             ci = bytes((indexes[i] << 4) | indexes[i + 1] for i in range(0, len(indexes), 2))
         else:
             ci = bytes(indexes)
-        (RUNTIME_TEXTURES / f"Texture_{material}.ci").write_bytes(ci)
-        (RUNTIME_TEXTURES / f"Texture_{material}.palette.rgba16").write_bytes(
-            b"".join(value.to_bytes(2, "big") for value in palette)
-        )
-        (RUNTIME_TEXTURES / f"Texture_{material}.json").write_text(
-            json.dumps({"bits": bits, "colors": len(palette)}, indent=2) + "\n",
-            encoding="ascii",
-        )
+        texture_payloads = {
+            RUNTIME_TEXTURES / f"Texture_{material}.rgba16": bytes(encoded),
+            RUNTIME_TEXTURES / f"Texture_{material}.ci": ci,
+            RUNTIME_TEXTURES / f"Texture_{material}.palette.rgba16":
+                b"".join(value.to_bytes(2, "big") for value in palette),
+        }
+        for texture_path, payload in texture_payloads.items():
+            if args.refresh_runtime_textures:
+                texture_path.parent.mkdir(parents=True, exist_ok=True)
+                texture_path.write_bytes(payload)
+            elif not texture_path.is_file() or texture_path.read_bytes() != payload:
+                raise RuntimeError(
+                    f"runtime texture differs from source encoding: {texture_path}; "
+                    "use --refresh-runtime-textures only for an intentional candidate update"
+                )
+        metadata_path = RUNTIME_TEXTURES / f"Texture_{material}.json"
+        metadata = {"bits": bits, "colors": len(palette)}
+        if args.refresh_runtime_textures:
+            metadata_path.write_text(
+                json.dumps(metadata, indent=2) + "\n", encoding="ascii")
+        else:
+            try:
+                actual_metadata = json.loads(metadata_path.read_text(encoding="ascii"))
+            except (OSError, json.JSONDecodeError) as exc:
+                raise RuntimeError(
+                    f"runtime texture metadata is missing or invalid: {metadata_path}"
+                ) from exc
+            if actual_metadata != metadata:
+                raise RuntimeError(
+                    f"runtime texture metadata differs from source encoding: {metadata_path}; "
+                    "use --refresh-runtime-textures only for an intentional candidate update"
+                )
     for polygon, material in zip(mesh.polygons, material_ids):
         polygon.material_index = material
     uv = mesh.uv_layers.new(name="UVMap")
@@ -250,23 +311,35 @@ def build() -> None:
     modifier = model.modifiers.new("RuntimeArmature", "ARMATURE")
     modifier.object = rig
     model.parent = rig
-    create_editable_actions(rig, bone_names)
+    if args.with_diagnostic_actions:
+        create_editable_actions(rig, bone_names)
     if args.action_library:
         import_actions(rig, args.action_library.resolve(), args.action)
 
     rig["gengar_runtime_joint_count"] = JOINTS
     rig["gengar_character_source_file"] = CHARACTER_FILE_ID
     model["source_smd"] = str(SMD)
-    bpy.context.scene["gengar_export_contract"] = "mewtwo32-rigid-v1"
-    bpy.context.scene["gengar_partition"] = str(partition)
+    bpy.context.scene["gengar_export_contract"] = CONTRACT["abi"]
+    bpy.context.scene["gengar_contract_path"] = str(
+        Path("extra_characters/Gengar/model-abi-v1.json"))
+    bpy.context.scene["gengar_runtime_triangles"] = len(faces)
+    bpy.context.scene["gengar_runtime_vertices"] = len(source_vertices)
     bpy.context.scene.frame_start = 0
-    bpy.context.scene.frame_end = 89
+    bpy.context.scene.frame_end = 0
     args.output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(args.output.resolve()))
     print(f"wrote {args.output.resolve()}")
     print(f"runtime joints: {JOINTS}; triangles: {len(faces)}; vertices: {len(source_vertices)}; "
-          f"actions: {len(ACTION_POSES)}")
+          f"actions: {len(bpy.data.actions)}")
 
 
 if __name__ == "__main__":
-    build()
+    try:
+        build()
+    except BaseException:
+        # Blender normally reports --python exceptions while returning exit 0,
+        # which would let a missing half of the canonical pair look successful.
+        traceback.print_exc()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(1)

@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import struct
 import sys
 from collections import defaultdict
@@ -22,11 +21,18 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from SSB import N64, SSBtbl  # noqa: E402
 from scripts.gengar_mesh_partition import load_partition  # noqa: E402
+from scripts.gengar_model_contract import (  # noqa: E402
+    CONTRACT, refuse_frozen_output_write, refuse_unpaired_canonical_output_write,
+)
+from scripts.gengar_model_geometry import (  # noqa: E402
+    converted, inverse_affine, local_matrix, matmul, transform,
+)
 from scripts.gengar_runtime_layout import (  # noqa: E402
-    CHARACTER as OUTPUT, CHARACTER_FILE_ID as BASE_FILE_ID,
-    DESCRIPTOR_OFFSET as HIGH_DESC, JOINT_COUNT,
-    LOW_DESCRIPTOR_OFFSET as LOW_DESC, PACKAGE, PARENTS as EXPECTED_PARENTS,
-    RUNTIME_PIVOT_SOURCE, RUNTIME_TEXTURES as TEXTURES, SCALE, SMD,
+    BIND_LOCAL, CHARACTER as OUTPUT, CHARACTER_FILE_ID as BASE_FILE_ID,
+    DESCRIPTOR_OFFSET as HIGH_DESC, DESCRIPTOR_STRIDE, JOINT_COUNT,
+    LOW_DESCRIPTOR_OFFSET as LOW_DESC, MATERIALS,
+    PACKAGE, PARENTS as EXPECTED_PARENTS,
+    RUNTIME_TEXTURES as TEXTURES, SMD,
 )
 
 ROM = ROOT / "smashremix/roms/original.z64"
@@ -62,111 +68,51 @@ def chain(data: bytes | bytearray, head: int) -> list[int]:
     return result
 
 
-def matmul(a, b):
-    return tuple(tuple(sum(a[r][k] * b[k][c] for k in range(4)) for c in range(4)) for r in range(4))
-
-
-def local_matrix(values):
-    tx, ty, tz, rx, ry, rz, sx, sy, sz = values
-    cx, xx, cy, yy, cz, zz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
-    xm = ((1, 0, 0, 0), (0, cx, -xx, 0), (0, xx, cx, 0), (0, 0, 0, 1))
-    ym = ((cy, 0, yy, 0), (0, 1, 0, 0), (-yy, 0, cy, 0), (0, 0, 0, 1))
-    zm = ((cz, -zz, 0, 0), (zz, cz, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
-    sm = ((sx, 0, 0, 0), (0, sy, 0, 0), (0, 0, sz, 0), (0, 0, 0, 1))
-    tm = ((1, 0, 0, tx), (0, 1, 0, ty), (0, 0, 1, tz), (0, 0, 0, 1))
-    return matmul(tm, matmul(zm, matmul(ym, matmul(xm, sm))))
-
-
-def transform(matrix, vector, point=True):
-    values = (*vector, 1 if point else 0)
-    return tuple(sum(matrix[r][k] * values[k] for k in range(4)) for r in range(3))
-
-
-def inverse_affine(matrix):
-    a = [list(row) + [1.0 if r == c else 0.0 for c in range(4)] for r, row in enumerate(matrix)]
-    for column in range(4):
-        pivot = max(range(column, 4), key=lambda row: abs(a[row][column]))
-        if abs(a[pivot][column]) < 1e-9:
-            raise RuntimeError("singular bind matrix")
-        a[column], a[pivot] = a[pivot], a[column]
-        scale = a[column][column]
-        a[column] = [value / scale for value in a[column]]
-        for row in range(4):
-            if row == column:
-                continue
-            factor = a[row][column]
-            a[row] = [a[row][i] - factor * a[column][i] for i in range(8)]
-    return tuple(tuple(a[row][4:]) for row in range(4))
-
-
-def bind_matrices(data: bytes):
-    local, world, parents = [], [], []
+def descriptor_parents(data: bytes | bytearray, head: int) -> tuple[int | None, ...]:
+    parents = []
     for index in range(JOINT_COUNT):
-        offset = HIGH_DESC + index * 44
+        offset = head + index * DESCRIPTOR_STRIDE
         depth = u32(data, offset) & 0xFFF
         parent = None if depth == 0 else next(
             prior for prior in range(index - 1, -1, -1)
-            if (u32(data, HIGH_DESC + prior * 44) & 0xFFF) == depth - 1
+            if (u32(data, head + prior * DESCRIPTOR_STRIDE) & 0xFFF) == depth - 1
         )
         parents.append(parent)
-        matrix = local_matrix(struct.unpack_from(">9f", data, offset + 8))
+    return tuple(parents)
+
+
+def descriptor_bind_values(data: bytes | bytearray, head: int) -> tuple[tuple[float, ...], ...]:
+    return tuple(
+        struct.unpack_from(">9f", data, head + index * DESCRIPTOR_STRIDE + 8)
+        for index in range(JOINT_COUNT)
+    )
+
+
+def apply_contract_bind(data: bytearray) -> None:
+    """Install the manifest bind in both descriptors without altering topology."""
+    for head in (HIGH_DESC, LOW_DESC):
+        if descriptor_parents(data, head) != EXPECTED_PARENTS:
+            raise RuntimeError(f"Mewtwo hierarchy changed at descriptor 0x{head:X}")
+        for index, values in enumerate(BIND_LOCAL):
+            struct.pack_into(">9f", data, head + index * DESCRIPTOR_STRIDE + 8, *values)
+    high = descriptor_bind_values(data, HIGH_DESC)
+    low = descriptor_bind_values(data, LOW_DESC)
+    if high != low or high != tuple(tuple(values) for values in BIND_LOCAL):
+        raise RuntimeError("contract bind did not round-trip through both descriptors")
+
+
+def bind_matrices(data: bytes | bytearray):
+    local, world = [], []
+    if descriptor_parents(data, HIGH_DESC) != EXPECTED_PARENTS:
+        raise RuntimeError("Mewtwo high-detail hierarchy changed")
+    if descriptor_parents(data, LOW_DESC) != EXPECTED_PARENTS:
+        raise RuntimeError("Mewtwo low-detail hierarchy changed")
+    for index, values in enumerate(descriptor_bind_values(data, HIGH_DESC)):
+        parent = EXPECTED_PARENTS[index]
+        matrix = local_matrix(values)
         local.append(matrix)
         world.append(matrix if parent is None else matmul(world[parent], matrix))
-    if tuple(parents) != EXPECTED_PARENTS:
-        raise RuntimeError("Mewtwo hierarchy changed")
     return world
-
-
-def source_pivots():
-    lines = SMD.read_text(encoding="utf-8").splitlines()
-    node_start = lines.index("nodes") + 1
-    node_end = lines.index("end", node_start)
-    parents = {int(row.split()[0]): int(row.split()[-1]) for row in lines[node_start:node_end]}
-    pose_start = lines.index("time 0") + 1
-    pose_end = lines.index("end", pose_start)
-    values = {int(row.split()[0]): tuple(float(x) for x in row.split()[1:]) for row in lines[pose_start:pose_end]}
-    world = {}
-    for index in sorted(values):
-        tx, ty, tz, rx, ry, rz = values[index]
-        matrix = local_matrix((tx, ty, tz, rx, ry, rz, 1.0, 1.0, 1.0))
-        world[index] = matrix if parents[index] < 0 else matmul(world[parents[index]], matrix)
-    # Stadium's authored forward axis is opposite Smash's CSS/gameplay view.
-    # This is a proper 180-degree turn around runtime Y (determinant +1), so
-    # triangle winding remains intact.
-    return {index: (matrix[0][3] * SCALE, matrix[2][3] * SCALE, -matrix[1][3] * SCALE)
-            for index, matrix in world.items()}
-
-
-def retarget_visual_pivots(data: bytearray, partition: dict) -> None:
-    pivots = source_pivots()
-    # Welded limb geometry must rotate around the center of its actual cut
-    # loop, not merely the nearest authored SMD bone. Otherwise a correct arm
-    # swings around a point above/inside its shoulder and appears to hang or
-    # detach. These loop centers are symmetric geometry-derived sockets.
-    socket_pivots = {}
-    for pair, centroid in partition["cut_centroids"].items():
-        # Ownership pairs are emitted in parent-side/child-side runtime order.
-        # Structural spacer joints may sit between those visible controls, so
-        # direct parent lookup is insufficient for shoulder cuts.
-        child = max(pair)
-        socket_pivots[child] = (
-            centroid[0] * SCALE, centroid[2] * SCALE, -centroid[1] * SCALE)
-    for head in (HIGH_DESC, LOW_DESC):
-        world = []
-        for index in range(JOINT_COUNT):
-            offset = head + index * 44
-            values = list(struct.unpack_from(">9f", data, offset + 8))
-            parent = EXPECTED_PARENTS[index]
-            if index in RUNTIME_PIVOT_SOURCE:
-                desired = socket_pivots.get(index, pivots[RUNTIME_PIVOT_SOURCE[index]])
-                if parent is None:
-                    local_translation = desired
-                else:
-                    local_translation = transform(inverse_affine(world[parent]), desired)
-                values[0:3] = local_translation
-                struct.pack_into(">3f", data, offset + 8, *local_translation)
-            local = local_matrix(tuple(values))
-            world.append(local if parent is None else matmul(world[parent], local))
 
 
 def parse_smd():
@@ -175,21 +121,6 @@ def parse_smd():
     for triangle in triangles:
         owned[triangle.owner][triangle.material].append(triangle.corners)
     return owned, partition
-
-
-def converted(corner, inverse, bind):
-    _joint, x, y, z, nx, ny, nz, u, v = corner
-    source = (x * SCALE, z * SCALE, -y * SCALE)
-    local = transform(inverse, source)
-    normal = transform(inverse, (nx, nz, -ny), point=False)
-    length = math.sqrt(sum(value * value for value in normal)) or 1.0
-    normal = tuple(value / length for value in normal)
-    xyz = tuple(max(-32768, min(32767, round(value))) for value in local)
-    rebuilt = transform(bind, xyz)
-    error = max(abs(rebuilt[i] - source[i]) for i in range(3))
-    st = (round(u * 1024), round((1.0 - v) * 1024))
-    n = tuple(max(-127, min(127, round(value * 127))) for value in normal)
-    return struct.pack(">hhhHhhbbbB", *xyz, 0, *st, *n, 255), error
 
 
 def command(w0, w1):
@@ -208,9 +139,13 @@ def wrappers(data: bytes, joint: int):
 def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, dict]:
     table = SSBtbl.fromROM(N64(ROM.read_bytes()))
     baseline = table[BASE_FILE_ID].extract("data")
+    donor = CONTRACT["provenance"]["runtime_donor"]
+    if len(baseline) != donor["bytes"] or sha256(baseline) != donor["sha256"]:
+        raise RuntimeError(
+            f"Mewtwo donor resource 0x{BASE_FILE_ID:X} does not match the pinned contract")
     baseline = bytearray(baseline)
     owned, partition = parse_smd()
-    retarget_visual_pivots(baseline, partition)
+    apply_contract_bind(baseline)
     baseline = bytes(baseline)
     binds = bind_matrices(baseline)
     populated = sorted(owned)
@@ -218,11 +153,15 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
     original_fields = chain(baseline, RELOCATION_HEAD)
     data = bytearray(baseline)
     texture_info = {}
-    for material in range(6):
+    for material_contract in MATERIALS:
+        material = material_contract["id"]
         metadata = json.loads((TEXTURES / f"Texture_{material}.json").read_text(encoding="ascii"))
         bits, colors = metadata["bits"], metadata["colors"]
         indexes = (TEXTURES / f"Texture_{material}.ci").read_bytes()
         palette = (TEXTURES / f"Texture_{material}.palette.rgba16").read_bytes()
+        expected_bits = int(material_contract["n64_format"].removeprefix("CI"))
+        if bits != expected_bits or colors != material_contract["palette_colors"]:
+            raise RuntimeError(f"texture {material} metadata differs from the model contract")
         if bits not in (4, 8) or len(indexes) != (512 if bits == 4 else 1024) or len(palette) != colors * 2:
             raise RuntimeError(f"invalid generated indexed texture {material}")
         align(data)
@@ -247,7 +186,7 @@ def build(*, hide_generated: bool = False, flat: bool = False) -> tuple[bytes, d
         inverse = inverse_affine(binds[joint])
         batches = []
         max_error = 0.0
-        for material in range(6):
+        for material in range(len(MATERIALS)):
             triangles = owned[joint][material]
             for first in range(0, len(triangles), 10):
                 group = triangles[first:first + 10]
@@ -394,13 +333,20 @@ def main() -> None:
     parser.add_argument("--flat", action="store_true",
                         help="diagnostic: render all articulated parts with self-contained primitive colors")
     args = parser.parse_args()
+    refuse_frozen_output_write(args.output, "character")
+    refuse_unpaired_canonical_output_write(args.output, "character")
     candidate, info = build(hide_generated=args.hide_generated, flat=args.flat)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(candidate)
     print(f"wrote {args.output} bytes=0x{len(candidate):X} sha256={sha256(candidate)}")
     print(f"populated runtime joints: {info['populated']}")
     print(f"triangles: {info['triangles']}")
-    print(f"partition: {info['partition']}")
+    partition = info["partition"]
+    print(
+        "partition: "
+        f"surface={partition['source_triangles']} caps={partition['cap_triangles']} "
+        f"total={partition['total_triangles']} cut_edges={partition['cut_edges']}"
+    )
     print(f"maximum errors: {info['errors']}")
     print(f"relocations: {info['relocations']}; native displays hidden: {info['native_displays_hidden']}")
     print(f"tongue displays: hidden=0x{info['tongue_hidden_display']:X} "

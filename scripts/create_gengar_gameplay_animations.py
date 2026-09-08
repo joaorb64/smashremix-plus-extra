@@ -23,6 +23,7 @@ from scripts.gengar_runtime_layout import (  # noqa: E402
     DESCRIPTOR_OFFSET as DESCRIPTOR, JOINT_COUNT,
     VISIBLE_CHILD_JOINTS,
 )
+from scripts.export_gengar_animations import generate_qualification_animation  # noqa: E402
 
 ROM = ROOT / "smashremix/roms/original.z64"
 SOURCES = {
@@ -346,6 +347,14 @@ def main() -> None:
               f"motion-factor={'native' if factor is None else f'{factor:.2f}'} "
               f"authored-values={authored:3} "
               f"sha256={hashlib.sha256(data).hexdigest()}")
+    # This package-local diagnostic is authored from the Model ABI contract,
+    # not retargeted from Mewtwo. Keep the package Taunt on the arm-only gate;
+    # the leg exporter is enabled explicitly only after the arm runtime gate.
+    qualification = generate_qualification_animation()
+    print(f"ARTICULATION_TEST bytes={qualification['bytes']:5} "
+          f"frames={qualification['frames']:3} "
+          f"stages={' -> '.join(qualification['stages'])} "
+          f"sha256={qualification['sha256']}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3377 @@
+{
+  "abi": "gengar-model-abi-v1",
+  "status": "candidate",
+  "description": "Immutable 32-joint runtime skeleton and rigid Gengar geometry contract shared by Blender and character.bin generation.",
+  "phase_gates": {
+    "schema_version": 1,
+    "freeze_policy": {
+      "required_gate_status": "passed",
+      "require_all_required_gates": true,
+      "require_pinned_outputs": true
+    },
+    "phases": [
+      {
+        "phase": 0,
+        "name": "Preserve and isolate the experiments",
+        "gates": [
+          {
+            "id": "experiment_checkpoint_preserved",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "git_checkpoint",
+                "reference": "codex/gengar-model-foundation-experiments-20260908@98616d7a697463fe22cfb69f2f11c77a3e0b64a7",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The pre-rebuild dirty state is preserved on the dedicated checkpoint branch."
+          },
+          {
+            "id": "candidate_and_control_provenance_recorded",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "manifest_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The rigid control and the 922- and 1,106-triangle candidates have distinct labels, hashes, and provenance."
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "name": "Freeze the engine-facing skeleton",
+        "gates": [
+          {
+            "id": "runtime_skeleton_immutable_32_joint",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "static_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Both descriptor tables preserve the pinned 32-joint Mewtwo topology, order, parents, and kind/depth words."
+          },
+          {
+            "id": "joint_roles_classified",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "static_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Every runtime joint has a stable name, parent, and one model-contract classification."
+          }
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Write the model contract",
+        "gates": [
+          {
+            "id": "model_contract_complete",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "static_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The manifest pins joint transforms, ownership, pivots, channels, ranges, boundaries, cap policy, counts, and materials."
+          },
+          {
+            "id": "shared_contract_consumption",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "paired_generator_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-regeneration.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The runtime and Blender builders consume the same loaded Model ABI v1 contract."
+          }
+        ]
+      },
+      {
+        "phase": 3,
+        "name": "Rebuild one canonical model candidate",
+        "gates": [
+          {
+            "id": "paired_candidate_generated",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "paired_generator_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-regeneration.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "A fresh candidate character.bin and Blender scene are generated from the same source partition and contract."
+          },
+          {
+            "id": "blender_runtime_geometry_parity",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "semantic_parity_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-blender-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Both outputs contain the same 1,424 triangles, 4,272 rigid vertices, material assignments, and triangle owners."
+          },
+          {
+            "id": "animation_free_validation_scene",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "headless_blender_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-blender-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The canonical scene has one mesh and exactly 32 runtime bones, with no actions, constraints, or control shapes."
+          }
+        ]
+      },
+      {
+        "phase": 4,
+        "name": "Prove the bind pose",
+        "gates": [
+          {
+            "id": "static_bind_topology_and_closure",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "static_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Source lineage, one-owner topology, relocation closure, quantized triangles, articulation rims, and caps pass the strict audit."
+          },
+          {
+            "id": "blender_runtime_bind_parity",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "headless_blender_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-blender-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The canonical Blender armature and the packed runtime descriptors match the contract within audited float tolerances."
+          },
+          {
+            "id": "goldeneditor_model_intact",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "The matched editor mirror and preflight exist, but the real GoldenEditor model-picker intactness gate still requires manual completion."
+          },
+          {
+            "id": "css_and_spawn_model_intact",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "A CSS smoke image is not sufficient evidence for both CSS integrity and a clean match spawn."
+          }
+        ]
+      },
+      {
+        "phase": 5,
+        "name": "Qualify one arm",
+        "gates": [
+          {
+            "id": "right_arm_blender_mechanical",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "strict_collision_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-qualification.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "All isolated right-arm extrema and the shoulder/elbow combination pass deterministic Blender matrix, attachment, proper-crossing, coplanar-overlap, supported-containment, and swept-open-pair gates. Runtime qualification remains separate."
+          },
+          {
+            "id": "right_arm_runtime_mechanical",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "Runtime shoulder, elbow, wrist, combined, and range qualification has not been completed."
+          }
+        ]
+      },
+      {
+        "phase": 6,
+        "name": "Qualify one leg",
+        "gates": [
+          {
+            "id": "right_leg_attachment_preview",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "deterministic_blender_preview",
+                "reference": "extra_characters/Gengar/model-abi-v1-qualification.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The ordered right-leg Blender stage passes pose-matrix inheritance, ownership, cap-center continuity, range, and attachment checks. This is offline evidence, not runtime qualification."
+          },
+          {
+            "id": "right_leg_collision_qualification",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "strict_collision_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-qualification.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Every isolated right-leg endpoint and both chain poses pass deterministic proper-crossing, coplanar-overlap, supported-containment, and swept-open-pair gates. Runtime qualification remains separate."
+          },
+          {
+            "id": "right_leg_runtime_mechanical",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "Runtime hip, knee, ankle, whole-chain, crouch, and airborne qualification has not been completed."
+          },
+          {
+            "id": "mirrored_limbs_blender_mechanical",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "strict_collision_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-qualification.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The mirrored left-arm and left-leg pose sets pass the same deterministic matrix, attachment, range, collision, coplanar, containment, and swept-path gates as their right-side counterparts."
+          }
+        ]
+      },
+      {
+        "phase": 7,
+        "name": "Full-model runtime qualification",
+        "gates": [
+          {
+            "id": "full_model_blender_mechanical",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "strict_collision_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-qualification.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "All seven full-model diagnostics, including combined and maximum-supported articulation, pass deterministic matrix, range, attachment, collision, coplanar, containment, and swept-path gates. Runtime qualification remains separate."
+          },
+          {
+            "id": "full_model_runtime_diagnostics",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "Bind, arm, elbow, crouch, raised-leg, combined, and maximum-articulation poses remain unqualified in runtime."
+          },
+          {
+            "id": "runtime_lifecycle",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "Entry, idle, ground movement, jump/fall, shield, damage, death, and respawn gates remain live-only work."
+          }
+        ]
+      },
+      {
+        "phase": 8,
+        "name": "Freeze Gengar Model ABI v1",
+        "gates": [
+          {
+            "id": "output_hashes_pinned",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "static_model_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-static-audit.json",
+                "outcome": "passed"
+              },
+              {
+                "kind": "headless_blender_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-blender-audit.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "The matched 1,424-triangle character and animation-free Blender pair plus all three semantic payload hashes are pinned below."
+          },
+          {
+            "id": "model_regression_suite",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "test_suite",
+                "reference": "extra_characters/Gengar/model-abi-v1-regression-evidence.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "Regression coverage protects hierarchy, bind data, topology, ownership, caps, quantization, and generated outputs."
+          },
+          {
+            "id": "deterministic_regeneration",
+            "required_for_freeze": true,
+            "status": "passed",
+            "evidence": [
+              {
+                "kind": "paired_generator_audit",
+                "reference": "extra_characters/Gengar/model-abi-v1-regeneration.json",
+                "outcome": "passed"
+              }
+            ],
+            "note": "character.bin regenerates byte-identically and the Blender output regenerates with identical audited semantics."
+          },
+          {
+            "id": "abi_v1_frozen_and_tagged",
+            "required_for_freeze": true,
+            "status": "pending",
+            "evidence": [],
+            "note": "The ABI remains a candidate and no freeze tag may be created while required gates are pending or failed."
+          }
+        ]
+      }
+    ]
+  },
+  "runtime_abi": {
+    "donor": "Mewtwo",
+    "character_resource_id": 2940,
+    "joint_count": 32,
+    "descriptor": {
+      "stride_bytes": 44,
+      "high_offset": 17104,
+      "low_offset": 35016,
+      "fields": [
+        "kind_and_depth",
+        "display_wrapper",
+        "translation_xyz",
+        "rotation_xyz_radians",
+        "scale_xyz"
+      ],
+      "kind_depth_words": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        5,
+        6,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1
+      ]
+    },
+    "model_root": {
+      "bind_orientation_radians": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_to_runtime_axes": [
+        "x",
+        "z",
+        "-y"
+      ],
+      "animation_baseline_packed": [
+        0,
+        0,
+        0,
+        0,
+        1520,
+        0,
+        4096,
+        4096,
+        4096
+      ]
+    },
+    "body": {
+      "joint": 1,
+      "bind_world_position": [
+        0.0,
+        255.41999053955078,
+        -12.62258529663086
+      ],
+      "source_mesh_scale": 8.25,
+      "leg_length_scale_below_hip": 1.3
+    },
+    "joints": [
+      {
+        "index": 0,
+        "name": "model_root",
+        "parent": null,
+        "bind_local": {
+          "translation": [
+            0.0,
+            359.4036865234375,
+            23.33271026611328
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "invisible_structural",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          359.4036865234375,
+          23.33271026611328
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_y",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 1,
+        "name": "body",
+        "parent": 0,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -103.98369598388672,
+            -35.95529556274414
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "consolidated_body_head_face",
+        "pivot_runtime_world": [
+          0.0,
+          255.41999053955078,
+          -12.62258529663086
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -35,
+            35
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -35,
+            35
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "name": "chest",
+        "parent": 1,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -2.9145330699975602e-06,
+            1.8266817960466142e-06
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "structural_role": "arm_parent_spacer",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          255.4199876250177,
+          -12.622583469949063
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "name": "arm_r_socket",
+        "parent": 2,
+        "bind_local": {
+          "translation": [
+            168.73312377929688,
+            62.31098937988281,
+            74.34834289550781
+          ],
+          "rotation_radians": [
+            -1.570796251296997,
+            0.0,
+            -1.5707963705062866
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_upper_arm",
+        "pivot_runtime_world": [
+          168.73312377929688,
+          317.7309770049005,
+          61.72575942555875
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -8,
+            60
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "name": "arm_r",
+        "parent": 3,
+        "bind_local": {
+          "translation": [
+            74.25749969482422,
+            15.065779685974121,
+            41.17434310913086
+          ],
+          "rotation_radians": [
+            -0.0,
+            -1.5707963705062866,
+            -0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_forearm",
+        "pivot_runtime_world": [
+          209.90746477996376,
+          243.47347551028855,
+          46.65998284816109
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -45,
+            20
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "name": "hand_r",
+        "parent": 4,
+        "bind_local": {
+          "translation": [
+            17.79253578186035,
+            -3.1529338359832764,
+            -8.890519142150879
+          ],
+          "rotation_radians": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_hand",
+        "pivot_runtime_world": [
+          227.70000032378417,
+          234.58295636813767,
+          49.812918027443466
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -20,
+            30
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "name": "hand_r_tip",
+        "parent": 5,
+        "bind_local": {
+          "translation": [
+            -20.542499542236328,
+            -2.9707508087158203,
+            -43.74457550048828
+          ],
+          "rotation_radians": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          207.15750055726247,
+          190.83838086764942,
+          52.78366728524386
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "name": "head",
+        "parent": 2,
+        "bind_local": {
+          "translation": [
+            0.0,
+            1.6489948393427767e-05,
+            -5.758539600719814e-07
+          ],
+          "rotation_radians": [
+            0.07562464475631714,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          255.4200041149661,
+          -12.622584045803023
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "name": "face_anchor",
+        "parent": 7,
+        "bind_local": {
+          "translation": [
+            0.0,
+            44.171817779541016,
+            189.3329315185547
+          ],
+          "rotation_radians": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          285.16097913313484,
+          179.50649456627838
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "name": "jaw",
+        "parent": 8,
+        "bind_local": {
+          "translation": [
+            0.0,
+            1.860038423728838e-06,
+            -1.1134947044411092e-06
+          ],
+          "rotation_radians": [
+            -4.5257792472839355,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          285.16098107198434,
+          179.50649359649694
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "name": "face_detail",
+        "parent": 9,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -229.31759643554688,
+            70.21871185302734
+          ],
+          "rotation_radians": [
+            -1.2925688028335571,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          276.7909333666193,
+          -60.17489873650152
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "name": "arm_l_socket",
+        "parent": 2,
+        "bind_local": {
+          "translation": [
+            -168.89266967773438,
+            62.30282974243164,
+            74.11449432373047
+          ],
+          "rotation_radians": [
+            -1.5707958936691284,
+            0.0,
+            -1.5707963705062866
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_upper_arm",
+        "pivot_runtime_world": [
+          -168.89266967773438,
+          317.72281736744935,
+          61.491910853781405
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -60,
+            8
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "name": "arm_l",
+        "parent": 11,
+        "bind_local": {
+          "translation": [
+            74.64752960205078,
+            16.129497528076172,
+            -41.01479721069336
+          ],
+          "rotation_radians": [
+            0.0,
+            1.5707963705062866,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_forearm",
+        "pivot_runtime_world": [
+          -209.90746316527012,
+          243.07528955821212,
+          45.3623955611412
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -20,
+            45
+          ]
+        }
+      },
+      {
+        "index": 13,
+        "name": "hand_l",
+        "parent": 12,
+        "bind_local": {
+          "translation": [
+            17.79253578186035,
+            -2.1415305137634277,
+            8.883633613586426
+          ],
+          "rotation_radians": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_hand",
+        "pivot_runtime_world": [
+          -227.70000065131273,
+          234.1916575000987,
+          47.50391836849853
+        ],
+        "permitted_animation_channels": [
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            -30,
+            20
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "name": "hand_l_tip",
+        "parent": 13,
+        "bind_local": {
+          "translation": [
+            -20.701862335205078,
+            -3.572777509689331,
+            43.412899017333984
+          ],
+          "rotation_radians": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          -206.998143658848,
+          190.7787566729506,
+          51.076704844696735
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 15,
+        "name": "tongue_base",
+        "parent": 1,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -7.5735321044921875,
+            59.70069122314453
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "tongue",
+        "default_visibility": "hidden",
+        "pivot_runtime_world": [
+          0.0,
+          247.8464584350586,
+          47.07810592651367
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -45,
+            45
+          ],
+          "y": [
+            -30,
+            30
+          ],
+          "z": [
+            -30,
+            30
+          ]
+        }
+      },
+      {
+        "index": 16,
+        "name": "tongue_mid",
+        "parent": 15,
+        "bind_local": {
+          "translation": [
+            0.0,
+            8.019967079162598,
+            -64.44512176513672
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          255.8664255142212,
+          -17.367015838623047
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "name": "tongue_tip",
+        "parent": 16,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -15.527888298034668,
+            102.78636932373047
+          ],
+          "rotation_radians": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          240.33853721618652,
+          85.41935348510742
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 18,
+        "name": "tongue_end",
+        "parent": 17,
+        "bind_local": {
+          "translation": [
+            0.0,
+            -10.706403732299805,
+            110.3158187866211
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          0.0,
+          229.63213348388672,
+          195.73517227172852
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "name": "upper_leg_l",
+        "parent": 1,
+        "bind_local": {
+          "translation": [
+            126.1539077758789,
+            -153.16500854492188,
+            56.38386154174805
+          ],
+          "rotation_radians": [
+            -1.5707958936691284,
+            0.0,
+            -1.5707963705062866
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_upper_leg",
+        "pivot_runtime_world": [
+          126.1539077758789,
+          102.2549819946289,
+          43.76127624511719
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -70,
+            70
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "name": "lower_leg_l",
+        "parent": 19,
+        "bind_local": {
+          "translation": [
+            73.3799819946289,
+            2.161452531814575,
+            10.897096633911133
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_lower_leg",
+        "pivot_runtime_world": [
+          137.05100213842877,
+          28.874999523672788,
+          41.599828433116166
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -120,
+            15
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 21,
+        "name": "foot_l",
+        "parent": 20,
+        "bind_local": {
+          "translation": [
+            20.625,
+            2.546792984008789,
+            1.0433417558670044
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0872664600610733
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "left_foot",
+        "pivot_runtime_world": [
+          138.09434409582994,
+          8.249999478066842,
+          39.05303590100581
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -45,
+            60
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 22,
+        "name": "toe_l",
+        "parent": 21,
+        "bind_local": {
+          "translation": [
+            2.8657491207122803,
+            61.69456100463867,
+            -9.679855346679688
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            -0.5235987901687622
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          128.4145155874007,
+          10.772190952262383,
+          -22.65652936504905
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "name": "toe_l_tip",
+        "parent": 22,
+        "bind_local": {
+          "translation": [
+            9.217193603515625,
+            8.320646286010742,
+            -17.098779678344727
+          ],
+          "rotation_radians": [
+            0.0,
+            -0.0,
+            -1.5707963705062866
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          111.31573696925207,
+          -1.097879770144801,
+          -26.302248751228323
+        ],
+        "permitted_animation_channels": [],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 24,
+        "name": "foot_l_end",
+        "parent": 23,
+        "bind_local": {
+          "translation": [
+            124.69383239746094,
+            58.68248748779297,
+            46.175941467285156
+          ],
+          "rotation_radians": [
+            0.0,
+            -0.0,
+            0.4363323152065277
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          157.49161872564997,
+          -1.584378082072671,
+          111.5090534323112
+        ],
+        "permitted_animation_channels": [],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 25,
+        "name": "upper_leg_r",
+        "parent": 1,
+        "bind_local": {
+          "translation": [
+            -130.83200073242188,
+            -147.8406219482422,
+            45.122718811035156
+          ],
+          "rotation_radians": [
+            -1.5707958936691284,
+            -0.0,
+            -1.5707958936691284
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_upper_leg",
+        "pivot_runtime_world": [
+          -130.83200073242188,
+          107.5793685913086,
+          32.5001335144043
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -70,
+            70
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 26,
+        "name": "lower_leg_r",
+        "parent": 25,
+        "bind_local": {
+          "translation": [
+            78.7043685913086,
+            -9.492072105407715,
+            -7.070869445800781
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_lower_leg",
+        "pivot_runtime_world": [
+          -137.90284020059224,
+          28.87499693742985,
+          41.99220255723536
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -15,
+            120
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 27,
+        "name": "foot_r",
+        "parent": 26,
+        "bind_local": {
+          "translation": [
+            20.624996185302734,
+            -0.6681995987892151,
+            0.0257028266787529
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0872664600610733
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "visible_geometry",
+        "owns_geometry": true,
+        "permitted_geometry_region": "right_foot",
+        "pivot_runtime_world": [
+          -137.87712873011063,
+          8.250000763261482,
+          42.660402167157066
+        ],
+        "permitted_animation_channels": [
+          "rotation_x"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -60,
+            45
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 28,
+        "name": "toe_r",
+        "parent": 27,
+        "bind_local": {
+          "translation": [
+            3.0288569927215576,
+            63.806148529052734,
+            9.504359245300293
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            -0.5235987901687622
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          -128.37274294131083,
+          10.793745707310967,
+          -21.166922873885543
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 29,
+        "name": "toe_r_tip",
+        "parent": 28,
+        "bind_local": {
+          "translation": [
+            9.38927173614502,
+            8.016531944274902,
+            16.411157608032227
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            -1.5707963705062866
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "reserved_compatibility",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          -111.96157875199178,
+          -1.1037501255566704,
+          -24.464283188218054
+        ],
+        "permitted_animation_channels": [],
+        "supported_rotation_range_degrees": {
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "index": 30,
+        "name": "foot_r_end",
+        "parent": 29,
+        "bind_local": {
+          "translation": [
+            124.66130065917969,
+            57.13703536987305,
+            -48.85826110839844
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.4363323152065277
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          -160.8198996443291,
+          -0.20336084010824346,
+          112.66435769379827
+        ],
+        "permitted_animation_channels": [
+          "rotation_x",
+          "rotation_y",
+          "rotation_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      },
+      {
+        "index": 31,
+        "name": "item_light",
+        "parent": 0,
+        "bind_local": {
+          "translation": [
+            13.789509773254395,
+            88.56146240234375,
+            190.60597229003906
+          ],
+          "rotation_radians": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "classification": "gameplay_attachment",
+        "owns_geometry": false,
+        "permitted_geometry_region": null,
+        "pivot_runtime_world": [
+          13.789509773254395,
+          447.96514892578125,
+          213.93868255615234
+        ],
+        "permitted_animation_channels": [
+          "translation_x",
+          "translation_y",
+          "translation_z",
+          "rotation_x",
+          "rotation_y",
+          "rotation_z",
+          "scale_x",
+          "scale_y",
+          "scale_z"
+        ],
+        "supported_rotation_range_degrees": {
+          "x": [
+            -180,
+            180
+          ],
+          "y": [
+            -180,
+            180
+          ],
+          "z": [
+            -180,
+            180
+          ]
+        }
+      }
+    ],
+    "animation_channel_policy": {
+      "meaning": "Channels permitted for newly authored Model ABI v1 motion; native compatibility tracks may pass through on geometry-free joints.",
+      "rotation_range_status": "offline-static-and-blender-qualified-runtime-unverified",
+      "native_compatibility_tracks": "preserve"
+    },
+    "gameplay_references": {
+      "0": [
+        "moveset_topn"
+      ],
+      "2": [
+        "hurtbox",
+        "moveset_hitbox"
+      ],
+      "4": [
+        "hurtbox",
+        "moveset_hitbox"
+      ],
+      "5": [
+        "hurtbox",
+        "effect",
+        "moveset_hitbox"
+      ],
+      "6": [
+        "moveset_hitbox",
+        "moveset_effect"
+      ],
+      "8": [
+        "hurtbox",
+        "effect",
+        "model_part"
+      ],
+      "12": [
+        "hurtbox",
+        "moveset_hitbox"
+      ],
+      "13": [
+        "hurtbox",
+        "effect",
+        "moveset_hitbox"
+      ],
+      "14": [
+        "moveset_hitbox",
+        "moveset_effect",
+        "model_part"
+      ],
+      "15": [
+        "hurtbox",
+        "moveset_hitbox"
+      ],
+      "16": [
+        "moveset_hitbox"
+      ],
+      "17": [
+        "moveset_hitbox"
+      ],
+      "18": [
+        "moveset_hitbox"
+      ],
+      "19": [
+        "slope_foot"
+      ],
+      "20": [
+        "hurtbox"
+      ],
+      "22": [
+        "hurtbox",
+        "effect"
+      ],
+      "25": [
+        "slope_foot"
+      ],
+      "26": [
+        "hurtbox"
+      ],
+      "27": [
+        "moveset_hitbox"
+      ],
+      "28": [
+        "hurtbox",
+        "effect"
+      ],
+      "30": [
+        "moveset_hitbox"
+      ],
+      "31": [
+        "light_item_attachment"
+      ]
+    },
+    "dynamic_attachments": {
+      "heavy_item": {
+        "engine_joint": 36,
+        "descriptor_index": 32,
+        "source": "hidden_part_3",
+        "inside_fixed_32_joint_array": false
+      }
+    }
+  },
+  "geometry": {
+    "source": {
+      "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar.smd",
+      "sha256": "e80025a850afbea560daa27bdf91b93df7a16aa435cbd80c14a3d2430c09673e"
+    },
+    "coordinate_scale": 8.25,
+    "coordinate_transform": [
+      [
+        8.25,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        8.25
+      ],
+      [
+        0.0,
+        -8.25,
+        0.0
+      ]
+    ],
+    "position_quantization": {
+      "mode": "nearest_s16_local_with_shared_position_overrides",
+      "source_position_key_decimals": 6,
+      "reason": "Fourteen adjacent-lattice overrides are the exact minimum that eliminate all 32 nearest-lattice triangle degenerates (16 surface and 16 cap). Three additional individually minimum-error adjacent overrides are required to keep the quantized elbow/wrist rims as distinct degree-2 cycles. The resulting 17 shared-position overrides retain a minimum integer cross squared of one.",
+      "overrides": [
+        {
+          "joint": 3,
+          "source_position": [
+            25.443329,
+            -9.769691,
+            23.626425
+          ],
+          "nearest_local": [
+            123,
+            -19,
+            41
+          ],
+          "selected_local": [
+            122,
+            -19,
+            41
+          ]
+        },
+        {
+          "joint": 3,
+          "source_position": [
+            25.443329,
+            -3.239095,
+            23.210228
+          ],
+          "nearest_local": [
+            126,
+            35,
+            41
+          ],
+          "selected_local": [
+            127,
+            35,
+            41
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            25.443329,
+            -9.772831,
+            23.536479
+          ],
+          "nearest_local": [
+            0,
+            -34,
+            -49
+          ],
+          "selected_local": [
+            0,
+            -34,
+            -50
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            25.443329,
+            -9.770269,
+            23.609875
+          ],
+          "nearest_local": [
+            0,
+            -34,
+            -49
+          ],
+          "selected_local": [
+            0,
+            -34,
+            -48
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            25.443329,
+            -3.239095,
+            23.210228
+          ],
+          "nearest_local": [
+            0,
+            20,
+            -52
+          ],
+          "selected_local": [
+            0,
+            19,
+            -52
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            27.6,
+            -9.628206,
+            23.691099
+          ],
+          "nearest_local": [
+            18,
+            -33,
+            -48
+          ],
+          "selected_local": [
+            18,
+            -32,
+            -48
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            27.6,
+            -9.631346,
+            23.601152
+          ],
+          "nearest_local": [
+            18,
+            -33,
+            -49
+          ],
+          "selected_local": [
+            18,
+            -33,
+            -48
+          ]
+        },
+        {
+          "joint": 4,
+          "source_position": [
+            27.6,
+            -3.168476,
+            23.463403
+          ],
+          "nearest_local": [
+            18,
+            21,
+            -50
+          ],
+          "selected_local": [
+            18,
+            20,
+            -50
+          ]
+        },
+        {
+          "joint": 5,
+          "source_position": [
+            27.6,
+            -9.631346,
+            23.601152
+          ],
+          "nearest_local": [
+            0,
+            -30,
+            -40
+          ],
+          "selected_local": [
+            0,
+            -29,
+            -40
+          ]
+        },
+        {
+          "joint": 5,
+          "source_position": [
+            27.6,
+            -3.168476,
+            23.463403
+          ],
+          "nearest_local": [
+            0,
+            24,
+            -41
+          ],
+          "selected_local": [
+            0,
+            23,
+            -41
+          ]
+        },
+        {
+          "joint": 11,
+          "source_position": [
+            -25.443329,
+            -9.562181,
+            23.525935
+          ],
+          "nearest_local": [
+            124,
+            -17,
+            -41
+          ],
+          "selected_local": [
+            124,
+            -18,
+            -41
+          ]
+        },
+        {
+          "joint": 11,
+          "source_position": [
+            -25.443329,
+            -3.008372,
+            23.373757
+          ],
+          "nearest_local": [
+            125,
+            37,
+            -41
+          ],
+          "selected_local": [
+            125,
+            36,
+            -41
+          ]
+        },
+        {
+          "joint": 12,
+          "source_position": [
+            -27.6,
+            -9.344938,
+            23.588161
+          ],
+          "nearest_local": [
+            18,
+            -32,
+            48
+          ],
+          "selected_local": [
+            18,
+            -32,
+            49
+          ]
+        },
+        {
+          "joint": 12,
+          "source_position": [
+            -27.6,
+            -9.342037,
+            23.67125
+          ],
+          "nearest_local": [
+            18,
+            -32,
+            48
+          ],
+          "selected_local": [
+            18,
+            -31,
+            48
+          ]
+        },
+        {
+          "joint": 12,
+          "source_position": [
+            -25.443329,
+            -9.562181,
+            23.525935
+          ],
+          "nearest_local": [
+            0,
+            -34,
+            49
+          ],
+          "selected_local": [
+            0,
+            -33,
+            49
+          ]
+        },
+        {
+          "joint": 12,
+          "source_position": [
+            -25.443329,
+            -3.007582,
+            23.38992
+          ],
+          "nearest_local": [
+            0,
+            21,
+            50
+          ],
+          "selected_local": [
+            0,
+            20,
+            50
+          ]
+        },
+        {
+          "joint": 13,
+          "source_position": [
+            -27.6,
+            -9.342037,
+            23.67125
+          ],
+          "nearest_local": [
+            0,
+            -30,
+            39
+          ],
+          "selected_local": [
+            0,
+            -29,
+            39
+          ]
+        }
+      ]
+    },
+    "triangle_ownership": {
+      "mode": "one_runtime_joint_per_triangle",
+      "corner_weight": 1.0,
+      "source_joint_to_runtime_joint": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 25,
+        "6": 25,
+        "7": 25,
+        "8": 25,
+        "9": 25,
+        "10": 19,
+        "11": 19,
+        "12": 19,
+        "13": 19,
+        "14": 19,
+        "15": 15,
+        "16": 15,
+        "17": 15,
+        "18": 15,
+        "19": 15,
+        "20": 1,
+        "21": 1,
+        "24": 11,
+        "25": 11,
+        "26": 11,
+        "27": 11,
+        "28": 11,
+        "29": 11,
+        "30": 3,
+        "31": 3,
+        "32": 3,
+        "33": 3,
+        "34": 3,
+        "35": 3,
+        "36": 1
+      }
+    },
+    "limb_cut_planes": {
+      "arms": {
+        "method": "exact_symmetric_absolute_source_x_double_clip",
+        "measure": "absolute_source_x",
+        "upper_to_forearm": 25.443329,
+        "forearm_to_hand": 27.6,
+        "quad_triangulation": {
+          "primary": "maximize_minimum_nearest_local_integer_cross_squared",
+          "secondary": "maximize_total_nearest_local_integer_cross_squared",
+          "stable_tie_break": "original_fan_diagonal"
+        },
+        "source_triangle_owner_overrides": {}
+      },
+      "legs": {
+        "axis": "source_z",
+        "upper_to_lower": 3.5,
+        "lower_to_foot": 1.0
+      },
+      "leg_length_scale": 1.3
+    },
+    "boundary_loops": [
+      {
+        "joints": [
+          1,
+          3
+        ],
+        "edge_count": 8,
+        "centroid_source": [
+          20.452500125,
+          -7.481910125,
+          38.51284575
+        ]
+      },
+      {
+        "joints": [
+          1,
+          11
+        ],
+        "edge_count": 8,
+        "centroid_source": [
+          -20.471839,
+          -7.453565375,
+          38.5118565
+        ]
+      },
+      {
+        "joints": [
+          1,
+          19
+        ],
+        "edge_count": 14,
+        "centroid_source": [
+          15.291382428571428,
+          -5.304397285714286,
+          12.394544142857143
+        ]
+      },
+      {
+        "joints": [
+          1,
+          25
+        ],
+        "edge_count": 12,
+        "centroid_source": [
+          -15.858423833333333,
+          -3.939410083333333,
+          13.03992325
+        ]
+      },
+      {
+        "joints": [
+          3,
+          4
+        ],
+        "edge_count": 20,
+        "centroid_source": [
+          25.443329,
+          -5.65575545,
+          29.511936600000002
+        ]
+      },
+      {
+        "joints": [
+          4,
+          5
+        ],
+        "edge_count": 20,
+        "centroid_source": [
+          27.6,
+          -6.03792945,
+          28.434297700000002
+        ]
+      },
+      {
+        "joints": [
+          11,
+          12
+        ],
+        "edge_count": 20,
+        "centroid_source": [
+          -25.443329,
+          -5.4984723,
+          29.4636718
+        ]
+      },
+      {
+        "joints": [
+          12,
+          13
+        ],
+        "edge_count": 20,
+        "centroid_source": [
+          -27.6,
+          -5.7580507,
+          28.3868676
+        ]
+      },
+      {
+        "joints": [
+          19,
+          20
+        ],
+        "edge_count": 18,
+        "centroid_source": [
+          16.612242722222224,
+          -5.042403444444444,
+          3.5
+        ]
+      },
+      {
+        "joints": [
+          20,
+          21
+        ],
+        "edge_count": 24,
+        "centroid_source": [
+          16.738708374999998,
+          -4.733701333333333,
+          1.0
+        ]
+      },
+      {
+        "joints": [
+          25,
+          26
+        ],
+        "edge_count": 18,
+        "centroid_source": [
+          -16.715495777777775,
+          -5.089963944444444,
+          3.5
+        ]
+      },
+      {
+        "joints": [
+          26,
+          27
+        ],
+        "edge_count": 25,
+        "centroid_source": [
+          -16.71237924,
+          -5.17095784,
+          1.0
+        ]
+      }
+    ],
+    "cap_construction": {
+      "method": "per_owner_boundary_fan",
+      "center": "boundary_loop_centroid",
+      "winding": "reverse_adjacent_surface_edge",
+      "material": "inherit_adjacent_triangle",
+      "uv": "edge_midpoint"
+    },
+    "expected_counts": {
+      "input_triangles": 680,
+      "partitioned_surface_triangles": 1010,
+      "cap_triangles": 414,
+      "runtime_triangles": 1424,
+      "runtime_vertices": 4272,
+      "surface_triangles_by_joint": {
+        "1": 398,
+        "3": 52,
+        "4": 44,
+        "5": 34,
+        "11": 52,
+        "12": 44,
+        "13": 34,
+        "15": 54,
+        "19": 44,
+        "20": 48,
+        "21": 56,
+        "25": 44,
+        "26": 49,
+        "27": 57
+      },
+      "cap_triangles_by_joint": {
+        "1": 42,
+        "3": 28,
+        "4": 40,
+        "5": 20,
+        "11": 28,
+        "12": 40,
+        "13": 20,
+        "15": 0,
+        "19": 32,
+        "20": 42,
+        "21": 24,
+        "25": 30,
+        "26": 43,
+        "27": 25
+      },
+      "runtime_triangles_by_joint": {
+        "1": 440,
+        "3": 80,
+        "4": 84,
+        "5": 54,
+        "11": 80,
+        "12": 84,
+        "13": 54,
+        "15": 54,
+        "19": 76,
+        "20": 90,
+        "21": 80,
+        "25": 74,
+        "26": 92,
+        "27": 82
+      },
+      "runtime_joints_with_geometry": [
+        1,
+        3,
+        4,
+        5,
+        11,
+        12,
+        13,
+        15,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27
+      ]
+    },
+    "materials": [
+      {
+        "id": 0,
+        "texture": "Texture_0.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI4",
+        "palette_colors": 1,
+        "runtime_joints": [
+          1,
+          3,
+          4,
+          5,
+          11,
+          12,
+          13,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27
+        ],
+        "sha256": "70f008ff56eac6da1c2bf275bfb080d5c4419d77616a86add7e3074554c4aef4"
+      },
+      {
+        "id": 1,
+        "texture": "Texture_1.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI4",
+        "palette_colors": 1,
+        "runtime_joints": [
+          15
+        ],
+        "sha256": "39e6fa9a6375aea4f7a8aeba21a1dc06d269dbf38a89ccb65cd8140981e965f8"
+      },
+      {
+        "id": 2,
+        "texture": "Texture_2.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI8",
+        "palette_colors": 17,
+        "runtime_joints": [
+          15
+        ],
+        "sha256": "f1a8bc19572f7fc660cf1d8137cf16e8d19b688632c5821288887408bd0e9407"
+      },
+      {
+        "id": 3,
+        "texture": "Texture_3.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI8",
+        "palette_colors": 17,
+        "runtime_joints": [
+          15
+        ],
+        "sha256": "1dce4d9a230e9a09163019f37b75b131d11aeb80f08e120f898e72c0957b4330"
+      },
+      {
+        "id": 4,
+        "texture": "Texture_4.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI8",
+        "palette_colors": 82,
+        "runtime_joints": [
+          1
+        ],
+        "sha256": "bed1e26fc4b63917e94a6d91025521988561bbb332df35040c80c4fde7ad8348"
+      },
+      {
+        "id": 5,
+        "texture": "Texture_5.png",
+        "size": [
+          32,
+          32
+        ],
+        "n64_format": "CI4",
+        "palette_colors": 7,
+        "runtime_joints": [
+          1
+        ],
+        "sha256": "38aba8a82a5b1a04dd16aa11dea20138d7985ae42c6e648d509952200fc0c01d"
+      }
+    ]
+  },
+  "qualification_poses": {
+    "right_arm": [
+      {
+        "name": "shoulder_negative",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            -8
+          ]
+        }
+      },
+      {
+        "name": "shoulder_positive",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            60
+          ]
+        }
+      },
+      {
+        "name": "elbow_negative",
+        "rotations_degrees": {
+          "4": [
+            0,
+            0,
+            -45
+          ]
+        }
+      },
+      {
+        "name": "elbow_positive",
+        "rotations_degrees": {
+          "4": [
+            0,
+            0,
+            20
+          ]
+        }
+      },
+      {
+        "name": "wrist_negative",
+        "rotations_degrees": {
+          "5": [
+            0,
+            0,
+            -20
+          ]
+        }
+      },
+      {
+        "name": "wrist_positive",
+        "rotations_degrees": {
+          "5": [
+            0,
+            0,
+            30
+          ]
+        }
+      },
+      {
+        "name": "shoulder_elbow",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            50
+          ],
+          "4": [
+            0,
+            0,
+            -35
+          ]
+        }
+      }
+    ],
+    "right_leg": [
+      {
+        "name": "hip_negative",
+        "rotations_degrees": {
+          "25": [
+            -70,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "hip_positive",
+        "rotations_degrees": {
+          "25": [
+            70,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "knee_negative",
+        "rotations_degrees": {
+          "26": [
+            -15,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "knee_positive",
+        "rotations_degrees": {
+          "26": [
+            120,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "ankle_negative",
+        "rotations_degrees": {
+          "27": [
+            -60,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "ankle_positive",
+        "rotations_degrees": {
+          "27": [
+            45,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "hip_knee",
+        "rotations_degrees": {
+          "25": [
+            -50,
+            0,
+            0
+          ],
+          "26": [
+            95,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "airborne",
+        "rotations_degrees": {
+          "25": [
+            60,
+            0,
+            0
+          ],
+          "26": [
+            85,
+            0,
+            0
+          ],
+          "27": [
+            -35,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "full_model": [
+      {
+        "name": "bind",
+        "rotations_degrees": {}
+      },
+      {
+        "name": "arms_extended",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            60
+          ],
+          "11": [
+            0,
+            0,
+            -60
+          ]
+        }
+      },
+      {
+        "name": "elbows_bent",
+        "rotations_degrees": {
+          "4": [
+            0,
+            0,
+            -45
+          ],
+          "12": [
+            0,
+            0,
+            45
+          ]
+        }
+      },
+      {
+        "name": "crouched_legs",
+        "rotations_degrees": {
+          "19": [
+            -40,
+            0,
+            0
+          ],
+          "20": [
+            -80,
+            0,
+            0
+          ],
+          "25": [
+            40,
+            0,
+            0
+          ],
+          "26": [
+            80,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "right_leg_raised",
+        "rotations_degrees": {
+          "25": [
+            60,
+            0,
+            0
+          ],
+          "26": [
+            85,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "combined",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            50
+          ],
+          "4": [
+            0,
+            0,
+            -35
+          ],
+          "5": [
+            0,
+            0,
+            20
+          ],
+          "11": [
+            0,
+            0,
+            -50
+          ],
+          "12": [
+            0,
+            0,
+            35
+          ],
+          "13": [
+            0,
+            0,
+            -20
+          ],
+          "19": [
+            -35,
+            0,
+            0
+          ],
+          "20": [
+            -70,
+            0,
+            0
+          ],
+          "25": [
+            50,
+            0,
+            0
+          ],
+          "26": [
+            80,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "name": "maximum_supported",
+        "rotations_degrees": {
+          "3": [
+            0,
+            0,
+            60
+          ],
+          "4": [
+            0,
+            0,
+            -45
+          ],
+          "5": [
+            0,
+            0,
+            30
+          ],
+          "11": [
+            0,
+            0,
+            -60
+          ],
+          "12": [
+            0,
+            0,
+            45
+          ],
+          "13": [
+            0,
+            0,
+            -30
+          ],
+          "19": [
+            -70,
+            0,
+            0
+          ],
+          "20": [
+            -120,
+            0,
+            0
+          ],
+          "21": [
+            60,
+            0,
+            0
+          ],
+          "25": [
+            70,
+            0,
+            0
+          ],
+          "26": [
+            120,
+            0,
+            0
+          ],
+          "27": [
+            -60,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "checkpoint_branch": "codex/gengar-model-foundation-experiments-20260908",
+    "checkpoint_commit": "98616d7a697463fe22cfb69f2f11c77a3e0b64a7",
+    "runtime_donor": {
+      "resource_id": 2940,
+      "bytes": 99552,
+      "sha256": "cb44cf23a4dbd4bb3f2b2ead1d2ce7e2552a8703d4b46150f8745e97053c0c9f"
+    },
+    "model_candidates": [
+      {
+        "label": "control-rigid-runtime-verified-20260823",
+        "state": "control",
+        "git_ref": "gengar-rigid-pre-cleanup",
+        "bytes": 203256,
+        "measured_display_triangles": 630,
+        "character_sha256": "c0368d89f5fcc3f19489900494c1642191c5d0b0449f093318cfc454a17e8b44",
+        "note": "The selected rigid display omits prior blink/tongue keeper geometry; no exact-parity Blender file exists."
+      },
+      {
+        "label": "candidate-articulated-922-paired-d0e12da",
+        "state": "candidate-not-canonical",
+        "git_ref": "d0e12da",
+        "triangles": 922,
+        "runtime_vertices": 2766,
+        "character_bytes": 156904,
+        "blend_bytes": 146409,
+        "character_sha256": "d923d5ab85db9496c3ec960e5193ec80f86d17b363081beafdb06cece24618b2",
+        "blend_sha256": "0cb82e95133812e192c7b6c72569b118792aa34e47e7c03d98d5554cb1cdebda"
+      },
+      {
+        "label": "candidate-articulated-1106-checkpoint-98616d7",
+        "state": "candidate-not-canonical",
+        "git_ref": "98616d7",
+        "triangles": 1106,
+        "runtime_vertices": 3318,
+        "character_bytes": 166624,
+        "blend_bytes": 215774,
+        "character_sha256": "edb8fae970ffadda4eacafb05ab0cb70ebc544eca192df418c8c0e69d5080db1",
+        "blend_sha256": "fad29125ebd41e87c48c38a9322f6ab381799418411b04387ed9695871b998f9"
+      }
+    ],
+    "experimental_inventory": [
+      {
+        "label": "legacy-candidate-922-animation-snapshot-a",
+        "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_runtime_custom_idle2_articulated.blend",
+        "bytes": 146339,
+        "triangles": 922,
+        "actions": 9,
+        "sha256": "0394d0b4ffca1cc8ebff73bd59a1622c499f00e2562ed33967fa19f1d21b4fc9"
+      },
+      {
+        "label": "legacy-candidate-922-animation-snapshot-b",
+        "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_runtime_custom_idle2_articulated_2.blend",
+        "bytes": 198418,
+        "triangles": 922,
+        "actions": 9,
+        "sha256": "575d70778cab2c78279eca14c8a8e50526ffb96c17cd8560a0f645ddeec4f6b5"
+      },
+      {
+        "label": "legacy-experiment-764-idle-a",
+        "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_runtime_custom_idle.blend",
+        "bytes": 140536,
+        "triangles": 764,
+        "actions": 8,
+        "sha256": "cd17621f17f3e30069082651c3687bf8bf6727ea0dfe425ba911a672d5c537f6"
+      },
+      {
+        "label": "legacy-experiment-764-idle-b",
+        "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_runtime_custom_idle2.blend",
+        "bytes": 141450,
+        "triangles": 764,
+        "actions": 8,
+        "sha256": "e51b899a30a505942634ec9aa759f70dced63a612ecb0369e1da4113bdca4ef8"
+      },
+      {
+        "label": "legacy-source-import-705",
+        "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_stadium2_clean.blend",
+        "bytes": 132952,
+        "triangles": 705,
+        "actions": 0,
+        "sha256": "7c79e252c23997e7aeea013fd9c15dc80db968984e3acc10843027eeaaee7a22"
+      },
+      {
+        "label": "legacy-experiment-764-stage0",
+        "path": "artifacts/gengar-stage0-baseline-character.bin",
+        "tracked": false,
+        "bytes": 146680,
+        "triangles": 764,
+        "sha256": "9923476746b3f8a5d8df05015fb5c6cb5b29872b46faceac7886f2040d153f59"
+      },
+      {
+        "label": "legacy-experiment-868-stage1",
+        "path": "artifacts/gengar-stage1-character.bin",
+        "tracked": false,
+        "bytes": 153096,
+        "triangles": 868,
+        "sha256": "8b4c6851a5dc2d1a0728c1b3388b43b59ccd99d1db4ca052ff6ff37ed074cd37"
+      },
+      {
+        "label": "legacy-experiment-796-arm-split",
+        "path": "artifacts/gengar-arm-split-preview.bin",
+        "tracked": false,
+        "bytes": 148856,
+        "triangles": 796,
+        "sha256": "3a4c9a7f32677c943759e4eaa46154bdb538f51d328ad4ae5a078c8665fdd78a"
+      },
+      {
+        "label": "rejected-diagnostic-articulated",
+        "path": "artifacts/gengar-articulated-character.bin",
+        "tracked": false,
+        "bytes": 210432,
+        "sha256": "05436fa2bebeebfdf5f3e899fff47e516c194e9ec4d32e8375b1951f8ff85e4f"
+      },
+      {
+        "label": "rejected-diagnostic-hidden",
+        "path": "artifacts/gengar-articulated-hidden-character.bin",
+        "tracked": false,
+        "bytes": 210432,
+        "sha256": "f5bc01ff3c0cd6cb126666929af44b6b14c542d2f7aa7922551aa7ad6fae77e6"
+      },
+      {
+        "label": "rejected-diagnostic-flat",
+        "path": "artifacts/gengar-articulated-flat-character.bin",
+        "tracked": false,
+        "bytes": 208256,
+        "sha256": "b15a033166a0013ce651a458f1c40498e427c5a47cde2f31164e6d2b537d0e45"
+      },
+      {
+        "label": "rejected-diagnostic-rgba",
+        "path": "artifacts/gengar-articulated-rgba-character.bin",
+        "tracked": false,
+        "bytes": 151616,
+        "sha256": "988f32aa44ee0174f402388e2336a93df5a24c849516fd2f73bf18d6aabeafa9"
+      },
+      {
+        "label": "rejected-diagnostic-ci",
+        "path": "artifacts/gengar-articulated-ci-character.bin",
+        "tracked": false,
+        "bytes": 145064,
+        "sha256": "dec9dbc3515c75f0fae101038a9c73fcc16114e9dc6d8f3f999b8ac3d49ea383"
+      }
+    ]
+  },
+  "outputs": {
+    "character": {
+      "path": "extra_characters/Gengar/character.bin",
+      "bytes": 183416,
+      "sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7"
+    },
+    "blender": {
+      "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_model_v1.blend",
+      "bytes": 184986,
+      "sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1"
+    },
+    "geometry_sha256": "f9b0877d6d3ffd2feb0e212a49cb0cb571c3a856535d6201fd4b8163bb013b71",
+    "ownership_sha256": "dd71607823ae76541e5d0022bcf137128967e54c29eb03c22c3eaafb68d5bb15",
+    "bind_local_sha256": "7cac5fc93bf469eace2e78db426ad1737b0f8a684a9ad398becad6857921ea2c"
+  }
+}

@@ -1,44 +1,221 @@
 {
-  "checkpoint": "pre-leg-split working tree, 2026-09-06",
-  "character": {
-    "bytes": 146680,
-    "sha256": "9923476746b3f8a5d8df05015fb5c6cb5b29872b46faceac7886f2040d153f59"
+  "schema": "gengar-model-static-baseline-v1",
+  "abi": "gengar-model-abi-v1",
+  "status": "candidate",
+  "description": "Static baseline for the current animation-free model pair; this is not Project64 runtime evidence.",
+  "source_of_truth": "extra_characters/Gengar/model-abi-v1.json",
+  "contract_semantic_sha256": "6a36db7b396aa29cc1c83889b9bce3c0f91646fb6f89ba18db874a0dc52eb3bf",
+  "contract_definition_sha256": "74eb086bffd8a7e8979e83f48852e2034a3ba86be18f466e62692ae47dbd556a",
+  "source_assets": {
+    "stadium_smd": {
+      "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar.smd",
+      "sha256": "e80025a850afbea560daa27bdf91b93df7a16aa435cbd80c14a3d2430c09673e"
+    },
+    "mewtwo_character_resource": {
+      "resource_id": 2940,
+      "bytes": 99552,
+      "sha256": "cb44cf23a4dbd4bb3f2b2ead1d2ce7e2552a8703d4b46150f8745e97053c0c9f"
+    }
   },
-  "focused_rom": {
-    "bytes": 65536000,
-    "sha256": "2250539cb96bf6eb290a361e507d8fd57b4420a9f4819d54f27c5b7500215017"
+  "evidence": {
+    "contract_and_character_static_audit": "passed",
+    "blender_semantic_audit": "passed",
+    "model_regression_suite": "passed",
+    "goldeneditor_model": "pending",
+    "css_and_spawn_model": "pending",
+    "offline_mechanical_qualification": "passed",
+    "packed_sweep_samples": 18415,
+    "packed_sweep_failures": 0,
+    "runtime_qualified": false,
+    "right_arm_runtime": "pending",
+    "right_leg_runtime": "pending",
+    "full_model_runtime": "pending",
+    "fighter_lifecycle": "pending",
+    "abi_freeze_tag": "pending",
+    "gate_ledger": {
+      "passed": 19,
+      "pending": 7,
+      "failed": 0,
+      "note": "Final offline candidate ledger; all remaining gates require editor/runtime evidence or the eventual freeze tag."
+    }
   },
-  "model": {
-    "source_triangles": 680,
-    "cap_triangles": 84,
-    "total_triangles": 764,
-    "populated_joints": [1, 3, 11, 15, 19, 25]
+  "runtime_abi": {
+    "donor": "Mewtwo",
+    "donor_resource_id": 2940,
+    "joint_count": 32,
+    "descriptor_stride_bytes": 44,
+    "high_descriptor_offset": 17104,
+    "low_descriptor_offset": 35016,
+    "visible_geometry_joints": [1, 3, 4, 5, 11, 12, 13, 15, 19, 20, 21, 25, 26, 27],
+    "invisible_structural_joints": [0],
+    "gameplay_attachment_joints": [2, 6, 8, 14, 16, 17, 18, 22, 28, 30, 31],
+    "reserved_compatibility_joints": [7, 9, 10, 23, 24, 29],
+    "light_item_joint": 31,
+    "dynamic_heavy_item": {
+      "engine_joint": 36,
+      "descriptor_index": 32,
+      "inside_fixed_32_joint_array": false
+    }
   },
-  "animation_bytes": {
-    "DSPA.bin": 4688,
-    "DSPG.bin": 5520,
-    "IDLE.bin": 8880,
-    "IDLE_CUSTOM.bin": 20492,
-    "IDLE_CUSTOM_CSS.bin": 20468,
-    "JUMP_AERIAL_B.bin": 4304,
-    "JUMP_AERIAL_F.bin": 4016,
-    "JUMP_B.bin": 2240,
-    "JUMP_F.bin": 3104,
-    "NSPA_BEGIN.bin": 4928,
-    "NSPA_CHARGE.bin": 1392,
-    "NSPA_SHOOT.bin": 6608,
-    "NSPG_BEGIN.bin": 2256,
-    "NSPG_CHARGE.bin": 1600,
-    "NSPG_SHOOT.bin": 6592,
-    "RUN.bin": 6784,
-    "USPA_BEGIN.bin": 1696,
-    "USPA_END.bin": 2256,
-    "USPG_BEGIN.bin": 1680,
-    "USPG_END.bin": 8080
+  "geometry": {
+    "input_triangles": 680,
+    "partitioned_surface_triangles": 1010,
+    "cap_triangles": 414,
+    "runtime_triangles": 1424,
+    "runtime_vertices": 4272,
+    "surface_triangles_per_joint": {
+      "1": 398,
+      "3": 52,
+      "4": 44,
+      "5": 34,
+      "11": 52,
+      "12": 44,
+      "13": 34,
+      "15": 54,
+      "19": 44,
+      "20": 48,
+      "21": 56,
+      "25": 44,
+      "26": 49,
+      "27": 57
+    },
+    "cap_triangles_per_joint": {
+      "1": 42,
+      "3": 28,
+      "4": 40,
+      "5": 20,
+      "11": 28,
+      "12": 40,
+      "13": 20,
+      "15": 0,
+      "19": 32,
+      "20": 42,
+      "21": 24,
+      "25": 30,
+      "26": 43,
+      "27": 25
+    },
+    "triangles_per_joint": {
+      "1": 440,
+      "3": 80,
+      "4": 84,
+      "5": 54,
+      "11": 80,
+      "12": 84,
+      "13": 54,
+      "15": 54,
+      "19": 76,
+      "20": 90,
+      "21": 80,
+      "25": 74,
+      "26": 92,
+      "27": 82
+    },
+    "boundary_edge_counts": {
+      "1-3": 8,
+      "1-11": 8,
+      "1-19": 14,
+      "1-25": 12,
+      "3-4": 20,
+      "4-5": 20,
+      "11-12": 20,
+      "12-13": 20,
+      "19-20": 18,
+      "20-21": 24,
+      "25-26": 18,
+      "26-27": 25
+    },
+    "boundary_loop_centroids_source": {
+      "1-3": [20.452500125, -7.481910125, 38.51284575],
+      "1-11": [-20.471839, -7.453565375, 38.5118565],
+      "1-19": [15.291382428571428, -5.304397285714286, 12.394544142857143],
+      "1-25": [-15.858423833333333, -3.939410083333333, 13.03992325],
+      "3-4": [25.443329, -5.65575545, 29.511936600000002],
+      "4-5": [27.6, -6.03792945, 28.434297700000002],
+      "11-12": [-25.443329, -5.4984723, 29.4636718],
+      "12-13": [-27.6, -5.7580507, 28.3868676],
+      "19-20": [16.612242722222224, -5.042403444444444, 3.5],
+      "20-21": [16.738708374999998, -4.733701333333333, 1.0],
+      "25-26": [-16.715495777777775, -5.089963944444444, 3.5],
+      "26-27": [-16.71237924, -5.17095784, 1.0]
+    },
+    "arm_partition": {
+      "method": "exact_symmetric_absolute_source_x_double_clip",
+      "upper_to_forearm": 25.443329,
+      "forearm_to_hand": 27.6,
+      "source_triangle_owner_overrides": 0,
+      "quad_diagonal": "maximize minimum nearest-local integer cross squared, then total cross squared, then original-fan stable tie-break"
+    },
+    "closed_boundary_loops": 12,
+    "quantized_owner_rim_edges": 414,
+    "nearest_only_degenerate_triangles": 32,
+    "nearest_only_surface_degenerate_triangles": 16,
+    "nearest_only_cap_degenerate_triangles": 16,
+    "declared_quantization_overrides": 17,
+    "degeneracy_eliminating_overrides": 14,
+    "rim_topology_overrides": 3,
+    "selected_degenerate_triangles": 0
   },
-  "rollback_artifacts": [
-    "artifacts/gengar-stage0-baseline-character.bin",
-    "artifacts/gengar-stage0-custom-idle.blend",
-    "artifacts/gengar-stage0-ssb64asm_extra_GENGAR.z64"
-  ]
+  "candidate_outputs": {
+    "character": {
+      "path": "extra_characters/Gengar/character.bin",
+      "bytes": 183416,
+      "sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7",
+      "byte_deterministic": true,
+      "manifest_pin": {
+        "bytes": 183416,
+        "sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7"
+      }
+    },
+    "blender": {
+      "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_model_v1.blend",
+      "raw_bytes_observed": 184986,
+      "raw_sha256_observed": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1",
+      "actions": 0,
+      "raw_manifest_pin": {
+        "bytes": 184986,
+        "sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1"
+      },
+      "note": "The raw hash identifies this checked-in candidate container. Cross-process regeneration is accepted by exact semantic audit, not raw .blend byte equality."
+    }
+  },
+  "semantic_hashes": {
+    "geometry_observed": "f9b0877d6d3ffd2feb0e212a49cb0cb571c3a856535d6201fd4b8163bb013b71",
+    "ownership_observed": "dd71607823ae76541e5d0022bcf137128967e54c29eb03c22c3eaafb68d5bb15",
+    "bind_local_observed": "7cac5fc93bf469eace2e78db426ad1737b0f8a684a9ad398becad6857921ea2c",
+    "manifest_pins": {
+      "geometry": "f9b0877d6d3ffd2feb0e212a49cb0cb571c3a856535d6201fd4b8163bb013b71",
+      "ownership": "dd71607823ae76541e5d0022bcf137128967e54c29eb03c22c3eaafb68d5bb15",
+      "bind_local": "7cac5fc93bf469eace2e78db426ad1737b0f8a684a9ad398becad6857921ea2c"
+    }
+  },
+  "rotation_range_status": "offline-static-and-blender-qualified-runtime-unverified",
+  "supported_rotation_ranges_degrees": {
+    "3_arm_r_socket_z": [-8, 60],
+    "4_arm_r_z": [-45, 20],
+    "5_hand_r_z": [-20, 30],
+    "11_arm_l_socket_z": [-60, 8],
+    "12_arm_l_z": [-20, 45],
+    "13_hand_l_z": [-30, 20],
+    "19_upper_leg_l_x": [-70, 70],
+    "20_lower_leg_l_x": [-120, 15],
+    "21_foot_l_x": [-45, 60],
+    "25_upper_leg_r_x": [-70, 70],
+    "26_lower_leg_r_x": [-15, 120],
+    "27_foot_r_x": [-60, 45]
+  },
+  "offline_qualification": {
+    "stage_order": ["right_arm", "left_arm", "right_leg", "left_leg", "full_model"],
+    "stages": {
+      "right_arm": {"passed": true, "packed_sweep_samples": 2090, "failures": 0},
+      "left_arm": {"passed": true, "packed_sweep_samples": 2090, "failures": 0},
+      "right_leg": {"passed": true, "packed_sweep_samples": 5014, "failures": 0},
+      "left_leg": {"passed": true, "packed_sweep_samples": 5014, "failures": 0},
+      "full_model": {"passed": true, "packed_sweep_samples": 4207, "failures": 0}
+    },
+    "packed_sweep_samples": 18415,
+    "packed_sweep_failures": 0,
+    "runtime_qualified": false
+  },
+  "legacy_evidence_boundary": "The rigid control and the 922- and 1,106-triangle candidates are preserved in model-abi-v1.json. Their editor or runtime results do not qualify this candidate."
 }

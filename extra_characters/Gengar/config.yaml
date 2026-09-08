@@ -1,6 +1,5 @@
-# Phase 2 unchanged structural Mewtwo clone. The committed Captain-derived
-# package remains the Git rollback baseline; no Gengar visuals or physics are
-# intentionally carried into this candidate.
+# Gengar Model ABI v1 retains Mewtwo's 32-joint engine-facing hierarchy while
+# using a package-owned model, textures, and animation bank.
 offsets:
   main: ["01C0", "0000"]
   character: ["0004", "3FFFC"]
@@ -49,6 +48,6 @@ data_screen:
     ]
 
 12cb:
-  anim: File.MTWO_DOWN_STND_U
+  anim: File.GENGAR_ANIM_DOWN_STND_U
   moveset: defeated_moveset_kirby
   flags: 0

@@ -5,8 +5,9 @@ from pathlib import Path
 
 from scripts.gengar_mesh_partition import load_partition
 from scripts.gengar_runtime_layout import (
-    ANIMATIONS, CHARACTER, DESCRIPTOR_OFFSET, DISPLAY_PARTS, EXPECTED_CUT_EDGES, JOINT_COUNT,
-    JOINT_NAMES, LOW_DESCRIPTOR_OFFSET, PARENTS, SMD,
+    ANIMATIONS, CHARACTER, DESCRIPTOR_OFFSET, DISPLAY_PARTS, EXPECTED_COUNTS,
+    EXPECTED_CUT_EDGES, JOINT_COUNT, JOINT_NAMES, LOW_DESCRIPTOR_OFFSET,
+    PARENTS, SMD,
 )
 from scripts.build_gengar_articulated_model import bind_matrices, build, target
 
@@ -24,10 +25,18 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
         self.assertEqual(stats["populated_joints"],
                          [1, 3, 4, 5, 11, 12, 13, 15, 19, 20, 21, 25, 26, 27])
         self.assertEqual(stats["cut_edges"], EXPECTED_CUT_EDGES)
-        self.assertEqual(stats["source_triangles"], 812)
-        self.assertEqual(stats["cap_triangles"], 294)
-        self.assertEqual(stats["total_triangles"], 1106)
-        self.assertEqual(len(triangles), 1106)
+        self.assertEqual(
+            stats["source_triangles"], EXPECTED_COUNTS["partitioned_surface_triangles"])
+        self.assertEqual(stats["cap_triangles"], EXPECTED_COUNTS["cap_triangles"])
+        self.assertEqual(stats["total_triangles"], EXPECTED_COUNTS["runtime_triangles"])
+        self.assertEqual(len(triangles), EXPECTED_COUNTS["runtime_triangles"])
+        self.assertEqual(
+            stats["source_lineage"], list(range(EXPECTED_COUNTS["input_triangles"])))
+        self.assertTrue(all(
+            topology["components"] == 1
+            and topology["vertex_degrees"] == {2: EXPECTED_CUT_EDGES[pair]}
+            for pair, topology in stats["boundary_topology"].items()
+        ))
 
     def test_ankle_planes_have_no_cross_owned_geometry(self):
         triangles, _stats = load_partition(SMD)
@@ -60,14 +69,20 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
             self.assertEqual(displays, [info["displays"][joint]] * 2)
             self.assertTrue(all(abs(binds[joint][axis][3]) < 10000 for axis in range(3)))
 
-    def test_articulation_action_targets_every_visible_child(self):
+    def test_articulation_action_is_arm_only_and_resets_animation_locks(self):
         data = (ANIMATIONS / "ARTICULATION_TEST.bin").read_bytes()
         joints = [joint for joint in range(JOINT_COUNT)
                   if struct.unpack_from(">I", data, joint * 4)[0]]
-        self.assertEqual(joints, [0, 4, 5, 12, 13, 20, 21, 26, 27])
+        # Phase 5 deliberately qualifies only the right arm.  The Mewtwo
+        # animation-lock mask also needs explicit neutral tracks for the other
+        # locked roots so the diagnostic cannot inherit a prior action's pose.
+        self.assertEqual(joints, [0, 3, 4, 5, 11, 19, 23, 25, 29])
 
-    def test_custom_idles_cover_authored_articulated_limbs(self):
-        required = {0, 1, 3, 4, 5, 11, 12, 13, 19, 20, 21, 25, 26, 27}
+    def test_custom_idles_cover_authored_roots_and_planted_leg_chains(self):
+        # The source action keys the shoulder roots only; forearms and hands
+        # correctly inherit their descriptor bind transforms without redundant
+        # tracks.  Foot planting authors the complete rigid leg chains.
+        required = {0, 1, 3, 11, 19, 20, 21, 25, 26, 27}
         for name in ("IDLE_CUSTOM.bin", "IDLE_CUSTOM_CSS.bin"):
             data = (ANIMATIONS / name).read_bytes()
             joints = {joint for joint in range(JOINT_COUNT)

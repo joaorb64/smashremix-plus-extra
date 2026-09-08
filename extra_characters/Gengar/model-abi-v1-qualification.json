@@ -1,0 +1,3226 @@
+{
+  "schema": "gengar-model-abi-v1-offline-qualification-v1",
+  "scope": "offline deterministic Blender mechanical qualification",
+  "evidence_kinds": [
+    "deterministic_blender_preview",
+    "strict_collision_audit"
+  ],
+  "covered_gates": [
+    "right_arm_blender_mechanical",
+    "right_leg_attachment_preview",
+    "right_leg_collision_qualification",
+    "mirrored_limbs_blender_mechanical",
+    "full_model_blender_mechanical"
+  ],
+  "passed": true,
+  "aggregate_pass": true,
+  "qualification_pass": true,
+  "collision_pass": true,
+  "contract_file_sha256": "cdb7008e338cc2912cc4b75258d61783d6b8a32a02b56c3108ec2992c4b7bee2",
+  "contract_semantic_sha256": "6a36db7b396aa29cc1c83889b9bce3c0f91646fb6f89ba18db874a0dc52eb3bf",
+  "contract_definition_sha256": "74eb086bffd8a7e8979e83f48852e2034a3ba86be18f466e62692ae47dbd556a",
+  "source_blend_sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1",
+  "source_character_sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7",
+  "runtime_qualified": false,
+  "runtime_status": "pending emulator and lifecycle evidence",
+  "contract": {
+    "path": "extra_characters/Gengar/model-abi-v1.json",
+    "contract_file_sha256": "cdb7008e338cc2912cc4b75258d61783d6b8a32a02b56c3108ec2992c4b7bee2",
+    "contract_semantic_sha256": "6a36db7b396aa29cc1c83889b9bce3c0f91646fb6f89ba18db874a0dc52eb3bf",
+    "contract_definition_sha256": "74eb086bffd8a7e8979e83f48852e2034a3ba86be18f466e62692ae47dbd556a"
+  },
+  "outputs": {
+    "blender": {
+      "path": "extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_model_v1.blend",
+      "sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1"
+    },
+    "character": {
+      "path": "extra_characters/Gengar/character.bin",
+      "sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7"
+    }
+  },
+  "qualification_tool": {
+    "path": "scripts/render_gengar_qualification_poses.py",
+    "sha256": "79eefaafd8d153c8833670dc5836e4a17e097e757b9e9b285f7d9a830c980236"
+  },
+  "rotation_range_status": "offline-static-and-blender-qualified-runtime-unverified",
+  "tested_supported_rotation_ranges_degrees": {
+    "3": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -8,
+        60
+      ]
+    },
+    "4": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -45,
+        20
+      ]
+    },
+    "5": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -20,
+        30
+      ]
+    },
+    "11": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -60,
+        8
+      ]
+    },
+    "12": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -20,
+        45
+      ]
+    },
+    "13": {
+      "x": [
+        0,
+        0
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        -30,
+        20
+      ]
+    },
+    "19": {
+      "x": [
+        -70,
+        70
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "20": {
+      "x": [
+        -120,
+        15
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "21": {
+      "x": [
+        -45,
+        60
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "25": {
+      "x": [
+        -70,
+        70
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "26": {
+      "x": [
+        -15,
+        120
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    },
+    "27": {
+      "x": [
+        -60,
+        45
+      ],
+      "y": [
+        0,
+        0
+      ],
+      "z": [
+        0,
+        0
+      ]
+    }
+  },
+  "mirror_contract": {
+    "range_and_channel_symmetry_pass": true,
+    "geometry_pairs": [
+      {
+        "right_joint": 3,
+        "left_joint": 11,
+        "right_owner_vertices": 240,
+        "left_owner_vertices": 240,
+        "right_owner_triangles": 80,
+        "left_owner_triangles": 80,
+        "triangle_count_delta_left_minus_right": 0,
+        "reflected_vertex_mean_nearest_error": 1.6208160386759036,
+        "reflected_vertex_hausdorff_error": 6.135641132708313,
+        "reflected_pivot_error": 0.2832082945253197,
+        "right_pivot": [
+          168.73312377929688,
+          317.7309875488281,
+          61.72575759887695
+        ],
+        "left_pivot": [
+          -168.89266967773438,
+          317.7228088378906,
+          61.49190902709961
+        ]
+      },
+      {
+        "right_joint": 4,
+        "left_joint": 12,
+        "right_owner_vertices": 252,
+        "left_owner_vertices": 252,
+        "right_owner_triangles": 84,
+        "left_owner_triangles": 84,
+        "triangle_count_delta_left_minus_right": 0,
+        "reflected_vertex_mean_nearest_error": 2.109463786042075,
+        "reflected_vertex_hausdorff_error": 5.551956825497341,
+        "reflected_pivot_error": 1.3573111070405428,
+        "right_pivot": [
+          209.907470703125,
+          243.47348022460938,
+          46.65998458862305
+        ],
+        "left_pivot": [
+          -209.907470703125,
+          243.07528686523438,
+          45.362396240234375
+        ]
+      },
+      {
+        "right_joint": 5,
+        "left_joint": 13,
+        "right_owner_vertices": 162,
+        "left_owner_vertices": 162,
+        "right_owner_triangles": 54,
+        "left_owner_triangles": 54,
+        "triangle_count_delta_left_minus_right": 0,
+        "reflected_vertex_mean_nearest_error": 2.6304621677405904,
+        "reflected_vertex_hausdorff_error": 5.483471483561855,
+        "reflected_pivot_error": 2.341925457628952,
+        "right_pivot": [
+          227.6999969482422,
+          234.5829620361328,
+          49.81291961669922
+        ],
+        "left_pivot": [
+          -227.6999969482422,
+          234.191650390625,
+          47.5039176940918
+        ]
+      },
+      {
+        "right_joint": 25,
+        "left_joint": 19,
+        "right_owner_vertices": 222,
+        "left_owner_vertices": 228,
+        "right_owner_triangles": 74,
+        "left_owner_triangles": 76,
+        "triangle_count_delta_left_minus_right": 2,
+        "reflected_vertex_mean_nearest_error": 2.877291825895529,
+        "reflected_vertex_hausdorff_error": 46.19083593810849,
+        "reflected_pivot_error": 13.305900406444529,
+        "right_pivot": [
+          -130.83200073242188,
+          107.5793685913086,
+          32.5001335144043
+        ],
+        "left_pivot": [
+          126.1539077758789,
+          102.2549819946289,
+          43.76127624511719
+        ]
+      },
+      {
+        "right_joint": 26,
+        "left_joint": 20,
+        "right_owner_vertices": 276,
+        "left_owner_vertices": 270,
+        "right_owner_triangles": 92,
+        "left_owner_triangles": 90,
+        "triangle_count_delta_left_minus_right": -2,
+        "reflected_vertex_mean_nearest_error": 1.9109223274486198,
+        "reflected_vertex_hausdorff_error": 4.394870789868809,
+        "reflected_pivot_error": 0.9378760060714674,
+        "right_pivot": [
+          -137.90284729003906,
+          28.874996185302734,
+          41.99220275878906
+        ],
+        "left_pivot": [
+          137.05099487304688,
+          28.875,
+          41.59982681274414
+        ]
+      },
+      {
+        "right_joint": 27,
+        "left_joint": 21,
+        "right_owner_vertices": 246,
+        "left_owner_vertices": 240,
+        "right_owner_triangles": 82,
+        "left_owner_triangles": 80,
+        "triangle_count_delta_left_minus_right": -2,
+        "reflected_vertex_mean_nearest_error": 2.067734354654897,
+        "reflected_vertex_hausdorff_error": 4.313565886118676,
+        "reflected_pivot_error": 3.61389808029317,
+        "right_pivot": [
+          -137.87713623046875,
+          8.250000953674316,
+          42.660400390625
+        ],
+        "left_pivot": [
+          138.09434509277344,
+          8.249999046325684,
+          39.053035736083984
+        ]
+      }
+    ]
+  },
+  "collision_algorithm": {
+    "self_check": {
+      "version": "strict-nonadjacent-v4-coplanar-area-closed-parity-ambiguity-gated",
+      "pass": true,
+      "checks": {
+        "proper_crossing_detected": true,
+        "positive_area_coplanar_overlap_detected": true,
+        "edge_only_coplanar_touch_rejected": true,
+        "nested_closed_tetrahedron_containment_detected": true
+      },
+      "observed": {
+        "proper_crossing_points": 2,
+        "coplanar_overlap_area": 0.5,
+        "edge_touch_overlap_area": 0.0,
+        "nested_contained_triangle_centroids": 4
+      }
+    },
+    "strict_intersection_epsilon": 1e-07,
+    "cut_length_bind_comparison_tolerance": 0.001,
+    "coplanar_normal_epsilon": 1e-06,
+    "coplanar_plane_distance_epsilon": 1e-05,
+    "coplanar_positive_area_epsilon": 1e-08,
+    "containment_surface_epsilon": 1e-05,
+    "containment_depth_bind_comparison_tolerance": 0.001,
+    "containment_ray_directions": [
+      [
+        1.0,
+        0.3713906763541037,
+        0.6947465906068658
+      ],
+      [
+        -0.2193817272381391,
+        1.0,
+        0.5176380902050415
+      ],
+      [
+        0.4567727288213004,
+        -0.2836621854632263,
+        1.0
+      ]
+    ],
+    "owner_closed_surfaces": {
+      "1": false,
+      "4": true,
+      "5": true,
+      "12": true,
+      "13": false,
+      "20": true,
+      "21": true,
+      "26": true,
+      "27": true,
+      "3": true,
+      "11": false,
+      "15": false,
+      "19": true,
+      "25": true
+    },
+    "excluded_intended_interface_pairs": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        15
+      ],
+      [
+        1,
+        19
+      ],
+      [
+        1,
+        25
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        21
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        26,
+        27
+      ]
+    ],
+    "audited_nonadjacent_owner_pair_count": 78,
+    "containment_unsupported_open_owner_pair_count": 39,
+    "open_owner_surface_sweep_rotation_grid": "integer DDA with maximum per-channel increment one packed unit (1/512 rad)"
+  },
+  "stage_order": [
+    "right_arm",
+    "left_arm",
+    "right_leg",
+    "left_leg",
+    "full_model"
+  ],
+  "stages": [
+    {
+      "stage": "right_arm",
+      "qualification_pass": true,
+      "qualification_gate_checks": {
+        "algorithm_self_check": true,
+        "rest_bind_matrix": true,
+        "pose_matrices": true,
+        "cap_center_attachment": true,
+        "mirror_range_and_channel_validation": true,
+        "pose_range_validation": true,
+        "strict_crossing": true,
+        "positive_area_coplanar_overlap": true,
+        "closed_part_containment": true,
+        "open_owner_surface_sweep": true
+      },
+      "target_joints": [
+        3,
+        4,
+        5
+      ],
+      "figatree_rotation_tracks": [
+        3,
+        4,
+        5,
+        11,
+        19,
+        23,
+        25,
+        29
+      ],
+      "rest_bind_max_matrix_element_error": 2.288818359375e-05,
+      "pose_matrix_max_error": 6.103515625e-05,
+      "max_cap_center_separation": 0.5378841499487403,
+      "poses": [
+        {
+          "pose": "bind",
+          "authored_rotations_degrees": {},
+          "packed_rotations": {},
+          "actual_quantized_rotations_degrees": {},
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "shoulder_negative",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              -8
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              -71
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              -7.945313174665713
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 72,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "shoulder_positive",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              60
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              536
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              59.98151917775806
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5378740727821991,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 537,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "elbow_negative",
+          "authored_rotations_degrees": {
+            "4": [
+              0,
+              0,
+              -45
+            ]
+          },
+          "packed_rotations": {
+            "4": [
+              0,
+              0,
+              -402
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "4": [
+              0.0,
+              0.0,
+              -44.986139383318545
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 403,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "elbow_positive",
+          "authored_rotations_degrees": {
+            "4": [
+              0,
+              0,
+              20
+            ]
+          },
+          "packed_rotations": {
+            "4": [
+              0,
+              0,
+              179
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "4": [
+              0.0,
+              0.0,
+              20.031141665706514
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 180,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "wrist_negative",
+          "authored_rotations_degrees": {
+            "5": [
+              0,
+              0,
+              -20
+            ]
+          },
+          "packed_rotations": {
+            "5": [
+              0,
+              0,
+              -179
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "5": [
+              0.0,
+              0.0,
+              -20.031141665706514
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 180,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "wrist_positive",
+          "authored_rotations_degrees": {
+            "5": [
+              0,
+              0,
+              30
+            ]
+          },
+          "packed_rotations": {
+            "5": [
+              0,
+              0,
+              268
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "5": [
+              0.0,
+              0.0,
+              29.99075958887903
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5378690098870673,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 269,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "shoulder_elbow",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              50
+            ],
+            "4": [
+              0,
+              0,
+              -35
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              447
+            ],
+            "4": [
+              0,
+              0,
+              -313
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              50.02190125458554
+            ],
+            "4": [
+              0.0,
+              0.0,
+              -35.02652146014603
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 6.103515625e-05,
+          "max_cap_center_separation": 0.5378841499487403,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 448,
+            "failing_samples": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "left_arm",
+      "qualification_pass": true,
+      "qualification_gate_checks": {
+        "algorithm_self_check": true,
+        "rest_bind_matrix": true,
+        "pose_matrices": true,
+        "cap_center_attachment": true,
+        "mirror_range_and_channel_validation": true,
+        "pose_range_validation": true,
+        "strict_crossing": true,
+        "positive_area_coplanar_overlap": true,
+        "closed_part_containment": true,
+        "open_owner_surface_sweep": true
+      },
+      "target_joints": [
+        11,
+        12,
+        13
+      ],
+      "figatree_rotation_tracks": [
+        3,
+        11,
+        12,
+        13,
+        19,
+        23,
+        25,
+        29
+      ],
+      "rest_bind_max_matrix_element_error": 2.288818359375e-05,
+      "pose_matrix_max_error": 3.0517578125e-05,
+      "max_cap_center_separation": 0.375770046439865,
+      "poses": [
+        {
+          "pose": "bind",
+          "authored_rotations_degrees": {},
+          "packed_rotations": {},
+          "actual_quantized_rotations_degrees": {},
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.3757150223379789,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_shoulder_negative",
+          "authored_rotations_degrees": {
+            "11": [
+              -0.0,
+              -0.0,
+              8.0
+            ]
+          },
+          "packed_rotations": {
+            "11": [
+              0,
+              0,
+              71
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "11": [
+              0.0,
+              0.0,
+              7.945313174665713
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.37572506506387093,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 72,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_shoulder_positive",
+          "authored_rotations_degrees": {
+            "11": [
+              -0.0,
+              -0.0,
+              -60.0
+            ]
+          },
+          "packed_rotations": {
+            "11": [
+              0,
+              0,
+              -536
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "11": [
+              0.0,
+              0.0,
+              -59.98151917775806
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.3757298539478576,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 537,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_elbow_negative",
+          "authored_rotations_degrees": {
+            "12": [
+              -0.0,
+              -0.0,
+              45.0
+            ]
+          },
+          "packed_rotations": {
+            "12": [
+              0,
+              0,
+              402
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "12": [
+              0.0,
+              0.0,
+              44.986139383318545
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.37571047526084805,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 403,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_elbow_positive",
+          "authored_rotations_degrees": {
+            "12": [
+              -0.0,
+              -0.0,
+              -20.0
+            ]
+          },
+          "packed_rotations": {
+            "12": [
+              0,
+              0,
+              -179
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "12": [
+              0.0,
+              0.0,
+              -20.031141665706514
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.37571107854572977,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 180,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_wrist_negative",
+          "authored_rotations_degrees": {
+            "13": [
+              -0.0,
+              -0.0,
+              20.0
+            ]
+          },
+          "packed_rotations": {
+            "13": [
+              0,
+              0,
+              179
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "13": [
+              0.0,
+              0.0,
+              20.031141665706514
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.3757150223379789,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 180,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_wrist_positive",
+          "authored_rotations_degrees": {
+            "13": [
+              -0.0,
+              -0.0,
+              -30.0
+            ]
+          },
+          "packed_rotations": {
+            "13": [
+              0,
+              0,
+              -268
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "13": [
+              0.0,
+              0.0,
+              -29.99075958887903
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.3757150223379789,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 269,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_shoulder_elbow",
+          "authored_rotations_degrees": {
+            "11": [
+              -0.0,
+              -0.0,
+              -50.0
+            ],
+            "12": [
+              -0.0,
+              -0.0,
+              35.0
+            ]
+          },
+          "packed_rotations": {
+            "11": [
+              0,
+              0,
+              -447
+            ],
+            "12": [
+              0,
+              0,
+              313
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "11": [
+              0.0,
+              0.0,
+              -50.02190125458554
+            ],
+            "12": [
+              0.0,
+              0.0,
+              35.02652146014603
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.375770046439865,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 448,
+            "failing_samples": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "right_leg",
+      "qualification_pass": true,
+      "qualification_gate_checks": {
+        "algorithm_self_check": true,
+        "rest_bind_matrix": true,
+        "pose_matrices": true,
+        "cap_center_attachment": true,
+        "mirror_range_and_channel_validation": true,
+        "pose_range_validation": true,
+        "strict_crossing": true,
+        "positive_area_coplanar_overlap": true,
+        "closed_part_containment": true,
+        "open_owner_surface_sweep": true
+      },
+      "target_joints": [
+        25,
+        26,
+        27
+      ],
+      "figatree_rotation_tracks": [
+        3,
+        11,
+        19,
+        23,
+        25,
+        26,
+        27,
+        29
+      ],
+      "rest_bind_max_matrix_element_error": 2.288818359375e-05,
+      "pose_matrix_max_error": 3.0517578125e-05,
+      "max_cap_center_separation": 0.5784277992888027,
+      "poses": [
+        {
+          "pose": "bind",
+          "authored_rotations_degrees": {},
+          "packed_rotations": {},
+          "actual_quantized_rotations_degrees": {},
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784051239040426,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "hip_negative",
+          "authored_rotations_degrees": {
+            "25": [
+              -70,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "25": [
+              -626,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "25": [
+              -70.05304292029206,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784174688396003,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 627,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "hip_positive",
+          "authored_rotations_degrees": {
+            "25": [
+              70,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "25": [
+              626,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "25": [
+              70.05304292029206,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784046328062046,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 627,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "knee_negative",
+          "authored_rotations_degrees": {
+            "26": [
+              -15,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "26": [
+              -134,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "26": [
+              -14.995379794439515,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784051239040426,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 135,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "knee_positive",
+          "authored_rotations_degrees": {
+            "26": [
+              120,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "26": [
+              1072,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "26": [
+              119.96303835551612,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784051239040426,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1073,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "ankle_negative",
+          "authored_rotations_degrees": {
+            "27": [
+              -60,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "27": [
+              -536,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "27": [
+              -59.98151917775806,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5784051239040426,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 537,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "ankle_positive",
+          "authored_rotations_degrees": {
+            "27": [
+              45,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "27": [
+              402,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "27": [
+              44.986139383318545,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 2.288818359375e-05,
+          "max_cap_center_separation": 0.5784051239040426,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 403,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "hip_knee",
+          "authored_rotations_degrees": {
+            "25": [
+              -50,
+              0,
+              0
+            ],
+            "26": [
+              95,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "25": [
+              -447,
+              0,
+              0
+            ],
+            "26": [
+              849,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "25": [
+              -50.02190125458554,
+              0.0,
+              0.0
+            ],
+            "26": [
+              95.00804063790409,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784190692984529,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 850,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "airborne",
+          "authored_rotations_degrees": {
+            "25": [
+              60,
+              0,
+              0
+            ],
+            "26": [
+              85,
+              0,
+              0
+            ],
+            "27": [
+              -35,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "25": [
+              536,
+              0,
+              0
+            ],
+            "26": [
+              760,
+              0,
+              0
+            ],
+            "27": [
+              -313,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "25": [
+              59.98151917775806,
+              0.0,
+              0.0
+            ],
+            "26": [
+              85.04842271473157,
+              0.0,
+              0.0
+            ],
+            "27": [
+              -35.02652146014603,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5784277992888027,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 761,
+            "failing_samples": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "left_leg",
+      "qualification_pass": true,
+      "qualification_gate_checks": {
+        "algorithm_self_check": true,
+        "rest_bind_matrix": true,
+        "pose_matrices": true,
+        "cap_center_attachment": true,
+        "mirror_range_and_channel_validation": true,
+        "pose_range_validation": true,
+        "strict_crossing": true,
+        "positive_area_coplanar_overlap": true,
+        "closed_part_containment": true,
+        "open_owner_surface_sweep": true
+      },
+      "target_joints": [
+        19,
+        20,
+        21
+      ],
+      "figatree_rotation_tracks": [
+        3,
+        11,
+        19,
+        20,
+        21,
+        23,
+        25,
+        29
+      ],
+      "rest_bind_max_matrix_element_error": 2.288818359375e-05,
+      "pose_matrix_max_error": 3.0517578125e-05,
+      "max_cap_center_separation": 0.5898492612328644,
+      "poses": [
+        {
+          "pose": "bind",
+          "authored_rotations_degrees": {},
+          "packed_rotations": {},
+          "actual_quantized_rotations_degrees": {},
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898306257796233,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_hip_negative",
+          "authored_rotations_degrees": {
+            "19": [
+              70.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "19": [
+              626,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "19": [
+              70.05304292029206,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.589838438452243,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 627,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_hip_positive",
+          "authored_rotations_degrees": {
+            "19": [
+              -70.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "19": [
+              -626,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "19": [
+              -70.05304292029206,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5898492612328644,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 627,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_knee_negative",
+          "authored_rotations_degrees": {
+            "20": [
+              15.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "20": [
+              134,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "20": [
+              14.995379794439515,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.589809483044342,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 135,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_knee_positive",
+          "authored_rotations_degrees": {
+            "20": [
+              -120.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "20": [
+              -1072,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "20": [
+              -119.96303835551612,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898401310790751,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1073,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_ankle_negative",
+          "authored_rotations_degrees": {
+            "21": [
+              60.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "21": [
+              536,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "21": [
+              59.98151917775806,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.589840023908467,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 537,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_ankle_positive",
+          "authored_rotations_degrees": {
+            "21": [
+              -45.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "21": [
+              -402,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "21": [
+              -44.986139383318545,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898001953569503,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 403,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_hip_knee",
+          "authored_rotations_degrees": {
+            "19": [
+              50.0,
+              -0.0,
+              -0.0
+            ],
+            "20": [
+              -95.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "19": [
+              447,
+              0,
+              0
+            ],
+            "20": [
+              -849,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "19": [
+              50.02190125458554,
+              0.0,
+              0.0
+            ],
+            "20": [
+              -95.00804063790409,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898341247581669,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 850,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "mirrored_airborne",
+          "authored_rotations_degrees": {
+            "19": [
+              -60.0,
+              -0.0,
+              -0.0
+            ],
+            "20": [
+              -85.0,
+              -0.0,
+              -0.0
+            ],
+            "21": [
+              35.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          "packed_rotations": {
+            "19": [
+              -536,
+              0,
+              0
+            ],
+            "20": [
+              -760,
+              0,
+              0
+            ],
+            "21": [
+              313,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "19": [
+              -59.98151917775806,
+              0.0,
+              0.0
+            ],
+            "20": [
+              -85.04842271473157,
+              0.0,
+              0.0
+            ],
+            "21": [
+              35.02652146014603,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898395563443894,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 761,
+            "failing_samples": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": "full_model",
+      "qualification_pass": true,
+      "qualification_gate_checks": {
+        "algorithm_self_check": true,
+        "rest_bind_matrix": true,
+        "pose_matrices": true,
+        "cap_center_attachment": true,
+        "mirror_range_and_channel_validation": true,
+        "pose_range_validation": true,
+        "strict_crossing": true,
+        "positive_area_coplanar_overlap": true,
+        "closed_part_containment": true,
+        "open_owner_surface_sweep": true
+      },
+      "target_joints": [
+        3,
+        4,
+        5,
+        11,
+        12,
+        13,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27
+      ],
+      "figatree_rotation_tracks": [
+        3,
+        4,
+        5,
+        11,
+        12,
+        13,
+        19,
+        20,
+        21,
+        23,
+        25,
+        26,
+        27,
+        29
+      ],
+      "rest_bind_max_matrix_element_error": 2.288818359375e-05,
+      "pose_matrix_max_error": 3.0517578125e-05,
+      "max_cap_center_separation": 0.5898392137138296,
+      "poses": [
+        {
+          "pose": "bind",
+          "authored_rotations_degrees": {},
+          "packed_rotations": {},
+          "actual_quantized_rotations_degrees": {},
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898306257796233,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "arms_extended",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              60
+            ],
+            "11": [
+              0,
+              0,
+              -60
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              536
+            ],
+            "11": [
+              0,
+              0,
+              -536
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              59.98151917775806
+            ],
+            "11": [
+              0.0,
+              0.0,
+              -59.98151917775806
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5898306257796233,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 537,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "elbows_bent",
+          "authored_rotations_degrees": {
+            "4": [
+              0,
+              0,
+              -45
+            ],
+            "12": [
+              0,
+              0,
+              45
+            ]
+          },
+          "packed_rotations": {
+            "4": [
+              0,
+              0,
+              -402
+            ],
+            "12": [
+              0,
+              0,
+              402
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "4": [
+              0.0,
+              0.0,
+              -44.986139383318545
+            ],
+            "12": [
+              0.0,
+              0.0,
+              44.986139383318545
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5898306257796233,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 403,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "crouched_legs",
+          "authored_rotations_degrees": {
+            "19": [
+              -40,
+              0,
+              0
+            ],
+            "20": [
+              -80,
+              0,
+              0
+            ],
+            "25": [
+              40,
+              0,
+              0
+            ],
+            "26": [
+              80,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "19": [
+              -357,
+              0,
+              0
+            ],
+            "20": [
+              -715,
+              0,
+              0
+            ],
+            "25": [
+              357,
+              0,
+              0
+            ],
+            "26": [
+              715,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "19": [
+              -39.95037751205154,
+              0.0,
+              0.0
+            ],
+            "20": [
+              -80.01266084346457,
+              0.0,
+              0.0
+            ],
+            "25": [
+              39.95037751205154,
+              0.0,
+              0.0
+            ],
+            "26": [
+              80.01266084346457,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898277899496548,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 716,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "right_leg_raised",
+          "authored_rotations_degrees": {
+            "25": [
+              60,
+              0,
+              0
+            ],
+            "26": [
+              85,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "25": [
+              536,
+              0,
+              0
+            ],
+            "26": [
+              760,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "25": [
+              59.98151917775806,
+              0.0,
+              0.0
+            ],
+            "26": [
+              85.04842271473157,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 1.52587890625e-05,
+          "max_cap_center_separation": 0.5898306257796233,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 761,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "combined",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              50
+            ],
+            "4": [
+              0,
+              0,
+              -35
+            ],
+            "5": [
+              0,
+              0,
+              20
+            ],
+            "11": [
+              0,
+              0,
+              -50
+            ],
+            "12": [
+              0,
+              0,
+              35
+            ],
+            "13": [
+              0,
+              0,
+              -20
+            ],
+            "19": [
+              -35,
+              0,
+              0
+            ],
+            "20": [
+              -70,
+              0,
+              0
+            ],
+            "25": [
+              50,
+              0,
+              0
+            ],
+            "26": [
+              80,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              447
+            ],
+            "4": [
+              0,
+              0,
+              -313
+            ],
+            "5": [
+              0,
+              0,
+              179
+            ],
+            "11": [
+              0,
+              0,
+              -447
+            ],
+            "12": [
+              0,
+              0,
+              313
+            ],
+            "13": [
+              0,
+              0,
+              -179
+            ],
+            "19": [
+              -313,
+              0,
+              0
+            ],
+            "20": [
+              -626,
+              0,
+              0
+            ],
+            "25": [
+              447,
+              0,
+              0
+            ],
+            "26": [
+              715,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              50.02190125458554
+            ],
+            "4": [
+              0.0,
+              0.0,
+              -35.02652146014603
+            ],
+            "5": [
+              0.0,
+              0.0,
+              20.031141665706514
+            ],
+            "11": [
+              0.0,
+              0.0,
+              -50.02190125458554
+            ],
+            "12": [
+              0.0,
+              0.0,
+              35.02652146014603
+            ],
+            "13": [
+              0.0,
+              0.0,
+              -20.031141665706514
+            ],
+            "19": [
+              -35.02652146014603,
+              0.0,
+              0.0
+            ],
+            "20": [
+              -70.05304292029206,
+              0.0,
+              0.0
+            ],
+            "25": [
+              50.02190125458554,
+              0.0,
+              0.0
+            ],
+            "26": [
+              80.01266084346457,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5898270825690078,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 716,
+            "failing_samples": 0
+          }
+        },
+        {
+          "pose": "maximum_supported",
+          "authored_rotations_degrees": {
+            "3": [
+              0,
+              0,
+              60
+            ],
+            "4": [
+              0,
+              0,
+              -45
+            ],
+            "5": [
+              0,
+              0,
+              30
+            ],
+            "11": [
+              0,
+              0,
+              -60
+            ],
+            "12": [
+              0,
+              0,
+              45
+            ],
+            "13": [
+              0,
+              0,
+              -30
+            ],
+            "19": [
+              -70,
+              0,
+              0
+            ],
+            "20": [
+              -120,
+              0,
+              0
+            ],
+            "21": [
+              60,
+              0,
+              0
+            ],
+            "25": [
+              70,
+              0,
+              0
+            ],
+            "26": [
+              120,
+              0,
+              0
+            ],
+            "27": [
+              -60,
+              0,
+              0
+            ]
+          },
+          "packed_rotations": {
+            "3": [
+              0,
+              0,
+              536
+            ],
+            "4": [
+              0,
+              0,
+              -402
+            ],
+            "5": [
+              0,
+              0,
+              268
+            ],
+            "11": [
+              0,
+              0,
+              -536
+            ],
+            "12": [
+              0,
+              0,
+              402
+            ],
+            "13": [
+              0,
+              0,
+              -268
+            ],
+            "19": [
+              -626,
+              0,
+              0
+            ],
+            "20": [
+              -1072,
+              0,
+              0
+            ],
+            "21": [
+              536,
+              0,
+              0
+            ],
+            "25": [
+              626,
+              0,
+              0
+            ],
+            "26": [
+              1072,
+              0,
+              0
+            ],
+            "27": [
+              -536,
+              0,
+              0
+            ]
+          },
+          "actual_quantized_rotations_degrees": {
+            "3": [
+              0.0,
+              0.0,
+              59.98151917775806
+            ],
+            "4": [
+              0.0,
+              0.0,
+              -44.986139383318545
+            ],
+            "5": [
+              0.0,
+              0.0,
+              29.99075958887903
+            ],
+            "11": [
+              0.0,
+              0.0,
+              -59.98151917775806
+            ],
+            "12": [
+              0.0,
+              0.0,
+              44.986139383318545
+            ],
+            "13": [
+              0.0,
+              0.0,
+              -29.99075958887903
+            ],
+            "19": [
+              -70.05304292029206,
+              0.0,
+              0.0
+            ],
+            "20": [
+              -119.96303835551612,
+              0.0,
+              0.0
+            ],
+            "21": [
+              59.98151917775806,
+              0.0,
+              0.0
+            ],
+            "25": [
+              70.05304292029206,
+              0.0,
+              0.0
+            ],
+            "26": [
+              119.96303835551612,
+              0.0,
+              0.0
+            ],
+            "27": [
+              -59.98151917775806,
+              0.0,
+              0.0
+            ]
+          },
+          "pass": true,
+          "pose_matrix_pass": true,
+          "cap_center_attachment_pass": true,
+          "strict_crossing_pass": true,
+          "positive_area_coplanar_overlap_pass": true,
+          "closed_part_containment_pass": true,
+          "open_owner_surface_sweep_pass": true,
+          "strict_regression_owner_pairs": [],
+          "coplanar_overlap_owner_pairs": [],
+          "containment_regression_owner_pairs": [],
+          "pose_matrix_max_error": 3.0517578125e-05,
+          "max_cap_center_separation": 0.5898392137138296,
+          "collision_totals": {
+            "bvh_candidate_triangle_pairs": 0,
+            "strict_intersecting_triangle_pairs": 0,
+            "strict_total_cut_length": 0.0,
+            "positive_area_coplanar_overlap_triangle_pairs": 0,
+            "total_coplanar_overlap_area": 0.0,
+            "containment_supported_owner_pairs": 39,
+            "containment_unsupported_owner_pairs": 39,
+            "contained_triangle_centroids": 0,
+            "ambiguous_containment_triangle_centroids": 0
+          },
+          "open_owner_surface_sweep": {
+            "pass": true,
+            "samples_including_endpoints": 1073,
+            "failing_samples": 0
+          }
+        }
+      ]
+    }
+  ],
+  "offline_mechanical_qualification_pass": true
+}
