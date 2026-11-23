@@ -1,0 +1,71 @@
+# Ghost motion authoring
+
+The installed bank contains 161 authored clips for all 229 gameplay, menu and
+12cb bindings, plus the unbound `ARTICULATION_TEST.bin` model diagnostic. Source
+resources from before this pass remain hash-checked under
+`assets/animation_sources/`; unused installed resources are quarantined there,
+outside the appender's flat import directory. Original supplied Blender actions
+and the canonical model scene are preserved.
+
+`scripts/gengar_ghost_motion.py` contains the action-specific pose recipes.
+`ghost-pose-book.json` records their silhouettes, landmarks, supported rotation
+ranges, native helper ownership and moveset provenance. `animation-coverage.json`
+lists every binding, including the intentionally disabled Jab2 animation.
+
+The motion uses a 24-unit visual hover, tucked opposing knee axes, torso-led
+turns, trailing hands, sharper strike poses and softer recovery. Five separate
+air-lift gestures alternate their twist and hand sweep; the last droops into
+descent. Slow/medium/fast glides, takeoff, normal drift, exhausted drift, brake,
+landings and crouch have separate gestures. The rapid jab alternates hands on
+the native 2/10/18/26/34/42-frame beats. Neutral B follows the new torso pose with
+its auxiliary charge/projectile joint at every frame.
+
+Taunt adapts the supplied `GENGAR_LAUGH`; entry adapts the emergence half of
+`GENGAR_SHADOW_EMERGE`. The entry reaches its settled hover within the runtime's
+protected 120 frames. Its animation uses the ordinary model tree, without the
+donor's large TransN travel. Support poses for ledges, carried items, captures
+and stage interactions retain native structural movement, original body
+translations and geometry-free attachment streams, with bounded articulation
+and subtle asymmetric accents. These constraints are deliberate exceptions to
+free pose authoring.
+
+Regenerate the bank and matched special-attachment manifest with:
+
+```powershell
+python scripts/build_gengar_ghost_animations.py
+python scripts/validate_gengar_ghost_animations.py
+python -m unittest tests.test_gengar_ghost_animations tests.test_gengar_animation_pointer_table
+```
+
+The independent FigaTree interpreter validates actual sparse/cubic/WAIT
+playback, all 32 explicit model tracks, range limits, authored landmarks,
+retained native root/helper bytes, event bones and timing, loop seams and all
+neutral-B attachment positions. `animation-validation.json` is offline evidence.
+It does not certify gameplay feel or in-game hitbox/silhouette alignment.
+
+For a small exact-binary pose render, open the original animation scene with
+Blender's background mode and run `scripts/preview_gengar_ghost_animations.py`.
+It defaults to one transparent 256px hover portrait and uses two CPU threads.
+Add `--pose FLIGHT_LIFT_5:3`, for example, for a representative pose. The optional
+`--library .../gengar_ghost_polish.blend --no-render` writes editable
+`GENGAR_GHOST_*` actions to a derivative scene while retaining the supplied
+actions. These sparse editorial actions are a preview/reference; the recipe
+generator and packed resources remain the exact playback authority. Never write
+that library over `gengar_model_v1.blend` or the supplied animation scene.
+
+The completed derivative is
+`Gengar_Stadium2_Assets/gengar_ghost_polish.blend`, containing all 161 new named
+actions and the preserved supplied actions. Its source mapping and file hash
+are recorded in `animation-actions.json`. Every sampled library key passed the
+strict 0.003 maximum matrix-element error gate for all 32 runtime joints.
+
+The bridge assigns native local translation, rotation and scale channels
+directly relative to the nonsingular rig rest transforms. It does not recover
+child motion by inverting animated parent matrices or decompose animated
+zero-scale matrices. Native geometry-free helper tracks can collapse an axis;
+both operations lose rotation information at those singular poses. Keeping the
+explicit native Euler rotation and scale separately preserves their exact
+world matrices in the editable scene, without changing the packed helper
+streams or accepting an approximation.
+
+No emulator was used for this pass. Gameplay acceptance remains pending.

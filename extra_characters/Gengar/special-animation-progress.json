@@ -1,0 +1,2821 @@
+{
+  "schema": "gengar-special-animation-progress-v1",
+  "source_preservation": {
+    "source": "extra_characters\\Gengar\\Gengar_Stadium2_Assets\\gengar_model_v1_animation.blend",
+    "sha256": "e5f6e34bc7fa4b00850db2e42ab0f4d6198eacb2d9539cd8a5bf5f4f2d22c7df",
+    "backup": "artifacts\\gengar-model-v1\\special-moves\\source-backup\\e5f6e34bc7fa4b00850db2e42ab0f4d6198eacb2d9539cd8a5bf5f4f2d22c7df.blend",
+    "backup_sha256": "e5f6e34bc7fa4b00850db2e42ab0f4d6198eacb2d9539cd8a5bf5f4f2d22c7df",
+    "timestamp": "2026-09-10T19:57:51.6504735-05:00",
+    "git_initial_status": "?? extra_characters/Gengar/Gengar_Stadium2_Assets/gengar_model_v1_animation.blend\r\n",
+    "immutable_files": [
+      {
+        "path": "C:\\Users\\jack\\smashremix-plus-extra\\extra_characters\\Gengar\\model-abi-v1.json",
+        "sha256": "cdb7008e338cc2912cc4b75258d61783d6b8a32a02b56c3108ec2992c4b7bee2"
+      },
+      {
+        "path": "C:\\Users\\jack\\smashremix-plus-extra\\extra_characters\\Gengar\\character.bin",
+        "sha256": "c8eab35271e9f5e697a8609209261044a2f48df48bba5a223075c2b7196bc5e7"
+      },
+      {
+        "path": "C:\\Users\\jack\\smashremix-plus-extra\\extra_characters\\Gengar\\Gengar_Stadium2_Assets\\gengar_model_v1.blend",
+        "sha256": "3256b5fb549606e4204693db83b6e0859d2a7112634be746a4902250e395cbc1"
+      },
+      {
+        "path": "C:\\Users\\jack\\smashremix-plus-extra\\src\\InputDelay.asm",
+        "sha256": "a7bf31d8878f167f6038b6847d9a2f455515e92d619d2f78a7e4752cfe4f80d6"
+      },
+      {
+        "path": "C:\\Users\\jack\\smashremix-plus-extra\\smashremix\\src\\InputDelay.asm",
+        "sha256": "a7bf31d8878f167f6038b6847d9a2f455515e92d619d2f78a7e4752cfe4f80d6"
+      }
+    ]
+  },
+  "initial_model_semantic_hash": "485aee6779326e478b96fe0503cb1bdf0fa9cdda483156df5f238c9fe9bb5a74",
+  "actions": [
+    {
+      "action": "GENGAR_DOUBLE_JUMP",
+      "source_frame_range": [
+        0.0,
+        36.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "f29f67eb26debbf4be68959547fedfe5870388f0a165e2685e88f802cfc25a62",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_DOWN_B",
+      "source_frame_range": [
+        0.0,
+        36.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "554800d8919342e379e7ac48c02de6072a3d819030458ab7e8a9d5dc395eb92f",
+      "status": "integrated_offline_validated_via_derivatives",
+      "note": "Original source action preserved; named derivatives provide gameplay phases.",
+      "derived_actions": [
+        "GENGAR_DSPG_ABI_V1",
+        "GENGAR_DSPA_ABI_V1"
+      ]
+    },
+    {
+      "action": "GENGAR_IDLE",
+      "source_frame_range": [
+        0.0,
+        90.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "8545ebc71314a0d5124ecf4254661b130ac2f3815e630010d4c41531fb7b4dab",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_IDLE.001",
+      "source_frame_range": [
+        0.0,
+        90.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "7aea604093c61f108c1423122d029d58e4b1c8b09b5684f112e5de22da90669a",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_JUMP",
+      "source_frame_range": [
+        0.0,
+        42.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "9fd0b1c3cd6e04cd95c9cff6fe40bf3ae51e6dc249ca723699931a2b73a61ece",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_LAUGH",
+      "source_frame_range": [
+        0.0,
+        48.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "5bb34e1117c395b92c82bcb4db5c6abf7878fb119824fc0a7af4f859fd79251a",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_NEUTRAL_B",
+      "source_frame_range": [
+        0.0,
+        45.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "2f64818eef105f2e32f6e127dd68197a71cab7bde5a91765c6f74d0ed3824d1d",
+      "status": "integrated_offline_validated_via_derivatives",
+      "note": "Original source action preserved; named derivatives provide gameplay phases.",
+      "derived_actions": [
+        "GENGAR_NSPG_BEGIN_ABI_V1",
+        "GENGAR_NSPG_CHARGE_ABI_V1",
+        "GENGAR_NSPG_SHOOT_ABI_V1",
+        "GENGAR_NSPA_BEGIN_ABI_V1",
+        "GENGAR_NSPA_CHARGE_ABI_V1",
+        "GENGAR_NSPA_SHOOT_ABI_V1"
+      ]
+    },
+    {
+      "action": "GENGAR_RUN",
+      "source_frame_range": [
+        0.0,
+        24.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "1df22a7113485637e200dc9909bf1b8a32af1fdb05f2728c8d72d9dad83646ba",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_SHADOW_EMERGE",
+      "source_frame_range": [
+        0.0,
+        60.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "e37202e0d1d0a3fd58a4bc4db07f2fc52585ce163999bdf248822541de9e39bf",
+      "status": "blocked_gameplay_assignment",
+      "note": "Gameplay assignment requested; awaiting user decision. Separate sink/reappearance source action is preserved unchanged, with no export or package destination.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_TONGUE",
+      "source_frame_range": [
+        0.0,
+        48.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "d8bd7b26372bce3f2d6208aea64dfca0888dc315edbcc7c06e9bddaec7438b37",
+      "status": "preserved_out_of_scope",
+      "note": "Non-special source action remains unchanged.",
+      "derived_actions": []
+    },
+    {
+      "action": "GENGAR_UP_B",
+      "source_frame_range": [
+        0.0,
+        36.0
+      ],
+      "fps": 24,
+      "source_channel_hash": "e23029e152076b9c85ef469b27dfbe1185c07262cb3d1b03540f203c793036b9",
+      "status": "integrated_offline_validated_via_derivatives",
+      "note": "Original source action preserved; named derivatives provide gameplay phases.",
+      "derived_actions": [
+        "GENGAR_USPG_BEGIN_ABI_V1",
+        "GENGAR_USPG_END_ABI_V1",
+        "GENGAR_USPA_BEGIN_ABI_V1",
+        "GENGAR_USPA_END_ABI_V1"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "action": "GENGAR_NSPG_BEGIN_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPG_BEGIN.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallStart"
+      ],
+      "state_ids": [
+        "0xDE"
+      ],
+      "phase": "begin",
+      "grounded": true,
+      "duration": 18,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        0,
+        18
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPG_BEGIN_ABI_V1.bin",
+      "sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "repeat_sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "deterministic": true,
+      "bytes": 1352,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_BEGIN_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_BEGIN_ABI_V1-export-2.log"
+      ],
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_BEGIN_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.866455078125e-05,
+          "parity_translation": 8.0331141425691e-05,
+          "parity_angle": 0.06028903433433662,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.667446610352241e-05,
+          "source_limb_translation": 8.079857556136085e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.563868+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_NSPG_CHARGE_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPG_CHARGE.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallCharge"
+      ],
+      "state_ids": [
+        "0xDF"
+      ],
+      "phase": "charge",
+      "grounded": true,
+      "duration": 8,
+      "loop": true,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        18,
+        14
+      ],
+      "time_map": null,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPG_CHARGE_ABI_V1.bin",
+      "sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "repeat_sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "deterministic": true,
+      "bytes": 728,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_CHARGE_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_CHARGE_ABI_V1-export-2.log"
+      ],
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_CHARGE_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "loop_boundary": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.829932887952377e-05,
+          "parity_translation": 8.0331141425691e-05,
+          "parity_angle": 0.06419818684923644,
+          "parity_scale": 1.3328003749250113e-07,
+          "parity_world_position": 7.62939453125e-05,
+          "source_limb_translation": 8.0331141425691e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.3328003749250113e-07,
+          "decoded_limb_scale": 5.960464477539063e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.571425+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_NSPG_SHOOT_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPG_SHOOT.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallShoot"
+      ],
+      "state_ids": [
+        "0xE0"
+      ],
+      "phase": "shoot",
+      "grounded": true,
+      "duration": 24,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        18,
+        45
+      ],
+      "time_map": [
+        [
+          0,
+          18
+        ],
+        [
+          8,
+          26
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          24,
+          45
+        ]
+      ],
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPG_SHOOT_ABI_V1.bin",
+      "sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "repeat_sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "deterministic": true,
+      "bytes": 1736,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_SHOOT_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_SHOOT_ABI_V1-export-2.log"
+      ],
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPG_SHOOT_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.866455078125e-05,
+          "parity_translation": 7.682259511240512e-05,
+          "parity_angle": 0.060105648891771515,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.62939453125e-05,
+          "source_limb_translation": 7.682259511240512e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.578873+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_NSPA_BEGIN_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPA_BEGIN.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallStartAir"
+      ],
+      "state_ids": [
+        "0xE1"
+      ],
+      "phase": "begin",
+      "grounded": true,
+      "duration": 18,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        0,
+        18
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPA_BEGIN_ABI_V1.bin",
+      "sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "repeat_sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "deterministic": true,
+      "bytes": 1352,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_BEGIN_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_BEGIN_ABI_V1-export-2.log"
+      ],
+      "intentionally_shared_with": "GENGAR_NSPG_BEGIN_ABI_V1",
+      "adaptation_note": "Shared planted ground pose avoids up to67.85runtime-unit discontinuity at frame-preserving ground-air switches; original moving-body source and rejected previews retained.",
+      "kinetic_state": "air",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_BEGIN_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.866455078125e-05,
+          "parity_translation": 8.0331141425691e-05,
+          "parity_angle": 0.06028903433433662,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.667446610352241e-05,
+          "source_limb_translation": 8.079857556136085e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.581105+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_NSPA_CHARGE_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPA_CHARGE.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallChargeAir"
+      ],
+      "state_ids": [
+        "0xE2"
+      ],
+      "phase": "charge",
+      "grounded": true,
+      "duration": 8,
+      "loop": true,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        18,
+        14
+      ],
+      "time_map": null,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPA_CHARGE_ABI_V1.bin",
+      "sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "repeat_sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "deterministic": true,
+      "bytes": 728,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_CHARGE_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_CHARGE_ABI_V1-export-2.log"
+      ],
+      "intentionally_shared_with": "GENGAR_NSPG_CHARGE_ABI_V1",
+      "adaptation_note": "Shared planted ground pose avoids up to67.85runtime-unit discontinuity at frame-preserving ground-air switches; original moving-body source and rejected previews retained.",
+      "kinetic_state": "air",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_CHARGE_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "loop_boundary": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.829932887952377e-05,
+          "parity_translation": 8.0331141425691e-05,
+          "parity_angle": 0.06419818684923644,
+          "parity_scale": 1.3328003749250113e-07,
+          "parity_world_position": 7.62939453125e-05,
+          "source_limb_translation": 8.0331141425691e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.3328003749250113e-07,
+          "decoded_limb_scale": 5.960464477539063e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.583321+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_NSPA_SHOOT_ABI_V1",
+      "source_action": "GENGAR_NEUTRAL_B",
+      "family": "neutral",
+      "destinations": [
+        "extra_characters/Gengar/animations/NSPA_SHOOT.bin"
+      ],
+      "states": [
+        "Gengar.Action.ShadowBallShootAir"
+      ],
+      "state_ids": [
+        "0xE4"
+      ],
+      "phase": "shoot",
+      "grounded": true,
+      "duration": 24,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 0.3522159137602663,
+      "source_range": [
+        18,
+        45
+      ],
+      "time_map": [
+        [
+          0,
+          18
+        ],
+        [
+          8,
+          26
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          24,
+          45
+        ]
+      ],
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_NSPA_SHOOT_ABI_V1.bin",
+      "sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "repeat_sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "deterministic": true,
+      "bytes": 1736,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_SHOOT_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_SHOOT_ABI_V1-export-2.log"
+      ],
+      "intentionally_shared_with": "GENGAR_NSPG_SHOOT_ABI_V1",
+      "adaptation_note": "Shared planted ground pose avoids up to67.85runtime-unit discontinuity at frame-preserving ground-air switches; original moving-body source and rejected previews retained.",
+      "kinetic_state": "air",
+      "planted_adaptation": true,
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_NSPA_SHOOT_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.866455078125e-05,
+          "parity_translation": 7.682259511240512e-05,
+          "parity_angle": 0.060105648891771515,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.62939453125e-05,
+          "source_limb_translation": 7.682259511240512e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:19:49.585477+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "8BF1FFBF67E71FF3BBC44C51F2558531C8C54C95D508794D29005B8DF25D385F",
+        "Elapsed": {
+          "Ticks": 1554092158,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 409,
+          "Microseconds": 215,
+          "Nanoseconds": 800,
+          "Minutes": 2,
+          "Seconds": 35,
+          "TotalDays": 0.001798717775462963,
+          "TotalHours": 0.04316922661111111,
+          "TotalMilliseconds": 155409.2158,
+          "TotalMicroseconds": 155409215.8,
+          "TotalNanoseconds": 155409215800.0,
+          "TotalMinutes": 2.5901535966666667,
+          "TotalSeconds": 155.4092158
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-animation_inventory.log",
+          "previous_completed_stage_reused": true
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-tests.log",
+          "previous_completed_stage_reused": true
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\neutral-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\neutral-completed.blend",
+      "validated_blend_sha256": "fb55b55aa7289a98063aaea902967c3b6033116f45b046c9088b1f861a6131ff"
+    },
+    {
+      "action": "GENGAR_USPG_BEGIN_ABI_V1",
+      "source_action": "GENGAR_UP_B",
+      "family": "up",
+      "destinations": [
+        "extra_characters/Gengar/animations/USPG_BEGIN.bin"
+      ],
+      "states": [
+        "Gengar.Action.TeleportStart"
+      ],
+      "state_ids": [
+        "0xEA"
+      ],
+      "phase": "begin",
+      "grounded": true,
+      "duration": 8,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 1,
+      "source_range": [
+        0,
+        9
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "fade_in": true,
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_USPG_BEGIN_ABI_V1.bin",
+      "sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "repeat_sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "deterministic": true,
+      "bytes": 712,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_BEGIN_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_BEGIN_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_BEGIN_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.823937919616058e-05,
+          "parity_translation": 7.34766452224308e-05,
+          "parity_angle": 0.0580087925155522,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.044290661857371e-05,
+          "source_limb_translation": 7.34766452224308e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:28:08.226932+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "7111FDE7E378B8EC0FA950E2534FB82951B8EBDE508826CBF41AD266C51E783C",
+        "Elapsed": {
+          "Ticks": 1386280290,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 628,
+          "Microseconds": 29,
+          "Nanoseconds": 0,
+          "Minutes": 2,
+          "Seconds": 18,
+          "TotalDays": 0.001604491076388889,
+          "TotalHours": 0.038507785833333336,
+          "TotalMilliseconds": 138628.029,
+          "TotalMicroseconds": 138628029.0,
+          "TotalNanoseconds": 138628029000.0,
+          "TotalMinutes": 2.31046715,
+          "TotalSeconds": 138.628029
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\up-completed.blend",
+      "validated_blend_sha256": "6a28c1e9e9dde947b00eaaf6fe0d4e320905adeb7952b756b27ca08b1802eaa9"
+    },
+    {
+      "action": "GENGAR_USPG_END_ABI_V1",
+      "source_action": "GENGAR_UP_B",
+      "family": "up",
+      "destinations": [
+        "extra_characters/Gengar/animations/USPG_END.bin"
+      ],
+      "states": [
+        "Gengar.Action.TeleportEnd"
+      ],
+      "state_ids": [
+        "0xEC"
+      ],
+      "phase": "end",
+      "grounded": true,
+      "duration": 30,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 1,
+      "source_range": [
+        9,
+        36
+      ],
+      "time_map": [
+        [
+          0,
+          9
+        ],
+        [
+          30,
+          36
+        ]
+      ],
+      "fade_out": true,
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_USPG_END_ABI_V1.bin",
+      "sha256": "75ddaa1bf7aacf5116d411824b29bb74116b7e40d56085cde9f484eab7c4f37c",
+      "repeat_sha256": "75ddaa1bf7aacf5116d411824b29bb74116b7e40d56085cde9f484eab7c4f37c",
+      "deterministic": true,
+      "bytes": 2120,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_END_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_END_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPG_END_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.834592005603377e-05,
+          "parity_translation": 7.34766452224308e-05,
+          "parity_angle": 0.061558339517813324,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.523759049726876e-05,
+          "source_limb_translation": 7.735938946027087e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:28:08.239325+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "7111FDE7E378B8EC0FA950E2534FB82951B8EBDE508826CBF41AD266C51E783C",
+        "Elapsed": {
+          "Ticks": 1386280290,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 628,
+          "Microseconds": 29,
+          "Nanoseconds": 0,
+          "Minutes": 2,
+          "Seconds": 18,
+          "TotalDays": 0.001604491076388889,
+          "TotalHours": 0.038507785833333336,
+          "TotalMilliseconds": 138628.029,
+          "TotalMicroseconds": 138628029.0,
+          "TotalNanoseconds": 138628029000.0,
+          "TotalMinutes": 2.31046715,
+          "TotalSeconds": 138.628029
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\up-completed.blend",
+      "validated_blend_sha256": "6a28c1e9e9dde947b00eaaf6fe0d4e320905adeb7952b756b27ca08b1802eaa9"
+    },
+    {
+      "action": "GENGAR_USPA_BEGIN_ABI_V1",
+      "source_action": "GENGAR_UP_B",
+      "family": "up",
+      "destinations": [
+        "extra_characters/Gengar/animations/USPA_BEGIN.bin"
+      ],
+      "states": [
+        "Gengar.Action.TeleportStartAir"
+      ],
+      "state_ids": [
+        "0xED"
+      ],
+      "phase": "begin",
+      "grounded": true,
+      "duration": 8,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 1,
+      "source_range": [
+        0,
+        9
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "fade_in": true,
+      "intentionally_shared_with": "GENGAR_USPG_BEGIN_ABI_V1",
+      "adaptation_note": "Same derived pose for frame-preserving kinetic transitions; source retained.",
+      "kinetic_state": "air",
+      "planted_adaptation": true,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_USPA_BEGIN_ABI_V1.bin",
+      "sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "repeat_sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "deterministic": true,
+      "bytes": 712,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_BEGIN_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_BEGIN_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_BEGIN_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 6.823937919616058e-05,
+          "parity_translation": 7.34766452224308e-05,
+          "parity_angle": 0.0580087925155522,
+          "parity_scale": 1.6858739404357614e-07,
+          "parity_world_position": 7.044290661857371e-05,
+          "source_limb_translation": 7.34766452224308e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:28:08.241601+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "7111FDE7E378B8EC0FA950E2534FB82951B8EBDE508826CBF41AD266C51E783C",
+        "Elapsed": {
+          "Ticks": 1386280290,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 628,
+          "Microseconds": 29,
+          "Nanoseconds": 0,
+          "Minutes": 2,
+          "Seconds": 18,
+          "TotalDays": 0.001604491076388889,
+          "TotalHours": 0.038507785833333336,
+          "TotalMilliseconds": 138628.029,
+          "TotalMicroseconds": 138628029.0,
+          "TotalNanoseconds": 138628029000.0,
+          "TotalMinutes": 2.31046715,
+          "TotalSeconds": 138.628029
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\up-completed.blend",
+      "validated_blend_sha256": "6a28c1e9e9dde947b00eaaf6fe0d4e320905adeb7952b756b27ca08b1802eaa9"
+    },
+    {
+      "action": "GENGAR_USPA_END_ABI_V1",
+      "source_action": "GENGAR_UP_B",
+      "family": "up",
+      "destinations": [
+        "extra_characters/Gengar/animations/USPA_END.bin"
+      ],
+      "states": [
+        "Gengar.Action.TeleportEndAir"
+      ],
+      "state_ids": [
+        "0xEF"
+      ],
+      "phase": "end",
+      "grounded": false,
+      "duration": 16,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 1,
+      "arm_negative_scale": 1,
+      "source_range": [
+        9,
+        36
+      ],
+      "time_map": [
+        [
+          0,
+          9
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "fade_out": true,
+      "kinetic_state": "air",
+      "planted_adaptation": false,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_USPA_END_ABI_V1.bin",
+      "sha256": "503393811c2948faa6c5240cacd2b1fc936634e72d51191c692db0ed3872aff1",
+      "repeat_sha256": "503393811c2948faa6c5240cacd2b1fc936634e72d51191c692db0ed3872aff1",
+      "deterministic": true,
+      "bytes": 1224,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_END_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_END_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_USPA_END_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5926820884544353,
+          "decoded_cap_separation": 0.5926228195213479,
+          "inheritance_position_error": 7.667594881014287e-05,
+          "parity_translation": 0.18239591830436983,
+          "parity_angle": 0.0733510102870059,
+          "parity_scale": 0.00016134994955655684,
+          "parity_world_position": 0.1823972714024497,
+          "source_limb_translation": 7.297945583232495e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 3.371747880871523e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:28:08.248983+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "7111FDE7E378B8EC0FA950E2534FB82951B8EBDE508826CBF41AD266C51E783C",
+        "Elapsed": {
+          "Ticks": 1386280290,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 628,
+          "Microseconds": 29,
+          "Nanoseconds": 0,
+          "Minutes": 2,
+          "Seconds": 18,
+          "TotalDays": 0.001604491076388889,
+          "TotalHours": 0.038507785833333336,
+          "TotalMilliseconds": 138628.029,
+          "TotalMicroseconds": 138628029.0,
+          "TotalNanoseconds": 138628029000.0,
+          "TotalMinutes": 2.31046715,
+          "TotalSeconds": 138.628029
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\up-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\up-completed.blend",
+      "validated_blend_sha256": "6a28c1e9e9dde947b00eaaf6fe0d4e320905adeb7952b756b27ca08b1802eaa9"
+    },
+    {
+      "action": "GENGAR_DSPG_ABI_V1",
+      "source_action": "GENGAR_DOWN_B",
+      "family": "down",
+      "destinations": [
+        "extra_characters/Gengar/animations/DSPG.bin"
+      ],
+      "states": [
+        "Gengar.Action.Disable"
+      ],
+      "state_ids": [
+        "0xE5"
+      ],
+      "phase": "attack",
+      "grounded": true,
+      "duration": 40,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 0.5343733077354883,
+      "arm_negative_scale": 0.7687978067784019,
+      "source_range": [
+        0,
+        36
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          40,
+          36
+        ]
+      ],
+      "kinetic_state": "ground",
+      "planted_adaptation": true,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_DSPG_ABI_V1.bin",
+      "sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "repeat_sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "deterministic": true,
+      "bytes": 2760,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPG_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPG_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPG_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 0.00011009879829148721,
+          "parity_translation": 8.21780112581184e-05,
+          "parity_angle": 0.06191214697111948,
+          "parity_scale": 2.1490760299348766e-07,
+          "parity_world_position": 9.650505554713072e-05,
+          "source_limb_translation": 9.858226249794375e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:35:32.990024+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "FC92E0966E21939876CBBF2530D8581F99B9865F629E4EBD23F70BCF43BE37CC",
+        "Elapsed": {
+          "Ticks": 1250193776,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 19,
+          "Microseconds": 377,
+          "Nanoseconds": 600,
+          "Minutes": 2,
+          "Seconds": 5,
+          "TotalDays": 0.001446983537037037,
+          "TotalHours": 0.03472760488888889,
+          "TotalMilliseconds": 125019.3776,
+          "TotalMicroseconds": 125019377.6,
+          "TotalNanoseconds": 125019377600.0,
+          "TotalMinutes": 2.083656293333333,
+          "TotalSeconds": 125.0193776
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\down-completed.blend",
+      "validated_blend_sha256": "1b30f6cb2d50a1693b60269bceb2858bc91e25e26e8c3f77b308a01dfe51d2a8"
+    },
+    {
+      "action": "GENGAR_DSPA_ABI_V1",
+      "source_action": "GENGAR_DOWN_B",
+      "family": "down",
+      "destinations": [
+        "extra_characters/Gengar/animations/DSPA.bin"
+      ],
+      "states": [
+        "Gengar.Action.DisableAir"
+      ],
+      "state_ids": [
+        "0xE6"
+      ],
+      "phase": "attack",
+      "grounded": true,
+      "duration": 40,
+      "loop": false,
+      "status": "integrated_offline_validated",
+      "arm_positive_scale": 0.5343733077354883,
+      "arm_negative_scale": 0.7687978067784019,
+      "source_range": [
+        0,
+        36
+      ],
+      "time_map": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          40,
+          36
+        ]
+      ],
+      "intentionally_shared_with": "GENGAR_DSPG_ABI_V1",
+      "adaptation_note": "Same derived pose for frame-preserving kinetic transitions; source retained.",
+      "kinetic_state": "air",
+      "planted_adaptation": true,
+      "preview": "artifacts\\gengar-model-v1\\animation-previews\\GENGAR_DSPA_ABI_V1.bin",
+      "sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "repeat_sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "deterministic": true,
+      "bytes": 2760,
+      "logs": [
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPA_ABI_V1-export-1.log",
+        "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPA_ABI_V1-export-2.log"
+      ],
+      "validation_report": "artifacts\\gengar-model-v1\\special-moves\\GENGAR_DSPA_ABI_V1-timeline.json",
+      "validation": {
+        "pass": true,
+        "gates": {
+          "rest_bind": true,
+          "binary_layout_duration_loop": true,
+          "fixed_root_alignment": true,
+          "exported_track_ownership": true,
+          "ambient_animation": true,
+          "source_permitted_channels_ranges": true,
+          "decoded_permitted_channels_ranges": true,
+          "source_limb_translation_scale": true,
+          "decoded_limb_translation_scale": true,
+          "source_descendant_inheritance": true,
+          "source_cap_attachment": true,
+          "decoded_cap_attachment": true,
+          "integer_frame_export_parity": true,
+          "source_collision": true,
+          "decoded_collision": true,
+          "model_semantics_unchanged": true,
+          "planted_feet": true
+        },
+        "maxima": {
+          "source_cap_separation": 0.5898226158274796,
+          "decoded_cap_separation": 0.5898429907310727,
+          "inheritance_position_error": 0.00011009879829148721,
+          "parity_translation": 8.21780112581184e-05,
+          "parity_angle": 0.06191214697111948,
+          "parity_scale": 2.1490760299348766e-07,
+          "parity_world_position": 9.650505554713072e-05,
+          "source_limb_translation": 9.858226249794375e-05,
+          "decoded_limb_translation": 0.0,
+          "source_limb_scale": 1.6858739404357614e-07,
+          "decoded_limb_scale": 8.429369702178807e-08
+        },
+        "sample_step": 0.5
+      },
+      "installed_at": "2026-09-11T01:35:32.992342+00:00",
+      "build": {
+        "Character": "Gengar",
+        "FighterId": "0x4D",
+        "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+        "RomSha256": "FC92E0966E21939876CBBF2530D8581F99B9865F629E4EBD23F70BCF43BE37CC",
+        "Elapsed": {
+          "Ticks": 1250193776,
+          "Days": 0,
+          "Hours": 0,
+          "Milliseconds": 19,
+          "Microseconds": 377,
+          "Nanoseconds": 600,
+          "Minutes": 2,
+          "Seconds": 5,
+          "TotalDays": 0.001446983537037037,
+          "TotalHours": 0.03472760488888889,
+          "TotalMilliseconds": 125019.3776,
+          "TotalMicroseconds": 125019377.6,
+          "TotalNanoseconds": 125019377600.0,
+          "TotalMinutes": 2.083656293333333,
+          "TotalSeconds": 125.0193776
+        },
+        "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+      },
+      "regression": {
+        "animation_inventory": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-animation_inventory.log"
+        },
+        "tests": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-tests.log"
+        },
+        "model": {
+          "exitcode": 0,
+          "log": "artifacts\\gengar-model-v1\\special-moves\\down-model.log"
+        }
+      },
+      "validated_blend_checkpoint": "artifacts\\gengar-model-v1\\special-moves\\down-completed.blend",
+      "validated_blend_sha256": "1b30f6cb2d50a1693b60269bceb2858bc91e25e26e8c3f77b308a01dfe51d2a8"
+    }
+  ],
+  "gameplay_states": [
+    {
+      "family": "Neutral B",
+      "kinetic_state": "ground",
+      "phase": "begin",
+      "action_id": "0xDE",
+      "state": "Gengar.Action.ShadowBallStart",
+      "destination": "extra_characters/Gengar/animations/NSPG_BEGIN.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPG_BEGIN",
+      "moveset_symbol": "Mewtwo.NSPG_BEGIN",
+      "action_parameters_line": 209,
+      "action_line": 224,
+      "main_routine": "MewtwoNSP.begin_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 18,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 18
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "8987d624d914e3b957a5f58b2d8684a01eb9c38292e2bffe1b73158ad4f25875",
+        "bytes": 2256
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 18,
+      "frame_speed_multiplier": 1.25,
+      "nominal_duration_updates": 14.4,
+      "duration_kind": "one-shot",
+      "transition": "On animation end, choose same-kinetic-state charge or shoot from transition flag; full charge or A/B during begin sets shoot. Attach projectile when entering charge or before direct shoot.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPG_BEGIN_ABI_V1",
+      "installed_sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Neutral B",
+      "kinetic_state": "ground",
+      "phase": "charge",
+      "action_id": "0xDF",
+      "state": "Gengar.Action.ShadowBallCharge",
+      "destination": "extra_characters/Gengar/animations/NSPG_CHARGE.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPG_CHARGE",
+      "moveset_symbol": "Mewtwo.NSPG_CHARGE",
+      "action_parameters_line": 210,
+      "action_line": 225,
+      "main_routine": "MewtwoNSP.charge_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 8,
+        "loop": true,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 8
+          },
+          {
+            "offset": 174,
+            "opcode": 13,
+            "flags": 0,
+            "relative_offset": -44
+          },
+          {
+            "offset": 178,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "4600b0bea114458c272b0bd657ba8bd50a38e8fce0a326a401639056d48dd961",
+        "bytes": 1600
+      },
+      "loop_expected": true,
+      "expected_duration_animation_frames": 8,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 8.0,
+      "duration_kind": "cycle",
+      "transition": "Input A/B enters shoot; shield cancels; charge increases every 20 updates to maximum 7, then destroys attached ball and exits to ground/air idle through 0x800DEE54.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPG_CHARGE_ABI_V1",
+      "installed_sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Neutral B",
+      "kinetic_state": "ground",
+      "phase": "shoot",
+      "action_id": "0xE0",
+      "state": "Gengar.Action.ShadowBallShoot",
+      "destination": "extra_characters/Gengar/animations/NSPG_SHOOT.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPG_SHOOT",
+      "moveset_symbol": "Mewtwo.NSPG_SHOOT",
+      "action_parameters_line": 211,
+      "action_line": 226,
+      "main_routine": "MewtwoNSP.shoot_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 24,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 24
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "2333b007cae9600c6c9b43ddc4df8f459b64038cdc6bea0b6d07c5199516d34d",
+        "bytes": 6592
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 24,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 24.0,
+      "duration_kind": "one-shot",
+      "transition": "Release projectile at moveset frame 8 via temp variable 1; on animation end, 0x8015D7AC enters ground/air idle via 0x800DEE54.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPG_SHOOT_ABI_V1",
+      "installed_sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Neutral B",
+      "kinetic_state": "air",
+      "phase": "begin",
+      "action_id": "0xE1",
+      "state": "Gengar.Action.ShadowBallStartAir",
+      "destination": "extra_characters/Gengar/animations/NSPA_BEGIN.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPA_BEGIN",
+      "moveset_symbol": "Mewtwo.NSPA_BEGIN",
+      "action_parameters_line": 212,
+      "action_line": 227,
+      "main_routine": "MewtwoNSP.begin_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 18,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 18
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "e01134626cfef4a053228c10b82e2dfb51611cb32c4e95e77f0a1894f87b6b29",
+        "bytes": 4928
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 18,
+      "frame_speed_multiplier": 1.25,
+      "nominal_duration_updates": 14.4,
+      "duration_kind": "one-shot",
+      "transition": "On animation end, choose same-kinetic-state charge or shoot from transition flag; full charge or A/B during begin sets shoot. Attach projectile when entering charge or before direct shoot.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPA_BEGIN_ABI_V1",
+      "installed_sha256": "7cf1dbb33cc03cca328be9d06258fbca353a98bdfc0587c5ae73750ead2547d9",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Neutral B",
+      "kinetic_state": "air",
+      "phase": "charge",
+      "action_id": "0xE2",
+      "state": "Gengar.Action.ShadowBallChargeAir",
+      "destination": "extra_characters/Gengar/animations/NSPA_CHARGE.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPA_CHARGE",
+      "moveset_symbol": "Mewtwo.NSPA_CHARGE",
+      "action_parameters_line": 213,
+      "action_line": 228,
+      "main_routine": "MewtwoNSP.charge_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 8,
+        "loop": true,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 8
+          },
+          {
+            "offset": 174,
+            "opcode": 13,
+            "flags": 0,
+            "relative_offset": -44
+          },
+          {
+            "offset": 178,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "c1e2e2c87eae866af12720ea5148dd8370d3c742b21ec42c26625b41313d5cd1",
+        "bytes": 1392
+      },
+      "loop_expected": true,
+      "expected_duration_animation_frames": 8,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 8.0,
+      "duration_kind": "cycle",
+      "transition": "Input A/B enters shoot; shield cancels; charge increases every 20 updates to maximum 7, then destroys attached ball and exits to ground/air idle through 0x800DEE54.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPA_CHARGE_ABI_V1",
+      "installed_sha256": "f3e4ac5ffae60a213e0e99365f17da3518711294da8c6821e83da5493210f73d",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Neutral B",
+      "kinetic_state": "air",
+      "phase": "shoot",
+      "action_id": "0xE4",
+      "state": "Gengar.Action.ShadowBallShootAir",
+      "destination": "extra_characters/Gengar/animations/NSPA_SHOOT.bin",
+      "file_symbol": "File.GENGAR_ANIM_NSPA_SHOOT",
+      "moveset_symbol": "Mewtwo.NSPA_SHOOT",
+      "action_parameters_line": 214,
+      "action_line": 229,
+      "main_routine": "MewtwoNSP.shoot_main_",
+      "source_action_assignment": "GENGAR_NEUTRAL_B",
+      "baseline_animation": {
+        "duration_animation_frames": 24,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 24
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "3d7fd8c9a6579178fe438eae240c268bdae6a9152d34457610c201db62ae8fea",
+        "bytes": 6608
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 24,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 24.0,
+      "duration_kind": "one-shot",
+      "transition": "Release projectile at moveset frame 8 via temp variable 1; on animation end, 0x8015D7AC enters ground/air idle via 0x800DEE54.",
+      "kinetic_transition": "Ground/air counterparts preserve current animation frame and FSM 1.0 in collision-transition routines; source moveset processing must remain unchanged.",
+      "derived_blender_action": "GENGAR_NSPA_SHOOT_ABI_V1",
+      "installed_sha256": "2e437c784a7e97a97f7e9bef2714c8403f3f9cf308d0d182f90fd0dffa76330b",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "ground",
+      "phase": "begin",
+      "action_id": "0xEA",
+      "state": "Gengar.Action.TeleportStart",
+      "destination": "extra_characters/Gengar/animations/USPG_BEGIN.bin",
+      "file_symbol": "File.GENGAR_ANIM_USPG_BEGIN",
+      "moveset_symbol": "Mewtwo.USP_BEGIN",
+      "action_parameters_line": 243,
+      "action_line": 249,
+      "main_routine": "MewtwoUSP.begin_main_",
+      "source_action_assignment": "GENGAR_UP_B",
+      "baseline_animation": {
+        "duration_animation_frames": 8,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 128,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 148,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 8
+          },
+          {
+            "offset": 170,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "2fb48e41cbb7545eaf25ba781b30b814bfcd9248cd65468e8b0b45fc5a504780",
+        "bytes": 1680
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 8,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 8.0,
+      "duration_kind": "one-shot",
+      "transition": "On animation end enter travel.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": "GENGAR_USPG_BEGIN_ABI_V1",
+      "installed_sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "ground",
+      "phase": "travel",
+      "action_id": "0xEB",
+      "state": "Gengar.Action.Teleport",
+      "destination": null,
+      "file_symbol": null,
+      "moveset_symbol": null,
+      "action_parameters_line": null,
+      "action_line": 250,
+      "main_routine": "MewtwoUSP.move_main_",
+      "source_action_assignment": null,
+      "baseline_animation": null,
+      "loop_expected": false,
+      "expected_duration_animation_frames": null,
+      "duration_updates": 12,
+      "duration_kind": "physics timer, no animation parameters",
+      "installation_policy": "No destination exists. Preserve invisible/intangible travel and document any supplied travel action without adding gameplay behavior.",
+      "transition": "After 12 timer updates enter ground or air end according to current kinetic state.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": null,
+      "status": "intentionally_unanimated_timer_phase",
+      "reason": "Existing invisible travel phase has no animation parameters; preserve its12-update gameplay timer."
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "ground",
+      "phase": "end",
+      "action_id": "0xEC",
+      "state": "Gengar.Action.TeleportEnd",
+      "destination": "extra_characters/Gengar/animations/USPG_END.bin",
+      "file_symbol": "File.GENGAR_ANIM_USPG_END",
+      "moveset_symbol": "Mewtwo.USP_END",
+      "action_parameters_line": 244,
+      "action_line": 251,
+      "main_routine": "MewtwoUSP.ground_end_main_",
+      "source_action_assignment": "GENGAR_UP_B",
+      "baseline_animation": {
+        "duration_animation_frames": 30,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 128,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 148,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 30
+          },
+          {
+            "offset": 170,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "082817def17e6754fa7c6363ca8b657ebaab659e062a4ffcfda45ab831bfc6ac",
+        "bytes": 8080
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 30,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 30.0,
+      "duration_kind": "one-shot",
+      "transition": "On animation end enter Idle.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": "GENGAR_USPG_END_ABI_V1",
+      "installed_sha256": "75ddaa1bf7aacf5116d411824b29bb74116b7e40d56085cde9f484eab7c4f37c",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "air",
+      "phase": "begin",
+      "action_id": "0xED",
+      "state": "Gengar.Action.TeleportStartAir",
+      "destination": "extra_characters/Gengar/animations/USPA_BEGIN.bin",
+      "file_symbol": "File.GENGAR_ANIM_USPA_BEGIN",
+      "moveset_symbol": "Mewtwo.USP_BEGIN",
+      "action_parameters_line": 245,
+      "action_line": 252,
+      "main_routine": "MewtwoUSP.begin_main_",
+      "source_action_assignment": "GENGAR_UP_B",
+      "baseline_animation": {
+        "duration_animation_frames": 8,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 128,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 148,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 8
+          },
+          {
+            "offset": 170,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "a8ce105ae0975bf525c3ba8037de601c8f41b25b2382c44107b47850a45c744d",
+        "bytes": 1696
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 8,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 8.0,
+      "duration_kind": "one-shot",
+      "transition": "On animation end enter travel.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": "GENGAR_USPA_BEGIN_ABI_V1",
+      "installed_sha256": "1ca0f921874f4679057b0355a55da68e7968241659426a14247c0b4c619c09a7",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "air",
+      "phase": "travel",
+      "action_id": "0xEE",
+      "state": "Gengar.Action.TeleportAir",
+      "destination": null,
+      "file_symbol": null,
+      "moveset_symbol": null,
+      "action_parameters_line": null,
+      "action_line": 253,
+      "main_routine": "MewtwoUSP.move_main_",
+      "source_action_assignment": null,
+      "baseline_animation": null,
+      "loop_expected": false,
+      "expected_duration_animation_frames": null,
+      "duration_updates": 12,
+      "duration_kind": "physics timer, no animation parameters",
+      "installation_policy": "No destination exists. Preserve invisible/intangible travel and document any supplied travel action without adding gameplay behavior.",
+      "transition": "After 12 timer updates enter ground or air end according to current kinetic state.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": null,
+      "status": "intentionally_unanimated_timer_phase",
+      "reason": "Existing invisible travel phase has no animation parameters; preserve its12-update gameplay timer."
+    },
+    {
+      "family": "Up B",
+      "kinetic_state": "air",
+      "phase": "end",
+      "action_id": "0xEF",
+      "state": "Gengar.Action.TeleportEndAir",
+      "destination": "extra_characters/Gengar/animations/USPA_END.bin",
+      "file_symbol": "File.GENGAR_ANIM_USPA_END",
+      "moveset_symbol": "Mewtwo.USP_END",
+      "action_parameters_line": 246,
+      "action_line": 254,
+      "main_routine": "MewtwoUSP.air_end_main_",
+      "source_action_assignment": "GENGAR_UP_B",
+      "baseline_animation": {
+        "duration_animation_frames": 16,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 128,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 148,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 16
+          },
+          {
+            "offset": 170,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "14b95be193f8871ab859a791fc72ab4ceadaf7c3b3a88fca40f87883b779276a",
+        "bytes": 2256
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 16,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 16.0,
+      "duration_kind": "one-shot",
+      "transition": "On animation end enter FallSpecial with air speed multiplier 0.9375 and landing FSM 1.23077.",
+      "kinetic_transition": "Begin/travel switch ground/air variants with current frame preserved; end collision uses special landing routine with FSM 1.23077.",
+      "derived_blender_action": "GENGAR_USPA_END_ABI_V1",
+      "installed_sha256": "503393811c2948faa6c5240cacd2b1fc936634e72d51191c692db0ed3872aff1",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Down B",
+      "kinetic_state": "ground",
+      "phase": "attack",
+      "action_id": "0xE5",
+      "state": "Gengar.Action.Disable",
+      "destination": "extra_characters/Gengar/animations/DSPG.bin",
+      "file_symbol": "File.GENGAR_ANIM_DSPG",
+      "moveset_symbol": "Mewtwo.DSP",
+      "action_parameters_line": 215,
+      "action_line": 230,
+      "main_routine": "0x800D94C4",
+      "source_action_assignment": "GENGAR_DOWN_B",
+      "baseline_animation": {
+        "duration_animation_frames": 40,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 40
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "56e5a81b270f7086496c0a40045d0788ebf25ae1bf90f40b90c4960d7e7fb89c",
+        "bytes": 5520
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 40,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 40.0,
+      "duration_kind": "one-shot",
+      "transition": "Standard animation completion enters Idle (ground) or Fall (air). Ground/air collision conversion preserves current animation frame, variables, and FSM1.0.",
+      "derived_blender_action": "GENGAR_DSPG_ABI_V1",
+      "installed_sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "status": "integrated_offline_validated"
+    },
+    {
+      "family": "Down B",
+      "kinetic_state": "air",
+      "phase": "attack",
+      "action_id": "0xE6",
+      "state": "Gengar.Action.DisableAir",
+      "destination": "extra_characters/Gengar/animations/DSPA.bin",
+      "file_symbol": "File.GENGAR_ANIM_DSPA",
+      "moveset_symbol": "Mewtwo.DSP",
+      "action_parameters_line": 216,
+      "action_line": 231,
+      "main_routine": "0x800D94E8",
+      "source_action_assignment": "GENGAR_DOWN_B",
+      "baseline_animation": {
+        "duration_animation_frames": 40,
+        "loop": false,
+        "root_commands": [
+          {
+            "offset": 132,
+            "opcode": 10,
+            "flags": 1015
+          },
+          {
+            "offset": 152,
+            "opcode": 2,
+            "flags": 1015,
+            "duration": 40
+          },
+          {
+            "offset": 174,
+            "opcode": 0,
+            "flags": 0
+          }
+        ],
+        "sha256": "4b7b77e20cc931eb85a53389d9b5bc91d425a8c26d7243c41e8e892245cf99bd",
+        "bytes": 4688
+      },
+      "loop_expected": false,
+      "expected_duration_animation_frames": 40,
+      "frame_speed_multiplier": 1.0,
+      "nominal_duration_updates": 40.0,
+      "duration_kind": "one-shot",
+      "transition": "Standard animation completion enters Idle (ground) or Fall (air). Ground/air collision conversion preserves current animation frame, variables, and FSM1.0.",
+      "derived_blender_action": "GENGAR_DSPA_ABI_V1",
+      "installed_sha256": "0f510aa18cee0bc5f0a4ee89386b1fff7050595ecf5ce63f8a667364809299c7",
+      "status": "integrated_offline_validated"
+    }
+  ],
+  "side_b": {
+    "status": "no gameplay state or dispatch",
+    "evidence": [
+      "extra_characters/Gengar/main.asm only patches ground_nsp/air_nsp, ground_usp/air_usp, ground_dsp/air_dsp at lines269\u2013286.",
+      "Action constants cover Shadow Ball, Disable and Teleport only, lines532\u2013553.",
+      "No side-special animation symbol or destination exists in the package action table."
+    ],
+    "supplied_source_policy": "If supplied, retain source and report blocked by missing gameplay state/dispatch decision. Do not route into unrelated actions."
+  },
+  "decisions": {
+    "timing": "Preserve existing phase durations, FSM and gameplay events; piecewise retime supplied source phase landmarks.",
+    "ground": "Pin body and legs to neutral; no allowed single-axis leg solution can preserve original multi-axis body motion plus the translated/scaled hip compensation. Preserve supplied arm waveform on the permitted Z axis.",
+    "air": "Only Up aerial end retains source body translation/rotation/scale with fade; Neutral, Up begin, and Down share planted adaptations across ground/air kinetic states for exact frame-preserving switches.",
+    "up": "Adopted default: derive short fade-in/out teleport transitions from floating-cycle motion; preserve gameplay durations and never loop one-shot states.",
+    "shadow": "Original retained; explicit gameplay assignment remains pending.",
+    "neutral_kinetic_transitions": "Ground and air use identical derived poses, because existing handlers preserve frame without a verified crossfade; fixed body is required for ground planting under immutable limb channels."
+  },
+  "runtime_pending": [
+    "In-game transitions and ground/air kinetic switches",
+    "Projectile/effect attachment and hitbox alignment",
+    "Teleport visibility and travel lifecycle",
+    "Clean spawn and unrelated move regression; model contract has existing runtime qualification gates pending.",
+    "Native-format Fall/FallSpecial destination-pose comparison exceeds the current offline decoder; inspect in engine.",
+    "The model contract retains its seven existing manual editor/runtime qualification gates; no gate was upgraded by this work."
+  ],
+  "project64_used": false,
+  "last_completed_family": "down",
+  "updated_at": "2026-09-11T01:39:46.645680+00:00",
+  "frame_units": "Export tool game_frame/game_duration fields mean animation-frame intervals at nominal60Hz, not engine updates when FSM differs. Neutral begin retains FSM1.25:18 animation frames nominally14.4 updates; all source scene frames remain24FPS.",
+  "rejected_candidates": [
+    {
+      "action": "GENGAR_NSPA_BEGIN_ABI_V1",
+      "path": "artifacts\\gengar-model-v1\\special-moves\\neutral-original-air-candidates\\GENGAR_NSPA_BEGIN_ABI_V1.bin",
+      "sha256": "b0830067e37267a0377cb5faf087a571e2e136bcbe08de47c7d3b208c03371d3",
+      "status": "rejected_replaced_by_shared_pose",
+      "reason": "Aerial body profile caused frame-preserving ground/air transitions of up to67.85runtime units; accepted derivative uses matching grounded profile. Original source body motion remains untouched."
+    },
+    {
+      "action": "GENGAR_NSPA_CHARGE_ABI_V1",
+      "path": "artifacts\\gengar-model-v1\\special-moves\\neutral-original-air-candidates\\GENGAR_NSPA_CHARGE_ABI_V1.bin",
+      "sha256": "9571753ed203dba1e478aa27b26cbd30a2bc08ead0e5979b866256abc3503423",
+      "status": "rejected_replaced_by_shared_pose",
+      "reason": "Aerial body profile caused frame-preserving ground/air transitions of up to67.85runtime units; accepted derivative uses matching grounded profile. Original source body motion remains untouched."
+    },
+    {
+      "action": "GENGAR_NSPA_SHOOT_ABI_V1",
+      "path": "artifacts\\gengar-model-v1\\special-moves\\neutral-original-air-candidates\\GENGAR_NSPA_SHOOT_ABI_V1.bin",
+      "sha256": "fb286cc10a17d8ba2d2c8866cd3e32bd80ee52e9c4742a5ce2ca1f63101d93cf",
+      "status": "rejected_replaced_by_shared_pose",
+      "reason": "Aerial body profile caused frame-preserving ground/air transitions of up to67.85runtime units; accepted derivative uses matching grounded profile. Original source body motion remains untouched."
+    }
+  ],
+  "transition_reports": {
+    "neutral": "artifacts\\gengar-model-v1\\special-moves\\neutral-transitions.json",
+    "up": "artifacts\\gengar-model-v1\\special-moves\\up-transitions.json",
+    "up_down_mapping": "artifacts\\gengar-model-v1\\special-moves\\up-down-mapping-audit.json",
+    "down": "artifacts\\gengar-model-v1\\special-moves\\down-transitions.json",
+    "final_gameplay_preservation": "artifacts\\gengar-model-v1\\special-moves\\final-gameplay-preservation.json"
+  },
+  "evidence_paths": {
+    "source_inventory": "artifacts\\gengar-model-v1\\special-moves\\source-inventory.json",
+    "source_motion_and_channel_audit": "artifacts\\gengar-model-v1\\special-moves\\source-motion-audit.json",
+    "canonical_model_inventory": "artifacts\\gengar-model-v1\\special-moves\\canonical-inventory.json",
+    "final_blend_inventory": "artifacts\\gengar-model-v1\\special-moves\\final-inventory.json",
+    "gameplay_state_audit": "artifacts\\gengar-model-v1\\special-moves\\gameplay-audit.json",
+    "final_model_audit": "artifacts\\gengar-model-v1\\special-moves\\down-model-audit.json",
+    "final_unit_tests": "artifacts\\gengar-model-v1\\special-moves\\down-tests.log",
+    "final_build_stdout": "artifacts\\gengar-model-v1\\special-moves\\final-build.stdout.log",
+    "final_build_stderr": "artifacts\\gengar-model-v1\\special-moves\\final-build.stderr.log",
+    "final_build_output": "artifacts\\gengar-model-v1\\special-moves\\final-build-output.log"
+  },
+  "totals": {
+    "original_actions": 11,
+    "derived_actions": 12,
+    "mapped_gameplay_states": 14,
+    "installed_destinations": 12,
+    "unique_binary_hashes": 7,
+    "looping_destinations": 2,
+    "one_shot_destinations": 10,
+    "validated_source_and_decoded_sample_times": 496,
+    "accepted_action_renders": 90,
+    "unit_tests_passed": 66
+  },
+  "aggregate_validation_maxima": {
+    "source_cap_separation": 0.5926820884544353,
+    "decoded_cap_separation": 0.5926228195213479,
+    "inheritance_position_error": 0.00011009879829148721,
+    "parity_translation": 0.18239591830436983,
+    "parity_angle": 0.0733510102870059,
+    "parity_scale": 0.00016134994955655684,
+    "parity_world_position": 0.1823972714024497,
+    "source_limb_translation": 9.858226249794375e-05,
+    "decoded_limb_translation": 0.0,
+    "source_limb_scale": 3.371747880871523e-07,
+    "decoded_limb_scale": 8.429369702178807e-08
+  },
+  "final_build": {
+    "Character": "Gengar",
+    "FighterId": "0x4D",
+    "Rom": "C:\\Users\\jack\\smashremix-plus-extra\\ssb64asm_extra.z64",
+    "RomSha256": "FC92E0966E21939876CBBF2530D8581F99B9865F629E4EBD23F70BCF43BE37CC",
+    "Elapsed": {
+      "Ticks": 1250193776,
+      "Days": 0,
+      "Hours": 0,
+      "Milliseconds": 19,
+      "Microseconds": 377,
+      "Nanoseconds": 600,
+      "Minutes": 2,
+      "Seconds": 5,
+      "TotalDays": 0.001446983537037037,
+      "TotalHours": 0.03472760488888889,
+      "TotalMilliseconds": 125019.3776,
+      "TotalMicroseconds": 125019377.6,
+      "TotalNanoseconds": 125019377600.0,
+      "TotalMinutes": 2.083656293333333,
+      "TotalSeconds": 125.0193776
+    },
+    "BuildLog": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\agent-workflow\\build-Gengar.stdout.log"
+  },
+  "completion_status": "All mapped Neutral/Up/Down states integrated and validated offline; Shadow Emerge gameplay assignment blocked; runtime checks pending.",
+  "current_animation_blend_sha256": "1b30f6cb2d50a1693b60269bceb2858bc91e25e26e8c3f77b308a01dfe51d2a8",
+  "validation_tool_sha256": "5ae6e825985994e672962bd6ad036bc3a98d9d037fe89cd05a6f9bef1806b8a2",
+  "evidence_directory": "artifacts/gengar-model-v1/special-moves",
+  "final_model_abi_unchanged": true,
+  "all_original_actions_unchanged": true,
+  "final_model_semantic_hash": "485aee6779326e478b96fe0503cb1bdf0fa9cdda483156df5f238c9fe9bb5a74",
+  "semantic_model_unchanged": true,
+  "final_action_inventory": [
+    {
+      "name": "GENGAR_DOUBLE_JUMP",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "f29f67eb26debbf4be68959547fedfe5870388f0a165e2685e88f802cfc25a62"
+    },
+    {
+      "name": "GENGAR_DOWN_B",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "554800d8919342e379e7ac48c02de6072a3d819030458ab7e8a9d5dc395eb92f"
+    },
+    {
+      "name": "GENGAR_DSPA_ABI_V1",
+      "frame_range": [
+        0.0,
+        16.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "ca4697e1b52134fc4da0bf4140860410783655c52c7148e3868f76912e0420f1"
+    },
+    {
+      "name": "GENGAR_DSPG_ABI_V1",
+      "frame_range": [
+        0.0,
+        16.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "ca4697e1b52134fc4da0bf4140860410783655c52c7148e3868f76912e0420f1"
+    },
+    {
+      "name": "GENGAR_IDLE",
+      "frame_range": [
+        0.0,
+        90.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "8545ebc71314a0d5124ecf4254661b130ac2f3815e630010d4c41531fb7b4dab"
+    },
+    {
+      "name": "GENGAR_IDLE.001",
+      "frame_range": [
+        0.0,
+        90.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "7aea604093c61f108c1423122d029d58e4b1c8b09b5684f112e5de22da90669a"
+    },
+    {
+      "name": "GENGAR_JUMP",
+      "frame_range": [
+        0.0,
+        42.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "9fd0b1c3cd6e04cd95c9cff6fe40bf3ae51e6dc249ca723699931a2b73a61ece"
+    },
+    {
+      "name": "GENGAR_LAUGH",
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "5bb34e1117c395b92c82bcb4db5c6abf7878fb119824fc0a7af4f859fd79251a"
+    },
+    {
+      "name": "GENGAR_NEUTRAL_B",
+      "frame_range": [
+        0.0,
+        45.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "2f64818eef105f2e32f6e127dd68197a71cab7bde5a91765c6f74d0ed3824d1d"
+    },
+    {
+      "name": "GENGAR_NSPA_BEGIN_ABI_V1",
+      "frame_range": [
+        0.0,
+        7.199999809265137
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "a8c113ff46e0b73e8a1890fd02b38b7141a46330b2a615b082c0407361940394"
+    },
+    {
+      "name": "GENGAR_NSPA_CHARGE_ABI_V1",
+      "frame_range": [
+        0.0,
+        3.200000047683716
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "cc4edc453e2bc0d04db52d4c337dd2d0d174c6f1ad8804cc7ca9f6a95b60b1e3"
+    },
+    {
+      "name": "GENGAR_NSPA_SHOOT_ABI_V1",
+      "frame_range": [
+        0.0,
+        9.600000381469727
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "69b74298c676867fab28462b7608ff93082afd86abaa7bfda4ff65afb4d5c2ad"
+    },
+    {
+      "name": "GENGAR_NSPG_BEGIN_ABI_V1",
+      "frame_range": [
+        0.0,
+        7.199999809265137
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "a8c113ff46e0b73e8a1890fd02b38b7141a46330b2a615b082c0407361940394"
+    },
+    {
+      "name": "GENGAR_NSPG_CHARGE_ABI_V1",
+      "frame_range": [
+        0.0,
+        3.200000047683716
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "cc4edc453e2bc0d04db52d4c337dd2d0d174c6f1ad8804cc7ca9f6a95b60b1e3"
+    },
+    {
+      "name": "GENGAR_NSPG_SHOOT_ABI_V1",
+      "frame_range": [
+        0.0,
+        9.600000381469727
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "69b74298c676867fab28462b7608ff93082afd86abaa7bfda4ff65afb4d5c2ad"
+    },
+    {
+      "name": "GENGAR_RUN",
+      "frame_range": [
+        0.0,
+        24.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "1df22a7113485637e200dc9909bf1b8a32af1fdb05f2728c8d72d9dad83646ba"
+    },
+    {
+      "name": "GENGAR_SHADOW_EMERGE",
+      "frame_range": [
+        0.0,
+        60.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "e37202e0d1d0a3fd58a4bc4db07f2fc52585ce163999bdf248822541de9e39bf"
+    },
+    {
+      "name": "GENGAR_TONGUE",
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "d8bd7b26372bce3f2d6208aea64dfca0888dc315edbcc7c06e9bddaec7438b37"
+    },
+    {
+      "name": "GENGAR_UP_B",
+      "frame_range": [
+        0.0,
+        36.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket",
+        "j15_tongue_base",
+        "j19_upper_leg_l",
+        "j25_upper_leg_r"
+      ],
+      "channel_hash": "e23029e152076b9c85ef469b27dfbe1185c07262cb3d1b03540f203c793036b9"
+    },
+    {
+      "name": "GENGAR_USPA_BEGIN_ABI_V1",
+      "frame_range": [
+        0.0,
+        3.200000047683716
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "a98704345eb5b182f1071709680354880b4a40126f3e30109d2b410e3666f66a"
+    },
+    {
+      "name": "GENGAR_USPA_END_ABI_V1",
+      "frame_range": [
+        0.0,
+        6.400000095367432
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "7ac58333f6bade5e4e3b5862973d23a6dba58c0bab0bd5ab7f172468cbe6a9af"
+    },
+    {
+      "name": "GENGAR_USPG_BEGIN_ABI_V1",
+      "frame_range": [
+        0.0,
+        3.200000047683716
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "a98704345eb5b182f1071709680354880b4a40126f3e30109d2b410e3666f66a"
+    },
+    {
+      "name": "GENGAR_USPG_END_ABI_V1",
+      "frame_range": [
+        0.0,
+        12.0
+      ],
+      "animated_bones": [
+        "j01_body",
+        "j03_arm_r_socket",
+        "j11_arm_l_socket"
+      ],
+      "channel_hash": "97ac0b8fe33e3f294bc45230b53a0cb2dad8cf1c53b32abbbbce3152a41616e6"
+    }
+  ]
+}

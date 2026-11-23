@@ -1,0 +1,2937 @@
+{
+  "schema": "gengar-offline-animation-validation-v1",
+  "status": "passed",
+  "clip_count": 161,
+  "binding_count": 229,
+  "event_landmarks_checked": 42,
+  "clips": {
+    "1P_CPU_POSE": {
+      "status": "passed",
+      "sha256": "96a4cca0ffd0e85c3e6774d20eeb11b44acee6924f09b880b5bd36b202b5b450",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 10,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ATTACK_AIR_B": {
+      "status": "passed",
+      "sha256": "ddc66ffb3fb45b6612bf9a077e0ec4d9f0db713e1239e6d992483a7ba967f292",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [
+        {
+          "frame": 8,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              -11.002040624964188,
+              298.9829370403997,
+              80.14909030783929
+            ],
+            "20": [
+              16.526047130971868,
+              315.0395304259291,
+              23.563899801599877
+            ],
+            "21": [
+              -29.53484241872151,
+              331.43891608138904,
+              115.30052083030904
+            ],
+            "22": [
+              -62.09161731250268,
+              430.76686342438313,
+              152.15458764232696
+            ]
+          },
+          "body_world": [
+            14.5,
+            314.0,
+            27.75
+          ],
+          "right_hand_tip": [
+            237.05083103026672,
+            269.33780633100673,
+            199.16871289230244
+          ],
+          "left_hand_tip": [
+            -258.62714285165566,
+            323.3484917043481,
+            -52.963153760683404
+          ]
+        },
+        {
+          "frame": 11,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              -0.9545619095773393,
+              307.2993088235455,
+              90.3988229944631
+            ],
+            "20": [
+              15.719459406470715,
+              315.4568076053164,
+              28.165987464884893
+            ],
+            "21": [
+              -16.276659981041828,
+              267.984116522492,
+              114.93432834590745
+            ],
+            "22": [
+              -74.24661661635388,
+              233.58757861026743,
+              202.91483336147647
+            ]
+          },
+          "body_world": [
+            14.5,
+            315.0,
+            32.75
+          ],
+          "right_hand_tip": [
+            261.38038828624883,
+            277.8293196600029,
+            166.5672018926461
+          ],
+          "left_hand_tip": [
+            -268.29102696380363,
+            327.5297273450057,
+            3.6619265812832937
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ATTACK_AIR_D": {
+      "status": "passed",
+      "sha256": "eca55a0c4732c884396fbc70cf08ad2ee2f8bb4153c7649243773032cea667be",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 8,
+          "engine_event_bones": [
+            6,
+            31,
+            34
+          ],
+          "model_event_bone_positions": {
+            "6": [
+              14.500000403566652,
+              302.99999666585694,
+              47.750000742895196
+            ],
+            "31": [
+              -114.31945831161708,
+              44.6119079517841,
+              60.28645952034059
+            ],
+            "34": [
+              -193.50233416813194,
+              3.3954439735062483,
+              72.51488672829565
+            ]
+          },
+          "body_world": [
+            14.5,
+            303.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            266.6984079109241,
+            248.83551023556353,
+            38.070585463768495
+          ],
+          "left_hand_tip": [
+            -210.8414708361062,
+            237.3088984593193,
+            145.92218990072385
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ATTACK_AIR_F": {
+      "status": "passed",
+      "sha256": "aea19abff494c4c86da3a4370fcba9a86493018327803c722bdef250522fb26d",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 5,
+          "engine_event_bones": [
+            8,
+            10
+          ],
+          "model_event_bone_positions": {
+            "8": [
+              265.98012989762947,
+              342.93656389380857,
+              35.8154863567708
+            ],
+            "10": [
+              297.6585535719911,
+              299.9891697568195,
+              24.66560613407407
+            ]
+          },
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            297.6585535719911,
+            299.9891697568195,
+            24.66560613407407
+          ],
+          "left_hand_tip": [
+            -208.51156715385608,
+            253.99553158452647,
+            154.50758921907658
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ATTACK_AIR_N": {
+      "status": "passed",
+      "sha256": "40a65549192fc0a804c3802a79d2118947dff5afc7e0d00a83cff2e972ea06be",
+      "duration": 55,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [
+        {
+          "frame": 5,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            296.7285458230466,
+            354.6395236621295,
+            -33.671289041754584
+          ],
+          "left_hand_tip": [
+            -200.59967571256135,
+            297.83092835150666,
+            234.6454453952616
+          ]
+        },
+        {
+          "frame": 8,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            314.75,
+            44.5
+          ],
+          "right_hand_tip": [
+            307.01180462711574,
+            338.68073660890883,
+            22.41340407973991
+          ],
+          "left_hand_tip": [
+            -233.08379083574832,
+            305.6115195162633,
+            184.84937330062706
+          ]
+        },
+        {
+          "frame": 10,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            315.25,
+            41.0
+          ],
+          "right_hand_tip": [
+            298.2615127441851,
+            313.0438837268909,
+            88.9852094553393
+          ],
+          "left_hand_tip": [
+            -252.75475871990432,
+            309.547362023907,
+            121.16062931088253
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ATTACK_AIR_U": {
+      "status": "passed",
+      "sha256": "8f0e0bcb9b0a0813bede3beed2c8a040554891928306c89f0cf7bddc6ee7bb67",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              31.285648036004584,
+              332.1224444771107,
+              104.46035328689096
+            ],
+            "20": [
+              13.187157526411848,
+              319.96836774687245,
+              43.28669350276645
+            ],
+            "21": [
+              42.17573037121332,
+              289.80007375782253,
+              138.44808123940285
+            ],
+            "22": [
+              68.74936115436638,
+              226.32531959613263,
+              225.33308965026345
+            ]
+          },
+          "body_world": [
+            14.5,
+            321.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            302.0755331528701,
+            343.8625418559713,
+            27.273829788323354
+          ],
+          "left_hand_tip": [
+            -204.50075601803363,
+            281.8631063732033,
+            171.1957394602423
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CAPTURE_PULLED": {
+      "status": "passed",
+      "sha256": "6388d3fb9b695ef24980e490e72bf5565bd9441737b26aea27bc8cf1c68d5f01",
+      "duration": 3,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CATCH": {
+      "status": "passed",
+      "sha256": "784d8aed51f61ccb3f2e08fb3d624c4a422103de75f06310d80d20a202857ca0",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            18
+          ],
+          "model_event_bone_positions": {
+            "18": [
+              -248.32208357256715,
+              288.3295385810439,
+              171.03266995077612
+            ]
+          },
+          "body_world": [
+            14.5,
+            312.0,
+            49.75
+          ],
+          "right_hand_tip": [
+            306.3517420709348,
+            306.92067886653507,
+            49.31383252610637
+          ],
+          "left_hand_tip": [
+            -248.32208357256715,
+            288.3295385810439,
+            171.03266995077612
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CATCH_PULL": {
+      "status": "passed",
+      "sha256": "7a489873f7a028ee29c7c268eac437921bb9ec5322fd05ad2c9ef1c8d7eb8f26",
+      "duration": 4,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CEILING_BONK": {
+      "status": "passed",
+      "sha256": "80b7408ec8f931bff8ff8849f027709d7f32106334b806c7a8d1ba300b31e6dd",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLAP": {
+      "status": "passed",
+      "sha256": "ee15fd66173a4b8a58d2073f348fe1cc30a5f5046dfee98011355b8d44896594",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ATK_Q_1": {
+      "status": "passed",
+      "sha256": "beb042a207f7dc71933d2e9c6d9c6efe3e211e5ab8206dbc72b62faca7f94a70",
+      "duration": 10,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ATK_Q_2": {
+      "status": "passed",
+      "sha256": "615c1ff3b0420c963fa3833d211fa0bf53f0f41d8ab8db6b78112794e1ffa2ed",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [
+        {
+          "frame": 3,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              -17.36658610210796,
+              409.3305211340612,
+              -18.559009056880512
+            ],
+            "20": [
+              -2.1396020078847413,
+              429.3321451461921,
+              -78.43861813664799
+            ],
+            "21": [
+              -8.136684915304357,
+              509.3298707462919,
+              -12.328468165836112
+            ],
+            "22": [
+              14.495295808184338,
+              606.7661669642101,
+              -60.05863245748035
+            ]
+          },
+          "body_world": [
+            -3.25,
+            428.0,
+            -74.0
+          ],
+          "right_hand_tip": [
+            178.29830628127124,
+            328.153110991806,
+            18.242622769513293
+          ],
+          "left_hand_tip": [
+            -223.38239036531266,
+            377.3870315296104,
+            -69.73178261211942
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ATK_S_1": {
+      "status": "passed",
+      "sha256": "868374d595234259934cc5db1575f0fafe3c01ddc08843d8dc421094c075b62b",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ATK_S_2": {
+      "status": "passed",
+      "sha256": "96bbf6a4071ecf43a203006e0cc4c2f619e243010f6efa55d3f8273e06ccf6bf",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [
+        {
+          "frame": 3,
+          "engine_event_bones": [
+            17,
+            18
+          ],
+          "model_event_bone_positions": {
+            "17": [
+              -233.3895149619572,
+              378.4518119868209,
+              83.68585755517171
+            ],
+            "18": [
+              -218.59796130472677,
+              333.17120700225803,
+              91.22829728022158
+            ]
+          },
+          "body_world": [
+            -24.5,
+            356.75,
+            -24.25
+          ],
+          "right_hand_tip": [
+            180.77969476414376,
+            273.4758314950327,
+            -7.285557441908987
+          ],
+          "left_hand_tip": [
+            -218.59796130472677,
+            333.17120700225803,
+            91.22829728022158
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_CATCH": {
+      "status": "passed",
+      "sha256": "fbdcde55499dc3bc4dd794ff4cf5847891371ca943159f2e6b6bd6bc3625528c",
+      "duration": 4,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_CLM_Q_1": {
+      "status": "passed",
+      "sha256": "50372d7d233fb52ada256d5c30c1bfd6c497bef4d40623845f67c87952de791f",
+      "duration": 10,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_CLM_Q_2": {
+      "status": "passed",
+      "sha256": "11347d6339614a00aed62993b2464fc4615fe4450e6c371a71c62faf3dd7ff8a",
+      "duration": 14,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_CLM_S_1": {
+      "status": "passed",
+      "sha256": "c06c04d14e7a9dac2029f84fba1d2019313fecabf32e6db4c9d92c2d4362f104",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_CLM_S_2": {
+      "status": "passed",
+      "sha256": "65e4946fbd9c00850a09f7db7781b53c2cbea776c92001ac47cece6030c49e86",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ESC_Q_1": {
+      "status": "passed",
+      "sha256": "ba5c37f56868a6f6d3f7ea4501c835b4544ac37cea5c3c1e5a4c18749e694450",
+      "duration": 7,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ESC_Q_2": {
+      "status": "passed",
+      "sha256": "d88ee7e58631760c1227632e4b5c2aeafac5f73ff3a91382d005e07bc3591041",
+      "duration": 33,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ESC_S_1": {
+      "status": "passed",
+      "sha256": "10eea32b88c2852b1202b8caec78bd359a9da44475f8955d9b1ebf7b79eb28ab",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_ESC_S_2": {
+      "status": "passed",
+      "sha256": "6b123832c09fb0966e40463ebc8e0f1e0264f6dd6bc490ca17723d4d8975db88",
+      "duration": 52,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_QUICK": {
+      "status": "passed",
+      "sha256": "d2ef27b0dbafbdddeaab006e4ecd660ad3f9c4b91a0c9ae48fe9dc6cf1c3a24d",
+      "duration": 11,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_SLOW": {
+      "status": "passed",
+      "sha256": "15bf5132017cbffeb455dafe52495e3223f110f0b7d2d145fb0ac4fd4ae9fc81",
+      "duration": 28,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CLF_WAIT": {
+      "status": "passed",
+      "sha256": "b8b576128105b420a1653e380beb7e0fe03835a12b5c78b0dff6c7044e9b0046",
+      "duration": 80,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CONTINUE_FALL": {
+      "status": "passed",
+      "sha256": "22025f217acb06a050c7b1d12224721f408ddb54b6820175d157fe0c06cda41c",
+      "duration": 87,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 11,
+      "authored_landmark_max_radian_error": 0.0009552296097444513,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CONTINUE_UP": {
+      "status": "passed",
+      "sha256": "067dd3f1f4be74c7ef0d7b08a6f5ce8068e8daf78eceb82c81ccf859812e9e91",
+      "duration": 186,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CROUCH_BEGIN": {
+      "status": "passed",
+      "sha256": "9acb0dec96e6cbdf7967c306a71f572bb4aece4d5582f31dd56ab2f7594062e5",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CROUCH_END": {
+      "status": "passed",
+      "sha256": "9c19a1f3c2342bcb9ea2c6ed1ba608b80213f5a8e30a2ddc80bb95cf08e40ce9",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "CROUCH_IDLE": {
+      "status": "passed",
+      "sha256": "9ff26161caaa0a50322f29bc9616f8902f808736a313e13c5d5eabc38925cd39",
+      "duration": 100,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009385289084479775,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DASH": {
+      "status": "passed",
+      "sha256": "11ffc14f21cd93b119e0f1f93b1c1549c31ce045d9a759a1eb6df3c4cc44fd43",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DASH_ATTACK": {
+      "status": "passed",
+      "sha256": "fb7488ae124b0d58cd31352e35194cd31a2ce5e6556091eb5ece4adc4c323a41",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.00095998961588456,
+      "event_poses": [
+        {
+          "frame": 12,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            297.6585535719911,
+            299.9891697568195,
+            24.66560613407407
+          ],
+          "left_hand_tip": [
+            -208.51156715385608,
+            253.99553158452647,
+            154.50758921907658
+          ]
+        },
+        {
+          "frame": 18,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            316.0,
+            38.25
+          ],
+          "right_hand_tip": [
+            271.54005739202995,
+            286.11179098517033,
+            135.30795733940937
+          ],
+          "left_hand_tip": [
+            -243.58196607591168,
+            297.2835930105792,
+            72.22813668482148
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_AIR_1": {
+      "status": "passed",
+      "sha256": "708701881dcec103c1ca96356b9e4d4667987200a94353d17cd06e8751eccf71",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_AIR_2": {
+      "status": "passed",
+      "sha256": "bfe5c5416057d0374996d4a1834cd269212b27b16d1683bdc62a4d8a40654519",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_AIR_3": {
+      "status": "passed",
+      "sha256": "5100e4a35fb7a321d7916b31897d56d611f64fc763d8569133cd65bb3854b1a5",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_ELEC": {
+      "status": "passed",
+      "sha256": "3b7a2acca57d892ae020eb47a0214e946f74d26e8af188fc58574ef4dfdf2860",
+      "duration": 4,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009624365345555219,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_FLY_HIGH": {
+      "status": "passed",
+      "sha256": "4ebf2f830ac969b4d6b488c9176a9100373ba1a675f6e23a5a32057a591a98fe",
+      "duration": 29,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_FLY_LOW": {
+      "status": "passed",
+      "sha256": "9c8a3f442980a76f6621019cb092db440ec3c2a95cd29dc421185628928f1d7b",
+      "duration": 29,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_FLY_MID": {
+      "status": "passed",
+      "sha256": "9c12462d5124ff668bfeefe5efb9b87a3f8210da0f27fb7f4fd9a3ee009e4b16",
+      "duration": 29,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_FLY_ROLL": {
+      "status": "passed",
+      "sha256": "901d3dfae0efecc5a7e47ff569601daec329cddf6f256e0feaeff42b06e9e5d8",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 12,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_FLY_TOP": {
+      "status": "passed",
+      "sha256": "d430770f6340553354bab0ff9222b89305e0223f9b57170dfb8fbf0f1a49efcf",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_HIGH_1": {
+      "status": "passed",
+      "sha256": "111dd74ff47581c87d94089877618c946bc579e3440b968d0e4e22ae10470d6c",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_HIGH_2": {
+      "status": "passed",
+      "sha256": "fbfd70120e89383acc62704a878b650a73ea9d0791f0217613955f471f056e35",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_HIGH_3": {
+      "status": "passed",
+      "sha256": "c8b6c390d847a9fbef985618685f1c799c3f1386e0c3b0219b98867415f7e727",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_LOW_1": {
+      "status": "passed",
+      "sha256": "be54aeae241886a343ee91367475b6f38b9756b3b374e9a50b51b01c9a533c5d",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_LOW_2": {
+      "status": "passed",
+      "sha256": "43e9e34a51bc37b00a8c524390b2520a3fb3afd9c12a22a7da1ac54c62c93671",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_LOW_3": {
+      "status": "passed",
+      "sha256": "396ddf424d7ce6a8ba0732bda3589c1b9965499a4a01fc249f0d9468d94fd4ea",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_MID_1": {
+      "status": "passed",
+      "sha256": "7ec5285b07dae61370ee93e59e5434620b1695b9a9902859d3d033a29336d576",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_MID_2": {
+      "status": "passed",
+      "sha256": "7ad5965d337c0152b8f334d2c19d5084ff68fc45b312bc08d3290f1057670543",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DMG_MID_3": {
+      "status": "passed",
+      "sha256": "7fc0efd56b72431fc27b94e106ea0f8e8d249b15eeeee3a8a97ccd0b3238e035",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_ATTK_D": {
+      "status": "passed",
+      "sha256": "12258e0e9861dafc4961be0b69ac12a4754dc7a13d65e27680e13c26b79c41c9",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009551021329101683,
+      "event_poses": [
+        {
+          "frame": 19,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              7.473833876038549,
+              301.0588100132203,
+              97.48211206701953
+            ],
+            "20": [
+              15.045080010743684,
+              298.6833006425043,
+              33.02649339438942
+            ],
+            "21": [
+              -40.84263877526961,
+              326.5390443795695,
+              116.13349348163246
+            ],
+            "22": [
+              -145.0294219647376,
+              353.4665208821758,
+              142.67086662356206
+            ]
+          },
+          "body_world": [
+            14.5,
+            299.0,
+            37.75
+          ],
+          "right_hand_tip": [
+            275.3532358419232,
+            287.8863888947306,
+            159.236034505996
+          ],
+          "left_hand_tip": [
+            -250.24892679539184,
+            294.3815290873103,
+            50.28596583202304
+          ]
+        },
+        {
+          "frame": 24,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            301.25,
+            37.75
+          ],
+          "right_hand_tip": [
+            274.2722620516381,
+            284.9049078052255,
+            153.47396118944485
+          ],
+          "left_hand_tip": [
+            -248.1622978139273,
+            292.8676803041833,
+            56.59876271857144
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_ATTK_U": {
+      "status": "passed",
+      "sha256": "08554017a41ef2632617773aecf922ad5646be632668bcb6bebd175f537f575e",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 16,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              18.93772073556418,
+              296.1396091888626,
+              97.73646932235636
+            ],
+            "20": [
+              14.135556485316656,
+              297.9936554405073,
+              32.998572211895954
+            ],
+            "21": [
+              -1.8368855464794454,
+              312.64187975182455,
+              134.6669726803641
+            ],
+            "22": [
+              -62.551959478872824,
+              346.42719962019777,
+              221.01764676121502
+            ]
+          },
+          "body_world": [
+            14.5,
+            298.0,
+            37.75
+          ],
+          "right_hand_tip": [
+            291.38183215961004,
+            273.76375811429085,
+            106.22555342525389
+          ],
+          "left_hand_tip": [
+            -244.6414134988879,
+            296.36944019601714,
+            100.41723446877228
+          ]
+        },
+        {
+          "frame": 21,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            299.25,
+            37.75
+          ],
+          "right_hand_tip": [
+            296.5647384628936,
+            286.27961580532,
+            93.6678881285695
+          ],
+          "left_hand_tip": [
+            -239.3658568672631,
+            294.1915639288964,
+            112.83536439161881
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_BACK_D": {
+      "status": "passed",
+      "sha256": "ddea365deabeb304491accbf72a8beb2b747d495be502e662c56c1c8b9cebef1",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_BACK_U": {
+      "status": "passed",
+      "sha256": "cdc5fafe9a04aa730ec93be306a272bab3669d0ae7092ed13927cc6b79ab94df",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_BNCE_D": {
+      "status": "passed",
+      "sha256": "155725217736bb63b10b6fbc0514e6d294c272e55c72bdb0c49e4a9a1a2fc422",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.000964234676801734,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_BNCE_U": {
+      "status": "passed",
+      "sha256": "d8c7acb49b96738e695f997f18eeb5a3679ffa8654aabda75318d9d06b84dd92",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.000964234676801734,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_FWRD_D": {
+      "status": "passed",
+      "sha256": "68bce67f925098e299190903c99fc3b2b1dd270ca0486cadfbeb0c42b154ef69",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_FWRD_U": {
+      "status": "passed",
+      "sha256": "a680f60f1743c5e7321d95bba4f3140098ad4752ed3e4b4c9ed6f4700e507312",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_STND_D": {
+      "status": "passed",
+      "sha256": "7db2b6f915e597696488487ce62f568b00d46c1e10f6e795abc6cf1eec14917b",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DOWN_STND_U": {
+      "status": "passed",
+      "sha256": "c53737a76670392416d146892c64d0118c26ccade70d6b3b8f367b74f6a69d89",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DSMASH": {
+      "status": "passed",
+      "sha256": "88cf0f52fc5c083b11e0ffce22c1f69fbd4b0e2a164905293689d72edcd6cb75",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [
+        {
+          "frame": 14,
+          "engine_event_bones": [
+            0,
+            17
+          ],
+          "model_event_bone_positions": {
+            "17": [
+              -225.57595917691444,
+              332.9407648218037,
+              186.92547528831048
+            ]
+          },
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            314.8143162304422,
+            333.1466586087036,
+            24.195851113591885
+          ],
+          "left_hand_tip": [
+            -241.6656355314035,
+            290.60195925182995,
+            170.35563817129218
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DSPA": {
+      "status": "passed",
+      "sha256": "41e2c17c2e38706d511e76cddd3678b88a853aa566ae744bac5eacf8a1fea586",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 15,
+          "engine_event_bones": [
+            36
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            312.0,
+            43.75
+          ],
+          "right_hand_tip": [
+            310.4394550005403,
+            315.90450302928156,
+            65.98358150657394
+          ],
+          "left_hand_tip": [
+            -231.03447504826454,
+            251.776262957217,
+            121.378783049629
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DSPG": {
+      "status": "passed",
+      "sha256": "19b4d6294e39f40d9cb444f30cdd20d1e7b51a553772f858ab3845a9432acd52",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 15,
+          "engine_event_bones": [
+            36
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            312.0,
+            43.75
+          ],
+          "right_hand_tip": [
+            310.4394550005403,
+            315.90450302928156,
+            65.98358150657394
+          ],
+          "left_hand_tip": [
+            -231.03447504826454,
+            251.776262957217,
+            121.378783049629
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "DTILT": {
+      "status": "passed",
+      "sha256": "4a3f9073ca2b1dbe440dce3d3bc0831bb477b2f791893bb6d4e7d798689ecc08",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 5,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              31.66959508931778,
+              277.24905215128933,
+              99.36031496145783
+            ],
+            "20": [
+              13.128472001629163,
+              304.8989118500218,
+              43.60006384507799
+            ],
+            "21": [
+              18.41537692687616,
+              302.11945287922424,
+              147.38096901501575
+            ],
+            "22": [
+              -41.01570876339346,
+              292.315154558333,
+              240.41875028452168
+            ]
+          },
+          "body_world": [
+            14.5,
+            303.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            266.6984079109241,
+            248.83551023556353,
+            38.070585463768495
+          ],
+          "left_hand_tip": [
+            -210.8414708361062,
+            237.3088984593193,
+            145.92218990072385
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ENTER_PIPE": {
+      "status": "passed",
+      "sha256": "3e486d1ab5697a89b4986780db2b3bfb15881aa1023d5e26c95871016d8f6382",
+      "duration": 32,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ENTRY_L": {
+      "status": "passed",
+      "sha256": "a868bfe90fba92377b7f50c36f0638555917712d5463cf0b06034490095f5abf",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0008455689305880559,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ENTRY_R": {
+      "status": "passed",
+      "sha256": "a868bfe90fba92377b7f50c36f0638555917712d5463cf0b06034490095f5abf",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0008455689305880559,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "EXIT_PIPE": {
+      "status": "passed",
+      "sha256": "568e1f95e62151f125fb7f0f06f2c384308bd4e993aa9572e2eb4ef69959d8a7",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "EXIT_PIPE_WALK": {
+      "status": "passed",
+      "sha256": "27d909e1a29a34dfe943d714906e6343a538c049b991911eae1d9d301951590c",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FALL_SPECIAL": {
+      "status": "passed",
+      "sha256": "6e3ab11ca89f4e4a87a5f94b70ee940a05029d81b053ea75c30125bdef6760f6",
+      "duration": 48,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 13,
+      "authored_landmark_max_radian_error": 0.0009704014106447639,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FLIGHT_LIFT_1": {
+      "status": "passed",
+      "sha256": "d6218a9de15a8715306b37fbc87a65d7986db600a0367c5c368e87715ca2775f",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 15,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FLIGHT_LIFT_2": {
+      "status": "passed",
+      "sha256": "362efd0448349ba5fd44032b95cfd1f3149f0b73b754eefdaf0558908f5043a3",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 15,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FLIGHT_LIFT_3": {
+      "status": "passed",
+      "sha256": "65ef0ebbb95adad5c96f6fd331e5a0274c7d0ea540a20585977c7d40257cb075",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 15,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FLIGHT_LIFT_4": {
+      "status": "passed",
+      "sha256": "10c3ac7b8376e76c8449b3c3e3b8b6cb96c078ef64ea83a6f21ec9c7983f586c",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 15,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FLIGHT_LIFT_5": {
+      "status": "passed",
+      "sha256": "d3f9bfef4c06f952688f04835708c004627e34f174f315a51a4e5af81c600281",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 15,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FSMASH": {
+      "status": "passed",
+      "sha256": "15c531f59aef1342eaa34bf051f352e9c77071611e31f1f2fd2adc2fe1d11657",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009621730108214654,
+      "event_poses": [
+        {
+          "frame": 18,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            314.8143162304422,
+            333.1466586087036,
+            24.195851113591885
+          ],
+          "left_hand_tip": [
+            -208.51156715385608,
+            253.99553158452647,
+            154.50758921907658
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FSMASH_HIGH": {
+      "status": "passed",
+      "sha256": "5f133785d7d4a04cc38397bb82a32ef154e665c902c4ba07fd388dcc41d90086",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009621730108214654,
+      "event_poses": [
+        {
+          "frame": 18,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            321.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            310.9685489162999,
+            368.32602758342125,
+            16.49735826788227
+          ],
+          "left_hand_tip": [
+            -204.50075601803363,
+            281.8631063732033,
+            171.1957394602423
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FSMASH_LOW": {
+      "status": "passed",
+      "sha256": "94cf390569a35df0a594fce7e68e8c67bf56f8163157acd0d1a230ff477f1cfe",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009621730108214654,
+      "event_poses": [
+        {
+          "frame": 18,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            303.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            313.70219052953956,
+            306.397095769133,
+            42.61595651255191
+          ],
+          "left_hand_tip": [
+            -210.8414708361062,
+            237.3088984593193,
+            145.92218990072385
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FTILT": {
+      "status": "passed",
+      "sha256": "8380cd4ba5151fc903fb2b9ce200ff9589516a158428a331ea26cb01605c3759",
+      "duration": 32,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              32.2674471031445,
+              298.14288515132705,
+              103.0166323668448
+            ],
+            "20": [
+              13.089043235648775,
+              315.10646762929935,
+              43.334815321094545
+            ],
+            "21": [
+              100.33861575005581,
+              314.6111533800794,
+              99.84516652862384
+            ],
+            "22": [
+              168.4621488958121,
+              322.4410805971475,
+              186.92032617221037
+            ]
+          },
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            297.6585535719911,
+            299.9891697568195,
+            24.66560613407407
+          ],
+          "left_hand_tip": [
+            -208.51156715385608,
+            253.99553158452647,
+            154.50758921907658
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FTILT_HIGH": {
+      "status": "passed",
+      "sha256": "6a1dd191d0d261e111c63ce21c2fdb543ba39148c30ad9ed60fc1c04099ef5e3",
+      "duration": 32,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              31.285648036004584,
+              332.1224444771107,
+              104.46035328689096
+            ],
+            "20": [
+              13.187157526411848,
+              319.96836774687245,
+              43.28669350276645
+            ],
+            "21": [
+              82.02883188570512,
+              330.6490611274136,
+              120.44173024094998
+            ],
+            "22": [
+              150.9218344896676,
+              356.48908462214933,
+              203.3287276135388
+            ]
+          },
+          "body_world": [
+            14.5,
+            321.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            302.0755331528701,
+            343.8625418559713,
+            27.273829788323354
+          ],
+          "left_hand_tip": [
+            -204.50075601803363,
+            281.8631063732033,
+            171.1957394602423
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "FTILT_LOW": {
+      "status": "passed",
+      "sha256": "589d8d678c5d6f8546eaeeb7df1feaf673e64672547c96564cd1a4e6852167ff",
+      "duration": 32,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              31.66959508931778,
+              277.24905215128933,
+              99.36031496145783
+            ],
+            "20": [
+              13.128472001629163,
+              304.8989118500218,
+              43.60006384507799
+            ],
+            "21": [
+              97.87487509312253,
+              326.9790759419613,
+              99.60601487242606
+            ],
+            "22": [
+              188.852585880015,
+              364.70125598312467,
+              150.4420279769195
+            ]
+          },
+          "body_world": [
+            14.5,
+            303.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            266.6984079109241,
+            248.83551023556353,
+            38.070585463768495
+          ],
+          "left_hand_tip": [
+            -210.8414708361062,
+            237.3088984593193,
+            145.92218990072385
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HAMMER_IDLE": {
+      "status": "passed",
+      "sha256": "f4fded3f3c07ef96aa496466294eaa385746b2bed1f38beaa9ee2105372f8beb",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HAMMER_MOVE": {
+      "status": "passed",
+      "sha256": "9b54bccbf92fd1f4165648397042223da0da25de9d0e75227d264ea125f732c7",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HEAVY_ITM_THROW": {
+      "status": "passed",
+      "sha256": "300b992fd4cf79e817391240b0f7da7bf7866643a6ecde78fbfcf001991d5847",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 13,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HOVER_FALL": {
+      "status": "passed",
+      "sha256": "b56e2ea834fec2d88294bb7da7023ffdae95715512a5787d7561af70587e8552",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 16,
+      "authored_landmark_max_radian_error": 0.0009704014106447639,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HOVER_IDLE": {
+      "status": "passed",
+      "sha256": "dd574bda58e1e6fe29fe1605ce97b79fab652ab1be8c3d6d48ff2aee29e62aef",
+      "duration": 90,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 16,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HOVER_JUMP": {
+      "status": "passed",
+      "sha256": "785319858f2638550709c93f64c43534340196c891f1fd1040533adce38a05e1",
+      "duration": 36,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 16,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "HOVER_LANDING": {
+      "status": "passed",
+      "sha256": "450037db135f2a6ef7348751918e5aba540931cba495ea2bb86ca080fac79be7",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 16,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "H_ITM_PICKUP": {
+      "status": "passed",
+      "sha256": "f324c85e33df45660eac67d74b6d2ab992028f8f9b1142e565c6142905d1e2f2",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 13,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "IDLE": {
+      "status": "passed",
+      "sha256": "68bab46468548fc66a7a0036224c81713771342d47977b529af416086bf23acf",
+      "duration": 90,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "IDLE_CUSTOM": {
+      "status": "passed",
+      "sha256": "f8633d4ea09f476257d9bb678dafb3cfc79d0ec0856135730b511df02d86f903",
+      "duration": 90,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 0,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "IDLE_CUSTOM_CSS": {
+      "status": "passed",
+      "sha256": "24b2cf0896c1a8203a5ef9da5317a766dca4d5c5329f3297fd0219a4425127fc",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 0,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_DASH": {
+      "status": "passed",
+      "sha256": "aa6356e3f614c34434631af78505723581904af1848093431bac26f721d8b241",
+      "duration": 46,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_DROP": {
+      "status": "passed",
+      "sha256": "8fff568786b87509cb983ae68f4729071cca20c575fea04e26942a1b33b8a42e",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_NEUTRAL": {
+      "status": "passed",
+      "sha256": "04f861e1afa835bf99ef91aef2803529c12d563e379024dd858fad79c0474217",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_SHOOT": {
+      "status": "passed",
+      "sha256": "bb5d443449a66d720dc350ad0c9f9c7ff2ea83d688046ecb083552fe217d85f7",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_SHOOT_AIR": {
+      "status": "passed",
+      "sha256": "e00d10d5735e463d5b057501709b630190344961e684167678b5de796edaad32",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_SMASH": {
+      "status": "passed",
+      "sha256": "7df00f24fb0803da96141110fb0092f637142fec8003f8e68b11343e4adb5d44",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_AIR_D": {
+      "status": "passed",
+      "sha256": "ff421f519443387a8ce5b2761c7e84f9e44d6a2a9b263641b6bacb35206a29eb",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_AIR_F": {
+      "status": "passed",
+      "sha256": "a2ccc3b4a3c41f0fc5d99c275a2ab4c5af2964ebc5cf591f6efc2ace52a8c7f5",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_AIR_U": {
+      "status": "passed",
+      "sha256": "84bbc45432a3f39890bf7b65da10b544ae0f9046ae6fdadc436e15dfb51cf166",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_D": {
+      "status": "passed",
+      "sha256": "bded9afccc08ddc694b721ad273522b1fb37b4aad9242913cf10974aa4594785",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_DASH": {
+      "status": "passed",
+      "sha256": "a1149be8fdfe46f30247fa317d85091016f9d583b17b693e1222136207b12e04",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_F": {
+      "status": "passed",
+      "sha256": "a2ef998dcf79744dfd9d47a5516bb69fbbdc71feed064260fbd822a8d1a32c0f",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_THROW_U": {
+      "status": "passed",
+      "sha256": "1d76629d9df4e124e3bfe0aaf9785a0b590885119b1b2711686dc53e93765da3",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ITM_TILT": {
+      "status": "passed",
+      "sha256": "39db6545c4038e614809ed3ab990699d1a569c099e8b5be2181b7e8d02c23493",
+      "duration": 42,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "JAB_1": {
+      "status": "passed",
+      "sha256": "d063317960e37090e72d51910bafe112fdff5c7eb7b7181e6be7654c64da12d1",
+      "duration": 19,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 4,
+          "engine_event_bones": [
+            17,
+            18
+          ],
+          "model_event_bone_positions": {
+            "17": [
+              -209.84814231345894,
+              296.83234424891845,
+              176.62619432806306
+            ],
+            "18": [
+              -208.51156715385608,
+              253.99553158452647,
+              154.50758921907658
+            ]
+          },
+          "body_world": [
+            14.5,
+            314.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            297.6585535719911,
+            299.9891697568195,
+            24.66560613407407
+          ],
+          "left_hand_tip": [
+            -208.51156715385608,
+            253.99553158452647,
+            154.50758921907658
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "JAB_2": {
+      "status": "passed",
+      "sha256": "5e1882efa07f48f90d7ca374120158207c4f7e5707f722113be3c7ad60c771a8",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "JAB_2_END": {
+      "status": "passed",
+      "sha256": "83c44bf31992f9cb490fe47f011ff58682f6a2ead728a2e308f6774be2dc78f7",
+      "duration": 11,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "JAB_2_LOOP": {
+      "status": "passed",
+      "sha256": "30eef32949f742e68e814948e20f5fae63b9dd027c8594a6a9ec1c9242611ed9",
+      "duration": 51,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 2,
+          "engine_event_bones": [
+            9,
+            10
+          ],
+          "model_event_bone_positions": {
+            "9": [
+              289.462637392265,
+              358.59416700323015,
+              44.96882814298091
+            ],
+            "10": [
+              307.7892732721569,
+              314.17199575884774,
+              39.03480313555083
+            ]
+          },
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            307.7892732721569,
+            314.17199575884774,
+            39.03480313555083
+          ],
+          "left_hand_tip": [
+            -217.69246257116274,
+            262.2767388654628,
+            145.78416115693997
+          ]
+        },
+        {
+          "frame": 10,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            241.1885768088991,
+            279.5451662114145,
+            187.96105107653742
+          ],
+          "left_hand_tip": [
+            -276.2600938471224,
+            294.79111098064556,
+            40.869722194527704
+          ]
+        },
+        {
+          "frame": 18,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            307.7892732721569,
+            314.17199575884774,
+            39.03480313555083
+          ],
+          "left_hand_tip": [
+            -217.69246257116274,
+            262.2767388654628,
+            145.78416115693997
+          ]
+        },
+        {
+          "frame": 26,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            241.1885768088991,
+            279.5451662114145,
+            187.96105107653742
+          ],
+          "left_hand_tip": [
+            -276.2600938471224,
+            294.79111098064556,
+            40.869722194527704
+          ]
+        },
+        {
+          "frame": 34,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            307.7892732721569,
+            314.17199575884774,
+            39.03480313555083
+          ],
+          "left_hand_tip": [
+            -217.69246257116274,
+            262.2767388654628,
+            145.78416115693997
+          ]
+        },
+        {
+          "frame": 42,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            241.1885768088991,
+            279.5451662114145,
+            187.96105107653742
+          ],
+          "left_hand_tip": [
+            -276.2600938471224,
+            294.79111098064556,
+            40.869722194527704
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "LANDING": {
+      "status": "passed",
+      "sha256": "dfccebc60e934e5339572a52acc2ffbd9e773fe8c1136df0ba9e795d20150a8c",
+      "duration": 15,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "LANDING_AIR_F": {
+      "status": "passed",
+      "sha256": "4ef0a636a03f07cc0be77c1088b8791b5fcaa464e1163c2b2fa1895f108624a7",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "LANDING_AIR_N": {
+      "status": "passed",
+      "sha256": "ac722636b29dad67d55c0ef5e6c67f6cc448fce57293b31fd8e105ba9e94d905",
+      "duration": 9,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009749250887249317,
+      "event_poses": [
+        {
+          "frame": 0,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            313.0,
+            37.75
+          ],
+          "right_hand_tip": [
+            237.91905745150814,
+            246.3811410758798,
+            107.28356657327679
+          ],
+          "left_hand_tip": [
+            -214.77288430501812,
+            256.80469287900604,
+            84.47523743041289
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "L_ITM_PICKUP": {
+      "status": "passed",
+      "sha256": "02f45e3c3cebe231c5445cfdda4e8e4e9908084ffd6b6aeeb2517620d7100d6e",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPA_BEGIN": {
+      "status": "passed",
+      "sha256": "54415d3b7cb4ca429ed4604253ad30f7fc056fc543a1d3d547d623df6c5d8d15",
+      "duration": 18,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009720858622330603,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPA_CHARGE": {
+      "status": "passed",
+      "sha256": "de46565b009bb192e28dd3db4b2dacdef48d2e335c3b7824be8b0d2fce6148d5",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009180220413042006,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPA_SHOOT": {
+      "status": "passed",
+      "sha256": "ed579de2ad443b916ed5d20da2473519573e96af9968aff39ebbae3bb94b766f",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009621730108214654,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPG_BEGIN": {
+      "status": "passed",
+      "sha256": "54415d3b7cb4ca429ed4604253ad30f7fc056fc543a1d3d547d623df6c5d8d15",
+      "duration": 18,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009720858622330603,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPG_CHARGE": {
+      "status": "passed",
+      "sha256": "de46565b009bb192e28dd3db4b2dacdef48d2e335c3b7824be8b0d2fce6148d5",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009180220413042006,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "NSPG_SHOOT": {
+      "status": "passed",
+      "sha256": "ed579de2ad443b916ed5d20da2473519573e96af9968aff39ebbae3bb94b766f",
+      "duration": 24,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009621730108214654,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "PLAT_DROP": {
+      "status": "passed",
+      "sha256": "8cd750aea21a9f222cdb98ce904231b0aadca3fcd7af388a2829eb60eed348b6",
+      "duration": 29,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009704014106447639,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "POSE_1P": {
+      "status": "passed",
+      "sha256": "56dbf4152e3a36578f51b860e928bb8c69487efa155a6123838abbf833a97137",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 8,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ROLL_B": {
+      "status": "passed",
+      "sha256": "0639ef143aec78da410ac87a0d6d69a5c496983d8462159a2c14de2ca89e2b41",
+      "duration": 38,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "ROLL_F": {
+      "status": "passed",
+      "sha256": "d403241899cc5d931bd851b252c09dd3cc6859c644ddde9c322212c1fe077103",
+      "duration": 38,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "RUN": {
+      "status": "passed",
+      "sha256": "12766f2b5923887219139db985566539a6e98a85ef07046f2f3163ac0aef7c21",
+      "duration": 60,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "RUN_BRAKE": {
+      "status": "passed",
+      "sha256": "45439307009b2262a8041cf327bac7bea281be8bac788033aebfccea2bcb06d4",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "SHIELD_OFF": {
+      "status": "passed",
+      "sha256": "b6d295e7cb8e9740270ccf332ed76e7dcacbdfaea28dbeb6e842191ad3268656",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "SHIELD_ON": {
+      "status": "passed",
+      "sha256": "f7f72aa53a9550bb6f932fa688b832e187f8ab8377e8f3b41d3a0e05fd05937b",
+      "duration": 4,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "STUN": {
+      "status": "passed",
+      "sha256": "81cfd0426c94a8a64bde3b302f1c8dd51a935d7efbd44f83cec40e56ad3902f9",
+      "duration": 100,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TAUNT": {
+      "status": "passed",
+      "sha256": "2ed976d192c916a8ae09463fd5094e224af0b4bbb73bbd12c655d26a71c49fb6",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0008455689305880559,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TECH": {
+      "status": "passed",
+      "sha256": "e7aaab745453429dfeb7d47b69b8665615f855d282b63f19646de1ab313932cf",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TECH_B": {
+      "status": "passed",
+      "sha256": "87778216a831b06a06f6de5a57e803043946a78ed542fafcfb2ca95150d6f3d9",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TECH_F": {
+      "status": "passed",
+      "sha256": "11cade46302c1709f304a5a8ed3830dcb0b2ab8ed1892af696d64191e251952f",
+      "duration": 40,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TEETER": {
+      "status": "passed",
+      "sha256": "e36331123b90da30ab3c82a92be73e76f6335ece679444dd57d992d9f8db11e0",
+      "duration": 121,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TEETER_START": {
+      "status": "passed",
+      "sha256": "96c470a3ac92b644cceb181841ab8075169ea2339f6d5ebd5c561dfe989f4fc6",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009713804727732311,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROWN_1": {
+      "status": "passed",
+      "sha256": "41dfe394ef9341302bdb02651832d5110b7eb98ed5dabc92fa199bd328b6200a",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROWN_2": {
+      "status": "passed",
+      "sha256": "4e19aef5d9f41ab71aa71561fdbff44da97f5a155f4a24b31c6cadf1bbafc676",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROWN_BROS": {
+      "status": "passed",
+      "sha256": "6a5c56194bc62339762d1e6f85de5f24d0cdeb17a5d167eea6efb41033782299",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROWN_DK": {
+      "status": "passed",
+      "sha256": "7a7a6846765c6ad0eaad51e7b6600e7bf219099572702894a6eb4425ea9c37a5",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROWN_DK_PULLED": {
+      "status": "passed",
+      "sha256": "4676d6c5161d57715925ae655c36e3966f21c3b8c5f35d44e313e0630266f416",
+      "duration": 20,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROW_B": {
+      "status": "passed",
+      "sha256": "3366afff5868b2f0c404ff3fd0364a4a5647ad2f6c7e24b8157b1dc4a83be3c2",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 28,
+          "engine_event_bones": [
+            16,
+            18
+          ],
+          "model_event_bone_positions": {
+            "16": [
+              -226.58753773621663,
+              355.090148194002,
+              -46.89536140054922
+            ],
+            "18": [
+              -254.4883586765378,
+              314.35456571601156,
+              -64.41516616614098
+            ]
+          },
+          "body_world": [
+            14.5,
+            317.5,
+            30.25
+          ],
+          "right_hand_tip": [
+            225.64648327137985,
+            288.19758818226165,
+            234.85500535225506
+          ],
+          "left_hand_tip": [
+            -254.4883586765378,
+            314.35456571601156,
+            -64.41516616614098
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "THROW_F": {
+      "status": "passed",
+      "sha256": "42cf6d86ccafdd633ebcc46a9b2ebe77cc163f48dbd0b9a0f518d7cbe228e1b5",
+      "duration": 86,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 5,
+          "engine_event_bones": [
+            36
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            310.5,
+            37.75
+          ],
+          "right_hand_tip": [
+            236.36719582786623,
+            253.78747770225286,
+            128.7743000494786
+          ],
+          "left_hand_tip": [
+            -219.98063921548615,
+            261.9132360731551,
+            76.05810777081275
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TUMBLE": {
+      "status": "passed",
+      "sha256": "04c0ea7839c51dd28c26d013bc72d6421f5bc77acf8b6e8e3bdd23438f3a6f7c",
+      "duration": 29,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TURN": {
+      "status": "passed",
+      "sha256": "a7ad0b305c3822fa3b4fa3322b46ed846464e276d87bda97cc998ee73ec24ad2",
+      "duration": 12,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 12,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "TURN_RUN": {
+      "status": "passed",
+      "sha256": "30b85e90eb68fa65365d28f55afe79ca78f30a44d0c2bb7823b50ac6c1c6226b",
+      "duration": 26,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009725219569316768,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "UNKNOWN_053": {
+      "status": "passed",
+      "sha256": "232015adea0bdb2fa4c90f6f439747e380adc9d5f2e9225c698cdc50878f077a",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "USMASH": {
+      "status": "passed",
+      "sha256": "62dcaf5bea7607bd192fc578bc491408d8ee05f8596e13049755400137dbf367",
+      "duration": 75,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009754488638483716,
+      "event_poses": [
+        {
+          "frame": 10,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            321.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            310.9685489162999,
+            368.32602758342125,
+            16.49735826788227
+          ],
+          "left_hand_tip": [
+            -242.66664679986795,
+            316.97944086236737,
+            170.42678886971026
+          ]
+        },
+        {
+          "frame": 13,
+          "engine_event_bones": [],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            320.0,
+            46.0
+          ],
+          "right_hand_tip": [
+            312.1309068465419,
+            355.61821759179594,
+            39.25679192245777
+          ],
+          "left_hand_tip": [
+            -248.96952647089188,
+            317.7703784085068,
+            151.89325507358527
+          ]
+        },
+        {
+          "frame": 16,
+          "engine_event_bones": [
+            0
+          ],
+          "model_event_bone_positions": {},
+          "body_world": [
+            14.5,
+            318.25,
+            42.0
+          ],
+          "right_hand_tip": [
+            304.34796617550234,
+            326.327343519819,
+            87.72367924876384
+          ],
+          "left_hand_tip": [
+            -256.82976773579315,
+            317.4078951781573,
+            110.49451018498044
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "USPA_BEGIN": {
+      "status": "passed",
+      "sha256": "a6f80b6db50d0f68e7b4594c7926a538c7fcf611cc38611186cd61a2c49a7596",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009722202524096724,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "USPA_END": {
+      "status": "passed",
+      "sha256": "22c0f31d9babbdc09f6b75123561a9dfc128ebec3c6b1f3164a9de555dfd7ee3",
+      "duration": 16,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "USPG_BEGIN": {
+      "status": "passed",
+      "sha256": "a6f80b6db50d0f68e7b4594c7926a538c7fcf611cc38611186cd61a2c49a7596",
+      "duration": 8,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009722202524096724,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "USPG_END": {
+      "status": "passed",
+      "sha256": "04ee36ac4711bae848ef3e6669171917878a840a82cf4c9993198c9f064d5d53",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 2,
+      "authored_landmark_max_radian_error": 0.0009591726342821211,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "UTILT": {
+      "status": "passed",
+      "sha256": "cbfb20bbd57c9238eee125d8a9844c4a80ef7fdc1ad06987e793876e4d1fc659",
+      "duration": 35,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 13,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [
+        {
+          "frame": 6,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              31.285648036004584,
+              332.1224444771107,
+              104.46035328689096
+            ],
+            "20": [
+              13.187157526411848,
+              319.96836774687245,
+              43.28669350276645
+            ],
+            "21": [
+              22.31068561542323,
+              331.0509083204148,
+              146.24343958283336
+            ],
+            "22": [
+              4.3837498111468145,
+              249.65325116295423,
+              219.29994742017448
+            ]
+          },
+          "body_world": [
+            14.5,
+            321.0,
+            47.75
+          ],
+          "right_hand_tip": [
+            302.0755331528701,
+            343.8625418559713,
+            27.273829788323354
+          ],
+          "left_hand_tip": [
+            -204.50075601803363,
+            281.8631063732033,
+            171.1957394602423
+          ]
+        },
+        {
+          "frame": 8,
+          "engine_event_bones": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "model_event_bone_positions": {
+            "19": [
+              24.399179125551672,
+              325.9036083791781,
+              103.2353089271879
+            ],
+            "20": [
+              13.721705733930575,
+              318.57016256979017,
+              39.59801069882073
+            ],
+            "21": [
+              8.789115621449017,
+              357.1859054149533,
+              135.98601302820322
+            ],
+            "22": [
+              -0.41664146767923316,
+              356.88022154188616,
+              246.4367601928437
+            ]
+          },
+          "body_world": [
+            14.5,
+            319.25,
+            44.25
+          ],
+          "right_hand_tip": [
+            302.56234929574447,
+            326.76548084035113,
+            62.56121602378391
+          ],
+          "left_hand_tip": [
+            -220.09054806006412,
+            284.7567876158856,
+            136.43260703138156
+          ]
+        }
+      ],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "VICTORY_1": {
+      "status": "passed",
+      "sha256": "4322aaae2fa86921c5db311882a2c7a2f938191f7bae62319506d39190b2dbcc",
+      "duration": 100,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "VICTORY_2": {
+      "status": "passed",
+      "sha256": "7862d9d1a4a11ae4f3a2bc9908e4fc3668f6e3ff6a48926596e10c82b75e1d3f",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "VICTORY_3": {
+      "status": "passed",
+      "sha256": "c9cabb146b78744e50d6a5374574daa80dd4372a6f11a9a22fa6c0271c7772df",
+      "duration": 120,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.00097431575471979,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "WALK_1": {
+      "status": "passed",
+      "sha256": "47d73740d8b10ad20c9fcb0eb9e4e42c1589f1e25c2c3dee4ebff0aee9798b44",
+      "duration": 100,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "WALK_2": {
+      "status": "passed",
+      "sha256": "debdda421db1abe5188bf74cef5ae0f22648d95a7b6aaf3dd700bacd3b5437ea",
+      "duration": 50,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "WALK_3": {
+      "status": "passed",
+      "sha256": "351061b7731ff5933619793f36497ae001deb7a976570a63d82849e5941b04f5",
+      "duration": 30,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    },
+    "WALK_END": {
+      "status": "passed",
+      "sha256": "41f9c6305f129d9dd22fcb6b4ad9f1ff426f1526567c3ccadefac1f05e801808",
+      "duration": 10,
+      "explicit_model_tracks": 32,
+      "retained_helper_tracks": 14,
+      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "event_poses": [],
+      "gameplay_acceptance": "pending; emulator not used"
+    }
+  },
+  "gameplay_acceptance": "pending; emulator deliberately not used",
+  "limitations": [
+    "Finite event poses and preserved helper streams do not prove in-game hitbox/silhouette alignment.",
+    "Representative renders are separate evidence; gameplay feel and all state transitions need later acceptance."
+  ]
+}

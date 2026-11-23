@@ -85,4 +85,5 @@ ${CHARACTER}
 0B7D donor resource
 0B7D donor resource
 0B7D donor resource
+${FILE_6}
 END OF REQ LIST

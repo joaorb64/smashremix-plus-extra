@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import math
 import re
 import struct
@@ -16,10 +18,11 @@ from mathutils import Euler, Matrix, Quaternion
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.gengar_runtime_layout import (  # noqa: E402
-    CHARACTER, DESCRIPTOR_OFFSET as CHARACTER_DESCRIPTOR,
-    JOINT_COUNT, MODEL_ROOT_TRANSFORM, RIG_NAME,
+    ANIMATIONS, CHARACTER, DESCRIPTOR_OFFSET as CHARACTER_DESCRIPTOR,
+    JOINT_COUNT, MODEL_ROOT_TRANSFORM, RIG_NAME, VISIBLE_CHILD_JOINTS,
 )
-from scripts.gengar_figatree_runtime import simulate  # noqa: E402
+from scripts.export_gengar_animations import ANIMATION_LOCK_JOINTS  # noqa: E402
+from scripts.gengar_figatree_runtime import serialize_tracks, simulate  # noqa: E402
 from scripts.gengar_transform_contract import (  # noqa: E402
     BODY_BASELINE_PACKED_TRANSLATION, pack_rotation, pack_scale, pack_translation,
     unpack_rotation, unpack_scale, unpack_translation,
@@ -28,11 +31,29 @@ from scripts.gengar_transform_contract import (  # noqa: E402
 EPSILON = 1e-5
 
 
+def auxiliary_track(action: str) -> bytes | None:
+    """Load declared projectile/hitbox motion outside the 32-bone model."""
+    directory = ANIMATIONS.parent / "assets" / "special_attachments"
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    entry = manifest["actions"].get(action)
+    if entry is None:
+        return None
+    data = (directory / entry["file"]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise RuntimeError(f"Declared attachment track changed for {action}")
+    return data
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("action")
     parser.add_argument("output", type=Path)
     parser.add_argument("--loop", action="store_true")
+    parser.add_argument("--motion-flags", type=lambda value: int(value, 0), default=0)
+    parser.add_argument("--root-motion-from", type=Path,
+                        help="native FigaTree whose TransN track supplies gameplay movement")
+    parser.add_argument("--hover-height", type=float, default=0.0,
+                        help="visual body elevation in runtime units, separate from fighter movement")
     parser.add_argument("--game-fps", type=float, default=60.0)
     parser.add_argument("--game-duration", type=int,
                         help="override natural duration; extra frames hold the final pose")
@@ -346,7 +367,8 @@ def main() -> None:
             desired_translation = tuple(float(v) for v in desired_local[joint].translation)
             if joint == 1:
                 translation = tuple(args.body_baseline_packed[i] + pack_translation(
-                    desired_translation[i] - float(bind_local[1].translation[i])) for i in range(3))
+                    desired_translation[i] - float(bind_local[1].translation[i]) +
+                    (args.hover_height if i == 1 else 0)) for i in range(3))
             else:
                 # FigaTree translation channels replace descriptor translation.
                 translation = tuple(pack_translation(v) for v in desired_translation)
@@ -354,7 +376,8 @@ def main() -> None:
             # Detect authored translation channels from the pose basis. Parent
             # motion can introduce tiny decomposition noise into child local
             # matrices even when the child has no location keys.
-            has_translation[joint] = "translation" in ownership[joint]
+            has_translation[joint] = ("translation" in ownership[joint] or
+                                      (joint == 1 and args.hover_height != 0))
             has_scale[joint] = "scale" in ownership[joint]
             scales[joint].append(tuple(pack_scale(float(v)) for v in desired_local[joint].to_scale()))
 
@@ -466,16 +489,27 @@ def main() -> None:
         tracks[joint] = keyed_track(samples, args.loop)
         exported.append((joint, joint_bones[joint].name, has_translation[joint]))
 
-    output = bytearray(JOINT_COUNT * 4)
-    cursor = len(output)
-    populated = sorted(tracks)
-    for index, joint in enumerate(populated):
-        successor = populated[index + 1] if index + 1 < len(populated) else 0xFFFF
-        struct.pack_into(">I", output, joint * 4, (successor << 16) | (cursor // 4))
-        output += tracks[joint]
-        cursor += len(tracks[joint])
+    # Bit 0 on authored special actions releases Mewtwo's cached limb roots.
+    # Explicitly reset released roots and visible descendants not keyed by the
+    # action, so a previous donor animation cannot leave them in another pose.
+    reset_joints = sorted(set(ANIMATION_LOCK_JOINTS + VISIBLE_CHILD_JOINTS) - tracks.keys())
+    for joint in reset_joints:
+        neutral = rotation_units(bind_local[joint].to_euler("XYZ"))
+        tracks[joint] = keyed_track([neutral] * (game_duration + 1), args.loop)
 
-    output_bytes = bytes(output)
+    structural = {}
+    if args.root_motion_from:
+        from scripts.gengar_action_contract import directory
+        source_data = args.root_motion_from.read_bytes()
+        pointers, _ = directory(source_data)
+        start = pointers[0]
+        if start is None:
+            raise RuntimeError("source has no TransN track")
+        end = min((offset for offset in pointers if offset is not None and offset > start),
+                  default=len(source_data))
+        structural[1] = source_data[start:end]
+    output_bytes = serialize_tracks(tracks, auxiliary_track=auxiliary_track(args.action),
+                                    motion_flags=args.motion_flags, structural_tracks=structural)
     planted_drift = (validate_planted_runtime(output_bytes, character, game_duration + 1)
                      if args.plant_feet else {})
     destination = args.output.resolve()
@@ -486,6 +520,7 @@ def main() -> None:
     print("tracks=" + ", ".join(
         f"{joint}:{name}{'+translation' if translated else ''}"
         for joint, name, translated in exported))
+    print("bind_reset_tracks=" + ",".join(map(str, reset_joints)))
     if planted_drift:
         print("packed_foot_drift=" + ", ".join(
             f"joint{joint}:{drift:.6f}" for joint, drift in planted_drift.items()))

@@ -14,14 +14,30 @@ definitions:
 name: "Gengar"
 num_costumes: 8
 
-# Match Mewtwo's non-primary resources exactly: file 6 is empty, file 7 is
-# the Mewtwo up-smash graphic, file 8 is Shadow Ball, and file 9 is empty.
-files: ["0x0", "0xD6C", "0xCC6", "0x0"]
+# Lower acceleration and terminal velocity give a longer airborne arc; reducing
+# takeoff velocity keeps the first jump near the donor's original jump height.
+attributes:
+  base_jump_height: 31.0
+  num_jumps: 6
+  aerial_jump_vel_x: 0.4
+  aerial_jump_height: 0.81
+  aerial_acceleration: 0.045
+  aerial_speed_max_x: 32.0
+  gravity: 1.9
+  max_fall_speed: 36.0
+  fast_fall_speed: 60.0
+
+# File6 owns costume/expression display variants, file7 is the retained
+# up-smash graphic, and file8 is Shadow Ball.
+files: [["presentation", "0004", "07EC"], "0xD6C", "0xCC6", "0x0"]
 shield_pose: "0xB7D"
 
 # Shadow Ball must be resident when Mewtwo is absent and across Tag Team
 # swaps. The processor adds Yoshi's 0x0F6 preload itself.
 tag_team_preloads: ["0xCC6", "0xCC7"]
+
+singleplayer:
+  alt_name_width: 45
 
 results:
   name: "Gengar"
@@ -50,4 +66,4 @@ data_screen:
 12cb:
   anim: File.GENGAR_ANIM_DOWN_STND_U
   moveset: defeated_moveset_kirby
-  flags: 0
+  flags: 1

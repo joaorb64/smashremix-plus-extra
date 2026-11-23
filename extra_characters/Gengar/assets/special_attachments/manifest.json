@@ -1,0 +1,106 @@
+{
+  "schema": "gengar-native-attachment-tracks-v1",
+  "$comment": "Immutable original slot 32 FigaTree streams for Mewtwo-derived hidden_part_3 / engine joint 36. Extracted byte-for-byte, including terminal padding, from the original package animations saved before special animation replacement. source_sha256 identifies those original complete binaries; source_animation is their original package path, not the regenerated binary. Duration counts wait-advancing opcode 2 only; opcode 3 schedules concurrent interpolation. No retiming or model ABI change. Loop displacements remain track-relative.",
+  "actions": {
+    "GENGAR_NSPG_BEGIN_ABI_V1": {
+      "file": "NSPG_BEGIN.track.bin",
+      "sha256": "59de44205de0ca8228c719efbcd7a4f03c30c7f608ec2b0c020bf31acdf48981",
+      "source_animation": "extra_characters/Gengar/animations/NSPG_BEGIN.bin",
+      "source_sha256": "8987d624d914e3b957a5f58b2d8684a01eb9c38292e2bffe1b73158ad4f25875",
+      "duration": 18,
+      "loop": false,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_NSPG_CHARGE_ABI_V1": {
+      "file": "NSPG_CHARGE.track.bin",
+      "sha256": "18326f8a68f1c47c05eecc44ce21e088bf2ea9bd11121976a7e4f38daaa94ce4",
+      "source_animation": "extra_characters/Gengar/animations/NSPG_CHARGE.bin",
+      "source_sha256": "4600b0bea114458c272b0bd657ba8bd50a38e8fce0a326a401639056d48dd961",
+      "duration": 8,
+      "loop": true,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_NSPG_SHOOT_ABI_V1": {
+      "file": "NSPG_SHOOT.track.bin",
+      "sha256": "2b3b06901843145b01f65db272cbc8b283047554d5b4811b934b5c94e261df23",
+      "source_animation": "extra_characters/Gengar/animations/NSPG_SHOOT.bin",
+      "source_sha256": "2333b007cae9600c6c9b43ddc4df8f459b64038cdc6bea0b6d07c5199516d34d",
+      "duration": 24,
+      "loop": false,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_NSPA_BEGIN_ABI_V1": {
+      "file": "NSPA_BEGIN.track.bin",
+      "sha256": "59de44205de0ca8228c719efbcd7a4f03c30c7f608ec2b0c020bf31acdf48981",
+      "source_animation": "extra_characters/Gengar/animations/NSPA_BEGIN.bin",
+      "source_sha256": "e01134626cfef4a053228c10b82e2dfb51611cb32c4e95e77f0a1894f87b6b29",
+      "duration": 18,
+      "loop": false,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_NSPA_CHARGE_ABI_V1": {
+      "file": "NSPA_CHARGE.track.bin",
+      "sha256": "18326f8a68f1c47c05eecc44ce21e088bf2ea9bd11121976a7e4f38daaa94ce4",
+      "source_animation": "extra_characters/Gengar/animations/NSPA_CHARGE.bin",
+      "source_sha256": "c1e2e2c87eae866af12720ea5148dd8370d3c742b21ec42c26625b41313d5cd1",
+      "duration": 8,
+      "loop": true,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_NSPA_SHOOT_ABI_V1": {
+      "file": "NSPA_SHOOT.track.bin",
+      "sha256": "2b3b06901843145b01f65db272cbc8b283047554d5b4811b934b5c94e261df23",
+      "source_animation": "extra_characters/Gengar/animations/NSPA_SHOOT.bin",
+      "source_sha256": "3d7fd8c9a6579178fe438eae240c268bdae6a9152d34457610c201db62ae8fea",
+      "duration": 24,
+      "loop": false,
+      "placement": "gengar_body_local",
+      "body_anchor": [
+        0.0,
+        40.0,
+        250.0
+      ]
+    },
+    "GENGAR_DSPG_ABI_V1": {
+      "file": "DSPG.track.bin",
+      "sha256": "0b9ca22bc6d522b86f40eba75d203b208167990b13b93a5811d2d044465749dc",
+      "source_animation": "extra_characters/Gengar/animations/DSPG.bin",
+      "source_sha256": "56e5a81b270f7086496c0a40045d0788ebf25ae1bf90f40b90c4960d7e7fb89c",
+      "duration": 40,
+      "loop": false
+    },
+    "GENGAR_DSPA_ABI_V1": {
+      "file": "DSPA.track.bin",
+      "sha256": "6bb7fe33972bac9c48997d4a9dd7d3143ad354a2d55038ed20b9223fe1788f4a",
+      "source_animation": "extra_characters/Gengar/animations/DSPA.bin",
+      "source_sha256": "4b7b77e20cc931eb85a53389d9b5bc91d425a8c26d7243c41e8e892245cf99bd",
+      "duration": 40,
+      "loop": false
+    }
+  }
+}

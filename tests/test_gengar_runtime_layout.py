@@ -93,7 +93,7 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
         # Some native files omit shoulder-root tracks, but their articulated
         # descendants must not be deleted from the pointer chain.
         arms = {4, 5, 12, 13}
-        for name in ("TAUNT.bin", "FALL.bin", "ATTACK_AIR_N.bin"):
+        for name in ("TAUNT.bin", "HOVER_FALL.bin", "ATTACK_AIR_N.bin"):
             data = (ANIMATIONS / name).read_bytes()
             joints = {joint for joint in range(JOINT_COUNT)
                       if struct.unpack_from(">I", data, joint * 4)[0]}
@@ -133,11 +133,11 @@ class GengarRuntimeLayoutTests(unittest.TestCase):
             r"Character\.table_patch_start\(gfx_routine_end, Character\.id\.GENGAR, 0x4\)\s+"
             r"(?:.*\n){0,5}?\s*dw\s+([^\s]+)", main)
         self.assertIsNotNone(patch)
-        self.assertEqual(patch.group(1), "Mewtwo.charge_gfx_routine_")
+        self.assertEqual(patch.group(1), "gfx_routine_end_")
         for action in ("0xDE", "0xDF", "0xE0", "0xE1", "0xE2", "0xE4", "0xE5", "0xE6"):
             row = next(line for line in main.splitlines()
                        if "Character.edit_action_parameters(GENGAR" in line and action in line)
-            self.assertTrue(row.rstrip().endswith("0x10000000)"), row)
+            self.assertTrue(row.rstrip().endswith("0x10000001)"), row)
 
     def test_shadow_ball_uses_instantiated_mewtwo_projectile_part(self):
         """Special flags instantiate part 0x20 before the shared NSP reads it."""

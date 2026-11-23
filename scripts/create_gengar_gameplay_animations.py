@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Create the complete Gengar-owned gameplay animation bank.
 
-The native Mewtwo files provide timing-safe FigaTree streams. Translation keys
-are absolute local transforms, so each is shifted by the difference between
-Mewtwo's native bind translation and Gengar's retargeted bind translation.
-Rotations, interpolation commands, stream layout, and timing remain intact.
+Native Mewtwo streams supply timing and structural root movement. Resolve each
+model joint through the action's live part tree before rebasing its absolute
+translation/rotation keys. Preserve event layout, timing and structural tracks;
+never overwrite the separate Blender-authored animation layer.
 """
 
 from __future__ import annotations
 
 import hashlib
+import argparse
 import re
 import struct
 import sys
@@ -20,10 +21,13 @@ sys.path.insert(0, str(ROOT))
 from SSB import N64, SSBtbl  # noqa: E402
 from scripts.gengar_runtime_layout import (  # noqa: E402
     ANIMATIONS as OUTPUT, CHARACTER, CHARACTER_FILE_ID as MODEL_FILE_ID,
-    DESCRIPTOR_OFFSET as DESCRIPTOR, JOINT_COUNT,
+    DESCRIPTOR_OFFSET as DESCRIPTOR,
     VISIBLE_CHILD_JOINTS,
 )
-from scripts.export_gengar_animations import generate_qualification_animation  # noqa: E402
+from scripts.gengar_action_contract import (  # noqa: E402
+    directory, flags_for, model_slots, validate_directory,
+)
+from scripts.gengar_transform_contract import pack_translation
 
 ROM = ROOT / "smashremix/roms/original.z64"
 SOURCES = {
@@ -89,7 +93,7 @@ MOTION_FACTORS = {
 GENGAR_ROOT_FACING = 0
 GENGAR_IDLE_ROOT_ROTATION = {0: 0, 1: GENGAR_ROOT_FACING, 2: 0}
 # Small action-specific absolute pose adjustments in FigaTree angle units
-# (~200 units/radian). These layer Gengar silhouettes over the bounded donor
+# (512 units/radian). These layer Gengar silhouettes over the bounded donor
 # timing while keeping every joint within the validated compact range.
 POSE_OFFSETS = {
     "IDLE": {3: {2: -10}, 11: {2: 10}, 19: {0: -6}, 25: {0: 6}},
@@ -114,11 +118,9 @@ POSE_OFFSETS = {
 
 
 def track_bounds(data: bytearray, joint: int) -> tuple[int, int] | None:
-    pointers = []
-    # The files in this bank use Mewtwo's complete 32-entry figatree table.
-    for index in range(JOINT_COUNT):
-        word = struct.unpack_from(">I", data, index * 4)[0]
-        pointers.append((word & 0xFFFF) * 4 if word else None)
+    # Here 'joint' is a directory slot supplied by the action mapping. Native
+    # files may have 32, 33 or 34 entries, including inserted structural roots.
+    pointers, _ = directory(data)
     start = pointers[joint]
     if start is None:
         return None
@@ -265,7 +267,8 @@ def bind_translation(data: bytes, joint: int) -> tuple[float, float, float]:
 
 
 def validate_pointer_chain(data: bytes) -> None:
-    populated = [joint for joint in range(JOINT_COUNT) if struct.unpack_from(">I", data, joint * 4)[0]]
+    pointers, _ = directory(data)
+    populated = [slot for slot, pointer in enumerate(pointers) if pointer is not None]
     offsets = []
     for index, joint in enumerate(populated):
         word = struct.unpack_from(">I", data, joint * 4)[0]
@@ -274,10 +277,10 @@ def validate_pointer_chain(data: bytes) -> None:
             successor = populated[index + 1]
             if link != successor:
                 raise RuntimeError(f"joint {joint} links to {link}, expected {successor}")
-        elif link < 32:
+        elif link != 0xFFFF:
             raise RuntimeError(f"last joint {joint} has non-terminal link {link}")
         offset = (word & 0xFFFF) * 4
-        if offset < JOINT_COUNT * 4 or offset >= len(data) or offset % 4:
+        if offset < len(pointers) * 4 or offset >= len(data) or offset % 4:
             raise RuntimeError(f"joint {joint} has invalid track offset 0x{offset:X}")
         offsets.append(offset)
     if offsets != sorted(offsets) or len(offsets) != len(set(offsets)):
@@ -286,22 +289,24 @@ def validate_pointer_chain(data: bytes) -> None:
 
 def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
              motion_factor: float | None, pose_offsets: dict[int, dict[int, int]],
-             root_rotation: dict[int, int] | None = None) -> tuple[int, int, int]:
+             root_rotation: dict[int, int] | None = None, *, flags: int = 0) -> tuple[int, int, int]:
+    validate_directory(bytes(data), flags)
+    slots = model_slots(flags)
     patched = 0
     # Joint 1 is the fighter body/root channel and uses animation-space motion,
     # not descriptor-local child translation units. Retarget only child joints.
     for joint in range(2, 31):
         old = bind_translation(native_model, joint)
         new = bind_translation(gengar_model, joint)
-        delta = tuple(round(new[i] - old[i]) for i in range(3))
-        patched += transform_track(data, joint, {4: delta[0], 5: delta[1], 6: delta[2]})
+        delta = tuple(pack_translation(new[i] - old[i]) for i in range(3))
+        patched += transform_track(data, slots[joint], {4: delta[0], 5: delta[1], 6: delta[2]})
     # The Stadium mesh conversion already turns its authored forward axis into
     # Smash space. A second half-turn here presented the newly unified body
     # island backwards on CSS and in gameplay.
     rotations = 0
     if motion_factor is not None:
         rotations += damp_rotation_excursions(
-            data, 1, motion_factor, root_rotation or {1: GENGAR_ROOT_FACING})
+            data, slots[1], motion_factor, root_rotation or {1: GENGAR_ROOT_FACING})
     # Both arm sockets descend through Mewtwo's joint-2 chest spacer, while
     # Gengar's continuous torso is rendered by joint 1. Letting the donor
     # chest rotate invisibly moves both arms away from their fixed body seams.
@@ -309,37 +314,52 @@ def retarget(data: bytearray, native_model: bytes, gengar_model: bytes,
     # remain available for actual shoulder animation around geometric sockets.
     spacer = bind_translation(gengar_model, 2)
     rotations += damp_rotation_excursions(
-        data, 2, 1.0,
-        {0: 0, 1: 0, 2: 0, 4: round(spacer[0]), 5: round(spacer[1]), 6: round(spacer[2])})
+        data, slots[2], 1.0,
+        {0: 0, 1: 0, 2: 0, 4: pack_translation(spacer[0]), 5: pack_translation(spacer[1]), 6: pack_translation(spacer[2])})
     # Donor FigaTrees contain absolute Mewtwo limb poses. Rebase their first
     # keyed pose to Gengar's descriptor bind while preserving keyed motion.
     articulated = (3, 4, 5, 11, 12, 13, 19, 20, 21, 25, 26, 27)
     rotations += sum(rebase_rotation_track(
-        data, joint, struct.unpack_from(">3f", gengar_model,
+        data, slots[joint], struct.unpack_from(">3f", gengar_model,
                                         DESCRIPTOR + joint * 44 + 20))
         for joint in articulated)
     if motion_factor is not None:
-        rotations += sum(damp_rotation_excursions(data, joint, motion_factor)
+        rotations += sum(damp_rotation_excursions(data, slots[joint], motion_factor)
                          for joint in range(3, 31) if joint not in VISIBLE_CHILD_JOINTS)
-    authored = sum(transform_track(data, joint, offsets) for joint, offsets in pose_offsets.items())
+    authored = sum(transform_track(data, slots[joint], offsets) for joint, offsets in pose_offsets.items())
     return patched, rotations, authored
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--names", nargs="+", help="regenerate only these donor fallbacks")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    args = parser.parse_args()
     table = SSBtbl.fromROM(N64(ROM.read_bytes()))
     native_model = table[MODEL_FILE_ID].extract("data")
     gengar_model = CHARACTER.read_bytes()
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     all_sources = inherited_sources()
     all_sources.update(SOURCES)
+    # Authored exports are a separate layer. Never overwrite them with donor
+    # motion just because their destination retains a native-looking filename.
+    protected = {name for name in SOURCES if name.startswith(("NSP", "DSP", "USP"))}
+    manifest = OUTPUT.parent / "animation-actions.json"
+    if manifest.exists():
+        import json
+        protected.update(json.loads(manifest.read_text())["authored_files"])
     for name, file_id in all_sources.items():
+        if name in protected or (args.names and name not in args.names):
+            continue
         data = bytearray(table[file_id].extract("data"))
+        flags = flags_for(name, bytes(data), native=True)
         factor = MOTION_FACTORS.get(name)
         translations, rotations, authored = retarget(
             data, native_model, gengar_model, factor, POSE_OFFSETS.get(name, {}),
-            GENGAR_IDLE_ROOT_ROTATION if name == "IDLE" else None)
-        path = OUTPUT / f"{name}.bin"
+            GENGAR_IDLE_ROOT_ROTATION if name == "IDLE" else None, flags=flags)
+        path = args.output_dir / f"{name}.bin"
         validate_pointer_chain(data)
+        validate_directory(bytes(data), flags)
         path.write_bytes(data)
         print(f"{name:<15} source=0x{file_id:X} bytes={len(data):5} "
               f"retargeted-translations={translations:3} "
@@ -350,11 +370,7 @@ def main() -> None:
     # This package-local diagnostic is authored from the Model ABI contract,
     # not retargeted from Mewtwo. Keep the package Taunt on the arm-only gate;
     # the leg exporter is enabled explicitly only after the arm runtime gate.
-    qualification = generate_qualification_animation()
-    print(f"ARTICULATION_TEST bytes={qualification['bytes']:5} "
-          f"frames={qualification['frames']:3} "
-          f"stages={' -> '.join(qualification['stages'])} "
-          f"sha256={qualification['sha256']}")
+    # The diagnostic and Blender-authored idles are deliberately untouched.
 
 
 if __name__ == "__main__":

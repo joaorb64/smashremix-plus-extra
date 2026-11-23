@@ -1,0 +1,25 @@
+gengar-per-actor-presentation:
+  path: 'src/CharEnvColor.asm'
+  line:
+    - 'lli     t9, Character.id.GENGAR'
+    - 'bne     t2, t9, pc() + 16'
+    - 'nop'
+    - 'j       Gengar.Presentation.render_update_'
+    - 'nop'
+  prefix: "\t\t"
+  suffix: "\n\t\t"
+  type: AfterFirst
+  where: '.*lw      t2, 0x0008\(s8\)              // t2 = char_id'
+
+# Gengar no longer borrows Mewtwo's global display-list cache. Do not reset
+# Mewtwo's cache when Gengar loads; its presentation resource is immutable.
+gengar-independent-presentation-reset:
+  path: 'src/CharEnvColor.asm'
+  line:
+    - 'lli     a2, Character.id.GENGAR'
+    - 'beq     a0, a2, _end'
+    - 'nop'
+  prefix: "\t\t"
+  suffix: "\n\t\t"
+  type: AfterFirst
+  where: '.*scope reset_custom_display_lists_: \{'

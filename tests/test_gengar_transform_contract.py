@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.gengar_figatree_runtime import decode_tracks, simulate
-from scripts.gengar_runtime_layout import CHARACTER, JOINT_COUNT
+from scripts.gengar_runtime_layout import CHARACTER, JOINT_COUNT, BIND_LOCAL
 from scripts.gengar_transform_contract import (
     BODY_BASELINE_PACKED_TRANSLATION, body_packed_translation, matrix4,
     pack_rotation, pack_scale, pack_translation, unpack_rotation,
@@ -62,49 +62,34 @@ class TransformContractTests(unittest.TestCase):
         self.assertIn("TRANSLATION_PACK_FACTOR = 4.0", decomp)
         self.assertIn("SCALE_PACK_FACTOR = 4096.0", decomp)
 
-    def test_planted_idle_preserves_accepted_body_track(self):
+    def test_ghost_idle_uses_hover_baseline_and_watchful_turns(self):
         tracks = decode_tracks((Path("extra_characters/Gengar/animations") /
                                 "IDLE_CUSTOM.bin").read_bytes())
-        expected = {1: "8fd86997c0df20b39ef0d6b287a117f9ecfcdd5db37bd9afd468c6f4b07d3b20"}
-        for joint, digest in expected.items():
-            payload = b"".join(struct.pack(">" + "h" * len(row), *row)
-                               for row in tracks[joint])
-            self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
+        self.assertEqual(tracks[1][0][3:6],(58,-276,151))
+        self.assertGreater(max(row[4] for row in tracks[1])-min(row[4] for row in tracks[1]),16)
+        self.assertGreater(max(row[1] for row in tracks[1])-min(row[1] for row in tracks[1]),150)
 
-    def test_planted_idle_has_knee_motion_and_stationary_feet(self):
+    def test_ghost_idle_has_tucked_knees_and_airborne_feet(self):
         animation = (Path("extra_characters/Gengar/animations") /
                      "IDLE_CUSTOM.bin").read_bytes()
         character = CHARACTER.read_bytes()
         tracks = decode_tracks(animation)
-        # The legacy action is asymmetric; ABI-v1 only requires a real (not
-        # frozen) bend on both sides, while the diagnostic range qualification
-        # separately exercises the mechanical extremes.
-        self.assertGreater(max(row[1] for row in tracks[20]) - min(row[1] for row in tracks[20]), 40)
-        self.assertGreater(max(row[1] for row in tracks[26]) - min(row[1] for row in tracks[26]), 40)
+        for joint,wanted in ((20,-18),(26,18)):
+            delta=math.degrees(tracks[joint][0][0]/512-BIND_LOCAL[joint][3])
+            self.assertAlmostEqual(delta,wanted,delta=.12)
         for joint in (21, 27):
             worlds = [simulate(animation, character, frame)["world"][joint]
-                      for frame in range(226)]
+                      for frame in range(91)]
             origins = [tuple(matrix[axis][3] for axis in range(3)) for matrix in worlds]
-            # ABI-v1's rigid leg lengths differ slightly from the legacy idle
-            # source, so an exact source-space plant is unreachable.  One
-            # runtime unit is still under 0.4% of body height and rejects
-            # visible sliding without permitting translation telescoping.
-            self.assertLessEqual(max(math.dist(origins[0], point) for point in origins), 1.0)
-            for matrix in worlds:
-                for axis in range(3):
-                    initial = [worlds[0][row][axis] for row in range(3)]
-                    current = [matrix[row][axis] for row in range(3)]
-                    dot = sum(a * b for a, b in zip(initial, current))
-                    lengths = math.sqrt(sum(v*v for v in initial) * sum(v*v for v in current))
-                    angle = math.degrees(math.acos(max(-1, min(1, dot / lengths))))
-                    self.assertLessEqual(angle, 0.1)
+            self.assertGreater(max(math.dist(origins[0], point) for point in origins),5)
+            self.assertLess(math.dist(origins[0],origins[-1]),.01)
 
-    def test_planted_idle_uses_rigid_leg_lengths_and_bind_ankles(self):
+    def test_floating_idle_still_uses_rigid_leg_lengths_and_bind_ankles(self):
         animation = Path("extra_characters/Gengar/animations/IDLE_CUSTOM.bin").read_bytes()
         character = CHARACTER.read_bytes()
         tracks = decode_tracks(animation)
         for foot in (21, 27):
-            self.assertEqual(len({row[3:] for row in tracks[foot]}), 1)
+            self.assertTrue(all(len(row)==3 for row in tracks[foot]))
         poses = [simulate(animation, character, frame)["world"] for frame in range(226)]
         for parent, child in ((19, 20), (20, 21), (25, 26), (26, 27)):
             lengths = [math.dist(tuple(world[parent][axis][3] for axis in range(3)),

@@ -1,5 +1,18 @@
 # Gengar Model ABI v1
 
+The [polish implementation status](POLISH_STATUS.md) records the ghost animation
+bank, five airborne lifts and presentation changes. Audio assets stay pending.
+The [animation, flight and presentation plan](ANIMATION_AND_FLIGHT_PLAN.md)
+records the intended direction and acceptance criteria.
+
+The [repair status](REPAIR_STATUS.md) records the implemented animation mapping,
+special-move and hovering repairs, the tested build, and remaining live checks.
+
+The November 22 [gameplay and architecture audit](AUDIT.md) records the current
+repair sequence. It identifies action-dependent animation-slot mapping errors,
+disconnected tongue cleanup, surviving Mewtwo model variants and donor attachment
+placement. The model qualification described below remains a separate gate.
+
 Gengar now has one generated, animation-free Model ABI v1 **candidate**. It
 uses Mewtwo's fixed 32-joint runtime hierarchy and gives each emitted triangle
 one rigid runtime owner. The Blender scene and `character.bin` are generated
@@ -259,8 +272,9 @@ The complete experimental dirty state is preserved at commit
 - Hitboxes, hurtboxes, grabs, effects, slope-foot logic and item attachments
   retain donor-facing indices and still require lifecycle validation against
   the new visible geometry.
-- Costume recolor generation predates this display-list layout and is not a
-  Model ABI v1 validation step.
+- Costumes and expressions use the separate, actor-owned file-6 resource
+  described in [PRESENTATION.md](PRESENTATION.md). Its validation is separate
+  from the unchanged Model ABI foundation.
 
 ## Credits
 
