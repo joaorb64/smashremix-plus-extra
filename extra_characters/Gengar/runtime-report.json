@@ -910,8 +910,8 @@
         "sha256": "9ff26161caaa0a50322f29bc9616f8902f808736a313e13c5d5eabc38925cd39"
       },
       "DASH.bin": {
-        "bytes": 6180,
-        "sha256": "11ffc14f21cd93b119e0f1f93b1c1549c31ce045d9a759a1eb6df3c4cc44fd43"
+        "bytes": 4996,
+        "sha256": "feede634e81bf37deaa9e5983285fabaaf498c9485611124da16b095c35f9985"
       },
       "DASH_ATTACK.bin": {
         "bytes": 9692,
@@ -1067,27 +1067,27 @@
       },
       "FALL_SPECIAL.bin": {
         "bytes": 6164,
-        "sha256": "6e3ab11ca89f4e4a87a5f94b70ee940a05029d81b053ea75c30125bdef6760f6"
+        "sha256": "26deabda7cd024bac3143c256151df8690aaf23d4a98c36b9cede680b33abe64"
       },
       "FLIGHT_LIFT_1.bin": {
-        "bytes": 8796,
-        "sha256": "d6218a9de15a8715306b37fbc87a65d7986db600a0367c5c368e87715ca2775f"
+        "bytes": 7620,
+        "sha256": "bdc07464af4fe92154cef3fb7f4aebccf60d3a9a0eea89ec487018e6b7bdb8a1"
       },
       "FLIGHT_LIFT_2.bin": {
-        "bytes": 8796,
-        "sha256": "362efd0448349ba5fd44032b95cfd1f3149f0b73b754eefdaf0558908f5043a3"
+        "bytes": 7620,
+        "sha256": "d6c7c0f70a9d0a9036bb7a43a8893ae93ac37ed155b5da851adf734ba56c4c1d"
       },
       "FLIGHT_LIFT_3.bin": {
-        "bytes": 8796,
-        "sha256": "65ef0ebbb95adad5c96f6fd331e5a0274c7d0ea540a20585977c7d40257cb075"
+        "bytes": 7620,
+        "sha256": "08999300aade84c2e873aa986356081d954d543e3bca207ccb959cbd95f51d66"
       },
       "FLIGHT_LIFT_4.bin": {
-        "bytes": 8796,
-        "sha256": "10c3ac7b8376e76c8449b3c3e3b8b6cb96c078ef64ea83a6f21ec9c7983f586c"
+        "bytes": 7620,
+        "sha256": "19d91aaf2a09650956308d0112213c21a667164b9a79faff561f8e9e47f7f0ec"
       },
       "FLIGHT_LIFT_5.bin": {
-        "bytes": 8796,
-        "sha256": "d3f9bfef4c06f952688f04835708c004627e34f174f315a51a4e5af81c600281"
+        "bytes": 7620,
+        "sha256": "e216954fc7cc3d4222305252081fbbf5f7a9e3972e9044c8703c8210665e2684"
       },
       "FSMASH.bin": {
         "bytes": 16472,
@@ -1127,19 +1127,19 @@
       },
       "HOVER_FALL.bin": {
         "bytes": 15224,
-        "sha256": "b56e2ea834fec2d88294bb7da7023ffdae95715512a5787d7561af70587e8552"
+        "sha256": "cae110948a134b1ce77668321d5fa78d405a3406a6d1a2650d2cad3763694ae0"
       },
       "HOVER_IDLE.bin": {
         "bytes": 22484,
         "sha256": "dd574bda58e1e6fe29fe1605ce97b79fab652ab1be8c3d6d48ff2aee29e62aef"
       },
       "HOVER_JUMP.bin": {
-        "bytes": 11424,
-        "sha256": "785319858f2638550709c93f64c43534340196c891f1fd1040533adce38a05e1"
+        "bytes": 10000,
+        "sha256": "064ba68a23fb8a62d3c908841e553483397d054e8a446fd4231b9d4a528b42c6"
       },
       "HOVER_LANDING.bin": {
-        "bytes": 2968,
-        "sha256": "450037db135f2a6ef7348751918e5aba540931cba495ea2bb86ca080fac79be7"
+        "bytes": 2664,
+        "sha256": "53abc510559d8b891704aa988d9b010e1414b2f2aa7193b7a5c7539179768cb9"
       },
       "H_ITM_PICKUP.bin": {
         "bytes": 5580,
@@ -1271,7 +1271,7 @@
       },
       "PLAT_DROP.bin": {
         "bytes": 4208,
-        "sha256": "8cd750aea21a9f222cdb98ce904231b0aadca3fcd7af388a2829eb60eed348b6"
+        "sha256": "b91005b18247485ff95b8060d2dbe4e9c15040a35ce9343b5630a8e7f956f376"
       },
       "POSE_1P.bin": {
         "bytes": 10616,
@@ -1287,11 +1287,11 @@
       },
       "RUN.bin": {
         "bytes": 9704,
-        "sha256": "12766f2b5923887219139db985566539a6e98a85ef07046f2f3163ac0aef7c21"
+        "sha256": "3c143a35646158ba226ba410be9ce5f2e165945fa93ac0acebbea32f6181ad43"
       },
       "RUN_BRAKE.bin": {
-        "bytes": 7172,
-        "sha256": "45439307009b2262a8041cf327bac7bea281be8bac788033aebfccea2bcb06d4"
+        "bytes": 7764,
+        "sha256": "bc7a5c82c9d9f0ebd1b121106e52c0a84d7d9ccbdbb9c879021fe453103cc26a"
       },
       "SHIELD_OFF.bin": {
         "bytes": 4080,
@@ -1363,11 +1363,11 @@
       },
       "TURN.bin": {
         "bytes": 3000,
-        "sha256": "a7ad0b305c3822fa3b4fa3322b46ed846464e276d87bda97cc998ee73ec24ad2"
+        "sha256": "b6ef0dd08269a9b31f69d554d8ea66c1b7157b8dfdc8338140607b8360a895e7"
       },
       "TURN_RUN.bin": {
         "bytes": 4268,
-        "sha256": "30b85e90eb68fa65365d28f55afe79ca78f30a44d0c2bb7823b50ac6c1c6226b"
+        "sha256": "66f72514da09c56a61273ac836860f731bc01115c4c723fdf82a8dacae0932a4"
       },
       "UNKNOWN_053.bin": {
         "bytes": 3744,
@@ -1411,25 +1411,25 @@
       },
       "WALK_1.bin": {
         "bytes": 11044,
-        "sha256": "47d73740d8b10ad20c9fcb0eb9e4e42c1589f1e25c2c3dee4ebff0aee9798b44"
+        "sha256": "68db319a92a43e7d0d03964cfc2fe4ca3847a65c221f558209c96d7de3999920"
       },
       "WALK_2.bin": {
         "bytes": 6444,
-        "sha256": "debdda421db1abe5188bf74cef5ae0f22648d95a7b6aaf3dd700bacd3b5437ea"
+        "sha256": "997c83c01c811dbc227648852e6fa2a852f1569330eaebe9e4fb55fe95f05417"
       },
       "WALK_3.bin": {
         "bytes": 4152,
-        "sha256": "351061b7731ff5933619793f36497ae001deb7a976570a63d82849e5941b04f5"
+        "sha256": "e8dd9de593215bf14e288111ba19b44cb1f74cf67e3bc13072300040cf8ccdf3"
       },
       "WALK_END.bin": {
-        "bytes": 1552,
-        "sha256": "41f9c6305f129d9dd22fcb6b4ad9f1ff426f1526567c3ccadefac1f05e801808"
+        "bytes": 1744,
+        "sha256": "deae076a03d3c5a19bac47b526a587b049ac1267e8174e0156e2c73f831229ef"
       }
     },
     "geometry_joints_without_exported_animation": [],
     "native_mewtwo_animation_references": [],
     "scope": "Inventory only. The animation-free Model ABI v1 Blender artifact has zero actions; package animations are qualified separately.",
-    "total_bytes": 1142800
+    "total_bytes": 1134792
   },
   "runtime_abi": {
     "authored_motion_policy": {

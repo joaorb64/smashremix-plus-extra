@@ -69,3 +69,24 @@ world matrices in the editable scene, without changing the packed helper
 streams or accepting an approximation.
 
 No emulator was used for this pass. Gameplay acceptance remains pending.
+
+## Forward flight follow-up
+
+The November 23 follow-up corrects glide pitch: runtime Y is up and +Z is
+forward, so positive torso X rotation leans the face forward. Slow, medium and
+fast glides now use roughly 18, 24 and 29 degrees. Air lifts stay in a broad
+flight silhouette, peaking at 28–32 degrees and settling into the same posture
+as airborne drift instead of resetting upright after each press.
+
+Shoulders mirror their Z angles; both elbow hinges use positive Z angles to
+sweep the hands backward. The central kite pose uses right-arm deltas
+`(54, 17, -16)` and left-arm deltas `(-52, 31, -22)`. Forearms and wrists breathe
+through wider arcs while shoulders stay spread. Shoulder, forearm and wrist
+samples have distinct trailing delays, with a small left/right offset; pose
+landmarks remain exact. Combat uses the previous timing policy.
+
+Nineteen clips cover the changed flight/glide family and its brake, turn and
+hover-landing joins. `LANDING` remains compatible with its shared jumpsquat and
+combat-landing bindings. Idle, menus, attacks, specials, physics and the model
+ABI are unchanged. Use the preview script's `--view side` to inspect the forward
+lean and trailing feet; its default three-quarter view shows arm spread.

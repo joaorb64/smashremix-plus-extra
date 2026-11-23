@@ -27,6 +27,18 @@ def key(time, **changes):
     return float(time), pose(**changes)
 
 
+def kite(*, pitch=28, spread=54, sweep=17, curl=-16, height=28, yaw=0, bank=0):
+    """A forward-leading ghost, with broad shoulders and trailing hands.
+
+    Runtime Y is up and +Z is forward: positive torso X tips the head forward.
+    Shoulder Z mirrors between arms; both elbow Z hinges sweep backward with
+    positive angles. Keep those distinct conventions explicit here.
+    """
+    return dict(body=(pitch, yaw, bank), height=height,
+                right=(spread, sweep, curl), left=(-spread + 2, sweep + 14, curl - 6),
+                legs=(-5, -22, 12, 5, 22, -12))
+
+
 def family_for(stem):
     if stem.startswith("FLIGHT_LIFT_"): return "flight_lift"
     if stem.startswith("NSP"): return "shadow_ball"
@@ -79,41 +91,63 @@ def choreography(stem, duration, *, loop=False, attack_events=()):
                 key(n(.78), body=(-1,1,0), height=25, right=(10,-9,5), left=(-8,12,-7)), finish]
     if family == "glide":
         speed = 1 if stem == "WALK_1" else 2 if stem == "WALK_2" else 3
-        lean = -3 - speed * 3
-        runpose = dict(body=(lean,0,1), height=25+speed,
-                       right=(11+speed*2,-14,10), left=(-8-speed*2,8,-4),
-                       legs=(-8,-20-speed*3,15,8,20+speed*3,-15))
+        pitch = (18, 24, 29)[speed - 1]
+        spread = (38, 46, 54)[speed - 1]
+        cruise = kite(pitch=pitch, spread=spread, sweep=12, curl=-12, height=25+speed)
         if stem == "DASH":
-            return [base, key(min(5,n(.25)), body=(-15,-4,-3), height=29, right=(24,-17,12),left=(-16,12,-8)),
-                    key(n(.65), **runpose), key(end, **runpose)]
-        return [key(0, **runpose), key(n(.3), **(runpose|{"height":28+speed,"body":(lean,2,-1),"right":(16+speed,-10,6)})),
-                key(n(.7), **(runpose|{"height":24+speed,"body":(lean,-2,2),"left":(-13-speed,12,-7)})), key(end,**runpose)]
+            return [base, key(5, **kite(pitch=32, spread=58, sweep=19, curl=-19, height=30, bank=-3)),
+                    key(n(.65), **kite(pitch=28, spread=49, sweep=7, curl=-5, height=28, bank=3)),
+                    key(end, **cruise)]
+        return [key(0, **cruise),
+                key(n(.28), **kite(pitch=pitch+3, spread=spread+4, sweep=19, curl=-19,
+                                  height=28+speed, yaw=3, bank=-3)),
+                key(n(.65), **kite(pitch=pitch-3, spread=spread-4, sweep=5, curl=-3,
+                                  height=24+speed, yaw=-3, bank=3)),
+                key(end, **cruise)]
     if family == "brake":
-        return [key(0,body=(-12,0,1),height=28,right=(20,-14,10),left=(-14,8,-4)),
-                key(n(.27),body=(11,-5,4),height=23,right=(36,-25,18),left=(-28,23,-14)),
-                key(n(.65),body=(-3,2,-2),height=25), finish]
+        return [key(0, **kite(pitch=27, spread=52, height=28)),
+                key(n(.27),body=(-9,-5,4),height=25,right=(57,2,-8),left=(-54,12,-15)),
+                key(n(.65),body=(4,2,-2),height=27,right=(29,-9,8),left=(-33,17,-11)), finish]
     if family == "turn":
-        return [base, key(n(.3),body=(-3,-22,4),right=(22,-18,12),left=(-7,8,-3)),
-                key(n(.63),body=(2,12,-3),right=(8,-6,2),left=(-26,22,-13)),finish]
+        if stem == "TURN_RUN":
+            return [key(0, **kite(pitch=27, spread=52)),
+                    key(n(.3), **kite(pitch=22, spread=57, sweep=7, curl=-5, yaw=-24, bank=6)),
+                    key(n(.68), **kite(pitch=30, spread=48, sweep=19, curl=-19, yaw=12, bank=-4)),
+                    key(end, **kite(pitch=28, spread=54))]
+        return [base, key(n(.3),body=(12,-22,4),right=(38,8,-7),left=(-24,27,-20)),
+                key(n(.68),body=(8,12,-3),right=(20,16,-13),left=(-43,14,-9)),finish]
     if family == "takeoff":
-        return [base,key(min(5,n(.18)),body=(8,-3,1),height=20,right=(20,-24,14),left=(-22,24,-14)),
-                key(n(.35),body=(-9,3,-2),height=32,right=(36,-9,16),left=(-30,13,-12),legs=(-8,-35,17,8,35,-17)),
-                key(n(.7),body=(-3,0,1),height=28,right=(16,-11,9),left=(-19,14,-9)),finish]
+        return [base, key(4, **kite(pitch=20, spread=43, sweep=8, curl=-6, height=24, bank=-2)),
+                key(n(.32), **kite(pitch=31, spread=58, sweep=19, curl=-19, height=32, bank=3)),
+                key(n(.65), **kite(pitch=25, spread=47, sweep=5, curl=-3, height=28, bank=-3)),
+                key(end, **kite(pitch=26, spread=52, sweep=14, curl=-13, height=26))]
     if family == "flight_lift":
         lift = int(stem[-1]); sign = 1 if lift % 2 else -1
-        return [key(0,body=(3,sign*3,-sign*2),height=24,right=(13,-18,8),left=(-17,19,-8)),
-                key(3,body=(-8,sign*5,sign*2),height=29,right=(33-lift,-13,18),left=(-29+lift,15,-16),legs=(-7,-31+lift,16,7,31-lift,-16)),
-                key(8,body=(-4,sign*2,-sign),height=31-lift,right=(23,-6,12),left=(-20,9,-10)),
-                key(14,body=(4 if lift==5 else 0,0,-1),height=25,right=(8,-12,3),left=(-14,14,-4)),
-                key(end,body=(5 if lift==5 else 0,0,-1),height=24,right=(7,-6,2),left=(-11,8,-3))]
+        # Stay in a flight silhouette between presses. A new lift gathers the
+        # hands and lets them stream back, rather than resetting to upright.
+        return [key(0, **kite(pitch=24, spread=48, sweep=9, curl=-7, height=24, yaw=sign*3, bank=-sign*2)),
+                key(3, **kite(pitch=33-lift, spread=59-lift, sweep=19, curl=-19,
+                             height=29, yaw=sign*5, bank=sign*4)),
+                key(8, **kite(pitch=28, spread=49, sweep=5, curl=-3,
+                             height=31-lift, yaw=sign*2, bank=-sign*3)),
+                key(14, **kite(pitch=25, spread=56-lift, sweep=18, curl=-17, height=25, bank=sign*2)),
+                key(end, **kite(pitch=24 if lift==5 else 26, spread=51 if lift==5 else 52,
+                               sweep=14, curl=-13, height=24))]
     if family == "drift":
         falling = stem == "FALL_SPECIAL"
-        a = dict(body=(9 if falling else 3,0,-1),right=(14,-13,8),left=(-18,15,-7),legs=(-4,-24,10,4,24,-10))
-        return [key(0,**a),key(n(.35),**(a|{"height":27,"body":(6 if falling else 1,3,2),
-                                          "right":(17,-16,10),"left":(-15,12,-5)})),
-                key(n(.72),**(a|{"height":22,"body":(10 if falling else 4,-3,-3),
-                                  "right":(12,-10,5),"left":(-21,18,-9)})),key(end,**a)]
+        pitch, spread = (20, 45) if falling else (26, 52)
+        drift = kite(pitch=pitch, spread=spread, sweep=14, curl=-13, height=24)
+        return [key(0, **drift),
+                key(n(.30), **kite(pitch=pitch+4, spread=spread+5, sweep=19, curl=-19,
+                                  height=28, yaw=4, bank=-4)),
+                key(n(.68), **kite(pitch=pitch-3, spread=spread-5, sweep=4, curl=-2,
+                                  height=22, yaw=-4, bank=4)),
+                key(end, **drift)]
     if family in ("landing", "attack_landing"):
+        if stem == "HOVER_LANDING":
+            return [key(0, **kite(pitch=24, spread=50, height=26)),
+                    key(n(.3),body=(16,0,2),height=16,right=(42,8,-5),left=(-38,20,-13)),
+                    key(n(.7),body=(3,0,-1),height=26,right=(22,-8,7),left=(-25,15,-9)),finish]
         return [key(0,body=(5,0,-1),height=26),key(n(.27),body=(12,0,2),height=15,scale=.98,
                     right=(26,-23,12),left=(-23,20,-10),legs=(5,-37,18,-5,37,-18)),
                 key(n(.65),body=(-3,0,-1),height=26),finish]

@@ -1,5 +1,8 @@
 # Gengar Model ABI v1
 
+The [flight posture follow-up](FLIGHT_POLISH_STATUS.md) adds the forward-leaning,
+kite-like glide and independently trailing wrists requested after the first pass.
+
 The [polish implementation status](POLISH_STATUS.md) records the ghost animation
 bank, five airborne lifts and presentation changes. Audio assets stay pending.
 The [animation, flight and presentation plan](ANIMATION_AND_FLIGHT_PLAN.md)

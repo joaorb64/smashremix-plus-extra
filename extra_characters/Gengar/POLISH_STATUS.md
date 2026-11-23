@@ -1,5 +1,8 @@
 # Gengar ghost animation and flight implementation
 
+This records the first pass, committed as `90b91b4`. The November 23
+[flight posture follow-up](FLIGHT_POLISH_STATUS.md) refines its flight animation.
+
 November 22, 2026. The implementation preserves the previously repaired model
 ABI, Shadow Ball attachment and tongue cleanup. Audio remains pending by user
 instruction. The emulator is deliberately left untouched; new gameplay and

@@ -217,7 +217,14 @@ def pose_for_frame(stem,family,keys,frame,duration,art):
     after=min((time for time,_ in keys if time>=frame),default=duration)
     envelope=0 if before==after else math.sin(math.pi*(frame-before)/(after-before))**2
     delays=dict(body=0,height=0,forward=0,side=0,scale=0,right=1.5,left=2.5,legs=2,tongue=0)
-    return {channel:sample_keys(keys,max(0,frame-delay*envelope),channel) for channel,delay in delays.items()}
+    sampled = {channel:sample_keys(keys,max(0,frame-delay*envelope),channel) for channel,delay in delays.items()}
+    if family in ("glide", "brake", "turn", "takeoff", "flight_lift", "drift") or stem == "HOVER_LANDING":
+        # The wrist must trail its OWN shoulder/forearm, not move as one rigid
+        # arm tuple. Keep declared landmarks exact and leave combat untouched.
+        for channel, offset in (("right", 0), ("left", .6)):
+            sampled[channel] = tuple(sample_keys(keys,max(before,frame-(delay+offset)*envelope),channel)[index]
+                                     for index,delay in enumerate((.8,2.,3.5)))
+    return sampled
 
 
 def clip_samples(stem,duration,loop,family,keys,data,source_flag,art):

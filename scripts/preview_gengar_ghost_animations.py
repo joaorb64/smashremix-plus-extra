@@ -124,7 +124,7 @@ def setup(scene,model,size,texture_dir=None):
     return camera,light
 
 
-def frame_camera(model,camera,light):
+def frame_camera(model,camera,light,view='three-quarter'):
     depsgraph=bpy.context.evaluated_depsgraph_get();evaluated=model.evaluated_get(depsgraph)
     mesh=evaluated.to_mesh()
     points=[evaluated.matrix_world@v.co for v in mesh.vertices]
@@ -134,7 +134,8 @@ def frame_camera(model,camera,light):
     center=(lo+hi)/2;size=max(hi-lo)
     # Runtime Y is up, +Z is Gengar's forward axis. Gentle side angle shows
     # both eyes, grin and tucked feet, matching the requested ghost silhouette.
-    camera.location=center+Vector((size*.72,size*.25,size*2.3))
+    direction=(2.3,.2,.25) if view=='side' else (.72,.25,2.3)
+    camera.location=center+Vector(direction)*size
     look_at_y_up(camera,center)
     camera.data.ortho_scale=size*1.22
     light.location=center+Vector((-size*.5,size*1.5,size*2))
@@ -206,6 +207,7 @@ def main():
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--pose',action='append',default=[])
     parser.add_argument('--size',type=int,default=256)
+    parser.add_argument('--view',choices=('three-quarter','side'),default='three-quarter',help='fixed camera for silhouette and forward-lean review')
     parser.add_argument('--library',type=Path)
     parser.add_argument('--texture-dir',type=Path,help='decoded costume0 presentation textures for portrait colors')
     parser.add_argument('--no-render',action='store_true',help='write only the editable library; no render-device dependency')
@@ -233,7 +235,7 @@ def main():
         # Keep the initial hover framing for the whole sequence. Recentring
         # every sample cancels the authored bob and obscures entry reveal size.
         if not camera_framed:
-            frame_camera(model,camera,light);camera_framed=True
+            frame_camera(model,camera,light,args.view);camera_framed=True
         target=args.output_dir/f'{stem.lower()}-{frame:03}.png'
         bpy.context.scene.render.filepath=str(target.resolve());bpy.ops.render.render(write_still=True)
         rendered=bpy.data.images.load(str(target.resolve()),check_existing=False)
@@ -242,7 +244,7 @@ def main():
         if not alpha or max(alpha)<=0:raise ValueError(f'Empty transparent render: {target}')
         evidence.append(dict(stem=stem,frame=frame,path=str(target.resolve()),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
                              binary_sha256=hashlib.sha256(data).hexdigest(),exact_binary_pose=True,gameplay_evidence=False,
-                             texture_dir=str(args.texture_dir.resolve()) if args.texture_dir else None))
+                             texture_dir=str(args.texture_dir.resolve()) if args.texture_dir else None,view=args.view))
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(evidence,indent=2)+'\n')
 
 
