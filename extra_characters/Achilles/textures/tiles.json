@@ -1,0 +1,146 @@
+{
+  "source_sha256": "a19707badf9bf5a21c392fa97986506b8bc212fc97d42c0f29f48eceadc9f117",
+  "source_size": [
+    2048,
+    2048
+  ],
+  "native_atlas_size": [
+    128,
+    128
+  ],
+  "native_tile_size": [
+    32,
+    32
+  ],
+  "method": "Lanczos resize; opaque diffuse; exact UV clipping at4x4 tile boundaries",
+  "tiles": [
+    {
+      "name": "body_0_0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "b7de3df93bdcb25de3ce210eca371c325a7c2181b003e3d1ad6bf6e12756505d"
+    },
+    {
+      "name": "body_1_0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "1dbb9cd74d2ccf2104767fe921c80db36b408fce4084af862372566af2cc1cd3"
+    },
+    {
+      "name": "body_2_0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "a34cde7abd9611c63facc6c811c6f367260c80f2fff5e2d5ce39d7e5bb97f91e"
+    },
+    {
+      "name": "body_3_0.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "03bcfca078ec8c91a44c0f0635f5cc78d9b3ed0cbc239e45483661c95ff2b482"
+    },
+    {
+      "name": "body_0_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "9e7f4d40a3a7dae47c6b983fbec94b6203d3c580193c03eb7477b74943c80a7b"
+    },
+    {
+      "name": "body_1_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "8a20b3bf3038cef83376376d6b821c7dc557601dad81c6467f93f095070f1fb2"
+    },
+    {
+      "name": "body_2_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "d712f25fc687087b964cf088c84fad8595555e069c79102d53330066906eb886"
+    },
+    {
+      "name": "body_3_1.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "2084e3902c815cefc6031c0ce84d71f71172137d5b2af98d229e84b818229e77"
+    },
+    {
+      "name": "body_0_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "d8fa1457d2c568612dcf7dbce409303098d86606bceb8437bdb219ac94726f31"
+    },
+    {
+      "name": "body_1_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "8cfcaec4a110de3edacdcbade019aef93aed5f3a339362506ca7a6ae4d9d97a9"
+    },
+    {
+      "name": "body_2_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "69902e806fce71d02d311797443dfd4ec43264b5c0be1c3a1bcef538e0adc2bd"
+    },
+    {
+      "name": "body_3_2.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "fccc059c91ff5d5fbefa3ca1b31a93eace9e205b85fea4d4c08abb9bbdf538f2"
+    },
+    {
+      "name": "body_0_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "866e34c54c5dfe5555f45c7be3eb7c577840a2cd8e3d00c16c96f63c165fd8b0"
+    },
+    {
+      "name": "body_1_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "3ed0b09467aca53c9e494350f8b6974593b3f204df664ab565aaaca59fdb4dff"
+    },
+    {
+      "name": "body_2_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "80e55ed1427b9c6e84f84e9a021263215b05a2d443ef20a308e47359b74765ba"
+    },
+    {
+      "name": "body_3_3.png",
+      "size": [
+        32,
+        32
+      ],
+      "rgba_sha256": "cea644dbe3a799e7f6500bf884f457d2eae14df4982251cd831e586674b4aaa7"
+    }
+  ]
+}

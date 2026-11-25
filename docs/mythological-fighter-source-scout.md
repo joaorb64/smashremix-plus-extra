@@ -68,3 +68,8 @@ helmet crest, tunic and sandals. The archive inventory did not establish
 separate spear/shield geometry, so those props will be explicitly authored
 additions. Native fitting/export is delegated. The title is a modern warrior
 interpretation, not evidence of an archaeological reconstruction or a SMITE asset.
+
+That source conversion and authored props now form the editable Achilles
+baseline. Export, seven focused checks and a captured scoped ROM/checksum pass;
+see `docs/achilles-validation.md`. Required custom mechanics and manual gameplay
+remain pending.

@@ -1,0 +1,21 @@
+{
+  "schema": "achilles-animation-sources-v1",
+  "gameplay": {
+    "mode": "inherited native CAPTAIN animations on unchanged native26 skeleton",
+    "custom_action_overrides": {},
+    "source_game_animations_imported": false
+  },
+  "authored_source_actions": {
+    "ACHILLES_ARTICULATION_CHECK": {
+      "purpose": "offline native rig diagnostic only",
+      "installed_as_gameplay_animation": false
+    }
+  },
+  "signature_identity_targets": {
+    "damage_linked_strength_and_visibly_redder_anger": "required; pending",
+    "down_b_shield_projectile_reflection": "required; pending",
+    "neutral_b_charging_spear_strike": "required; pending",
+    "a_attacks": "required Marth Melee feel adapted to spear; pending",
+    "taunt_and_audio": "pending"
+  }
+}

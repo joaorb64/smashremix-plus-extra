@@ -104,7 +104,10 @@ may proceed in parallel while heavy programs take turns.
   spear rather than treated as a requirement to copy sword geometry.
 - Current pass: gamekorp's [Achilles warrior mesh and texture](https://opengameart.org/content/achilles-spartan-greek-warrior)
   acquired under its stated CC0 license; no rig/motions supplied. Actual-source
-  native fitting plus authored spear/shield props is delegated. [Source scout](docs/mythological-fighter-source-scout.md)
+  native fitting plus authored spear/shield props exported at 2,383 triangles.
+  Seven checks and [scoped ROM/checksum checks pass](docs/achilles-validation.md).
+  Damage strength/anger, reflection, charging spear, custom A attacks and manual
+  gameplay remain pending. [Source scout](docs/mythological-fighter-source-scout.md)
   records the archive and provenance. This is a modern mythological-warrior
   interpretation, not a SMITE or Troy game rip.
 
@@ -118,7 +121,7 @@ may proceed in parallel while heavy programs take turns.
   Historical photo references are available; inspected model listings are paid
   print assets, and no usable full-body mesh was acquired. One historical portrait
   was acquired and inspected as an appearance reference. An explicitly original
-  suited figure based on that reference is delegated.
+  suited figure based on that reference is delegated and owns the final heavy turn.
 
 ## How to work this list
 

@@ -1,0 +1,112 @@
+{
+  "schema": "achilles-source-export-v1",
+  "source": "gamekorp CC0 warrior OBJ/diffuse plus original spear/shield props",
+  "source_lock_sha256": "39a7a69ad1b3a3f20f1a6cfa11c94566e4e4d960d8bc2b31fda50dc2e56233ad",
+  "blend_sha256": "629f1a29096b9b00ca2e5d126b26b84db2f448164da831c0af0af9648a7da555",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "main_sha256": "7b5fbc1e72d8159ad78e0bfdb59aacb35d7af7ab872331b17f99ee475a6490ac",
+  "character_sha256": "f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7",
+  "triangles": 2383,
+  "model_bytes": 165520,
+  "import_report": {
+    "original_vertices": 2768,
+    "original_triangles": 4848,
+    "reduced_regions": [
+      {
+        "owner": "spine",
+        "source_triangles": 735,
+        "reduced_triangles": 258
+      },
+      {
+        "owner": "neck",
+        "source_triangles": 110,
+        "reduced_triangles": 39
+      },
+      {
+        "owner": "head",
+        "source_triangles": 1188,
+        "reduced_triangles": 417
+      },
+      {
+        "owner": "upper_arm.L",
+        "source_triangles": 146,
+        "reduced_triangles": 51
+      },
+      {
+        "owner": "forearm.L",
+        "source_triangles": 259,
+        "reduced_triangles": 91
+      },
+      {
+        "owner": "hand.L",
+        "source_triangles": 101,
+        "reduced_triangles": 35
+      },
+      {
+        "owner": "pelvis",
+        "source_triangles": 529,
+        "reduced_triangles": 185
+      },
+      {
+        "owner": "thigh.L",
+        "source_triangles": 196,
+        "reduced_triangles": 69
+      },
+      {
+        "owner": "shin.L",
+        "source_triangles": 205,
+        "reduced_triangles": 72
+      },
+      {
+        "owner": "foot.L",
+        "source_triangles": 228,
+        "reduced_triangles": 80
+      },
+      {
+        "owner": "upper_arm.R",
+        "source_triangles": 158,
+        "reduced_triangles": 55
+      },
+      {
+        "owner": "forearm.R",
+        "source_triangles": 262,
+        "reduced_triangles": 92
+      },
+      {
+        "owner": "hand.R",
+        "source_triangles": 101,
+        "reduced_triangles": 35
+      },
+      {
+        "owner": "thigh.R",
+        "source_triangles": 197,
+        "reduced_triangles": 69
+      },
+      {
+        "owner": "shin.R",
+        "source_triangles": 205,
+        "reduced_triangles": 71
+      },
+      {
+        "owner": "foot.R",
+        "source_triangles": 228,
+        "reduced_triangles": 80
+      }
+    ],
+    "uv_clipped_triangles": 2248,
+    "native_body_triangles": 2199,
+    "quantization_degenerates_removed": 49,
+    "source_rig_available": false,
+    "fit": "explicit first-pass source anatomy calibration, native26 rest transforms unchanged",
+    "source_body": "gamekorp CC0 Achilles OBJ and diffuse",
+    "props": "new original spear and shield geometry",
+    "authored_props": {
+      "spear_owner": "hand.R",
+      "shield_owner": "hand.L",
+      "weapon_hitboxes_implemented": false,
+      "shield_reflector_implemented": false
+    }
+  },
+  "custom_signature_mechanics_implemented": false,
+  "live_gameplay_verified": false
+}

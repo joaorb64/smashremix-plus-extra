@@ -36,6 +36,9 @@ signature moves are not represented as completed donor defaults.
   pass; see docs/subzero-validation.md. Source archive remains challenged.
   Manual gameplay and ice projectile/freezing remain pending;
   assigning a blue visual or native ice element alone does not implement freeze.
+  Pinned `smashremix/src/Damage.asm` maps element 0x5 to NORMAL in its damage
+  handler table and calls ice mostly unfinished/removed; custom freeze/status
+  handling needs its own implementation and cleanup.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
   identity manifest are in scripts/drmundo; sources remain in ignored artifacts.
@@ -61,12 +64,16 @@ signature moves are not represented as completed donor defaults.
   docs/cu-chulainn-validation.md. Visual props are not weapon mechanics; the
   ranked attacks, chariot Down B, visual refinement and manual gameplay remain
   pending.
-- Parent owns roster notes, shared integration, and commits. Achilles owns
-  the heavy source/export/build turn. Its worker found and acquired gamekorp's
-  CC0 Achilles warrior OBJ/texture (no rig/animations) from OpenGameArt; actual
-  source fitting and original spear/shield props are in progress. Shared scout
-  records the archive hash and distinguishes it from SMITE/Troy assets.
-  The former Cú Chulainn/Sub-Zero/Zangief worker now owns Mises's light prep.
+- Achilles: actual gamekorp CC0 warrior body/texture fitted to native26, with
+  authored spear/shield; 2,383 triangles, 165,520-byte model and packed editable
+  scene. Seven checks and scoped ROM/SHA/CIC6103 checks pass; see
+  docs/achilles-validation.md. Source has no rig/motions and is independent art,
+  not a SMITE/Troy rip. Custom damage strength/anger, reflection, charging spear,
+  A attacks and manual gameplay remain pending.
+- Parent owns roster notes, shared integration, and commits. Mises's former
+  Cú Chulainn/Sub-Zero/Zangief worker now owns the final heavy turn; his original
+  suited older figure follows the inspected historical portrait. The book is a
+  reversible visual prop, with no invented canonical attack or taunt claimed.
   Mises's appearance/model scout is saved in docs/mises-source-scout.md; one
   historical portrait acquired and inspected, no full-body mesh acquired.
   No site challenge or disabled browser
@@ -101,9 +108,8 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Finish Achilles's scoped build/capture, then give Mises the next heavy turn.
-Mises uses an explicitly original historically referenced suited figure.
-Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman/Cú Chulainn source/export/scoped build
+Finish Mises's scoped build/capture and commit the final stable model baseline.
+Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman/Cú Chulainn/Achilles source/export/scoped build
 checkpoints are saved. After all eight model baselines, prioritize Scorpion's
 actual spear pull/callout and Sub-Zero's ice projectile/freezing, then continue
 the signature mechanics and animation passes in roster order.

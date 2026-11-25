@@ -1,0 +1,35 @@
+{
+  "character": "Achilles",
+  "source_page": "https://opengameart.org/content/achilles-spartan-greek-warrior",
+  "author": "gamekorp",
+  "license": "CC0 1.0",
+  "archive_url": "https://opengameart.org/sites/default/files/Spartan_Achilles.zip",
+  "archive_bytes": 3583785,
+  "archive_sha256": "c0848c6b01331a1065b34185eb2063d7541953e39f5ee756300b63772d6b608e",
+  "archive_prefix": "Spartan Achilles/",
+  "source_type": "Independent game-ready Greek-warrior art; not Smite or Troy rip",
+  "source_inventory": "OBJ body mesh+2048x2048 diffuse+license/previews; no rig or motions",
+  "props": "First-pass spear/shield authored separately in this repository; preview weapons not supplied as verified archive meshes",
+  "files": {
+    "mesh.obj": {
+      "bytes": 394795,
+      "sha256": "e171fbe0ac676bfda9ed5c409e4b7820f269f8da682047eae55088a9118adc3d"
+    },
+    "texture.png": {
+      "bytes": 3215487,
+      "sha256": "a19707badf9bf5a21c392fa97986506b8bc212fc97d42c0f29f48eceadc9f117"
+    },
+    "License.txt": {
+      "bytes": 525,
+      "sha256": "f1321ee32e055b4ca66139a308a46838b90ffa3ce88cab00ca49ba8a75e9b712"
+    },
+    "previews/spartan1.png": {
+      "bytes": 203007,
+      "sha256": "5dc655a2dd0b0b522516008e09e0977a2f0f56d30991e194a09f0521dd429a12"
+    },
+    "previews/spartan2.png": {
+      "bytes": 63886,
+      "sha256": "fb13949f23cdc956f65111f00772b95a8ee5b87f52a01a6b902aac2e3a663cfe"
+    }
+  }
+}
