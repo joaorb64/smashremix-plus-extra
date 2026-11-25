@@ -85,7 +85,10 @@ nop
             self.assertEqual({p: p.read_bytes() for p in snapshots}, snapshots)
             omit_unselected_gengar_integrations(temporary, ['Scorpion'])
             for path in snapshots:
-                self.assertNotIn('Character.id.GENGAR', path.read_text(encoding='utf-8'))
+                generated = path.read_text(encoding='utf-8')
+                self.assertNotIn('Character.id.GENGAR', generated)
+                self.assertFalse(any('Gengar.' in line.split('//', 1)[0]
+                                     for line in generated.splitlines()))
             self.assertEqual(omit_unselected_gengar_integrations(temporary, ['SubZero']), [])
 
     def test_disabled_selector_keeps_native_patch_instruction_positions(self):

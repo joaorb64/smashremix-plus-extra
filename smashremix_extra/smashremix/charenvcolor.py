@@ -37,7 +37,7 @@ def omit_unselected_gengar_integrations(source_root: Path, selected_characters) 
     changed = []
     for path in source_root.rglob('*.asm'):
         source = path.read_text(encoding='utf-8')
-        if 'Character.id.GENGAR' not in source:
+        if 'Character.id.GENGAR' not in source and 'Gengar.apply_costume_' not in source:
             continue
         patched = re.sub(
             r'^[ \t]*set_charged_smash_attacks\(Character\.id\.GENGAR, entry_mewtwo\)[^\n]*\n',
@@ -52,8 +52,13 @@ def omit_unselected_gengar_integrations(source_root: Path, selected_characters) 
         patched = re.sub(
             r'^([ \t]*(?:lli|ori|addiu)[ \t]+[^\n]*,[ \t]*)Character\.id\.GENGAR([^\n]*)$',
             r'\g<1>0xFFFF\2', patched, flags=re.MULTILINE)
+        patched = re.sub(r'^([ \t]*)jal[ \t]+Gengar\.apply_costume_[^\n]*$',
+                         r'\1nop // optional Gengar costume callback omitted',
+                         patched, flags=re.MULTILINE)
         if 'Character.id.GENGAR' in patched:
             raise ValueError(f'Unrecognized optional Gengar integration: {path}')
+        if any('Gengar.' in line.split('//', 1)[0] for line in patched.splitlines()):
+            raise ValueError(f'Unrecognized optional Gengar callback: {path}')
         if patched != source:
             path.write_text(patched, encoding='utf-8')
             changed.append(str(path))
