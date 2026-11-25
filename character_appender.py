@@ -12,6 +12,7 @@ from smashremix_extra.constants import SMASHREMIX_PATH as smashremix_path, VARIA
 from smashremix_extra.asm_util import add_to_scope, add_to_scope_on_empty, add_to_label, add_to_label_on_empty
 from smashremix_extra.rom_util import run_windows_command, extract_files
 from smashremix_extra.smashremix.kirbyshared import kirby_shared
+from smashremix_extra.smashremix.charenvcolor import omit_unselected_gengar_hooks
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
@@ -1173,6 +1174,14 @@ class CharacterAppender:
         )
 
         # CharEnvColor.asm
+        # The pinned local Remix source has legacy Gengar hooks. Its ID is not
+        # defined in another fighter's scoped build; preserve the hooks exactly
+        # when Gengar is selected and omit only those two known blocks otherwise.
+        color_path = Path('src/CharEnvColor.asm')
+        color_source = color_path.read_text(encoding='utf-8')
+        color_patched = omit_unselected_gengar_hooks(color_source, self.char_folders)
+        if color_patched != color_source:
+            color_path.write_text(color_patched, encoding='utf-8')
         for char in self.char_proc.character_cloaking_fix:
             char_fix = self.char_proc.character_cloaking_fix[char]
 
