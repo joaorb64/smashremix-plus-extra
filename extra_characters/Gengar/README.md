@@ -1,5 +1,8 @@
 # Gengar Model ABI v1
 
+The [down-B lick](LICK_STATUS.md) replaces Disable with a large forward tongue
+strike in both ground and air states, with explicit retraction and cleanup.
+
 The [flight posture follow-up](FLIGHT_POLISH_STATUS.md) adds the forward-leaning,
 kite-like glide and independently trailing wrists requested after the first pass.
 

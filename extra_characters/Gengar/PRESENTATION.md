@@ -39,8 +39,12 @@ palette or command stream. The common battle/menu render hook refreshes all 14
 visible parts for human and CPU fighters, including after model-part changes.
 It bypasses the old Mewtwo head-cache path. Forward-air actively selects the
 visible tongue display for its complete action, including from the hidden
-default and across costume/expression switches; every other action restores
-the hidden display. This uses the existing common render hook because the
+default and across costume/expression switches. Down B also reveals it from
+animation frame 6 through just before frame 26, covering extension and
+retraction. Every other action restores the hidden display. The selector reads
+the owning GObj's current animation frame and preserves all FPU registers;
+ground/air transitions and hitlag therefore keep the correct visibility.
+This uses the existing common render hook because the
 character action editor cannot replace common forward-air's update callback.
 
 Normal attacks/specials use focused eyes; both shadow-emergence entry actions

@@ -4,7 +4,8 @@ Original installed resources are preserved outside the flat import bank. Named
 key poses define silhouette and timing; this module samples them, keeps native
 structural/gameplay attachment streams, and emits matched FigaTree directories.
 The coverage ledger distinguishes offline validation from unperformed runtime
-acceptance. No move command, damage, event timing or model topology is changed.
+acceptance. Down B uses the explicit package-owned lick contract; other move
+commands and model topology remain unchanged.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ from scripts.gengar_runtime_layout import BIND_LOCAL, MODEL_ROOT_TRANSFORM, SUPP
 from scripts.gengar_transform_contract import BODY_BASELINE_PACKED_TRANSLATION, pack_rotation, pack_translation, pack_scale, matrix4
 from scripts.repair_gengar_special_attachments import position_track, BODY_ANCHOR, main as repair_attachments
 from smashremix_extra.constants import COMMAND_SIZES
+from scripts.gengar_lick import DURATION as LICK_DURATION, moveset as lick_moveset
 
 ANIMATIONS = PACKAGE / "animations"
 SOURCES = PACKAGE / "assets/animation_sources"
@@ -119,6 +121,7 @@ def source_timeline(data,flags):
 
 
 def moveset_file(moveset):
+    if moveset == "Lick.MOVESET": return PACKAGE / "moveset/LICK.bin"
     if not moveset.startswith("Mewtwo."): return None
     label=moveset.split(".")[-1]
     text=(ROOT / "smashremix/src/Mewtwo/Mewtwo.asm").read_text()
@@ -216,7 +219,7 @@ def pose_for_frame(stem,family,keys,frame,duration,art):
     before=max((time for time,_ in keys if time<=frame),default=0)
     after=min((time for time,_ in keys if time>=frame),default=duration)
     envelope=0 if before==after else math.sin(math.pi*(frame-before)/(after-before))**2
-    delays=dict(body=0,height=0,forward=0,side=0,scale=0,right=1.5,left=2.5,legs=2,tongue=0)
+    delays=dict(body=0,height=0,forward=0,side=0,scale=0,right=1.5,left=2.5,legs=2,tongue=0,tongue_scale=0)
     sampled = {channel:sample_keys(keys,max(0,frame-delay*envelope),channel) for channel,delay in delays.items()}
     if family in ("glide", "brake", "turn", "takeoff", "flight_lift", "drift") or stem == "HOVER_LANDING":
         # The wrist must trail its OWN shoulder/forearm, not move as one rigid
@@ -266,6 +269,11 @@ def clip_samples(stem,duration,loop,family,keys,data,source_flag,art):
                     translation=tuple(BODY_BASELINE_PACKED_TRANSLATION[i]+pack_translation(value)
                                       for i,value in enumerate((p["side"],p["height"],p["forward"])))
                 packed+=translation+(pack_scale(p["scale"]),)*3
+            if j==15:
+                # Reset even hidden tongues on EVERY action, including FAIR,
+                # so hitstun/landing/neutral B cannot inherit lick elongation.
+                packed+=tuple(pack_translation(v) for v in BIND_LOCAL[j][:3])
+                packed+=tuple(pack_scale(v) for v in p["tongue_scale"])
             samples[j].append(packed)
     return samples
 
@@ -293,6 +301,7 @@ def build_clip(stem,rows,source_data,art):
     family=family_for(stem)
     duration,loop=source_timeline(data,source_flag)
     if stem.startswith("FLIGHT_LIFT_"): duration,loop=20,False
+    if family=="lick": duration,loop=LICK_DURATION,False
     if family=="idle": duration,loop=90,True
     if family=="entry": duration,loop=120,False
     if stem in ("IDLE_CUSTOM_CSS","POSE_1P","1P_CPU_POSE"): duration,loop=120,True
@@ -342,6 +351,8 @@ def main():
     parser.add_argument("--quarantine-unused",action="store_true",help="move unreferenced original files outside the import bank after verifying their preserved source")
     args=parser.parse_args()
     manifest=snapshot_sources()
+    if (PACKAGE/'moveset/LICK.bin').read_bytes()!=lick_moveset():
+        raise ValueError('Regenerate moveset/LICK.bin with scripts/gengar_lick.py before exporting')
     art=json.loads((PACKAGE / "assets/animation-direction-sources.json").read_text())
     rows=installed_bindings()
     grouped={}
@@ -387,6 +398,7 @@ def main():
     action_manifest["coverage_ledger"]="animation-coverage.json"
     action_manifest["generator"]="scripts/build_gengar_ghost_animations.py"
     action_manifest["flight_lifts"]=[f"FLIGHT_LIFT_{i}" for i in range(1,6)]
+    action_manifest["tongue"]="Visible during forward-air and Lick animation frames 6 through 25; every authored action explicitly resets scale, and action-change cleanup hides it before charge cleanup."
     action_path.write_text(json.dumps(action_manifest,indent=2)+"\n")
     if args.quarantine_unused:
         if args.output_dir.resolve()!=ANIMATIONS.resolve(): raise ValueError("Quarantine requires canonical output directory")

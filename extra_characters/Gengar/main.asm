@@ -4,6 +4,8 @@
 
 scope Gengar {
     include "GengarMotion.asm"
+    include "GengarLick.asm"
+    include "GengarAI.asm"
 
     // Modify Action Parameters             // Action                   // Animation                // Moveset Data             // Flags
     Character.edit_action_parameters(GENGAR,  Action.DeadU,               File.GENGAR_ANIM_TUMBLE,           -1,                                0x00000001)
@@ -216,8 +218,8 @@ scope Gengar {
     Character.edit_action_parameters(GENGAR,  0xE1,                       File.GENGAR_ANIM_NSPA_BEGIN, Mewtwo.NSPA_BEGIN,               0x10000001)
     Character.edit_action_parameters(GENGAR,  0xE2,                       File.GENGAR_ANIM_NSPA_CHARGE, Mewtwo.NSPA_CHARGE,             0x10000001)
     Character.edit_action_parameters(GENGAR,  0xE4,                       File.GENGAR_ANIM_NSPA_SHOOT, Mewtwo.NSPA_SHOOT,               0x10000001)
-    Character.edit_action_parameters(GENGAR,  0xE5,                       File.GENGAR_ANIM_DSPG,      Mewtwo.DSP,                        0x10000001)
-    Character.edit_action_parameters(GENGAR,  0xE6,                       File.GENGAR_ANIM_DSPA,      Mewtwo.DSP,                        0x10000001)
+    Character.edit_action_parameters(GENGAR,  0xE5,                       File.GENGAR_ANIM_DSPG,      Lick.MOVESET,                      0x10000001)
+    Character.edit_action_parameters(GENGAR,  0xE6,                       File.GENGAR_ANIM_DSPA,      Lick.MOVESET,                      0x10000001)
     Character.edit_action_parameters(GENGAR,  0xE7,                       File.GENGAR_ANIM_JAB_2,     Mewtwo.JAB_LOOP_START,             0x00000001)
     Character.edit_action_parameters(GENGAR,  0xE8,                       File.GENGAR_ANIM_JAB_2_LOOP,Mewtwo.JAB_LOOP,                   0x00000001)
     Character.edit_action_parameters(GENGAR,  0xE9,                       File.GENGAR_ANIM_JAB_2_END, 0x80000000,                        0x00000001)
@@ -231,16 +233,14 @@ scope Gengar {
     Character.edit_action(GENGAR, 0xE1,               0x12,             MewtwoNSP.begin_main_,        0x8015D464,                         0x800D90E0,                     MewtwoNSP.air_begin_collision_)     //NSP_Air_Begin
     Character.edit_action(GENGAR, 0xE2,               0x12,             MewtwoNSP.charge_main_,       MewtwoNSP.air_charge_interrupt_,    0x800D91EC,                     MewtwoNSP.air_charge_collision_)    //NSP_Air_Charge
     Character.edit_action(GENGAR, 0xE4,               0x12,             MewtwoNSP.shoot_main_,        0,                                  0x800D91EC,                     MewtwoNSP.air_shoot_collision_)     //NSP_Air_Shoot
-    Character.edit_action(GENGAR, 0xE5,               0x1E,             0x800D94C4,                   0,                                  0x800D8BB4,                     MewtwoDSP.ground_collision_)        //DSP_Ground
-    Character.edit_action(GENGAR, 0xE6,               0x1E,             0x800D94E8,                   0,                                  0x800D91EC,                     MewtwoDSP.air_collision_)           //DSP_Air
-    Character.edit_action(GENGAR, 0xE5,               0x1E,             0x800D94C4,                   0,                                  0x800D8BB4,                     MewtwoDSP.ground_collision_)        //DSP_Ground_Begin
-    Character.edit_action(GENGAR, 0xE6,               0x1E,             0x800D94E8,                   0,                                  0x800D91EC,                     MewtwoDSP.air_collision_)           //DSP_Air
+    Character.edit_action(GENGAR, 0xE5,               0x1E,             0x800D94C4,                   0,                                  0x800D8BB4,                     Lick.ground_collision_)             // grounded lick
+    Character.edit_action(GENGAR, 0xE6,               0x1E,             0x800D94E8,                   0,                                  0x800D90E0,                     Lick.air_collision_)                // aerial lick: gravity + drift
     Character.edit_action(GENGAR, 0xE7,               0x4,              0x8014F0D0,                   0,                                  0x800D8BB4,                     0x800DDF44)                         //RapidJabStart
     Character.edit_action(GENGAR, 0xE8,               0x4,              0x8014F2A8,                   0x8014F388,                         0x800D8BB4,                     0x800DDF44)                         //RapidJabLoop
     Character.edit_action(GENGAR, 0xE9,               0x4,              0x800D94C4,                   0,                                  0x800D8BB4,                     0x800DDF44)                         //RapidJabEnd
     // Common action callbacks cannot be replaced by edit_action. Flight owns
-    // private states below; the per-actor presentation renderer shows FAIR's
-    // tongue and hides it on every other action without a common-state edit.
+    // private states below; the per-actor presentation renderer owns FAIR and
+    // timed down-B tongue visibility without a common-state edit.
 
     // Add Action Parameters                // Action Name      // Base Action  // Animation                // Moveset Data             // Flags
     Character.add_new_action_params(GENGAR,   USP_Ground_Begin,   -1,             File.GENGAR_ANIM_USPG_BEGIN, Mewtwo.USP_BEGIN,                 1)
@@ -301,10 +301,10 @@ scope Gengar {
     dw      MewtwoUSP.air_begin_initial_
     OS.patch_end()
     Character.table_patch_start(ground_dsp, Character.id.GENGAR, 0x4)
-    dw      MewtwoDSP.ground_initial_
+    dw      Lick.ground_initial_
     OS.patch_end()
     Character.table_patch_start(air_dsp, Character.id.GENGAR, 0x4)
-    dw      MewtwoDSP.air_initial_
+    dw      Lick.air_initial_
     OS.patch_end()
 
     // Set subroutines for rapid jab actions.
@@ -348,7 +348,7 @@ scope Gengar {
     dh 0x1B
     OS.patch_end()
     Character.table_patch_start(gfx_routine_end, Character.id.GENGAR, 0x4)
-    // Hide the forward-air tongue on every action exit, then retain charge GFX.
+    // Hide the tongue on every action exit, then retain charge GFX.
     dw gfx_routine_end_
     OS.patch_end()
     Character.table_patch_start(initial_script, Character.id.GENGAR, 0x4)
@@ -425,9 +425,9 @@ scope Gengar {
     dh {MIDI.id.KANTO_WILD_BATTLE}
     OS.patch_end()
 
-    // Mewtwo AI contract.
+    // Preserve the donor attack choices, with Gengar's own lick timing/range.
     Character.table_patch_start(ai_behaviour, Character.id.GENGAR, 0x4)
-    dw Mewtwo.CPU_ATTACKS
+    dw CPU_ATTACKS
     OS.patch_end()
     Character.table_patch_start(ai_attack_prevent, Character.id.GENGAR, 0x4)
     dw AI.PREVENT_ATTACK.ROUTINE.NONE
@@ -436,7 +436,7 @@ scope Gengar {
     dw AI.LONG_RANGE.ROUTINE.NSP_SHOOT
     OS.patch_end()
     Character.table_patch_start(cpu_post_process, Character.id.GENGAR, 0x4)
-    dw Mewtwo.cpu_post_process
+    dw 0                                       // no Disable-facing/ground-only veto
     OS.patch_end()
 
     // Kirby copy entry points use Gengar as the copied-character table index.
@@ -464,8 +464,8 @@ scope Gengar {
         constant ShadowBallChargeAir(0x0E2)
         //constant x(0x0E3)
         constant ShadowBallShootAir(0x0E4)
-        constant Disable(0x0E5)
-        constant DisableAir(0x0E6)
+        constant Lick(0x0E5)
+        constant LickAir(0x0E6)
         constant JabLoopStart(0x0E7)
         constant JabLoop(0x0E8)
         constant JabLoopEnd(0x0E9)
@@ -484,13 +484,15 @@ scope Gengar {
         string_flight_lift_3:; String.insert("GhostLift3")
         string_flight_lift_4:; String.insert("GhostLift4")
         string_flight_lift_5:; String.insert("GhostLift5")
+        string_lick:; String.insert("Lick")
+        string_lick_air:; String.insert("LickAir")
         align(4)
         action_string_table:
         dw Action.COMMON.string_appear1, Action.COMMON.string_appear2
         dw Mewtwo.Action.string_0x0DE, Mewtwo.Action.string_0x0DF
         dw Mewtwo.Action.string_0x0E0, Mewtwo.Action.string_0x0E1
         dw Mewtwo.Action.string_0x0E2, 0, Mewtwo.Action.string_0x0E4
-        dw Mewtwo.Action.string_0x0E5, Mewtwo.Action.string_0x0E6
+        dw string_lick, string_lick_air
         dw Action.COMMON.string_jabloopstart, Action.COMMON.string_jabloop
         dw Action.COMMON.string_jabloopend
         dw Mewtwo.Action.string_0x0EA, Mewtwo.Action.string_0x0EB

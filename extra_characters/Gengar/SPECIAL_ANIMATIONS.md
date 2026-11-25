@@ -1,5 +1,10 @@
 # Gengar special animation integration
 
+Historical integration notes follow. The authored ghost animation bank now
+supersedes these pose exports, and [the dedicated lick](LICK_STATUS.md)
+supersedes all Disable/down-B gameplay and pose descriptions below. Original
+source actions and unused auxiliary attachment provenance remain preserved.
+
 12 of 12 mapped package destinations are integrated and validated offline. Runtime-only checks remain pending.
 
 The supplied blend contains 11 original actions. `GENGAR_NEUTRAL_B`, `GENGAR_UP_B`, and `GENGAR_DOWN_B` provide the special-move material. No separately named begin/hold/shoot/end or ground/air variants, and no Side B action, were supplied. All original actions remain unchanged; accepted phases are explicitly named `*_ABI_V1` derivatives.

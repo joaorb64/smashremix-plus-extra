@@ -14,6 +14,7 @@ NEUTRAL = {
     "body": (0., 0., -1.), "height": 24., "forward": 0., "side": 0., "scale": 1.,
     "right": (8., -8., 6.), "left": (-10., 11., -5.),
     "legs": (-5., -18., 12., 5., 18., -12.), "tongue": (0., 0., 0.),
+    "tongue_scale": (1., 1., 1.),
 }
 
 
@@ -42,7 +43,7 @@ def kite(*, pitch=28, spread=54, sweep=17, curl=-16, height=28, yaw=0, bank=0):
 def family_for(stem):
     if stem.startswith("FLIGHT_LIFT_"): return "flight_lift"
     if stem.startswith("NSP"): return "shadow_ball"
-    if stem.startswith("DSP"): return "disable"
+    if stem.startswith("DSP"): return "lick"
     if stem.startswith("USP"): return "teleport"
     if stem.startswith("ENTRY_"): return "entry"
     if stem == "TAUNT": return "laugh"
@@ -167,10 +168,24 @@ def choreography(stem, duration, *, loop=False, attack_events=()):
         return [key(0,**cast),key(min(6,end-2),body=(-8,-6,-2),height=25,right=(22,-32,20),left=(-26,29,-17)),
                 key(min(8,end-1),body=(12,10,2),height=27,forward=9,right=(51,8,24),left=(-38,4,-20)),
                 key(min(12,end),body=(-9,-3,-3),height=29,right=(33,-8,17),left=(-26,12,-12)),finish]
-    if family == "disable":
-        return [base,key(10,body=(-7,-5,-2),height=29,right=(23,-27,16),left=(-18,15,-7)),
-                key(15,body=(13,8,3),height=25,forward=6,right=(46,10,23),left=(-25,8,-12)),
-                key(21,body=(10,7,2),height=25,forward=6,right=(43,8,21),left=(-24,8,-11)),finish]
+    if family == "lick":
+        # The torso gathers back, then leads the tongue. Opposing tongue X
+        # keeps the extended strike almost horizontal in runtime Y-up space.
+        # All scale values stay positive; hide the short end poses in render.
+        return [base,
+                key(6,body=(-9,-3,-2),height=27,right=(29,-26,16),left=(-31,24,-15),
+                    tongue=(9,3,2),tongue_scale=(1,1,.125)),
+                key(10,body=(-5,0,-1),height=28,right=(37,-18,14),left=(-39,21,-16),
+                    tongue=(5,0,1),tongue_scale=(1,1,.25)),
+                key(12,body=(12,0,0),height=26,forward=10,right=(55,12,20),left=(-53,19,-18),
+                    tongue=(-12,0,0),tongue_scale=(1,1,1.45)),
+                key(14,body=(16,0,0),height=25,forward=14,right=(57,17,17),left=(-55,26,-19),
+                    tongue=(-16,0,0),tongue_scale=(1,1,1.6)),
+                key(19,body=(13,0,0),height=26,forward=10,right=(49,9,9),left=(-51,22,-15),
+                    tongue=(-13,0,0),tongue_scale=(1,1,1.5)),
+                key(25,body=(-4,2,1),height=29,right=(30,-21,15),left=(-32,26,-16),
+                    tongue=(4,-2,-1),tongue_scale=(1,1,.125)),
+                key(29,body=(-3,2,-1),height=28,right=(20,-15,10),left=(-23,20,-12)),finish]
     if family == "teleport":
         if "BEGIN" in stem:
             return [base,key(n(.55),body=(-10,-10,-4),height=29,right=(40,-23,20),left=(-38,21,-17)),

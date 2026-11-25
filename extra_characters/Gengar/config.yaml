@@ -57,7 +57,7 @@ data_screen:
       ["NSP", "Gengar.Action.ShadowBallStart", "0x3C"],
       ["NSP", "Gengar.Action.ShadowBallCharge", "0x3C"],
       ["NSP", "Gengar.Action.ShadowBallShoot", "0x29A"],
-      ["DSP", "Gengar.Action.Disable", "0x29A"],
+      ["DSP", "Gengar.Action.Lick", "0x29A"],
       ["JAB", "Gengar.Action.JabLoopStart", "0x3C"],
       ["JAB", "Gengar.Action.JabLoop", "0x3C"],
       ["JAB", "Gengar.Action.JabLoopEnd", "0x29A"],

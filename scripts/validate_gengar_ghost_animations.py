@@ -22,6 +22,7 @@ from scripts.gengar_figatree_runtime import decode_tracks,simulate
 from scripts.gengar_runtime_layout import CHARACTER,BIND_LOCAL,SUPPORTED_ROTATION_RANGES
 from scripts.repair_gengar_special_attachments import BODY_ANCHOR
 from scripts.gengar_ghost_motion import CONSTRAINED_FAMILIES
+from scripts.gengar_lick import TONGUE_SCALE_MIN,TONGUE_SCALE_MAX
 
 
 def check(condition,message):
@@ -65,9 +66,15 @@ def audit(bank=ANIMATIONS):
                     low,high=SUPPORTED_ROTATION_RANGES[joint][name]
                     check(low-.12<=delta<=high+.12,f'{stem}/{joint} frame{frame} exceeds qualified rotation range')
                 check(all(math.isfinite(v) for v in row),f'{stem} nonfinite transform')
-                if joint!=1:check(len(row)==3,f'{stem}/{joint} unexpected translation/scale on rigid limb')
+                if joint==15:
+                    check(len(row)==9,f'{stem} lacks explicit tongue scale reset')
+                    check(all(abs(row[3+a]/4-BIND_LOCAL[15][a])<=.126 for a in range(3)),f'{stem} tongue pivot moved')
+                    target_range=(TONGUE_SCALE_MIN,TONGUE_SCALE_MAX) if entry['family']=='lick' else (1,1)
+                    check(row[6:8]==(4096,4096),f'{stem} tongue width/thickness changed')
+                    check(target_range[0]-.0002<=row[8]/4096<=target_range[1]+.0002,f'{stem} tongue stretch outside move contract')
+                elif joint!=1:check(len(row)==3,f'{stem}/{joint} unexpected translation/scale on rigid limb')
         check(all(all(abs(row[a]/512-BIND_LOCAL[2][a+3])<.001 for a in range(3)) for row in track_map[2]),f'{stem} chest reset lost')
-        if stem!='ATTACK_AIR_F':
+        if stem not in ('ATTACK_AIR_F','DSPG','DSPA'):
             check(all(all(abs(row[a]/512-BIND_LOCAL[15][a+3])<.001 for a in range(3)) for row in track_map[15]),f'{stem} inherited tongue orientation')
         source_stem='HOVER_JUMP' if stem.startswith('FLIGHT_LIFT_') else stem
         source=(SOURCES/f'{source_stem}.bin').read_bytes();source_flag=source_flags(stem,source)
@@ -97,7 +104,9 @@ def audit(bank=ANIMATIONS):
                     error=max(abs(row[a]/512-BIND_LOCAL[joint][a+3]-math.radians(delta[a])) for a in range(3))
                     check(error<=.0011,f'{stem} pose landmark mismatch at{frame} joint{joint}: {error}')
                     errors.append(error)
-        # Commands remain external unchanged move streams. Audit every parsed
+                check(max(abs(track_map[15][frame][6+a]/4096-p['tongue_scale'][a]) for a in range(3))<=.00013,
+                      f'{stem} tongue scale landmark mismatch at{frame}')
+        # Audit donor streams and the explicit package-owned Lick stream. Each
         # hitbox creation/reuse time against the exported pose duration and pose
         # matrices, retaining geometry-free native helper tracks byte-for-byte.
         events=sorted(set(t for r in rows if r['animation']==stem for t in moveset_events(r['moveset'])))

@@ -177,7 +177,7 @@
   "source_scene": "Gengar_Stadium2_Assets/gengar_model_v1_animation.blend",
   "derivative_scene": "Gengar_Stadium2_Assets/gengar_ghost_polish.blend",
   "model_parts": "All alternate variants select the generated common display for their joint and detail level.",
-  "tongue": "Visible only during forward-air; action-change cleanup hides it before charge cleanup.",
+  "tongue": "Visible during forward-air and Lick animation frames 6 through 25; every authored action explicitly resets scale, and action-change cleanup hides it before charge cleanup.",
   "neutral_attachment": "Required auxiliary part follows body-local (0, 40, 250); release timing is unchanged.",
   "ghost_pose_book": "ghost-pose-book.json",
   "coverage_ledger": "animation-coverage.json",
@@ -353,5 +353,5 @@
     "WALK_3": "GENGAR_GHOST_WALK_3",
     "WALK_END": "GENGAR_GHOST_WALK_END"
   },
-  "blender_library_sha256": "8b080395fed430b2a4dfe7e02634fe012cf65761739f187977bad6ebf38b6007"
+  "blender_library_sha256": "b779adb30dc1a674d62304ec51c235a45dc8d03c25963f8ef35f14a8364f7bb7"
 }

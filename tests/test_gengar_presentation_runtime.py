@@ -128,6 +128,7 @@ scope Gengar {{
         m.put(fighter + 8, GENGAR_ID)
         m.put(fighter + 0x10, 0, 1)
         m.put(fighter + 0x24, self.actions["Idle"])
+        m.put(fighter + 4, objects + 0x2000)  # owner GObj, animation frame at+78
         m.put(fighter + 0x9C8, attributes)
         m.put(attributes + 0x348, HEADER)
         for index, joint in enumerate(JOINTS):
@@ -274,6 +275,32 @@ scope Gengar {{
                 self.update(m, action=next_action)
                 self.assertEqual(self.installed(m, FIGHTER), self.expected(7, expression))
                 self.assertEqual(m.get(m.get(link + 4)), 0xDF000000)
+
+    def test_lick_window_tracks_animation_across_costumes_and_ground_air_states(self):
+        m = self.machine()
+        obj = m.get(FIGHTER + 4)
+        # Include fractional boundaries (hitlag/slowdown) and invalid floats.
+        for action in (0xE5, 0xE6):
+            for frame in (0, 5.99, 6, 6.25, 12, 19, 25.99, 26, 40, -1, float('inf'), float('nan')):
+                with self.subTest(action=hex(action), frame=frame):
+                    m.put(obj + 0x78, struct.unpack('>I', struct.pack('>f', frame))[0])
+                    self.update(m, costume=3, action=action)
+                    self.assertEqual(self.installed(m, FIGHTER), self.expected(3, 1, 6 <= frame < 26))
+        m.put(obj + 0x78, 0x41600000)  # frame14
+        self.update(m, costume=7, action=0xE5)
+        self.assertEqual(self.installed(m, FIGHTER), self.expected(7, 1, True))
+        self.update(m, action=0xE6)  # land/takeoff counterpart keeps its window
+        self.assertEqual(self.installed(m, FIGHTER), self.expected(7, 1, True))
+        self.update(m, action=self.actions['DamageHigh1'])
+        self.assertEqual(self.installed(m, FIGHTER), self.expected(7, 3))
+        self.update(m, action=0xDE)  # neutral B never reveals a stale lick
+        self.assertEqual(self.installed(m, FIGHTER), self.expected(7, 1))
+
+    def test_lick_without_owner_object_stays_hidden(self):
+        m = self.machine()
+        m.put(FIGHTER + 4, 0)
+        self.update(m, action=0xE5)
+        self.assertEqual(self.installed(m, FIGHTER), self.expected(0, 1))
 
     def test_missing_dobjs_links_and_initial_tongue_gfx_are_safe(self):
         m = self.machine()

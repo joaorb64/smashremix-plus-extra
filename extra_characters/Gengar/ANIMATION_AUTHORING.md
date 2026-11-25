@@ -32,10 +32,22 @@ free pose authoring.
 Regenerate the bank and matched special-attachment manifest with:
 
 ```powershell
+python scripts/gengar_lick.py
 python scripts/build_gengar_ghost_animations.py
 python scripts/validate_gengar_ghost_animations.py
 python -m unittest tests.test_gengar_ghost_animations tests.test_gengar_animation_pointer_table
 ```
+
+Down B now follows the dedicated [lick contract](LICK_STATUS.md), rather than
+the original Disable pose. `scripts/gengar_lick.py` defines its native attack
+stream and bounded tongue scale (local Z 0.125–1.6, positive throughout). This
+is a move-specific deformation beyond the base model's rotation qualification;
+the canonical character/model contract and original source scenes stay pinned.
+Every authored clip keys the tongue's bind translation and unit scale, except
+for the lick's extension, so leaving the move restores a normal tongue even
+when interrupted. Other limbs still use rotation-only tracks. The preview tool
+uses the same frame window as the runtime visibility selector; `--frame-pose
+DSPG:14` keeps the entire tongue within a fixed camera framing.
 
 The independent FigaTree interpreter validates actual sparse/cubic/WAIT
 playback, all 32 explicit model tracks, range limits, authored landmarks,

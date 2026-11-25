@@ -2456,25 +2456,25 @@
       "kind": "edit_action_parameters",
       "state": "0xE5",
       "animation": "DSPG",
-      "moveset": "Mewtwo.DSP",
+      "moveset": "Lick.MOVESET",
       "flags": 268435457,
       "authored_flags": 268435457,
       "disposition": "authored",
       "offline": "passed",
       "runtime": "pending",
-      "family": "disable"
+      "family": "lick"
     },
     {
       "kind": "edit_action_parameters",
       "state": "0xE6",
       "animation": "DSPA",
-      "moveset": "Mewtwo.DSP",
+      "moveset": "Lick.MOVESET",
       "flags": 268435457,
       "authored_flags": 268435457,
       "disposition": "authored",
       "offline": "passed",
       "runtime": "pending",
-      "family": "disable"
+      "family": "lick"
     },
     {
       "kind": "edit_action_parameters",

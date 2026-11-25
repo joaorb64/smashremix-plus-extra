@@ -22,6 +22,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.gengar_runtime_layout import CHARACTER, PACKAGE, RUNTIME_BLEND, PARENTS
 from scripts.gengar_figatree_runtime import simulate
+from scripts.gengar_lick import tongue_visible
 
 
 def set_pose(rig,world,context='preview',local=None,values=None):
@@ -207,6 +208,7 @@ def main():
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--pose',action='append',default=[])
     parser.add_argument('--size',type=int,default=256)
+    parser.add_argument('--frame-pose',help='STEM:FRAME used to frame every shot consistently, including a long tongue')
     parser.add_argument('--view',choices=('three-quarter','side'),default='three-quarter',help='fixed camera for silhouette and forward-lean review')
     parser.add_argument('--library',type=Path)
     parser.add_argument('--texture-dir',type=Path,help='decoded costume0 presentation textures for portrait colors')
@@ -222,7 +224,10 @@ def main():
     if args.no_render:
         if args.library is None: raise ValueError('--no-render requires --library')
         return
+    full_mesh=model.data
+    model.data=full_mesh.copy()
     hide_tongue(model)
+    hidden_mesh=model.data
     camera,light=setup(bpy.context.scene,model,args.size,args.texture_dir)
     args.output_dir.mkdir(parents=True,exist_ok=True)
     evidence=[]
@@ -232,10 +237,21 @@ def main():
         data=(PACKAGE/'animations'/f'{stem}.bin').read_bytes()
         pose=simulate(data,CHARACTER.read_bytes(),frame,entry['flags'])
         set_pose(rig,pose['world'],spec,pose['local'],pose['values'])
+        model.data=full_mesh if tongue_visible(stem,frame) else hidden_mesh
         # Keep the initial hover framing for the whole sequence. Recentring
         # every sample cancels the authored bob and obscures entry reveal size.
         if not camera_framed:
-            frame_camera(model,camera,light,args.view);camera_framed=True
+            if args.frame_pose:
+                framing_stem,framing_frame=args.frame_pose.split(':');framing_frame=int(framing_frame)
+                framing_entry=book['clips'][framing_stem]
+                framing_pose=simulate((PACKAGE/'animations'/f'{framing_stem}.bin').read_bytes(),CHARACTER.read_bytes(),framing_frame,framing_entry['flags'])
+                set_pose(rig,framing_pose['world'],args.frame_pose,framing_pose['local'],framing_pose['values'])
+                model.data=full_mesh if tongue_visible(framing_stem,framing_frame) else hidden_mesh
+                frame_camera(model,camera,light,args.view)
+                set_pose(rig,pose['world'],spec,pose['local'],pose['values'])
+                model.data=full_mesh if tongue_visible(stem,frame) else hidden_mesh
+            else:frame_camera(model,camera,light,args.view)
+            camera_framed=True
         target=args.output_dir/f'{stem.lower()}-{frame:03}.png'
         bpy.context.scene.render.filepath=str(target.resolve());bpy.ops.render.render(write_still=True)
         rendered=bpy.data.images.load(str(target.resolve()),check_existing=False)

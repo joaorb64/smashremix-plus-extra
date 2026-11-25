@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from SSB import N64, SSBtbl
 import yaml
+from scripts.gengar_lick import moveset as lick_moveset
 
 
 def sha(data):
@@ -61,6 +62,33 @@ def compiled_runtime(rom: bytes, symbol_log: Path, ids: dict, fighter: int) -> d
         if (animation, command, flags) != (ids[f"GENGAR_ANIM_FLIGHT_LIFT_{index}"], 0x80000000, 1):
             raise ValueError(f"flight {action:#x} has incorrect compiled animation/command/flags")
         actions.append(dict(action=f"0x{action:X}", parameter_id=param_id, animation_id=f"0x{animation:X}", flags=flags))
+    lick = []
+    # bass omits `insert` constants from its symbol log. Follow each actual
+    # compiled parameter pointer and compare its bytes, rather than requiring
+    # a nonexistent label record or trusting a source address.
+    command_address = None
+    command = lick_moveset()
+    for action, stem, update, physics, collision, initial, table in (
+            (0xE5, 'DSPG', 0x800D94C4, 0x800D8BB4, 'ground_collision_', 'ground_initial_', 'ground_dsp'),
+            (0xE6, 'DSPA', 0x800D94E8, 0x800D90E0, 'air_collision_', 'air_initial_', 'air_dsp')):
+        header, main, interrupt, motion, collide = at(action_base + (action - 0xDC) * 20, '>5I')
+        if (main, interrupt, motion, collide) != (update, 0, physics, address('Gengar.Lick.' + collision)):
+            raise ValueError(f'incorrect lick callbacks for {action:#x}')
+        param_id = header >> 22
+        animation, moveset, flags = at(params_base + param_id * 12, '>3I')
+        if command_address is None: command_address = moveset
+        if (animation, moveset, flags) != (ids['GENGAR_ANIM_' + stem], command_address, 0x10000001):
+            raise ValueError(f'incorrect lick animation/attack pointer for {action:#x}')
+        if bytes(at(moveset, f'>{len(command)}B')) != command:
+            raise ValueError('compiled down B differs from the package-owned lick attack')
+        initializer = at(address(f'Character.{table}.table') + fighter * 4, '>I')[0]
+        if initializer != address('Gengar.Lick.' + initial):
+            raise ValueError(f'{table} still uses an unrelated initializer')
+        lick.append(dict(action=f'0x{action:X}', animation_id=f'0x{animation:X}', initializer=f'0x{initializer:X}'))
+    if at(address('Character.ai_behaviour.table') + fighter * 4, '>I')[0] != address('Gengar.CPU_ATTACKS'):
+        raise ValueError('Gengar still uses the donor CPU attack table')
+    if at(address('Character.cpu_post_process.table') + fighter * 4, '>I')[0] != 0:
+        raise ValueError('Disable-only CPU restrictions remain enabled')
     render = address("Gengar.Presentation.render_update_")
     dispatch = address("CharEnvColor.override_env_color_._fix_parts")
     # Load character ID, compare this build's fighter ID, skip the new jump for
@@ -71,6 +99,7 @@ def compiled_runtime(rom: bytes, symbol_log: Path, ids: dict, fighter: int) -> d
     return dict(jump_hook_rom="0xBA7B4", jump_initializer=f"0x{jump:X}",
                 lift_actions=actions, lift_velocities=list(velocities),
                 presentation_render=f"0x{render:X}", presentation_dispatch=f"0x{dispatch:X}",
+                lick_actions=lick, lick_moveset_sha256=sha(command),
                 symbol_log_sha256=sha(symbol_log.read_bytes()))
 
 
@@ -81,6 +110,9 @@ def verify(rom_path: Path, file_asm: Path, assembly_log: Path,
     digest = sha(rom)
     if expected_sha256 and digest != expected_sha256.lower():
         raise ValueError("ROM hash differs from the requested candidate")
+    image = N64(rom)
+    if image.crc() != image.calccrc('6103'):
+        raise ValueError('ROM header checksum does not match its actual CIC6103 payload')
     symbols = file_asm.read_text(encoding="utf-8")
     log = assembly_log.read_text(encoding="utf-8", errors="replace")
     if "edit_action aborted" in log or "NOT ENOUGH ACTION SLOTS" in log:
@@ -131,6 +163,7 @@ def verify(rom_path: Path, file_asm: Path, assembly_log: Path,
     return dict(schema="gengar-built-package-proof-v2", passed=True,
                 evidence="offline ROM injection and compilation only", rom=str(rom_path.resolve()),
                 rom_sha256=digest, fighter_id=fighter_ids[-1],
+                crc6103=[f'{value:08X}' for value in image.crc()],
                 file_asm_sha256=sha(file_asm.read_bytes()),
                 assembly_log_sha256=sha(assembly_log.read_bytes()),
                 resource_count=len(records), resources=records, attributes=attributes,

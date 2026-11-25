@@ -140,8 +140,8 @@ scope Presentation {
         beqz    t6, _next
         nop
         lw      t7, 0x0000(t0)                  // immutable selected Gfx pointer
-        // Tongue keeps its hidden-list/+8-visible contract. Forward-air
-        // actively reveals it; every other action explicitly resets it.
+        // Tongue keeps its hidden-list/+8-visible contract. Reveal FAIR, or
+        // the lick's authored extension/retraction window; reset all others.
         lli     at, 7                           // tongue's table index
         lli     t8, JOINT_COUNT
         subu    t8, t8, t5
@@ -149,8 +149,30 @@ scope Presentation {
         nop
         lw      t8, 0x0024(a0)
         lli     at, Action.AttackAirF
+        beq     t8, at, _tongue_visible
+        nop
+        lli     at, 0x00E5                      // ground lick
+        beq     t8, at, _lick_window
+        nop
+        lli     at, 0x00E6                      // air lick
         bne     t8, at, _install
         nop
+        _lick_window:
+        lw      t8, 0x0004(a0)                  // owning GObj
+        beqz    t8, _install
+        nop
+        lw      t8, 0x0078(t8)                  // current animation frame, float
+        // Unsigned IEEE754 comparisons are ordered for positive floats.
+        // This avoids touching the renderer's FPU state (6 <= frame < 26).
+        lui     at, 0x40C0                      // 6.0f
+        sltu    at, t8, at
+        bnez    at, _install
+        nop
+        lui     at, 0x41D0                      // 26.0f
+        sltu    at, t8, at
+        beqz    at, _install
+        nop
+        _tongue_visible:
         addiu   t7, t7, 8
         _install:
         sw      t7, 0x0004(t6)                  // only mutate this actor's link
