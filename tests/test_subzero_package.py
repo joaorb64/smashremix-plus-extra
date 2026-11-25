@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from scripts.blitz_humanoid.profile import load_profile, chain
+from scripts.subzero.ice_move import OUTPUTS
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/SubZero'
@@ -14,7 +15,7 @@ PACKAGE=ROOT/'extra_characters/SubZero'
 class SubZeroBaselineTests(unittest.TestCase):
     def test_complete_export_bytes_match_qualified_manifest(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
-        self.assertEqual(set(report['files']),{'main.bin','character.bin','animations/IDLE.bin'})
+        self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
             self.assertEqual(len(data),entry['bytes'])
@@ -31,11 +32,11 @@ class SubZeroBaselineTests(unittest.TestCase):
             self.assertEqual(len(fields),len(set(fields)))
             self.assertTrue(all(0<=field<len(data)-3 for field in fields))
 
-    def test_proxy_and_missing_signature_move_are_not_misrepresented(self):
+    def test_proxy_and_unobserved_gameplay_are_not_misrepresented(self):
         sources=json.loads((PACKAGE/'sources.json').read_text())
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         self.assertTrue(sources['not_a_game_rip'])
-        self.assertEqual(report['signature_ice_shot'],'pending')
+        self.assertEqual(report['signature_ice_shot'],'implemented_offline_runtime_unverified')
         self.assertEqual(report['model_source_kind'],'original temporary approximation')
 
 

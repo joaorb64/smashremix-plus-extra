@@ -1,9 +1,9 @@
 {
   "character": "Sub-Zero",
-  "status": "native_baseline_offline_export",
+  "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "original temporary approximation",
-  "signature_ice_shot": "pending",
-  "source_blend_sha256": "1a4934b5353a8b77c192a1e02c946593e530c936f27100fd91074f1603cf8b70",
+  "signature_ice_shot": "implemented_offline_runtime_unverified",
+  "source_blend_sha256": "cbc972c3a62b877cd81757008cd06cddbe78f709605fad62493496660a1fa508",
   "model": {
     "triangles": 860,
     "joints_with_geometry": [
@@ -77,10 +77,109 @@
     "maximum_local_rotation_error_radians": 0.0009765625,
     "maximum_local_translation_error_runtime_units": 0.124969482421875
   },
+  "animations": {
+    "IDLE": {
+      "action": "SUBZERO_IDLE",
+      "report": {
+        "action": "SUBZERO_IDLE",
+        "source_start": 0.0,
+        "source_end": 60.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 60,
+        "source_duration_ticks": 60.0,
+        "retimed": false,
+        "samples": 61,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 1028,
+        "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+        "maximum_local_rotation_error_radians": 0.0009765625,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "ICE_SHOT_GROUND": {
+      "action": "SUBZERO_ICE_SHOT_GROUND",
+      "report": {
+        "action": "SUBZERO_ICE_SHOT_GROUND",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5832,
+        "sha256": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ]
+    },
+    "ICE_SHOT_AIR": {
+      "action": "SUBZERO_ICE_SHOT_AIR",
+      "report": {
+        "action": "SUBZERO_ICE_SHOT_AIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6140,
+        "sha256": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ]
+    }
+  },
+  "projectile_residency": {
+    "field": 2000,
+    "token": "${FILE_6}",
+    "target_offset": 0,
+    "dependency_index": 77,
+    "dependency_count": 78
+  },
+  "freeze_dependency": "existing extra_imports/Freeze.asm real on_damage/enter/update/thaw hooks",
   "files": {
     "main.bin": {
-      "bytes": 2000,
-      "sha256": "b34983a95bb149ee68793d918d85a63e63b33c392b3fe4e2c1056940d7d22bd0"
+      "bytes": 2004,
+      "sha256": "7903a4bb5e1a5b9eb6a13cb0e40370f14f8db7708afdf016a6481c9497839788"
     },
     "character.bin": {
       "bytes": 67136,
@@ -89,6 +188,34 @@
     "animations/IDLE.bin": {
       "bytes": 1028,
       "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+    },
+    "animations/ICE_SHOT_GROUND.bin": {
+      "bytes": 5832,
+      "sha256": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009"
+    },
+    "animations/ICE_SHOT_AIR.bin": {
+      "bytes": 6140,
+      "sha256": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb"
+    },
+    "ice_shot.bin": {
+      "bytes": 288,
+      "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
+    },
+    "moves_data.asm": {
+      "bytes": 287,
+      "sha256": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0"
+    },
+    "main_reqlist.txt": {
+      "bytes": 1195,
+      "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    },
+    "character_reqlist.txt": {
+      "bytes": 124,
+      "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
+    },
+    "subzero.blend": {
+      "bytes": 166684,
+      "sha256": "cbc972c3a62b877cd81757008cd06cddbe78f709605fad62493496660a1fa508"
     }
   }
 }

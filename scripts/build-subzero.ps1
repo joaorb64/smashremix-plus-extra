@@ -26,7 +26,7 @@ try {
         & $python -u (Join-Path $repo 'scripts/subzero_pipeline.py') --create-if-missing *> (Join-Path $capture 'export.log')
         if ($LASTEXITCODE -ne 0) { throw "Sub-Zero export failed. See $capture" }
     }
-    foreach ($required in @('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','animations/IDLE.bin')) {
+    foreach ($required in @('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','animations/IDLE.bin','animations/ICE_SHOT_GROUND.bin','animations/ICE_SHOT_AIR.bin','ice_shot.bin','moves_data.asm')) {
         if (-not (Test-Path -LiteralPath (Join-Path $repo "extra_characters/SubZero/$required"))) { throw "Missing matched input: $required" }
     }
     & $python -u (Join-Path $repo 'character_appender.py') --single_character SubZero *> (Join-Path $capture 'append.log')
@@ -46,7 +46,7 @@ try {
         captured_rom = (Join-Path $capture 'ssb64asm_extra.z64')
         rom_sha256 = (Get-FileHash -LiteralPath (Join-Path $capture 'ssb64asm_extra.z64')).Hash
         symbols = (Join-Path $capture 'logfile.log'); status = 'baseline_build_passed_runtime_unverified'
-        signature_ice_shot = 'pending'
+        signature_ice_shot = 'implemented_offline_runtime_unverified'
     }
     $json = $result | ConvertTo-Json
     Set-Content -LiteralPath (Join-Path $capture 'build.json') -Value $json -Encoding utf8

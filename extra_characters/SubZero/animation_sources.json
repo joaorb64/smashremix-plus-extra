@@ -1,4 +1,6 @@
 {
   "IDLE": {"action": "SUBZERO_IDLE", "loop": true},
-  "_status": "Only idle is authored in this first pass. Other actions retain native Falcon animation."
+  "ICE_SHOT_GROUND": {"action": "SUBZERO_ICE_SHOT_GROUND", "loop": false},
+  "ICE_SHOT_AIR": {"action": "SUBZERO_ICE_SHOT_AIR", "loop": false},
+  "_status": "Original two-hand ice cast/recovery: release16f, duration44f. Other combat retains native Falcon; runtime acceptance pending."
 }

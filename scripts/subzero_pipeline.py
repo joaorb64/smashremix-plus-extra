@@ -17,9 +17,9 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor, derive_profile
+from scripts.subzero.ice_move import OUTPUTS
 
 PACKAGE=ROOT/'extra_characters/SubZero'
-OUTPUTS=('main.bin','character.bin','animations/IDLE.bin')
 
 
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -62,6 +62,8 @@ def main():
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     ap.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
     ap.add_argument('--create-if-missing',action='store_true')
+    ap.add_argument('--author-ice-shot',action='store_true',help='Add original cast Actions in a fresh staged source candidate')
+    ap.add_argument('--replace-ice-shot',action='store_true',help='Explicitly replace only existing owned ice-shot Actions')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
@@ -74,14 +76,6 @@ def main():
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise ValueError('Native profile changed; do not overwrite an authored skeleton')
     profile_path.write_text(json.dumps(profile,indent=2)+'\n')
-    for name in ('main','character'):
-        lines=['${CHARACTER}' if file_id==0x14C else f'{file_id:04X} native donor resource'
-               for file_id in resources[name]['dependencies']]
-        content='\n'.join([*lines,'END OF REQ LIST'])+'\n'
-        req=PACKAGE/f'{name}_reqlist.txt'
-        if req.exists() and req.read_text()!=content:
-            raise ValueError('Dependencies changed outside matched export: '+str(req))
-        req.write_text(content)
     run=ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
@@ -94,6 +88,13 @@ def main():
         if not args.create_if_missing:raise FileNotFoundError('Create the source once with --create-if-missing')
         step('create',[str(args.blender),'--background','--threads','2','--python-exit-code','1',
                       '--python',str(ROOT/'scripts/subzero/create_source.py'),'--','--output',str(blend)])
+    if args.author_ice_shot or args.replace_ice_shot:
+        shutil.copy2(blend,run/'source-before.blend')
+        candidate=run/'authored/subzero-ice-shot.blend'
+        step('author',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
+                      '--python',str(ROOT/'scripts/subzero/author_ice_shot.py'),'--','--output',str(candidate),
+                      '--evidence-dir',str(run/'authoring'),*(['--replace-existing'] if args.replace_ice_shot else [])])
+        blend=candidate
     source_hash=digest(blend)
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
@@ -103,7 +104,7 @@ def main():
     report=install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,
                          model_bytes=report['files']['character.bin']['bytes'],logs=str(run),
-                         status='export_passed_runtime_unverified',signature_ice_shot='pending')))
+                         status='export_passed_runtime_unverified',signature_ice_shot='implemented_offline_runtime_unverified')))
 
 
 if __name__=='__main__':main()

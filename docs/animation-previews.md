@@ -24,6 +24,16 @@ manifests, source frames, hashes and timing; full PNGs/logs remain alongside the
 
 ## Saved Action previews
 
+The first custom Sub-Zero ice casts are in
+`artifacts/subzero/previews/20261125-232211/`:
+`subzero-ice-shot-ground.gif` and `subzero-ice-shot-air.gif`. These show the
+saved two-handed gather/thrust/recovery Actions at their exported timing,
+including the release marker at tick16. They show character motion; the native
+projectile and freeze are verified separately in the scoped build audit.
+Both clips return to their starting stance. The earlier231823 renders exposed
+a pose-baking accumulation bug and are superseded. Source, rig, mesh and idle
+integrity checks and the corrected GIF contact sheets were inspected.
+
 `scripts/render_action_preview.py` reads an existing native humanoid scene and
 Action without saving it. It frames the entire sequence with one fixed camera,
 uses CPU Cycles with two threads, and checks that the source scene hash stayed

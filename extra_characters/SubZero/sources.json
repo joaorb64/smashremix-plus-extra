@@ -9,7 +9,11 @@
       "game": "Mortal Kombat: Unchained (PSP)",
       "uploader": "John Spider",
       "contributor": "Kirukato",
-      "listed_contents": ["Sub Zero.obj", "Sub Zero.mtl", "Sub Zero.png"],
+      "listed_contents": [
+        "Sub Zero.obj",
+        "Sub Zero.mtl",
+        "Sub Zero.png"
+      ],
       "status": "Metadata found; archive inaccessible behind site challenge. Not downloaded or used."
     },
     {
@@ -20,8 +24,17 @@
       "status": "Alternative metadata researched; no downloaded assets used."
     }
   ],
-  "required_identity": {"neutral_b": "Ice shot / freeze projectile", "follow_up": "Classic slide and cryomancer fighting style"},
+  "required_identity": {
+    "neutral_b": "Ice shot / freeze projectile",
+    "follow_up": "Classic slide and cryomancer fighting style"
+  },
   "audio": "No recorded or synthetic Sub-Zero voice supplied; inherited voice attributes muted.",
   "identity_art": "Original temporary masked-ninja pixel art from scripts/subzero/prepare_identity.py, not a game portrait.",
-  "native_donor": "Locally available Remix Captain Falcon resources 0xEC and 0x14C; exact hashes in profile.json"
+  "native_donor": "Locally available Remix Captain Falcon resources 0xEC and 0x14C; exact hashes in profile.json",
+  "ice_shot": {
+    "animation": "Original two-hand cast/recovery0..44/release16; no downloaded motion",
+    "projectile": "Original colored crystal; real status uses existing extra_imports/Freeze.asm",
+    "audio": "Existing shared Freeze hit/shatter sound; no new authentic MK voice",
+    "runtime_acceptance": "unobserved"
+  }
 }

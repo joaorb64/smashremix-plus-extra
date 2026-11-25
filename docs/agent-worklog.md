@@ -36,17 +36,22 @@ signature moves are not represented as completed donor defaults.
   scoped ROM now builds and independent captured SHA/CIC6103 checks pass.
   See docs/scorpion-validation.md. Manual gameplay and spear/callout pending.
 - Sub-Zero: editable original temporary blue/black ninja, 860 triangles,
-  67,136-byte native model, breathing idle, matched resources and five passing
-  package/install checks. Scoped ROM and independent captured SHA/CIC6103 checks
-  pass; see docs/subzero-validation.md. Source archive remains challenged.
-  Manual gameplay and ice projectile/freezing remain pending;
-  assigning a blue visual or native ice element alone does not implement freeze.
+  67,136-byte native model and preserved breathing idle. The first custom Neutral
+  B now has ground/air 44-tick casts, release at16, a resident native ice crystal
+  projectile and real shared freeze/thaw integration. Sixteen focused package/
+  data/install/compiled callback checks and captured ROM/CRC/residency audit pass;
+  see docs/subzero-validation.md. Source archive remains challenged. Manual
+  gameplay acceptance remains pending.
   Pinned `smashremix/src/Damage.asm` maps element 0x5 to NORMAL in its damage
   handler table and calls ice mostly unfinished/removed. Follow-up inspection
   found the existing shared `extra_imports/Freeze.asm` hook, which implements
   actual freeze/thaw, immunity, mash escape and cleanup. The ice projectile
   should use that existing contract, verify its scoped inclusion and threshold,
   and preserve lifecycle handling rather than duplicating the status system.
+  Initial cast previews exposed Action evaluation accumulating during IK bake;
+  authoring now solves detached poses before keying, checks identical endpoints
+  and planted feet, and preserves geometry/rest rig/old idle. Accepted GIFs are
+  in artifacts/subzero/previews/20261125-232211; earlier231823 GIFs superseded.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
   identity manifest are in scripts/drmundo; sources remain in ignored artifacts.

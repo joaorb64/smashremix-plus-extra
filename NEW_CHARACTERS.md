@@ -26,9 +26,11 @@ may proceed in parallel while heavy programs take turns.
 - Must **shoot ice**. Neutral B ice projectile is the recorded first-pass input
   choice; preserve recognizable freeze/ice identity.
 - Choose other iconic attacks and taunts rather than generic donor behavior.
-- Current pass: original temporary ninja scene and matched native/idle export
-  completed; [scoped ROM and checksum checks pass](docs/subzero-validation.md).
-  Manual gameplay and ice shot/freezing still pending.
+- Current pass: original temporary ninja now has saved ground/air ice casts,
+  a real native ice projectile and the existing shared freeze/thaw hooks wired
+  into Neutral B. [Scoped build, resource/CRC audit and compiled callback checks pass](docs/subzero-validation.md).
+  [Rendered cast previews](docs/animation-previews.md) are available. Manual
+  gameplay acceptance, source-model replacement and further polish remain pending.
 
 ### Dr. Mundo
 
