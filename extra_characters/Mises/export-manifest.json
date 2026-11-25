@@ -1,0 +1,103 @@
+{
+  "character": "Mises",
+  "status": "native_baseline_offline_export",
+  "model_source_kind": "original portrait-referenced suited figure",
+  "custom_moves": "pending",
+  "photograph_mapped_to_face": false,
+  "visual_props": {
+    "book": {
+      "object": "MisesVisualBook",
+      "joint": "hand.L",
+      "triangles": 48,
+      "mechanics": "pending; visual attachment only"
+    }
+  },
+  "source_blend_sha256": "8d07d7914f84b87a23de3d1600ef26c3a91c441e97640b71b53c1d4037489bb8",
+  "model": {
+    "triangles": 1249,
+    "joints_with_geometry": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      16,
+      17,
+      19,
+      21,
+      22,
+      24
+    ],
+    "model_bytes": 75368,
+    "max_local_quantization_error": 0.7622650170283032,
+    "display_offsets": {
+      "1": 51960,
+      "2": 53536,
+      "4": 55216,
+      "5": 56504,
+      "6": 58016,
+      "7": 59536,
+      "8": 64456,
+      "10": 68472,
+      "11": 69760,
+      "12": 70760,
+      "16": 71496,
+      "17": 72104,
+      "19": 72840,
+      "21": 73576,
+      "22": 74184,
+      "24": 74920
+    },
+    "main_sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964",
+    "character_sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb",
+    "variants": {},
+    "normal_head_display": 64456,
+    "normal_head_bounds": null,
+    "projectile_head_display": null,
+    "projectile_head_bounds": null,
+    "projectile_head_center": null,
+    "projectile_translation_matrix": null,
+    "normal_hand_display": 70760,
+    "held_head_display": 51344,
+    "scare_head_display": 51344,
+    "empty_display": 51344,
+    "head_projectile_attributes": null,
+    "textures": []
+  },
+  "animation": {
+    "action": "MISES_IDLE",
+    "source_start": 0.0,
+    "source_end": 60.0,
+    "source_fps": 60.0,
+    "game_fps": 60,
+    "duration_ticks": 60,
+    "source_duration_ticks": 60.0,
+    "retimed": false,
+    "samples": 61,
+    "loop": true,
+    "pointer_count": 26,
+    "bytes": 956,
+    "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48",
+    "maximum_local_rotation_error_radians": 0.0009765625,
+    "maximum_local_translation_error_runtime_units": 0.124969482421875
+  },
+  "files": {
+    "main.bin": {
+      "bytes": 2000,
+      "sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964"
+    },
+    "character.bin": {
+      "bytes": 75368,
+      "sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 956,
+      "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48"
+    }
+  }
+}

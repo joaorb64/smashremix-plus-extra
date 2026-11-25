@@ -121,7 +121,10 @@ may proceed in parallel while heavy programs take turns.
   Historical photo references are available; inspected model listings are paid
   print assets, and no usable full-body mesh was acquired. One historical portrait
   was acquired and inspected as an appearance reference. An explicitly original
-  suited figure based on that reference is delegated and owns the final heavy turn.
+  suited figure based on that reference exported at 1,249 triangles, with a
+  visual book and owned idle. Eight checks and [scoped ROM/checksum checks pass](docs/mises-validation.md).
+  Custom attacks/taunts remain original design work; likeness refinement and
+  manual gameplay remain pending.
 
 ## How to work this list
 

@@ -1,0 +1,34 @@
+{
+  "character": "Ludwig von Mises",
+  "identity": "The historical economist requested by the user, with no supplied combat kit",
+  "source_kind": "original portrait-referenced suited figure",
+  "authorship": "Original procedural face/body/book geometry and solid-color materials authored for this repository's first pass",
+  "date": "2026-11-25",
+  "source_game": null,
+  "external_geometry_or_textures_used": false,
+  "photograph_mapped_to_face": false,
+  "reference": {
+    "source_page": "https://mises.org/online-book/my-years-ludwig-von-mises/illustrations",
+    "image_url": "https://cdn.mises.org/publication/151668/en/pg131_2.gif",
+    "local_reference": "artifacts/mises/source/memoir-favorite-portrait.gif",
+    "sha256": "e43e93bf242b576a43440a21c5a27048ac3bbf2c5dfeceb3991b036251f80bc7",
+    "bytes": 247859,
+    "dimensions": [636, 447],
+    "caption": "One of my favorite photos of Lu.",
+    "credit": "Margit von Mises memoir hosted by the Mises Institute; exact photographer not named in this caption",
+    "inspection": "Local PNG inspection copy viewed before authoring; original GIF hash verified",
+    "purpose": "Visual reference for older face, light/receding combed-back hair, prominent nose, dark suit, white shirt and dark tie; not a supplied scan, mesh or texture"
+  },
+  "appearance_status": "Reversible deliberately rough original interpretation; no exact likeness or historical color claim",
+  "native_contract": {
+    "purpose": "Smash runtime skeleton/resource compatibility and temporary baseline only",
+    "donor": "Locally owned native Falcon main 0xEC and model 0x14C",
+    "joint_count": 26
+  },
+  "visual_props": {
+    "book": {"mesh": "MisesVisualBook", "joint": "hand.L", "source": "Original plain closed book, not from the reference photograph", "behavior": "Visual identity choice only; no book attack mechanic"}
+  },
+  "baseline_combat": "Native Falcon inherited placeholder; no authentic Mises fighting moves are claimed",
+  "custom_moves": "pending",
+  "audio": "Battle voice muted and generic extra-character announcer; no external voice recording obtained"
+}

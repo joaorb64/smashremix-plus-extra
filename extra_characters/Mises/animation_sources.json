@@ -1,0 +1,4 @@
+{
+  "IDLE": {"action": "MISES_IDLE", "loop": true},
+  "_status": "Only idle is authored. Native Falcon combat and movement are temporary compatibility behavior. Custom attacks, taunts and lecturing gestures are pending original design; the user supplied no fighting kit."
+}

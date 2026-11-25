@@ -70,10 +70,19 @@ signature moves are not represented as completed donor defaults.
   docs/achilles-validation.md. Source has no rig/motions and is independent art,
   not a SMITE/Troy rip. Custom damage strength/anger, reflection, charging spear,
   A attacks and manual gameplay remain pending.
-- Parent owns roster notes, shared integration, and commits. Mises's former
-  Cú Chulainn/Sub-Zero/Zangief worker now owns the final heavy turn; his original
-  suited older figure follows the inspected historical portrait. The book is a
-  reversible visual prop, with no invented canonical attack or taunt claimed.
+- Mises: original suited older figure follows the inspected historical portrait.
+  The book is a reversible visual prop, with no invented canonical attack or
+  taunt claimed. Parent profile review caught an oversized pointed nose; a
+  guarded saved-scene edit shortened/blunted it while preserving body/book,
+  rig and idle. Matched export and identity art were regenerated. Final model:
+  1,249 triangles, 75,368 bytes; eight checks and the corrected scoped ROM/SHA/
+  CIC6103/native-boot audit pass. See docs/mises-validation.md. The first capture
+  is explicitly superseded; only the corrected candidate is the current build.
+- Parent owns roster notes, shared integration, and commits. All eight new
+  model baselines now have editable sources, matched native resources, focused
+  offline checks and captured scoped builds. Heavy slots are released. No
+  combined-roster ROM or live gameplay acceptance is claimed by these scoped
+  builds. Each build's fighter ID applies only to its selected fighter set.
   Mises's appearance/model scout is saved in docs/mises-source-scout.md; one
   historical portrait acquired and inspected, no full-body mesh acquired.
   No site challenge or disabled browser
@@ -108,10 +117,9 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Finish Mises's scoped build/capture and commit the final stable model baseline.
-Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman/Cú Chulainn/Achilles source/export/scoped build
-checkpoints are saved. After all eight model baselines, prioritize Scorpion's
-actual spear pull/callout and Sub-Zero's ice projectile/freezing, then continue
+The eight model-baseline checkpoints are saved. Start the custom-move pass with
+Scorpion's actual Neutral B spear pull and authentic callout, then Sub-Zero's
+ice projectile/freezing. Continue
 the signature mechanics and animation passes in roster order.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep

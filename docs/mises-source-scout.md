@@ -49,3 +49,12 @@ identity, but those are proposed original design choices. The user has not
 specified them, and Mises has no supplied canonical fighting-game kit. Choose
 and document any custom mechanics during the move pass rather than describing
 them as authentic attacks or taunts.
+
+## First-pass result
+
+The original portrait-referenced suited figure now has an editable native26
+scene, an owned idle and a separate visual book. The initial pointed nose was
+shortened/blunted in a guarded saved-scene edit before the final candidate.
+Eight focused checks and the corrected scoped build/checksum audit pass; see
+`docs/mises-validation.md`. Likeness/acting refinement, an original combat kit
+and manual gameplay acceptance remain pending.
