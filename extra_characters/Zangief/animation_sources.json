@@ -1,0 +1,7 @@
+{
+  "IDLE": {
+    "action": "ZANGIEF_IDLE",
+    "loop": true
+  },
+  "_status": "Only idle is authored. Basic combat retains native Falcon behavior; SPD and lariat are pending."
+}

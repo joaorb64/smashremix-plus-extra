@@ -4,7 +4,7 @@
   "archive_sha256": "39263d4126290d67fe01b8dafbd7c21e55bd00408912e5d442ae8b46cb27722e",
   "source_game": "Unverified; page describes Street Fighter character",
   "author_credit": "No original ripper identified in source page; inspect included readme",
-  "model_status": "OBJ/MTL/BMP source obtained; native conversion pending",
+  "model_status": "Actual OBJ fitted/reduced in owned native-rig scene; matched native export passed; gameplay unverified",
   "files": {
     "Free 3D Models.url": {
       "bytes": 164,

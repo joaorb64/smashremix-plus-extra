@@ -1,0 +1,127 @@
+{
+  "character": "Zangief",
+  "status": "native_baseline_offline_export",
+  "model_source_kind": "acquired CadNav mesh, reduced and fitted",
+  "signature_spd_lariat": "pending",
+  "source_blend_sha256": "d1fc7c7480b474b3776e7ef20684b8920d89d3a1a97807655e74b1c90d6cd2bf",
+  "model": {
+    "triangles": 1894,
+    "joints_with_geometry": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      16,
+      17,
+      19,
+      21,
+      22,
+      24
+    ],
+    "model_bytes": 125728,
+    "max_local_quantization_error": 0.8495331101081374,
+    "display_offsets": {
+      "1": 71368,
+      "2": 78368,
+      "4": 82360,
+      "5": 84216,
+      "6": 86728,
+      "7": 88888,
+      "8": 98880,
+      "10": 104624,
+      "11": 106576,
+      "12": 109496,
+      "16": 112016,
+      "17": 115072,
+      "19": 117664,
+      "21": 119720,
+      "22": 122648,
+      "24": 125032
+    },
+    "main_sha256": "a3ae71aa4263ab5bc3ecd5aa3f90fbdb574548f1500c5b27609baa938f15329a",
+    "character_sha256": "6b6327d61f073e813576ee23b5c8b50a2679d8de0d5b2908fecf1e431e821bd4",
+    "variants": {},
+    "normal_head_display": 98880,
+    "normal_head_bounds": null,
+    "projectile_head_display": null,
+    "projectile_head_bounds": null,
+    "projectile_head_center": null,
+    "projectile_translation_matrix": null,
+    "normal_hand_display": 109496,
+    "held_head_display": 51344,
+    "scare_head_display": 51344,
+    "empty_display": 51344,
+    "head_projectile_attributes": null,
+    "textures": [
+      {
+        "width": 64,
+        "height": 32,
+        "sha256": "597438ab021edbf97acd33a8b6703a7d589a10e87fddce904d5224422a4e61a7",
+        "offset": 51352,
+        "bytes": 4096,
+        "format": "RGBA16"
+      },
+      {
+        "width": 64,
+        "height": 32,
+        "sha256": "73a7a862d707b614a12cd41ce281c93777af1865606847eb7aef007b5c7e8491",
+        "offset": 55448,
+        "bytes": 4096,
+        "format": "RGBA16"
+      },
+      {
+        "width": 64,
+        "height": 32,
+        "sha256": "a5f0490ba39d26ffa94e5b2dba0c0583dc6bc5927269e199020fe78368d533cc",
+        "offset": 59544,
+        "bytes": 4096,
+        "format": "RGBA16"
+      },
+      {
+        "width": 64,
+        "height": 32,
+        "sha256": "cb48bec789bbf8381f8cfd1b557fe21d853daf45bb2738499c887b0bd12c31b4",
+        "offset": 63640,
+        "bytes": 4096,
+        "format": "RGBA16"
+      }
+    ]
+  },
+  "animation": {
+    "action": "ZANGIEF_IDLE",
+    "source_start": 0.0,
+    "source_end": 60.0,
+    "source_fps": 60.0,
+    "game_fps": 60,
+    "duration_ticks": 60,
+    "source_duration_ticks": 60.0,
+    "retimed": false,
+    "samples": 61,
+    "loop": true,
+    "pointer_count": 26,
+    "bytes": 1100,
+    "sha256": "f9ff9de43ef07fd1c8ae46ec16b455b830bcb3ee95f1811a1917a318b4b44b61",
+    "maximum_local_rotation_error_radians": 0.0009765625,
+    "maximum_local_translation_error_runtime_units": 0.124969482421875
+  },
+  "files": {
+    "main.bin": {
+      "bytes": 2000,
+      "sha256": "a3ae71aa4263ab5bc3ecd5aa3f90fbdb574548f1500c5b27609baa938f15329a"
+    },
+    "character.bin": {
+      "bytes": 125728,
+      "sha256": "6b6327d61f073e813576ee23b5c8b50a2679d8de0d5b2908fecf1e431e821bd4"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 1100,
+      "sha256": "f9ff9de43ef07fd1c8ae46ec16b455b830bcb3ee95f1811a1917a318b4b44b61"
+    }
+  }
+}

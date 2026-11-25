@@ -1,0 +1,66 @@
+{
+  "kind": "reduced acquired CadNav skins",
+  "source_page": "https://www.cadnav.com/3d-models/model-22670.html",
+  "surfaces": [
+    {
+      "source": "t0189_0.bmp",
+      "source_dimensions": [
+        512,
+        512
+      ],
+      "source_sha256": "8dd4a6bbff72e01af8929abee15661f45f6b0c1fbbc41c9e3f25fee0c4c32711",
+      "file": "t0189_0.png",
+      "dimensions": [
+        64,
+        32
+      ],
+      "rgba16_bytes": 4096,
+      "sha256": "489c8eaec9897895dcfae6c7232d92fe96ec124c30d8886cfabde167e9a9d6e7"
+    },
+    {
+      "source": "t0190_0.bmp",
+      "source_dimensions": [
+        512,
+        512
+      ],
+      "source_sha256": "0f310fa8d18e0e57d8d20aa2d44ff22d6883c23eba6ab44d6d936887ad3138da",
+      "file": "t0190_0.png",
+      "dimensions": [
+        64,
+        32
+      ],
+      "rgba16_bytes": 4096,
+      "sha256": "8e52c4bedc40871c591204d75ef8751300d34af2174d4de34f3a1f46237b8122"
+    },
+    {
+      "source": "t0191_0.bmp",
+      "source_dimensions": [
+        512,
+        512
+      ],
+      "source_sha256": "643abde236c9d287c94db24bc7cfeecf71d5c5f44b9d19bb853216209efe48bf",
+      "file": "t0191_0.png",
+      "dimensions": [
+        64,
+        32
+      ],
+      "rgba16_bytes": 4096,
+      "sha256": "3ad16a7904a75a6faa8ab7ba2fc307812ec8a9a3362c6bd5cbd6e1249f7b6fc4"
+    },
+    {
+      "source": "t0199_0.bmp",
+      "source_dimensions": [
+        512,
+        512
+      ],
+      "source_sha256": "1714cb6d5011d3b7648df0af3faac6e0568d065bbb826144e516f1c0f19c68a8",
+      "file": "t0199_0.png",
+      "dimensions": [
+        64,
+        32
+      ],
+      "rgba16_bytes": 4096,
+      "sha256": "fed7426d3a5250158df4c57154255a707384e44069c04f33db3504b4fbc721bb"
+    }
+  ]
+}

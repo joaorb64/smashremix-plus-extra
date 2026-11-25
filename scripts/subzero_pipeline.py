@@ -50,7 +50,10 @@ def install(staged,package):
         raise
     finally:
         for temporary in temporary_files:temporary.unlink(missing_ok=True)
-    (package/'export-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
+    # Preserve per-vertex export evidence in the ignored stage report.
+    manifest=dict(report,model={key:value for key,value in report.get('model',{}).items()
+                                if key!='packed_triangles'})
+    (package/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return report
 
 

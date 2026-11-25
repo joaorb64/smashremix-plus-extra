@@ -68,7 +68,10 @@ may proceed in parallel while heavy programs take turns.
   Raw source and included readme stay in `artifacts/zangief/source`; original
   ripper and exact source game remain unverified. Credit CadNav as requested by
   its included readme and retain that source uncertainty.
-- Current pass: source acquired; native model conversion delegated.
+- Current pass: editable actual-source mesh and matched native/idle export,
+  1,894 triangles. Six focused checks and [scoped ROM/checksum checks pass](docs/zangief-validation.md).
+  Manual gameplay, visual refinement, Spinning Piledriver and Double Lariat
+  remain pending.
 
 ### Cú Chulainn
 
@@ -104,7 +107,9 @@ may proceed in parallel while heavy programs take turns.
 - Research a recognizable appearance/model starting point. Establish the
   baseline; record any proposed original attacks or taunts as design choices,
   since he has no supplied canonical fighting-game moveset.
-- Current pass: source/model research.
+- Current pass: [appearance/model source research recorded](docs/mises-source-scout.md).
+  Historical photo references are available; inspected model listings are paid
+  print assets, and no usable full-body mesh was acquired.
 
 ## How to work this list
 
