@@ -53,6 +53,9 @@ refinement, then presentation polish and the user's fix priorities.
 
 - [ ] Turn the user's move ideas into a short input/behavior list. Cover neutral,
   up, and down specials on ground/air; Smash 64 has no side-special input.
+  Prioritize the character's iconic mechanics, moves, taunts, and sounds.
+  Explicit signature requests (such as Scorpion's Neutral B spear/callout or
+  Sub-Zero's ice shot) are requirements; mark them pending until implemented.
   Clarify contradictory or ambiguous user requirements. For unspecified details,
   choose sensible reversible first-pass defaults, record them, and refine after
   the user plays; a complete move design is not a prerequisite for baseline work.
