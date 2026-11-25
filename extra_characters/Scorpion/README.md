@@ -57,8 +57,7 @@ Use the captured candidate and fighter ID recorded by the current build.
 ## Validation checkpoint
 
 Source authoring and matched export passed, and all four structural package
-tests passed. The first scoped assembly attempt is currently blocked by an
-existing shared `CharEnvColor.asm` reference to `Character.id.GENGAR` when
-Gengar is excluded from a single-character build. No shared source was changed
-by this package. There is no successfully assembled Scorpion candidate yet;
-see `docs/scorpion-validation.md` for exact evidence and next action.
+tests passed. Scoped assembly now passes following the shared optional-Gengar
+integration repair. The captured ROM hash and CIC6103 checksum were independently
+verified. See `docs/scorpion-validation.md` for the exact candidate, current
+fighter ID and pending manual checks. Spear/pull/callout work remains pending.
