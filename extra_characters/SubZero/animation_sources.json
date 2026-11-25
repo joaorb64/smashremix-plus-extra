@@ -1,0 +1,4 @@
+{
+  "IDLE": {"action": "SUBZERO_IDLE", "loop": true},
+  "_status": "Only idle is authored in this first pass. Other actions retain native Falcon animation."
+}

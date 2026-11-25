@@ -1,0 +1,22 @@
+{
+  "schema": "scorpion-model-sources-v1",
+  "installed_source": {
+    "kind": "original procedural first-pass proxy",
+    "authoring_script": "scripts/scorpion/create_source.py",
+    "scene": "scorpion.blend",
+    "base_geometry": "Repository native humanoid capsule/ellipsoid construction with original masked ninja costume geometry",
+    "texture": "Original packed 16x16 gold cloth tile",
+    "is_game_rip": false
+  },
+  "preferred_download": {
+    "url": "https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/",
+    "game": "Mortal Kombat Gold",
+    "platform": "Dreamcast",
+    "ripper": "dad34853",
+    "archive_url": "https://models.spriters-resource.com/media/assets/345/347930.zip?updated=1755513635",
+    "listed_files": ["Scorpion.obj", "Scorpion.mtl", "366e1a42.png"],
+    "downloaded": false,
+    "blocker": "HTTP403 Cloudflare challenge; local browser use disabled. Not bypassed."
+  },
+  "alternative": "https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/"
+}

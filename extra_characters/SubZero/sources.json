@@ -1,0 +1,27 @@
+{
+  "character": "Sub-Zero",
+  "model_kind": "original temporary approximation",
+  "model_author": "project-authored procedural blue/black masked ninja",
+  "not_a_game_rip": true,
+  "research_candidates": [
+    {
+      "url": "https://models.spriters-resource.com/psp/mortalkombatunchained/asset/305898/",
+      "game": "Mortal Kombat: Unchained (PSP)",
+      "uploader": "John Spider",
+      "contributor": "Kirukato",
+      "listed_contents": ["Sub Zero.obj", "Sub Zero.mtl", "Sub Zero.png"],
+      "status": "Metadata found; archive inaccessible behind site challenge. Not downloaded or used."
+    },
+    {
+      "url": "https://models.spriters-resource.com/wii/mortalkombatarmageddon/asset/341339/",
+      "game": "Mortal Kombat: Armageddon (Wii)",
+      "uploader": "justsomerandomdude",
+      "contributor": "BillyGaming964",
+      "status": "Alternative metadata researched; no downloaded assets used."
+    }
+  ],
+  "required_identity": {"neutral_b": "Ice shot / freeze projectile", "follow_up": "Classic slide and cryomancer fighting style"},
+  "audio": "No recorded or synthetic Sub-Zero voice supplied; inherited voice attributes muted.",
+  "identity_art": "Original temporary masked-ninja pixel art from scripts/subzero/prepare_identity.py, not a game portrait.",
+  "native_donor": "Locally available Remix Captain Falcon resources 0xEC and 0x14C; exact hashes in profile.json"
+}

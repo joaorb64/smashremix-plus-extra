@@ -1,0 +1,21 @@
+{
+  "schema": "scorpion-animation-sources-v1",
+  "gameplay": {
+    "mode": "inherited native animation resources",
+    "donor": "CAPTAIN",
+    "custom_action_overrides": {},
+    "note": "The unchanged native skeleton allows native locomotion/basic combat. Scorpion-specific moves remain pending."
+  },
+  "authored_source_actions": {
+    "SCORPION_ARTICULATION_CHECK": {
+      "purpose": "offline skeleton diagnostic only",
+      "installed_as_gameplay_animation": false
+    }
+  },
+  "required_next_move": {
+    "input": "Neutral B",
+    "behavior": "Scorpion spear/rope catches and pulls the opponent",
+    "callout": "Authentic Get over here or Come here callout",
+    "implemented": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "scorpion-source-export-v1",
+  "source": "original procedural proxy",
+  "blend_sha256": "b60011793acb1e5d77d3c12aebaeb246901448c168b071a2b58a2c7118c1dc84",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "main_sha256": "27d6c1b9f153241b35ae95b106570446f0866ad8cd82dbf818648ff3f8a29c0b",
+  "character_sha256": "742734313e2dfd92a1d9fb2b79a4398f5fb15bd3dbb84a9a9e3ac77c7e6b8a74",
+  "donor_main_sha256": "59a4607237fd92c3595f1a8aa26d552310283d71564e35a1f7c2e36e703fb808",
+  "donor_character_sha256": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
+  "triangles": 1112,
+  "model_bytes": 75624,
+  "custom_spear_implemented": false,
+  "live_gameplay_verified": false
+}
