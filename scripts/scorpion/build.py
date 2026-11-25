@@ -33,7 +33,7 @@ def main():
     flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
     steps=[]
     if not args.skip_export: steps.append(('export',[sys.executable,str(ROOT/'scripts/scorpion_pipeline.py')]))
-    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_scorpion_package.py']),
+    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_scorpion*.py']),
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','Scorpion']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
@@ -49,14 +49,22 @@ def main():
     match=re.search(r'^SCORPION ID: (0x[0-9A-Fa-f]+)',text,re.M)
     if not match or not re.search(r'Added Character:\s*SCORPION\b',text):
         raise RuntimeError('Fresh build did not register Scorpion')
-    for source,destination in ((rom,'Scorpion-baseline.z64'),(log,'output.log'),(symbols,'symbols.log')):
+    for source,destination in ((rom,'Scorpion-spear-first-pass.z64'),(log,'output.log'),(symbols,'symbols.log')):
         shutil.copyfile(source,folder/destination)
-    result=dict(character='Scorpion',fighter_id=match[1],rom=str(folder/'Scorpion-baseline.z64'),
+    result=dict(character='Scorpion',fighter_id=match[1],rom=str(folder/'Scorpion-spear-first-pass.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
-                status='original_proxy_build_passed_runtime_not_tested',
-                custom_spear_implemented=False,source_manifest_sha256=digest(ROOT/'extra_characters/Scorpion/source-manifest.json'))
+                status='compilation_passed_spear_callback_checks_pending',
+                custom_spear_implemented=True,source_manifest_sha256=digest(ROOT/'extra_characters/Scorpion/source-manifest.json'))
+    (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
+    command=[sys.executable,str(ROOT/'tests/test_scorpion_spear_runtime.py'),
+             '--rom',result['rom'],'--symbols',result['symbols']]
+    with (folder/'runtime.stdout.log').open('w') as out,(folder/'runtime.stderr.log').open('w') as err:
+        completed=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
+    if completed.returncode:raise RuntimeError(f'Compiled spear callback checks failed; see {folder}')
+    result['status']='spear_first_pass_build_passed_runtime_not_tested'
+    result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     (folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

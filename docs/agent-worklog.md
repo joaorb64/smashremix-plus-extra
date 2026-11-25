@@ -10,11 +10,12 @@
 - Workflow: simple delegated tasks, disjoint file ownership, one heavy job at
   a time, and saved checkpoints. The earlier launcher/scheduler proposal is
   superseded by the user's preference.
-- Current continuation: user requested more development and watchable animation
-  GIFs. Scorpion worker owns the first spear/pull/callout pass; Sub-Zero worker
-  owns ice-shot/freeze integration. Parent owns shared notes, preview tooling,
-  heavy-job turns and commits. An initial short render turn produces existing
-  Gengar/Blitz animation previews; new signature animations follow when ready.
+- Latest continuation: user requested more development and watchable animation
+  GIFs. First Scorpion spear/pull/callout and Sub-Zero ice-shot/freeze passes now
+  have saved animations, compiled candidates and focused offline verification.
+  Gengar/Blitz existing animations, both new casts and Scorpion's encoded voice
+  have watchable previews; see docs/animation-previews.md. Heavy jobs took turns
+  through the shared lease and are released. Gameplay acceptance is still manual.
 
 ## Latest completed step
 
@@ -31,10 +32,15 @@ signature moves are not represented as completed donor defaults.
 ## Active first passes
 
 - Scorpion: editable original temporary yellow/black ninja, 1,112 triangles,
-  75,624-byte native model, matched resources and four passing structural checks.
-  Scorpion source archive remains challenged; no source rip is claimed. The
-  scoped ROM now builds and independent captured SHA/CIC6103 checks pass.
-  See docs/scorpion-validation.md. Manual gameplay and spear/callout pending.
+  75,624-byte native model and preserved native26 rig. Ground/air Neutral B now
+  uses saved 56-tick cast/retract Actions (release12/retract28), native spear/rope,
+  bounded native-hitstun drag and a recorded callout. Seven source/resource
+  checks, thirteen captured-ROM callback checks, native CRC/boot/resource/audio
+  audit pass; see docs/scorpion-validation.md. Pull checks cover all four ports,
+  both facings, near-vertical contacts, hitlag, interruption, newer hits/capture,
+  KO/owner replacement, shields/stage/reflect/absorb and allocation failure.
+  The original source archive remains challenged; no source rip is claimed.
+  Manual gameplay, animation/rope alignment and feel remain pending.
 - Sub-Zero: editable original temporary blue/black ninja, 860 triangles,
   67,136-byte native model and preserved breathing idle. The first custom Neutral
   B now has ground/air 44-tick casts, release at16, a resident native ice crystal
@@ -130,10 +136,11 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-The eight model-baseline checkpoints are saved. Start the custom-move pass with
-Scorpion's actual Neutral B spear pull and authentic callout, then Sub-Zero's
-ice projectile/freezing. Continue
-the signature mechanics and animation passes in roster order.
+The eight model baselines and first two signature-special checkpoints are saved.
+User-run Scorpion/Sub-Zero selection, ground/air Neutral B, contact/miss/shield,
+interruption and lifecycle checks are next for live acceptance. Continue clear
+offline work in parallel with feedback: Dr. Mundo's bonesaw/regeneration pass is
+next in the roster's custom-move order, followed by other signature mechanics.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

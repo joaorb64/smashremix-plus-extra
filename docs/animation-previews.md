@@ -34,6 +34,19 @@ Both clips return to their starting stance. The earlier231823 renders exposed
 a pose-baking accumulation bug and are superseded. Source, rig, mesh and idle
 integrity checks and the corrected GIF contact sheets were inspected.
 
+Scorpion's first spear cast/retract loop is
+`artifacts/scorpion/spear-pass/scorpion-spear-cast.gif`, with the reviewed
+`cast-contact-sheet.png`. It shows the saved 56-tick cast Action, release at12,
+retract at28 and recovery at56. Exported start/end poses are identical. The
+separate native spear/rope and pull behavior are not composited into this
+character-animation render; their compiled callbacks are tested separately.
+
+`artifacts/scorpion/spear-pass/callout-native.wav` previews the recorded callout
+after decoding the build's VADPCM asset with the existing codec: 16kHz,
+22,496 samples / 1.406seconds. Its JSON pins encoded bytes, timing and a
+non-silent peak. It is an asset audition, not captured in-game audio. Recording
+provenance is in `extra_characters/Scorpion/audio_sources.json`.
+
 `scripts/render_action_preview.py` reads an existing native humanoid scene and
 Action without saving it. It frames the entire sequence with one fixed camera,
 uses CPU Cycles with two threads, and checks that the source scene hash stayed

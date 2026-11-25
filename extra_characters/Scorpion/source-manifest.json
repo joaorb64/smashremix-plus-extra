@@ -1,7 +1,7 @@
 {
-  "schema": "scorpion-source-export-v1",
-  "source": "original procedural proxy",
-  "blend_sha256": "b60011793acb1e5d77d3c12aebaeb246901448c168b071a2b58a2c7118c1dc84",
+  "schema": "scorpion-spear-source-export-v2",
+  "source": "original procedural proxy with authored spear Actions and projectile geometry",
+  "blend_sha256": "8d65ab5b316ea2dc09b9c0c661653f47eff875311e25c818981340418a15ebf7",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "27d6c1b9f153241b35ae95b106570446f0866ad8cd82dbf818648ff3f8a29c0b",
   "character_sha256": "742734313e2dfd92a1d9fb2b79a4398f5fb15bd3dbb84a9a9e3ac77c7e6b8a74",
@@ -9,6 +9,33 @@
   "donor_character_sha256": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
   "triangles": 1112,
   "model_bytes": 75624,
-  "custom_spear_implemented": false,
-  "live_gameplay_verified": false
+  "custom_spear_implemented": true,
+  "live_gameplay_verified": false,
+  "bindings_sha256": "695619a0fe4468262ece305ac1c88b4026fef82fe86927f618a8f7777ffa8a82",
+  "animations": {
+    "NSP_GROUND": {
+      "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
+      "duration_ticks": 56,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    },
+    "NSP_AIR": {
+      "sha256": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
+      "duration_ticks": 56,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    }
+  },
+  "moves_sha256": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
+  "projectile_data_sha256": "f1432f1c89cffe6afe8dca4042801fb49a2c2a6c1155982924ecd910d3b5baf8",
+  "runtime_sha256": "c020d3592cd91a0fd604d08b8978689279da39cf5bf86c57a5ba009b2b8b4bd2",
+  "config_sha256": "cb9a880c4b39793adb5ae0bd475d01b72a7dd4e41105f5d77b3139da71b8b78a",
+  "audio_sources_sha256": "b6e4643530baf684ebdd386d32e57d447420f5f3c8e3df4c4868564ca91be648",
+  "voice_sha256": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77"
 }

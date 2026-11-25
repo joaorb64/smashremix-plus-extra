@@ -16,9 +16,11 @@ may proceed in parallel while heavy programs take turns.
   "Come here!"** callout. Find the authentic line; the user is not insisting on
   one wording from memory.
 - Favor the recognizable classic ninja identity and signature attacks/taunts.
-- Current pass: original temporary ninja scene and matched native export
-  completed; [scoped ROM and checksum checks pass](docs/scorpion-validation.md).
-  Manual gameplay and spear/callout still pending.
+- Current pass: original temporary ninja now has saved ground/air spear casts,
+  a native spear with visible rope, bounded hitstun pull and the recorded callout.
+  [Scoped build, resource/audio/CRC audit and compiled callback checks pass](docs/scorpion-validation.md).
+  [Rendered animation and voice previews](docs/animation-previews.md) are available.
+  Manual gameplay, source-model replacement and further moves/polish remain pending.
 - Model candidate: [Mortal Kombat Gold Scorpion](https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/).
 
 ### Sub-Zero

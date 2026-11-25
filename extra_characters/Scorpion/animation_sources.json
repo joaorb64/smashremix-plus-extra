@@ -3,8 +3,10 @@
   "gameplay": {
     "mode": "inherited native animation resources",
     "donor": "CAPTAIN",
-    "custom_action_overrides": {},
-    "note": "The unchanged native skeleton allows native locomotion/basic combat. Scorpion-specific moves remain pending."
+    "custom_action_overrides": {
+      "Neutral B ground/air": "matched saved spear cast/retract animation with package-owned projectile/hitstun-pull runtime"
+    },
+    "note": "Native26 skeleton unchanged; other actions remain inherited."
   },
   "authored_source_actions": {
     "SCORPION_ARTICULATION_CHECK": {
@@ -16,6 +18,18 @@
     "input": "Neutral B",
     "behavior": "Scorpion spear/rope catches and pulls the opponent",
     "callout": "Authentic Get over here or Come here callout",
-    "implemented": false
+    "implemented": true,
+    "live_gameplay_verified": false,
+    "first_pass": "Swept projectile, real rope child,5damage native hitstun drag; no hard command-grab teleport. Manual gates pending."
+  },
+  "bindings": {
+    "NSP_GROUND": {
+      "action": "SCORPION_SPEAR_CAST",
+      "loop": false
+    },
+    "NSP_AIR": {
+      "action": "SCORPION_SPEAR_AIR",
+      "loop": false
+    }
   }
 }

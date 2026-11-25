@@ -25,3 +25,10 @@ attributes:
   attack_sfx_2: "02B7"
   attack_sfx_3: "02B7"
   heavy_lift_fgm: "02B7"
+
+sounds:
+  "7FD0": get_over_here
+sounds_special:
+  "7FD0":
+    sample_rate: 16000
+    fgm_type: VOICE

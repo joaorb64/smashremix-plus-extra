@@ -1,0 +1,18 @@
+{
+  "schema": "scorpion-audio-sources-v1",
+  "get_over_here": {
+    "source_page": "https://www.mortalkombatwarehouse.com/mk1/sounds/",
+    "source_url": "https://www.mortalkombatwarehouse.com/mk1/sounds/scorpion/get%20over%20here.wav",
+    "source_sha256": "d87424db3302655125a078c38297ac78c643e0261881f8e4aa43bc303185d8ec",
+    "source_bytes": 248036,
+    "source_caption": "Scorpion sound on MKWarehouse original Mortal Kombat sounds page; attachment named get over here.wav",
+    "exact_recording_game_or_platform": "Not independently established; retain archive attribution rather than claim a particular release/actor",
+    "synthesis": false,
+    "source_channels": 2,
+    "source_rate": 44100,
+    "package_transform": "Stereo-to-mono average with existing vadpcm.read_wav/write_wav; no trim or pitch change",
+    "package_sha256": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77",
+    "native_compile_rate": 16000,
+    "audition_and_runtime_audio_acceptance": "pending"
+  }
+}
