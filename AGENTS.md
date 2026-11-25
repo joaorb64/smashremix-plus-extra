@@ -5,6 +5,24 @@ NFL Blitz. Their packages are `extra_characters/Gengar`, `Boris`, `Skellington`,
 and `Blitz`; `_NFLBlitz` contains the older source research tools.
 See `docs/character-consolidation.md` for provenance and entry points.
 
+## Priority queue and delegation
+
+When asked to work the character priority queue, read `CHARACTER_PRIORITIES.md`,
+`docs/agent-coordination.md`, and `docs/agent-worklog.md` first. Use one coordinator
+and at most two active workers initially. Delegation to subagents is authorized
+for independent queued tasks with disjoint file ownership. The coordinator owns
+shared files, task state, integration, and commits. Preserve user priority order;
+do not infer new feature requests from archived plans.
+
+The durable runner is planned, not installed. Until resource handling is hardened,
+the coordinator alone dispatches heavy jobs, one at a time, using one existing
+resource wrapper. Do not nest the two legacy wrappers, and do not run simultaneous
+builds for different characters: their generated outputs are shared. No file or
+instruction alone starts background work. Preserve the user's manual emulator
+session and record manual validation as pending until results are provided.
+
+## Character integrity
+
 - Preserve unrelated and untracked work. Keep package changes scoped to their
   character unless shared support is required.
 - Preserve each package's authored Blender scene, native rig contract, profile,
