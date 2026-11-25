@@ -12,7 +12,9 @@ from smashremix_extra.constants import SMASHREMIX_PATH as smashremix_path, VARIA
 from smashremix_extra.asm_util import add_to_scope, add_to_scope_on_empty, add_to_label, add_to_label_on_empty
 from smashremix_extra.rom_util import run_windows_command, extract_files
 from smashremix_extra.smashremix.kirbyshared import kirby_shared
-from smashremix_extra.smashremix.charenvcolor import omit_unselected_gengar_hooks
+from smashremix_extra.smashremix.charenvcolor import (
+    omit_unselected_gengar_hooks, omit_unselected_gengar_integrations,
+)
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
@@ -280,6 +282,7 @@ class CharacterAppender:
         self._patch_character_asm()
         self._patch_stage_asm()
         self._patch_toggle_asm()
+        omit_unselected_gengar_integrations(Path('src'), self.char_folders)
 
     def _patch_src_paths(self, original_size):
         # main.asm
