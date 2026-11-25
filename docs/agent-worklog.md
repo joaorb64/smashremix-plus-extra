@@ -55,9 +55,18 @@ signature moves are not represented as completed donor defaults.
   Six checks and scoped ROM/SHA/CIC6103/source checks pass; see
   docs/rodman-validation.md. No Hangtime 3D mesh is claimed. Manual gameplay,
   basketball mechanics and custom animations remain pending.
-- Parent owns roster notes, shared integration, and commits. Cú Chulainn's
-  former Sub-Zero/Zangief worker now owns the heavy source/export/build turn.
-  Cú Chulainn/Achilles source scout is recorded, without an acquired mesh.
+- Cú Chulainn: original Irish-warrior source, visual spear/shield bound to own
+  native26 rig, matched model/main/idle exported. 1,416 triangles, 77,584-byte
+  model; seven checks and scoped ROM/SHA/CIC6103/native-boot audit pass. See
+  docs/cu-chulainn-validation.md. Visual props are not weapon mechanics; the
+  ranked attacks, chariot Down B, visual refinement and manual gameplay remain
+  pending.
+- Parent owns roster notes, shared integration, and commits. Achilles owns
+  the heavy source/export/build turn. Its worker found and acquired gamekorp's
+  CC0 Achilles warrior OBJ/texture (no rig/animations) from OpenGameArt; actual
+  source fitting and original spear/shield props are in progress. Shared scout
+  records the archive hash and distinguishes it from SMITE/Troy assets.
+  The former Cú Chulainn/Sub-Zero/Zangief worker now owns Mises's light prep.
   Mises's appearance/model scout is saved in docs/mises-source-scout.md; one
   historical portrait acquired and inspected, no full-body mesh acquired.
   No site challenge or disabled browser
@@ -92,10 +101,12 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Finish Cú Chulainn's scoped build/capture; the former Rodman/Mundo/Scorpion
-worker will prepare Achilles next. Mises follows with an explicitly original
-historically referenced suited figure if no usable mesh appears.
-Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman source/export/scoped build checkpoints are saved.
+Finish Achilles's scoped build/capture, then give Mises the next heavy turn.
+Mises uses an explicitly original historically referenced suited figure.
+Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman/Cú Chulainn source/export/scoped build
+checkpoints are saved. After all eight model baselines, prioritize Scorpion's
+actual spear pull/callout and Sub-Zero's ice projectile/freezing, then continue
+the signature mechanics and animation passes in roster order.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

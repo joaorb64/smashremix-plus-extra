@@ -1,8 +1,8 @@
 # Mythological fighter source scout
 
 November 25, 2026. Bounded source research for the user's mythological Cú Chulainn
-and Achilles concepts. No meshes were acquired, no character packages were
-created, and no paid/account-gated downloads or source applications were run.
+and Achilles concepts. The initial scout acquired no meshes. Follow-up package
+work is recorded below; no paid/account-gated download was made.
 
 ## Cú Chulainn
 
@@ -23,6 +23,12 @@ Next useful source step: an existing local SMITE asset kit with mesh/texture
 exports, an ordinary public human-form archive with verifiable provenance, or
 an explicitly labeled original warrior fit. Keep the user's hurley, Gáe Bulg,
 shield/sword and chariot concepts independent of any borrowed game's moveset.
+
+The first package now uses an explicitly original temporary Irish-warrior
+interpretation, with red hair, green cloth/leather, bronze trim, spear and round
+shield. These are reversible appearance choices, not a claimed game extraction
+or historical reconstruction. See `extra_characters/CuChulainn/README.md` and
+`docs/cu-chulainn-validation.md`; custom weapon/chariot mechanics remain pending.
 
 ## Achilles
 
@@ -47,3 +53,18 @@ Next useful source step: a publicly obtainable spear/shield game-warrior export
 with actual textures and provenance, or an explicit original hoplite first pass.
 Preserve the user's damage-linked strength/anger, shield reflection, charging
 spear, and Marth-like A-attack feel regardless of the appearance source.
+
+### Follow-up source found
+
+The Achilles worker found gamekorp's
+[Achilles Spartan Greek Warrior](https://opengameart.org/content/achilles-spartan-greek-warrior)
+on OpenGameArt. The primary author page supplies a `Spartan_Achilles.zip` link,
+lists CC0, and explicitly says mesh and texture only, with no rig included.
+The ordinary page was read independently. The downloaded 3,583,785-byte ZIP has
+SHA-256 `c0848c6b01331a1065b34185eb2063d7541953e39f5ee756300b63772d6b608e`.
+Inspection found an OBJ with 2,768 vertices / 4,848 triangles, a 2048×2048
+diffuse and license text, without a rig or motions. The body has bronze armor,
+helmet crest, tunic and sandals. The archive inventory did not establish
+separate spear/shield geometry, so those props will be explicitly authored
+additions. Native fitting/export is delegated. The title is a modern warrior
+interpretation, not evidence of an archaeological reconstruction or a SMITE asset.

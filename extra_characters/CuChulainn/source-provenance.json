@@ -1,0 +1,43 @@
+{
+  "character": "Cu Chulainn",
+  "identity": "Mythological Irish hero; user's weapon-rich concept",
+  "source_kind": "original Irish-warrior approximation",
+  "authorship": "Original procedural mesh and solid-color materials authored in this repository for this first pass",
+  "source_game": null,
+  "source_game_asset_obtained": false,
+  "external_geometry_or_textures_used": false,
+  "date": "2026-11-25",
+  "appearance_choice": "Copper/red hair, green sleeveless cloth, leather boots/bracers, bronze trim, right-hand spear and left-arm round shield",
+  "appearance_status": "Reversible original interpretation; not a historical reconstruction, SMITE rip or Fate/anime design",
+  "research": [
+    {
+      "url": "https://www.smitegame.com/gods/cu-chulainn/",
+      "result": "Official game reference opened; retrieved page did not expose a downloadable mesh archive. No asset obtained."
+    },
+    {
+      "url": "https://www.artstation.com/marketplace/p/369pW/ancient-warrior",
+      "result": "Search surfaced marketplace geometry listing; page could not be retrieved and no archive was acquired."
+    },
+    {
+      "url": "https://sketchfab.com/3d-models/gae-bolg-cu-chulainn-b92555eef0b2433d81e72ef8dd038c3d",
+      "result": "Search identifies a Fate/Stay Night spear adaptation; not used for the mythological fighter."
+    }
+  ],
+  "native_contract": {
+    "purpose": "Smash runtime skeleton/resource compatibility only; not the character's visual or moveset source",
+    "donor": "Locally owned native Falcon resources main 0xEC and model 0x14C",
+    "joint_count": 26
+  },
+  "visual_props": {
+    "spear": {"mesh": "CuChulainnVisualSpear", "joint": "hand.R", "behavior": "Visible attachment only; no spear hitbox/projectile mechanic"},
+    "shield": {"mesh": "CuChulainnVisualShield", "joint": "forearm.L", "behavior": "Visible attachment only; no sweep or projectile reflection mechanic"}
+  },
+  "required_next_mechanics": [
+    "Gae Bulg spear launch and weapon-specific attacks from the user's ranked concept",
+    "Down B mounted chariot charge with spear sweet spot, weaker body collision, visible startup and vulnerable dismount",
+    "Retain bronze hurley, razor shield/Duban, Cruadin sword and remaining ranked alternatives for later passes"
+  ],
+  "signature_spear_chariot": "pending",
+  "baseline_combat": "Native Falcon temporary placeholder; no visible prop is claimed to implement a custom attack",
+  "audio": "Battle voice muted; generic extra-character announcer; no external voice asset obtained"
+}

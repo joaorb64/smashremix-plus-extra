@@ -1,0 +1,65 @@
+# Add CuChulainn to the existing Falcon dispatch hooks. Every other fighter
+# retains its current branch or native fallback; no identity is substituted.
+cu_chulainn-falcon-kick-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E2C4\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'cu_chulainn_select_kick:'
+    - 'lli     t1, Character.id.CUCHULAINN'
+    - 'li      a0, CuChulainnFalcon.kick_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+cu_chulainn-falcon-punch-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E2EC\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'cu_chulainn_select_punch:'
+    - 'lli     t1, Character.id.CUCHULAINN'
+    - 'li      a0, CuChulainnFalcon.punch_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+cu_chulainn-falcon-entry-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E6A4\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'cu_chulainn_select_entry:'
+    - 'lli     t1, Character.id.CUCHULAINN'
+    - 'li      a0, CuChulainnFalcon.entry_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+cu_chulainn-falcon-entry-file:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+s2,\s*0x8013103C\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'cu_chulainn_select_entry_file:'
+    - 'lli     t1, Character.id.CUCHULAINN'
+    - 'li      s2, Character.CUCHULAINN_file_7_ptr'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+cu_chulainn-falcon-punch-joint:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*lw\s+v1,\s*0x0960\(a0\)'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'cu_chulainn_select_punch_joint:'
+    - 'lli     at, Character.id.CUCHULAINN'
+    - 'beq     a1, at, _end'
+    - 'lw      v1, 0x0928(a0) // native engine joint 16 = hand.R; 0x8E8 + 4*16'

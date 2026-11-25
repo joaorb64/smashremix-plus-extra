@@ -1,0 +1,108 @@
+{
+  "character": "CuChulainn",
+  "status": "native_baseline_offline_export",
+  "model_source_kind": "original Irish-warrior approximation",
+  "signature_spear_chariot": "pending",
+  "visual_props": {
+    "shield": {
+      "object": "CuChulainnVisualShield",
+      "joint": "forearm.L",
+      "triangles": 112,
+      "mechanics": "pending; visual attachment only"
+    },
+    "spear": {
+      "object": "CuChulainnVisualSpear",
+      "joint": "hand.R",
+      "triangles": 80,
+      "mechanics": "pending; visual attachment only"
+    }
+  },
+  "source_blend_sha256": "635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b",
+  "model": {
+    "triangles": 1416,
+    "joints_with_geometry": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      16,
+      17,
+      19,
+      21,
+      22,
+      24
+    ],
+    "model_bytes": 77584,
+    "max_local_quantization_error": 0.809512255124061,
+    "display_offsets": {
+      "1": 52664,
+      "2": 54136,
+      "4": 55448,
+      "5": 58112,
+      "6": 60288,
+      "7": 61152,
+      "8": 63992,
+      "10": 67208,
+      "11": 69176,
+      "12": 71208,
+      "16": 72608,
+      "17": 73504,
+      "19": 74504,
+      "21": 75240,
+      "22": 76136,
+      "24": 77136
+    },
+    "main_sha256": "1af0103edf4105379b4b641cd975fb2be7b19377d65e41970fbc225af24a2cf0",
+    "character_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
+    "variants": {},
+    "normal_head_display": 63992,
+    "normal_head_bounds": null,
+    "projectile_head_display": null,
+    "projectile_head_bounds": null,
+    "projectile_head_center": null,
+    "projectile_translation_matrix": null,
+    "normal_hand_display": 71208,
+    "held_head_display": 51344,
+    "scare_head_display": 51344,
+    "empty_display": 51344,
+    "head_projectile_attributes": null,
+    "textures": []
+  },
+  "animation": {
+    "action": "CUCHULAINN_IDLE",
+    "source_start": 0.0,
+    "source_end": 60.0,
+    "source_fps": 60.0,
+    "game_fps": 60,
+    "duration_ticks": 60,
+    "source_duration_ticks": 60.0,
+    "retimed": false,
+    "samples": 61,
+    "loop": true,
+    "pointer_count": 26,
+    "bytes": 1028,
+    "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+    "maximum_local_rotation_error_radians": 0.0009765625,
+    "maximum_local_translation_error_runtime_units": 0.124969482421875
+  },
+  "files": {
+    "main.bin": {
+      "bytes": 2000,
+      "sha256": "1af0103edf4105379b4b641cd975fb2be7b19377d65e41970fbc225af24a2cf0"
+    },
+    "character.bin": {
+      "bytes": 77584,
+      "sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 1028,
+      "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+    }
+  }
+}

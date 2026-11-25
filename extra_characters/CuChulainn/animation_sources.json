@@ -1,0 +1,7 @@
+{
+  "IDLE": {
+    "action": "CUCHULAINN_IDLE",
+    "loop": true
+  },
+  "_status": "Only idle is authored. Combat/movement retain native Falcon behavior. Visible spear/shield do not implement weapon hits or reflection. Down B mounted chariot and custom weapon moves remain pending."
+}

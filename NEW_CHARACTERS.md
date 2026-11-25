@@ -89,7 +89,9 @@ may proceed in parallel while heavy programs take turns.
 - Current pass: source/model research. Check suitable mythological game models
   and retain the actual game/design provenance. [Source scout](docs/mythological-fighter-source-scout.md)
   found references but no usable human-form mesh archive yet. An original
-  spear/shield Irish-warrior baseline is delegated and owns the heavy turn.
+  spear/shield Irish-warrior baseline exported at 1,416 triangles. Seven checks
+  and [scoped ROM/checksum checks pass](docs/cu-chulainn-validation.md). Custom
+  weapon/chariot mechanics, visual refinement and manual gameplay remain pending.
 
 ### Achilles
 
@@ -100,9 +102,11 @@ may proceed in parallel while heavy programs take turns.
 - **Neutral B:** charging spear strike. Charge details can be tuned during play.
 - **A moves:** similar in feel to Marth's Melee attacks, adapted to Achilles's
   spear rather than treated as a requirement to copy sword geometry.
-- Current pass: source/model research. The requested hero is mythological
-  Achilles, not an unrelated character sharing the name. [Source scout](docs/mythological-fighter-source-scout.md)
-  records available references and source-access limits.
+- Current pass: gamekorp's [Achilles warrior mesh and texture](https://opengameart.org/content/achilles-spartan-greek-warrior)
+  acquired under its stated CC0 license; no rig/motions supplied. Actual-source
+  native fitting plus authored spear/shield props is delegated. [Source scout](docs/mythological-fighter-source-scout.md)
+  records the archive and provenance. This is a modern mythological-warrior
+  interpretation, not a SMITE or Troy game rip.
 
 ### Ludwig von Mises
 
@@ -113,7 +117,8 @@ may proceed in parallel while heavy programs take turns.
 - Current pass: [appearance/model source research recorded](docs/mises-source-scout.md).
   Historical photo references are available; inspected model listings are paid
   print assets, and no usable full-body mesh was acquired. One historical portrait
-  was acquired and inspected as an appearance reference.
+  was acquired and inspected as an appearance reference. An explicitly original
+  suited figure based on that reference is delegated.
 
 ## How to work this list
 
