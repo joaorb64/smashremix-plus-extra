@@ -1,8 +1,10 @@
 # Simple character coordination
 
-Use CHARACTER_PRIORITIES.md for the user's requests and agent-worklog.md for
-progress. Keep tentative ideas tentative. Ask about an ambiguity when it affects
-implementation; continue clear, independent work meanwhile.
+Use NEW_CHARACTERS.md for new fighter ideas, CHARACTER_PRIORITIES.md for
+existing-fighter fixes, and agent-worklog.md for progress. New builds use the
+character skill's new-character checklist. Keep tentative ideas tentative. Ask
+about an ambiguity when it affects implementation; continue clear, independent
+work meanwhile.
 
 1. The parent agent picks a small task and delegates independent character work
    to subagents. Use at most two workers initially. Give each exact writable
@@ -25,8 +27,9 @@ implementation; continue clear, independent work meanwhile.
    Preserve partial work, avoid duplicate jobs, and never kill another chat's
    job just to free resources. Record enough detail for the next agent.
 
-When context gets large, a new chat reads AGENTS.md, CHARACTER_PRIORITIES.md,
-and agent-worklog.md, checks Git status, and continues from the saved next step.
+When context gets large, a new chat reads AGENTS.md, NEW_CHARACTERS.md,
+CHARACTER_PRIORITIES.md, and agent-worklog.md, checks Git status, and continues
+from the saved next step.
 
 The user's preference is simple delegation and saved notes. The earlier
 launcher/scheduler proposal is superseded; do not make an infrastructure project

@@ -2,15 +2,25 @@
 
 ## Build
 
-Use `scripts/build-character.ps1`. `build_single_character.bat` prompts with
-`set /p`; passing the character as a normal command-line argument does not
-select it.
+Use the package's documented scoped build entry point with the existing locked
+environment. `scripts/build-boris.ps1`, `scripts/build-skellington.ps1`, and
+`scripts/build-blitz.ps1` use `.venv/Scripts/python.exe` without installation;
+`-SkipExport` compiles an existing matched package. A new package should have
+its own recorded entry point and package defaults.
 
-The wrapper validates the package and ROM, refuses to build over a modified
-`src/InputDelay.asm` by default, supplies the prompt input, enforces a timeout,
-terminates its process tree on timeout, and parses the current fighter ID.
-Its redirected logs live outside `build/` because the appender recreates that
-directory at startup.
+The older skill wrapper `scripts/build-character.ps1` invokes
+`build_single_character.bat`, which prompts for input and calls `build.bat`.
+That batch path upgrades/installs dependencies, so do not use it for routine
+work under the repository's locked-dependency policy. Its useful checks are
+still required: canonical InputDelay, timeout, checked exit status, fresh outputs,
+and current fighter-ID parsing.
+
+For a package without an appropriate wrapper, the underlying scoped steps are
+the existing environment's Python running `character_appender.py --single_character
+<name>`, followed by `patch_extra.bat`. Run them as one serialized heavy job,
+check each exit code, enforce a deadline, and capture logs outside `build/`.
+Do not nest resource wrappers; the appender recreates `build/` at startup.
+Do not assemble after a failed append.
 
 After success, verify `Added Character: <NAME>` and `<NAME> ID: 0x..` in the
 fresh log. Character IDs depend on the enabled set.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop Smash Remix Character"
-  short_description: "Build and test one +EXTRA character safely"
-  default_prompt: "Build and validate one Smash Remix +EXTRA character using scoped builds and repeatable emulator checks."
+  short_description: "Create and refine +EXTRA character packages"
+  default_prompt: "Use $develop-smash-remix-character to build a character through source research, functional setup, moves, animation refinement, presentation polish, and user-run gameplay checks."

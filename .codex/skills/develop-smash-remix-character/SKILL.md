@@ -1,6 +1,6 @@
 ---
 name: develop-smash-remix-character
-description: Build, patch, launch, and validate one Smash Remix +EXTRA character safely. Use for extra-character package work, scoped character builds, Project64 smoke tests, GoldenEditor model imports, fighter-ID discovery, resource-list hangs, or runtime model crash triage in this repository.
+description: Create, build, and refine Smash Remix +EXTRA characters in this repository. Use for new fighter packages, source model research/import, iterative moves and animation work, scoped builds, fighter-ID discovery, resource-list hangs, or runtime model triage.
 ---
 
 # Develop a Smash Remix character
@@ -9,19 +9,32 @@ Treat a build as compilation evidence, not gameplay evidence. Keep package
 changes inside `extra_characters/<name>` unless the requested feature truly
 requires shared runtime support.
 
-## Workflow
+## Choose the work
+
+For a new fighter, read [the new-character checklist](references/new-character.md).
+Use `NEW_CHARACTERS.md` for the user's character ideas and current build pass;
+use `CHARACTER_PRIORITIES.md` for fixes to existing fighters. Start with source
+research and a functional first pass, then iterate on moves, animation, and
+presentation. A complete moveset design is not required before beginning.
+
+Delegate independent work with disjoint file ownership, following repository
+coordination rules. Keep short checkpoints in `docs/agent-worklog.md`.
+
+## Build and verification
 
 1. Run `git status --short`. Preserve unrelated and untracked work.
 2. Confirm `src/InputDelay.asm` matches `smashremix/src/InputDelay.asm` unless a
    test explicitly requires a temporary harness.
-3. Read [references/build.md](references/build.md), then run:
-
-   `powershell -ExecutionPolicy Bypass -File .codex/skills/develop-smash-remix-character/scripts/build-character.ps1 -Character <name>`
-
+3. Read [references/build.md](references/build.md). Use the package's scoped
+   build path with the existing locked environment and shared resource lease.
+   Routine builds must not install or upgrade dependencies.
 4. Use the fighter ID printed by that build. Never reuse an ID from an older
    build or document.
-5. Read [references/emulator.md](references/emulator.md), restart Project64,
-   and validate one gate at a time with screenshots between transitions.
+5. The user runs Project64 manually. Supply the exact candidate, current fighter
+   ID, matching evidence, and a short gameplay checklist. Record live results
+   separately from offline/build checks; continue independent offline work while
+   manual acceptance is pending. Read [references/emulator.md](references/emulator.md)
+   only when needed and apply the repository's manual-operation rule.
 6. Restore temporary harness changes from the canonical file, rebuild, and
    verify the clean ROM before reporting completion.
 

@@ -1,13 +1,20 @@
 # Consolidated character development
 
-Use this `smashremix-plus-extra` checkout for Gengar, Boris, Skellington, and
-NFL Blitz. Their packages are `extra_characters/Gengar`, `Boris`, `Skellington`,
-and `Blitz`; `_NFLBlitz` contains the older source research tools.
+Use this `smashremix-plus-extra` checkout for Gengar, Boris, Skellington,
+NFL Blitz, and new fighters in `NEW_CHARACTERS.md`. The existing packages are
+`extra_characters/Gengar`, `Boris`, `Skellington`, and `Blitz`; `_NFLBlitz`
+contains the older source research tools.
 See `docs/character-consolidation.md` for provenance and entry points.
 
 ## Priority queue and delegation
 
-Read `CHARACTER_PRIORITIES.md` and `docs/agent-worklog.md` when continuing work.
+Read `NEW_CHARACTERS.md`, `CHARACTER_PRIORITIES.md`, and `docs/agent-worklog.md`
+when continuing work. New characters follow the reusable checklist in
+`.codex/skills/develop-smash-remix-character/references/new-character.md`:
+search for source assets first, establish a functional fighter, add moves and
+animations, refine them in passes, then finish presentation. Start clear first-pass
+work without waiting for a complete moveset specification. Use reversible
+defaults and record placeholders; keep existing-fighter fix requests separate.
 Keep the workflow simple: delegate independent character work to subagents with
 disjoint writable files, using at most two workers initially. The parent agent
 coordinates shared edits, heavy jobs, and commits. Run only one Blender/export/

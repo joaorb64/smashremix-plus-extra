@@ -5,12 +5,22 @@
 - Date: November 25, 2026.
 - Branch: codex/character-consolidation.
 - Character consolidation: 60e548c. Gengar working checkpoint: 95817f8.
-- The user's latest character notes are recorded in CHARACTER_PRIORITIES.md.
+- Existing-fighter feedback is recorded in CHARACTER_PRIORITIES.md. New fighter
+  ideas and build passes go in the separate NEW_CHARACTERS.md list.
 - Workflow: simple delegated tasks, disjoint file ownership, one heavy job at
   a time, and saved checkpoints. The earlier launcher/scheduler proposal is
   superseded by the user's preference.
 
 ## Latest completed step
+
+Added a separate new-character list and standardized the repeated build process
+inside the existing character-development skill. A subagent wrote the reusable
+checklist: source/model research, functional baseline, custom moves and major
+animations, iterative attack/throw/animation refinement, then presentation polish.
+The user will provide new character names and concept notes in their next message;
+no names or new character packages have been invented.
+
+## Existing character notes
 
 Recorded the Gengar Lick visual issue, upward-movement idea, movement polish,
 and punch direction; four NFL Blitz team jerseys; Boris A-attack concerns and
@@ -26,11 +36,12 @@ No character assets or gameplay were changed in this step.
 
 ## Next action
 
-Start with a clear character task from the priority notes and delegate an
-independent task if useful. Gengar's extra red Lick structure is a concrete
-visual bug to investigate. Clarify who should move upward before implementing
-that separate Lick idea. Keep Boris's unspecified feel issues open for more
-user playtesting.
+Record the incoming character names and ideas in NEW_CHARACTERS.md, then delegate
+independent source searches and first-pass character work. Search for a model
+before building from scratch; use reversible defaults and retain source credits.
+Keep expensive programs serialized. Existing-fighter fixes remain in their
+priority file; Gengar's extra red Lick structure is a concrete visual bug, while
+who should move upward needs clarification before that separate change.
 
 For each implemented task, add changed files, verification, source commit,
 remaining manual checks, and the next action here. Keep verbose logs and
