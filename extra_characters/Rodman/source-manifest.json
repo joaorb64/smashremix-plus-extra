@@ -1,0 +1,13 @@
+{
+  "schema": "rodman-source-export-v1",
+  "source": "genuine Hangtime head textures with newly authored athlete geometry",
+  "source_lock_sha256": "c604b13fa1d805c645cf4ae452f4d105c7ede4c101d18dafe4b8bd1a7d28a70d",
+  "blend_sha256": "8e3396789f6abe86c513889054813461ba25acd8173c6bdee69c8cee69f163cb",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "main_sha256": "e6358a1ff21874bf1c9668f9969e55a4830682ee1764aa78123f21269d307394",
+  "character_sha256": "dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170",
+  "triangles": 1744,
+  "model_bytes": 111296,
+  "custom_basketball_moves_implemented": false,
+  "live_gameplay_verified": false
+}

@@ -56,8 +56,10 @@ may proceed in parallel while heavy programs take turns.
   If another Rodman/game model is used, record the actual source and the Hangtime
   adaptation separately.
 - Current pass: [original Hangtime head/color and dunk source containers acquired](docs/rodman-source-scout.md).
-  Head views and eight hair colors were decoded and inspected. An original
-  native-compatible basketball body is delegated; no Hangtime 3D mesh is claimed.
+  Head views and eight hair colors were decoded and inspected. A newly authored
+  body with genuine head textures exported at 1,744 triangles. Six checks and
+  [scoped ROM/checksum checks pass](docs/rodman-validation.md). Manual gameplay,
+  basketball mechanics and animation remain pending; no Hangtime 3D mesh is claimed.
 
 ### Zangief
 
@@ -86,7 +88,8 @@ may proceed in parallel while heavy programs take turns.
   These rankings do not assign every option to a fixed input.
 - Current pass: source/model research. Check suitable mythological game models
   and retain the actual game/design provenance. [Source scout](docs/mythological-fighter-source-scout.md)
-  found references but no usable human-form mesh archive yet.
+  found references but no usable human-form mesh archive yet. An original
+  spear/shield Irish-warrior baseline is delegated and owns the heavy turn.
 
 ### Achilles
 
@@ -109,7 +112,8 @@ may proceed in parallel while heavy programs take turns.
   since he has no supplied canonical fighting-game moveset.
 - Current pass: [appearance/model source research recorded](docs/mises-source-scout.md).
   Historical photo references are available; inspected model listings are paid
-  print assets, and no usable full-body mesh was acquired.
+  print assets, and no usable full-body mesh was acquired. One historical portrait
+  was acquired and inspected as an appearance reference.
 
 ## How to work this list
 

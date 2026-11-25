@@ -1,0 +1,84 @@
+{
+  "source": "https://github.com/historicalsource/nba-hangtime",
+  "revision": "7748fbae7bd695bc2316f48f08a3e2b848842850",
+  "exact_shipping_revision": "not established",
+  "asset_type": "Midway IMG sprite containers plus assembly/load-list references; no 3D mesh",
+  "decoded": {
+    "IMG/HDS9.IMG": "25 named Rodman head/color records exported and visually verified; RODMAN0 blank sentinel",
+    "IMG/ARC/DUNKS.IMG": false,
+    "IMG/ARC/NDUNKS5.IMG": false
+  },
+  "files": [
+    {
+      "path": "SRC/PLYRAT.ASM",
+      "local": "SRC_PLYRAT.ASM",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/PLYRAT.ASM",
+      "bytes": 85190,
+      "sha256": "ab889e7e944d2043366b04565549fe81254491f75b6e318a810d3911e7539766"
+    },
+    {
+      "path": "SRC/PLYRDSEQ.ASM",
+      "local": "SRC_PLYRDSEQ.ASM",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/PLYRDSEQ.ASM",
+      "bytes": 53248,
+      "sha256": "f240e5fb2d6451ea3e6488d0f91a401a34d96327372f0c07faa3f6aa965dbba6"
+    },
+    {
+      "path": "SRC/PLYRDSQ2.ASM",
+      "local": "SRC_PLYRDSQ2.ASM",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/PLYRDSQ2.ASM",
+      "bytes": 36830,
+      "sha256": "5af112b871bb1bf243ef7a61fa193f9fcba69afb71700bc53ba1dac84e36c800"
+    },
+    {
+      "path": "IMG/BBMUG.LOD",
+      "local": "IMG_BBMUG.LOD",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/BBMUG.LOD",
+      "bytes": 30836,
+      "sha256": "dfe6d7b11001252a5036be2d19df5d6f06db420206903ccd7b88229948226f0b"
+    },
+    {
+      "path": "IMG/BB7.LOD",
+      "local": "IMG_BB7.LOD",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/BB7.LOD",
+      "bytes": 22422,
+      "sha256": "2db1c6d9cb7c46cc57a9f033e2a45be0a66d3b5613fe874646f07d65ed1e6760"
+    },
+    {
+      "path": "IMG/BB8.LOD",
+      "local": "IMG_BB8.LOD",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/BB8.LOD",
+      "bytes": 10635,
+      "sha256": "9a9e0780b7d44742db43ae0ab95735c9fb91969dbc948a5dd5acb5c6dc0eaabe"
+    },
+    {
+      "path": "SRC/ARC/DUNKS.ASM",
+      "local": "SRC_ARC_DUNKS.ASM",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/ARC/DUNKS.ASM",
+      "bytes": 13691,
+      "sha256": "853c03db209a85654caf4063bb003673e36dfd53ea6bdf80c3bce6d94948975d"
+    },
+    {
+      "path": "IMG/HDS9.IMG",
+      "local": "IMG_HDS9.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/HDS9.IMG",
+      "bytes": 177064,
+      "sha256": "394ab4687dd717e0bf8f21c0d96dd19c48bc8d1ab6611d402d50f5b5ff069875"
+    },
+    {
+      "path": "IMG/ARC/DUNKS.IMG",
+      "local": "IMG_ARC_DUNKS.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/ARC/DUNKS.IMG",
+      "bytes": 466732,
+      "sha256": "b1a72bee45e19cecbd85be65801f8c453ae745fd8f509b6a4cd68cae724d82b9"
+    },
+    {
+      "path": "IMG/ARC/NDUNKS5.IMG",
+      "local": "IMG_ARC_NDUNKS5.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/ARC/NDUNKS5.IMG",
+      "bytes": 305406,
+      "sha256": "3e6589db1efdfb23b9e9d34e21f359aed5be4db4ff1770de06b7f6bc4da7cfb1"
+    }
+  ],
+  "decode_evidence": "head-extract.json and rodman-head-reference-sheet.png"
+}

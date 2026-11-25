@@ -1,0 +1,27 @@
+# Rodman: genuine Hangtime head with original basketball body, native gameplay baseline.
+offsets:
+  main: ["0164", "0000"]
+  character: ["0004", "A1A4"]
+definitions:
+  base_character: CAPTAIN
+  select_pose: 4
+name: "Dennis Rodman"
+num_costumes: 6
+files: ["0x0", "0x15E", "0x14D", "0x0"]
+tag_team_preloads: ["0x14D", "0x15E"]
+shield_pose: "0x14E"
+results:
+  name: "Dennis Rodman"
+  name_scale: 0.8
+  name_x: 32
+  wins_x: 174
+attributes:
+  # Mute donor actor voice while authentic Rodman audio is pending.
+  death_fgm: "02B7"
+  death_fgm_2: "02B7"
+  star_ko_fgm: "02B7"
+  damaged_fgm: "02B7"
+  attack_sfx_1: "02B7"
+  attack_sfx_2: "02B7"
+  attack_sfx_3: "02B7"
+  heavy_lift_fgm: "02B7"

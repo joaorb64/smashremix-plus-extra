@@ -49,15 +49,18 @@ signature moves are not represented as completed donor defaults.
   conversion and idle are exported: 1,894 triangles, 125,728-byte model. Six
   checks and the captured scoped ROM/SHA/CIC6103/native-boot audit pass. See
   docs/zangief-validation.md. SPD/lariat and manual gameplay remain pending.
-- Parent owns roster notes, shared integration, and commits. Rodman owns the
-  heavy source/export/build turn. Its genuine original Hangtime
-  heads and eight hair colors are decoded and inspected; the former Scorpion/
-  Mundo worker now owns Rodman's first-pass package and original basketball body.
-  No Hangtime 3D mesh is claimed. The former Sub-Zero/Zangief worker now owns
-  Cú Chulainn's first-pass package; light prep continues while Rodman builds.
+- Rodman: genuine original Hangtime heads and eight hair colors are decoded
+  and inspected. Original basketball body with genuine head textures exported
+  at 1,744 triangles, 111,296-byte model; editable packed scene is preserved.
+  Six checks and scoped ROM/SHA/CIC6103/source checks pass; see
+  docs/rodman-validation.md. No Hangtime 3D mesh is claimed. Manual gameplay,
+  basketball mechanics and custom animations remain pending.
+- Parent owns roster notes, shared integration, and commits. Cú Chulainn's
+  former Sub-Zero/Zangief worker now owns the heavy source/export/build turn.
   Cú Chulainn/Achilles source scout is recorded, without an acquired mesh.
-  Mises's appearance/model scout is saved in docs/mises-source-scout.md; no
-  full-body mesh acquired. No site challenge or disabled browser
+  Mises's appearance/model scout is saved in docs/mises-source-scout.md; one
+  historical portrait acquired and inspected, no full-body mesh acquired.
+  No site challenge or disabled browser
   setting is bypassed.
 
 ## Shared scoped-build repair
@@ -89,8 +92,10 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Finish Rodman's scoped build/capture, then give Cú Chulainn the next heavy turn.
-Scorpion/Sub-Zero/Dr. Mundo/Zangief source/export/scoped build checkpoints are saved.
+Finish Cú Chulainn's scoped build/capture; the former Rodman/Mundo/Scorpion
+worker will prepare Achilles next. Mises follows with an explicitly original
+historically referenced suited figure if no usable mesh appears.
+Scorpion/Sub-Zero/Dr. Mundo/Zangief/Rodman source/export/scoped build checkpoints are saved.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

@@ -18,8 +18,15 @@ Specific source-image links are the
 [1925 portrait](https://cdn.mises.org/publication/151668/en/pg117_2.gif),
 [fall 1964 photograph credited to David L. Jarrett](https://cdn.mises.org/publication/151668/en/pg129.gif),
 and [the memoir's final favorite portrait](https://cdn.mises.org/publication/151668/en/pg131_2.gif).
-Their captions were read; the GIFs were not downloaded or visually inspected in
-this scout. Preserve the photograph credit when adopting a reference or texture.
+The final portrait was downloaded and inspected: an older Mises in profile,
+combed-back light hair, prominent nose, dark suit, white shirt and dark tie,
+gesturing with both hands. The other two image links were not visually inspected.
+Preserve the photograph credit when adopting a reference or texture.
+
+The original 636×447 GIF (247,859 bytes), a PNG inspection copy and `source.json`
+remain in ignored `artifacts/mises/source`. Original GIF SHA-256:
+`e43e93bf242b576a43440a21c5a27048ac3bbf2c5dfeceb3991b036251f80bc7`.
+The favorite-portrait caption does not name its photographer; do not guess one.
 
 ## Model search
 

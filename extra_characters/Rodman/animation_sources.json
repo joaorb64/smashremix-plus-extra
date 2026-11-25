@@ -1,0 +1,22 @@
+{
+  "schema": "rodman-animation-sources-v1",
+  "gameplay": {
+    "mode": "inherited native CAPTAIN animations on unchanged native26 skeleton",
+    "custom_action_overrides": {},
+    "source_game_animations_imported": false
+  },
+  "authored_source_actions": {
+    "RODMAN_ARTICULATION_CHECK": {
+      "purpose": "offline native rig diagnostic only",
+      "installed_as_gameplay_animation": false
+    }
+  },
+  "signature_identity_targets": {
+    "basketball_handling": "pending",
+    "exaggerated_dunk": "required iconic identity; pending",
+    "rebounds": "required iconic identity; pending",
+    "on_fire_style": "pending",
+    "taunt_and_audio": "pending",
+    "source_sequences": "archived Hangtime PLYRDSEQ/PLYRDSQ2/ARC DUNKS; reference only"
+  }
+}

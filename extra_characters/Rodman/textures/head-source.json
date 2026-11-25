@@ -1,0 +1,239 @@
+{
+  "schema": "rodman-head-derivatives-v1",
+  "container_sha256": "394ab4687dd717e0bf8f21c0d96dd19c48bc8d1ab6611d402d50f5b5ff069875",
+  "origin": "Midway NBA Hangtime archived IMG; exact shipping revision not established",
+  "body_geometry": "new original athlete geometry; not extracted from Hangtime",
+  "applied_views": {
+    "front": "RODCLR2",
+    "side": "RODMAN3",
+    "back": "RODMAN1"
+  },
+  "runtime_derivative": "nearest opaque silhouette extension to32x64; original pixels preserved in head_reference",
+  "records": {
+    "RODCLR1": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANBP",
+      "palette_index": 4,
+      "payload_offset": 163160,
+      "flags": 4,
+      "rgba_sha256": "c8769415829b7ef7f1ab26aacb64ef3a4b7b5ab443ab4183163a54a0fbe268c0"
+    },
+    "RODCLR2": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 164048,
+      "flags": 4,
+      "rgba_sha256": "b9ed7e98be087cea1c602c462cac794821de77b5ce764b9fb77b6b8160f48b78"
+    },
+    "RODCLR3": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANKP",
+      "palette_index": 6,
+      "payload_offset": 164936,
+      "flags": 4,
+      "rgba_sha256": "c80f0f58d70913bc9a43c29c1661d9064af4333453e8ec4b6e4bd38ecd3c65a0"
+    },
+    "RODCLR4": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANOP",
+      "palette_index": 7,
+      "payload_offset": 165824,
+      "flags": 4,
+      "rgba_sha256": "ae6b5decfb86c52348ac10743527dee92fe844e1fc621c5d846b68507a759358"
+    },
+    "RODCLR5": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANPP",
+      "palette_index": 8,
+      "payload_offset": 166712,
+      "flags": 4,
+      "rgba_sha256": "94f8d9c512acc9dee4a62a3c01bd4938c1fc7b0a8aee9ba9170f73c5b4130206"
+    },
+    "RODCLR6": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANRP",
+      "palette_index": 9,
+      "payload_offset": 167600,
+      "flags": 4,
+      "rgba_sha256": "b2d996efc31983faf59195963e6d9f6a44a9e493ba90a757fa262bbf13c7be7d"
+    },
+    "RODCLR7": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANWP",
+      "palette_index": 10,
+      "payload_offset": 168488,
+      "flags": 4,
+      "rgba_sha256": "edb9dc3c13a446da45ec625ed2d16b88ca3247818cd3b9da50829dfc7d9c5971"
+    },
+    "RODCLR8": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANYP",
+      "palette_index": 11,
+      "payload_offset": 169376,
+      "flags": 4,
+      "rgba_sha256": "eb1cbbe0aa7f41486e4a41daeee2229126c4a04769b85c35ea97dbb530fdabbc"
+    },
+    "RODMAN0": {
+      "width": 3,
+      "height": 2,
+      "palette": "RODMAN_F",
+      "palette_index": 20,
+      "payload_offset": 116592,
+      "flags": 0,
+      "rgba_sha256": "1c7e632fb23178b1e38fcb2367f686339e750380bd760bf4ad4f92361937165b"
+    },
+    "RODMAN1": {
+      "width": 23,
+      "height": 33,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 116600,
+      "flags": 0,
+      "rgba_sha256": "068e4ecd358c2c1d4e8d982c752f17afafc200d60447fbc28e0b6439b217a3fc"
+    },
+    "RODMAN10": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 117392,
+      "flags": 0,
+      "rgba_sha256": "abe2418a9c798597dc166aa40acdc066f36846b779e05de68f2f4536ac05c668"
+    },
+    "RODMAN11": {
+      "width": 21,
+      "height": 21,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 118280,
+      "flags": 0,
+      "rgba_sha256": "0aa0c0487811b08ea81e9f355634777ab59bf4f54f87ad5013c1cbd3494706f4"
+    },
+    "RODMAN12": {
+      "width": 34,
+      "height": 33,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 118784,
+      "flags": 0,
+      "rgba_sha256": "e8cedd3380f2bcce38c1b1d5fa4157eabfe558255d3a7a2539a502ed3571a63b"
+    },
+    "RODMAN13": {
+      "width": 34,
+      "height": 33,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 119972,
+      "flags": 0,
+      "rgba_sha256": "857fd4e7ce9a566542e8b5b19815337622d697fa1b036f57be64f8309b2f6aa1"
+    },
+    "RODMAN14": {
+      "width": 32,
+      "height": 32,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 121160,
+      "flags": 0,
+      "rgba_sha256": "51355cdc679e3ddd4a6cdd8296509299b8eac4ef05f1035cabdd43cac3de36e9"
+    },
+    "RODMAN15": {
+      "width": 23,
+      "height": 32,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 122184,
+      "flags": 0,
+      "rgba_sha256": "0a44773945a8d3d0ff95f6ce553376eb567f96d861679158605e79f8db6c5d01"
+    },
+    "RODMAN16": {
+      "width": 34,
+      "height": 30,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 122952,
+      "flags": 0,
+      "rgba_sha256": "ffed0c7d3d3caffbfaa96abf0ea20756f2275873749c361c8960af869adc5edd"
+    },
+    "RODMAN2": {
+      "width": 27,
+      "height": 34,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 124032,
+      "flags": 0,
+      "rgba_sha256": "79fc7e3fdcbc54dba686c056757e56947383ee2c4bf8f25cdb43ee551e5a36c0"
+    },
+    "RODMAN3": {
+      "width": 30,
+      "height": 34,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 124984,
+      "flags": 0,
+      "rgba_sha256": "bbadd9518eec97cb39fddf690ccb9e6211d045b9f91f0edc8cd51154a65e2897"
+    },
+    "RODMAN4": {
+      "width": 26,
+      "height": 35,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 126072,
+      "flags": 0,
+      "rgba_sha256": "8964e4c2c6b9eca3b5675553635f291516bfa5ebfb84080b9df23653e1cf5075"
+    },
+    "RODMAN5": {
+      "width": 23,
+      "height": 37,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 127052,
+      "flags": 0,
+      "rgba_sha256": "b9ed7e98be087cea1c602c462cac794821de77b5ce764b9fb77b6b8160f48b78"
+    },
+    "RODMAN6": {
+      "width": 31,
+      "height": 30,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 127940,
+      "flags": 0,
+      "rgba_sha256": "06d97ab3458d1857c1e722d2698ff9f51cac6fc008c2a65c116f271e5bc14417"
+    },
+    "RODMAN7": {
+      "width": 32,
+      "height": 35,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 128900,
+      "flags": 0,
+      "rgba_sha256": "3d3174fcdf83ec2233f665fb7e6201cc798503d3fcd756a5d0b3de333220e9c3"
+    },
+    "RODMAN8": {
+      "width": 33,
+      "height": 34,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 130020,
+      "flags": 0,
+      "rgba_sha256": "e401fa3cf6ff44fabd37e55464926a1654f8ffc516f27f540354683a36271ed3"
+    },
+    "RODMAN9": {
+      "width": 27,
+      "height": 35,
+      "palette": "RODMANGP",
+      "palette_index": 5,
+      "payload_offset": 131244,
+      "flags": 0,
+      "rgba_sha256": "0e1c7962781ad0cb2f2811820b284ec6b53de41d6c8f06348b2ba69d20b181d6"
+    }
+  }
+}
