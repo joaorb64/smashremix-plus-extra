@@ -1,0 +1,65 @@
+# Add DrMundo to the existing Falcon dispatch hooks. Every other fighter
+# retains its current branch or native fallback; no identity is substituted.
+drmundo-falcon-kick-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E2C4\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'drmundo_select_kick:'
+    - 'lli     t1, Character.id.DRMUNDO'
+    - 'li      a0, DrMundoFalcon.kick_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+drmundo-falcon-punch-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E2EC\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'drmundo_select_punch:'
+    - 'lli     t1, Character.id.DRMUNDO'
+    - 'li      a0, DrMundoFalcon.punch_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+drmundo-falcon-entry-resource:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+a0,\s*0x8012E6A4\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'drmundo_select_entry:'
+    - 'lli     t1, Character.id.DRMUNDO'
+    - 'li      a0, DrMundoFalcon.entry_anim_struct'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+drmundo-falcon-entry-file:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*li\s+s2,\s*0x8013103C\b'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'drmundo_select_entry_file:'
+    - 'lli     t1, Character.id.DRMUNDO'
+    - 'li      s2, Character.DRMUNDO_file_7_ptr'
+    - 'beq     t0, t1, _end'
+    - 'nop'
+
+drmundo-falcon-punch-joint:
+  path: 'src/captainshared.asm'
+  type: BeforeFirst
+  where: '^\s*lw\s+v1,\s*0x0960\(a0\)'
+  prefix: '        '
+  suffix: "\n        "
+  line:
+    - 'drmundo_select_punch_joint:'
+    - 'lli     at, Character.id.DRMUNDO'
+    - 'beq     a1, at, _end'
+    - 'lw      v1, 0x0928(a0) // native engine joint 16 = hand.R; 0x8E8 + 4*16'

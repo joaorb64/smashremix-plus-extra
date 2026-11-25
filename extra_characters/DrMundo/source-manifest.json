@@ -1,0 +1,132 @@
+{
+  "schema": "drmundo-source-export-v1",
+  "source": "Riot League of Legends patch15.8 SKN geometry and diffuse textures",
+  "source_lock_sha256": "7dbd7f7bc8501115c5a6236edb6db4474a22ddd52b9d99f0555d2d8839a42c0a",
+  "blend_sha256": "d883969510abd64d731250f0d65a27b672044433a888a2dffb16c343ab67aa60",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "main_sha256": "d7482bd020535e05bd2c1754e9eab33986cc89ca95282e6dce05613b533f3548",
+  "character_sha256": "738a773ba364546ba7885bd9113739f293937420bde4e89b11493250d9df57ec",
+  "triangles": 2130,
+  "model_bytes": 169816,
+  "import_report": {
+    "source_ranges": [
+      "BodyNormal",
+      "Body",
+      "Weapon",
+      "Bag"
+    ],
+    "hidden_ranges": [
+      "BagProps",
+      "BodyUlt",
+      "Clipboard",
+      "L_Capacitor",
+      "L_CapacitorUlt",
+      "R_Capacitor",
+      "R_CapacitorUlt",
+      "ToeTag",
+      "Tongue",
+      "WeaponUlt"
+    ],
+    "source_visible_triangles": 15506,
+    "reduction": [
+      {
+        "owner": "spine",
+        "source_triangles": 3028,
+        "reduced_triangles": 312
+      },
+      {
+        "owner": "upper_arm.L",
+        "source_triangles": 489,
+        "reduced_triangles": 50
+      },
+      {
+        "owner": "pelvis",
+        "source_triangles": 701,
+        "reduced_triangles": 72
+      },
+      {
+        "owner": "forearm.R",
+        "source_triangles": 620,
+        "reduced_triangles": 64
+      },
+      {
+        "owner": "upper_arm.R",
+        "source_triangles": 495,
+        "reduced_triangles": 51
+      },
+      {
+        "owner": "hand.R",
+        "source_triangles": 698,
+        "reduced_triangles": 72
+      },
+      {
+        "owner": "hand.L",
+        "source_triangles": 704,
+        "reduced_triangles": 73
+      },
+      {
+        "owner": "forearm.L",
+        "source_triangles": 194,
+        "reduced_triangles": 20
+      },
+      {
+        "owner": "shin.R",
+        "source_triangles": 472,
+        "reduced_triangles": 49
+      },
+      {
+        "owner": "foot.R",
+        "source_triangles": 1055,
+        "reduced_triangles": 109
+      },
+      {
+        "owner": "thigh.L",
+        "source_triangles": 396,
+        "reduced_triangles": 41
+      },
+      {
+        "owner": "shin.L",
+        "source_triangles": 191,
+        "reduced_triangles": 20
+      },
+      {
+        "owner": "foot.L",
+        "source_triangles": 400,
+        "reduced_triangles": 41
+      },
+      {
+        "owner": "head",
+        "source_triangles": 3683,
+        "reduced_triangles": 380
+      },
+      {
+        "owner": "neck",
+        "source_triangles": 8,
+        "reduced_triangles": 8
+      },
+      {
+        "owner": "thigh.R",
+        "source_triangles": 482,
+        "reduced_triangles": 50
+      },
+      {
+        "owner": "hand.R",
+        "source_triangles": 920,
+        "reduced_triangles": 95
+      },
+      {
+        "owner": "pelvis",
+        "source_triangles": 970,
+        "reduced_triangles": 99
+      }
+    ],
+    "clipped_triangles": 2184,
+    "quantization_degenerates_removed": 54,
+    "native_triangles": 2130,
+    "source_skl_available": false,
+    "fit": "recorded first-pass rigid anatomy calibration"
+  },
+  "custom_cleaver_implemented": false,
+  "custom_regeneration_implemented": false,
+  "live_gameplay_verified": false
+}

@@ -39,14 +39,20 @@ signature moves are not represented as completed donor defaults.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
   identity manifest are in scripts/drmundo; sources remain in ignored artifacts.
-  Native conversion is delegated to the former Scorpion worker.
+  Editable actual-source conversion and matched native export are complete:
+  2,130 triangles, 169,816-byte model. Six checks pass; the scoped ROM, source
+  hashes and captured CIC6103 checksum are verified. See
+  docs/drmundo-validation.md. Rough anatomy/seams/clothing, manual gameplay and
+  custom bonesaw/regeneration/acting remain pending.
 - Zangief: actual OBJ/MTL/BMP archive acquired and extracted from CadNav. Source
   page/readme and hashes retained; exact game/ripper remain unverified. Native
   conversion is delegated to the former Sub-Zero worker.
-- Parent owns roster notes, shared integration, and commits. Dr. Mundo now owns
-  the heavy import/export turn; Zangief is next. Rodman's genuine original
-  Hangtime head/color/dunk containers are acquired but not decoded; no 3D mesh
-  claimed. Cú Chulainn/Achilles source scout is recorded, without an acquired
+- Parent owns roster notes, shared integration, and commits. Zangief owns the
+  heavy scoped-build turn; its actual-source model exported and its stock icon
+  was corrected to the CI4 palette budget. Rodman's genuine original Hangtime
+  heads and eight hair colors are decoded and inspected; the former Scorpion/
+  Mundo worker now owns Rodman's first-pass package and original basketball body.
+  No Hangtime 3D mesh is claimed. Cú Chulainn/Achilles source scout is recorded, without an acquired
   mesh. Mises remains in source research. No site challenge or disabled browser
   setting is bypassed.
 
@@ -79,8 +85,8 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Fit/export and verify Dr. Mundo, then Zangief, then continue down the new-character
-list. Scorpion/Sub-Zero source/export/scoped build checkpoints are saved.
+Finish Zangief's scoped build/capture, then give Rodman the next heavy turn.
+Scorpion/Sub-Zero/Dr. Mundo source/export/scoped build checkpoints are saved.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

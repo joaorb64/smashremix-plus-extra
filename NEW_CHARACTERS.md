@@ -38,11 +38,15 @@ may proceed in parallel while heavy programs take turns.
   faithful to the character and record them.
 - Source model and textures obtained from [CommunityDragon's pinned game archive](https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/).
   Reproducer: `scripts/drmundo/fetch_sources.py`; source files stay in ignored
-  `artifacts/drmundo/source`. Actual source mesh conversion is still pending.
+  `artifacts/drmundo/source`. Actual source mesh conversion and matched native
+  export are complete.
 - Signature research: [Riot's ability reference](https://www.leagueoflegends.com/en-au/champions/drmundo/)
   lists Infected Bonesaw, Heart Zapper, Blunt Force Trauma, and Maximum Dosage.
   Preserve his cleaver and regeneration identity while choosing Smash inputs.
-- Current pass: source acquired; native model conversion delegated.
+- Current pass: editable actual-mesh first pass, 2,130 triangles; six source/
+  package checks and [scoped ROM/checksum checks pass](docs/drmundo-validation.md).
+  Manual gameplay, anatomy refinement, custom bonesaw/regeneration and acting
+  remain pending.
 
 ### Dennis Rodman — NBA Hangtime
 
@@ -52,8 +56,8 @@ may proceed in parallel while heavy programs take turns.
   If another Rodman/game model is used, record the actual source and the Hangtime
   adaptation separately.
 - Current pass: [original Hangtime head/color and dunk source containers acquired](docs/rodman-source-scout.md).
-  Decode/reference inspection and a native 3D body are still pending; no
-  Hangtime 3D mesh is claimed.
+  Head views and eight hair colors were decoded and inspected. An original
+  native-compatible basketball body is delegated; no Hangtime 3D mesh is claimed.
 
 ### Zangief
 

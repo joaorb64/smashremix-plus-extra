@@ -1,0 +1,26 @@
+{
+  "schema": "drmundo-model-sources-v1",
+  "source_game": "League of Legends",
+  "asset_creator": "Riot Games",
+  "source_distribution": "CommunityDragon extracted game assets, pinned patch15.8",
+  "base_url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/",
+  "source_lock": "scripts/drmundo/source-lock.json",
+  "mesh": "drmundo_base.skn",
+  "mesh_sha256": "a3708ac368437f01726072e3e95afab01208db8f0e2c6ab25c264c60a2b0b8dc",
+  "source_ranges_visible": ["BodyNormal", "Body", "Weapon", "Bag"],
+  "visibility_reference": "skin0.bin.json SkinMeshProperties.initialSubmeshToHide",
+  "diffuse_sources": ["drmundo_base_tx_cm.png", "drmundo_base_weapon_tx_cm.png"],
+  "source_skeleton": {
+    "reference": "ASSETS/Characters/DrMundo/Skins/Base/DrMundo_Base.skl",
+    "acquired": false,
+    "status": "Direct pinned public URL returned404. Original bone names and source animations are not claimed."
+  },
+  "native_fit": "Recorded first-pass source influence/anatomy mapping to an unchanged native26 Falcon rig",
+  "processing": "Retain visible base geometry; reduce triangles by rigid body region; downsample original diffuse maps and clip UVs into native32x32 tiles; reposition detached original bonesaw to native hand.R",
+  "is_procedural_character_proxy": false,
+  "references": [
+    "https://wiki.leaguetoolkit.dev/reference/file-formats/skn/",
+    "https://wiki.leaguetoolkit.dev/reference/file-formats/skl/",
+    "https://www.leagueoflegends.com/en-au/champions/drmundo/"
+  ]
+}

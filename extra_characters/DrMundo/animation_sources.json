@@ -1,0 +1,20 @@
+{
+  "schema": "drmundo-animation-sources-v1",
+  "gameplay": {
+    "mode": "inherited native CAPTAIN animations on the unchanged native26 skeleton",
+    "custom_action_overrides": {},
+    "source_game_animations_imported": false
+  },
+  "authored_source_actions": {
+    "MUNDO_ARTICULATION_CHECK": {
+      "purpose": "offline native rig diagnostic only",
+      "installed_as_gameplay_animation": false
+    }
+  },
+  "signature_identity_targets": {
+    "infected_bonesaw_cleaver_projectile": "required iconic move; pending",
+    "maximum_dosage_regeneration": "required iconic identity; pending",
+    "mad_physician_acting_and_taunt": "pending",
+    "official_reference": "https://www.leagueoflegends.com/en-au/champions/drmundo/"
+  }
+}
