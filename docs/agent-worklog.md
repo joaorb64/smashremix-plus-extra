@@ -10,6 +10,11 @@
 - Workflow: simple delegated tasks, disjoint file ownership, one heavy job at
   a time, and saved checkpoints. The earlier launcher/scheduler proposal is
   superseded by the user's preference.
+- Current continuation: user requested more development and watchable animation
+  GIFs. Scorpion worker owns the first spear/pull/callout pass; Sub-Zero worker
+  owns ice-shot/freeze integration. Parent owns shared notes, preview tooling,
+  heavy-job turns and commits. An initial short render turn produces existing
+  Gengar/Blitz animation previews; new signature animations follow when ready.
 
 ## Latest completed step
 
@@ -37,8 +42,11 @@ signature moves are not represented as completed donor defaults.
   Manual gameplay and ice projectile/freezing remain pending;
   assigning a blue visual or native ice element alone does not implement freeze.
   Pinned `smashremix/src/Damage.asm` maps element 0x5 to NORMAL in its damage
-  handler table and calls ice mostly unfinished/removed; custom freeze/status
-  handling needs its own implementation and cleanup.
+  handler table and calls ice mostly unfinished/removed. Follow-up inspection
+  found the existing shared `extra_imports/Freeze.asm` hook, which implements
+  actual freeze/thaw, immunity, mash escape and cleanup. The ice projectile
+  should use that existing contract, verify its scoped inclusion and threshold,
+  and preserve lifecycle handling rather than duplicating the status system.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
   identity manifest are in scripts/drmundo; sources remain in ignored artifacts.

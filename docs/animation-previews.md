@@ -1,0 +1,46 @@
+# Animation previews
+
+These GIFs show saved character animation, not emulator footage. Collision,
+projectile behavior, movement physics and live gameplay acceptance are separate
+checks. Renders and GIFs stay in ignored `artifacts/animation-previews`.
+
+## Existing animation first look
+
+`artifacts/animation-previews/20261125-first-look/` contains:
+
+- `gengar-color.gif`: Gengar's existing 120-tick taunt, sampled every four ticks
+  from the exported binary with `preview_gengar_ghost_animations.py`. The render
+  uses the existing decoded costume-zero portrait textures. Its original scene
+  hash still matches the pose book. The earlier white-texture render is unused.
+- `blitz.gif`: Blitz's existing 34-tick Neutral B throw, sampled every two ticks
+  from `BLITZ_NSP_GROUND` in the saved scene using `blitz/render_preview.py`.
+  The held football follows the saved show/release markers. The flying projectile
+  is not rendered by that character-animation preview.
+
+Both GIFs were checked for multiple distinct frames and their contact sheets
+were visually inspected. They run at the recorded 60-Hz source timing, with a
+brief final-pose pause. The GIF JSON sidecars identify exact source render
+manifests, source frames, hashes and timing; full PNGs/logs remain alongside them.
+
+## Saved Action previews
+
+`scripts/render_action_preview.py` reads an existing native humanoid scene and
+Action without saving it. It frames the entire sequence with one fixed camera,
+uses CPU Cycles with two threads, and checks that the source scene hash stayed
+unchanged. Run Blender through the existing `scripts/heavy_resource.py` lease;
+do not nest wrappers or overlap another heavy job.
+
+Then assemble the render manifest with the existing locked Python:
+
+```powershell
+& .\.venv\Scripts\python.exe scripts/make_preview_gif.py `
+  --manifest artifacts/example/preview-manifest.json `
+  --clip SAVED_ACTION_NAME --title 'Character - move' `
+  --output artifacts/example/move.gif
+```
+
+The assembler adds labels and a shared GIF palette. It does not invent poses,
+effects or physics. Its contact sheet and provenance JSON are saved beside
+the GIF. Character-specific rendering helpers should continue to handle native
+binary playback and display-part visibility where those differ from a saved
+humanoid Action.
