@@ -3,6 +3,14 @@
 </p>
 
 # Extra content build system
+
+The local character projects now live together in this checkout:
+[Gengar](extra_characters/Gengar/README.md),
+[Boris](extra_characters/Boris/README.md),
+[Skellington](extra_characters/Skellington/README.md), and
+[NFL Blitz](extra_characters/Blitz/README.md).
+See [character locations, build tools, and consolidation history](docs/character-consolidation.md).
+
 - **NOTE: This is not an official update to "Smash Remix" This is only a tool to add fan content to the game. The patches we provide are a community effort of new content all in one patch.**  
 - If you would like to download our newest patch, please go here: [Latest Release](https://github.com/joaorb64/smashremix-plus-extra/releases)
   - After you have downloaded our patch, you can use [this patcher](https://kotcrab.github.io/xdelta-wasm/) to create the rom. 

@@ -1,0 +1,90 @@
+{
+  "schema": "blitz-generated-move-inventory-v1",
+  "generated_report_only": true,
+  "regenerate": "python -m scripts.blitz.moves --write-inventories",
+  "authority": "Saved Blender Action markers own timing; scripts/blitz/moves.py owns native contact and physics tuning. This file is an authoring inventory, not an editable input.",
+  "moves": {
+    "NSP_GROUND": {
+      "action": "BLITZ_NSP_GROUND",
+      "native_action": "0xe4",
+      "source_action": "SOURCE_THROW_BALL",
+      "authoring_duration_ticks": 34,
+      "authoring_markers": {
+        "BALL_SHOW": 2,
+        "BALL_RELEASE": 12,
+        "BALL_HIDE": 13
+      }
+    },
+    "NSP_AIR": {
+      "action": "BLITZ_NSP_AIR",
+      "native_action": "0xe5",
+      "source_action": "SOURCE_THROW_BALL",
+      "authoring_duration_ticks": 34,
+      "authoring_markers": {
+        "BALL_SHOW": 2,
+        "BALL_RELEASE": 12,
+        "BALL_HIDE": 13
+      }
+    },
+    "USP_GROUND": {
+      "action": "BLITZ_USP_GROUND",
+      "native_action": "0xeb",
+      "source_action": "SOURCE_CATCH_LEAP",
+      "authoring_duration_ticks": 40,
+      "authoring_markers": {
+        "LAUNCH": 7,
+        "HIT_1_ON": 10,
+        "HIT_1_OFF": 26
+      }
+    },
+    "USP_AIR": {
+      "action": "BLITZ_USP_AIR",
+      "native_action": "0xee",
+      "source_action": "SOURCE_CATCH_LEAP",
+      "authoring_duration_ticks": 40,
+      "authoring_markers": {
+        "LAUNCH": 7,
+        "HIT_1_ON": 10,
+        "HIT_1_OFF": 26
+      }
+    },
+    "DSP_GROUND": {
+      "action": "BLITZ_DSP_GROUND",
+      "native_action": "0xe6",
+      "source_action": "SOURCE_SPEAR_TACKLE",
+      "authoring_duration_ticks": 46,
+      "authoring_markers": {
+        "LAUNCH": 9,
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 25,
+        "BRAKE": 26
+      }
+    },
+    "DSP_AIR": {
+      "action": "BLITZ_DSP_AIR",
+      "native_action": "0xe7",
+      "source_action": "SOURCE_SPEAR_TACKLE",
+      "authoring_duration_ticks": 46,
+      "authoring_markers": {
+        "LAUNCH": 9,
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 25,
+        "BRAKE": 26
+      }
+    },
+    "FALL_SPECIAL": {
+      "action": "BLITZ_FALL_SPECIAL",
+      "native_action": "0x3a",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 20,
+      "authoring_markers": {}
+    },
+    "LANDING_SPECIAL": {
+      "action": "BLITZ_LANDING_SPECIAL",
+      "native_action": "0x3b",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    }
+  }
+}

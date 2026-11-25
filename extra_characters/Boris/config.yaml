@@ -1,0 +1,44 @@
+# Generated native donor baseline; model export may update offsets.
+offsets:
+  main: ["0164", "0000"]
+  character: ["0004", "A1A4"]
+definitions:
+  base_character: CAPTAIN
+  select_pose: 4
+name: "Boris"
+announcer_fgm: "7FF0"
+num_costumes: 6
+files: [["bullet", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
+# Own bullet data and retain native support for other specials/entry/swaps.
+tag_team_preloads: ["bullet", "0x14D", "0x15E"]
+shield_pose: "0x14E"
+sounds:
+  "7FF0": i_am_invincible
+sounds_special:
+  "7FF0":
+    sample_rate: 16000
+    fgm_type: VOICE
+    reverb: 0
+    length: -1
+# Boris's less athletic movement: 40% below Falcon's run/dash speed,
+# lower jump launch, gentler air control and a shorter running pivot.
+# Native input windows, jumpsquat/landing timing and weight stay intact.
+attributes:
+  walk_speed_multi: 0.28
+  run_speed: 45.0
+  dash_speed: 48.0
+  jump_vel_x: 0.26
+  jump_height_multi: 0.9
+  base_jump_height: 22.0
+  aerial_jump_vel_x: 0.28
+  aerial_jump_height: 0.85
+  aerial_acceleration: 0.03
+  aerial_speed_max_x: 25.0
+  gravity: 3.6
+  max_fall_speed: 60.0
+  fast_fall_speed: 90.0
+results:
+  name: "Boris"
+  name_scale: 0.8
+  name_x: 32
+  wins_x: 174

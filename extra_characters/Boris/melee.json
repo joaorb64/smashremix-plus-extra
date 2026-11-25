@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "reference": "Naturally fitted Slapper palm/fingers; wrist seam remains fitted. Move size 2/4 and legacy mesh IDs are presentation classes; hand_scales owns actual linear scale.",
+  "unchanged_empty_actions": [
+    203,
+    205,
+    214,
+    217,
+    218
+  ],
+  "moves": [
+    {
+      "slot": "JAB1",
+      "action": "BORIS_JAB1",
+      "actions": [
+        190
+      ],
+      "size": 2,
+      "family": "jab",
+      "loop": false,
+      "duration": 22,
+      "markers": {
+        "HIT_1_ON": 5,
+        "HIT_1_OFF": 9,
+        "CHAIN_OPEN": 9
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 3,
+          "angle": 361,
+          "kbg": 20,
+          "bkb": 0,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "JAB2",
+      "action": "BORIS_JAB2",
+      "actions": [
+        191
+      ],
+      "size": 2,
+      "family": "jab",
+      "loop": false,
+      "duration": 20,
+      "markers": {
+        "HIT_1_ON": 4,
+        "HIT_1_OFF": 8,
+        "CHAIN_OPEN": 11
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "left",
+          "damage": 3,
+          "angle": 361,
+          "kbg": 20,
+          "bkb": 0,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "JAB3",
+      "action": "BORIS_JAB3",
+      "actions": [
+        220
+      ],
+      "size": 2,
+      "family": "jab",
+      "loop": false,
+      "duration": 32,
+      "markers": {
+        "HIT_1_ON": 5,
+        "HIT_1_OFF": 10,
+        "CHAIN_OPEN": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 5,
+          "angle": 65,
+          "kbg": 20,
+          "bkb": 0,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "RAPID_START",
+      "action": "BORIS_RAPID_START",
+      "actions": [
+        221
+      ],
+      "size": 2,
+      "family": "rapid_start",
+      "loop": false,
+      "duration": 6,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "RAPID_LOOP",
+      "action": "BORIS_RAPID_LOOP",
+      "actions": [
+        222
+      ],
+      "size": 2,
+      "family": "rapid",
+      "loop": true,
+      "duration": 16,
+      "markers": {
+        "HIT_1_ON": 3,
+        "HIT_1_OFF": 5,
+        "HIT_2_ON": 10,
+        "HIT_2_OFF": 12,
+        "LOOP_CHECK": 14
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 2,
+          "angle": 361,
+          "kbg": 20,
+          "bkb": 0,
+          "fkb": 20,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "HIT_2_ON",
+          "off": "HIT_2_OFF",
+          "hand": "left",
+          "damage": 2,
+          "angle": 361,
+          "kbg": 20,
+          "bkb": 0,
+          "fkb": 20,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "RAPID_END",
+      "action": "BORIS_RAPID_END",
+      "actions": [
+        223
+      ],
+      "size": 2,
+      "family": "rapid_end",
+      "loop": false,
+      "duration": 9,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "DASH_ATTACK",
+      "action": "BORIS_DASH_ATTACK",
+      "actions": [
+        192
+      ],
+      "size": 2,
+      "family": "dash",
+      "loop": false,
+      "duration": 40,
+      "markers": {
+        "HIT_1_ON": 6,
+        "HIT_1_OFF": 14
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 10,
+          "angle": 65,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "FTILT_HIGH",
+      "action": "BORIS_FTILT_HIGH",
+      "actions": [
+        193
+      ],
+      "size": 2,
+      "family": "forward_tilt",
+      "loop": false,
+      "duration": 30,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 12,
+          "angle": 50,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": 30,
+      "native_flags": 0
+    },
+    {
+      "slot": "FTILT_MIDHIGH",
+      "action": "BORIS_FTILT_MIDHIGH",
+      "actions": [
+        194
+      ],
+      "size": 2,
+      "family": "forward_tilt",
+      "loop": false,
+      "duration": 30,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 11,
+          "angle": 40,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": 15,
+      "native_flags": 0
+    },
+    {
+      "slot": "FTILT",
+      "action": "BORIS_FTILT",
+      "actions": [
+        195
+      ],
+      "size": 2,
+      "family": "forward_tilt",
+      "loop": false,
+      "duration": 30,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 10,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": 0,
+      "native_flags": 0
+    },
+    {
+      "slot": "FTILT_MIDLOW",
+      "action": "BORIS_FTILT_MIDLOW",
+      "actions": [
+        196
+      ],
+      "size": 2,
+      "family": "forward_tilt",
+      "loop": false,
+      "duration": 30,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 10,
+          "angle": 30,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": -15,
+      "native_flags": 0
+    },
+    {
+      "slot": "FTILT_LOW",
+      "action": "BORIS_FTILT_LOW",
+      "actions": [
+        197
+      ],
+      "size": 2,
+      "family": "forward_tilt",
+      "loop": false,
+      "duration": 30,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 9,
+          "angle": 25,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": -30,
+      "native_flags": 0
+    },
+    {
+      "slot": "UTILT",
+      "action": "BORIS_UTILT",
+      "actions": [
+        199
+      ],
+      "size": 2,
+      "family": "up_tilt",
+      "loop": false,
+      "duration": 40,
+      "markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 17
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "left",
+          "damage": 11,
+          "angle": 90,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "DTILT",
+      "action": "BORIS_DTILT",
+      "actions": [
+        201
+      ],
+      "size": 2,
+      "family": "down_tilt",
+      "loop": false,
+      "duration": 31,
+      "markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 16
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 9,
+          "angle": 30,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "FSMASH_HIGH",
+      "action": "BORIS_FSMASH_HIGH",
+      "actions": [
+        202
+      ],
+      "size": 4,
+      "family": "forward_smash",
+      "loop": false,
+      "duration": 62,
+      "markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 24
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 19,
+          "angle": 361,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": 25,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "FSMASH",
+      "action": "BORIS_FSMASH",
+      "actions": [
+        204
+      ],
+      "size": 4,
+      "family": "forward_smash",
+      "loop": false,
+      "duration": 62,
+      "markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 24
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 18,
+          "angle": 361,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": 0,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "FSMASH_LOW",
+      "action": "BORIS_FSMASH_LOW",
+      "actions": [
+        206
+      ],
+      "size": 4,
+      "family": "forward_smash",
+      "loop": false,
+      "duration": 62,
+      "markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 24
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 17,
+          "angle": 361,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "pitch_degrees": -25,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "USMASH",
+      "action": "BORIS_USMASH",
+      "actions": [
+        207
+      ],
+      "size": 4,
+      "family": "up_smash",
+      "loop": false,
+      "duration": 46,
+      "markers": {
+        "HIT_1_ON": 10,
+        "HIT_1_OFF": 18
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "left",
+          "damage": 18,
+          "angle": 90,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "DSMASH",
+      "action": "BORIS_DSMASH",
+      "actions": [
+        208
+      ],
+      "size": 4,
+      "family": "down_smash",
+      "loop": false,
+      "duration": 50,
+      "markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 13,
+        "HIT_2_ON": 19,
+        "HIT_2_OFF": 24
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 16,
+          "angle": 35,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "HIT_2_ON",
+          "off": "HIT_2_OFF",
+          "hand": "left",
+          "damage": 14,
+          "angle": 35,
+          "kbg": 100,
+          "bkb": 25,
+          "fkb": 0,
+          "radius": 78,
+          "offset": [
+            65,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "NAIR",
+      "action": "BORIS_NAIR",
+      "actions": [
+        209
+      ],
+      "size": 2,
+      "family": "neutral_air",
+      "loop": false,
+      "duration": 50,
+      "markers": {
+        "HIT_1_ON": 5,
+        "HIT_1_OFF": 9,
+        "HIT_2_ON": 9,
+        "HIT_2_OFF": 34,
+        "LANDING_ON": 4,
+        "LANDING_OFF": 36
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 7,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "HIT_2_ON",
+          "off": "HIT_2_OFF",
+          "hand": "right",
+          "damage": 5,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "landing_rate": 50,
+      "native_flags": 0
+    },
+    {
+      "slot": "FAIR",
+      "action": "BORIS_FAIR",
+      "actions": [
+        210
+      ],
+      "size": 2,
+      "family": "forward_air",
+      "loop": false,
+      "duration": 45,
+      "markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 15,
+        "LANDING_ON": 7,
+        "LANDING_OFF": 29
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 12,
+          "angle": 45,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "landing_rate": 50,
+      "native_flags": 0
+    },
+    {
+      "slot": "BAIR",
+      "action": "BORIS_BAIR",
+      "actions": [
+        211
+      ],
+      "size": 2,
+      "family": "back_air",
+      "loop": false,
+      "duration": 36,
+      "markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 15,
+        "LANDING_ON": 7,
+        "LANDING_OFF": 29
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "left",
+          "damage": 12,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "landing_rate": 100,
+      "native_flags": 0
+    },
+    {
+      "slot": "UAIR",
+      "action": "BORIS_UAIR",
+      "actions": [
+        212
+      ],
+      "size": 2,
+      "family": "up_air",
+      "loop": false,
+      "duration": 34,
+      "markers": {
+        "HIT_1_ON": 5,
+        "HIT_1_OFF": 14,
+        "LANDING_ON": 0,
+        "LANDING_OFF": 22
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "left",
+          "damage": 10,
+          "angle": 80,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "landing_rate": 50,
+      "native_flags": 0
+    },
+    {
+      "slot": "DAIR",
+      "action": "BORIS_DAIR",
+      "actions": [
+        213
+      ],
+      "size": 2,
+      "family": "down_air",
+      "loop": false,
+      "duration": 40,
+      "markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 18,
+        "LANDING_ON": 7,
+        "LANDING_OFF": 25
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 12,
+          "angle": 70,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "landing_rate": 40,
+      "native_flags": 0
+    },
+    {
+      "slot": "LANDING_FAIR",
+      "action": "BORIS_LANDING_FAIR",
+      "actions": [
+        215
+      ],
+      "size": 2,
+      "family": "landing",
+      "loop": false,
+      "duration": 30,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "LANDING_BAIR",
+      "action": "BORIS_LANDING_BAIR",
+      "actions": [
+        216
+      ],
+      "size": 2,
+      "family": "landing",
+      "loop": false,
+      "duration": 30,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "MELEE_LANDING",
+      "action": "BORIS_MELEE_LANDING",
+      "actions": [
+        219
+      ],
+      "size": 2,
+      "family": "landing",
+      "loop": false,
+      "duration": 11,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "GETUP_FRONT",
+      "action": "BORIS_GETUP_FRONT",
+      "actions": [
+        79
+      ],
+      "size": 2,
+      "family": "getup",
+      "loop": false,
+      "duration": 50,
+      "markers": {
+        "HIT_1_ON": 20,
+        "HIT_1_OFF": 22,
+        "HIT_2_ON": 23,
+        "HIT_2_OFF": 25,
+        "INTANGIBLE_END": 23
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 6,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "HIT_2_ON",
+          "off": "HIT_2_OFF",
+          "hand": "left",
+          "damage": 6,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "GETUP_BACK",
+      "action": "BORIS_GETUP_BACK",
+      "actions": [
+        80
+      ],
+      "size": 2,
+      "family": "getup",
+      "loop": false,
+      "duration": 50,
+      "markers": {
+        "HIT_1_ON": 18,
+        "HIT_1_OFF": 20,
+        "INTANGIBLE_END": 20
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 6,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 0
+    },
+    {
+      "slot": "LEDGE_QUICK1",
+      "action": "BORIS_LEDGE_QUICK1",
+      "actions": [
+        92
+      ],
+      "size": 2,
+      "family": "ledge_start",
+      "loop": false,
+      "duration": 7,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "LEDGE_QUICK2",
+      "action": "BORIS_LEDGE_QUICK2",
+      "actions": [
+        93
+      ],
+      "size": 2,
+      "family": "ledge",
+      "loop": false,
+      "duration": 33,
+      "markers": {
+        "HIT_1_ON": 4,
+        "HIT_1_OFF": 8,
+        "INTANGIBLE_END": 6
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 6,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "LEDGE_SLOW1",
+      "action": "BORIS_LEDGE_SLOW1",
+      "actions": [
+        94
+      ],
+      "size": 2,
+      "family": "ledge_start",
+      "loop": false,
+      "duration": 18,
+      "markers": {},
+      "hits": [],
+      "flags": 1,
+      "native_flags": 1073741824
+    },
+    {
+      "slot": "LEDGE_SLOW2",
+      "action": "BORIS_LEDGE_SLOW2",
+      "actions": [
+        95
+      ],
+      "size": 2,
+      "family": "ledge",
+      "loop": false,
+      "duration": 24,
+      "markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 15,
+        "INTANGIBLE_END": 11
+      },
+      "hits": [
+        {
+          "on": "HIT_1_ON",
+          "off": "HIT_1_OFF",
+          "hand": "right",
+          "damage": 4,
+          "angle": 361,
+          "kbg": 80,
+          "bkb": 15,
+          "fkb": 0,
+          "radius": 49,
+          "offset": [
+            41,
+            0,
+            0
+          ]
+        }
+      ],
+      "flags": 1,
+      "native_flags": 1073741824
+    }
+  ],
+  "hand_scales": {
+    "normal": 1.25,
+    "smash": 2.0
+  }
+}

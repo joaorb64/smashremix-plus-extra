@@ -1,0 +1,379 @@
+{
+  "weapons": [
+    {
+      "id": 0,
+      "key": "rcp90",
+      "mesh": "BorisRCP90",
+      "flash_mesh": "BorisMuzzleFlash",
+      "damage": 2,
+      "speed": 240,
+      "lifetime": 18,
+      "flash_duration": 3,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4,
+        -4,
+        -4
+      ],
+      "firing": {
+        "shots": [
+          6,
+          8,
+          10
+        ],
+        "recovery": 16
+      }
+    },
+    {
+      "id": 1,
+      "key": "klobb",
+      "mesh": "BorisKlobb",
+      "flash_mesh": "BorisKlobbMuzzleFlash",
+      "damage": 1,
+      "speed": 175,
+      "lifetime": 18,
+      "flash_duration": 3,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -22,
+        14,
+        -10
+      ],
+      "firing": {
+        "shots": [
+          4,
+          8,
+          12
+        ],
+        "recovery": 10
+      }
+    },
+    {
+      "id": 2,
+      "key": "pp7",
+      "mesh": "BorisPP7",
+      "flash_mesh": "BorisPP7MuzzleFlash",
+      "damage": 3,
+      "speed": 220,
+      "lifetime": 18,
+      "flash_duration": 3,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4
+      ],
+      "firing": {
+        "shots": [
+          6
+        ],
+        "recovery": 12
+      }
+    },
+    {
+      "id": 3,
+      "key": "ar33",
+      "mesh": "BorisAR33",
+      "flash_mesh": "BorisAR33MuzzleFlash",
+      "damage": 4,
+      "speed": 280,
+      "lifetime": 18,
+      "flash_duration": 3,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4,
+        -5.5,
+        -2.5
+      ],
+      "projectile": {
+        "kind": "bullet",
+        "radius": 50,
+        "angle": 361,
+        "knockback_scale": 15,
+        "knockback_base": 10,
+        "appearance": {
+          "length": 150,
+          "width": 18,
+          "core_color": [
+            255,
+            249,
+            180,
+            255
+          ],
+          "edge_color": [
+            230,
+            143,
+            20,
+            255
+          ]
+        }
+      },
+      "firing": {
+        "shots": [
+          11,
+          18,
+          25
+        ],
+        "recovery": 23
+      }
+    },
+    {
+      "id": 4,
+      "key": "kf7",
+      "mesh": "BorisKF7",
+      "flash_mesh": "BorisKF7MuzzleFlash",
+      "damage": 3,
+      "speed": 220,
+      "lifetime": 18,
+      "flash_duration": 3,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4,
+        -8,
+        0
+      ],
+      "projectile": {
+        "kind": "bullet",
+        "radius": 50,
+        "angle": 361,
+        "knockback_scale": 15,
+        "knockback_base": 10,
+        "appearance": {
+          "length": 150,
+          "width": 18,
+          "core_color": [
+            255,
+            249,
+            180,
+            255
+          ],
+          "edge_color": [
+            230,
+            143,
+            20,
+            255
+          ]
+        }
+      },
+      "firing": {
+        "shots": [
+          8,
+          13,
+          18
+        ],
+        "recovery": 18
+      }
+    },
+    {
+      "id": 5,
+      "key": "sniper",
+      "mesh": "BorisSniper",
+      "flash_mesh": "BorisSniperMuzzleFlash",
+      "damage": 10,
+      "speed": 360,
+      "lifetime": 20,
+      "flash_duration": 2,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4
+      ],
+      "projectile": {
+        "kind": "bullet",
+        "radius": 30,
+        "angle": 361,
+        "knockback_scale": 40,
+        "knockback_base": 20,
+        "appearance": {
+          "length": 260,
+          "width": 6,
+          "core_color": [
+            255,
+            249,
+            180,
+            255
+          ],
+          "edge_color": [
+            230,
+            143,
+            20,
+            255
+          ]
+        }
+      },
+      "firing": {
+        "shots": [
+          18
+        ],
+        "recovery": 38
+      }
+    },
+    {
+      "id": 6,
+      "key": "moonraker",
+      "mesh": "BorisMoonraker",
+      "flash_mesh": "BorisMoonrakerMuzzleFlash",
+      "damage": 4,
+      "speed": 300,
+      "lifetime": 18,
+      "flash_duration": 2,
+      "shot_sound": 7,
+      "angles_degrees": [
+        -4
+      ],
+      "projectile": {
+        "kind": "laser",
+        "radius": 40,
+        "angle": 361,
+        "knockback_scale": 25,
+        "knockback_base": 15,
+        "appearance": {
+          "length": 180,
+          "width": 16,
+          "core_color": [
+            225,
+            250,
+            255,
+            255
+          ],
+          "edge_color": [
+            45,
+            115,
+            255,
+            255
+          ]
+        }
+      },
+      "firing": {
+        "shots": [
+          5
+        ],
+        "recovery": 15
+      }
+    },
+    {
+      "id": 7,
+      "key": "rocket",
+      "mesh": "BorisRocketLauncher",
+      "flash_mesh": "BorisRocketLauncherMuzzleFlash",
+      "damage": 14,
+      "speed": 70,
+      "lifetime": 60,
+      "flash_duration": 2,
+      "shot_sound": 0,
+      "angles_degrees": [
+        -4
+      ],
+      "projectile": {
+        "kind": "rocket",
+        "radius": 45,
+        "angle": 60,
+        "knockback_scale": 60,
+        "knockback_base": 30,
+        "appearance": {
+          "length": 100,
+          "width": 16,
+          "core_color": [
+            190,
+            198,
+            205,
+            255
+          ],
+          "edge_color": [
+            78,
+            85,
+            94,
+            255
+          ]
+        },
+        "blast": {
+          "radius": 180,
+          "lifetime": 4
+        }
+      },
+      "firing": {
+        "shots": [
+          22
+        ],
+        "recovery": 46
+      }
+    },
+    {
+      "id": 8,
+      "key": "golden_gun",
+      "mesh": "BorisGoldenGun",
+      "flash_mesh": "BorisGoldenGunMuzzleFlash",
+      "damage": 18,
+      "speed": 320,
+      "lifetime": 16,
+      "flash_duration": 2,
+      "shot_sound": 1218,
+      "angles_degrees": [
+        -4
+      ],
+      "projectile": {
+        "kind": "bullet",
+        "radius": 30,
+        "angle": 361,
+        "knockback_scale": 65,
+        "knockback_base": 30,
+        "appearance": {
+          "length": 180,
+          "width": 8,
+          "core_color": [
+            255,
+            255,
+            220,
+            255
+          ],
+          "edge_color": [
+            255,
+            190,
+            25,
+            255
+          ]
+        }
+      },
+      "firing": {
+        "shots": [
+          26
+        ],
+        "recovery": 54
+      }
+    },
+    {
+      "id": 9,
+      "key": "throwing_knife",
+      "mesh": "BorisThrowingKnife",
+      "flash_mesh": null,
+      "damage": 6,
+      "speed": 110,
+      "lifetime": 30,
+      "flash_duration": 0,
+      "shot_sound": 18,
+      "angles_degrees": [
+        0
+      ],
+      "projectile": {
+        "kind": "knife",
+        "radius": 35,
+        "angle": 361,
+        "knockback_scale": 30,
+        "knockback_base": 20,
+        "appearance": {
+          "length": 90,
+          "width": 24,
+          "core_color": [
+            225,
+            231,
+            235,
+            255
+          ],
+          "edge_color": [
+            115,
+            125,
+            135,
+            255
+          ]
+        }
+      }
+    }
+  ]
+}

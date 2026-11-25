@@ -1,0 +1,215 @@
+{
+  "schema": "blitz-local-source-v1",
+  "files": [
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/plyr498.h",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/plyr498.h",
+      "bytes": 47319,
+      "sha256": "2f170cd7d052d541c2ee3259252b0c8653e161195c38bc85d95ec63a7c422621"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/plyr266.h",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/plyr266.h",
+      "bytes": 30261,
+      "sha256": "9d91e22e0f80dc369a52c8956c6fb3f7b37504a3b266a8cba4f5125d93741149"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/skeleton.h",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/skeleton.h",
+      "bytes": 11858,
+      "sha256": "a957d80a322948d7a41667cf80ab621a2ff7b5e74eee6d4da8fba31f216c0a93"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/models.mak",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/models.mak",
+      "bytes": 2800,
+      "sha256": "9cb90b266698af06170de993fb469dc3a07d8100be52ecae30d070ac87e6a5f2"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/medball2.sdl",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/medball2.sdl",
+      "bytes": 13635,
+      "sha256": "d54218dd7d0fc45fe7ad7072cb39b12913dfed80687999f69d5e93a269bc9704"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "models/phelm.sdl",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/models/phelm.sdl",
+      "bytes": 19258,
+      "sha256": "03130e8e5dab04b4d5bd64290595b884bfb1e007440d9d228db9419f47614e5a"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/Runs.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/Runs.wan",
+      "bytes": 1847032,
+      "sha256": "876c10ab216ed231b5881e2e18dd959e236ca5c852d83e7d41f54f1823956e28"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/Tackles.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/Tackles.wan",
+      "bytes": 486374,
+      "sha256": "8dea465dfc009602b3edddf0b31fa3b249ac17d4b87e3f2eed3c22fec6acf469"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/Qb.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/Qb.wan",
+      "bytes": 1435094,
+      "sha256": "0482c00b19bd606c907f7bf585943205f3ea1b079b40d396ab13f300b233497d"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/misc.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/misc.wan",
+      "bytes": 2012888,
+      "sha256": "d14cfef8a56756a771b3d5ad6ab9c51e92f6befa058b41af21f1ad4cbe864b63"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/misc2.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/misc2.wan",
+      "bytes": 1184696,
+      "sha256": "53d0c56e06680e594de6af1771108c31cda390aa0abac13f092cecbbcff3dbad"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/MAKEFILE",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/MAKEFILE",
+      "bytes": 3636,
+      "sha256": "92f8e1b454987270f299f59f9781d30255ff5a96677971945f28fbdeffa686b2"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/seattle.mak",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/seattle.mak",
+      "bytes": 5479,
+      "sha256": "6c2f35054026f4580ebe58320e84cfd8415754afe02e6512070f5f39574e1250"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/armhnd.tga",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/armhnd.tga",
+      "bytes": 16428,
+      "sha256": "347ad80b9c6bd4555c6c5f94b044b92260a1ffadbf97e759fe7ab1be267fd3e8"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/hedshu.tga",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/hedshu.tga",
+      "bytes": 12332,
+      "sha256": "b2a5795cc67286d6a9a1c60c21f92f393134ab81f18dedfad84ffe405edb3fa3"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/BEAjerfh.tga",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/BEAjerfh.tga",
+      "bytes": 12332,
+      "sha256": "1ec2f9c873196e5a8d6c930b1b1bbe41756bc89659d3b407e73c1f3e99279820"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/BEAlghlh.tga",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/BEAlghlh.tga",
+      "bytes": 65580,
+      "sha256": "979a4f25182223d04c6672a9a650ed3f5094d73ad038799e6b80b3f8c8241f50"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/BEAsvmkh.tga",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/BEAsvmkh.tga",
+      "bytes": 16428,
+      "sha256": "cca167c440211bb8a053a3d17a696ae98de27bb42005a61b327fe50b99473315"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/BEAHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/BEAHLOD.wms",
+      "bytes": 87422,
+      "sha256": "0324eed094da779271cc4db812db966c3ea02d58519320cb2e1deb940e1a45a8"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "lib/ani3d/pipe3D.c",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/lib/ani3d/pipe3D.c",
+      "bytes": 32886,
+      "sha256": "ad9ae52d41d90931c138f08511c49a997f16b798a4541567b4fcc34fcc375eb4"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "include/ani3d.h",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/include/ani3d.h",
+      "bytes": 14920,
+      "sha256": "6258fb2bcecf9c33206fee4356b73a97097ee2873560bf928185dedc0b9d5569"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "plyrseq.c",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/plyrseq.c",
+      "bytes": 332978,
+      "sha256": "8b7040c7a943f537a8a686a3b79b9c281454672203243599819099177bae880e"
+    },
+    {
+      "repository": "midwayvideo",
+      "revision": "1792293aaaea00a919b59e8c05716978e85b4333",
+      "path": "tools/wan2seq/wan2seq.c",
+      "url": "https://raw.githubusercontent.com/historicalsource/midwayvideo/1792293aaaea00a919b59e8c05716978e85b4333/tools/wan2seq/wan2seq.c",
+      "bytes": 16909,
+      "sha256": "29bf0750338d90e7f5ec142c230e55f375558ee8279e7b23cc48ad435ff66b80"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/Line.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/Line.wan",
+      "bytes": 1776600,
+      "sha256": "6232641da55be9979a3a3c3e3a9c4fea5122e241c1b2bc1772edd9297cc8ea7f"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/catches.wan",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/catches.wan",
+      "bytes": 1565862,
+      "sha256": "1687d157b224962567ebd2b87b0b3d66cd45d69faefc7edf9dbfdfc62ec27e94"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "anim/CATCH.WAN",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/CATCH.WAN",
+      "bytes": 740758,
+      "sha256": "f3348bef89994c605384e31edf3c26bd00a4146b93ae66b6f20e8e3ec68e875b"
+    }
+  ],
+  "provenance": "Archived Blitz 2000 arcade assets, not extracted from the N64 ROM.",
+  "redistribution": "No license grant inferred. Donor downloads and derivatives stay local."
+}

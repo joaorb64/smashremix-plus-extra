@@ -1,0 +1,1347 @@
+{
+  "schema": "humanoid-skeleton-v1",
+  "status": "candidate",
+  "donor": {
+    "main": {
+      "file_id": 236,
+      "bytes": 2000,
+      "sha256": "59a4607237fd92c3595f1a8aa26d552310283d71564e35a1f7c2e36e703fb808",
+      "table_head": 356,
+      "resource_head": 0,
+      "dependencies": [
+        235,
+        333,
+        350,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        334,
+        334,
+        334,
+        334,
+        334,
+        334,
+        334,
+        334,
+        334
+      ]
+    },
+    "character": {
+      "file_id": 332,
+      "bytes": 51344,
+      "sha256": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
+      "table_head": 4,
+      "resource_head": 41380,
+      "dependencies": [
+        299,
+        299,
+        299,
+        299
+      ]
+    }
+  },
+  "authoring_to_runtime": [
+    [
+      333.3333333333333,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      333.3333333333333
+    ],
+    [
+      0.0,
+      -333.3333333333333,
+      0.0
+    ]
+  ],
+  "engine": {
+    "common_start": 4,
+    "descriptor_joint_count": 26,
+    "attribute_offset": 1160,
+    "attribute_size": 840,
+    "setup_words": [
+      4294967168,
+      0
+    ],
+    "animation_lock_words": [
+      272705792,
+      0
+    ],
+    "hidden_parts": [
+      {
+        "root_engine_id": 2,
+        "parent_engine_id": 0,
+        "initialize_matrix": 1,
+        "joint_kind": 3
+      },
+      {
+        "root_engine_id": 1,
+        "parent_engine_id": 0,
+        "initialize_matrix": 0,
+        "joint_kind": 3
+      },
+      {
+        "root_engine_id": 3,
+        "parent_engine_id": 2,
+        "initialize_matrix": 1,
+        "joint_kind": 0
+      },
+      {
+        "root_engine_id": 29,
+        "parent_engine_id": 4,
+        "initialize_matrix": 1,
+        "joint_kind": 0
+      }
+    ],
+    "topn_owned_by_gameplay": true,
+    "custom_action_flags": 1,
+    "animation_note": "Custom actions release native animation locks and include no hidden-joint flags. Slots follow descriptor order. Gameplay TopN is absent; author body movement on pelvis."
+  },
+  "descriptor": {
+    "stride_bytes": 44,
+    "high_offset": 15328,
+    "low_offset": 30976,
+    "terminator_kind": 18,
+    "native_low_bind_differences": [
+      {
+        "joint": 10,
+        "native_bind": [
+          0.0,
+          0.0,
+          -2.099999983329326e-05,
+          -0.2881779968738556,
+          0.17347200214862823,
+          -0.0010930000571534038,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "joint": 11,
+        "native_bind": [
+          122.20401763916016,
+          -3.999999989900971e-06,
+          -2.9000000722589903e-05,
+          0.0,
+          0.0,
+          -0.01032899972051382,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "joint": 13,
+        "native_bind": [
+          21.580638885498047,
+          -2.532219886779785,
+          9.564313888549805,
+          0.4875029921531677,
+          -1.8710980415344238,
+          1.0730489492416382,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "export_bind_policy": "Write profile joints.bind_local into both detail levels."
+  },
+  "joints": [
+    {
+      "index": 0,
+      "name": "root",
+      "parent": null,
+      "engine_id": 4,
+      "kind_depth": 0,
+      "bind_local": {
+        "translation": [
+          0.0,
+          444.72869873046875,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 1,
+      "name": "pelvis",
+      "parent": 0,
+      "engine_id": 5,
+      "kind_depth": 1,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 2,
+      "name": "spine",
+      "parent": 1,
+      "engine_id": 6,
+      "kind_depth": 2,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 3,
+      "name": "shoulder.L",
+      "parent": 2,
+      "engine_id": 7,
+      "kind_depth": 3,
+      "bind_local": {
+        "translation": [
+          99.0,
+          89.48699188232422,
+          -24.94710350036621
+        ],
+        "rotation_radians": [
+          -1.570796012878418,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 4,
+      "name": "upper_arm.L",
+      "parent": 3,
+      "engine_id": 8,
+      "kind_depth": 4,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          -7.000000096013537e-06
+        ],
+        "rotation_radians": [
+          -3.0068368911743164,
+          -2.973268985748291,
+          3.135962963104248
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 5,
+      "name": "forearm.L",
+      "parent": 4,
+      "engine_id": 9,
+      "kind_depth": 5,
+      "bind_local": {
+        "translation": [
+          122.2029037475586,
+          3.999999989900971e-06,
+          2.9000000722589903e-05
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 6,
+      "name": "hand.L",
+      "parent": 5,
+      "engine_id": 10,
+      "kind_depth": 6,
+      "bind_local": {
+        "translation": [
+          106.06242370605469,
+          0.0010189999593421817,
+          2.099999983329326e-05
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 7,
+      "name": "neck",
+      "parent": 2,
+      "engine_id": 11,
+      "kind_depth": 3,
+      "bind_local": {
+        "translation": [
+          0.0,
+          90.0,
+          -27.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 8,
+      "name": "head",
+      "parent": 7,
+      "engine_id": 12,
+      "kind_depth": 4,
+      "bind_local": {
+        "translation": [
+          0.0,
+          30.0,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 9,
+      "name": "shoulder.R",
+      "parent": 2,
+      "engine_id": 13,
+      "kind_depth": 3,
+      "bind_local": {
+        "translation": [
+          -99.0,
+          89.48710632324219,
+          -24.947999954223633
+        ],
+        "rotation_radians": [
+          -1.570796012878418,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 10,
+      "name": "upper_arm.R",
+      "parent": 9,
+      "engine_id": 14,
+      "kind_depth": 4,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          -2.099999983329326e-05
+        ],
+        "rotation_radians": [
+          -0.28818100690841675,
+          0.17346599698066711,
+          -0.0011109999613836408
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 11,
+      "name": "forearm.R",
+      "parent": 10,
+      "engine_id": 15,
+      "kind_depth": 5,
+      "bind_local": {
+        "translation": [
+          122.20401763916016,
+          -3.999999989900971e-06,
+          -2.9000000722589903e-05
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          -0.01028900034725666
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 12,
+      "name": "hand.R",
+      "parent": 11,
+      "engine_id": 16,
+      "kind_depth": 6,
+      "bind_local": {
+        "translation": [
+          106.06199645996094,
+          0.0,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 13,
+      "name": "item_light",
+      "parent": 12,
+      "engine_id": 17,
+      "kind_depth": 7,
+      "bind_local": {
+        "translation": [
+          21.580638885498047,
+          -2.532212972640991,
+          9.564299583435059
+        ],
+        "rotation_radians": [
+          0.4875029921531677,
+          -1.8710969686508179,
+          1.0730270147323608
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 14,
+      "name": "accessory",
+      "parent": 1,
+      "engine_id": 18,
+      "kind_depth": 2,
+      "bind_local": {
+        "translation": [
+          -47.75289535522461,
+          -52.60334014892578,
+          -19.905920028686523
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 15,
+      "name": "hip.L",
+      "parent": 1,
+      "engine_id": 19,
+      "kind_depth": 2,
+      "bind_local": {
+        "translation": [
+          33.15081787109375,
+          -76.12496185302734,
+          -16.53759002685547
+        ],
+        "rotation_radians": [
+          -1.570796012878418,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 16,
+      "name": "thigh.L",
+      "parent": 15,
+      "engine_id": 20,
+      "kind_depth": 3,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_radians": [
+          0.11348699778318405,
+          -0.10218700021505356,
+          0.021428000181913376
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 17,
+      "name": "shin.L",
+      "parent": 16,
+      "engine_id": 21,
+      "kind_depth": 4,
+      "bind_local": {
+        "translation": [
+          160.89926147460938,
+          3.999999989900971e-06,
+          -1.9999999949504854e-06
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.008492999710142612
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 18,
+      "name": "ankle.L",
+      "parent": 17,
+      "engine_id": 22,
+      "kind_depth": 5,
+      "bind_local": {
+        "translation": [
+          190.6600341796875,
+          1.3405179977416992,
+          1.682785987854004
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 19,
+      "name": "foot.L",
+      "parent": 18,
+      "engine_id": 23,
+      "kind_depth": 6,
+      "bind_local": {
+        "translation": [
+          -3.999999989900971e-06,
+          -2.9000000722589903e-05,
+          -3.999999989900971e-06
+        ],
+        "rotation_radians": [
+          -0.10634200274944305,
+          -0.1056400015950203,
+          0.04549499973654747
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 20,
+      "name": "hip.R",
+      "parent": 1,
+      "engine_id": 24,
+      "kind_depth": 2,
+      "bind_local": {
+        "translation": [
+          -33.150001525878906,
+          -76.125,
+          -16.538999557495117
+        ],
+        "rotation_radians": [
+          -1.570796012878418,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 21,
+      "name": "thigh.R",
+      "parent": 20,
+      "engine_id": 25,
+      "kind_depth": 3,
+      "bind_local": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_radians": [
+          -0.1134909987449646,
+          0.10219399631023407,
+          0.02143700048327446
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 22,
+      "name": "shin.R",
+      "parent": 21,
+      "engine_id": 26,
+      "kind_depth": 4,
+      "bind_local": {
+        "translation": [
+          160.8992919921875,
+          3.999999989900971e-06,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.008471000008285046
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 23,
+      "name": "ankle.R",
+      "parent": 22,
+      "engine_id": 27,
+      "kind_depth": 5,
+      "bind_local": {
+        "translation": [
+          190.659912109375,
+          1.3405200242996216,
+          1.6827839612960815
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          -1.570796012878418
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": true,
+      "setup": true
+    },
+    {
+      "index": 24,
+      "name": "foot.R",
+      "parent": 23,
+      "engine_id": 28,
+      "kind_depth": 6,
+      "bind_local": {
+        "translation": [
+          -1.9999999949504854e-06,
+          -5.700000110664405e-05,
+          -1.9999999949504854e-06
+        ],
+        "rotation_radians": [
+          0.05590999871492386,
+          0.12842699885368347,
+          0.045496001839637756
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": true
+    },
+    {
+      "index": 25,
+      "name": "item_heavy",
+      "parent": 0,
+      "engine_id": 29,
+      "kind_depth": 1,
+      "bind_local": {
+        "translation": [
+          0.0,
+          -444.72869873046875,
+          0.0
+        ],
+        "rotation_radians": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "animation_locked": false,
+      "setup": false
+    }
+  ],
+  "visuals": {
+    "descriptor_displays": [
+      {
+        "joint": 1,
+        "detail": "high",
+        "field": 15376,
+        "target": 9288
+      },
+      {
+        "joint": 1,
+        "detail": "low",
+        "field": 31024,
+        "target": 25920
+      },
+      {
+        "joint": 2,
+        "detail": "high",
+        "field": 15420,
+        "target": 9688
+      },
+      {
+        "joint": 2,
+        "detail": "low",
+        "field": 31068,
+        "target": 26288
+      },
+      {
+        "joint": 4,
+        "detail": "high",
+        "field": 15508,
+        "target": 10448
+      },
+      {
+        "joint": 4,
+        "detail": "low",
+        "field": 31156,
+        "target": 27016
+      },
+      {
+        "joint": 5,
+        "detail": "high",
+        "field": 15552,
+        "target": 10616
+      },
+      {
+        "joint": 5,
+        "detail": "low",
+        "field": 31200,
+        "target": 27136
+      },
+      {
+        "joint": 6,
+        "detail": "high",
+        "field": 15596,
+        "target": 10904
+      },
+      {
+        "joint": 6,
+        "detail": "low",
+        "field": 31244,
+        "target": 27376
+      },
+      {
+        "joint": 7,
+        "detail": "high",
+        "field": 15640,
+        "target": 11448
+      },
+      {
+        "joint": 7,
+        "detail": "low",
+        "field": 31288,
+        "target": 27752
+      },
+      {
+        "joint": 8,
+        "detail": "high",
+        "field": 15684,
+        "target": 11672
+      },
+      {
+        "joint": 8,
+        "detail": "low",
+        "field": 31332,
+        "target": 27968
+      },
+      {
+        "joint": 10,
+        "detail": "high",
+        "field": 15772,
+        "target": 12392
+      },
+      {
+        "joint": 10,
+        "detail": "low",
+        "field": 31420,
+        "target": 28408
+      },
+      {
+        "joint": 11,
+        "detail": "high",
+        "field": 15816,
+        "target": 12776
+      },
+      {
+        "joint": 11,
+        "detail": "low",
+        "field": 31464,
+        "target": 28760
+      },
+      {
+        "joint": 12,
+        "detail": "high",
+        "field": 15860,
+        "target": 13064
+      },
+      {
+        "joint": 12,
+        "detail": "low",
+        "field": 31508,
+        "target": 29000
+      },
+      {
+        "joint": 14,
+        "detail": "high",
+        "field": 15948,
+        "target": 13608
+      },
+      {
+        "joint": 14,
+        "detail": "low",
+        "field": 31596,
+        "target": 29376
+      },
+      {
+        "joint": 16,
+        "detail": "high",
+        "field": 16036,
+        "target": 13840
+      },
+      {
+        "joint": 16,
+        "detail": "low",
+        "field": 31684,
+        "target": 29600
+      },
+      {
+        "joint": 17,
+        "detail": "high",
+        "field": 16080,
+        "target": 14008
+      },
+      {
+        "joint": 17,
+        "detail": "low",
+        "field": 31728,
+        "target": 29736
+      },
+      {
+        "joint": 19,
+        "detail": "high",
+        "field": 16168,
+        "target": 14320
+      },
+      {
+        "joint": 19,
+        "detail": "low",
+        "field": 31816,
+        "target": 30032
+      },
+      {
+        "joint": 21,
+        "detail": "high",
+        "field": 16256,
+        "target": 14584
+      },
+      {
+        "joint": 21,
+        "detail": "low",
+        "field": 31904,
+        "target": 30288
+      },
+      {
+        "joint": 22,
+        "detail": "high",
+        "field": 16300,
+        "target": 14752
+      },
+      {
+        "joint": 22,
+        "detail": "low",
+        "field": 31948,
+        "target": 30424
+      },
+      {
+        "joint": 24,
+        "detail": "high",
+        "field": 16388,
+        "target": 15064
+      },
+      {
+        "joint": 24,
+        "detail": "low",
+        "field": 32036,
+        "target": 30720
+      }
+    ],
+    "model_variants": [
+      {
+        "joint": 6,
+        "variant": 0,
+        "detail": "high",
+        "field": 92,
+        "target": 10904,
+        "material_field": 96,
+        "costume_animation_field": 100,
+        "animation_field": 104
+      },
+      {
+        "joint": 6,
+        "variant": 0,
+        "detail": "low",
+        "field": 112,
+        "target": 27376,
+        "material_field": 116,
+        "costume_animation_field": 120,
+        "animation_field": 124
+      },
+      {
+        "joint": 6,
+        "variant": 1,
+        "detail": "high",
+        "field": 132,
+        "target": 38056,
+        "material_field": 136,
+        "costume_animation_field": 140,
+        "animation_field": 144
+      },
+      {
+        "joint": 6,
+        "variant": 1,
+        "detail": "low",
+        "field": 152,
+        "target": 38912,
+        "material_field": 156,
+        "costume_animation_field": 160,
+        "animation_field": 164
+      },
+      {
+        "joint": 6,
+        "variant": 2,
+        "detail": "high",
+        "field": 172,
+        "target": 39816,
+        "material_field": 176,
+        "costume_animation_field": 180,
+        "animation_field": 184
+      },
+      {
+        "joint": 6,
+        "variant": 2,
+        "detail": "low",
+        "field": 192,
+        "target": 40656,
+        "material_field": 196,
+        "costume_animation_field": 200,
+        "animation_field": 204
+      },
+      {
+        "joint": 12,
+        "variant": 0,
+        "detail": "high",
+        "field": 212,
+        "target": 13064,
+        "material_field": 216,
+        "costume_animation_field": 220,
+        "animation_field": 224
+      },
+      {
+        "joint": 12,
+        "variant": 0,
+        "detail": "low",
+        "field": 232,
+        "target": 29000,
+        "material_field": 236,
+        "costume_animation_field": 240,
+        "animation_field": 244
+      },
+      {
+        "joint": 12,
+        "variant": 1,
+        "detail": "high",
+        "field": 252,
+        "target": 34552,
+        "material_field": 256,
+        "costume_animation_field": 260,
+        "animation_field": 264
+      },
+      {
+        "joint": 12,
+        "variant": 1,
+        "detail": "low",
+        "field": 272,
+        "target": 35408,
+        "material_field": 276,
+        "costume_animation_field": 280,
+        "animation_field": 284
+      },
+      {
+        "joint": 12,
+        "variant": 2,
+        "detail": "high",
+        "field": 292,
+        "target": 36312,
+        "material_field": 296,
+        "costume_animation_field": 300,
+        "animation_field": 304
+      },
+      {
+        "joint": 12,
+        "variant": 2,
+        "detail": "low",
+        "field": 312,
+        "target": 37152,
+        "material_field": 316,
+        "costume_animation_field": 320,
+        "animation_field": 324
+      }
+    ],
+    "electric_skeleton_displays": [
+      {
+        "joint": 1,
+        "field": 948,
+        "target": 41104
+      },
+      {
+        "joint": 2,
+        "field": 956,
+        "target": 41312
+      },
+      {
+        "joint": 4,
+        "field": 972,
+        "target": 42640
+      },
+      {
+        "joint": 5,
+        "field": 980,
+        "target": 42368
+      },
+      {
+        "joint": 6,
+        "field": 988,
+        "target": 43264
+      },
+      {
+        "joint": 8,
+        "field": 1004,
+        "target": 41872
+      },
+      {
+        "joint": 10,
+        "field": 1020,
+        "target": 43008
+      },
+      {
+        "joint": 11,
+        "field": 1028,
+        "target": 42368
+      },
+      {
+        "joint": 12,
+        "field": 1036,
+        "target": 43520
+      },
+      {
+        "joint": 16,
+        "field": 1068,
+        "target": 43808
+      },
+      {
+        "joint": 17,
+        "field": 1076,
+        "target": 44080
+      },
+      {
+        "joint": 19,
+        "field": 1092,
+        "target": 44304
+      },
+      {
+        "joint": 21,
+        "field": 1108,
+        "target": 43808
+      },
+      {
+        "joint": 22,
+        "field": 1116,
+        "target": 44080
+      },
+      {
+        "joint": 24,
+        "field": 1132,
+        "target": 44304
+      }
+    ],
+    "common_parts_offset": 440,
+    "model_parts_offset": 332,
+    "texture_parts_offset": 436
+  },
+  "attachments": {
+    "item_light": 17,
+    "item_heavy": 29,
+    "effects": [
+      12,
+      15,
+      21,
+      26,
+      9
+    ]
+  },
+  "sources": [
+    "https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/src/ft/fttypes.h",
+    "https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/src/ft/ftmanager.c",
+    "https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/src/ft/ftparam.c",
+    "https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/src/relocData/236_CaptainMain.c"
+  ],
+  "authoring": {
+    "translation_joints": [
+      1
+    ],
+    "scale_allowed": false,
+    "body_root_joint": 1,
+    "compatibility_joints": [
+      0,
+      3,
+      9,
+      13,
+      14,
+      15,
+      18,
+      20,
+      23,
+      25
+    ],
+    "note": "Pose the anatomical FK bones; translate pelvis. Hidden compatibility bones retain donor rest transforms. Gameplay movement remains engine-owned.",
+    "immutable_joints": [
+      0,
+      13,
+      14,
+      25
+    ]
+  }
+}

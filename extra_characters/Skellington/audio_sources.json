@@ -1,0 +1,156 @@
+{
+  "schema": "skellington-audio-sources-v1",
+  "battle_archive_sha256": "620b75aba1f31b1db7350cf53ed5083e037fe04f85a841e296a6dedf45f8b5e7",
+  "battle_asset_url": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+  "asset_contributor": "a-erova; listed uploader Deleted User",
+  "processing": "Trim leading/trailing silence, remove DC, normalize peak to 80%, apply 4ms edge fades; existing VADPCM encoder resamples to 16kHz. Game voice performances retain pitch and wording. Announcer is offline synthetic speech with explicit Skellington pronunciation.",
+  "samples": {
+    "skellington_attack_1": {
+      "text": null,
+      "kind": "existing game performance",
+      "game": "Kingdom Hearts (PlayStation 2)",
+      "source_asset": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+      "zip_entry": "Jack (KH)/Attack! (1).wav",
+      "source_sha256": "4cdf9a00eb5431cd1156e95b72398f2b304f0e76aa061e310a869ccd76b01820",
+      "source_rate": 22050,
+      "trim_source_seconds": [
+        0.0,
+        0.42793650793650795
+      ],
+      "duration_seconds": 0.42793650793650795,
+      "peak": 26214,
+      "rms": 4675.807,
+      "wav_sha256": "eb852046577dd8e4c1afc48e7768fb22e18a04f447fd359cc15af740b41fdcfc",
+      "aifc_sha256": "1df1e43e3acdd1ae10b5deee3184a9239bada1881acca9c262659294ec14e0d1",
+      "aifc_bytes": 4108,
+      "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\skellington_attack_1-decoded.wav",
+      "reverb": "Not baked in; configured by the existing appender.",
+      "wav_sample_rate": 22050,
+      "encoded_sample_rate": 16000
+    },
+    "skellington_attack_2": {
+      "text": null,
+      "kind": "existing game performance",
+      "game": "Kingdom Hearts (PlayStation 2)",
+      "source_asset": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+      "zip_entry": "Jack (KH)/Attack! (2).wav",
+      "source_sha256": "d4bff9bc67d3d4b8764e3a6beb28d6e862916d761cd6d0bbd41b4dd1db9af861",
+      "source_rate": 22050,
+      "trim_source_seconds": [
+        0.0,
+        0.32761904761904764
+      ],
+      "duration_seconds": 0.32761904761904764,
+      "peak": 26214,
+      "rms": 5038.549,
+      "wav_sha256": "9f522ff1e8eac574a4b1c270f0d817394fa4f0698f18daaaf7b356b3b2420460",
+      "aifc_sha256": "540457ef78fc22d7fbc0887c3f9d8bc3047770d1c674d0681ee816a7b7999c31",
+      "aifc_bytes": 3208,
+      "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\skellington_attack_2-decoded.wav",
+      "reverb": "Not baked in; configured by the existing appender.",
+      "wav_sample_rate": 22050,
+      "encoded_sample_rate": 16000
+    },
+    "skellington_attack_3": {
+      "text": null,
+      "kind": "existing game performance",
+      "game": "Kingdom Hearts (PlayStation 2)",
+      "source_asset": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+      "zip_entry": "Jack (KH)/Attack! (3).wav",
+      "source_sha256": "990f15c4c16eb310c54654dcfe9418cc2da523454d4c14bf60348319ed42b36c",
+      "source_rate": 22050,
+      "trim_source_seconds": [
+        0.0,
+        0.5676190476190476
+      ],
+      "duration_seconds": 0.5676190476190476,
+      "peak": 26214,
+      "rms": 7775.655,
+      "wav_sha256": "3ed2e85a1f51ce512354e0fa6b11374f57e70a8e0f9c515c2033fe232197f453",
+      "aifc_sha256": "af7de488b6438608f657a37bb7b5dc486afc29d1d6f0cc798bdecb03e8681bfe",
+      "aifc_bytes": 5368,
+      "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\skellington_attack_3-decoded.wav",
+      "reverb": "Not baked in; configured by the existing appender.",
+      "wav_sample_rate": 22050,
+      "encoded_sample_rate": 16000
+    },
+    "skellington_hurt": {
+      "text": null,
+      "kind": "existing game performance",
+      "game": "Kingdom Hearts (PlayStation 2)",
+      "source_asset": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+      "zip_entry": "Jack (KH)/Hit! (2).wav",
+      "source_sha256": "1ca58eb613d16f5eb5526135e738ebcea2007d56ce9c5488bd15f97496a84a93",
+      "source_rate": 22050,
+      "trim_source_seconds": [
+        0.0,
+        0.32761904761904764
+      ],
+      "duration_seconds": 0.32761904761904764,
+      "peak": 26214,
+      "rms": 6279.432,
+      "wav_sha256": "1726c95e8e4968ce2c0eeddddb4be7f1f5ca5ac509b16f496cfd1d5c54f36e01",
+      "aifc_sha256": "b6657b62a08f9b42050e958ab37c306b6c51919ca3b2ed2d8707e2b719186b02",
+      "aifc_bytes": 3208,
+      "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\skellington_hurt-decoded.wav",
+      "reverb": "Not baked in; configured by the existing appender.",
+      "wav_sample_rate": 22050,
+      "encoded_sample_rate": 16000
+    },
+    "skellington_ko": {
+      "text": null,
+      "kind": "existing game performance",
+      "game": "Kingdom Hearts (PlayStation 2)",
+      "source_asset": "https://sounds.spriters-resource.com/playstation_2/kingdomhearts/asset/422145/",
+      "zip_entry": "Jack (KH)/Death!.wav",
+      "source_sha256": "bbc9cf5abad90db094a683fc1951e0dac9f1e86e2b0cfac8bf94b39c9536d811",
+      "source_rate": 22050,
+      "trim_source_seconds": [
+        0.0,
+        1.3993650793650794
+      ],
+      "duration_seconds": 1.3993650793650794,
+      "peak": 26214,
+      "rms": 5082.817,
+      "wav_sha256": "5e3837831699526ca056459683b7979dd66133d8770d642a52ebf8c96329ed60",
+      "aifc_sha256": "ba70bb8263cb086768dfbf036c2b59e7629f88938b4dc5ae744f30b9344434f7",
+      "aifc_bytes": 12856,
+      "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\skellington_ko-decoded.wav",
+      "reverb": "Not baked in; configured by the existing appender.",
+      "wav_sample_rate": 22050,
+      "encoded_sample_rate": 16000
+    }
+  },
+  "announcer": {
+    "text": "Jack Skellington!",
+    "kind": "synthetic offline Windows speech",
+    "voice": "Microsoft Mark",
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><prosody rate=\"-4%\" volume=\"x-loud\"><emphasis level=\"strong\">Jack</emphasis><break time=\"120ms\"/><emphasis level=\"strong\"><phoneme alphabet=\"ipa\" ph=\"\u02c8sk\u025bl\u026a\u014bt\u0259n\">Skellington</phoneme>!</emphasis></prosody></speak>",
+    "actor_imitation": false,
+    "source_sha256": "ba34f63cc5c9e9044cf14b9e79edea6d351ea13d7cb4a7706c8d6319415467df",
+    "source_rate": 16000,
+    "trim_source_seconds": [
+      0.1215625,
+      1.921125
+    ],
+    "duration_seconds": 1.7995625,
+    "wav_sample_rate": 16000,
+    "encoded_sample_rate": 16000,
+    "peak": 26214,
+    "rms": 4310.463,
+    "wav_sha256": "c89086fe25737e51fab96f17d0f7c1efc325d7a61c19019b7396e029bd7f8e97",
+    "aifc_sha256": "a4020e4273d4ea518783a6095e8d2e156c72b73fde4cf6ed37fe66434426daff",
+    "aifc_bytes": 16456,
+    "decoded_audition": "C:\\Users\\jack\\smashremix-skellington\\artifacts\\skellington\\movie-polish\\audio\\announcer-decoded.wav",
+    "reverb": "Not baked in; configured by the existing appender."
+  },
+  "announcer_search": {
+    "game": "Disney Infinity",
+    "asset_url": "https://sounds.spriters-resource.com/pc_computer/disneyinfinity/asset/405628/",
+    "archive_sha256": "7f440e2ccd9558a73d0183a01b77aa57cd219945daf7d4baf956ea2c510cd709",
+    "clips_searched": 817,
+    "total_clips": 1178,
+    "method": "Installed offline Windows speech recognizer; 457 short and360 medium clips; bounded shared-resource leases.",
+    "result": "No verified clean full-name call located; final call synthesized locally instead. Raw packs/transcripts preserved in ignored artifacts."
+  }
+}

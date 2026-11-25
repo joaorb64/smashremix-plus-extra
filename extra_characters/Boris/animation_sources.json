@@ -1,0 +1,350 @@
+{
+  "IDLE": {
+    "action": "USER_IDLE",
+    "loop": true
+  },
+  "TAUNT": {
+    "action": "BORIS_TAUNT",
+    "loop": false
+  },
+  "WALK": {
+    "action": "BORIS_WALK",
+    "loop": true
+  },
+  "RUN": {
+    "action": "BORIS_RUN",
+    "loop": true
+  },
+  "DASH": {
+    "action": "BORIS_DASH",
+    "loop": false
+  },
+  "RUN_BRAKE": {
+    "action": "BORIS_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "BORIS_TURN",
+    "loop": false
+  },
+  "TURN_RUN": {
+    "action": "BORIS_TURN_RUN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 0,
+    "end": 13,
+    "duration_ticks": 4
+  },
+  "JUMP": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 14,
+    "end": 40,
+    "duration_ticks": 35
+  },
+  "JUMP_BACK": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 14,
+    "end": 40,
+    "duration_ticks": 40
+  },
+  "JUMP_AERIAL": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 14,
+    "end": 40,
+    "duration_ticks": 50
+  },
+  "JUMP_AERIAL_BACK": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 14,
+    "end": 40,
+    "duration_ticks": 35
+  },
+  "FALL": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 40,
+    "end": 56
+  },
+  "LANDING": {
+    "action": "BORIS_JUMP",
+    "loop": false,
+    "start": 75,
+    "end": 84,
+    "duration_ticks": 11
+  },
+  "NSP_GROUND": {
+    "action": "BORIS_NSP_GROUND",
+    "loop": false
+  },
+  "NSP_AIR": {
+    "action": "BORIS_NSP_AIR",
+    "loop": false
+  },
+  "DSP_GROUND": {
+    "action": "BORIS_DSP_GROUND",
+    "loop": false
+  },
+  "DSP_AIR": {
+    "action": "BORIS_DSP_AIR",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "BORIS_USP",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "BORIS_USP",
+    "loop": false
+  },
+  "KNIFE_GROUND": {
+    "action": "BORIS_KNIFE_GROUND",
+    "loop": false
+  },
+  "KNIFE_AIR": {
+    "action": "BORIS_KNIFE_AIR",
+    "loop": false
+  },
+  "JAB1": {
+    "action": "BORIS_JAB1",
+    "loop": false
+  },
+  "JAB2": {
+    "action": "BORIS_JAB2",
+    "loop": false
+  },
+  "JAB3": {
+    "action": "BORIS_JAB3",
+    "loop": false
+  },
+  "RAPID_START": {
+    "action": "BORIS_RAPID_START",
+    "loop": false
+  },
+  "RAPID_LOOP": {
+    "action": "BORIS_RAPID_LOOP",
+    "loop": true
+  },
+  "RAPID_END": {
+    "action": "BORIS_RAPID_END",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "BORIS_DASH_ATTACK",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "BORIS_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT_MIDHIGH": {
+    "action": "BORIS_FTILT_MIDHIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "BORIS_FTILT",
+    "loop": false
+  },
+  "FTILT_MIDLOW": {
+    "action": "BORIS_FTILT_MIDLOW",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "BORIS_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "BORIS_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "BORIS_DTILT",
+    "loop": false
+  },
+  "FSMASH_HIGH": {
+    "action": "BORIS_FSMASH_HIGH",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "BORIS_FSMASH",
+    "loop": false
+  },
+  "FSMASH_LOW": {
+    "action": "BORIS_FSMASH_LOW",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "BORIS_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "BORIS_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "BORIS_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "BORIS_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "BORIS_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "BORIS_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "BORIS_DAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "BORIS_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "BORIS_LANDING_BAIR",
+    "loop": false
+  },
+  "MELEE_LANDING": {
+    "action": "BORIS_MELEE_LANDING",
+    "loop": false
+  },
+  "GETUP_FRONT": {
+    "action": "BORIS_GETUP_FRONT",
+    "loop": false
+  },
+  "GETUP_BACK": {
+    "action": "BORIS_GETUP_BACK",
+    "loop": false
+  },
+  "LEDGE_QUICK1": {
+    "action": "BORIS_LEDGE_QUICK1",
+    "loop": false
+  },
+  "LEDGE_QUICK2": {
+    "action": "BORIS_LEDGE_QUICK2",
+    "loop": false
+  },
+  "LEDGE_SLOW1": {
+    "action": "BORIS_LEDGE_SLOW1",
+    "loop": false
+  },
+  "LEDGE_SLOW2": {
+    "action": "BORIS_LEDGE_SLOW2",
+    "loop": false
+  },
+  "NSP_KLOBB_GROUND": {
+    "action": "BORIS_NSP_KLOBB_GROUND",
+    "loop": false
+  },
+  "NSP_KLOBB_AIR": {
+    "action": "BORIS_NSP_KLOBB_AIR",
+    "loop": false
+  },
+  "NSP_PP7_GROUND": {
+    "action": "BORIS_NSP_PP7_GROUND",
+    "loop": false
+  },
+  "NSP_PP7_AIR": {
+    "action": "BORIS_NSP_PP7_AIR",
+    "loop": false
+  },
+  "NSP_AR33_GROUND": {
+    "action": "BORIS_NSP_AR33_GROUND",
+    "loop": false
+  },
+  "NSP_AR33_AIR": {
+    "action": "BORIS_NSP_AR33_AIR",
+    "loop": false
+  },
+  "NSP_KF7_GROUND": {
+    "action": "BORIS_NSP_KF7_GROUND",
+    "loop": false
+  },
+  "NSP_KF7_AIR": {
+    "action": "BORIS_NSP_KF7_AIR",
+    "loop": false
+  },
+  "NSP_SNIPER_GROUND": {
+    "action": "BORIS_NSP_SNIPER_GROUND",
+    "loop": false
+  },
+  "NSP_SNIPER_AIR": {
+    "action": "BORIS_NSP_SNIPER_AIR",
+    "loop": false
+  },
+  "NSP_MOONRAKER_GROUND": {
+    "action": "BORIS_NSP_MOONRAKER_GROUND",
+    "loop": false
+  },
+  "NSP_MOONRAKER_AIR": {
+    "action": "BORIS_NSP_MOONRAKER_AIR",
+    "loop": false
+  },
+  "NSP_ROCKET_GROUND": {
+    "action": "BORIS_NSP_ROCKET_GROUND",
+    "loop": false
+  },
+  "NSP_ROCKET_AIR": {
+    "action": "BORIS_NSP_ROCKET_AIR",
+    "loop": false
+  },
+  "NSP_GOLDEN_GUN_GROUND": {
+    "action": "BORIS_NSP_GOLDEN_GUN_GROUND",
+    "loop": false
+  },
+  "NSP_GOLDEN_GUN_AIR": {
+    "action": "BORIS_NSP_GOLDEN_GUN_AIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "BORIS_GRAB",
+    "loop": false
+  },
+  "GRAB_PULL": {
+    "action": "BORIS_GRAB_PULL",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "BORIS_THROW_F",
+    "loop": false
+  },
+  "THROW_B": {
+    "action": "BORIS_THROW_B",
+    "loop": false
+  },
+  "ENTRY": {
+    "action": "BORIS_ENTRY",
+    "loop": false
+  },
+  "SELECTED": {
+    "action": "BORIS_SELECTED",
+    "loop": false
+  },
+  "VICTORY_1": {
+    "action": "BORIS_VICTORY_1",
+    "loop": false
+  },
+  "VICTORY_2": {
+    "action": "BORIS_VICTORY_2",
+    "loop": false
+  },
+  "VICTORY_3": {
+    "action": "BORIS_VICTORY_3",
+    "loop": false
+  },
+  "CLAP": {
+    "action": "BORIS_CLAP",
+    "loop": true
+  }
+}

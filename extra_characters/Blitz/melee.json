@@ -1,0 +1,367 @@
+{
+  "schema": "blitz-generated-move-inventory-v1",
+  "generated_report_only": true,
+  "regenerate": "python -m scripts.blitz.moves --write-inventories",
+  "authority": "Saved Blender Action markers own timing; scripts/blitz/moves.py owns native contact and physics tuning. This file is an authoring inventory, not an editable input.",
+  "moves": {
+    "JAB1": {
+      "action": "BLITZ_JAB1",
+      "native_action": "0xbe",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 22,
+      "authoring_markers": {
+        "HIT_1_ON": 5,
+        "HIT_1_OFF": 10,
+        "CHAIN_OPEN": 11
+      }
+    },
+    "JAB2": {
+      "action": "BLITZ_JAB2",
+      "native_action": "0xbf",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 24,
+      "authoring_markers": {
+        "HIT_1_ON": 6,
+        "HIT_1_OFF": 11,
+        "CHAIN_OPEN": 12
+      }
+    },
+    "JAB3": {
+      "action": "BLITZ_JAB3",
+      "native_action": "0xdc",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 32,
+      "authoring_markers": {
+        "HIT_1_ON": 9,
+        "HIT_1_OFF": 15
+      }
+    },
+    "DASH_ATTACK": {
+      "action": "BLITZ_DASH_ATTACK",
+      "native_action": "0xc0",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 34,
+      "authoring_markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 18
+      }
+    },
+    "FTILT_HIGH": {
+      "action": "BLITZ_FTILT_HIGH",
+      "native_action": "0xc1",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 14
+      }
+    },
+    "FTILT_MID_HIGH": {
+      "action": "BLITZ_FTILT_MID_HIGH",
+      "native_action": "0xc2",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 14
+      }
+    },
+    "FTILT": {
+      "action": "BLITZ_FTILT",
+      "native_action": "0xc3",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 14
+      }
+    },
+    "FTILT_MID_LOW": {
+      "action": "BLITZ_FTILT_MID_LOW",
+      "native_action": "0xc4",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 14
+      }
+    },
+    "FTILT_LOW": {
+      "action": "BLITZ_FTILT_LOW",
+      "native_action": "0xc5",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 14
+      }
+    },
+    "UTILT": {
+      "action": "BLITZ_UTILT",
+      "native_action": "0xc7",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 30,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 15
+      }
+    },
+    "DTILT": {
+      "action": "BLITZ_DTILT",
+      "native_action": "0xc9",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 28,
+      "authoring_markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 13
+      }
+    },
+    "FSMASH_HIGH": {
+      "action": "BLITZ_FSMASH_HIGH",
+      "native_action": "0xca",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 23
+      }
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "BLITZ_FSMASH_MID_HIGH",
+      "native_action": "0xcb",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 23
+      }
+    },
+    "FSMASH": {
+      "action": "BLITZ_FSMASH",
+      "native_action": "0xcc",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 23
+      }
+    },
+    "FSMASH_MID_LOW": {
+      "action": "BLITZ_FSMASH_MID_LOW",
+      "native_action": "0xcd",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 23
+      }
+    },
+    "FSMASH_LOW": {
+      "action": "BLITZ_FSMASH_LOW",
+      "native_action": "0xce",
+      "source_action": "SOURCE_SHOULDER_CHARGE",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 16,
+        "HIT_1_OFF": 23
+      }
+    },
+    "USMASH": {
+      "action": "BLITZ_USMASH",
+      "native_action": "0xcf",
+      "source_action": "SOURCE_CATCH_LEAP",
+      "authoring_duration_ticks": 42,
+      "authoring_markers": {
+        "HIT_1_ON": 13,
+        "HIT_1_OFF": 21
+      }
+    },
+    "DSMASH": {
+      "action": "BLITZ_DSMASH",
+      "native_action": "0xd0",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 46,
+      "authoring_markers": {
+        "HIT_1_ON": 14,
+        "HIT_1_OFF": 24
+      }
+    },
+    "NAIR": {
+      "action": "BLITZ_NAIR",
+      "native_action": "0xd1",
+      "source_action": "SOURCE_TACKLE",
+      "authoring_duration_ticks": 38,
+      "authoring_markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 23,
+        "LANDING_ON": 3,
+        "LANDING_OFF": 30
+      }
+    },
+    "FAIR": {
+      "action": "BLITZ_FAIR",
+      "native_action": "0xd2",
+      "source_action": "SOURCE_SPEAR_TACKLE",
+      "authoring_duration_ticks": 40,
+      "authoring_markers": {
+        "HIT_1_ON": 10,
+        "HIT_1_OFF": 20,
+        "LANDING_ON": 3,
+        "LANDING_OFF": 31
+      }
+    },
+    "BAIR": {
+      "action": "BLITZ_BAIR",
+      "native_action": "0xd3",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 36,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 17,
+        "LANDING_ON": 3,
+        "LANDING_OFF": 28
+      }
+    },
+    "UAIR": {
+      "action": "BLITZ_UAIR",
+      "native_action": "0xd4",
+      "source_action": "SOURCE_CATCH_LEAP",
+      "authoring_duration_ticks": 36,
+      "authoring_markers": {
+        "HIT_1_ON": 7,
+        "HIT_1_OFF": 18,
+        "LANDING_ON": 3,
+        "LANDING_OFF": 28
+      }
+    },
+    "DAIR": {
+      "action": "BLITZ_DAIR",
+      "native_action": "0xd5",
+      "source_action": "SOURCE_GROUND_DROP",
+      "authoring_duration_ticks": 44,
+      "authoring_markers": {
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 25,
+        "LANDING_ON": 3,
+        "LANDING_OFF": 35
+      }
+    },
+    "LANDING_AIR_N": {
+      "action": "BLITZ_LANDING_AIR_N",
+      "native_action": "0xd6",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    },
+    "LANDING_AIR_F": {
+      "action": "BLITZ_LANDING_AIR_F",
+      "native_action": "0xd7",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    },
+    "LANDING_AIR_B": {
+      "action": "BLITZ_LANDING_AIR_B",
+      "native_action": "0xd8",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    },
+    "LANDING_AIR_U": {
+      "action": "BLITZ_LANDING_AIR_U",
+      "native_action": "0xd9",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    },
+    "LANDING_AIR_D": {
+      "action": "BLITZ_LANDING_AIR_D",
+      "native_action": "0xda",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 12,
+      "authoring_markers": {}
+    },
+    "THROW_F": {
+      "action": "BLITZ_THROW_F",
+      "native_action": "0xa9",
+      "source_action": "SOURCE_THROW_BALL",
+      "authoring_duration_ticks": 40,
+      "authoring_markers": {
+        "THROW_RELEASE": 20
+      }
+    },
+    "THROW_B": {
+      "action": "BLITZ_THROW_B",
+      "native_action": "0xaa",
+      "source_action": "SOURCE_THROW_BALL",
+      "authoring_duration_ticks": 42,
+      "authoring_markers": {
+        "THROW_RELEASE": 22
+      }
+    },
+    "CATCH": {
+      "action": "BLITZ_CATCH",
+      "native_action": "0xa6",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 24,
+      "authoring_markers": {
+        "GRAB_ON": 6,
+        "GRAB_OFF": 9
+      }
+    },
+    "GETUP_ATTACK_D": {
+      "action": "BLITZ_GETUP_ATTACK_D",
+      "native_action": "0x4f",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 42,
+      "authoring_markers": {
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 23
+      }
+    },
+    "GETUP_ATTACK_U": {
+      "action": "BLITZ_GETUP_ATTACK_U",
+      "native_action": "0x50",
+      "source_action": "SOURCE_GROUND_ELBOW_ALT",
+      "authoring_duration_ticks": 42,
+      "authoring_markers": {
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 23
+      }
+    },
+    "LEDGE_ATTACK_QUICK_1": {
+      "action": "BLITZ_LEDGE_ATTACK_QUICK_1",
+      "native_action": "0x5c",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 7,
+      "authoring_markers": {}
+    },
+    "LEDGE_ATTACK_QUICK_2": {
+      "action": "BLITZ_LEDGE_ATTACK_QUICK_2",
+      "native_action": "0x5d",
+      "source_action": "SOURCE_STIFF_ARM",
+      "authoring_duration_ticks": 33,
+      "authoring_markers": {
+        "HIT_1_ON": 8,
+        "HIT_1_OFF": 16
+      }
+    },
+    "LEDGE_ATTACK_SLOW_1": {
+      "action": "BLITZ_LEDGE_ATTACK_SLOW_1",
+      "native_action": "0x5e",
+      "source_action": "SOURCE_JUMP",
+      "authoring_duration_ticks": 18,
+      "authoring_markers": {}
+    },
+    "LEDGE_ATTACK_SLOW_2": {
+      "action": "BLITZ_LEDGE_ATTACK_SLOW_2",
+      "native_action": "0x5f",
+      "source_action": "SOURCE_TACKLE",
+      "authoring_duration_ticks": 24,
+      "authoring_markers": {
+        "HIT_1_ON": 10,
+        "HIT_1_OFF": 18
+      }
+    }
+  }
+}

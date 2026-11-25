@@ -502,9 +502,16 @@ class CharacterAppender:
             regexp=r'.*constant HEAP_SIZE\(.*\)'
         )
 
+        # Keep the dynamic CSS heap slots small in count: every slot costs HEAP_SIZE of
+        # main-heap RAM at CSS init, and large extra characters (Boris/Gengar/Skellington
+        # main files are 180-250 KB each) are loaded permanently in the first pass, so with
+        # 5 slots the CSS heap overruns all expansion regions and malloc hangs (crash at
+        # 0x80006CF4) as soon as their combined size crosses the remaining margin. 2 slots
+        # free 3 * 0x1D000 (~356 KB); the worst case is model reload flicker when 3+ players
+        # hover dynamically-loaded characters at once, never corruption.
         lineinfile.add_line_to_file(
             filepath="src/CharacterSelect.asm",
-            line=f'\t\tconstant ACTIVE_HEAP_COUNT(5)',
+            line=f'\t\tconstant ACTIVE_HEAP_COUNT(2)',
             inserter=lineinfile.AfterLast(r'.*constant HEAP_SIZE\(.*\)')
         )
 
@@ -542,11 +549,10 @@ class CharacterAppender:
 
         # If no obsolete slot is found, fall back to a second pass that only enforces the hard
         # safety rule (never evict a slot that's char_id-matched to one of the 4 currently active
-        # players, t1-t4) and drops the softer "was used last frame" anti-flicker rule. With
-        # ACTIVE_HEAP_COUNT(5) real slots holding at most 4 distinct active character ids, at least
-        # one slot can never match t1-t4, so this pass is guaranteed to find a genuinely safe slot
-        # instead of corrupting a live one. _forced_zero is an unreachable safety net in case that
-        # guarantee is ever violated.
+        # players, t1-t4) and drops the softer "was used last frame" anti-flicker rule. When
+        # ACTIVE_HEAP_COUNT > 4, at least one slot can never match t1-t4, so this pass is
+        # guaranteed to find a genuinely safe slot; with fewer slots _forced_zero is reachable
+        # and force-reuses slot 0 (a live model may reload, but nothing is corrupted).
         lineinfile.add_line_to_file(
             filepath="src/CharacterSelect.asm",
             line="\t\t"+"\n\t\t".join([

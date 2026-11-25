@@ -1,0 +1,255 @@
+{
+  "IDLE": {
+    "action": "SKELLINGTON_IDLE",
+    "loop": true
+  },
+  "TAUNT": {
+    "action": "SKELLINGTON_TAUNT",
+    "loop": false
+  },
+  "WALK": {
+    "action": "SKELLINGTON_WALK",
+    "loop": true
+  },
+  "RUN": {
+    "action": "SKELLINGTON_RUN",
+    "loop": true
+  },
+  "DASH": {
+    "action": "SKELLINGTON_DASH",
+    "loop": false
+  },
+  "RUN_BRAKE": {
+    "action": "SKELLINGTON_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "SKELLINGTON_TURN",
+    "loop": false
+  },
+  "TURN_RUN": {
+    "action": "SKELLINGTON_TURN_RUN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "SKELLINGTON_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP": {
+    "action": "SKELLINGTON_JUMP",
+    "loop": false
+  },
+  "JUMP_BACK": {
+    "action": "SKELLINGTON_JUMP_BACK",
+    "loop": false
+  },
+  "JUMP_AERIAL": {
+    "action": "SKELLINGTON_JUMP_AERIAL",
+    "loop": false
+  },
+  "JUMP_AERIAL_BACK": {
+    "action": "SKELLINGTON_JUMP_AERIAL_BACK",
+    "loop": false
+  },
+  "FALL": {
+    "action": "SKELLINGTON_FALL",
+    "loop": false
+  },
+  "LANDING": {
+    "action": "SKELLINGTON_LANDING",
+    "loop": false
+  },
+  "NSP_GROUND": {
+    "action": "SKELLINGTON_NSP_GROUND",
+    "loop": false
+  },
+  "NSP_AIR": {
+    "action": "SKELLINGTON_NSP_AIR",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "SKELLINGTON_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "SKELLINGTON_USP_AIR",
+    "loop": false
+  },
+  "DSP_GROUND": {
+    "action": "SKELLINGTON_DSP_GROUND",
+    "loop": false
+  },
+  "DSP_AIR": {
+    "action": "SKELLINGTON_DSP_AIR",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "SKELLINGTON_THROW_F",
+    "loop": false
+  },
+  "JAB1": {
+    "action": "SKELLINGTON_JAB1",
+    "loop": false
+  },
+  "JAB2": {
+    "action": "SKELLINGTON_JAB2",
+    "loop": false
+  },
+  "JAB3": {
+    "action": "SKELLINGTON_JAB3",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "SKELLINGTON_DASH_ATTACK",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "SKELLINGTON_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT_MID_HIGH": {
+    "action": "SKELLINGTON_FTILT_MID_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "SKELLINGTON_FTILT",
+    "loop": false
+  },
+  "FTILT_MID_LOW": {
+    "action": "SKELLINGTON_FTILT_MID_LOW",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "SKELLINGTON_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "SKELLINGTON_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "SKELLINGTON_DTILT",
+    "loop": false
+  },
+  "FSMASH_HIGH": {
+    "action": "SKELLINGTON_FSMASH_HIGH",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "SKELLINGTON_FSMASH",
+    "loop": false
+  },
+  "FSMASH_LOW": {
+    "action": "SKELLINGTON_FSMASH_LOW",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "SKELLINGTON_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "SKELLINGTON_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "SKELLINGTON_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "SKELLINGTON_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "SKELLINGTON_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "SKELLINGTON_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "SKELLINGTON_DAIR",
+    "loop": false
+  },
+  "LANDING_AIR_N": {
+    "action": "SKELLINGTON_LANDING_AIR_N",
+    "loop": false
+  },
+  "LANDING_AIR_F": {
+    "action": "SKELLINGTON_LANDING_AIR_F",
+    "loop": false
+  },
+  "LANDING_AIR_B": {
+    "action": "SKELLINGTON_LANDING_AIR_B",
+    "loop": false
+  },
+  "LANDING_AIR_U": {
+    "action": "SKELLINGTON_LANDING_AIR_U",
+    "loop": false
+  },
+  "LANDING_AIR_D": {
+    "action": "SKELLINGTON_LANDING_AIR_D",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "SKELLINGTON_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "SKELLINGTON_LANDING_SPECIAL",
+    "loop": false,
+    "duration_ticks": 12
+  },
+  "ENTRY": {
+    "action": "SKELLINGTON_ENTRY",
+    "loop": false
+  },
+  "CSS": {
+    "action": "SKELLINGTON_CSS",
+    "loop": true
+  },
+  "VICTORY": {
+    "action": "SKELLINGTON_VICTORY",
+    "loop": false
+  },
+  "CLAP": {
+    "action": "SKELLINGTON_CLAP",
+    "loop": true
+  },
+  "CROUCH": {
+    "action": "SKELLINGTON_CROUCH",
+    "loop": false
+  },
+  "CROUCH_IDLE": {
+    "action": "SKELLINGTON_CROUCH_IDLE",
+    "loop": true
+  },
+  "CROUCH_END": {
+    "action": "SKELLINGTON_CROUCH_END",
+    "loop": false
+  },
+  "SHIELD_ON": {
+    "action": "SKELLINGTON_SHIELD_ON",
+    "loop": false
+  },
+  "SHIELD": {
+    "action": "SKELLINGTON_SHIELD",
+    "loop": true
+  },
+  "SHIELD_OFF": {
+    "action": "SKELLINGTON_SHIELD_OFF",
+    "loop": false
+  },
+  "SHIELD_STUN": {
+    "action": "SKELLINGTON_SHIELD_STUN",
+    "loop": false
+  },
+  "ROLL_F": {
+    "action": "SKELLINGTON_ROLL_F",
+    "loop": false
+  },
+  "ROLL_B": {
+    "action": "SKELLINGTON_ROLL_B",
+    "loop": false
+  }
+}

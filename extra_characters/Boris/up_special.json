@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "prop": {
+    "prop_id": "keyboard",
+    "mesh": "BorisKeyboard"
+  },
+  "credit": "GoldenEye 007 keyboard model ripped by teh_supar_hackr (The Models Resource); used with thanks.",
+  "source_zip_sha256": "f0e5bd5810aa58c82f509d4be25fdda70b142d97912ec15aeaeb2090cdebf4fe",
+  "hit": {
+    "damage": 10,
+    "angle": 80,
+    "knockback_scale": 90,
+    "knockback_base": 30,
+    "fixed_knockback": 0,
+    "count": 3,
+    "margin": 18,
+    "sfx": 43,
+    "sfx_level": 1
+  },
+  "launch_velocity": {
+    "x": 20.0,
+    "y": 92.0
+  },
+  "fall_drift": 0.72,
+  "landing_lag_ticks": 24,
+  "landing_animation_frames": 11
+}

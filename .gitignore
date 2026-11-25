@@ -80,3 +80,10 @@ __pycache__
 *.tar.gz
 *.tar
 *.rar
+
+# Local character authoring environments and transactional export staging
+/.venv/
+/extra_characters/.*-install-*/
+*.blend[0-9]*
+/extra_characters/Boris/sounds/*.aifc
+/scripts/blitz/hold_emulator.py

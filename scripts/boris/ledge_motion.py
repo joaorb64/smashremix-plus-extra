@@ -1,0 +1,175 @@
+"""Extract Captain's exact hidden TransN ledge-attack curves.
+
+This is a read-only native-data conversion, not Blender bone animation. Boris's
+full-track skeleton has no hidden TransN; package-local physics samples these
+curves while retaining the native ledge callbacks. Source event semantics:
+ssb-decomp-re/src/ft/ftanim.c (ftAnimParseDObjFigatree).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from pathlib import Path
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+ACTIONS = {0x5C: "LEDGE_QUICK1", 0x5D: "LEDGE_QUICK2",
+           0x5E: "LEDGE_SLOW1", 0x5F: "LEDGE_SLOW2"}
+
+
+def decode_transn(data):
+    """Decode the donor's linear/cubic translation stream, fail closed.
+
+    Nonblocking commands configure different channels at the same time; the
+    blocking command advances all channels together. Tables store Hermite
+    coefficients with exact signed-short value (/4) and tangent (/32) units.
+    """
+    cursor = (struct.unpack_from(">I", data)[0] & 0xFFFF) * 4
+    start, elapsed = cursor, 0
+    target, rate, pending, rows = [0.] * 3, [0.] * 3, [None] * 3, []
+
+    def word(signed=False):
+        nonlocal cursor
+        if cursor + 2 > len(data):
+            raise ValueError("Truncated native TransN stream")
+        value = struct.unpack_from(">h" if signed else ">H", data, cursor)[0]
+        cursor += 2
+        return value
+
+    for _ in range(100):
+        command = word()
+        opcode, flags, duration = command >> 11, command >> 1 & 0x3FF, 0
+        if opcode == 0:
+            if command or not rows:
+                raise ValueError("Invalid native TransN terminal event")
+            return rows, data[start:cursor]
+        if opcode not in (1, 2, 3, 4, 5, 7, 8, 9, 10) or flags & ~0x70:
+            raise ValueError(f"Unsupported native TransN command {command:#06x}")
+        if command & 1:
+            duration = word()
+        for axis in range(3):
+            if not flags & (0x10 << axis):
+                continue
+            value = word(True) / 4
+            tangent = word(True) / 32 if opcode in (4, 5) else 0.
+            if not duration:
+                # Initial target/tangent initializes the next interpolation.
+                target[axis], rate[axis] = value, tangent
+                pending[axis] = None
+                continue
+            begin, end = target[axis], value
+            if opcode in (2, 3):
+                r0 = r1 = (end - begin) / duration
+            elif opcode in (4, 5, 7, 8):
+                r0, r1 = rate[axis], tangent
+            else:
+                if begin != end:
+                    raise ValueError("Moving step TransN needs an explicit discontinuity policy")
+                r0 = r1 = 0.
+            pending[axis] = (duration, begin, end, r0, r1)
+            target[axis], rate[axis] = value, tangent
+        if opcode in (1, 2, 4, 7, 9):
+            if not duration:
+                continue
+            channels = []
+            for axis in range(3):
+                segment = pending[axis]
+                if segment is None:
+                    channels.append((target[axis], target[axis], 0., 0.))
+                else:
+                    if segment[0] != duration:
+                        raise ValueError("Native TransN channels have asynchronous segment lengths")
+                    channels.append(segment[1:])
+            if any(channels[0]):
+                raise ValueError("Native ledge TransN X is no longer identically zero")
+            rows.append((elapsed, elapsed + duration, 1. / duration,
+                         *channels[1], *channels[2]))
+            elapsed += duration
+            pending = [None] * 3
+    raise ValueError("Native TransN stream exceeded event budget")
+
+
+def native_curves(rom_path):
+    from SSB import N64, SSBtbl
+
+    raw = Path(rom_path).read_bytes()
+    table = SSBtbl.fromROM(N64(raw))
+    fighter = struct.unpack_from(">I", raw, 0x92610 + 7 * 4)[0]
+    # Native FTData and FTMotionDesc both reside in the ovl2 mapping.
+    parameter_base = struct.unpack_from(">I", raw, fighter - 0x80084800 + 0x64)[0]
+    result = {}
+    for action, name in ACTIONS.items():
+        index = struct.unpack_from(">H", raw, 0xA45D8 + action * 20)[0] >> 6
+        file_id, _, flags = struct.unpack_from(">III", raw,
+                                              parameter_base - 0x80084800 + index * 12)
+        if flags != 0x40000000:
+            raise ValueError("Expected native hidden TransN ledge animation")
+        resource = bytes(table[file_id].extract("data"))
+        rows, stream = decode_transn(resource)
+        result[name] = dict(action=action, resource=file_id, rows=rows,
+                            stream=stream.hex(), sha256=hashlib.sha256(resource).hexdigest())
+    return result, hashlib.sha256(raw).hexdigest()
+
+
+def assembly(curves, rom_hash):
+    lines = ["// Native hidden TransN curves; generated by scripts/boris/ledge_motion.py.",
+             f"// Verified original.z64 SHA256: {rom_hash}",
+             "// Row: start,end,1/duration,y0,y1,yr0,yr1,z0,z1,zr0,zr1. X=0.",
+             "scope BorisLedgeData {", "    constant ROW_SIZE(44)"]
+    for name, item in curves.items():
+        rows = item["rows"]
+        lines.extend((f"    // Native action 0x{item['action']:02X}; file {item['resource']};",
+                      f"    // resource SHA256 {item['sha256']}",
+                      f"    // TransN stream {item['stream']}",
+                      f"    constant {name}_COUNT({len(rows)})",
+                      f"    constant {name}_DURATION({rows[-1][1]})",
+                      "    OS.align(4)", f"    {name}_TRANSN:"))
+        for row in rows:
+            words = [struct.unpack(">I", struct.pack(">f", value))[0] for value in row]
+            lines.append("    dw " + ", ".join(f"0x{value:08X}" for value in words))
+    lines.extend(("}", ""))
+    return "\n".join(lines)
+
+
+def build_ledge_data(rom_path):
+    curves, digest = native_curves(rom_path)
+    return assembly(curves, digest).encode("ascii"), {
+        "native_rom_sha256": digest, "actions": curves}
+
+
+def validate_ledge_timelines(report, animation_reports):
+    """Keep edited visible clips synchronized with native ledge displacement.
+
+    Motion markers may change, but these phase durations stay native because
+    their physics curves and phase transitions are deliberately preserved.
+    """
+    if not isinstance(report, dict) or not isinstance(report.get("actions"), dict):
+        raise ValueError("Ledge physics requires the generated native curve report")
+    if not isinstance(animation_reports, dict):
+        raise ValueError("Ledge physics requires the exported animation reports")
+    for slot in ACTIONS.values():
+        curve = report["actions"].get(slot)
+        animation = animation_reports.get(slot)
+        if not isinstance(curve, dict) or not isinstance(curve.get("rows"), (list, tuple)) or not curve["rows"]:
+            raise ValueError(f"{slot} requires its generated native displacement curve")
+        last = curve["rows"][-1]
+        if not isinstance(last, (list, tuple)) or len(last) != 11 or type(last[1]) is not int or last[1] <= 0:
+            raise ValueError(f"{slot} has an invalid native displacement duration")
+        if (not isinstance(animation, dict) or animation.get("loop") is not False or
+                type(animation.get("duration_ticks")) is not int or
+                animation["duration_ticks"] != last[1]):
+            raise ValueError(f"{slot} must be a nonlooping {last[1]}-tick Action to match native ledge physics")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rom", type=Path, default=ROOT / "smashremix/roms/original.z64")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    curves, digest = native_curves(args.rom)
+    args.output.write_bytes(assembly(curves, digest).encode("ascii"))
+    for name, item in curves.items():
+        print(name, item["rows"])

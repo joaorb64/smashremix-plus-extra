@@ -1982,6 +1982,7 @@ class CharacterProcessor:
 
         attr_sounds = {
             "death_fgm": 0xB4,
+            "death_fgm_2": 0xB6,
             "star_ko_fgm": 0xB8,
             "damaged_fgm": 0xBA,
             "attack_sfx_1": 0xBC,
