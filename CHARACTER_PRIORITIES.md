@@ -1,49 +1,61 @@
 # Character priorities
 
-Add requests here for Gengar, Boris, Jack Skellington, and NFL Blitz, in the
-order you want them handled. Plain language is enough. You can also dictate
-several requests in chat and have the coordinator record them here.
+User notes from November 25, 2026. These are grouped by character, not a newly
+invented ranking across characters. Keep exploratory ideas open rather than
+turning every suggestion into a fixed specification.
 
-The coordinator follows [the coordination plan](docs/agent-coordination.md)
-and records progress separately in [the work log](docs/agent-worklog.md).
-Keep your requested outcomes here; process IDs, logs, and run details belong
-in the work log or local artifacts.
+## Gengar
 
-## Requests
+- [ ] **Clean up Down B Lick.** The main tongue is a good starting point, but
+  an extra red structure appears from the middle of the face alongside it.
+  Find and fix that visual problem while preserving the working part of Lick.
+- [ ] **Explore upward movement from Lick.** The user would like the move to
+  "knock him up in the air." Clarify whether this means launching the opponent
+  upward or lifting Gengar himself before changing physics or knockback.
+- [ ] **Make movement more fluid.** The kite-like, ghost-like changes helped,
+  but Gengar still feels solid, blocky, and stiff. Investigate jump posing and
+  leg bend/movement, turning and swiveling, direction changes, and transitions
+  from stopped to running. These are possible places to improve the animation;
+  the user has identified the feel problem, not its exact cause or solution.
+  Preserve the successful floating/ghost direction.
+- [ ] **Explore punch-focused A moves.** Move away from the inherited Mewtwo
+  A attacks toward punches. The visual inspiration is a blue/ice punch from
+  one or both fists, as the user remembers from the anime. Exact move slots,
+  which fist, and elemental behavior have not been decided.
 
-No new character feature requests have been recorded yet.
+## NFL Blitz
 
-## Ordered queue
+- [ ] Add alternate team jerseys/colors for the **Chicago Bears**, **Miami
+  Dolphins**, **San Francisco 49ers**, and **Dallas Cowboys**.
 
-The coordinator assigns a stable task ID, character, priority, and acceptance
-criteria to each request. P0 is urgent, P1 is next, and P2 is later. Within a
-priority, follow the order below. Do not invent requests or infer them from old
-planning documents. Ambiguous requests stay in Requests until clarified;
-independent, clear requests can proceed.
+## Boris
 
-| ID | Priority | Character | Requested outcome | Done when | Dependencies |
-| --- | --- | --- | --- | --- | --- |
+- [ ] **Revisit the regular A attacks.** Some attacks feel awkward after the
+  Slapper work. Explore using more kicks for regular A moves; this is a
+  direction to investigate, not a finalized replacement moveset.
+- [ ] **Keep room for more playtest feedback.** Boris feels odd in other ways
+  the user cannot yet identify. They want to play more before specifying those
+  problems. Do not invent extra fixes from that observation.
 
-## Optional request format
+## Jack Skellington
 
-Copy this when useful; freeform requests work too. This is a template, not a
-queued task.
+The user likes the character as he is. Preserve what is working.
 
-```text
-Character:
-What I want changed:
-What it should look or feel like:
-Priority compared with the other requests:
-Anything to preserve:
-```
+- [ ] **Explore a curled-hill entrance.** Inspired by the iconic shot the user
+  associates with *Jack's Lament*: Skellington walks along the winding/spiral
+  hill as it unfurls, then enters the fight. Investigate what can fit the game's
+  entrance; the exact staging and feasibility are still open.
+- [x] **Check the current voice source.** The recorded attack, hurt, and KO
+  clips are from *Kingdom Hearts* on PS2. The "Jack Skellington!" name call is
+  synthetic Windows speech using Microsoft Mark. These are the sources recorded
+  in [the package audio manifest](extra_characters/Skellington/audio_sources.json),
+  rather than a movie audio extraction. No voice replacement was requested.
 
-## Starting work
+## Working style
 
-Tell the coordinator: "Work the character priority queue using the coordination
-plan." Changes to this file are picked up at stage boundaries during an active
-run. Editing a file alone does not start an agent. Automatic pickup requires
-a separately configured runner or scheduled task; none is configured by this
-document.
-
-Use one coordinator chat. It can delegate independent work to subagents, with
-at most two workers active initially. The user runs the emulator manually.
+Keep it simple. Delegate independent tasks to subagents, coordinate expensive
+programs so they take turns, and save progress in [the work log](docs/agent-worklog.md).
+Use [the short coordination rules](docs/agent-coordination.md). A new chat should
+be able to pick up these files when the current context gets large. The user
+runs the emulator manually. No new launcher or scheduling project is needed
+before starting character work.

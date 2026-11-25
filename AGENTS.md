@@ -7,19 +7,17 @@ See `docs/character-consolidation.md` for provenance and entry points.
 
 ## Priority queue and delegation
 
-When asked to work the character priority queue, read `CHARACTER_PRIORITIES.md`,
-`docs/agent-coordination.md`, and `docs/agent-worklog.md` first. Use one coordinator
-and at most two active workers initially. Delegation to subagents is authorized
-for independent queued tasks with disjoint file ownership. The coordinator owns
-shared files, task state, integration, and commits. Preserve user priority order;
-do not infer new feature requests from archived plans.
+Read `CHARACTER_PRIORITIES.md` and `docs/agent-worklog.md` when continuing work.
+Keep the workflow simple: delegate independent character work to subagents with
+disjoint writable files, using at most two workers initially. The parent agent
+coordinates shared edits, heavy jobs, and commits. Run only one Blender/export/
+build/expensive-test job at a time; use the existing resource helper, without
+nesting wrappers. Different characters still share generated build outputs.
 
-The durable runner is planned, not installed. Until resource handling is hardened,
-the coordinator alone dispatches heavy jobs, one at a time, using one existing
-resource wrapper. Do not nest the two legacy wrappers, and do not run simultaneous
-builds for different characters: their generated outputs are shared. No file or
-instruction alone starts background work. Preserve the user's manual emulator
-session and record manual validation as pending until results are provided.
+Do not make a new launcher, scheduler, or queue service a prerequisite for
+character work. Keep short progress notes and commit stable checkpoints so a
+new chat can resume. Preserve tentative ideas as tentative; clarify ambiguous
+gameplay changes before implementing them. See `docs/agent-coordination.md`.
 
 ## Character integrity
 
