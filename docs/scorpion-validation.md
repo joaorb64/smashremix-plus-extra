@@ -19,28 +19,26 @@ Mortal Kombat source mesh. It uses the unchanged verified native26 skeleton.
 Scene SHA-256: `b60011793acb1e5d77d3c12aebaeb246901448c168b071a2b58a2c7118c1dc84`.
 Model SHA-256: `742734313e2dfd92a1d9fb2b79a4398f5fb15bd3dbb84a9a9e3ac77c7e6b8a74`.
 
-## Build attempt
+## Captured build
 
-The fresh export/unit/append stages passed under the shared heavy lease.
-Assembly failed at `src/CharEnvColor.asm:1041`, which references
-`Character.id.GENGAR` even though the scoped build includes only Scorpion.
-This is a shared-source integration blocker, not a failed model relocation
-check. Shared source edits belong to the parent agent; this worker did not
-modify them.
+Scoped append and assembly pass after making the pinned source's optional
+Gengar integrations conditional on package selection. A fresh Scorpion-only
+candidate and matching symbols/logs are captured at
+`artifacts/scorpion/builds/20261125-220057-406977/`.
 
-Evidence: `artifacts/scorpion/builds/20261125-214559-910825/` contains export,
-unit, append and assembler logs. Its unit log records all four checks passing.
-The earlier appender failure from an inappropriate raw `announcer_fgm` value
-was fixed in Scorpion's configuration before this fresh attempt.
+- Candidate: `Scorpion-baseline.z64`.
+- Fighter ID for this exact build: `0x4D`.
+- ROM SHA-256: `4526b2cb92930c1326c35af669b9b17f2b5ad497f6d0240f5ce62e34bfdc6e4a`.
+- Symbol SHA-256: `00624e4d4527934ce0b45716d02d2c2cb21c383382c6136dc9df99868a99ca05`.
+- The final captured payload's CIC6103 header checksum was independently
+  recomputed and matches. See local `checksum-verification.json`; the CRC
+  tool's console output can show its input header, so the capture is authoritative.
 
-No successful ROM or usable current fighter ID is claimed from the failed
-assembly. After resolving the shared Gengar-presence dependency, rerun
-`scripts/build-scorpion.ps1 -SkipExport` and preserve a fresh matching ROM,
-symbols, current fighter ID and hashes before another character build.
+Earlier failed attempts and their logs remain in ignored artifacts. No ROM,
+logs, screenshots, or runtime acceptance have been added to source control.
 
 ## Remaining acceptance
 
-- A successful scoped assembly, final CRC verification, and captured candidate.
 - User-run selection, spawn, locomotion, shield, hurt and inherited-combat checks.
 - Source-preview and runtime visual acceptance of the deliberately temporary proxy.
 - Mandatory Neutral B spear/rope pull and iconic callout; these are unimplemented.

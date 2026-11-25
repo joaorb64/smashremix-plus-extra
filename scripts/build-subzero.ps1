@@ -8,7 +8,8 @@ $python = Join-Path $repo '.venv\Scripts\python.exe'
 if ($env:BLITZ_HEAVY_LOCK_HELD -ne '1') {
     $forwarded = @('-TimeoutMinutes', [string]$TimeoutMinutes)
     if ($SkipExport) { $forwarded += '-SkipExport' }
-    & $python -u (Join-Path $repo 'scripts/heavy_resource.py') --task 'Sub-Zero baseline export and build' --timeout ($TimeoutMinutes * 60) -- powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath @forwarded
+    $shellExecutable = (Get-Process -Id $PID).Path
+    & $python -u (Join-Path $repo 'scripts/heavy_resource.py') --task 'Sub-Zero baseline export and build' --timeout ($TimeoutMinutes * 60) -- $shellExecutable -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath @forwarded
     exit $LASTEXITCODE
 }
 $activeInput = Join-Path $repo 'src/InputDelay.asm'

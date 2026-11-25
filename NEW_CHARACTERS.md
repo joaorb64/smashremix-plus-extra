@@ -17,7 +17,8 @@ may proceed in parallel while heavy programs take turns.
   one wording from memory.
 - Favor the recognizable classic ninja identity and signature attacks/taunts.
 - Current pass: original temporary ninja scene and matched native export
-  completed; scoped ROM build in progress. Spear/callout still pending.
+  completed; [scoped ROM and checksum checks pass](docs/scorpion-validation.md).
+  Manual gameplay and spear/callout still pending.
 - Model candidate: [Mortal Kombat Gold Scorpion](https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/).
 
 ### Sub-Zero
@@ -26,7 +27,8 @@ may proceed in parallel while heavy programs take turns.
   choice; preserve recognizable freeze/ice identity.
 - Choose other iconic attacks and taunts rather than generic donor behavior.
 - Current pass: original temporary ninja scene and matched native/idle export
-  completed; scoped ROM build pending. Ice shot/freezing still pending.
+  completed; [scoped ROM and checksum checks pass](docs/subzero-validation.md).
+  Manual gameplay and ice shot/freezing still pending.
 
 ### Dr. Mundo
 
@@ -49,7 +51,9 @@ may proceed in parallel while heavy programs take turns.
 - Check what the game actually supplies before calling any asset a 3D extraction.
   If another Rodman/game model is used, record the actual source and the Hangtime
   adaptation separately.
-- Current pass: source/model research.
+- Current pass: [original Hangtime head/color and dunk source containers acquired](docs/rodman-source-scout.md).
+  Decode/reference inspection and a native 3D body are still pending; no
+  Hangtime 3D mesh is claimed.
 
 ### Zangief
 
@@ -74,7 +78,8 @@ may proceed in parallel while heavy programs take turns.
   sweet spot/reflection, razor shield sweep, and rising Crúadín sword cut.
   These rankings do not assign every option to a fixed input.
 - Current pass: source/model research. Check suitable mythological game models
-  and retain the actual game/design provenance.
+  and retain the actual game/design provenance. [Source scout](docs/mythological-fighter-source-scout.md)
+  found references but no usable human-form mesh archive yet.
 
 ### Achilles
 
@@ -86,7 +91,8 @@ may proceed in parallel while heavy programs take turns.
 - **A moves:** similar in feel to Marth's Melee attacks, adapted to Achilles's
   spear rather than treated as a requirement to copy sword geometry.
 - Current pass: source/model research. The requested hero is mythological
-  Achilles, not an unrelated character sharing the name.
+  Achilles, not an unrelated character sharing the name. [Source scout](docs/mythological-fighter-source-scout.md)
+  records available references and source-access limits.
 
 ### Ludwig von Mises
 

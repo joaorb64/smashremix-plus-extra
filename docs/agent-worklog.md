@@ -28,12 +28,13 @@ signature moves are not represented as completed donor defaults.
 - Scorpion: editable original temporary yellow/black ninja, 1,112 triangles,
   75,624-byte native model, matched resources and four passing structural checks.
   Scorpion source archive remains challenged; no source rip is claimed. The
-  first ROM build exposed the legacy Gengar-only shared reference described
-  below; parent is completing a fresh scoped build after the fix.
+  scoped ROM now builds and independent captured SHA/CIC6103 checks pass.
+  See docs/scorpion-validation.md. Manual gameplay and spear/callout pending.
 - Sub-Zero: editable original temporary blue/black ninja, 860 triangles,
   67,136-byte native model, breathing idle, matched resources and five passing
-  package/install checks. Source archive remains challenged; parent will finish
-  its scoped build after Scorpion. Ice projectile/freezing remains pending;
+  package/install checks. Scoped ROM and independent captured SHA/CIC6103 checks
+  pass; see docs/subzero-validation.md. Source archive remains challenged.
+  Manual gameplay and ice projectile/freezing remain pending;
   assigning a blue visual or native ice element alone does not implement freeze.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
@@ -42,20 +43,24 @@ signature moves are not represented as completed donor defaults.
 - Zangief: actual OBJ/MTL/BMP archive acquired and extracted from CadNav. Source
   page/readme and hashes retained; exact game/ripper remain unverified. Native
   conversion is delegated to the former Sub-Zero worker.
-- Parent owns roster notes, shared integration, commits, and current heavy
-  build turn. The two workers are doing light conversion preparation and must
-  request a heavy turn. Rodman, Cú Chulainn, Achilles, and Mises remain in source
-  research. No site challenge or disabled browser setting is bypassed.
+- Parent owns roster notes, shared integration, and commits. Dr. Mundo now owns
+  the heavy import/export turn; Zangief is next. Rodman's genuine original
+  Hangtime head/color/dunk containers are acquired but not decoded; no 3D mesh
+  claimed. Cú Chulainn/Achilles source scout is recorded, without an acquired
+  mesh. Mises remains in source research. No site challenge or disabled browser
+  setting is bypassed.
 
 ## Shared scoped-build repair
 
-The pinned local Remix source contains two unconditional Gengar recolor hooks.
-When another character is built alone, Gengar has no ID and assembly fails.
-The appender now omits only those recognized legacy blocks when Gengar is not
-selected and preserves the entire canonical source exactly when he is selected.
-An unfamiliar optional reference fails explicitly. Three focused tests pass,
-including real bass dispatch snippets with and without the Gengar ID. The
-canonical submodule and existing fighter packages are unchanged by this repair.
+The pinned local Remix source assumes Gengar is present in recolor, costume,
+charge-table and other native hooks. The appender now omits only recognized
+Gengar table/recolor additions when his package is absent, disables comparison
+loads with a non-fighter immediate while preserving instruction/delay slots,
+and omits the Gengar-only costume callback. It never defines a fake fighter ID
+or indexes a table with that immediate. Selected Gengar sources are preserved
+exactly; unfamiliar optional references fail explicitly. Five focused checks
+pass, including assembled dispatch and layout comparison. Both new scoped ROMs
+build. The canonical submodule and existing fighter packages were not edited.
 
 ## Existing character notes
 
@@ -69,12 +74,14 @@ Checked extra_characters/Skellington/audio_sources.json: battle voice clips
 come from Kingdom Hearts (PS2); the name announcement uses synthetic Microsoft
 Mark speech. No voice replacement was requested.
 
-No character assets or gameplay were changed in this step.
+The existing four character asset packages have not been changed by these new
+first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Finish and verify the first two editable, native-compatible candidates, then
-continue down the new-character list. Preserve clear source/proxy labels and
+Fit/export and verify Dr. Mundo, then Zangief, then continue down the new-character
+list. Scorpion/Sub-Zero source/export/scoped build checkpoints are saved.
+Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority
 file; Gengar's extra red Lick structure is a concrete visual bug, while who should
