@@ -25,18 +25,37 @@ signature moves are not represented as completed donor defaults.
 
 ## Active first passes
 
-- Scorpion subagent owns its package, scripts, tests, and docs. A low-poly
-  Mortal Kombat Gold source page was found, but archive download encounters a
-  Cloudflare browser challenge; local browser use is disabled. Proceeding with
-  a clearly labeled original temporary ninja mesh and an eventual source-import
-  route. Parent granted the first heavy-work turn.
-- Sub-Zero subagent owns its separate package, scripts, tests, and docs. A
-  PSP Mortal Kombat Unchained source page was found, with the same archive-access
-  issue. Preparing a clearly labeled original temporary ninja baseline while
-  waiting for Scorpion to release the heavy turn.
-- Parent owns roster/design notes, shared integration/commits, and source
-  research for the remaining six. No site challenge or browser setting is
-  bypassed. A source page is not evidence that its model has been obtained.
+- Scorpion: editable original temporary yellow/black ninja, 1,112 triangles,
+  75,624-byte native model, matched resources and four passing structural checks.
+  Scorpion source archive remains challenged; no source rip is claimed. The
+  first ROM build exposed the legacy Gengar-only shared reference described
+  below; parent is completing a fresh scoped build after the fix.
+- Sub-Zero: editable original temporary blue/black ninja, 860 triangles,
+  67,136-byte native model, breathing idle, matched resources and five passing
+  package/install checks. Source archive remains challenged; parent will finish
+  its scoped build after Scorpion. Ice projectile/freezing remains pending;
+  assigning a blue visual or native ice element alone does not implement freeze.
+- Dr. Mundo: actual pinned League source SKN and four textures acquired via
+  CommunityDragon, with material/visibility metadata. Reproducible fetch and
+  identity manifest are in scripts/drmundo; sources remain in ignored artifacts.
+  Native conversion is delegated to the former Scorpion worker.
+- Zangief: actual OBJ/MTL/BMP archive acquired and extracted from CadNav. Source
+  page/readme and hashes retained; exact game/ripper remain unverified. Native
+  conversion is delegated to the former Sub-Zero worker.
+- Parent owns roster notes, shared integration, commits, and current heavy
+  build turn. The two workers are doing light conversion preparation and must
+  request a heavy turn. Rodman, Cú Chulainn, Achilles, and Mises remain in source
+  research. No site challenge or disabled browser setting is bypassed.
+
+## Shared scoped-build repair
+
+The pinned local Remix source contains two unconditional Gengar recolor hooks.
+When another character is built alone, Gengar has no ID and assembly fails.
+The appender now omits only those recognized legacy blocks when Gengar is not
+selected and preserves the entire canonical source exactly when he is selected.
+An unfamiliar optional reference fails explicitly. Three focused tests pass,
+including real bass dispatch snippets with and without the Gengar ID. The
+canonical submodule and existing fighter packages are unchanged by this repair.
 
 ## Existing character notes
 

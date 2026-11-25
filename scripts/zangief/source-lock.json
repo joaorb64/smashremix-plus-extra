@@ -1,0 +1,66 @@
+{
+  "character": "Zangief",
+  "source_page": "https://www.cadnav.com/3d-models/model-22670.html",
+  "archive_sha256": "39263d4126290d67fe01b8dafbd7c21e55bd00408912e5d442ae8b46cb27722e",
+  "source_game": "Unverified; page describes Street Fighter character",
+  "author_credit": "No original ripper identified in source page; inspect included readme",
+  "model_status": "OBJ/MTL/BMP source obtained; native conversion pending",
+  "files": {
+    "Free 3D Models.url": {
+      "bytes": 164,
+      "sha256": "c3a4c9f7a7c413b229ec243a79b4dabd740f8a1fc920443c700aa014ca37ea74"
+    },
+    "readme.txt": {
+      "bytes": 1308,
+      "sha256": "f2ab7289936ecb8ff419420d33a28a2512552260949e7c5540991d0a8ea94fea"
+    },
+    "cadnav.com_model/Free 3D Models.url": {
+      "bytes": 164,
+      "sha256": "c3a4c9f7a7c413b229ec243a79b4dabd740f8a1fc920443c700aa014ca37ea74"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0189_0.bmp": {
+      "bytes": 786486,
+      "sha256": "8dd4a6bbff72e01af8929abee15661f45f6b0c1fbbc41c9e3f25fee0c4c32711"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0189_1.bmp": {
+      "bytes": 3145782,
+      "sha256": "9d2f1d7ce6fcdce8e783efd26d2d5ddd821e20f0503cf9eeda022ecd3f600143"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0190_0.bmp": {
+      "bytes": 786486,
+      "sha256": "0f310fa8d18e0e57d8d20aa2d44ff22d6883c23eba6ab44d6d936887ad3138da"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0190_1.bmp": {
+      "bytes": 3145782,
+      "sha256": "ff2c7421cbd5e4e3067fd95266da9638dfd16b5aa09156a97d62c4a4142a0227"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0191_0.bmp": {
+      "bytes": 786486,
+      "sha256": "643abde236c9d287c94db24bc7cfeecf71d5c5f44b9d19bb853216209efe48bf"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0191_1.bmp": {
+      "bytes": 3145782,
+      "sha256": "1c76624fa2dba9d997a09e817e4adaa181809663d6f17140c48cd01d457ca385"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0199_0.bmp": {
+      "bytes": 786486,
+      "sha256": "1714cb6d5011d3b7648df0af3faac6e0568d065bbb826144e516f1c0f19c68a8"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/t0199_1.bmp": {
+      "bytes": 3145782,
+      "sha256": "de425d68af7fe27055e9f2aacfd1b5a59d200a4c3e213a435dec28284c5de618"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/ZANGIEF.ms3d": {
+      "bytes": 1318211,
+      "sha256": "eb36715c542df3c5a71dcfc946c11c51e955aa17d1b79fca713cc0d5020203a8"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/ZANGIEF.mtl": {
+      "bytes": 941,
+      "sha256": "50250671d6c3ba2e10ebf4fcb73ad1e59b82c369062440093dda856744967cdf"
+    },
+    "cadnav.com_model/GameCharacter_A1017425/ZANGIEF.obj": {
+      "bytes": 1443400,
+      "sha256": "f24f6c15ab5bf96dd0cc79194b91a273924de44244e4261de85868796f0b3318"
+    }
+  }
+}

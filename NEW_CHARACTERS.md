@@ -16,7 +16,8 @@ may proceed in parallel while heavy programs take turns.
   "Come here!"** callout. Find the authentic line; the user is not insisting on
   one wording from memory.
 - Favor the recognizable classic ninja identity and signature attacks/taunts.
-- Current pass: model/source research and first baseline delegated.
+- Current pass: original temporary ninja scene and matched native export
+  completed; scoped ROM build in progress. Spear/callout still pending.
 - Model candidate: [Mortal Kombat Gold Scorpion](https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/).
 
 ### Sub-Zero
@@ -24,7 +25,8 @@ may proceed in parallel while heavy programs take turns.
 - Must **shoot ice**. Neutral B ice projectile is the recorded first-pass input
   choice; preserve recognizable freeze/ice identity.
 - Choose other iconic attacks and taunts rather than generic donor behavior.
-- Current pass: model/source research and first baseline delegated.
+- Current pass: original temporary ninja scene and matched native/idle export
+  completed; scoped ROM build pending. Ice shot/freezing still pending.
 
 ### Dr. Mundo
 
@@ -32,7 +34,13 @@ may proceed in parallel while heavy programs take turns.
   attacks, personality, and taunts. Research his kit before assigning inputs.
 - No further custom moves were specified; choose reversible first-pass defaults
   faithful to the character and record them.
-- Current pass: source/model research.
+- Source model and textures obtained from [CommunityDragon's pinned game archive](https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/).
+  Reproducer: `scripts/drmundo/fetch_sources.py`; source files stay in ignored
+  `artifacts/drmundo/source`. Actual source mesh conversion is still pending.
+- Signature research: [Riot's ability reference](https://www.leagueoflegends.com/en-au/champions/drmundo/)
+  lists Infected Bonesaw, Heart Zapper, Blunt Force Trauma, and Maximum Dosage.
+  Preserve his cleaver and regeneration identity while choosing Smash inputs.
+- Current pass: source acquired; native model conversion delegated.
 
 ### Dennis Rodman — NBA Hangtime
 
@@ -48,7 +56,11 @@ may proceed in parallel while heavy programs take turns.
 - Prioritize his iconic wrestling/grappling identity, including the spinning
   piledriver and lariat direction. Verify source moves and presentation before
   finalizing Smash inputs.
-- Current pass: source/model research.
+- Source OBJ/MTL/textures obtained from [CadNav's Zangief archive](https://www.cadnav.com/3d-models/model-22670.html).
+  Raw source and included readme stay in `artifacts/zangief/source`; original
+  ripper and exact source game remain unverified. Credit CadNav as requested by
+  its included readme and retain that source uncertainty.
+- Current pass: source acquired; native model conversion delegated.
 
 ### Cú Chulainn
 

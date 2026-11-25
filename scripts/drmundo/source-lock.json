@@ -1,0 +1,59 @@
+{
+  "character": "Dr. Mundo",
+  "source_game": "League of Legends",
+  "patch": "15.8",
+  "source_archive": "CommunityDragon extracted game assets",
+  "model_status": "source SKN obtained; native conversion not yet performed",
+  "files": {
+    "drmundo_base.skn": {
+      "url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/drmundo_base.skn",
+      "bytes": 985472,
+      "sha256": "a3708ac368437f01726072e3e95afab01208db8f0e2c6ab25c264c60a2b0b8dc"
+    },
+    "drmundo_base_tx_cm.png": {
+      "url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/drmundo_base_tx_cm.png",
+      "bytes": 867629,
+      "sha256": "55682928736b5ca9a18f928fa2ac3d514c66de771367e83e5d834d1f2b1b6c4d",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "rgba_sha256": "f6484e66f7afb756f5b5e3e352c6b6ffbd2e9438d05b25f767c0dac39550de19"
+    },
+    "drmundo_base_weapon_tx_cm.png": {
+      "url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/drmundo_base_weapon_tx_cm.png",
+      "bytes": 582118,
+      "sha256": "804e1ce2a9820891843a28e13d74c958448ea8f45404912a10e700929c53674e",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "rgba_sha256": "baf0f46d17f7056108756c62267a7df76a21405ab361b90ed89c1adc4d64ab53"
+    },
+    "drmundo_base_ult_tx_cm.png": {
+      "url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/drmundo_base_ult_tx_cm.png",
+      "bytes": 492187,
+      "sha256": "4f7b71ea4edb334ea7e3f39f4c299444049c274f6b5a21709b69d7ae5ea35ce6",
+      "pixel_size": [
+        1024,
+        1024
+      ],
+      "rgba_sha256": "998c607e1434856a0cd05bf680df3323c81a958ee3f50639fda1993cc9de7fcc"
+    },
+    "drmundo_base_toetag_tx_cm.png": {
+      "url": "https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/drmundo_base_toetag_tx_cm.png",
+      "bytes": 223038,
+      "sha256": "b26a145a23b6792666919021199783e474ab70904dc9fac54f27d49f7ed0aa44",
+      "pixel_size": [
+        512,
+        512
+      ],
+      "rgba_sha256": "a1e98317c1ef803842ddc7f56d62fa0165c8052d4a99a00dbba5047cefdadc0b"
+    },
+    "skin0.bin.json": {
+      "url": "https://raw.communitydragon.org/15.8/game/data/characters/drmundo/skins/skin0.bin.json",
+      "bytes": 230008,
+      "sha256": "4ba7f040bfbc583353d938063bef371f7c11165899c2045a20420424872e04fd"
+    }
+  }
+}
