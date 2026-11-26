@@ -149,8 +149,9 @@ may proceed in parallel while heavy programs take turns.
   packed reviews, ten installed checks,14 captured runtime checks,15 resource
   matches and native constructor/boot/CRC checks pass. The separate user-requested
   two-pass blond-warrior redesign is now installed with refreshed portrait/stock;
-  all12 Action bytes, rig/profile and functional props remain exact. The6216tri
-  model,11 installed checks,17 captured checks,15 resources and exact model/HUD/
+  all12 Action bytes, rig/profile and functional props remain exact. The second
+  anatomy/shading refinement is committed at a90c94b:6908tri/246040bytes,
+  15 installed checks,17 captured checks,15 resources and exact model/HUD/
   CSS portrait verification pass. See [current evidence](docs/cu-chulainn-validation.md).
   Hurley/reflection, shield/spear A groups, other
   presentation and user-run gameplay remain pending.

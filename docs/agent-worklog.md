@@ -8,27 +8,21 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` completes the Mises checkpoint and immediately refills with
-  Scorpion's remaining iconic specials, researching native teleport/fire routes.
+- `/root/gengar` owns Scorpion's remaining iconic specials, researching native
+  teleport/fire routes. Mises is checkpointed at d2e2d6e.
   Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
-- `/root/mundo` finishes the Rodman jump checkpoint, then immediately resumes
-  complete Achilles ownership for its physical rising recovery and native
+- `/root/mundo` owns Achilles for its physical rising recovery and native
   catch/hold/forward/back throws. Preserve all32 reviewed clips/body/profile.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
   never nest wrappers. Check the lease before every next job.
-- The separately user-authorized Cú visual task
-  `01a218f6-1c4b-7c83-b3c5-ecf71e7d89f0` owns the complete Cú set for a second
-  bounded refinement (natural arms/head, trousers/wrap, leather boots, local
-  corner-color serialization). It spawns no workers, shares the heavy lease and
-  leaves the index/commits to this coordinator. Do not assign Cú work until it
-  returns ownership. Preserve all twelve clips, native rig/profile, props and
-  callbacks; strict model budget and source/native/HUD/portrait proofs remain.
+- The separately user-authorized Cú visual task returned complete ownership
+  after checkpoint a90c94b. No external Cú edits or jobs remain active.
 
 ## Latest stable checkpoints
 
-- **Mises first original move group:** matched NeutralB book strike/UpB hop,
+- **Mises first original move group `d2e2d6e`:** matched NeutralB book strike/UpB hop,
   helpless/landing source/runtime installed. Eleven source checks, twelve
   captured runtime checks, nine exact resources and boot/CRC pass. Capture
   `artifacts/mises/builds/20261126-195539-340/`, ROM SHA
@@ -38,7 +32,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   without changing ROM/runtime. Full source/native poses and actual book center/
   radius/constructor/kinetics are verified; manual play and remaining kit remain.
   [Validation](mises-validation.md) and [previews](animation-previews.md).
-- **Rodman native jump correction:** actual SetAir now precedes the actual
+- **Rodman native jump correction `b6e0edf`:** actual SetAir now precedes the actual
   maximum-jump byte write at launch and startup floor loss. Two old-ROM failures
   reproduce; corrected15 captured checks (13native), ten resources and boot/CRC
   pass. Capture `artifacts/rodman/builds/20261126-194626-566700/`, ROM SHA
@@ -54,26 +48,32 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   ROM SHA69abab4ac1f7f9b26afb3b9d6a8391c91c2cb72511cddcae4bf82599c52f7567,
   fighter0x4D, CRCAEF1AE8D/5D55FD41. The only capture failure was a word-vs-byte
   jump-counter fixture, corrected without changing ROM/runtime. All nine combat
-  GIFs reviewed. See [validation](achilles-validation.md). Achilles is frozen
-  while its worker fixes Rodman; recovery/throws, source seams and presentation
-  remain actionable. Earlier kit6003d2d and jab/tilt9286336 remain historical.
+  GIFs reviewed. See [validation](achilles-validation.md). Recovery/throws now
+  have nine additional saved source clips and an uninstalled52-file stage;
+  original32 clips/model/profile remain exact. Source/native review and a fresh
+  runtime capture are pending. Actual native hidden29/takeover counterexamples
+  are retained; implementation uses package callbacks without global hooks.
+  Earlier kit6003d2d and jab/tilt9286336 remain historical.
 - **Mises source `555c3a9`/`adf8065`/`736af1d`:** original corrected suit/face/book
   preserved. Rejected first foot draft and cropped/incorrect packed previews are
   retained. Deterministic pose reconstruction now verifies all1249 real native
   faces, vertexerror.0003483native and repeated/scrambled-order0. Independent
   source/native book comparison is within.955107native. Six verified GIFs and
   source/model/helper hashes are under
-  `artifacts/mises/signatures-20261126/v3/verified-gifs.json`. Source-only until
-  matched runtime capture; [preview links](animation-previews.md).
+  `artifacts/mises/signatures-20261126/v3/verified-gifs.json`. The matched runtime
+  capture is recorded above; [preview links](animation-previews.md).
 - **Skellington `2dff075`:** reviewed, uninstalled60tick curled-hill study.
   All97 canonical files/65 original Actions exact. Thin-ribbon terrain, steep
   foot contact, actual camera/staging and separate-resource runtime remain open;
   [study](../extra_characters/Skellington/ENTRANCE_STUDY.md).
-- **Cú Chulainn `364c71e`:** separate user-requested blond-warrior redesign is
-  installed/verified and ownership returned. All twelve actor clips/rig/functional
-  props exact; eleven installed checks, seventeen captured checks, fifteen
-  resources, native constructors and exact model/HUD/portrait checks pass.
-  Current ROM SHA0dab8b23ef2036b9754e986e8b744efb871c066d2ee7b38412582591de67b1a6;
+- **Cú Chulainn `a90c94b`:** second user-requested visual refinement is installed
+  and ownership returned: natural arms/head, grey trousers/green wrap, leather
+  boots and explicit native smooth color shading. All twelve clips/rig/props
+  exact; fifteen installed checks, seventeen captured checks, fifteen resources,
+  native constructors and exact model/HUD/portrait checks pass. Capture
+  `artifacts/cu_chulainn/builds/20261126-201617-509605/`, model6908tri/246040bytes,
+  ROM SHAd5a05f3e5a8ef32f4a82884649b2732d828f6c7be88391c861981ae506c07076,
+  fighter0x4D, CRC001CCB2C/AE8277E9. Earlier364c71e is historical;
   see [validation](cu-chulainn-validation.md). Do not duplicate that visual task.
 - **Classic Mundo `5a28b04`:** actual11.11 main without back syringe, matched
  159-resource motion/menu bank and owned shield poses. Native boot/heap,
@@ -89,7 +89,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
 and presentation in list order when slots free. Achilles recovery/throws and
-Mises runtime are immediate; then remaining Scorpion/Sub-Zero/Mundo/Rodman/
+Scorpion teleport/flame are active; then remaining Sub-Zero/Mundo/Rodman/
 Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
