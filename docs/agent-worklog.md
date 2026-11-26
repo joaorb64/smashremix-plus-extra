@@ -2,6 +2,21 @@
 
 ## Current state
 
+- Gengar punch exploration is reviewed and ready to checkpoint: ignored
+  `gengar-punch-proposals-20261126/v3-outline/` has single-right24tick/contact8
+  and alternating36tick/contacts10+22 source/native proposals plus fixed old/new
+  side and lit40degree comparison GIFs. All262 protected files and184 prior
+  Actions/body/UV/weights/native rest are exact. Rejected v2 hid paws inside the
+  body outline; v3 actual tip clearance71.12/62.81 and cap contacts≤0.538 pass.
+  Source short-paw/foreshortening limits and approximate lighting are labeled.
+  No move/element/physics/binding installation; slot/timing choices remain open.
+  `/root/gengar` refills immediately with Skellington curled-hill entrance
+  feasibility after checkpoint; `/root/mundo` continues Achilles. Its strict
+  source Action author caught grounded foot drift before saving and is being
+  corrected without changing acquired body/textures/native rig. Cu full
+  ownership is released to the bounded visual task after verified c8e3348;
+  coordination note2cfae60 records exact frozen source/capture. The queue does
+  not duplicate Cu integration or stop for manual gameplay gates.
 - Cú Chulainn mechanics capture passes: ten installed checks,14 captured runtime
   checks (17with repeated data),15 exact processed resources, complete native
   spear constructor and boot/DMA/CRC. Capture

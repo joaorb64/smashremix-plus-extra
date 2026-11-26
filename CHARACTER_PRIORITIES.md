@@ -33,6 +33,12 @@ turning every suggestion into a fixed specification.
   A attacks toward punches. The visual inspiration is a blue/ice punch from
   one or both fists, as the user remembers from the anime. Exact move slots,
   which fist, and elemental behavior have not been decided.
+  November26 exploration now has reviewed24-tick single-right and36-tick
+  alternating-punch studies in an ignored editable copy. All184 existing
+  Actions and262 protected source/package files remain exact. Actual paw
+  clearance and fixed old/new views were checked after rejecting an earlier
+  silhouette-obscured attempt. Native bindings and elements remain unchanged;
+  see [motion studies](extra_characters/Gengar/PUNCH_PROPOSALS.md).
 
 ## NFL Blitz
 

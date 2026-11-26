@@ -61,6 +61,18 @@ preserved. These are restrained rotation changes in six leg tracks across 19
 locomotion clips, with a matched editable Action library. No attack, root,
 upper-body or physics changes are included. Gameplay feel remains untested.
 
+## Gengar punch studies (not installed)
+
+`artifacts/gengar-punch-proposals-20261126/v3-outline/single_right-three-quarter-lit.gif`
+and `alternating_rl-three-quarter-lit.gif` show24/36-tick motions with contacts
+at8 and10/22. The same folder has fixed side palette studies, installed jab/tilt
+comparisons and labeled contact sheets. The short pointed paws and right-fist
+foreshortening are explicit limitations; source mesh/rig and all184 old Actions
+remain exact. Actual native paw tips clear the body by71.12/62.81units without
+stretching limbs. Lit views approximate lighting, and flat palette views omit
+the native display's lighting. No elemental effect or assigned gameplay slot
+is shown. These are editable proposals awaiting choices, not installed attacks.
+
 ## Rodman basketball pass and rising dunk
 
 `artifacts/rodman/previews/signatures/rodman-pass.gif` (18 frames) and
