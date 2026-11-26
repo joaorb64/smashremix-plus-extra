@@ -13,11 +13,16 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
   and motion are original Smash adaptations. Preserve actual body/rig/profile,
   all eight special clips, projectile/tuning/callout and tested special runtime.
-  Ignored A source v2f99b75da is authored; v1 failed ankle drift because native
+  Source-only checkpointd581d60 contains reviewed v3e84d8e71 A motions. V1
+  failed ankle drift because native
   helper rest directions differ from nominal+Y by.0112838rad. A-only solver
   correction preserves old pose.py and all nine earlier Actions/eight clips.
-  Actual packed sole/body-floor/joins and source visual review are next.
-  No new A source is installed yet. Keep the local
+  V2 sweep used a bind-style ankle height and failed its actual toe/heel floor
+  bound; v3 fixes only that new clip. Actual support.586976native, lowest boot
+  delta-.229068, joins, direct source/native741-face parity and all9 full GIFs
+  now pass. Matched15-clip stage attacks-stage-v1 (32outputs/80refs) is installed.
+  Fresh build221001-199651 is active;45 captured cases/17 resources remain gates.
+  Source/runtime/fixture inputs are frozen. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` now owns DrMundo recovery/remaining kit and A/throw passes after
@@ -25,7 +30,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   source/body without back syringe,191 matched files/159 transported assets,
   214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
   Do not rerun historical modern/donor-rest import. Primary kit research and
-  original Smash physical recovery source are first; no new Mundo assets yet.
+  original Smash cleaver-leading physical recovery source are first. Ignored
+  recovery-v2dbab43fc passes191-file/6Action/5clip/source-ID preservation and
+  full source/contact/framing review. Exactly20 unused legacy image locators
+  rebase, with identical normalized identities/packed bytes/pixels; proof retains
+  the already-missing external legacy paths. Selected16 classic images exact.
+  Native stage first corrected104-held vs86-thrown face attribution, then an
+  empty nonrendering joint-cloud bookkeeping error. Strict body/bank/hurt/floor
+  stage retry is ready; no recovery source/runtime is installed or wired yet.
   SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
@@ -36,6 +48,11 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion A source `d581d60`:** seven original punch/kick clips, nine earlier
+  Actions/eight special BINs/body/profile exact. Source/packed/full-frame margin
+  and direct-source real-vertex/sphere proof pass; native A implementation is
+  pending the active capture above. Nine GIFs are in
+  `artifacts/scorpion/attacks-20261126/v3/`; source-only at that checkpoint.
 - **Sub-Zero specials `592f3b4`:** Slide/airwhiff/rising-palm recovery plus owned
   fall/landing,19 generated files/nine clips. V4 source c27be529 and full five
   GIFs/12 actual packed views/32tiles/readback/40px framing pass. All original
