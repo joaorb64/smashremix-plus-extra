@@ -5,6 +5,15 @@ The three user-supplied JPGs are appearance references, not supplied meshes.
 
 ## Ownership and integration
 
+**Current status: visual task complete, reviewed and committed at `364c71e`.**
+The queue coordinator reviewed the before/after and actual native side/cast/
+mount depth-buffer views, and saved the complete matched visual checkpoint.
+All requested two-pass visual work is complete offline; manual visual/gameplay
+acceptance remains with the user. The bounded visual task returns Cu ownership
+to the queue. Remaining hurley/shield/spear A groups and presentation are still
+open queue work. No Cu worker is currently assigned while Skellington/Achilles
+occupy the two rolling slots. Earlier ownership phases below are historical.
+
 **Full Cú Chulainn ownership is released to the bounded visual task.** Root
 verified and committed the signature kit at `c8e3348`; `/root/mundo` owns
 Achilles and makes no further Cu edits. The visual task now owns the complete
