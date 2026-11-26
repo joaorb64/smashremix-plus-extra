@@ -1,7 +1,7 @@
 {
-  "schema": "drmundo-animation-sources-v1",
+  "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "owned idle, ground/air bonesaw throws and medicine/flex Actions on unchanged native26 skeleton; other actions remain native CAPTAIN",
+    "mode": "Owned original editable idle/throws/dosage intent/timings preserved on calibrated native26 ABI;159 inherited Falcon motion/menu resources retargeted to the same rest; original inherited acting/callbacks remain",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
@@ -22,10 +22,32 @@
     "official_reference": "https://www.leagueoflegends.com/en-au/champions/drmundo/"
   },
   "bindings": {
-    "IDLE": {"action": "DRMUNDO_IDLE", "loop": true},
-    "BONESAW_GROUND": {"action": "DRMUNDO_BONESAW_GROUND", "loop": false},
-    "BONESAW_AIR": {"action": "DRMUNDO_BONESAW_AIR", "loop": false},
-    "DOSAGE_GROUND": {"action": "DRMUNDO_DOSAGE_GROUND", "loop": false},
-    "DOSAGE_AIR": {"action": "DRMUNDO_DOSAGE_AIR", "loop": false}
+    "IDLE": {
+      "action": "DRMUNDO_IDLE",
+      "loop": true
+    },
+    "BONESAW_GROUND": {
+      "action": "DRMUNDO_BONESAW_GROUND",
+      "loop": false
+    },
+    "BONESAW_AIR": {
+      "action": "DRMUNDO_BONESAW_AIR",
+      "loop": false
+    },
+    "DOSAGE_GROUND": {
+      "action": "DRMUNDO_DOSAGE_GROUND",
+      "loop": false
+    },
+    "DOSAGE_AIR": {
+      "action": "DRMUNDO_DOSAGE_AIR",
+      "loop": false
+    }
+  },
+  "inherited_retarget": {
+    "assets": 159,
+    "motion_resources": 152,
+    "menu_only_resources": 7,
+    "report": "native-bank-report.json",
+    "hidden_control_blobs_preserved": true
   }
 }

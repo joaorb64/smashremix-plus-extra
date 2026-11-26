@@ -64,20 +64,24 @@ may proceed in parallel while heavy programs take turns.
   attacks, personality, and taunts. Research his kit before assigning inputs.
 - No further custom moves were specified; choose reversible first-pass defaults
   faithful to the character and record them.
-- Source model and textures obtained from [CommunityDragon's pinned game archive](https://raw.communitydragon.org/15.8/game/assets/characters/drmundo/skins/base/).
-  Reproducer: `scripts/drmundo/fetch_sources.py`; source files stay in ignored
-  `artifacts/drmundo/source`. Actual source mesh conversion and matched native
-  export are complete.
+- Current main source is Riot's classic patch11.11 mesh/diffuse from
+  [CommunityDragon's pinned game archive](https://raw.communitydragon.org/11.11/game/assets/characters/drmundo/skins/base/),
+  without the back syringe. Reproducer: `scripts/drmundo/fetch_classic_sources.py`;
+  originals stay in ignored `artifacts/drmundo/classic-11.11/source`. The accepted
+  5295-triangle native body is installed with its calibrated native26 ABI,
+  159 transported inherited motion/menu resources and owned shield poses.
+  Original modern15.8 source remains recoverable at98a2810.
 - Signature research: [Riot's ability reference](https://www.leagueoflegends.com/en-au/champions/drmundo/)
   lists Infected Bonesaw, Heart Zapper, Blunt Force Trauma, and Maximum Dosage.
   Preserve his cleaver and regeneration identity while choosing Smash inputs.
 - Current pass: actual-mesh fighter with owned ground/air **Neutral B Infected
   Bonesaw** and **Down B Maximum Dosage** channel plus saved idle/cast Actions.
-  The physical native projectile uses 117 actual source-weapon faces, corrected
+  The classic physical native projectile uses86 actual source-weapon faces, corrected
   world-plane orientation, finite lifetime, shield/reflection and no absorption.
   The vulnerable channel heals at most 5 percentage points over 180 ticks.
-  Ten source/package/data checks, ten captured compiled callbacks and the
-  [scoped resource/ROM/checksum audit pass](docs/drmundo-validation.md).
+  Source/posed review, full-bank boot contact and1800-pose shield hurt coverage
+  pass. Fresh classic scoped resource/ROM/callback/heap verification is in progress;
+  [validation records each candidate separately](docs/drmundo-validation.md).
   [Animation previews](docs/animation-previews.md) were inspected. Manual
   gameplay, anatomy refinement, further kit/attacks, acting and presentation
   remain pending; no separate bonesaw movement slow is claimed.

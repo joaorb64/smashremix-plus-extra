@@ -1,0 +1,153 @@
+{
+  "status": "reviewed_classic_visual_with_complete_native_bank_transport",
+  "canonical_scene_sha256": "beceb7bc930006bb07e95ac2a8d490c52a3242cb9b930f9463498038900cc28b",
+  "canonical_profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "candidate_profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+  "candidate_scene_sha256": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
+  "native_engine_abi_preserved_except_rest_transforms": true,
+  "all_original_editable_actions_preserved": true,
+  "rig_profile_matrix_error": 1.1563301086425781e-05,
+  "source_calibration_markers": {
+    "pelvis": [
+      0,
+      95,
+      10
+    ],
+    "spine": [
+      0,
+      132,
+      10
+    ],
+    "neck": [
+      0,
+      174,
+      27
+    ],
+    "head": [
+      0,
+      195,
+      35
+    ],
+    "shoulder.L": [
+      53,
+      153,
+      0
+    ],
+    "upper_arm.L": [
+      53,
+      153,
+      0
+    ],
+    "forearm.L": [
+      80,
+      108,
+      0
+    ],
+    "hand.L": [
+      99,
+      64,
+      0
+    ],
+    "hip.L": [
+      17,
+      63,
+      17
+    ],
+    "thigh.L": [
+      17,
+      63,
+      17
+    ],
+    "shin.L": [
+      17,
+      35,
+      15
+    ],
+    "ankle.L": [
+      17,
+      32,
+      15
+    ],
+    "foot.L": [
+      17,
+      32,
+      15
+    ],
+    "shoulder.R": [
+      -53,
+      153,
+      0
+    ],
+    "upper_arm.R": [
+      -53,
+      153,
+      0
+    ],
+    "forearm.R": [
+      -80,
+      108,
+      0
+    ],
+    "hand.R": [
+      -99,
+      64,
+      0
+    ],
+    "hip.R": [
+      -17,
+      63,
+      17
+    ],
+    "thigh.R": [
+      -17,
+      63,
+      17
+    ],
+    "shin.R": [
+      -17,
+      35,
+      15
+    ],
+    "ankle.R": [
+      -17,
+      32,
+      15
+    ],
+    "foot.R": [
+      -17,
+      32,
+      15
+    ]
+  },
+  "surface_recipe": "cut-collars-v4",
+  "original_native_actions_sha256": {
+    "DRMUNDO_BONESAW_AIR": "93a846a616b5f0e42387d3a7f3805a8070a663734a9f0be93f88a6df660dadd4",
+    "DRMUNDO_BONESAW_GROUND": "d1ceeb356148f3e976035cadf9c7674b50ccabe83172c15783e30025f739aee8",
+    "DRMUNDO_DOSAGE_AIR": "0ec26c261b23b05523c1472d779886ff1dc191b815d9d5c42d1417238e180696",
+    "DRMUNDO_DOSAGE_GROUND": "65875f69edf7e36e377e66bcb2fd22ffaa4e4ee9d6c0b152f067965f838ad163",
+    "DRMUNDO_IDLE": "2bf0a8cde657984a8712fd5610a735546d8e1932faf2651a158bf1394982d7fb",
+    "MUNDO_ARTICULATION_CHECK": "608119dfcf4a0aef21e91d52e2fdbe1dfdc74c18e470f571e5097920e490bf9e"
+  },
+  "retargeted_native_actions_sha256": {
+    "DRMUNDO_BONESAW_AIR": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+    "DRMUNDO_BONESAW_GROUND": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+    "DRMUNDO_DOSAGE_AIR": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+    "DRMUNDO_DOSAGE_GROUND": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+    "DRMUNDO_IDLE": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+    "MUNDO_ARTICULATION_CHECK": "9665ecc44a7595ffbc288c107b1015b5c9b85bce0030d8df2b40ab8552c8630f"
+  },
+  "retarget_contract": "6 existing editable Actions keep curves/markers/durations; local angular motion transported by changed rest axes. Four actual inherited clips transport local angular deltas and scale rest-relative translations.",
+  "remaining_inherited_scope": {
+    "parameter_rows": 214,
+    "valid_routes": 204,
+    "unique_original_motion_resources": 152,
+    "full_retarget_installed": false,
+    "menu_entry_items_hidden_root_review_required": true,
+    "note": "Matched bundle assembled; capture/build and manual gameplay acceptance are recorded separately"
+  },
+  "live_gameplay_verified": false,
+  "full_inherited_retarget_assets": 159,
+  "source_motion_resources": 152,
+  "menu_only_resources": 7,
+  "original_scene_recoverable_from_git": true
+}

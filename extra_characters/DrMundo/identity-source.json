@@ -1,0 +1,30 @@
+{
+  "source_render_sha256": "e46a31ed182365cc8f4f33e8460ff4a005158eddeb188c5b2faf2339535dd5b9",
+  "source_variant": "classic-11.11",
+  "files": {
+    "portrait.png": {
+      "sha256": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
+      "pixels": [
+        32,
+        32
+      ]
+    },
+    "portrait_flash.png": {
+      "sha256": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
+      "pixels": [
+        32,
+        32
+      ]
+    },
+    "stock_icon_0.png": {
+      "sha256": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
+      "pixels": [
+        8,
+        10
+      ]
+    }
+  },
+  "stock_opaque_colors": 13,
+  "stock_zero_reserved_for_transparency": true,
+  "live_gameplay_verified": false
+}

@@ -2,6 +2,19 @@
 
 ## Current state
 
+- Classic Mundo matched191-file installation is complete after accepted
+  front/side, five owned clips, inherited contacts/timed walk/run and corrected
+  shield review. All159 motion/menu assets preserve original boot trajectories;
+ 1800 actual shield aiming poses have zero body vertices outside their owned
+  hurtboxes. Helpers are checkpoint77b0cbc; fresh saved-source export/scoped
+  build is running. Root owns remaining native ROM/heap verification and commits.
+  `/root/gengar` immediately refills with uninstalled Gengar single/alternating
+  punch motion proposals, followed by Skellington curled-hill feasibility.
+  `/root/mundo` continues Cú Chulainn's spear/chariot/sword group. Geometry-only
+  signatures-v2 lance reach passes both strict native leading-volume guards;
+  source front/side and mounted motion are reviewed. Last export reached an
+  ASCII-only generated-comment error, now corrected; native export/test rerun
+  is next. No live gameplay acceptance is claimed.
 - Rolling queue remains active with two workers: `/root/gengar` owns classic
   Mundo integration; `/root/mundo` owns Cú Chulainn signatures. Cú's actual
   CC0 horse/carriage acquisition and vehicle-v3 source fitting are checkpointed

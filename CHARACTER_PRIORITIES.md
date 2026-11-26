@@ -84,11 +84,13 @@ The user likes the character as he is. Preserve what is working.
   League model. **Omit the syringe in his back.** Find suitable classic source
   mesh/textures before replacing the current actual-source model; preserve his
   native rig, authored Actions and matched exports.
-  November 26: actual patch11.11 classic geometry/diffuse acquired and source
-  front/side inspected; the112 syringe faces are isolated without deleting
-  attached body surfaces. Three fitting candidates remain uninstalled: static
-  proportions improved, but inherited motion exposed joint gaps. Further
-  source fitting is active; see [classic source review](extra_characters/DrMundo/CLASSIC_SOURCE.md).
+  November 26: actual patch11.11 classic geometry/diffuse are installed after
+  source/fitted front/side and posed review; the112 syringe faces are omitted.
+  The accepted calibrated-rest-v4 model is5295 native triangles with a matched
+  159-resource inherited bank and owned shield poses. Corrected boot trajectories
+  and1800-pose shield hurt coverage pass. Fresh scoped runtime/build verification
+  is in progress; live visual/gameplay acceptance remains pending. See
+  [classic source review](extra_characters/DrMundo/CLASSIC_SOURCE.md).
 - [ ] **Optional modern alternate costume.** Keep the current modern look as an
   alternate only if straightforward. Classic Mundo is the required main look;
   the alternate is a convenience, not a prerequisite.

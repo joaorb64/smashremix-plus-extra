@@ -1,6 +1,6 @@
 # Classic source and guarded fit
 
-Current offline visual candidate: `calibrated-rest-v4`,234440B/5295 native
+Current installed classic source: `calibrated-rest-v4`,234440B/5295 native
 triangles. Source/fitted front/side, walk/run/jump/fall contacts, both throws,
 idle and both dosage clips were inspected. Source-axis cuts, source-contour
 support and the real boot-cuff pivot resolve the earlier visible joint gaps.
@@ -9,8 +9,8 @@ packing. The original unscaled held/thrown cleaver study matched within1.205
 native units against a2-unit quantization bound. The actual default-size
 correction is checked separately below. Five labeled GIFs
 and exact provenance are in `artifacts/drmundo/classic-11.11/calibrated-rest-v4/`.
-This source candidate is uninstalled pending corrected motion contact and
-matched runtime/build checks. The six original editable Action
+The reviewed `matched-contact-v2` set is installed, including corrected motion
+contact. Fresh matched runtime/build checks are in progress. The six original editable Action
 curves/markers/timing remain exact; their native payloads deliberately use the
 classic rest transforms. Original profile/scene remain recoverable and the
 native IDs/hierarchy/helper contract is retained.
@@ -53,8 +53,10 @@ hurtboxes and native classic portrait/flash/stock art. Body coverage measures
 cleaver is excluded through saved face attribution. Original hurtbox order,
 joint IDs, placement and grab flags stay fixed. The native stock reserves
 transparency plus at most15 opaque colors (current source-derived stock:13).
-Canonical installation/build acceptance is pending; ignored stage output must
-not be mistaken for an installed fighter.
+The complete191-file set is installed after visual review. An independent
+shield angular audit covers1800 poses at all360 angles and five stick strengths,
+including actual packed GuardOn poses for NULL scripts: zero outside body
+vertices and a minimum2-unit hurtbox margin. Live gameplay acceptance is pending.
 
 Common model-root translation cancels exactly from the joint-local body-to-
 hurtbox transform, so existing source coverage remains valid after the
@@ -122,8 +124,8 @@ restored recognizable classic proportions in front/side comparison, but actual
 inherited walk/run/jump/fall playback exposed detached limbs and0.6–0.8m rigid
 seam separation. Native-to-Blender matrix parity was within0.000153 native
 units, so this is an actual ownership/pivot problem. V3 is also unaccepted.
-The canonical installed scene/package remains the modern refined98a2810 set;
-no classic scene, native profile or gameplay replacement has been installed.
+At that rejected-fit checkpoint, the canonical scene/package was still the
+modern refined98a2810 set. The accepted matched classic set above supersedes it.
 The subsequent fixed-profile attempts changed source cut topology/ownership,
 with source-derived overlap counted separately. They also failed motion review;
 the calibrated source described above supersedes those experiments.
@@ -148,9 +150,9 @@ curves/markers/timing and byte-exact original profile copy. It deliberately
 retargets the six native Action payloads to measured classic joint positions.
 The source silhouette and short legs now read correctly, and ground/air throws
 remain readable; shoulder/collar seams still need source cut/overlap work.
-The candidate native probe fits at3857 triangles/189856B. Canonical modern
-scene/profile are unchanged. Before any calibrated installation, all152 unique
-inherited animation resources (204 valid routes), entry/menu/item compatibility
-and matched native model/animation/move data require their own review/export.
+The candidate native probe fit at3857 triangles/189856B; canonical modern
+scene/profile were unchanged at that historical checkpoint. The accepted set
+above subsequently completed all159 inherited motion/menu resources and
+entry/menu/item compatibility review before installation.
 Evidence: `artifacts/drmundo/classic-11.11/calibrated-rest-v1/`, including
 `classic-{throw,air-throw,idle}-study.gif` and `rest-proposal.json`.

@@ -240,9 +240,12 @@ scope DrMundoSpecials {
         sw ra, 0x14(sp)
         sw a0, 0x18(sp)
         sw s1, 0x30(sp)
-        sw r0, 0x20(sp)
-        sw r0, 0x24(sp)
-        sw r0, 0x28(sp)
+        li t0, DrMundoCleaverVisual.LOCAL_X_BITS
+        sw t0, 0x20(sp)
+        li t0, DrMundoCleaverVisual.LOCAL_Y_BITS
+        sw t0, 0x24(sp)
+        li t0, DrMundoCleaverVisual.LOCAL_Z_BITS
+        sw t0, 0x28(sp)
         lw t0, 0x84(a0)
         lw a0, DrMundoMovesData.HAND_STRUCT_OFFSET(t0)
         jal 0x800EDF24

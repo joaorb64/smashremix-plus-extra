@@ -1,0 +1,134 @@
+{
+  "source_resource": 334,
+  "source_sha256": "b620b47888c81f406f371be5fbebeb443e748feb697e8f5420e139cf202c2c78",
+  "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+  "bytes": 66136,
+  "sha256": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
+  "table_head": 1236,
+  "resource_head": 262140,
+  "new_main_guard_pointer_targets": [
+    0,
+    1232,
+    1340,
+    1448,
+    1556,
+    1664,
+    1772,
+    1880,
+    1988
+  ],
+  "joint_order": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    3
+  ],
+  "body_sector_tracks_retargeted": 120,
+  "original_hidden_orb_sector_tracks_carried": 8,
+  "original_hidden_lookup_preserved": true,
+  "source_blob_offset": 52968,
+  "maximum_playback_matrix_error": 0.025021016130722273,
+  "maximum_rotation_matrix_error": 0.00017630356888712062,
+  "maximum_translation_error_native": 0.025021016130722273,
+  "maximum_scale_error": 3.3306690738754696e-16,
+  "translation_tolerance_native": 0.05073934945657077,
+  "rotation_tolerance": 0.003,
+  "playback_contract": "Native32 float scripts, JA adaptive translation tolerance0.05+2e-6*abs(value), separately guarded rotation and scale",
+  "native_guard_health_drain_callbacks_untouched": true,
+  "installed": false,
+  "live_gameplay_verified": false,
+  "contact_root_translation_only": true,
+  "original_hidden_orb_behavior_unchanged": true,
+  "neutral_root_world_y_offset_native": 100.99685406138154,
+  "contact_corrections": [
+    {
+      "sector": 0,
+      "world_y_range_native": [
+        98.8559953104185,
+        99.23914401376535
+      ]
+    },
+    {
+      "sector": 1,
+      "world_y_range_native": [
+        99.14753529228523,
+        99.22417114309506
+      ]
+    },
+    {
+      "sector": 2,
+      "world_y_range_native": [
+        99.22406837646366,
+        99.88170508815233
+      ]
+    },
+    {
+      "sector": 3,
+      "world_y_range_native": [
+        98.87755019918153,
+        100.35711786423525
+      ]
+    },
+    {
+      "sector": 4,
+      "world_y_range_native": [
+        100.35711650665527,
+        118.23629727659872
+      ]
+    },
+    {
+      "sector": 5,
+      "world_y_range_native": [
+        118.23632725095968,
+        140.42665601835392
+      ]
+    },
+    {
+      "sector": 6,
+      "world_y_range_native": [
+        117.81504798135155,
+        140.42665342940302
+      ]
+    },
+    {
+      "sector": 7,
+      "world_y_range_native": [
+        99.22406809781366,
+        117.8150357395964
+      ]
+    }
+  ],
+  "maximum_foot_trajectory_error_by_stick_strength": {
+    "0": 2.6280715950122158e-06,
+    "0.25": 0.3790089869412192,
+    "0.5": 0.4912182970718959,
+    "0.75": 0.36173039645523275,
+    "1": 0.025403286602550423
+  },
+  "intermediate_stick_contact_error_native": 0.4912182970718959,
+  "source_shield_v2_sha256": "da853c49f76e6d7af9177c29b48b85dcf2c209b7fa8636b8f17b368831725da3",
+  "native_radius_and_aim_callbacks_untouched": true
+}

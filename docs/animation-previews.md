@@ -9,6 +9,27 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Classic Mundo matched source
+
+The installed classic patch11.11 model is shown in the five owned clips under
+`artifacts/drmundo/classic-11.11/calibrated-rest-v4/`: `classic-idle.gif`,
+`classic-ground-throw.gif`, `classic-air-throw.gif`, `classic-dosage-ground.gif`
+and `classic-dosage-air.gif`. Source front/side and all five clips were reviewed.
+Packed `inherited-retarget-contact-v2/classic-walk.gif` and `classic-run.gif`
+include a ground guide and the corrected original-donor boot trajectories.
+Transition, roll, entry and heavy-throw contacts plus eight shield sectors were
+also reviewed. None of these renders shows actual TopN game travel or live play.
+
+## Cú Chulainn signature source studies
+
+`artifacts/cu_chulainn/authoring/signatures-v1/cu-{mount-start,mount-end,spear,sword}.gif`
+show prop-timed startup/dismount, spear release and rising sword. The current
+geometry-only charge-lance refinement is shown in
+`signatures-v2/cu-mount-run.gif`; its fitted front/side are reviewed. Actual CC0
+horse animation and adapted source carriage parts are retained. The human is
+the original warrior baseline. These remain uninstalled source studies pending
+packed native mechanics checks; no flying projectile or world travel is composited.
+
 ## Boris kick proposals (not installed)
 
 `artifacts/boris-kick-proposals-20261126/v2/boris-front-kick.gif` and

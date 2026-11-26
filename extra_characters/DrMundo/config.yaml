@@ -1,4 +1,4 @@
-# Dr.Mundo: actual Riot model first-pass rigid fit, native gameplay baseline.
+# Classic11.11 Riot source; calibrated26 ABI and matched motion/menu/shield resources.
 offsets:
   main: ["0164", "0000"]
   character: ["0004", "A1A4"]
@@ -9,7 +9,7 @@ name: "Dr. Mundo"
 num_costumes: 6
 files: [["bonesaw", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
 tag_team_preloads: ["bonesaw", "0x14D", "0x15E"]
-shield_pose: "0x14E"
+shield_pose: ["04D4", "3FFFC"]
 results:
   name: "Dr. Mundo"
   name_scale: 0.8

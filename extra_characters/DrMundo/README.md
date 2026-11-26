@@ -1,8 +1,23 @@
-# Dr. Mundo first pass
+# Dr. Mundo
 
-The requested main design is now **classic, cartoony pre-rework Mundo, without
-the syringe in his back**. The modern model below is the current installed
-baseline pending classic source acquisition/replacement. Retain it as an
+The installed main costume now uses the actual classic patch11.11 Riot source,
+with the112 back-syringe faces omitted. Its matched5295-triangle model,
+calibrated26-joint native profile,159 transported motion/menu resources, owned
+shield poses and eleven measured body hurtboxes are installed together.
+Original native IDs/hierarchy/setup/attachments and editable Action curves,
+markers and timing are preserved. The full motion bank preserves original
+donor boot trajectories; one-arm throw and regeneration mechanics remain.
+Source/posed visual review and shield hurtbox coverage pass. Fresh scoped
+runtime/build checks are in progress; the user still performs live acceptance.
+See [classic source details](CLASSIC_SOURCE.md) and
+[validation](../../docs/drmundo-validation.md). The modern source is preserved
+in Git at98a2810 and ignored local evidence; an alternate costume remains optional.
+
+The following original modern-import notes are historical provenance.
+
+The requested main design is **classic, cartoony pre-rework Mundo, without
+the syringe in his back**. The modern model below was the earlier installed
+baseline before classic source acquisition/replacement. Retain it as an
 alternate costume only if straightforward. The user's four reference images
 are preserved locally in `artifacts/drmundo/classic-reference-20261126/`;
 see `CHARACTER_PRIORITIES.md` for the visual requirements.

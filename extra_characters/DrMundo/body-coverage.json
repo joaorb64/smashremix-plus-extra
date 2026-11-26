@@ -1,0 +1,1132 @@
+{
+  "schema": "drmundo-actual-native-body-coverage-v1",
+  "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+  "source_model_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+  "original_main_sha256": "2dfaddc516033c7080f931b8299b796bd1a4306c0518db0e4dc0c256599da219",
+  "main_sha256": "823888b6543a0f74de094a8871b098f34011bcbdd83cebfb364b18f0a4f6b56e",
+  "boxes": [
+    {
+      "index": 0,
+      "engine_joint": 5,
+      "placement": 1,
+      "grabbable": 1,
+      "source_body_joints": [
+        5
+      ],
+      "offset": [
+        17.0,
+        -8.0,
+        3.5
+      ],
+      "full_width": [
+        226.0,
+        308.0,
+        185.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        0.0,
+        -70.0,
+        -20.0
+      ],
+      "previous_full_width": [
+        108.0,
+        63.0,
+        78.0
+      ],
+      "minimum": [
+        -96.0,
+        -162.0,
+        -89.0
+      ],
+      "maximum": [
+        130.0,
+        146.0,
+        96.0
+      ]
+    },
+    {
+      "index": 1,
+      "engine_joint": 6,
+      "placement": 1,
+      "grabbable": 1,
+      "source_body_joints": [
+        6
+      ],
+      "offset": [
+        47.5,
+        22.5,
+        7.0
+      ],
+      "full_width": [
+        495.0,
+        413.0,
+        302.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        0.0,
+        20.0,
+        -20.0
+      ],
+      "previous_full_width": [
+        150.0,
+        156.0,
+        114.0
+      ],
+      "minimum": [
+        -200.0,
+        -184.0,
+        -144.0
+      ],
+      "maximum": [
+        295.0,
+        229.0,
+        158.0
+      ]
+    },
+    {
+      "index": 2,
+      "engine_joint": 12,
+      "placement": 2,
+      "grabbable": 1,
+      "source_body_joints": [
+        12
+      ],
+      "offset": [
+        -18.0,
+        -4.5,
+        20.0
+      ],
+      "full_width": [
+        170.0,
+        171.0,
+        198.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        0.0,
+        25.0,
+        0.0
+      ],
+      "previous_full_width": [
+        75.0,
+        75.0,
+        75.0
+      ],
+      "minimum": [
+        -103.0,
+        -90.0,
+        -79.0
+      ],
+      "maximum": [
+        67.0,
+        81.0,
+        119.0
+      ]
+    },
+    {
+      "index": 3,
+      "engine_joint": 14,
+      "placement": 1,
+      "grabbable": 0,
+      "source_body_joints": [
+        14
+      ],
+      "offset": [
+        83.0,
+        12.5,
+        27.5
+      ],
+      "full_width": [
+        188.0,
+        191.0,
+        157.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "previous_full_width": [
+        138.0,
+        54.0,
+        54.0
+      ],
+      "minimum": [
+        -11.0,
+        -83.0,
+        -51.0
+      ],
+      "maximum": [
+        177.0,
+        108.0,
+        106.0
+      ]
+    },
+    {
+      "index": 4,
+      "engine_joint": 8,
+      "placement": 1,
+      "grabbable": 0,
+      "source_body_joints": [
+        8
+      ],
+      "offset": [
+        82.0,
+        -14.0,
+        17.0
+      ],
+      "full_width": [
+        190.0,
+        232.0,
+        210.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "previous_full_width": [
+        138.0,
+        54.0,
+        54.0
+      ],
+      "minimum": [
+        -13.0,
+        -130.0,
+        -88.0
+      ],
+      "maximum": [
+        177.0,
+        102.0,
+        122.0
+      ]
+    },
+    {
+      "index": 5,
+      "engine_joint": 15,
+      "placement": 1,
+      "grabbable": 0,
+      "source_body_joints": [
+        15,
+        16
+      ],
+      "offset": [
+        195.0264204311129,
+        -2.225098659003862,
+        -2.706474340807091
+      ],
+      "full_width": [
+        402.0528408622258,
+        330.5470830542989,
+        317.36647904413053
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        54.0,
+        0.0,
+        0.0
+      ],
+      "previous_full_width": [
+        138.0,
+        50.0,
+        50.0
+      ],
+      "minimum": [
+        -6.0,
+        -167.49864018615332,
+        -161.38971386287236
+      ],
+      "maximum": [
+        396.0528408622258,
+        163.0484428681456,
+        155.97676518125817
+      ]
+    },
+    {
+      "index": 6,
+      "engine_joint": 9,
+      "placement": 1,
+      "grabbable": 0,
+      "source_body_joints": [
+        9,
+        10
+      ],
+      "offset": [
+        174.42831544225464,
+        0.6441407833985835,
+        -25.14266078162168
+      ],
+      "full_width": [
+        366.8566308845093,
+        299.7650110077284,
+        304.06706543285105
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        54.0,
+        0.0,
+        0.0
+      ],
+      "previous_full_width": [
+        138.0,
+        50.0,
+        50.0
+      ],
+      "minimum": [
+        -9.0,
+        -149.2383647204656,
+        -177.1761934980472
+      ],
+      "maximum": [
+        357.8566308845093,
+        150.52664628726276,
+        126.89087193480385
+      ]
+    },
+    {
+      "index": 7,
+      "engine_joint": 25,
+      "placement": 0,
+      "grabbable": 1,
+      "source_body_joints": [
+        25
+      ],
+      "offset": [
+        38.5,
+        -6.0,
+        -12.0
+      ],
+      "full_width": [
+        119.0,
+        146.0,
+        124.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        78.0,
+        0.0,
+        3.0
+      ],
+      "previous_full_width": [
+        129.0,
+        74.0,
+        66.0
+      ],
+      "minimum": [
+        -21.0,
+        -79.0,
+        -74.0
+      ],
+      "maximum": [
+        98.0,
+        67.0,
+        50.0
+      ]
+    },
+    {
+      "index": 8,
+      "engine_joint": 20,
+      "placement": 0,
+      "grabbable": 1,
+      "source_body_joints": [
+        20
+      ],
+      "offset": [
+        40.0,
+        -6.0,
+        12.0
+      ],
+      "full_width": [
+        116.0,
+        146.0,
+        124.0
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        78.0,
+        0.0,
+        3.0
+      ],
+      "previous_full_width": [
+        129.0,
+        74.0,
+        66.0
+      ],
+      "minimum": [
+        -18.0,
+        -79.0,
+        -50.0
+      ],
+      "maximum": [
+        98.0,
+        67.0,
+        74.0
+      ]
+    },
+    {
+      "index": 9,
+      "engine_joint": 26,
+      "placement": 0,
+      "grabbable": 0,
+      "source_body_joints": [
+        26,
+        28
+      ],
+      "offset": [
+        26.4946457637177,
+        -9.4102933990943,
+        -5.352807179511785
+      ],
+      "full_width": [
+        320.10306596196966,
+        334.1286866623101,
+        318.4219405296302
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        93.0,
+        3.0,
+        0.0
+      ],
+      "previous_full_width": [
+        180.0,
+        70.0,
+        64.0
+      ],
+      "minimum": [
+        -133.55688721726713,
+        -176.47463673024936,
+        -164.5637774443269
+      ],
+      "maximum": [
+        186.54617874470253,
+        157.65404993206076,
+        153.85816308530332
+      ]
+    },
+    {
+      "index": 10,
+      "engine_joint": 21,
+      "placement": 0,
+      "grabbable": 0,
+      "source_body_joints": [
+        21,
+        23
+      ],
+      "offset": [
+        22.229326846598752,
+        -12.179631694501992,
+        8.61091764863346
+      ],
+      "full_width": [
+        335.3755140549152,
+        335.88864274798607,
+        325.6812643285428
+      ],
+      "native_runtime_halves_size": true,
+      "previous_offset": [
+        93.0,
+        -3.0,
+        0.0
+      ],
+      "previous_full_width": [
+        180.0,
+        70.0,
+        64.0
+      ],
+      "minimum": [
+        -145.45843018085884,
+        -180.12395306849504,
+        -154.22971451563794
+      ],
+      "maximum": [
+        189.91708387405635,
+        155.76468967949106,
+        171.45154981290486
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "NATIVE_05E8",
+      "ticks": 276
+    },
+    {
+      "name": "NATIVE_0614",
+      "ticks": 27
+    },
+    {
+      "name": "NATIVE_0616",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_05E9",
+      "ticks": 86
+    },
+    {
+      "name": "NATIVE_05EA",
+      "ticks": 96
+    },
+    {
+      "name": "NATIVE_05EB",
+      "ticks": 65
+    },
+    {
+      "name": "NATIVE_05EC",
+      "ticks": 11
+    },
+    {
+      "name": "NATIVE_05ED",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_05EE",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_05EF",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_05F0",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_05F1",
+      "ticks": 29
+    },
+    {
+      "name": "NATIVE_05FB",
+      "ticks": 12
+    },
+    {
+      "name": "NATIVE_05F2",
+      "ticks": 36
+    },
+    {
+      "name": "NATIVE_05F3",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_05F4",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_05F5",
+      "ticks": 36
+    },
+    {
+      "name": "NATIVE_05F6",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_05F7",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_05F8",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_05F9",
+      "ticks": 161
+    },
+    {
+      "name": "NATIVE_05FA",
+      "ticks": 11
+    },
+    {
+      "name": "NATIVE_05FC",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_05FD",
+      "ticks": 59
+    },
+    {
+      "name": "NATIVE_05FE",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_0600",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0601",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0602",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0603",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0604",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0605",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0606",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0607",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0608",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0609",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_060A",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_060B",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_067E",
+      "ticks": 5
+    },
+    {
+      "name": "NATIVE_060C",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_060D",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_060E",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_060F",
+      "ticks": 61
+    },
+    {
+      "name": "NATIVE_0610",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_0611",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_0612",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_066D",
+      "ticks": 33
+    },
+    {
+      "name": "NATIVE_066E",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_066F",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0613",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_0615",
+      "ticks": 27
+    },
+    {
+      "name": "NATIVE_0617",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0618",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0619",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_061A",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_061B",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_061C",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_061D",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_061E",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_061F",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_0620",
+      "ticks": 27
+    },
+    {
+      "name": "NATIVE_0621",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_0631",
+      "ticks": 5
+    },
+    {
+      "name": "NATIVE_0632",
+      "ticks": 57
+    },
+    {
+      "name": "NATIVE_0633",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_0634",
+      "ticks": 10
+    },
+    {
+      "name": "NATIVE_0635",
+      "ticks": 7
+    },
+    {
+      "name": "NATIVE_0636",
+      "ticks": 52
+    },
+    {
+      "name": "NATIVE_0637",
+      "ticks": 8
+    },
+    {
+      "name": "NATIVE_0638",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0639",
+      "ticks": 8
+    },
+    {
+      "name": "NATIVE_063A",
+      "ticks": 34
+    },
+    {
+      "name": "NATIVE_063B",
+      "ticks": 19
+    },
+    {
+      "name": "NATIVE_063C",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_063D",
+      "ticks": 6
+    },
+    {
+      "name": "NATIVE_063E",
+      "ticks": 22
+    },
+    {
+      "name": "NATIVE_063F",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0640",
+      "ticks": 30
+    },
+    {
+      "name": "NATIVE_0641",
+      "ticks": 9
+    },
+    {
+      "name": "NATIVE_064A",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0646",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0645",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0642",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0643",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0644",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_0647",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0648",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_0649",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_064B",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_064C",
+      "ticks": 25
+    },
+    {
+      "name": "NATIVE_064D",
+      "ticks": 43
+    },
+    {
+      "name": "NATIVE_064E",
+      "ticks": 61
+    },
+    {
+      "name": "NATIVE_064F",
+      "ticks": 47
+    },
+    {
+      "name": "NATIVE_0652",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_067F",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0650",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_0651",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_0622",
+      "ticks": 5
+    },
+    {
+      "name": "NATIVE_0623",
+      "ticks": 13
+    },
+    {
+      "name": "NATIVE_0624",
+      "ticks": 43
+    },
+    {
+      "name": "NATIVE_0625",
+      "ticks": 43
+    },
+    {
+      "name": "NATIVE_05FF",
+      "ticks": 121
+    },
+    {
+      "name": "NATIVE_0626",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_0627",
+      "ticks": 3
+    },
+    {
+      "name": "NATIVE_0628",
+      "ticks": 45
+    },
+    {
+      "name": "NATIVE_0629",
+      "ticks": 45
+    },
+    {
+      "name": "NATIVE_062A",
+      "ticks": 4
+    },
+    {
+      "name": "NATIVE_062B",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_062C",
+      "ticks": 11
+    },
+    {
+      "name": "NATIVE_062D",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_062F",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_062E",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_0630",
+      "ticks": 61
+    },
+    {
+      "name": "NATIVE_0653",
+      "ticks": 23
+    },
+    {
+      "name": "NATIVE_0654",
+      "ticks": 21
+    },
+    {
+      "name": "NATIVE_0659",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_065A",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_065B",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_065C",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_065D",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_065E",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_065F",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0660",
+      "ticks": 32
+    },
+    {
+      "name": "NATIVE_0661",
+      "ticks": 63
+    },
+    {
+      "name": "NATIVE_0662",
+      "ticks": 63
+    },
+    {
+      "name": "NATIVE_0663",
+      "ticks": 63
+    },
+    {
+      "name": "NATIVE_0664",
+      "ticks": 47
+    },
+    {
+      "name": "NATIVE_0665",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_0666",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_0667",
+      "ticks": 46
+    },
+    {
+      "name": "NATIVE_0668",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_0669",
+      "ticks": 35
+    },
+    {
+      "name": "NATIVE_066A",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_066B",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_066C",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0655",
+      "ticks": 33
+    },
+    {
+      "name": "NATIVE_0656",
+      "ticks": 7
+    },
+    {
+      "name": "NATIVE_0657",
+      "ticks": 41
+    },
+    {
+      "name": "NATIVE_0658",
+      "ticks": 10
+    },
+    {
+      "name": "NATIVE_0671",
+      "ticks": 91
+    },
+    {
+      "name": "NATIVE_0670",
+      "ticks": 91
+    },
+    {
+      "name": "NATIVE_0673",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0672",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0674",
+      "ticks": 91
+    },
+    {
+      "name": "NATIVE_0675",
+      "ticks": 91
+    },
+    {
+      "name": "NATIVE_0676",
+      "ticks": 86
+    },
+    {
+      "name": "NATIVE_0677",
+      "ticks": 31
+    },
+    {
+      "name": "NATIVE_0678",
+      "ticks": 46
+    },
+    {
+      "name": "NATIVE_0679",
+      "ticks": 51
+    },
+    {
+      "name": "NATIVE_067C",
+      "ticks": 61
+    },
+    {
+      "name": "NATIVE_067A",
+      "ticks": 66
+    },
+    {
+      "name": "NATIVE_067B",
+      "ticks": 17
+    },
+    {
+      "name": "NATIVE_067D",
+      "ticks": 66
+    },
+    {
+      "name": "NATIVE_01AD",
+      "ticks": 121
+    },
+    {
+      "name": "NATIVE_01AE",
+      "ticks": 121
+    },
+    {
+      "name": "NATIVE_01AF",
+      "ticks": 121
+    },
+    {
+      "name": "NATIVE_01B0",
+      "ticks": 37
+    },
+    {
+      "name": "NATIVE_01B1",
+      "ticks": 81
+    },
+    {
+      "name": "NATIVE_01B2",
+      "ticks": 181
+    },
+    {
+      "name": "NATIVE_01B3",
+      "ticks": 2
+    },
+    {
+      "name": "OWNED_IDLE",
+      "ticks": 97
+    },
+    {
+      "name": "OWNED_BONESAW_GROUND",
+      "ticks": 47
+    },
+    {
+      "name": "OWNED_BONESAW_AIR",
+      "ticks": 47
+    },
+    {
+      "name": "OWNED_DOSAGE_GROUND",
+      "ticks": 181
+    },
+    {
+      "name": "OWNED_DOSAGE_AIR",
+      "ticks": 181
+    }
+  ],
+  "bank_assets": 159,
+  "integer_pose_samples": 6666,
+  "quantization_padding_native": 2.0,
+  "coverage_contract": "All actual native source body vertices; child hands/boots across159 inherited and5 owned clips at every integer tick; cleaver explicitly excluded",
+  "original_hurtbox_order_ids_placement_and_grabbable_preserved": true,
+  "body_mesh_and_actions_untouched": true,
+  "native_attachment_ids": {
+    "item_light": 17,
+    "item_heavy": 29,
+    "effects": [
+      12,
+      15,
+      21,
+      26,
+      9
+    ]
+  },
+  "attachment_contract": "Original native IDs and hierarchy retained; item_light17 remains right-hand descendant and item_heavy29 root attachment",
+  "inherited_generic_melee_hitboxes_and_ecb_remain_donor": true,
+  "installed": false,
+  "live_gameplay_verified": false
+}

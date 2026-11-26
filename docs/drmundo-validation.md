@@ -1,6 +1,20 @@
 # Dr. Mundo validation
 
-## Current one-arm cleaver throw — November 26
+## Classic main costume — current installation
+
+The reviewed classic patch11.11 source is installed as the main look, without
+the back syringe. The matched191-file set uses the accepted calibrated-rest-v4
+scene/model,159 inherited motion/menu resources, five owned clips, corrected
+native shield poses, source-derived body coverage and native identity art.
+The original six editable Action curves/markers/timing and26-joint native ABI
+are preserved; rest transforms deliberately follow measured classic anatomy.
+Corrected native boot trajectories pass within0.135244 units across159 assets;
+1800 actual shield aiming poses pass hurtbox coverage with2-unit minimum margin.
+Fresh saved-source export/build and captured runtime/heap checks are in progress.
+No live emulator result is claimed. Further custom attacks, acting and audio
+remain pending. See [source details](../extra_characters/DrMundo/CLASSIC_SOURCE.md).
+
+## Historical modern one-arm cleaver throw — November 26
 
 The user's feedback was that both arms moved while the cleaver arm failed to
 read as a throw. The ground/air Actions now have a raised right-arm windup,
