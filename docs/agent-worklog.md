@@ -2,6 +2,15 @@
 
 ## Current state
 
+- Refined Zangief final verification passes: capture
+  `artifacts/zangief/builds/20261126-162903-154990/`, ROM SHA
+  `ec838133c74cefe22d3e506517b4ada46933cc03c7c101d9578dbe06416e03a0`,
+  fighter0x4D, CRC001939E4/1D1DEF25. All14 captured compiled/data checks and
+ 11 exact model/main/animation resources pass; native boot prerequisites pass.
+  The user still operates gameplay acceptance. `/root/mundo` now owns
+  Cú Chulainn's spear/chariot/rising-sword signatures; `/root/gengar` owns
+  classic Mundo integration. Its159-bank retarget is staged and replay-checked;
+  actual packed menu/combat/motion compatibility renders are being reviewed.
 - Zangief refined matched package is installed and source-frozen:4093tri /
  184832B, scene764fe856…/model2b371691…, all9 animation bytes/profile/skins
   exact. Source-derived arm/leg cuts and support pass the reviewed lariat/SPD

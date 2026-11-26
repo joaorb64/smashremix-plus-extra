@@ -118,7 +118,8 @@ may proceed in parallel while heavy programs take turns.
   regression checks. Acquired-source arm/leg cuts now repair the exposed joint
   gaps, with all nine animation bytes/profile/skins preserved. The refined
  4093-triangle model passes posed coverage and native floor-contact checks;
-  fresh refined-ROM verification is pending with the coordinator. See
+  fresh refined-ROM14 compiled/data checks,11 resource matches and native
+  boot/CRC verification pass. See
   [current evidence and pending gates](docs/zangief-validation.md).
   Manual gameplay, remaining heavyweight kit/balance and presentation remain
   pending; a mechanics build does not finish those passes.

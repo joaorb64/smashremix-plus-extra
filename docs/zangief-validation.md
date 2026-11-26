@@ -5,8 +5,17 @@ landed-throw functions. Up B uses owned ground/air Double Lariat Actions and
 rising recovery physics. Live gameplay is unverified. The fresh signature ROM
 and captured native callback checks pass. A source-derived articulation
 refinement is reviewed offline and installed as a matched source/model/move
-set. A fresh ROM for this refined source is pending; old ROM evidence below is
-explicitly historical. The coordinator owns final frozen-source verification.
+set. The refined ROM passes all14 captured compiled/data checks, all11 resource
+matches and native boot/CRC checks. Old ROM evidence below is historical.
+
+Current capture: `artifacts/zangief/builds/20261126-162903-154990/`.
+ROM `Zangief-spd-lariat.z64`, fighter ID`0x4D`, SHA-256
+`ec838133c74cefe22d3e506517b4ada46933cc03c7c101d9578dbe06416e03a0`.
+Matching symbols SHA-256
+`ce95dbfe0e476dbd435558a536177124fa50698d399663b810ae6417b953b064`.
+CIC6103 CRC `001939E4 / 1D1DEF25`. Exact captured resources, native landed22
+damage/one release, encoded235/153 volumes and both announcer branches pass.
+Current actor-only GIFs are in `artifacts/zangief/signatures/refined/`.
 
 ## Original signature checkpoint and source identity
 
