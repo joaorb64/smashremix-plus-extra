@@ -68,20 +68,28 @@ class RodmanCompiledTests(unittest.TestCase):
         # retains the captured donor table entry rather than accepting any call.
         if cls.native_initial!=cls.rom.word(cls.labels['Character.initial_script.table']+7*4):
             raise AssertionError('Rodman initial tail differs from the actual captured Captain initializer')
-        cls.manifest=json.loads((ROOT/'extra_characters/Rodman/source-manifest.json').read_text())
+        snapshot=CONFIG.rom.parent/'source-inputs';cls.package=snapshot if snapshot.is_dir() else ROOT/'extra_characters/Rodman'
+        cls.manifest=json.loads((cls.package/'source-manifest.json').read_text())
+        if hashlib.sha256((cls.package/'source-manifest.json').read_bytes()).hexdigest()!=capture['source_manifest_sha256']:
+            raise AssertionError('Captured Rodman source/export identity differs')
+        profile=json.loads((cls.package/'profile.json').read_text());main=(cls.package/'main.bin').read_bytes()
+        cls.attributes=main[profile['engine']['attribute_offset']:profile['engine']['attribute_offset']+0x348]
+        cls.max_jumps=struct.unpack_from('>I',cls.attributes,0x64)[0]
 
     def label(self,name):return self.labels['RodmanBasketball.'+name]
 
     def fixture(self):
         cpu=Mips(self.rom);cpu.map(GOBJ,bytes(0x10000))
-        cpu.write(GOBJ+0x84,FP);cpu.write(GOBJ+0x74,DOBJ);cpu.write(FP+0x928,HAND);cpu.write(FP+8,self.own_id)
-        cpu.write(FP+0x9c8,ATTR);cpu.write(ATTR+0x64,2);cpu.write(FP+0x44,1)
+        cpu.map(ATTR,self.attributes)
+        cpu.write(GOBJ,0x3e8);cpu.write(GOBJ+0x84,FP);cpu.write(GOBJ+0x74,DOBJ);cpu.write(FP+4,GOBJ);cpu.write(FP+0x928,HAND);cpu.write(FP+8,self.own_id)
+        cpu.write(FP+0x9c8,ATTR);cpu.write(FP+0x8e8,DOBJ);cpu.write(FP+0x44,1)
         cpu.write(WOBJ+0x84,WP);cpu.write(WOBJ+0x74,DOBJ);cpu.write(WP+0x18,1)
         def status(c):c.write(FP+0x24,c.r[5])
         cpu.traps[0x800E6F24]=status;cpu.traps[0x800DEE54]=lambda c:None
         cpu.traps[0x801438F0]=lambda c:None
-        cpu.traps[0x800DEEC8]=lambda c:c.write(c.r[4]+0x14c,1)
-        cpu.traps[0x800DEE98]=lambda c:c.write(c.r[4]+0x14c,0)
+        # Actual native SetAir/SetGround execute, including the byte jump
+        # counter and real TopN Z writes. Do not replace them with GA-only
+        # traps: that masked the post-launch refund in the original capture.
         return cpu
 
     def init(self,cpu,name):cpu.run(self.label(name),a0=GOBJ)
@@ -128,6 +136,33 @@ class RodmanCompiledTests(unittest.TestCase):
                 cpu.run(self.label('launch_'),a0=GOBJ)
                 self.assertEqual(cpu.float_at(FP+0x48),facing*16)
                 self.assertEqual(cpu.float_at(FP+0x4c),84);self.assertEqual(cpu.read(FP+0x14c),1)
+                self.assertEqual(cpu.read(FP+0x148,1),self.max_jumps)
+
+    def test_dunk_departure_interruption_and_genuine_native_landing_preserve_jump_lifecycle(self):
+        self.assertEqual(self.max_jumps,2)
+        # The pinned actual native ground setter stores one byte, never an
+        # entire word. Keep distinct neighboring bytes as an ABI regression.
+        self.assertEqual(self.rom.word(0x800DEEB4),0xa0800148)
+        for maximum in (self.max_jumps,5):
+            cpu=self.fixture();cpu.write(ATTR+0x64,maximum);self.init(cpu,'dunk_ground_')
+            for offset,value in ((0x149,0xa5),(0x14a,0x5a),(0x14b,0xd3)):cpu.write(FP+offset,value,1)
+            cpu.float_at(DOBJ+0x24,77.);cpu.run(self.label('depart_'),a0=GOBJ)
+            self.assertEqual((cpu.read(FP+0x14c),cpu.read(FP+0x148,1)),(1,maximum))
+            self.assertEqual(cpu.float_at(DOBJ+0x24),0.)
+            cpu.run(self.label('cleanup_'),a0=GOBJ);cpu.write(FP+0x24,0x34)
+            cpu.float_at(GOBJ+0x78,7);cpu.run(self.label('dunk_main_'),a0=GOBJ)
+            self.assertEqual(cpu.read(FP+0x148,1),maximum) # no refund on hurt/KO/capture cleanup
+            self.assertEqual(cpu.float_at(FP+0x4c),0.) # stale callback cannot launch after interruption
+            cpu.run(0x800DEE98,a0=FP) # genuine grounded service after hurt; never invoke a stale dunk landing callback
+            self.assertEqual((cpu.read(FP+0x14c),cpu.read(FP+0x148,1)),(0,0))
+            self.assertEqual(tuple(cpu.read(FP+offset,1) for offset in (0x149,0x14a,0x14b)),(0xa5,0x5a,0xd3))
+        cpu=self.fixture();self.init(cpu,'pass_ground_');cpu.run(self.label('depart_'),a0=GOBJ)
+        self.assertEqual(cpu.read(FP+0x148,1),1) # ordinary pass departure retains native first-jump behavior
+        cpu=self.fixture();self.init(cpu,'dunk_air_');cpu.write(FP+0x14c,1)
+        cpu.run(self.label('dunk_land_'),a0=GOBJ)
+        self.assertEqual((cpu.read(FP+0x24),cpu.read(FP+0x148,1)),(0x3b,0))
+        cpu.float_at(GOBJ+0x78,7);cpu.run(self.label('dunk_main_'),a0=GOBJ)
+        self.assertEqual(cpu.read(FP+0x148,1),0) # landing cannot restart the launched-state jump consumption
 
     def test_dunk_finishes_helpless_with_special_landing_and_no_interrupt(self):
         cpu=self.fixture();self.init(cpu,'dunk_air_');calls=[]

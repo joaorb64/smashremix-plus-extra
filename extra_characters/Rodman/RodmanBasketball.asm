@@ -215,6 +215,7 @@ scope RodmanBasketball {
         addiu sp, sp, -0x20
         sw ra, 0x14(sp)
         lw t0, 0x84(a0)
+        sw t0, 0x18(sp)
         li t1, RodmanMovesData.launch_velocity
         lwc1 f4, 0(t1)
         lwc1 f6, 4(t1)
@@ -225,14 +226,40 @@ scope RodmanBasketball {
         swc1 f4, 0x48(t0)
         swc1 f6, 0x4C(t0)
         lw t1, 0x14C(t0)
-        bnez t1, _end
+        bnez t1, _commit
         nop
         jal 0x800DEEC8
         or a0, t0, r0
+        _commit:
+        // Native SetAir writes jumps_used=1. Recommit this actor's actual
+        // remaining-jump limit afterward, including already-airborne starts.
+        jal commit_dunk_jumps_
+        lw a0, 0x18(sp)
         _end:
         lw ra, 0x14(sp)
         jr ra
         addiu sp, sp, 0x20
+    }
+    // a0=actual fighter struct. Shared departure also serves chest passes;
+    // only Rodman's active dunk consumes its own attribute-defined maximum.
+    scope commit_dunk_jumps_: {
+        lw t0, 8(a0)
+        lli t1, Character.id.RODMAN
+        bne t0, t1, _end
+        nop
+        lw t0, 0x24(a0)
+        lli t1, DUNK_GROUND
+        beq t0, t1, _commit
+        lli t1, DUNK_AIR
+        bne t0, t1, _end
+        nop
+        _commit:
+        lw t0, 0x9C8(a0)
+        lw t0, 0x64(t0)
+        sb t0, 0x148(a0)
+        _end:
+        jr ra
+        nop
     }
     scope cleanup_: {
         lw t0, 0x84(a0)
@@ -279,9 +306,17 @@ scope RodmanBasketball {
         nop
     }
     scope depart_: {
+        addiu sp, sp, -0x20
+        sw ra, 0x14(sp)
         lw a0, 0x84(a0)
-        j 0x800DEEC8
+        sw a0, 0x18(sp)
+        jal 0x800DEEC8
         nop
+        jal commit_dunk_jumps_
+        lw a0, 0x18(sp)
+        lw ra, 0x14(sp)
+        jr ra
+        addiu sp, sp, 0x20
     }
     scope pass_land_: {
         lw a0, 0x84(a0)

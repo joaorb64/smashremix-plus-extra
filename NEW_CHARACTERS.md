@@ -103,6 +103,10 @@ may proceed in parallel while heavy programs take turns.
   [Animation previews](docs/animation-previews.md) were inspected. Manual
   gameplay, body refinement, further kit/attacks and presentation remain pending;
   no Hangtime 3D mesh or source-game animation import is claimed.
+  A separate native jump-counter correction now consumes remaining jumps after
+  actual SetAir at launch/floor loss. All15 captured checks, ten resources and
+  boot/CRC pass; source/model/ball motions and tuning are unchanged. The old
+  GA-only fixture missed the native byte reset; its two counterexamples remain.
 
 ### Zangief
 

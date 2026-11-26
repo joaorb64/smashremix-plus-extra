@@ -1,5 +1,51 @@
 # Rodman validation
 
+## Native jump-counter correction after the signature checkpoint
+
+The corrected runtime consumes the actual attribute-defined remaining jumps
+after native SetAir, both at the rising dunk's launch and when its startup
+loses the floor. This restores the existing no-refund recovery intent; it adds
+no balance or motion changes. Ordinary chest-pass departure still uses the
+native first-jump count, and a genuine native landing clears the counter.
+
+The earlier14-check fixture replaced SetAir/SetGround with GA-only traps. That
+missed native SetAir's byte write of1atFP+0x148 after the initializer had already
+stored the actual maximum2. Replaying the captured original ROM with real
+TopN/attribute memory and actual native kinetic code produced two genuine
+failures:1versus2after ground launch and pre-launch floor loss. The original
+counterexample is retained as
+`artifacts/rodman/builds/20261126-145359-298765/native-jump-reproduction.stderr.log`.
+
+`commit_dunk_jumps_` checks Rodman's current dunk state and kind, reads the real
+FP+0x9C8attribute pointer and its+0x64maximum, and writes only the+0x148byte.
+The same post-kinetic helper serves both affected paths. Tests now execute
+native SetAir/SetGround, check both facings/kinetics, interruption and stale
+main callbacks, true landing, the unchanged pass path and untouched neighboring
+bytes149–14B. An alternate fixture maximum proves the value is read rather than
+hardcoded; package attributes remain unchanged. Fresh15-check capture passes
+(13 compiled plus two data); nine source checks pass with13 capture-only skips.
+
+Corrected capture `artifacts/rodman/builds/20261126-194626-566700/` contains
+`Rodman-pass-dunk.z64`, fighter **0x4D**, SHA-256
+`d6202c25223bb254ac59c64475527a85ff6fe835a9943e9137853ab8a7ed5856`.
+Matching symbols SHA-256:
+`b5fcdc8758d060def9195492213d2f3bf0c0c4035a743956c7d2e7e5e826d859`.
+Independently recalculated CIC6103 CRC is **0010A388 / 5689FF7D**. All ten
+processed main/model/ball/animation resources match the captured ROM exactly;
+native boot/DMA/CRC pass. Raw source inputs, processed package, File.asm,
+callbacks log and `verification.json` are retained beside the candidate.
+
+All14 generated asset hashes still match the original manifest. Scene SHA
+`51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55`
+and source-manifest SHA
+`bc965ce7551a20c48d5bc5f3ee8b08f89b63fc5ad92313e73a2516996274a120`
+are unchanged. Source/model, held/thrown ball, every saved Action, launch/release
+timing, velocities, gravity, lifetime and other mechanics are preserved. No
+Blender author/export run is needed. The existing scoped build wrapper now
+retains raw source inputs, processed package and File.asm for exact resource
+review. The unchanged source pass/dunk GIFs remain valid; no new render is needed
+for this runtime-only correction. User-run gameplay remains pending.
+
 ## November 26 chest-pass / rising-dunk pass
 
 The original1,744triangle athlete, genuine photographed Hangtime head/green hair,
@@ -76,7 +122,7 @@ Nine source/package/data checks pass. The matching captured-ROM verifier now
 passes all 14 checks: two data checks and twelve compiled callback checks.
 No emulator was operated.
 
-## Current signature candidate
+## Earlier signature candidate (before jump correction)
 
 Captured folder: `artifacts/rodman/builds/20261126-145359-298765/`.
 Fresh scoped appender/assembly output identifies **Rodman ID `0x4D`**, applying
@@ -152,7 +198,7 @@ dunk/rebound/fire mechanics, taunt and final audio/presentation remain pending.
   torso panel/lettering and side-head blending still need visual polish. This
   preview is not evidence of in-game rendering or movement.
 
-## Candidate capture
+## Historical baseline capture
 
 `scripts/build-rodman.ps1 -SkipExport` exited zero. The six scoped tests passed
 in 0.073 seconds; appender and assembler succeeded with fresh output/symbols.

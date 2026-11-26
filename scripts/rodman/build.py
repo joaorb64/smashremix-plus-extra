@@ -37,6 +37,8 @@ def main():
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','Rodman']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
+        if name=='unit':
+            shutil.copytree(ROOT/'extra_characters/Rodman',folder/'source-inputs')
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
                                   timeout=900,creationflags=flags)
@@ -51,13 +53,18 @@ def main():
         raise RuntimeError('Fresh build did not register Rodman')
     for source,destination in ((rom,'Rodman-pass-dunk.z64'),(log,'output.log'),(symbols,'symbols.log')):
         shutil.copyfile(source,folder/destination)
+    shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm')
+    shutil.copytree(ROOT/'build/extra_characters/Rodman',folder/'package')
     result=dict(character='Rodman',fighter_id=match[1],rom=str(folder/'Rodman-pass-dunk.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
+                file_definitions_sha256=digest(folder/'File.asm'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='pass_dunk_compiled_callbacks_pending',
                 custom_basketball_moves_implemented=True,live_gameplay_verified=False,
-                source_manifest_sha256=digest(ROOT/'extra_characters/Rodman/source-manifest.json'))
+                source_manifest_sha256=digest(ROOT/'extra_characters/Rodman/source-manifest.json'),
+                runtime_sources={path.relative_to(ROOT).as_posix():digest(path) for path in
+                    sorted((ROOT/'extra_characters/Rodman').rglob('*.asm'))})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
         completed=subprocess.run([sys.executable,str(ROOT/'tests/test_rodman_signatures.py'),

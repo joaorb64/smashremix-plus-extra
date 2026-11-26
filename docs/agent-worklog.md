@@ -14,12 +14,9 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   and thirteen matched files passed stage194156. Runtime now has own-actor/action,
   initial-zero, stale-launch and post-SetAir jump guards. Captured native tests,
   installation/build and final checkpoint remain pending. No live claim.
-- `/root/mundo` owns the complete Rodman set for a bounded jump-counter fix.
-  Actual native SetAir reproduces two old-ROM failures: jump byte becomes1
-  instead of max2 on ground dunk launch and pre-launch floor loss. Old fixture
-  trapped SetAir and missed this. Correct both call sites, retain genuine landing
-  reset/adjacent bytes and exact source/model/ball motions. Then return this slot
-  to Achilles's physical rising recovery and grabs/throws.
+- `/root/mundo` finishes the Rodman jump checkpoint, then immediately resumes
+  complete Achilles ownership for its physical rising recovery and native
+  catch/hold/forward/back throws. Preserve all32 reviewed clips/body/profile.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -34,6 +31,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Rodman native jump correction:** actual SetAir now precedes the actual
+  maximum-jump byte write at launch and startup floor loss. Two old-ROM failures
+  reproduce; corrected15 captured checks (13native), ten resources and boot/CRC
+  pass. Capture `artifacts/rodman/builds/20261126-194626-566700/`, ROM SHA
+  d6202c25223bb254ac59c64475527a85ff6fe835a9943e9137853ab8a7ed5856,
+  fighter0x4D, CRC0010A388/5689FF7D. All14 source assets/scene/ball motions and
+  tuning remain exact; genuine landing and adjacent bytes are preserved.
+  [Validation](rodman-validation.md) links the separate counterexample/correction.
 - **Achilles combat `beac828`:** thirty-two owned clips, original acquired model
   and seventeen earlier clips exact. Charge/red anger/reflector plus spear jabs,
   tilts, smashes, five aerials and five landings pass. Sixteen source checks,
@@ -70,8 +75,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 - Earlier offline passes: Zangief source joints/SPD/lariat, Rodman pass/dunk,
   Scorpion actual MK4 spear/callout, Sub-Zero actual MK4 adaptation/ice freeze,
   Gengar Lick/locomotion and Blitz uniforms are linked in their validation/package
-  documents and [animation previews](animation-previews.md). Rodman's newly
-  reproduced jump defect is a separate active correction, not a source replacement.
+  documents and [animation previews](animation-previews.md). Rodman's jump
+  correction leaves that source/animation evidence intact.
 
 ## Remaining work and gates
 
