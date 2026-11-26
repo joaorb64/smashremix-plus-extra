@@ -8,7 +8,7 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` owns Scorpion's A group after stable spear fix24c6f61:
+- `/root/gengar` owns Scorpion's combat group after stable A checkpoint52772e5:
   two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
   and motion are original Smash adaptations. Preserve actual body/rig/profile,
@@ -25,9 +25,9 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   after macros that inspect its value. Generator-only ordering correction keeps
   instructions/data exact. Canonical-only attacks-stage-v2 passes15 clips/32
   outputs without an ignored study; installed. Capture221700-368199 passes all45
-  callbacks/17 resources/15 bindings/voice/boot. Checkpoint pending below, then
+  callbacks/17 resources/15 bindings/voice/boot. Checkpoint52772e5 is committed;
   this worker immediately continues three smashes/five aerials/landing motions.
-  Source/runtime/fixture inputs are frozen until that commit. Keep the local
+  Primary printedp17 flying-punch/kick spread is inspected. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` now owns DrMundo recovery/remaining kit and A/throw passes after
@@ -45,8 +45,9 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   exposed posed-body hurt coverage; worker is tracing exact frame/vertices
   against calibrated baseline:62 new tucked-boot rows escape preserved shin
   bounds, while sampled old motion passes. Minimal v3 foot-rotation correction
-  is authoring with all other new curves/channels and old191 files protected.
-  Evidence retained; no recovery source/runtime is installed or wired yet.
+  ba1d3dbf passes full source guard and strict native stage222233-728969, with
+  all other new curves/channels and old191 files protected. Actual packed views
+  and revised full GIFs are next. No recovery source/runtime installed yet.
   SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
@@ -57,7 +58,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
-- **Scorpion A group (checkpoint pending):** capture221700-368199 passes45
+- **Scorpion A group `52772e5`:** capture221700-368199 passes45
   compiled checks (7 new A +38 earlier),17 exact resources/15 bindings, unchanged
   voice and boot/CRC. Every captured raw input equals canonical, without metadata
   exceptions. ROM SHA1ee4646b049325b4c21145a9ff4e3ef5799e1b6a1212878c980dcc59d4605cd8,
