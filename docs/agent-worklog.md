@@ -2,6 +2,17 @@
 
 ## Current state
 
+- Mises's exact corrected source8d07d791… is reviewed front/side and inventoried:
+  original suit/face/book/native26/MISES_IDLE remain exact. There is one existing
+  Action, no source diagnostic Action. All48 actual book faces match packed
+  hand10 geometry; normal-melee radius64 derives actual default size1.05 once.
+  Six new original book-strike/hop/helpless/landing source Actions are authored
+  under `artifacts/mises/signatures-20261126/v1/`; source previews/native export
+  and runtime remain pending. `/root/gengar` owns this group. `/root/mundo` has
+  frozen Achilles's seven spear jabs/tilts after source GIFs and full26file packed
+  stage190245 pass; parent installed it and scoped capture190644 is running.
+  KIT checkpoint6003d2d remains verified separately. The A status annotation
+  still needs a text-only correction/equivalence proof after the frozen capture.
 - Achilles charge/reflect/anger captured candidate passes17 checks (12native),
  12 exact processed resources, unchanged acquired model and boot/DMA/CRC. ROM
   `artifacts/achilles/builds/20261126-184919-920252/Achilles-charge-shield.z64`,
