@@ -23,6 +23,11 @@ def main():
     package=ROOT/'extra_characters/SubZero'
     profile=load_profile(package/'profile.json')
     rig=bpy.data.objects['HumanoidRig']
+    if 'subzero_mk4_fit_report' not in bpy.context.scene:
+        raise ValueError('Export requires the reviewed actual MK4 mesh; procedural fallback is retired')
+    imported=json.loads(bpy.context.scene['subzero_mk4_fit_report'])
+    if imported['missing_original_faces'] or not imported['native_rest_rig_preserved']:
+        raise ValueError('Actual source-face coverage or preserved native rig contract is incomplete')
     main_data,model_data,model=export_model(profile,rig,(args.donor_dir/'main.bin').read_bytes(),
                                            (args.donor_dir/'character.bin').read_bytes())
     bindings=json.loads((package/'animation_sources.json').read_text())
@@ -45,10 +50,11 @@ def main():
     for name,data in files.items():
         path=args.output_dir/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
     report=dict(character='Sub-Zero',status='ice_shot_offline_export_runtime_unverified',
-        model_source_kind='original temporary approximation',signature_ice_shot='implemented_offline_runtime_unverified',
+        model_source_kind=bpy.context.scene['source_status'],signature_ice_shot='implemented_offline_runtime_unverified',
         source_blend_sha256=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),
         model=model,animation=actions['IDLE']['report'],animations=actions,projectile_residency=residency,
         freeze_dependency='existing extra_imports/Freeze.asm real on_damage/enter/update/thaw hooks',
+        imported_mesh=imported,
         files={name:dict(bytes=len(data),
         sha256=hashlib.sha256(data).hexdigest()) for name,data in files.items()})
     (args.output_dir/'report.json').write_text(json.dumps(report,indent=2)+'\n')

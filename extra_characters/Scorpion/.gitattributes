@@ -1,0 +1,5 @@
+# Preserve the selected source's exact upstream byte identity on Windows.
+source/mk4/*.obj -text
+source/mk4/*.mtl -text
+model_sources.json -text
+textures/mk4/textures.json -text

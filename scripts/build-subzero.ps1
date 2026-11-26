@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Path $capture -Force | Out-Null
 Push-Location $repo
 try {
     if (-not $SkipExport) {
-        & $python -u (Join-Path $repo 'scripts/subzero_pipeline.py') --create-if-missing *> (Join-Path $capture 'export.log')
+        & $python -u (Join-Path $repo 'scripts/subzero_pipeline.py') *> (Join-Path $capture 'export.log')
         if ($LASTEXITCODE -ne 0) { throw "Sub-Zero export failed. See $capture" }
     }
     foreach ($required in @('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','animations/IDLE.bin','animations/ICE_SHOT_GROUND.bin','animations/ICE_SHOT_AIR.bin','ice_shot.bin','moves_data.asm')) {

@@ -1,17 +1,34 @@
-# Scorpion — first spear mechanic pass
+# Scorpion — actual MK4 source and first spear pass
 
-`scorpion.blend` is an **original yellow/black masked-ninja proxy**, with an
-editable native-compatible rig and packed gold fabric texture. It is not a
-downloaded Scorpion rip. The authored shoulder panels, mask, tabard, shin guards,
-eye band and hood give the baseline a recognizable classic-ninja direction.
+`scorpion.blend` now uses the **user-selected Mortal Kombat 4 Nintendo 64 mesh
+and original diffuse textures**, replacing the rejected procedural body. The
+editable native26 skeleton, all three saved Actions, and separate editable
+spear/rope source are preserved. Other combat and locomotion remain inherited.
 
-The source was generated explicitly once by `scripts/scorpion/create_source.py`.
-Saved original cast/retract Actions and separate editable spear/rope geometry
-were added in this pass. Ordinary exports read the saved scene and do not
-recreate it. The body model has
-1,112 rigid triangles on the verified 26-joint Falcon skeleton. Package resources
-and lists are exported/installed together; the scene and pair hashes are in
-`source-manifest.json`.
+The original source is credited to uploader **BillyGaming964** on
+[The Models Resource](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/).
+The exact ZIP was supplied by the user after ordinary download was blocked;
+`model_sources.json` records its SHA-256 and the selected files. Only the primary
+`Scorpion.obj`, `Scorpion.mtl` and 24 referenced PNGs are adopted in `source/mk4`.
+Alternate/frozen/recolor variants and the raw ZIP stay outside Git. The source
+has 417 vertices/621 triangles and no rig or animations. No original-ripper
+or license claim beyond the inspected uploader/source page is made.
+
+The actual source parts were unposed to the existing native rig. Torso/hood
+proportions, UVs and costume detail are retained. Source ankle/sole and arm
+pivots are calibrated explicitly in `scripts/scorpion/mk4_fit.py`; no substitute
+body primitives were added. Same-direction original/fitted front/side stills
+and the actual cast contact sheet were reviewed before installation.
+
+Native export has **741 rigid triangles / 198,352 bytes**, below the 256,000B
+working budget. Original pixels are retained without resizing: power-of-two
+width padding repeats the edge column, and image rows/UV triangles are split
+for the 4KB native RGBA16 tile budget. All 621 original faces remain represented;
+42 UV-split fragments with zero quantized native area are omitted. The editable
+source retains 41 tiles; only 32 addressed, deduplicated payloads enter the model.
+Every exported payload and native texture-load address is checked against the
+selected diffuse pixels, including binary cutouts. The packed scene and adopted
+original files remain available for further fitting.
 
 ## Current behavior
 
@@ -56,19 +73,6 @@ Teleport, custom A attacks, taunt and victory acting are still pending.
 Standard donor voice attributes/crowd are muted; other inherited special audio
 and the generic name announcement are placeholders. Costume slots share one look.
 
-## Source search
-
-The inspected preferred mesh is [Scorpion from Mortal Kombat Gold on Dreamcast](https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/),
-uploaded by **dad34853**. Its page lists OBJ, MTL and one PNG texture (239.39 KB).
-The archive was not acquired: the download returned a Cloudflare browser
-challenge, while local browser use was disabled. No challenge or setting was
-bypassed. A [Mortal Kombat 4 N64 mesh](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/)
-is an alternative to inspect when normal downloads become available.
-
-The original proxy is a reversible first-pass fallback. Source-game geometry
-can replace it later without changing the package's native skeleton contract.
-Do not label this proxy as Mortal Kombat Gold or MK4 extracted geometry.
-
 ## Export and build
 
 From the repository root, run `scripts/build-scorpion.ps1`. It uses the existing
@@ -80,7 +84,8 @@ spear callbacks offline against explicit native service boundaries.
 Use `-SkipExport` only to compile the installed matched package. Do not nest the
 wrapper inside another heavy-resource wrapper. The low-level pipeline can read
 an explicit candidate `--blend` and atomically install its matched source with
-`--install-source`. Model, animations, generated events/projectile data, config,
+`--install-source`; `--source-assets` accepts an explicit staged selected-source
+and native-texture directory during a source replacement. Model, animations, generated events/projectile data, config,
 runtime/binding/audio identities are checked in the compact source manifest.
 `scripts/scorpion/author_spear.py` writes a fresh candidate when adding these
 Actions; it refuses to overwrite one. Do not regenerate an edited source.
@@ -97,5 +102,14 @@ Source authoring/matched export and native endpoint/resource checks pass. See
 native integrity/audio evidence and pending manual checks. Test both facings,
 all four ports, ground/air transitions, hand/kunai/rope anchoring, actual pull
 feel, shield/reflect/absorb, walls/platforms and interruption/KO/Tag Team cleanup.
-Keep angular proxy anatomy and pose/weapon alignment as rough first-pass gates;
-these are not finished animation or gameplay acceptance.
+Keep rigid joint seams, source head orientation and actual hand/rope alignment
+as manual visual gates; these are not finished animation or gameplay acceptance.
+
+To refit from adopted source, `prepare_mk4_textures.py` reads `source/mk4` into a
+fresh ignored tile directory; `import_mk4.py --blend <saved scene> --source
+<source/mk4> --textures <tile directory> --output <new candidate.blend>` preserves
+all saved rig/Action/projectile data and refuses to overwrite a candidate.
+Run Blender through the existing resource helper. Compare original/fitted
+front/side stills and saved-action previews before exporting another fit.
+`check_source_preservation.py` compares native rest bones, every saved Action
+curve/marker and editable projectile geometry between two sources without saving.

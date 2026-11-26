@@ -1,14 +1,457 @@
 {
-  "schema": "scorpion-spear-source-export-v2",
-  "source": "original procedural proxy with authored spear Actions and projectile geometry",
-  "blend_sha256": "8d65ab5b316ea2dc09b9c0c661653f47eff875311e25c818981340418a15ebf7",
+  "schema": "scorpion-mk4-spear-source-export-v3",
+  "source": "actual MK4 N64 Scorpion mesh and diffuse",
+  "blend_sha256": "82817d1fc7e27cfcf7a008a5b42a4793cc2be547dcf2015d0cee39b62bf28428",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "main_sha256": "27d6c1b9f153241b35ae95b106570446f0866ad8cd82dbf818648ff3f8a29c0b",
-  "character_sha256": "742734313e2dfd92a1d9fb2b79a4398f5fb15bd3dbb84a9a9e3ac77c7e6b8a74",
+  "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
+  "character_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
   "donor_main_sha256": "59a4607237fd92c3595f1a8aa26d552310283d71564e35a1f7c2e36e703fb808",
   "donor_character_sha256": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
-  "triangles": 1112,
-  "model_bytes": 75624,
+  "triangles": 741,
+  "model_bytes": 198352,
+  "source_fit": {
+    "source_vertices": 417,
+    "source_triangles": 621,
+    "native_triangles": 741,
+    "original_triangles_covered": 621,
+    "missing_original_faces": [],
+    "quantized_uv_slivers_dropped": 42,
+    "original_parts": {
+      "Hip": 52,
+      "Foot": 36,
+      "Arm": 46,
+      "Bicep": 72,
+      "Face": 27,
+      "Leg": 74,
+      "Thigh": 66,
+      "Cloth": 6,
+      "Hand": 104,
+      "Mask": 61,
+      "Body": 31,
+      "Back": 15,
+      "Front": 31
+    },
+    "material_count": 24,
+    "native_tile_count": 41,
+    "width_scale": 0.0185,
+    "source_markers": {
+      "R": {
+        "shoulder": [
+          -11,
+          80,
+          1
+        ],
+        "elbow": [
+          -26.5,
+          82,
+          6
+        ],
+        "wrist": [
+          -15,
+          90.5,
+          8.5
+        ],
+        "fingers": [
+          -9,
+          90,
+          10.2
+        ],
+        "hip": [
+          -5.5,
+          53,
+          4
+        ],
+        "knee": [
+          -10.7,
+          33,
+          3
+        ],
+        "ankle": [
+          -11.49,
+          8.46,
+          -7.32
+        ],
+        "toe": [
+          -16.5,
+          0,
+          1.57
+        ]
+      },
+      "L": {
+        "shoulder": [
+          12.5,
+          82,
+          -3
+        ],
+        "elbow": [
+          22,
+          71,
+          -7
+        ],
+        "wrist": [
+          29.8,
+          60.8,
+          1.8
+        ],
+        "fingers": [
+          30.6,
+          56.5,
+          5.5
+        ],
+        "hip": [
+          8,
+          53,
+          4
+        ],
+        "knee": [
+          15,
+          33,
+          4
+        ],
+        "ankle": [
+          14.24,
+          7.51,
+          -0.51
+        ],
+        "toe": [
+          17.1,
+          0,
+          9.4
+        ]
+      }
+    },
+    "geometry": "Actual source geometry; UV row clipping only, no decimation or primitive body replacement",
+    "original_rig_available": false
+  },
+  "textures": [
+    {
+      "width": 32,
+      "height": 64,
+      "sha256": "ce17aa168d4696e4ed5f545e9e537edba15dc074c69543079418758e3be8db69",
+      "offset": 51352,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 18,
+      "sha256": "0f973ef65b465391bbad79402291daa624bce227b980ba598ead7b1100b26774",
+      "offset": 55448,
+      "bytes": 2304,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 19,
+      "sha256": "ab4f650905f4b111ada24fc53e57e31180c718a890e1fdc4411d96a9f02d64ab",
+      "offset": 57752,
+      "bytes": 2432,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 20,
+      "sha256": "95504d0dde1c52dc4f5f9a7f64d13efad80dbff3624e467663d4528742728467",
+      "offset": 60184,
+      "bytes": 2560,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 20,
+      "sha256": "f1c550c5758be4cea3e996046c57d60f7885ab6c979825b10010c6a70210352c",
+      "offset": 62744,
+      "bytes": 2560,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 24,
+      "sha256": "b8abb606cc8b68747e7b1e91a86310d46d66232c5710d1c1b3433e34e31b0e70",
+      "offset": 65304,
+      "bytes": 3072,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 27,
+      "sha256": "42cc39ce6099f6f14efb9e3fe51c7d233873abb85c3b2a7cff7fa872db6fa2bd",
+      "offset": 68376,
+      "bytes": 3456,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 27,
+      "sha256": "aabb032bb071237530c84f222c185b134d26f87a63e699bd0d06db073720f01c",
+      "offset": 71832,
+      "bytes": 3456,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 29,
+      "sha256": "bf768134f99eba9dd070e6b7bfabadb083c0b7699a1ff0201a2874b96341e8f1",
+      "offset": 75288,
+      "bytes": 3712,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 29,
+      "sha256": "c2f93971af29bfb353ffe38c3938861ff047206795e735bf83a22a730e946479",
+      "offset": 79000,
+      "bytes": 3712,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 31,
+      "sha256": "100aebb4acf64301d44f665f2a5c0e09f73de0890def44c512ec051326df65e1",
+      "offset": 82712,
+      "bytes": 3968,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 31,
+      "sha256": "349eefce59831edcbc3335f053fbd5ed9a0b0da184cb62fec3aefda3a636793b",
+      "offset": 86680,
+      "bytes": 3968,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "061d9960a9eb63a33aa07a09bf55b23a647c243769d91403a40782ba828b95de",
+      "offset": 160280,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "186a8546b37c3a83ea4e74bc1e3336c88ade378d5d8dbcb61ef3d6c896160266",
+      "offset": 90648,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "3cda3d151780789c1840ea72cab28ee3bec097606a2a759200712576acd49a3d",
+      "offset": 164376,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "4d930d5140500954a5c866d7d60c26a0745827ee01d579a1dfaccffe4ab19349",
+      "offset": 94744,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "53086504812431362132ebfb1eac24e111dec84716be8970c8f45a935e5e8c80",
+      "offset": 98840,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "59daad56e910ae5395f39266d73fe2ae1e5545a157c67a00f0b667756de06b1e",
+      "offset": 102936,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "77041f59f46a1b7755d8dddcef452132aeb951e2496b1f7312a74f6d39336e91",
+      "offset": 107032,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "7d4c09fee75838c76a96069849b87a5c618d4e7d718241379a3ab2d56d337182",
+      "offset": 111128,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "7d5c659f342ce6db6b846ca2a01ec14e66c5f95c655e914e98a895b3319eef01",
+      "offset": 115224,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "8f2e92f429f8c3b67935f02cee6d188214fa70e6ab1c7c5359d9f3b5fb3ed81d",
+      "offset": 119320,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "97603a5654c6d8791960c6d54e7bea564bf93fee0a6b0e65948ca098887994c4",
+      "offset": 123416,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "c72bf217b51314575fee05bb4d6b0f0bb117def62df91a708e5ae258cf224102",
+      "offset": 127512,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "cefce86f4b7d44b8f799c2e6c4052b313bdd8bb93c316b29d6663dc8c3b79cda",
+      "offset": 131608,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "d982b11d40972c51aefc65526361dc8cb233d96e00bbc2c264b179e24a8303bc",
+      "offset": 135704,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "f137a23a06fdd09c80e3101ef4805bb5792e9df3f9e25ccae3c73f946a084a2c",
+      "offset": 139800,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "f1ab85eedefc78de347656972ac36707d358b4a7279c7bcb57ca0ba82c302656",
+      "offset": 168472,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "f6d34e3176774f0d5c1d7cdfd656d4fcae5bebe3788362794cf62b6b8c877681",
+      "offset": 143896,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "fe109f81e5318860702b2ee4e0f335b70169cda14ac99e9a19329fe9196298bc",
+      "offset": 147992,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "ff12de2e7e1888e0853331033a425e3b2c25632404d39621340bac8002d16f42",
+      "offset": 152088,
+      "bytes": 4096,
+      "format": "RGBA16"
+    },
+    {
+      "width": 64,
+      "height": 32,
+      "sha256": "ff99c36a230a4b98f85c7e75c18e24d86101a1595f9e13dac11a4bdcec12b83d",
+      "offset": 156184,
+      "bytes": 4096,
+      "format": "RGBA16"
+    }
+  ],
+  "source_assets": {
+    "source/mk4/Arm (1).png": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+    "source/mk4/Arm (2).png": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+    "source/mk4/Back.png": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+    "source/mk4/Bicep.png": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+    "source/mk4/Body (1).png": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+    "source/mk4/Body (3).png": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+    "source/mk4/Body2 (1).png": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+    "source/mk4/Cloth.png": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+    "source/mk4/Face.png": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+    "source/mk4/Foot (1).png": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+    "source/mk4/Foot (2).png": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+    "source/mk4/Front.png": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+    "source/mk4/Hand (1).png": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+    "source/mk4/Hand (2).png": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+    "source/mk4/Hip (1).png": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+    "source/mk4/Hip (2).png": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+    "source/mk4/Hip (3).png": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+    "source/mk4/Hip (4).png": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+    "source/mk4/Leg (1).png": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+    "source/mk4/Leg (2).png": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+    "source/mk4/Mask (1).png": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+    "source/mk4/Mask (2).png": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+    "source/mk4/Scorpion.mtl": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da",
+    "source/mk4/Scorpion.obj": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+    "source/mk4/Thigh (1).png": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+    "source/mk4/Thigh (2).png": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+    "textures/mk4/00_00.png": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+    "textures/mk4/00_32.png": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+    "textures/mk4/01_00.png": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+    "textures/mk4/01_32.png": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+    "textures/mk4/02_00.png": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+    "textures/mk4/02_32.png": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+    "textures/mk4/03_00.png": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+    "textures/mk4/03_32.png": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+    "textures/mk4/04_00.png": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+    "textures/mk4/04_32.png": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+    "textures/mk4/05_00.png": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+    "textures/mk4/06_00.png": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+    "textures/mk4/06_32.png": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+    "textures/mk4/07_00.png": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+    "textures/mk4/07_32.png": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+    "textures/mk4/08_00.png": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+    "textures/mk4/08_32.png": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+    "textures/mk4/09_00.png": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+    "textures/mk4/10_00.png": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+    "textures/mk4/10_32.png": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+    "textures/mk4/11_00.png": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+    "textures/mk4/11_32.png": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+    "textures/mk4/12_00.png": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+    "textures/mk4/12_32.png": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+    "textures/mk4/13_00.png": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+    "textures/mk4/13_32.png": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+    "textures/mk4/14_00.png": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+    "textures/mk4/15_00.png": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+    "textures/mk4/16_00.png": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+    "textures/mk4/17_00.png": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+    "textures/mk4/17_32.png": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+    "textures/mk4/18_00.png": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+    "textures/mk4/18_32.png": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+    "textures/mk4/19_00.png": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+    "textures/mk4/20_00.png": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+    "textures/mk4/20_32.png": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+    "textures/mk4/21_00.png": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+    "textures/mk4/21_32.png": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+    "textures/mk4/22_00.png": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+    "textures/mk4/23_00.png": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+    "textures/mk4/23_32.png": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+    "textures/mk4/textures.json": "add2f6c31ab078f21af6cbc5ab52594eabf06c0d30b4c880facdad76365de2a9",
+    "model_sources.json": "78068350a3533505663357e46534de24cf710d483fc4c19c45c4e4b0661c1997"
+  },
   "custom_spear_implemented": true,
   "live_gameplay_verified": false,
   "bindings_sha256": "695619a0fe4468262ece305ac1c88b4026fef82fe86927f618a8f7777ffa8a82",

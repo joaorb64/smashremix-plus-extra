@@ -1,0 +1,746 @@
+{
+  "schema": "scorpion-mk4-native-diffuse-v1",
+  "method": "Original RGBA pixels; lossless row split and repeated edge column padding; UV clipping",
+  "source_materials": 24,
+  "tiles": [
+    {
+      "material": "06F1A6DBC5F55C15(15)",
+      "source": "Hand (2).png",
+      "source_sha256": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "00_00.png",
+      "rgba_sha256": "ce148b65c95d544c8ca3cd70bb9931a4459b1d4aa157acf456ab0b8ac6e1ef26",
+      "binary_alpha": false
+    },
+    {
+      "material": "06F1A6DBC5F55C15(15)",
+      "source": "Hand (2).png",
+      "source_sha256": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "00_32.png",
+      "rgba_sha256": "1bbfea00a5430d0e8176587d9522712daeb0779e3325396351d1dcaa989ee6a6",
+      "binary_alpha": false
+    },
+    {
+      "material": "1F90E08D597BB902(15)",
+      "source": "Hip (1).png",
+      "source_sha256": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "01_00.png",
+      "rgba_sha256": "c62f3bfec8b8f779dca9061ed2aabc4b6ac72f8272ed241246e50afe378971b1",
+      "binary_alpha": false
+    },
+    {
+      "material": "1F90E08D597BB902(15)",
+      "source": "Hip (1).png",
+      "source_sha256": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "01_32.png",
+      "rgba_sha256": "88483cba40a5934d5c3ee64796906b0e763296f91a1769f54f5ec62ce2cb6e63",
+      "binary_alpha": true
+    },
+    {
+      "material": "1FB9464CDC88A2ED(15)",
+      "source": "Hand (1).png",
+      "source_sha256": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "02_00.png",
+      "rgba_sha256": "5e035ffb1185e2b7ead001a632f677f76660b4ac7a16333e9e87532a28132939",
+      "binary_alpha": false
+    },
+    {
+      "material": "1FB9464CDC88A2ED(15)",
+      "source": "Hand (1).png",
+      "source_sha256": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "02_32.png",
+      "rgba_sha256": "9813ce6579d27978ed453ef6b72bde8a8174a0b58487002a3a800b17f06b6d68",
+      "binary_alpha": false
+    },
+    {
+      "material": "20173042C2B9C1AC(15)",
+      "source": "Thigh (1).png",
+      "source_sha256": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "03_00.png",
+      "rgba_sha256": "a8887b362cd57edd8cd539ef6f29e44c77fb20aeb5b89a864ddc6427070202cf",
+      "binary_alpha": false
+    },
+    {
+      "material": "20173042C2B9C1AC(15)",
+      "source": "Thigh (1).png",
+      "source_sha256": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "03_32.png",
+      "rgba_sha256": "1518335596392ea946d294419dadff0ccf0fe0eb7743aabd71e5c35a0f2ea8af",
+      "binary_alpha": false
+    },
+    {
+      "material": "21BB45A89608E741(15)",
+      "source": "Body2 (1).png",
+      "source_sha256": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "04_00.png",
+      "rgba_sha256": "c89b47df96c3859dd878ee9888aa054d1399bf9c8ebad37bbed3a311dcadcb76",
+      "binary_alpha": false
+    },
+    {
+      "material": "21BB45A89608E741(15)",
+      "source": "Body2 (1).png",
+      "source_sha256": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "04_32.png",
+      "rgba_sha256": "312887eef7f8fe8b3b06ace0ba1647f9e76c04df88ad98cacc70a67d1f97d62c",
+      "binary_alpha": false
+    },
+    {
+      "material": "271651EA18FCCC45(15)",
+      "source": "Foot (2).png",
+      "source_sha256": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+      "source_size": [
+        48,
+        20
+      ],
+      "top": 0,
+      "bottom": 20,
+      "native_size": [
+        64,
+        20
+      ],
+      "file": "05_00.png",
+      "rgba_sha256": "24f059b1061025ae803cb85832f6d91c422366c9bc7067f5e14bf3205558a32d",
+      "binary_alpha": true
+    },
+    {
+      "material": "2BC953EFE4EB0825(15)",
+      "source": "Leg (2).png",
+      "source_sha256": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+      "source_size": [
+        48,
+        63
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "06_00.png",
+      "rgba_sha256": "7e33fa9a3678880b0621baf97984fb69cc8370a38698eee89a9e9f4b9f62a5b3",
+      "binary_alpha": false
+    },
+    {
+      "material": "2BC953EFE4EB0825(15)",
+      "source": "Leg (2).png",
+      "source_sha256": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+      "source_size": [
+        48,
+        63
+      ],
+      "top": 32,
+      "bottom": 63,
+      "native_size": [
+        64,
+        31
+      ],
+      "file": "06_32.png",
+      "rgba_sha256": "d8f0897a41ba6dd8a1f20b9eb6674626cd133fbb85c81e44996d3f65c79a3cad",
+      "binary_alpha": true
+    },
+    {
+      "material": "3AFBC4CECA1EFCAB(15)",
+      "source": "Arm (2).png",
+      "source_sha256": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+      "source_size": [
+        64,
+        56
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "07_00.png",
+      "rgba_sha256": "411ebcc38064e5ae0c9c24dee05c9e5ae715dca0c3ca65fd3ce9425ac9f6c1d4",
+      "binary_alpha": false
+    },
+    {
+      "material": "3AFBC4CECA1EFCAB(15)",
+      "source": "Arm (2).png",
+      "source_sha256": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+      "source_size": [
+        64,
+        56
+      ],
+      "top": 32,
+      "bottom": 56,
+      "native_size": [
+        64,
+        24
+      ],
+      "file": "07_32.png",
+      "rgba_sha256": "24b8079d73ed324edb6b9338c2ee1ee6b393d44eb2975acaa61b166f39af9ba1",
+      "binary_alpha": false
+    },
+    {
+      "material": "3EB382B7F034E75D(15)",
+      "source": "Body (1).png",
+      "source_sha256": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "08_00.png",
+      "rgba_sha256": "aa7ab77319d0703ce588c38c10142515ba2ecb31941db02b0fe0864d5e24a4bc",
+      "binary_alpha": false
+    },
+    {
+      "material": "3EB382B7F034E75D(15)",
+      "source": "Body (1).png",
+      "source_sha256": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "08_32.png",
+      "rgba_sha256": "a7c9acd3a18a2f1d62e3ae9b4ddb0a142d8353ca8291ebd9836e23339da9df25",
+      "binary_alpha": false
+    },
+    {
+      "material": "4727866FB3B4803A(15)",
+      "source": "Face.png",
+      "source_sha256": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+      "source_size": [
+        56,
+        29
+      ],
+      "top": 0,
+      "bottom": 29,
+      "native_size": [
+        64,
+        29
+      ],
+      "file": "09_00.png",
+      "rgba_sha256": "9f069365dc960c2a5c054596e9979a0249b5fb46bd8ef3d2d0aa4f3e2f5388d1",
+      "binary_alpha": false
+    },
+    {
+      "material": "575E836A9DF0D3FA(15)",
+      "source": "Body (3).png",
+      "source_sha256": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "10_00.png",
+      "rgba_sha256": "1f325f6583f9f69f3009a59425b3ce1332935185a8ec8d21a1ef4e56ac983897",
+      "binary_alpha": false
+    },
+    {
+      "material": "575E836A9DF0D3FA(15)",
+      "source": "Body (3).png",
+      "source_sha256": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "10_32.png",
+      "rgba_sha256": "3f8598528d640693f0280401c46c4915a0521704e46a311ed394c3c6d0ceb9eb",
+      "binary_alpha": false
+    },
+    {
+      "material": "5BF3A563C1A2D7C1(15)",
+      "source": "Arm (1).png",
+      "source_sha256": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+      "source_size": [
+        64,
+        56
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "11_00.png",
+      "rgba_sha256": "1fca18ff8ab7c0a49c4d451ef7586fac650847d4a144672bacbc5dfad047e4fe",
+      "binary_alpha": false
+    },
+    {
+      "material": "5BF3A563C1A2D7C1(15)",
+      "source": "Arm (1).png",
+      "source_sha256": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+      "source_size": [
+        64,
+        56
+      ],
+      "top": 32,
+      "bottom": 56,
+      "native_size": [
+        64,
+        24
+      ],
+      "file": "11_32.png",
+      "rgba_sha256": "3cfae359d4306e6332989e303145d172d6ea16bc2ad0061eb3046ad76e6ff114",
+      "binary_alpha": false
+    },
+    {
+      "material": "632D4036C0431C35(15)",
+      "source": "Leg (1).png",
+      "source_sha256": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+      "source_size": [
+        48,
+        63
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "12_00.png",
+      "rgba_sha256": "8a1bc0ecf405b72cc478ea382a13adf25929caa509be77474a15a87ffe2f8b86",
+      "binary_alpha": false
+    },
+    {
+      "material": "632D4036C0431C35(15)",
+      "source": "Leg (1).png",
+      "source_sha256": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+      "source_size": [
+        48,
+        63
+      ],
+      "top": 32,
+      "bottom": 63,
+      "native_size": [
+        64,
+        31
+      ],
+      "file": "12_32.png",
+      "rgba_sha256": "38697445ced6a33febacdc29ad852e616f4696c4aeb0c7b70df0b392c0d93e3c",
+      "binary_alpha": true
+    },
+    {
+      "material": "6B0F3D3BE383E741(15)",
+      "source": "Hip (2).png",
+      "source_sha256": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "13_00.png",
+      "rgba_sha256": "463022f682ff54d4788684ef885cb34ba76b830681afa95e64f661db533530f9",
+      "binary_alpha": false
+    },
+    {
+      "material": "6B0F3D3BE383E741(15)",
+      "source": "Hip (2).png",
+      "source_sha256": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "13_32.png",
+      "rgba_sha256": "f3b95f71db2e7abd5aabd80540868c5200784e9e6d5397d3d93db9d670bd86f1",
+      "binary_alpha": true
+    },
+    {
+      "material": "7A92A74AC2F53D96(15)",
+      "source": "Mask (1).png",
+      "source_sha256": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+      "source_size": [
+        64,
+        27
+      ],
+      "top": 0,
+      "bottom": 27,
+      "native_size": [
+        64,
+        27
+      ],
+      "file": "14_00.png",
+      "rgba_sha256": "f9c30990de7b2ffac9145b60c9213c3e43f61524fad9b90920068159c5e257ce",
+      "binary_alpha": true
+    },
+    {
+      "material": "7BA3E3026E816031(15)",
+      "source": "Bicep.png",
+      "source_sha256": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+      "source_size": [
+        64,
+        29
+      ],
+      "top": 0,
+      "bottom": 29,
+      "native_size": [
+        64,
+        29
+      ],
+      "file": "15_00.png",
+      "rgba_sha256": "dfc91ba267cbc77c2b01deb9d66821801fa4ceb57d70d3e8e4f8074c06095f43",
+      "binary_alpha": false
+    },
+    {
+      "material": "87DFF960412768CD(15)",
+      "source": "Foot (1).png",
+      "source_sha256": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+      "source_size": [
+        48,
+        20
+      ],
+      "top": 0,
+      "bottom": 20,
+      "native_size": [
+        64,
+        20
+      ],
+      "file": "16_00.png",
+      "rgba_sha256": "e8ffd60fca918fdd83a2fba5cca4e99781e5b5954c3cf65f0a9db368e858cc0c",
+      "binary_alpha": true
+    },
+    {
+      "material": "B4496BE0DD9AED13(15)",
+      "source": "Hip (3).png",
+      "source_sha256": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "17_00.png",
+      "rgba_sha256": "444b88742de07e4f19b5eb2106b5da7148cc296eaf8c0753ed09a87f38522b66",
+      "binary_alpha": false
+    },
+    {
+      "material": "B4496BE0DD9AED13(15)",
+      "source": "Hip (3).png",
+      "source_sha256": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "17_32.png",
+      "rgba_sha256": "89c7d011d547ec72c0bc76238fca5fb9874c8ff5d8d49be1abb05b3e55f7d922",
+      "binary_alpha": true
+    },
+    {
+      "material": "BD216BFDCEE44F0B(15)",
+      "source": "Front.png",
+      "source_sha256": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+      "source_size": [
+        40,
+        51
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "18_00.png",
+      "rgba_sha256": "8cbd49fec56be0e6083db695e43103ded1a9194784db59d0f4e15311ee0376ce",
+      "binary_alpha": false
+    },
+    {
+      "material": "BD216BFDCEE44F0B(15)",
+      "source": "Front.png",
+      "source_sha256": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+      "source_size": [
+        40,
+        51
+      ],
+      "top": 32,
+      "bottom": 51,
+      "native_size": [
+        64,
+        19
+      ],
+      "file": "18_32.png",
+      "rgba_sha256": "422a2da5bc934bd1c761b51ca0381fd3014fed04d5dc0d3214fdcc6b195b03ac",
+      "binary_alpha": false
+    },
+    {
+      "material": "BD70FB66649A7678(15)",
+      "source": "Mask (2).png",
+      "source_sha256": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+      "source_size": [
+        64,
+        27
+      ],
+      "top": 0,
+      "bottom": 27,
+      "native_size": [
+        64,
+        27
+      ],
+      "file": "19_00.png",
+      "rgba_sha256": "4f8c6f5457a24a3e7aaa53fb7a6526b8c5885add86e95cda3f89ce2b6a3844cf",
+      "binary_alpha": true
+    },
+    {
+      "material": "D6FC268C050D9AC3(15)",
+      "source": "Hip (4).png",
+      "source_sha256": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "20_00.png",
+      "rgba_sha256": "9631ee6da399ddfaf3bd22ca37b98f9c3e7110ba3358c8aab5f1f5e531d99d4c",
+      "binary_alpha": false
+    },
+    {
+      "material": "D6FC268C050D9AC3(15)",
+      "source": "Hip (4).png",
+      "source_sha256": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "20_32.png",
+      "rgba_sha256": "2a54abc5f0897a8fa536198bcea5aa75c678c221a8666c1bd8fbb1a635552688",
+      "binary_alpha": true
+    },
+    {
+      "material": "EC88E9FB05DB3575(15)",
+      "source": "Back.png",
+      "source_sha256": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+      "source_size": [
+        40,
+        50
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "21_00.png",
+      "rgba_sha256": "33a241d46c362dd31f6e2db1aedfda4e550594b141539a42db0f1ece18d9618f",
+      "binary_alpha": false
+    },
+    {
+      "material": "EC88E9FB05DB3575(15)",
+      "source": "Back.png",
+      "source_sha256": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+      "source_size": [
+        40,
+        50
+      ],
+      "top": 32,
+      "bottom": 50,
+      "native_size": [
+        64,
+        18
+      ],
+      "file": "21_32.png",
+      "rgba_sha256": "ca79e68b39c41b65873c1899fdad3049a09a51cd1c6205372f23c1315651fb09",
+      "binary_alpha": false
+    },
+    {
+      "material": "EE1F3211B699D469(15)",
+      "source": "Cloth.png",
+      "source_sha256": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+      "source_size": [
+        32,
+        64
+      ],
+      "top": 0,
+      "bottom": 64,
+      "native_size": [
+        32,
+        64
+      ],
+      "file": "22_00.png",
+      "rgba_sha256": "7dfbfb14686bb1b7d1fb08586e85b7d56b5ee4cc1055a7ebb7213b0a0f22284f",
+      "binary_alpha": false
+    },
+    {
+      "material": "F03FE2E9836DA782(15)",
+      "source": "Thigh (2).png",
+      "source_sha256": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 0,
+      "bottom": 32,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "23_00.png",
+      "rgba_sha256": "e892f862943466fb3bdcb8cb7544b498ec6df10342ca53e56782e61246d210ad",
+      "binary_alpha": false
+    },
+    {
+      "material": "F03FE2E9836DA782(15)",
+      "source": "Thigh (2).png",
+      "source_sha256": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+      "source_size": [
+        64,
+        64
+      ],
+      "top": 32,
+      "bottom": 64,
+      "native_size": [
+        64,
+        32
+      ],
+      "file": "23_32.png",
+      "rgba_sha256": "b0883b293d7802075fd81d6c79170d99491e46983abe64831c7f4b746d7b9a6a",
+      "binary_alpha": false
+    }
+  ],
+  "no_downsample": true
+}

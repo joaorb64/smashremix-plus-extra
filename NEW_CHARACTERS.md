@@ -12,41 +12,47 @@ may proceed in parallel while heavy programs take turns.
 
 ### Scorpion
 
-- **Visual correction takes priority.** The user rejected the procedural body.
-  Replace it with [Mortal Kombat 4 N64 Scorpion](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/),
-  uploaded by BillyGaming964. Preserve the saved spear Actions, native rig and
-  move/audio work while fitting the actual source mesh and textures. Compare
-  source and fitted front/side previews before advancing the visual pass.
+- **Visual replacement:** the rejected procedural body has been replaced with
+  [Mortal Kombat 4 N64 Scorpion](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/),
+  uploaded by BillyGaming964 and supplied by the user. All 621 source triangles
+  are represented; native texture-row clipping yields 741 triangles. Original
+  diffuse pixels are retained. Source/fitted front/side and cast previews were
+  inspected; boot alignment and limb seams received a correction. Live acceptance
+  remains pending. The existing rig, spear Actions, move code and audio are preserved.
 - Must have **Neutral B spear/rope pull** with the iconic **"Get over here!" /
   "Come here!"** callout. Find the authentic line; the user is not insisting on
   one wording from memory.
 - Favor the recognizable classic ninja identity and signature attacks/taunts.
-- Current pass: original temporary ninja now has saved ground/air spear casts,
+- Current pass: the actual MK4 mesh has saved ground/air spear casts,
   a native spear with visible rope, bounded hitstun pull and the recorded callout.
   [Scoped build, resource/audio/CRC audit and compiled callback checks pass](docs/scorpion-validation.md).
   [Rendered animation and voice previews](docs/animation-previews.md) are available.
-  Manual gameplay, source-model replacement and further moves/polish remain pending.
-- Selected archive acquisition is blocked: the ordinary ZIP request returned
-  Cloudflare HTTP 403 and local browser use is disabled. No archive was acquired;
-  obtain the selected ZIP before replacing the mesh. Do not make another proxy.
+  Manual gameplay and further moves/polish remain pending.
+- The user supplied the exact selected ZIP after the site blocked automated
+  downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
+  preserved in the character package; alternate/frozen models remain excluded.
 
 ### Sub-Zero
 
-- **Visual correction takes priority.** The user rejected the procedural body.
-  Replace it with [Mortal Kombat X Mobile Sub-Zero (Klassic)](https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/),
-  uploaded by Ecelon. Preserve the saved ice-shot Actions, native rig and
-  projectile/freeze work while fitting the actual source mesh and textures.
-  Compare source and fitted front/side previews before advancing the visual pass.
-  The ordinary ZIP request returned Cloudflare HTTP 403; local browser use is
-  disabled and no archive was acquired. Obtain that ZIP rather than another proxy.
+- **Visual replacement:** the rejected procedural body has been replaced.
+  Latest direction: use **Scorpion's actual MK4 N64 mesh as Sub-Zero's base**,
+  adapting costume colors, mask and distinguishing details using the supplied
+  [Mortal Kombat X Mobile Sub-Zero (Klassic)](https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/)
+  model as a visual guide (page uploader Ecelon). Both exact ZIPs are supplied.
+  This is adapted MK4 geometry, not imported MKX geometry. The clean blue palette
+  retains source shading and skin; gold/orange costume remnants were removed.
+  All 621 source faces are represented, yielding 741 native triangles. Fitted
+  front/side and ground/air cast previews were inspected. The saved ice-shot
+  Actions, native rig and projectile/freeze work are preserved; live acceptance
+  remains pending.
 - Must **shoot ice**. Neutral B ice projectile is the recorded first-pass input
   choice; preserve recognizable freeze/ice identity.
 - Choose other iconic attacks and taunts rather than generic donor behavior.
-- Current pass: original temporary ninja now has saved ground/air ice casts,
+- Current pass: the adapted MK4 mesh has saved ground/air ice casts,
   a real native ice projectile and the existing shared freeze/thaw hooks wired
   into Neutral B. [Scoped build, resource/CRC audit and compiled callback checks pass](docs/subzero-validation.md).
   [Rendered cast previews](docs/animation-previews.md) are available. Manual
-  gameplay acceptance, source-model replacement and further polish remain pending.
+  gameplay acceptance and further polish remain pending.
 
 ### Dr. Mundo
 

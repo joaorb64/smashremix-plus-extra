@@ -1,42 +1,38 @@
 {
   "character": "Sub-Zero",
-  "visual_status": "User rejected the installed procedural proxy; replace with the user-selected source before another visual pass.",
-  "user_selected_source": {
-    "url": "https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/",
-    "game": "Mortal Kombat X",
-    "platform": "Mobile",
-    "variant": "Sub-Zero (Klassic)",
-    "uploader": "Ecelon",
-    "archive_url": "https://models.spriters-resource.com/media/assets/294/296712.zip?updated=1755499439",
-    "listed_contents": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic OBJ/MTL plus body diffuse, emissive, normal, specular and damage-map PNGs; 11 items total",
-    "downloaded": false,
-    "installed": false,
-    "blocker": "Normal ZIP request returned HTTP 403 Cloudflare challenge; local browser use disabled. No matching local archive found. Need the selected archive, not another procedural fallback."
+  "visual_status": "Actual MK4 N64 source mesh, blue native fit accepted in still review; cast/build evidence recorded in validation.",
+  "model_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
+  "mesh_basis": {
+    "game": "Mortal Kombat 4",
+    "platform": "Nintendo 64",
+    "source_variant": "Scorpion, selected original OBJ, no Alternate or Frozen variants",
+    "source_page": "https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/",
+    "uploader": "BillyGaming964",
+    "original_ripper": "Not established by supplied archive",
+    "archive_sha256": "cc440984342ef78a3b71682a4c5c02560f41dbacaabcadff4424c3b9f46bd991",
+    "obj_sha256": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+    "vertices": 417,
+    "triangles": 621,
+    "parts": 13,
+    "materials": 24,
+    "adaptation": "User authorized same actual MK4 ninja body; original topology/UV detail preserved, source pose fitted to owned native26 rig, costume palette made blue/black and eye pixels subdued based on supplied MKX guide."
   },
-  "model_kind": "original temporary approximation",
-  "model_author": "project-authored procedural blue/black masked ninja",
-  "not_a_game_rip": true,
-  "research_candidates": [
-    {
-      "url": "https://models.spriters-resource.com/psp/mortalkombatunchained/asset/305898/",
-      "game": "Mortal Kombat: Unchained (PSP)",
-      "uploader": "John Spider",
-      "contributor": "Kirukato",
-      "listed_contents": [
-        "Sub Zero.obj",
-        "Sub Zero.mtl",
-        "Sub Zero.png"
-      ],
-      "status": "Metadata found; archive inaccessible behind site challenge. Not downloaded or used."
-    },
-    {
-      "url": "https://models.spriters-resource.com/wii/mortalkombatarmageddon/asset/341339/",
-      "game": "Mortal Kombat: Armageddon (Wii)",
-      "uploader": "justsomerandomdude",
-      "contributor": "BillyGaming964",
-      "status": "Alternative metadata researched; no downloaded assets used."
-    }
-  ],
+  "visual_guide": {
+    "source_page": "https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/",
+    "uploader": "Ecelon",
+    "original_ripper": "Unidentified in supplied archive",
+    "variant": "MKX Mobile/iOS Earthrealm Bi-Han Sub-Zero Klassic",
+    "archive_sha256": "872b854790950b49e832500eca347471fc49b56634c39b3f28ed15379cdfce9b",
+    "role": "Visual guide only; mobile geometry is not used",
+    "downloaded": true,
+    "acquisition": "Exact user-supplied ZIP safely copied/extracted; no site challenge bypass.",
+    "mesh_vertices": 3392,
+    "mesh_triangles": 5554,
+    "body_diffuse_dimensions": [
+      1024,
+      1024
+    ]
+  },
   "required_identity": {
     "neutral_b": "Ice shot / freeze projectile",
     "follow_up": "Classic slide and cryomancer fighting style"
@@ -49,5 +45,6 @@
     "projectile": "Original colored crystal; real status uses existing extra_imports/Freeze.asm",
     "audio": "Existing shared Freeze hit/shatter sound; no new authentic MK voice",
     "runtime_acceptance": "unobserved"
-  }
+  },
+  "superseded": "Original procedural body and its source-motion GIFs/captured ROMs are historical mechanics evidence only; replaced by this actual MK4 adaptation."
 }

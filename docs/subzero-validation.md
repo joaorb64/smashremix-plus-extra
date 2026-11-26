@@ -1,22 +1,60 @@
-# Sub-Zero ice-shot validation
+# Sub-Zero actual MK4 body and ice-shot validation
 
 November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Source and matched export
+## Actual source and matched export
 
-The original temporary masked-ninja mesh, native 26 rest contract and idle are
-preserved:860 triangles / 67,136-byte model; 1,028-byte idle with unchanged SHA
-`e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24`.
-Current scene SHA:
-`cbc972c3a62b877cd81757008cd06cddbe78f709605fad62493496660a1fa508`.
+User authorized actual MK4 N64 Scorpion geometry as the shared ninja base,
+using supplied MKX Mobile Klassic Sub-Zero as visual guidance. This is an MK4
+adaptation, not imported MKX geometry. No procedural replacement body,
+decimation, downloaded rig or downloaded animation is used.
 
-Main is now 2,004 bytes: a real `${FILE_6}` dependency makes the 288-byte ice bank
-resident. Source, main/model, three animations, projectile, marker constants and
-both dependency lists install together with hash validation/rollback. Full
-vertex evidence stays ignored; compact manifest retains hashes/statistics.
-Final author/export evidence: `artifacts/subzero/exports/20261125-232149-354599`.
+- [MK4 N64 source](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/),
+  uploader BillyGaming964; archive SHA256
+  `cc440984342ef78a3b71682a4c5c02560f41dbacaabcadff4424c3b9f46bd991`.
+- Selected OBJ SHA256:
+  `857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb`.
+- [MKX Mobile Klassic guide](https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/),
+  uploader Ecelon; supplied ZIP SHA256
+  `872b854790950b49e832500eca347471fc49b56634c39b3f28ed15379cdfce9b`.
+
+Original rippers are not established by the supplied ZIPs. Both exact archives
+are preserved under ignored `artifacts/subzero/source/`; member hashes and
+texture dimensions are pinned in `scripts/subzero/mk4-base-lock.json` and
+`klassic-source-lock.json`. MK4 provides 417 vertices, 621 triangles,
+13 anatomical parts, 24 diffuse maps, no rig or animation. The MKX guide has an
+unrigged 3,392-vertex / 5,554-triangle OBJ with 1024-square body maps; its geometry
+is not fitted or exported.
+
+The owned palette adapter retains source dimensions/detail and actual skin,
+converts complete gold/orange costume shading to blue, uses an explicit mixed
+hand-armor mask and subdues two eye pixels. Lossless row splitting/padding keeps
+each native RGBA16 surface at most 4 KB. The shared MK4 fitter is read-only with
+explicit SubZero paths/prefix; its hash is recorded in the saved scene report.
+
+First blue fit exposed residual gold/orange costume pixels plus boot/arm fitting
+issues. They were fixed before installation. Parent accepted corrected
+`artifacts/subzero/mk4-reviews/20261126-025935/source-vs-fitted.png`: coherent blue
+costume, preserved skin, level boots and corrected limb seams. All 621 source
+faces remain covered. Native UV splitting yields 741 triangles (42 quantized
+clipping slivers dropped without losing an original face). Model: 198,352 bytes,
+below 0x3FFFC; 32 unique diffuse payloads totaling 121,216 bytes.
+
+Saved actual-body scene SHA256:
+`2e9e60c4bb20c03ad7064a2711aadc063f3db3fd423b8676da43ab657138f7a0`.
+Native 26-joint rest matrices and all three exported animation banks remain exact:
+
+- Idle 1,028 bytes: `e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24`.
+- Ground cast 5,832 bytes: `4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009`.
+- Air cast 6,140 bytes: `1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb`.
+
+Matched export installs source/model/main/animations/projectile/events and both
+dependency lists together with whole-set hash checks/rollback. Main remains
+2,004 bytes, with real `${FILE_6}` dependency for the 288-byte ice bank.
+Full vertex evidence stays ignored; package manifest retains compact statistics,
+hashes and bindings. Procedural source fallback is disabled.
 
 ## Move and freeze
 
@@ -44,9 +82,9 @@ Inspection copies remain ignored in `artifacts/subzero/research`.
 
 ## Corrected GIFs
 
-Actual saved Actions: `SUBZERO_ICE_SHOT_GROUND` / `SUBZERO_ICE_SHOT_AIR`, 0–44
+Actual saved Actions: `SUBZERO_ICE_SHOT_GROUND` / `SUBZERO_ICE_SHOT_AIR`, 0..44
 at 60 Hz, nonlooping. Gather through 12; palm thrust/release 16; recoil 20;
-recovery 28–44. The first preview revealed accumulated transforms from evaluating
+recovery 28..44. The first preview revealed accumulated transforms from evaluating
 a partially keyed Action during IK and was rejected before any ROM build.
 
 The fix solves with animation detached, resets/evaluates rest each frame,
@@ -55,57 +93,79 @@ at most 1.2e-7; maximum grounded foot drift 1.76 cm; release hands reach intende
 forward chest-height targets. These checks and mesh/rest-rig/idle preservation
 run before saving fresh candidates; older source backups remain ignored.
 
-Current accepted rough previews:
+Current accepted actual-body native-unlit previews:
 
-- `artifacts/subzero/previews/20261125-232211/subzero-ice-shot-ground.gif`
-- `artifacts/subzero/previews/20261125-232211/subzero-ice-shot-air.gif`
+- `artifacts/subzero/previews/20261126-030036/subzero-ice-shot-ground.gif`
+- `artifacts/subzero/previews/20261126-030036/subzero-ice-shot-air.gif`
 
-Manifests pin the scene hash and confirm no source save/change. They show
-skeletal motion only: projectile, collision and frozen-victim effects are not
-rendered. Malformed231823 previews are explicitly superseded.
+Both matching contact sheets were inspected by parent: textured limbs stay joined,
+blue costume is consistent, gather/thrust/recovery and endpoints are coherent.
+Manifests pin the actual-body scene SHA and confirm no saved source changes.
+Preview material changes occur only in memory. These show skeletal motion, not
+projectile/collision/frozen-victim effects. All procedural-body GIFs are
+superseded, including corrected November25 casts at232211 and malformed231823.
 
 ## Current capture and checks
 
-The scoped build passed in 113.1 seconds:
+Matched export evidence: `artifacts/subzero/exports/20261126-030354-633088`. The reserved scoped build passed:
 
 ```powershell
 & .\scripts\build-subzero.ps1 -SkipExport -TimeoutMinutes 12
 ```
 
-Capture: `artifacts/subzero/builds/20261125-232308-459/`, with matching ROM,
-symbols, logs and metadata. ROM is65,536,000bytes; fighter `0x4D` for this set.
+Current actual-body candidate:
+`artifacts/subzero/builds/20261126-030458-009/ssb64asm_extra.z64`.
+Current scoped fighter ID: **0x4D** (applies only to this selected-fighter set).
+ROM is 65,536,000 bytes.
 
-- ROM SHA: `65c62ef893b27b7a4081ab4aba9f49e974e5cf6164296960c4b072293e542340`.
-- Symbols SHA: `42e2fb640a56b5a7cd88fd771913fc851eec294515286696af1d7c93d296a372`.
-- Independently matched CIC-6103 CRC: `000373A0 / B65BC1F6`.
-- `ice-verification.json` confirms compiled ground/air animation bytes,
-  callbacks/empty commands/flags, projectile file `0x1551` and main residency,
-  three installed Freeze hooks, texture bank `0x1555`, native bootcode/entry,
-  loader/heap/DMA prerequisites. It does not run/certify the separate MIPS suite.
+- ROM SHA256: `cf73c296dcaa2f541f62f07cfb3b7784793bdbcdb22bb5fa142adf7124786b75`.
+- Symbols SHA256: `42e2fb640a56b5a7cd88fd771913fc851eec294515286696af1d7c93d296a372`.
+- Independent CIC-6103 CRC: `000F011C / E5FA0095`.
+- Raw exported body SHA256: `1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303`.
 
-Sixteen checks passed in this separate explicit captured-ROM invocation:
+The first full-body audit stopped on an exact 280-byte size difference. The
+existing appender replaces the stock icon and appends six 40-byte palettes plus
+ten 4-byte palette pointers. The corrected audit reproduces those exact shared
+HUD transforms from package main/reqlist/config/stock inputs in memory, then
+compares **all** expected body bytes, excluding only dependency relocation words.
+No arbitrary size tolerance or ignored HUD ranges are used. No ROM rebuild or
+asset change was required. Raw 198,352-byte body becomes 198,632 bytes, with
+expected processed SHA256
+`9a35e9515c4ead3820f66b96dc5bb56e5c9edcc920f2d5b6f8fd09f335cc07f1`
+before dependency relocation. The initial error remains historical diagnostic
+evidence, named `ice-audit-error.initial-hud.log` in the capture.
+
+`ice-verification.json` and `ice-audit.log` certify the full body match, all
+32 actual diffuse-payload hashes (121,216 bytes), compiled ground/air cast banks
+and callbacks, resident ice bank, real Freeze hooks and texture, native boot
+prerequisites, SHA and CRC. Freeze texture reference is copied into the capture
+as `freeze-textures.bin`, so the audit does not depend on later shared builds.
+
+Seventeen checks passed in a separate explicit invocation against this capture;
+actual output is `focused-tests.log` (17 tests, 0.411 seconds, OK):
 
 ```powershell
-$env:SUBZERO_ICE_ROM = (Resolve-Path artifacts/subzero/builds/20261125-232308-459/ssb64asm_extra.z64).Path
-$env:SUBZERO_ICE_SYMBOLS = (Resolve-Path artifacts/subzero/builds/20261125-232308-459/logfile.log).Path
+$env:SUBZERO_ICE_ROM = (Resolve-Path artifacts/subzero/builds/20261126-030458-009/ssb64asm_extra.z64).Path
+$env:SUBZERO_ICE_SYMBOLS = (Resolve-Path artifacts/subzero/builds/20261126-030458-009/logfile.log).Path
 & .venv\Scripts\python.exe scripts/heavy_resource.py --task 'SubZero compiled ice checks' --timeout 180 -- .venv\Scripts\python.exe -m unittest tests.test_subzero_ice tests.test_subzero_package tests.test_subzero_install -v
 ```
 
-The bounded runner executes captured MIPS instructions/delay slots: release
-consumption/skipped frames, constructor/two facings/allocation failure,
-transitions/lifetime, actual native reflector, stage-wrapper ABI, real Freeze
-hook installation,0%-damage routing/rejections, frozen entry/input lock,
-mash timing and thaw. Native animation/status services, effect allocation,
-overlap/stage geometry are explicit boundaries. Full native contact-dispatch
-owner/team transfer is retained, not claimed simulated by the reflector test.
-Format/marker/resource/hash and whole-set rollback checks complete the 16.
+The compiled MIPS runner covers release consumption/skipped frames, constructors /
+facings/allocation failure, transitions/lifetime, actual native reflector,
+stage-wrapper ABI, Freeze hook installation, 0%-damage routing/rejections,
+frozen entry/input lock, mash timing and thaw. Package checks cover matched file
+hashes, native contracts/chains, actual source provenance, preserved animation
+bytes, every native diffuse payload and complete-set rollback. Native animation /
+status services, effect allocation and overlap/stage geometry are explicit
+boundaries. Full contact-dispatch team/owner transfer remains native and is not
+claimed simulated by the reflector check. The audit reports that these tests
+are separate; it does not claim to execute or certify them itself.
 
-The audit initially looked up native file6 at array index 6; it was corrected
-to the native one-based slot's array index 5, with no ROM/export change. The
-final resource audit passes. Canonical InputDelay/source hashes are preserved;
-heavy work used the existing lease, two threads and below-normal priority.
-The slot was explicitly released. No dependencies, shared freeze edits or
-emulator use. The 220624 model-only ROM is superseded.
+Canonical InputDelay is unchanged. The build and immediate audit/tests used one
+existing lease at two threads/below-normal priority, then a bounded audit-only
+lease after accounting for the existing HUD transform. Both leases and the build
+reservation are released. No dependencies, shared source edits or emulator use.
+All older procedural-body scoped ROMs are superseded visual candidates.
 
 ## Manual gates
 
@@ -116,5 +176,5 @@ emulator use. The 220624 model-only ROM is superseded.
   respawn and tag changes without stale effects or duplicate releases.
 - Assess cast readability, timing, approximation and balance before polish.
 
-These results remain unobserved. Authentic model/voice sources, slide and the
-remaining custom kit are later work.
+These results remain unobserved. Slide, authentic voice, portrait/stock art replacement and the remaining custom kit
+are later work.

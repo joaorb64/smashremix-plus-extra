@@ -25,8 +25,8 @@ def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     source=args.blend.resolve()
-    if not args.create_proxy and not source.is_file():
-        raise FileNotFoundError('Create the explicit proxy once or supply the authored source')
+    if not source.is_file():
+        raise FileNotFoundError('Supply the saved authored actual-source scene')
     resources,main,model=read_donor(args.rom)
     profile=derive_profile(resources,main,model)
     PACKAGE.mkdir(parents=True,exist_ok=True)
@@ -42,7 +42,6 @@ def run(args):
              '--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/create_source.py'),'--',
              '--profile',str(profile_path),'--donor-dir',str(donor),'--output-dir',str(stage),
              '--blend',str(source)]
-    if args.create_proxy: command.append('--create-proxy')
     with (run_dir/'blender.stdout.log').open('w') as out,(run_dir/'blender.stderr.log').open('w') as err:
         completed=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=600,
             creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
@@ -51,19 +50,32 @@ def run(args):
     for name in ('main','character'):
         generated=(stage/f'{name}.bin').read_bytes()
         chain(generated,resources[name]['table_head']);chain(generated,resources[name]['resource_head'])
-    if (stage/'character.bin').stat().st_size>=0x3fffc: raise ValueError('Model exceeds resource limit')
+    if (stage/'character.bin').stat().st_size>256000: raise ValueError('Model exceeds 256000B working budget')
+    # Re-exporting existing Actions must not silently alter this body-only pass.
+    prior=json.loads((PACKAGE/'source-manifest.json').read_text())
+    for name in report['animations']:
+        if sha(stage/'animations'/f'{name}.bin')!=prior['animations'][name]['sha256']:
+            raise ValueError('Actual-source replacement changed an authored spear animation')
+    assets=args.source_assets.resolve() if args.source_assets else PACKAGE
+    asset_files=tuple(str(p.relative_to(assets)).replace('\\','/') for folder in ('source/mk4','textures/mk4')
+                      for p in sorted((assets/folder).rglob('*')) if p.is_file())+('model_sources.json',)
+    for relative in asset_files:
+        destination=stage/relative;destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(assets/relative,destination)
     # Install the pair, lists, and source identity through the existing generic
     # rollback-safe installer, always supplying Scorpion's explicit destination.
     for name in ('main','character'):
         dependencies=['${CHARACTER}' if item==0x14c else f'{item:04X} native donor resource'
                       for item in resources[name]['dependencies']]
         (stage/f'{name}_reqlist.txt').write_text('\n'.join(dependencies+['END OF REQ LIST'])+'\n')
-    manifest=dict(schema='scorpion-spear-source-export-v2',source='original procedural proxy with authored spear Actions and projectile geometry',
+    manifest=dict(schema='scorpion-mk4-spear-source-export-v3',source=report['asset_origin'],
                   blend_sha256=sha(source),profile_sha256=sha(profile_path),
                   main_sha256=sha(stage/'main.bin'),character_sha256=sha(stage/'character.bin'),
                   donor_main_sha256=hashlib.sha256(main).hexdigest(),
                   donor_character_sha256=hashlib.sha256(model).hexdigest(),
                   triangles=report['triangles'],model_bytes=report['model_bytes'],
+                  source_fit=report['source_fit'],textures=report['textures'],
+                  source_assets={name:sha(stage/name) for name in asset_files},
                   custom_spear_implemented=True,live_gameplay_verified=False,
                   bindings_sha256=sha(PACKAGE/'animation_sources.json'),
                   animations={name:dict(sha256=sha(stage/'animations'/f'{name}.bin'),duration_ticks=value['duration_ticks'],markers=value['markers'])
@@ -73,7 +85,7 @@ def run(args):
                   audio_sources_sha256=sha(PACKAGE/'audio_sources.json'),voice_sha256=sha(PACKAGE/'sounds/get_over_here.wav'))
     (stage/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
-              'moves_data.asm','projectile_data.asm','animations/NSP_GROUND.bin','animations/NSP_AIR.bin')
+              'moves_data.asm','projectile_data.asm','animations/NSP_GROUND.bin','animations/NSP_AIR.bin')+asset_files
     if args.install_source:
         shutil.copyfile(source,stage/'scorpion.blend');expected+=('scorpion.blend',)
     (stage/'report.json').write_text(json.dumps(dict(files={name:dict(
@@ -86,7 +98,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
-    p.add_argument('--create-proxy',action='store_true')
     p.add_argument('--blend',type=Path,default=PACKAGE/'scorpion.blend')
+    p.add_argument('--source-assets',type=Path,help='Explicit staged selected-source and native texture assets')
     p.add_argument('--install-source',action='store_true')
     run(p.parse_args())

@@ -1,13 +1,38 @@
 # Animation previews
 
-The user rejected the Scorpion and Sub-Zero procedural bodies. Their cast GIFs
-below document motion only; they do not meet the requested visual quality.
-Replace the bodies with the exact selected source meshes in NEW_CHARACTERS.md
-before presenting another visual character pass.
+The user rejected the earlier Scorpion and Sub-Zero procedural bodies. The
+current previews use the actual supplied MK4 N64 mesh: original Scorpion
+textures and a clean blue Sub-Zero adaptation guided by the supplied mobile
+Klassic model. The earlier procedural-body clips remain historical evidence.
 
 These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
-checks. Renders and GIFs stay in ignored `artifacts/animation-previews`.
+checks. Renders and GIFs stay in ignored `artifacts` directories.
+
+## Current sourced ninja previews
+
+- Scorpion: `artifacts/scorpion/mk4-fit/scorpion-mk4-spear-native.gif`, with
+  `cast-native-contact-sheet.png`. Its 29 frames show the preserved saved
+  spear cast/retract Action on the actual MK4 body. Original and fitted front/
+  side stills are in `mk4-fit/original` and `mk4-fit/fitted-v2`.
+- Sub-Zero: `artifacts/subzero/previews/20261126-030036/` contains
+  `subzero-ice-shot-ground.gif` and `subzero-ice-shot-air.gif`, with matching
+  `.sheet.png` contact sheets. These use the exact installed blue source;
+  saved idle and ground/air cast animation bytes were preserved. The corrected
+  front/side comparison is `artifacts/subzero/mk4-reviews/20261126-025935/source-vs-fitted.png`.
+
+The source-versus-fit stills and both characters' motion contact sheets were
+inspected. The shared fit received boot-leveling and limb-seam corrections;
+Sub-Zero's initial remaining orange/gold costume pixels were removed. Both
+represent all 621 original source faces with 741 native triangles after texture
+row clipping, without geometry decimation or body primitives.
+
+These final clips use `render_action_preview.py --native-unlit`: materials are
+converted only in memory to the native model's unlit color/texture appearance,
+with binary cutout where applicable. This removes studio-light render grain.
+The source is never saved, its hash is checked, and the render manifest records
+`material_preview=native_unlit`. Neither projectile/rope nor freeze/collision
+is composited into these character-animation previews.
 
 ## Existing animation first look
 
@@ -27,7 +52,7 @@ were visually inspected. They run at the recorded 60-Hz source timing, with a
 brief final-pose pause. The GIF JSON sidecars identify exact source render
 manifests, source frames, hashes and timing; full PNGs/logs remain alongside them.
 
-## Saved Action previews
+## Earlier procedural-body Action previews (superseded visually)
 
 The first custom Sub-Zero ice casts are in
 `artifacts/subzero/previews/20261125-232211/`:

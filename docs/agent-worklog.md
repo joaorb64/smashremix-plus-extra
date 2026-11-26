@@ -6,29 +6,39 @@
 - Branch: codex/character-consolidation.
 - Character consolidation: 60e548c. Gengar working checkpoint: 95817f8.
 - Latest user correction: Scorpion and Sub-Zero procedural bodies are rejected.
-  Visual replacement now takes priority over additional moves. Selected sources
-  are MK4 N64 Scorpion (Models Resource asset 348275, BillyGaming964) and MKX
-  Mobile Sub-Zero (Klassic; asset 296712, Ecelon). Preserve the committed move,
-  audio, rig and Action work while fitting actual source geometry and textures.
-- Both selected pages and their normal ZIP links were inspected. Both download
-  requests returned Cloudflare HTTP 403. Local browser use is disabled; no
-  challenge or setting was bypassed. A search of Downloads, Desktop and these
-  characters' local artifacts found no matching source archive. No replacement
-  mesh has been imported. Ignored download diagnostics are under
-  artifacts/scorpion/source/models-resource-requested and
-  artifacts/subzero/source/models-resource-requested. Obtain the two ZIPs, then
-  inspect source-versus-fit front/side previews before accepting the visual pass.
+  Visual replacement now takes priority over additional moves. Scorpion uses
+  actual MK4 N64 geometry/textures (Models Resource asset 348275, BillyGaming964).
+  Latest user direction: Sub-Zero can use the same MK4 N64 mesh base, adapted
+  using the supplied MKX Mobile Klassic model (asset 296712, Ecelon) as a visual
+  guide. Do not claim MKX geometry was imported. Preserve the committed move,
+  audio, rig and Action work while replacing the procedural bodies.
+- The user supplied both exact ZIPs, resolving the source-acquisition blocker.
+  Scorpion archive SHA-256:
+  cc440984342ef78a3b71682a4c5c02560f41dbacaabcadff4424c3b9f46bd991.
+  Sub-Zero archive SHA-256:
+  872b854790950b49e832500eca347471fc49b56634c39b3f28ed15379cdfce9b.
+  Two character workers fitted the actual MK4 source and Sub-Zero adaptation,
+  preserving existing rig/animation/move work. Source/fitted front/side and saved
+  cast contact sheets were inspected; boot alignment, limb seams and remaining
+  gold/orange costume flecks in Sub-Zero were corrected before installation.
+  Both matched packages are installed. Both scoped builds/audits pass: 23 focused
+  Scorpion checks and 17 Sub-Zero checks, including captured compiled callbacks.
+  Heavy jobs took turns through the shared lease; all owned jobs are released.
+  Earlier download diagnostics remain in ignored per-character artifacts.
 - Existing-fighter feedback is recorded in CHARACTER_PRIORITIES.md. New fighter
   ideas and build passes go in the separate NEW_CHARACTERS.md list.
 - Workflow: simple delegated tasks, disjoint file ownership, one heavy job at
   a time, and saved checkpoints. The earlier launcher/scheduler proposal is
   superseded by the user's preference.
-- Latest continuation: user requested more development and watchable animation
-  GIFs. First Scorpion spear/pull/callout and Sub-Zero ice-shot/freeze passes now
-  have saved animations, compiled candidates and focused offline verification.
-  Gengar/Blitz existing animations, both new casts and Scorpion's encoded voice
-  have watchable previews; see docs/animation-previews.md. Heavy jobs took turns
-  through the shared lease and are released. Gameplay acceptance is still manual.
+- The parent compared 15 existing rig/profile/config, native animation, move,
+  projectile and callout assets to the prior committed checkpoint: preserved
+  (binary files exact; textual files compared with normalized line endings).
+  Canonical InputDelay is unchanged. Evidence:
+  artifacts/character-mesh-replacement/preservation-check.json.
+- Current clean GIFs show actual sourced/adapted meshes and preserved Actions;
+  see docs/animation-previews.md. The read-only native-unlit render mode removes
+  studio-render noise without saving source materials. Earlier procedural-body
+  GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
 
@@ -44,33 +54,27 @@ signature moves are not represented as completed donor defaults.
 
 ## Active first passes
 
-- Scorpion: editable original temporary yellow/black ninja, 1,112 triangles,
-  75,624-byte native model and preserved native26 rig. Ground/air Neutral B now
-  uses saved 56-tick cast/retract Actions (release12/retract28), native spear/rope,
-  bounded native-hitstun drag and a recorded callout. Seven source/resource
-  checks, thirteen captured-ROM callback checks, native CRC/boot/resource/audio
-  audit pass; see docs/scorpion-validation.md. Pull checks cover all four ports,
-  both facings, near-vertical contacts, hitlag, interruption, newer hits/capture,
-  KO/owner replacement, shields/stage/reflect/absorb and allocation failure.
-  The original source archive remains challenged; no source rip is claimed.
-  Manual gameplay, animation/rope alignment and feel remain pending.
-- Sub-Zero: editable original temporary blue/black ninja, 860 triangles,
-  67,136-byte native model and preserved breathing idle. The first custom Neutral
-  B now has ground/air 44-tick casts, release at16, a resident native ice crystal
-  projectile and real shared freeze/thaw integration. Sixteen focused package/
-  data/install/compiled callback checks and captured ROM/CRC/residency audit pass;
-  see docs/subzero-validation.md. Source archive remains challenged. Manual
-  gameplay acceptance remains pending.
-  Pinned `smashremix/src/Damage.asm` maps element 0x5 to NORMAL in its damage
-  handler table and calls ice mostly unfinished/removed. Follow-up inspection
-  found the existing shared `extra_imports/Freeze.asm` hook, which implements
-  actual freeze/thaw, immunity, mash escape and cleanup. The ice projectile
-  should use that existing contract, verify its scoped inclusion and threshold,
-  and preserve lifecycle handling rather than duplicating the status system.
-  Initial cast previews exposed Action evaluation accumulating during IK bake;
-  authoring now solves detached poses before keying, checks identical endpoints
-  and planted feet, and preserves geometry/rest rig/old idle. Accepted GIFs are
-  in artifacts/subzero/previews/20261125-232211; earlier231823 GIFs superseded.
+- Scorpion: actual user-supplied MK4 N64 mesh/diffuse, with every one of its 621
+  original source faces represented. Native row clipping gives 741 triangles /
+  198,352B; 32 addressed RGBA16 payloads preserve original pixels at native color
+  depth. Authored native26 rest rig, all three saved Action curves/markers and
+  editable spear/rope geometry were compared and preserved. Ground/air 56-tick
+  casts, release12/retract28, native pull and recorded callout remain unchanged.
+  23 focused checks plus captured body/texture/resource/CRC/boot/audio audit pass.
+  Current scoped ID0x4D candidate is in artifacts/scorpion/builds/20261126-030146-236768;
+  see docs/scorpion-validation.md for exact ROM/hash and pending manual checks.
+- Sub-Zero: same actual MK4 mesh basis, blue/black costume adapted using the
+  supplied mobile Klassic model as a visual guide; no mobile geometry imported.
+  All 621 source faces represented, 741 native triangles / 198,352B. Native26 rig,
+  breathing idle and both 44-tick casts are preserved byte-for-byte. Neutral B
+  retains the real resident ice projectile and shared Freeze status integration;
+  element0x5 alone does not implement freeze. Current source/cast previews are in
+  artifacts/subzero/previews/20261126-030036. Current scoped ID0x4D candidate is
+  in artifacts/subzero/builds/20261126-030458-009. The full-body audit reproduces
+  the normal package-input HUD/stock transform exactly (198,352 to 198,632B),
+  excluding only dependency relocation words; all 32 diffuse hashes also match.
+  See docs/subzero-validation.md for the exact ROM/hash and manual gates. Legacy
+  proxy visuals are superseded; the source authoring accumulation fix remains preserved.
 - Dr. Mundo: actual pinned League source SKN and four textures acquired via
   CommunityDragon, with material/visibility metadata. Reproducible fetch and
   identity manifest are in scripts/drmundo; sources remain in ignored artifacts.
@@ -149,15 +153,11 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-Obtain the two exact user-selected model archives and replace Scorpion/Sub-Zero
-proxy bodies first. Compare the source and fitted front/side views, preserve
-saved animations and move work, and export model/animation/move data together.
-Recheck the affected package and signature-special builds after replacement.
-The eight model baselines and first two signature-special checkpoints are saved.
-User-run Scorpion/Sub-Zero selection, ground/air Neutral B, contact/miss/shield,
-interruption and lifecycle checks are next for live acceptance. Continue clear
-offline work in parallel with feedback after the requested visual correction:
-Dr. Mundo's bonesaw/regeneration pass follows in the custom-move order.
+User-run Scorpion/Sub-Zero selection, movement/jump, ground/air
+Neutral B, contact/miss/shield, interruption and lifecycle checks are next for
+live acceptance. Both rejected procedural bodies have been replaced; the sourced
+meshes and preserved moves are exported as matched sets. Dr. Mundo's bonesaw/
+regeneration pass follows in the custom-move order after this visual correction.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

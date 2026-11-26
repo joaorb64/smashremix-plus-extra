@@ -61,11 +61,14 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     ap.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
-    ap.add_argument('--create-if-missing',action='store_true')
+    ap.add_argument('--create-if-missing',action='store_true',help='Retired: source must be a reviewed actual-mesh scene')
     ap.add_argument('--author-ice-shot',action='store_true',help='Add original cast Actions in a fresh staged source candidate')
     ap.add_argument('--replace-ice-shot',action='store_true',help='Explicitly replace only existing owned ice-shot Actions')
+    ap.add_argument('--source-candidate',type=Path,help='Export a separately reviewed fitted source, installing it with the complete matched set')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
+    if args.create_if_missing:
+        raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
@@ -79,15 +82,13 @@ def main():
     run=ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
-    blend=PACKAGE/'subzero.blend'
+    blend=args.source_candidate.resolve() if args.source_candidate else PACKAGE/'subzero.blend'
     flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
     def step(name,command):
         with (run/f'{name}.stdout.log').open('w') as out,(run/f'{name}.stderr.log').open('w') as err:
             subprocess.run(command,cwd=ROOT,check=True,timeout=args.timeout,stdout=out,stderr=err,creationflags=flags)
     if not blend.exists():
-        if not args.create_if_missing:raise FileNotFoundError('Create the source once with --create-if-missing')
-        step('create',[str(args.blender),'--background','--threads','2','--python-exit-code','1',
-                      '--python',str(ROOT/'scripts/subzero/create_source.py'),'--','--output',str(blend)])
+        raise FileNotFoundError('The reviewed actual-mesh source is required; procedural fallback is disabled')
     if args.author_ice_shot or args.replace_ice_shot:
         shutil.copy2(blend,run/'source-before.blend')
         candidate=run/'authored/subzero-ice-shot.blend'

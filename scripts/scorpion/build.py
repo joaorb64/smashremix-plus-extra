@@ -51,9 +51,12 @@ def main():
         raise RuntimeError('Fresh build did not register Scorpion')
     for source,destination in ((rom,'Scorpion-spear-first-pass.z64'),(log,'output.log'),(symbols,'symbols.log')):
         shutil.copyfile(source,folder/destination)
+    encoded_voice=ROOT/'build/extra_characters/Scorpion/sounds/get_over_here.aifc'
+    shutil.copyfile(encoded_voice,folder/'get_over_here.aifc')
     result=dict(character='Scorpion',fighter_id=match[1],rom=str(folder/'Scorpion-spear-first-pass.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
+                encoded_voice_sha256=digest(folder/'get_over_here.aifc'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='compilation_passed_spear_callback_checks_pending',
                 custom_spear_implemented=True,source_manifest_sha256=digest(ROOT/'extra_characters/Scorpion/source-manifest.json'))

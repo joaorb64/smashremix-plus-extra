@@ -17,6 +17,40 @@ import bpy
 from mathutils import Matrix, Vector
 
 
+def use_native_unlit_surfaces(meshes):
+    """Preview the native exporter's unlit color/texture contract in memory."""
+    materials={material for obj in meshes for material in obj.data.materials if material}
+    for material in materials:
+        if not material.use_nodes:
+            raise ValueError('Native preview requires exported node materials')
+        nodes=material.node_tree.nodes;links=material.node_tree.links
+        surfaces=[node for node in nodes if node.type=='BSDF_PRINCIPLED']
+        outputs=[node for node in nodes if node.type=='OUTPUT_MATERIAL']
+        if len(surfaces)!=1 or len(outputs)!=1:
+            raise ValueError('Native preview requires one Principled surface and output')
+        surface,output=surfaces[0],outputs[0]
+        emission=nodes.new('ShaderNodeEmission')
+        color=surface.inputs['Base Color'];alpha=surface.inputs['Alpha']
+        if color.is_linked:
+            links.new(color.links[0].from_socket,emission.inputs['Color'])
+        else:
+            emission.inputs['Color'].default_value=color.default_value
+        emission.inputs['Strength'].default_value=1
+        for link in list(output.inputs['Surface'].links):links.remove(link)
+        if alpha.is_linked:
+            threshold=nodes.new('ShaderNodeMath');threshold.operation='GREATER_THAN'
+            threshold.inputs[1].default_value=.5
+            links.new(alpha.links[0].from_socket,threshold.inputs[0])
+            transparent=nodes.new('ShaderNodeBsdfTransparent')
+            mix=nodes.new('ShaderNodeMixShader')
+            links.new(threshold.outputs[0],mix.inputs[0])
+            links.new(transparent.outputs[0],mix.inputs[1])
+            links.new(emission.outputs[0],mix.inputs[2])
+            links.new(mix.outputs[0],output.inputs['Surface'])
+        else:
+            links.new(emission.outputs[0],output.inputs['Surface'])
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--blend',type=Path,required=True)
@@ -26,6 +60,8 @@ def main():
     parser.add_argument('--step',type=int,default=2)
     parser.add_argument('--width',type=int,default=384)
     parser.add_argument('--height',type=int,default=384)
+    parser.add_argument('--native-unlit',action='store_true',
+                        help='Read-only preview of native unlit textures/colors, without studio shading')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Invoke through scripts/heavy_resource.py')
@@ -44,6 +80,7 @@ def main():
     if len(frames)<2 or len(frames)>180:raise ValueError('Choose a bounded motion sequence of 2..180 frames')
     meshes=[obj for obj in scene.objects if obj.type=='MESH' and not obj.hide_render]
     if not meshes:raise ValueError('No visible character geometry')
+    if args.native_unlit:use_native_unlit_surfaces(meshes)
     for obj in list(scene.objects):
         if obj.type in ('CAMERA','LIGHT'):bpy.data.objects.remove(obj,do_unlink=True)
     scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=4
@@ -90,6 +127,7 @@ def main():
     if hashlib.sha256(source.read_bytes()).hexdigest()!=source_hash:
         raise RuntimeError('Preview altered the authored scene')
     manifest=dict(source=str(source),source_sha256=source_hash,source_saved=False,
+                  material_preview='native_unlit' if args.native_unlit else 'authored_with_studio_lighting',
                   source_fps=scene.render.fps/scene.render.fps_base,
                   gameplay_evidence=False,particles_and_collision=False,records=records)
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

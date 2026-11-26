@@ -1,0 +1,248 @@
+{
+  "mesh_basis": "Mortal Kombat4 Nintendo64 Scorpion, original selected OBJ",
+  "archive_sha256": "cc440984342ef78a3b71682a4c5c02560f41dbacaabcadff4424c3b9f46bd991",
+  "vertices": 417,
+  "triangles": 621,
+  "parts": 13,
+  "materials": 24,
+  "files": [
+    {
+      "name": "Scorpion.obj",
+      "bytes": 57769,
+      "sha256": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb"
+    },
+    {
+      "name": "Scorpion.mtl",
+      "bytes": 5169,
+      "sha256": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da"
+    },
+    {
+      "name": "Hand (2).png",
+      "bytes": 2956,
+      "sha256": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Hip (1).png",
+      "bytes": 4445,
+      "sha256": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Hand (1).png",
+      "bytes": 3077,
+      "sha256": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Thigh (1).png",
+      "bytes": 3178,
+      "sha256": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Body2 (1).png",
+      "bytes": 3733,
+      "sha256": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Foot (2).png",
+      "bytes": 873,
+      "sha256": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+      "dimensions": [
+        48,
+        20
+      ]
+    },
+    {
+      "name": "Leg (2).png",
+      "bytes": 2453,
+      "sha256": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+      "dimensions": [
+        48,
+        63
+      ]
+    },
+    {
+      "name": "Arm (2).png",
+      "bytes": 2469,
+      "sha256": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+      "dimensions": [
+        64,
+        56
+      ]
+    },
+    {
+      "name": "Body (1).png",
+      "bytes": 3146,
+      "sha256": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Face.png",
+      "bytes": 2143,
+      "sha256": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+      "dimensions": [
+        56,
+        29
+      ]
+    },
+    {
+      "name": "Body (3).png",
+      "bytes": 3032,
+      "sha256": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Arm (1).png",
+      "bytes": 2375,
+      "sha256": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+      "dimensions": [
+        64,
+        56
+      ]
+    },
+    {
+      "name": "Leg (1).png",
+      "bytes": 1993,
+      "sha256": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+      "dimensions": [
+        48,
+        63
+      ]
+    },
+    {
+      "name": "Hip (2).png",
+      "bytes": 4554,
+      "sha256": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Mask (1).png",
+      "bytes": 1496,
+      "sha256": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+      "dimensions": [
+        64,
+        27
+      ]
+    },
+    {
+      "name": "Bicep.png",
+      "bytes": 1850,
+      "sha256": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+      "dimensions": [
+        64,
+        29
+      ]
+    },
+    {
+      "name": "Foot (1).png",
+      "bytes": 798,
+      "sha256": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+      "dimensions": [
+        48,
+        20
+      ]
+    },
+    {
+      "name": "Hip (3).png",
+      "bytes": 4184,
+      "sha256": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Front.png",
+      "bytes": 2841,
+      "sha256": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+      "dimensions": [
+        40,
+        51
+      ]
+    },
+    {
+      "name": "Mask (2).png",
+      "bytes": 1963,
+      "sha256": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+      "dimensions": [
+        64,
+        27
+      ]
+    },
+    {
+      "name": "Hip (4).png",
+      "bytes": 4134,
+      "sha256": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Back.png",
+      "bytes": 2630,
+      "sha256": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+      "dimensions": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Cloth.png",
+      "bytes": 1610,
+      "sha256": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+      "dimensions": [
+        32,
+        64
+      ]
+    },
+    {
+      "name": "Thigh (2).png",
+      "bytes": 3054,
+      "sha256": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+      "dimensions": [
+        64,
+        64
+      ]
+    }
+  ],
+  "visual_guide": {
+    "source_page": "https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/",
+    "uploader": "Ecelon",
+    "original_ripper": "Unidentified in supplied archive",
+    "variant": "MKX Mobile/iOS Earthrealm Bi-Han Sub-Zero Klassic",
+    "archive_sha256": "872b854790950b49e832500eca347471fc49b56634c39b3f28ed15379cdfce9b",
+    "role": "Visual guide only; mobile geometry is not used"
+  },
+  "native_adaptation": "Owned complete gold/orange-to-blue costume derivative, original skin retained; actual source geometry/UVs preserved, read-only shared mk4_fit v2 calibration, native row clipping only",
+  "source_page": "https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/",
+  "uploader": "BillyGaming964",
+  "original_ripper": "Not established by supplied archive"
+}

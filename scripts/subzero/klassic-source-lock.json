@@ -1,0 +1,128 @@
+{
+  "archive_sha256": "872b854790950b49e832500eca347471fc49b56634c39b3f28ed15379cdfce9b",
+  "archive_bytes": 4800299,
+  "provided_by": "User attachment",
+  "source_variant": "Archive identifies MK-X iOS Earthrealm Bi-Han Sub-Zero Klassic",
+  "original_ripper": "Not identified in archive; do not guess",
+  "members": [
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic.mtl",
+      "bytes": 283,
+      "sha256": "14c423ad2c780aa3c08a2241e52faeb2a70c515d3449ac3f5a669eac476b5440"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic.obj",
+      "bytes": 319995,
+      "sha256": "dc5bb6c04ff4b8f890ebd16a2fa7f6fc8dd962c5b0177a404d5323e2ddcf8832"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_Body_D.png",
+      "bytes": 1382639,
+      "sha256": "bd69627d42ebfba670d053bd68e9b61c3239ed5b857abb96c33b9bca37527ce6",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_Body_E.png",
+      "bytes": 68334,
+      "sha256": "926c610d1f45371ccf43f0be997d18b670dc10371da4a6b59dea14eb9b9122e5",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "L"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_Body_N.png",
+      "bytes": 1674156,
+      "sha256": "3a8c49375b830407d5385ba99c966dfef307b66b572b4ca956f685046fc2e684",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_Body_S.png",
+      "bytes": 1195418,
+      "sha256": "4f8e67aba6995f85eeecfcf3efc059c35693e88de011a26c1fd420e847c6646b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_Body_SP.png",
+      "bytes": 379532,
+      "sha256": "658d09672bcdd59d1cecd7d897963113a1a4f6fcd197673e3627b2d614c376a7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "L"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_DM_D.png",
+      "bytes": 120,
+      "sha256": "d2e3108e415229cde821b0f03541773d73a9652ebdff530abd11bc5f8d35e0b8",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_DM_ENV.png",
+      "bytes": 16412,
+      "sha256": "464ff9369206adf9493c069926d97f7e26154e28d6f26128e02453aa41227f5d",
+      "dimensions": [
+        128,
+        128
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic/MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic_DM_N.png",
+      "bytes": 119,
+      "sha256": "f5703c0f6f90b555c525c1a487a771382c2187d8b5ee1e09d7be87d9ae5478cd",
+      "dimensions": [
+        32,
+        32
+      ],
+      "mode": "RGB"
+    }
+  ],
+  "mesh": {
+    "vertices": 3392,
+    "triangles": 5554,
+    "materials": {
+      "MKX_iOS_CHR_BHA_KLA_B": 5554
+    },
+    "bounds": {
+      "min": [
+        -0.939332,
+        -0.000208,
+        -0.189994
+      ],
+      "max": [
+        0.939332,
+        2.08415,
+        0.253499
+      ]
+    },
+    "uv_bounds": {
+      "min": [
+        0.007324,
+        0.008301
+      ],
+      "max": [
+        0.99707,
+        0.992252
+      ]
+    }
+  }
+}

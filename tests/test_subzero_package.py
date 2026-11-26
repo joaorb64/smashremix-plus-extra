@@ -32,12 +32,31 @@ class SubZeroBaselineTests(unittest.TestCase):
             self.assertEqual(len(fields),len(set(fields)))
             self.assertTrue(all(0<=field<len(data)-3 for field in fields))
 
-    def test_proxy_and_unobserved_gameplay_are_not_misrepresented(self):
+    def test_actual_source_adaptation_and_unobserved_gameplay_are_not_misrepresented(self):
         sources=json.loads((PACKAGE/'sources.json').read_text())
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
-        self.assertTrue(sources['not_a_game_rip'])
+        self.assertEqual(sources['mesh_basis']['game'],'Mortal Kombat 4')
+        self.assertEqual(sources['visual_guide']['role'],'Visual guide only; mobile geometry is not used')
         self.assertEqual(report['signature_ice_shot'],'implemented_offline_runtime_unverified')
-        self.assertEqual(report['model_source_kind'],'original temporary approximation')
+        self.assertEqual(report['model_source_kind'],'MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide')
+        imported=report['imported_mesh']
+        self.assertEqual(imported['missing_original_faces'],[])
+        self.assertTrue(imported['native_rest_rig_preserved'])
+        for slot in ('IDLE','ICE_SHOT_GROUND','ICE_SHOT_AIR'):
+            self.assertEqual(report['files']['animations/'+slot+'.bin']['sha256'],imported['preserved_actions'][slot]['sha256'])
+
+    def test_native_diffuse_payloads_are_present_and_within_surface_budget(self):
+        report=json.loads((PACKAGE/'export-manifest.json').read_text())
+        body=(PACKAGE/'character.bin').read_bytes();textures=report['model']['textures']
+        self.assertGreater(len(textures),1)
+        for texture in textures:
+            self.assertEqual(texture['format'],'RGBA16')
+            self.assertLessEqual(texture['bytes'],4096)
+            self.assertEqual(texture['bytes'],texture['width']*texture['height']*2)
+            data=body[texture['offset']:texture['offset']+texture['bytes']]
+            self.assertEqual(len(data),texture['bytes'])
+            self.assertEqual(hashlib.sha256(data).hexdigest(),texture['sha256'])
+        self.assertLess(len(body),0x3FFFC)
 
 
 if __name__=='__main__':unittest.main()

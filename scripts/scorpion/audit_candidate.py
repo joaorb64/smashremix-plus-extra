@@ -46,7 +46,8 @@ def audit(capture_path):
     for field in chain(source,profile['donor']['character']['resource_head']):
         masked[field:field+4]=expected[field:field+4]=bytes(4)
     if masked!=expected:raise ValueError('Compiled body geometry differs outside dependency relocation words')
-    encoded=ROOT/'build/extra_characters/Scorpion/sounds/get_over_here.aifc'
+    encoded=folder/'get_over_here.aifc'
+    if sha(encoded)!=capture['encoded_voice_sha256']:raise ValueError('Captured voice identity differs')
     audio=encoded.read_bytes();samples,rate=decode_aifc(audio)
     if rate!=16000 or len(samples)!=22496 or not max(map(abs,samples)):raise ValueError('Native voice encoding differs')
     if hashlib.sha256(audio).hexdigest()!='2fec33f78cc4783b426d21adfeaf375890031432f4acbb3a5953faae45f4ae3f':

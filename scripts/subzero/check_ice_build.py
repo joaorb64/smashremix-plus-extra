@@ -6,15 +6,51 @@ from pathlib import Path
 import struct
 import sys
 import traceback
+import yaml
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from SSB import N64,SSBtbl
 from scripts.blitz.boot_check import audit
+from scripts.blitz_humanoid.profile import chain
 from tests.blitz_mips import CompiledRom,symbols
+from smashremix_extra.character import hud_icons
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
+
+
+def expected_body_with_hud(package):
+    """Reproduce the appender's exact stock transform from package inputs.
+
+    Never derive expected bytes from the ROM or mask mutable HUD regions.
+    Native diffuse payloads are checked independently after this full match.
+    """
+    config=yaml.safe_load((package/'config.yaml').read_text(encoding='utf-8'))
+    source=(package/'character.bin').read_bytes();body=bytearray(source)
+    main=(package/'main.bin').read_bytes();offsets=config['offsets']
+    icons=hud_icons.HudIcons(main,int(offsets['main'][0],16),int(offsets['main'][1],16),
+        (package/'main_reqlist.txt').read_text(encoding='utf-8').splitlines(keepends=True))
+    report=dict(raw_export_bytes=len(source),raw_export_sha256=sha(source),
+        helper_sha256=sha(Path(hud_icons.__file__).read_bytes()),hud_layout_valid=icons.ok)
+    if not icons.ok:
+        report.update(skipped_reason=icons.reason,added_bytes=0,processed_bytes=len(body),processed_sha256=sha(body))
+        return bytes(body),report
+    if any((package/name).is_file() for name in ('series_logo.obj','series_logo.gltf','series_logo.glb','series_logo.bin')):
+        raise ValueError('New series-logo input needs an explicit expected HUD render audit')
+    hud=package/'hud.png'
+    if hud.is_file():hud_icons.replace_emblem(icons,body,int(offsets['character'][0],16),str(hud))
+    count=config.get('num_costumes',8);paths=hud_icons.stock_icon_paths(str(package),count)
+    palettes=hud_icons.replace_stock_icon(icons,body,int(offsets['character'][0],16),paths) if paths else None
+    luts=icons.luts;array=None
+    if palettes is not None or count>len(luts):
+        array,luts=hud_icons.build_palette_array(icons,body,int(offsets['character'][0],16),count,palettes)
+    fixed=hud_icons.fix_transparent_colors(body,luts)
+    report.update(costumes=count,palette_array_offset=array,palette_offsets=luts,
+        input_stock_icons={str(Path(path).name):sha(Path(path).read_bytes()) for path in paths or []},
+        transparent_entries_fixed=fixed,added_bytes=len(body)-len(source),
+        processed_bytes=len(body),processed_sha256=sha(body))
+    return bytes(body),report
 
 
 def main():
@@ -28,6 +64,18 @@ def main():
     files=[rom.word(labels['Character.SUBZERO_character_struct']+i*4) for i in range(9)]
     manifest=json.loads((package/'export-manifest.json').read_text())
     if sha((package/'subzero.blend').read_bytes())!=manifest['source_blend_sha256']:raise ValueError('Source/export mismatch')
+    body=bytes(table[files[3]].extract('data'));expected_body,hud_report=expected_body_with_hud(package)
+    if len(body)!=len(expected_body):raise ValueError('Captured body byte length differs from actual exported mesh')
+    profile=json.loads((package/'profile.json').read_text())
+    masked=bytearray(body);expected_masked=bytearray(expected_body)
+    for field in chain(expected_body,profile['donor']['character']['resource_head']):
+        masked[field:field+4]=expected_masked[field:field+4]=bytes(4)
+    if masked!=expected_masked:raise ValueError('Captured body differs outside native dependency relocation words')
+    textures=manifest['model'].get('textures',[])
+    for texture in textures:
+        payload=body[texture['offset']:texture['offset']+texture['bytes']]
+        if len(payload)!=texture['bytes'] or sha(payload)!=texture['sha256']:
+            raise ValueError('Captured diffuse texture differs from matched export')
     # Native file_6 is the sixth entry in the one-based naming convention.
     projectile=bytes(table[files[5]].extract('data'))
     if projectile!=(package/'ice_shot.bin').read_bytes():raise ValueError('Compiled ice bank differs from export')
@@ -51,11 +99,19 @@ def main():
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]
     freeze_id=next(word&0xFFFF for word in loads if word>>26 in (9,13) and (word>>21&31)==0 and (word>>16&31)==4)
     freeze_texture=bytes(table[freeze_id].extract('data'))
-    if freeze_texture!=(ROOT/'build/extra_imports/Freeze/textures.bin').read_bytes():raise ValueError('Freeze texture bank absent/different')
+    freeze_reference=capture/'freeze-textures.bin'
+    if not freeze_reference.is_file():freeze_reference=ROOT/'build/extra_imports/Freeze/textures.bin'
+    if freeze_texture!=freeze_reference.read_bytes():raise ValueError('Freeze texture bank absent/different')
     report.update(character='Sub-Zero',fighter_id=build['fighter_id'],signature_ice_shot='implemented_offline_runtime_unverified',
         source_blend_sha256=manifest['source_blend_sha256'],projectile_file_id=hex(files[5]),
+        body_geometry_matches_except_dependency_words=True,body_bytes=len(body),
+        body_comparison_reference='Full package model with exact package-input HUD/stock processing; only dependency relocation words excluded',
+        stock_hud_processing=hud_report,
+        native_texture_payload_count=len(textures),native_texture_payload_bytes=sum(item['bytes'] for item in textures),
+        compiled_diffuse_payload_hashes_verified=True,
         projectile_sha256=sha(projectile),main_dependency_residency=True,animations=routes,
         freeze_hooks_verified=True,freeze_texture_file_id=hex(freeze_id),freeze_texture_sha256=sha(freeze_texture),
+        freeze_texture_reference=str(freeze_reference),
         compiled_callback_tests='Separate tests/test_subzero_ice.py invocation; not run or certified by this audit',
         limitation='Native engine services/stage geometry and effect allocation remain explicit test boundaries; no emulator gameplay')
     (capture/'ice-verification.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

@@ -62,8 +62,11 @@ class ScorpionPackageTests(unittest.TestCase):
             self.assertTrue(terminated,joint['name'])
             self.assertGreater(triangles,0,joint['name'])
             triangle_total+=triangles
-        self.assertGreater(triangle_total,1000)
-        self.assertLess(len(self.model),0x3fffc)
+        manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+        self.assertEqual(triangle_total,manifest['triangles'])
+        self.assertEqual(manifest['source_fit']['original_triangles_covered'],621)
+        self.assertEqual(manifest['source_fit']['missing_original_faces'],[])
+        self.assertLessEqual(len(self.model),256000)
 
     def test_visual_variants_and_electric_skeleton_use_new_geometry(self):
         for visual in (*self.profile['visuals']['model_variants'],
