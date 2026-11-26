@@ -66,11 +66,14 @@ def main():
     ap.add_argument('--create-if-missing',action='store_true')
     ap.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved source candidate')
     ap.add_argument('--source-candidate',type=Path,help='Export/install an already reviewed preserved candidate as a matched set')
+    ap.add_argument('--geometry-evidence',type=Path,help='Explicit reviewed acquired-mesh candidate proof; requires --source-candidate')
+    ap.add_argument('--stage-only',action='store_true',help='Export/audit a matched candidate without replacing installed source/resources')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
+    if args.geometry_evidence and not args.source_candidate:raise ValueError('Geometry evidence requires an explicit source candidate')
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)
     PACKAGE.mkdir(parents=True,exist_ok=True)
@@ -107,10 +110,17 @@ def main():
                       '--evidence-dir',str(run/'authoring')])
         blend=candidate;source_hash=digest(blend)
     staged=run/'staged'
-    step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
+    export_command=[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/zangief/export_package.py'),'--','--donor-dir',str(donor),
-                   '--output-dir',str(staged)])
+                   '--output-dir',str(staged)]
+    if args.geometry_evidence:export_command.extend(('--geometry-evidence',str(args.geometry_evidence.resolve())))
+    step('export',export_command)
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
+    if args.stage_only:
+        report=json.loads((staged/'report.json').read_text())
+        print(json.dumps(dict(character='Zangief',source_blend_sha256=source_hash,model_bytes=report['files']['character.bin']['bytes'],
+            logs=str(run),staged=str(staged),installed=False,status='matched_candidate_staged_not_installed_gameplay_unverified')))
+        return
     report=install(staged,PACKAGE)
     if not (PACKAGE/'portrait.png').is_file() or not (PACKAGE/'stock_icon_0.png').is_file():
         step('identity',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',

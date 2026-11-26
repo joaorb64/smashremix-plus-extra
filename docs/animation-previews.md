@@ -103,6 +103,14 @@ or live gameplay result. Earlier modern-source previews remain historical.
 
 ## Zangief signature motion review
 
+Current refined source previews are
+`artifacts/zangief/signatures/refined/zangief-lariat.gif` and
+`zangief-spd-hold.gif`, with exact canonical source hashes and contact sheets.
+They show the installed repaired4093-triangle body and preserved Actions.
+Inherited contacts also passed review; a native audit corrected added ankle
+support that extended below the floor. The actor-only clips still omit the
+victim and world ascent/descent. Fresh refined-ROM checks are separate.
+
 `artifacts/zangief/signatures/` contains `zangief-spd-start.gif`,
 `zangief-spd-hold.gif` and `zangief-lariat.gif`, with inspected contact sheets
 and exact saved-scene/frame manifests. These show the actor's original Smash

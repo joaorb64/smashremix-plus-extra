@@ -16,7 +16,9 @@ TIMINGS={'SPD_START':(SPD_START_DURATION,{'GRAB_ON':GRAB_ON,'GRAB_OFF':GRAB_OFF}
     'SPD_RECOVERY':(20,{}),'LARIAT_GROUND':(LARIAT_DURATION,{'LAUNCH':LARIAT_LAUNCH,'HIT_ON':8,'HIT_OFF':16,'FINISH_ON':22,'FINISH_OFF':30}),
     'LARIAT_AIR':(LARIAT_DURATION,{'LAUNCH':LARIAT_LAUNCH,'HIT_ON':8,'HIT_OFF':16,'FINISH_ON':22,'FINISH_OFF':30}),
     'FALL_SPECIAL':(24,{}),'LANDING_SPECIAL':(12,{})}
-LARIAT_HITBOXES=((6,0,(0,30,0),232),(10,1,(0,0,0),150),(16,2,(0,0,0),150))
+# Reviewed source-derived joint support adds at most three native units to
+# each actual swept extent. Keep damage, windows and shared victim group exact.
+LARIAT_HITBOXES=((6,0,(0,30,0),235),(10,1,(0,0,0),153),(16,2,(0,0,0),153))
 # Native engine joint4 is already at torso height(Y444.73), not floor zero.
 GRAB_HITBOX=(4,(0,0,150),140)
 

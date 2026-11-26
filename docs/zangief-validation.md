@@ -1,11 +1,14 @@
-# Zangief SPD / Double Lariat validation
+# Zangief signatures and acquired-mesh refinement
 
 2026-11-26: grounded Neutral B now uses real native catch, held-victim and
 landed-throw functions. Up B uses owned ground/air Double Lariat Actions and
 rising recovery physics. Live gameplay is unverified. The fresh signature ROM
-and captured native callback checks pass; visual seam acceptance is unfinished.
+and captured native callback checks pass. A source-derived articulation
+refinement is reviewed offline and installed as a matched source/model/move
+set. A fresh ROM for this refined source is pending; old ROM evidence below is
+explicitly historical. The coordinator owns final frozen-source verification.
 
-## Preserved source and matched export
+## Original signature checkpoint and source identity
 
 Actual acquired OBJ/BMP source:
 [CadNav model 22670](https://www.cadnav.com/3d-models/model-22670.html).
@@ -13,10 +16,10 @@ Actual acquired OBJ/BMP source:
 game/platform/revision and original ripper remain unverified. Credit CadNav.com.
 No source-game animation was acquired or claimed.
 
-The author compares source vertices, groups, faces, UVs, packed images, rig
+The original signature authoring checkpoint compared source vertices, groups, faces, UVs, packed images, rig
 rest transforms and original idle export before/after. Native26 profile/rest
 rig, acquired geometry/textures and original idle bytes are preserved.
-`character.bin` remains 125,728 bytes /1,894 triangles, SHA-256
+At that original checkpoint, `character.bin` was125,728 bytes /1,894 triangles, SHA-256
 `6b6327d61f073e813576ee23b5c8b50a2679d8de0d5b2908fecf1e431e821bd4`.
 Previous scene SHA was
 `d1fc7c7480b474b3776e7ef20684b8920d89d3a1a97807655e74b1c90d6cd2bf`;
@@ -35,6 +38,93 @@ The first author attempt rejected actual lariat recovery endpoints. Correction
 blends34–44 back to exact rest while retaining both active spins; the strict
 guard remains. Subsequent exports rejected real packed arm/grab coverage.
 Canonical source stayed intact until corrected coverage passed.
+
+## Source-derived articulation refinement
+
+The first full-frame signature review exposed real shoulder/elbow wedges and
+red trunk/hip shards. A build did not establish visual acceptance. The new
+geometry helpers first reproduced all1,670 baseline textured triangles,
+positions/UVs/materials/owners with exact0.0 error, then traced the actual source
+problem: independent decimation of duplicated UV/material positions created
+20mm cracks even though original shoulder sections were closed.
+
+The corrected reduction welds1,762 EXACT original-source positional duplicates
+(maximum movement0.0), retaining every source corner UV/material and all four
+packed skins, before the same-budget reduction. It yields1,669 source surface
+triangles. Source archive/hash remains untouched; this is a deliberate owned
+geometry refinement using the acquired wrestler, without a substitute body.
+
+`refine_cuts.py` cuts source arm surfaces with interpolated UVs and valid
+simple section contours. Star-shaped sections receive source-derived rounded
+joint support. Concave compound wrist contours use exact-area ear clipping,
+with no centroid fan or joining independent components. Its native staging
+checks exposed required extents; torso235/hands153 now cover every actual
+arm/fist/support vertex, with worst outside distance−0.786245 native units.
+Damage, active windows and native shared group0 are unchanged.
+
+`refine_legs.py` preserves all2,241 reviewed upper-body/arm faces/UVs/owners
+exactly, all nine Action exports, native26 profile/rest rig and packed skins.
+Authentic closed source hip sections atY−0.40, perpendicular knee sections and
+ankle sections atY−1.077 are fitted to the unchanged native pivots. A continuous
+pelvis band removes the old red trunk/hip shards. The foot fit uses the actual
+source sole and native low ankle height. Raw section edges, original UVs,
+per-contour plane errors/area/support mode, native topology and remaining seam
+diagnostics stay in ignored evidence.
+
+Reviewed `combined-v1` was4,093 native triangles/184,832 bytes, comfortably below
+0x3FFFC. Exact native rest inspection then found a downward shin-support
+hemisphere reaching−35.41 native units below the floor; the real boot sole was
+already at zero. `combined-v2` changes ONLY that added cap's axial height to
+native ankleheight minus6mm, preserving its section/radial profile/UVs and all
+source faces. The final actual native minY is−0.0731143772 units, within the
+−2-unit packing bound and improved from baseline−1.6406266. Source contour,
+budget, full235/153 posed coverage and final native contact review pass.
+
+Final canonical source SHA-256:
+`764fe856e1a5d1fd595a97570c2bc615b049162cbcfcbb1dca54bd72e1d88b5c`.
+Final `character.bin`:4,093 triangles /184,832 bytes, SHA-256
+`2b3716910030f77ef312005d099a5074b0858e5fc0d1e301441a5ed776bbc4ba`.
+Strict stage:`artifacts/zangief/exports/20261126-162321-405289/staged/`;
+matched install:`artifacts/zangief/exports/20261126-162528-082194/`.
+Native floor/contour/packing proof:
+`artifacts/zangief/refinement/combined-v2/leg-refinement.json`.
+All nine Action binaries, native profile/rest rig and all four packed skin
+hashes match the signature checkpoint exactly. Canonical move data changes only
+the three lariat radii232→235 and150→153. All active frames include every
+arm/fist/support vertex (worst outside−0.7862450270 in both clips).
+
+The matched source install and seven light source/data checks pass;13 compiled
+checks require the forthcoming fresh ROM. The coordinator will capture its
+current fighter ID, native callbacks, all eleven actual resources and CRC/boot
+evidence before reporting final ROM acceptance. The old ROM below predates
+this refinement and encoded235/153 verification.
+
+Native per-part topology is recorded separately: thighs/feet have zero open or
+nonmanifold edges; pelvis/shins retain source boundary/packing complexity
+(pelvis137 open edges; shins18/15 open and3 coincident edges each). Intrinsic
+forearm cuff loops also remain. Whole-mesh topology cleanup and finer skin/face
+work remain later passes; the reviewed articulation cuts are source-derived
+valid contours, not arbitrary nonmanifold fan closures.
+
+The coordinator reviewed full lariat/SPD sequences and actual inherited
+walk18/run9/jump15/fall5 contact frames. Major articulation shards are removed. Combined-v1 full lariat/SPD actor
+studies preserve the same nine Action binaries as finalv2; finalv2 native
+walk/run/jump/fall contact PNGs are under
+`artifacts/zangief/refinement/combined-v2/inherited-review/`. These are actor
+studies omitting victim/world travel. The coordinator owns any final-source
+animation preview refresh. Native inherited
+poses come from an immutable captured packet, SHA-256
+`19240c79e82261d1c06624c832ed0a6796f5505e8a0a84cfdcbb788d1faccd14`.
+Zangief now owns its profile-bound inherited renderer so another fighter's
+future calibration cannot change this review. Source feet/checkered support
+pixels use the same acquired boot atlas: all four native RGBA16 skin hashes
+match, and all S/T coordinates are inside the64×32 texture bounds.
+
+Geometry installation requires explicit external candidate/native-probe SHA,
+original installed-scene/source-lock lineage, unchanged all nine Action bytes,
+actual native skin set/profile, exact native contact and coverage. Stage-only
+export allows review before installation. Routine exports retain the existing
+exact model-identity guard and preserve the accepted geometry provenance.
 
 ## Mechanics and reversible defaults
 
@@ -92,19 +182,22 @@ reinstalls its own event streams.
 ## Actual packed pose coverage
 
 The pure-Python audit decodes exported FigaTree rotations and actual quantized
-vertices. Every active lariat tick checks188 left/231 right upper-arm,
-forearm and hand vertices against spine232 plus two hand150 native spheres.
+vertices. The original export checked188 left/231 right upper-arm, forearm and hand
+vertices against spine232 plus two hand150 native spheres. The reviewed
+refinement independently checks all added source-derived support vertices too.
 Worst outside distance is−0.7999638 in both clips: all tested vertices are
 inside. All volumes share group0/native victim interaction records, preventing
 overlap from triple-hitting within a window; they clear between windows.
-Native root4 already has bind Y444.73. Corrected grab local(0,0,150), radius140
+The original mechanics export used spine232/hands150; reviewed source support
+requires only+3 native units per volume, now235/153. Native root4 already has
+bind Y444.73. Corrected grab local(0,0,150), radius140
 contains real hand centers at6–9, maximum distance61.911. The earlierY330
 volume was above the hands and was corrected. Exact packed inputs and rich
 per-vertex evidence remain in export artifacts.
 
-## Evidence and unfinished visual pass
+## Offline evidence and remaining acceptance
 
-Seven focused source/data/package checks pass. The fresh captured suite passes
+Seven focused source/data/package checks pass. The historical mechanics captured suite passed
 14/14 checks (one data and13 compiled), executing actual native catch, pulled,
 thrown, hand-transform and damage/no-damage release functions. Explicit harness
 boundaries: status/animation loading, world-matrix construction, terrain,
@@ -124,9 +217,10 @@ identity manifests are in their spd-hold/lariat directories. They intentionally
 omit the victim and native world ascent/descent. No coupled-victim visual
 claim is made.
 
-Coordinator inspection of full lariat frame005 and hold frame003 found real
+The initial coordinator inspection of full lariat frame005 and hold frame003 found real
 shoulder/elbow wedges and torso/hip splitting exposed by the wide signature
-poses. The acquired baseline is preserved, but visual acceptance has NOT passed.
+poses. That baseline remains archived; the articulation problem is addressed by the
+reviewed source-derived geometry pass described above.
 Its rigid centroid ownership and unverified fan caps need a bounded cut/seam
 refinement using the acquired surfaces/skins, preserving rest rig and Actions.
 Read-only `scripts/zangief/audit_seams.py` evidence in
@@ -134,9 +228,9 @@ Read-only `scripts/zangief/audit_seams.py` evidence in
 rest boundary pairs: posed separation reaches125.09native at the shoulder and
 172.39native at pelvis/thigh. Right forearm has59 source triangles/zero old
 caps; several boundary graphs branch rather than close into simple rings.
-A geometry-only acquired-surface clipping/overlap candidate is the active next
-pass; canonical source remains this mechanics checkpoint until review.
-A mechanics checkpoint does not close this actionable visual pass. Face/skin
+The acquired-surface clipping/overlap refinement is now reviewed; canonical
+resources now contain the gated final source/model/move refinement.
+The articulation pass is reviewed offline; manual and remaining face/skin
 detail and remaining presentation also need refinement.
 
 Subsequent arm candidate `artifacts/zangief/refinement/arms-v6.blend` repairs
@@ -162,7 +256,8 @@ nesting, at most two threads/below normal priority. No dependencies install.
 Fresh scoped capture includes current fighter ID, ROM/symbol/source-manifest
 hashes, callback and native boot/CRC checks.
 
-Fresh capture: `artifacts/zangief/builds/20261126-155011-430729/`.
+Historical mechanics capture (before the geometry/radius refinement):
+`artifacts/zangief/builds/20261126-155011-430729/`.
 ROM: `Zangief-spd-lariat.z64`,65,536,000 bytes; current fighter ID`0x4D`.
 ROM SHA-256:
 `05d9741b7a934b0ceee7700e20edf79436bd59867bdd6060d56b52219dab735e`.
@@ -194,3 +289,6 @@ helpless/landing/recovery limits. Later passes cover full heavyweight kit and
 balance, coupled-victim visual acceptance, acquired-mesh seams/face/skins,
 costumes/audio/presentation. Six costumes share one skin, voices are muted,
 announcer generic. Offline compilation is separate from manual acceptance.
+
+Current installed export-manifest SHA-256:
+`c4fd903063f3916dca2b82428c5d008086fadbc6498c41c8b1a4a7fe947ddb60`.

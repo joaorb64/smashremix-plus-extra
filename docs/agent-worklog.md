@@ -2,6 +2,16 @@
 
 ## Current state
 
+- Zangief refined matched package is installed and source-frozen:4093tri /
+ 184832B, scene764fe856…/model2b371691…, all9 animation bytes/profile/skins
+  exact. Source-derived arm/leg cuts and support pass the reviewed lariat/SPD
+  and inherited contacts. Added ankle support is corrected above the floor;
+  native minY−0.0731≥−2. Torso235/hand153 extents cover the actual packed arms;
+  timings/damage/group/callbacks are unchanged. Final actor GIFs are under
+  `artifacts/zangief/signatures/refined/`. Coordinator owns fresh ROM/compiled/
+  resource verification and Zangief integration. `/root/mundo` is refilling
+  immediately with Cú Chulainn signature/chariot work; `/root/gengar` continues
+  classic Mundo's full159-resource retarget/integration. No extra worker spawned.
 - Latest classic candidate `calibrated-rest-v4` passes offline visual review:
   front/side, actual inherited contacts, ground/air throw, idle and dosage.
  234440B/5295tri; full native held/thrown cloud error≤1.205units (bound2).

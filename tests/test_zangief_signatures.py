@@ -290,6 +290,7 @@ class ZangiefCompiledTests(unittest.TestCase):
         lariat=decode('lariat_moveset');hits=[e for e in lariat if 'bone' in e]
         self.assertEqual([(e['frame'],e['bone'],e['damage'],e['group']) for e in hits],
                          [(frame,bone,damage,0) for frame,damage in ((8,4),(22,7)) for bone in (6,10,16)])
+        self.assertEqual([(e['bone'],e['radius']) for e in hits],[(bone,radius) for _ in range(2) for bone,radius in ((6,235),(10,153),(16,153))])
         self.assertEqual([e['frame'] for e in lariat if e.get('clear')],[0,16,30])
 
 

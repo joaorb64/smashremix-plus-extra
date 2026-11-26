@@ -115,8 +115,10 @@ may proceed in parallel while heavy programs take turns.
   hand/arm coverage pass. Scoped build,14 compiled/data checks, all11 resource
   matches and boot/CRC audit pass. A preexisting announcer-hook throw-damage
   offset is corrected through a durable appender guard, with both-path compiled
-  regression checks. Actor previews expose acquired-mesh
-  joint gaps, so visual refinement remains active. See
+  regression checks. Acquired-source arm/leg cuts now repair the exposed joint
+  gaps, with all nine animation bytes/profile/skins preserved. The refined
+ 4093-triangle model passes posed coverage and native floor-contact checks;
+  fresh refined-ROM verification is pending with the coordinator. See
   [current evidence and pending gates](docs/zangief-validation.md).
   Manual gameplay, remaining heavyweight kit/balance and presentation remain
   pending; a mechanics build does not finish those passes.
