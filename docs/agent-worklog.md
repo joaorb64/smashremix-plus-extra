@@ -9,6 +9,13 @@ docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
 - `/root/gengar` owns Scorpion's combat group after stable A checkpoint52772e5:
+  current combat v3e063f9b7 adds13 source motions (3smash/5air/5landing), keeping
+  all15 prior clips/16Actions/body exact. V1/v2 UAIR Euler-chart join failures are
+  retained; bounded FK v3 passes unchanged join/floor bounds. All156 source
+  contact frames reviewed. Direct saved-source/all741-face/all-integer audit
+  passes, active source sphere margin≥4.331native. Full packed side render is
+  active; GIF review/source checkpoint then matched28-clip native gates follow.
+  Prior A context:
   two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
   and motion are original Smash adaptations. Preserve actual body/rig/profile,
@@ -30,8 +37,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Primary printedp17 flying-punch/kick spread is inspected. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
-- `/root/mundo` owns DrMundo runtime-ledger follow-up after recoveryedc76e1, then
-  immediately continues the new A group. Sub-Zero is released at592f3b4.
+- `/root/mundo` owns DrMundo's first A group after recoveryedc76e1 and runtime
+  ledger73de32d: two finite cleaver/heavy-punch jabs, three forward tilt heights,
+  up/down tilts. Original Smash adaptations preserve all nine accepted clips,
+  ten old Actions, classic body/profile, bank/shield/hurt data and tested specials.
+  A source v1 6f9740c0 passes all197-file/10Action/9clip preservation and readback.
+  Seven new motions and fourteen source front/side contacts pass; angled full
+  jab chain is next to resolve punch visibility beside cleaver. Native206-file
+  stage/body/hurt/floor proof remains a gate. Sub-Zero is released at592f3b4.
   Preserve current classic11.11 calibrated-rest-v4
   source/body without back syringe,191 matched files/159 transported assets,
   214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
@@ -75,7 +88,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   passes48 unique checks,172 resources/214 routes, native heap51488B and boot.
   ROM SHA7627b7113be824344ce33a4ffb65269633670362599e2c670ec4e7813686074e,
   fighter0x4D, CRCFE2B7500/0A908E62. Runtime ledger portability
-  is verified through an explicit197-file ledger and canonical-only export;
+  is verified at73de32d through an explicit197-file ledger/canonical-only export;
   twenty-nine current data checks plus20 captured native cases pass. No native
   bytes changed; [validation](drmundo-validation.md).
 - **Scorpion A group `52772e5`:** capture221700-368199 passes45
