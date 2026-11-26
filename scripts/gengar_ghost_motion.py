@@ -73,9 +73,14 @@ def family_for(stem):
 
 
 CONSTRAINED_FAMILIES = {"ledge", "item", "capture", "stage_interaction"}
+FLUID_LEG_CLIPS = frozenset((
+    "DASH", "WALK_1", "WALK_2", "WALK_3", "RUN", "RUN_BRAKE", "WALK_END",
+    "TURN", "TURN_RUN", "HOVER_JUMP", "HOVER_FALL", "FALL_SPECIAL",
+    "PLAT_DROP", "HOVER_LANDING", *(f"FLIGHT_LIFT_{i}" for i in range(1, 6)),
+))
 
 
-def choreography(stem, duration, *, loop=False, attack_events=()):
+def _choreography(stem, duration, *, loop=False, attack_events=()):
     """Return frame-keyed poses with an explicit family-specific gesture."""
     family = family_for(stem)
     end = max(2, int(duration))
@@ -295,6 +300,49 @@ def attack_keys(stem,end,events):
         if second:
             keys.insert(-1,(second,strike|{"body":(10,-40,-5),"right":(27,-17,15),"left":(-51,-8,-24)}))
     return sorted(keys,key=lambda k:k[0])
+
+
+def choreography(stem, duration, *, loop=False, attack_events=()):
+    """Add bounded leg follow-through to the existing ghost silhouettes.
+
+    Feet keep their tucked flight identity. Only these nineteen visual clips
+    receive new hip/knee/ankle arcs; their torso, arms, timing and endpoints are
+    retained, including shared jumpsquat/combat LANDING and all attack poses.
+    """
+    keys = _choreography(stem, duration, loop=loop, attack_events=attack_events)
+    if stem not in FLUID_LEG_CLIPS:
+        return keys
+    family = family_for(stem)
+    output = []
+    for index, (frame, original) in enumerate(keys):
+        if index in (0, len(keys) - 1):
+            output.append((frame, original))
+            continue
+        phase = frame / max(1, duration)
+        if family in ("glide", "drift") and stem != "DASH":
+            # Opposing tuck/release is a slow floating response, not a run
+            # cycle. Both knees remain bent and neither foot plants.
+            flex = 4 if index == 1 else -2
+            sway = 5 * math.sin(phase * 2 * math.pi)
+        elif family == "flight_lift":
+            flex = (8, 2, 4)[min(index - 1, 2)]
+            sign = 1 if int(stem[-1]) % 2 else -1
+            sway = sign * (3, -2, 2)[min(index - 1, 2)]
+        elif family == "takeoff":
+            flex = (5, 10, 3)[min(index - 1, 2)]
+            sway = (-2, 3, -2)[min(index - 1, 2)]
+        elif family == "turn":
+            flex, sway = ((5, -5) if index == 1 else (2, 4))
+        elif family == "landing":
+            flex, sway = ((10, 1) if index == 1 else (2, -1))
+        else:  # DASH windup, RUN_BRAKE and WALK_END
+            flex, sway = ((7, -3) if index == 1 else (2, 2))
+        delta = (-.25 * flex + .8 * sway, -flex + sway, .5 * flex - .6 * sway,
+                  .25 * flex + .8 * sway,  flex + sway, -.5 * flex - .6 * sway)
+        output.append((frame, original | {
+            "legs": tuple(value + offset for value, offset in zip(original["legs"], delta))
+        }))
+    return output
 
 
 def sample_keys(keys, frame, channel):

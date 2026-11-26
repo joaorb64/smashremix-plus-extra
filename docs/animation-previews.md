@@ -19,6 +19,16 @@ hitbox bytes are unchanged. The native-unlit contact sheet was inspected.
 The GIF provenance JSON pins every source image; the render manifest also pins
 the source scene and installed presentation resource. Live acceptance is pending.
 
+## Gengar leg follow-through
+
+`artifacts/gengar-fluid-legs-20261126/gengar-run-side.gif` (16 frames) and
+`gengar-lift.gif` (11 frames) show exact packed-binary run and lift motion.
+The fixed side/three-quarter contact sheets were inspected: feet tuck and
+relax without detached joints or axis flips; the ghost/kite body direction is
+preserved. These are restrained rotation changes in six leg tracks across 19
+locomotion clips, with a matched editable Action library. No attack, root,
+upper-body or physics changes are included. Gameplay feel remains untested.
+
 ## Current sourced ninja previews
 
 - Scorpion: `artifacts/scorpion/mk4-fit/scorpion-mk4-spear-native.gif`, with

@@ -719,7 +719,7 @@
     },
     "DASH": {
       "status": "passed",
-      "sha256": "bdc7e09d4a75600950769dbce3e53afea7abece8eebaf1e7ef60e29cdbd78a84",
+      "sha256": "c4b66c0fc7cbd22a9cd4016d6e431378ffc64a0718ed96cd4b82f722a4f736d3",
       "duration": 30,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
@@ -1423,7 +1423,7 @@
     },
     "FALL_SPECIAL": {
       "status": "passed",
-      "sha256": "fa0e46e1bde97734a33415387c82499fe5f256c0b0feae7b078ea032eab823ed",
+      "sha256": "064ccaefb03a97a4fc3239a8ff4375e21ddd1163ec923fb769ed623af7a3d423",
       "duration": 48,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 13,
@@ -1433,7 +1433,7 @@
     },
     "FLIGHT_LIFT_1": {
       "status": "passed",
-      "sha256": "ad0064ff87c6ed892eddccf65a1db626696409ce40d365c5ccef7891e9d414be",
+      "sha256": "33c96180a84f59bd5a3c872723f3e64344fdf7f471646d969ff08366b9b7eb81",
       "duration": 20,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 15,
@@ -1443,7 +1443,7 @@
     },
     "FLIGHT_LIFT_2": {
       "status": "passed",
-      "sha256": "df843d29f21d7119e9218b472d62a367633fac9659f36fcf8f18d294d52b810c",
+      "sha256": "57611337062c658ebca3992e35bd3cfda9043a673126bceed70f2f585a37ab7d",
       "duration": 20,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 15,
@@ -1453,7 +1453,7 @@
     },
     "FLIGHT_LIFT_3": {
       "status": "passed",
-      "sha256": "169d0cb9de4102c182c0a0c621c487afc395bc90f18b28d7fa9639571b44129c",
+      "sha256": "c209e3e2b1cc99f636e73cd9e032b8c1b44e2a663edd016eb9b5576c2b227cae",
       "duration": 20,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 15,
@@ -1463,7 +1463,7 @@
     },
     "FLIGHT_LIFT_4": {
       "status": "passed",
-      "sha256": "aa2eac8a7819afda460bf1ce96473ab955c0bfa790199bd2a03638ddcace33e6",
+      "sha256": "abf4b7a782e4bc5e35ef01a799cb9307c563ece7a8457d17787f55619df1b370",
       "duration": 20,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 15,
@@ -1473,7 +1473,7 @@
     },
     "FLIGHT_LIFT_5": {
       "status": "passed",
-      "sha256": "8d77d26470d57f698ca18b991dd7e2e742443b99af341674d88bc01d2ae8b838",
+      "sha256": "dda4933e63a5076efda4f464bcb2503945677a76df59d6cd9a2c7f103240c9e7",
       "duration": 20,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 15,
@@ -1783,7 +1783,7 @@
     },
     "HOVER_FALL": {
       "status": "passed",
-      "sha256": "6ed0114454c43faba0841aa71f67d2e4659f2f979d8c48e0c01bc59b45ece3b5",
+      "sha256": "24c6690946ce70af7d64c3cb917b155c8437a05cb6e12f485223e8971945a3e8",
       "duration": 60,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 16,
@@ -1803,7 +1803,7 @@
     },
     "HOVER_JUMP": {
       "status": "passed",
-      "sha256": "163e353a11d825246a9ecdae4846ec6163648c4ba64c27d57f0bea0376feb4bc",
+      "sha256": "2a6d8492c4f492ff55327a995dc2e16d69dd47f7d399dfe088582a7644895168",
       "duration": 36,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 16,
@@ -1813,11 +1813,11 @@
     },
     "HOVER_LANDING": {
       "status": "passed",
-      "sha256": "fdc92bea218133f9af558e0f3fa4c3b1660c7a571540ef547caafd8bb1011038",
+      "sha256": "1643df8dedb55857c0be42818549ecd013e485cd5dddafdc59aaffab3730fbcc",
       "duration": 8,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 16,
-      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "authored_landmark_max_radian_error": 0.0009729697732383524,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
@@ -2336,7 +2336,7 @@
     },
     "PLAT_DROP": {
       "status": "passed",
-      "sha256": "86c005740efeeeb4318730d2ba3f5b6f4ecfeadb54f274db12633db412f029fc",
+      "sha256": "9038773a9d4f79dab88a3f873fc5e531290eafc30742bec421b344b35cccaaee",
       "duration": 29,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
@@ -2376,17 +2376,17 @@
     },
     "RUN": {
       "status": "passed",
-      "sha256": "fd250971cce89d9f6a1e237347dc650a54a7b60f73d6be3c9b3569cc051ff01f",
+      "sha256": "d4fbf0e76246b15f8dcbe2a67bc39d1b4a237f4783a5280f9eba931e296cf090",
       "duration": 60,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0008661195091218543,
+      "authored_landmark_max_radian_error": 0.0009016661839633955,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
     "RUN_BRAKE": {
       "status": "passed",
-      "sha256": "6d07bde4f7e0fcc0aeae643df3a1d8323d1bd43d1dd11178154681a1be4a0c13",
+      "sha256": "cb082f180d3913356160a7d6a63aee00266febdd1fd22aba3d138dcec4dc4a05",
       "duration": 30,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
@@ -2624,7 +2624,7 @@
     },
     "TURN": {
       "status": "passed",
-      "sha256": "3a32b2680c3dd20a6d0e86c4001612f0e47f507cf33e42d975bcfdc1f4c031c5",
+      "sha256": "541bab7549828720722a6f914eb248a835c929397fd432e87fb506025cff56d4",
       "duration": 12,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 12,
@@ -2634,11 +2634,11 @@
     },
     "TURN_RUN": {
       "status": "passed",
-      "sha256": "ca02dc093da53da410b57c8d414b40aae586a52b53af81da600b663b413e3c69",
+      "sha256": "2ccfa0a7b926d84c513f3a4fcdd0d1777c16ddeb78672e300658e8f5c3d90c2e",
       "duration": 26,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0009606573667218926,
+      "authored_landmark_max_radian_error": 0.0009738312826876316,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
@@ -2902,41 +2902,41 @@
     },
     "WALK_1": {
       "status": "passed",
-      "sha256": "ed5dea43250149a3b1cbf2d7e28f64f37d58a4e567a51497c6603ed65088af13",
+      "sha256": "afb93e0cd3c75b526087be9b560c7df313351e9775e733ac2a16c6c216a845d0",
       "duration": 100,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0008455689305880559,
+      "authored_landmark_max_radian_error": 0.0009379483528461074,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
     "WALK_2": {
       "status": "passed",
-      "sha256": "ef877e7ec0864d2e90870d8826753b005430e66656577cac0a62d5f63261efaa",
+      "sha256": "368c247709a180655dc529e5665ba06d55271b1d6c1db733e8486b4e83415b7d",
       "duration": 50,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0009102704786391191,
+      "authored_landmark_max_radian_error": 0.0009379483528461074,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
     "WALK_3": {
       "status": "passed",
-      "sha256": "bd26e687a3a6e26bc15e8588128184793ee88cfcd21ab3a0784600041ce10480",
+      "sha256": "99a6a9c1c4e05db51c6d7d0bae9e38c07e5a8c5576db1a7af01726388cabaeab",
       "duration": 30,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0009476374459328474,
+      "authored_landmark_max_radian_error": 0.0009621476394748307,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     },
     "WALK_END": {
       "status": "passed",
-      "sha256": "9eb558848f05509b1b28f8202c76a23daa292f7aabcd3a268176ba792e6f7249",
+      "sha256": "e77fe26574f7eb9025621c9bd4d4bcb2a61ef327135003c55697531e49b37977",
       "duration": 10,
       "explicit_model_tracks": 32,
       "retained_helper_tracks": 14,
-      "authored_landmark_max_radian_error": 0.0009544651595463638,
+      "authored_landmark_max_radian_error": 0.0009646079766351123,
       "event_poses": [],
       "gameplay_acceptance": "pending; emulator not used"
     }

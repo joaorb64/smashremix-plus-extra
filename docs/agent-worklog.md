@@ -8,7 +8,9 @@
   the shared heavy lease has no owner. Two workers claimed disjoint work:
   `/root/mundo` owns DrMundo mechanics/Actions (bonesaw and regeneration),
   `/root/gengar` completed the extra red Lick structure correction and preview;
-  its next pass owns Gengar's restrained leg/locomotion animation refinement.
+  its restrained leg/locomotion source pass is also reviewed. The next task
+  for that slot is Blitz's four requested team uniforms. Coordinator owns
+  the queued full Gengar build against its frozen matched source/export set.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
   Lick's upward target and permission to choose punch/kick slots are pending;
@@ -64,6 +66,18 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+Gengar's subsequent movement source pass changes exactly six leg tracks in
+19 clips (run/walk/dash/brake/turn, takeoff/lifts/fall/landing). All 142 other
+clips and torso/arm/tongue/root/helper streams are byte-exact. New rotation-only
+arcs keep knees bent, preserve limb lengths/loop seams, and cap decoded motion
+at about 5.37 degrees/tick after a short-segment lag correction. The strict
+161-clip audit and 18 focused animation/transform checks pass. The matched
+editable 161-Action library was updated while preserving original source
+scenes. Parent inspected the run/lift contact sheets; GIFs and scope evidence
+are in `artifacts/gengar-fluid-legs-20261126`. Full scoped build is queued under
+coordinator ownership; no new build or manual gameplay acceptance is claimed
+by this source checkpoint. The free worker rolls immediately to Blitz uniforms.
 
 November 26: Gengar's extra red Lick structure was the disconnected 16-triangle
 mouth cavity sharing tongue joint15. The owned presentation resource suppresses

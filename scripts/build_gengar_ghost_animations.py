@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.gengar_action_contract import (PACKAGE, FT, directory, fighter, flags_for,
                                             model_slots, runtime_order, validate_directory)
 from scripts.gengar_figatree_runtime import serialize_tracks
-from scripts.gengar_ghost_motion import (NEUTRAL, CONSTRAINED_FAMILIES,
+from scripts.gengar_ghost_motion import (NEUTRAL, CONSTRAINED_FAMILIES, FLUID_LEG_CLIPS,
                                         choreography, family_for, sample_keys)
 from scripts.gengar_runtime_layout import BIND_LOCAL, MODEL_ROOT_TRANSFORM, SUPPORTED_ROTATION_RANGES
 from scripts.gengar_transform_contract import BODY_BASELINE_PACKED_TRANSLATION, pack_rotation, pack_translation, pack_scale, matrix4
@@ -227,6 +227,17 @@ def pose_for_frame(stem,family,keys,frame,duration,art):
         for channel, offset in (("right", 0), ("left", .6)):
             sampled[channel] = tuple(sample_keys(keys,max(before,frame-(delay+offset)*envelope),channel)[index]
                                      for index,delay in enumerate((.8,2.,3.5)))
+    if stem in FLUID_LEG_CLIPS:
+        # Let knees and ankles settle behind the hips, instead of moving the
+        # entire short leg as one rigid tuple. Offsets fade at each declared
+        # key and clip boundary, so the existing joins remain exact.
+        # Short three-frame lift gestures cannot accommodate a multi-frame
+        # ankle delay: it would catch up in one tick at the landmark. Scale
+        # every leg delay with the segment while retaining their ratios.
+        lag_scale = min(1., (after-before)/20.)
+        sampled["legs"] = tuple(
+            sample_keys(keys,max(before,frame-delay*lag_scale*envelope),"legs")[index]
+            for index,delay in enumerate((.7,1.8,3.2,1.1,2.2,3.6)))
     return sampled
 
 

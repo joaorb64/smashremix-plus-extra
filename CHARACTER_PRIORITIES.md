@@ -23,6 +23,11 @@ turning every suggestion into a fixed specification.
   from stopped to running. These are possible places to improve the animation;
   the user has identified the feel problem, not its exact cause or solution.
   Preserve the successful floating/ghost direction.
+  November 26 source pass adds restrained hip/knee/ankle arcs and separate
+  trailing delays in 19 locomotion clips. Strict 161-clip audit and 18 focused
+  checks pass; run/lift contact sheets were inspected. Physics and the other
+  142 clips are unchanged. Scoped rebuild and user-run feel review are pending;
+  see [the pass notes](extra_characters/Gengar/FLUID_LEG_STATUS.md).
 - [ ] **Explore punch-focused A moves.** Move away from the inherited Mewtwo
   A attacks toward punches. The visual inspiration is a blue/ice punch from
   one or both fists, as the user remembers from the anime. Exact move slots,

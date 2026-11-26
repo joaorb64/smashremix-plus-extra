@@ -102,3 +102,10 @@ hover-landing joins. `LANDING` remains compatible with its shared jumpsquat and
 combat-landing bindings. Idle, menus, attacks, specials, physics and the model
 ABI are unchanged. Use the preview script's `--view side` to inspect the forward
 lean and trailing feet; its default three-quarter view shows arm spread.
+
+The November 26 [fluid leg follow-up](FLUID_LEG_STATUS.md) adds small hip,
+knee and ankle arcs to the same nineteen clips. `choreography()` overlays only
+the leg angles on the existing keys; the packed bank's other joint streams
+remain identical. Separate hip/knee/ankle lag scales down for short segments,
+then fades at each gesture landmark and clip boundary. Knees stay tucked,
+limb lengths remain rigid, and feet express the motion without a running step.
