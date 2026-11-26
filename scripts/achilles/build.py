@@ -1,4 +1,4 @@
-"""Export and compile one Achilles baseline; invoke through heavy_resource.py."""
+"""Export, compile and capture Achilles charge/reflect/anger under shared lease."""
 from __future__ import annotations
 
 import argparse
@@ -37,10 +37,15 @@ def main():
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','Achilles']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
+        if name=='unit':
+            shutil.copytree(ROOT/'extra_characters/Achilles',folder/'source-inputs')
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
                                   timeout=900,creationflags=flags)
         if result.returncode: raise RuntimeError(f'{name} failed; see {folder}')
+        if name=='assemble' and re.search(r'NOT ENOUGH ACTION SLOTS|UNSUPPORTED STALING ID',
+            (folder/f'{name}.stdout.log').read_text(errors='replace')+(folder/f'{name}.stderr.log').read_text(errors='replace'),re.I):
+            raise RuntimeError('Achilles native action allocation warning; see '+str(folder))
     rom=ROOT/'ssb64asm_extra.z64';log=ROOT/'output.log';symbols=ROOT/'logfile.log'
     for output in (rom,log,symbols):
         if datetime.fromtimestamp(output.stat().st_mtime,timezone.utc)<started:
@@ -49,14 +54,29 @@ def main():
     match=re.search(r'^ACHILLES ID: (0x[0-9A-Fa-f]+)',text,re.M)
     if not match or not re.search(r'Added Character:\s*ACHILLES\b',text):
         raise RuntimeError('Fresh build did not register Achilles')
-    for source,destination in ((rom,'Achilles-baseline.z64'),(log,'output.log'),(symbols,'symbols.log')):
+    for source,destination in ((rom,'Achilles-charge-shield.z64'),(log,'output.log'),(symbols,'symbols.log')):
         shutil.copyfile(source,folder/destination)
-    result=dict(character='Achilles',fighter_id=match[1],rom=str(folder/'Achilles-baseline.z64'),
+    shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm')
+    shutil.copytree(ROOT/'build/extra_characters/Achilles',folder/'package')
+    result=dict(character='Achilles',fighter_id=match[1],rom=str(folder/'Achilles-charge-shield.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
+                file_definitions_sha256=digest(folder/'File.asm'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
-                status='gamekorp_mesh_original_props_build_passed_runtime_not_tested',
-                custom_signature_mechanics_implemented=False,source_manifest_sha256=digest(ROOT/'extra_characters/Achilles/source-manifest.json'))
+                status='charge_reflect_anger_compiled_callbacks_pending',live_gameplay_verified=False,
+                custom_signature_mechanics_implemented=True,source_manifest_sha256=digest(ROOT/'extra_characters/Achilles/source-manifest.json'),
+                runtime_sources={path.relative_to(ROOT).as_posix():digest(path) for path in
+                    sorted((ROOT/'extra_characters/Achilles').rglob('*.asm'))})
+    (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
+    with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
+        completed=subprocess.run([sys.executable,str(ROOT/'tests/test_achilles_signatures.py'),
+            '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
+            timeout=180,creationflags=flags)
+    if completed.returncode:raise RuntimeError('Achilles captured native callbacks failed; see '+str(folder))
+    from scripts.achilles.verify_build import verify
+    verify(folder)
+    result['status']='charge_reflect_anger_build_and_captured_callbacks_passed_gameplay_unverified'
+    result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     (folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

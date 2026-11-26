@@ -20,6 +20,17 @@ preview guides. Steep-crest foot contact, actual entry-camera framing, solid
 terrain and runtime integration remain open. See the
 [study notes](../extra_characters/Skellington/ENTRANCE_STUDY.md).
 
+## Achilles charge and shield source
+
+[Charged spear](../artifacts/achilles/signatures/signatures-v1/achilles-spear-ground.gif)
+and [shield/recoil](../artifacts/achilles/signatures/signatures-v1/achilles-shield-ground.gif)
+show complete saved ground sequences; corresponding air GIFs are beside them.
+The brace/recoil sequence illustrates a successful transition without an added
+projectile. The actual acquired model/native rig remains exact. Source feet,
+shield facing and packed weapon coverage pass; actual reflection/charge/anger
+have separate captured CPU evidence in [validation](achilles-validation.md).
+The baseline armor/joint seams and actual live appearance remain review gates.
+
 ## Classic Mundo matched source
 
 The installed classic patch11.11 model is shown in the five owned clips under
@@ -37,9 +48,13 @@ also reviewed. None of these renders shows actual TopN game travel or live play.
 show prop-timed startup/dismount, spear release and rising sword. The current
 geometry-only charge-lance refinement is shown in
 `signatures-v2/cu-mount-run.gif`; its fitted front/side are reviewed. Actual CC0
-horse animation and adapted source carriage parts are retained. The human is
-the original warrior baseline. These remain uninstalled source studies pending
-packed native mechanics checks; no flying projectile or world travel is composited.
+horse animation and adapted source carriage parts are retained. The original
+warrior baseline in these historical studies has since received the installed
+blond-warrior redesign. The current complete mounted source GIF is
+`artifacts/cu_chulainn/visual-redesign-20261126/cu-mounted-final.gif`; its exact
+source scene and native poses were reviewed. Current compiled/resource evidence
+is in [validation](cu-chulainn-validation.md). No flying projectile or world
+travel is composited in these animation previews.
 
 ## Boris kick proposals (not installed)
 

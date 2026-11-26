@@ -1,0 +1,98 @@
+# Own reaction at the existing native reflector dispatcher; kind stays NONE.
+achilles-native-shield-recoil:
+  path: src/Reflect.asm
+  type: AfterFirst
+  where: ^\s*// t3 = reflect hitbox\s*$
+  prefix: '        '
+  suffix: "\n        "
+  line:
+  - 'achilles_recoil_route:'
+  - addiu sp,sp,-0xB0
+  - sw ra,0x10(sp)
+  - sw a0,0x14(sp)
+  - sw a1,0x18(sp)
+  - sw a2,0x1C(sp)
+  - sw a3,0x20(sp)
+  - sw v0,0x24(sp)
+  - sw v1,0x28(sp)
+  - sw t0,0x2C(sp)
+  - sw t1,0x30(sp)
+  - sw t2,0x34(sp)
+  - sw t3,0x38(sp)
+  - sw t4,0x3C(sp)
+  - sw t5,0x40(sp)
+  - sw t6,0x44(sp)
+  - sw t7,0x48(sp)
+  - sw t8,0x4C(sp)
+  - sw t9,0x50(sp)
+  - swc1 f0,0x54(sp)
+  - swc1 f1,0x58(sp)
+  - swc1 f2,0x5C(sp)
+  - swc1 f3,0x60(sp)
+  - swc1 f4,0x64(sp)
+  - swc1 f5,0x68(sp)
+  - swc1 f6,0x6C(sp)
+  - swc1 f7,0x70(sp)
+  - swc1 f8,0x74(sp)
+  - swc1 f9,0x78(sp)
+  - swc1 f10,0x7C(sp)
+  - swc1 f11,0x80(sp)
+  - swc1 f12,0x84(sp)
+  - swc1 f13,0x88(sp)
+  - swc1 f14,0x8C(sp)
+  - swc1 f15,0x90(sp)
+  - swc1 f16,0x94(sp)
+  - swc1 f17,0x98(sp)
+  - swc1 f18,0x9C(sp)
+  - swc1 f19,0xA0(sp)
+  - lw t0,8(s0)
+  - lli t1,Character.id.ACHILLES
+  - bne t0,t1,achilles_recoil_done
+  - nop
+  - lw a0,4(s0)
+  - beqz a0,achilles_recoil_done
+  - nop
+  - lw t0,0x84(a0)
+  - bne t0,s0,achilles_recoil_done
+  - nop
+  - jal AchillesSpecials.reflect_react_
+  - nop
+  - 'achilles_recoil_done:'
+  - lwc1 f0,0x54(sp)
+  - lwc1 f1,0x58(sp)
+  - lwc1 f2,0x5C(sp)
+  - lwc1 f3,0x60(sp)
+  - lwc1 f4,0x64(sp)
+  - lwc1 f5,0x68(sp)
+  - lwc1 f6,0x6C(sp)
+  - lwc1 f7,0x70(sp)
+  - lwc1 f8,0x74(sp)
+  - lwc1 f9,0x78(sp)
+  - lwc1 f10,0x7C(sp)
+  - lwc1 f11,0x80(sp)
+  - lwc1 f12,0x84(sp)
+  - lwc1 f13,0x88(sp)
+  - lwc1 f14,0x8C(sp)
+  - lwc1 f15,0x90(sp)
+  - lwc1 f16,0x94(sp)
+  - lwc1 f17,0x98(sp)
+  - lwc1 f18,0x9C(sp)
+  - lwc1 f19,0xA0(sp)
+  - lw t9,0x50(sp)
+  - lw t8,0x4C(sp)
+  - lw t7,0x48(sp)
+  - lw t6,0x44(sp)
+  - lw t5,0x40(sp)
+  - lw t4,0x3C(sp)
+  - lw t3,0x38(sp)
+  - lw t2,0x34(sp)
+  - lw t1,0x30(sp)
+  - lw t0,0x2C(sp)
+  - lw v1,0x28(sp)
+  - lw v0,0x24(sp)
+  - lw a3,0x20(sp)
+  - lw a2,0x1C(sp)
+  - lw a1,0x18(sp)
+  - lw a0,0x14(sp)
+  - lw ra,0x10(sp)
+  - addiu sp,sp,0xB0

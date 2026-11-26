@@ -1,6 +1,134 @@
-# Achilles first-pass evidence
+# Achilles charge, shield and anger evidence
 
-This is an offline native baseline using gamekorp's actual CC0 mesh/diffuse with
+The owned Neutral B charging spear, Down B native projectile reflector and
+damage-linked strength/red anger are implemented in the source/runtime group
+below. Source/packed review,17 captured checks,12 exact processed resources
+and native boot/DMA/CRC checks pass. The baseline ROM below is historical only.
+Spear jab/tilt A attacks are the next independent group after this checkpoint.
+The user operates the emulator; no live gameplay acceptance is claimed.
+
+## Reviewed signature source and matched stage
+
+- Saved source `artifacts/achilles/signatures/signatures-v1.blend`, SHA-256
+  `23b3e1b699b63ad50d414560d5f954776caae301a463669b57c17dd0f472cda1`.
+  All original body/prop geometry, material/UV/packed diffuse bytes, rigid
+  weights, native26 rest rig and diagnostic curves are exact. The inherited
+  native Idle remains bound; the source articulation check is not installed.
+- Ten editable 60fps Actions: spear wind/hold/release and shield brace/recoil,
+  each ground/air. Exact phase endpoints and ground foot guides pass; maximum
+  actual source foot-joint drift is `2.3000462413479583e-7m`. Actual active
+  shield front normal dot forward is at least `0.9956283569335938`.
+- Strict stage `artifacts/achilles/exports/20261126-184332-766465/staged/`
+  contains all18 matched files and `native-pose-evidence.json`. Actual model is
+  byte-identical to the acquired baseline: 2383tri /165520B, SHA
+  `f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7`.
+  Actual native decoded boot-vertex delta is at most1.1362native units.
+- Actual packed source spear head/shaft and shield triangles are independently
+  decoded from native display lists and compared to the authored props. Every
+  active ground/air pose, both facings and optional Size0.7/1/1.3 is covered;
+  spear maximum outside is−3.0437 and shield−2.8137native units. The long shaft
+  also has a continuous convex-surface proof using three spheres. Actual
+  hand-joint-to-shaft grip distance is8.323native units. These are the actual
+  authored props, not a football/helper default.
+- Normal melee radius does not inherit native FTAttributes.size; default1.05
+  is baked once into spear radii, then optional Remix Size scales once. Shield
+  descriptor remains unscaled hand-local; native special-collision vec_scale
+  applies actor size. Centers use actual complete native joint transforms.
+- Four full source sequence GIFs and contact sheets are under
+  `artifacts/achilles/signatures/signatures-v1/achilles-<sequence>.gif` for
+  spear-ground/air and shield-ground/air. They show real saved Actions; the
+  brace-to-recoil study illustrates a successful transition without compositing
+  a projectile. Source model/weapon readability was inspected. Baseline rough
+  armor, angular face and shoulder/elbow cut seams remain a later visual pass.
+
+## Reversible native mechanics defaults
+
+Neutral B winds12ticks, then holds B for up to60additional ticks. Early release
+is latched; three bands below30/30–59/60 produce tip10/15/20 and shaft6/9/12
+damage, with one shared hit group active release6–9, clear at10 and finite
+recovery through32. All hit volumes follow the actual right-hand spear.
+There is no inherited Falcon punch/fire/electric event in these owned scripts.
+
+Down B has ordinary native NONE-type special collision active6–25 of42ticks.
+A real successful native reflector reaction enters one finite16tick recoil
+with reflection active0–7. Further contacts cannot extend that recoil. Native
+80damage overload and normal projectile reflectability remain; this uses no
+CUSTOM type that would force normally unreflectable shots to reflect. There
+is no armor or incoming damage reduction. Status cleanup clears only the
+owned descriptor and never overwrites a different installed native descriptor.
+
+At50/100/150damage, outgoing direct fighter-hit/throw base damage scales once
+by1.1/1.2/1.3 before native staling, capped at1.3. The central native damage ABI
+is guarded by original ROM words; incoming `damage_mul` is untouched. The
+bounded live GObj scan requires reciprocal ownership and exactly one matching
+live actor on the attacking port. Duplicates, another fighter, replaced owner
+or cyclic/overlong lists fail closed. No cached TagTeam attacker is used.
+
+Visible anger uses native per-actor color1 RGBA `(224,20,10,38/76/115)` during
+that actor's synchronous draw. Original textures, palettes and other costumes
+are unchanged. Existing native damage/invincibility color1 overlays take
+priority, and both RGBA and flags restore immediately after drawing. Native
+fog-RGBA calculation is included in captured tests; optional source-shader
+illustrations are labeled and do not claim exact N64 fog/VI appearance.
+
+Native kinetic transitions preserve current phase, charge and animation time;
+landing/floor loss cannot reenter attacks or recharge. New phases always reset
+their own lifecycle flags. Ten literal added action pairs are counted by the
+existing appender, with a hard exact10slot guard and build rejection of action
+allocation warnings. Other native recovery/throws and A attacks remain the
+recorded compatibility baseline until their own groups.
+
+## Current captured candidate and reproduction
+
+Capture `artifacts/achilles/builds/20261126-184919-920252/` contains the current
+`Achilles-charge-shield.z64`, fighter **0x4D**, SHA-256
+`e2be2c80b4eb448cb6e5ea296594ce844857c7952e031c89e48e9324a9139047`.
+Matching symbols SHA-256 is
+`5c48dec7464df5fbe2e33695af2f21206fff04d3c4c19f5837f6e33f9b996178`;
+independently recalculated CIC6103 CRC is **AEDF7CC7 / C72593F8**.
+All12 main/model/animation resources match processed inputs byte-for-byte,
+including the exact unchanged acquired model. Source inputs, processed package,
+File.asm, logs, hashes and `verification.json` are retained beside the ROM.
+
+The24-check source suite passes12 with12 capture-only skips; the captured suite
+passes all17 (12 compiled plus five data checks). The initial capture exposed
+incomplete fixture TopN/attribute pointers, missing declared writable parser
+tables and an incorrect expected native staling factor. Only those fixtures
+were corrected; the compiled ROM/runtime was unchanged. Exact direction64B,
+FGM32B, hitlag32B and DI32B table initial bytes come from the captured ROM.
+`callbacks-worker-2.stderr.log` retains all17 named successes. Status, terrain
+and renderer IO remain the explicit boundaries described below.
+
+Routine `scripts/achilles_pipeline.py` reads the saved installed scene and
+exports all18files atomically; it never reauthors Actions. For candidate
+review use `--source-scene <saved.blend> --stage-only`, then
+`--install-staged <reviewed/staged>`. Both run under the existing heavy lease.
+The scoped wrapper is `scripts/build-achilles.ps1 -SkipExport` after install.
+It captures the ROM, symbols, source hashes and actual native tests before
+marking callbacks passed. Do not nest heavy wrappers.
+
+`tests/test_achilles_signatures.py --rom <capture> --symbols <capture>` tests
+actual native stale queue, melee event parser/Size, shield sphere collision,
+weapon reflect hit-record/owner/overload, NONE dispatcher, reflected facing and
+native fog RGBA. Status/animation loading, terrain and display-list IO are
+explicit boundaries. Own phase/charge/recoil/interruption paths execute compiled
+callbacks. No native reflection/damage/collision calculation is replaced by a
+Python approximation. Captured tests prefer frozen `source-inputs` so future
+character passes cannot silently change the source used for these checks.
+
+Primary native source is the pinned
+[SSB decompilation revision572a747](https://github.com/VetriTheRetri/ssb-decomp-re/tree/572a747d8171137718fad472c5d7473dc7309ffd),
+especially `ftparam.c`, `ftmain.c`, `ftdisplaymain.c`, `gmcollision.c`,
+`wpmain.c` and `wpprocess.c`; ignored research files retain hashes/URLs.
+The exact native ROM ABI and captured instructions are the final boundary.
+
+Manual gates: charge feel/turn/landing/ledge/KO/respawn, ordinary reflectable
+and unreflectable shots, overload, multi-fighter/TagTeam, actual red appearance
+and native flash priority, costumes, inherited remaining moves and full match.
+
+## Historical baseline before the signature group
+
+The historical baseline used gamekorp's actual CC0 mesh/diffuse with
 new spear/shield props. Native Captain gameplay/animation is inherited. Damage
 strength/red anger, Down B reflection, Neutral B charging spear and Marth-like
 spear A attacks are required next-pass work, not implemented behavior. No live
@@ -46,7 +174,7 @@ emulator test was performed.
   face/torso, joint seams and hand/weapon alignment remain visual review gates.
   This preview is not evidence of in-game rendering, hitboxes or motion.
 
-## Scoped candidate
+## Historical baseline candidate
 
 `scripts/build-achilles.ps1 -SkipExport` exited zero. Seven targeted tests passed
 in 0.106 seconds; appender and assembler succeeded with fresh ROM/log/symbols.
@@ -71,11 +199,11 @@ The user runs the emulator. Pending checks: selection/spawn, move/turn,
 jump/fall/land, shield/hurt, jabs/tilts/smashes/aerials, inherited specials,
 grabs/throws, costume selection, KO/respawn and a complete match. Props follow
 their hand joints under inherited motions; spear hitboxes, charging behavior
-and shield reflection do not exist yet. Native costume slots share the first
+and shield reflection are now owned as described above. Native costume slots share the first
 visual; final menu/stock/name art, announcer/voice/taunt and entrance/victory are
 pending. No installs, emulator operation or changes to existing fighters were
 performed.
 
-Next implement damage-based strength and visible red anger, Down B reflection
-and Neutral B charging spear with matching readable poses/events. Adapt the
-Marth Melee A-attack feel to the spear and iterate throws/transitions/presentation.
+Next adapt the Marth Melee A-attack feel to the spear, beginning with two finite
+jabs and forward/up/down tilts; then iterate remaining attacks, throws,
+transitions and presentation. Live charge/reflection/anger checks remain manual.

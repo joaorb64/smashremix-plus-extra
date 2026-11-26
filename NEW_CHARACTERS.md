@@ -163,13 +163,15 @@ may proceed in parallel while heavy programs take turns.
 - Current pass: gamekorp's [Achilles warrior mesh and texture](https://opengameart.org/content/achilles-spartan-greek-warrior)
   acquired under its stated CC0 license; no rig/motions supplied. Actual-source
   native fitting plus authored spear/shield props exported at 2,383 triangles.
-  Seven checks and [scoped ROM/checksum checks pass](docs/achilles-validation.md).
-  Damage strength/anger, reflection, charging spear, custom A attacks and manual
-  gameplay remain pending. Current signature source pass has ten owned ground/
+  [Scoped ROM/checksum checks pass](docs/achilles-validation.md).
+  Damage strength/red anger, native shield reflection and charging spear are
+  installed with ten owned ground/
   air charge/hold/release and shield/recoil Actions, exact planted-foot and
   shield-facing checks, reviewed source GIFs and strict packed geometry coverage.
-  The acquired body/props/textures and native rig remain exact; runtime/captured
-  build and the subsequent spear A group are still active queue work.
+  The acquired body/props/textures and native rig remain exact. Twelve source
+  checks,17 captured checks,12 exact resources and native boot/DMA/CRC pass.
+  The requested spear A group is the immediate next pass; manual gameplay,
+  remaining kit and presentation remain pending.
   [Source scout](docs/mythological-fighter-source-scout.md)
   records the archive and provenance. This is a modern mythological-warrior
   interpretation, not a SMITE or Troy game rip.

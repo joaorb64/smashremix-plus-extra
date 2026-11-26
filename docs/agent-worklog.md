@@ -2,6 +2,16 @@
 
 ## Current state
 
+- Achilles charge/reflect/anger captured candidate passes17 checks (12native),
+ 12 exact processed resources, unchanged acquired model and boot/DMA/CRC. ROM
+  `artifacts/achilles/builds/20261126-184919-920252/Achilles-charge-shield.z64`,
+  SHAe2be2c80b4eb448cb6e5ea296594ce844857c7952e031c89e48e9324a9139047,
+  fighter0x4D, CRCAEDF7CC7/C72593F8. Four incomplete fixture paths were corrected
+  to execute actual native parser tables/TopN/fog/staling; no runtime/ROM fix
+  was needed. Frozen source-inputs/processed package/File.asm and all17 retained
+  results protect this capture. `/root/mundo` immediately continues spear jabs/
+  tilts; `/root/gengar` develops original Mises book NeutralB/finite UpB. Shared
+  notes/commits/heavy turns remain parent-owned; both rolling workers stay active.
 - Skellington's uninstalled curled-hill feasibility study is reviewed: two full
   60-tick GIFs and47 source PNGs show the unfurl, strut, saved-spawn arrival and
   disappearance. All97 canonical files/65 original Actions remain exact;
@@ -532,20 +542,18 @@ Neutral B, contact/miss/shield, interruption and lifecycle checks are next for
 live acceptance. Both rejected procedural bodies have been replaced; the sourced
 meshes and preserved moves are exported as matched sets.
 
-Agent work: active workers now own Zangief's SPD/lariat and classic Mundo's
-source acquisition/replacement. Prior passes are checkpointed: Lick `1b74e3d`,
-movement `a948090`/`c4bab76`, Mundo mechanics `edf8a5a`, Blitz uniforms
-`70fe4e7`/`377ba74`, Rodman moves `310a248`, plus the bounded Mundo feedback
-`f449756`/`98a2810`. Classic Mundo is the latest explicit visual priority;
-preserve its refined throws and native mechanics while replacing the body.
-After those tasks, refill with Cú Chulainn/Achilles signature work and the
-remaining new-character list, while also doing Skellington entrance feasibility.
-The Boris motion proposals are reviewed but intentionally uninstalled. The
-pending Lick upward target and A-move slot questions are not authorization for
-ambiguous gameplay changes; clear independent work continues. Preserve explicit
-source/proxy labels, matched source/export sets and manual gates. Continue
-subsequent kit/animation/visual/presentation passes after signature mechanics;
-no baseline or single build closes the remaining development work.
+Agent work: `/root/gengar` owns Mises's first original physical-book NeutralB
+and finite UpB hop; `/root/mundo` owns Achilles's captured charge/reflect/anger
+checks followed immediately by spear jabs/tilts. Parent owns shared notes,
+review, heavy turns and commits. Skellington study2dff075 and Gengar/Boris motion
+proposals remain exploratory and uninstalled. Classic Mundo, Zangief, Rodman,
+Scorpion/Sub-Zero and Cú signature/visual passes have current offline captures
+linked above and in their validation documents. Follow remaining new-character
+specials, coherent A/throw groups, motion/visual refinement and presentation in
+successive rolling passes. Missing live acceptance does not stop those groups.
+Pending Lick upward target, Gengar punch slots/element and Boris slot choices
+remain ambiguous; preserve existing gameplay until resolved. Do not duplicate
+the finished separate Cú visual task or old worker jobs.
 
 For each implemented task, add changed files, verification, source commit,
 remaining manual checks, and the next action here. Keep verbose logs and

@@ -1,13 +1,400 @@
 {
-  "schema": "achilles-source-export-v1",
-  "source": "gamekorp CC0 warrior OBJ/diffuse plus original spear/shield props",
+  "schema": "achilles-signature-source-export-v2",
+  "source": "Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions",
   "source_lock_sha256": "39a7a69ad1b3a3f20f1a6cfa11c94566e4e4d960d8bc2b31fda50dc2e56233ad",
-  "blend_sha256": "629f1a29096b9b00ca2e5d126b26b84db2f448164da831c0af0af9648a7da555",
+  "blend_sha256": "23b3e1b699b63ad50d414560d5f954776caae301a463669b57c17dd0f472cda1",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "7b5fbc1e72d8159ad78e0bfdb59aacb35d7af7ab872331b17f99ee475a6490ac",
   "character_sha256": "f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7",
   "triangles": 2383,
   "model_bytes": 165520,
+  "original_baseline_scene_sha256": "629f1a29096b9b00ca2e5d126b26b84db2f448164da831c0af0af9648a7da555",
+  "original_baseline_model_exact": true,
+  "geometry": {
+    "spear": {
+      "hitboxes": [
+        {
+          "center": [
+            -358,
+            6,
+            -60
+          ],
+          "radius": 46
+        },
+        {
+          "center": [
+            -241,
+            1,
+            -43
+          ],
+          "radius": 98
+        },
+        {
+          "center": [
+            -66,
+            -5,
+            -13
+          ],
+          "radius": 98
+        },
+        {
+          "center": [
+            110,
+            -12,
+            16
+          ],
+          "radius": 98
+        }
+      ],
+      "unscaled_local_spheres": [
+        {
+          "center": [
+            -358,
+            6,
+            -60
+          ],
+          "radius": 43
+        },
+        {
+          "center": [
+            -241,
+            1,
+            -43
+          ],
+          "radius": 93
+        },
+        {
+          "center": [
+            -66,
+            -5,
+            -13
+          ],
+          "radius": 93
+        },
+        {
+          "center": [
+            110,
+            -12,
+            16
+          ],
+          "radius": 93
+        }
+      ],
+      "continuous_shaft": {
+        "axis": [
+          0.9854243653245939,
+          -0.03791696289409642,
+          0.1658346289214327
+        ],
+        "axis_origin": [
+          -328.3333333333333,
+          4.666666666666667,
+          -57.666666666666664
+        ],
+        "radial_bound": 5.090821312753566,
+        "axial_min": -0.4406978874101579,
+        "axial_max": 533.7134752083683,
+        "continuous_surface_proof": "Every convex source-shaft point has axial distance<=L/6 from one of3centers and radial distance<=r; radius>=hypot(L/6,r)+packing margin"
+      },
+      "actual_hand_local_grip_native": [
+        0.096527099609375,
+        -7.970592021942139,
+        -2.396015167236328
+      ],
+      "hand_joint_to_shaft_grip_native": 8.323493519183732,
+      "hand_engine_id": 16,
+      "native_radius_default_size_baked_once": 1.0499999523162842,
+      "optional_size": "Native Size.fix_size_ scales the script radius once; actor and offsets use full native world transforms"
+    },
+    "shield": {
+      "center": [
+        -32,
+        -36,
+        10
+      ],
+      "radius": 97,
+      "engine_joint": 10,
+      "native_size": "Unscaled hand-local; actual native gmCollisionTestSphere uses parts.vec_scale",
+      "front_plane": "Actual source-facing normal audited on every active brace/recoil frame",
+      "reflect_kind": "NONE, ordinary reflectability",
+      "overload_damage": 80
+    },
+    "default_actor_size": 1.0499999523162842,
+    "native_attribute_offset": 1160,
+    "spear_maximum_outside_native": -3.043731240419362,
+    "shield_maximum_outside_native": -2.8136583529897052,
+    "maximum_boot_delta_native": 1.1361648472873471
+  },
+  "animations": {
+    "SPEAR_WIND_GROUND": {
+      "action": "ACHILLES_SPEAR_WIND_GROUND",
+      "report": {
+        "action": "ACHILLES_SPEAR_WIND_GROUND",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1588,
+        "sha256": "5faa253855a5ee2984b376c2a34fe7da80f53e2a38dad26eebba7d35f4cbb31b",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "SPEAR_WIND_AIR": {
+      "action": "ACHILLES_SPEAR_WIND_AIR",
+      "report": {
+        "action": "ACHILLES_SPEAR_WIND_AIR",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2284,
+        "sha256": "eafcb8a8f6cabb5a2d962d90d922c30ebe9e26b203ef2b206143cc7f2814cf33",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "SPEAR_HOLD_GROUND": {
+      "action": "ACHILLES_SPEAR_HOLD_GROUND",
+      "report": {
+        "action": "ACHILLES_SPEAR_HOLD_GROUND",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "6eeb6d19f7b770bcaaf8497109e703b90499f001039bea530785e5243889e7a7",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "SPEAR_HOLD_AIR": {
+      "action": "ACHILLES_SPEAR_HOLD_AIR",
+      "report": {
+        "action": "ACHILLES_SPEAR_HOLD_AIR",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "6551dfc7c00002f6e557ebf1e20b33c3131d52a9f9f68f341f05e5eb017b12c3",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "SPEAR_RELEASE_GROUND": {
+      "action": "ACHILLES_SPEAR_RELEASE_GROUND",
+      "report": {
+        "action": "ACHILLES_SPEAR_RELEASE_GROUND",
+        "source_start": 0.0,
+        "source_end": 32.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 32,
+        "source_duration_ticks": 32.0,
+        "retimed": false,
+        "samples": 33,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4620,
+        "sha256": "ddec1f80b05e7b53061154bf1088812ee4af63205d55a1e7443bb4feed97894a",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          10
+        ]
+      ]
+    },
+    "SPEAR_RELEASE_AIR": {
+      "action": "ACHILLES_SPEAR_RELEASE_AIR",
+      "report": {
+        "action": "ACHILLES_SPEAR_RELEASE_AIR",
+        "source_start": 0.0,
+        "source_end": 32.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 32,
+        "source_duration_ticks": 32.0,
+        "retimed": false,
+        "samples": 33,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4696,
+        "sha256": "f2ec00721ca7bbc233e4181a7705aa539b5b66a130be9aa298099fd720fbf45c",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          10
+        ]
+      ]
+    },
+    "SHIELD_GROUND": {
+      "action": "ACHILLES_SHIELD_GROUND",
+      "report": {
+        "action": "ACHILLES_SHIELD_GROUND",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3680,
+        "sha256": "94425a09caab0a931f1d8c808126f4c50531874b7726a054b97fc925951cc555",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "REFLECT_ON",
+          6
+        ],
+        [
+          "REFLECT_OFF",
+          26
+        ]
+      ]
+    },
+    "SHIELD_AIR": {
+      "action": "ACHILLES_SHIELD_AIR",
+      "report": {
+        "action": "ACHILLES_SHIELD_AIR",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3784,
+        "sha256": "49cce30bd86efcd979564f178d27ce3207f76c3d32b5a98f6b289aa67f0b69f8",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "REFLECT_ON",
+          6
+        ],
+        [
+          "REFLECT_OFF",
+          26
+        ]
+      ]
+    },
+    "SHIELD_REACT_GROUND": {
+      "action": "ACHILLES_SHIELD_REACT_GROUND",
+      "report": {
+        "action": "ACHILLES_SHIELD_REACT_GROUND",
+        "source_start": 0.0,
+        "source_end": 16.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 16,
+        "source_duration_ticks": 16.0,
+        "retimed": false,
+        "samples": 17,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2576,
+        "sha256": "5f400d7d6b4448c0bb17916785ce20dcaa0468ab5a5b01b3d978678f33476ffa",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "REFLECT_ON",
+          0
+        ],
+        [
+          "REFLECT_OFF",
+          8
+        ]
+      ]
+    },
+    "SHIELD_REACT_AIR": {
+      "action": "ACHILLES_SHIELD_REACT_AIR",
+      "report": {
+        "action": "ACHILLES_SHIELD_REACT_AIR",
+        "source_start": 0.0,
+        "source_end": 16.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 16,
+        "source_duration_ticks": 16.0,
+        "retimed": false,
+        "samples": 17,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2576,
+        "sha256": "f4b6f62133435bd2954654a5cb585b0c5d3899e519548fb0b0b8b39e9eb6da67",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "REFLECT_ON",
+          0
+        ],
+        [
+          "REFLECT_OFF",
+          8
+        ]
+      ]
+    }
+  },
+  "inherited_native_idle_unchanged": true,
+  "original_diagnostic_action_unchanged": true,
+  "custom_signature_mechanics_implemented": true,
+  "live_gameplay_verified": false,
   "import_report": {
     "original_vertices": 2768,
     "original_triangles": 4848,
@@ -107,6 +494,25 @@
       "shield_reflector_implemented": false
     }
   },
-  "custom_signature_mechanics_implemented": false,
-  "live_gameplay_verified": false
+  "source_game_motion_supplied": false,
+  "generated_text_hash_mode": "lf_normalized",
+  "generated_files": {
+    "main.bin": "7b5fbc1e72d8159ad78e0bfdb59aacb35d7af7ab872331b17f99ee475a6490ac",
+    "character.bin": "f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7",
+    "achilles.blend": "23b3e1b699b63ad50d414560d5f954776caae301a463669b57c17dd0f472cda1",
+    "moves_data.asm": "ad1b3796cfd914ee6076b2a07bfb864bc903ea18fb289370cd14372d3e0f77c7",
+    "animation_sources.json": "b304980787a6202abe4e1daba072bdcbea1270ff575a228a63b0698f9ff01dd1",
+    "main_reqlist.txt": "a6d9d54aee56be4ef8a22299b40a8f58d5716292bbc381eeb87513a50f40d90d",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "animations/SPEAR_WIND_GROUND.bin": "5faa253855a5ee2984b376c2a34fe7da80f53e2a38dad26eebba7d35f4cbb31b",
+    "animations/SPEAR_WIND_AIR.bin": "eafcb8a8f6cabb5a2d962d90d922c30ebe9e26b203ef2b206143cc7f2814cf33",
+    "animations/SPEAR_HOLD_GROUND.bin": "6eeb6d19f7b770bcaaf8497109e703b90499f001039bea530785e5243889e7a7",
+    "animations/SPEAR_HOLD_AIR.bin": "6551dfc7c00002f6e557ebf1e20b33c3131d52a9f9f68f341f05e5eb017b12c3",
+    "animations/SPEAR_RELEASE_GROUND.bin": "ddec1f80b05e7b53061154bf1088812ee4af63205d55a1e7443bb4feed97894a",
+    "animations/SPEAR_RELEASE_AIR.bin": "f2ec00721ca7bbc233e4181a7705aa539b5b66a130be9aa298099fd720fbf45c",
+    "animations/SHIELD_GROUND.bin": "94425a09caab0a931f1d8c808126f4c50531874b7726a054b97fc925951cc555",
+    "animations/SHIELD_AIR.bin": "49cce30bd86efcd979564f178d27ce3207f76c3d32b5a98f6b289aa67f0b69f8",
+    "animations/SHIELD_REACT_GROUND.bin": "5f400d7d6b4448c0bb17916785ce20dcaa0468ab5a5b01b3d978678f33476ffa",
+    "animations/SHIELD_REACT_AIR.bin": "f4b6f62133435bd2954654a5cb585b0c5d3899e519548fb0b0b8b39e9eb6da67"
+  }
 }

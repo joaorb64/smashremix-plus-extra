@@ -1,16 +1,18 @@
-# Achilles — first native baseline
+# Achilles — acquired warrior with charging spear and shield
 
 The package uses gamekorp's acquired **CC0 Achilles warrior mesh and diffuse**,
 fitted to the unchanged native26 Captain skeleton. Spear/right hand and round
-shield/left hand are original geometry added here. Visible props do not add
-weapon hitboxes or projectile reflection. Combat and gameplay animation remain
-the inherited native baseline; no source rig or animation was supplied.
+shield/left hand are original geometry added here. Owned charge/brace/recoil
+Actions match actual packed weapon bounds. Outgoing damage-linked strength,
+temporary per-actor red anger and native projectile reflection are implemented;
+captured build and manual acceptance are recorded separately in validation.
+No source rig or animation was supplied.
 
-| Feature | Current baseline | Required next pass |
+| Feature | Current signature group | Subsequent pass |
 | --- | --- | --- |
-| Damage behavior | Native damage behavior; no custom anger effect | Stronger and visibly angrier/redder at higher damage |
-| Neutral B | Inherited Captain punch | Charging spear strike |
-| Down B | Inherited Captain kick | Shield projectile reflection |
+| Damage behavior |50/100/150% →1.1/1.2/1.3 outgoing melee/throw damage and red color1 tiers | Manual balance/appearance |
+| Neutral B |12tick wind, hold up to60, three spear damage bands | Manual feel/edge transitions |
+| Down B | Finite native NONE-type reflector/one recoil, ordinary overload | Manual projectile matrix |
 | A attacks | Inherited Captain attacks | Marth Melee feel adapted to a spear |
 | Up B and throws | Inherited native recovery/throws | Character-specific animation refinement |
 
@@ -39,12 +41,13 @@ The original diffuse is resized to 128x128 and split into 16 tiles of 32x32,
 preserving UV sampling by clipping geometry at tile boundaries. Each tile is
 2048 bytes in RGBA16, within native TMEM.
 
-`animation_sources.json` records inherited gameplay and the separate
+`animation_sources.json` records ten owned signature Actions, inherited remaining gameplay and the separate
 `ACHILLES_ARTICULATION_CHECK` source Action, which is an offline diagnostic and
 not a gameplay override. `profile.json` fixes the native skeleton. Matched
 main/model binaries, dependency lists, config offsets and source hashes are
-installed together. Package-owned Falcon hooks keep inherited effects selecting
-loaded native resources; they do not implement Achilles's signature moves.
+installed together. Package-owned Falcon hooks keep remaining inherited effects
+selecting loaded native resources; owned Neutral/Down B use their own physical
+weapon/reflector scripts. Native Idle and the original diagnostic remain exact.
 
 ## Reproduce and acceptance
 
@@ -54,7 +57,9 @@ explicit once via `scripts/heavy_resource.py` around
 `scripts/achilles_pipeline.py --create`; it refuses to overwrite an authored
 scene. Later exports read the saved scene without recreating or changing it.
 Use `scripts/build-achilles.ps1` for a serialized scoped export/build, or
-`-SkipExport` to compile the existing matched pair. Do not nest resource wrappers.
+`-SkipExport` to compile the existing matched18file set. Candidate export uses
+`--source-scene <saved.blend> --stage-only`, followed by strict
+`--install-staged <reviewed/staged>`. Do not nest resource wrappers.
 
 See `docs/achilles-validation.md` for the exact captured candidate. Offline
 checks and the source preview do not establish gameplay acceptance. User-operated
@@ -66,6 +71,5 @@ hand/weapon alignment need a later pass. Current native costume slots share the
 first visual. Menu portrait/nameplate/stock art, announcer, authentic voice,
 taunt, entrance/victory and costume colors are placeholders or pending. Standard
 donor voice attributes and crowd chant are muted in config; special effects and
-their audio remain inherited until their custom passes. Implement the required
-damage strength/anger, reflection and charging spear mechanics with matching
-animations, then refine A attacks/throws and presentation.
+their audio remain inherited until their custom passes. Spear jab/tilt A attacks
+are the next coherent group, followed by remaining attacks/throws and presentation.
