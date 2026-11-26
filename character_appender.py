@@ -15,6 +15,7 @@ from smashremix_extra.smashremix.kirbyshared import kirby_shared
 from smashremix_extra.smashremix.charenvcolor import (
     omit_unselected_gengar_hooks, omit_unselected_gengar_integrations,
 )
+from smashremix_extra.smashremix.pokemonannouncer import restore_native_throw_damage
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
@@ -283,6 +284,11 @@ class CharacterAppender:
         self._patch_stage_asm()
         self._patch_toggle_asm()
         omit_unselected_gengar_integrations(Path('src'), self.char_folders)
+        announcer_path = Path('src/PokemonAnnouncer.asm')
+        announcer_source = announcer_path.read_text(encoding='utf-8')
+        patched_announcer = restore_native_throw_damage(announcer_source)
+        if patched_announcer != announcer_source:
+            announcer_path.write_text(patched_announcer, encoding='utf-8')
 
     def _patch_src_paths(self, original_size):
         # main.asm
