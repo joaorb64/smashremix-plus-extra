@@ -1,5 +1,62 @@
 # Scorpion actual MK4 source replacement validation
 
+## Original punch/kick A group — source/packed review passed, uninstalled
+
+The fresh editable `artifacts/scorpion/attacks-20261126/v3/scorpion-attacks.blend`
+has SHA-256 `e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68` and
+adds seven original Actions: a finite left/right punch chain, three roundhouse
+forward-tilt heights, crouching uppercut and low footsweep. The actual
+[publisher manual](https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf)
+was inspected at readable resolution: printed page14 describes high/low punch
+and kick; page16 identifies the crouching uppercut and spinning roundhouse /
+footsweep. The pinned PDF hash is recorded below; reviewed spreads are
+`research/mk4-manual/basic-moves-08.png` and `basic-moves-09.png` under ignored
+Scorpion artifacts. These are newly authored Smash motions and reversible
+tunings; no source-game animation or timing import is claimed.
+
+First-pass durations/contact ticks are jab1 `20 / 4–6`, jab2 `26 / 6–9`,
+roundhouse `32 / 10–13`, uppercut `32 / 8–12`, footsweep `34 / 10–13`.
+The first jab restores the exact saved stance at tick12 for its second-punch
+chain. Native integration will disable both inherited third/rapid jab routes.
+All nine preexisting Actions, the eight accepted special BINs, source mesh /
+materials / native rig / profile, spear geometry/tuning, callout and tested
+special runtime remain unchanged. The installed canonical source is still
+the prior signature scene until the complete new matched stage is accepted.
+
+Rejected v1 exposed a nominal bone-Y IK assumption: the actual fixed shin /
+ankle helper contributes `0.0112838` radians and `2.15145` native units of
+transverse offset. The A-only helper now aims the real rest endpoint vector,
+preserving all link lengths/scales. Rejected v2 then proved that the sweep's
+absolute ankle height ignored the selected stance's pitched toe/heel cloud;
+the whole boot penetrated by `12.2671` native units relative to its baseline.
+V3 carries the actual saved boot ankle/orientation plus10mm clearance. Its
+other six new Action curves and BINs are exact to v2; both failures remain.
+
+Independent decoded checks pass with maximum support-sole error `0.586976`
+native units against the unchanged2-unit bound, minimum boot difference
+`−0.229068`, fixed-link component error `0.125`, and all stance/chain joins.
+Actual body vertices derive the local sphere bounds: left fist35, right fist34,
+right boot55 native units, with default actor size baked into radius once.
+The direct saved-source audit evaluates every integer frame without preview
+pose reconstruction: all741 actual faces accounted, maximum source/native
+vertex difference `1.45857` native units within accumulated local packing
+bounds, and active source fist/boot sphere margin at least `4.1911` units.
+
+All seven full packed side sequences and both angled punch sequences were
+reviewed. Their deterministic previews verify all741 faces, maximum bone
+matrix error `8.34e−7`, vertex error `.0003675` native units, repeated-order
+error zero and minimum side camera margin `24.37px`. Nine labeled GIFs and
+contact sheets are under `attacks-20261126/v3/`; the exact raw PNG, manifest,
+derived-frame, model/profile/helper and GIF hashes are in
+`packed-attacks-side-verified-gifs.json` and
+`packed-jabs-three-quarter-verified-gifs.json`. Motion runs at the actual
+60-tick source rate,1x, with a labeled terminal hold. It is not game footage.
+
+Strict15-clip export/install, captured input/parser/physical-volume and finite
+jab-route checks, old38 regression checks, complete17-resource/voice/boot audit
+and user-operated gameplay remain separate gates. This source checkpoint does
+not install canonical Actions or claim native gameplay acceptance.
+
 ## Current spear lifecycle correction — captured verification passed
 
 The existing Neutral B has eight new captured lifecycle regression cases,

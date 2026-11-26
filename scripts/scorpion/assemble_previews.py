@@ -11,7 +11,10 @@ from scripts.scorpion.source_contract import sha
 
 TITLES={'USP_GROUND':'Scorpion Up B: Teleport Punch','USP_AIR':'Scorpion Up B: Teleport Punch',
         'DSP_GROUND':'Scorpion Down B: Flame Breath','DSP_AIR':'Scorpion Down B: Flame Breath',
-        'FALL_SPECIAL':'Scorpion: Helpless fall','LANDING_SPECIAL':'Scorpion: Landing'}
+        'FALL_SPECIAL':'Scorpion: Helpless fall','LANDING_SPECIAL':'Scorpion: Landing',
+        'JAB_1':'Jab 1: Left punch','JAB_2':'Jab 2: Right punch',
+        'FTILT_HIGH':'Forward tilt: High roundhouse','FTILT':'Forward tilt: Roundhouse','FTILT_LOW':'Forward tilt: Low roundhouse',
+        'UTILT':'Up tilt: Uppercut','DTILT':'Down tilt: Footsweep'}
 
 
 def main():
@@ -26,7 +29,7 @@ def main():
             original=Path(row['path']);image=Image.open(original).convert('RGB');canvas=Image.new('RGB',(image.width,image.height+70),(17,23,36));canvas.paste(image,(0,0));draw=ImageDraw.Draw(canvas)
             variant='Ground' if slot.endswith('GROUND') else 'Air' if slot.endswith('AIR') else ''
             lines=[f'Verified packed body | {variant} {view}',
-                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Owned animation / engine travel pending',
+                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Original punch/kick animation study' if slot.startswith(('JAB_','FTILT','UTILT','DTILT')) else 'Owned animation / engine travel pending',
                 'NOT game footage | 60-tick source, 1x']
             for i,line in enumerate(lines):draw.text((8,image.height+3+21*i),line,font=font,fill=(180,198,220))
             path=packet/original.name;canvas.save(path);record=dict(row,path=str(path),raw_render_path=str(original),raw_render_sha256=sha(original));records.append(record);sources.append(dict(path=str(original),sha256=sha(original),frame=row['frame']))
@@ -40,6 +43,7 @@ def main():
         profile='extra_characters/Scorpion/profile.json',body='extra_characters/Scorpion/character.bin').items()}
     (folder/(a.review_name+'-verified-gifs.json')).write_text(json.dumps(dict(outputs=outputs,render_manifest_sha256=sha(manifest),native_geometry_proof=proof,
         candidate_sha256=raw['candidate_sha256'],helper_and_body_hashes=hashes,source_fps=60,speed=1,terminal_hold_ms=450,game_footage=False,
+        actual_geometry_projection=raw['actual_geometry_projection'],
         body_travel_and_invisibility_not_simulated=True,flame_kinematics_study_not_compiled_weapon_footage=True),indent=2)+'\n')
     print(json.dumps({k:v['path'] for k,v in outputs.items()}))
 
