@@ -8,11 +8,12 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` owns Scorpion's separate spear-lifecycle audit/fix following
-  the complete new-special checkpoint866377a. Preserve the actual MK4 body,
-  rig/profile, all eight clips/projectile/tuning/callout and reviewed Up/Down kit.
-  Reproduce old NeutralB lifecycle behavior before any change, then fix only
-  concrete counterexamples in a separate checkpoint. Keep the local
+- `/root/gengar` owns Scorpion's A group after stable spear fix24c6f61:
+  two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
+  sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
+  and motion are original Smash adaptations. Preserve actual body/rig/profile,
+  all eight special clips, projectile/tuning/callout and tested special runtime.
+  No new A source is installed yet. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` now owns Sub-Zero: first a bounded captured NeutralB lifecycle
@@ -21,12 +22,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Achilles recovery/throws are checkpointed at7f01b6a and ownership is released.
   Bounded lifecycle fix is checkpointed at ef4160b. It preserved all11 generated
   source files/profile and passed25 focused checks/6 owned resources/Freeze/boot.
-  The worker immediately continues with Slide and physical rising recovery;
-  no new source assets are installed for those yet. Six new Actions exist in
-  ignored source versions. Retention-only v2 passed full readback after v1 lost
-  four zero-user materials. Visual v3 improves Slide/raised palm; remaining three
-  packed Slide poses reach floor delta-2.07913native (bound-2). Worker refines
-  clearance and fixes contact-camera palm clipping before full/packed review.
+  V4 Slide/rising-palm/airwhiff/fall/landing is reviewed and installed from
+  `artifacts/subzero/exports/20261126-212824-122615/staged`:19 generated outputs,
+  nine total clips and old three/body/profile/ice exact. All original source
+  IDs/shaders survive; floor delta-1.857208 and maxsole1.856818native pass2-unit
+  bounds. All full five GIFs/12 actual packed views/32tiles/40px camera proof
+  pass. Source v1 material-purge/v2-v3 floor/camera failures remain preserved.
+  Fresh scoped build214216-883973 is active;38 captured checks/12 resources and
+  native Freeze/boot gates are pending. Source/main/runtime/test inputs frozen.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -36,6 +39,15 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion spear `24c6f61`:** valid first0/terminal0, own-kind/action/callback
+  guards and once-owned cleanup, with native NEWstatus cleanup and synchronous
+  retract handle/voice preserved. Old eight-case fixture has12 real failing
+  subcases; same fixture passes after correction. Capture213312-530147 passes38
+  checks (17special+13spear+8lifecycle),10 resources/eight bindings/voice/boot.
+  ROM SHA4565835fe6fab482064473c1d45d8b2c50c2aa9a6eff2bb98309ec9f5e172fd0,
+  fighter0x4D, CRC000709D8/6929CDE7. Source/body/eight clips/tuning and Up/Down
+  code remain exact; explicit single-file reference ledger and4 corruption
+  guards pass. Generated flame EOF whitespace is fixed on the necessary restage.
 - **Scorpion specials `866377a`:** matched UpB directional teleport-punch and
   DownB finite native flame puffs, owned helpless/landing. Thirty captured checks
   (17special+13spear),10 exact resources/eight bindings, authentic voice and
@@ -138,8 +150,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Sub-Zero lifecycle/specials and
-Scorpion teleport/flame are active; then remaining Mundo/Rodman/
+and presentation in list order when slots free. Sub-Zero specials and Scorpion
+A moves are active; then remaining Mundo/Rodman/
 Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
