@@ -1,6 +1,6 @@
 # Character priorities
 
-User notes from November 25, 2026. These are grouped by character, not a newly
+User notes from November 25–26, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
 
@@ -41,7 +41,8 @@ turning every suggestion into a fixed specification.
   November 26 source pass installs the four exact pinned NFL Blitz 2000 arcade
   atlas sets, matching stock palettes and valid CSS/team routes. Front/side
   lineup inspected; 19 focused checks and all 29 source hashes pass. Geometry,
-  rig and 86 Actions are preserved. Full scoped build/validation is underway;
+  rig and 86 Actions are preserved. Scoped build and all ten verification
+  groups pass (77 resources and 18 captured gameplay checks);
   manual costume cycling remains pending. See [uniform notes](extra_characters/Blitz/UNIFORMS.md).
 
 ## Boris
@@ -66,6 +67,26 @@ The user likes the character as he is. Preserve what is working.
   synthetic Windows speech using Microsoft Mark. These are the sources recorded
   in [the package audio manifest](extra_characters/Skellington/audio_sources.json),
   rather than a movie audio extraction. No voice replacement was requested.
+
+## Dr. Mundo
+
+- [ ] **Use classic, pre-rework Mundo as the main costume.** Follow the user's
+  four supplied November 26 reference images, especially the older model in
+  photos 2 (left) and 4: exaggerated purple muscles, spiky black hair, a large
+  goofy face and tongue, torn white clothing, dark shorts and chunky footwear.
+  Favor the older cartoony proportions and personality over the current modern
+  League model. **Omit the syringe in his back.** Find suitable classic source
+  mesh/textures before replacing the current actual-source model; preserve his
+  native rig, authored Actions and matched exports.
+- [ ] **Optional modern alternate costume.** Keep the current modern look as an
+  alternate only if straightforward. Classic Mundo is the required main look;
+  the alternate is a convenience, not a prerequisite.
+- [ ] **Make the cleaver throw read as a natural one-arm throw.** User feedback:
+  both arms moved, while the arm holding the cleaver did not make a convincing
+  throwing action. Give that arm a readable windup, forward release and
+  follow-through; keep the other arm's balance motion restrained. Review both
+  ground and air animations and preserve projectile timing/mechanics unless a
+  specific synchronization correction is needed. Live review remains manual.
 
 ## Working style
 

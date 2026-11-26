@@ -232,9 +232,12 @@ def audit(rom_path, symbols_path, export_report, profile_path, identity_dir, out
         sprites=target(main,profile['engine']['attribute_offset']+0x340)
         stock=_read_sprite(model,target(main,sprites));bitmap=_read_bitmap(model,stock['bitmap'])
         rows=_unpack4(model[bitmap['buf']:],bitmap['w_img'],bitmap['w'],bitmap['h'])
+        external=chain(main,resources['main.bin']['external_chain_head'])
+        if sprites+4 not in external or resources['main.bin']['dependencies'][external.index(sprites+4)]!=file_ids[3]:
+            raise ValueError('Stock palette array is not a relocated Blitz character dependency')
         palettes=target(main,sprites+4);stock_reports=[]
         for costume in range(4):
-            palette=target(main,palettes+costume*4)
+            palette=target(model,palettes+costume*4)
             colors=struct.unpack_from('>16H',model,palette)
             actual=[colors[index] for row in rows for index in row]
             with Image.open(processed_package/f'stock_icon_{costume}.png') as source:

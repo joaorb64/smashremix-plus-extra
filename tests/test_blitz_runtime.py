@@ -346,7 +346,12 @@ class BlitzCompiledTests(unittest.TestCase):
         fire = self.label('Football', 'fire_')
         profile = load_profile(PACKAGE / 'profile.json')
         main = bytes(self.table[self.rom.word(self.own_struct)].extract('data'))
-        own_size = struct.unpack_from('>f', main, len(main) - 0x348)[0]
+        # Main can append resident custom dependencies beyond FTAttributes.
+        # Read the actual compiled FTData.o_attributes, never infer its start
+        # from the resource's tail (which would read walk length as size).
+        own_attributes = self.rom.word(self.own_struct + 0x60)
+        self.assertEqual(own_attributes, profile['engine']['attribute_offset'])
+        own_size = struct.unpack_from('>f', main, own_attributes)[0]
         model = bytes(self.table[self.rom.word(self.own_struct + 0xC)].extract('data'))
         radius = struct.unpack_from('>H', model, self.md['FOOTBALL_PROJECTILE_ATTRIBUTES'] + 0x24)[0]*.5
         kirby = bytes(self.table[0xE5].extract('data'))

@@ -76,3 +76,18 @@ Manual checks remain: all four C-button/cycled costumes and stock icons; two
 differently dressed fighters; throw/catch/tackle and interruption; damage,
 KO/respawn, CSS costume changes, team mode and Tag Team residency. The user
 operates the emulator.
+
+The final scoped candidate passes all ten verification groups, including 77
+injected resources, 73 animations, all four stock palettes/costume routes,
+18 captured compiled gameplay checks and the actor-uniform selector checks.
+Source scene and InputDelay are unchanged. The audit follows the stock palette
+array's character-resource dependency and reads body scale through the compiled
+FTData attributes pointer; the initial verifier's assumptions were corrected
+without changing the ROM or relaxing trajectory bounds.
+
+Candidate: `artifacts/blitz/builds/20261126-144757-675-Blitz/Blitz.z64`.
+Current scoped fighter ID: `0x4D`.
+SHA-256: `54535be84b14e935d10a7fd385665db543ae0b443cd566f8f4301ac398c88919`.
+Final CIC6103: `FFCC818B 8285117C`.
+Complete proof/logs: `artifacts/blitz/uniforms-20261126/validation-final/`.
+Earlier failed audit logs remain in `validation/`; no live acceptance is claimed.

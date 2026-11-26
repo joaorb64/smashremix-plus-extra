@@ -2,6 +2,13 @@
 
 ## Current state
 
+- November 26 targeted Mundo feedback pass: this chat is recording the user's
+  classic-main/no-back-syringe/optional-modern-alternate direction and refining
+  the existing ground/air cleaver throw. It owns only DrMundo's matched source/
+  export set and its dedicated scripts for this bounded pass; no new workers or
+  rolling queue coordinator are started. The existing coordinator and its
+  Rodman/Boris workers retain their ownership. Shared heavy jobs use the lease;
+  unrelated changes and other chats' processes are preserved.
 - November 26 queue resumed in coordinator thread
   `01a2161a-7400-7bb2-b1f7-e4958e19e140`. Git started clean at `0138964`;
   no prior character worker or Blender/Python/build process was running, and
@@ -11,8 +18,8 @@
   `/root/gengar` completed the extra red Lick structure correction and preview;
   its restrained leg/locomotion pass and full build are also verified. That
   worker completed Blitz's reviewed team-uniform source pass and is rolling
-  to Boris kick preview proposals. Coordinator handles the pending full Blitz
-  build/validation and shared integration while both worker passes continue.
+  to Boris kick preview proposals. Full Blitz build/validation now passes;
+  coordinator handles shared integration while both worker passes continue.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
   Lick's upward target and permission to choose punch/kick slots are pending;
@@ -80,8 +87,16 @@ stock palettes and bounded CSS/team routes are installed. Nineteen focused
 uniform/compiled-selector/transactional/identity checks pass, including both
 orders of the optional Gengar render hook. All 29 pinned source files verify
 locally; three missing original motion files were fetched with their existing
-hashes, no dependency installation. Full matched export/scoped build is running
-under the coordinator; ROM/captured validation remains explicitly pending.
+hashes, no dependency installation. Source checkpoint `70fe4e7`. Full matched
+export/scoped build and all ten final verification groups pass, including 77
+resources, 73 animations, four stock palettes/routes and 18 compiled gameplay
+checks. Two stale verifier assumptions (palette resource and attributes offset)
+were corrected with the original trajectory bounds retained; no ROM or gameplay
+changes were needed. ID `0x4D`, candidate
+`artifacts/blitz/builds/20261126-144757-675-Blitz/Blitz.z64`, SHA-256
+`54535be84b14e935d10a7fd385665db543ae0b443cd566f8f4301ac398c88919`,
+CRC `FFCC818B 8285117C`. Final audit: `validation-final/` under the uniform
+evidence folder. Manual costume/menu/gameplay gates remain open.
 See extra_characters/Blitz/UNIFORMS.md. The free worker moves to Boris kick
 proposals without changing installed gameplay before the pending clarification.
 
