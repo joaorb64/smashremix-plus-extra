@@ -2,6 +2,21 @@
 
 ## Current state
 
+- Active queue review, November 26: `/root/mundo` owns Zangief's real native
+  SPD/Double Lariat pass and subsequent acquired-mesh joint repair.
+  Corrected matched export `20261126-153501-396993` passes exact packed
+  grab/arm/fist coverage; scoped compiled-callback build is running under the
+  single heavy lease. Actor-only SPD/lariat previews are in
+  `artifacts/zangief/signatures/`. They expose existing rigid-cut shoulder/
+  elbow gaps, so the visual pass remains actionable after the mechanics
+  checkpoint. `/root/gengar` owns classic Mundo. Actual patch11.11 source and
+  textures are acquired, with112 back-syringe faces omitted. Static fitv3
+  restores the classic silhouette but inherited WALK/RUN/JUMP/FALL previews
+  expose real rigid-cut gaps up to0.8m. It is rejected for installation;
+  canonical remains the verified modern source/one-arm throw set. Native
+  matrix playback parity passes, so these are source-fitting faults, not a
+  preview decoder issue. Both workers are refining their own source geometry;
+  original profiles and canonical Scenes remain preserved.
 - November 26 targeted Mundo feedback pass is complete offline and its source/
   heavy-job ownership is released. Classic-main/no-back-syringe/optional-modern-
   alternate direction is recorded in CHARACTER_PRIORITIES.md; the current

@@ -1,0 +1,24 @@
+{
+  "character": "Dr. Mundo",
+  "source_game": "League of Legends",
+  "patch": "11.11",
+  "variant": "Classic pre-rework base",
+  "source_archive": "CommunityDragon extracted Riot game assets",
+  "files": {
+    "drmundo.skn": {
+      "url": "https://raw.communitydragon.org/11.11/game/assets/characters/drmundo/skins/base/drmundo.skn",
+      "bytes": 135186,
+      "sha256": "adeddc0606652e4ebcfda0844db87691e940fde0b02064752869a215d51b8aa3"
+    },
+    "drmundo_base_tx_cm.png": {
+      "url": "https://raw.communitydragon.org/11.11/game/assets/characters/drmundo/skins/base/drmundo_base_tx_cm.png",
+      "bytes": 282940,
+      "sha256": "ec0446b8af9e1d264f737a6e39b7b13c3e62c6ab25b28cad95db1e23b27d7e65",
+      "pixel_size": [
+        512,
+        512
+      ],
+      "rgba_sha256": "6cc701ae3e3eac56dc73908d94efbe4e8f383b650b7d33d5c554ec9864f0c5bc"
+    }
+  }
+}
