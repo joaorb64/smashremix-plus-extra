@@ -1,0 +1,71 @@
+{
+  "status": "actual horse/carriage acquired and source/fitted vehicle-v3 front-side/mounted study reviewed; original human baseline preserved",
+  "horse": {
+    "author": "Quaternius",
+    "source_page": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+    "official_page": "https://quaternius.com/packs/farmanimal.html",
+    "license": "CC0 1.0 Universal as included in this acquired archive",
+    "game": "Independent Farm Animals Pack, June2018; no game-rip claim"
+  },
+  "carriage": {
+    "author": "Lotnik",
+    "source_page": "https://opengameart.org/content/horse-drawn-carriage",
+    "license": "CC0 as primary author page states",
+    "game": "Independent carriage model2011; selected actual wheel/axle/board surfaces adapted into two-wheel open chariot",
+    "source_appearance": "Original wood images unavailable and some legacy image IDs have invalid encoding; no restored-texture claim",
+    "adapted_finish": "Explicit original flat wood/bronze materials; not recovered source pixels"
+  },
+  "files": {
+    "quaternius-farm-animals.zip": {
+      "bytes": 6965696,
+      "sha256": "9ff42b7e2445eaf259e4734c08172637db92e4b59a6145909ac56d946152c39b"
+    },
+    "lotnik-carriage.blend": {
+      "bytes": 767132,
+      "sha256": "abef9d7e1161dd29d47d43772b7ae00f0814b1716a3fdc42c07483e80d6fe8a4"
+    },
+    "farm\\Farm Animals by @Quaternius\\License.txt": {
+      "bytes": 581,
+      "sha256": "551ec32f604f57be7eca26fc6e6331b3c6d765804726ac259bc7891276634353"
+    },
+    "farm\\Farm Animals by @Quaternius\\Blends\\Horse.blend": {
+      "bytes": 975328,
+      "sha256": "decc922bd8d1c1a57d58b7cb3fcfa5a6138bebaab522b8dbc3ca750f7e9790ed"
+    },
+    "farm\\Farm Animals by @Quaternius\\OBJ\\Horse.obj": {
+      "bytes": 32780,
+      "sha256": "7502da70cd962bb421baee1584d2a648a856b24757b16b4a81f85dcbd67f0e4c"
+    },
+    "farm\\Farm Animals by @Quaternius\\OBJ\\Horse.mtl": {
+      "bytes": 424,
+      "sha256": "51e34e46f5444ac40357414c1a60e691d0c9f8c5dd31181330c37c44b37784f7"
+    }
+  },
+  "preserved_warrior_baseline": {
+    "cu_chulainn.blend": {
+      "bytes": 143352,
+      "sha256": "635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b"
+    },
+    "character.bin": {
+      "bytes": 77584,
+      "sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a"
+    },
+    "main.bin": {
+      "bytes": 2000,
+      "sha256": "1af0103edf4105379b4b641cd975fb2be7b19377d65e41970fbc225af24a2cf0"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 1028,
+      "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+    },
+    "profile.json": {
+      "bytes": 27244,
+      "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+    }
+  },
+  "selected_carriage_mesh_derivative": {
+    "path": "artifacts/cu_chulainn/source_props/lotnik-selected-parts.json",
+    "sha256": "71b4df5703c4fc870d03377cf2b5e458a13e92debe172e057ec95e92a8def8b3",
+    "source_saved": false
+  }
+}

@@ -2,6 +2,20 @@
 
 ## Current state
 
+- Rolling queue remains active with two workers: `/root/gengar` owns classic
+  Mundo integration; `/root/mundo` owns Cú Chulainn signatures. Cú's actual
+  CC0 horse/carriage acquisition and vehicle-v3 source fitting are checkpointed
+  separately from incomplete mechanics. Original warrior/rig/idle are preserved;
+  the open two-wheel cart adapts actual carriage parts with newly authored flat
+  finishes. Source Action previews are in
+  `artifacts/cu_chulainn/authoring/signatures-v1/cu-*.gif`. Packed export correctly
+  rejects body collision reaching the leading spear volume; the worker is
+  resolving the actual decoded geometry before installation. Mundo's corrected
+  159-resource bank preserves original donor boot trajectories within0.14 native
+  units in sampled final poses, including TopN size. Ground-guide transition,
+  roll, entry, heavy-throw and timed walk/run renders are reviewed. Corrected
+  shield angular coverage is the last visual gate before matched installation;
+  modern canonical source remains unchanged. Builds are offline evidence only.
 - Refined Zangief final verification passes: capture
   `artifacts/zangief/builds/20261126-162903-154990/`, ROM SHA
   `ec838133c74cefe22d3e506517b4ada46933cc03c7c101d9578dbe06416e03a0`,
