@@ -9,12 +9,13 @@
   moves, animation and polish passes without waiting for a new user prompt
   between pairs. Preserve explicit blocked/manual gates and serialize heavy
   work. New-chat kickoff and takeover rules: docs/agent-coordination.md.
-- App follow-up: ACTIVE heartbeat `continue-character-queue-two-workers`,
-  named "Continue character queue — two workers", attached to the coordinator
-  chat at a 30-minute cadence. It resumes from these files after a run ends;
-  within an active run, worker slots are refilled immediately. Pause or transfer
-  this existing follow-up before moving coordination to a different chat. Pause
-  it when only genuinely blocked/manual gates remain; do not create duplicates.
+- Coordinator ownership moved to the user's new chat "Resume character queue
+  and passes" (`01a2161a-7400-7bb2-b1f7-e4958e19e140`, local host). At the
+  November 26 04:46 UTC ownership check, its queue run was active and waiting
+  for approval in the app. This older chat started no duplicate character jobs.
+  Its heartbeat `continue-character-queue-two-workers` was deleted to avoid a
+  second coordinator. The new chat owns rolling-worker execution and any future
+  follow-up; keep only one coordinator/follow-up for this checkout.
 - Character consolidation: 60e548c. Gengar working checkpoint: 95817f8.
 - Latest user correction: Scorpion and Sub-Zero procedural bodies are rejected.
   Visual replacement now takes priority over additional moves. Scorpion uses
