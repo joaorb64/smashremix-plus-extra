@@ -21,9 +21,15 @@ def main():
     p.add_argument('--output-dir',type=Path,required=True)
     p.add_argument('--contacts-only',action='store_true',help='Audit all32 packed poses, render four decisive contacts only')
     p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
+    p.add_argument('--only-slots',help='Comma-separated subset of prepared actual packed clips')
+    p.add_argument('--ground-guide',action='store_true',help='Draw a non-occluding authorZ0 grid to review native boot contact')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);source=args.blend.resolve();source_hash=hashlib.sha256(source.read_bytes()).hexdigest()
     bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig']
     profile_path=args.profile;profile=load_profile(profile_path);poses=json.loads(args.poses.read_text())
+    if args.only_slots:
+        wanted=args.only_slots.split(',')
+        if any(slot not in poses['clips'] for slot in wanted):raise ValueError('Requested packed review clip missing')
+        poses['clips']={slot:poses['clips'][slot] for slot in wanted}
     if hashlib.sha256(profile_path.read_bytes()).hexdigest()!=poses['profile_sha256']:raise ValueError('Inherited poses use different native rig profile')
     rig.animation_data.action=None
     for track in rig.animation_data.nla_tracks:track.mute=True
@@ -98,6 +104,17 @@ def main():
     scene.render.threads_mode='FIXED';scene.render.threads=2;scene.render.resolution_x=384;scene.render.resolution_y=384;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.view_settings.view_transform='Standard'
     scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.025,.035,.05,1)
+    if args.ground_guide:
+        material=bpy.data.materials.new('Offline_native_ground_guide');material.use_nodes=True;nodes=material.node_tree.nodes;nodes.clear()
+        emission=nodes.new('ShaderNodeEmission');emission.inputs['Color'].default_value=(.12,.20,.26,1)
+        material.node_tree.links.new(emission.outputs[0],nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
+        lines=[];span=4
+        for step in range(-8,9):
+            amount=step*.5;lines.extend((((-span,amount,0),(span,amount,0)),((amount,-span,0),(amount,span,0))))
+        curve=bpy.data.curves.new('Offline_ground_Z0','CURVE');curve.dimensions='3D';curve.bevel_depth=.002
+        for a,b in lines:
+            spline=curve.splines.new('POLY');spline.points.add(1);spline.points[0].co=(*a,1);spline.points[1].co=(*b,1)
+        guide=bpy.data.objects.new('Offline_ground_Z0',curve);scene.collection.objects.link(guide);curve.materials.append(material)
     bpy.ops.object.camera_add(location=center+direction*max(8,scale*3));camera=bpy.context.object;camera.data.type='ORTHO';camera.data.ortho_scale=scale;camera.rotation_euler=rotation.to_euler();scene.camera=camera
     args.output_dir=args.output_dir.resolve();args.output_dir.mkdir(parents=True,exist_ok=True);records=[];audits=[]
     for slot,sample in all_samples:

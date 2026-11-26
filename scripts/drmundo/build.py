@@ -49,11 +49,13 @@ def main():
     match=re.search(r'^DRMUNDO ID: (0x[0-9A-Fa-f]+)',text,re.M)
     if not match or not re.search(r'Added Character:\s*DRMUNDO\b',text):
         raise RuntimeError('Fresh build did not register DrMundo')
-    for source,destination in ((rom,'DrMundo-bonesaw-dosage.z64'),(log,'output.log'),(symbols,'symbols.log')):
+    for source,destination in ((rom,'DrMundo-bonesaw-dosage.z64'),(log,'output.log'),(symbols,'symbols.log'),
+                               (ROOT/'src/File.asm','File.asm')):
         shutil.copyfile(source,folder/destination)
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
+                file_definitions_sha256=digest(folder/'File.asm'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='signatures_compiled_callbacks_pending',
                 custom_cleaver_implemented=True,custom_regeneration_implemented=True,
@@ -64,6 +66,20 @@ def main():
             '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
             timeout=180,creationflags=flags)
     if completed.returncode:raise RuntimeError(f'Compiled Mundo callback checks failed; see {folder}')
+    result['compiled_callback_checks']='passed'
+    if (ROOT/'extra_characters/DrMundo/classic-integration.json').exists():
+        result['status']='classic_runtime_and_animation_heap_pending'
+        # Helpers verify this exact captured identity before reading resources.
+        # Preserve a truthful pending artifact if either later gate fails.
+        (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
+        for name,helper in (('classic-runtime','verify_classic_runtime.py'),('animation-heap','verify_animation_heap.py')):
+            with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
+                completed=subprocess.run([sys.executable,str(ROOT/'scripts/drmundo'/helper),
+                    '--rom',result['rom'],'--symbols',result['symbols'],'--output',str(folder/f'{name}.json')],
+                    cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
+            if completed.returncode:raise RuntimeError(f'Captured classic {name} checks failed; see {folder}')
+        result.update(complete_classic_route_and_constructor_checks='passed',actual_native_animation_heap_checks='passed',
+            classic_runtime_proof=str(folder/'classic-runtime.json'),animation_heap_proof=str(folder/'animation-heap.json'))
     result['status']='signatures_build_and_compiled_callbacks_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')

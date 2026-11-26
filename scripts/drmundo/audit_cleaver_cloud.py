@@ -85,7 +85,8 @@ def main():
         key=tuple(sorted(triangle))
         if not available[key]:raise ValueError('Attributed saved held face is absent from actual native display')
         available[key]-=1
-    held=[[(world.to_3x3()@Vector(point))[:] for point in triangle] for triangle in expected]
+    actor_size=manifest['projectile_source'].get('default_fighter_size',1.0)
+    held=[[(world.to_3x3()@Vector(point)*actor_size)[:] for point in triangle] for triangle in expected]
     wp=native_triangles(weapon)
     if len(wp)!=86:raise ValueError('Classic thrown prop must retain all86 actual source faces')
     info=manifest['projectile_source'];rotation=Matrix(info['model_to_projectile_rotation']);center=Vector(info['source_grip_center_native'])
@@ -99,6 +100,8 @@ def main():
         held_uv_tessellated_triangles=len(expected),original_thrown_source_triangles=len(wp),samples_per_triangle=7,
         held_to_thrown_surface_error_native=forward,thrown_to_held_surface_error_native=reverse,
         quantization_tolerance_native=tolerance,quantization_note='Independent local/model integer packing each at most sqrt(3)/2 units;2-unit bound includes transform roundoff.',
+        fighter_topn_scale=actor_size,weapon_dobj_scale=info.get('weapon_dobj_scale',[1,1,1]),
+        comparison='actual held native cloud multiplied by default fighter TopN size versus baked WP cloud; no extra fit or scale',
         rigid_scale=1,rotation=info['model_to_projectile_rotation'],centering=info['source_grip_center_native'],
         both_facing_rotations_rigid_and_distance_preserving=True,all_attributed_held_faces_found_in_actual_native_bytes=True,
         source_preserved=True,live_gameplay_verified=False)

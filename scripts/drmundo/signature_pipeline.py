@@ -18,8 +18,9 @@ PACKAGE=ROOT/'extra_characters/DrMundo'
 
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
-    resources,main,model=read_donor(args.rom);profile=derive_profile(resources,main,model)
-    if json.loads((PACKAGE/'profile.json').read_text())!=profile:raise ValueError('Preserve authored native rig profile')
+    resources,main,model=read_donor(args.rom)
+    from scripts.drmundo.classic_bundle import validated_profile,refresh_classic_stage
+    profile=validated_profile(derive_profile(resources,main,model))
     folder=ROOT/'artifacts/drmundo/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=folder/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(main);(donor/'character.bin').write_bytes(model)
@@ -49,6 +50,12 @@ def run(args):
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
               'drmundo.blend','moves_data.asm','bonesaw.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))
     report=json.loads((stage/'report.json').read_text())
+    if 'cleaver_visual.asm' in report['files']:expected+=('cleaver_visual.asm',)
+    if (PACKAGE/'classic-integration.json').exists():
+        # Reapply the reviewed matched shield/coverage/bank resources after a
+        # routine model/owned-animation export. Never revert them to the donor.
+        expected=refresh_classic_stage(stage,PACKAGE)
+        report=json.loads((stage/'report.json').read_text())
     if set(report['files'])!=set(expected):raise ValueError('Signature set is incomplete')
     if refine:
         for name in expected:
