@@ -1,6 +1,6 @@
 {
   "candidate": "scorpion.blend",
-  "candidate_sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
+  "candidate_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",
   "baseline_scene_sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
   "canonical_package_sha256": {
     ".gitattributes": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0",
@@ -4475,20 +4475,6 @@
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.172173062589383
       },
-      "foot.R": {
-        "joint_index": 24,
-        "engine_joint": 28,
-        "center_local_native": [
-          28.0,
-          -2.0,
-          -2.0
-        ],
-        "radius_native": 55,
-        "actual_native_vertices": 11,
-        "default_actor_size_baked_into_radius_once": true,
-        "center_is_unscaled_hand_or_boot_local": true,
-        "minimum_native_margin": 4.5344199608654066
-      },
       "hand.R": {
         "joint_index": 12,
         "engine_joint": 16,
@@ -4502,6 +4488,20 @@
         "default_actor_size_baked_into_radius_once": true,
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.245883989085613
+      },
+      "foot.R": {
+        "joint_index": 24,
+        "engine_joint": 28,
+        "center_local_native": [
+          28.0,
+          -2.0,
+          -2.0
+        ],
+        "radius_native": 55,
+        "actual_native_vertices": 11,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.5344199608654066
       }
     },
     "clips": {
@@ -8725,5 +8725,20 @@
       "body_travel_and_invisibility_not_simulated": true,
       "flame_kinematics_study_not_compiled_weapon_footage": true
     }
+  },
+  "carried_review": {
+    "accepted_candidate_sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
+    "current_candidate_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",
+    "preserved_action_fingerprints": {
+      "SCORPION_JAB_1": "f64ad4a66fdcc06bbf3159f1dac21ad9c45977dc34900c74cb8c7c412c7d0e7a",
+      "SCORPION_JAB_2": "579fb6f0de19ee2b9580100f40e924d1f1db834055137407a9786f021d57c566",
+      "SCORPION_FTILT_HIGH": "0ed61fc4034e374cd40e9d195cad73808e667b86826198c1d0c7cdcb1083bdf7",
+      "SCORPION_FTILT": "813db4adb58ea04cc767a8100dfc5f9f421456d2f3803f8beca7fafaf0b94c99",
+      "SCORPION_FTILT_LOW": "3081beef6d24b983f402ef793897e3f8646fff653908b11ff452e3e19d7130c9",
+      "SCORPION_UTILT": "98c979ebbbb74edd60ed8157e950bae278e35c5a6946ad09240067e01f995188",
+      "SCORPION_DTILT": "234da1558e3e3c4fd68a084d3753f8773e1c1ef95b8ee895ee80a4596fc18c06"
+    },
+    "all_fifteen_prior_native_bytes_exact": true,
+    "current_source_readback_audit": "combat-source.json:source_native_audit"
   }
 }

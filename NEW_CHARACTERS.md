@@ -35,8 +35,11 @@ may proceed in parallel while heavy programs take turns.
   The separate spear-lifecycle correction24c6f61 passes38 captured checks.
   Two punch jabs, three roundhouse tilt angles, uppercut and footsweep are now
   installed with15 total clips. All45 captured callbacks,17 resources/15 bindings,
-  voice and boot/CRC pass; full source/packed GIFs were reviewed. Smashes,
-  aerials/landings, throws and presentation remain successive passes.
+  voice and boot/CRC pass; full source/packed GIFs were reviewed. Three smashes,
+  five aerials and five landing motions are now installed with28 total clips.
+  All52 captured callbacks,30 resources/28 bindings, native optional charge/
+  landing, unchanged voice and boot/CRC pass. All13 new full GIFs reviewed;
+  grabs/throws, remaining motion/presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

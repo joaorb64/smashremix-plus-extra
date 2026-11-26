@@ -440,7 +440,6 @@
     "method": "Actual head front bound, lower35percent; visual calibration candidate"
   },
   "pending": [
-    "A_attacks",
     "grabs_throws",
     "taunt_presentation",
     "manual_gameplay_balance"
@@ -540,20 +539,6 @@
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.172173062589383
       },
-      "foot.R": {
-        "joint_index": 24,
-        "engine_joint": 28,
-        "center_local_native": [
-          28.0,
-          -2.0,
-          -2.0
-        ],
-        "radius_native": 55,
-        "actual_native_vertices": 11,
-        "default_actor_size_baked_into_radius_once": true,
-        "center_is_unscaled_hand_or_boot_local": true,
-        "minimum_native_margin": 4.5344199608654066
-      },
       "hand.R": {
         "joint_index": 12,
         "engine_joint": 16,
@@ -567,6 +552,20 @@
         "default_actor_size_baked_into_radius_once": true,
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.245883989085613
+      },
+      "foot.R": {
+        "joint_index": 24,
+        "engine_joint": 28,
+        "center_local_native": [
+          28.0,
+          -2.0,
+          -2.0
+        ],
+        "radius_native": 55,
+        "actual_native_vertices": 11,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.5344199608654066
       }
     },
     "manual": {
@@ -587,6 +586,259 @@
         "Footsweep"
       ]
     },
+    "live_gameplay_verified": false
+  },
+  "power_and_air": {
+    "original_smash_acting": true,
+    "combat_tuning": {
+      "FSMASH": {
+        "duration": 44,
+        "windows": [
+          [
+            14,
+            18
+          ]
+        ],
+        "limbs": [
+          "foot.R"
+        ],
+        "damage": 14,
+        "angle": 40,
+        "bkb": 30,
+        "kbg": 95,
+        "charge": 10
+      },
+      "USMASH": {
+        "duration": 42,
+        "windows": [
+          [
+            12,
+            17
+          ]
+        ],
+        "limbs": [
+          "hand.R"
+        ],
+        "damage": 14,
+        "angle": 90,
+        "bkb": 30,
+        "kbg": 95,
+        "charge": 8
+      },
+      "DSMASH": {
+        "duration": 48,
+        "windows": [
+          [
+            12,
+            16
+          ],
+          [
+            24,
+            28
+          ]
+        ],
+        "limbs": [
+          "foot.R",
+          "foot.L"
+        ],
+        "damage": 11,
+        "angle": 45,
+        "phase_angles": [
+          45,
+          135
+        ],
+        "sequential_phase_policy": "Separate END_HITBOXES windows, same hit group0; one hit per phase, possible second hit after reset",
+        "bkb": 25,
+        "kbg": 90,
+        "charge": 8
+      },
+      "NAIR": {
+        "duration": 36,
+        "windows": [
+          [
+            6,
+            12
+          ]
+        ],
+        "limbs": [
+          "foot.R",
+          "foot.L"
+        ],
+        "damage": 7,
+        "angle": 50,
+        "bkb": 20,
+        "kbg": 80,
+        "lag_on": 3,
+        "lag_off": 24
+      },
+      "FAIR": {
+        "duration": 40,
+        "windows": [
+          [
+            8,
+            14
+          ]
+        ],
+        "limbs": [
+          "foot.R"
+        ],
+        "damage": 10,
+        "angle": 40,
+        "bkb": 24,
+        "kbg": 90,
+        "lag_on": 4,
+        "lag_off": 28
+      },
+      "BAIR": {
+        "duration": 40,
+        "windows": [
+          [
+            7,
+            13
+          ]
+        ],
+        "limbs": [
+          "foot.L"
+        ],
+        "damage": 11,
+        "angle": 35,
+        "bkb": 25,
+        "kbg": 90,
+        "lag_on": 4,
+        "lag_off": 28
+      },
+      "UAIR": {
+        "duration": 34,
+        "windows": [
+          [
+            6,
+            12
+          ]
+        ],
+        "limbs": [
+          "hand.R"
+        ],
+        "damage": 8,
+        "angle": 85,
+        "bkb": 22,
+        "kbg": 85,
+        "lag_on": 3,
+        "lag_off": 23
+      },
+      "DAIR": {
+        "duration": 44,
+        "windows": [
+          [
+            10,
+            17
+          ]
+        ],
+        "limbs": [
+          "foot.R"
+        ],
+        "damage": 11,
+        "angle": 270,
+        "bkb": 20,
+        "kbg": 75,
+        "lag_on": 6,
+        "lag_off": 32
+      },
+      "LANDING_NAIR": {
+        "duration": 12,
+        "windows": [],
+        "limbs": []
+      },
+      "LANDING_FAIR": {
+        "duration": 14,
+        "windows": [],
+        "limbs": []
+      },
+      "LANDING_BAIR": {
+        "duration": 14,
+        "windows": [],
+        "limbs": []
+      },
+      "LANDING_UAIR": {
+        "duration": 12,
+        "windows": [],
+        "limbs": []
+      },
+      "LANDING_DAIR": {
+        "duration": 18,
+        "windows": [],
+        "limbs": []
+      }
+    },
+    "physical_bounds": {
+      "foot.L": {
+        "joint_index": 19,
+        "engine_joint": 23,
+        "center_local_native": [
+          28.0,
+          -2.0,
+          5.0
+        ],
+        "radius_native": 55,
+        "actual_native_vertices": 11,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.240348051009711
+      },
+      "foot.R": {
+        "joint_index": 24,
+        "engine_joint": 28,
+        "center_local_native": [
+          28.0,
+          -2.0,
+          -2.0
+        ],
+        "radius_native": 55,
+        "actual_native_vertices": 11,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.5344199608654066
+      },
+      "hand.L": {
+        "joint_index": 6,
+        "engine_joint": 10,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          2.0
+        ],
+        "radius_native": 35,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.172173062589383
+      },
+      "hand.R": {
+        "joint_index": 12,
+        "engine_joint": 16,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          4.0
+        ],
+        "radius_native": 34,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.245883989085613
+      }
+    },
+    "manual": {
+      "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+      "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+      "printed_pages": [
+        14,
+        16,
+        17
+      ],
+      "pdf_pages": [
+        8,
+        9,
+        10
+      ]
+    },
+    "charge": "Existing optional native charge: readyF10/U8/D8, maximum60 hold ticks; native damage factor once",
+    "landing": "Existing native aerial flag1: early/late autocancel, finite owned five landing motions; no new physics/status callbacks",
     "live_gameplay_verified": false
   }
 }

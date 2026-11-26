@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Smashes, aerials and landings — source/native study, not installed
+## Smashes, aerials and landings — captured verification passed
 
 The next reversible group adds three power strikes, five flying attacks and
 five finite landing motions in an ignored editable copy. All16 prior Actions,
@@ -47,9 +47,64 @@ phases. Full packed thirteen-clip side rendering passed168 frames; every frame
 was reviewed in all-frame sheets. All thirteen encoded GIFs were also inspected,
 with unchanged colors/readability and hashed raw/derived/frame/GIF receipts.
 Minimum full-sequence camera margin is23.63449pixels, actual native vertex
-error`.000320094` and repeated/scrambled-order error zero. Matched28-clip/native
-optional charge/landing verification remains pending.
-Canonical source and runtime remain the accepted A set below at this point.
+error`.000320094` and repeated/scrambled-order error zero. The matched 28-clip
+set and captured native charge/landing checks subsequently passed below.
+
+Source checkpoint `b3a4cdb` saved the reviewed helpers before installation.
+Strict `combat-stage-v1` subsequently passed and installed 48 managed outputs,
+80 references and 28 total clips. All fifteen prior native BINs and all fifteen
+protected body/profile/A/special runtime/data/audio files remain exact. New
+integration changes only common action parameters and the existing optional
+charge-ready table; it adds no status/physics callback. The largest clip is
+6452 bytes. A canonical-only repeat `combat-stage-portable-v2` passed without an
+ignored study or blend override: all 44 nonmetadata managed files are raw exact;
+the JSON differences are ordering/hashes and carrying the already-reviewed
+packed combat audit. The original A review is retained as historical evidence,
+with explicit fingerprints for its seven unchanged Actions and current direct
+readback of all sixteen prior Actions. Source/body/native motion identity is
+not inferred from the older review alone.
+
+Fresh scoped capture `artifacts/scorpion/builds/20261126-230343-986746` passes
+assembly, all 28 source checks (52 captured cases skipped in source discovery),
+the prior 45 captured cases and all 30 full resources / 28 animation bindings,
+unchanged authentic voice and boot/CRC. The new seven-case group initially
+passed six cases but failed 20 landing subcases at the hit-reset assertion.
+This was a fixture boundary error: the stress seed marked four boxes active
+without setting the native attack-active bit, and the declared status loader
+boundary omitted the native reset. No source or runtime change was made.
+The original failed logs and fixture SHA `01efcc82e94c2b386af8554580fd38e6eb5316746b1f122d62434c3f53f37f33`
+are retained. The corrected fixture executes the actual compiled SetStatus
+guard block `0x800E6FB0–0x800E6FDC` and real reset `0x800E8518`, after the native
+new-status store. Preserve-HIT and inactive-bit controls prove that it does not
+clear unconditionally. The same-ROM seven-case rerun passed in 18.804 seconds,
+with no native/package change, for **52 captured checks total**. Its fixture SHA
+is `0869efc78a536e38f8ef6b8280ca82ef920493bb7f03edd83234ef3b56426718`;
+`captured-checks-loader-corrected.json` and the separately retained initial
+five-group receipt establish which result supersedes the failed fixture.
+The cases exercise actual native parser, Size/joint transforms, group-record
+propagation/reset, optional charge, landing/autocancel, SetGround/jump neighbors
+and finite end transitions. All active frames and actual limb vertices pass at
+both facings and optional Size `.5/1/2`, with default size applied once. Both
+neutral-air boots share native group-zero victim records; the second sweep
+recreates fresh records at its separate 135-degree phase. Full 60-tick and
+early-release charge restore the animation clock and apply damage once. Early,
+active and late aerial landings select the actual own landing files or native
+autocancel routes, ground the actor and reset jumps without overwriting adjacent
+bytes. Existing finite common callbacks and native interruption reset remain.
+
+Exact candidate (scoped fighter `0x4D`):
+
+- ROM SHA-256: `00ae9c0abfd437dc95292a7fbe8af843d3f26e52d58fb165214946e44068e4ed`.
+- Symbols SHA-256: `b0b184b64585b22128fcb561c4b523eeec03fa1029621735c488c2bdb84a18f0`.
+- N64 CRC: `00252478 / 9ECF75B6`; encoded authentic voice remains
+  `2fec33f78cc4783b426d21adfeaf375890031432f4acbb3a5953faae45f4ae3f`.
+
+Live gameplay remains untested. Manual checks still include each strike's
+contact/miss/shield behavior, short/full/disabled charge, early/active/late
+aerial landing, ledges, hit interruption, KO/respawn and full-match balance.
+Native loader/terrain/AV service boundaries are stated in the fixture; the
+offline proof does not establish real-stage feel. Grabs/throws, locomotion and
+presentation remain subsequent passes.
 
 ## Current original punch/kick A group — captured verification passed
 

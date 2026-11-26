@@ -11,7 +11,7 @@ checks. Renders and GIFs stay in ignored `artifacts` directories.
 
 ## Scorpion punch and kick group
 
-The following combat study is source-only:
+Scorpion's installed combat group is shown in
 [roundhouse smash](../artifacts/scorpion/combat-20261126/v3/fsmash-side-packed.gif),
 [twin sweep](../artifacts/scorpion/combat-20261126/v3/dsmash-side-packed.gif),
 [flying kick](../artifacts/scorpion/combat-20261126/v3/fair-side-packed.gif),
@@ -21,8 +21,11 @@ All thirteen complete packed clips, including five landing braces, are beside
 them. Every168 rendered frame and all thirteen encoded GIFs were reviewed.
 Direct source/native741-face proof, preserved sixteen old Actions/fifteen clips,
 strict floor/join bounds and fixed-camera playback pass. These original motions
-omit world travel; native optional charge/landing and matched installation remain
-pending. The existing tested A group below remains the canonical fighter.
+omit world travel and charge freeze. The matched28-clip capture230343-986746
+passes52 callbacks,30 resources/28 bindings, native optional charge/landing,
+voice and boot/CRC separately. The first landing fixture omitted the native
+guarded reset; its failure and corrected guarded controls are preserved. Live
+gameplay remains manual.
 
 [Left jab](../artifacts/scorpion/attacks-20261126/v3/jab_1-three-quarter-packed.gif),
 [right jab](../artifacts/scorpion/attacks-20261126/v3/jab_2-three-quarter-packed.gif),

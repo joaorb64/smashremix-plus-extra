@@ -16,6 +16,7 @@ from smashremix_extra.audio.vadpcm import decode_aifc
 from blitz_mips import CompiledRom,symbols
 from scripts.scorpion.verify_specials import verify,slots_for_manifest
 from scripts.scorpion.specials_data import ALL_SLOTS
+from scripts.scorpion.combat_data import AERIALS
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -44,6 +45,7 @@ def audit(capture_path):
     actions=((0xE4,'NSP_GROUND'),(0xE5,'NSP_AIR'))
     if captured_inputs:actions+=((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0xE6,'DSP_GROUND'),(0xE7,'DSP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL'))
     if manifest.get('own_mk_normals'):actions+=((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT'))
+    if manifest.get('own_mk_power_and_air'):actions+=((0xCC,'FSMASH'),(0xCF,'USMASH'),(0xD0,'DSMASH'),*zip(range(0xD1,0xD6),AERIALS),*zip(range(0xD6,0xDB),('LANDING_'+s for s in AERIALS)))
     for action,slot in actions:
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6

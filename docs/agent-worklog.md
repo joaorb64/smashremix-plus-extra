@@ -9,6 +9,12 @@ docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
 - `/root/gengar` owns Scorpion's combat group after stable A checkpoint52772e5:
+  combat capture230343-986746 now passes52 callback checks/30 resources/28 bindings,
+  voice/boot/CRC. Native scene/runtime unchanged after a fixture-only correction:
+  missing coherent active flag/actual guarded reset caused20 landing failures;
+  real guard controls and all seven new cases now pass on the same ROM.
+  Root independently proves all raw inputs/fixture/ROM/symbol identities. Commit
+  now, then immediately continue bounded native grab/pull/hold/F+B throws.
   current combat v3e063f9b7 adds13 source motions (3smash/5air/5landing), keeping
   all15 prior clips/16Actions/body exact. V1/v2 UAIR Euler-chart join failures are
   retained; bounded FK v3 passes unchanged join/floor bounds. All156 source
@@ -87,6 +93,16 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion combat (checkpoint below):** three smashes/five aerials/five landings,
+  twenty-eight total clips, old15/body/rig/profile/voice exact. Source checkpoint
+  b3a4cdb and all13 full GIFs/168 packed frames/156 source contacts reviewed.
+  Capture230343-986746 passes52 callbacks plus28data (80unique),30 resources/
+  28 bindings, voice/boot/CRC. ROM SHA
+  00ae9c0abfd437dc95292a7fbe8af843d3f26e52d58fb165214946e44068e4ed,
+  fighter0x4D, CRC00252478/9ECF75B6. First20 fixture-only landing failures and
+  actual guarded-reset correction0869efc7 remain. Canonical-only portable proof
+  preserves44 nonmetadata outputs raw; four JSON differences have exact semantic
+  proof (existing audit embedding and dependent hashes). [Validation](scorpion-validation.md).
 - **Mundo A group (checkpoint below):** original classic body/profile/bank,
   shield/hurt calibration and old nine clips exact; sixteen owned clips total.
   Source6f9740c0, all114 source frames, fourteen source+fourteen packed contacts

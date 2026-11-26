@@ -7,9 +7,10 @@
       "Neutral B ground/air": "matched saved spear cast/retract animation with package-owned projectile/hitstun-pull runtime",
       "Up B ground/air": "Finite directional stage-colliding teleport punch recovery; owned helpless/landing",
       "Down B ground/air": "Finite original flame-breath acting with actual saved/rendered native flame puffs",
-      "Jabs / forward / up / down tilts": "Original finite two-punch chain, three roundhouse angles, uppercut and low footsweep"
+      "Jabs / forward / up / down tilts": "Original finite two-punch chain, three roundhouse angles, uppercut and low footsweep",
+      "Smashes / aerials / landings": "Original power roundhouse, rising punch, sequential front/rear sweeps; five flying strikes and finite native landings"
     },
-    "note": "Native26 rig, actual MK4 body and eight specials exact; other A groups, throws, motion/presentation remain later passes."
+    "note": "Selected native26 body/profile, fifteen prior moves, spear/callout and tested runtime exact; throws, movement and presentation remain later passes."
   },
   "authored_source_actions": {
     "SCORPION_ARTICULATION_CHECK": {
@@ -84,6 +85,58 @@
     },
     "DTILT": {
       "action": "SCORPION_DTILT",
+      "loop": false
+    },
+    "FSMASH": {
+      "action": "SCORPION_FSMASH",
+      "loop": false
+    },
+    "USMASH": {
+      "action": "SCORPION_USMASH",
+      "loop": false
+    },
+    "DSMASH": {
+      "action": "SCORPION_DSMASH",
+      "loop": false
+    },
+    "NAIR": {
+      "action": "SCORPION_NAIR",
+      "loop": false
+    },
+    "FAIR": {
+      "action": "SCORPION_FAIR",
+      "loop": false
+    },
+    "BAIR": {
+      "action": "SCORPION_BAIR",
+      "loop": false
+    },
+    "UAIR": {
+      "action": "SCORPION_UAIR",
+      "loop": false
+    },
+    "DAIR": {
+      "action": "SCORPION_DAIR",
+      "loop": false
+    },
+    "LANDING_NAIR": {
+      "action": "SCORPION_LANDING_NAIR",
+      "loop": false
+    },
+    "LANDING_FAIR": {
+      "action": "SCORPION_LANDING_FAIR",
+      "loop": false
+    },
+    "LANDING_BAIR": {
+      "action": "SCORPION_LANDING_BAIR",
+      "loop": false
+    },
+    "LANDING_UAIR": {
+      "action": "SCORPION_LANDING_UAIR",
+      "loop": false
+    },
+    "LANDING_DAIR": {
+      "action": "SCORPION_LANDING_DAIR",
       "loop": false
     }
   }
