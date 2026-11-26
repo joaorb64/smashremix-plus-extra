@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
-from scripts.scorpion.verify_specials import verify,logical_bytes
+from scripts.scorpion.verify_specials import verify,logical_bytes,slots_for_manifest
 from scripts.scorpion.specials_data import ALL_SLOTS,SLOTS
 from scripts.scorpion.flame_data import build
 from scripts.scorpion_pipeline import install_specials
@@ -41,7 +41,7 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
     def snapshot(self,path):return {str(p.relative_to(path)):sha(p) for p in path.rglob('*') if p.is_file()}
 
     def test_complete_eight_clips_original_body_and_visible_flame_surface(self):
-        manifest=verify(PACKAGE);self.assertEqual(set(manifest['animations']),set(ALL_SLOTS));contract=json.loads((PACKAGE/'signature-contract.json').read_text())
+        manifest=verify(PACKAGE);self.assertEqual(set(manifest['animations']),set(slots_for_manifest(manifest)));contract=json.loads((PACKAGE/'signature-contract.json').read_text())
         for slot in SLOTS:
             tracks=decode_tracks((PACKAGE/'animations'/f'{slot}.bin').read_bytes(),26);self.assertEqual(len(tracks),26)
             self.assertEqual({t.loop for t in tracks.values()},{slot=='FALL_SPECIAL'})

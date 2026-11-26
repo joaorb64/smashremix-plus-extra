@@ -39,6 +39,13 @@ def integration_source():
         'FTILT':('Action.FTilt',),'FTILT_LOW':('Action.FTiltMidLow','Action.FTiltLow'),'UTILT':('Action.UTilt',),'DTILT':('Action.DTilt',)}
     lines=['// Original finite punch/kick A group. Common native attack input and kinetics remain.',
         'include "./attacks_data.asm"']
+    # Character.edit_action conditionally inspects callback values while
+    # assembling. Define this function before invoking that macro; a forward
+    # label is insufficient even though ordinary jal/dw relocations permit it.
+    lines.extend(('scope ScorpionAttacks {','    scope inactive_main_: {','        lw t0,0x84(a0)','        lw t1,8(t0)',
+        '        lli t2,Character.id.SCORPION','        bne t1,t2,_end','        nop','        lw t1,4(t0)','        bne t1,a0,_end','        nop',
+        '        lw t1,0x24(t0)','        addiu t1,t1,-0xDC','        sltiu t1,t1,4','        beqz t1,_end','        nop',
+        '        j 0x800DEE54','        nop','        _end:','        jr ra','        nop','    }','}'))
     for slot,ids in actions.items():
         for action in ids:lines.append(f'Character.edit_action_parameters(SCORPION,{action},File.SCORPION_ANIM_{slot},ScorpionAttacksData.{slot.lower()},0x1)')
     for table in ('jab_3','rapid_jab'):lines.extend((f'Character.table_patch_start({table},Character.id.SCORPION,4)',f'dw Character.{table}.DISABLED','OS.patch_end()'))
@@ -48,8 +55,4 @@ def integration_source():
     for action in range(0xDC,0xE0):
         lines.extend((f'Character.edit_action_parameters(SCORPION,0x{action:X},File.SCORPION_ANIM_JAB_2,ScorpionAttacksData.inactive,0x1)',
             f'Character.edit_action(SCORPION,0x{action:X},0x12,ScorpionAttacks.inactive_main_,0,0x800D8C14,0x800DDF44)'))
-    lines.extend(('scope ScorpionAttacks {','    scope inactive_main_: {','        lw t0,0x84(a0)','        lw t1,8(t0)',
-        '        lli t2,Character.id.SCORPION','        bne t1,t2,_end','        nop','        lw t1,4(t0)','        bne t1,a0,_end','        nop',
-        '        lw t1,0x24(t0)','        addiu t1,t1,-0xDC','        sltiu t1,t1,4','        beqz t1,_end','        nop',
-        '        j 0x800DEE54','        nop','        _end:','        jr ra','        nop','    }','}'))
     return ('\n'.join(lines)+'\n').encode()

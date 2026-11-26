@@ -9,6 +9,23 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Scorpion punch and kick group
+
+[Left jab](../artifacts/scorpion/attacks-20261126/v3/jab_1-three-quarter-packed.gif),
+[right jab](../artifacts/scorpion/attacks-20261126/v3/jab_2-three-quarter-packed.gif),
+[high roundhouse](../artifacts/scorpion/attacks-20261126/v3/ftilt_high-side-packed.gif),
+[middle roundhouse](../artifacts/scorpion/attacks-20261126/v3/ftilt-side-packed.gif),
+[low roundhouse](../artifacts/scorpion/attacks-20261126/v3/ftilt_low-side-packed.gif),
+[uppercut](../artifacts/scorpion/attacks-20261126/v3/utilt-side-packed.gif) and
+[footsweep](../artifacts/scorpion/attacks-20261126/v3/dtilt-side-packed.gif)
+show the seven original Smash adaptations. Full side sequences and both angled
+jabs were reviewed. Actual741-face source/native parity, sole/floor clearance,
+active fist/boot sphere coverage and deterministic fixed-camera playback pass.
+Original body/rig/textures and all eight special clips remain exact. Source
+checkpointd581d60 is reviewed; matched A capture221700-368199 passes45 compiled
+checks,17 resources/15 bindings, voice and boot/CRC separately. Live acceptance
+remains manual.
+
 ## Scorpion teleport and flame
 
 [Teleport punch posing](../artifacts/scorpion/specials-20261126/v3/usp_ground-side-packed.gif),

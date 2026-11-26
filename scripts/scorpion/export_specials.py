@@ -19,9 +19,11 @@ from scripts.scorpion.spear_data import build_events,build_projectile
 from scripts.scorpion.flame_data import build as build_flame
 from scripts.scorpion.specials_data import build as build_specials,main_source,SLOTS,ALL_SLOTS
 from scripts.scorpion.audit_specials import audit
-from scripts.scorpion.verify_specials import logical_bytes,verify
+from scripts.scorpion.verify_specials import logical_bytes,verify,PROTECTED_SIGNATURE_FILES
 from scripts.scorpion.source_path import select_source
 from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES,update_reference
+from scripts.scorpion.attack_data import ATTACKS,move_data as attack_moves,integration_source as attack_integration
+from scripts.scorpion.audit_attacks import audit as audit_attacks
 
 
 def saved_flames(profile):
@@ -41,7 +43,21 @@ def main():
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=a.output_dir.resolve();study=a.study_dir.resolve()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared lease')
     if (folder/'report.json').exists():raise ValueError('Preserve complete previous stage')
-    metadata=study/('authoring.json' if (study/'authoring.json').exists() else 'special-source.json');source_report=json.loads(metadata.read_text())
+    metadata=study/('authoring.json' if (study/'authoring.json').exists() else 'attack-source.json' if (study/'attack-source.json').exists() else 'special-source.json')
+    source_report=json.loads(metadata.read_text());attack_study='attack_tuning' in source_report
+    attack_report=copy.deepcopy(source_report) if attack_study else None
+    if attack_study:
+        # Reuse the accepted special source/provenance, replacing only the
+        # explicitly reviewed scene/action-preservation fields from this study.
+        base=json.loads((PACKAGE/'special-source.json').read_text());base.update(source_report);source_report=base
+        if (study/'source-native-attack-audit.json').exists():source_audit=json.loads((study/'source-native-attack-audit.json').read_text())
+        else:source_audit=source_report.get('source_native_audit')
+        if not source_audit or not source_audit['pass_all'] or source_audit['candidate_sha256']!=source_report['candidate_sha256']:raise ValueError('Requires accepted direct saved-source/native A proof')
+        reviewed={}
+        for name in ('packed-attacks-side','packed-jabs-three-quarter'):
+            path=study/(name+'-verified-gifs.json')
+            reviewed[name]=json.loads(path.read_text()) if path.exists() else source_report.get('reviewed_previews',{}).get(name)
+            if not reviewed[name] or reviewed[name]['candidate_sha256']!=source_report['candidate_sha256']:raise ValueError('Requires complete matched A motion previews')
     source=select_source(study,metadata,source_report['candidate'],explicit=a.blend)
     if sha(source)!=source_report['candidate_sha256']:raise ValueError('Source is not the reviewed matched study')
     runtime=(a.runtime_dir or PACKAGE).resolve()
@@ -59,11 +75,15 @@ def main():
     (folder/'main.bin').write_bytes(main_data);(folder/'character.bin').write_bytes(model_data);shutil.copyfile(source,folder/'scorpion.blend')
     bindings=copy.deepcopy(json.loads((PACKAGE/'animation_sources.json').read_text()));reports={}
     for slot in SLOTS:bindings['bindings'][slot]=dict(action='SCORPION_'+slot,loop=slot=='FALL_SPECIAL')
-    if set(bindings['bindings'])!=set(ALL_SLOTS):raise ValueError('Unexpected Scorpion clip binding set')
-    for slot in ALL_SLOTS:
+    if attack_study:
+        for slot in ATTACKS:bindings['bindings'][slot]=dict(action='SCORPION_'+slot,loop=False)
+    all_slots=(*ALL_SLOTS,*ATTACKS) if attack_study else ALL_SLOTS
+    if set(bindings['bindings'])!=set(all_slots):raise ValueError('Unexpected Scorpion clip binding set')
+    for slot in all_slots:
         binding=bindings['bindings'][slot];action=bpy.data.actions[binding['action']];data,report=export_action(profile,rig,action,loop=binding['loop']);report['markers']={m.name:m.frame for m in action.pose_markers};reports[slot]=report
         if slot.startswith('NSP_') and data!=(PACKAGE/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Original spear native animation changed')
-        if slot in SLOTS and data!=(study/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Reviewed native clip changed')
+        if attack_study and slot in ALL_SLOTS and data!=(PACKAGE/'animations'/f'{slot}.bin').read_bytes():raise ValueError('A group changed an accepted special animation')
+        if (slot in ATTACKS if attack_study else slot in SLOTS) and data!=(study/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Reviewed native clip changed')
         (folder/'animations'/f'{slot}.bin').write_bytes(data)
     moves=build_events(profile,{n:reports[n] for n in ('NSP_GROUND','NSP_AIR')})
     if moves!=(PACKAGE/'moves_data.asm').read_bytes():raise ValueError('Original spear moves changed')
@@ -74,16 +94,32 @@ def main():
     if projectile!=(PACKAGE/'projectile_data.asm').read_bytes():raise ValueError('Original actual spear/rope geometry changed')
     geometry=saved_flames(profile);flame_data,flame=build_flame(geometry)
     # This audit decodes the real model/animations, independently of target IK.
-    audit_source=dict(source_report,animation_reports={n:reports[n] for n in SLOTS},flame_geometry=geometry,
+    audit_source=dict(source_report,animation_reports={n:reports[n] for n in ((*SLOTS,*ATTACKS) if attack_study else SLOTS)},flame_geometry=geometry,
         canonical_package_sha256={n:sha(PACKAGE/n) for n in source_report['canonical_package_sha256']})
     (folder/'authoring.json').write_text(json.dumps(audit_source,indent=2)+'\n');packed=audit(folder)
     specials,contract=build_specials(reports,packed['physical_punch'],source_report['mouth'],flame);contract['flame']['geometry']=geometry
+    if attack_study:
+        packed_attacks=audit_attacks(folder)
+        (folder/'attacks_data.asm').write_bytes(attack_moves(reports,packed_attacks));(folder/'ScorpionAttacks.asm').write_bytes(attack_integration())
+        attack_report.update(candidate='scorpion.blend',animation_reports={n:reports[n] for n in ATTACKS},source_native_audit=source_audit,
+            packed_attack_audit=packed_attacks,reviewed_previews=reviewed)
+        (folder/'attack-source.json').write_text(json.dumps(attack_report,indent=2)+'\n')
+        contract['attacks']=dict(original_smash_acting=True,finite_two_jab_chain=True,third_and_rapid_jab_disabled=True,
+            attack_tuning=ATTACKS,physical_bounds=packed_attacks['physical_bounds'],manual=attack_report['manual'],live_gameplay_verified=False)
     (folder/'moves_data.asm').write_bytes(moves);(folder/'projectile_data.asm').write_bytes(projectile);(folder/'specials_data.asm').write_bytes(specials);(folder/'flame_data.asm').write_bytes(flame_data)
     for name in ('ScorpionSpecial.asm','ScorpionFlame.asm'):shutil.copyfile(runtime/name,folder/name)
-    (folder/'main.asm').write_bytes(main_source((PACKAGE/'main.asm').read_text().replace('\r\n','\n')))
+    main=main_source((PACKAGE/'main.asm').read_text().replace('\r\n','\n'))
+    if attack_study and b'include "./ScorpionAttacks.asm"' not in main:
+        anchor=b'include "./ScorpionFlame.asm"'
+        if main.count(anchor)!=1:raise ValueError('A integration anchor changed')
+        main=main.replace(anchor,anchor+b'\ninclude "./ScorpionAttacks.asm"')
+    (folder/'main.asm').write_bytes(main)
     bindings['gameplay']['custom_action_overrides'].update({'Up B ground/air':'Finite directional stage-colliding teleport punch recovery; owned helpless/landing',
         'Down B ground/air':'Finite original flame-breath acting with actual saved/rendered native flame puffs'})
     bindings['gameplay']['note']='Native26 rig and selected MK4 body exact; remaining A/throws/movement inherited pending later passes.'
+    if attack_study:
+        bindings['gameplay']['custom_action_overrides']['Jabs / forward / up / down tilts']='Original finite two-punch chain, three roundhouse angles, uppercut and low footsweep'
+        bindings['gameplay']['note']='Native26 rig, actual MK4 body and eight specials exact; other A groups, throws, motion/presentation remain later passes.'
     (folder/'animation_sources.json').write_text(json.dumps(bindings,indent=2)+'\n');(folder/'signature-contract.json').write_text(json.dumps(contract,indent=2)+'\n')
     preservation=dict(source_report);preservation['animation_reports']={n:reports[n] for n in SLOTS};preservation['candidate']='scorpion.blend'
     changed_metadata={'main.asm','source-manifest.json','animation_sources.json','scorpion.blend'}
@@ -91,12 +127,13 @@ def main():
     preservation=update_reference(preservation,PACKAGE,a.runtime_update,a.runtime_update_evidence)
     (folder/'special-source.json').write_text(json.dumps(preservation,indent=2)+'\n')
     outputs=('main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
-        'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in ALL_SLOTS))
+        'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in all_slots))
+    if attack_study:outputs+=('ScorpionAttacks.asm','attacks_data.asm','attack-source.json')
     references=tuple(sorted(({'profile.json','config.yaml','ScorpionSpear.asm','falcon_runtime.asm','main_reqlist.txt','character_reqlist.txt','audio_sources.json','sounds/get_over_here.wav',
         *prior['source_assets'],*preservation['preserved_package_content_sha256']})-set(outputs)))
     for name in references:
         destination=folder/name;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,destination)
-    manifest=dict(prior,schema='scorpion-mk4-matched-specials-v4',blend_sha256=sha(source),bindings_sha256=sha(folder/'animation_sources.json'),
+    manifest=dict(prior,schema='scorpion-mk4-matched-combat-v5' if attack_study else 'scorpion-mk4-matched-specials-v4',blend_sha256=sha(source),bindings_sha256=sha(folder/'animation_sources.json'),
         animations={n:dict(sha256=sha(folder/'animations'/f'{n}.bin'),duration_ticks=r['duration_ticks'],markers=r['markers']) for n,r in reports.items()},
         custom_teleport_punch_implemented=True,custom_flame_breath_implemented=True,live_gameplay_verified=False,
         matched_outputs={n:dict(sha256=content_sha(folder/n),raw_stage_sha256=sha(folder/n),bytes=len(logical_bytes(folder/n))) for n in outputs},
@@ -106,11 +143,17 @@ def main():
         runtime_update_ledger=preservation.get('runtime_update_ledger',[]),
         original_body_spears_callout_exact=True,original_source_baseline_sha256=source_report['baseline_scene_sha256'],signature_contract=contract,
         packed_motion_audit=dict(ground_pass=packed['ground_pass'],native_joins_pass=packed['native_joins_pass'],ground_contacts={n:r['maximum_native_difference'] for n,r in packed['ground_contacts'].items()}))
+    if attack_study:
+        protected=copy.deepcopy(prior.get('protected_signature_files') or {n:content_sha(PACKAGE/n) for n in PROTECTED_SIGNATURE_FILES})
+        for name in a.runtime_update:
+            if name in protected:protected[name]=content_sha(PACKAGE/name)
+        manifest.update(own_mk_normals=True,protected_special_animation_bytes=prior.get('protected_special_animation_bytes') or {n:prior['animations'][n]['sha256'] for n in ALL_SLOTS},
+            protected_signature_files=protected)
     (folder/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');outputs+=('source-manifest.json',)
     if sha(source)!=source_report['candidate_sha256'] or any(sha(runtime_paths[n])!=h for n,h in runtime_hashes.items()):raise ValueError('Source/runtime input changed during stage')
     result=dict(files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in outputs},
         reference_files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in references},
-        original_body_spears_callout_exact=True,source_sha256=sha(source),new_native_clips=list(SLOTS),native_body_bytes=len(model_data),native_triangles=741,flame=flame,
+        original_body_spears_callout_exact=True,source_sha256=sha(source),new_native_clips=list(ATTACKS) if attack_study else list(SLOTS),total_native_clips=len(all_slots),native_body_bytes=len(model_data),native_triangles=741,flame=flame,
         runtime_inputs={str(runtime_paths[n]):h for n,h in runtime_hashes.items()},live_gameplay_verified=False)
     verify(folder,stage=True)
     (folder/'report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(stage=str(folder),files=len(outputs),model_bytes=len(model_data),source_sha256=sha(source),clips=len(reports),flame_radius=flame['radius'])))

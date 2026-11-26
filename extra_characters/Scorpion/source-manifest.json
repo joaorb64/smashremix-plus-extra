@@ -1,7 +1,7 @@
 {
-  "schema": "scorpion-mk4-matched-specials-v4",
+  "schema": "scorpion-mk4-matched-combat-v5",
   "source": "actual MK4 N64 Scorpion mesh and diffuse",
-  "blend_sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
+  "blend_sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
   "character_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
@@ -454,7 +454,7 @@
   },
   "custom_spear_implemented": true,
   "live_gameplay_verified": false,
-  "bindings_sha256": "f94a2453b31cb42497d35ce4c3c9e466ce837198a5a3a5db6ab7a3e4bfd7e42b",
+  "bindings_sha256": "f0d967e7600614160fae1d9c6a3cc56c02e67e5dfa768287fcfdca15dc54750a",
   "animations": {
     "NSP_GROUND": {
       "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -521,6 +521,63 @@
       "sha256": "95d5102ff2ffdeb21576a64352e0326ced5696c9db7d920db86da6cef9e4eb8d",
       "duration_ticks": 20,
       "markers": {}
+    },
+    "JAB_1": {
+      "sha256": "2b5f3858451c13b886dfa8f23a71cf631410f8f636356d8fb3c66bfc12d3cb18",
+      "duration_ticks": 20,
+      "markers": {
+        "HIT_ON": 4,
+        "HIT_OFF": 7,
+        "COMBO_ON": 12
+      }
+    },
+    "JAB_2": {
+      "sha256": "490457fe203ceda115e2423f6cc9f386cd395d0e2c26148c0ca636c6ca90818e",
+      "duration_ticks": 26,
+      "markers": {
+        "HIT_ON": 6,
+        "HIT_OFF": 10
+      }
+    },
+    "FTILT_HIGH": {
+      "sha256": "5a4a2dcc8b035eeefea42cff449af0852cdc7d843fef43c87fecf93404f44811",
+      "duration_ticks": 32,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14
+      }
+    },
+    "FTILT": {
+      "sha256": "c3e8ad18d9de7d0513b8dc34d5437a1fa6ced1d5266779b8e6c641ab541f0dc6",
+      "duration_ticks": 32,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14
+      }
+    },
+    "FTILT_LOW": {
+      "sha256": "abd4ee76b8a2ea59e16042678756491a991cb4b98ff7064b6f8066caaf5d10cd",
+      "duration_ticks": 32,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14
+      }
+    },
+    "UTILT": {
+      "sha256": "e5cbfaf12f50109f03463f4c1d38e37783c685419fd4e26ec707170a3558ba60",
+      "duration_ticks": 32,
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 13
+      }
+    },
+    "DTILT": {
+      "sha256": "ceb77a71b648dea2fa56ded97c59a63a0988e5c069cc018d32e80559a88ab548",
+      "duration_ticks": 34,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14
+      }
     }
   },
   "moves_sha256": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
@@ -543,14 +600,14 @@
       "bytes": 198352
     },
     "scorpion.blend": {
-      "sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
-      "raw_stage_sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
-      "bytes": 403452
+      "sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
+      "raw_stage_sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
+      "bytes": 535075
     },
     "main.asm": {
-      "sha256": "ce0df92b31733987c1164b8ab6e2e12d39f2cd5f565940ac27005dc8698582e9",
-      "raw_stage_sha256": "ce0df92b31733987c1164b8ab6e2e12d39f2cd5f565940ac27005dc8698582e9",
-      "bytes": 3079
+      "sha256": "4ca64aa55a8dfc2e62443c9e0a8546f6e1b584ef42131a862eaf67dde21f5957",
+      "raw_stage_sha256": "4ca64aa55a8dfc2e62443c9e0a8546f6e1b584ef42131a862eaf67dde21f5957",
+      "bytes": 3111
     },
     "moves_data.asm": {
       "sha256": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
@@ -583,19 +640,19 @@
       "bytes": 5802
     },
     "animation_sources.json": {
-      "sha256": "d50493311b70a68bf930917be39128d800678adf1256c65815e739dc6140ab16",
-      "raw_stage_sha256": "f94a2453b31cb42497d35ce4c3c9e466ce837198a5a3a5db6ab7a3e4bfd7e42b",
-      "bytes": 1922
+      "sha256": "f87251466f97becb7c169b8d3fd0c7fa5932a5343824beca63f624287fbdc572",
+      "raw_stage_sha256": "f0d967e7600614160fae1d9c6a3cc56c02e67e5dfa768287fcfdca15dc54750a",
+      "bytes": 2621
     },
     "signature-contract.json": {
-      "sha256": "cc0c8c1b1731250a7a584dbf5c73fcd0c5fd74cde01f45abb0ae37c8a5329f42",
-      "raw_stage_sha256": "621ac993c01701a8b11e6686b57f6ba8bc979949d5208f4c4048a1a3e96f6ecb",
-      "bytes": 8480
+      "sha256": "ce8be1e6d9cb0dbfe284e9e419f1eecc178b1ca30520db6ae276fd723ddeaf02",
+      "raw_stage_sha256": "652419af94ad8d0c09decc1e21289d4716a451d7381a7e7b667f3d4555d042a7",
+      "bytes": 11804
     },
     "special-source.json": {
-      "sha256": "3d9fbde2afa4cab25bb15b9a2c17427a09c4e76a402adaaa248dcae312669ec6",
-      "raw_stage_sha256": "a7b406c11cfb8b26362d3f554be595f739e2a0478191195e5c5afd44406f8347",
-      "bytes": 44127
+      "sha256": "2388f02a218990d9b6cb4636244b82b58a7d3ad3f6bd2906b99a6c9db04227eb",
+      "raw_stage_sha256": "31d2cd8eb4222b1dfe42c8d705a19c2a113a69a2affb508a22ef3393acca18e1",
+      "bytes": 286129
     },
     "animations/NSP_GROUND.bin": {
       "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -636,6 +693,56 @@
       "sha256": "95d5102ff2ffdeb21576a64352e0326ced5696c9db7d920db86da6cef9e4eb8d",
       "raw_stage_sha256": "95d5102ff2ffdeb21576a64352e0326ced5696c9db7d920db86da6cef9e4eb8d",
       "bytes": 2212
+    },
+    "animations/JAB_1.bin": {
+      "sha256": "2b5f3858451c13b886dfa8f23a71cf631410f8f636356d8fb3c66bfc12d3cb18",
+      "raw_stage_sha256": "2b5f3858451c13b886dfa8f23a71cf631410f8f636356d8fb3c66bfc12d3cb18",
+      "bytes": 2184
+    },
+    "animations/JAB_2.bin": {
+      "sha256": "490457fe203ceda115e2423f6cc9f386cd395d0e2c26148c0ca636c6ca90818e",
+      "raw_stage_sha256": "490457fe203ceda115e2423f6cc9f386cd395d0e2c26148c0ca636c6ca90818e",
+      "bytes": 3664
+    },
+    "animations/FTILT_HIGH.bin": {
+      "sha256": "5a4a2dcc8b035eeefea42cff449af0852cdc7d843fef43c87fecf93404f44811",
+      "raw_stage_sha256": "5a4a2dcc8b035eeefea42cff449af0852cdc7d843fef43c87fecf93404f44811",
+      "bytes": 5096
+    },
+    "animations/FTILT.bin": {
+      "sha256": "c3e8ad18d9de7d0513b8dc34d5437a1fa6ced1d5266779b8e6c641ab541f0dc6",
+      "raw_stage_sha256": "c3e8ad18d9de7d0513b8dc34d5437a1fa6ced1d5266779b8e6c641ab541f0dc6",
+      "bytes": 5096
+    },
+    "animations/FTILT_LOW.bin": {
+      "sha256": "abd4ee76b8a2ea59e16042678756491a991cb4b98ff7064b6f8066caaf5d10cd",
+      "raw_stage_sha256": "abd4ee76b8a2ea59e16042678756491a991cb4b98ff7064b6f8066caaf5d10cd",
+      "bytes": 5096
+    },
+    "animations/UTILT.bin": {
+      "sha256": "e5cbfaf12f50109f03463f4c1d38e37783c685419fd4e26ec707170a3558ba60",
+      "raw_stage_sha256": "e5cbfaf12f50109f03463f4c1d38e37783c685419fd4e26ec707170a3558ba60",
+      "bytes": 4600
+    },
+    "animations/DTILT.bin": {
+      "sha256": "ceb77a71b648dea2fa56ded97c59a63a0988e5c069cc018d32e80559a88ab548",
+      "raw_stage_sha256": "ceb77a71b648dea2fa56ded97c59a63a0988e5c069cc018d32e80559a88ab548",
+      "bytes": 5336
+    },
+    "ScorpionAttacks.asm": {
+      "sha256": "4d434c58d0da2eb0480e17fb69fa9ee5ce04f15d8347c62f5b605bf01571d997",
+      "raw_stage_sha256": "4d434c58d0da2eb0480e17fb69fa9ee5ce04f15d8347c62f5b605bf01571d997",
+      "bytes": 2600
+    },
+    "attacks_data.asm": {
+      "sha256": "d9e8ad77c3e0ec2ba97dfbcc080b7ed28b06f16d0b40f942e4ad518377fbb1d1",
+      "raw_stage_sha256": "d9e8ad77c3e0ec2ba97dfbcc080b7ed28b06f16d0b40f942e4ad518377fbb1d1",
+      "bytes": 1885
+    },
+    "attack-source.json": {
+      "sha256": "6376868caa0bee6c933b588f076d0ed6fe9af17e94cbeabcb7bda073d3092ed1",
+      "raw_stage_sha256": "1388980000beabd32a4cf8f448239dcedcff986aa653f04643d85377aa0374b8",
+      "bytes": 270987
     }
   },
   "reference_files": {
@@ -1121,7 +1228,7 @@
     }
   },
   "runtime_sources": {
-    "main.asm": "ce0df92b31733987c1164b8ab6e2e12d39f2cd5f565940ac27005dc8698582e9",
+    "main.asm": "4ca64aa55a8dfc2e62443c9e0a8546f6e1b584ef42131a862eaf67dde21f5957",
     "ScorpionSpecial.asm": "173dc703ccac568d1c2cd74606f6c0d80c29fa37fa0715b76d38aa696ecba6ab",
     "ScorpionFlame.asm": "49d1c32ad6764b547a8b6115133edf9177c0747deb4c0d90817d2de0f89bc08c",
     "ScorpionSpear.asm": "1385c26950d75254dd1fde1278c43e88c2cf20900059024ceb04db9e17880f3d",
@@ -1130,7 +1237,7 @@
     "audio_sources.json": "ced0845c2a5b75a68cc7cc8cf8009fe9ff2dd5a73c6fe38d34eed225a8375172"
   },
   "original_body_spears_callout_exact": true,
-  "original_source_baseline_sha256": "82817d1fc7e27cfcf7a008a5b42a4793cc2be547dcf2015d0cee39b62bf28428",
+  "original_source_baseline_sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
   "signature_contract": {
     "schema": "scorpion-matched-specials-v1",
     "adaptation": "Original Smash acting/tuning using named MK4 moves; no imported game animation",
@@ -1577,7 +1684,151 @@
       "grabs_throws",
       "taunt_presentation",
       "manual_gameplay_balance"
-    ]
+    ],
+    "attacks": {
+      "original_smash_acting": true,
+      "finite_two_jab_chain": true,
+      "third_and_rapid_jab_disabled": true,
+      "attack_tuning": {
+        "JAB_1": {
+          "duration": 20,
+          "on": 4,
+          "off": 7,
+          "combo": 12,
+          "limb": "hand.L",
+          "damage": 3,
+          "angle": 70,
+          "bkb": 12,
+          "kbg": 35
+        },
+        "JAB_2": {
+          "duration": 26,
+          "on": 6,
+          "off": 10,
+          "limb": "hand.R",
+          "damage": 5,
+          "angle": 45,
+          "bkb": 22,
+          "kbg": 75
+        },
+        "FTILT_HIGH": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 45,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.52
+        },
+        "FTILT": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 35,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.28
+        },
+        "FTILT_LOW": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 25,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.0
+        },
+        "UTILT": {
+          "duration": 32,
+          "on": 8,
+          "off": 13,
+          "limb": "hand.R",
+          "damage": 10,
+          "angle": 88,
+          "bkb": 28,
+          "kbg": 90
+        },
+        "DTILT": {
+          "duration": 34,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 7,
+          "angle": 75,
+          "bkb": 22,
+          "kbg": 70
+        }
+      },
+      "physical_bounds": {
+        "hand.L": {
+          "joint_index": 6,
+          "engine_joint": 10,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            2.0
+          ],
+          "radius_native": 35,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.172173062589383
+        },
+        "foot.R": {
+          "joint_index": 24,
+          "engine_joint": 28,
+          "center_local_native": [
+            28.0,
+            -2.0,
+            -2.0
+          ],
+          "radius_native": 55,
+          "actual_native_vertices": 11,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.5344199608654066
+        },
+        "hand.R": {
+          "joint_index": 12,
+          "engine_joint": 16,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            4.0
+          ],
+          "radius_native": 34,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.245883989085613
+        }
+      },
+      "manual": {
+        "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+        "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+        "printed_pages": [
+          14,
+          16
+        ],
+        "pdf_pages": [
+          8,
+          9
+        ],
+        "names": [
+          "High/low punch",
+          "Roundhouse",
+          "Uppercut",
+          "Footsweep"
+        ]
+      },
+      "live_gameplay_verified": false
+    }
   },
   "packed_motion_audit": {
     "ground_pass": true,
@@ -1606,5 +1857,31 @@
         "skipped": 0
       }
     }
-  ]
+  ],
+  "own_mk_normals": true,
+  "protected_special_animation_bytes": {
+    "NSP_GROUND": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
+    "NSP_AIR": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
+    "USP_GROUND": "060ee25c935b3b83ba5a03e770c6a8efa861f6cf545db21e398137f551b4ee1b",
+    "USP_AIR": "bbf39a01f08c73601815d9967e78a0daccc9193dabea9c9e2037cfa6a08cbc6a",
+    "DSP_GROUND": "8da1d8e98063137520226deef923433bdc9ade822d3a1735c1ddd91f14b7b577",
+    "DSP_AIR": "1a6cbb00414ddea659835aa7168fc3b7fa57a6c50e7de1c04fbe4c603b635ad7",
+    "FALL_SPECIAL": "23afc9ecc711ea7e93e1ff73c8638780c1f24b7c4f2ff479cae9517e2e8bf329",
+    "LANDING_SPECIAL": "95d5102ff2ffdeb21576a64352e0326ced5696c9db7d920db86da6cef9e4eb8d"
+  },
+  "protected_signature_files": {
+    "main.bin": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
+    "character.bin": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
+    "profile.json": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
+    "config.yaml": "6f9df74b136d700b4e3c21ded444cd278b327bf4257e2b9785158e11fe55eade",
+    "ScorpionSpear.asm": "1385c26950d75254dd1fde1278c43e88c2cf20900059024ceb04db9e17880f3d",
+    "ScorpionSpecial.asm": "173dc703ccac568d1c2cd74606f6c0d80c29fa37fa0715b76d38aa696ecba6ab",
+    "ScorpionFlame.asm": "49d1c32ad6764b547a8b6115133edf9177c0747deb4c0d90817d2de0f89bc08c",
+    "moves_data.asm": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
+    "projectile_data.asm": "f1432f1c89cffe6afe8dca4042801fb49a2c2a6c1155982924ecd910d3b5baf8",
+    "specials_data.asm": "98d96acf704b1107d292c062aff51ac11d98b97e43d0705080af44f26a04ea05",
+    "flame_data.asm": "e1684775e6729a70180ebdb648f47027ee046d98e955057d4951bd026cb962da",
+    "audio_sources.json": "ced0845c2a5b75a68cc7cc8cf8009fe9ff2dd5a73c6fe38d34eed225a8375172",
+    "sounds/get_over_here.wav": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77"
+  }
 }

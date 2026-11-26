@@ -21,8 +21,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   bound; v3 fixes only that new clip. Actual support.586976native, lowest boot
   delta-.229068, joins, direct source/native741-face parity and all9 full GIFs
   now pass. Matched15-clip stage attacks-stage-v1 (32outputs/80refs) is installed.
-  Fresh build221001-199651 is active;45 captured cases/17 resources remain gates.
-  Source/runtime/fixture inputs are frozen. Keep the local
+  Build221001-199651 failed assembly because its fallback function was declared
+  after macros that inspect its value. Generator-only ordering correction keeps
+  instructions/data exact. Canonical-only attacks-stage-v2 passes15 clips/32
+  outputs without an ignored study; installed. Capture221700-368199 passes all45
+  callbacks/17 resources/15 bindings/voice/boot. Checkpoint pending below, then
+  this worker immediately continues three smashes/five aerials/landing motions.
+  Source/runtime/fixture inputs are frozen until that commit. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` now owns DrMundo recovery/remaining kit and A/throw passes after
@@ -36,8 +41,12 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   rebase, with identical normalized identities/packed bytes/pixels; proof retains
   the already-missing external legacy paths. Selected16 classic images exact.
   Native stage first corrected104-held vs86-thrown face attribution, then an
-  empty nonrendering joint-cloud bookkeeping error. Strict body/bank/hurt/floor
-  stage retry is ready; no recovery source/runtime is installed or wired yet.
+  empty nonrendering joint-cloud bookkeeping error. Stage221235-933591 then
+  exposed posed-body hurt coverage; worker is tracing exact frame/vertices
+  against calibrated baseline:62 new tucked-boot rows escape preserved shin
+  bounds, while sampled old motion passes. Minimal v3 foot-rotation correction
+  is authoring with all other new curves/channels and old191 files protected.
+  Evidence retained; no recovery source/runtime is installed or wired yet.
   SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
@@ -48,6 +57,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion A group (checkpoint pending):** capture221700-368199 passes45
+  compiled checks (7 new A +38 earlier),17 exact resources/15 bindings, unchanged
+  voice and boot/CRC. Every captured raw input equals canonical, without metadata
+  exceptions. ROM SHA1ee4646b049325b4c21145a9ff4e3ef5799e1b6a1212878c980dcc59d4605cd8,
+  fighter0x4D, CRC00142FB0/7B5257F3. Native two-jab input, disabled third/rapid
+  routes, actual parser/Size/fist/boot coverage and interruption pass. Full9 GIFs
+  reviewed; [validation](scorpion-validation.md). Next: smashes/aerials/landings.
 - **Scorpion A source `d581d60`:** seven original punch/kick clips, nine earlier
   Actions/eight special BINs/body/profile exact. Source/packed/full-frame margin
   and direct-source real-vertex/sphere proof pass; native A implementation is

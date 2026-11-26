@@ -444,5 +444,149 @@
     "grabs_throws",
     "taunt_presentation",
     "manual_gameplay_balance"
-  ]
+  ],
+  "attacks": {
+    "original_smash_acting": true,
+    "finite_two_jab_chain": true,
+    "third_and_rapid_jab_disabled": true,
+    "attack_tuning": {
+      "JAB_1": {
+        "duration": 20,
+        "on": 4,
+        "off": 7,
+        "combo": 12,
+        "limb": "hand.L",
+        "damage": 3,
+        "angle": 70,
+        "bkb": 12,
+        "kbg": 35
+      },
+      "JAB_2": {
+        "duration": 26,
+        "on": 6,
+        "off": 10,
+        "limb": "hand.R",
+        "damage": 5,
+        "angle": 45,
+        "bkb": 22,
+        "kbg": 75
+      },
+      "FTILT_HIGH": {
+        "duration": 32,
+        "on": 10,
+        "off": 14,
+        "limb": "foot.R",
+        "damage": 8,
+        "angle": 45,
+        "bkb": 24,
+        "kbg": 90,
+        "height": 1.52
+      },
+      "FTILT": {
+        "duration": 32,
+        "on": 10,
+        "off": 14,
+        "limb": "foot.R",
+        "damage": 8,
+        "angle": 35,
+        "bkb": 24,
+        "kbg": 90,
+        "height": 1.28
+      },
+      "FTILT_LOW": {
+        "duration": 32,
+        "on": 10,
+        "off": 14,
+        "limb": "foot.R",
+        "damage": 8,
+        "angle": 25,
+        "bkb": 24,
+        "kbg": 90,
+        "height": 1.0
+      },
+      "UTILT": {
+        "duration": 32,
+        "on": 8,
+        "off": 13,
+        "limb": "hand.R",
+        "damage": 10,
+        "angle": 88,
+        "bkb": 28,
+        "kbg": 90
+      },
+      "DTILT": {
+        "duration": 34,
+        "on": 10,
+        "off": 14,
+        "limb": "foot.R",
+        "damage": 7,
+        "angle": 75,
+        "bkb": 22,
+        "kbg": 70
+      }
+    },
+    "physical_bounds": {
+      "hand.L": {
+        "joint_index": 6,
+        "engine_joint": 10,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          2.0
+        ],
+        "radius_native": 35,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.172173062589383
+      },
+      "foot.R": {
+        "joint_index": 24,
+        "engine_joint": 28,
+        "center_local_native": [
+          28.0,
+          -2.0,
+          -2.0
+        ],
+        "radius_native": 55,
+        "actual_native_vertices": 11,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.5344199608654066
+      },
+      "hand.R": {
+        "joint_index": 12,
+        "engine_joint": 16,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          4.0
+        ],
+        "radius_native": 34,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.245883989085613
+      }
+    },
+    "manual": {
+      "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+      "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+      "printed_pages": [
+        14,
+        16
+      ],
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "names": [
+        "High/low punch",
+        "Roundhouse",
+        "Uppercut",
+        "Footsweep"
+      ]
+    },
+    "live_gameplay_verified": false
+  }
 }

@@ -28,8 +28,8 @@ class ScorpionSpearDataTests(unittest.TestCase):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
         bindings=json.loads((PACKAGE/'animation_sources.json').read_text())
         if manifest.get('custom_teleport_punch_implemented'):
-            from scripts.scorpion.specials_data import ALL_SLOTS
-            self.assertEqual(set(bindings['bindings']),set(ALL_SLOTS))
+            from scripts.scorpion.verify_specials import slots_for_manifest
+            self.assertEqual(set(bindings['bindings']),set(slots_for_manifest(manifest)))
         else:self.assertEqual(set(bindings['bindings']),{'NSP_GROUND','NSP_AIR'})
         for slot in ('NSP_GROUND','NSP_AIR'):
             record=manifest['animations'][slot]

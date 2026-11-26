@@ -8,7 +8,11 @@ import sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.specials_data import ALL_SLOTS
+from scripts.scorpion.attack_data import ATTACKS
 from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES,validate_ledger
+
+PROTECTED_SIGNATURE_FILES=('main.bin','character.bin','profile.json','config.yaml','ScorpionSpear.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
+    'moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','audio_sources.json','sounds/get_over_here.wav')
 
 
 def logical_bytes(path):
@@ -16,15 +20,21 @@ def logical_bytes(path):
     return data.replace(b'\r\n',b'\n') if path.suffix.lower() in {'.asm','.json','.txt','.yaml','.yml','.md'} else data
 
 
+def slots_for_manifest(manifest):
+    return (*ALL_SLOTS,*ATTACKS) if manifest.get('own_mk_normals') else ALL_SLOTS
+
+
 def verify(package,*,stage=False,allow_runtime_updates=()):
     package=Path(package);manifest=json.loads((package/'source-manifest.json').read_text());source=json.loads((package/'special-source.json').read_text())
     updates=set(allow_runtime_updates)
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     validate_ledger(source,manifest)
-    if manifest['schema']!='scorpion-mk4-matched-specials-v4' or set(manifest['animations'])!=set(ALL_SLOTS):raise ValueError('Incomplete Scorpion signature set')
+    combat=manifest.get('own_mk_normals',False);slots=slots_for_manifest(manifest)
+    if manifest['schema']!=('scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4') or set(manifest['animations'])!=set(slots):raise ValueError('Incomplete Scorpion matched set')
     if not manifest['original_body_spears_callout_exact'] or manifest['triangles']!=741:raise ValueError('Selected source contract changed')
     expected={'main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
-        'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in ALL_SLOTS)}
+        'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in slots)}
+    if combat:expected.update(('ScorpionAttacks.asm','attacks_data.asm','attack-source.json'))
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
@@ -55,6 +65,16 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         if sha(package/name)!=manifest[field]:raise ValueError('Native body/main changed')
     if sha(package/'scorpion.blend')!=manifest['blend_sha256'] or manifest['blend_sha256']!=source['candidate_sha256']:raise ValueError('Editable/native source mismatch')
     if sha(package/'sounds/get_over_here.wav')!=manifest['voice_sha256']:raise ValueError('Original authentic callout changed')
+    if combat:
+        if set(manifest['protected_special_animation_bytes'])!=set(ALL_SLOTS):raise ValueError('Original eight-special preservation inventory differs')
+        for name,value in manifest['protected_special_animation_bytes'].items():
+            if sha(package/'animations'/f'{name}.bin')!=value:raise ValueError('A-group changed an accepted special clip')
+        if set(manifest['protected_signature_files'])!=set(PROTECTED_SIGNATURE_FILES):raise ValueError('Incomplete body/special-runtime preservation inventory')
+        for name,value in manifest['protected_signature_files'].items():
+            if name in updates:continue
+            if content_sha(package/name)!=value:raise ValueError('A-group changed protected body/special runtime/data: '+name)
+        attack=json.loads((package/'attack-source.json').read_text())
+        if attack['candidate_sha256']!=manifest['blend_sha256'] or not attack['source_native_audit']['pass_all'] or not attack['packed_attack_audit']['pass_all']:raise ValueError('Incomplete A source/packed proof')
     return manifest
 
 

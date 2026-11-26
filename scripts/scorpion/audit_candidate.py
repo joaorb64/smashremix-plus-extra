@@ -14,7 +14,7 @@ from scripts.blitz.boot_check import audit as boot_audit
 from scripts.blitz_humanoid.profile import chain
 from smashremix_extra.audio.vadpcm import decode_aifc
 from blitz_mips import CompiledRom,symbols
-from scripts.scorpion.verify_specials import verify
+from scripts.scorpion.verify_specials import verify,slots_for_manifest
 from scripts.scorpion.specials_data import ALL_SLOTS
 
 
@@ -43,6 +43,7 @@ def audit(capture_path):
     bindings={}
     actions=((0xE4,'NSP_GROUND'),(0xE5,'NSP_AIR'))
     if captured_inputs:actions+=((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0xE6,'DSP_GROUND'),(0xE7,'DSP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL'))
+    if manifest.get('own_mk_normals'):actions+=((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT'))
     for action,slot in actions:
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
@@ -54,7 +55,7 @@ def audit(capture_path):
     exact_resources={}
     if captured_inputs:
         definitions={name:int(value,16) for name,value in re.findall(r'constant\s+(SCORPION_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())}
-        expected={'SCORPION_MAIN':'main.bin','SCORPION_CHARACTER':'character.bin',**{'SCORPION_ANIM_'+slot:f'animations/{slot}.bin' for slot in ALL_SLOTS}}
+        expected={'SCORPION_MAIN':'main.bin','SCORPION_CHARACTER':'character.bin',**{'SCORPION_ANIM_'+slot:f'animations/{slot}.bin' for slot in slots_for_manifest(manifest)}}
         if set(definitions)!=set(expected):raise ValueError('Incomplete/unexpected captured Scorpion resource inventory')
         for name,relative in expected.items():
             resource=bytes(table[definitions[name]].extract('data'));processed=folder/'package'/relative

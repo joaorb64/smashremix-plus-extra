@@ -32,7 +32,11 @@ may proceed in parallel while heavy programs take turns.
   at866377a with six additional editable/native clips. Thirty captured checks,
   ten exact resources/eight bindings, unchanged authentic voice and boot/CRC pass.
   Source/packed previews were reviewed; actual stage/feel acceptance remains manual.
-  A separate spear-lifecycle audit follows before remaining A/throw/presentation.
+  The separate spear-lifecycle correction24c6f61 passes38 captured checks.
+  Two punch jabs, three roundhouse tilt angles, uppercut and footsweep are now
+  installed with15 total clips. All45 captured callbacks,17 resources/15 bindings,
+  voice and boot/CRC pass; full source/packed GIFs were reviewed. Smashes,
+  aerials/landings, throws and presentation remain successive passes.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

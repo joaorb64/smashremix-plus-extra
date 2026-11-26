@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Original punch/kick A group — source/packed review passed, uninstalled
+## Current original punch/kick A group — captured verification passed
 
 The fresh editable `artifacts/scorpion/attacks-20261126/v3/scorpion-attacks.blend`
 has SHA-256 `e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68` and
@@ -20,8 +20,9 @@ The first jab restores the exact saved stance at tick12 for its second-punch
 chain. Native integration will disable both inherited third/rapid jab routes.
 All nine preexisting Actions, the eight accepted special BINs, source mesh /
 materials / native rig / profile, spear geometry/tuning, callout and tested
-special runtime remain unchanged. The installed canonical source is still
-the prior signature scene until the complete new matched stage is accepted.
+special runtime remain unchanged. Source-only checkpoint `d581d60` was
+uninstalled. The subsequently reviewed complete stage installs the new matched
+scene/data for native verification; it does not establish gameplay acceptance.
 
 Rejected v1 exposed a nominal bone-Y IK assumption: the actual fixed shin /
 ankle helper contributes `0.0112838` radians and `2.15145` native units of
@@ -52,12 +53,42 @@ derived-frame, model/profile/helper and GIF hashes are in
 `packed-jabs-three-quarter-verified-gifs.json`. Motion runs at the actual
 60-tick source rate,1x, with a labeled terminal hold. It is not game footage.
 
-Strict15-clip export/install, captured input/parser/physical-volume and finite
-jab-route checks, old38 regression checks, complete17-resource/voice/boot audit
-and user-operated gameplay remain separate gates. This source checkpoint does
-not install canonical Actions or claim native gameplay acceptance.
+Strict15-clip stage `artifacts/scorpion/exports/attacks-stage-v1` passed and was
+installed with32 managed outputs and80 references. The first build
+`20261126-221001-199651` passed25 source checks but **failed assembly before a
+new ROM**: `Character.edit_action` inspects its callback value, so the fallback
+function must be defined before that macro. The generator moves the unchanged
+function block earlier; all instructions, parameters, fifteen clips, source
+acting and geometry remain unchanged. The failed logs are retained.
 
-## Current spear lifecycle correction — captured verification passed
+Canonical-only restage `attacks-stage-v2` passed without an ignored study or
+blend override, proving portable15-clip export from the committed scene and
+embedded source/review receipts. Its complete32-output/80-reference transaction
+installed successfully. Twenty-eight key raw files are exact to stage v1:
+all15 BINs, scene, model/main/profile, accepted special runtime/data/audio and
+the A moves data. Only the unchanged fallback definition moved before macros.
+
+Fresh scoped capture `artifacts/scorpion/builds/20261126-221700-368199` passes
+**all45 captured callback checks**: the prior38 plus seven new A cases. They
+execute actual native event parsing, joint transforms and Size for all seven
+motions/both facings, actual jab1→jab2 selection and disabled third/rapid input
+paths, guarded inactive fallbacks, optional native charge rejection, and native
+hitbox reset/interruption. All17 full processed resources,15 unique animation
+bindings, the exact encoded callout and native boot/CRC pass. Every captured
+raw package input equals the canonical installed bytes, without a post-capture
+metadata exception; exact fixture hashes are retained in that capture.
+
+- Fighter ID: `0x4D`, specific to this scoped capture.
+- ROM SHA-256: `1ee4646b049325b4c21145a9ff4e3ef5799e1b6a1212878c980dcc59d4605cd8`.
+- Symbols SHA-256: `b10413577ed1a5a928f6aaa0c4e56690936aa7516726cd7214965fa32e8e6805`.
+- Independently recomputed CIC6103 CRC: `00142FB0 / 7B5257F3`.
+
+The earlier assembly failure remains counterexample evidence, not an accepted
+ROM. Source/packed animation review and captured runtime checks are offline;
+selection, contacts/misses/shields, combos, interruption, ledges, respawn,
+optional Size/charge settings, feel/balance and full matches remain manual.
+
+## Prior spear lifecycle checkpoint — captured verification passed
 
 The existing Neutral B has eight new captured lifecycle regression cases,
 separate from the accepted Up/Down group below. Running them against the exact

@@ -53,7 +53,7 @@ def install_specials(stage,package=PACKAGE):
 def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     if args.install_stage:
-        report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=8,matched_files=len(report['files']),references=len(report['reference_files']))));return
+        report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
     if args.special_study or (PACKAGE/'special-source.json').exists():
         study=(args.special_study or PACKAGE).resolve();run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True)
         stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_specials.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
@@ -65,7 +65,7 @@ def run(args):
         if result.returncode:raise RuntimeError('Matched special export failed; see '+str(run_dir))
         report=json.loads((stage/'report.json').read_text())
         if not args.stage_only:install_specials(stage)
-        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=8)));return
+        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8))));return
     source=(args.blend or PACKAGE/'scorpion.blend').resolve()
     if not source.is_file():
         raise FileNotFoundError('Supply the saved authored actual-source scene')

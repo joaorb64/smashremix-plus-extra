@@ -6,9 +6,10 @@
     "custom_action_overrides": {
       "Neutral B ground/air": "matched saved spear cast/retract animation with package-owned projectile/hitstun-pull runtime",
       "Up B ground/air": "Finite directional stage-colliding teleport punch recovery; owned helpless/landing",
-      "Down B ground/air": "Finite original flame-breath acting with actual saved/rendered native flame puffs"
+      "Down B ground/air": "Finite original flame-breath acting with actual saved/rendered native flame puffs",
+      "Jabs / forward / up / down tilts": "Original finite two-punch chain, three roundhouse angles, uppercut and low footsweep"
     },
-    "note": "Native26 rig and selected MK4 body exact; remaining A/throws/movement inherited pending later passes."
+    "note": "Native26 rig, actual MK4 body and eight specials exact; other A groups, throws, motion/presentation remain later passes."
   },
   "authored_source_actions": {
     "SCORPION_ARTICULATION_CHECK": {
@@ -55,6 +56,34 @@
     },
     "LANDING_SPECIAL": {
       "action": "SCORPION_LANDING_SPECIAL",
+      "loop": false
+    },
+    "JAB_1": {
+      "action": "SCORPION_JAB_1",
+      "loop": false
+    },
+    "JAB_2": {
+      "action": "SCORPION_JAB_2",
+      "loop": false
+    },
+    "FTILT_HIGH": {
+      "action": "SCORPION_FTILT_HIGH",
+      "loop": false
+    },
+    "FTILT": {
+      "action": "SCORPION_FTILT",
+      "loop": false
+    },
+    "FTILT_LOW": {
+      "action": "SCORPION_FTILT_LOW",
+      "loop": false
+    },
+    "UTILT": {
+      "action": "SCORPION_UTILT",
+      "loop": false
+    },
+    "DTILT": {
+      "action": "SCORPION_DTILT",
       "loop": false
     }
   }
