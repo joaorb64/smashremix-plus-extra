@@ -14,7 +14,10 @@ TITLES={'USP_GROUND':'Scorpion Up B: Teleport Punch','USP_AIR':'Scorpion Up B: T
         'FALL_SPECIAL':'Scorpion: Helpless fall','LANDING_SPECIAL':'Scorpion: Landing',
         'JAB_1':'Jab 1: Left punch','JAB_2':'Jab 2: Right punch',
         'FTILT_HIGH':'Forward tilt: High roundhouse','FTILT':'Forward tilt: Roundhouse','FTILT_LOW':'Forward tilt: Low roundhouse',
-        'UTILT':'Up tilt: Uppercut','DTILT':'Down tilt: Footsweep'}
+        'UTILT':'Up tilt: Uppercut','DTILT':'Down tilt: Footsweep',
+        'FSMASH':'Forward smash: Roundhouse','USMASH':'Up smash: Uppercut','DSMASH':'Down smash: Twin sweep',
+        'NAIR':'Neutral air: Scissor kick','FAIR':'Forward air: Flying kick','BAIR':'Back air: Reverse kick','UAIR':'Up air: Rising fist','DAIR':'Down air: Heel kick',
+        'LANDING_NAIR':'Landing: Neutral air','LANDING_FAIR':'Landing: Forward air','LANDING_BAIR':'Landing: Back air','LANDING_UAIR':'Landing: Up air','LANDING_DAIR':'Landing: Down air'}
 
 
 def main():
@@ -29,7 +32,7 @@ def main():
             original=Path(row['path']);image=Image.open(original).convert('RGB');canvas=Image.new('RGB',(image.width,image.height+70),(17,23,36));canvas.paste(image,(0,0));draw=ImageDraw.Draw(canvas)
             variant='Ground' if slot.endswith('GROUND') else 'Air' if slot.endswith('AIR') else ''
             lines=[f'Verified packed body | {variant} {view}',
-                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Original punch/kick animation study' if slot.startswith(('JAB_','FTILT','UTILT','DTILT')) else 'Owned animation / engine travel pending',
+                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Original punch/kick animation study' if slot.startswith(('JAB_','FTILT','UTILT','DTILT')) else 'Body only / charge not simulated' if slot.endswith('SMASH') else 'Original combat animation study' if slot in ('NAIR','FAIR','BAIR','UAIR','DAIR') else 'Owned animation / engine travel pending',
                 'NOT game footage | 60-tick source, 1x']
             for i,line in enumerate(lines):draw.text((8,image.height+3+21*i),line,font=font,fill=(180,198,220))
             path=packet/original.name;canvas.save(path);record=dict(row,path=str(path),raw_render_path=str(original),raw_render_sha256=sha(original));records.append(record);sources.append(dict(path=str(original),sha256=sha(original),frame=row['frame']))

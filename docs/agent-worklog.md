@@ -13,8 +13,9 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   all15 prior clips/16Actions/body exact. V1/v2 UAIR Euler-chart join failures are
   retained; bounded FK v3 passes unchanged join/floor bounds. All156 source
   contact frames reviewed. Direct saved-source/all741-face/all-integer audit
-  passes, active source sphere margin≥4.331native. Full packed side render is
-  active; GIF review/source checkpoint then matched28-clip native gates follow.
+  passes, active source sphere margin≥4.331native. Full packed168 side frames and
+  all thirteen encoded GIFs reviewed, margin23.63449px/repeat error0; source
+  checkpoint now, then matched28-clip native gates follow.
   Prior A context:
   two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing

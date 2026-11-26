@@ -1,5 +1,56 @@
 # Scorpion actual MK4 source replacement validation
 
+## Smashes, aerials and landings — source/native study, not installed
+
+The next reversible group adds three power strikes, five flying attacks and
+five finite landing motions in an ignored editable copy. All16 prior Actions,
+all15 accepted BINs, selected body/materials/profile, existing A/special runtime
+and callout remain exact. Printed page17 of the pinned publisher manual was
+inspected in `research/mk4-manual/aerial-moves-10.png`: flying punches/kicks and
+directional jumping are a modest identity basis. These thirteen motions and
+their Smash timing are original adaptations. A single actual inherited Captain
+ordinary-Fall angular pose seeds air continuity; it is explicitly labeled and
+adapted to fixed limb translations/immutable helpers through permitted pelvis
+carry. No MK4 motion import, new weapon/FX, profile or gameplay physics edit.
+
+The source is `artifacts/scorpion/combat-20261126/v3/scorpion-combat.blend`,
+SHA-256 `e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26`.
+Front/up/down smashes use44/42/48 ticks; five aerials use36/40/40/34/44, with
+12/14/14/12/18-tick landings. Proposed native optional charge-ready frames are
+F10/U8/D8; ordinary native hold/restore/damage behavior is a later captured gate.
+Down smash explicitly has front45/rear135-degree phases and separate
+END_HITBOXES windows; each phase may hit once after its reset. Neutral air uses
+simultaneous boots in native group0, rather than stacking two independent hits.
+
+V1/V2 retain one strict failure: the upward-air IK path ended on equivalent
+runtime XYZ Euler branches whose fixed-point rounding displaced the join by
+`.292317` / `.311117` native units, exceeding the unchanged`.25` bound. Reversing
+the source parameter path alone was insufficient because the exporter chooses
+runtime Euler continuity independently. V3 uses an original native FK hook lane
+whose upper-arm Y remains`.16–.43` radians, avoiding the runtime gimbal chart;
+no shared exporter or tolerance changed. The other twelve new Action curves /
+BINs are exact to v2; all fifteen accepted clips remain untouched.
+
+The decoded audit passes every grounded frame: support error`.446245` native,
+lowest boot difference`−.084703`, fixed-link error`.125038`, all joins pass.
+Both actual boot spheres derive radius55, right/left fists34/35, default actor
+scale once. Saved-source readback and front/side contacts for all thirteen
+motions, charge-ready/recovery and all landing braces were reviewed. Rear/front
+sweep reach measured151.85/174.86 native units beyond the torso.
+
+Direct source/native proof evaluates every integer frame and all741 real body
+faces: maximum vertex difference`1.434916` native within accumulated codec
+bounds, rigid-skin error`.00014923`, active source sphere margin at least
+`4.331065`. It rechecks all sixteen saved old Actions and actual mesh/material
+identities after reload, including both simultaneous boots and both sweep
+phases. Full packed thirteen-clip side rendering passed168 frames; every frame
+was reviewed in all-frame sheets. All thirteen encoded GIFs were also inspected,
+with unchanged colors/readability and hashed raw/derived/frame/GIF receipts.
+Minimum full-sequence camera margin is23.63449pixels, actual native vertex
+error`.000320094` and repeated/scrambled-order error zero. Matched28-clip/native
+optional charge/landing verification remains pending.
+Canonical source and runtime remain the accepted A set below at this point.
+
 ## Current original punch/kick A group — captured verification passed
 
 The fresh editable `artifacts/scorpion/attacks-20261126/v3/scorpion-attacks.blend`
