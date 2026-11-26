@@ -95,9 +95,9 @@ changed afterward. Current packed front views and full v3 side movies show that
 correction. Labels omit native world travel. The196file matched asset/data set
 is installed under the shared lease. Its main includes the separately authored
 `DrMundoRecovery.asm`; that runtime is frozen in the capture with its own hash.
-The196file export stage does not bundle/hash that code, so it is not claimed as
-a standalone portable runtime package. An explicit197file runtime-ledger
-follow-up is pending; the captured native result below remains qualified.
+The initial196file export stage did not bundle/hash that code. The explicit
+197file runtime-ledger follow-up below corrects that limitation while preserving
+the qualified native result.
 
 The new runtime is included by the reviewed staged main. It owns only
 motion word188 as a tagged positive-clock/launch latch, leaving the old
@@ -134,6 +134,38 @@ height; cleaver/body hit priority and once-per-group contact; interruption,
 wall/edge/ledge/landing/helpless behavior and optional Size; original cleaver
 hit/shield/reflect and regeneration. No emulator was operated. Remaining custom
 A/throw/acting/audio passes continue independently of manual acceptance.
+
+### Qualified recovery runtime ledger
+
+The verified recovery checkpoint is `edc76e1`. Its follow-up bundles the exact
+already-tested `DrMundoRecovery.asm` in the197file export ledger. Explicit
+qualification checks actual captured ROM/symbol file hashes, frozen runtime and
+source-manifest hashes, completed callback/resource/heap gates and native boot.
+Routine canonical exports compare code with that qualified identity before
+launching Blender; they cannot silently rebase a changed runtime. A data test
+changes the semantic TAG constant in a temporary copy and proves rejection.
+
+Bootstrap stage `artifacts/drmundo/exports/20261126-223309-232521/package/`
+uses the explicit reference
+`artifacts/drmundo/builds/20261126-222500-167965/source-inputs/DrMundoRecovery.asm`.
+The default canonical-source-only repeat is
+`artifacts/drmundo/exports/20261126-223410-637617/package/`.
+Both `runtime-ledger-independent-proof.json` sidecars verify every prior195
+managed nonmanifest file RAW-byte-exact to the frozen capture and the added
+runtime RAW-byte-exact to its tested source. Removing ONLY
+`generated_files/DrMundoRecovery.asm` and `recovery_runtime_reference` from the
+new manifest recovers the entire original manifest deeply. No other JSON field
+is rebased. All197files are RAW-identical across both stages and installed
+canonical. Original captured inputs and source/test SHA evidence are retained;
+package README remains exact to capture rather than being silently updated.
+
+The canonical-only stage's `source-checks.stderr.log` records49discovery cases:
+29data pass and20captured-only skips. Those same20native cases already pass
+against222500, yielding49unique checks with the added mutation gate. Existing
+ROM/symbol SHA identities above remain valid; independent byte equivalence
+proves that no native input changed, so no ROM rebuild was needed. The original
+capture's `root-verification-before-runtime-ledger.json` and the two stage
+sidecars separate native qualification from this explicit source-ledger update.
 
 ## Classic main costume — preserved visual/retarget baseline
 

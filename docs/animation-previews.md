@@ -64,7 +64,9 @@ The classic11.11 main body without back syringe, sixteen texture tiles,159
 transported assets, old clips and calibrated hurt/shield data remain exact.
 A measured tucked-boot correction preserves every other new curve/channel;
 strict native contact/hurt/floor bounds pass. Capture222500-167965 passes48 unique
-checks,172 resources/214 routes, native heap and boot/CRC separately. Earlier
+checks,172 resources/214 routes, native heap and boot/CRC separately. The following
+runtime export ledger correction preserves every native byte;29 current data
+checks plus20 captured native cases pass. Earlier
 image-path/count/empty-joint/hurt failures remain local evidence. Live acceptance
 remains manual.
 

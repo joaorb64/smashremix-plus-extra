@@ -22,6 +22,7 @@ from scripts.drmundo.recovery_data import RECOVERY,BASELINE_MODEL,BASELINE_PROFI
 def main():
     p=argparse.ArgumentParser();p.add_argument('--donor',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
+    p.add_argument('--runtime-reference',type=Path)
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);package=ROOT/'extra_characters/DrMundo'
     source=Path(bpy.data.filepath);before=hashlib.sha256(source.read_bytes()).hexdigest()
     if args.profile.resolve()!=(package/'profile.json').resolve() and not args.output.resolve().is_relative_to((ROOT/'artifacts/drmundo').resolve()):
@@ -76,7 +77,10 @@ def main():
            'drmundo.blend':source.read_bytes()}
     if classic:files['cleaver_visual.asm']=visual
     recovery_geometry=None
+    runtime_reference=None
     if recovery:
+        from scripts.drmundo.runtime_ledger import select,RUNTIME
+        files[RUNTIME],runtime_reference=select(package,args.runtime_reference)
         if hashlib.sha256(model).hexdigest()!=BASELINE_MODEL:raise ValueError('Recovery changed actual classic body/texture bytes')
         obj=bpy.data.objects['DrMundo_Riot_import'];attribute=obj.data.attributes['ClassicSourceWeapon']
         from scripts.blitz_humanoid.rig import runtime_world_matrices
@@ -109,6 +113,7 @@ def main():
         own_recovery=bool(recovery),recovery_authoring=recovery,recovery_geometry=recovery_geometry,
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
+    if runtime_reference:manifest['recovery_runtime_reference']=runtime_reference
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     args.output.mkdir(parents=True,exist_ok=True)
     for name,data in files.items():

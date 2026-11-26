@@ -105,8 +105,9 @@ may proceed in parallel while heavy programs take turns.
   An original physical Up B cleaver-leading leap is now installed with nine
   owned clips, preserving the classic body and inherited bank. Full source/packed
   review,48 unique checks,172 resources/214 routes, native heap and boot/CRC pass.
-  The leap is a Smash adaptation. Its runtime export ledger is being completed
-  before the next custom A group; manual gameplay remains pending.
+  The leap is a Smash adaptation. Its complete197-file runtime ledger and
+  canonical-only routine export are now verified, with49 current unique checks.
+  The next custom A group follows; manual gameplay remains pending.
 
 ### Dennis Rodman — NBA Hangtime
 

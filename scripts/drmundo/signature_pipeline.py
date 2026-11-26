@@ -18,6 +18,9 @@ PACKAGE=ROOT/'extra_characters/DrMundo'
 
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
+    if json.loads((PACKAGE/'source-manifest.json').read_text()).get('own_recovery'):
+        from scripts.drmundo.runtime_ledger import select
+        select(PACKAGE,getattr(args,'runtime_reference',None)) # fail before Blender on unreviewed code mutation
     resources,main,model=read_donor(args.rom)
     from scripts.drmundo.classic_bundle import validated_profile,refresh_classic_stage
     profile=validated_profile(derive_profile(resources,main,model))
@@ -45,7 +48,8 @@ def run(args):
         source=candidate
     before=hashlib.sha256(source.read_bytes()).hexdigest();stage=folder/'package'
     step('export',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
-                   '--python',str(ROOT/'scripts/drmundo/export_signatures.py'),'--','--donor',str(donor),'--output',str(stage)])
+                   '--python',str(ROOT/'scripts/drmundo/export_signatures.py'),'--','--donor',str(donor),'--output',str(stage),
+                   *(['--runtime-reference',str(args.runtime_reference.resolve())]if getattr(args,'runtime_reference',None)else [])])
     if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise ValueError('Routine export changed source')
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
               'drmundo.blend','moves_data.asm','bonesaw.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))

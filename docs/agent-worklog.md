@@ -31,8 +31,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` owns DrMundo runtime-ledger follow-up after recoveryedc76e1, then
-  immediately continues the new A group. Prior recovery context:
-  Sub-Zero checkpoint592f3b4. Preserve current classic11.11 calibrated-rest-v4
+  immediately continues the new A group. Sub-Zero is released at592f3b4.
+  Preserve current classic11.11 calibrated-rest-v4
   source/body without back syringe,191 matched files/159 transported assets,
   214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
   Do not rerun historical modern/donor-rest import. Primary kit research and
@@ -52,9 +52,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   passes48 unique checks (28data+20native),172 resources/214routes,51488B native
   heap across98fighters and boot/CRC. Root proves captured raw inputs/test/runtime
   hashes exact to canonical. The stage omitted the new recovery ASM; its bytes
-  are captured by this build. Worker will add an explicit197-file runtime ledger,
-  mutation rejection and canonical-only routine-export proof, preserving this
-  capture. Then immediate new A group; no manual acceptance wait.
+  are captured by this build. The explicit197-file runtime ledger,
+  mutation rejection and canonical-only routine-export proof now pass. Stages
+  223309/223410 and installed canonical match all197 files raw; original195
+  managed nonmanifest files/runtime equal capture, and only two explicit manifest
+  additions differ. Twenty-nine source checks pass; with20 captured native cases,
+  current total is49 unique checks. Capture remains immutable. Then immediate
+  new A group; no manual acceptance wait.
   SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
@@ -70,8 +74,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Final sourceba1d3dbf and full source/packed review pass. Capture222500-167965
   passes48 unique checks,172 resources/214 routes, native heap51488B and boot.
   ROM SHA7627b7113be824344ce33a4ffb65269633670362599e2c670ec4e7813686074e,
-  fighter0x4D, CRCFE2B7500/0A908E62. Runtime ledger portability follow-up remains
-  before next A group; [validation](drmundo-validation.md).
+  fighter0x4D, CRCFE2B7500/0A908E62. Runtime ledger portability
+  is verified through an explicit197-file ledger and canonical-only export;
+  twenty-nine current data checks plus20 captured native cases pass. No native
+  bytes changed; [validation](drmundo-validation.md).
 - **Scorpion A group `52772e5`:** capture221700-368199 passes45
   compiled checks (7 new A +38 earlier),17 exact resources/15 bindings, unchanged
   voice and boot/CRC. Every captured raw input equals canonical, without metadata

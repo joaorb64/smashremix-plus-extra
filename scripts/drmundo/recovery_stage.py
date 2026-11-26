@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from scripts.drmundo.signature_data import artifact_digest
 from scripts.drmundo.recovery_data import RECOVERY,BASELINE_MODEL,BASELINE_PROFILE
+from scripts.drmundo.runtime_ledger import RUNTIME,validate_identity
 
 CHANGED_BASELINE={'drmundo.blend','source-manifest.json','classic-integration.json','main.asm','animation_sources.json'}
 
@@ -48,7 +49,8 @@ def validate(stage):
     report=json.loads((stage/'report.json').read_text());manifest=json.loads((stage/'source-manifest.json').read_text())
     if not manifest.get('own_recovery'):raise ValueError('Reviewed recovery stage required')
     if set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:raise ValueError('Incomplete recovery matched set')
-    if len(report['files'])!=196:raise ValueError('Expected191 classic files plus4clips/recovery data')
+    if len(report['files'])!=197 or RUNTIME not in report['files']:raise ValueError('Expected191classic files plus4clips/data/exact runtime')
+    validate_identity(stage/RUNTIME,manifest.get('recovery_runtime_reference',{}))
     for name,entry in report['files'].items():
         if (stage/name).stat().st_size!=entry['bytes']or digest(stage/name)!=entry['sha256']:raise ValueError('Tampered recovery stage: '+name)
         if name in manifest['generated_files']and artifact_digest(name,(stage/name).read_bytes())!=manifest['generated_files'][name]:raise ValueError('Recovery manifest differs: '+name)

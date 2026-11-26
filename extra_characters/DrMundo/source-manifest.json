@@ -1222,6 +1222,7 @@
   },
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
+    "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
     "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
     "animation_sources.json": "fc23162496d8751e70c84f008856fed208b930a9b6a6bf2900000bd946e2113a",
     "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
@@ -1417,6 +1418,17 @@
     "shield-retarget.json": "c605b3e58a440854feeff09e861880052466bc14e5ac3b97768f246e3d573656",
     "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4"
+  },
+  "recovery_runtime_reference": {
+    "schema": "drmundo-qualified-recovery-runtime-v1",
+    "path": "DrMundoRecovery.asm",
+    "artifact_sha256": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
+    "captured_raw_sha256": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
+    "qualified_capture": "20261126-222500-167965",
+    "qualified_rom_sha256": "7627b7113be824344ce33a4ffb65269633670362599e2c670ec4e7813686074e",
+    "qualified_symbols_sha256": "1cc999e3a48f0476755f219a0dfb952cd182a62939b536e87b6b2037f802dff5",
+    "captured_source_manifest_sha256": "5cb56b198a255b99290e276894fdec953f5fdc2f507da11304a448f2af0399c6",
+    "qualification": "Captured native callbacks, complete resources/routes/constructor, actual animation allocation and native boot/CRC passed; gameplay unverified"
   },
   "classic_rest_calibration": true,
   "native_engine_abi_preserved": true,

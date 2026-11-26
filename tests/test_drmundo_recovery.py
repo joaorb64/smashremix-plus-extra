@@ -4,23 +4,38 @@ import hashlib
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from scripts.drmundo.image_identity import relocation
 from scripts.drmundo.recovery_data import RECOVERY,markers,move_data,BASELINE_MODEL,BASELINE_PROFILE
 from scripts.drmundo.signature_data import artifact_digest
 from scripts.drmundo.recovery_stage import CHANGED_BASELINE
+from scripts.drmundo.runtime_ledger import select,qualify
 
 
 class MundoRecoveryDataTests(unittest.TestCase):
     def test_installed_recovery_preserves_the_complete_classic_source_bank_and_geometry(self):
         package=Path(__file__).resolve().parents[1]/'extra_characters/DrMundo';m=json.loads((package/'source-manifest.json').read_text())
         if not m.get('own_recovery'):self.skipTest('Reviewed recovery not installed')
-        self.assertEqual(len(m['animations']),9);self.assertEqual(len(m['generated_files'])+1,196)
+        self.assertEqual(len(m['animations']),9);self.assertEqual(len(m['generated_files'])+1,197 if m.get('recovery_runtime_reference')else 196)
         for path,expected in [('character.bin',BASELINE_MODEL),('profile.json',BASELINE_PROFILE)]:self.assertEqual(hashlib.sha256((package/path).read_bytes()).hexdigest(),expected)
         for name,expected in m['recovery_authoring']['baseline191_files'].items():
             if name not in CHANGED_BASELINE:self.assertEqual(artifact_digest(name,(package/name).read_bytes()),expected,name)
         g=m['recovery_geometry'];self.assertEqual((g['actual_native_faces'],g['original_source_weapon_faces'],g['source_attributed_held_uv_weapon_faces']),(5295,86,104))
         self.assertLessEqual(g['maximum_contact_outside_native'],0);self.assertLessEqual(g['maximum_body_hurtbox_outside_native'],0)
         self.assertLessEqual(g['maximum_sole_height_delta_native'],2);self.assertGreaterEqual(g['minimum_body_floor_delta_native'],-2)
+
+    def test_qualified_runtime_mutation_is_rejected_before_routine_export(self):
+        root=Path(__file__).resolve().parents[1];reference=root/'artifacts/drmundo/builds/20261126-222500-167965/source-inputs/DrMundoRecovery.asm'
+        # Use the actual qualified source when present; the exact identity
+        # validator remains exercised with a fixed reference on clean clones.
+        raw=(root/'extra_characters/DrMundo/DrMundoRecovery.asm').read_bytes()
+        record=qualify(reference)if reference.is_file()else dict(schema='drmundo-qualified-recovery-runtime-v1',path='DrMundoRecovery.asm',artifact_sha256=artifact_digest('DrMundoRecovery.asm',raw))
+        with tempfile.TemporaryDirectory()as temporary:
+            package=Path(temporary);path=package/'DrMundoRecovery.asm';path.write_bytes(raw)
+            (package/'source-manifest.json').write_text(json.dumps(dict(recovery_runtime_reference=record)))
+            self.assertEqual(select(package)[0],raw)
+            path.write_bytes(raw.replace(b'constant TAG(0x4D520000)',b'constant TAG(0x4D530000)',1))
+            with self.assertRaisesRegex(ValueError,'qualified reference'):select(package)
 
     def test_only_proven_named_image_paths_can_relocate_without_content_change(self):
         original=dict(properties=dict(filepath='//old/body.png',filepath_raw='//old/body.png',alpha_mode='STRAIGHT'),

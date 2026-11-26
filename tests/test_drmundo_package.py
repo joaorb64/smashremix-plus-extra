@@ -113,6 +113,7 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_recovery'):
             from scripts.drmundo.recovery_data import RECOVERY
             expected|={'recovery_data.asm',*('animations/'+s+'.bin'for s in RECOVERY)}
+        if manifest.get('recovery_runtime_reference'):expected.add('DrMundoRecovery.asm')
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)
