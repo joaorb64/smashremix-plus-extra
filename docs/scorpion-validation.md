@@ -1,5 +1,46 @@
 # Scorpion actual MK4 source replacement validation
 
+## Native grab/throw group — source reviewed, runtime pending
+
+The next ignored editable study adds four original actor motions: 24-tick
+right-hand reach (search 7–10), 14-tick pull to a held pose, 36-tick knee/front
+toss (release 16), and 40-tick rear toss (release 18). Printed page 15 of the
+pinned publisher manual supplies close knee/throw identity only; these Smash
+motions and timings are newly authored. No source-game animation is imported.
+Source `artifacts/scorpion/grabs-20261126/v1/scorpion-grabs.blend` has SHA-256
+`ad1ec124a40ec526c51427a2f2ce000fc61e6a6e78b1f16fd538c58a97c028cc`.
+All 29 accepted Actions, 28 native clips, selected mesh/materials/profile and
+existing special/A/charge/landing runtime/callout remain unchanged.
+
+All forty saved-source front/side contact frames were reviewed. The decoded
+audit passes unchanged bounds: support error `.489054` native, lowest boot
+difference `−.112385`, fixed-link error `.125`, and exact search→pull→held→throw
+joins within `.004` rotation / `.25` translation. Direct saved-source/native
+proof covers every integer frame and all 741 real faces, with maximum vertex
+difference `1.393234` native within accumulated codec bounds, rigid-skin error
+`.00014918`, and actual right-fist sphere margin at least `4.439683`. It rechecks
+all 29 old Actions and mesh/material identities after reload.
+
+Four full side packed GIFs and sheets are under `grabs-20261126/v1/`, with
+`packed-grab-side-verified-gifs.json` pinning raw/derived PNG, manifest and GIF
+hashes. They cover 46 frames, bone error `7.15e−7`, actual vertex error `.00031087`
+native, repeat-order error zero and camera margin at least `26.52px`. These are
+actor-only studies: no native victim, attachment or thrown trajectory is shown.
+Full-sequence review and native integration remain separate gates.
+
+The actual native A8 hold has sentinel motion `0x3FE` and retains terminal Pull;
+it has no ordinary animation descriptor to overwrite. Four real bindings use
+the existing hidden29 flag `0x10000001`, preserving the profile/rig. The grasp
+anchor is the actual right hand (engine16), distinct from left10 and genuine29.
+Its held native up-axis is approximately `(-.0563, -.91165, -.4071)`, so copying
+the whole wrist basis would invert the victim. Pending character-owned native
+support preserves genuine29's orientation basis and substitutes only its world
+translation with the real right16 point, through a private unrendered cache.
+Actual native matrix/RotateScale, default/optional Size, both facings, BThrow
+entry world continuity, reciprocal ownership, takeover, release-once damage,
+interruption and original-FP guards are required before claiming this works.
+No new scene, bindings or runtime from this study are installed yet.
+
 ## Smashes, aerials and landings — captured verification passed
 
 The next reversible group adds three power strikes, five flying attacks and

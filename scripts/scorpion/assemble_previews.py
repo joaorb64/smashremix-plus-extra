@@ -17,7 +17,8 @@ TITLES={'USP_GROUND':'Scorpion Up B: Teleport Punch','USP_AIR':'Scorpion Up B: T
         'UTILT':'Up tilt: Uppercut','DTILT':'Down tilt: Footsweep',
         'FSMASH':'Forward smash: Roundhouse','USMASH':'Up smash: Uppercut','DSMASH':'Down smash: Twin sweep',
         'NAIR':'Neutral air: Scissor kick','FAIR':'Forward air: Flying kick','BAIR':'Back air: Reverse kick','UAIR':'Up air: Rising fist','DAIR':'Down air: Heel kick',
-        'LANDING_NAIR':'Landing: Neutral air','LANDING_FAIR':'Landing: Forward air','LANDING_BAIR':'Landing: Back air','LANDING_UAIR':'Landing: Up air','LANDING_DAIR':'Landing: Down air'}
+        'LANDING_NAIR':'Landing: Neutral air','LANDING_FAIR':'Landing: Forward air','LANDING_BAIR':'Landing: Back air','LANDING_UAIR':'Landing: Up air','LANDING_DAIR':'Landing: Down air',
+        'GRAB':'Grab: Right-hand reach','GRAB_PULL':'Grab: Pull to held pose','THROW_F':'Forward throw: Knee and toss','THROW_B':'Back throw: Turn and toss'}
 
 
 def main():
@@ -32,7 +33,7 @@ def main():
             original=Path(row['path']);image=Image.open(original).convert('RGB');canvas=Image.new('RGB',(image.width,image.height+70),(17,23,36));canvas.paste(image,(0,0));draw=ImageDraw.Draw(canvas)
             variant='Ground' if slot.endswith('GROUND') else 'Air' if slot.endswith('AIR') else ''
             lines=[f'Verified packed body | {variant} {view}',
-                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Original punch/kick animation study' if slot.startswith(('JAB_','FTILT','UTILT','DTILT')) else 'Body only / charge not simulated' if slot.endswith('SMASH') else 'Original combat animation study' if slot in ('NAIR','FAIR','BAIR','UAIR','DAIR') else 'Owned animation / engine travel pending',
+                'Transport / hide not simulated' if slot.startswith('USP_') else 'Saved flame / proposed puff motion' if slot.startswith('DSP_') else 'Actor only / native victim not shown' if slot in ('GRAB','GRAB_PULL','THROW_F','THROW_B')else 'Original punch/kick animation study' if slot.startswith(('JAB_','FTILT','UTILT','DTILT')) else 'Body only / charge not simulated' if slot.endswith('SMASH') else 'Original combat animation study' if slot in ('NAIR','FAIR','BAIR','UAIR','DAIR') else 'Owned animation / engine travel pending',
                 'NOT game footage | 60-tick source, 1x']
             for i,line in enumerate(lines):draw.text((8,image.height+3+21*i),line,font=font,fill=(180,198,220))
             path=packet/original.name;canvas.save(path);record=dict(row,path=str(path),raw_render_path=str(original),raw_render_sha256=sha(original));records.append(record);sources.append(dict(path=str(original),sha256=sha(original),frame=row['frame']))

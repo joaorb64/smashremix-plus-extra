@@ -11,6 +11,16 @@ checks. Renders and GIFs stay in ignored `artifacts` directories.
 
 ## Scorpion punch and kick group
 
+The next uninstalled grab study has
+[grab reach](../artifacts/scorpion/grabs-20261126/v1/grab-side-packed.gif),
+[pull to hold](../artifacts/scorpion/grabs-20261126/v1/grab_pull-side-packed.gif),
+[forward knee/toss](../artifacts/scorpion/grabs-20261126/v1/throw_f-side-packed.gif)
+and [backward toss](../artifacts/scorpion/grabs-20261126/v1/throw_b-side-packed.gif).
+All46 packed frames/40 source contacts and four encoded GIFs were reviewed.
+Actual741-face source/native and hand-sphere proof passes with all28 prior clips
+preserved. These show only Scorpion; native victim orientation, attachment,
+ownership and release remain separate pending checks.
+
 Scorpion's installed combat group is shown in
 [roundhouse smash](../artifacts/scorpion/combat-20261126/v3/fsmash-side-packed.gif),
 [twin sweep](../artifacts/scorpion/combat-20261126/v3/dsmash-side-packed.gif),

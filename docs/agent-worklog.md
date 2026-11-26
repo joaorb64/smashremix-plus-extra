@@ -17,7 +17,11 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   immutable ROM. Original fixture/logs and root-verification.json are retained.
   Native A6/A7/A9/AA grab/pull/F+B throw routes need existing hidden29; A8 has
   sentinel motion0x3FE and held-terminal Pull. Do not invent a wait binding.
-  Next source job is being prepared; parent handles all heavy jobs/review.
+  New grab sourcead1ec124 passes all741-face/all-integer proof and exact old29
+  Actions/28clips. All40 source contacts,46 packed frames/four GIFs reviewed.
+  Source-only checkpoint now; native32-clip stage and victim physics remain
+  pending. Right16 supplies position; genuine29 supplies upright orientation
+  through a private unrendered native cache. No wrist/profile mutation.
   Keep scripts/scorpion/runtime local drafts untracked.
 - `/root/mundo` owns Sub-Zero's first A group after Mundo A checkpoint184294c.
   DrMundo is released/frozen with16 clips/17 Actions; capture225535-402331 passes
@@ -28,9 +32,12 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   blue body/profile/textures and tested ice/freeze/Slide/recovery. All14 source
   front/side contacts reviewed. First39-file stage231250 stopped on the source
   audit's float frame_set argument; whole-frame plus fractional-subframe fix is
-  source/pose/tolerance neutral. Strict39/native/source-parity retry is active;
-  no A source/runtime installed. Then full6 source GIFs and14 packed contacts,
-  matched install, fresh45-check/19-resource/Freeze/boot gates follow.
+  source/pose/tolerance neutral. Retry231601 passes3632 source/native rows,
+  worst1.008451native (<2). All6 full GIFs/source frames/14packed contacts reviewed.
+  Installed39 set and canonical-only233125 reproduce all39 files raw-exact.
+  Capture233527-850546 now passes45 unique checks/19resources/16clips/18bindings,
+  Freeze/32diffuse/bodyHUD/boot; root raw-input/runtime/fixture identity proof
+  passes. Commit now, then immediately start saved15-clip SubZero combat group.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
