@@ -1,5 +1,12 @@
 # Dr. Mundo first pass
 
+The requested main design is now **classic, cartoony pre-rework Mundo, without
+the syringe in his back**. The modern model below is the current installed
+baseline pending classic source acquisition/replacement. Retain it as an
+alternate costume only if straightforward. The user's four reference images
+are preserved locally in `artifacts/drmundo/classic-reference-20261126/`;
+see `CHARACTER_PRIORITIES.md` for the visual requirements.
+
 This package uses **actual Riot Dr.Mundo mesh and diffuse textures** from the
 pinned League of Legends15.8 data distributed by CommunityDragon. It is not a
 procedural proxy. Original raw files and texture pixel identities are pinned
@@ -53,6 +60,13 @@ The saved scene now owns idle and four signature Actions with export-checked
 markers. `scripts/drmundo_pipeline.py --author-signatures` creates this pass once
 in a fresh candidate; routine export preserves the complete scene/model/move/
 projectile/animation set. Do not recreate the actual-source fit.
+
+`scripts/drmundo_pipeline.py --refine-bonesaw` updates only the two saved
+ground/air throw Actions in a fresh candidate. The throwing arm winds up beside
+the head, leads with the elbow, snaps forward at release14, then follows
+through and recovers at46. The free hand stays low with restrained balance
+motion. This path checks that the model, native rig, idle, dosage Actions,
+projectile and generated move data remain unchanged before installation.
 
 Other native attacks, up special, grabs and locomotion remain baseline behavior.
 Heart Zapper, Blunt Force Trauma, attacks, acting/taunt, actor audio, announcer,

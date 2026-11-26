@@ -53,6 +53,15 @@ This static source review does not establish live costume/menu acceptance.
 
 ## Dr. Mundo bonesaw and medicine channel
 
+November 26 throw refinement: `artifacts/drmundo/throw-pass-20261126/ground-side.gif`
+and `air-three-quarter.gif`, with matching `.sheet.png` files, supersede the
+earlier bonesaw motion below. Ground is sampled every two ticks and air every
+four, at 60-Hz source timing. Side windup/release/follow-through and the air
+three-quarter sheet were inspected: the cleaver arm carries the action while
+the free arm stays low. These are read-only saved-Action previews of the current
+modern body; the requested classic main model is still pending. No flying
+projectile is composited and no live gameplay is claimed.
+
 `artifacts/drmundo/previews/signatures/mundo-bonesaw.gif` (24 frames) and
 `mundo-dosage.gif` (31 frames) show the saved ground throw and medicine/flex
 Actions at 60-Hz source timing, with matching inspected contact sheets. Source

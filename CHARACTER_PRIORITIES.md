@@ -74,6 +74,7 @@ The user likes the character as he is. Preserve what is working.
   four supplied November 26 reference images, especially the older model in
   photos 2 (left) and 4: exaggerated purple muscles, spiky black hair, a large
   goofy face and tongue, torn white clothing, dark shorts and chunky footwear.
+  Local references: `artifacts/drmundo/classic-reference-20261126/`.
   Favor the older cartoony proportions and personality over the current modern
   League model. **Omit the syringe in his back.** Find suitable classic source
   mesh/textures before replacing the current actual-source model; preserve his
@@ -87,6 +88,11 @@ The user likes the character as he is. Preserve what is working.
   follow-through; keep the other arm's balance motion restrained. Review both
   ground and air animations and preserve projectile timing/mechanics unless a
   specific synchronization correction is needed. Live review remains manual.
+  November 26 offline pass adds right-arm windup, elbow lead, wrist release and
+  follow-through while keeping the free hand low. Both saved clips, inspected
+  side/three-quarter previews, scoped build and captured move/resource checks
+  pass; user-run feel/release review remains pending. See
+  [the current candidate and evidence](docs/drmundo-validation.md).
 
 ## Working style
 

@@ -93,4 +93,5 @@ if __name__=='__main__':
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
     p.add_argument('--create',action='store_true')
     p.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved candidate')
+    p.add_argument('--refine-bonesaw',action='store_true',help='Refine only saved ground/air throws in a preserved candidate')
     run(p.parse_args())

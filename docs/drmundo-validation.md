@@ -1,6 +1,54 @@
 # Dr. Mundo validation
 
-## Signature mechanics and saved Actions — November 26
+## Current one-arm cleaver throw — November 26
+
+The user's feedback was that both arms moved while the cleaver arm failed to
+read as a throw. The ground/air Actions now have a raised right-arm windup,
+elbow-led forward drive, wrist release and downward follow-through, supported
+by a small torso coil. The free hand stays low. Release remains tick14 and
+recovery tick46; projectile and regeneration mechanics are preserved.
+
+The guarded refinement changes only the two throw binaries and saved scene,
+plus the matched manifest. Body/main, textures, mesh/UV/weights, native rest
+rig, diagnostic, idle, both dosage clips, bonesaw and move data are preserved.
+Saved source SHA-256:
+`beceb7bc930006bb07e95ac2a8d490c52a3242cb9b930f9463498038900cc28b`.
+Authoring/preservation evidence:
+`artifacts/drmundo/exports/20261126-150134-859941/authoring/throw-refinement.json`
+and `artifacts/drmundo/throw-pass-20261126/preservation.json`.
+The throwing hand moves up to1.030m from rest, the free hand only0.050m;
+grounded foot drift stays under0.018m. Endpoints match exactly and maximum
+keyed-matrix error is2.69e-7.
+
+Current scoped capture:
+`artifacts/drmundo/builds/20261126-150256-934486/DrMundo-bonesaw-dosage.z64`.
+The build exited0; fresh logs identify **DrMundo ID0x4D**. ROM SHA-256:
+`52eee6d6f8b131f45fa6652917dbf1efb8373247d30a00e6efc4d7825b7329ae`.
+Matching `symbols.log` SHA-256:
+`3ad33222ddd918d69fc1af687464d11fe1c1bdd7e8ccaa93a8de758928ed8fbc`.
+Recalculated CIC6103 CRC: `001572B4 / F5D510E0`.
+Ten source/package/data checks and ten captured compiled callback checks pass
+(the standalone callback run also repeats three data checks). The independent
+captured-ROM audit verifies all eight injected resources against the captured
+processed package, boot/DMA prerequisites and ROM/symbol/source hashes.
+Canonical InputDelay matches. Export, previews, build and audit used the shared
+lease with at most two threads and below-normal priority.
+
+Inspected previews: `artifacts/drmundo/throw-pass-20261126/ground-side.gif`
+(24 frames) and `air-three-quarter.gif` (13 frames), with matching contact
+sheets and source-hashed manifests. Windup, release and follow-through were
+also inspected as individual side frames. These show the current modern
+model; **the requested classic cartoony main costume, without the back syringe,
+is a pending source/model priority**. The modern alternate remains optional.
+The user's four reference images are preserved in
+`artifacts/drmundo/classic-reference-20261126/`.
+
+Live acceptance is pending: check ground/air Neutral B from both facings for
+throw readability and release synchronization, then hit/miss/shield/reflection
+and interruption. No emulator was operated. Earlier throw previews/builds
+below are historical and superseded by this candidate.
+
+## Signature mechanics and saved Actions — initial November 26 pass
 
 The actual Riot body/model resource remains byte-identical to the baseline:
 2,130triangles /169,816bytes, SHA-256
@@ -51,7 +99,7 @@ Earlier signature captures `20261126-141838-056884` and
 but are **superseded** by lifecycle or projectile-axis/orientation corrections.
 Use the final capture below. No emulator was operated.
 
-## Current signature build and manual acceptance
+## Historical initial signature build and manual acceptance
 
 Final scoped capture: `artifacts/drmundo/builds/20261126-143131-811863/`.
 Build exited0 in109.5seconds; fresh appender/assembler output identifies

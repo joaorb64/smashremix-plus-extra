@@ -3,7 +3,7 @@
   "gameplay": {
     "mode": "owned idle, ground/air bonesaw throws and medicine/flex Actions on unchanged native26 skeleton; other actions remain native CAPTAIN",
     "custom_action_overrides": {
-      "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; release14, recovery46",
+      "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
       "Idle": "DRMUNDO_IDLE; original breathing96tick loop"
     },

@@ -37,6 +37,8 @@ def bake(rig,profile,slot):
     duration=96 if slot=='IDLE' else THROW_DURATION if slot.startswith('BONESAW') else DOSAGE_DURATION
     action=bpy.data.actions.new('DRMUNDO_'+slot);action.use_fake_user=True
     action['authoring_note']='Original Dr. Mundo signature pass; actual source mesh and native rest rig preserved'
+    if slot.startswith('BONESAW'):
+        action['authoring_note']='One-arm overhand cleaver throw: shoulder windup, elbow lead, wrist release and follow-through'
     rig.animation_data.action=None;rest={b.name:b.head_local.copy() for b in rig.data.bones}
     poses=[];ground_drift=0
     for frame in range(duration+1):
@@ -50,21 +52,39 @@ def bake(rig,profile,slot):
             pelvis.matrix=matrix;bpy.context.view_layer.update()
             spine=rig.pose.bones['spine'];matrix=spine.matrix.copy()
             angle=(.08 if slot.startswith('BONESAW') else -.055)*envelope
-            spine.matrix=Matrix.Translation(matrix.translation)@Matrix.Rotation(angle,4,'X')@matrix.to_quaternion().to_matrix().to_4x4()
+            twist=0
+            if slot.startswith('BONESAW'):
+                # Coil away from the throw, then drive the right shoulder forward.
+                angle=sample(frame,[(0,(0,0,0)),(9,(-.055,0,0)),
+                    (RELEASE,(.09,0,0)),(20,(.12,0,0)),(duration,(0,0,0))]).x
+                twist=sample(frame,[(0,(0,0,0)),(9,(-.12,0,0)),
+                    (RELEASE,(.10,0,0)),(20,(.13,0,0)),(duration,(0,0,0))]).x
+            spine.matrix=Matrix.Translation(matrix.translation)@Matrix.Rotation(twist,4,'Z')@Matrix.Rotation(angle,4,'X')@matrix.to_quaternion().to_matrix().to_4x4()
             spine.location=(0,0,0);bpy.context.view_layer.update()
             for side,sign in (('R',-1),('L',1)):
                 start=rest['hand.'+side]
+                pole=Vector((sign,.2,-.5));hand_rotation=None
                 if slot.startswith('BONESAW'):
                     if side=='R':
-                        target=sample(frame,[(0,start),(8,(-.38,.10,1.53)),(RELEASE,(-.16,-.52,1.40)),
-                            (20,(-.18,-.44,1.33)),(30,(-.30,-.17,1.20)),(duration,start)])
+                        target=sample(frame,[(0,start),(6,(-.49,.18,1.46)),
+                            (10,(-.44,.25,1.85)),(12,(-.43,-.12,1.94)),
+                            (RELEASE,(-.38,-.54,1.69)),(19,(-.24,-.55,1.30)),
+                            (28,(-.32,-.20,1.10)),(duration,start)])
+                        pole=sample(frame,[(0,(-1,.2,-.5)),(9,(-1,.15,-.1)),
+                            (12,(-1,0,.65)),(19,(-1,-.2,.15)),(duration,(-1,.2,-.5))])
+                        wrist=sample(frame,[(0,(0,0,0)),(10,(-.8,0,0)),
+                            (12,(-.55,0,0)),(RELEASE,(.1,0,0)),(19,(.55,0,0)),(duration,(0,0,0))]).x
+                        hand_rotation=(Matrix.Rotation(wrist,4,'X').to_quaternion()
+                            @rig.data.bones['hand.R'].matrix_local.to_quaternion())
                     else:
-                        target=sample(frame,[(0,start),(8,(.27,-.22,1.35)),(20,(.30,-.20,1.30)),(duration,start)])
+                        # The free hand stays low; it balances rather than miming a cast.
+                        target=start+sample(frame,[(0,(0,0,0)),(10,(.025,.035,.025)),
+                            (19,(.02,-.025,.035)),(duration,(0,0,0))])
                 elif slot.startswith('DOSAGE'):
                     pulse=math.sin(2*math.pi*frame/30)*.015*envelope
                     target=start.lerp(Vector((sign*(.32+pulse),-.17,1.35+pulse)),envelope)
                 else:target=start+Vector((0,-.04,.03))*envelope
-                _pose_two_link(rig,'upper_arm.'+side,'forearm.'+side,'hand.'+side,target,(sign,.2,-.5))
+                _pose_two_link(rig,'upper_arm.'+side,'forearm.'+side,'hand.'+side,target,pole,hand_rotation)
                 foot=rest['foot.'+side].copy()
                 if slot.endswith('AIR'):foot+=Vector((0,.03,.09))*envelope
                 _pose_two_link(rig,'thigh.'+side,'shin.'+side,'foot.'+side,foot,(sign*.2,-1,.1))

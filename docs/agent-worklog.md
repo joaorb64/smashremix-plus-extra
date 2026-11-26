@@ -2,13 +2,14 @@
 
 ## Current state
 
-- November 26 targeted Mundo feedback pass: this chat is recording the user's
-  classic-main/no-back-syringe/optional-modern-alternate direction and refining
-  the existing ground/air cleaver throw. It owns only DrMundo's matched source/
-  export set and its dedicated scripts for this bounded pass; no new workers or
-  rolling queue coordinator are started. The existing coordinator and its
-  Rodman/Boris workers retain their ownership. Shared heavy jobs use the lease;
-  unrelated changes and other chats' processes are preserved.
+- November 26 targeted Mundo feedback pass is complete offline and its source/
+  heavy-job ownership is released. Classic-main/no-back-syringe/optional-modern-
+  alternate direction is recorded in CHARACTER_PRIORITIES.md; the current
+  installed body remains modern pending classic source acquisition/replacement.
+  Ground/air throws now use a clear right-arm windup/release/follow-through and
+  restrained free hand. This bounded chat started no new workers or rolling
+  coordinator. The existing coordinator and its Rodman/Boris workers retain
+  queue ownership; unrelated changes and other chats' processes are preserved.
 - November 26 queue resumed in coordinator thread
   `01a2161a-7400-7bb2-b1f7-e4958e19e140`. Git started clean at `0138964`;
   no prior character worker or Blender/Python/build process was running, and
@@ -75,6 +76,25 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+Mundo cleaver-throw feedback: guarded candidate authoring and matched export
+change only the two throw binaries and saved scene/manifest. Body/main, native
+rig, diagnostic, idle, both dosage clips, projectile and move data are preserved.
+The throwing hand moves1.030m versus0.050m for the free hand; release14/recovery46
+are unchanged. Side ground and three-quarter air sheets plus windup/release/
+follow-through frames were inspected. Previews and preserved user references:
+`artifacts/drmundo/throw-pass-20261126/` and `classic-reference-20261126/`.
+Ten focused source/package/data checks and ten compiled callbacks pass; the
+standalone captured suite also repeats three data checks. Scoped build and
+independent eight-resource/boot/CRC/source-hash audit pass. ID0x4D, ROM
+`artifacts/drmundo/builds/20261126-150256-934486/DrMundo-bonesaw-dosage.z64`,
+SHA-256 `52eee6d6f8b131f45fa6652917dbf1efb8373247d30a00e6efc4d7825b7329ae`,
+CIC6103 `001572B4 F5D510E0`. Canonical InputDelay is preserved. No emulator was
+operated; live one-arm throw/release review remains pending. Exact evidence is
+in docs/drmundo-validation.md. Next visual work: acquire/inspect actual classic
+Mundo mesh/textures using the supplied cartoony references, omit the back
+syringe, preserve this rig/move/Action work, and retain modern as an alternate
+only if straightforward. This targeted pass does not take over the active queue.
 
 Rodman's first basketball pass is complete offline: Neutral B chest pass,
 Up B rising dunk/downward ball slam, owned ground/air/helpless/landing Actions,

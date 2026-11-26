@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor,derive_profile
 from scripts.blitz_pipeline import install_outputs
-from scripts.drmundo.signature_data import SLOTS
+from scripts.drmundo.signature_data import SLOTS,artifact_digest
 PACKAGE=ROOT/'extra_characters/DrMundo'
 
 
@@ -29,10 +29,13 @@ def run(args):
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,creationflags=flags,timeout=600)
         if result.returncode:raise RuntimeError(f'DrMundo {name} failed; see {folder}')
     source=PACKAGE/'drmundo.blend'
-    if args.author_signatures:
+    refine=getattr(args,'refine_bonesaw',False)
+    if refine and args.author_signatures:raise ValueError('Choose authoring or throw refinement')
+    if args.author_signatures or refine:
         candidate=folder/'drmundo-signatures.blend'
+        author='refine_bonesaw.py' if refine else 'author_signatures.py'
         step('author',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
-                       '--python',str(ROOT/'scripts/drmundo/author_signatures.py'),'--','--output',str(candidate),
+                       '--python',str(ROOT/'scripts/drmundo'/author),'--','--output',str(candidate),
                        '--evidence-dir',str(folder/'authoring')])
         source=candidate
     before=hashlib.sha256(source.read_bytes()).hexdigest();stage=folder/'package'
@@ -43,6 +46,12 @@ def run(args):
               'drmundo.blend','moves_data.asm','bonesaw.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))
     report=json.loads((stage/'report.json').read_text())
     if set(report['files'])!=set(expected):raise ValueError('Signature set is incomplete')
+    if refine:
+        for name in expected:
+            if name in ('drmundo.blend','source-manifest.json','animations/BONESAW_GROUND.bin','animations/BONESAW_AIR.bin'):continue
+            # Generated text hashes normalize Git's line endings.
+            if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,(PACKAGE/name).read_bytes()):
+                raise ValueError('Throw refinement changed unrelated resource: '+name)
     install_outputs(stage,PACKAGE,expected)
     print(json.dumps(dict(character='DrMundo',status='signatures_exported_gameplay_unverified',evidence=str(folder),
                          source_sha256=before,model_sha256=report['character_sha256']),indent=2))
