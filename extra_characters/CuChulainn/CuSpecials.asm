@@ -27,12 +27,30 @@ scope CuSpecials {
         j cu_native_initial
         nop
     }
-    scope spear_ground_: { j initial_; lli a1, SPEAR_GROUND }
-    scope spear_air_: { j initial_; lli a1, SPEAR_AIR }
-    scope mount_ground_: { j initial_; lli a1, MOUNT_START }
-    scope mount_air_: { j initial_; lli a1, MOUNT_AIR_WHIFF }
-    scope sword_ground_: { j sword_initial_; lli a1, SWORD_GROUND }
-    scope sword_air_: { j sword_initial_; lli a1, SWORD_AIR }
+    scope spear_ground_: {
+        j initial_
+        lli a1, SPEAR_GROUND
+    }
+    scope spear_air_: {
+        j initial_
+        lli a1, SPEAR_AIR
+    }
+    scope mount_ground_: {
+        j initial_
+        lli a1, MOUNT_START
+    }
+    scope mount_air_: {
+        j initial_
+        lli a1, MOUNT_AIR_WHIFF
+    }
+    scope sword_ground_: {
+        j sword_initial_
+        lli a1, SWORD_GROUND
+    }
+    scope sword_air_: {
+        j sword_initial_
+        lli a1, SWORD_AIR
+    }
     scope initial_: {
         j initial_frame_
         or a2, r0, r0
@@ -305,8 +323,9 @@ scope CuSpecials {
         sw a0, 0x18(sp)
         lli a1, 5
         li a2, CuMovesData.vehicle_hurt_offset
-        jal 0x800E8BC8
         li a3, CuMovesData.vehicle_hurt_size
+        jal 0x800E8BC8
+        nop
         lw t0, 0x18(sp)
         lw t0, 0x84(t0)
         lli t1, 1
@@ -646,8 +665,16 @@ scope CuSpecials {
         jr ra
         nop
     }
-    scope depart_: { lw a0, 0x84(a0); j 0x800DEEC8; nop }
-    scope land_: { lw a0, 0x84(a0); j 0x800DEE98; nop }
+    scope depart_: {
+        lw a0, 0x84(a0)
+        j 0x800DEEC8
+        nop
+    }
+    scope land_: {
+        lw a0, 0x84(a0)
+        j 0x800DEE98
+        nop
+    }
     scope mount_depart_: {
         lw t0, 0x84(a0)
         lw t1, 8(t0)

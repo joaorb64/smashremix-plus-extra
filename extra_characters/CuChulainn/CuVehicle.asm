@@ -1,4 +1,5 @@
 scope CuSpecials {
+    constant LAST_PROBE_OFFSET((CuMovesData.PROBE_COUNT - 1) * 4)
     // Actual current model footprint plus one frame of native world speed.
     // Native wall-segment / project-floor queries write only stack outputs.
     // Rider's normal native map callback remains authoritative. No ECB edit.
@@ -85,7 +86,7 @@ scope CuSpecials {
         add.s f4, f4, f6
         swc1 f4, 0x20(sp)
         li t1, CuMovesData.probe_distances
-        lwc1 f4, ((CuMovesData.PROBE_COUNT-1)*4)(t1)
+        lwc1 f4, LAST_PROBE_OFFSET(t1)
         lwc1 f6, 0x48(t0)
         mul.s f4, f4, f6
         lwc1 f6, 0x78(sp)

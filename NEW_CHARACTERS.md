@@ -139,12 +139,15 @@ may proceed in parallel while heavy programs take turns.
 - Strongest ranked directions: Gáe Bulg spear launch, bronze hurley swing with
   sweet spot/reflection, razor shield sweep, and rising Crúadín sword cut.
   These rankings do not assign every option to a fixed input.
-- Current pass: source/model research. Check suitable mythological game models
-  and retain the actual game/design provenance. [Source scout](docs/mythological-fighter-source-scout.md)
-  found references but no usable human-form mesh archive yet. An original
-  spear/shield Irish-warrior baseline exported at 1,416 triangles. Seven checks
-  and [scoped ROM/checksum checks pass](docs/cu-chulainn-validation.md). Custom
-  weapon/chariot mechanics, visual refinement and manual gameplay remain pending.
+- Current pass: original Irish-warrior actor with actual CC0 horse/Run and
+  adapted carriage-part props. Physical NeutralB Gáe Bulg, required mounted DownB
+  and rising Crúadín UpB are installed with12 matched animations. The source/
+  packed reviews, ten installed checks,14 captured runtime checks,15 resource
+  matches and native constructor/boot/CRC checks pass. See
+  [signature evidence](docs/cu-chulainn-validation.md). A separate user-requested
+  visual redesign preserves the frozen rig/Actions/functional props and owns
+  the next matched visual pass. Hurley/reflection, shield/spear A groups, other
+  presentation and user-run gameplay remain pending.
 
 ### Achilles
 

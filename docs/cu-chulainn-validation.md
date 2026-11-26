@@ -4,8 +4,42 @@ November26,2026. Source/ABI implementation is frozen for the first coherent
 weapon group: physical Gáe Bulg NeutralB, required two-horse/two-wheel mounted
 DownB, and rising Crúadín UpB. The coordinator reviewed the actual acquired
 sources, fitted front/side views and five saved signature-motion previews.
-The final corrected packed stage, scoped ROM and captured callback results are
-being finalized by the coordinator. No live emulator acceptance is claimed.
+The corrected matched kit, scoped ROM and captured callbacks now pass. Current
+mechanics checkpoint retains the original body; the separately reviewed visual
+redesign is the next matched pass. No live emulator acceptance is claimed.
+
+## Current mechanics capture
+
+`artifacts/cu_chulainn/builds/20261126-181623-377595-assembly/CuChulainn-signatures.z64`,
+fighter **0x4D**, ROM SHA256
+`de570aaab9e22b2d631d317a3ff5aa4bb235537d6e57367cbd1ae28ba15b460f`.
+Matching symbols SHA256
+`24463d80e187d2498881408523f424079dae1f03d4160c68c409c1ce2f94d65e`;
+recalculated CIC6103 CRC `0008F2B6 / 7BE615E8`.
+
+Ten installed source/package/data checks and14 captured compiled checks pass;
+the callback run also repeats three data checks (17 total). All15 processed
+resource bytes match the captured package. Actual native weapon construction
+runs from junk TRS memory for both facings and confirms scale1, damage12,
+radius51 and the owned spear in the main load closure. Native lifetime,
+facing/reflection/hit-position refresh, terrain projection, hurtbox modify/reset,
+ground/air transitions, jump commitment and synchronous display restoration are
+covered. Boot/DMA/CRC checks pass. These are offline execution/render checks.
+
+The capture reuses the successfully completed appender from
+`20261126-180910-813339` after validating every non-ASM input stayed exact; only
+owned ASM changed before fresh assembly. Full captured source inputs, File.asm,
+processed package, ROM and symbols are retained. Source export was separately
+repeated and all source/package tests rerun. Initial integration caught a custom
+file registration error, compact scope syntax, duplicate fighter/projectile
+callback names, one operand syntax error and an address-loading pseudo-instruction
+in a MIPS delay slot. Those are corrected. The reflection fixture now supplies
+the actual captured perfect-shield reflector descriptor used by the native hook.
+Failed evidence remains in the earlier timestamped captures.
+
+The frozen scene remains `signatures-v2.blend`, SHA5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b;
+model173624B/4082tri SHA8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c.
+The source/export manifest is047630790411bc60567a0511da81fb6e721056e30ce88214df2653eab07effa3.
 
 ## Source and authorship
 

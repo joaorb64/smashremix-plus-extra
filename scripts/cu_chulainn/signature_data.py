@@ -56,7 +56,7 @@ def move_data(clips,props):
         probe_distances=vehicle['probe_distances'],probe_heights=vehicle['probe_heights'],
         probe_floor_origin=(40.,),probe_floor_limit=(80.,),half_turn=(3.141592653589793,))
     for name,values in floats.items():lines.extend((f'    {name}:','    float32 '+','.join(map(str,values))))
-    lines.extend(('    OS.align(4)','    empty_moveset:; dw 0','    charge_moveset:','    Moveset.END_HITBOXES()'))
+    lines.extend(('    OS.align(4)','    empty_moveset:','    dw 0','    charge_moveset:','    Moveset.END_HITBOXES()'))
     # Strong spear head first, then weaker contiguous vehicle volumes. One
     # shared group0 interaction record prevents stacking body/spear damage.
     hitboxes=[(*vehicle['spear_hitbox'],16,0)]+[(*box,8,index+1) for index,box in enumerate(vehicle['body_hitboxes'])]

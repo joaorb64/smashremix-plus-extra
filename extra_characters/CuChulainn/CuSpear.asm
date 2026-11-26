@@ -4,7 +4,7 @@ scope CuSpecials {
     OS.align(16)
     spear_projectile:
     dw 0,1,Character.CUCHULAINN_file_6_ptr,0,0x1C000000
-    dw spear_main_,0x80167C04,remove_,remove_,remove_,remove_,spear_reflect_,remove_,0,0,0
+    dw spear_projectile_main_,0x80167C04,remove_,remove_,remove_,remove_,spear_reflect_,remove_,0,0,0
     scope fire_spear_: {
         lw t0, 0x84(a0)
         lw t1, 8(t0)
@@ -87,7 +87,7 @@ scope CuSpecials {
         jr ra
         nop
     }
-    scope spear_main_: {
+    scope spear_projectile_main_: {
         addiu sp, sp, -0x20
         sw ra, 0x14(sp)
         sw a0, 0x18(sp)
@@ -207,5 +207,8 @@ scope CuSpecials {
         j 0x80165F60 // execute actual native offsets/positions after scale/facing
         nop
     }
-    scope remove_: { jr ra; lli v0, 1 }
+    scope remove_: {
+        jr ra
+        lli v0, 1
+    }
 }

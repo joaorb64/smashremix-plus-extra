@@ -37,6 +37,8 @@ def main():
     for path,name in ((ROOT/'ssb64asm_extra.z64','CuChulainn-signatures.z64'),(ROOT/'output.log','output.log'),(ROOT/'logfile.log','symbols.log')):
         if datetime.fromtimestamp(path.stat().st_mtime,timezone.utc)<started:raise ValueError('Stale build output: '+str(path))
         shutil.copyfile(path,folder/name)
+    shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm')
+    shutil.copytree(ROOT/'build/extra_characters/CuChulainn',folder/'package')
     for name,sha in inputs.items():
         if digest(PACKAGE/name)!=sha:raise ValueError('Package changed during scoped build: '+name)
     log=(folder/'output.log').read_text(errors='replace');match=re.search(r'^CUCHULAINN ID: (0x[0-9A-Fa-f]+)',log,re.M)
@@ -45,6 +47,7 @@ def main():
         rom_sha256=digest(folder/'CuChulainn-signatures.z64'),symbols=str(folder/'symbols.log'),symbols_sha256=digest(folder/'symbols.log'),
         started_utc=started.isoformat(),finished_utc=datetime.now(timezone.utc).isoformat(),
         source_manifest_sha256=digest(PACKAGE/'source-manifest.json'),package_source_hashes=inputs,
+        file_definitions_sha256=digest(folder/'File.asm'),
         signature_spear_chariot='implemented_offline_gameplay_unverified',live_gameplay_verified=False,
         status='signature_compile_passed_callbacks_pending')
     (folder/'build.json').write_text(json.dumps(build,indent=2)+'\n')

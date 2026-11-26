@@ -2,6 +2,22 @@
 
 ## Current state
 
+- Cú Chulainn mechanics capture passes: ten installed checks,14 captured runtime
+  checks (17with repeated data),15 exact processed resources, complete native
+  spear constructor and boot/DMA/CRC. Capture
+  `artifacts/cu_chulainn/builds/20261126-181623-377595-assembly/`, ROM SHA
+  `de570aaab9e22b2d631d317a3ff5aa4bb235537d6e57367cbd1ae28ba15b460f`,
+  fighter0x4D, CRC0008F2B6/7BE615E8. Fresh assembly reused a successful appender
+  only after every non-ASM input was verified unchanged. Original-body source
+  remains frozen5613f38b…; separate visual task receives full Cu ownership after
+  this mechanics checkpoint. Root will not duplicate its visual integration.
+  Two queue workers remain active: Gengar's final uninstalled punch review,
+  then Skellington entrance feasibility; Achilles's charging spear/reflecting
+  shield/damage anger and subsequent spear A group. Achilles original source
+  front/side and read-only inventory pass; source Action authoring is next.
+  Gengar v2 is rejected for silhouette occlusion; v3 actual hands clear the body
+  without source mesh/stretch changes, with full old/new comparison renders next.
+  Manual acceptance remains separate and does not stop independent queue work.
 - Classic Mundo final capture passes all168 resource matches,164 registered
   animations,214 routes, actual weapon constructor and native51488B motion/menu
   allocation, boot/DMA/CRC. ROM in `builds/20261126-175026-843514/`, SHA

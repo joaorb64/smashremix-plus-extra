@@ -7,8 +7,8 @@ definitions:
   select_pose: 4
 name: "Cu Chulainn"
 num_costumes: 6
-files: ["spear.bin", "0x15E", "0x14D", "0x0"]
-tag_team_preloads: ["0x14D", "0x15E"]
+files: [["spear", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
+tag_team_preloads: ["spear", "0x14D", "0x15E"]
 shield_pose: "0x14E"
 attributes:
   death_fgm: "02B7"

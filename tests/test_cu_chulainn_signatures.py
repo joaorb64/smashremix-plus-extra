@@ -241,6 +241,9 @@ class CuCompiledTests(unittest.TestCase):
     def test_native_reflection_updates_owner_facing_offsets_without_scale_or_lifetime_reset(self):
         cpu=self.fixture();self.start(cpu,'spear_ground_');self.frame(cpu,'spear_main_',12)
         cpu.write(WP+8,OTHER);cpu.write(WP+0x268,17);cpu.float_at(WTOP+0x40,1.3)
+        # The real Remix reflect-direction hook reads the current reflector
+        # descriptor. Supply its captured native perfect-shield descriptor.
+        cpu.write(OFP+0x850,self.labels['PerfectShield.reflect_hitbox_struct'])
         cpu.run(self.label('spear_reflect_'),a0=W)
         self.assertEqual(cpu.read(WP+8),OTHER);self.assertEqual(cpu.float_at(WP+0x20),-58)
         self.assertEqual(cpu.read(WP+0x268),17);self.assertAlmostEqual(cpu.float_at(WTOP+0x40),1.3)
@@ -249,9 +252,9 @@ class CuCompiledTests(unittest.TestCase):
 
     def test_native_projectile_lifetime_and_physical_callback_table_are_finite(self):
         cpu=self.fixture();cpu.write(WP+0x268,2);cpu.float_at(WP+0x20,58)
-        cpu.run(self.label('spear_main_'),a0=W);self.assertEqual((cpu.r[2],cpu.read(WP+0x268)),(0,1))
-        cpu.run(self.label('spear_main_'),a0=W);self.assertEqual((cpu.r[2],cpu.read(WP+0x268)),(1,0))
-        base=self.label('spear_projectile');self.assertEqual(self.rom.word(base+24),0x80167c04)
+        cpu.run(self.label('spear_projectile_main_'),a0=W);self.assertEqual((cpu.r[2],cpu.read(WP+0x268)),(0,1))
+        cpu.run(self.label('spear_projectile_main_'),a0=W);self.assertEqual((cpu.r[2],cpu.read(WP+0x268)),(1,0))
+        base=self.label('spear_projectile');self.assertEqual(self.rom.word(base+20),self.label('spear_projectile_main_'));self.assertEqual(self.rom.word(base+24),0x80167c04)
         for offset in (28,32,36,40,48):self.assertEqual(self.rom.word(base+offset),self.label('remove_'))
         self.assertEqual(self.rom.word(base+44),self.label('spear_reflect_'))
         cpu.run(self.label('remove_'),a0=W);self.assertEqual(cpu.r[2],1)

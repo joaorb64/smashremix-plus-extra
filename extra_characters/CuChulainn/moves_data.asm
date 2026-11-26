@@ -59,7 +59,8 @@ scope CuMovesData {
     half_turn:
     float32 3.141592653589793
     OS.align(4)
-    empty_moveset:; dw 0
+    empty_moveset:
+    dw 0
     charge_moveset:
     Moveset.END_HITBOXES()
     Moveset.HITBOX(16,0,0,-536,14,-90,62,1,1,16,0,0,1,55,0,75,35,0,2)
