@@ -16,6 +16,7 @@ from scripts.subzero.ice_move import SLOTS,projectile_bytes,move_data
 from scripts.subzero.special_data import SPECIALS,BASELINE_SCENE,BASELINE_MODEL,move_data as special_moves
 from scripts.subzero.native_specials import geometry as native_geometry
 from scripts.subzero.source_contract import snapshot as source_snapshot,compare as compare_source
+from scripts.subzero.attack_data import ATTACKS,move_data as attack_moves,bindings as attack_bindings
 
 
 def main():
@@ -32,6 +33,14 @@ def main():
     if imported['missing_original_faces'] or not imported['native_rest_rig_preserved']:
         raise ValueError('Actual source-face coverage or preserved native rig contract is incomplete')
     special=json.loads(bpy.context.scene['subzero_special_authoring'])if 'subzero_special_authoring'in bpy.context.scene else None
+    attacks=json.loads(bpy.context.scene['subzero_attacks_authoring'])if 'subzero_attacks_authoring'in bpy.context.scene else None
+    if attacks:
+        contract=json.loads(bpy.context.scene['subzero_attacks_original_source_contract'])
+        if not special or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=attacks['original_source_contract_sha256']:raise ValueError('A original full source contract differs')
+        differences=compare_source(contract,source_snapshot())
+        if differences:raise ValueError('A changed original body/shaders/nineActions: '+json.dumps(differences))
+        for name,expected in attacks['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('A changed original source markers: '+name)
     if special:
         if special['source_sha256']!=BASELINE_SCENE or special['actual_body_material_uv_pixels_weights_rest_exact']is not True:raise ValueError('Owned source baseline differs')
         contract=json.loads(bpy.context.scene['subzero_original_source_contract'])
@@ -44,8 +53,9 @@ def main():
     if special:
         bindings.update({slot:dict(action='SUBZERO_'+slot,loop=row.get('loop',False))for slot,row in SPECIALS.items()})
         bindings['_status']='Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.'
+    if attacks:bindings.update({slot:dict(action='SUBZERO_'+slot,loop=False)for slot in ATTACKS})
     animations={};actions={}
-    for slot in ('IDLE',*SLOTS,*(SPECIALS if special else ())):
+    for slot in ('IDLE',*SLOTS,*(SPECIALS if special else ()),*(ATTACKS if attacks else ())):
         binding=bindings[slot];action=bpy.data.actions[binding['action']]
         data,animation_report=export_action(profile,rig,action,loop=binding['loop'])
         animations['animations/'+slot+'.bin']=data
@@ -53,6 +63,9 @@ def main():
             markers=[(marker.name,marker.frame) for marker in action.pose_markers])
         if special and slot in ('IDLE',*SLOTS)and hashlib.sha256(data).hexdigest()!=special['original_native_bytes'][slot]:raise ValueError('Original three reviewed clips changed')
         if special and slot in SPECIALS and hashlib.sha256(data).hexdigest()!=special['actions'][slot]['sha256']:raise ValueError('Saved owned special Action changed')
+        if attacks:
+            expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
+            if hashlib.sha256(data).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
     main_data,main_requests,residency=append_bullet_dependency(profile,main_data)
     character_requests=('\n'.join([f'{file_id:04X} native donor resource'
         for file_id in profile['donor']['character']['dependencies']]+['END OF REQ LIST'])+'\n').encode('ascii')
@@ -64,6 +77,7 @@ def main():
         'subzero.blend':Path(bpy.data.filepath).read_bytes()}
     args.output_dir.mkdir(parents=True,exist_ok=True)
     geometry=None
+    attack_geometry=None
     if special:
         from scripts.subzero.ice_move import OUTPUTS
         for name in OUTPUTS:
@@ -74,6 +88,14 @@ def main():
         try:geometry,unused=native_geometry(profile,main_data,model_data,{s:animations['animations/'+s+'.bin']for s in actions},proof)
         finally:(args.output_dir/'native-special-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
         files['special_data.asm']=special_moves(actions,geometry);files['animation_sources.json']=(json.dumps(bindings,indent=2)+'\n').encode()
+        if attacks:
+            from scripts.subzero.native_attacks import geometry as audit_attacks,source_parity
+            proof={};native_animations={s:animations['animations/'+s+'.bin']for s in actions}
+            try:
+                attack_geometry=audit_attacks(profile,main_data,model_data,native_animations,proof)
+                source_parity(profile,rig,native_animations,actions,proof)
+            finally:(args.output_dir/'native-attacks-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
+            files['attacks_data.asm']=attack_moves(actions,attack_geometry);files['SubZeroAttacks.asm']=attack_bindings()
     for name,data in files.items():
         path=args.output_dir/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
     report=dict(character='Sub-Zero',status='ice_shot_offline_export_runtime_unverified',
@@ -83,6 +105,7 @@ def main():
         freeze_dependency='existing extra_imports/Freeze.asm real on_damage/enter/update/thaw hooks',
         imported_mesh=imported,
         own_specials=bool(special),special_authoring=special,special_geometry=geometry,
+        own_attacks=bool(attacks),attack_authoring=attacks,attack_geometry=attack_geometry,
         profile_sha256=hashlib.sha256((package/'profile.json').read_bytes()).hexdigest(),
         files={name:dict(bytes=len(data),
         sha256=hashlib.sha256(data).hexdigest()) for name,data in files.items()})
@@ -91,6 +114,9 @@ def main():
         payload=(json.dumps(compact,indent=2)+'\n').encode();(args.output_dir/'export-manifest.json').write_bytes(payload)
         report['files']['export-manifest.json']=dict(bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest())
     (args.output_dir/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+    if attacks:
+        from scripts.subzero.attacks_stage import finalize
+        finalize(args.output_dir,package)
     print(json.dumps(dict(character='Sub-Zero',model_bytes=len(model_data),
                          triangles=model['triangles'],idle_bytes=len(animations['animations/IDLE.bin']))))
 

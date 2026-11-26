@@ -67,6 +67,21 @@ manual; the GIFs do not simulate native transport or hiding.
 
 ## Sub-Zero Slide and recovery
 
+The installed first A group is shown in
+[two-punch chain](../artifacts/subzero/attacks/attacks-v1/subzero-jab-chain-three-quarter.gif),
+[high roundhouse](../artifacts/subzero/attacks/attacks-v1/subzero-ftilt-high-side.gif),
+[middle roundhouse](../artifacts/subzero/attacks/attacks-v1/subzero-ftilt-side.gif),
+[low roundhouse](../artifacts/subzero/attacks/attacks-v1/subzero-ftilt-low-side.gif),
+[uppercut](../artifacts/subzero/attacks/attacks-v1/subzero-utilt-side.gif) and
+[footsweep](../artifacts/subzero/attacks/attacks-v1/subzero-dtilt-side.gif).
+All six complete source movies/frame sheets and encoded GIFs, fourteen source
+and fourteen packed contacts were reviewed. Actual741-face/3632 pose-cloud proof
+passes within1.008451native against the unchanged2unit bound. The old nine clips,
+blue body/rig/profile/ice/Slide/recovery remain exact. Capture233527-850546 passes45
+unique checks,19 resources/16clips/18bindings, capturedFreeze/32diffuse/bodyHUD and
+boot/CRC separately. These original physical normals add no freeze effect;
+live gameplay remains manual.
+
 [Full Slide](../artifacts/subzero/specials/specials-v4/subzero-slide-ground-side.gif),
 [ground rising palm](../artifacts/subzero/specials/specials-v4/subzero-usp-ground-side.gif),
 [air rising palm](../artifacts/subzero/specials/specials-v4/subzero-usp-air-side.gif),

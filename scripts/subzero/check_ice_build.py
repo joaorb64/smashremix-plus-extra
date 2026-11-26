@@ -120,6 +120,17 @@ def main():
             payload=bytes(table[file_id].extract('data'))
             if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroSpecialData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned physical-special source/commands differ: '+slot)
             routes[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
+    if manifest.get('own_attacks'):
+        params=labels['Character.SUBZERO_param_array']+(rom.word(0x80128DD8+0xA*20)>>22)*12
+        idle,commands,flags=[rom.word(params+i*4)for i in range(3)]
+        payload=bytes(table[idle].extract('data'))
+        if sha(payload)!=manifest['files']['animations/IDLE.bin']['sha256']or flags!=1:raise ValueError('Compiled preserved owned idle differs')
+        routes['IDLE']=dict(action='0xa',file_id=hex(idle),sha256=sha(payload),command_pointer=hex(commands))
+        for action,slot in ((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC2,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC4,'FTILT_LOW'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT')):
+            row=0x80128DD8+action*20;params=labels['Character.SUBZERO_param_array']+(rom.word(row)>>22)*12
+            file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
+            if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroAttacksData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned A source/commands differ: '+slot)
+            routes['A_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

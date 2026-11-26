@@ -4,7 +4,134 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Physical Slide and rising-palm pass in progress
+## First original punch/kick A group — current captured checkpoint
+
+This pass starts from the nine-clip `592f3b4` checkpoint. All30 existing package
+files, the actual blue adapted MK4 body, native26 profile/rest rig, every mesh/
+UV/material/node/default/packed-image pixel and unused datablock, nine earlier
+editable Actions/markers and nine native clips are preservation requirements.
+Ice projectile/Freeze, the lifecycle correction, Slide, rising palm and genuine
+helpless/landing behavior keep their tested source and tuning. Physical normals
+add no ice element or automatic freeze.
+
+The [Midway MK4 publisher manual](https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf),
+printed14/16, describes the punch/kick basics, crouching uppercut and spinning
+roundhouse/footsweep. The cached exact PDF SHA-256 is
+`9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929`;
+the actual printed spreads were inspected. This PS1 reference supplies movement
+direction, not copied motion data or N64/Smash timing. The selected OBJ/MTL/PNG
+source remains the MK4 N64 mesh adapted with the user's Klassic visual guide;
+it contains no recovered rig or animation. No body is reimported or substituted.
+
+Reversible original Smash defaults (60fps; start inclusive/end exclusive):
+
+| Clip | Duration | Active | Damage | Angle | Actual contact |
+| --- | ---: | --- | ---: | ---: | --- |
+| JAB_1 |22|4–7|3|65|Left fist, Punch0|
+| JAB_2 |28|7–11|5|45|Right fist, Punch0|
+| FTILT_HIGH |34|10–15|9|55|Right boot, Kick1|
+| FTILT |34|10–15|9|40|Right boot, Kick1|
+| FTILT_LOW |34|10–15|9|30|Right boot, Kick1|
+| UTILT |36|11–16|12|90|Right uppercut, Punch0|
+| DTILT |32|9–14|8|70|Low right boot, Kick1|
+
+The finite native jab1 combo flag is scheduled at11, where source pose is exact
+rest before jab2 begins. Third/rapid donor selectors are disabled; common native
+input/callbacks provide the two-punch chain. Native Size/staling remain once-only
+operations and physical element0 is explicit. No private action slots, new
+passive buff or altered special input is introduced.
+
+Ignored saved/reloaded candidate `artifacts/subzero/attacks/attacks-v1.blend`,
+SHA-256 `f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004`,
+passes all original source, nine Action/clip and30file guards. Seven new Actions
+are saved with editable contact/clear/end/combo markers and exact re-exported
+bytes. A-only IK uses the actual unchanged rest endpoint vectors, including
+native helpers. Maximum measured source support-target error is0.0000002688m;
+all rest/combo matrix errors are0. Original runtime/solvers remain unchanged.
+Source camera covers all seven complete clips and repeated pose order, with
+at least20pixels around all evaluated vertices (observed40 in contacts).
+Previews remain actor-only with no victim/world/gameplay composite.
+
+The candidate39file ledger bundles all original30 source/runtime/config/
+profile/art inputs plus seven clips, `attacks_data.asm` and generated
+`SubZeroAttacks.asm`. Only source, main include, binding and manifest overlays
+are declared. Exact baseline code identities reject unrelated runtime changes.
+Strict stage `artifacts/subzero/exports/20261126-231601-764759/staged/` passes
+all39files/16clips and actual741face fist/boot contact for both facings and
+default/optional Size. The independent3632joint/pose/full-vertex-cloud rows
+compare saved Blender FK with decoded native poses; maximum error is1.008451
+native against the unchanged2native limit. Hand engine10/16 spheres cover54
+actual faces each at radii35/34; boot engine28 covers18faces at radius55.
+Actual default1.05scale is included once, followed by native optional Size once.
+Maximum contact outside is−2.672119native, support sole change1.774965native,
+and minimum body-floor delta−1.969958native against the unchanged±2limits.
+Forward-height means483.692/367.036/250.372 are distinct from sweep24.740native;
+uppercut clears head origin by113.991native. All active contact centers lead
+the pelvis by at least106.312native.
+
+The first stage `20261126-231250-097993` correctly retained its failure: source
+parity passed a float to Blender's integer `frame_set` API. Audit sampling now
+uses the actual integer frame plus exact fractional subframe. Source poses,
+clips, data, contacts and thresholds were unchanged; the fresh full audit passes.
+All fourteen front/side source contacts, the full angled two-punch chain, all
+five complete tilt frame sheets, all six encoded source GIFs and all fourteen
+actual packed contact views are reviewed. The blue identity, three kick heights,
+uppercut/sweep direction and finite returns read clearly as a first pass; original
+rigid-art seams/acting polish remain separate. Source movies under
+`artifacts/subzero/attacks/attacks-v1/` are `subzero-jab-chain-three-quarter.gif`,
+`subzero-ftilt-high-side.gif`, `subzero-ftilt-side.gif`,
+`subzero-ftilt-low-side.gif`, `subzero-utilt-side.gif`, `subzero-dtilt-side.gif`.
+
+The full39file stage is installed. Canonical-only repeat
+`artifacts/subzero/exports/20261126-233125-713621/staged/` passes without an
+ignored-source argument. Parent `root-portable-proof.json` proves all39managed
+files RAW identical between original stage, canonical-only repeat and installed
+canonical package. Runtime/binding/data are included explicitly; no reference
+depends on the ignored author candidate. Source discovery has45unique cases:
+all14data/installation checks pass; the fresh ROM also passes31native cases.
+The ice-runtime mutation test rejects an unrelated change in a temporary stage.
+Fresh captured parser/Size/facing/nonfreezing/finite-combo/interruption/stale
+checks (27preserved plus4new native cases),19resource/Freeze and native boot
+evidence pass. No live gameplay is claimed. The earlier214216 ROM remains historical
+qualified evidence for its preserved nine-clip baseline, rather than a match for
+the newly installed sixteen-clip source.
+
+Current scoped capture: `artifacts/subzero/builds/20261126-233527-850546/`.
+
+- Fighter ID`0x4D`; `ssb64asm_extra.z64` SHA-256
+  `3787cebc5c80ca7f49170404af5ade5c0ad45b84b920d6467ec29898fb223de0`.
+- Matching `logfile.log` SHA-256
+  `d50c99db7aec992c08885273f3076c6d9c2ef1d96540fbce72e77a005d9d753e`.
+  CIC6103 CRC `0021B8A8 / 878DFA84`; offline native boot/DMA/header checks pass.
+- `focused-tests.stderr.log`:45/45pass in8.772seconds. The four new cases
+  execute all nine common A parameter entries and finite physical events,
+  actual parser windows/both facings/Size once without adding freeze, native
+  buffered two-jab selection/disabled third and rapid paths, real interrupt
+  hitbox reset and actual staling. Existing27native cases remain green.
+- `ice-verification.json`/`ice-audit.stdout.log` verify all19actual processed
+  resources, sixteen animation files/eighteen owned action bindings, all32
+  original diffuse payloads, full source/HUD processing and owned ice residency,
+  actual Freeze hooks/bank and native boot. Raw model remains198352bytes;
+  exact expected HUD processing produces198632bytes in the ROM.
+- Frozen `source-inputs/`, processed `package/`, `File.asm`, raw ROM/symbols,
+  `freeze-textures.bin`, logs and runtime/test hashes are retained. Manifest
+  SHA-256 `4b994f8349bcd049e2627df071cb3e1b2f025fa59e182cf56e12bd7294af777c`;
+  File definitions SHA-256
+  `ad48018d3538395d7c786a3219d1b90ec4698b6f025ef9eeffdc4928a69009d7`.
+  Captured Freeze bank remains
+  `c39276465dca5305ebffb8de48f7f4d873f556529d5a8a314e9c6fbe18d57692`.
+- Parent `root-verification.json` independently proves all captured raw package,
+  runtime/fixture and actual ROM/symbol/File/Freeze identities equal the frozen
+  canonical inputs. The full scoped job finishes in121.4seconds. README/package/
+  fixtures remain raw-exact; only this validation prose changes afterward.
+
+Manual acceptance remains separate: jab buffering/finite return, all tilt angles,
+physical fist/boot contact and Punch/Kick sounds, shield/clang/interruption,
+optional Size/staling, original ice/freeze/thaw/reflect and both specials,
+selection/KO/respawn/costumes. No emulator was operated. The next combat group
+is queued independently of manual acceptance; its tuning remains tentative.
+
+## Preserved physical Slide and rising-palm checkpoint
 
 This pass follows lifecycle checkpoint `ef4160b`. Its source iterations remain
 under ignored `artifacts/subzero/specials/`; the reviewed matched v4 stage is

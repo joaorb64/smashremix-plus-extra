@@ -22,7 +22,7 @@ class SubZeroSpecialDataTests(unittest.TestCase):
     def test_installed_group_preserves_actual_body_original_three_clips_and_full_source_contract(self):
         m=json.loads((PACKAGE/'export-manifest.json').read_text())
         if not m.get('own_specials'):self.skipTest('Reviewed matched specials not installed')
-        self.assertEqual(len(m['animations']),9);self.assertEqual(hashlib.sha256((PACKAGE/'character.bin').read_bytes()).hexdigest(),BASELINE_MODEL)
+        self.assertEqual(len(m['animations']),16 if m.get('own_attacks')else 9);self.assertEqual(hashlib.sha256((PACKAGE/'character.bin').read_bytes()).hexdigest(),BASELINE_MODEL)
         for slot,digest in m['special_authoring']['original_native_bytes'].items():self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),digest)
         self.assertEqual(m['special_authoring']['retained_zero_user_ids'],[['materials',n]for n in ('IceEye','LinKueiBlue','NinjaBlack','Skin')])
         g=m['special_geometry'];self.assertLessEqual(g['maximum_contact_outside_native'],0);self.assertLessEqual(g['maximum_sole_height_delta_native'],2);self.assertGreaterEqual(g['minimum_body_floor_delta_native'],-2)

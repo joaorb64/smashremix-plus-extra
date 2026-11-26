@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_attacks'):
+        from scripts.subzero.attacks_stage import ADDED
+        return tuple(sorted(set(report['attack_authoring']['baseline30_files'])|ADDED))
     return (*OUTPUTS,*('animations/'+s+'.bin'for s in SPECIALS),'special_data.asm','animation_sources.json','export-manifest.json')if report.get('own_specials')else OUTPUTS
 
 
@@ -43,6 +46,9 @@ def validate(staged):
             if digest(staged/'animations'/(slot+'.bin'))!=entry:raise ValueError('Original reviewed clip changed')
         g=report['special_geometry']
         if g['maximum_contact_outside_native']>0 or g['maximum_sole_height_delta_native']>2 or g['minimum_body_floor_delta_native']< -2 or not g['source_pose_intent_verified']:raise ValueError('Actual packed pose proof failed')
+    if report.get('own_attacks'):
+        from scripts.subzero.attacks_stage import guard
+        guard(staged,report)
     return report
 
 

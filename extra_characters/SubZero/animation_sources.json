@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.",
+  "_status": "Nine prior owned clips/specials preserved; original finite physical punches/roundhouse heights/uppercut/sweep; native common callbacks, live acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -34,6 +34,34 @@
   },
   "LANDING_SPECIAL": {
     "action": "SUBZERO_LANDING_SPECIAL",
+    "loop": false
+  },
+  "JAB_1": {
+    "action": "SUBZERO_JAB_1",
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "SUBZERO_JAB_2",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "SUBZERO_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "SUBZERO_FTILT",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "SUBZERO_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "SUBZERO_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "SUBZERO_DTILT",
     "loop": false
   }
 }

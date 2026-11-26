@@ -3,7 +3,7 @@
   "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
   "signature_ice_shot": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "c27be5294707450bd1fc09dba32980a7ada6b58c2785cfe21502393f8f222504",
+  "source_blend_sha256": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004",
   "model": {
     "triangles": 741,
     "joints_with_geometry": [
@@ -621,6 +621,276 @@
         [
           "CONTACT",
           0
+        ]
+      ]
+    },
+    "JAB_1": {
+      "action": "SUBZERO_JAB_1",
+      "report": {
+        "action": "SUBZERO_JAB_1",
+        "source_start": 0.0,
+        "source_end": 22.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 22,
+        "source_duration_ticks": 22.0,
+        "retimed": false,
+        "samples": 23,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1956,
+        "sha256": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          22
+        ],
+        [
+          "PUNCH_CONTACT",
+          4
+        ],
+        [
+          "COMBO_ON",
+          11
+        ]
+      ]
+    },
+    "JAB_2": {
+      "action": "SUBZERO_JAB_2",
+      "report": {
+        "action": "SUBZERO_JAB_2",
+        "source_start": 0.0,
+        "source_end": 28.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 28,
+        "source_duration_ticks": 28.0,
+        "retimed": false,
+        "samples": 29,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3856,
+        "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "END",
+          28
+        ],
+        [
+          "PUNCH_CONTACT",
+          7
+        ]
+      ]
+    },
+    "FTILT_HIGH": {
+      "action": "SUBZERO_FTILT_HIGH",
+      "report": {
+        "action": "SUBZERO_FTILT_HIGH",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5156,
+        "sha256": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ]
+    },
+    "FTILT": {
+      "action": "SUBZERO_FTILT",
+      "report": {
+        "action": "SUBZERO_FTILT",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5156,
+        "sha256": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ]
+    },
+    "FTILT_LOW": {
+      "action": "SUBZERO_FTILT_LOW",
+      "report": {
+        "action": "SUBZERO_FTILT_LOW",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5156,
+        "sha256": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ]
+    },
+    "UTILT": {
+      "action": "SUBZERO_UTILT",
+      "report": {
+        "action": "SUBZERO_UTILT",
+        "source_start": 0.0,
+        "source_end": 36.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 36,
+        "source_duration_ticks": 36.0,
+        "retimed": false,
+        "samples": 37,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4996,
+        "sha256": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "PUNCH_CONTACT",
+          11
+        ]
+      ]
+    },
+    "DTILT": {
+      "action": "SUBZERO_DTILT",
+      "report": {
+        "action": "SUBZERO_DTILT",
+        "source_start": 0.0,
+        "source_end": 32.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 32,
+        "source_duration_ticks": 32.0,
+        "retimed": false,
+        "samples": 33,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4940,
+        "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "KICK_CONTACT",
+          9
         ]
       ]
     }
@@ -2314,79 +2584,2899 @@
     "source_game_motion_supplied": false,
     "source_pose_intent_verified": true
   },
+  "own_attacks": true,
+  "attack_authoring": {
+    "source_sha256": "c27be5294707450bd1fc09dba32980a7ada6b58c2785cfe21502393f8f222504",
+    "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "model_sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+    "baseline30_files": {
+      "animation_sources.json": "b89e7d793764f35906e6b52a3cc1bd85aebefebf7bfff9d0ae10f372b43b5a02",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "export-manifest.json": "40c95b43494ee991ecb489179afb33bcc83ddaab417ac509c7186078bb06697b",
+      "falcon_runtime.asm": "effb41542fcb4c6b907fecd51a6e1c43988dd852ba5e898c491bd5feab008579",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "main.asm": "ec31b98a482889bd6070e151a7cf38555e8f50742e9f908ef575988daa39bf1c",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+      "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "subzero.blend": "c27be5294707450bd1fc09dba32980a7ada6b58c2785cfe21502393f8f222504",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+    },
+    "original_native_clips": {
+      "IDLE": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "ICE_SHOT_GROUND": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "ICE_SHOT_AIR": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "SLIDE_GROUND": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "SLIDE_AIR_WHIFF": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "USP_GROUND": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "USP_AIR": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "FALL_SPECIAL": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "LANDING_SPECIAL": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0"
+    },
+    "original_pose_markers": {
+      "SUBZERO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_AIR": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_GROUND": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_IDLE": [],
+      "SUBZERO_LANDING_SPECIAL": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "SUBZERO_SLIDE_AIR_WHIFF": [
+        [
+          "END",
+          20
+        ]
+      ],
+      "SUBZERO_SLIDE_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "BRAKE",
+          18
+        ]
+      ],
+      "SUBZERO_USP_AIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_USP_GROUND": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ]
+    },
+    "original_source_contract_sha256": "47ca2d5b820784f413ba70ac0d5fc8512303d57301c76a7c1a4e0120ea181cfb",
+    "retained_zero_user_ids": [],
+    "actions": {
+      "JAB_1": {
+        "sha256": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+        "report": {
+          "action": "SUBZERO_JAB_1",
+          "source_start": 0.0,
+          "source_end": 22.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 22,
+          "source_duration_ticks": 22.0,
+          "retimed": false,
+          "samples": 23,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 1956,
+          "sha256": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            4
+          ],
+          [
+            "HIT_OFF",
+            7
+          ],
+          [
+            "END",
+            22
+          ],
+          [
+            "PUNCH_CONTACT",
+            4
+          ],
+          [
+            "COMBO_ON",
+            11
+          ]
+        ]
+      },
+      "JAB_2": {
+        "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+        "report": {
+          "action": "SUBZERO_JAB_2",
+          "source_start": 0.0,
+          "source_end": 28.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 28,
+          "source_duration_ticks": 28.0,
+          "retimed": false,
+          "samples": 29,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 3856,
+          "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+          "maximum_local_rotation_error_radians": 0.001953125,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            7
+          ],
+          [
+            "HIT_OFF",
+            11
+          ],
+          [
+            "END",
+            28
+          ],
+          [
+            "PUNCH_CONTACT",
+            7
+          ]
+        ]
+      },
+      "FTILT_HIGH": {
+        "sha256": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+        "report": {
+          "action": "SUBZERO_FTILT_HIGH",
+          "source_start": 0.0,
+          "source_end": 34.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 34,
+          "source_duration_ticks": 34.0,
+          "retimed": false,
+          "samples": 35,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5156,
+          "sha256": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            15
+          ],
+          [
+            "END",
+            34
+          ],
+          [
+            "KICK_CONTACT",
+            10
+          ]
+        ]
+      },
+      "FTILT": {
+        "sha256": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+        "report": {
+          "action": "SUBZERO_FTILT",
+          "source_start": 0.0,
+          "source_end": 34.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 34,
+          "source_duration_ticks": 34.0,
+          "retimed": false,
+          "samples": 35,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5156,
+          "sha256": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            15
+          ],
+          [
+            "END",
+            34
+          ],
+          [
+            "KICK_CONTACT",
+            10
+          ]
+        ]
+      },
+      "FTILT_LOW": {
+        "sha256": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+        "report": {
+          "action": "SUBZERO_FTILT_LOW",
+          "source_start": 0.0,
+          "source_end": 34.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 34,
+          "source_duration_ticks": 34.0,
+          "retimed": false,
+          "samples": 35,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5156,
+          "sha256": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            15
+          ],
+          [
+            "END",
+            34
+          ],
+          [
+            "KICK_CONTACT",
+            10
+          ]
+        ]
+      },
+      "UTILT": {
+        "sha256": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+        "report": {
+          "action": "SUBZERO_UTILT",
+          "source_start": 0.0,
+          "source_end": 36.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 36,
+          "source_duration_ticks": 36.0,
+          "retimed": false,
+          "samples": 37,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4996,
+          "sha256": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            11
+          ],
+          [
+            "HIT_OFF",
+            16
+          ],
+          [
+            "END",
+            36
+          ],
+          [
+            "PUNCH_CONTACT",
+            11
+          ]
+        ]
+      },
+      "DTILT": {
+        "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+        "report": {
+          "action": "SUBZERO_DTILT",
+          "source_start": 0.0,
+          "source_end": 32.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 32,
+          "source_duration_ticks": 32.0,
+          "retimed": false,
+          "samples": 33,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4940,
+          "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "HIT_ON",
+            9
+          ],
+          [
+            "HIT_OFF",
+            14
+          ],
+          [
+            "END",
+            32
+          ],
+          [
+            "KICK_CONTACT",
+            9
+          ]
+        ]
+      }
+    },
+    "support_guides": [
+      {
+        "slot": "JAB_1",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.0664450896320735e-07,
+          "R": 7.459888009168501e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.367744784853296e-07,
+          "R": 5.819089469244073e-08
+        }
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4370159448672764e-07,
+          "R": 9.402207630965086e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4370159448672764e-07,
+          "R": 9.402207630965086e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.367744784853296e-07,
+          "R": 5.819089469244073e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.0664450896320735e-07,
+          "R": 7.459888009168501e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.094592642585711e-08,
+          "R": 9.570444061357624e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.7249341164216735e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.81423485405856e-08,
+          "R": 5.1214274335159065e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0905624306428766e-07,
+          "R": 3.3527612686157227e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1006956325988589e-07,
+          "R": 3.094458528950093e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.886203499046388e-08,
+          "R": 1.0030651105818346e-07
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.024520884654677e-08,
+          "R": 1.3436890242152983e-07
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.536428230054772e-07,
+          "R": 1.6763806343078613e-07
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.6863450374185958e-08,
+          "R": 9.863229315633868e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.8745281734182126e-07,
+          "R": 1.2428184835323898e-07
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0829003046265717e-07,
+          "R": 5.866593028613784e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.0331633436858e-08,
+          "R": 1.1076084336130698e-07
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.316562074949763e-07,
+          "R": 6.46313710991199e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.827990798855513e-08,
+          "R": 4.423537137746035e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.2013700229374393e-07,
+          "R": 4.470348358154297e-08
+        }
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0457388198091238e-07,
+          "R": 4.470348358154297e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 1,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.48264681861791e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 2,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.959416602652298e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 3,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.437597493012342e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 4,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.82310962677002e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 5,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.304974738362415e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 6,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3312375832502273e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 7,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 8,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 9,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 10,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 11,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 12,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 13,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 14,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 15,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 16,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.2463222491266332e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 17,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4938367646756338e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 18,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 19,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.2737006692050962e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 20,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.41805904438155e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 21,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 22,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.424321830774485e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 23,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.664001874625056e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 24,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.6143470495228097e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 25,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3575603930867164e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 26,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.372640867091063e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 27,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.185079724336382e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 28,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.828569911354542e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 29,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3075715880680267e-07
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 30,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.16500117164066e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 31,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.7706993203109864e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 32,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 33,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.420049048816445e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 1,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.48264681861791e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 2,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.959416602652298e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 3,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.437597493012342e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 4,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.82310962677002e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 5,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.304974738362415e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 6,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3312375832502273e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 7,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 8,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 9,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 10,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 11,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 12,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 13,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 14,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 15,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 16,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.2463222491266332e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 17,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4938367646756338e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 18,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 19,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.2737006692050962e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 20,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.41805904438155e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 21,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 22,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.424321830774485e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 23,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.664001874625056e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 24,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.6143470495228097e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 25,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3575603930867164e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 26,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.372640867091063e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 27,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.185079724336382e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 28,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.828569911354542e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 29,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3075715880680267e-07
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 30,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.16500117164066e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 31,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.7706993203109864e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 32,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FTILT",
+        "tick": 33,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.420049048816445e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 1,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.48264681861791e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 2,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.959416602652298e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 3,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.437597493012342e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 4,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.82310962677002e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 5,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.304974738362415e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 6,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3312375832502273e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 7,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 8,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 9,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 10,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 11,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 12,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 13,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 14,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 15,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6429332696795422e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 16,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.2463222491266332e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 17,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4938367646756338e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 18,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 19,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.2737006692050962e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 20,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.41805904438155e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 21,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 22,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.424321830774485e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 23,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.664001874625056e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 24,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.6143470495228097e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 25,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3575603930867164e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 26,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.372640867091063e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 27,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 7.185079724336382e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 28,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.828569911354542e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 29,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3075715880680267e-07
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 30,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.16500117164066e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 31,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 4.7706993203109864e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 32,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 33,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.420049048816445e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.928832118881033e-08,
+          "R": 7.598131170262075e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.828569911354542e-08,
+          "R": 3.7990655851310376e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.917383256246019e-08,
+          "R": 1.1850873917778482e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.00058841438555e-07,
+          "R": 5.78320573876054e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0330546367065644e-07,
+          "R": 1.0975390570354636e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.951426394836425e-07,
+          "R": 1.745726840773222e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.633124149899526e-07,
+          "R": 1.8269121401368423e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 5.6250649953415616e-08,
+          "R": 2.356080457693621e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.215859231988326e-08,
+          "R": 8.2378627313286e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.449037368504459e-07,
+          "R": 8.971687092477304e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.380369612101384e-07,
+          "R": 3.514431838712321e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.301187962038292e-07,
+          "R": 2.3853496601554932e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 5.3338039902137046e-08,
+          "R": 5.5755039852469285e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.359603374518056e-07,
+          "R": 1.320246245463889e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.705522537231445e-08,
+          "R": 7.998537478440958e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.60770320892334e-08,
+          "R": 1.3514129182113002e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.869095904598301e-08,
+          "R": 6.632690807716868e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.516708635397931e-07,
+          "R": 4.726863481271833e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.188917057900187e-08,
+          "R": 9.919350561271867e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0667607980427409e-07,
+          "R": 3.650024149988857e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.96135738210204e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1445799094242763e-07,
+          "R": 1.4585831724443951e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 28,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4214801809444213e-07,
+          "R": 1.4619094781837301e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 29,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0641557616804317e-07,
+          "R": 3.0719530773294423e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 30,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3265381615433736e-07,
+          "R": 1.0771179418862582e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 31,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.541398640621973e-08,
+          "R": 7.068241373080863e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 32,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0873764395211953e-07,
+          "R": 1.2242553178336458e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 33,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.782309072301639e-07,
+          "R": 1.037745794444093e-07
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 34,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1638178938488147e-07,
+          "R": 6.109930376282605e-08
+        }
+      },
+      {
+        "slot": "UTILT",
+        "tick": 35,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.714368589524402e-08,
+          "R": 1.011332270540165e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 1,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.862645149230957e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 2,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.573466664697444e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 3,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.1427597440911805e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 4,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 5,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.6873780484305966e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 6,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 7,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 8,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 9,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 10,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 11,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 12,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 13,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 14,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 15,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 8.170199468531202e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 16,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.391450680152183e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 17,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.6873780484305966e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 18,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 3.268928970170067e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 19,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.71586259354649e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 20,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.6924465733171325e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 21,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.2737006692050962e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 22,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.3743241686893043e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 23,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.1427597440911805e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 24,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.2737006692050962e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 25,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 2.2152168672261396e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 26,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.573466664697444e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 27,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.155189738369847e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 28,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.734961721628162e-07
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 29,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 1.862645149230957e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 30,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.909384202581423e-08
+        }
+      },
+      {
+        "slot": "DTILT",
+        "tick": 31,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 9.657056180250437e-08
+        }
+      }
+    ],
+    "rest_and_combo_boundaries": [
+      {
+        "slot": "JAB_1",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 11,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "JAB_1",
+        "tick": 22,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "JAB_2",
+        "tick": 28,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT_HIGH",
+        "tick": 34,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT",
+        "tick": 34,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FTILT_LOW",
+        "tick": 34,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "UTILT",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "UTILT",
+        "tick": 36,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DTILT",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DTILT",
+        "tick": 32,
+        "maximum_matrix_error": 0.0
+      }
+    ],
+    "adaptation": "Original finite MK4-inspired physical Smash punches/roundhouse heights/uppercut/sweep; no recovered motion/timing or extra ice/freeze claim"
+  },
+  "attack_geometry": {
+    "default_actor_size": 1.0499999523162842,
+    "actual_native_faces": 741,
+    "source_game_motion_supplied": false,
+    "hand.L": {
+      "engine_joint": 10,
+      "center": [
+        18,
+        -4,
+        2
+      ],
+      "radius": 35,
+      "unscaled_radius": 33,
+      "actual_native_faces": 54
+    },
+    "hand.R": {
+      "engine_joint": 16,
+      "center": [
+        18,
+        -4,
+        4
+      ],
+      "radius": 34,
+      "unscaled_radius": 32,
+      "actual_native_faces": 54
+    },
+    "foot.R": {
+      "engine_joint": 28,
+      "center": [
+        28,
+        -2,
+        -2
+      ],
+      "radius": 55,
+      "unscaled_radius": 52,
+      "actual_native_faces": 18
+    },
+    "maximum_contact_outside_native": -2.672118792359914,
+    "maximum_support_sole_delta_native": 1.774965457080652,
+    "minimum_body_floor_delta_native": -1.9699579310589723,
+    "forward_tilt_mean_heights": {
+      "FTILT_HIGH": 483.6919142940981,
+      "FTILT": 367.0363682547051,
+      "FTILT_LOW": 250.3720979932983
+    },
+    "sweep_mean_height": 24.74017733350208,
+    "uppercut_above_head_native": 113.99130792872359,
+    "minimum_contact_forward_native": 106.31194125193399,
+    "maximum_direct_source_native_vertex_delta_native": 1.0084513262252093
+  },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "files": {
-    "main.bin": {
-      "bytes": 2004,
-      "sha256": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0"
+    "README.md": {
+      "bytes": 5228,
+      "sha256": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915"
     },
-    "character.bin": {
-      "bytes": 198352,
-      "sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303"
+    "SubZeroAttacks.asm": {
+      "bytes": 1339,
+      "sha256": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d"
     },
-    "animations/IDLE.bin": {
-      "bytes": 1028,
-      "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+    "SubZeroIce.asm": {
+      "bytes": 7590,
+      "sha256": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f"
     },
-    "animations/ICE_SHOT_GROUND.bin": {
-      "bytes": 5832,
-      "sha256": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009"
+    "SubZeroSpecials.asm": {
+      "bytes": 12123,
+      "sha256": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2"
     },
-    "animations/ICE_SHOT_AIR.bin": {
-      "bytes": 6140,
-      "sha256": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb"
+    "additions/falcon_runtime.yaml": {
+      "bytes": 1925,
+      "sha256": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae"
     },
-    "animations/SLIDE_GROUND.bin": {
-      "bytes": 4720,
-      "sha256": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0"
+    "animation_sources.json": {
+      "bytes": 1449,
+      "sha256": "d5afc678f6da5fb5b7be1b343a4681d0b4e948ca33954dd30e06c7ed2c8680f1"
     },
-    "animations/SLIDE_AIR_WHIFF.bin": {
-      "bytes": 3428,
-      "sha256": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33"
-    },
-    "animations/USP_GROUND.bin": {
-      "bytes": 4184,
-      "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
-    },
-    "animations/USP_AIR.bin": {
-      "bytes": 4184,
-      "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+    "animations/DTILT.bin": {
+      "bytes": 4940,
+      "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990"
     },
     "animations/FALL_SPECIAL.bin": {
       "bytes": 832,
       "sha256": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1"
     },
+    "animations/FTILT.bin": {
+      "bytes": 5156,
+      "sha256": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f"
+    },
+    "animations/FTILT_HIGH.bin": {
+      "bytes": 5156,
+      "sha256": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5"
+    },
+    "animations/FTILT_LOW.bin": {
+      "bytes": 5156,
+      "sha256": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e"
+    },
+    "animations/ICE_SHOT_AIR.bin": {
+      "bytes": 6140,
+      "sha256": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb"
+    },
+    "animations/ICE_SHOT_GROUND.bin": {
+      "bytes": 5832,
+      "sha256": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 1028,
+      "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+    },
+    "animations/JAB_1.bin": {
+      "bytes": 1956,
+      "sha256": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c"
+    },
+    "animations/JAB_2.bin": {
+      "bytes": 3856,
+      "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf"
+    },
     "animations/LANDING_SPECIAL.bin": {
       "bytes": 3356,
       "sha256": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0"
     },
-    "ice_shot.bin": {
-      "bytes": 288,
-      "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
+    "animations/SLIDE_AIR_WHIFF.bin": {
+      "bytes": 3428,
+      "sha256": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33"
     },
-    "moves_data.asm": {
-      "bytes": 287,
-      "sha256": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0"
+    "animations/SLIDE_GROUND.bin": {
+      "bytes": 4720,
+      "sha256": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0"
     },
-    "main_reqlist.txt": {
-      "bytes": 1195,
-      "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    "animations/USP_AIR.bin": {
+      "bytes": 4184,
+      "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+    },
+    "animations/USP_GROUND.bin": {
+      "bytes": 4184,
+      "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+    },
+    "animations/UTILT.bin": {
+      "bytes": 4996,
+      "sha256": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016"
+    },
+    "attacks_data.asm": {
+      "bytes": 1643,
+      "sha256": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb"
+    },
+    "character.bin": {
+      "bytes": 198352,
+      "sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303"
     },
     "character_reqlist.txt": {
       "bytes": 124,
       "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
     },
-    "subzero.blend": {
-      "bytes": 714917,
-      "sha256": "c27be5294707450bd1fc09dba32980a7ada6b58c2785cfe21502393f8f222504"
+    "config.yaml": {
+      "bytes": 627,
+      "sha256": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee"
+    },
+    "falcon_runtime.asm": {
+      "bytes": 2168,
+      "sha256": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6"
+    },
+    "ice_shot.bin": {
+      "bytes": 288,
+      "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
+    },
+    "main.asm": {
+      "bytes": 982,
+      "sha256": "1853de4861f9c65f112ad59059c1d75e61d25b0fbc8899fa8f13e7f226abdf8c"
+    },
+    "main.bin": {
+      "bytes": 2004,
+      "sha256": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0"
+    },
+    "main_reqlist.txt": {
+      "bytes": 1195,
+      "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    },
+    "moves_data.asm": {
+      "bytes": 287,
+      "sha256": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0"
+    },
+    "portrait.png": {
+      "bytes": 201,
+      "sha256": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a"
+    },
+    "profile.json": {
+      "bytes": 27244,
+      "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+    },
+    "sources.json": {
+      "bytes": 2808,
+      "sha256": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a"
     },
     "special_data.asm": {
       "bytes": 1035,
       "sha256": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4"
     },
-    "animation_sources.json": {
-      "bytes": 883,
-      "sha256": "b89e7d793764f35906e6b52a3cc1bd85aebefebf7bfff9d0ae10f372b43b5a02"
+    "stock_icon_0.png": {
+      "bytes": 164,
+      "sha256": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31"
+    },
+    "subzero.blend": {
+      "bytes": 1343955,
+      "sha256": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004"
     }
-  }
+  },
+  "schema": "subzero-full-original-attacks-source-v1",
+  "attack_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
+    "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
+  },
+  "original30_preserved_except_declared_source_and_bindings": true,
+  "declared_original30_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ]
 }

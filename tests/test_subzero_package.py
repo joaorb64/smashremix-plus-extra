@@ -17,6 +17,9 @@ class SubZeroBaselineTests(unittest.TestCase):
     def test_complete_export_bytes_match_qualified_manifest(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         expected=set(OUTPUTS)|({*('animations/'+s+'.bin'for s in SPECIALS),'special_data.asm','animation_sources.json'}if report.get('own_specials')else set())
+        if report.get('own_attacks'):
+            from scripts.subzero.attacks_stage import ADDED
+            expected=(set(report['attack_authoring']['baseline30_files'])|ADDED)-{'export-manifest.json'}
         self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()

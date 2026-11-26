@@ -72,7 +72,11 @@ may proceed in parallel while heavy programs take turns.
   recovery are now installed at592f3b4 with nine total clips. Source/packed/full
   animation review,38 captured checks,12 resources/Freeze and boot/CRC pass.
   All original art/profile/three clips and ice tuning remain exact. Remaining
-  A/throws/presentation and user-run gameplay retain separate passes.
+  The first custom A group is now installed with sixteen total clips: two
+  physical punch jabs, three roundhouse heights, uppercut and low sweep. Full
+  source/packed review,45 unique checks (14data/31native),19 resources/16clips,
+  captured Freeze/32 diffuse tiles/bodyHUD and boot/CRC pass. Smashes/aerials/
+  landings, grabs/throws, presentation and user-run gameplay follow.
 
 ### Dr. Mundo
 

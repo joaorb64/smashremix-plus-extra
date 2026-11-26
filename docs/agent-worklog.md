@@ -23,7 +23,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   pending. Right16 supplies position; genuine29 supplies upright orientation
   through a private unrendered native cache. No wrist/profile mutation.
   Keep scripts/scorpion/runtime local drafts untracked.
-- `/root/mundo` owns Sub-Zero's first A group after Mundo A checkpoint184294c.
+- `/root/mundo` continues Sub-Zero combat after the verified first A checkpoint:
+  three forward smash heights, up/down smashes, five aerials/five landings from
+  its saved fifteen-clip proposal. Preserve all39 baseline files/16Actions/16clips,
+  source f26b9cf0, body/profile and tested ice/Freeze/Slide/recovery/lifecycle.
+  First A capture233527-850546 passes45 unique checks/19resources/16clips/18bindings,
+  Freeze/32diffuse/bodyHUD/boot. Source/packed/full/GIF and portable39 proof pass.
+  Commit now and refill implementation immediately. Prior source context:
   DrMundo is released/frozen with16 clips/17 Actions; capture225535-402331 passes
   56 unique checks/179 resources/214routes/51488B native heap/boot. Its saved
   fifteen-clip next-combat proposal remains queued in ignored attacks notes.
@@ -47,6 +53,15 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Sub-Zero A group (checkpoint below):** two physical jabs/three roundhouse
+  heights/uppercut/sweep, sixteen total clips, old nine/body/rig/profile/runtime
+  exact. Sourcef26b9cf0, all six complete GIFs/14source+14packed contacts and
+  native741-face/3632pose-cloud proof reviewed. Capture233527-850546 passes45
+  unique checks (14data+31native),19 resources/18bindings, capturedFreeze/32diffuse/
+  bodyHUD/boot. ROM SHA3787cebc5c80ca7f49170404af5ade5c0ad45b84b920d6467ec29898fb223de0,
+  fighter0x4D, CRC0021B8A8/878DFA84. Canonical-only portable39 raw files match;
+  root proves raw inputs/runtime/fixtures/actualROM/symbol/File/Freeze identities.
+  [Validation](subzero-validation.md). Next: saved15-clip combat group.
 - **Scorpion combat `ad1b514`:** three smashes/five aerials/five landings,
   twenty-eight total clips, old15/body/rig/profile/voice exact. Source checkpoint
   b3a4cdb and all13 full GIFs/168 packed frames/156 source contacts reviewed.
