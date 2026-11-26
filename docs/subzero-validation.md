@@ -4,6 +4,70 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
+## Bounded ice-cast lifecycle correction
+
+This correction is separate from new Slide/recovery tuning. The exact current
+MK4-derived body/texture package, native profile, three saved Actions and their
+three exported clips, ice bank, move timing/velocity/damage and shared Freeze
+implementation remain unchanged. All11 matched source/export hashes pass;
+the saved source SHA remains
+`2e9e60c4bb20c03ad7064a2711aadc063f3db3fd423b8676da43ab657138f7a0`.
+
+The original captured actual-body ROM below reproduces five genuine lifecycle
+failures in seven focused cases: initial0 prematurely enters Wait; a late cast
+callback emits ice during Hurt34; stale cleanup clears a new motion flag; a
+late departure really calls native SetAir on the new status; and a foreign
+fighter callback changes its state. Two legitimate paths pass: actual native
+SetAir/SetGround preserve release/frame/adjacent bytes, and normal owned
+cleanup runs after native SetStatus has already written the new action.
+Evidence remains in the original capture as
+`native-lifecycle-reproduction-tables.{stdout,stderr}.log` and JSON.
+The earlier `native-lifecycle-reproduction` errors were an unmapped declared
+native direction table, corrected with exact initialized per-port direction,
+FGM, hitlag and DI arrays. No code/RAM blanket or native reset bypass is used.
+
+The bounded source correction guards actual fighter/current cast/reciprocal
+GObj and an owned callback marker, distinguishes valid initial0 from terminal0
+after a positive tick, and guards late physics/kinetic callbacks. Cleanup
+consumes its marker once and follows the real native new-status-first order.
+A stale cleanup during a same-kind new cast leaves its fresh release latch
+intact; native cast-to-cast entry initializes the new fields itself. The original
+44tick duration, release16, damage8, speed75, lifetime60 and actual Freeze
+behavior are preserved. No new animation/export is needed for this fix.
+
+The existing scoped build entry now captures raw `source-inputs/`, processed
+`package/`, `File.asm`, symbols, its own `freeze-textures.bin` and test hashes.
+The audit uses those captured inputs and requires the captured Freeze bank;
+it never falls back to another character's shared build. All six processed
+owned resources are compared exactly, in addition to the existing source/HUD,
+32diffuse-payload, cast/weapon/residency/Freeze and native boot/CRC proofs.
+Source-only discovery currently25 cases:8 pass,17 captured-only skips.
+Fresh capture `artifacts/subzero/builds/20261126-205206-192563/` passes25/25
+focused checks (17native and8data), six exact processed owned resources,
+32diffuse payloads/body/HUD, ice/freeze residency and native boot/CRC checks.
+
+- ROM `ssb64asm_extra.z64`, fighter ID`0x4D`, SHA-256
+  `6e59515d1ec6a29ad8162401024ea912a4d106802b9b919f783518574695a177`.
+- Matching `logfile.log` SHA-256
+  `ba85e90800e31b249c0955da9f8cdfda83d6a37e429d2dc46cf95b22acd5586a`.
+  CIC6103 CRC`000F00DC / F8FC23C8`.
+- `focused-tests.stderr.log` records all25 checks. Lifecycle test source SHA is
+  `b53ec55509ee918266a3755803f5ad42721f99cdc04514bf96a0916716c8a786`.
+  `ice-audit-file-alias-corrected.{stdout,stderr}.log` and JSON retain the final
+  audit/checker hash. Initial `ice-audit.stderr.log` failed only because the
+  verifier expected `SUBZERO_ICE_SHOT`; actual captured `File.asm` correctly
+  declares `SUBZERO_FILE_ICE_SHOT`. The corrected exact inventory also proves
+  that ID equals the actual native file_6 slot; no resource is skipped.
+- Raw body/scene/all three clips/ice bank/move data/reqlists remain byte-exact;
+  native profile SHA remains
+  `7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5`.
+  No Blender/export was run for this bounded fix. Prior cast GIFs remain the
+  exact source previews; Slide and physical recovery have not been installed.
+
+The original failing ROM/logs are retained. This checkpoint fixes lifecycle
+only; live gameplay acceptance, source motion refinement and the new kit are
+separate work.
+
 ## Actual source and matched export
 
 User authorized actual MK4 N64 Scorpion geometry as the shared ninja base,
@@ -113,7 +177,7 @@ Matched export evidence: `artifacts/subzero/exports/20261126-030354-633088`. The
 & .\scripts\build-subzero.ps1 -SkipExport -TimeoutMinutes 12
 ```
 
-Current actual-body candidate:
+Historical pre-lifecycle actual-body candidate:
 `artifacts/subzero/builds/20261126-030458-009/ssb64asm_extra.z64`.
 Current scoped fighter ID: **0x4D** (applies only to this selected-fighter set).
 ROM is 65,536,000 bytes.

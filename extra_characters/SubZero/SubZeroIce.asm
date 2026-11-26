@@ -8,6 +8,9 @@ scope SubZeroIce {
     constant GROUND_ACTION(0xE4)
     constant AIR_ACTION(0xE5)
     constant RELEASED(0x17C)
+    constant STARTED(0x180)
+    constant OWNED(0x184)
+    constant OWNED_TAG(0x535A4943)
     constant STATUS_CALLBACK(0xA0C)
     OS.align(4)
     empty_moveset:
@@ -22,32 +25,97 @@ scope SubZeroIce {
         lli a1, AIR_ACTION
     }
     scope initial_: {
+        lw t0,0x84(a0)
+        lw t1,8(t0)
+        lli t2,Character.id.SUBZERO
+        bne t1,t2,_return
+        nop
+        lw t1,4(t0)
+        bne t1,a0,_return
+        nop
         addiu sp, sp, -0x28
         sw ra, 0x14(sp)
         sw a0, 0x18(sp)
+        sw t0,0x1C(sp)
         or a2, r0, r0
         lui a3, 0x3F80
         jal 0x800E6F24
         sw r0, 0x10(sp)
         lw a0, 0x18(sp)
         lw t0, 0x84(a0)
+        lw t1,0x1C(sp)
+        bne t0,t1,_end
+        nop
         sw r0, RELEASED(t0)
+        sw r0, STARTED(t0)
+        li t1,OWNED_TAG
+        sw t1,OWNED(t0)
         li t1, cleanup_
         sw t1, STATUS_CALLBACK(t0)
+        _end:
         lw ra, 0x14(sp)
-        jr ra
         addiu sp, sp, 0x28
+        _return:
+        jr ra
+        nop
+    }
+    // Own active cast/token only. Stale same-kind statuses are not this cast.
+    scope active_: {
+        lw v0,0x84(a0)
+        lw t0,8(v0)
+        lli t1,Character.id.SUBZERO
+        bne t0,t1,_no
+        nop
+        lw t0,4(v0)
+        bne t0,a0,_no
+        nop
+        lw t0,0x24(v0)
+        lli t1,GROUND_ACTION
+        beq t0,t1,_token
+        lli t1,AIR_ACTION
+        bne t0,t1,_no
+        nop
+        _token:
+        lw t0,OWNED(v0)
+        li t1,OWNED_TAG
+        bne t0,t1,_no
+        nop
+        lw t0,STATUS_CALLBACK(v0)
+        li t1,cleanup_
+        beq t0,t1,_end
+        nop
+        _no:
+        or v0,r0,r0
+        _end:
+        jr ra
+        nop
     }
     scope main_: {
         addiu sp, sp, -0x28
         sw ra, 0x14(sp)
         sw a0, 0x18(sp)
+        jal active_
+        nop
+        beqz v0,_end
+        nop
         lwc1 f4, 0x78(a0)
         mtc1 r0, f6
         c.le.s f4, f6
         nop
+        bc1f _positive
+        nop
+        lw t0,STARTED(v0)
+        bnez t0,_complete
+        nop
+        c.lt.s f4,f6
+        nop
         bc1t _complete
         nop
+        b _end // valid initial0; native terminal0 follows a positive callback
+        nop
+        _positive:
+        lli t0,1
+        sw t0,STARTED(v0)
         lw t0, 0x84(a0)
         lw t1, RELEASED(t0)
         bnez t1, _duration
@@ -83,11 +151,47 @@ scope SubZeroIce {
     }
     scope cleanup_: {
         lw t0, 0x84(a0)
-        jr ra
+        lw t1,8(t0)
+        lli t2,Character.id.SUBZERO
+        bne t1,t2,_end
+        nop
+        lw t1,4(t0)
+        bne t1,a0,_end
+        nop
+        lw t1,STATUS_CALLBACK(t0)
+        li t2,cleanup_
+        bne t1,t2,_end
+        nop
+        lw t1,OWNED(t0)
+        li t2,OWNED_TAG
+        bne t1,t2,_end
+        nop
+        // Actual native SetStatus writes NEW action before calling proc_status.
+        // A same-kind new cast initializes itself; an old late cleanup must not
+        // clear its new release latch. No resources need cleanup on cast->cast.
+        lw t1,0x24(t0)
+        lli t2,GROUND_ACTION
+        beq t1,t2,_end
+        lli t2,AIR_ACTION
+        beq t1,t2,_end
+        nop
+        sw r0,OWNED(t0) // consume once before touching old motion fields
         sw r0, RELEASED(t0)
+        sw r0, STARTED(t0)
+        _end:
+        jr ra
+        nop
     }
     scope physics_: {
-        lw t0, 0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        nop
+        or t0,v0,r0
         lw t0, 0x14C(t0)
         bnez t0, _air
         nop
@@ -96,9 +200,20 @@ scope SubZeroIce {
         _air:
         j 0x800D90E0 // normal aerial gravity/drift
         nop
+        _return:
+        jr ra
+        nop
     }
     scope collision_: {
-        lw t0, 0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        nop
+        or t0,v0,r0
         lw t0, 0x14C(t0)
         bnez t0, _air
         nop
@@ -109,16 +224,39 @@ scope SubZeroIce {
         li a1, land_
         j 0x800DE6E4
         nop
+        _return:
+        jr ra
+        nop
     }
     // Retain action frame and consumed release through ground/air transitions.
     scope depart_: {
-        lw a0, 0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        nop
         j 0x800DEEC8
+        or a0,v0,r0
+        _return:
+        jr ra
         nop
     }
     scope land_: {
-        lw a0, 0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        nop
         j 0x800DEE98
+        or a0,v0,r0
+        _return:
+        jr ra
         nop
     }
 

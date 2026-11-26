@@ -33,6 +33,7 @@ class IceDataTests(unittest.TestCase):
 ROM=os.getenv('SUBZERO_ICE_ROM');SYMBOLS=os.getenv('SUBZERO_ICE_SYMBOLS')
 from tests.blitz_mips import CompiledRom,Mips,symbols,float_word
 GOBJ,PLAYER,WP_GOBJ,WP,DOBJ,REFLECTOR,REFLECTOR_FP,REFLECT_HITBOX=(0x81000000,0x81001000,0x81004000,0x81005000,0x81006000,0x81008000,0x81009000,0x8100A000)
+FT_TOP,FT_ATTR=0x8100B000,0x8100C000
 
 
 class IceMips(Mips):
@@ -48,11 +49,29 @@ class IceMips(Mips):
 @unittest.skipUnless(ROM and SYMBOLS,'Set matching SUBZERO_ICE_ROM and SUBZERO_ICE_SYMBOLS')
 class IceCompiledTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):cls.rom=CompiledRom(ROM);cls.labels=symbols(SYMBOLS)
+    def setUpClass(cls):
+        cls.rom=CompiledRom(ROM);cls.labels=symbols(SYMBOLS)
+        cls.own_id=cls.rom.fighter_id(cls.labels['Character.SUBZERO_character_struct'])
 
     def fixture(self):
         cpu=IceMips(self.rom);cpu.map(GOBJ,bytes(0x10000))
         cpu.write(GOBJ+0x84,PLAYER);cpu.write(WP_GOBJ+0x84,WP);cpu.write(WP_GOBJ+0x74,DOBJ)
+        cpu.write(GOBJ,0x3E8);cpu.write(GOBJ+0x74,FT_TOP);cpu.write(PLAYER+4,GOBJ)
+        cpu.write(PLAYER+8,self.own_id);cpu.write(PLAYER+0x24,0xE4);cpu.write(PLAYER+0x8E8,FT_TOP);cpu.write(PLAYER+0x9C8,FT_ATTR)
+        cpu.write(PLAYER+0xA0C,self.labels['SubZeroIce.cleanup_']);cpu.float_at(FT_TOP+0x78,1.)
+        cpu.write(PLAYER+0x184,0x535A4943) # owned live-cast marker installed by actual initializer
+        import json
+        package=Path(ROM).parent/'source-inputs'
+        if not package.is_dir():package=Path(__file__).resolve().parents[1]/'extra_characters/SubZero'
+        profile=json.loads((package/'profile.json').read_text());offset=profile['engine']['attribute_offset']
+        cpu.map(FT_ATTR,(package/'main.bin').read_bytes()[offset:offset+profile['engine']['attribute_size']])
+        # Real native hitbox reset/parser reaches these declared mutable
+        # per-port arrays. Preserve exact captured initialization, no RAM/code
+        # blanket or replacement of actual native reset instructions.
+        for name,size in [('Command.hitbox_direction_.apply_direction_.p1_hitbox_dir',64),
+            ('Command.set_hitbox_fgm_.apply_fgm_.p1_hitbox_fgm',32),
+            ('Command.set_hitbox_hitlag_mul.p1_hitbox',32),('Command.set_hitbox_di_mul.p1_hitbox',32)]:
+            address=self.labels[name];cpu.map(address,self.rom.block(address,size))
         cpu.write(PLAYER+0x928,DOBJ);cpu.write(WP+8,GOBJ);cpu.write(WP+0x18,1)
         cpu.map(self.labels['Freeze.entries'],bytes(8*0x3C))
         cpu.map(0x8003B6E4,struct.pack('>I',1000))
@@ -65,6 +84,7 @@ class IceCompiledTests(unittest.TestCase):
         for frame in (1,15,18,18,19,35,44):
             cpu.float_at(GOBJ+0x78,frame);cpu.run(self.labels['SubZeroIce.main_'],a0=GOBJ)
         self.assertEqual(shots,[1])
+        cpu.write(PLAYER+0x24,0xE) # native NEW status is written before proc_status
         cpu.run(self.labels['SubZeroIce.cleanup_'],a0=GOBJ)
         self.assertEqual(cpu.read(PLAYER+0x17C),0)
 

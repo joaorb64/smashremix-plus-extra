@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import sys
@@ -55,14 +56,29 @@ def expected_body_with_hud(package):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--capture',type=Path,required=True)
-    args=parser.parse_args();capture=args.capture.resolve();package=ROOT/'extra_characters/SubZero'
+    args=parser.parse_args();capture=args.capture.resolve();package=capture/'source-inputs'
+    if not package.is_dir():package=ROOT/'extra_characters/SubZero' # historical capture format
     build=json.loads((capture/'build.json').read_text(encoding='utf-8-sig'))
+    if build.get('source_manifest_sha256') and sha((package/'export-manifest.json').read_bytes())!=build['source_manifest_sha256']:raise ValueError('Captured source manifest changed')
     rom_path=capture/'ssb64asm_extra.z64';symbols_path=capture/'logfile.log'
     report=audit(rom_path,symbols_path)
     if report['rom_sha256'].lower()!=build['rom_sha256'].lower():raise ValueError('Captured ROM hash changed')
+    if build.get('symbols_sha256') and report['symbols_sha256'].lower()!=build['symbols_sha256'].lower():raise ValueError('Captured symbols hash changed')
     rom=CompiledRom(rom_path);labels=symbols(symbols_path);table=SSBtbl.fromROM(N64(rom.data))
     files=[rom.word(labels['Character.SUBZERO_character_struct']+i*4) for i in range(9)]
     manifest=json.loads((package/'export-manifest.json').read_text())
+    processed=[]
+    if (capture/'package').is_dir():
+        definitions=capture/'File.asm'
+        if sha(definitions.read_bytes())!=build['file_definitions_sha256']:raise ValueError('Captured File definitions changed')
+        ids={name.upper():int(value,16)for name,value in re.findall(r'constant\s+(SUBZERO_[A-Za-z0-9_]+)\(0x([0-9A-Fa-f]+)\)',definitions.read_text())}
+        expected={'SUBZERO_MAIN':'main.bin','SUBZERO_CHARACTER':'character.bin','SUBZERO_FILE_ICE_SHOT':'ice_shot.bin',
+            **{'SUBZERO_ANIM_'+slot:'animations/'+slot+'.bin'for slot in manifest['animations']}}
+        if set(ids)!=set(expected):raise ValueError('Captured owned File set differs: '+str(set(ids)^set(expected)))
+        for name,path in expected.items():
+            actual=bytes(table[ids[name]].extract('data'));reference=(capture/'package'/path).read_bytes()
+            if actual!=reference:raise ValueError('Actual injected resource differs from captured processed package: '+name)
+            processed.append(dict(name=name,file_id=hex(ids[name]),bytes=len(actual),sha256=sha(actual)))
     if sha((package/'subzero.blend').read_bytes())!=manifest['source_blend_sha256']:raise ValueError('Source/export mismatch')
     body=bytes(table[files[3]].extract('data'));expected_body,hud_report=expected_body_with_hud(package)
     if len(body)!=len(expected_body):raise ValueError('Captured body byte length differs from actual exported mesh')
@@ -78,6 +94,7 @@ def main():
             raise ValueError('Captured diffuse texture differs from matched export')
     # Native file_6 is the sixth entry in the one-based naming convention.
     projectile=bytes(table[files[5]].extract('data'))
+    if processed and files[5]!=ids['SUBZERO_FILE_ICE_SHOT']:raise ValueError('Native file_6 slot differs from exact captured custom-file resource')
     if projectile!=(package/'ice_shot.bin').read_bytes():raise ValueError('Compiled ice bank differs from export')
     dependencies=[int.from_bytes(table[files[0]].idx[i:i+2],'big') for i in range(0,len(table[files[0]].idx),2)]
     if dependencies[-1]!=files[5]:raise ValueError('Ice bank is not resident through main dependency graph')
@@ -100,9 +117,10 @@ def main():
     freeze_id=next(word&0xFFFF for word in loads if word>>26 in (9,13) and (word>>21&31)==0 and (word>>16&31)==4)
     freeze_texture=bytes(table[freeze_id].extract('data'))
     freeze_reference=capture/'freeze-textures.bin'
-    if not freeze_reference.is_file():freeze_reference=ROOT/'build/extra_imports/Freeze/textures.bin'
+    if not freeze_reference.is_file():raise FileNotFoundError('Capture must retain its own Freeze texture bank; shared build is not a verification reference')
+    if build.get('freeze_texture_reference_sha256') and sha(freeze_reference.read_bytes())!=build['freeze_texture_reference_sha256']:raise ValueError('Captured Freeze reference changed')
     if freeze_texture!=freeze_reference.read_bytes():raise ValueError('Freeze texture bank absent/different')
-    report.update(character='Sub-Zero',fighter_id=build['fighter_id'],signature_ice_shot='implemented_offline_runtime_unverified',
+    report.update(character='Sub-Zero',fighter_id=build['fighter_id'],signature_ice_shot='implemented_offline_runtime_unverified',processed_owned_resources=processed,
         source_blend_sha256=manifest['source_blend_sha256'],projectile_file_id=hex(files[5]),
         body_geometry_matches_except_dependency_words=True,body_bytes=len(body),
         body_comparison_reference='Full package model with exact package-input HUD/stock processing; only dependency relocation words excluded',
