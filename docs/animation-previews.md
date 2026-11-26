@@ -31,6 +31,14 @@ shield facing and packed weapon coverage pass; actual reflection/charge/anger
 have separate captured CPU evidence in [validation](achilles-validation.md).
 The baseline armor/joint seams and actual live appearance remain review gates.
 
+The subsequent spear-normal group is shown in
+[two-jab sequence](../artifacts/achilles/attacks/attacks-v1/achilles-jab-chain-three-quarter.gif),
+[forward tilt](../artifacts/achilles/attacks/attacks-v1/achilles-attack-ftilt-side.gif),
+[up tilt](../artifacts/achilles/attacks/attacks-v1/achilles-attack-utilt-side.gif) and
+[down tilt](../artifacts/achilles/attacks/attacks-v1/achilles-attack-dtilt-side.gif).
+Full source motions and all seven front/side contacts were reviewed. Packed
+prop coverage and finite native two-jab behavior have separate compiled evidence.
+
 ## Classic Mundo matched source
 
 The installed classic patch11.11 model is shown in the five owned clips under

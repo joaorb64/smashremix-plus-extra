@@ -13,7 +13,7 @@ No source rig or animation was supplied.
 | Damage behavior |50/100/150% →1.1/1.2/1.3 outgoing melee/throw damage and red color1 tiers | Manual balance/appearance |
 | Neutral B |12tick wind, hold up to60, three spear damage bands | Manual feel/edge transitions |
 | Down B | Finite native NONE-type reflector/one recoil, ordinary overload | Manual projectile matrix |
-| A attacks | Inherited Captain attacks | Marth Melee feel adapted to a spear |
+| A attacks | Two finite spear jabs, three forward angles and up/down tilts; stronger actual spear tip | Spear smashes/aerials and landings |
 | Up B and throws | Inherited native recovery/throws | Character-specific animation refinement |
 
 ## Source and authored scene
@@ -41,7 +41,7 @@ The original diffuse is resized to 128x128 and split into 16 tiles of 32x32,
 preserving UV sampling by clipping geometry at tile boundaries. Each tile is
 2048 bytes in RGBA16, within native TMEM.
 
-`animation_sources.json` records ten owned signature Actions, inherited remaining gameplay and the separate
+`animation_sources.json` records seventeen owned signature/jab/tilt Actions, inherited remaining gameplay and the separate
 `ACHILLES_ARTICULATION_CHECK` source Action, which is an offline diagnostic and
 not a gameplay override. `profile.json` fixes the native skeleton. Matched
 main/model binaries, dependency lists, config offsets and source hashes are
@@ -57,7 +57,7 @@ explicit once via `scripts/heavy_resource.py` around
 `scripts/achilles_pipeline.py --create`; it refuses to overwrite an authored
 scene. Later exports read the saved scene without recreating or changing it.
 Use `scripts/build-achilles.ps1` for a serialized scoped export/build, or
-`-SkipExport` to compile the existing matched18file set. Candidate export uses
+`-SkipExport` to compile the existing matched26file set. Candidate export uses
 `--source-scene <saved.blend> --stage-only`, followed by strict
 `--install-staged <reviewed/staged>`. Do not nest resource wrappers.
 
@@ -71,5 +71,5 @@ hand/weapon alignment need a later pass. Current native costume slots share the
 first visual. Menu portrait/nameplate/stock art, announcer, authentic voice,
 taunt, entrance/victory and costume colors are placeholders or pending. Standard
 donor voice attributes and crowd chant are muted in config; special effects and
-their audio remain inherited until their custom passes. Spear jab/tilt A attacks
-are the next coherent group, followed by remaining attacks/throws and presentation.
+their audio remain inherited until their custom passes. Spear smashes/aerials
+and owned landing motions are next, followed by recovery/throws and presentation.

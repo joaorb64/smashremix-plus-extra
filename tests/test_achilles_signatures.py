@@ -18,6 +18,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tests'))
 from scripts.achilles.signature_data import TIMINGS,ANGER_MULTIPLIERS,ANGER_COLORS,move_data,artifact_digest,anger_tier
 from scripts.achilles.native_audit import display_triangles,shaft_spheres,worlds,transform
+from scripts.achilles.attack_data import ATTACKS
 from scripts.blitz_humanoid.profile import target,chain
 from blitz_mips import CompiledRom,Mips,symbols,float_word,word_float,signed
 
@@ -81,9 +82,9 @@ class AchillesDataTests(unittest.TestCase):
 
     def test_installed_signature_hashes_decoded_actions_and_exact_actual_model(self):
         package=ROOT/'extra_characters/Achilles';manifest=json.loads((package/'source-manifest.json').read_text())
-        if manifest.get('schema')!='achilles-signature-source-export-v2':self.skipTest('Reviewed signature stage not yet installed')
+        if manifest.get('schema') not in ('achilles-signature-source-export-v2','achilles-signature-attacks-source-export-v3'):self.skipTest('Reviewed signature stage not yet installed')
         for name,digest in manifest['generated_files'].items():self.assertEqual(artifact_digest(name,(package/name).read_bytes()),digest,name)
-        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS))
+        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set()))
         profile=json.loads((package/'profile.json').read_text())
         for slot,(duration,markers) in TIMINGS.items():
             data=(package/'animations'/(slot+'.bin')).read_bytes()
@@ -249,6 +250,63 @@ class AchillesCompiledTests(unittest.TestCase):
             for index,(hit,box) in enumerate(zip(hits,geometry)):
                 frame,attack_id,group,joint,damage,element,center,size=hit
                 self.assertEqual((frame,attack_id,group,joint,damage,element,center,size),(6,index,0,16,tip if index==0 else shaft,0,tuple(box['center']),box['radius']*2))
+
+    def normal_events(self,slot):
+        pc=self.labels['AchillesAttacksData.'+slot.lower()];frame=0;events=[]
+        for unused in range(32):
+            word=self.rom.word(pc);op=word>>26
+            if op==0:return events
+            if op==1:frame+=word&0x3ffffff;pc+=4
+            elif op in (6,22):events.append(dict(pc=pc,frame=frame,op=op,value=word&0x3ffffff));pc+=4
+            elif op==3:
+                events.append(dict(pc=pc,frame=frame,op=op,id=(word>>23)&7,group=(word>>20)&7,joint=(word>>13)&127,damage=(word>>5)&255,
+                    element=word&15,center=tuple(signed(v,16) for v in (self.rom.word(pc+4)&65535,self.rom.word(pc+8)>>16,self.rom.word(pc+8)&65535)),
+                    radius=(self.rom.word(pc+4)>>16)/2));pc+=20
+            else:raise AssertionError('Unexpected owned normal opcode '+str(op))
+        raise AssertionError('Owned normal script is not finite')
+
+    def test_owned_normals_actual_parameters_tip_timing_size_rage_and_stale(self):
+        if not self.manifest.get('own_spear_normals'):self.skipTest('Historical KIT capture before spear normal group')
+        file_text=(CONFIG.rom.parent/'File.asm').read_text();file_ids={k:int(v,16) for k,v in re.findall(r'constant\s+(ACHILLES_ANIM_[A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',file_text)}
+        params=self.labels['Character.ACHILLES_param_array'];geometry=self.manifest['geometry']['spear']['hitboxes']
+        expected={0xbe:'JAB_1',0xbf:'JAB_2',0xc1:'FTILT_HIGH',0xc2:'FTILT_HIGH',0xc3:'FTILT',0xc4:'FTILT_LOW',0xc5:'FTILT_LOW',0xc7:'UTILT',0xc9:'DTILT'}
+        for action,slot in expected.items():
+            # Actual shared native status table at ROM0xA45D8, not a Bass
+            # constant assumed to be a symbol. Its encoded parameter index
+            # selects this actor's real compiled parameter entry.
+            parameter=params+(self.rom.word(0x80128dd8+action*20)>>22)*12
+            self.assertEqual(self.rom.word(parameter),file_ids['ACHILLES_ANIM_'+slot])
+            self.assertEqual(self.rom.word(parameter+4),self.labels['AchillesAttacksData.'+slot.lower()])
+        for slot,row in ATTACKS.items():
+            events=self.normal_events(slot);hits=[r for r in events if r['op']==3]
+            self.assertEqual([r['frame'] for r in events if r['op']==6],[0,row['off']]);self.assertEqual(len(hits),4)
+            for index,(hit,box) in enumerate(zip(hits,geometry)):
+                damage=row['tip'] if index==0 else row['shaft']
+                self.assertEqual((hit['frame'],hit['id'],hit['group'],hit['joint'],hit['damage'],hit['element'],hit['center'],hit['radius']),
+                    (row['on'],index,0,16,damage,0,tuple(box['center']),box['radius']))
+                for size in (.7,1.,1.3):
+                    c=self.fixture();c.write(FP+0x2c,150);c.write(FP+0x24,next(a for a,s in expected.items() if s==slot));c.float_at(self.labels['Size.multiplier_table'],size)
+                    c.write(SCRIPT+4,hit['pc']);c.r[4:8]=[O,FP,SCRIPT,3];c.run(0x800DF0F0)
+                    base=damage if size==1 else round(damage*(word_float(0x3f330000) if size<1 else word_float(0x3fa60000)))
+                    coll=FP+0x294+index*0xc4
+                    self.assertEqual(c.read(coll+0xc),math.ceil(base*1.3-.001))
+                    self.assertEqual(c.float_at(coll+0x24),math.trunc(box['radius']*2*size)/2)
+
+    def test_actual_native_two_jab_combo_flag_and_disabled_donor_third_rapid_paths(self):
+        if not self.manifest.get('own_spear_normals'):self.skipTest('Historical KIT capture before spear normal group')
+        self.assertEqual(self.rom.word(self.labels['Character.jab_3.table']+self.own_id*4),0x8014f0b4)
+        self.assertEqual(self.rom.word(self.labels['Character.rapid_jab.table']+self.own_id*4),0x8014f65c)
+        flag=[r for r in self.normal_events('JAB_1') if r['op']==22 and r['value']==1]
+        self.assertEqual([(r['frame'],r['value']) for r in flag],[(ATTACKS['JAB_1']['combo'],1)])
+        self.assertFalse(any(r['op']==22 and r['value'] for r in self.normal_events('JAB_2')))
+        self.assertEqual(self.rom.word(0x8014e7bc),0x8c4e0180);self.assertEqual(self.rom.word(0x8014e7c8),0x8c4f0b18)
+        c=self.fixture();c.write(FP+0xb18,1);c.write(FP+0x24,0xbe);c.float_at(O+0x78,11.)
+        c.run(0x8014e7b0,a0=O);self.assertEqual(c.statuses,[]) # early followup remains buffered
+        c.write(SCRIPT+4,flag[0]['pc']);c.r[4:8]=[O,FP,SCRIPT,22];c.run(0x800DF0F0);self.assertEqual(c.read(FP+0x180),1)
+        c.run(0x8014e7b0,a0=O,stop_at=0x8014ead8);self.assertEqual(c.pc,0x8014ead8) # real native jab1 branch selects jab2
+        c=self.fixture();c.write(FP+0x24,0xbf);c.write(FP+0x180,1);c.write(FP+0x1b4,0x8000,2);c.write(FP+0x1be,0x8000,2)
+        for entry in (0x8014efe0,0x8014f4ec):
+            c.run(entry,a0=O);self.assertEqual(c.r[2],0);self.assertEqual(c.statuses,[])
 
     def test_native_shield_sphere_collision_includes_actual_scaled_mesh_and_rejects_far_point(self):
         shield=self.manifest['geometry']['shield'];center=shield['center'];radius=shield['radius']

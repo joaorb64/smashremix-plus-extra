@@ -170,7 +170,9 @@ may proceed in parallel while heavy programs take turns.
   shield-facing checks, reviewed source GIFs and strict packed geometry coverage.
   The acquired body/props/textures and native rig remain exact. Twelve source
   checks,17 captured checks,12 exact resources and native boot/DMA/CRC pass.
-  The requested spear A group is the immediate next pass; manual gameplay,
+  Two finite spear jabs, three forward angles and up/down tilts are now installed,
+  preserving the ten signature clips/body. All19 captured checks,19 exact resources
+  and boot/DMA/CRC pass. Spear smashes/aerials/landings are next; manual gameplay,
   remaining kit and presentation remain pending.
   [Source scout](docs/mythological-fighter-source-scout.md)
   records the archive and provenance. This is a modern mythological-warrior

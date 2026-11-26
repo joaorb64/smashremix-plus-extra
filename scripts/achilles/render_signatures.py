@@ -12,9 +12,18 @@ from mathutils import Matrix,Vector
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.render_action_preview import use_native_unlit_surfaces
 from scripts.achilles.signature_data import ANGER_COLORS
+from scripts.achilles.attack_data import ATTACKS
+
+SEQUENCES=('spear-ground','spear-air','shield-ground','shield-air','jab-chain','attack-contacts',
+    *('attack-'+slot.lower().replace('_','-') for slot in ATTACKS))
 
 
 def timeline(sequence):
+    if sequence=='jab-chain':
+        return [('JAB_1',f) for f in range(ATTACKS['JAB_1']['combo'])]+[('JAB_2',f) for f in range(ATTACKS['JAB_2']['duration']+1)]
+    if sequence=='attack-contacts':return [(slot,(row['on']+row['off'])//2) for slot,row in ATTACKS.items()]
+    if sequence.startswith('attack-'):
+        slot=sequence[7:].replace('-','_').upper();return [(slot,f) for f in range(ATTACKS[slot]['duration']+1)]
     suffix='AIR' if sequence.endswith('air') else 'GROUND'
     if sequence.startswith('spear'):
         return [('SPEAR_WIND_'+suffix,f) for f in range(12)]+[('SPEAR_HOLD_'+suffix,f%12) for f in range(60)]+[('SPEAR_RELEASE_'+suffix,f) for f in range(33)]
@@ -41,9 +50,10 @@ def tint_source_preview(materials,tier):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--blend',type=Path,required=True)
-    ap.add_argument('--sequence',choices=('spear-ground','spear-air','shield-ground','shield-air'),required=True)
+    ap.add_argument('--sequence',choices=SEQUENCES,required=True)
     ap.add_argument('--output-dir',type=Path,required=True);ap.add_argument('--step',type=int,default=4)
     ap.add_argument('--size',type=int,default=480);ap.add_argument('--anger-tier',type=int,choices=range(4),default=0)
+    ap.add_argument('--view',choices=('front','side','three-quarter'),default='three-quarter')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use shared heavy lease')
     if min(args.step,args.size)<1:raise ValueError('Positive source preview step and dimensions required')
@@ -70,7 +80,7 @@ def main():
         for obj in meshes:
             evaluated=obj.evaluated_get(graph);mesh=evaluated.to_mesh();cloud.extend(evaluated.matrix_world@v.co for v in mesh.vertices);evaluated.to_mesh_clear()
     low=Vector(tuple(min(p[i] for p in cloud) for i in range(3)));high=Vector(tuple(max(p[i] for p in cloud) for i in range(3)));center=(low+high)/2
-    direction=Vector((3,-6,1.1)).normalized();rotation=(-direction).to_track_quat('-Z','Y');right=rotation@Vector((1,0,0));up=rotation@Vector((0,1,0))
+    direction=Vector({'front':(0,-6,.15),'side':(6,0,.15),'three-quarter':(3,-6,1.1)}[args.view]).normalized();rotation=(-direction).to_track_quat('-Z','Y');right=rotation@Vector((1,0,0));up=rotation@Vector((0,1,0))
     xs=[p.dot(right) for p in cloud];ys=[p.dot(up) for p in cloud];center+=right*((min(xs)+max(xs))/2-center.dot(right))+up*((min(ys)+max(ys))/2-center.dot(up))
     bpy.ops.object.camera_add(location=center+direction*max(6,(high-low).length*2));camera=bpy.context.object;camera.data.type='ORTHO'
     camera.data.ortho_scale=max(max(xs)-min(xs),max(ys)-min(ys))*1.15;camera.rotation_euler=rotation.to_euler();scene.camera=camera
@@ -79,11 +89,15 @@ def main():
         slot,frame=pose(index);output=(args.output_dir/f'frame-{order:03}.png').resolve();scene.render.filepath=str(output);bpy.ops.render.render(write_still=True)
         records.append(dict(sequence_tick=index,slot=slot,source_frame=frame,image=str(output),image_sha256=hashlib.sha256(output.read_bytes()).hexdigest()))
     if hashlib.sha256(source.read_bytes()).hexdigest()!=sha:raise ValueError('Read-only sequence preview changed source')
-    report=dict(source=str(source),source_sha256=sha,source_saved=False,sequence=args.sequence,step=args.step,records=records,
+    report=dict(source=str(source),source_sha256=sha,source_saved=False,source_fps=60,sequence=args.sequence,view=args.view,step=args.step,records=records,
         anger_tier=args.anger_tier,owned_native_color1_RGBA=ANGER_COLORS[args.anger_tier],
         material_view='Native-unlit source texture/color study; optional shader illustration of color1 tier, not native fog/VI emulation',
         gameplay_or_projectile_composite=False,
-        timing='Saved wind12 +60hold ticks +release32' if args.sequence.startswith('spear') else 'Saved brace through14 then one owned recoil; example successful reflection transition, no shot composited')
+        timing=('Saved wind12 +60hold ticks +release32' if args.sequence.startswith('spear') else
+            'Saved jab1 through combo12 then jab2 from matching rest' if args.sequence=='jab-chain' else
+            'Seven independent actual active contact poses; no interpolated motion sequence' if args.sequence=='attack-contacts' else
+            'Saved finite owned spear normal' if args.sequence.startswith('attack-') else
+            'Saved brace through14 then one owned recoil; example successful reflection transition, no shot composited'))
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(sequence=args.sequence,images=len(records),source_sha256=sha)))
 
 

@@ -2,6 +2,18 @@
 
 ## Current state
 
+- Achilles's spear jab/tilt group passes19 captured checks (14native),19 exact
+  processed resources and boot/DMA/CRC. Current ROM is
+  `artifacts/achilles/builds/20261126-190644-010076/Achilles-charge-shield.z64`,
+  SHA2dd3afec92748888862ee1e539998f68ec3ef36ddfb7e50ede9c6e15b92afc58,
+  fighter0x4D, CRCAED40B9D/02D7CA20. Seven owned normals preserve original body,
+  rig and all ten signature bytes; native third/rapid jabs are disabled. Source
+  contacts/full jab+tilt GIFs and packed weapon/boot coverage pass. Stage190940
+  corrects status annotations only; strict24-file byte equivalence to captured
+  stage190245 is retained. `/root/mundo` immediately proceeds spear smashes/
+  aerials/landings after checkpoint; `/root/gengar` continues Mises. Its six
+  original book/hop source motions are saved55940b33…; packed boot/prop audit,
+  source/packed previews and native runtime are next. Source contract555c3a9.
 - Mises's exact corrected source8d07d791… is reviewed front/side and inventoried:
   original suit/face/book/native26/MISES_IDLE remain exact. There is one existing
   Action, no source diagnostic Action. All48 actual book faces match packed

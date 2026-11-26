@@ -1,7 +1,7 @@
 {
   "schema": "achilles-animation-sources-v1",
   "gameplay": {
-    "mode": "Owned charge/reflector group and damage-linked anger; other native Captain motions remain compatibility placeholders",
+    "mode": "Owned charge/reflector, damage-linked anger and spear jab/tilt group; other native Captain motions remain compatibility placeholders",
     "custom_action_overrides": {
       "SPEAR_WIND_GROUND": {
         "action": "ACHILLES_SPEAR_WIND_GROUND",
@@ -116,6 +116,115 @@
           ]
         ],
         "duration_ticks": 16
+      },
+      "JAB_1": {
+        "action": "ACHILLES_JAB_1",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            4
+          ],
+          [
+            "HIT_OFF",
+            7
+          ],
+          [
+            "COMBO_ON",
+            12
+          ]
+        ],
+        "duration_ticks": 18
+      },
+      "JAB_2": {
+        "action": "ACHILLES_JAB_2",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            6
+          ],
+          [
+            "HIT_OFF",
+            10
+          ]
+        ],
+        "duration_ticks": 26
+      },
+      "FTILT_HIGH": {
+        "action": "ACHILLES_FTILT_HIGH",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            7
+          ],
+          [
+            "HIT_OFF",
+            11
+          ]
+        ],
+        "duration_ticks": 28
+      },
+      "FTILT": {
+        "action": "ACHILLES_FTILT",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            7
+          ],
+          [
+            "HIT_OFF",
+            11
+          ]
+        ],
+        "duration_ticks": 28
+      },
+      "FTILT_LOW": {
+        "action": "ACHILLES_FTILT_LOW",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            7
+          ],
+          [
+            "HIT_OFF",
+            11
+          ]
+        ],
+        "duration_ticks": 28
+      },
+      "UTILT": {
+        "action": "ACHILLES_UTILT",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            14
+          ]
+        ],
+        "duration_ticks": 32
+      },
+      "DTILT": {
+        "action": "ACHILLES_DTILT",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            6
+          ],
+          [
+            "HIT_OFF",
+            10
+          ]
+        ],
+        "duration_ticks": 26
       }
     },
     "source_game_animations_imported": false
@@ -130,7 +239,7 @@
     "damage_linked_strength_and_visibly_redder_anger": "implemented offline; outgoing direct-hit/throw damage and per-actor color1 overlay",
     "down_b_shield_projectile_reflection": "implemented offline; actual native special collision, finite brace/recoil",
     "neutral_b_charging_spear_strike": "implemented offline; finite wind/hold/release",
-    "a_attacks": "required Marth Melee feel adapted to spear; pending",
+    "a_attacks": "implemented offline; finite two-jab chain, three forward angles/up/down tilts and stronger actual spear tip; smashes/aerials remain native placeholders",
     "taunt_and_audio": "pending"
   }
 }

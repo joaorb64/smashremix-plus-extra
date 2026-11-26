@@ -1,10 +1,11 @@
-# Achilles charge, shield and anger evidence
+# Achilles spear attacks, charge, shield and anger evidence
 
 The owned Neutral B charging spear, Down B native projectile reflector and
 damage-linked strength/red anger are implemented in the source/runtime group
-below. Source/packed review,17 captured checks,12 exact processed resources
+below. Source/packed review,19 captured checks,19 exact processed resources
 and native boot/DMA/CRC checks pass. The baseline ROM below is historical only.
-Spear jab/tilt A attacks are the next independent group after this checkpoint.
+Two finite spear jabs and forward/up/down tilts are installed. Spear smashes,
+aerials, remaining recovery/throws and presentation are subsequent groups.
 The user operates the emulator; no live gameplay acceptance is claimed.
 
 ## Reviewed signature source and matched stage
@@ -78,7 +79,36 @@ existing appender, with a hard exact10slot guard and build rejection of action
 allocation warnings. Other native recovery/throws and A attacks remain the
 recorded compatibility baseline until their own groups.
 
-## Current captured candidate and reproduction
+## Current spear jab/tilt candidate
+
+Capture `artifacts/achilles/builds/20261126-190644-010076/` contains the current
+`Achilles-charge-shield.z64`, fighter **0x4D**, SHA-256
+`2dd3afec92748888862ee1e539998f68ec3ef36ddfb7e50ede9c6e15b92afc58`.
+Matching symbols SHA-256 is
+`911bf6b048fc4fc1e05799f4d09efca4413867e520ee7a15288b77a87a82e610`;
+recalculated CIC6103 CRC is **AED40B9D / 02D7CA20**. All19 processed resources
+match; the original acquired model and all ten signature animation bytes remain
+exact. The28-check source suite passes14 with14 capture-only skips. All19
+captured checks pass (14 compiled plus five data), including actual normal
+event parsing/Size/anger and native jab buffering/second-jab/disabled rapid paths.
+
+The installed source `06226eed5fa0ebadc7d5968425dcbb15bc8b16206b5d7da800f2dcec98d2ae3b`
+adds seven owned Actions: Jab1/Jab2, three forward angles and up/down tilts.
+Tip damage4/6/9/8/7 exceeds the corresponding shaft damage; all four spheres
+share one victim group. Jab1 enables native followup at12, after its exact
+rest endpoint. Native third-jab and rapid-jab table entries are disabled for
+Achilles only. All five forward inputs explicitly select the three owned poses.
+Source phase/endpoints, two-view contacts, full jab/tilt GIFs and actual decoded
+packed spear/boot coverage were reviewed. Current armor/joint seams remain rough.
+
+Matched stage `exports/20261126-190940-611806/staged` corrects two stale status
+strings from the captured stage190245. `annotation-equivalence.json` proves
+all24 other files byte-identical: main/model,17 clips, both move scripts, source
+scene and dependency lists. Only `animation_sources.json` and its manifest hash
+changed. The immutable ROM/inputs remain valid; no runtime or resource was
+rebuilt or altered for that annotation correction.
+
+## Signature-only capture and reproduction
 
 Capture `artifacts/achilles/builds/20261126-184919-920252/` contains the current
 `Achilles-charge-shield.z64`, fighter **0x4D**, SHA-256
@@ -100,7 +130,7 @@ FGM32B, hitlag32B and DI32B table initial bytes come from the captured ROM.
 and renderer IO remain the explicit boundaries described below.
 
 Routine `scripts/achilles_pipeline.py` reads the saved installed scene and
-exports all18files atomically; it never reauthors Actions. For candidate
+exports the complete matched set atomically (currently26files); it never reauthors Actions. For candidate
 review use `--source-scene <saved.blend> --stage-only`, then
 `--install-staged <reviewed/staged>`. Both run under the existing heavy lease.
 The scoped wrapper is `scripts/build-achilles.ps1 -SkipExport` after install.
@@ -204,6 +234,6 @@ visual; final menu/stock/name art, announcer/voice/taunt and entrance/victory ar
 pending. No installs, emulator operation or changes to existing fighters were
 performed.
 
-Next adapt the Marth Melee A-attack feel to the spear, beginning with two finite
-jabs and forward/up/down tilts; then iterate remaining attacks, throws,
-transitions and presentation. Live charge/reflection/anger checks remain manual.
+Next extend the spear attacks with smashes/aerials and owned landing motions;
+then iterate recovery, throws, transitions and presentation. Live spear normals,
+charge/reflection/anger checks remain manual.

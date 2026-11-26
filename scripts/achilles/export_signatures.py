@@ -18,6 +18,7 @@ from scripts.blitz_humanoid.export_model import export_model,collect_triangles
 from scripts.blitz_humanoid.export_animation import export_action
 from scripts.achilles.signature_data import SLOTS,TIMINGS,BASELINE_MODEL_SHA256,BASELINE_SCENE_SHA256,move_data,artifact_digest
 from scripts.achilles.native_audit import display_triangles,sphere,shaft_spheres,worlds,transform
+from scripts.achilles.attack_data import ATTACKS,move_data as attack_move_data
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -52,11 +53,15 @@ def main():
     if sha(model)!=BASELINE_MODEL_SHA256:raise ValueError('Actual acquired body/texture/prop native model changed')
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0]
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid native FTAttributes.size')
+    attack_author=json.loads(bpy.context.scene['achilles_attack_authoring']) if 'achilles_attack_authoring' in bpy.context.scene else None
+    if attack_author and attack_author['original_body_props_textures_rest_exact'] is not True:raise ValueError('Owned spear-A source preservation failed')
+    slots=(*SLOTS,*ATTACKS) if attack_author else SLOTS
     animations={};clips={}
-    for slot in SLOTS:
+    for slot in slots:
         action=bpy.data.actions['ACHILLES_'+slot];data,report=export_action(profile,rig,action,loop='HOLD' in slot)
         animations[slot]=data;clips[slot]=dict(action=action.name,report=report,markers=[(m.name,m.frame) for m in action.pose_markers])
         path=args.output/'encoded-actions'/(slot+'.bin');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+        if attack_author and slot in SLOTS and sha(data)!=attack_author['original_signature_bytes'][slot]:raise ValueError('Reviewed KIT native Action bytes changed: '+slot)
     names=dict(shaft='Achilles_original_right_spear_shaft',head='Achilles_original_leaf_spearhead',shield='Achilles_original_left_round_shield')
     actual={key:prop_triangles(profile,rig,name) for key,name in names.items()}
     for key,joint in (('shaft',12),('head',12),('shield',6)):
@@ -81,8 +86,10 @@ def main():
     # Actual packed vertices, actual decoded active poses, native facing and
     # both optional native size factors. Geometry and native hit radius scale
     # independently, matching the actual parser/Size implementation.
-    for slot in ('SPEAR_RELEASE_GROUND','SPEAR_RELEASE_AIR'):
-        for tick in range(6,10):
+    attacks={s:(6,10) for s in ('SPEAR_RELEASE_GROUND','SPEAR_RELEASE_AIR')}
+    if attack_author:attacks.update({s:(r['on'],r['off']) for s,r in ATTACKS.items()})
+    for slot,(on,off) in attacks.items():
+        for tick in range(on,off):
             matrices=worlds(profile,animations[slot],tick)
             for facing in (-1,1):
                 for size in (.7,1.,1.3):
@@ -103,9 +110,10 @@ def main():
                     shield_rows.append(dict(slot=slot,tick=tick,facing=facing,optional_size=size,maximum_actual_vertex_outside_native=maximum))
                     if maximum>0:raise ValueError('Actual packed shield escapes native reflector sphere')
     feet={side:[(tri['joint'],p) for tri in model_report['packed_triangles'] if profile['joints'][tri['joint']]['name']=='foot.'+side for p in tri['vertices']] for side in ('L','R')}
-    for slot in SLOTS:
-        if not slot.endswith('GROUND'):continue
-        for tick in range(TIMINGS[slot][0]+1):
+    for slot in slots:
+        if not slot.endswith('GROUND') and slot not in ATTACKS:continue
+        duration=TIMINGS[slot][0] if slot in TIMINGS else ATTACKS[slot]['duration']
+        for tick in range(duration+1):
             matrices=worlds(profile,animations[slot],tick)
             for side,points in feet.items():
                 delta=max((Vector(transform(matrices[j],p))-rest[j]@Vector(p)).length*actor_size for j,p in points)
@@ -122,19 +130,24 @@ def main():
         dependencies=['${CHARACTER}' if file_id==0x14c else f'{file_id:04X} native donor resource' for file_id in profile['donor'][name]['dependencies']]
         requests[name+'_reqlist.txt']=('\n'.join([*dependencies,'END OF REQ LIST'])+'\n').encode('ascii')
     bindings=json.loads((package/'animation_sources.json').read_text())
-    bindings['gameplay'].update(mode='Owned charge/reflector group and damage-linked anger; other native Captain motions remain compatibility placeholders',
+    bindings['gameplay'].update(mode=('Owned charge/reflector, damage-linked anger and spear jab/tilt group; other native Captain motions remain compatibility placeholders'
+        if attack_author else 'Owned charge/reflector group and damage-linked anger; other native Captain motions remain compatibility placeholders'),
         custom_action_overrides={slot:dict(action=clip['action'],loop=clip['report']['loop'],markers=clip['markers'],duration_ticks=clip['report']['duration_ticks']) for slot,clip in clips.items()})
     bindings['signature_identity_targets'].update(damage_linked_strength_and_visibly_redder_anger='implemented offline; outgoing direct-hit/throw damage and per-actor color1 overlay',
         down_b_shield_projectile_reflection='implemented offline; actual native special collision, finite brace/recoil',neutral_b_charging_spear_strike='implemented offline; finite wind/hold/release')
+    if attack_author:bindings['signature_identity_targets']['a_attacks']='implemented offline; finite two-jab chain, three forward angles/up/down tilts and stronger actual spear tip; smashes/aerials remain native placeholders'
     files={'main.bin':main,'character.bin':model,'achilles.blend':source.read_bytes(),'moves_data.asm':move_data(clips,geometry),
         'animation_sources.json':(json.dumps(bindings,indent=2)+'\n').encode(),**requests,
         **{'animations/'+slot+'.bin':data for slot,data in animations.items()}}
-    manifest=dict(schema='achilles-signature-source-export-v2',source='Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions',
+    if attack_author:files['attacks_data.asm']=attack_move_data(clips,geometry)
+    manifest=dict(schema='achilles-signature-attacks-source-export-v3' if attack_author else 'achilles-signature-source-export-v2',source='Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions',
         source_lock_sha256=sha((ROOT/'scripts/achilles/source-lock.json').read_bytes()),blend_sha256=source_sha,profile_sha256=sha((package/'profile.json').read_bytes()),
         main_sha256=sha(main),character_sha256=sha(model),triangles=model_report['triangles'],model_bytes=len(model),
         original_baseline_scene_sha256=BASELINE_SCENE_SHA256,original_baseline_model_exact=True,geometry=geometry,animations=clips,
         inherited_native_idle_unchanged=True,original_diagnostic_action_unchanged=True,custom_signature_mechanics_implemented=True,live_gameplay_verified=False,
         import_report=json.loads(bpy.context.scene['achilles_import_report']),source_game_motion_supplied=False,
+        own_spear_normals=bool(attack_author),original_signature_animation_bytes=attack_author['original_signature_bytes'] if attack_author else None,
+        spear_normal_contract=ATTACKS if attack_author else None,
         generated_text_hash_mode='lf_normalized',generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     for name,data in files.items():

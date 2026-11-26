@@ -65,6 +65,7 @@ def main():
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='charge_reflect_anger_compiled_callbacks_pending',live_gameplay_verified=False,
                 custom_signature_mechanics_implemented=True,source_manifest_sha256=digest(ROOT/'extra_characters/Achilles/source-manifest.json'),
+                own_spear_normals=json.loads((ROOT/'extra_characters/Achilles/source-manifest.json').read_text()).get('own_spear_normals',False),
                 runtime_sources={path.relative_to(ROOT).as_posix():digest(path) for path in
                     sorted((ROOT/'extra_characters/Achilles').rglob('*.asm'))})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
