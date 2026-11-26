@@ -80,6 +80,7 @@
 Mundo cleaver-throw feedback: guarded candidate authoring and matched export
 change only the two throw binaries and saved scene/manifest. Body/main, native
 rig, diagnostic, idle, both dosage clips, projectile and move data are preserved.
+Source checkpoint: `f449756`.
 The throwing hand moves1.030m versus0.050m for the free hand; release14/recovery46
 are unchanged. Side ground and three-quarter air sheets plus windup/release/
 follow-through frames were inspected. Previews and preserved user references:
