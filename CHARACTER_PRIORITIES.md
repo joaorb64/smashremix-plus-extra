@@ -88,8 +88,9 @@ The user likes the character as he is. Preserve what is working.
   source/fitted front/side and posed review; the112 syringe faces are omitted.
   The accepted calibrated-rest-v4 model is5295 native triangles with a matched
   159-resource inherited bank and owned shield poses. Corrected boot trajectories
-  and1800-pose shield hurt coverage pass. Fresh scoped runtime/build verification
-  is in progress; live visual/gameplay acceptance remains pending. See
+  and1800-pose shield hurt coverage pass. Fresh scoped runtime/build,168-resource,
+  214-route and actual native allocation verification pass; live visual/gameplay
+  acceptance remains pending. See
   [classic source review](extra_characters/DrMundo/CLASSIC_SOURCE.md).
 - [ ] **Optional modern alternate costume.** Keep the current modern look as an
   alternate only if straightforward. Classic Mundo is the required main look;

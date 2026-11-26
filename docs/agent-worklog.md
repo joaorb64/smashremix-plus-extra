@@ -2,6 +2,21 @@
 
 ## Current state
 
+- Classic Mundo final capture passes all168 resource matches,164 registered
+  animations,214 routes, actual weapon constructor and native51488B motion/menu
+  allocation, boot/DMA/CRC. ROM in `builds/20261126-175026-843514/`, SHA
+  `0b2e45419fcef43ccbaa20c69344464b4c84f5015cca70ac28e6caa98715c065`,
+  fighter0x4D, CRCFD893F64/69AF5BCF. Callback13checks include ten compiled;
+  source25checks pass. Native array-origin expansion and exact stock HUD
+  verification fixes are recorded; the final ROM/symbols remain unchanged.
+  Cú's final frozen stage `exports/20261126-175415-791688/staged` passes source/
+  packed review and is installed as a22file set; captured runtime build is next.
+  A separate user-authorized visual task will author only ignored candidates
+  from the frozen signature scene while root captures the installed kit. See
+  `docs/cu-chulainn-visual-design.md` for the explicit ownership transition.
+  `/root/gengar` owns Gengar punch proposals; `/root/mundo` refills with Achilles
+  after the Cu source checkpoint. Queue work continues; all live acceptance is
+  still user-operated and independent of these offline gates.
 - Classic Mundo matched191-file installation is complete after accepted
   front/side, five owned clips, inherited contacts/timed walk/run and corrected
   shield review. All159 motion/menu assets preserve original boot trajectories;

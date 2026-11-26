@@ -604,12 +604,12 @@
     "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
     "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "classic-integration.json": "79a01309ae6a9904329b5ed9d1548a71b1e22456f54e1142eefb17f573567b56",
+    "classic-integration.json": "5430eb34f0bf00fa4f8e86569273ca3cccc6c35865f44b817fe89b29600e6c24",
     "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "drmundo.blend": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
-    "inherited_bank.asm": "472e6f39dc921d2742f2e5cc5253fb8c874263eb62eac1165a66eb4dc0e876f6",
+    "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
     "main.asm": "1480c9a1efa85b247cd157f940ab6f010d372f35a3ed4c69f6f0e5f17a9f6271",
     "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
     "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
@@ -632,5 +632,5 @@
   "owned_shield_lookup_and_sectors": true,
   "source_body_hurtboxes": 11,
   "source_profile_original_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "classic_integration_sha256": "79a01309ae6a9904329b5ed9d1548a71b1e22456f54e1142eefb17f573567b56"
+  "classic_integration_sha256": "5430eb34f0bf00fa4f8e86569273ca3cccc6c35865f44b817fe89b29600e6c24"
 }

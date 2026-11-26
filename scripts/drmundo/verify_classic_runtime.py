@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import struct
 import sys
+import yaml
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tests'))
@@ -14,6 +15,32 @@ from SSB import N64,SSBtbl
 from blitz_mips import CompiledRom,Mips,symbols
 from scripts.blitz_humanoid.profile import chain,target
 from scripts.drmundo.verify_animation_heap import NativeRom
+from smashremix_extra.character import hud_icons
+
+
+def expected_body_with_identity(package):
+    """Reproduce native stock processing from source inputs, never ROM bytes."""
+    config=yaml.safe_load((package/'config.yaml').read_text());offsets=config['offsets']
+    source=(package/'character.bin').read_bytes();body=bytearray(source)
+    icons=hud_icons.HudIcons((package/'main.bin').read_bytes(),int(offsets['main'][0],16),int(offsets['main'][1],16),
+        (package/'main_reqlist.txt').read_text().splitlines(keepends=True))
+    if not icons.ok:raise ValueError('Classic identity HUD layout invalid: '+icons.reason)
+    if any((package/name).is_file() for name in ('series_logo.obj','series_logo.gltf','series_logo.glb','series_logo.bin')):
+        raise ValueError('A new series-logo input requires its own explicit native render audit')
+    head=int(offsets['character'][0],16);hud=package/'hud.png'
+    if hud.is_file():hud_icons.replace_emblem(icons,body,head,str(hud))
+    count=config['num_costumes'];paths=hud_icons.stock_icon_paths(str(package),count)
+    palettes=hud_icons.replace_stock_icon(icons,body,head,paths) if paths else None
+    luts=icons.luts;array=None
+    if palettes is not None or count>len(luts):array,luts=hud_icons.build_palette_array(icons,body,head,count,palettes)
+    hud_icons.fix_transparent_colors(body,luts)
+    expected_main=bytearray((package/'main.bin').read_bytes())
+    if array is not None:hud_icons.patch_main(icons,expected_main,int(offsets['main'][0],16),array)
+    return bytes(body),dict(source_bytes=len(source),processed_bytes=len(body),
+        source_sha256=hashlib.sha256(source).hexdigest(),processed_sha256=hashlib.sha256(body).hexdigest(),
+        input_stock_icons={Path(path).name:hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in paths or []},
+        expected_main_external_fields=chain(expected_main,int(offsets['main'][1],16)),
+        contract='Exact appender HUD transform from source mesh/stock PNG; only native dependency relocation words excluded from full-byte comparison')
 
 
 def actual_constructor(rom,labels,main_struct,weapon,facing):
@@ -71,7 +98,11 @@ def verify(rom_path,symbol_path,package):
     report=json.loads((package/'native-bank-report.json').read_text());main_struct=labels['Character.DRMUNDO_character_struct'];fighter=rom.fighter_id(main_struct)
     main_id,model_id,shield_id,weapon_id=(rom.word(main_struct+i) for i in (0,0xc,0x10,0x14))
     main=bytes(table[main_id].extract('data'));model=bytes(table[model_id].extract('data'));guard=bytes(table[shield_id].extract('data'));weapon=bytes(table[weapon_id].extract('data'))
-    if model!=(package/'character.bin').read_bytes() or guard!=(package/'shield_pose.bin').read_bytes() or weapon!=(package/'bonesaw.bin').read_bytes():
+    expected_body,identity_report=expected_body_with_identity(package)
+    actual_masked=bytearray(model);expected_masked=bytearray(expected_body)
+    for field in chain(expected_body,profile['donor']['character']['resource_head']):
+        actual_masked[field:field+4]=expected_masked[field:field+4]=bytes(4)
+    if actual_masked!=expected_masked or guard!=(package/'shield_pose.bin').read_bytes() or weapon!=(package/'bonesaw.bin').read_bytes():
         raise ValueError('Compiled native model/shield/cleaver bytes differ from reviewed source set')
     attrs=rom.word(main_struct+0x60)
     if attrs!=profile['engine']['attribute_offset']:raise ValueError('Actual FTData+0x60 points at wrong attribute file offset')
@@ -92,15 +123,17 @@ def verify(rom_path,symbol_path,package):
         if entry.tbl!=expected_head or entry.res is not None:raise ValueError('Compiled registered animation relocation heads differ: '+name)
     fields=chain(main,profile['donor']['main']['resource_head']);dependencies=[v[0] for v in struct.iter_unpack('>H',table[main_id].idx)]
     if len(fields)!=len(dependencies):raise ValueError('Compiled main external dependencies differ from relocation chain')
+    if fields!=identity_report['expected_main_external_fields']:raise ValueError('Compiled main external chain differs from exact source HUD processing')
     residency=manifest['projectile_residency'];wp_field=residency['field']
-    if fields.index(wp_field)!=residency['dependency_index'] or dependencies[fields.index(wp_field)]!=weapon_id or target(main,wp_field)!=0:
+    source_fields=chain((package/'main.bin').read_bytes(),profile['donor']['main']['resource_head'])
+    if source_fields.index(wp_field)!=residency['dependency_index'] or dependencies[fields.index(wp_field)]!=weapon_id or target(main,wp_field)!=0:
         raise ValueError('Actual main load closure does not retain owned cleaver file6 residency')
     for i,destination in enumerate(record['shield_main_targets']):
         field=attrs+0x2d8+i*4
         if dependencies[fields.index(field)]!=shield_id or target(main,field)!=destination:
             raise ValueError('Actual compiled shield lookup/sector still routes to donor or wrong owned offset')
     if shield_id==0x14e:raise ValueError('Classic shield was not allocated its own resource')
-    original=(ROOT/'smashremix/roms/original_extra.z64').read_bytes();old=CompiledRom(ROOT/'smashremix/roms/original_extra.z64')
+    original=(ROOT/'smashremix/roms/original.z64').read_bytes();old=CompiledRom(ROOT/'smashremix/roms/original.z64')
     captain_struct=struct.unpack_from('>I',original,0x92610+7*4)[0]
     captain_action=struct.unpack_from('>I',original,0xa6f40+7*4)[0]
     own={}
@@ -155,7 +188,7 @@ def verify(rom_path,symbol_path,package):
         main_resource=main_id,model_resource=model_id,shield_resource=shield_id,cleaver_resource=weapon_id,
         animation_routes_checked=len(routes),unique_bound_animations=len(compiled_files),routes=routes,
         all_registered_animation_resources_checked=len(definitions),all159_inherited_resources_present_even_when_owned_override_selects_other_clip=True,
-        all11_compiled_hurtboxes_match_source_coverage=True,
+        all11_compiled_hurtboxes_match_source_coverage=True,source_body_identity_transform=identity_report,
         all9shield_external_references_own_resource=True,actual_ftdata_attribute_offset=attrs,actual_default_size=size,
         actual_main_load_closure_contains_owned_cleaver=True,
         changed_unique_actions=changed,unrelated_callbacks_preserved=True,actual_compiled_muzzle_samples=muzzles,

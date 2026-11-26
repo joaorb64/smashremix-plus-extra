@@ -10,7 +10,35 @@ The original six editable Action curves/markers/timing and26-joint native ABI
 are preserved; rest transforms deliberately follow measured classic anatomy.
 Corrected native boot trajectories pass within0.135244 units across159 assets;
 1800 actual shield aiming poses pass hurtbox coverage with2-unit minimum margin.
-Fresh saved-source export/build and captured runtime/heap checks are in progress.
+Fresh saved-source export/build and captured runtime/heap checks pass. Current
+scoped candidate is
+`artifacts/drmundo/builds/20261126-175026-843514/DrMundo-bonesaw-dosage.z64`,
+fighter **0x4D**, SHA256
+`0b2e45419fcef43ccbaa20c69344464b4c84f5015cca70ac28e6caa98715c065`.
+Matching symbols SHA256
+`9fc58bb5d0bdc7bc30e43f5bb79a23af664e854a39b5857262504e1f490481b6`;
+recalculated CIC6103 CRC `FD893F64 / 69AF5BCF`.
+
+All25 source/package/data checks and ten compiled callbacks pass; the captured
+callback run also repeats three data checks. Independent verification matches
+all168 processed resources, all164 registered animations,214 actual motion/menu
+routes, nine own-shield references and eleven hurtbox descriptors. It reproduces
+the stock-icon HUD transformation directly from source inputs:234440→234720B,
+excluding only native dependency relocation words from the full body comparison.
+Actual native weapon construction runs from junk transform memory for both
+facings and confirms scale1, damage10, radius288 and owned file6 residency.
+Actual native SetupFileSize/AllocFighter/AnimMalloc scan all78 fighters and
+allocate51488B for both motion and menu heaps. Native boot/DMA/CRC checks pass.
+`build.json`, `verification.json`, `classic-runtime.json`, `animation-heap.json`,
+captured `File.asm`, processed package and matching symbols retain the evidence.
+
+The first classic assembly failed missing expansion braces on generated array
+origins. The successful second ROM then exposed two verifier assumptions about
+normal HUD processing; those fixtures were corrected and all gates rerun on
+the same unchanged ROM/symbols. Failed evidence is retained; no guard was widened.
+Canonical InputDelay remains byte-identical. Manual checks: selection/respawn,
+both-facing ground/air throws, hit/miss/shield/reflection, dosage interruption,
+walking/running/crouching, shield aiming and light/heavy items.
 No live emulator result is claimed. Further custom attacks, acting and audio
 remain pending. See [source details](../extra_characters/DrMundo/CLASSIC_SOURCE.md).
 

@@ -10,7 +10,8 @@ native units against a2-unit quantization bound. The actual default-size
 correction is checked separately below. Five labeled GIFs
 and exact provenance are in `artifacts/drmundo/classic-11.11/calibrated-rest-v4/`.
 The reviewed `matched-contact-v2` set is installed, including corrected motion
-contact. Fresh matched runtime/build checks are in progress. The six original editable Action
+contact. Fresh matched runtime/build checks pass:168 resources,164 registered
+animations,214 routes and actual native51488B animation allocation. The six original editable Action
 curves/markers/timing remain exact; their native payloads deliberately use the
 classic rest transforms. Original profile/scene remain recoverable and the
 native IDs/hierarchy/helper contract is retained.

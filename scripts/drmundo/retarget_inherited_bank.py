@@ -153,7 +153,7 @@ def main():
     for route in inventory['routes']:
         if not route['valid_animation']:continue
         label='param_array_origin' if route['kind']=='motion' else 'menu_array_origin'
-        lines.extend(('    pushvar origin, base',f'    origin Character.DRMUNDO_{label} + 0x{route["index"]*12:X}',
+        lines.extend(('    pushvar origin, base',f'    origin {{Character.DRMUNDO_{label}}} + 0x{route["index"]*12:X}',
                       f'    dw File.DRMUNDO_ANIM_{resource_names[route["resource"]]}','    pullvar base, origin'))
     lines.append('}');(folder/'inherited_bank.asm').write_text('\n'.join(lines)+'\n')
     report=dict(schema='drmundo-complete-native-retarget-v1',inventory_sha256=hashlib.sha256((args.inventory_dir/'inventory.json').read_bytes()).hexdigest(),

@@ -7,8 +7,8 @@ shield poses and eleven measured body hurtboxes are installed together.
 Original native IDs/hierarchy/setup/attachments and editable Action curves,
 markers and timing are preserved. The full motion bank preserves original
 donor boot trajectories; one-arm throw and regeneration mechanics remain.
-Source/posed visual review and shield hurtbox coverage pass. Fresh scoped
-runtime/build checks are in progress; the user still performs live acceptance.
+Source/posed visual review, shield hurtbox coverage and fresh scoped
+runtime/build/native allocation checks pass; the user still performs live acceptance.
 See [classic source details](CLASSIC_SOURCE.md) and
 [validation](../../docs/drmundo-validation.md). The modern source is preserved
 in Git at98a2810 and ignored local evidence; an alternate costume remains optional.

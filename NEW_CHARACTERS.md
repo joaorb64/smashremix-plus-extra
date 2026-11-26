@@ -80,7 +80,7 @@ may proceed in parallel while heavy programs take turns.
   world-plane orientation, finite lifetime, shield/reflection and no absorption.
   The vulnerable channel heals at most 5 percentage points over 180 ticks.
   Source/posed review, full-bank boot contact and1800-pose shield hurt coverage
-  pass. Fresh classic scoped resource/ROM/callback/heap verification is in progress;
+  pass. Fresh classic scoped168-resource/214-route ROM/callback/native heap checks pass;
   [validation records each candidate separately](docs/drmundo-validation.md).
   [Animation previews](docs/animation-previews.md) were inspected. Manual
   gameplay, anatomy refinement, further kit/attacks, acting and presentation
