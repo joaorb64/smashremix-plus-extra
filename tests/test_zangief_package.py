@@ -52,10 +52,11 @@ class ZangiefExportTests(unittest.TestCase):
         self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
+            if name.endswith('.asm'):data=data.replace(b'\r\n',b'\n')
             self.assertEqual(len(data),entry['bytes'])
             self.assertEqual(hashlib.sha256(data).hexdigest(),entry['sha256'])
         self.assertEqual(hashlib.sha256((PACKAGE/'zangief.blend').read_bytes()).hexdigest(),report['source_blend_sha256'])
-        self.assertEqual(report['signature_spd_lariat'],'pending')
+        self.assertEqual(report['signature_spd_lariat'],'implemented_offline_runtime_unverified')
         self.assertEqual(report['model_source_kind'],'acquired CadNav mesh, reduced and fitted')
 
     def test_native_contract_and_internal_chains_are_valid(self):

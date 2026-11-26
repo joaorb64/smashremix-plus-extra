@@ -19,7 +19,8 @@ sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor, derive_profile
 
 PACKAGE=ROOT/'extra_characters/Zangief'
-OUTPUTS=('main.bin','character.bin','animations/IDLE.bin')
+from scripts.zangief.signature_data import SLOTS
+OUTPUTS=('main.bin','character.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)),'moves_data.asm','zangief.blend')
 
 
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -63,6 +64,8 @@ def main():
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     ap.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
     ap.add_argument('--create-if-missing',action='store_true')
+    ap.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved source candidate')
+    ap.add_argument('--source-candidate',type=Path,help='Export/install an already reviewed preserved candidate as a matched set')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
@@ -86,7 +89,8 @@ def main():
     run=ROOT/'artifacts/zangief/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
-    blend=PACKAGE/'zangief.blend'
+    if args.source_candidate and args.author_signatures:raise ValueError('Review or author one source candidate at a time')
+    blend=args.source_candidate.resolve() if args.source_candidate else PACKAGE/'zangief.blend'
     flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
     def step(name,command):
         with (run/f'{name}.stdout.log').open('w') as out,(run/f'{name}.stderr.log').open('w') as err:
@@ -96,6 +100,12 @@ def main():
         step('create',[str(args.blender),'--background','--threads','2','--python-exit-code','1',
                       '--python',str(ROOT/'scripts/zangief/create_source.py'),'--','--output',str(blend)])
     source_hash=digest(blend)
+    if args.author_signatures:
+        candidate=run/'zangief-signatures.blend'
+        step('author',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
+                      '--python',str(ROOT/'scripts/zangief/author_signatures.py'),'--','--output',str(candidate),
+                      '--evidence-dir',str(run/'authoring')])
+        blend=candidate;source_hash=digest(blend)
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/zangief/export_package.py'),'--','--donor-dir',str(donor),
@@ -107,7 +117,7 @@ def main():
                         '--python',str(ROOT/'scripts/zangief/render_identity.py'),'--','--evidence-dir',str(run/'identity')])
     print(json.dumps(dict(character='Zangief',source_blend_sha256=source_hash,
                          model_bytes=report['files']['character.bin']['bytes'],logs=str(run),
-                         status='export_passed_runtime_unverified',signature_spd_lariat='pending')))
+                         status='export_passed_runtime_unverified',signature_spd_lariat='implemented_offline_runtime_unverified')))
 
 
 if __name__=='__main__':main()

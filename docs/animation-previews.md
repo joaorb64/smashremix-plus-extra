@@ -88,6 +88,19 @@ The separate `bonesaw-native-views.png` decodes the actual installed projectile:
 model-to-world axis correction. Native vertex bounds are
 `(-115,-36,-8)` to `(116,36,7)`. Runtime checks remain separate from these images.
 
+## Zangief signature motion review
+
+`artifacts/zangief/signatures/` contains `zangief-spd-start.gif`,
+`zangief-spd-hold.gif` and `zangief-lariat.gif`, with inspected contact sheets
+and exact saved-scene/frame manifests. These show the actor's original Smash
+adaptations, without a victim or native world ascent/descent. The source rig,
+acquired model and prior idle are preserved. Full-size review exposed real
+shoulder/elbow and torso/hip rigid-cut gaps; these previews are diagnostic,
+not visual acceptance. The worker is repairing those source-mesh boundaries
+without reducing the signature arm extension or substituting a new body.
+Runtime capture/release and damage evidence is recorded separately in
+`docs/zangief-validation.md`.
+
 ## Current sourced ninja previews
 
 - Scorpion: `artifacts/scorpion/mk4-fit/scorpion-mk4-spear-native.gif`, with

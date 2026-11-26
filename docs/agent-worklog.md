@@ -5,8 +5,8 @@
 - Active queue review, November 26: `/root/mundo` owns Zangief's real native
   SPD/Double Lariat pass and subsequent acquired-mesh joint repair.
   Corrected matched export `20261126-153501-396993` passes exact packed
-  grab/arm/fist coverage; scoped compiled-callback build is running under the
-  single heavy lease. Actor-only SPD/lariat previews are in
+  grab/arm/fist coverage; fresh scoped build passes14 compiled/data checks,
+  all11 resource matches and native boot/CRC audit. Actor-only previews are in
   `artifacts/zangief/signatures/`. They expose existing rigid-cut shoulder/
   elbow gaps, so the visual pass remains actionable after the mechanics
   checkpoint. `/root/gengar` owns classic Mundo. Actual patch11.11 source and
@@ -17,6 +17,24 @@
   matrix playback parity passes, so these are source-fitting faults, not a
   preview decoder issue. Both workers are refining their own source geometry;
   original profiles and canonical Scenes remain preserved.
+- Zangief's first scoped signature capture assembled and matched all11 ROM
+  resources, then its landed-throw check exposed a shared preexisting
+  PokemonAnnouncer hook error: original native instruction loads stale-adjusted
+  damage from caller SP+0x50, while the hook loaded throw angle at SP+0x10.
+  Coordinator verified the original words in ssb.rom/original.z64/original_extra
+  and added a guarded durable correction in the appender's generated-source
+  patch step; canonical InputDelay and the backup submodule remain unchanged.
+  A direct generated-src edit was overwritten on the second build, correctly
+  rejected by both damage regression checks; that failed evidence is retained
+  at `20261126-154507-470636`. Three patch guards pass against pinned source
+  and native ROM instructions. Fresh capture `20261126-155011-430729` passes
+  all14 checks with real
+  announcer-toggle initialization, native landed-release assertions and both
+  normal/Pokemon branch restoration checks. Failed capture evidence is retained
+  at `artifacts/zangief/builds/20261126-153950-085230/` with callbacks pending.
+  Final ROM SHA is `05d9741b7a934b0ceee7700e20edf79436bd59867bdd6060d56b52219dab735e`,
+  fighter0x4D, CRC0007FEA4/BD140348. Compiled capture/release passes; the
+  acquired-mesh seam refinement continues separately, without live acceptance.
 - November 26 targeted Mundo feedback pass is complete offline and its source/
   heavy-job ownership is released. Classic-main/no-back-syringe/optional-modern-
   alternate direction is recorded in CHARACTER_PRIORITIES.md; the current

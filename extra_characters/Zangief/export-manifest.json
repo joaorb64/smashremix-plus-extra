@@ -1,9 +1,9 @@
 {
   "character": "Zangief",
-  "status": "native_baseline_offline_export",
+  "status": "native_spd_lariat_offline_export_gameplay_unverified",
   "model_source_kind": "acquired CadNav mesh, reduced and fitted",
-  "signature_spd_lariat": "pending",
-  "source_blend_sha256": "d1fc7c7480b474b3776e7ef20684b8920d89d3a1a97807655e74b1c90d6cd2bf",
+  "signature_spd_lariat": "implemented_offline_runtime_unverified",
+  "source_blend_sha256": "b1815d561baa2f56df81fd64d430442cc4d27f83fe0fc08d4e07906164fd3ad2",
   "model": {
     "triangles": 1894,
     "joints_with_geometry": [
@@ -110,6 +110,3477 @@
     "maximum_local_rotation_error_radians": 0.0009765625,
     "maximum_local_translation_error_runtime_units": 0.124969482421875
   },
+  "animations": {
+    "IDLE": {
+      "action": "ZANGIEF_IDLE",
+      "report": {
+        "action": "ZANGIEF_IDLE",
+        "source_start": 0.0,
+        "source_end": 60.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 60,
+        "source_duration_ticks": 60.0,
+        "retimed": false,
+        "samples": 61,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 1100,
+        "sha256": "f9ff9de43ef07fd1c8ae46ec16b455b830bcb3ee95f1811a1917a318b4b44b61",
+        "maximum_local_rotation_error_radians": 0.0009765625,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "SPD_START": {
+      "action": "ZANGIEF_SPD_START",
+      "report": {
+        "action": "ZANGIEF_SPD_START",
+        "source_start": 0.0,
+        "source_end": 28.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 28,
+        "source_duration_ticks": 28.0,
+        "retimed": false,
+        "samples": 29,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4132,
+        "sha256": "773a90689fb9cf1346d34ea159b21c9905db8f9806c2e3303e09004435eb2539",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "GRAB_ON",
+          6
+        ],
+        [
+          "GRAB_OFF",
+          10
+        ]
+      ]
+    },
+    "SPD_AIR_WHIFF": {
+      "action": "ZANGIEF_SPD_AIR_WHIFF",
+      "report": {
+        "action": "ZANGIEF_SPD_AIR_WHIFF",
+        "source_start": 0.0,
+        "source_end": 28.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 28,
+        "source_duration_ticks": 28.0,
+        "retimed": false,
+        "samples": 29,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4352,
+        "sha256": "b7f91d52c4bd41cc6ebe2caa9e48ec1f1b984bf72099d01ee14ec7c74174e425",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "SPD_HOLD": {
+      "action": "ZANGIEF_SPD_HOLD",
+      "report": {
+        "action": "ZANGIEF_SPD_HOLD",
+        "source_start": 0.0,
+        "source_end": 64.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 64,
+        "source_duration_ticks": 64.0,
+        "retimed": false,
+        "samples": 65,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4548,
+        "sha256": "560af4e95fd3a4e61d257514c361d33f6e4752a57a6f1bd9e29697ded9e0451d",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "LIFT",
+          6
+        ],
+        [
+          "DROP",
+          24
+        ]
+      ]
+    },
+    "SPD_RECOVERY": {
+      "action": "ZANGIEF_SPD_RECOVERY",
+      "report": {
+        "action": "ZANGIEF_SPD_RECOVERY",
+        "source_start": 0.0,
+        "source_end": 20.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 20,
+        "source_duration_ticks": 20.0,
+        "retimed": false,
+        "samples": 21,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3032,
+        "sha256": "cc81413ac38c0df9dd193b63b8dc8dab439e52bc206f7a69e990c9c6190c865b",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "LARIAT_GROUND": {
+      "action": "ZANGIEF_LARIAT_GROUND",
+      "report": {
+        "action": "ZANGIEF_LARIAT_GROUND",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6364,
+        "sha256": "3f0bc7f1805be07f05128c647eb75d02c580e30bec1e6542ee595dd9555fa4bb",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "FINISH_ON",
+          22
+        ],
+        [
+          "FINISH_OFF",
+          30
+        ]
+      ]
+    },
+    "LARIAT_AIR": {
+      "action": "ZANGIEF_LARIAT_AIR",
+      "report": {
+        "action": "ZANGIEF_LARIAT_AIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6496,
+        "sha256": "dcd0dff5978a2534fbe8bac5790059097e05660089a7ffe1be284e3bdc5471d2",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "FINISH_ON",
+          22
+        ],
+        [
+          "FINISH_OFF",
+          30
+        ]
+      ]
+    },
+    "FALL_SPECIAL": {
+      "action": "ZANGIEF_FALL_SPECIAL",
+      "report": {
+        "action": "ZANGIEF_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3680,
+        "sha256": "3b02e939c79b54781c901e14bf7ed813b2e73ed05e18fad685eeebf2484c05c8",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "LANDING_SPECIAL": {
+      "action": "ZANGIEF_LANDING_SPECIAL",
+      "report": {
+        "action": "ZANGIEF_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2192,
+        "sha256": "d588d150f67b6ed007e6e9a90ee6a43cb6ce0a018135c5183b6a7f24f29cdd8b",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    }
+  },
+  "pose_coverage": {
+    "LARIAT_GROUND": {
+      "native_group": 0,
+      "maximum_outside_native": -0.7999638344832363,
+      "pose_checks": [
+        {
+          "frame": 8,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.617771161754121,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              177.16028572394504,
+              470.9142245500122,
+              -137.6995881852094
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  470.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -7.617771161754121
+              },
+              {
+                "center": [
+                  207.45998062760435,
+                  493.23782854326726,
+                  7.7467854337186
+                ],
+                "radius": 150,
+                "outside": 0.23668794738290444
+              },
+              {
+                "center": [
+                  -205.26926357595326,
+                  493.21151115831333,
+                  31.81934982589914
+                ],
+                "radius": 150,
+                "outside": 268.9107297649824
+              }
+            ]
+          }
+        },
+        {
+          "frame": 8,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.52306469365351,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -229.44960205546607,
+              498.17341626285327,
+              -101.38984928868801
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  470.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 20.40193857810044
+              },
+              {
+                "center": [
+                  207.45998062760435,
+                  493.23782854326726,
+                  7.7467854337186
+                ],
+                "radius": 150,
+                "outside": 300.3611312102372
+              },
+              {
+                "center": [
+                  -205.26926357595326,
+                  493.21151115831333,
+                  31.81934982589914
+                ],
+                "radius": 150,
+                "outside": -14.52306469365351
+              }
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.817834027570882,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              154.57298008515136,
+              475.01955678884394,
+              -166.39003148620424
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  469.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.817834027570882
+              },
+              {
+                "center": [
+                  205.91300391626584,
+                  493.2724366230653,
+                  -27.438718095458114
+                ],
+                "radius": 150,
+                "outside": -0.7470832370929088
+              },
+              {
+                "center": [
+                  -196.77622174432443,
+                  493.1123475062895,
+                  66.1452689188464
+                ],
+                "radius": 150,
+                "outside": 271.7182431868725
+              }
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653453,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -247.3270729787943,
+              490.39816320177516,
+              -59.51795021480316
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  469.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 23.26518022017524
+              },
+              {
+                "center": [
+                  205.91300391626584,
+                  493.2724366230653,
+                  -27.438718095458114
+                ],
+                "radius": 150,
+                "outside": 304.3829947136085
+              },
+              {
+                "center": [
+                  -196.77622174432443,
+                  493.1123475062895,
+                  66.1452689188464
+                ],
+                "radius": 150,
+                "outside": -14.523064693653453
+              }
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -3.7500579026688,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              110.32727869438416,
+              481.57475232344234,
+              -203.1128364130983
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  468.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -0.47358300970614664
+              },
+              {
+                "center": [
+                  190.9072374383584,
+                  493.2743953134651,
+                  -81.62607101785805
+                ],
+                "radius": 150,
+                "outside": -3.7500579026688
+              },
+              {
+                "center": [
+                  -171.96738346044273,
+                  493.21588423730384,
+                  116.46959318123012
+                ],
+                "radius": 150,
+                "outside": 276.5661983077863
+              }
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653453,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -257.51578872709774,
+              476.9186016430219,
+              12.691614127992286
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  468.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 25.974035839575322
+              },
+              {
+                "center": [
+                  190.9072374383584,
+                  493.2743953134651,
+                  -81.62607101785805
+                ],
+                "radius": 150,
+                "outside": 308.5264966315984
+              },
+              {
+                "center": [
+                  -171.96738346044273,
+                  493.21588423730384,
+                  116.46959318123012
+                ],
+                "radius": 150,
+                "outside": -14.523064693653453
+              }
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.697505292422903,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -34,
+              19,
+              -17
+            ],
+            "native_vertex": [
+              44.75951495837159,
+              439.8214641293637,
+              -223.47796981926302
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  467.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -2.4392416943721003
+              },
+              {
+                "center": [
+                  149.83341806428496,
+                  493.38738407614954,
+                  -143.85280353156435
+                ],
+                "radius": 150,
+                "outside": -7.697505292422903
+              },
+              {
+                "center": [
+                  -119.56972342581606,
+                  493.3975986325464,
+                  169.73551701401715
+                ],
+                "radius": 150,
+                "outside": 279.5245592557153
+              }
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.297863196229684,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              116,
+              29,
+              -41
+            ],
+            "native_vertex": [
+              -208.18789220524616,
+              508.4382774885004,
+              68.07102923759791
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  467.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -9.127081760033462
+              },
+              {
+                "center": [
+                  149.83341806428496,
+                  493.38738407614954,
+                  -143.85280353156435
+                ],
+                "radius": 150,
+                "outside": 266.3141829138105
+              },
+              {
+                "center": [
+                  -119.56972342581606,
+                  493.3975986325464,
+                  169.73551701401715
+                ],
+                "radius": 150,
+                "outside": -14.297863196229684
+              }
+            ]
+          }
+        },
+        {
+          "frame": 12,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.697505292422932,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -34,
+              19,
+              -17
+            ],
+            "native_vertex": [
+              -55.99023665646632,
+              443.70244210260114,
+              -227.78117424548688
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  466.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 3.6428702690504053
+              },
+              {
+                "center": [
+                  73.07106909920927,
+                  493.44529173967936,
+                  -194.33228388088668
+                ],
+                "radius": 150,
+                "outside": -7.697505292422932
+              },
+              {
+                "center": [
+                  -34.87613837324828,
+                  493.1529772688052,
+                  204.5977102467198
+                ],
+                "radius": 150,
+                "outside": 285.7093759942083
+              }
+            ]
+          }
+        },
+        {
+          "frame": 12,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.006217663967476,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              116,
+              13,
+              -47
+            ],
+            "native_vertex": [
+              -158.49601023336828,
+              504.3048654836373,
+              149.02729091600398
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  466.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -11.141920037692557
+              },
+              {
+                "center": [
+                  73.07106909920927,
+                  493.44529173967936,
+                  -194.33228388088668
+                ],
+                "radius": 150,
+                "outside": 264.29100904704933
+              },
+              {
+                "center": [
+                  -34.87613837324828,
+                  493.1529772688052,
+                  204.5977102467198
+                ],
+                "radius": 150,
+                "outside": -14.006217663967476
+              }
+            ]
+          }
+        },
+        {
+          "frame": 13,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -160.42695660916777,
+              442.5973690743213,
+              -159.27332973516187
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  465.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.804173322526879
+              },
+              {
+                "center": [
+                  -32.572272335434405,
+                  493.48088464736287,
+                  -205.0231663708483
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  70.95913319571173,
+                  493.3726241803194,
+                  195.20915251021955
+                ],
+                "radius": 150,
+                "outside": 276.35135663571907
+              }
+            ]
+          }
+        },
+        {
+          "frame": 13,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.52306469365351,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -38.463623444703856,
+              416.82384047466877,
+              218.03335112480175
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  465.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -5.365745180522424
+              },
+              {
+                "center": [
+                  -32.572272335434405,
+                  493.48088464736287,
+                  -205.0231663708483
+                ],
+                "radius": 150,
+                "outside": 279.98584562138126
+              },
+              {
+                "center": [
+                  70.95913319571173,
+                  493.3726241803194,
+                  195.20915251021955
+                ],
+                "radius": 150,
+                "outside": -14.52306469365351
+              }
+            ]
+          }
+        },
+        {
+          "frame": 14,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -226.5481753283631,
+              446.496559118508,
+              -47.57359393965503
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  464.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 0.16913500308038465
+              },
+              {
+                "center": [
+                  -139.6194899059596,
+                  493.5043268104041,
+                  -153.6993374110557
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  166.36426677919042,
+                  493.340211302223,
+                  124.29972443875454
+                ],
+                "radius": 150,
+                "outside": 281.41042231642547
+              }
+            ]
+          }
+        },
+        {
+          "frame": 14,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.86911559812168,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -18,
+              7,
+              22
+            ],
+            "native_vertex": [
+              71.27143383246556,
+              481.51623619420513,
+              206.31525183943182
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  464.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -13.039447994809422
+              },
+              {
+                "center": [
+                  -139.6194899059596,
+                  493.5043268104041,
+                  -153.6993374110557
+                ],
+                "radius": 150,
+                "outside": 267.407714956331
+              },
+              {
+                "center": [
+                  166.36426677919042,
+                  493.340211302223,
+                  124.29972443875454
+                ],
+                "radius": 150,
+                "outside": -23.86911559812168
+              }
+            ]
+          }
+        },
+        {
+          "frame": 15,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522814,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -212.72901087308628,
+              454.0275875324787,
+              97.89590649328308
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 2.3550585477181016
+              },
+              {
+                "center": [
+                  -203.4053800735899,
+                  493.4804044264719,
+                  -41.33607671403793
+                ],
+                "radius": 150,
+                "outside": -4.986207552522814
+              },
+              {
+                "center": [
+                  207.69875185412235,
+                  493.2269944341498,
+                  1.8569536275894336
+                ],
+                "radius": 150,
+                "outside": 283.03530761450355
+              }
+            ]
+          }
+        },
+        {
+          "frame": 15,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.587975255516128,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -16,
+              30,
+              14
+            ],
+            "native_vertex": [
+              177.70710120310972,
+              490.43995790115207,
+              124.6280142183954
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -13.250715300142588
+              },
+              {
+                "center": [
+                  -203.4053800735899,
+                  493.4804044264719,
+                  -41.33607671403793
+                ],
+                "radius": 150,
+                "outside": 265.6922505640261
+              },
+              {
+                "center": [
+                  207.69875185412235,
+                  493.2269944341498,
+                  1.8569536275894336
+                ],
+                "radius": 150,
+                "outside": -23.587975255516128
+              }
+            ]
+          }
+        },
+        {
+          "frame": 22,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -5.93637680599096,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -162.25375097662575,
+              432.81381350622615,
+              -155.0900508826748
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -5.93637680599096
+              },
+              {
+                "center": [
+                  -39.74993270559368,
+                  493.1838721446157,
+                  -203.84731217794604
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  77.77765330853036,
+                  493.2350437120655,
+                  192.5843568258643
+                ],
+                "radius": 150,
+                "outside": 276.7824901260296
+              }
+            ]
+          }
+        },
+        {
+          "frame": 22,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653481,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -25.014586240178254,
+              408.1983892809916,
+              216.17509423975253
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.359732020243314
+              },
+              {
+                "center": [
+                  -39.74993270559368,
+                  493.1838721446157,
+                  -203.84731217794604
+                ],
+                "radius": 150,
+                "outside": 278.7872253530106
+              },
+              {
+                "center": [
+                  77.77765330853036,
+                  493.2350437120655,
+                  192.5843568258643
+                ],
+                "radius": 150,
+                "outside": -14.523064693653481
+              }
+            ]
+          }
+        },
+        {
+          "frame": 23,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522757,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -230.96252029195892,
+              440.3050890671899,
+              -11.78443559083043
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 0.07900220182111184
+              },
+              {
+                "center": [
+                  -163.0772150792127,
+                  493.2943672131586,
+                  -128.4580047388661
+                ],
+                "radius": 150,
+                "outside": -4.986207552522757
+              },
+              {
+                "center": [
+                  184.5520734038355,
+                  493.14759404596447,
+                  95.08783942571556
+                ],
+                "radius": 150,
+                "outside": 282.28045418897347
+              }
+            ]
+          }
+        },
+        {
+          "frame": 23,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.869115598121653,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -18,
+              7,
+              22
+            ],
+            "native_vertex": [
+              108.33896892904215,
+              472.4736297258156,
+              193.44001228225923
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -9.922848330207046
+              },
+              {
+                "center": [
+                  -163.0772150792127,
+                  493.2943672131586,
+                  -128.4580047388661
+                ],
+                "radius": 150,
+                "outside": 271.56681725825194
+              },
+              {
+                "center": [
+                  184.5520734038355,
+                  493.14759404596447,
+                  95.08783942571556
+                ],
+                "radius": 150,
+                "outside": -23.869115598121653
+              }
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -186.9773560527406,
+              451.19743797938946,
+              139.0184970648628
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 1.1612302694710195
+              },
+              {
+                "center": [
+                  -207.7161033103942,
+                  493.24803150521046,
+                  1.7936744331342993
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  203.57128237163258,
+                  493.1309501643258,
+                  -41.25435072482986
+                ],
+                "radius": 150,
+                "outside": 282.1862539108592
+              }
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.587975255516128,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -16,
+              30,
+              14
+            ],
+            "native_vertex": [
+              206.72350786902584,
+              483.26758936429036,
+              84.73286127758692
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -7.376654817921434
+              },
+              {
+                "center": [
+                  -207.7161033103942,
+                  493.24803150521046,
+                  1.7936744331342993
+                ],
+                "radius": 150,
+                "outside": 272.77501020554195
+              },
+              {
+                "center": [
+                  203.57128237163258,
+                  493.1309501643258,
+                  -41.25435072482986
+                ],
+                "radius": 150,
+                "outside": -23.587975255516128
+              }
+            ]
+          }
+        },
+        {
+          "frame": 25,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -61.61072796799837,
+              461.1989457064125,
+              219.21528099618732
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.2902950068123005
+              },
+              {
+                "center": [
+                  -166.2961634676302,
+                  493.32540825758116,
+                  124.14767348342417
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  139.81586206927298,
+                  493.44784943245475,
+                  -153.6787540849307
+                ],
+                "radius": 150,
+                "outside": 275.04426165359837
+              }
+            ]
+          }
+        },
+        {
+          "frame": 25,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              217.45505870476464,
+              488.8017721326342,
+              -43.5444310447469
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.429406367583965
+              },
+              {
+                "center": [
+                  -166.2961634676302,
+                  493.32540825758116,
+                  124.14767348342417
+                ],
+                "radius": 150,
+                "outside": 268.81512117363275
+              },
+              {
+                "center": [
+                  139.81586206927298,
+                  493.44784943245475,
+                  -153.6787540849307
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 26,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -12.340778107070435,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              82.07449166502543,
+              453.3825023441121,
+              203.60728206524806
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -12.340778107070435
+              },
+              {
+                "center": [
+                  -71.12329458448846,
+                  493.3909445362898,
+                  195.0972460911772
+                ],
+                "radius": 150,
+                "outside": 8.564365071968666
+              },
+              {
+                "center": [
+                  32.59078086344235,
+                  493.32939331418174,
+                  -205.0019030382311
+                ],
+                "radius": 150,
+                "outside": 263.5285454280014
+              }
+            ]
+          }
+        },
+        {
+          "frame": 26,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              163.037661883564,
+              483.0953527250227,
+              -172.4769027255228
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 6.364774617165182
+              },
+              {
+                "center": [
+                  -71.12329458448846,
+                  493.3909445362898,
+                  195.0972460911772
+                ],
+                "radius": 150,
+                "outside": 285.94507408972856
+              },
+              {
+                "center": [
+                  32.59078086344235,
+                  493.32939331418174,
+                  -205.0019030382311
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 27,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -0.7999638344832363,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              176.2642283614145,
+              475.1326953093271,
+              148.991704942572
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -0.7999638344832363
+              },
+              {
+                "center": [
+                  34.75839945620588,
+                  493.2269941970661,
+                  204.74337622272844
+                ],
+                "radius": 150,
+                "outside": 3.165113903002151
+              },
+              {
+                "center": [
+                  -73.107150428759,
+                  493.08118289125883,
+                  -194.28468651938536
+                ],
+                "radius": 150,
+                "outside": 274.67271362937123
+              }
+            ]
+          }
+        },
+        {
+          "frame": 27,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              51.78583420720612,
+              473.0129494346221,
+              -240.95382401570632
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 14.724676384451612
+              },
+              {
+                "center": [
+                  34.75839945620588,
+                  493.2269941970661,
+                  204.74337622272844
+                ],
+                "radius": 150,
+                "outside": 296.4801624263245
+              },
+              {
+                "center": [
+                  -73.107150428759,
+                  493.08118289125883,
+                  -194.28468651938536
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 28,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -6.24549749799715,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              226.3470693246042,
+              489.93971891562916,
+              73.54738204041132
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  462.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 7.601614624071232
+              },
+              {
+                "center": [
+                  119.57662378039105,
+                  493.37964652837127,
+                  169.7429944450717
+                ],
+                "radius": 150,
+                "outside": -6.24549749799715
+              },
+              {
+                "center": [
+                  -149.61679575566154,
+                  493.1955185806962,
+                  -143.8594963108885
+                ],
+                "radius": 150,
+                "outside": 284.3100031452283
+              }
+            ]
+          }
+        },
+        {
+          "frame": 28,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653481,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -36.031887417605866,
+              500.81994553268487,
+              -217.30564468838534
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  462.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.37602806786549
+              },
+              {
+                "center": [
+                  119.57662378039105,
+                  493.37964652837127,
+                  169.7429944450717
+                ],
+                "radius": 150,
+                "outside": 267.2241793827292
+              },
+              {
+                "center": [
+                  -149.61679575566154,
+                  493.1955185806962,
+                  -143.8594963108885
+                ],
+                "radius": 150,
+                "outside": -14.523064693653481
+              }
+            ]
+          }
+        },
+        {
+          "frame": 29,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -6.365639494375586,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              141,
+              38,
+              3
+            ],
+            "native_vertex": [
+              224.98001864232336,
+              462.68503723205623,
+              -17.162070666232307
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -6.365639494375586
+              },
+              {
+                "center": [
+                  171.8143019463878,
+                  493.3365102713847,
+                  116.56485723767744
+                ],
+                "radius": 150,
+                "outside": -2.864017052623609
+              },
+              {
+                "center": [
+                  -190.837102260834,
+                  493.22711973130066,
+                  -81.64101834940332
+                ],
+                "radius": 150,
+                "outside": 271.89362585124553
+              }
+            ]
+          }
+        },
+        {
+          "frame": 29,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -8.62015110477023,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              133,
+              29,
+              26
+            ],
+            "native_vertex": [
+              -108.46544576460546,
+              474.98441500007925,
+              -195.08869617400583
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.478079832911675
+              },
+              {
+                "center": [
+                  171.8143019463878,
+                  493.3365102713847,
+                  116.56485723767744
+                ],
+                "radius": 150,
+                "outside": 269.5491314874982
+              },
+              {
+                "center": [
+                  -190.837102260834,
+                  493.22711973130066,
+                  -81.64101834940332
+                ],
+                "radius": 150,
+                "outside": -8.62015110477023
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "LARIAT_AIR": {
+      "native_group": 0,
+      "maximum_outside_native": -0.7999638344832363,
+      "pose_checks": [
+        {
+          "frame": 8,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.617771161754121,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              177.16028572394504,
+              470.9142245500122,
+              -137.6995881852094
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  470.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -7.617771161754121
+              },
+              {
+                "center": [
+                  207.45998062760435,
+                  493.23782854326726,
+                  7.7467854337186
+                ],
+                "radius": 150,
+                "outside": 0.23668794738290444
+              },
+              {
+                "center": [
+                  -205.26926357595326,
+                  493.21151115831333,
+                  31.81934982589914
+                ],
+                "radius": 150,
+                "outside": 268.9107297649824
+              }
+            ]
+          }
+        },
+        {
+          "frame": 8,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.52306469365351,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -229.44960205546607,
+              498.17341626285327,
+              -101.38984928868801
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  470.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 20.40193857810044
+              },
+              {
+                "center": [
+                  207.45998062760435,
+                  493.23782854326726,
+                  7.7467854337186
+                ],
+                "radius": 150,
+                "outside": 300.3611312102372
+              },
+              {
+                "center": [
+                  -205.26926357595326,
+                  493.21151115831333,
+                  31.81934982589914
+                ],
+                "radius": 150,
+                "outside": -14.52306469365351
+              }
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.817834027570882,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              154.57298008515136,
+              475.01955678884394,
+              -166.39003148620424
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  469.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.817834027570882
+              },
+              {
+                "center": [
+                  205.91300391626584,
+                  493.2724366230653,
+                  -27.438718095458114
+                ],
+                "radius": 150,
+                "outside": -0.7470832370929088
+              },
+              {
+                "center": [
+                  -196.77622174432443,
+                  493.1123475062895,
+                  66.1452689188464
+                ],
+                "radius": 150,
+                "outside": 271.7182431868725
+              }
+            ]
+          }
+        },
+        {
+          "frame": 9,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653453,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -247.3270729787943,
+              490.39816320177516,
+              -59.51795021480316
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  469.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 23.26518022017524
+              },
+              {
+                "center": [
+                  205.91300391626584,
+                  493.2724366230653,
+                  -27.438718095458114
+                ],
+                "radius": 150,
+                "outside": 304.3829947136085
+              },
+              {
+                "center": [
+                  -196.77622174432443,
+                  493.1123475062895,
+                  66.1452689188464
+                ],
+                "radius": 150,
+                "outside": -14.523064693653453
+              }
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -3.7500579026688,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              140,
+              35,
+              -21
+            ],
+            "native_vertex": [
+              110.32727869438416,
+              481.57475232344234,
+              -203.1128364130983
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  468.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -0.47358300970614664
+              },
+              {
+                "center": [
+                  190.9072374383584,
+                  493.2743953134651,
+                  -81.62607101785805
+                ],
+                "radius": 150,
+                "outside": -3.7500579026688
+              },
+              {
+                "center": [
+                  -171.96738346044273,
+                  493.21588423730384,
+                  116.46959318123012
+                ],
+                "radius": 150,
+                "outside": 276.5661983077863
+              }
+            ]
+          }
+        },
+        {
+          "frame": 10,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653453,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -257.51578872709774,
+              476.9186016430219,
+              12.691614127992286
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  468.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 25.974035839575322
+              },
+              {
+                "center": [
+                  190.9072374383584,
+                  493.2743953134651,
+                  -81.62607101785805
+                ],
+                "radius": 150,
+                "outside": 308.5264966315984
+              },
+              {
+                "center": [
+                  -171.96738346044273,
+                  493.21588423730384,
+                  116.46959318123012
+                ],
+                "radius": 150,
+                "outside": -14.523064693653453
+              }
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.697505292422903,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -34,
+              19,
+              -17
+            ],
+            "native_vertex": [
+              44.75951495837159,
+              439.8214641293637,
+              -223.47796981926302
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  467.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -2.4392416943721003
+              },
+              {
+                "center": [
+                  149.83341806428496,
+                  493.38738407614954,
+                  -143.85280353156435
+                ],
+                "radius": 150,
+                "outside": -7.697505292422903
+              },
+              {
+                "center": [
+                  -119.56972342581606,
+                  493.3975986325464,
+                  169.73551701401715
+                ],
+                "radius": 150,
+                "outside": 279.5245592557153
+              }
+            ]
+          }
+        },
+        {
+          "frame": 11,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.297863196229684,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              116,
+              29,
+              -41
+            ],
+            "native_vertex": [
+              -208.18789220524616,
+              508.4382774885004,
+              68.07102923759791
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  467.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -9.127081760033462
+              },
+              {
+                "center": [
+                  149.83341806428496,
+                  493.38738407614954,
+                  -143.85280353156435
+                ],
+                "radius": 150,
+                "outside": 266.3141829138105
+              },
+              {
+                "center": [
+                  -119.56972342581606,
+                  493.3975986325464,
+                  169.73551701401715
+                ],
+                "radius": 150,
+                "outside": -14.297863196229684
+              }
+            ]
+          }
+        },
+        {
+          "frame": 12,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -7.697505292422932,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -34,
+              19,
+              -17
+            ],
+            "native_vertex": [
+              -55.99023665646632,
+              443.70244210260114,
+              -227.78117424548688
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  466.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 3.6428702690504053
+              },
+              {
+                "center": [
+                  73.07106909920927,
+                  493.44529173967936,
+                  -194.33228388088668
+                ],
+                "radius": 150,
+                "outside": -7.697505292422932
+              },
+              {
+                "center": [
+                  -34.87613837324828,
+                  493.1529772688052,
+                  204.5977102467198
+                ],
+                "radius": 150,
+                "outside": 285.7093759942083
+              }
+            ]
+          }
+        },
+        {
+          "frame": 12,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.006217663967476,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              116,
+              13,
+              -47
+            ],
+            "native_vertex": [
+              -158.49601023336828,
+              504.3048654836373,
+              149.02729091600398
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  466.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -11.141920037692557
+              },
+              {
+                "center": [
+                  73.07106909920927,
+                  493.44529173967936,
+                  -194.33228388088668
+                ],
+                "radius": 150,
+                "outside": 264.29100904704933
+              },
+              {
+                "center": [
+                  -34.87613837324828,
+                  493.1529772688052,
+                  204.5977102467198
+                ],
+                "radius": 150,
+                "outside": -14.006217663967476
+              }
+            ]
+          }
+        },
+        {
+          "frame": 13,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -160.42695660916777,
+              442.5973690743213,
+              -159.27332973516187
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  465.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.804173322526879
+              },
+              {
+                "center": [
+                  -32.572272335434405,
+                  493.48088464736287,
+                  -205.0231663708483
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  70.95913319571173,
+                  493.3726241803194,
+                  195.20915251021955
+                ],
+                "radius": 150,
+                "outside": 276.35135663571907
+              }
+            ]
+          }
+        },
+        {
+          "frame": 13,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.52306469365351,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -38.463623444703856,
+              416.82384047466877,
+              218.03335112480175
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  465.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -5.365745180522424
+              },
+              {
+                "center": [
+                  -32.572272335434405,
+                  493.48088464736287,
+                  -205.0231663708483
+                ],
+                "radius": 150,
+                "outside": 279.98584562138126
+              },
+              {
+                "center": [
+                  70.95913319571173,
+                  493.3726241803194,
+                  195.20915251021955
+                ],
+                "radius": 150,
+                "outside": -14.52306469365351
+              }
+            ]
+          }
+        },
+        {
+          "frame": 14,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -226.5481753283631,
+              446.496559118508,
+              -47.57359393965503
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  464.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 0.16913500308038465
+              },
+              {
+                "center": [
+                  -139.6194899059596,
+                  493.5043268104041,
+                  -153.6993374110557
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  166.36426677919042,
+                  493.340211302223,
+                  124.29972443875454
+                ],
+                "radius": 150,
+                "outside": 281.41042231642547
+              }
+            ]
+          }
+        },
+        {
+          "frame": 14,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.86911559812168,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -18,
+              7,
+              22
+            ],
+            "native_vertex": [
+              71.27143383246556,
+              481.51623619420513,
+              206.31525183943182
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  464.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -13.039447994809422
+              },
+              {
+                "center": [
+                  -139.6194899059596,
+                  493.5043268104041,
+                  -153.6993374110557
+                ],
+                "radius": 150,
+                "outside": 267.407714956331
+              },
+              {
+                "center": [
+                  166.36426677919042,
+                  493.340211302223,
+                  124.29972443875454
+                ],
+                "radius": 150,
+                "outside": -23.86911559812168
+              }
+            ]
+          }
+        },
+        {
+          "frame": 15,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522814,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -212.72901087308628,
+              454.0275875324787,
+              97.89590649328308
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 2.3550585477181016
+              },
+              {
+                "center": [
+                  -203.4053800735899,
+                  493.4804044264719,
+                  -41.33607671403793
+                ],
+                "radius": 150,
+                "outside": -4.986207552522814
+              },
+              {
+                "center": [
+                  207.69875185412235,
+                  493.2269944341498,
+                  1.8569536275894336
+                ],
+                "radius": 150,
+                "outside": 283.03530761450355
+              }
+            ]
+          }
+        },
+        {
+          "frame": 15,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.587975255516128,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -16,
+              30,
+              14
+            ],
+            "native_vertex": [
+              177.70710120310972,
+              490.43995790115207,
+              124.6280142183954
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -13.250715300142588
+              },
+              {
+                "center": [
+                  -203.4053800735899,
+                  493.4804044264719,
+                  -41.33607671403793
+                ],
+                "radius": 150,
+                "outside": 265.6922505640261
+              },
+              {
+                "center": [
+                  207.69875185412235,
+                  493.2269944341498,
+                  1.8569536275894336
+                ],
+                "radius": 150,
+                "outside": -23.587975255516128
+              }
+            ]
+          }
+        },
+        {
+          "frame": 22,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -5.93637680599096,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -162.25375097662575,
+              432.81381350622615,
+              -155.0900508826748
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -5.93637680599096
+              },
+              {
+                "center": [
+                  -39.74993270559368,
+                  493.1838721446157,
+                  -203.84731217794604
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  77.77765330853036,
+                  493.2350437120655,
+                  192.5843568258643
+                ],
+                "radius": 150,
+                "outside": 276.7824901260296
+              }
+            ]
+          }
+        },
+        {
+          "frame": 22,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653481,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -25.014586240178254,
+              408.1983892809916,
+              216.17509423975253
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.359732020243314
+              },
+              {
+                "center": [
+                  -39.74993270559368,
+                  493.1838721446157,
+                  -203.84731217794604
+                ],
+                "radius": 150,
+                "outside": 278.7872253530106
+              },
+              {
+                "center": [
+                  77.77765330853036,
+                  493.2350437120655,
+                  192.5843568258643
+                ],
+                "radius": 150,
+                "outside": -14.523064693653481
+              }
+            ]
+          }
+        },
+        {
+          "frame": 23,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522757,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -230.96252029195892,
+              440.3050890671899,
+              -11.78443559083043
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 0.07900220182111184
+              },
+              {
+                "center": [
+                  -163.0772150792127,
+                  493.2943672131586,
+                  -128.4580047388661
+                ],
+                "radius": 150,
+                "outside": -4.986207552522757
+              },
+              {
+                "center": [
+                  184.5520734038355,
+                  493.14759404596447,
+                  95.08783942571556
+                ],
+                "radius": 150,
+                "outside": 282.28045418897347
+              }
+            ]
+          }
+        },
+        {
+          "frame": 23,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.869115598121653,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -18,
+              7,
+              22
+            ],
+            "native_vertex": [
+              108.33896892904215,
+              472.4736297258156,
+              193.44001228225923
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  459.75,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -9.922848330207046
+              },
+              {
+                "center": [
+                  -163.0772150792127,
+                  493.2943672131586,
+                  -128.4580047388661
+                ],
+                "radius": 150,
+                "outside": 271.56681725825194
+              },
+              {
+                "center": [
+                  184.5520734038355,
+                  493.14759404596447,
+                  95.08783942571556
+                ],
+                "radius": 150,
+                "outside": -23.869115598121653
+              }
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -186.9773560527406,
+              451.19743797938946,
+              139.0184970648628
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 1.1612302694710195
+              },
+              {
+                "center": [
+                  -207.7161033103942,
+                  493.24803150521046,
+                  1.7936744331342993
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  203.57128237163258,
+                  493.1309501643258,
+                  -41.25435072482986
+                ],
+                "radius": 150,
+                "outside": 282.1862539108592
+              }
+            ]
+          }
+        },
+        {
+          "frame": 24,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -23.587975255516128,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -16,
+              30,
+              14
+            ],
+            "native_vertex": [
+              206.72350786902584,
+              483.26758936429036,
+              84.73286127758692
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -7.376654817921434
+              },
+              {
+                "center": [
+                  -207.7161033103942,
+                  493.24803150521046,
+                  1.7936744331342993
+                ],
+                "radius": 150,
+                "outside": 272.77501020554195
+              },
+              {
+                "center": [
+                  203.57128237163258,
+                  493.1309501643258,
+                  -41.25435072482986
+                ],
+                "radius": 150,
+                "outside": -23.587975255516128
+              }
+            ]
+          }
+        },
+        {
+          "frame": 25,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -4.986207552522785,
+          "worst_point": {
+            "joint": "forearm.L",
+            "local_vertex": [
+              -38,
+              2,
+              -17
+            ],
+            "native_vertex": [
+              -61.61072796799837,
+              461.1989457064125,
+              219.21528099618732
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -4.2902950068123005
+              },
+              {
+                "center": [
+                  -166.2961634676302,
+                  493.32540825758116,
+                  124.14767348342417
+                ],
+                "radius": 150,
+                "outside": -4.986207552522785
+              },
+              {
+                "center": [
+                  139.81586206927298,
+                  493.44784943245475,
+                  -153.6787540849307
+                ],
+                "radius": 150,
+                "outside": 275.04426165359837
+              }
+            ]
+          }
+        },
+        {
+          "frame": 25,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              217.45505870476464,
+              488.8017721326342,
+              -43.5444310447469
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  460.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.429406367583965
+              },
+              {
+                "center": [
+                  -166.2961634676302,
+                  493.32540825758116,
+                  124.14767348342417
+                ],
+                "radius": 150,
+                "outside": 268.81512117363275
+              },
+              {
+                "center": [
+                  139.81586206927298,
+                  493.44784943245475,
+                  -153.6787540849307
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 26,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -12.340778107070435,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              82.07449166502543,
+              453.3825023441121,
+              203.60728206524806
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -12.340778107070435
+              },
+              {
+                "center": [
+                  -71.12329458448846,
+                  493.3909445362898,
+                  195.0972460911772
+                ],
+                "radius": 150,
+                "outside": 8.564365071968666
+              },
+              {
+                "center": [
+                  32.59078086344235,
+                  493.32939331418174,
+                  -205.0019030382311
+                ],
+                "radius": 150,
+                "outside": 263.5285454280014
+              }
+            ]
+          }
+        },
+        {
+          "frame": 26,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              163.037661883564,
+              483.0953527250227,
+              -172.4769027255228
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.0,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 6.364774617165182
+              },
+              {
+                "center": [
+                  -71.12329458448846,
+                  493.3909445362898,
+                  195.0972460911772
+                ],
+                "radius": 150,
+                "outside": 285.94507408972856
+              },
+              {
+                "center": [
+                  32.59078086344235,
+                  493.32939331418174,
+                  -205.0019030382311
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 27,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -0.7999638344832363,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              176.2642283614145,
+              475.1326953093271,
+              148.991704942572
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -0.7999638344832363
+              },
+              {
+                "center": [
+                  34.75839945620588,
+                  493.2269941970661,
+                  204.74337622272844
+                ],
+                "radius": 150,
+                "outside": 3.165113903002151
+              },
+              {
+                "center": [
+                  -73.107150428759,
+                  493.08118289125883,
+                  -194.28468651938536
+                ],
+                "radius": 150,
+                "outside": 274.67271362937123
+              }
+            ]
+          }
+        },
+        {
+          "frame": 27,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -15.170478010192426,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -23,
+              37,
+              -13
+            ],
+            "native_vertex": [
+              51.78583420720612,
+              473.0129494346221,
+              -240.95382401570632
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  461.5,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 14.724676384451612
+              },
+              {
+                "center": [
+                  34.75839945620588,
+                  493.2269941970661,
+                  204.74337622272844
+                ],
+                "radius": 150,
+                "outside": 296.4801624263245
+              },
+              {
+                "center": [
+                  -73.107150428759,
+                  493.08118289125883,
+                  -194.28468651938536
+                ],
+                "radius": 150,
+                "outside": -15.170478010192426
+              }
+            ]
+          }
+        },
+        {
+          "frame": 28,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -6.24549749799715,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              138,
+              24,
+              45
+            ],
+            "native_vertex": [
+              226.3470693246042,
+              489.93971891562916,
+              73.54738204041132
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  462.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": 7.601614624071232
+              },
+              {
+                "center": [
+                  119.57662378039105,
+                  493.37964652837127,
+                  169.7429944450717
+                ],
+                "radius": 150,
+                "outside": -6.24549749799715
+              },
+              {
+                "center": [
+                  -149.61679575566154,
+                  493.1955185806962,
+                  -143.8594963108885
+                ],
+                "radius": 150,
+                "outside": 284.3100031452283
+              }
+            ]
+          }
+        },
+        {
+          "frame": 28,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -14.523064693653481,
+          "worst_point": {
+            "joint": "forearm.R",
+            "local_vertex": [
+              -21,
+              -4,
+              -47
+            ],
+            "native_vertex": [
+              -36.031887417605866,
+              500.81994553268487,
+              -217.30564468838534
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  462.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.37602806786549
+              },
+              {
+                "center": [
+                  119.57662378039105,
+                  493.37964652837127,
+                  169.7429944450717
+                ],
+                "radius": 150,
+                "outside": 267.2241793827292
+              },
+              {
+                "center": [
+                  -149.61679575566154,
+                  493.1955185806962,
+                  -143.8594963108885
+                ],
+                "radius": 150,
+                "outside": -14.523064693653481
+              }
+            ]
+          }
+        },
+        {
+          "frame": 29,
+          "side": "L",
+          "vertices": 188,
+          "maximum_outside_native": -6.365639494375586,
+          "worst_point": {
+            "joint": "upper_arm.L",
+            "local_vertex": [
+              141,
+              38,
+              3
+            ],
+            "native_vertex": [
+              224.98001864232336,
+              462.68503723205623,
+              -17.162070666232307
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -6.365639494375586
+              },
+              {
+                "center": [
+                  171.8143019463878,
+                  493.3365102713847,
+                  116.56485723767744
+                ],
+                "radius": 150,
+                "outside": -2.864017052623609
+              },
+              {
+                "center": [
+                  -190.837102260834,
+                  493.22711973130066,
+                  -81.64101834940332
+                ],
+                "radius": 150,
+                "outside": 271.89362585124553
+              }
+            ]
+          }
+        },
+        {
+          "frame": 29,
+          "side": "R",
+          "vertices": 231,
+          "maximum_outside_native": -8.62015110477023,
+          "worst_point": {
+            "joint": "upper_arm.R",
+            "local_vertex": [
+              133,
+              29,
+              26
+            ],
+            "native_vertex": [
+              -108.46544576460546,
+              474.98441500007925,
+              -195.08869617400583
+            ],
+            "spheres": [
+              {
+                "center": [
+                  0.0,
+                  463.25,
+                  0.0
+                ],
+                "radius": 232,
+                "outside": -8.478079832911675
+              },
+              {
+                "center": [
+                  171.8143019463878,
+                  493.3365102713847,
+                  116.56485723767744
+                ],
+                "radius": 150,
+                "outside": 269.5491314874982
+              },
+              {
+                "center": [
+                  -190.837102260834,
+                  493.22711973130066,
+                  -81.64101834940332
+                ],
+                "radius": 150,
+                "outside": -8.62015110477023
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPD_START": {
+      "actual_grip_inside_native_capture_volume": true,
+      "poses": [
+        {
+          "frame": 6,
+          "hand": 10,
+          "native_hand": [
+            56.771420959029314,
+            449.9374609407873,
+            133.20558440735857
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.430264880933045,
+          "radius": 140
+        },
+        {
+          "frame": 6,
+          "hand": 16,
+          "native_hand": [
+            -56.78153331228991,
+            449.89443096785243,
+            133.17571083607163
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.44463307271032,
+          "radius": 140
+        },
+        {
+          "frame": 7,
+          "hand": 10,
+          "native_hand": [
+            55.17527141201977,
+            452.7249225528443,
+            130.18618277306342
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.16500078776607,
+          "radius": 140
+        },
+        {
+          "frame": 7,
+          "hand": 16,
+          "native_hand": [
+            -55.21676641061346,
+            452.7180460229242,
+            130.18944135809272
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.20168311773016,
+          "radius": 140
+        },
+        {
+          "frame": 8,
+          "hand": 10,
+          "native_hand": [
+            51.548353822118685,
+            458.26860034321214,
+            123.20197763206414
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.64997351082584,
+          "radius": 140
+        },
+        {
+          "frame": 8,
+          "hand": 16,
+          "native_hand": [
+            -51.693845114073184,
+            458.38142373141534,
+            123.32415357847475
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 59.74671637778919,
+          "radius": 140
+        },
+        {
+          "frame": 9,
+          "hand": 10,
+          "native_hand": [
+            48.257054908932844,
+            463.8331835517818,
+            116.34785388597358
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 61.849641721149354,
+          "radius": 140
+        },
+        {
+          "frame": 9,
+          "hand": 16,
+          "native_hand": [
+            -48.32591494308586,
+            463.9040383246061,
+            116.37325152860107
+          ],
+          "native_capture_center": [
+            0.0,
+            444.75,
+            150.0
+          ],
+          "distance_to_capture_center": 61.911464624781566,
+          "radius": 140
+        }
+      ]
+    },
+    "passed": true
+  },
   "files": {
     "main.bin": {
       "bytes": 2000,
@@ -122,6 +3593,46 @@
     "animations/IDLE.bin": {
       "bytes": 1100,
       "sha256": "f9ff9de43ef07fd1c8ae46ec16b455b830bcb3ee95f1811a1917a318b4b44b61"
+    },
+    "animations/SPD_START.bin": {
+      "bytes": 4132,
+      "sha256": "773a90689fb9cf1346d34ea159b21c9905db8f9806c2e3303e09004435eb2539"
+    },
+    "animations/SPD_AIR_WHIFF.bin": {
+      "bytes": 4352,
+      "sha256": "b7f91d52c4bd41cc6ebe2caa9e48ec1f1b984bf72099d01ee14ec7c74174e425"
+    },
+    "animations/SPD_HOLD.bin": {
+      "bytes": 4548,
+      "sha256": "560af4e95fd3a4e61d257514c361d33f6e4752a57a6f1bd9e29697ded9e0451d"
+    },
+    "animations/SPD_RECOVERY.bin": {
+      "bytes": 3032,
+      "sha256": "cc81413ac38c0df9dd193b63b8dc8dab439e52bc206f7a69e990c9c6190c865b"
+    },
+    "animations/LARIAT_GROUND.bin": {
+      "bytes": 6364,
+      "sha256": "3f0bc7f1805be07f05128c647eb75d02c580e30bec1e6542ee595dd9555fa4bb"
+    },
+    "animations/LARIAT_AIR.bin": {
+      "bytes": 6496,
+      "sha256": "dcd0dff5978a2534fbe8bac5790059097e05660089a7ffe1be284e3bdc5471d2"
+    },
+    "animations/FALL_SPECIAL.bin": {
+      "bytes": 3680,
+      "sha256": "3b02e939c79b54781c901e14bf7ed813b2e73ed05e18fad685eeebf2484c05c8"
+    },
+    "animations/LANDING_SPECIAL.bin": {
+      "bytes": 2192,
+      "sha256": "d588d150f67b6ed007e6e9a90ee6a43cb6ce0a018135c5183b6a7f24f29cdd8b"
+    },
+    "moves_data.asm": {
+      "bytes": 1686,
+      "sha256": "69950f2aa5d90dc6c5e8fab88c13486c58076c37a4ee565990777dfb6e600772"
+    },
+    "zangief.blend": {
+      "bytes": 372710,
+      "sha256": "b1815d561baa2f56df81fd64d430442cc4d27f83fe0fc08d4e07906164fd3ad2"
     }
   }
 }

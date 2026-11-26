@@ -3,5 +3,14 @@
     "action": "ZANGIEF_IDLE",
     "loop": true
   },
-  "_status": "Only idle is authored. Basic combat retains native Falcon behavior; SPD and lariat are pending."
+  "SPD_START": {"action": "ZANGIEF_SPD_START", "loop": false},
+  "SPD_AIR_WHIFF": {"action": "ZANGIEF_SPD_AIR_WHIFF", "loop": false},
+  "SPD_HOLD": {"action": "ZANGIEF_SPD_HOLD", "loop": false},
+  "SPD_RECOVERY": {"action": "ZANGIEF_SPD_RECOVERY", "loop": false},
+  "LARIAT_GROUND": {"action": "ZANGIEF_LARIAT_GROUND", "loop": false},
+  "LARIAT_AIR": {"action": "ZANGIEF_LARIAT_AIR", "loop": false},
+  "FALL_SPECIAL": {"action": "ZANGIEF_FALL_SPECIAL", "loop": true},
+  "LANDING_SPECIAL": {"action": "ZANGIEF_LANDING_SPECIAL", "loop": false},
+  "_status": "Original source idle preserved. Owned grounded native-capture SPD and rising lariat Smash adaptation are implemented offline; manual gameplay acceptance pending. Other combat remains inherited.",
+  "_source": "Acquired CadNav mesh/skins preserved; exact original game and ripper unverified. All signature curves are newly authored; no source-game motion imported."
 }

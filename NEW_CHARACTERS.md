@@ -109,10 +109,17 @@ may proceed in parallel while heavy programs take turns.
   Raw source and included readme stay in `artifacts/zangief/source`; original
   ripper and exact source game remain unverified. Credit CadNav as requested by
   its included readme and retain that source uncertainty.
-- Current pass: editable actual-source mesh and matched native/idle export,
-  1,894 triangles. Six focused checks and [scoped ROM/checksum checks pass](docs/zangief-validation.md).
-  Manual gameplay, visual refinement, Spinning Piledriver and Double Lariat
-  remain pending.
+- Current pass: actual-source mesh with eight owned Actions and real native
+  **ground Neutral B Spinning Piledriver** capture/held/landed release plus
+  **ground/air Up B Double Lariat** recovery. Matched export and strict packed
+  hand/arm coverage pass. Scoped build,14 compiled/data checks, all11 resource
+  matches and boot/CRC audit pass. A preexisting announcer-hook throw-damage
+  offset is corrected through a durable appender guard, with both-path compiled
+  regression checks. Actor previews expose acquired-mesh
+  joint gaps, so visual refinement remains active. See
+  [current evidence and pending gates](docs/zangief-validation.md).
+  Manual gameplay, remaining heavyweight kit/balance and presentation remain
+  pending; a mechanics build does not finish those passes.
 
 ### Cú Chulainn
 
