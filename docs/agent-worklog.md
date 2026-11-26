@@ -2,6 +2,17 @@
 
 ## Current state
 
+- Achilles combat capture193543 passes22 checks (17native),34 exact resources
+  and boot/DMA/CRC: ROM69abab4ac1f7f9b26afb3b9d6a8391c91c2cb72511cddcae4bf82599c52f7567,
+  ID0x4D, CRCAEF1AE8D/5D55FD41. Source8dbbb5c6… preserves original body/profile
+  and17 prior clips while adding15 smash/aerial/landing Actions. Actual native
+  optional charge, aerial landing/autocancel/reset/no-bounce pass. Only a fixture
+  word-vs-byte jump-counter error needed correction; ROM/runtime are unchanged.
+  All9full GIFs and two-view contact/landing poses are reviewed. `/root/mundo`
+  refills with a separate Rodman jump-reset audit/fix, then Achilles recovery/
+  throws; `/root/gengar` continues Mises's first runtime/export group. Its packed
+  preview reader is now corrected, with6 reviewed GIFs/all1249 native faces and
+  vertexerror.0003483native/repeated-order0; renderer checkpoint736af1d.
 - Mises packed preview reader is corrected and all six timed clips are reviewed.
   Old direct PoseBone.matrix assignment was state-dependent: book/hands/feet
   detached despite coverage/framing tests. Those packed contacts are rejected.

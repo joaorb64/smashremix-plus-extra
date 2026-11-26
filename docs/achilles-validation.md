@@ -2,10 +2,10 @@
 
 The owned Neutral B charging spear, Down B native projectile reflector and
 damage-linked strength/red anger are implemented in the source/runtime group
-below. Source/packed review,19 captured checks,19 exact processed resources
+below. Source/packed review,22 captured checks,34 exact processed resources
 and native boot/DMA/CRC checks pass. The baseline ROM below is historical only.
-Two finite spear jabs and forward/up/down tilts are installed. Spear smashes,
-aerials, remaining recovery/throws and presentation are subsequent groups.
+Spear jabs/tilts/smashes, five aerials and five landing clips are installed.
+Remaining recovery/throws, visual refinement and presentation are subsequent groups.
 The user operates the emulator; no live gameplay acceptance is claimed.
 
 ## Reviewed signature source and matched stage
@@ -79,7 +79,40 @@ existing appender, with a hard exact10slot guard and build rejection of action
 allocation warnings. Other native recovery/throws and A attacks remain the
 recorded compatibility baseline until their own groups.
 
-## Current spear jab/tilt candidate
+## Current spear combat candidate
+
+Capture `artifacts/achilles/builds/20261126-193543-252726/` contains the current
+`Achilles-charge-shield.z64`, fighter **0x4D**, SHA-256
+`69abab4ac1f7f9b26afb3b9d6a8391c91c2cb72511cddcae4bf82599c52f7567`.
+Matching symbols SHA-256 is
+`9073f46684f6b8a85b4cc8321f8e871724ba4f007fc2ab5c15e3a222eba3ed13`;
+recalculated CIC6103 CRC is **AEF1AE8D / 5D55FD41**. All34 processed resources
+match the captured inputs; the original acquired model and all17 previously
+reviewed animation bytes remain exact. The33-check source suite passes16 with
+17 capture-only skips. All22 captured checks pass (17 compiled plus five data).
+
+The current source `8dbbb5c6846b3206cf227dcd59ebdc6a7e2ffb58e76daad8ab194431f2540d7a`
+adds15 Actions to the previous17: three forward-smash angles, up/down smash,
+five aerials and five owned12–18tick landings. Actual packed head/grip directions
+prove forward/back/up/down intent and a front/rear neutral-air sweep; all active
+poses/facings/Size variants retain the actual spear surface inside its spheres.
+Ground and landing boot drift remains at most1.1362native units. Full nine source
+GIFs and front/side active/landing contacts are reviewed under
+`artifacts/achilles/combat/combat-v1/`. These omit game trajectories and effects.
+
+The finite double sweep has separate front/rear windows. Down-air tip uses270
+degrees while its shaft sends upward. Actual native aerial landing/autocancel
+and attack reset execute, without Link's donor bounce. Optional native charged
+smashes use source gather frames10/8/10; the default uncharged path is retained.
+Captured checks exercise the actual60tick native hold, clock restoration and
+once-only Size/anger damage. Initial landing fixture used a word for the byte
+`jumps_used`; corrected fixtures execute actual `sb zero,+0x148` and verify the
+three adjacent sentinel bytes remain unchanged. ROM/runtime bytes were unchanged.
+`callbacks-byte-fixture1.stderr.log` retains all22 named successes. Matched
+stage193400, immutable source inputs/File.asm/processed package and boot/resource
+verification are retained beside the ROM. Manual play and balance remain pending.
+
+## Earlier spear jab/tilt candidate
 
 Capture `artifacts/achilles/builds/20261126-190644-010076/` contains the current
 `Achilles-charge-shield.z64`, fighter **0x4D**, SHA-256
@@ -130,7 +163,7 @@ FGM32B, hitlag32B and DI32B table initial bytes come from the captured ROM.
 and renderer IO remain the explicit boundaries described below.
 
 Routine `scripts/achilles_pipeline.py` reads the saved installed scene and
-exports the complete matched set atomically (currently26files); it never reauthors Actions. For candidate
+exports the complete matched set atomically (currently42files); it never reauthors Actions. For candidate
 review use `--source-scene <saved.blend> --stage-only`, then
 `--install-staged <reviewed/staged>`. Both run under the existing heavy lease.
 The scoped wrapper is `scripts/build-achilles.ps1 -SkipExport` after install.
@@ -234,6 +267,6 @@ visual; final menu/stock/name art, announcer/voice/taunt and entrance/victory ar
 pending. No installs, emulator operation or changes to existing fighters were
 performed.
 
-Next extend the spear attacks with smashes/aerials and owned landing motions;
-then iterate recovery, throws, transitions and presentation. Live spear normals,
+Next develop the physical rising recovery and grabs/throws, then refine source
+joint seams, transitions and presentation. Live spear attacks,
 charge/reflection/anger checks remain manual.

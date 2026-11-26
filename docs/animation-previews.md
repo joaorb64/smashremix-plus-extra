@@ -52,6 +52,13 @@ The subsequent spear-normal group is shown in
 Full source motions and all seven front/side contacts were reviewed. Packed
 prop coverage and finite native two-jab behavior have separate compiled evidence.
 
+The current combat group is under `artifacts/achilles/combat/combat-v1/`:
+`achilles-combat-{fsmash,usmash,dsmash,nair,fair,bair,uair,dair,landing-dair}-side.gif`.
+All nine full sequences and two-view active/landing contacts are reviewed.
+Actual packed head/grip direction checks distinguish up/down/front/rear and the
+neutral-air sweep; source/geometry/17 earlier clips remain exact. These show
+actor poses without native world travel, charged holding or actual collision.
+
 ## Classic Mundo matched source
 
 The installed classic patch11.11 model is shown in the five owned clips under

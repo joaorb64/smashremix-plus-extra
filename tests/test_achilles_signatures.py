@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.i
 from scripts.achilles.signature_data import TIMINGS,ANGER_MULTIPLIERS,ANGER_COLORS,move_data,artifact_digest,anger_tier
 from scripts.achilles.native_audit import display_triangles,shaft_spheres,worlds,transform
 from scripts.achilles.attack_data import ATTACKS
+from scripts.achilles.combat_data import COMBAT,AERIALS
 from scripts.blitz_humanoid.profile import target,chain
 from blitz_mips import CompiledRom,Mips,symbols,float_word,word_float,signed
 
@@ -82,9 +83,9 @@ class AchillesDataTests(unittest.TestCase):
 
     def test_installed_signature_hashes_decoded_actions_and_exact_actual_model(self):
         package=ROOT/'extra_characters/Achilles';manifest=json.loads((package/'source-manifest.json').read_text())
-        if manifest.get('schema') not in ('achilles-signature-source-export-v2','achilles-signature-attacks-source-export-v3'):self.skipTest('Reviewed signature stage not yet installed')
+        if manifest.get('schema') not in ('achilles-signature-source-export-v2','achilles-signature-attacks-source-export-v3','achilles-combat-source-export-v4'):self.skipTest('Reviewed signature stage not yet installed')
         for name,digest in manifest['generated_files'].items():self.assertEqual(artifact_digest(name,(package/name).read_bytes()),digest,name)
-        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set()))
+        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set())|(set(COMBAT) if manifest.get('own_spear_combat') else set()))
         profile=json.loads((package/'profile.json').read_text())
         for slot,(duration,markers) in TIMINGS.items():
             data=(package/'animations'/(slot+'.bin')).read_bytes()
@@ -141,12 +142,14 @@ class AchillesCompiledTests(unittest.TestCase):
         def status(cpu):
             actor=cpu.r[4];fp=cpu.read(actor+0x84);old=cpu.read(fp+0xa0c);action=cpu.r[5];frame=cpu.r[6]
             if old:cpu.run(old,a0=actor)
+            cpu.run(0x800E8518,a0=actor) # real native hitbox reset at the status-loader boundary
             cpu.write(fp+0xa0c,0);cpu.write(fp+0x24,action);cpu.write(actor+0x78,frame)
             cpu.write(fp+0x18c,cpu.read(fp+0x18c)&~0x04000000);cpu.statuses.append(action)
         c.traps[0x800E6F24]=status # native animation/event loader boundary; lifecycle cleanup still executes
         def finish(cpu):
             old=cpu.read(FP+0xa0c)
             if old:cpu.run(old,a0=O)
+            cpu.run(0x800E8518,a0=O)
             cpu.write(FP+0xa0c,0);cpu.write(FP+0x24,0xe if not cpu.read(FP+0x14c) else 0x1d);cpu.events.append('end')
         c.traps[0x800DEE54]=finish
         c.traps[0x800D8BB4]=lambda cpu:cpu.events.append('ground_physics')
@@ -251,8 +254,8 @@ class AchillesCompiledTests(unittest.TestCase):
                 frame,attack_id,group,joint,damage,element,center,size=hit
                 self.assertEqual((frame,attack_id,group,joint,damage,element,center,size),(6,index,0,16,tip if index==0 else shaft,0,tuple(box['center']),box['radius']*2))
 
-    def normal_events(self,slot):
-        pc=self.labels['AchillesAttacksData.'+slot.lower()];frame=0;events=[]
+    def normal_events(self,slot,scope='AchillesAttacksData'):
+        pc=self.labels[scope+'.'+slot.lower()];frame=0;events=[]
         for unused in range(32):
             word=self.rom.word(pc);op=word>>26
             if op==0:return events
@@ -261,7 +264,7 @@ class AchillesCompiledTests(unittest.TestCase):
             elif op==3:
                 events.append(dict(pc=pc,frame=frame,op=op,id=(word>>23)&7,group=(word>>20)&7,joint=(word>>13)&127,damage=(word>>5)&255,
                     element=word&15,center=tuple(signed(v,16) for v in (self.rom.word(pc+4)&65535,self.rom.word(pc+8)>>16,self.rom.word(pc+8)&65535)),
-                    radius=(self.rom.word(pc+4)>>16)/2));pc+=20
+                    radius=(self.rom.word(pc+4)>>16)/2,angle=(self.rom.word(pc+12)>>22)&1023));pc+=20
             else:raise AssertionError('Unexpected owned normal opcode '+str(op))
         raise AssertionError('Owned normal script is not finite')
 
@@ -307,6 +310,84 @@ class AchillesCompiledTests(unittest.TestCase):
         c=self.fixture();c.write(FP+0x24,0xbf);c.write(FP+0x180,1);c.write(FP+0x1b4,0x8000,2);c.write(FP+0x1be,0x8000,2)
         for entry in (0x8014efe0,0x8014f4ec):
             c.run(entry,a0=O);self.assertEqual(c.r[2],0);self.assertEqual(c.statuses,[])
+
+    def test_native_combat_parameters_physical_windows_autocancel_and_damage_once(self):
+        if not self.manifest.get('own_spear_combat'):self.skipTest('Historical capture before smash/aerial group')
+        file_ids={k:int(v,16) for k,v in re.findall(r'constant\s+(ACHILLES_ANIM_[A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',(CONFIG.rom.parent/'File.asm').read_text())}
+        expected={0xca:'FSMASH_HIGH',0xcb:'FSMASH_HIGH',0xcc:'FSMASH',0xcd:'FSMASH_LOW',0xce:'FSMASH_LOW',0xcf:'USMASH',0xd0:'DSMASH',
+            **dict(zip(range(0xd1,0xd6),AERIALS)),**dict(zip(range(0xd6,0xdb),('LANDING_'+s for s in AERIALS)))}
+        params=self.labels['Character.ACHILLES_param_array'];geometry=self.manifest['geometry']['spear']['hitboxes']
+        for action,slot in expected.items():
+            parameter=params+(self.rom.word(0x80128dd8+action*20)>>22)*12
+            self.assertEqual(self.rom.word(parameter),file_ids['ACHILLES_ANIM_'+slot]);self.assertEqual(self.rom.word(parameter+4),self.labels['AchillesCombatData.'+slot.lower()])
+        for slot,row in COMBAT.items():
+            events=self.normal_events(slot,'AchillesCombatData');hits=[r for r in events if r['op']==3]
+            self.assertEqual([r['frame'] for r in events if r['op']==6],[0,*[off for on,off in row['windows']]])
+            self.assertEqual(len(hits),4*len(row['windows']))
+            if slot in AERIALS:self.assertEqual([(r['frame'],r['value']) for r in events if r['op']==22],[(0,0),(row['lag_on'],100),(row['lag_off'],0)])
+            for hit in hits:
+                index=hit['id'];box=geometry[index];damage=row['tip'] if index==0 else row['shaft']
+                self.assertEqual((hit['group'],hit['joint'],hit['damage'],hit['element'],hit['center'],hit['radius'],hit['angle']),
+                    (0,16,damage,0,tuple(box['center']),box['radius'],row['angle'] if not index else row.get('shaft_angle',row['angle'])))
+                for size in (.7,1.,1.3):
+                    c=self.fixture();c.write(FP+0x2c,150);c.write(FP+0x24,next(a for a,s in expected.items() if s==slot));c.float_at(self.labels['Size.multiplier_table'],size)
+                    c.write(SCRIPT+4,hit['pc']);c.r[4:8]=[O,FP,SCRIPT,3];c.run(0x800DF0F0)
+                    base=damage if size==1 else round(damage*(word_float(0x3f330000) if size<1 else word_float(0x3fa60000)))
+                    coll=FP+0x294+index*0xc4
+                    self.assertEqual(c.read(coll+0xc),math.ceil(base*1.3-.001));self.assertEqual(c.float_at(coll+0x24),math.trunc(box['radius']*2*size)/2)
+
+    def test_actual_optional_native_smash_charge_restores_clock_and_scales_once(self):
+        if not self.manifest.get('own_spear_combat'):self.skipTest('Historical capture before smash/aerial group')
+        pointer=self.rom.word(self.labels['ChargeSmashAttacks.frame_table']+self.own_id*4)
+        self.assertEqual(self.rom.block(pointer,4),bytes((10,8,10,0)))
+        for action,frame in ((0xcc,10),(0xcf,8),(0xd0,10)):
+            c=self.fixture();charge=self.labels['ChargeSmashAttacks.charged_smash_fighter_array'];c.map(charge,self.rom.block(charge,32))
+            c.write(self.labels['Toggles.entry_charged_smashes']+4,1);c.write(FP+0x24,action);c.write(FP+0x1bc,0x8000,2)
+            c.float_at(TOP+0x78,1);c.write(FP+0x78,TOP+0x1c)
+            c.traps[0x8000BB04]=lambda cpu:cpu.write(TOP+0x78,cpu.r[5]) # native animation-clock service boundary, actual freeze/restore decisions execute
+            c.traps[0x800269C0]=lambda cpu:None # native optional charge audio IO
+            c.traps[0x800FF278]=lambda cpu:None # native optional charge dust IO
+            for tick in range(60):
+                c.write(FP+0x1c,frame-1+tick);c.run(self.labels['ChargeSmashAttacks.smash_attack_logic'],a0=O)
+                self.assertEqual(c.read(charge),tick+1)
+                self.assertEqual(c.float_at(TOP+0x78),1. if tick==59 else 0.)
+            self.assertEqual(c.read(charge+4),0);self.assertEqual(c.read(FP+0x276,2),0)
+            c.write(FP+0x2c,150);c.float_at(self.labels['Size.multiplier_table'],1.3)
+            slot={0xcc:'FSMASH',0xcf:'USMASH',0xd0:'DSMASH'}[action];hit=next(r for r in self.normal_events(slot,'AchillesCombatData') if r['op']==3)
+            c.write(SCRIPT+4,hit['pc']);c.r[4:8]=[O,FP,SCRIPT,3];c.run(0x800DF0F0)
+            charged=round(COMBAT[slot]['tip']*1.4);sized=round(charged*word_float(0x3fa60000))
+            self.assertEqual(c.read(FP+0x2a0),math.ceil(sized*1.3-.001))
+
+    def test_actual_native_air_landing_selection_autocancel_clear_and_no_donor_bounce(self):
+        if not self.manifest.get('own_spear_combat'):self.skipTest('Historical capture before smash/aerial group')
+        for index,slot in enumerate(AERIALS):
+            for landed,lag in ((False,100),(True,100),(True,0)):
+                c=self.fixture();action=0xd1+index;motion=self.rom.word(0x80128dd8+action*20)>>22
+                data,table=PARTS,0x81010000;c.write(FP+0x9c4,data);c.write(data+0x64,table);c.write(table+(motion+5)*12,1)
+                c.write(FP+0x24,action);c.write(FP+0x28,motion);c.write(FP+0x14c,1);c.write(FP+0x148,2,1);c.write(FP+0x160,255)
+                for offset,value in ((0x149,0xa5),(0x14a,0x5a),(0x14b,0xd3)):c.write(FP+offset,value,1)
+                flag=next(r for r in self.normal_events(slot,'AchillesCombatData') if r['op']==22 and r['value']==lag)
+                c.write(SCRIPT+4,flag['pc']);c.r[4:8]=[O,FP,SCRIPT,22];c.run(0x800DF0F0)
+                self.assertEqual(c.read(FP+0x180),lag)
+                for n in range(4):c.write(FP+0x294+n*0xc4,1)
+                c.float_at(FP+0x4c,-30);c.traps[0x800DE6B0]=lambda cpu:cpu.r.__setitem__(2,int(landed)) # native terrain landing query boundary
+                for toggle in ('entry_improved_ai','entry_z_cancel_opts','entry_punish_on_failed_z_cancel','entry_flash_on_z_cancel'):
+                    address=self.labels['Toggles.'+toggle];c.map(address,self.rom.block(address,8));c.write(address+4,0)
+                for tracker in ('VsStats.z_cancel_miss_tracker','VsStats.z_cancel_success_tracker'):
+                    address=self.labels[tracker];c.map(address,self.rom.block(address,16))
+                c.run(0x80150A08,a0=O)
+                if not landed:
+                    self.assertEqual(c.statuses,[]);self.assertEqual((c.read(FP+0x14c),c.read(FP+0x148,1)),(1,2))
+                    self.assertTrue(all(c.read(FP+0x294+n*0xc4)==1 for n in range(4)))
+                else:
+                    if lag:self.assertEqual(c.statuses[-1],action+5)
+                    else:self.assertIn(c.statuses[-1],(0x1f,0x20)) # actual native light/heavy landing selection
+                    self.assertEqual(c.read(FP+0x14c),0);self.assertEqual(c.read(FP+0x148,1),0)
+                    self.assertTrue(all(c.read(FP+0x294+n*0xc4)==0 for n in range(4)))
+                self.assertEqual(tuple(c.read(FP+offset,1) for offset in (0x149,0x14a,0x14b)),(0xa5,0x5a,0xd3))
+        c=self.fixture();c.write(FP+0x14c,1);c.write(FP+0x148,2,1);c.float_at(FP+0x4c,-12.);c.write(FP+0x294,1)
+        c.run(0x801508E0,a0=O) # actual native down-air hit routine only bounces Link kinds
+        self.assertEqual((c.read(FP+0x148,1),c.float_at(FP+0x4c),c.read(FP+0x294)),(2,-12.,1))
 
     def test_native_shield_sphere_collision_includes_actual_scaled_mesh_and_rejects_far_point(self):
         shield=self.manifest['geometry']['shield'];center=shield['center'];radius=shield['radius']

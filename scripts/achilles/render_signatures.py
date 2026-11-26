@@ -13,12 +13,18 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.render_action_preview import use_native_unlit_surfaces
 from scripts.achilles.signature_data import ANGER_COLORS
 from scripts.achilles.attack_data import ATTACKS
+from scripts.achilles.combat_data import COMBAT
 
 SEQUENCES=('spear-ground','spear-air','shield-ground','shield-air','jab-chain','attack-contacts',
-    *('attack-'+slot.lower().replace('_','-') for slot in ATTACKS))
+    *('attack-'+slot.lower().replace('_','-') for slot in ATTACKS),'combat-contacts','landing-contacts',
+    *('combat-'+slot.lower().replace('_','-') for slot in COMBAT))
 
 
 def timeline(sequence):
+    if sequence=='combat-contacts':return [(slot,(on+off)//2) for slot,row in COMBAT.items() for on,off in row['windows']]
+    if sequence=='landing-contacts':return [(slot,3) for slot in COMBAT if slot.startswith('LANDING_')]
+    if sequence.startswith('combat-'):
+        slot=sequence[7:].replace('-','_').upper();return [(slot,f) for f in range(COMBAT[slot]['duration']+1)]
     if sequence=='jab-chain':
         return [('JAB_1',f) for f in range(ATTACKS['JAB_1']['combo'])]+[('JAB_2',f) for f in range(ATTACKS['JAB_2']['duration']+1)]
     if sequence=='attack-contacts':return [(slot,(row['on']+row['off'])//2) for slot,row in ATTACKS.items()]
@@ -97,6 +103,8 @@ def main():
             'Saved jab1 through combo12 then jab2 from matching rest' if args.sequence=='jab-chain' else
             'Seven independent actual active contact poses; no interpolated motion sequence' if args.sequence=='attack-contacts' else
             'Saved finite owned spear normal' if args.sequence.startswith('attack-') else
+            'Independent actual combat/landing contacts, no interpolated motion' if args.sequence in ('combat-contacts','landing-contacts') else
+            'Saved finite spear combat/landing Action; actor-only native trajectory/terrain omitted' if args.sequence.startswith('combat-') else
             'Saved brace through14 then one owned recoil; example successful reflection transition, no shot composited'))
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(sequence=args.sequence,images=len(records),source_sha256=sha)))
 

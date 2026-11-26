@@ -172,7 +172,10 @@ may proceed in parallel while heavy programs take turns.
   checks,17 captured checks,12 exact resources and native boot/DMA/CRC pass.
   Two finite spear jabs, three forward angles and up/down tilts are now installed,
   preserving the ten signature clips/body. All19 captured checks,19 exact resources
-  and boot/DMA/CRC pass. Spear smashes/aerials/landings are next; manual gameplay,
+  and boot/DMA/CRC pass. The subsequent smash/aerial/landing group is installed
+  with32 total clips, all17 earlier clips/body preserved. All22 captured checks,
+  34 exact resources and native optional charge/landing/boot checks pass.
+  Physical rising recovery and grabs/throws are next; manual gameplay,
   remaining kit and presentation remain pending.
   [Source scout](docs/mythological-fighter-source-scout.md)
   records the archive and provenance. This is a modern mythological-warrior

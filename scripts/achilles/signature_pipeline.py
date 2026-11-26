@@ -12,13 +12,15 @@ from scripts.blitz_humanoid.profile import read_donor,derive_profile,chain
 from scripts.blitz_pipeline import install_outputs
 from scripts.achilles.signature_data import SLOTS,BASELINE_MODEL_SHA256,artifact_digest
 from scripts.achilles.attack_data import ATTACKS
+from scripts.achilles.combat_data import COMBAT
 PACKAGE=ROOT/'extra_characters/Achilles'
 EXPECTED=('main.bin','character.bin','achilles.blend','moves_data.asm','animation_sources.json',
     'main_reqlist.txt','character_reqlist.txt','source-manifest.json',*('animations/'+s+'.bin' for s in SLOTS))
 
 
 def expected_files(manifest):
-    return (*EXPECTED,'attacks_data.asm',*('animations/'+s+'.bin' for s in ATTACKS)) if manifest.get('own_spear_normals') else EXPECTED
+    expected=(*EXPECTED,'attacks_data.asm',*('animations/'+s+'.bin' for s in ATTACKS)) if manifest.get('own_spear_normals') else EXPECTED
+    return (*expected,'combat_data.asm',*('animations/'+s+'.bin' for s in COMBAT)) if manifest.get('own_spear_combat') else expected
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -28,7 +30,7 @@ def validate(stage):
     stage=Path(stage);report=json.loads((stage/'report.json').read_text());manifest=json.loads((stage/'source-manifest.json').read_text())
     expected=expected_files(manifest)
     if set(report['files'])!=set(expected):raise ValueError('Incomplete Achilles signature export')
-    if manifest['schema']!=('achilles-signature-attacks-source-export-v3' if manifest.get('own_spear_normals') else 'achilles-signature-source-export-v2'):raise ValueError('Unrecognized Achilles stage schema')
+    if manifest['schema']!=('achilles-combat-source-export-v4' if manifest.get('own_spear_combat') else 'achilles-signature-attacks-source-export-v3' if manifest.get('own_spear_normals') else 'achilles-signature-source-export-v2'):raise ValueError('Unrecognized Achilles stage schema')
     for name in expected:
         data=(stage/name).read_bytes();entry=report['files'][name]
         if len(data)!=entry['bytes'] or hashlib.sha256(data).hexdigest()!=entry['sha256']:raise ValueError('Staged file changed: '+name)
@@ -36,10 +38,15 @@ def validate(stage):
     if sha(PACKAGE/'profile.json')!=manifest['profile_sha256']:raise ValueError('Native profile changed after stage')
     if sha(stage/'character.bin')!=BASELINE_MODEL_SHA256 or manifest['original_baseline_model_exact'] is not True:raise ValueError('Original acquired actor/props changed')
     if sha(stage/'achilles.blend')!=manifest['blend_sha256']:raise ValueError('Staged source differs')
-    if set(manifest['animations'])!=set(SLOTS)| (set(ATTACKS) if manifest.get('own_spear_normals') else set()):raise ValueError('Saved owned Actions incomplete')
+    expected_slots=set(SLOTS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set())|(set(COMBAT) if manifest.get('own_spear_combat') else set())
+    if set(manifest['animations'])!=expected_slots:raise ValueError('Saved owned Actions incomplete')
     if manifest.get('own_spear_normals'):
         for slot,digest in manifest['original_signature_animation_bytes'].items():
             if sha(stage/'animations'/(slot+'.bin'))!=digest:raise ValueError('Reviewed KIT Action changed: '+slot)
+    if manifest.get('own_spear_combat'):
+        for slot,digest in manifest['original_reviewed_animation_bytes'].items():
+            if sha(stage/'animations'/(slot+'.bin'))!=digest:raise ValueError('Reviewed17clip Action changed: '+slot)
+        if manifest['geometry'].get('combat_intended_directions_verified') is not True:raise ValueError('Actual spear combat direction not proven')
     geometry=manifest['geometry']
     if geometry['spear_maximum_outside_native']>0 or geometry['shield_maximum_outside_native']>0 or geometry['maximum_boot_delta_native']>2:raise ValueError('Native geometry proof failed')
     return manifest

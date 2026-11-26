@@ -1,7 +1,7 @@
 {
   "schema": "achilles-animation-sources-v1",
   "gameplay": {
-    "mode": "Owned charge/reflector, damage-linked anger and spear jab/tilt group; other native Captain motions remain compatibility placeholders",
+    "mode": "Owned charge/reflector, anger and spear jab/tilt/smash/aerial/landing groups; remaining native Captain motions are compatibility placeholders",
     "custom_action_overrides": {
       "SPEAR_WIND_GROUND": {
         "action": "ACHILLES_SPEAR_WIND_GROUND",
@@ -225,6 +225,299 @@
           ]
         ],
         "duration_ticks": 26
+      },
+      "FSMASH_HIGH": {
+        "action": "ACHILLES_FSMASH_HIGH",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            14
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            10
+          ]
+        ],
+        "duration_ticks": 44
+      },
+      "FSMASH": {
+        "action": "ACHILLES_FSMASH",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            14
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            10
+          ]
+        ],
+        "duration_ticks": 44
+      },
+      "FSMASH_LOW": {
+        "action": "ACHILLES_FSMASH_LOW",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            14
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            10
+          ]
+        ],
+        "duration_ticks": 44
+      },
+      "USMASH": {
+        "action": "ACHILLES_USMASH",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            12
+          ],
+          [
+            "HIT_OFF",
+            17
+          ],
+          [
+            "CHARGE_READY",
+            8
+          ]
+        ],
+        "duration_ticks": 42
+      },
+      "DSMASH": {
+        "action": "ACHILLES_DSMASH",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            14
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "HIT_2_ON",
+            28
+          ],
+          [
+            "HIT_2_OFF",
+            32
+          ],
+          [
+            "CHARGE_READY",
+            10
+          ]
+        ],
+        "duration_ticks": 48
+      },
+      "NAIR": {
+        "action": "ACHILLES_NAIR",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            6
+          ],
+          [
+            "HIT_OFF",
+            12
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            4
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            24
+          ]
+        ],
+        "duration_ticks": 36
+      },
+      "FAIR": {
+        "action": "ACHILLES_FAIR",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            14
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            4
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            28
+          ]
+        ],
+        "duration_ticks": 40
+      },
+      "BAIR": {
+        "action": "ACHILLES_BAIR",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            9
+          ],
+          [
+            "HIT_OFF",
+            15
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            4
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            30
+          ]
+        ],
+        "duration_ticks": 42
+      },
+      "UAIR": {
+        "action": "ACHILLES_UAIR",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            6
+          ],
+          [
+            "HIT_OFF",
+            12
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            3
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            25
+          ]
+        ],
+        "duration_ticks": 36
+      },
+      "DAIR": {
+        "action": "ACHILLES_DAIR",
+        "loop": false,
+        "markers": [
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            17
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            6
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            34
+          ]
+        ],
+        "duration_ticks": 46
+      },
+      "LANDING_NAIR": {
+        "action": "ACHILLES_LANDING_NAIR",
+        "loop": false,
+        "markers": [
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            12
+          ]
+        ],
+        "duration_ticks": 12
+      },
+      "LANDING_FAIR": {
+        "action": "ACHILLES_LANDING_FAIR",
+        "loop": false,
+        "markers": [
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            14
+          ]
+        ],
+        "duration_ticks": 14
+      },
+      "LANDING_BAIR": {
+        "action": "ACHILLES_LANDING_BAIR",
+        "loop": false,
+        "markers": [
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            16
+          ]
+        ],
+        "duration_ticks": 16
+      },
+      "LANDING_UAIR": {
+        "action": "ACHILLES_LANDING_UAIR",
+        "loop": false,
+        "markers": [
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            12
+          ]
+        ],
+        "duration_ticks": 12
+      },
+      "LANDING_DAIR": {
+        "action": "ACHILLES_LANDING_DAIR",
+        "loop": false,
+        "markers": [
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            18
+          ]
+        ],
+        "duration_ticks": 18
       }
     },
     "source_game_animations_imported": false
@@ -239,7 +532,7 @@
     "damage_linked_strength_and_visibly_redder_anger": "implemented offline; outgoing direct-hit/throw damage and per-actor color1 overlay",
     "down_b_shield_projectile_reflection": "implemented offline; actual native special collision, finite brace/recoil",
     "neutral_b_charging_spear_strike": "implemented offline; finite wind/hold/release",
-    "a_attacks": "implemented offline; finite two-jab chain, three forward angles/up/down tilts and stronger actual spear tip; smashes/aerials remain native placeholders",
+    "a_attacks": "implemented offline; own spear jabs, angled tilts/smashes, five aerials and finite planted landing Actions with stronger physical tip; dash/getup/ledge attacks remain native placeholders",
     "taunt_and_audio": "pending"
   }
 }

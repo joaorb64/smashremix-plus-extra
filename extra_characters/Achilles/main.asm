@@ -9,6 +9,7 @@ include "./moves_data.asm"
 include "./AchillesStrength.asm"
 include "./AchillesSpecials.asm"
 include "./AchillesAttacks.asm"
+include "./AchillesCombat.asm"
 Character.edit_action_parameters(ACHILLES, 0xE4, File.ACHILLES_ANIM_SPEAR_WIND_GROUND, AchillesMovesData.empty_moveset, 0x1)
 Character.edit_action_parameters(ACHILLES, 0xE5, File.ACHILLES_ANIM_SPEAR_WIND_AIR, AchillesMovesData.empty_moveset, 0x1)
 Character.edit_action_parameters(ACHILLES, 0xE6, File.ACHILLES_ANIM_SHIELD_GROUND, AchillesMovesData.empty_moveset, 0x1)
