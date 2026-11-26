@@ -12,6 +12,10 @@ Cu scene/exporter/provenance/tests/matched installation and scoped visual build.
 The queue coordinator continues other characters and shared heavy-job turns,
 without a duplicate Cu pass.
 
+Leave the shared Git index to the queue coordinator: send the final verified
+Cu file list/hash/capture here and it will commit the stable matched result.
+This prevents concurrent staging with the continuing character queue.
+
 Verified original-body capture:
 `artifacts/cu_chulainn/builds/20261126-181623-377595-assembly/`, ROM SHA256
 `de570aaab9e22b2d631d317a3ff5aa4bb235537d6e57367cbd1ae28ba15b460f`,
@@ -73,10 +77,20 @@ gates. A ROM build does not establish visual or live gameplay acceptance.
 Pass one is complete: concept sheet inspected. `refine_visuals.py` implements
 the design as original fitted topology with explicit baked palette shading;
 `render_visuals.py` reviews raw exported RGB values without added lighting.
-Candidate application and offline visual/export review are complete. Pending:
-coordinator's canonical ownership release, strict redesign-proof integration,
-matched installation/identity refresh, scoped build/current fighter-ID capture.
-User-run emulator review remains separate.
+Both requested passes are complete offline. The strict redesign-proof branch,
+matched installed source/native set, refreshed identity, scoped build and
+captured native/resource/portrait verification pass. The current source and ROM
+are recorded in [validation](cu-chulainn-validation.md). Only user-run emulator
+and final visual acceptance remain separate.
+
+Final capture: `artifacts/cu_chulainn/builds/20261126-182304-219749/`, fighter
+0x4D, ROM SHA256
+`0dab8b23ef2036b9754e986e8b744efb871c066d2ee7b38412582591de67b1a6`,
+CRC001D10CC/AFF32DEE. All11 installed checks,17 captured checks,15 actual native
+resource matches, real spear constructors, exact model/six-stock palette
+processing and2048 routed CSS portrait pixel bytes pass. The HUD-processed
+native model is244536bytes. New portrait and stock hashes are pinned in
+`extra_characters/CuChulainn/visual-review.json` and checked against this scene.
 
 ### Reviewed applied candidate, 18:16 UTC
 
@@ -166,17 +180,16 @@ of body authoring. Canonical source output, main/model,12animation binaries,
 spear.bin, moves_data, residency request lists and source manifests install as
 one complete22file set. Routine export uses the saved source and never reauthors.
 
-The current model is4082triangles/173624bytes, SHA256
+The frozen original-body model at handoff was4082triangles/173624bytes, SHA256
 `8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c`;
 working budget256000bytes, hard relocation limit0x3FFFC. Spear attributes and
 pointer offsets are generated from actual packed geometry; a redesigned body
 must regenerate the entire matched set and re-run held-to-thrown scale/facing,
 native map diamond, vehicle coverage, actual decoded boot/deck and callbacks.
 
-The original-body reconstruction hash guard is intentional. Replace it with a
-reviewed new-visual-baseline proof for this authorized redesign, preserving the
-historical original actor/model lineage. Keep profile/Action/weapon/vehicle
-guards hard and re-derive body/hand variants and contact bounds from the actual
-new mesh. Do not simply disable the guard or describe the redesigned actor as
-the unchanged1416triangle original baseline. Final source/native ROM status and
-manual gameplay gates remain separate in the validation document.
+The implemented exporter retains the reconstruction guard and adds a strict
+redesign proof with historical actor/model lineage. Profile/Action/weapon/vehicle
+guards remain hard; body/hand variants and contact bounds are derived from the
+actual new mesh. The historical1416triangle baseline and new3510triangle base
+are recorded separately. Final source/native ROM status and manual gameplay
+gates remain separate in the validation document.

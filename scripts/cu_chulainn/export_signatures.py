@@ -82,6 +82,10 @@ def main():
     native_main=(args.donor_dir/'main.bin').read_bytes();native_model=(args.donor_dir/'character.bin').read_bytes()
     main,base_model,base_report=build_model(profile,native_main,native_model,baseline_triangles)
     if identity(base_model)!=bpy.context.scene['cu_original_model_sha256']:raise ValueError('Original warrior/spear/shield native model changed')
+    visual_revision=None
+    if 'cu_visual_redesign' in bpy.context.scene:
+        from scripts.cu_chulainn.validate_visual_revision import validate
+        visual_revision=validate(profile,rig,base_model)
     # FTData.o_attributes is +0x60, not "the end of main". The profile pins
     # that published native offset; dependency residency appends more bytes.
     attribute_offset=profile['engine']['attribute_offset'];actor_size=struct.unpack_from('>f',main,attribute_offset)[0]
@@ -244,6 +248,15 @@ def main():
             mounted_lance=dict(mesh='CuChulainnMountedLance',joint='hand.R',behavior=f'Charge-only same-surface axial{lance_factor} derivative, stronger actual iron-head hitbox'),
             sword=dict(mesh='CuChulainnCruadin',joint='hand.R',behavior='Original interpreted sword, rising recovery and native blade hitbox'),
             shield=dict(mesh='CuChulainnVisualShield',joint='forearm.L',behavior='Visual only; dedicated sweep/reflection remains pending')))
+    if visual_revision:
+        provenance.update(source_kind='Original supplied-reference Irish-warrior redesign with preserved actual CC0 horse/cart props',
+            authorship='Original authored blond warrior/anatomy/Celtic costume and baked palette shading; preserved functional spear, lance, sword and acquired CC0 vehicle sources',
+            appearance_choice='Swept blond hair; cobalt brow/cheek/chest paint; bare athletic torso; fitted emerald sash/layered wrap; bronze Celtic brooch/shield; iron greaves and leather wraps',
+            appearance_status='Two-pass user-requested redesign from three supplied illustrations; generated design sheet followed by authored native mesh, not an acquired human mesh/game rip',
+            visual_redesign=dict(date='2026-11-26',design_document='docs/cu-chulainn-visual-design.md',
+                source_reference_role='User-supplied JPG illustrations, inspiration only',native_actor_base_sha256=identity(base_model),
+                preserved_signature_source_sha256=visual_revision['source_sha256'],all12_action_bytes_and_markers_exact=True,
+                native_profile_rig_functional_props_and_source_prop_actions_exact=True))
     files['source-provenance.json']=(json.dumps(provenance,indent=2)+'\n').encode()
     manifest=dict(schema='cu-signatures-source-export-v1',blend_sha256=source_sha,
         profile_sha256=identity((package/'profile.json').read_bytes()),original_model_sha256=identity(base_model),
@@ -258,6 +271,11 @@ def main():
         native_root_anchor='existing setup=true immutable root engine4; complete profile/hidden-parts contract unchanged',
         signature_moves_implemented_offline=True,live_gameplay_verified=False,
         generated_text_hash_mode='lf_normalized',generated_files={name:artifact_digest(name,data) for name,data in files.items()})
+    if visual_revision:
+        manifest.update(visual_revision=visual_revision,
+            actor_base_model_sha256=identity(base_model),actor_base_triangles=base_report['triangles'],
+            original_model_sha256=visual_revision['historical_original_model_sha256'],original_actor_triangles=1416,
+            actor_source='original supplied-reference redesign; original actor lineage retained; no acquired human game rip')
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     for name,data in files.items():
         path=args.output_dir/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)

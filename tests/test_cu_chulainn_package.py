@@ -38,13 +38,23 @@ class CuChulainnExportTests(unittest.TestCase):
             self.assertEqual(len(fields),len(set(fields)))
             self.assertTrue(all(0<=field<len(data)-3 for field in fields))
 
-    def test_original_actor_and_actual_native_vehicle_geometry_coverage_are_preserved(self):
+    def test_actor_lineage_and_actual_native_vehicle_geometry_coverage_are_preserved(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         lock=json.loads((ROOT/'scripts/cu_chulainn/prop-source-lock.json').read_text())['preserved_warrior_baseline']
         self.assertEqual(report['original_model_sha256'],lock['character.bin']['sha256'])
         self.assertEqual(report['original_scene_sha256'],lock['cu_chulainn.blend']['sha256'])
         self.assertEqual(report['original_idle_sha256'],lock['animations/IDLE.bin']['sha256'])
         self.assertEqual(report['original_actor_triangles'],1416)
+        if 'visual_revision' in report:
+            visual=report['visual_revision']
+            self.assertTrue(visual['authored_redesign_proof_passed'])
+            self.assertTrue(visual['all_native_actions_markers_rig_profile_functional_props_exact'])
+            self.assertEqual(report['actor_base_model_sha256'],visual['redesigned_base_model_sha256'])
+            self.assertEqual(report['actor_base_triangles'],visual['base_triangles'])
+            self.assertNotEqual(report['actor_base_model_sha256'],report['original_model_sha256'])
+            for name,sha in visual['action_sha256'].items():
+                slot=name.removeprefix('CUCHULAINN_')
+                self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),sha)
         profile=load_profile(PACKAGE/'profile.json');data=(PACKAGE/'character.bin').read_bytes();props=report['props']
         self.assertLess(len(data),256000);self.assertLessEqual(props['vehicle']['body_maximum_outside_native'],0)
         for index in range(3):
@@ -60,6 +70,19 @@ class CuChulainnExportTests(unittest.TestCase):
             stock=source.convert('RGBA');self.assertEqual(stock.size,(8,10))
             colors={_rgba5551(*pixel)|1 for pixel in stock.get_flattened_data() if pixel[3]>=128}
             self.assertLessEqual(len(colors),15);self.assertGreater(len(colors),1)
+
+    def test_reviewed_visual_identity_matches_the_installed_source(self):
+        report=json.loads((PACKAGE/'export-manifest.json').read_text())
+        if 'visual_revision' not in report:self.skipTest('Historical signature baseline predates the visual redesign')
+        review=json.loads((PACKAGE/'visual-review.json').read_text())
+        self.assertEqual(review['source_blend_sha256'],report['blend_sha256'])
+        self.assertEqual(review['model_sha256'],report['model_sha256'])
+        self.assertTrue(review['source_front_side_and_poses_reviewed'])
+        self.assertTrue(review['actual_native_depth_buffer_reviewed'])
+        for name,entry in review['identity'].items():
+            data=(PACKAGE/name).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(),entry['sha256'])
+            with Image.open(PACKAGE/name) as image:self.assertEqual(list(image.size),entry['dimensions'])
 
 
 class CuChulainnInstallTests(unittest.TestCase):

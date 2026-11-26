@@ -2,6 +2,23 @@
 
 ## Current state
 
+- Cú Chulainn's bounded user-requested two-pass visual task is complete offline
+  and returns character ownership to the queue after checkpoint. Applied blond
+  warrior scene057af692… and6216tri/244256B native modelbe50fa6f… preserve all12
+  actor animation bytes/markers, native rig/profile and functional props. Root
+  reviewed before/after plus actual native side/cast/mount depth-buffer views.
+  Eleven installed checks,17 captured checks (14compiled),15 processed resources,
+  native constructors and boot/DMA/CRC pass. Independent source-input visual
+  proof matches all vertices/colors, six stock palettes and2048 CSS portrait
+  pixel bytes. Current visual ROM is
+  `artifacts/cu_chulainn/builds/20261126-182304-219749/CuChulainn-signatures.z64`,
+  SHA0dab8b23ef2036b9754e986e8b744efb871c066d2ee7b38412582591de67b1a6,
+  ID0x4D, CRC001D10CC/AFF32DEE. The original-body mechanics capture stays
+  historical/immutable. Remaining kit/presentation and manual gameplay are open.
+  Two queue workers continue: Skellington's60tick curled-hill entrance study and
+  Achilles's charge/reflect/anger followed by spear A group. Its ten source
+  Actions now pass exact planted feet/shield-front/phase joins and preserve the
+  actual acquired mesh/textures/native rig; source sequence renders/export next.
 - Gengar punch exploration is reviewed and ready to checkpoint: ignored
   `gengar-punch-proposals-20261126/v3-outline/` has single-right24tick/contact8
   and alternating36tick/contacts10+22 source/native proposals plus fixed old/new

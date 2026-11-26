@@ -1,14 +1,14 @@
 {
   "character": "Cu Chulainn",
   "identity": "Mythological Irish hero; user's weapon-rich concept",
-  "source_kind": "Original Irish-warrior actor and weapons with actual acquired CC0 horse/cart-part props",
-  "authorship": "Preserved original warrior/spear/shield; original charge-lance derivative and Cruadin sword; actual Quaternius horse and Lotnik adapted cart surfaces",
+  "source_kind": "Original supplied-reference Irish-warrior redesign with preserved actual CC0 horse/cart props",
+  "authorship": "Original authored blond warrior/anatomy/Celtic costume and baked palette shading; preserved functional spear, lance, sword and acquired CC0 vehicle sources",
   "source_game": null,
   "source_game_asset_obtained": false,
   "external_geometry_or_textures_used": true,
   "date": "2026-11-25",
-  "appearance_choice": "Copper/red hair, green sleeveless cloth, leather boots/bracers, bronze trim, right-hand spear and left-arm round shield",
-  "appearance_status": "Reversible original interpretation; not a historical reconstruction, SMITE rip or Fate/anime design",
+  "appearance_choice": "Swept blond hair; cobalt brow/cheek/chest paint; bare athletic torso; fitted emerald sash/layered wrap; bronze Celtic brooch/shield; iron greaves and leather wraps",
+  "appearance_status": "Two-pass user-requested redesign from three supplied illustrations; generated design sheet followed by authored native mesh, not an acquired human mesh/game rip",
   "research": [
     {
       "url": "https://www.smitegame.com/gods/cu-chulainn/",
@@ -128,5 +128,14 @@
       "sha256": "71b4df5703c4fc870d03377cf2b5e458a13e92debe172e057ec95e92a8def8b3",
       "source_saved": false
     }
+  },
+  "visual_redesign": {
+    "date": "2026-11-26",
+    "design_document": "docs/cu-chulainn-visual-design.md",
+    "source_reference_role": "User-supplied JPG illustrations, inspiration only",
+    "native_actor_base_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968",
+    "preserved_signature_source_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
+    "all12_action_bytes_and_markers_exact": true,
+    "native_profile_rig_functional_props_and_source_prop_actions_exact": true
   }
 }

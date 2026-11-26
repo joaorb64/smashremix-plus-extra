@@ -1,57 +1,52 @@
-# CÃº Chulainn signature kit
+# Cú Chulainn
 
-The first coherent group implements Neutral B GÃ¡e Bulg, required Down B mounted
-chariot charge and Up B rising CrÃºadÃ­n. Source/ABI work is frozen for the final
-matched-stage/native/captured-ROM checkpoint. Live gameplay remains unobserved.
-The current verification and exact visual-owner handoff are in
-[cu-chulainn-validation.md](../../docs/cu-chulainn-validation.md).
+The November 26 visual pass applies the user's three supplied illustrations in
+two phases: a generated design sheet, then an original authored native model.
+The fighter now has swept blond hair, cobalt face/chest paint, a shaped bare
+torso, emerald sash and layered wrap, Celtic bronze fittings and shield,
+leather wraps and iron greaves. Shading is baked into the native color palette.
+This is an original interpretation, not an acquired human mesh or game rip.
+See [the design and review evidence](../../docs/cu-chulainn-visual-design.md).
 
-The actor remains the original temporary Irish-warrior interpretation, with
-copper hair, green cloth/leather and bronze trim. It is not a game rip or a
-historical reconstruction. The separately requested visual redesign will
-replace the actor only after the coordinator releases the frozen kit. Actual
-CC0 Quaternius horse geometry/Run and selected Lotnik wheel/axle/board surfaces
-supply the two-horse/two-wheel open chariot adaptation. Missing original wood
-pixels are recorded; cart wood/bronze finishes are explicitly original.
-[Source credits](../../docs/cu-chulainn-prop-sources.md) distinguish every source.
+The verified spear/chariot/sword kit is preserved: all twelve native Action
+binaries and markers, native26 rig/profile, functional weapons and sourced
+vehicle meshes/motions remain exact. Actual CC0 Quaternius horse geometry/Run
+and selected Lotnik wheel/axle/board surfaces supply the open two-horse chariot.
+Missing original wood pixels are recorded; the cart finish is original.
+[Source credits](../../docs/cu-chulainn-prop-sources.md) distinguish the sources.
 
-The editable scene keeps the original warrior, spear/shield, native26 rest
-rig/profile and idle exact, plus11owned signature Actions and retained source
-horse rigs/Run/wheel motion. A charge-only lance derives from the original
-spear surfaces at axial1.30. CrÃºadÃ­n is an original double-edged sword. Original
-spear, lance and sword have distinct hand variants. The round shield's own
-sweep/reflection and bronze-hurley/spear A-attack groups remain later passes.
-All17ranked alternatives are not a mandatory simultaneous moveset.
-
-| Input | First-pass behavior |
+| Input | Current signature behavior |
 | --- | --- |
-| Neutral B | Physical spear release12/38ticks,12damage,48tick native lifetime; reflect/shield enabled, absorption disabled |
-| Down B |20tick startup/show6,36tick ground charge, stronger16damage actual lance head/weaker8damage body,24tick vulnerable dismount/hide8 |
-| Air Down B / floor loss | Finite unmounted air whiff or immediate horse removal and finite air dismount |
-| Up B | Sword launch5, blade active7â€“20, one committed recovery, native helpless/special landing |
+| Neutral B | Physical Gáe Bulg release at tick 12; 12 damage, 48 tick lifetime, reflection/shield enabled, absorption disabled |
+| Down B | 20 tick startup/show at 6; 36 tick ground charge; 16 damage lance head and weaker 8 damage body; vulnerable 24 tick dismount/hide at 8 |
+| Air Down B / floor loss | Finite unmounted whiff or immediate vehicle removal and finite air dismount |
+| Up B | Crúadín launch at 5, blade active 7–20, committed recovery and native helpless/special landing |
 
-The chariot shares normal fighter health through an actual temporary native
-pelvis hurtbox. Grounded charge uses native facing-relative velocity and
-non-mutating native terrain queries; it adds no armor or persistent ECB edit.
-Root/hand render-only display changes restore pointers within the same call.
-Projectile model, physical head, native map diamond and initial hit positions
-are derived from actual packed geometry, size and facing.
+The chariot shares fighter health through the temporary native pelvis hurtbox.
+It adds no armor or persistent collision-box edit. Original spear, charge-only
+axial1.30 lance and sword retain distinct native hand variants. Shield sweep,
+hurley reflection and further weapon A attacks remain later mechanics passes.
 
 ```powershell
 & ./scripts/build-cu-chulainn.ps1
 ```
 
-The wrapper obtains the existing shared heavy lease once, uses two threads and
-below-normal priority, and does not install/upgrade dependencies. Routine
-exports read the saved source and preserve its Actions. Source/main/model,
-12animations, spear data, native move data, residency requests and metadata
-install as one22file matched set with rollback. `-SkipExport` builds that set.
-The complete native model is4082triangles/173624bytes; the original1416triangle
-actor/spear/shield baseline still reconstructs exactly within it.
+The wrapper obtains the existing shared heavy lease once, limits work to two
+threads below normal priority, and uses existing locked dependencies. Routine
+exports read the saved source and preserve Actions. Source/main/model, twelve
+animations, spear data, move data, residency requests and metadata install as
+a complete 22-file set with rollback. `-SkipExport` builds the matched set.
 
-Five source-motion GIFs and corrected mounted views are retained under
-`artifacts/cu_chulainn/authoring/signatures-v1/` and `signatures-v2/`. They show
-editable actor/prop motion, not an emulator, native travel or flying spear
-simulation. Actual decoded native-phase/projectile projections, captured tests,
-current ROM/ID and user-operated gameplay gates are recorded in the validation
-note. The older November25ROM is historical baseline evidence only.
+The redesigned native model is 6216 total triangles / 244256 bytes. Its
+3510-triangle actor/spear/shield base has an explicit strict redesign proof;
+the historical 1416-triangle baseline remains credited separately. Profile,
+Action/marker and functional-prop guards remain hard. `visual-review.json`
+ties the reviewed scene/model to its refreshed 32×32 portrait and CI4 stock.
+
+Source front/side/head, weapon/mounted poses, 32 inherited native samples and
+independently decoded native geometry with per-pixel depth were reviewed.
+Comparison and motion studies are under ignored
+`artifacts/cu_chulainn/visual-redesign-20261126/`. Current ROM, fighter ID and
+captured checks are recorded in
+[validation](../../docs/cu-chulainn-validation.md). Live gameplay and final
+visual acceptance remain user-operated.

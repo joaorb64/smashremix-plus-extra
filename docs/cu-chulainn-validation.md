@@ -1,4 +1,55 @@
-# Cú Chulainn signature kit and visual handoff
+# Cú Chulainn visual redesign and signature kit
+
+## Current visual pass, November 26
+
+The requested two-pass redesign is authored and installed: generated design
+sheet first, then original fitted mesh/materials inspired by the three supplied
+illustrations. Swept blond hair, cobalt paint, shaped torso/face, emerald sash
+and layered wrap, Celtic bronze ornament, fitted iron greaves and leather wraps
+replace the temporary copper-haired tunic figure. Portrait and CI4 stock are
+refreshed from the reviewed square head render. See
+[design, comparison and motion evidence](cu-chulainn-visual-design.md).
+
+Installed scene SHA256:
+`057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2`.
+Native model: **244256 bytes / 6216 triangles**, SHA256
+`be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68`.
+The redesigned actor/spear/shield base is 3510 triangles; the historical
+1416-triangle baseline remains separately credited in the manifests.
+
+Source front/side/head, spear/sword/mount poses, 32 inherited native samples and
+actual packed displays with per-pixel depth/raw RGB have been inspected. Worst
+inherited matrix parity error is 0.0001526 native units. All 12 actor animation
+binaries and markers, rig/profile, functional weapon/vehicle meshes and retained
+source prop Actions remain exact. The strict redesign proof checks these on
+every export. All 8 held-to-thrown scale/facing checks pass; mounted boot/deck
+error is at most 0.93061 native units against a bound of 5. Full matched export,
+all 11 installed source/package/data checks and native stock color budget pass.
+
+Final visual ROM:
+`artifacts/cu_chulainn/builds/20261126-182304-219749/CuChulainn-signatures.z64`,
+fighter **0x4D**, SHA256
+`0dab8b23ef2036b9754e986e8b744efb871c066d2ee7b38412582591de67b1a6`.
+Matching symbols SHA256
+`24463d80e187d2498881408523f424079dae1f03d4160c68c409c1ce2f94d65e`;
+CIC6103 CRC **001D10CC / AFF32DEE**.
+
+All 11 installed source/package/data checks and all 17 captured checks pass
+(the latter include 14 compiled execution checks). All 15 processed native
+resources match the captured package, and the real spear constructor executes
+for both facings. Native boot/DMA/CRC checks pass. Independent visual-ROM
+verification reproduces the exact model/HUD transform from reviewed source:
+all model vertices/colors and all six stock palettes match. Processed model
+size is 244536 bytes after HUD data. The compiled per-character CSS route
+resolves to all 2048 expected interleaved portrait pixel bytes. Full reports:
+`verification.json` and `visual-verification.json` in the capture directory.
+
+The original-body capture below is the previous mechanics checkpoint. User-run
+gameplay/visual acceptance remains pending: select this scoped fighter, inspect
+idle/turn/walk/run/jump, then spear release, sword rise, mounted feet/costume,
+interruption and respawn. No emulator or live gameplay was operated here.
+
+## Previous original-body signature checkpoint
 
 November26,2026. Source/ABI implementation is frozen for the first coherent
 weapon group: physical Gáe Bulg NeutralB, required two-horse/two-wheel mounted
@@ -204,8 +255,9 @@ actual spear collision/reflect/shield behavior and weapon scale, charge health
 and grabs/hits/KO/interruption, narrow platforms/slopes/walls/ledges/moving floors,
 air whiff/dismount, recovery helpless/landing behavior and current fighter ID.
 The wide mounted footprint uses conservative sampled terrain queries; unusual
-thin ledges/walls need live review. Portrait, costume separation, weapon sound,
-new visual design, source pose seams and presentation remain separate passes.
+thin ledges/walls need live review. The portrait and requested visual redesign
+are installed and verified offline above. Live costume/pose quality and the
+broader remaining weapon/presentation work retain separate acceptance gates.
 
 The November25baseline ROM at
 `artifacts/cu_chulainn/builds/20261125-222706-045/ssb64asm_extra.z64`

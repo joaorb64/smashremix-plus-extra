@@ -143,10 +143,12 @@ may proceed in parallel while heavy programs take turns.
   adapted carriage-part props. Physical NeutralB Gáe Bulg, required mounted DownB
   and rising Crúadín UpB are installed with12 matched animations. The source/
   packed reviews, ten installed checks,14 captured runtime checks,15 resource
-  matches and native constructor/boot/CRC checks pass. See
-  [signature evidence](docs/cu-chulainn-validation.md). A separate user-requested
-  visual redesign preserves the frozen rig/Actions/functional props and owns
-  the next matched visual pass. Hurley/reflection, shield/spear A groups, other
+  matches and native constructor/boot/CRC checks pass. The separate user-requested
+  two-pass blond-warrior redesign is now installed with refreshed portrait/stock;
+  all12 Action bytes, rig/profile and functional props remain exact. The6216tri
+  model,11 installed checks,17 captured checks,15 resources and exact model/HUD/
+  CSS portrait verification pass. See [current evidence](docs/cu-chulainn-validation.md).
+  Hurley/reflection, shield/spear A groups, other
   presentation and user-run gameplay remain pending.
 
 ### Achilles
