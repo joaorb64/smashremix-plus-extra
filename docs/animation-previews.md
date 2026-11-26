@@ -9,6 +9,17 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Boris kick proposals (not installed)
+
+`artifacts/boris-kick-proposals-20261126/v2/boris-front-kick.gif` and
+`boris-low-sweep.gif` show two editable candidate Actions, retaining the current
+22/31-tick timing for comparison. Both full sequences and side contacts were
+inspected after extending the initial proposal's insufficient boot reach.
+`existing-vs-kick-contact.png` compares current jab/tilt and proposed contacts
+at one scale. Canonical scene, rig, original Actions, model and gameplay are
+unchanged; slot/timing and future foot hitboxes remain decisions, not installed
+changes. These clips are labeled accordingly.
+
 ## Gengar Lick surface correction
 
 `artifacts/gengar-lick-fix-20261126/gengar-lick.gif` and its `.sheet.png` show
@@ -50,6 +61,11 @@ eight fitted views and the raw `uniform-source-atlases.png`: these are actual
 pinned arcade HLOD pixels/logos, including the 49ers' light arcade pants, not
 modern-uniform replicas. Geometry, rig and 86 saved Actions are unchanged.
 This static source review does not establish live costume/menu acceptance.
+
+`artifacts/blitz/uniforms-20261126/blitz-cowboys-throw.gif` shows 18 saved
+Neutral B poses with the actual Cowboys materials and held-football timing.
+The contact sheet was inspected. Source and all saved Actions remain unchanged;
+the flying projectile is not composited into this character-animation preview.
 
 ## Dr. Mundo bonesaw and medicine channel
 

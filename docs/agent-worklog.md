@@ -8,18 +8,21 @@
   installed body remains modern pending classic source acquisition/replacement.
   Ground/air throws now use a clear right-arm windup/release/follow-through and
   restrained free hand. This bounded chat started no new workers or rolling
-  coordinator. The existing coordinator and its Rodman/Boris workers retain
-  queue ownership; unrelated changes and other chats' processes are preserved.
+  coordinator. Its checkpoints are `f449756` and `98a2810`. The queue coordinator
+  has reviewed the recorded direction and will claim classic visual replacement
+  with the next free worker; unrelated work/processes remain preserved.
 - November 26 queue resumed in coordinator thread
   `01a2161a-7400-7bb2-b1f7-e4958e19e140`. Git started clean at `0138964`;
   no prior character worker or Blender/Python/build process was running, and
   the shared heavy lease has no owner. Two workers claimed disjoint work:
   `/root/mundo` completed DrMundo mechanics/Actions (bonesaw and regeneration)
-  then completed Rodman's basketball/dunk pass and is rolling to Zangief.
+  then completed Rodman's basketball/dunk pass (`310a248`) and now owns Zangief.
   `/root/gengar` completed the extra red Lick structure correction and preview;
   its restrained leg/locomotion pass and full build are also verified. That
-  worker completed Blitz's reviewed team-uniform source pass and is rolling
-  to Boris kick preview proposals. Full Blitz build/validation now passes;
+  worker completed Blitz's reviewed team-uniform pass (`70fe4e7`, `377ba74`)
+  and Boris's uninstalled kick proposals; it is rolling to classic Mundo source
+  acquisition/replacement under the new explicit user visual priority.
+  Full Blitz build/validation passes;
   coordinator handles shared integration while both worker passes continue.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
@@ -76,6 +79,20 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+Boris kick exploration is complete as uninstalled proposals. Parent inspected
+v2 front-kick/low-sweep full GIFs and side contacts. The existing jab lowers its
+pelvis about 29 cm, virtually matching the low tilt's 30 cm dip; this is a
+plausible offline contributor to awkwardness, not a proven live diagnosis.
+The proposed front kick uses 3.5 cm dip and clear forward boot extension; the
+sweep stays low with deliberate crouch. Original 22/31-tick timing is retained
+provisionally. Preservation covers 25 meshes, 90 materials, 38 images, 80 old
+Actions, rig and canonical scene hash. Candidate clips have 26 finite tracks,
+constant leg lengths and normal quantization at idle joins. No installed move,
+hitbox or binding changed. Scripts and extra_characters/Boris/KICK_PROPOSALS.md
+are checkpoint inputs; renders/scenes remain ignored. User slot/timing choice
+is the gate for integration. This does not stop independent queue work: the
+free worker now claims classic Mundo source/replacement, preserving `98a2810`.
 
 Mundo cleaver-throw feedback: guarded candidate authoring and matched export
 change only the two throw binaries and saved scene/manifest. Body/main, native
@@ -315,13 +332,15 @@ Neutral B, contact/miss/shield, interruption and lifecycle checks are next for
 live acceptance. Both rejected procedural bodies have been replaced; the sourced
 meshes and preserved moves are exported as matched sets.
 
-Agent work: active workers now own Blitz's actual arcade team uniforms and
-Rodman's basketball/dunk mechanics. Gengar's Lick and leg refinements and
-DrMundo's bonesaw/regeneration are checkpointed (Lick `1b74e3d`, movement source
-`a948090`, movement build `c4bab76`, Mundo `edf8a5a`). Refill the next free
-new-fighter slot with Zangief's SPD/lariat, then the remaining list in order.
-For existing fighters, finish Blitz's uniform integration and then investigate
-Boris kick proposals and Skellington's curled-hill entrance feasibility. The
+Agent work: active workers now own Zangief's SPD/lariat and classic Mundo's
+source acquisition/replacement. Prior passes are checkpointed: Lick `1b74e3d`,
+movement `a948090`/`c4bab76`, Mundo mechanics `edf8a5a`, Blitz uniforms
+`70fe4e7`/`377ba74`, Rodman moves `310a248`, plus the bounded Mundo feedback
+`f449756`/`98a2810`. Classic Mundo is the latest explicit visual priority;
+preserve its refined throws and native mechanics while replacing the body.
+After those tasks, refill with Cú Chulainn/Achilles signature work and the
+remaining new-character list, while also doing Skellington entrance feasibility.
+The Boris motion proposals are reviewed but intentionally uninstalled. The
 pending Lick upward target and A-move slot questions are not authorization for
 ambiguous gameplay changes; clear independent work continues. Preserve explicit
 source/proxy labels, matched source/export sets and manual gates. Continue

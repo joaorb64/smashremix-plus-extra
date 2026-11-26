@@ -50,6 +50,11 @@ turning every suggestion into a fixed specification.
 - [ ] **Revisit the regular A attacks.** Some attacks feel awkward after the
   Slapper work. Explore using more kicks for regular A moves; this is a
   direction to investigate, not a finalized replacement moveset.
+  November 26 exploration produced reviewed front-kick and low-sweep motion
+  proposals in an ignored scene copy. Installed gameplay/source are unchanged.
+  The current jab dips almost as deeply as the low tilt; the front-kick option
+  keeps its torso steadier. Slot/timing choice is pending; see
+  [the proposals and exact preview paths](extra_characters/Boris/KICK_PROPOSALS.md).
 - [ ] **Keep room for more playtest feedback.** Boris feels odd in other ways
   the user cannot yet identify. They want to play more before specifying those
   problems. Do not invent extra fixes from that observation.
