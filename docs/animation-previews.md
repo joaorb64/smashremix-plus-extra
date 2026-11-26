@@ -9,6 +9,17 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Scorpion teleport and flame source study (not installed)
+
+[Teleport punch posing](../artifacts/scorpion/specials-20261126/v3/usp_ground-side-packed.gif),
+[flame breath profile](../artifacts/scorpion/specials-20261126/v3/dsp_ground-side-packed.gif)
+and [angled flame breath](../artifacts/scorpion/specials-20261126/v3/dsp_ground-three-quarter-packed.gif)
+show the new saved/packed motions and original flame mesh study. The actual
+741-face fighter, rig, original spear clips and textures remain exact. Full side
+and angled flame sequences, deterministic native-pose/vertex parity and framing
+were reviewed. Transport and hiding are omitted; puff motion is a labeled source
+study. Native mechanics, matched installation and live acceptance remain pending.
+
 ## Skellington curled-hill study (not installed)
 
 [Profile GIF](../artifacts/skellington/curled-hill-study-20261126/v2/curled-hill-side.gif)
@@ -59,6 +70,17 @@ All nine full sequences and two-view active/landing contacts are reviewed.
 Actual packed head/grip direction checks distinguish up/down/front/rear and the
 neutral-air sweep; source/geometry/17 earlier clips remain exact. These show
 actor poses without native world travel, charged holding or actual collision.
+
+The recovery/throw study is under `artifacts/achilles/recovery/recovery-v1/`:
+[rising recovery](../artifacts/achilles/recovery/recovery-v1/achilles-recovery-usp-ground-side.gif),
+[grab and forward throw](../artifacts/achilles/recovery/recovery-v1/achilles-grab-chain-side.gif),
+[backward throw](../artifacts/achilles/recovery/recovery-v1/achilles-recovery-throw-b-side.gif)
+and [landing](../artifacts/achilles/recovery/recovery-v1/achilles-recovery-landing-special-side.gif).
+The source clips and front/side contacts are reviewed; packed/native/runtime
+acceptance remains separate. These show only the actor, omitting victim,
+attachment, terrain and world trajectory. The grab chain includes an authored
+GRAB_WAIT motion study; actual native GrabWait holds the terminal Pull pose.
+All32 previously reviewed clips/model/profile remain exact.
 
 ## Classic Mundo matched source
 

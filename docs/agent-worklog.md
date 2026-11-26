@@ -22,6 +22,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion source `f191410`:** uninstalled six-clip Teleport Punch/Flame Breath
+  study preserves the user's actual MK4 body/pixels/rig, old spear clips/callout.
+  Saved jagged flame prop has23faces/29vertices and a visible golden core.
+  Full93-frame packed side review and both angled breath sequences pass741-face
+  parity, repeated order and framing. Eight GIFs are reviewed/linked in
+  [previews](animation-previews.md). Native transport/weapon integration remains
+  active; [validation](scorpion-validation.md) records primary manual provenance
+  and the rejected material/white-arrow drafts. No canonical install yet.
 - **Mises first original move group `d2e2d6e`:** matched NeutralB book strike/UpB hop,
   helpless/landing source/runtime installed. Eleven source checks, twelve
   captured runtime checks, nine exact resources and boot/CRC pass. Capture
@@ -53,6 +61,11 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   original32 clips/model/profile remain exact. Source/native review and a fresh
   runtime capture are pending. Actual native hidden29/takeover counterexamples
   are retained; implementation uses package callbacks without global hooks.
+  New source/packed review passed and the matched41-clip set is installed.
+  Capture20261126-202919-696628 compiled and all22 prior runtime checks passed;
+  new checks exposed three fixture assumptions plus a real post-matrix actor
+  replacement ownership bug. Preserve its failed traces; worker corrects the
+  ownership guard and prepares a fresh capture. Do not present this ROM as passed.
   Earlier kit6003d2d and jab/tilt9286336 remain historical.
 - **Mises source `555c3a9`/`adf8065`/`736af1d`:** original corrected suit/face/book
   preserved. Rejected first foot draft and cropped/incorrect packed previews are
