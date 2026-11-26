@@ -15,6 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor,derive_profile,chain
 from scripts.blitz_pipeline import install_outputs
+from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES
 
 PACKAGE=ROOT/'extra_characters/Scorpion'
 
@@ -58,6 +59,7 @@ def run(args):
         stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_specials.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
         if args.blend:command+=['--blend',str(args.blend.resolve())]
         for name in args.runtime_update:command+=['--runtime-update',name]
+        if args.runtime_update_evidence:command+=['--runtime-update-evidence',str(args.runtime_update_evidence.resolve())]
         with (run_dir/'blender.stdout.log').open('w') as out,(run_dir/'blender.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=600,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         if result.returncode:raise RuntimeError('Matched special export failed; see '+str(run_dir))
@@ -144,5 +146,6 @@ if __name__=='__main__':
     p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
     p.add_argument('--stage-only',action='store_true')
     p.add_argument('--install-stage',type=Path,help='Validate and atomically install a complete pre-reviewed special stage')
-    p.add_argument('--runtime-update',action='append',choices=('ScorpionSpecial.asm','ScorpionFlame.asm'),default=[])
+    p.add_argument('--runtime-update',action='append',choices=RUNTIME_UPDATES,default=[])
+    p.add_argument('--runtime-update-evidence',type=Path)
     run(p.parse_args())

@@ -836,7 +836,7 @@
     "profile.json": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
     "projectile_data.asm": "f1432f1c89cffe6afe8dca4042801fb49a2c2a6c1155982924ecd910d3b5baf8",
     "README.md": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844",
-    "ScorpionSpear.asm": "c5741cf1aa69f409b2655fb33fc513f3189eeb676f7948b32222051860f50af8",
+    "ScorpionSpear.asm": "1385c26950d75254dd1fde1278c43e88c2cf20900059024ceb04db9e17880f3d",
     "additions/falcon_runtime.yaml": "e8272bfb808a68ceb1565cecbfe86f5a93047532a9925b213f32e949362c5361",
     "animations/NSP_AIR.bin": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
     "animations/NSP_GROUND.bin": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -916,5 +916,23 @@
     "old_readme_sha256": "00710d765a4999c2c9223ca1881d4d05a95e6a432268e30f93a07f755482d070",
     "current_readme_content_sha256": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844",
     "source_native_runtime_unchanged": true
-  }
+  },
+  "runtime_update_ledger": [
+    {
+      "schema": "scorpion-spear-lifecycle-reference-update-v1",
+      "file": "ScorpionSpear.asm",
+      "previous_content_sha256": "c5741cf1aa69f409b2655fb33fc513f3189eeb676f7948b32222051860f50af8",
+      "current_content_sha256": "1385c26950d75254dd1fde1278c43e88c2cf20900059024ceb04db9e17880f3d",
+      "reason": "Captured initial-frame, stale/foreign callback and native status-order lifecycle corrections; no assets or tuning changed",
+      "counterexamples": {
+        "summary_sha256": "a96f31fac831f4f7dff04c743e0d76963ac05562cef80a7c8b9dd653f96e8108",
+        "rom_sha256": "69a4677c918fcbd404192c124b811a7ca439de8c82feac3059ac3f8fc8435a1f",
+        "fixture_sha256": "5da96202d663618795e3c9ae6a35916fa3c3c694e099506a9a5e440d73299faf",
+        "tests_run": 8,
+        "failures": 12,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ]
 }

@@ -38,6 +38,13 @@ scope ScorpionSpear {
     // handle from a fighter callback. A stale old weapon removes itself safely.
     scope slot_: {
         lw v1,0x84(a0)
+        lw t0,8(v1)
+        lli t1,Character.id.SCORPION
+        bne t0,t1,_none
+        nop
+        lw t0,4(v1)
+        bne t0,a0,_none
+        nop
         lbu t0,0xD(v1)
         sltiu t1,t0,4
         beqz t1,_none
@@ -98,14 +105,32 @@ scope ScorpionSpear {
         lli a1,0xE5
     }
     scope initial_: {
+        lw t0,0x84(a0)
+        lw t1,8(t0)
+        lli t2,Character.id.SCORPION
+        bne t1,t2,_return
+        nop
+        lw t1,4(t0)
+        bne t1,a0,_return
+        nop
         addiu sp,sp,-0x28
         sw ra,0x14(sp)
         sw a0,0x18(sp)
+        sw t0,0x1C(sp)
+        sw a1,0x20(sp)
         or a2,r0,r0
         lui a3,0x3F80
         jal 0x800E6F24
         sw r0,0x10(sp)
         lw a0,0x18(sp)
+        lw t0,0x84(a0)
+        lw t1,0x1C(sp)
+        bne t0,t1,_end
+        nop
+        lw t1,0x24(t0)
+        lw t2,0x20(sp)
+        bne t1,t2,_end
+        nop
         jal slot_
         nop
         beqz v0,_flags
@@ -120,14 +145,70 @@ scope ScorpionSpear {
         sw r0,0x184(t0) // one self-transition cleanup exemption
         li t1,cleanup_
         sw t1,0xA0C(t0)
+        _end:
         lw ra,0x14(sp)
-        jr ra
         addiu sp,sp,0x28
+        _return:
+        jr ra
+        nop
+    }
+    // The registered cleanup pointer is the live cast's ownership token.
+    // Other statuses reuse these motion words; never inspect them first.
+    scope active_: {
+        lw v0,0x84(a0)
+        lw t0,8(v0)
+        lli t1,Character.id.SCORPION
+        bne t0,t1,_none
+        nop
+        lw t0,4(v0)
+        bne t0,a0,_none
+        nop
+        lw t0,0x24(v0)
+        addiu t0,t0,-0xE4
+        sltiu t0,t0,2
+        beqz t0,_none
+        nop
+        lw t0,0xA0C(v0)
+        li t1,cleanup_
+        beq t0,t1,_end
+        nop
+        _none:
+        or v0,r0,r0
+        _end:
+        jr ra
+        nop
     }
     scope main_: {
         addiu sp,sp,-0x28
         sw ra,0x14(sp)
         sw a0,0x18(sp)
+        jal active_
+        nop
+        beqz v0,_end
+        nop
+        lwc1 f4,0x78(a0)
+        mtc1 r0,f6
+        c.le.s f4,f6
+        nop
+        bc1f _positive
+        nop
+        // 17C is 0 at startup,2 after positive playback,1 after release.
+        // A valid initial0 is different from native terminal0 after playback.
+        lw t1,0x17C(v0)
+        bnez t1,_complete
+        nop
+        c.lt.s f4,f6
+        nop
+        bc1t _complete
+        nop
+        b _end
+        nop
+        _positive:
+        lw t1,0x17C(v0)
+        bnez t1,_retract
+        lli t2,2
+        sw t2,0x17C(v0)
+        _retract:
         lw t0,0x84(a0)
         lw t1,0x180(t0)
         lli t2,1
@@ -154,7 +235,8 @@ scope ScorpionSpear {
         _release:
         lw t0,0x84(a0)
         lw t1,0x17C(t0)
-        bnez t1,_end_check
+        lli t2,1
+        beq t1,t2,_end_check
         nop
         lwc1 f4,0x78(a0)
         lli t1,ScorpionMovesData.RELEASE
@@ -193,12 +275,32 @@ scope ScorpionSpear {
     }
     scope cleanup_: {
         lw t0,0x84(a0)
+        lw t1,8(t0)
+        lli t2,Character.id.SCORPION
+        bne t1,t2,_return
+        nop
+        lw t1,4(t0)
+        bne t1,a0,_return
+        nop
+        // Native SetStatus has already written NEWstatus when it calls us.
+        // Check the actual registered pointer, not the outgoing action ID.
+        lw t1,0xA0C(t0)
+        li t2,cleanup_
+        bne t1,t2,_return
+        nop
         lw t1,0x184(t0)
-        beqz t1,_interrupt
+        lli t2,1
+        bne t1,t2,_interrupt
         sw r0,0x184(t0)
+        lw t1,0x24(t0)
+        addiu t1,t1,-0xE4
+        sltiu t1,t1,2
+        beqz t1,_interrupt
+        nop
         jr ra
         nop
         _interrupt:
+        sw r0,0xA0C(t0) // consume ownership before clearing old motion words
         lbu t1,0xD(t0)
         sltiu t2,t1,4
         beqz t2,_end
@@ -212,11 +314,19 @@ scope ScorpionSpear {
         _end:
         sw r0,0x17C(t0)
         sw r0,0x180(t0)
+        _return:
         jr ra
         nop
     }
     scope physics_: {
-        lw t0,0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        or t0,v0,r0
         lw t0,0x14C(t0)
         bnez t0,_air
         nop
@@ -225,9 +335,19 @@ scope ScorpionSpear {
         _air:
         j 0x800D90E0
         nop
+        _return:
+        jr ra
+        nop
     }
     scope collision_: {
-        lw t0,0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        or t0,v0,r0
         lw t0,0x14C(t0)
         bnez t0,_air
         nop
@@ -238,15 +358,38 @@ scope ScorpionSpear {
         li a1,land_
         j 0x800DE6E4
         nop
+        _return:
+        jr ra
+        nop
     }
     scope depart_: {
-        lw a0,0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        or a0,v0,r0
         j 0x800DEEC8
+        nop
+        _return:
+        jr ra
         nop
     }
     scope land_: {
-        lw a0,0x84(a0)
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        jal active_
+        nop
+        lw ra,0x14(sp)
+        addiu sp,sp,0x20
+        beqz v0,_return
+        or a0,v0,r0
         j 0x800DEE98
+        nop
+        _return:
+        jr ra
         nop
     }
     scope fire_: {
@@ -254,6 +397,10 @@ scope ScorpionSpear {
         sw ra,0x14(sp)
         sw a0,0x18(sp)
         sw s1,0x30(sp)
+        jal active_
+        nop
+        beqz v0,_end
+        nop
         jal slot_
         nop
         beqz v0,_end

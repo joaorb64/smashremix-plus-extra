@@ -21,6 +21,7 @@ from scripts.scorpion.specials_data import build as build_specials,main_source,S
 from scripts.scorpion.audit_specials import audit
 from scripts.scorpion.verify_specials import logical_bytes,verify
 from scripts.scorpion.source_path import select_source
+from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES,update_reference
 
 
 def saved_flames(profile):
@@ -35,7 +36,8 @@ def saved_flames(profile):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--study-dir',type=Path,required=True)
     p.add_argument('--blend',type=Path);p.add_argument('--runtime-dir',type=Path);p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
-    p.add_argument('--runtime-update',action='append',choices=('ScorpionSpecial.asm','ScorpionFlame.asm'),default=[],help='Explicit bounded canonical-runtime correction; all source/native/reference guards stay strict')
+    p.add_argument('--runtime-update',action='append',choices=RUNTIME_UPDATES,default=[],help='Explicit bounded canonical-runtime correction; all other source/native/reference guards stay strict')
+    p.add_argument('--runtime-update-evidence',type=Path,help='Captured assertion-only old-ROM spear lifecycle summary, required for its reference update')
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=a.output_dir.resolve();study=a.study_dir.resolve()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared lease')
     if (folder/'report.json').exists():raise ValueError('Preserve complete previous stage')
@@ -43,7 +45,9 @@ def main():
     source=select_source(study,metadata,source_report['candidate'],explicit=a.blend)
     if sha(source)!=source_report['candidate_sha256']:raise ValueError('Source is not the reviewed matched study')
     runtime=(a.runtime_dir or PACKAGE).resolve()
-    runtime_hashes={n:sha(runtime/n) for n in ('ScorpionSpecial.asm','ScorpionFlame.asm')}
+    runtime_paths={n:runtime/n for n in ('ScorpionSpecial.asm','ScorpionFlame.asm')}
+    runtime_paths['ScorpionSpear.asm']=PACKAGE/'ScorpionSpear.asm'
+    runtime_hashes={n:sha(path) for n,path in runtime_paths.items()}
     prior=json.loads((PACKAGE/'source-manifest.json').read_text());profile=load_profile(PACKAGE/'profile.json')
     if (PACKAGE/'special-source.json').exists():verify(PACKAGE,allow_runtime_updates=a.runtime_update)
     bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);rig=bpy.data.objects['HumanoidRig'];assert_preserved(source_report['preserved_assets'])
@@ -75,7 +79,7 @@ def main():
     (folder/'authoring.json').write_text(json.dumps(audit_source,indent=2)+'\n');packed=audit(folder)
     specials,contract=build_specials(reports,packed['physical_punch'],source_report['mouth'],flame);contract['flame']['geometry']=geometry
     (folder/'moves_data.asm').write_bytes(moves);(folder/'projectile_data.asm').write_bytes(projectile);(folder/'specials_data.asm').write_bytes(specials);(folder/'flame_data.asm').write_bytes(flame_data)
-    for name in runtime_hashes:shutil.copyfile(runtime/name,folder/name)
+    for name in ('ScorpionSpecial.asm','ScorpionFlame.asm'):shutil.copyfile(runtime/name,folder/name)
     (folder/'main.asm').write_bytes(main_source((PACKAGE/'main.asm').read_text().replace('\r\n','\n')))
     bindings['gameplay']['custom_action_overrides'].update({'Up B ground/air':'Finite directional stage-colliding teleport punch recovery; owned helpless/landing',
         'Down B ground/air':'Finite original flame-breath acting with actual saved/rendered native flame puffs'})
@@ -84,6 +88,7 @@ def main():
     preservation=dict(source_report);preservation['animation_reports']={n:reports[n] for n in SLOTS};preservation['candidate']='scorpion.blend'
     changed_metadata={'main.asm','source-manifest.json','animation_sources.json','scorpion.blend'}
     preservation['preserved_package_content_sha256']=source_report.get('preserved_package_content_sha256') or {n:content_sha(PACKAGE/n) for n in source_report['canonical_package_sha256'] if n not in changed_metadata}
+    preservation=update_reference(preservation,PACKAGE,a.runtime_update,a.runtime_update_evidence)
     (folder/'special-source.json').write_text(json.dumps(preservation,indent=2)+'\n')
     outputs=('main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
         'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in ALL_SLOTS))
@@ -98,14 +103,15 @@ def main():
         reference_files={n:dict(sha256=sha(folder/n) if n in prior['source_assets'] else content_sha(folder/n),raw_stage_sha256=sha(folder/n),
             bytes=(folder/n).stat().st_size if n in prior['source_assets'] else len(logical_bytes(folder/n)),raw_source_asset=n in prior['source_assets']) for n in references},
         runtime_sources={n:content_sha(folder/n) for n in ('main.asm','ScorpionSpecial.asm','ScorpionFlame.asm','ScorpionSpear.asm','falcon_runtime.asm','config.yaml','audio_sources.json')},
+        runtime_update_ledger=preservation.get('runtime_update_ledger',[]),
         original_body_spears_callout_exact=True,original_source_baseline_sha256=source_report['baseline_scene_sha256'],signature_contract=contract,
         packed_motion_audit=dict(ground_pass=packed['ground_pass'],native_joins_pass=packed['native_joins_pass'],ground_contacts={n:r['maximum_native_difference'] for n,r in packed['ground_contacts'].items()}))
     (folder/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');outputs+=('source-manifest.json',)
-    if sha(source)!=source_report['candidate_sha256'] or any(sha(runtime/n)!=h for n,h in runtime_hashes.items()):raise ValueError('Source/runtime input changed during stage')
+    if sha(source)!=source_report['candidate_sha256'] or any(sha(runtime_paths[n])!=h for n,h in runtime_hashes.items()):raise ValueError('Source/runtime input changed during stage')
     result=dict(files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in outputs},
         reference_files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in references},
         original_body_spears_callout_exact=True,source_sha256=sha(source),new_native_clips=list(SLOTS),native_body_bytes=len(model_data),native_triangles=741,flame=flame,
-        runtime_inputs={str(runtime/n):h for n,h in runtime_hashes.items()},live_gameplay_verified=False)
+        runtime_inputs={str(runtime_paths[n]):h for n,h in runtime_hashes.items()},live_gameplay_verified=False)
     verify(folder,stage=True)
     (folder/'report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(stage=str(folder),files=len(outputs),model_bytes=len(model_data),source_sha256=sha(source),clips=len(reports),flame_radius=flame['radius'])))
 

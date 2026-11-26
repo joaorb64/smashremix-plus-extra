@@ -51,6 +51,7 @@ class ScorpionSpearCompiledTests(unittest.TestCase):
         cpu.write(O+4,V);cpu.write(O+0x84,FP);cpu.write(O+0x74,OT)
         cpu.write(FP+4,O);cpu.write(FP+8,self.own_id);cpu.write(FP+0xD,port,1)
         cpu.write(FP+0x24,0xE4);cpu.write(FP+0x44,1);cpu.float_at(O+0x78,12)
+        cpu.write(FP+0xA0C,self.label('cleanup_')) # an actual initialized live cast owns this callback
         profile=json.loads((ROOT/'extra_characters/Scorpion/profile.json').read_text())
         hand=next(j['engine_id'] for j in profile['joints'] if j['name']=='hand.R')
         cpu.write(FP+0x8E8+4*hand,H)

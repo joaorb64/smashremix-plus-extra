@@ -1,6 +1,70 @@
 # Scorpion actual MK4 source replacement validation
 
-## Current native signature group — captured verification passed
+## Current spear lifecycle correction — captured verification passed
+
+The existing Neutral B has eight new captured lifecycle regression cases,
+separate from the accepted Up/Down group below. Running them against the exact
+`20261126-210953-201873` ROM produced twelve failing subcases with **zero fixture
+errors**. A valid initial frame zero completed the cast; late Hurt callbacks
+could allocate/fire, finish or retract the new status; foreign initializers
+and callbacks changed another actor; and late cleanup interpreted a new
+status's motion union. The original logs and assertion-only summary are kept
+in that capture as `spear-lifecycle-old-rom.*` and `spear-old-rom-summary.json`.
+Three positive cases already passed: real native SetAir/SetGround with adjacent
+jump bytes intact, registered cleanup after NEWstatus is installed, and
+synchronous retract retaining the existing weapon and single callout.
+
+The bounded correction changes `ScorpionSpear.asm` only: kind/backpointer,
+owned action and registered-callback checks precede fighter work; startup zero
+is distinct from terminal zero after positive playback; and cleanup verifies
+its registered pointer before touching motion words. It consumes interrupt
+ownership while retaining the one synchronous same-status retract exemption.
+The native NEWstatus-before-cleanup ordering is asserted against the actual
+compiled stores/callback words. Native kinetics, hitbox reset and the empty
+spear moveset parser execute; resource loading and final Wait/Fall remain
+explicit fixture boundaries.
+
+The complete source scene, native body/main/profile, all three original saved
+Actions, all eight packed animation bytes, projectile geometry/tuning, authentic
+voice and new Up/Down runtime remain unchanged. Existing reviewed motion GIFs
+therefore remain the visual evidence; no new animation or live-play claim is
+made. Restaging records the old/new normalized spear hashes and exact old-ROM
+counterexample summary/fixture identities in an explicit portable reference
+ledger. Only that named pre-export runtime correction is exempted; all other
+inputs and the final stage/install remain strict. The flame generator also
+removes a redundant blank EOF without changing any display command.
+
+Fresh stage `artifacts/scorpion/exports/spear-lifecycle-stage-v1` passed and was
+installed as the complete matched set. Its `source-preservation-audit.json`
+compares all recorded inputs against checkpoint `866377a`: only spear runtime,
+the flame EOF and the declared preservation/manifest metadata differ. Seventeen
+key source/model/profile/animation/runtime/audio files also compare raw-byte
+exact to the prior captured inputs. The explicit exception still rejects real
+corruption in a spear clip, profile, callout or new-special runtime.
+
+Fresh scoped capture `artifacts/scorpion/builds/20261126-213312-530147` passes
+**all 38 captured checks**: seventeen new-special regressions, thirteen earlier
+spear checks and eight lifecycle cases. Source discovery passes 23 checks with
+38 capture-only skips; four focused reference-ledger checks pass. The fresh
+audit verifies all ten complete processed resources, all eight animation
+bindings, the exact encoded callout, canonical InputDelay and boot/CRC.
+
+- Fighter ID: `0x4D`, specific to this scoped capture.
+- ROM SHA-256: `4565835fe6fab482064473c1d45d8b2c50c2aa9a6eff2bb98309ec9f5e172fd0`.
+- Symbols SHA-256: `1f8cd3a431b9fdbf1319d3f62789fdbf69347e0a525b70471c3f0bc01a73278b`.
+- Independently recomputed CIC6103 CRC: `000709D8 / 6929CDE7`.
+- `captured-checks-corrected.json` records four successful verification groups;
+  `spear-corrected-summary.json` records the same lifecycle fixture SHA-256
+  `5da96202d663618795e3c9ae6a35916fa3c3c694e099506a9a5e440d73299faf`
+  that produced the original twelve failing subcases. Its eight cases now have
+  zero failures/errors/skips. The seventeen-special fixture remains unchanged.
+
+This validation identifies the current candidate. The earlier signature-group
+capture and its README-only metadata proof below remain historical evidence.
+Selection, spear startup/contact/miss/shield, interruption, ledges, KO/respawn,
+the Up/Down moves and complete matches still require user-operated gameplay.
+
+## Prior native signature group — captured verification passed
 
 The complete Up B / Down B matched set is now installed from
 `artifacts/scorpion/exports/specials-stage-v5`. Source remains the reviewed v3

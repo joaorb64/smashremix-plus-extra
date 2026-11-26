@@ -8,6 +8,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.specials_data import ALL_SLOTS
+from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES,validate_ledger
 
 
 def logical_bytes(path):
@@ -18,7 +19,8 @@ def logical_bytes(path):
 def verify(package,*,stage=False,allow_runtime_updates=()):
     package=Path(package);manifest=json.loads((package/'source-manifest.json').read_text());source=json.loads((package/'special-source.json').read_text())
     updates=set(allow_runtime_updates)
-    if updates-{'ScorpionSpecial.asm','ScorpionFlame.asm'} or stage and updates:raise ValueError('Only explicit canonical new-runtime refresh is allowed before export; stages remain strict')
+    if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
+    validate_ledger(source,manifest)
     if manifest['schema']!='scorpion-mk4-matched-specials-v4' or set(manifest['animations'])!=set(ALL_SLOTS):raise ValueError('Incomplete Scorpion signature set')
     if not manifest['original_body_spears_callout_exact'] or manifest['triangles']!=741:raise ValueError('Selected source contract changed')
     expected={'main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
@@ -35,6 +37,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         *manifest['source_assets'],*source['preserved_package_content_sha256']})-expected
     if set(manifest['reference_files'])!=required:raise ValueError('Missing copied profile/config/audio/source reference')
     for name,row in manifest['reference_files'].items():
+        if name in updates:
+            if not (package/name).is_file() or not (package/name).read_text().strip():raise ValueError('Missing explicit reference-runtime update')
+            continue
         path=package/name;data=path.read_bytes() if row['raw_source_asset'] else logical_bytes(path)
         if hashlib.sha256(data).hexdigest()!=row['sha256'] or len(data)!=row['bytes']:raise ValueError('Copied reference identity differs: '+name)
         if stage and sha(path)!=row['raw_stage_sha256']:raise ValueError('Fresh reference raw bytes differ: '+name)
@@ -42,6 +47,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         if name in updates:continue
         if content_sha(package/name)!=value:raise ValueError('Runtime source differs: '+name)
     for name,value in source['preserved_package_content_sha256'].items():
+        if name in updates:continue
         if content_sha(package/name)!=value:raise ValueError('Original source/spear/callout changed: '+name)
     for name,value in manifest['source_assets'].items():
         if sha(package/name)!=value:raise ValueError('Exact selected upstream asset bytes changed: '+name)

@@ -119,4 +119,3 @@ scope ScorpionFlameData {
     dw 0xD9FFFFFF,0x00020400
     dw 0xDF000000,0
 }
-

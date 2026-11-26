@@ -58,4 +58,4 @@ def build(meshes):
             if len(face)!=3 or any(type(v) is not int or not 0<=v<len(vertices) for v in face):raise ValueError('Invalid saved flame triangle')
             a,b,c=face;lines.append(f'    dw 0x{0x05000000|(a*2)<<16|(b*2)<<8|c*2:08X},0')
         lines+=['    dw 0xD9FFFFFF,0x00020400','    dw 0xDF000000,0']
-    return ('\n'.join([*lines,'}',''])+'\n').encode(),info
+    return ('\n'.join([*lines,'}'])+'\n').encode(),info
