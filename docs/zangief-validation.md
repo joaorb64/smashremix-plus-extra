@@ -139,6 +139,21 @@ pass; canonical source remains this mechanics checkpoint until review.
 A mechanics checkpoint does not close this actionable visual pass. Face/skin
 detail and remaining presentation also need refinement.
 
+Subsequent arm candidate `artifacts/zangief/refinement/arms-v6.blend` repairs
+the actual source reduction:1762 identical-position UV vertices weld at zero
+distance before reduction, preserving corner UVs/materials. Shoulder/elbow
+sections are closed source rings; concave wrist components use exact-area
+triangulation without joining components or a centroid fan. All nine native
+Actions, rest profile and packed skins remain exact. The staged2779-triangle
+model is148256B. Lariat/SPD and inherited contacts show improved connected
+arms; hip/trunks/leg gaps remain visible and the combined repair is active.
+No geometry candidate is installed. Strict coverage currently fails by2.214
+native units; candidate-only torso235/hand153 spheres cover all tested arm
+vertices, worst margin0.786native. Canonical timing/damage/group/extents remain
+unchanged until combined geometry and matched export review. Actor study GIFs
+are under `refinement/arms-v6/`. Two original cuff boundary loops per forearm
+remain recorded separately; the entire original arm is not claimed watertight.
+
 ## Build and manual gates
 
 Run `scripts/build-zangief.ps1` directly; `-SkipExport` compiles the installed

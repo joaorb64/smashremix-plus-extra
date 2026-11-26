@@ -81,7 +81,7 @@ def simplify(source,mats,ratio):
     return records
 
 
-def fitter(profile,rig):
+def fitter(profile,rig,*,with_owner_transform=False):
     target={bone.name:bone.matrix_local.translation.copy() for bone in rig.data.bones}
     convert=lambda p:Vector((p[0],p[2],p[1]))
     transforms={}
@@ -115,7 +115,7 @@ def fitter(profile,rig):
         z=pelvis.z+(point[1]+.05)/.60*(neck.z-pelvis.z)
         return Vector((point[0]*.76,point[2]*.76,z))
     def fit(point):return one(owner_for(point),point)
-    return fit
+    return (fit,one) if with_owner_transform else fit
 
 
 def make_mesh(records,profile,rig,mats):

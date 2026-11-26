@@ -2,6 +2,17 @@
 
 ## Current state
 
+- Zangief source-cut arm checkpoint: ignored arms-v6 preserves all9 native
+  Actions/profile/skins, fixes source UV-island reduction cracks and uses
+  verified closed sections/concave caps.2779tri/148256B; actual lariat/SPD and
+  inherited contact renders inspected. Arms improve; hip/trunk/leg splitting
+  remains, so `/root/mundo` continues source-derived combined-leg repair.
+  Canonical package remains the verified mechanics checkpoint. Proposed
+  torso235/hand153 extents are candidate-only; strict coverage is retained.
+  Classic Mundo calibratedv2 improves shoulders but artificial toe cuts worsen
+  legs and native export hits the existing relocation/resource guard. It stays
+  uninstalled; `/root/gengar` is testing whole-boot/cuff-pivot calibratedv3 with
+  fewer support triangles. No shared model limit is relaxed.
 - Classic Mundo fitting checkpoint: fixed-rest topologyv4/v5 remain rejected.
   Ignored calibrated-restv1 preserves the26-joint native ABI and editable
   Action curves/timing while transporting them to classic anatomy. Static,
