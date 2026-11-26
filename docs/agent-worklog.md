@@ -2,6 +2,23 @@
 
 ## Current state
 
+- Achilles source-motion checkpoint: ten owned ground/air charge/hold/release
+  and shield/one-recoil Actions preserve the actual gamekorp body/props/UV/
+  textures/native rest and original diagnostic; inherited idle is untouched.
+  Candidate `artifacts/achilles/signatures/signatures-v1.blend`, SHA23b3e1b6…,
+  has planted-foot joint drift≤2.30e−7m and active shield-front dot≥0.995628.
+  Four timed source GIFs are reviewed under `signatures-v1/achilles-*.gif`.
+  Strict stage `exports/20261126-184332-766465/staged` preserves165520B/2383tri
+  model f315b7b4…; actual packed spear/shield surfaces stay inside native volumes
+  at both facings/default+optional sizes, and boot delta≤1.1362native. Runtime/
+  registration/compiled checks remain pending; `/root/mundo` freezes the kit
+  before parent installation/build, then continues the requested spear A group.
+  `/root/gengar` owns the Skellington study: all65 original Actions/assets and
+  exact saved actor re-export pass,11,224 actual prop vertex samples differ by
+  ≤0.500002native units. Its separate71512B prop/private4104B actor-buffer route
+  preserves the nearly full247808B model. Contact views are reviewed; full60tick
+  study render is running. It remains an uninstalled thin-ribbon feasibility
+  study with explicit foot/camera/native-facing/cleanup constraints.
 - Cú Chulainn's bounded user-requested two-pass visual task is complete offline
   and returns character ownership to the queue after checkpoint. Applied blond
   warrior scene057af692… and6216tri/244256B native modelbe50fa6f… preserve all12
