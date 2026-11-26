@@ -94,4 +94,5 @@ if __name__=='__main__':
     p.add_argument('--create',action='store_true')
     p.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved candidate')
     p.add_argument('--refine-bonesaw',action='store_true',help='Refine only saved ground/air throws in a preserved candidate')
+    p.add_argument('--source-blend',type=Path,help='Install an explicitly reviewed classic visual candidate; preserve native motion/mechanics')
     run(p.parse_args())

@@ -17,9 +17,12 @@ from scripts.drmundo.signature_data import SLOTS,move_data,projectile_bytes,arti
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--donor',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);package=ROOT/'extra_characters/DrMundo'
     source=Path(bpy.data.filepath);before=hashlib.sha256(source.read_bytes()).hexdigest()
-    profile=load_profile(package/'profile.json');rig=bpy.data.objects['HumanoidRig']
+    if args.profile.resolve()!=(package/'profile.json').resolve() and not args.output.resolve().is_relative_to((ROOT/'artifacts/drmundo').resolve()):
+        raise ValueError('Noncanonical-profile feasibility exports must remain ignored')
+    profile=load_profile(args.profile);rig=bpy.data.objects['HumanoidRig']
     imported=json.loads(bpy.context.scene['mundo_import_report'])
     main,model,report=export_model(profile,rig,(args.donor/'main.bin').read_bytes(),(args.donor/'character.bin').read_bytes())
     main,requests,residency=append_bullet_dependency(profile,main)
@@ -41,9 +44,12 @@ def main():
            'moves_data.asm':move_data(clips),'main_reqlist.txt':requests,'character_reqlist.txt':character_requests,
            'drmundo.blend':source.read_bytes()}
     if len(model)>256000:raise ValueError('Mundo actual-source model exceeds working budget')
-    manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch15.8 SKN geometry and diffuse textures',
-        source_lock_sha256=hashlib.sha256((ROOT/'scripts/drmundo/source-lock.json').read_bytes()).hexdigest(),
-        blend_sha256=before,profile_sha256=hashlib.sha256((package/'profile.json').read_bytes()).hexdigest(),
+    classic=imported.get('source_variant')=='classic-11.11'
+    lock=ROOT/'scripts/drmundo'/('classic-source-lock.json' if classic else 'source-lock.json')
+    manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch'+('11.11 classic pre-rework' if classic else '15.8')+' SKN geometry and diffuse textures',
+        source_variant='classic-11.11' if classic else 'modern-15.8',
+        source_lock_sha256=hashlib.sha256(lock.read_bytes()).hexdigest(),
+        blend_sha256=before,profile_sha256=hashlib.sha256(args.profile.read_bytes()).hexdigest(),
         main_sha256=hashlib.sha256(main).hexdigest(),character_sha256=hashlib.sha256(model).hexdigest(),
         triangles=report['triangles'],model_bytes=len(model),import_report=imported,
         custom_cleaver_implemented=True,custom_regeneration_implemented=True,live_gameplay_verified=False,

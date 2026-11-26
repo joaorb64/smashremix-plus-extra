@@ -87,7 +87,10 @@ class DrMundoPackageTests(unittest.TestCase):
         self.assertGreater(span[0],150);self.assertGreater(span[1],40)
         self.assertLess(span[2],span[0]/10)
         self.assertTrue(all(abs(a+b)<=1 for a,b in zip(low,high)))
-        self.assertEqual(len(triangles),117)
+        manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+        expected=86 if manifest.get('source_variant')=='classic-11.11' else 117
+        self.assertEqual(len(triangles),expected)
+        self.assertEqual(len(triangles),manifest['projectile_source']['actual_fitted_weapon_faces'])
         radius=decode_wpattributes_bitfields(data)['size']//2
         self.assertGreaterEqual(radius,max(math.sqrt(sum(v*v for v in p)) for p in points))
         top,center,bottom,width=struct.unpack_from('>hhhh',data,0x1c)

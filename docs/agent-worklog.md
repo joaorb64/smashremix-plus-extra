@@ -2,6 +2,16 @@
 
 ## Current state
 
+- Classic Mundo fitting checkpoint: fixed-rest topologyv4/v5 remain rejected.
+  Ignored calibrated-restv1 preserves the26-joint native ABI and editable
+  Action curves/timing while transporting them to classic anatomy. Static,
+  ground/air throw and idle studies are inspected; inherited four-clip review
+  improves leg coherence but still exposes shoulder/collar gaps. Native probe
+  fits3857tri/189856B. Original canonical scene/profile remain unchanged.
+  `/root/gengar` continues source-axis cuts/verified overlap support, then full
+ 152-resource inherited retarget/entry/item review before any installation.
+  `/root/mundo` continues Zangief's coherent-source cut repair after mechanics
+  checkpoint `fd0d90f`; shared throw restoration is checkpoint `df54699`.
 - Active queue review, November 26: `/root/mundo` owns Zangief's real native
   SPD/Double Lariat pass and subsequent acquired-mesh joint repair.
   Corrected matched export `20261126-153501-396993` passes exact packed

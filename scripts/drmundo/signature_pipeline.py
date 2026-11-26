@@ -28,9 +28,13 @@ def run(args):
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,creationflags=flags,timeout=600)
         if result.returncode:raise RuntimeError(f'DrMundo {name} failed; see {folder}')
-    source=PACKAGE/'drmundo.blend'
+    canonical=PACKAGE/'drmundo.blend'
+    selected=getattr(args,'source_blend',None)
+    source=selected.resolve() if selected else canonical
+    if not source.is_file():raise FileNotFoundError(source)
     refine=getattr(args,'refine_bonesaw',False)
-    if refine and args.author_signatures:raise ValueError('Choose authoring or throw refinement')
+    if sum(bool(v) for v in (refine,args.author_signatures,selected))>1:
+        raise ValueError('Choose one reviewed source, authoring, or throw refinement')
     if args.author_signatures or refine:
         candidate=folder/'drmundo-signatures.blend'
         author='refine_bonesaw.py' if refine else 'author_signatures.py'
@@ -52,6 +56,15 @@ def run(args):
             # Generated text hashes normalize Git's line endings.
             if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,(PACKAGE/name).read_bytes()):
                 raise ValueError('Throw refinement changed unrelated resource: '+name)
+    if selected:
+        manifest=json.loads((stage/'source-manifest.json').read_text())
+        if manifest.get('source_variant')!='classic-11.11':raise ValueError('Reviewed replacement must identify classic source')
+        # Geometry/prop may change; all installed motion and move timing must
+        # remain exactly the latest refined set, including both ground/air throws.
+        preserved=('moves_data.asm',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))
+        for name in preserved:
+            if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,(PACKAGE/name).read_bytes()):
+                raise ValueError('Classic visual replacement changed installed motion/mechanics: '+name)
     install_outputs(stage,PACKAGE,expected)
     print(json.dumps(dict(character='DrMundo',status='signatures_exported_gameplay_unverified',evidence=str(folder),
                          source_sha256=before,model_sha256=report['character_sha256']),indent=2))

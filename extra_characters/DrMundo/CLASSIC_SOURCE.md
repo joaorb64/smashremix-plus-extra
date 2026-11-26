@@ -64,3 +64,19 @@ change with the genuine classic cleaver. Release14, duration46, speed65,
 lifetime70, damage10, dosage healing and runtime/audio callbacks stay unchanged.
 Build/offline evidence remains separate from the user's manual gameplay and
 visual acceptance.
+
+The subsequent topologyv4/v5 candidates also failed inherited motion review;
+they remain uninstalled. Their source area/UV partition checks pass, and the
+v4 native budget probe fits at4706 triangles/214432B, but those checks do not
+establish coherent movement. A separately named calibrated-rest feasibility
+candidate preserves the native26 IDs/hierarchy/helper ABI, original editable
+curves/markers/timing and byte-exact original profile copy. It deliberately
+retargets the six native Action payloads to measured classic joint positions.
+The source silhouette and short legs now read correctly, and ground/air throws
+remain readable; shoulder/collar seams still need source cut/overlap work.
+The candidate native probe fits at3857 triangles/189856B. Canonical modern
+scene/profile are unchanged. Before any calibrated installation, all152 unique
+inherited animation resources (204 valid routes), entry/menu/item compatibility
+and matched native model/animation/move data require their own review/export.
+Evidence: `artifacts/drmundo/classic-11.11/calibrated-rest-v1/`, including
+`classic-{throw,air-throw,idle}-study.gif` and `rest-proposal.json`.
