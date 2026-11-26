@@ -16,6 +16,7 @@ from blitz_mips import CompiledRom,Mips,symbols
 from scripts.blitz_humanoid.profile import chain,target
 from scripts.drmundo.verify_animation_heap import NativeRom
 from smashremix_extra.character import hud_icons
+from scripts.drmundo.recovery_data import RECOVERY
 
 
 def expected_body_with_identity(package):
@@ -114,7 +115,8 @@ def verify(rom_path,symbol_path,package):
         if main[field:field+36]!=package_main[field:field+36]:raise ValueError('Actual compiled source body hurtbox differs from reviewed coverage')
     definitions={name:int(value,16) for name,value in re.findall(r'^\s*constant DRMUNDO_ANIM_([A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',
         (rom_path.parent/'File.asm').read_text(),re.M)}
-    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}
+    recovery=bool(manifest.get('own_recovery'))
+    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -137,7 +139,9 @@ def verify(rom_path,symbol_path,package):
     captain_struct=struct.unpack_from('>I',original,0x92610+7*4)[0]
     captain_action=struct.unpack_from('>I',original,0xa6f40+7*4)[0]
     own={}
-    for action,name in ((0xa,'IDLE'),(0xe4,'BONESAW_GROUND'),(0xe5,'BONESAW_AIR'),(0xe6,'DOSAGE_GROUND'),(0xe7,'DOSAGE_AIR')):
+    owned_actions=[(0xa,'IDLE'),(0xe4,'BONESAW_GROUND'),(0xe5,'BONESAW_AIR'),(0xe6,'DOSAGE_GROUND'),(0xe7,'DOSAGE_AIR')]
+    if recovery:owned_actions.extend(((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL')))
+    for action,name in owned_actions:
         offset=0xa45d8+action*20 if action<0xdc else old.offset(captain_action)+(action-0xdc)*20
         parameter=struct.unpack_from('>H',original,offset)[0]>>6;own[parameter]=name
     compiled_files={};routes=[]
@@ -150,7 +154,7 @@ def verify(rom_path,symbol_path,package):
         if resource not in compiled_files:compiled_files[resource]=bytes(table[resource].extract('data'))
         if compiled_files[resource]!=expected.read_bytes():raise ValueError('Actual compiled animation route differs: '+str(route))
         if name:
-            expected_flags=1;expected_command=route['command'] if name=='IDLE' else labels['DrMundoSpecials.empty_moveset']
+            expected_flags=1;expected_command=(labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'else labels['DrMundoSpecials.empty_moveset'])
         else:expected_flags=route['flags'];expected_command=route['command']
         if (command,flags)!=(expected_command,expected_flags):raise ValueError('Native animation commands/format/hidden flags changed: '+str(route))
         routes.append(dict(kind=route['kind'],index=route['index'],compiled_resource=resource,source_resource=route['resource'],owned_override=name,flags=flags))
@@ -162,7 +166,25 @@ def verify(rom_path,symbol_path,package):
         action=0xdc+offset//20
         before=old.block(captain_action+offset,20);after=rom.block(unique+offset,20)
         if before!=after:changed.append(action)
-    if set(changed)-{0xe4,0xe5,0xe6,0xe7}:raise ValueError('Unrelated inherited action callbacks changed')
+    if set(changed)-({0xe4,0xe5,0xe6,0xe7}|({0xEB,0xEE}if recovery else set())):raise ValueError('Unrelated inherited action callbacks changed')
+    if recovery:
+        for action in (0xEB,0xEE):
+            address=unique+(action-0xDC)*20
+            if [rom.word(address+i*4)for i in range(1,5)]!=[labels['DrMundoRecovery.main_'],0,labels['DrMundoRecovery.physics_'],labels['DrMundoRecovery.map_']]:raise ValueError('Owned physical recovery callbacks missing')
+        for table_name,routine in [('ground_usp','ground_'),('air_usp','air_')]:
+            if rom.word(labels['Character.'+table_name+'.table']+fighter*4)!=labels['DrMundoRecovery.'+routine]:raise ValueError('Owned recovery input dispatch missing')
+    processed=[];capture_dir=rom_path.parent
+    if recovery:
+        if not (capture_dir/'source-inputs').is_dir()or not (capture_dir/'package').is_dir():raise ValueError('Recovery capture must own raw and processed source inputs')
+        if hashlib.sha256((package/'source-manifest.json').read_bytes()).hexdigest()!=capture['source_manifest_sha256']:raise ValueError('Captured recovery source manifest differs')
+        ids={n:int(v,16)for n,v in re.findall(r'^\s*constant\s+(DRMUNDO_[A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',(capture_dir/'File.asm').read_text(),re.M)}
+        expected={'DRMUNDO_MAIN':'main.bin','DRMUNDO_CHARACTER':'character.bin','DRMUNDO_FILE_BONESAW':'bonesaw.bin','DRMUNDO_SHIELD_POSE':'shield_pose.bin',
+            **{'DRMUNDO_ANIM_'+n:'animations/'+n+'.bin'for n in expected_names}}
+        if set(ids)!=set(expected):raise ValueError('Actual captured172resource inventory differs')
+        for n,path in expected.items():
+            actual=bytes(table[ids[n]].extract('data'));reference=(capture_dir/'package'/path).read_bytes()
+            if actual!=reference:raise ValueError('Actual injected resource differs from own captured processed input: '+n)
+            processed.append(dict(name=n,file_id=ids[n],bytes=len(actual),sha256=hashlib.sha256(actual).hexdigest()))
     # Run actual compiled fire_ and inspect the unscaled point before the real
     # joint transform service; apply both facing transforms and existing size.
     local=manifest['projectile_source']['native_hand_local_muzzle'];muzzles=[]
@@ -192,6 +214,7 @@ def verify(rom_path,symbol_path,package):
         all9shield_external_references_own_resource=True,actual_ftdata_attribute_offset=attrs,actual_default_size=size,
         actual_main_load_closure_contains_owned_cleaver=True,
         changed_unique_actions=changed,unrelated_callbacks_preserved=True,actual_compiled_muzzle_samples=muzzles,
+        own_recovery=recovery,processed_owned_resources=processed,deliberate_recovery_motion_overrides=list(RECOVERY)if recovery else [],
         complete_actual_native_wp_constructor=constructors,
         callback_has_no_extra_weapon_scale=True,native_mechanics_preserved=True,live_gameplay_verified=False)
 
@@ -199,7 +222,8 @@ def verify(rom_path,symbol_path,package):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     for name in ('rom','symbols','output'):ap.add_argument('--'+name,type=Path,required=True)
-    ap.add_argument('--package',type=Path,default=ROOT/'extra_characters/DrMundo');a=ap.parse_args()
+    ap.add_argument('--package',type=Path);a=ap.parse_args()
+    if a.package is None:a.package=a.rom.parent/'source-inputs'if (a.rom.parent/'source-inputs').is_dir()else ROOT/'extra_characters/DrMundo'
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing heavy_resource.py lease for captured resource checks')
     result=verify(a.rom,a.symbols,a.package);a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ('routes','actual_compiled_muzzle_samples')}))

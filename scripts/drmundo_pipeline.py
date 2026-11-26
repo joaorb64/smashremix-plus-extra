@@ -95,4 +95,14 @@ if __name__=='__main__':
     p.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved candidate')
     p.add_argument('--refine-bonesaw',action='store_true',help='Refine only saved ground/air throws in a preserved candidate')
     p.add_argument('--source-blend',type=Path,help='Install an explicitly reviewed classic visual candidate; preserve native motion/mechanics')
-    run(p.parse_args())
+    p.add_argument('--stage-only',action='store_true',help='Export/strictly validate a candidate without installation')
+    p.add_argument('--install-staged',type=Path,help='Install an explicitly reviewed matched recovery stage')
+    args=p.parse_args()
+    if args.install_staged:
+        import os
+        if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared heavy lease')
+        if args.source_blend or args.create or args.stage_only or args.author_signatures or args.refine_bonesaw:raise ValueError('Choose export or reviewed install')
+        from scripts.drmundo.recovery_stage import validate
+        report=validate(args.install_staged);install_outputs(args.install_staged,PACKAGE,tuple(report['files']))
+        print(json.dumps(dict(stage=str(args.install_staged),installed=True,files=len(report['files']))))
+    else:run(args)

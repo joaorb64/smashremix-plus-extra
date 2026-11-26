@@ -16,6 +16,7 @@ from scripts.blitz_humanoid.export_model import export_model
 from scripts.blitz_humanoid.export_animation import export_action
 from scripts.humanoid.neutral_special import append_bullet_dependency
 from scripts.drmundo.signature_data import SLOTS,move_data,projectile_bytes,artifact_digest,align_projectile_source
+from scripts.drmundo.recovery_data import RECOVERY,BASELINE_MODEL,BASELINE_PROFILE,move_data as recovery_moves
 
 
 def main():
@@ -28,16 +29,27 @@ def main():
     profile=load_profile(args.profile);rig=bpy.data.objects['HumanoidRig']
     imported=json.loads(bpy.context.scene['mundo_import_report'])
     classic=imported.get('source_variant')=='classic-11.11'
+    recovery=json.loads(bpy.context.scene['mundo_recovery_authoring'])if 'mundo_recovery_authoring'in bpy.context.scene else None
+    if recovery:
+        from scripts.drmundo.source_contract import snapshot,compare
+        original=json.loads(bpy.context.scene['mundo_recovery_original_source_contract'])
+        if hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=recovery['original_source_contract_sha256']:raise ValueError('Original classic full source contract changed')
+        differences=compare(original,snapshot())
+        if differences:raise ValueError('Original classic source/shaders/Actions differ: '+json.dumps(differences))
+        if not classic or hashlib.sha256(args.profile.read_bytes()).hexdigest()!=BASELINE_PROFILE:raise ValueError('Recovery requires exact classic calibrated profile')
     main,model,report=export_model(profile,rig,(args.donor/'main.bin').read_bytes(),(args.donor/'character.bin').read_bytes())
     main,requests,residency=append_bullet_dependency(profile,main)
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0] if classic else 1.0
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid actual fighter-size factor')
     animations={};clips={}
-    for slot in ('IDLE',*SLOTS):
+    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ())):
         action=bpy.data.actions['DRMUNDO_'+slot]
-        payload,detail=export_action(profile,rig,action,loop=slot=='IDLE')
+        payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False)))
         animations['animations/'+slot+'.bin']=payload
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
+        if recovery:
+            expected=recovery['original_native_clips'][slot]if slot in recovery['original_native_clips']else recovery['actions'][slot]['sha256']
+            if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Preserved/new recovery native clip differs: '+slot)
     projectile=bpy.data.objects['DrMundoBonesawSource'];mesh=projectile.data
     colors=mesh.color_attributes['SourceDiffuse']
     triangles=[]
@@ -63,6 +75,25 @@ def main():
            'moves_data.asm':move_data(clips),'main_reqlist.txt':requests,'character_reqlist.txt':character_requests,
            'drmundo.blend':source.read_bytes()}
     if classic:files['cleaver_visual.asm']=visual
+    recovery_geometry=None
+    if recovery:
+        if hashlib.sha256(model).hexdigest()!=BASELINE_MODEL:raise ValueError('Recovery changed actual classic body/texture bytes')
+        obj=bpy.data.objects['DrMundo_Riot_import'];attribute=obj.data.attributes['ClassicSourceWeapon']
+        from scripts.blitz_humanoid.rig import runtime_world_matrices
+        to_hand=runtime_world_matrices(profile)[12].inverted()@Matrix(profile['authoring_to_runtime']).to_4x4()
+        weapon_triangles=[[tuple(round(v)for v in to_hand@obj.data.vertices[i].co)for i in poly.vertices]for poly in obj.data.polygons if attribute.data[poly.index].value]
+        args.output.mkdir(parents=True,exist_ok=True);proof={}
+        # Native main is re-patched by the strict classic bundler below. Its
+        # frozen canonical version supplies those exact eleven measured boxes.
+        native_main=(package/'main.bin').read_bytes()
+        for name,payload in {'main.bin':main,'character.bin':model,**animations,'native-reference-main.bin':native_main}.items():
+            path=args.output/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(payload)
+        proof.update(native_attribute_reference_main_sha256=hashlib.sha256(native_main).hexdigest(),source_weapon_triangles=weapon_triangles)
+        from scripts.drmundo.native_recovery import geometry
+        try:recovery_geometry=geometry(profile,native_main,model,{s:animations['animations/'+s+'.bin']for s in clips},weapon_triangles,proof,len(triangles))
+        finally:(args.output/'native-recovery-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
+        recovery_geometry['native_attribute_main_sha256']=hashlib.sha256(native_main).hexdigest()
+        files['recovery_data.asm']=recovery_moves(clips,recovery_geometry)
     if len(model)>256000:raise ValueError('Mundo actual-source model exceeds working budget')
     lock=ROOT/'scripts/drmundo'/('classic-source-lock.json' if classic else 'source-lock.json')
     manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch'+('11.11 classic pre-rework' if classic else '15.8')+' SKN geometry and diffuse textures',
@@ -75,6 +106,7 @@ def main():
         projectile_source=dict(actual_fitted_weapon_faces=len(triangles),diffuse_mode='sampled source vertex colors',
                                **projectile_alignment),
         animations=clips,projectile_residency=residency,
+        own_recovery=bool(recovery),recovery_authoring=recovery,recovery_geometry=recovery_geometry,
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()

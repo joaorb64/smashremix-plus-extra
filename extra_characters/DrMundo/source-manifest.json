@@ -1,9 +1,9 @@
 {
-  "schema": "drmundo-classic-matched-source-v3",
+  "schema": "drmundo-classic-recovery-source-v1",
   "source": "Riot League of Legends patch11.11 classic pre-rework SKN geometry and diffuse textures",
   "source_variant": "classic-11.11",
   "source_lock_sha256": "00e55681d6e0250b2e781b8d7d1e8c36a60fe994021a7459233ab6f257fa3801",
-  "blend_sha256": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
+  "blend_sha256": "ba1d3dbf27b28c49bdeb182dabbfe06aae943fbc1e99fb4511e90f89e63d8555",
   "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
   "main_sha256": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
   "character_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
@@ -423,6 +423,138 @@
           150
         ]
       ]
+    },
+    "USP_GROUND": {
+      "action": "DRMUNDO_USP_GROUND",
+      "report": {
+        "action": "DRMUNDO_USP_GROUND",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4344,
+        "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.109344482421875
+      },
+      "markers": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ]
+    },
+    "USP_AIR": {
+      "action": "DRMUNDO_USP_AIR",
+      "report": {
+        "action": "DRMUNDO_USP_AIR",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4344,
+        "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.109344482421875
+      },
+      "markers": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ]
+    },
+    "FALL_SPECIAL": {
+      "action": "DRMUNDO_FALL_SPECIAL",
+      "report": {
+        "action": "DRMUNDO_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.10333251953125
+      },
+      "markers": [
+        [
+          "END",
+          24
+        ]
+      ]
+    },
+    "LANDING_SPECIAL": {
+      "action": "DRMUNDO_LANDING_SPECIAL",
+      "report": {
+        "action": "DRMUNDO_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 22.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 22,
+        "source_duration_ticks": 22.0,
+        "retimed": false,
+        "samples": 23,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3380,
+        "sha256": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.12420654296875
+      },
+      "markers": [
+        [
+          "END",
+          22
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ]
     }
   },
   "projectile_residency": {
@@ -432,15 +564,673 @@
     "dependency_index": 77,
     "dependency_count": 78
   },
+  "own_recovery": true,
+  "recovery_authoring": {
+    "source": "C:\\Users\\jack\\smashremix-plus-extra\\extra_characters\\DrMundo\\drmundo.blend",
+    "source_sha256": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
+    "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+    "model_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+    "baseline191_files": {
+      "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
+      "animation_sources.json": "918d3dbbb9894ac9ae5ca22af697479be28bc88f1c2b1726e08a53d54e6410d3",
+      "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "animations/IDLE.bin": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "animations/NATIVE_01AD.bin": "140ebca73a1ca1bd59d56023c24c51092ce37391c718dd04c226931718af7edd",
+      "animations/NATIVE_01AE.bin": "6f4421dc5444d46b52293a1f93c46fc6741b32c7f86b38dd46f65cc66e5f0f15",
+      "animations/NATIVE_01AF.bin": "2cd054c24eada0b7d4fdd0ef5a32ed8aa167ca0c1e0ac389755e2964bffc36fa",
+      "animations/NATIVE_01B0.bin": "6bc595297ffdd93635ce1366b52976519d593e68d1bfc1431f3f80415a860077",
+      "animations/NATIVE_01B1.bin": "1cdf103332163da550f700cb10e8df1efbbe2177375c4041e9569d38b9db180f",
+      "animations/NATIVE_01B2.bin": "740647c6e27497c69612a0c794ebe67031b7d151e5c02bc1df158d2cad1162e6",
+      "animations/NATIVE_01B3.bin": "82f913f665060777593edcefbbc39cc71d75aba42317013b983545237f6d948b",
+      "animations/NATIVE_05E8.bin": "a04f4f673a5a1b248016c828ee4a2e4aa70cfaeab35c6f4aaadbf8a22aed6f14",
+      "animations/NATIVE_05E9.bin": "e54b47d21c0c107691ec82d6ae99a86e744f54881fbaea68366ae394459b62f0",
+      "animations/NATIVE_05EA.bin": "ca7e8cbf2caadd18f1506612b2b27fbd67f2ef985e5296d713327db4bda6c16c",
+      "animations/NATIVE_05EB.bin": "a475c7a6694b42ce1393481847a4e484f0cfdd06f6dcac03fc69cb96a5785a20",
+      "animations/NATIVE_05EC.bin": "7bf4d554167d5803894727f71f8c0cda2441d7b54f74fead2a77c9558b87ad8b",
+      "animations/NATIVE_05ED.bin": "fa91b38ec09f6e2f4b18a46972f5f4829bbe6752f793456c64314fdd392b974d",
+      "animations/NATIVE_05EE.bin": "93cd1eb67edf7efad3c91932dcc5e2fd44fef5d1f99162ff9f7128bac6f55ca2",
+      "animations/NATIVE_05EF.bin": "ac725d8e516c044232237e672f032c89ce5937237f3799d0d606fc779d58d92f",
+      "animations/NATIVE_05F0.bin": "60b095c8c5c1da704396ec2fa58c8b9db9ff76200a3a9ddd8f6946467c5602e0",
+      "animations/NATIVE_05F1.bin": "8ed86d8bfc3d464ae873d65ecf27e93d40646954a4a164f442230bc508096a2e",
+      "animations/NATIVE_05F2.bin": "2632ff6159c7546855c06a1444d672c866c6d920771e9d412151902b9e843600",
+      "animations/NATIVE_05F3.bin": "f95f020b1ef57e08656aaeeb269033a7ae711313392fa98bc20d020c4bc89bc8",
+      "animations/NATIVE_05F4.bin": "81504055f18384e335461cb8e081688c93d42e0b5b6e5f363b75cfc6aca47b10",
+      "animations/NATIVE_05F5.bin": "6828c89a4f21b1f1470e99fc08c4998c15d7f4ce9a86fb987a987a512b9a5378",
+      "animations/NATIVE_05F6.bin": "47a5b88ec2dfc8ab38e62000d35d04a5ac5a7a06a8b7913eab766c9f368e2875",
+      "animations/NATIVE_05F7.bin": "11cf862ed618353977195235ff2f60afb32c64d6c41b71c27604a654be6f5f2d",
+      "animations/NATIVE_05F8.bin": "f0d90663f63185584c240c1aaf6329b102108c40b50ee156be366285efaf5d7a",
+      "animations/NATIVE_05F9.bin": "c50d65c358c6a6a5ac0c4967883e80b586a0d21ce4418b048216e9018fab3e19",
+      "animations/NATIVE_05FA.bin": "f0d620984e36b2737a2c6f0ebeddc3ad40808f327ac0a0910d71d8a7ea9ddd70",
+      "animations/NATIVE_05FB.bin": "79b1a54708593b3f98339b2c1361ae226076e9a304d37cb1f0e343d611bbfff2",
+      "animations/NATIVE_05FC.bin": "d3ca4533048077b7001adb878dd322934faf3fcaa0199e5412b9a3d04e2da4d6",
+      "animations/NATIVE_05FD.bin": "09c1443e6dcbb3f6e24cf1df519f058133553cfa83c761a5f309e19c6e21c21c",
+      "animations/NATIVE_05FE.bin": "a95715b4ffb3efe0d936ff7f2561fb0c74397a07369c321327177725f6788704",
+      "animations/NATIVE_05FF.bin": "7a9be71e3df97e495e07b1e9cf1197c3dc7fbe603ad6f84c8030fa27280141f3",
+      "animations/NATIVE_0600.bin": "9e911394508c3eee87c1b7994e2a5cf49982fb3b2a41a55fa99e72b8b1c6f456",
+      "animations/NATIVE_0601.bin": "3855d101075db58c301010732d844b477a8d9bba31113ffc9eb511b2b7fa4c08",
+      "animations/NATIVE_0602.bin": "984b77ee40ef5c23bc1d7904426ce52980d92d352b8f1fc9cb783f6d4dbfd153",
+      "animations/NATIVE_0603.bin": "fdc7c239c9a15c6ff673681ceaa1f84aec2a00dc0f674a7284683b4bf8f86d14",
+      "animations/NATIVE_0604.bin": "4775d7843d212d844c3fd48ec02680d2b0cdc590289d31fc74cf3454e3b5e3b3",
+      "animations/NATIVE_0605.bin": "bb0086a938c028a0a080e0b5bf2e4f7bc8381c421a177b356f6f5269dddc01ad",
+      "animations/NATIVE_0606.bin": "a8c957ed5220f82e0855e5f0b9c01e56ca3277e72793d72d92253481413b676a",
+      "animations/NATIVE_0607.bin": "52cf4f70a7c0138d2bb4d46fb59a56637ecdb4ec4ed4032f09124d7a319fb89c",
+      "animations/NATIVE_0608.bin": "991642d1b7ce12a274177f4e6ed280b17fa33684a2ecb8f70bbf1738187d6b31",
+      "animations/NATIVE_0609.bin": "2d46ab32dfc289d546d19e666dfae499030c073f6ad8d28380436261d241e927",
+      "animations/NATIVE_060A.bin": "fc03a72734bc5b8820cb339ea4f9dbd562b5b64d125a20a4cd54af43a1ee9210",
+      "animations/NATIVE_060B.bin": "f5a97946a1b7f9d4cbe21f17d6bfdd2a61457e5403a84c6197ec6433c9c6b72c",
+      "animations/NATIVE_060C.bin": "16e4feb098efd866edf8d347d59e3e35ac326fa4383bfb5aba3586663d23497d",
+      "animations/NATIVE_060D.bin": "5c5abaf93c394442f3d499f18e7978626adea2537bbad110c742f0c11e64131d",
+      "animations/NATIVE_060E.bin": "9ace13778d562ce09d08a7f88545d87cf4177010f84ec9036dde73f478c20de5",
+      "animations/NATIVE_060F.bin": "a6541530a90b8913e8bf6c89ac9c8762411277930a37d4ccbe0324c3f3b71a93",
+      "animations/NATIVE_0610.bin": "04bf7b7cdfcd8b036ec5ee6965abb84a068547227c4ecbe483ce1eb1db14835c",
+      "animations/NATIVE_0611.bin": "086ccb559f2cbdafa6a3fb08a9b538a54e1273a4976f759150068edc6d2786be",
+      "animations/NATIVE_0612.bin": "c6711f9098e745b47887d89c66af2a0e450a860fb342793e58d6178b3c3eb719",
+      "animations/NATIVE_0613.bin": "148533715038a52cb3c9ccb76a40eda56ee1b9a854b2eb7dba71191d2efd11d4",
+      "animations/NATIVE_0614.bin": "3b6258797227381cdf4453f108560a2e53e7c654664566c1cad63754d1b6795f",
+      "animations/NATIVE_0615.bin": "8bc92aa8efc9ff8129be6b8492de96e26997f17fbb482dc0e13421e13351084d",
+      "animations/NATIVE_0616.bin": "d11ae027cfbf2236d46ab289af52d9972d21f2f750f20a516c2b9f38158281be",
+      "animations/NATIVE_0617.bin": "6f9a0eadc079fadaed526c24df77a029165eaf5caa62c9e23e5de913cc4c4c73",
+      "animations/NATIVE_0618.bin": "7fdfe4cec88f75510c86983e9a23cb67a1e82cfd61e99f13d60d63d9991cdf5a",
+      "animations/NATIVE_0619.bin": "c8a809e4c42b3e3b2ce91e0e09055fb3354780066f9c7c7ee72cd3dbcd2ec794",
+      "animations/NATIVE_061A.bin": "75ff598daf802b9a1ce646a226a2c408199b7ded85041998cbebd2e1a579009a",
+      "animations/NATIVE_061B.bin": "bf07a5e49915be30c1949397c3518ddeca44891d9dd4a3c8df2fcf7b02f251d3",
+      "animations/NATIVE_061C.bin": "9016a1b70e76b9acb8fbda403caec917c9771da9622e2f8cb745e16d22745da8",
+      "animations/NATIVE_061D.bin": "5ef45ac590480a2e205cc2cd1b83b931debb883a56c826d967ddfc1fd8502cdb",
+      "animations/NATIVE_061E.bin": "c6be3ebeb2357a028f5059baf66e1ee291206f0be8ae8c19fb7987b71d48d474",
+      "animations/NATIVE_061F.bin": "a9f749787bd61acf3e5811e232dc1b6023fb50c4388510285302a6964d705287",
+      "animations/NATIVE_0620.bin": "7fe6319eda591219a2254c29d40a097d6dcdd6a99ad6c69b8ea207ed0c65460e",
+      "animations/NATIVE_0621.bin": "ead4e6516abf591c3a76d09fbcddf265a0ba5a6e17c1d9c782d2e6683b43c302",
+      "animations/NATIVE_0622.bin": "d765e338ed76193656ca0bc5f5a8a045a8249109495a2b0e06eae12aa8c838d4",
+      "animations/NATIVE_0623.bin": "42d6e8f3fc509813e5167c3c9db230c8113827201534b51a7066ca3aa5b41843",
+      "animations/NATIVE_0624.bin": "b7f33d5c81d6c968013251e55d4f679a12047f74efd0cd1f4f299c5984919429",
+      "animations/NATIVE_0625.bin": "a8daa86c55e0813a169d2b4aff68ab99f3b4c47dd292f8b1db332d6dd57d0cea",
+      "animations/NATIVE_0626.bin": "0dc5ac9d95b2f12482a266e6ecef2eaa763ffb4865d009cd85d649ee1f827d6f",
+      "animations/NATIVE_0627.bin": "85f8d2d4d4e7f430815d6d57b43f03e8fe41d3a590436c893fb17c6bb140ee7f",
+      "animations/NATIVE_0628.bin": "fb14dbfe84196da234cb15062e01ac714437f8fa184bf88bd4e32ae4ddb87084",
+      "animations/NATIVE_0629.bin": "23d5f75b1bcab09effd47c2b400d6bf5bb99ddcdeb79b77c97a5b7348587600b",
+      "animations/NATIVE_062A.bin": "15bb7188f9ffb5618123fe156dbcb3c28280554718dc7d0d370918f65ef02fde",
+      "animations/NATIVE_062B.bin": "38274064b017ad65ad8437fa177e104cd64ea1f795a2107dacc5d424a2b6cd09",
+      "animations/NATIVE_062C.bin": "9ecc42245ac92fd7f7b18431fbc89df6c6b8d132f4a77bffeff844209763b367",
+      "animations/NATIVE_062D.bin": "4a71c9beec3af7b78f9fa2cbfcf2bec0acc3966b3a5af0457393fed04a734b32",
+      "animations/NATIVE_062E.bin": "b4a494e1b128a40d9a99fbd316c4402c187dc726ce872d9bd7362ef4f82b53b8",
+      "animations/NATIVE_062F.bin": "4d82dc5c578434f07b5cf38432e3d9ac3f4716e4f2aedfdb2f49e7194d531aab",
+      "animations/NATIVE_0630.bin": "d01b8f233472694493f5c73cebf4edc5ec312ecbfedb1f241bce77791df5cb0b",
+      "animations/NATIVE_0631.bin": "e1e7600a751b82a3e3fe6f6602711330f5d09262407b7006ae78581dd2d98f80",
+      "animations/NATIVE_0632.bin": "1254985991b268262549688bad4950ff8bb5558837df520286496e6ad9a52f4c",
+      "animations/NATIVE_0633.bin": "5a4c64601bdb57df9f264c5e6f2f8cdd9045503b453017be0190adec794442b9",
+      "animations/NATIVE_0634.bin": "2bc17585e6709f08da4b0bd48eb6da2ad38e35d306b61e51293b1aa051186ace",
+      "animations/NATIVE_0635.bin": "9a2e308f84ac2488b2dcc1e498b3821d453dd18f8771c223da3906ba044315b6",
+      "animations/NATIVE_0636.bin": "d3562bba9e50327fc97ed840a5685699b8588a7392b1a4fb24f18d205406b63e",
+      "animations/NATIVE_0637.bin": "e0ec9b7be7df4db88f7b233e60329dbc4cd9bad9b6b92c167ba39ab5c647e22f",
+      "animations/NATIVE_0638.bin": "0ccaa0c93b3cb66711896f76545f87bd6d3257e7a0df264dbc7d877f84afc50b",
+      "animations/NATIVE_0639.bin": "104c60485b5d5811d6777c38fd052bdde31287437733eacd9e394ffabb48d9f1",
+      "animations/NATIVE_063A.bin": "f44aaa37ec362b7f91b11f93368c4543a420978bf6afc2bd0fd1f14446ca51d7",
+      "animations/NATIVE_063B.bin": "0a80c0e8e0d40f7a85ffc3239edb4e0fd0557b979d0dcec02f71f2c5528e6a90",
+      "animations/NATIVE_063C.bin": "b8eb001b365acd2adb6c5f49995a70b438e2a18acf238dbe50af3d04a529bf1e",
+      "animations/NATIVE_063D.bin": "3ccfa4fbde71b85cd45a6232a34d89b9b28b8abcf3e800bf7d5c692a249697a4",
+      "animations/NATIVE_063E.bin": "9f67a096bae8cdb2df62f629c75c31b4ffca1330fea5b5c6d17d99cee7d7d8a5",
+      "animations/NATIVE_063F.bin": "1ccf9ec06461311f776d094dfd3420ce0dbd0d7b664ccc47cb72733e9c68a1e9",
+      "animations/NATIVE_0640.bin": "2a176cbd4f24f153fd1ddb2442b299887ab4a761a3cb456a2fac27f540a29799",
+      "animations/NATIVE_0641.bin": "db76cb9909a70fec3fa6dcc6b3221fe9a7e5cd0ca2cf1c3c680e0844af3ee299",
+      "animations/NATIVE_0642.bin": "acd6f9f34ac70eee3a572a338ee6860f57c9f2e89986d5d8ba7a105a02fc3fe6",
+      "animations/NATIVE_0643.bin": "eccbf29edd62a86d0afdfe170b17b6ec9be7e21e0f64d683a3636982a12faf71",
+      "animations/NATIVE_0644.bin": "105585ba25f7104c83fcc436ff7b32a0fc6c92d483693c876e098648791a302a",
+      "animations/NATIVE_0645.bin": "6e35cf00edb305f63f295bd8aeab671a52a516b418c743abcca16741e7c0c06e",
+      "animations/NATIVE_0646.bin": "158cdc82bbece7be3eff51702560b0a387de59e3e285582bb272405af02468ee",
+      "animations/NATIVE_0647.bin": "4da0f1dad14662e8df0b51593c05aa1cb12b2976fbd8f7ea29ecbf157498b38a",
+      "animations/NATIVE_0648.bin": "96f91341c5393395b518ab51dcaabbc8b3b4550da98ed059744f2d134315b1f9",
+      "animations/NATIVE_0649.bin": "972c1355f18d5a59ac64214258f3b9d0c2e98ba6b597e971805d875f9b4be8aa",
+      "animations/NATIVE_064A.bin": "85608da2e3e830e800f7ce0b31bfdcb016fcb8df7ba62458279cf8ea313b729a",
+      "animations/NATIVE_064B.bin": "ca2c9b13fca7c16d4c4a0d22dff628d15151f483a1ad6983be72f08115a69467",
+      "animations/NATIVE_064C.bin": "c2d07b392a857f123bd3b097f7e26b0aa3a5746528b705f0025dd9ad8f7cfb78",
+      "animations/NATIVE_064D.bin": "22470654ac015835985d8d2ab14486dbc20844e1f0a7e54f40b53903fe9d041b",
+      "animations/NATIVE_064E.bin": "1b9ea5f7a77319e192bbfadc0250857cf94c3a335b03e0515de188e0961bbd71",
+      "animations/NATIVE_064F.bin": "588717b04c0c3a0fa7eedb377722e52e5051a467c8418edb1a94d1482dce847e",
+      "animations/NATIVE_0650.bin": "de56ca10cc44c698f6a07ac676deab9eb1d64375d4b31419c2c7911a3a20d125",
+      "animations/NATIVE_0651.bin": "7a33320b38164e446336caa381c9178febe5885563cf9bc3f6c36e2a7ccc668d",
+      "animations/NATIVE_0652.bin": "27dfc2ed6cd5f7fe8086e39954faadd1df05a2f73913cfff0904d1ad16db8e54",
+      "animations/NATIVE_0653.bin": "843e84d7a1b5c4e9e1526ec134f26a2053257e4315c8597d2d6faf523c068fc4",
+      "animations/NATIVE_0654.bin": "d42b3c221b216ae44d73e8eb11085b8dedc40fac140f379a2407fd7f90dc353a",
+      "animations/NATIVE_0655.bin": "9a77cc8c14980f26923ede57613a04b2564d9d713173743db5cd62379e65d3ed",
+      "animations/NATIVE_0656.bin": "029c61f4c450c4c6cac7412f75dd8293349863c8b51f9d2dd1e92ca9637aa8fb",
+      "animations/NATIVE_0657.bin": "e1229c2fefe28d4897262e7ace34e73b84c1df8e408d6266eda802305de4b26a",
+      "animations/NATIVE_0658.bin": "aec60c4b31f7cf6beacf0b127d1bb3b7ae433136ea0b08477d0febcba8e455df",
+      "animations/NATIVE_0659.bin": "612e194d022873133b4ee98e72d4eda9c8923a65a1b1eb50591444293854d850",
+      "animations/NATIVE_065A.bin": "545587545461bd242abf8c422e21591bbef7f706a603d05ea74145a75a0481de",
+      "animations/NATIVE_065B.bin": "d2964b9e19970330ce909a4879c6d14affb68e79820ccba7f0401342753c0fcc",
+      "animations/NATIVE_065C.bin": "6bcb59586c6c1659f271d7255704b8c2f693d4d0c530a6c1dd877ba0fab0b981",
+      "animations/NATIVE_065D.bin": "9ac14306894063eaf0a7409eb8c4f4f2977428a99009984de156a22975393899",
+      "animations/NATIVE_065E.bin": "48d1ec0cbde5aedb07f73253466aef3ac1173dfc6db1b7e10d9b1f2a657e8899",
+      "animations/NATIVE_065F.bin": "a93888abc21417de995c6ef5a9a41331b8aa7d80716ce677ebd688de38a709d1",
+      "animations/NATIVE_0660.bin": "de01e2692d8060f9317e8d2b2b09115761abe2d9a91d5a3da1a00552afeaad9d",
+      "animations/NATIVE_0661.bin": "977980785ce65bbe64583a96e23ed84a8b9b38027ed8ec4c7071eb2c83fb215a",
+      "animations/NATIVE_0662.bin": "9356aa3d2d061e919c0951bfe87c11d2101a18ca7d288992ac47cf115a330c15",
+      "animations/NATIVE_0663.bin": "406ad1e2e89735ba428e90d58b9513583d7980afa43c5fc10f8012bfc5bf8cae",
+      "animations/NATIVE_0664.bin": "5ade875f9ab284af765c6dff995b634c9e97e1164ecd470a7d4b4d23f60e04cf",
+      "animations/NATIVE_0665.bin": "6afe0a5b7b58cf992d0d31aad8c2718df7410f8aff7b27ea9a789b9497670504",
+      "animations/NATIVE_0666.bin": "01263c0d9024b3bf7136cb5c558e7f7e28a5e7bcef492a45ec5474940c0ac093",
+      "animations/NATIVE_0667.bin": "d1eac7fc9e1558c677ca5d159a2da4fb5701608a98cc44489f9a90b074f3542f",
+      "animations/NATIVE_0668.bin": "83b4f346b251aeed1a1d7db59040edc9e9ea54b80e34eadf6949420651728751",
+      "animations/NATIVE_0669.bin": "45f39d767f50f559bf9e769d797f00bbb764d4d4dc2d91811adc7b6d269095b8",
+      "animations/NATIVE_066A.bin": "5927e14f9f839d951c3fe33152c24c15d6be64093a80f5439dcd7267d9bdaba3",
+      "animations/NATIVE_066B.bin": "a72ba363f2dfcbb1c21e9c36a46d18343ce743aa0aaaf9538db7e81ca385be03",
+      "animations/NATIVE_066C.bin": "d569880512200f962f13cd10eb63e0b670d662e419995b4051999fe360d6997f",
+      "animations/NATIVE_066D.bin": "9baadfffcc4e6337906f2247775ae0c8455fe74df6b6f15bf3b1361d5b0e3139",
+      "animations/NATIVE_066E.bin": "487209e6702bd2b6b09ddcde1f31d044aa2d8412cdf157e5e7849de3ab2dc6da",
+      "animations/NATIVE_066F.bin": "b2900bb48c118bd070f67ab985a3b92ab63b099728da7293aaea6fec789ce95c",
+      "animations/NATIVE_0670.bin": "674e3c77604ee6db061e96e2d98809e62462d53fb56f1336980186792856e51f",
+      "animations/NATIVE_0671.bin": "a5c579b185396c7eaeac019a2aa925f9608a38e3be4ecd97adccdc8a76f780cd",
+      "animations/NATIVE_0672.bin": "2cc0df93ff53ec056299040bd97b36e125f1f1d45b091d62c00f4b65ec1bb2a0",
+      "animations/NATIVE_0673.bin": "57b80f26954b64dd730d623516ed6513f2e716d15298dfd6919820deedc9c0b6",
+      "animations/NATIVE_0674.bin": "f9ad58a499c75bde385bdaf786e4f7666443ae4e9d39b77c337e43199be438ac",
+      "animations/NATIVE_0675.bin": "48d14378230d514efbde59db5956d5c142ac8661991c989c3975a27e901c1c17",
+      "animations/NATIVE_0676.bin": "5f9f16d6c75ba07371d7335a35e25e9a58841df0297f88e6b46d5b18cbbac674",
+      "animations/NATIVE_0677.bin": "cbe288ff8e7f28736a23239eca033c88a68f82d18c27616e17f1ed805ec65060",
+      "animations/NATIVE_0678.bin": "1f92305136a5b7ae8c7f2b8af50af3e7d73bc9984ed5236cac1e219bdf947198",
+      "animations/NATIVE_0679.bin": "5f0488bd4285e9ff1b3d06980b4dfebc03bac5fa4e31ed345261ab684a1e3cc4",
+      "animations/NATIVE_067A.bin": "8f3408c4bd7de145c7e1ec877bc3c31a4347d9b232807ae70bc7cc627888ff45",
+      "animations/NATIVE_067B.bin": "ea03cd88f7818170378e1439a0fe7618a0a7b377122b73c83ce6c766516b93bc",
+      "animations/NATIVE_067C.bin": "01b93296d610ca18cce7bf9182e4c169ea763a943379153071a782a46d69382e",
+      "animations/NATIVE_067D.bin": "6d1928b6019711013702534a3f869ce5acb4aab80d730a26f1a5395c2f8a4baa",
+      "animations/NATIVE_067E.bin": "3f084c7e5f9ab3dc4ad43e2a399bda4374ac2c5bdc7cac71918348ac6158b23a",
+      "animations/NATIVE_067F.bin": "795d5c841391df742fabe40ee9102ea9398377ce917cdc82a11057a3daab1acd",
+      "body-coverage.json": "133b5f1c4ce1f591d413aba7ae1bd82e386785ad66c8d1039c8d0d548bcf04a4",
+      "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
+      "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "classic-integration.json": "5430eb34f0bf00fa4f8e86569273ca3cccc6c35865f44b817fe89b29600e6c24",
+      "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
+      "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
+      "drmundo.blend": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
+      "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
+      "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
+      "main.asm": "1480c9a1efa85b247cd157f940ab6f010d372f35a3ed4c69f6f0e5f17a9f6271",
+      "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
+      "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
+      "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
+      "moves_data.asm": "b523a46c240d9efca9f69ba251fcce11cfd8b5607373c932d248a0f3b3601120",
+      "native-bank-report.json": "3c81c44180ce44c72adb2965c21195e37cc040536f35f600139aa74887c3e347",
+      "native-original-profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "portrait.png": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
+      "portrait_flash.png": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
+      "profile.json": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+      "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
+      "shield-retarget.json": "c605b3e58a440854feeff09e861880052466bc14e5ac3b97768f246e3d573656",
+      "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
+      "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
+      "source-manifest.json": "415f47f5b621a1d7bbb1e43bf2a7f86c772201c67448d6a110edfb2e923870a7"
+    },
+    "original_actions_and_art_exact": true,
+    "original_native_clips": {
+      "IDLE": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "BONESAW_GROUND": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "BONESAW_AIR": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "DOSAGE_GROUND": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "DOSAGE_AIR": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a"
+    },
+    "retained_zero_user_ids": [
+      [
+        "materials",
+        "Mundo_body_0_0"
+      ],
+      [
+        "materials",
+        "Mundo_body_0_1"
+      ],
+      [
+        "materials",
+        "Mundo_body_0_2"
+      ],
+      [
+        "materials",
+        "Mundo_body_0_3"
+      ],
+      [
+        "materials",
+        "Mundo_body_1_0"
+      ],
+      [
+        "materials",
+        "Mundo_body_1_1"
+      ],
+      [
+        "materials",
+        "Mundo_body_1_2"
+      ],
+      [
+        "materials",
+        "Mundo_body_1_3"
+      ],
+      [
+        "materials",
+        "Mundo_body_2_0"
+      ],
+      [
+        "materials",
+        "Mundo_body_2_1"
+      ],
+      [
+        "materials",
+        "Mundo_body_2_2"
+      ],
+      [
+        "materials",
+        "Mundo_body_2_3"
+      ],
+      [
+        "materials",
+        "Mundo_body_3_0"
+      ],
+      [
+        "materials",
+        "Mundo_body_3_1"
+      ],
+      [
+        "materials",
+        "Mundo_body_3_2"
+      ],
+      [
+        "materials",
+        "Mundo_body_3_3"
+      ],
+      [
+        "materials",
+        "Mundo_weapon_0_0"
+      ],
+      [
+        "materials",
+        "Mundo_weapon_0_1"
+      ],
+      [
+        "materials",
+        "Mundo_weapon_1_0"
+      ],
+      [
+        "materials",
+        "Mundo_weapon_1_1"
+      ]
+    ],
+    "actions": {
+      "USP_GROUND": {
+        "report": {
+          "action": "DRMUNDO_USP_GROUND",
+          "source_start": 0.0,
+          "source_end": 40.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 40,
+          "source_duration_ticks": 40.0,
+          "retimed": false,
+          "samples": 41,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4344,
+          "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.109344482421875
+        },
+        "markers": [
+          [
+            "END",
+            40
+          ],
+          [
+            "LAUNCH",
+            7
+          ],
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            18
+          ]
+        ],
+        "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa"
+      },
+      "USP_AIR": {
+        "report": {
+          "action": "DRMUNDO_USP_AIR",
+          "source_start": 0.0,
+          "source_end": 40.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 40,
+          "source_duration_ticks": 40.0,
+          "retimed": false,
+          "samples": 41,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4344,
+          "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.109344482421875
+        },
+        "markers": [
+          [
+            "END",
+            40
+          ],
+          [
+            "LAUNCH",
+            7
+          ],
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            18
+          ]
+        ],
+        "sha256": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa"
+      },
+      "FALL_SPECIAL": {
+        "report": {
+          "action": "DRMUNDO_FALL_SPECIAL",
+          "source_start": 0.0,
+          "source_end": 24.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 24,
+          "source_duration_ticks": 24.0,
+          "retimed": false,
+          "samples": 25,
+          "loop": true,
+          "pointer_count": 26,
+          "bytes": 832,
+          "sha256": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+          "maximum_local_rotation_error_radians": 0.0013810679083690047,
+          "maximum_local_translation_error_runtime_units": 0.10333251953125
+        },
+        "markers": [
+          [
+            "END",
+            24
+          ]
+        ],
+        "sha256": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b"
+      },
+      "LANDING_SPECIAL": {
+        "report": {
+          "action": "DRMUNDO_LANDING_SPECIAL",
+          "source_start": 0.0,
+          "source_end": 22.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 22,
+          "source_duration_ticks": 22.0,
+          "retimed": false,
+          "samples": 23,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 3380,
+          "sha256": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.12420654296875
+        },
+        "markers": [
+          [
+            "END",
+            22
+          ],
+          [
+            "CONTACT",
+            0
+          ]
+        ],
+        "sha256": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da"
+      }
+    },
+    "phase_boundaries": [
+      {
+        "first": [
+          "USP_GROUND",
+          40
+        ],
+        "second": [
+          "FALL_SPECIAL",
+          0
+        ],
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "first": [
+          "USP_AIR",
+          40
+        ],
+        "second": [
+          "FALL_SPECIAL",
+          0
+        ],
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "first": [
+          "FALL_SPECIAL",
+          0
+        ],
+        "second": [
+          "FALL_SPECIAL",
+          24
+        ],
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "first": [
+          "FALL_SPECIAL",
+          0
+        ],
+        "second": [
+          "LANDING_SPECIAL",
+          0
+        ],
+        "maximum_matrix_error": 0.0
+      }
+    ],
+    "ground_guides": [
+      {
+        "slot": "USP_GROUND",
+        "tick": 1,
+        "actual_boot_cuff_target_error_m": 1.0106459234841567e-07
+      },
+      {
+        "slot": "USP_GROUND",
+        "tick": 2,
+        "actual_boot_cuff_target_error_m": 1.1151007970493857e-07
+      },
+      {
+        "slot": "USP_GROUND",
+        "tick": 3,
+        "actual_boot_cuff_target_error_m": 1.0950072449966572e-07
+      },
+      {
+        "slot": "USP_GROUND",
+        "tick": 4,
+        "actual_boot_cuff_target_error_m": 1.4057727354849284e-07
+      },
+      {
+        "slot": "USP_GROUND",
+        "tick": 5,
+        "actual_boot_cuff_target_error_m": 1.0950072449966572e-07
+      },
+      {
+        "slot": "USP_GROUND",
+        "tick": 6,
+        "actual_boot_cuff_target_error_m": 1.475139697881291e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 0,
+        "actual_boot_cuff_target_error_m": 1.341104507446289e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 1,
+        "actual_boot_cuff_target_error_m": 1.2377834115800373e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 2,
+        "actual_boot_cuff_target_error_m": 1.210576058124894e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 3,
+        "actual_boot_cuff_target_error_m": 1.1250129990683123e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 4,
+        "actual_boot_cuff_target_error_m": 1.769414855098414e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 5,
+        "actual_boot_cuff_target_error_m": 1.2377834115800373e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 6,
+        "actual_boot_cuff_target_error_m": 1.4057727354849284e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 7,
+        "actual_boot_cuff_target_error_m": 1.0950072449966572e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 8,
+        "actual_boot_cuff_target_error_m": 1.3657139822709083e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 9,
+        "actual_boot_cuff_target_error_m": 1.6391277313232422e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 10,
+        "actual_boot_cuff_target_error_m": 1.2731557704981462e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 11,
+        "actual_boot_cuff_target_error_m": 1.6391277313232422e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 12,
+        "actual_boot_cuff_target_error_m": 9.657056180250437e-08
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 13,
+        "actual_boot_cuff_target_error_m": 9.657056180250437e-08
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 14,
+        "actual_boot_cuff_target_error_m": 1.2731557704981462e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 15,
+        "actual_boot_cuff_target_error_m": 9.657056180250437e-08
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 16,
+        "actual_boot_cuff_target_error_m": 1.4136482746161726e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 17,
+        "actual_boot_cuff_target_error_m": 1.1733186057227569e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 18,
+        "actual_boot_cuff_target_error_m": 1.0848209096909341e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 19,
+        "actual_boot_cuff_target_error_m": 1.228781230931777e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 20,
+        "actual_boot_cuff_target_error_m": 1.2013700229374393e-07
+      },
+      {
+        "slot": "LANDING_SPECIAL",
+        "tick": 21,
+        "actual_boot_cuff_target_error_m": 1.4975481660844222e-07
+      }
+    ],
+    "actual_calibrated_boot_cuff_pivots_preserved": true,
+    "source_game_motion_supplied": false,
+    "native_world_motion_omitted": true,
+    "adaptation": "Original physical cleaver-leading Smash recovery, not a classic/modern League ability or recovered animation",
+    "original_source_contract_sha256": "323181175193896715dfa0701e3cfc23f50c5455c293cb4f73392598af9abde9",
+    "reference_candidate_sha256": "dbab43fc4aac142f6424b391184d9327404a461713466d4687531986e88e911d",
+    "all_four_reference_clips_exact": false,
+    "bounded_foot_only_pose_revision": true,
+    "all_other_new_curves_and_native_channels_exact": true
+  },
+  "recovery_geometry": {
+    "actual_native_faces": 5295,
+    "original_source_weapon_faces": 86,
+    "source_attributed_held_uv_weapon_faces": 104,
+    "default_actor_size": 1.0499999523162842,
+    "profile_hurtboxes_changed": false,
+    "cleaver": {
+      "center": [
+        -2,
+        -148,
+        -56
+      ],
+      "radius": 276,
+      "unscaled_radius": 262,
+      "engine_joint": 16,
+      "actual_packed_faces": 317
+    },
+    "body": {
+      "center": [
+        48,
+        22,
+        7
+      ],
+      "radius": 293,
+      "unscaled_radius": 279,
+      "engine_joint": 6,
+      "actual_packed_faces": 1036
+    },
+    "maximum_contact_outside_native": -2.195940833602009,
+    "maximum_body_hurtbox_outside_native": -1.9999999999997726,
+    "maximum_sole_height_delta_native": 0.35664724511184637,
+    "minimum_body_floor_delta_native": -0.35664724511184637,
+    "peak_cleaver_above_head_native": 267.6666610647045,
+    "native_attribute_main_sha256": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177"
+  },
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
     "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
-    "animation_sources.json": "918d3dbbb9894ac9ae5ca22af697479be28bc88f1c2b1726e08a53d54e6410d3",
+    "animation_sources.json": "fc23162496d8751e70c84f008856fed208b930a9b6a6bf2900000bd946e2113a",
     "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
     "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
     "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
     "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+    "animations/FALL_SPECIAL.bin": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
     "animations/IDLE.bin": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+    "animations/LANDING_SPECIAL.bin": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
     "animations/NATIVE_01AD.bin": "140ebca73a1ca1bd59d56023c24c51092ce37391c718dd04c226931718af7edd",
     "animations/NATIVE_01AE.bin": "6f4421dc5444d46b52293a1f93c46fc6741b32c7f86b38dd46f65cc66e5f0f15",
     "animations/NATIVE_01AF.bin": "2cd054c24eada0b7d4fdd0ef5a32ed8aa167ca0c1e0ac389755e2964bffc36fa",
@@ -600,17 +1390,19 @@
     "animations/NATIVE_067D.bin": "6d1928b6019711013702534a3f869ce5acb4aab80d730a26f1a5395c2f8a4baa",
     "animations/NATIVE_067E.bin": "3f084c7e5f9ab3dc4ad43e2a399bda4374ac2c5bdc7cac71918348ac6158b23a",
     "animations/NATIVE_067F.bin": "795d5c841391df742fabe40ee9102ea9398377ce917cdc82a11057a3daab1acd",
+    "animations/USP_AIR.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+    "animations/USP_GROUND.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
     "body-coverage.json": "133b5f1c4ce1f591d413aba7ae1bd82e386785ad66c8d1039c8d0d548bcf04a4",
     "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
     "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "classic-integration.json": "5430eb34f0bf00fa4f8e86569273ca3cccc6c35865f44b817fe89b29600e6c24",
+    "classic-integration.json": "0583c60cc950d8d052d2178e3fc816dec4292bdb0fdd2eea199baf637d92b524",
     "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
-    "drmundo.blend": "91ef95929c8ad7d56198d82da99f9b396473e592bd6006cd3a06e351059567d9",
+    "drmundo.blend": "ba1d3dbf27b28c49bdeb182dabbfe06aae943fbc1e99fb4511e90f89e63d8555",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
-    "main.asm": "1480c9a1efa85b247cd157f940ab6f010d372f35a3ed4c69f6f0e5f17a9f6271",
+    "main.asm": "0546cf70dc0a142a7bf54e409aaab334e99e94c0f0522e56a2b17121f379744f",
     "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
     "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
@@ -620,6 +1412,7 @@
     "portrait.png": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
     "portrait_flash.png": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
     "profile.json": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+    "recovery_data.asm": "da8239655b3dc369fe6b16d6313a588601c3950ed7c8e44db97a369d07af74c9",
     "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
     "shield-retarget.json": "c605b3e58a440854feeff09e861880052466bc14e5ac3b97768f246e3d573656",
     "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
@@ -632,5 +1425,13 @@
   "owned_shield_lookup_and_sectors": true,
   "source_body_hurtboxes": 11,
   "source_profile_original_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "classic_integration_sha256": "5430eb34f0bf00fa4f8e86569273ca3cccc6c35865f44b817fe89b29600e6c24"
+  "classic_integration_sha256": "0583c60cc950d8d052d2178e3fc816dec4292bdb0fdd2eea199baf637d92b524",
+  "original191_preserved_except_declared_source_and_bindings": true,
+  "declared_original191_changes": [
+    "animation_sources.json",
+    "classic-integration.json",
+    "drmundo.blend",
+    "main.asm",
+    "source-manifest.json"
+  ]
 }

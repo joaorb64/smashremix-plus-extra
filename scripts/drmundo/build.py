@@ -37,6 +37,7 @@ def main():
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','DrMundo']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
+        if name=='unit':shutil.copytree(ROOT/'extra_characters/DrMundo',folder/'source-inputs')
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
                                   timeout=900,creationflags=flags)
@@ -46,26 +47,35 @@ def main():
         if datetime.fromtimestamp(output.stat().st_mtime,timezone.utc)<started:
             raise RuntimeError(f'Build output not fresh: {output}')
     text=log.read_text(errors='replace')
+    if re.search(r'NOT ENOUGH ACTION SLOTS|UNSUPPORTED STALING ID|edit_action.*aborted',text,re.I):raise RuntimeError('Invalid action allocation; see '+str(folder))
     match=re.search(r'^DRMUNDO ID: (0x[0-9A-Fa-f]+)',text,re.M)
     if not match or not re.search(r'Added Character:\s*DRMUNDO\b',text):
         raise RuntimeError('Fresh build did not register DrMundo')
     for source,destination in ((rom,'DrMundo-bonesaw-dosage.z64'),(log,'output.log'),(symbols,'symbols.log'),
                                (ROOT/'src/File.asm','File.asm')):
         shutil.copyfile(source,folder/destination)
+    shutil.copytree(ROOT/'build/extra_characters/DrMundo',folder/'package')
+    frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'))
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 file_definitions_sha256=digest(folder/'File.asm'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
-                status='signatures_compiled_callbacks_pending',
-                custom_cleaver_implemented=True,custom_regeneration_implemented=True,
-                live_gameplay_verified=False,source_manifest_sha256=digest(ROOT/'extra_characters/DrMundo/source-manifest.json'))
+                status='physical_recovery_compiled_callbacks_pending'if own_recovery else'signatures_compiled_callbacks_pending',
+                custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,
+                live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
+                runtime_sources={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'extra_characters/DrMundo').rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
         completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_signatures.py'),
             '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
             timeout=180,creationflags=flags)
     if completed.returncode:raise RuntimeError(f'Compiled Mundo callback checks failed; see {folder}')
+    if own_recovery:
+        with (folder/'recovery-callbacks.stdout.log').open('w')as out,(folder/'recovery-callbacks.stderr.log').open('w')as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_recovery_runtime.py'),'--rom',result['rom'],'--symbols',result['symbols'],'-v'],
+                cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Captured Mundo recovery checks failed; see '+str(folder))
     result['compiled_callback_checks']='passed'
     if (ROOT/'extra_characters/DrMundo/classic-integration.json').exists():
         result['status']='classic_runtime_and_animation_heap_pending'
@@ -80,8 +90,12 @@ def main():
             if completed.returncode:raise RuntimeError(f'Captured classic {name} checks failed; see {folder}')
         result.update(complete_classic_route_and_constructor_checks='passed',actual_native_animation_heap_checks='passed',
             classic_runtime_proof=str(folder/'classic-runtime.json'),animation_heap_proof=str(folder/'animation-heap.json'))
-    result['status']='signatures_build_and_compiled_callbacks_passed_gameplay_unverified'
+    from scripts.blitz.boot_check import audit
+    boot=audit(Path(result['rom']),Path(result['symbols']));(folder/'boot-verification.json').write_text(json.dumps(boot,indent=2)+'\n')
+    result['status']='classic_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'if own_recovery else'signatures_build_and_compiled_callbacks_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
+    result['finished_utc']=datetime.now(timezone.utc).isoformat()
+    result['tests_sha256']={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'tests').glob('test_drmundo*.py')}
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     (folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

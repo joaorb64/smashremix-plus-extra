@@ -46,8 +46,14 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   against calibrated baseline:62 new tucked-boot rows escape preserved shin
   bounds, while sampled old motion passes. Minimal v3 foot-rotation correction
   ba1d3dbf passes full source guard and strict native stage222233-728969, with
-  all other new curves/channels and old191 files protected. Actual packed views
-  and revised full GIFs are next. No recovery source/runtime installed yet.
+  all other new curves/channels and old191 files protected. Actual8 packed views
+  and revised full3 GIFs reviewed;196 matched files installed. Capture222500
+  passes48 unique checks (28data+20native),172 resources/214routes,51488B native
+  heap across98fighters and boot/CRC. Root proves captured raw inputs/test/runtime
+  hashes exact to canonical. The stage omitted the new recovery ASM; its bytes
+  are captured by this build. Worker will add an explicit197-file runtime ledger,
+  mutation rejection and canonical-only routine-export proof, preserving this
+  capture. Then immediate new A group; no manual acceptance wait.
   SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
@@ -58,6 +64,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Mundo recovery (checkpoint pending):** nine owned clips; original classic
+  body/profile,159-resource bank, old clips and calibrated shield/hurt data exact.
+  Final sourceba1d3dbf and full source/packed review pass. Capture222500-167965
+  passes48 unique checks,172 resources/214 routes, native heap51488B and boot.
+  ROM SHA7627b7113be824344ce33a4ffb65269633670362599e2c670ec4e7813686074e,
+  fighter0x4D, CRCFE2B7500/0A908E62. Runtime ledger portability follow-up remains
+  before next A group; [validation](drmundo-validation.md).
 - **Scorpion A group `52772e5`:** capture221700-368199 passes45
   compiled checks (7 new A +38 earlier),17 exact resources/15 bindings, unchanged
   voice and boot/CRC. Every captured raw input equals canonical, without metadata

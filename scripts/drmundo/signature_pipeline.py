@@ -56,6 +56,9 @@ def run(args):
         # routine model/owned-animation export. Never revert them to the donor.
         expected=refresh_classic_stage(stage,PACKAGE)
         report=json.loads((stage/'report.json').read_text())
+    if report.get('own_recovery'):
+        from scripts.drmundo.recovery_stage import finalize
+        expected=finalize(stage);report=json.loads((stage/'report.json').read_text())
     if set(report['files'])!=set(expected):raise ValueError('Signature set is incomplete')
     if refine:
         for name in expected:
@@ -72,6 +75,6 @@ def run(args):
         for name in preserved:
             if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,(PACKAGE/name).read_bytes()):
                 raise ValueError('Classic visual replacement changed installed motion/mechanics: '+name)
-    install_outputs(stage,PACKAGE,expected)
+    if not getattr(args,'stage_only',False):install_outputs(stage,PACKAGE,expected)
     print(json.dumps(dict(character='DrMundo',status='signatures_exported_gameplay_unverified',evidence=str(folder),
-                         source_sha256=before,model_sha256=report['character_sha256']),indent=2))
+                         source_sha256=before,model_sha256=report['character_sha256'],stage=str(stage),installed=not getattr(args,'stage_only',False)),indent=2))

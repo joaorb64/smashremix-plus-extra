@@ -1,11 +1,12 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Owned original editable idle/throws/dosage intent/timings preserved on calibrated native26 ABI;159 inherited Falcon motion/menu resources retargeted to the same rest; original inherited acting/callbacks remain",
+    "mode": "Five original owned clips/159 calibrated bank preserved; four original recovery clips extend classic source. Live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
-      "Idle": "DRMUNDO_IDLE; original breathing96tick loop"
+      "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
+      "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim"
     },
     "source_game_animations_imported": false
   },
@@ -40,6 +41,22 @@
     },
     "DOSAGE_AIR": {
       "action": "DRMUNDO_DOSAGE_AIR",
+      "loop": false
+    },
+    "USP_GROUND": {
+      "action": "DRMUNDO_USP_GROUND",
+      "loop": false
+    },
+    "USP_AIR": {
+      "action": "DRMUNDO_USP_AIR",
+      "loop": false
+    },
+    "FALL_SPECIAL": {
+      "action": "DRMUNDO_FALL_SPECIAL",
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "action": "DRMUNDO_LANDING_SPECIAL",
       "loop": false
     }
   },

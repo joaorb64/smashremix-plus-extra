@@ -110,6 +110,9 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('classic_rest_calibration'):
             integration=json.loads((PACKAGE/'classic-integration.json').read_text())
             expected|=set(integration['carried_files'])|{'profile.json','classic-integration.json','cleaver_visual.asm'}
+        if manifest.get('own_recovery'):
+            from scripts.drmundo.recovery_data import RECOVERY
+            expected|={'recovery_data.asm',*('animations/'+s+'.bin'for s in RECOVERY)}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

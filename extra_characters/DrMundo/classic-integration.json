@@ -631,15 +631,29 @@
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
-    "main.asm": "efdc72ad0792eceabb9d762624182812aef0588210b630b98925c2d27fe934b2",
+    "main.asm": "5b315c7086d4d52c771e75acf83fd86c11ff8aca2e22d6fb89a837743a3c6e82",
     "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
-    "animation_sources.json": "918d3dbbb9894ac9ae5ca22af697479be28bc88f1c2b1726e08a53d54e6410d3"
+    "animation_sources.json": "fc23162496d8751e70c84f008856fed208b930a9b6a6bf2900000bd946e2113a"
   },
   "geometry_default_size_policy": "Bake existingFTAttributes.size once into WP geometry/bounds; local hand muzzle remains unscaled; native WP scale1",
   "native_ids_hierarchy_setup_attachments_preserved": true,
   "original_editable_action_curves_and_timing_preserved": true,
   "original_modern_source_recoverable_from_git": true,
-  "live_gameplay_verified": false
+  "live_gameplay_verified": false,
+  "recovery_overlay": {
+    "original_carried_hashes": {
+      "main.asm": "efdc72ad0792eceabb9d762624182812aef0588210b630b98925c2d27fe934b2",
+      "animation_sources.json": "918d3dbbb9894ac9ae5ca22af697479be28bc88f1c2b1726e08a53d54e6410d3"
+    },
+    "preserved_159_bank": true,
+    "preserved_shield_and_eleven_hurtboxes": true,
+    "deliberate_motion_overrides": [
+      "USP_GROUND",
+      "USP_AIR",
+      "FALL_SPECIAL",
+      "LANDING_SPECIAL"
+    ]
+  }
 }

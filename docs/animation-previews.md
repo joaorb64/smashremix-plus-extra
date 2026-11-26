@@ -52,6 +52,22 @@ sole/floor checks pass. Rejected purged-material, floor and cropped-palm drafts
 remain local evidence. The matched set is installed at592f3b4;38 captured checks,
 12 resources/Freeze and boot/CRC pass separately. Live gameplay remains manual.
 
+## Classic Mundo physical recovery
+
+[Ground recovery](../artifacts/drmundo/recovery/recovery-v3/mundo-usp-ground-side.gif),
+[air recovery](../artifacts/drmundo/recovery/recovery-v3/mundo-usp-air-side.gif) and
+[landing](../artifacts/drmundo/recovery/recovery-v3/mundo-landing-special-side.gif)
+show the original cleaver-leading Smash leap, with world travel omitted. This
+is an authored adaptation; League supplies no such jump. All three complete
+source sequences and eight actual packed front/side contacts were reviewed.
+The classic11.11 main body without back syringe, sixteen texture tiles,159
+transported assets, old clips and calibrated hurt/shield data remain exact.
+A measured tucked-boot correction preserves every other new curve/channel;
+strict native contact/hurt/floor bounds pass. Capture222500-167965 passes48 unique
+checks,172 resources/214 routes, native heap and boot/CRC separately. Earlier
+image-path/count/empty-joint/hurt failures remain local evidence. Live acceptance
+remains manual.
+
 ## Skellington curled-hill study (not installed)
 
 [Profile GIF](../artifacts/skellington/curled-hill-study-20261126/v2/curled-hill-side.gif)

@@ -1,6 +1,141 @@
 # Dr. Mundo validation
 
-## Classic main costume — current installation
+## Original physical recovery — current captured checkpoint
+
+The current classic main source below is the preservation baseline for this
+pass. No historic modern/donor-rest importer is rerun. Its191matched files,
+calibrated profile,159 transported native assets/214 route records, shield
+resource/nine references, eleven measured body hurtboxes, identity art, six
+original editable Actions and five owned native clips remain protected. The
+existing cleaver/regen source and tuning are unchanged.
+
+Primary Riot [patch11.2](https://www.leagueoflegends.com/en-us/news/game-updates/patch-11-2-notes/)
+identifies classic Infected Cleaver, Masochism and Sadism. The official
+[11.12 update](https://www.leagueoflegends.com/en-gb/news/game-updates/patch-11-12-notes/)
+and [current champion page](https://www.leagueoflegends.com/en-us/champions/drmundo/)
+identify the later Bonesaw/Heart Zapper/Blunt Force Trauma/Maximum Dosage kit.
+The existing bounded healing/throw adaptation is preserved. A cleaver-leading
+jump is an explicitly original Smash recovery, not a classic/modern League
+ability or a recovered source animation. The available11.11 source catalogues
+list SKN/diffuse/OBJ assets and no animation directory or usable source SKL.
+Bounded catalogue/404 receipts remain under `recovery/source-research/`.
+
+Reversible defaults:40tick ground/air UpB, launch7 at world horizontal11 times
+facing/vertical58, physical cleaver11/body7 hitboxes sharing one native hit group
+during8..17, then native helpless drift0.55 and22tick landing. No healing,
+capture, armor, invulnerability, persistent ECB edits or automatic repeat launch
+are added. Native SetAir is followed by actual maximum-jump BYTE consumption;
+the real landing initializer resets genuine grounding and its interrupt word.
+Four new editable clips are `USP_GROUND`, `USP_AIR`, `FALL_SPECIAL` (24tick loop)
+and `LANDING_SPECIAL`. Source studies omit native world travel.
+
+The initial reviewed candidate `artifacts/drmundo/recovery/recovery-v2.blend` has SHA-256
+`dbab43fc4aac142f6424b391184d9327404a461713466d4687531986e88e911d`.
+It preserves all191baseline hashes, old six curves/five native clips and the
+full original geometry/material/shader/pixel/rest contract. Ground boot-cuff
+targets and phase endpoints pass. The short calibrated shin-to-boot-cuff pivot
+is used directly, without assuming donor leg dimensions. Front/side contacts,
+full ground/air recovery and landing source GIFs were inspected; cleaver
+reach, off-arm acting and classic appearance read clearly. A fixed camera over
+all four complete clips and repeated order proves at least20pixels around every
+evaluated vertex; observed contact margin is about40pixels. Packed/native
+geometry then identified the boot-only issue described below.
+
+v1 correctly stopped after save/reload on image path metadata. An independent
+read-only audit proves all20changed images differ ONLY in filepath/filepath_raw;
+original packed PNG bytes, actual pixels and every other property are exact.
+Resolved paths are compared after real normalization of `..` and case. The
+explicit exception covers only legacy `body_0_0..3_3` and `weapon_0_0..1_1`
+images, preserving original/new locators in `verified-image-relocations.json`
+and the v2 author report. Their external `C:\\extra_characters...` locators were
+already missing in the original; their packed pixels remain valid. The current
+16classic images are unchanged. Unpacked data, new images, other properties,
+packed/pixel changes or changed normalized identities cannot use the exception.
+v2 retains the exact four v1 curves/native clips; source artwork was not changed.
+
+The first strict stage confused86original weapon faces with104held UV-tessellated
+faces. Existing accepted `scaled-cleaver-cloud.json`/`native-body-cloud.json`
+prove both counts against the same91ef9592source/bde6c95fmodel. The corrected
+guard requires every104held face by exact source attribution and the separate
+original86-face projectile, preserving the2unit held/thrown surface contract.
+The next attempt passed that identity check and stopped on explicitly empty
+nonrendering display joints in the floor verifier. Empty descriptors are now
+recorded separately; all5295real faces and all nonempty hurt/contact/floor
+clouds remain mandatory. Both failed exports and exact inputs are retained.
+
+The next strict stage `20261126-221235-933591` proved a genuine new boot
+coverage escape: right foot28 vertex(122,102,−72) at Up21 maps to shin26 local
+x−154.619,21.062native outside. Only shin21/26 boxes fail in62new airborne-tuck
+rows; baseline idle/throw samples pass with at least16.35native margin. The
+v3 correction smoothly follows each calibrated shin during tuck, changing
+ONLY foot.L/R rotation curves. Every other new curve and every nonfoot native
+channel at every integer tick is exact to v2. Original six Actions/five native
+clips and all191baseline hashes remain protected. No hurtbox/tolerance changed.
+
+Final source `artifacts/drmundo/recovery/recovery-v3.blend`, SHA-256
+`ba1d3dbf27b28c49bdeb182dabbfe06aae943fbc1e99fb4511e90f89e63d8555`,
+passes full readback and the strict196file stage
+`artifacts/drmundo/exports/20261126-222233-728969/package/`.
+The original186unrelated files are exact; the five declared baseline changes
+are saved source, main include, bindings, integration provenance and manifest.
+Four native clips/recovery data extend the set; all159bank resources, old five
+clips, body/main/shield/eleven hurtboxes remain exact. The model SHA stays
+`bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35`;
+profile SHA stays
+`a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1`.
+
+All5295actual faces/16nativeRGBA16 tiles and104held/86original weapon faces
+pass. Maximum contact outside is−2.1959408native, preserved hurtbox outside
+is−2native, floor/sole deltas are±0.3566473native, and the actual cleaver clears
+head origin by267.6667native at peak. All8packed front/side views are reviewed.
+Revised complete `mundo-usp-ground-side.gif`, `mundo-usp-air-side.gif` and
+`mundo-landing-special-side.gif` under `recovery/recovery-v3/` are reviewed;
+source front/side v2 contacts are retained as v2, with only the diagnosed boots
+changed afterward. Current packed front views and full v3 side movies show that
+correction. Labels omit native world travel. The196file matched asset/data set
+is installed under the shared lease. Its main includes the separately authored
+`DrMundoRecovery.asm`; that runtime is frozen in the capture with its own hash.
+The196file export stage does not bundle/hash that code, so it is not claimed as
+a standalone portable runtime package. An explicit197file runtime-ledger
+follow-up is pending; the captured native result below remains qualified.
+
+The new runtime is included by the reviewed staged main. It owns only
+motion word188 as a tagged positive-clock/launch latch, leaving the old
+17C/180/184 signature state untouched. Native cleanup ordering and original FP
+ownership across services are checked. Native map, parser, Size/stale,
+transition and old-to-new cleanup tests are prepared. Source discovery has48
+cases:27pass/21captured-or-installation skips before install;28source checks and
+20native checks qualify the installed set. The build retains raw source-inputs,
+processed package, File.asm, ROM/symbols and runtime/test hashes. New capture
+verifies all172processed resources/168registered animations,214routes with
+four deliberate recovery overrides, real existing WP construction, native
+animation heaps and boot/CRC. All48unique checks pass:28data and20native.
+The old callback log repeats3data checks alongside10native cases; the new
+recovery log has10native cases. No live gameplay result is claimed.
+
+Current scoped capture: `artifacts/drmundo/builds/20261126-222500-167965/`.
+
+- `DrMundo-bonesaw-dosage.z64` SHA-256
+  `7627b7113be824344ce33a4ffb65269633670362599e2c670ec4e7813686074e`,
+  fighter ID`0x4D`, CIC6103 CRC `FE2B7500 / 0A908E62`.
+- `symbols.log` SHA-256
+  `1cc999e3a48f0476755f219a0dfb952cd182a62939b536e87b6b2037f802dff5`.
+- `unit.stderr.log`, `callbacks.stderr.log`, `recovery-callbacks.stderr.log`,
+  `classic-runtime.json`, `animation-heap.json` and `boot-verification.json`
+  retain the results. Actual native allocation scans98fighters and requests
+  51488bytes for both motion/menu heaps. Canonical InputDelay is unchanged.
+- `source-inputs/`, processed `package/`, `File.asm`, ROM/symbols and runtime/test
+  hashes remain frozen. Parent independent
+  `root-verification-before-runtime-ledger.json` confirms current canonical files,
+  all captured raw inputs/tests/runtime hashes and all48checks/resource/boot gates.
+
+Manual gates: selection/respawn; both-facing ground/air recovery timing and
+height; cleaver/body hit priority and once-per-group contact; interruption,
+wall/edge/ledge/landing/helpless behavior and optional Size; original cleaver
+hit/shield/reflect and regeneration. No emulator was operated. Remaining custom
+A/throw/acting/audio passes continue independently of manual acceptance.
+
+## Classic main costume — preserved visual/retarget baseline
 
 The reviewed classic patch11.11 source is installed as the main look, without
 the back syringe. The matched191-file set uses the accepted calibrated-rest-v4
