@@ -1,11 +1,13 @@
 """Check the installed DrMundo resource pair independently of Blender."""
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import unittest
 
 from scripts.blitz_humanoid.profile import chain,target
+from scripts.drmundo.signature_data import artifact_digest
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/DrMundo'
@@ -29,6 +31,9 @@ class DrMundoPackageTests(unittest.TestCase):
             lines=[line for line in (PACKAGE/f'{name}_reqlist.txt').read_text().splitlines()
                    if line and line!='END OF REQ LIST']
             self.assertEqual(len(external),len(lines))
+            if name=='main':
+                self.assertEqual(len(external),len(donor['dependencies'])+1)
+                self.assertEqual(lines[-1],'${FILE_6}')
 
     def test_all_anatomical_displays_point_to_terminated_valid_vertex_streams(self):
         required={'pelvis','spine','head','upper_arm.L','forearm.L','hand.L',
@@ -72,11 +77,34 @@ class DrMundoPackageTests(unittest.TestCase):
             self.assertTrue(0<=offset<=len(self.model)-8)
             self.assertEqual(offset%8,0)
 
+    def test_actual_projectile_is_centered_in_visible_world_plane_with_matching_collision(self):
+        from scripts.drmundo.preview_bonesaw import native_triangles
+        from scripts.projectile_bin_annotator import decode_wpattributes_bitfields
+        data=(PACKAGE/'bonesaw.bin').read_bytes();triangles=native_triangles(data)
+        points=[xyz for triangle in triangles for xyz,color in triangle]
+        low=[min(v[i] for v in points) for i in range(3)];high=[max(v[i] for v in points) for i in range(3)]
+        span=[b-a for a,b in zip(low,high)]
+        self.assertGreater(span[0],150);self.assertGreater(span[1],40)
+        self.assertLess(span[2],span[0]/10)
+        self.assertTrue(all(abs(a+b)<=1 for a,b in zip(low,high)))
+        self.assertEqual(len(triangles),117)
+        radius=decode_wpattributes_bitfields(data)['size']//2
+        self.assertGreaterEqual(radius,max(math.sqrt(sum(v*v for v in p)) for p in points))
+        top,center,bottom,width=struct.unpack_from('>hhhh',data,0x1c)
+        self.assertGreaterEqual(top,high[1]);self.assertLessEqual(bottom,low[1])
+        self.assertGreaterEqual(width,max(abs(low[0]),abs(high[0])))
+
     def test_scene_and_resource_hashes_are_one_completed_export(self):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
         for key,name in (('blend_sha256','drmundo.blend'),('main_sha256','main.bin'),
                          ('character_sha256','character.bin'),('profile_sha256','profile.json')):
             self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[key])
+        expected={'main.bin','character.bin','drmundo.blend','bonesaw.bin','moves_data.asm',
+                  'main_reqlist.txt','character_reqlist.txt',
+                  *('animations/'+s+'.bin' for s in ('IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'))}
+        self.assertEqual(set(manifest['generated_files']),expected)
+        for name,identity in manifest['generated_files'].items():
+            self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)
 
 
 if __name__=='__main__': unittest.main()

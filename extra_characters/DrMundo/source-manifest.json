@@ -1,10 +1,10 @@
 {
-  "schema": "drmundo-source-export-v1",
+  "schema": "drmundo-source-export-v2",
   "source": "Riot League of Legends patch15.8 SKN geometry and diffuse textures",
   "source_lock_sha256": "7dbd7f7bc8501115c5a6236edb6db4474a22ddd52b9d99f0555d2d8839a42c0a",
-  "blend_sha256": "d883969510abd64d731250f0d65a27b672044433a888a2dffb16c343ab67aa60",
+  "blend_sha256": "a4810afb92550327cd909b804c9dcdf757411a8dd5d5891ff5102bf9ddb46c9b",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "main_sha256": "d7482bd020535e05bd2c1754e9eab33986cc89ca95282e6dce05613b533f3548",
+  "main_sha256": "2370805557aa2dd7fc8d95d61f45aa278d56d05940ae045f777edfab5c586ee4",
   "character_sha256": "738a773ba364546ba7885bd9113739f293937420bde4e89b11493250d9df57ec",
   "triangles": 2130,
   "model_bytes": 169816,
@@ -126,7 +126,238 @@
     "source_skl_available": false,
     "fit": "recorded first-pass rigid anatomy calibration"
   },
-  "custom_cleaver_implemented": false,
-  "custom_regeneration_implemented": false,
-  "live_gameplay_verified": false
+  "custom_cleaver_implemented": true,
+  "custom_regeneration_implemented": true,
+  "live_gameplay_verified": false,
+  "projectile_source": {
+    "actual_fitted_weapon_faces": 117,
+    "diffuse_mode": "sampled source vertex colors",
+    "model_to_projectile_rotation": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ]
+    ],
+    "source_grip_center_native": [
+      84,
+      -9,
+      2
+    ],
+    "uncentered_bounds": {
+      "min": [
+        -31,
+        -45,
+        -6
+      ],
+      "max": [
+        200,
+        27,
+        9
+      ]
+    },
+    "centered_bounds": {
+      "min": [
+        -115,
+        -36,
+        -8
+      ],
+      "max": [
+        116,
+        36,
+        7
+      ]
+    }
+  },
+  "animations": {
+    "IDLE": {
+      "action": "DRMUNDO_IDLE",
+      "report": {
+        "action": "DRMUNDO_IDLE",
+        "source_start": 0.0,
+        "source_end": 96.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 96,
+        "source_duration_ticks": 96.0,
+        "retimed": false,
+        "samples": 97,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 2576,
+        "sha256": "2bf0a8cde657984a8712fd5610a735546d8e1932faf2651a158bf1394982d7fb",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "BONESAW_GROUND": {
+      "action": "DRMUNDO_BONESAW_GROUND",
+      "report": {
+        "action": "DRMUNDO_BONESAW_GROUND",
+        "source_start": 0.0,
+        "source_end": 46.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 46,
+        "source_duration_ticks": 46.0,
+        "retimed": false,
+        "samples": 47,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5404,
+        "sha256": "62101c4f1449802bd33f4d00a156d14b90d732ab35bbba50b5a8df3659fdb3ac",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ]
+    },
+    "BONESAW_AIR": {
+      "action": "DRMUNDO_BONESAW_AIR",
+      "report": {
+        "action": "DRMUNDO_BONESAW_AIR",
+        "source_start": 0.0,
+        "source_end": 46.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 46,
+        "source_duration_ticks": 46.0,
+        "retimed": false,
+        "samples": 47,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6376,
+        "sha256": "e4345206b2e157072ae214dbe7686a6a6f579bc0a6bc054fbe95c30a0f1e1cbc",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ]
+    },
+    "DOSAGE_GROUND": {
+      "action": "DRMUNDO_DOSAGE_GROUND",
+      "report": {
+        "action": "DRMUNDO_DOSAGE_GROUND",
+        "source_start": 0.0,
+        "source_end": 180.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 180,
+        "source_duration_ticks": 180.0,
+        "retimed": false,
+        "samples": 181,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 16176,
+        "sha256": "65875f69edf7e36e377e66bcb2fd22ffaa4e4ee9d6c0b152f067965f838ad163",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ]
+    },
+    "DOSAGE_AIR": {
+      "action": "DRMUNDO_DOSAGE_AIR",
+      "report": {
+        "action": "DRMUNDO_DOSAGE_AIR",
+        "source_start": 0.0,
+        "source_end": 180.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 180,
+        "source_duration_ticks": 180.0,
+        "retimed": false,
+        "samples": 181,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 20184,
+        "sha256": "0ec26c261b23b05523c1472d779886ff1dc191b815d9d5c42d1417238e180696",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ]
+    }
+  },
+  "projectile_residency": {
+    "field": 2000,
+    "token": "${FILE_6}",
+    "target_offset": 0,
+    "dependency_index": 77,
+    "dependency_count": 78
+  },
+  "generated_text_hash_mode": "lf_normalized",
+  "generated_files": {
+    "main.bin": "2370805557aa2dd7fc8d95d61f45aa278d56d05940ae045f777edfab5c586ee4",
+    "character.bin": "738a773ba364546ba7885bd9113739f293937420bde4e89b11493250d9df57ec",
+    "animations/IDLE.bin": "2bf0a8cde657984a8712fd5610a735546d8e1932faf2651a158bf1394982d7fb",
+    "animations/BONESAW_GROUND.bin": "62101c4f1449802bd33f4d00a156d14b90d732ab35bbba50b5a8df3659fdb3ac",
+    "animations/BONESAW_AIR.bin": "e4345206b2e157072ae214dbe7686a6a6f579bc0a6bc054fbe95c30a0f1e1cbc",
+    "animations/DOSAGE_GROUND.bin": "65875f69edf7e36e377e66bcb2fd22ffaa4e4ee9d6c0b152f067965f838ad163",
+    "animations/DOSAGE_AIR.bin": "0ec26c261b23b05523c1472d779886ff1dc191b815d9d5c42d1417238e180696",
+    "bonesaw.bin": "28e477018cfbd8e26c5a24cb3eb1c1de533f8447170a5bbf2e9336b46a141c28",
+    "moves_data.asm": "b523a46c240d9efca9f69ba251fcce11cfd8b5607373c932d248a0f3b3601120",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "drmundo.blend": "a4810afb92550327cd909b804c9dcdf757411a8dd5d5891ff5102bf9ddb46c9b"
+  }
 }

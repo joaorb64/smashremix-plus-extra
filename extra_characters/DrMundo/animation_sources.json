@@ -1,8 +1,12 @@
 {
   "schema": "drmundo-animation-sources-v1",
   "gameplay": {
-    "mode": "inherited native CAPTAIN animations on the unchanged native26 skeleton",
-    "custom_action_overrides": {},
+    "mode": "owned idle, ground/air bonesaw throws and medicine/flex Actions on unchanged native26 skeleton; other actions remain native CAPTAIN",
+    "custom_action_overrides": {
+      "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; release14, recovery46",
+      "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
+      "Idle": "DRMUNDO_IDLE; original breathing96tick loop"
+    },
     "source_game_animations_imported": false
   },
   "authored_source_actions": {
@@ -12,9 +16,16 @@
     }
   },
   "signature_identity_targets": {
-    "infected_bonesaw_cleaver_projectile": "required iconic move; pending",
-    "maximum_dosage_regeneration": "required iconic identity; pending",
+    "infected_bonesaw_cleaver_projectile": "implemented offline; physical actual-source bonesaw, normal hitstun, no separate movement slow yet; manual acceptance pending",
+    "maximum_dosage_regeneration": "implemented offline; vulnerable channel removes up to5percent, never below0; manual acceptance pending",
     "mad_physician_acting_and_taunt": "pending",
     "official_reference": "https://www.leagueoflegends.com/en-au/champions/drmundo/"
+  },
+  "bindings": {
+    "IDLE": {"action": "DRMUNDO_IDLE", "loop": true},
+    "BONESAW_GROUND": {"action": "DRMUNDO_BONESAW_GROUND", "loop": false},
+    "BONESAW_AIR": {"action": "DRMUNDO_BONESAW_AIR", "loop": false},
+    "DOSAGE_GROUND": {"action": "DRMUNDO_DOSAGE_GROUND", "loop": false},
+    "DOSAGE_AIR": {"action": "DRMUNDO_DOSAGE_AIR", "loop": false}
   }
 }

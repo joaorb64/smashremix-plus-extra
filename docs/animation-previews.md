@@ -29,6 +29,18 @@ preserved. These are restrained rotation changes in six leg tracks across 19
 locomotion clips, with a matched editable Action library. No attack, root,
 upper-body or physics changes are included. Gameplay feel remains untested.
 
+## Dr. Mundo bonesaw and medicine channel
+
+`artifacts/drmundo/previews/signatures/mundo-bonesaw.gif` (24 frames) and
+`mundo-dosage.gif` (31 frames) show the saved ground throw and medicine/flex
+Actions at 60-Hz source timing, with matching inspected contact sheets. Source
+body/rig are unchanged; faceted clothing and lower-leg asymmetry remain pending
+visual work. No projectile or healing effects are composited into these clips.
+The separate `bonesaw-native-views.png` decodes the actual installed projectile:
+117 source faces are broad in gameplay XY and thin in ZY after the explicit
+model-to-world axis correction. Native vertex bounds are
+`(-115,-36,-8)` to `(116,36,7)`. Runtime checks remain separate from these images.
+
 ## Current sourced ninja previews
 
 - Scorpion: `artifacts/scorpion/mk4-fit/scorpion-mk4-spear-native.gif`, with

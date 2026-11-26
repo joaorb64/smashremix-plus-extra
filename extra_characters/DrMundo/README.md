@@ -31,14 +31,32 @@ structural checks, scoped append/assembly, and a captured ROM/symbol pair.
 `-SkipExport` compiles the installed matched package. The wrapper uses existing
 locked dependencies and the shared heavy-resource lease. Do not nest wrappers.
 
-## Required custom passes
+## Signature move pass
 
-Native combat and animations remain placeholders. The visible bonesaw does
-not yet implement its projectile or matching custom attack hitboxes. Signature
-identity targets are the [Infected Bonesaw, regeneration/Maximum Dosage, and mad
-physician acting](https://www.leagueoflegends.com/en-au/champions/drmundo/).
-They remain pending until their mechanics, animations and cleanup are implemented.
-Actor audio, announcer, taunt and presentation also need character-specific passes.
+Neutral B now has owned ground/air46tick throws, release at14, and a real native
+bonesaw. Its geometry is selected from the actual fitted Riot Weapon submesh;
+original diffuse colors are sampled into vertex colors for this small projectile.
+It deals10damage with normal hitstun, reflects, shields and expires after70ticks.
+The physical weapon cannot be absorbed. A separate League-style movement slow
+is not represented yet. The held source bonesaw remains visible during flight:
+this first-pass regenerating-weapon choice avoids hiding the attached hand/body.
+
+Down B is a vulnerable180tick medicine/flex channel, removing1percentage point
+at each30/60/90/120/150tick milestone, for at most5 total and never below0.
+Interruption stops the channel; normal air gravity/drift continue. It does not
+grant armor, invincibility, permanent regeneration or League-sized healing.
+These inputs and numbers are reversible Smash defaults based on Riot's
+[Infected Bonesaw and Maximum Dosage identity](https://www.leagueoflegends.com/en-au/champions/drmundo/).
+The acting suggests bracing/flexing; no syringe or source-game motion is claimed.
+
+The saved scene now owns idle and four signature Actions with export-checked
+markers. `scripts/drmundo_pipeline.py --author-signatures` creates this pass once
+in a fresh candidate; routine export preserves the complete scene/model/move/
+projectile/animation set. Do not recreate the actual-source fit.
+
+Other native attacks, up special, grabs and locomotion remain baseline behavior.
+Heart Zapper, Blunt Force Trauma, attacks, acting/taunt, actor audio, announcer,
+and presentation need further character-specific passes.
 
 The user runs the emulator manually. Model export and a compiled ROM are
 offline evidence; live selection, spawn, movement, visual and combat acceptance

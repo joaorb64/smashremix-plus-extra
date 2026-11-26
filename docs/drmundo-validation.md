@@ -1,4 +1,98 @@
-# Dr. Mundo first-pass validation
+# Dr. Mundo validation
+
+## Signature mechanics and saved Actions — November 26
+
+The actual Riot body/model resource remains byte-identical to the baseline:
+2,130triangles /169,816bytes, SHA-256
+`738a773ba364546ba7885bd9113739f293937420bde4e89b11493250d9df57ec`.
+The native26 rest rig, mesh/UV ownership and existing articulation diagnostic
+were compared before/after authoring and preserved. The saved scene now also
+contains an owned96tick idle and four nonlooping ground/air signature Actions.
+Current source SHA-256:
+`a4810afb92550327cd909b804c9dcdf757411a8dd5d5891ff5102bf9ddb46c9b`.
+
+Reversible Smash choices follow [Riot's Dr. Mundo ability identity](https://www.leagueoflegends.com/en-sg/champions/drmundo/):
+
+- **Neutral B / Infected Bonesaw:**46tick throw, release14,10damage,
+  normal hitstun,65native-units/tick horizontal speed,70tick finite lifetime.
+  The native physical weapon shields/reflects and cannot be absorbed. It uses
+  117 actual fitted Riot Weapon faces, sampled original diffuse vertex colors,
+  and real internal relocation/vertex/display streams. Export rotates the
+  fitted fighter-model forward axis into weapon-world X and centers the blade;
+  native hit/map extents enclose its actual vertices. Both initial facings and
+  native reflection orient the asymmetric blade in the visible world XY plane.
+  A separate movement
+  slow is not implemented. The source bonesaw stays visible in the hand during
+  flight as a first-pass regenerating-weapon choice; the hand/body is not hidden.
+- **Down B / Maximum Dosage:** vulnerable180tick medicine/flex channel,
+  healing1percentage point at30/60/90/120/150, at most5 per channel and never
+  below0. Air gravity/drift remain native. No immunity, armor or persistent
+  regeneration is added. The chemical/flex acting is original; no syringe,
+  source-game motion or full League ultimate behavior is claimed.
+- Action markers generate runtime timing. Consumed events survive floor loss
+  and landing, repeat/hitlag frames do not heal/fire twice, and skipped frames
+  consume bounded milestones. Initial frame0 remains valid; terminal0 after
+  positive playback and negative EOF both finish. Interruption clears scratch
+  state; saved callbacks reject later unrelated actions before spawning/healing.
+
+Authoring evidence: `artifacts/drmundo/exports/20261126-141724-925214/authoring/authoring.json`.
+All start/end matrices match exactly, maximum keyed-matrix error is1.35e-7,
+and grounded foot drift is under0.018metres. Final saved-scene re-export
+`artifacts/drmundo/exports/20261126-143054-899645/` preserved body/main/scene and
+all five Action binaries while correcting only the projectile and its manifest.
+The full generated-file map hashes the matched set; text resource hashes
+normalize LF so Git checkout conversion cannot invalidate them. Ten source/
+package/data checks pass, including independently decoded native projectile
+axes, centering and collision bounds. The final standalone captured-ROM run
+passes all13checks: three data checks and ten compiled callback checks.
+
+Earlier signature captures `20261126-141838-056884` and
+`20261126-142435-645846` passed compilation and their then-current callbacks,
+but are **superseded** by lifecycle or projectile-axis/orientation corrections.
+Use the final capture below. No emulator was operated.
+
+## Current signature build and manual acceptance
+
+Final scoped capture: `artifacts/drmundo/builds/20261126-143131-811863/`.
+Build exited0 in109.5seconds; fresh appender/assembler output identifies
+**DrMundo ID0x4D** for this selected fighter set.
+
+- ROM: `DrMundo-bonesaw-dosage.z64`; SHA-256:
+  `d6c9386a975f1efd7abc4dadecd3b025ac6e5373e201cf2b204adc72e2f8a22c`.
+- Matching symbols: `symbols.log`; SHA-256:
+  `3ad33222ddd918d69fc1af687464d11fe1c1bdd7e8ccaa93a8de758928ed8fbc`.
+- Independently recalculated CIC6103 header CRC: `001630B4 / D5564817`.
+- Captured ROM/symbol/source-manifest hashes, boot/native DMA and eight actual
+  injected resources were independently checked against the staged package.
+- `unit.stderr.log` records ten source/package/data checks passed, with the
+  ten compiled checks deliberately deferred to the matching ROM/symbol pair.
+  `callbacks.stderr.log` then records all13standalone checks passed. The
+  callback tests cover initial/terminal frames, bounded repeat/skipped events,
+  heal floor, interruption/reentry, stale callbacks, kinetic transitions,
+  constructor failure/ABI/both facings, native reflection and finite lifetime.
+
+The lease serialized each export/render/build with at most two threads and
+below-normal priority. Canonical InputDelay remains unchanged. This candidate
+is offline/build-qualified; live selection, rendering and gameplay acceptance
+remain manual. See the remaining-gates list at the end of this note.
+
+Read-only signature previews under `artifacts/drmundo/previews/signatures/`:
+
+- `mundo-bonesaw.gif` and matching `.sheet.png`:46tick saved throwing Action,
+  sampled every2ticks. No flying projectile is composited into this actor clip.
+- `mundo-dosage.gif` and matching `.sheet.png`:180tick saved medicine/flex
+  Action, sampled every6ticks. This clip does not simulate percentage healing.
+- `bonesaw-native-views.png` and `.json`: actual native projectile triangles
+  decoded independently into worldXY/ZY views. Native bounds are
+  `(-115,-36,-8)` to `(116,36,7)`, with117 faces. Actual bonesaw SHA-256:
+  `28e477018cfbd8e26c5a24cb3eb1c1de533f8447170a5bbf2e9336b46a141c28`.
+
+The motion sheets and projectile views were inspected. They show saved skeletal
+animation and source appearance, not collision, healing behavior or live
+gameplay. Existing angular clothing, rigid seams and asymmetric lower-leg
+fitting remain visual-refinement work.
+
+## Historical November 25 baseline
 
 November 25, 2026. Actual Riot League of Legends 15.8 source geometry and diffuse
 textures were fitted to the unchanged native26 skeleton. No procedural fighter
@@ -32,7 +126,7 @@ The CPU source preview `artifacts/drmundo/preview/first-pass.png` was inspected;
 it shows the imported purple face/body, torn outfit, and bonesaw. Previewing
 left the canonical source hash unchanged. It is not live gameplay evidence.
 
-## Build and acceptance
+## Historical baseline build and acceptance
 
 The scoped build completed successfully, including a fresh append and assembly.
 The captured unit log records all six targeted tests passing in 0.222 seconds.
@@ -56,8 +150,11 @@ build's `verification.json`. The matching append/assembler logs and build.json
 remain alongside the capture outside Git. No emulator was operated.
 
 Remaining: user-run selection/spawn/movement/combat and articulation checks;
-anatomy, rigid-seam, foot and clothing-fidelity review (angular reduction and
-asymmetric lower legs are visible in the source preview); required custom Infected Bonesaw
-projectile and regeneration mechanics; character-specific attacks, acting,
-taunt, audio, identity art and presentation. Existing donor combat is a baseline,
-and the held source bonesaw is not yet a working projectile or custom hitbox.
+ground/air bonesaw hit/miss/shield/reflection/lifetime, interrupted throws and
+medicine channels, percent0/1/high-damage healing, floor loss/landing, KO,
+respawn and costume checks. Further passes include anatomy/rigid seams/feet/
+clothing, weapon-grip/visibility polish, separate cleaver slow, Heart Zapper,
+Blunt Force Trauma, custom up special, attacks/throws/locomotion, acting/taunt,
+audio, identity art and presentation. Donor combat outside the two replaced
+specials remains baseline behavior. Compilation and previews do not establish
+manual gameplay acceptance.

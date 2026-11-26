@@ -67,10 +67,16 @@ may proceed in parallel while heavy programs take turns.
 - Signature research: [Riot's ability reference](https://www.leagueoflegends.com/en-au/champions/drmundo/)
   lists Infected Bonesaw, Heart Zapper, Blunt Force Trauma, and Maximum Dosage.
   Preserve his cleaver and regeneration identity while choosing Smash inputs.
-- Current pass: editable actual-mesh first pass, 2,130 triangles; six source/
-  package checks and [scoped ROM/checksum checks pass](docs/drmundo-validation.md).
-  Manual gameplay, anatomy refinement, custom bonesaw/regeneration and acting
-  remain pending.
+- Current pass: actual-mesh fighter with owned ground/air **Neutral B Infected
+  Bonesaw** and **Down B Maximum Dosage** channel plus saved idle/cast Actions.
+  The physical native projectile uses 117 actual source-weapon faces, corrected
+  world-plane orientation, finite lifetime, shield/reflection and no absorption.
+  The vulnerable channel heals at most 5 percentage points over 180 ticks.
+  Ten source/package/data checks, ten captured compiled callbacks and the
+  [scoped resource/ROM/checksum audit pass](docs/drmundo-validation.md).
+  [Animation previews](docs/animation-previews.md) were inspected. Manual
+  gameplay, anatomy refinement, further kit/attacks, acting and presentation
+  remain pending; no separate bonesaw movement slow is claimed.
 
 ### Dennis Rodman — NBA Hangtime
 

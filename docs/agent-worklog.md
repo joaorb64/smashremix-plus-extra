@@ -6,11 +6,12 @@
   `01a2161a-7400-7bb2-b1f7-e4958e19e140`. Git started clean at `0138964`;
   no prior character worker or Blender/Python/build process was running, and
   the shared heavy lease has no owner. Two workers claimed disjoint work:
-  `/root/mundo` owns DrMundo mechanics/Actions (bonesaw and regeneration),
+  `/root/mundo` completed DrMundo mechanics/Actions (bonesaw and regeneration)
+  and is rolling immediately to Rodman's basketball/dunk pass.
   `/root/gengar` completed the extra red Lick structure correction and preview;
   its restrained leg/locomotion pass and full build are also verified. That
   worker now owns Blitz's four requested team uniforms. Coordinator owns
-  review of the final aligned DrMundo projectile/build before the Rodman pass.
+  reviewed builds and shared integration while both new worker passes continue.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
   Lick's upward target and permission to choose punch/kick slots are pending;
@@ -66,6 +67,27 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+DrMundo's signature mechanics and saved Actions are complete offline: Neutral B
+throws the actual-source native bonesaw (117 faces, world-plane/facing aligned,
+finite lifetime, normal hitstun, shield/reflection, no absorption). Down B is a
+vulnerable 180-tick channel healing up to five percentage points, with floor,
+repeat/skipped-frame, initial/terminal-zero, interruption and stale-callback
+guards. Body resource, native rest rig and previous diagnostic are preserved;
+idle/ground/air Actions, native prop, generated timing/dependencies and routine
+export are matched. Earlier captures are explicitly superseded. Ten focused
+source/package/data checks and ten captured compiled callbacks pass (the
+standalone captured suite also repeats three data checks). Parent independently
+verified all eight injected resources, ROM/symbol/source hashes, CIC6103 and
+native boot/DMA prerequisites. Final ID `0x4D`, candidate
+`artifacts/drmundo/builds/20261126-143131-811863/DrMundo-bonesaw-dosage.z64`,
+SHA-256 `d6c9386a975f1efd7abc4dadecd3b025ac6e5373e201cf2b204adc72e2f8a22c`,
+CRC `001630B4 D5564817`. Parent inspected both Action sheets and native XY/ZY
+prop view. Exact sources/builds/manual gates: docs/drmundo-validation.md.
+Remaining offline Mundo passes include anatomy/seams, separate cleaver slow,
+Heart Zapper/Blunt Force Trauma, up special/A moves/throws, acting/audio/art.
+Missing manual gameplay acceptance does not block these or other fighters.
+The free slot rolls to Rodman's chest-pass basketball and rising dunk first.
 
 Gengar's subsequent movement source pass changes exactly six leg tracks in
 19 clips (run/walk/dash/brake/turn, takeoff/lifts/fall/landing). All 142 other

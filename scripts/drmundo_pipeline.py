@@ -20,6 +20,9 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    if not args.create:
+        from scripts.drmundo.signature_pipeline import run as signature_run
+        return signature_run(args)
     blend=PACKAGE/'drmundo.blend'
     if args.create and blend.exists():raise FileExistsError('Preserve the authored Mundo scene')
     if not args.create and not blend.is_file():raise FileNotFoundError('Use --create once for the source import')
@@ -88,4 +91,6 @@ if __name__=='__main__':
     p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     p.add_argument('--source',type=Path,default=ROOT/'artifacts/drmundo/source')
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
-    p.add_argument('--create',action='store_true');run(p.parse_args())
+    p.add_argument('--create',action='store_true')
+    p.add_argument('--author-signatures',action='store_true',help='Add owned Actions to a fresh preserved candidate')
+    run(p.parse_args())
