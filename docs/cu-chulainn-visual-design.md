@@ -5,24 +5,38 @@ The three user-supplied JPGs are appearance references, not supplied meshes.
 
 ## Ownership and integration
 
-This visual task is preparing its design and implementation under
-`artifacts/cu_chulainn/visual-redesign-20261126/` and a separate
-`scripts/cu_chulainn/refine_visuals.py`. The active queue's `/root/mundo` owns
-the canonical character and complete signature source/export set. Do not
-replace that set concurrently. Integrate the visual candidate only against
-the signature owner's frozen scene, preserving its rig, Actions, props,
-visibility contract, and matched native export. Heavy jobs use the existing
-shared lease. No additional worker is being started by the visual task.
+**Full Cú Chulainn ownership is released to the bounded visual task.** Root
+verified and committed the signature kit at `c8e3348`; `/root/mundo` owns
+Achilles and makes no further Cu edits. The visual task now owns the complete
+Cu scene/exporter/provenance/tests/matched installation and scoped visual build.
+The queue coordinator continues other characters and shared heavy-job turns,
+without a duplicate Cu pass.
 
-Queue coordinator acknowledged this handoff request at17:50UTC. Ownership has
-not transferred yet. `/root/mundo` is completing and freezing the signature
-candidate at `artifacts/cu_chulainn/authoring/signatures-v2.blend`, including
-the actual spear/vehicle/sword native export and compiled lifecycle checks.
-The visual task may prepare its isolated helper/design meanwhile; do not apply
-body changes or export/install the character until the explicit frozen handoff
-below is complete. The signature worker will then refill with Achilles, and
-this bounded visual task will own Cú's entire matched source/export set.
-The queue's coordinator continues shared review, commits and heavy-job scheduling.
+Verified original-body capture:
+`artifacts/cu_chulainn/builds/20261126-181623-377595-assembly/`, ROM SHA256
+`de570aaab9e22b2d631d317a3ff5aa4bb235537d6e57367cbd1ae28ba15b460f`,
+fighter0x4D, CRC0008F2B6/7BE615E8. Ten installed checks,14 compiled checks,
+all15 processed resources and actual native constructor/boot checks pass.
+The scene remains5613f38b…; all12Action bytes remain exact. Keep the current
+runtime/config fixes from c8e3348, including distinct fighter/projectile callback
+names and the full hurtbox-size address load before its native call. The visual
+proof branch may now replace the original-model guard while retaining all
+profile/Action/functional-prop guards. Refresh identity and capture a new ROM;
+keep the original-body evidence immutable. Exact hashes and manual gates are in
+`docs/cu-chulainn-validation.md`.
+
+Earlier candidate-only ownership notes below are historical handoff stages.
+
+The visual task owns its new helpers and ignored candidate under
+`artifacts/cu_chulainn/visual-redesign-20261126/`. The signature worker has
+frozen `authoring/signatures-v2.blend` and moved to Achilles. The queue
+coordinator retains canonical installation and mechanics-code ownership while
+finishing the original-body signature build/callback checkpoint. Do not
+replace the installed package concurrently with that capture. Candidate
+authoring, ignored export and review preserve the frozen input, installed
+package, rig, Actions, and functional props. Heavy jobs use the existing shared
+lease. No additional worker was started by the visual task. The human user
+explicitly authorized cross-task coordination.
 
 ## Pass one: design target
 
@@ -59,14 +73,51 @@ gates. A ROM build does not establish visual or live gameplay acceptance.
 Pass one is complete: concept sheet inspected. `refine_visuals.py` implements
 the design as original fitted topology with explicit baked palette shading;
 `render_visuals.py` reviews raw exported RGB values without added lighting.
-Both helpers are isolated and syntax-checked, awaiting the frozen source
-handoff before any scene application or export.
-
-Pending: apply on frozen scene, inspect actual front/side/head and motion,
-matched export, resource checks, scoped build and current fighter-ID capture.
+Candidate application and offline visual/export review are complete. Pending:
+coordinator's canonical ownership release, strict redesign-proof integration,
+matched installation/identity refresh, scoped build/current fighter-ID capture.
 User-run emulator review remains separate.
 
+### Reviewed applied candidate, 18:16 UTC
+
+- Source: `artifacts/cu_chulainn/visual-redesign-20261126/visual-v5.blend`, SHA256
+  `057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2`.
+- Native stage: `artifacts/cu_chulainn/exports/20261126-181302-158320/staged`.
+  Model 244256 bytes / 6216 total triangles, SHA256
+  `be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68`.
+  Actor/spear/shield base is 3510 triangles (historical baseline was 1416).
+- Source front/side/head/three-quarter, spear cast, sword rise, mounted poses
+  and 32 actual inherited native samples reviewed. Inherited matrix parity
+  error is at most 0.0001526 native units. No new obvious limb gaps.
+- Actual packed displays independently decoded and rendered with per-pixel
+  depth and raw vertex colors in `v5/native-zbuffer/`. Average-face-depth
+  painter plots are superseded for layered costume acceptance.
+- All twelve actor Action binaries/markers, the native profile/rest rig,
+  functional props, and retained horse/wheel source Actions remain exact.
+  Proof: `v5/authoring.json`; strict helper: `validate_visual_revision.py`.
+- All eight full-cloud held-to-thrown scale/facing checks pass. Vehicle body
+  coverage maximum is -1.2934 native units; floor min is -0.25; worst actual
+  mounted boot/deck error is 0.93061 native units (bound 5).
+- Comparison: `artifacts/cu_chulainn/visual-redesign-20261126/before-after.png`.
+  Motion studies: `spear-study.gif`, `sword-study.gif`. Concept is generated
+  design evidence, while all model topology and material shading are authored
+  in this repository; no acquired human mesh/game rip is claimed.
+
 ## Signature-owner frozen-kit handoff
+
+18:20 UTC: signature checkpoint `c8e3348` is saved. Capture
+`builds/20261126-181623-377595-assembly/` passes all 17 compiled/data checks,
+resource/constructor checks and boot/CRC. The queue worker is on Achilles,
+and no Cú heavy job remains. The visual task now claims the complete Cú
+source/export/installation set for its final integration and scoped build;
+the queue coordinator was notified. Frozen capture and mechanics ASM remain
+unchanged. Canonical ownership returns after the visual checkpoint.
+
+17:59 UTC: the signature worker has stopped Cú edits and is now researching
+Achilles. This visual task claims the isolated visual candidate from the exact
+frozen scene below; canonical package installation remains reserved for the
+queue coordinator's signature build/checkpoint. Candidate authoring changes
+only the new ignored file, preserving the frozen input and installed package.
 
 **Candidate-only ownership is released to the bounded visual task now.**
 The queue worker has frozen all Cu implementation and stops Cu edits; its slot
