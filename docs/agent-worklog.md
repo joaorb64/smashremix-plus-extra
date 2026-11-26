@@ -19,17 +19,29 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   sentinel motion0x3FE and held-terminal Pull. Do not invent a wait binding.
   New grab sourcead1ec124 passes all741-face/all-integer proof and exact old29
   Actions/28clips. All40 source contacts,46 packed frames/four GIFs reviewed.
-  Source-only checkpoint now; native32-clip stage and victim physics remain
-  pending. Right16 supplies position; genuine29 supplies upright orientation
+  Source-only checkpoint d4f9df0 is saved; native32-clip stage and victim physics
+  remain pending. Right16 supplies position; genuine29 supplies upright orientation
   through a private unrendered native cache. No wrist/profile mutation.
-  Keep scripts/scorpion/runtime local drafts untracked.
+  Anchor probes v1/v2 preserve unmapped resident ArcTan traces; v3/v4 exposed
+  fixture-zeroed native pi/2 constants (30.594native discrepancy). Exact captured
+ 8byte constants fix only the fixture; same runtime7f53e2a8/source passes v5
+  quick and v6 full60 samples across both facings/Size/victim scales, maximum
+  grip error0.000062284native and up-axis1.0. Original29 matrix construction is
+  explicit boundary; native auxiliary matrix/Euler/victim physics/right16 point
+  execute. No grab runtime installed;32-clip stage is frozen/queued next. Keep scripts/scorpion/runtime local drafts untracked.
 - `/root/mundo` continues Sub-Zero combat after the verified first A checkpoint:
   three forward smash heights, up/down smashes, five aerials/five landings from
   its saved fifteen-clip proposal. Preserve all39 baseline files/16Actions/16clips,
   source f26b9cf0, body/profile and tested ice/Freeze/Slide/recovery/lifecycle.
   First A capture233527-850546 passes45 unique checks/19resources/16clips/18bindings,
   Freeze/32diffuse/bodyHUD/boot. Source/packed/full/GIF and portable39 proof pass.
-  Commit now and refill implementation immediately. Prior source context:
+  Checkpoint6c6f5de is saved and implementation refilled immediately. Combat-v1
+  source392b7e6c adds15Actions while preserving all39 files/16 oldActions/16BINs;
+  saved readback passes. All32 source front/side contacts reviewed. Stage235100
+  passes native741/contact/floor/7776source-parity rows (max1.054399native), then
+  stops at original JSON binding identity because read_text translates67CRLF.
+  Worker preserves exact raw UTF8 reference (no guard/tolerance changes); retry
+  is ready after all15 complete source GIFs finish rendering. No combat install. Prior source context:
   DrMundo is released/frozen with16 clips/17 Actions; capture225535-402331 passes
   56 unique checks/179 resources/214routes/51488B native heap/boot. Its saved
   fifteen-clip next-combat proposal remains queued in ignored attacks notes.
@@ -43,7 +55,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Installed39 set and canonical-only233125 reproduce all39 files raw-exact.
   Capture233527-850546 now passes45 unique checks/19resources/16clips/18bindings,
   Freeze/32diffuse/bodyHUD/boot; root raw-input/runtime/fixture identity proof
-  passes. Commit now, then immediately start saved15-clip SubZero combat group.
+  passes. Current next action is the active15-clip SubZero combat group.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -53,7 +65,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
-- **Sub-Zero A group (checkpoint below):** two physical jabs/three roundhouse
+- **Sub-Zero A group `6c6f5de`:** two physical jabs/three roundhouse
   heights/uppercut/sweep, sixteen total clips, old nine/body/rig/profile/runtime
   exact. Sourcef26b9cf0, all six complete GIFs/14source+14packed contacts and
   native741-face/3632pose-cloud proof reviewed. Capture233527-850546 passes45

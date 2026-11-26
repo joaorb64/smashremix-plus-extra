@@ -71,7 +71,7 @@ may proceed in parallel while heavy programs take turns.
   regressions retain old-ROM counterexamples. Slide and original rising-palm
   recovery are now installed at592f3b4 with nine total clips. Source/packed/full
   animation review,38 captured checks,12 resources/Freeze and boot/CRC pass.
-  All original art/profile/three clips and ice tuning remain exact. Remaining
+  All original art/profile/three clips and ice tuning remain exact.
   The first custom A group is now installed with sixteen total clips: two
   physical punch jabs, three roundhouse heights, uppercut and low sweep. Full
   source/packed review,45 unique checks (14data/31native),19 resources/16clips,
