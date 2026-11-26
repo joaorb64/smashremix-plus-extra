@@ -21,10 +21,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   audit/fix, then original Slide/recovery source and runtime passes. Preserve the
   supplied MK4-derived body/guide, native profile, ice/freeze work and old clips.
   Achilles recovery/throws are checkpointed at7f01b6a and ownership is released.
-  Old030458 capture proves5 lifecycle failures plus2 legitimate native passes;
-  retained table-corrected logs distinguish the initial fixture fault. Bounded
-  runtime fix preserves all11 generated source files/profile; fresh build is
-  active. No new Slide/recovery assets are authored yet.
+  Bounded lifecycle fix is checkpointed at ef4160b. It preserved all11 generated
+  source files/profile and passed25 focused checks/6 owned resources/Freeze/boot.
+  The worker immediately continues with Slide and physical rising recovery;
+  no new source assets are installed for those yet.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -34,6 +34,15 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Sub-Zero lifecycle `ef4160b`:** valid initial0 and finite terminal playback,
+  own-kind/action guards, once-owned cleanup and late kinetic callbacks corrected
+  without changing source/model/profile/clips/ice tuning. Old030458 capture has
+  five real failures/two legitimate native passes; final205206 capture passes25
+  checks (17native+8data),6 owned resources, exact32 diffuse payloads, captured
+  Freeze and boot/CRC. ROM SHA
+  6e59515d1ec6a29ad8162401024ea912a4d106802b9b919f783518574695a177,
+  fighter0x4D, CRC000F00DC/F8FC23C8. Retain the initial unmapped-table fixture
+  failure and corrected exact projectile File alias audit. [Validation](subzero-validation.md).
 - **Scorpion source `f191410`:** six-clip Teleport Punch/Flame Breath
   study preserves the user's actual MK4 body/pixels/rig, old spear clips/callout.
   Saved jagged flame prop has23faces/29vertices and a visible golden core.

@@ -53,6 +53,10 @@ may proceed in parallel while heavy programs take turns.
   into Neutral B. [Scoped build, resource/CRC audit and compiled callback checks pass](docs/subzero-validation.md).
   [Rendered cast previews](docs/animation-previews.md) are available. Manual
   gameplay acceptance and further polish remain pending.
+  A separate bounded lifecycle correction is checkpointed at ef4160b:25 focused
+  checks, six owned resources, captured Freeze and boot/CRC pass. Source/model/
+  profile/clips and ice tuning remain exact; first-frame and stale callback
+  regressions retain old-ROM counterexamples. Slide/recovery are the next pass.
 
 ### Dr. Mundo
 
