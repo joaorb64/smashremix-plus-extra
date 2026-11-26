@@ -22,6 +22,19 @@ study. The matched mechanics/source are installed at866377a; thirty captured
 checks, ten resources, voice and boot/CRC pass separately. Live acceptance remains
 manual; the GIFs do not simulate native transport or hiding.
 
+## Sub-Zero Slide and recovery
+
+[Full Slide](../artifacts/subzero/specials/specials-v4/subzero-slide-ground-side.gif),
+[ground rising palm](../artifacts/subzero/specials/specials-v4/subzero-usp-ground-side.gif),
+[air rising palm](../artifacts/subzero/specials/specials-v4/subzero-usp-air-side.gif),
+[air whiff](../artifacts/subzero/specials/specials-v4/subzero-slide-air-whiff-side.gif)
+and [landing](../artifacts/subzero/specials/specials-v4/subzero-landing-special-side.gif)
+show complete original actor motions. World movement/targets are omitted. Full
+source/readback, fixed-camera margin, packed741-face/32-tile views and strict
+sole/floor checks pass. Rejected purged-material, floor and cropped-palm drafts
+remain local evidence. The matched set is installed at592f3b4;38 captured checks,
+12 resources/Freeze and boot/CRC pass separately. Live gameplay remains manual.
+
 ## Skellington curled-hill study (not installed)
 
 [Profile GIF](../artifacts/skellington/curled-hill-study-20261126/v2/curled-hill-side.gif)

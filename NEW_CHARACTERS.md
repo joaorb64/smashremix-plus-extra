@@ -61,7 +61,11 @@ may proceed in parallel while heavy programs take turns.
   A separate bounded lifecycle correction is checkpointed at ef4160b:25 focused
   checks, six owned resources, captured Freeze and boot/CRC pass. Source/model/
   profile/clips and ice tuning remain exact; first-frame and stale callback
-  regressions retain old-ROM counterexamples. Slide/recovery are the next pass.
+  regressions retain old-ROM counterexamples. Slide and original rising-palm
+  recovery are now installed at592f3b4 with nine total clips. Source/packed/full
+  animation review,38 captured checks,12 resources/Freeze and boot/CRC pass.
+  All original art/profile/three clips and ice tuning remain exact. Remaining
+  A/throws/presentation and user-run gameplay retain separate passes.
 
 ### Dr. Mundo
 

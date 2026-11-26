@@ -13,23 +13,20 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
   and motion are original Smash adaptations. Preserve actual body/rig/profile,
   all eight special clips, projectile/tuning/callout and tested special runtime.
+  Ignored A source v2f99b75da is authored; v1 failed ankle drift because native
+  helper rest directions differ from nominal+Y by.0112838rad. A-only solver
+  correction preserves old pose.py and all nine earlier Actions/eight clips.
+  Actual packed sole/body-floor/joins and source visual review are next.
   No new A source is installed yet. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
-- `/root/mundo` now owns Sub-Zero: first a bounded captured NeutralB lifecycle
-  audit/fix, then original Slide/recovery source and runtime passes. Preserve the
-  supplied MK4-derived body/guide, native profile, ice/freeze work and old clips.
-  Achilles recovery/throws are checkpointed at7f01b6a and ownership is released.
-  Bounded lifecycle fix is checkpointed at ef4160b. It preserved all11 generated
-  source files/profile and passed25 focused checks/6 owned resources/Freeze/boot.
-  V4 Slide/rising-palm/airwhiff/fall/landing is reviewed and installed from
-  `artifacts/subzero/exports/20261126-212824-122615/staged`:19 generated outputs,
-  nine total clips and old three/body/profile/ice exact. All original source
-  IDs/shaders survive; floor delta-1.857208 and maxsole1.856818native pass2-unit
-  bounds. All full five GIFs/12 actual packed views/32tiles/40px camera proof
-  pass. Source v1 material-purge/v2-v3 floor/camera failures remain preserved.
-  Fresh scoped build214216-883973 is active;38 captured checks/12 resources and
-  native Freeze/boot gates are pending. Source/main/runtime/test inputs frozen.
+- `/root/mundo` now owns DrMundo recovery/remaining kit and A/throw passes after
+  Sub-Zero checkpoint592f3b4. Preserve current classic11.11 calibrated-rest-v4
+  source/body without back syringe,191 matched files/159 transported assets,
+  214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
+  Do not rerun historical modern/donor-rest import. Primary kit research and
+  original Smash physical recovery source are first; no new Mundo assets yet.
+  SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -39,6 +36,16 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Sub-Zero specials `592f3b4`:** Slide/airwhiff/rising-palm recovery plus owned
+  fall/landing,19 generated files/nine clips. V4 source c27be529 and full five
+  GIFs/12 actual packed views/32tiles/readback/40px framing pass. All original
+  shader IDs/body/profile/three clips/ice remain exact. Source floor delta
+  -1.857208 and maxsole1.856818native satisfy unchanged2-unit bounds; failed
+  material/floor/camera drafts remain. Capture214216-883973 passes38 checks
+  (27native+11data),12 resources/captured Freeze/body/HUD/boot. ROM SHA
+  b8bfb8faa3573e02420f586c6cade2c020ad4cfa49a15b88970deb9b5dd0d31e,
+  fighter0x4D, CRC0009C1AE/EE8A014B. Actual ground-facing, native landing B18,
+  SetAir jump byte and map/ownership ABI checks pass. [Validation](subzero-validation.md).
 - **Scorpion spear `24c6f61`:** valid first0/terminal0, own-kind/action/callback
   guards and once-owned cleanup, with native NEWstatus cleanup and synchronous
   retract handle/voice preserved. Old eight-case fixture has12 real failing
@@ -150,8 +157,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Sub-Zero specials and Scorpion
-A moves are active; then remaining Mundo/Rodman/
+and presentation in list order when slots free. Mundo recovery/kit and Scorpion
+A moves are active; then remaining Rodman/
 Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
