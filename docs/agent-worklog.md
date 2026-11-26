@@ -30,7 +30,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Primary printedp17 flying-punch/kick spread is inspected. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
-- `/root/mundo` now owns DrMundo recovery/remaining kit and A/throw passes after
+- `/root/mundo` owns DrMundo runtime-ledger follow-up after recoveryedc76e1, then
+  immediately continues the new A group. Prior recovery context:
   Sub-Zero checkpoint592f3b4. Preserve current classic11.11 calibrated-rest-v4
   source/body without back syringe,191 matched files/159 transported assets,
   214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
@@ -64,7 +65,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
-- **Mundo recovery (checkpoint pending):** nine owned clips; original classic
+- **Mundo recovery `edc76e1`:** nine owned clips; original classic
   body/profile,159-resource bank, old clips and calibrated shield/hurt data exact.
   Final sourceba1d3dbf and full source/packed review pass. Capture222500-167965
   passes48 unique checks,172 resources/214 routes, native heap51488B and boot.
@@ -204,8 +205,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Mundo recovery/kit and Scorpion
-A moves are active; then remaining Rodman/
+and presentation in list order when slots free. Mundo runtime ledger/A group and
+Scorpion smashes/aerials/landings are active; then remaining Rodman/
 Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
