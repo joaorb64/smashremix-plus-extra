@@ -1,9 +1,117 @@
-# Ludwig von Mises first-pass validation
+# Ludwig von Mises validation
 
-2026-11-25. Original portrait-referenced suited-figure baseline. The corrected
-native source/export, eight focused checks, scoped assembly and independent
-captured-ROM integrity checks pass. Custom combat and live gameplay remain
-pending/unobserved.
+## Current original Neutral B / Up B pass — 2026-11-26
+
+The first original signature group is installed as a matched editable source,
+native animation and runtime set. Source and decoded-native motion were
+reviewed. Scoped assembly, native boot prerequisites, captured raw inputs and
+all nine compiled resources and all twelve captured callback checks pass. Live
+selection, combat and balance remain unobserved.
+
+These are fictional game designs. No historical attack, quotation, voice or
+fighting style is claimed. The portrait-referenced body, corrected likeness,
+original materials, book, native 26-joint profile and existing idle remain
+unchanged. The source originally contained only `MISES_IDLE`; no existing
+diagnostic Action was replaced. Six new Actions retain that editable baseline.
+
+| Move | First-pass behavior |
+| --- | --- |
+| Neutral B, ground/air | 36 ticks; held-book strike active at ticks 12–15; 6 damage, angle 40, base knockback 25, growth 70. |
+| Up B, ground/air | 38 ticks; one launch at tick 6, forward velocity 8 and upward velocity 70; nondamaging, with no native Falcon catch. |
+| Helpless / landing | Owned 40-tick fall loop, native drift 0.65, then 18-tick landing at speed 1. |
+
+Neutral B changes ground/air kinetics without restarting the action, hit
+schedule or victim record. The actual held book is never a projectile. Up B
+consumes the actual maximum jump count **after** native SetAir, which otherwise
+resets it to one. Startup frame zero is valid; positive progress is recorded
+before later terminal zero can finish. Callbacks guard fighter identity/current
+owned action, and cleanup clears phase fields. Down B, A attacks, grabs/throws
+and remaining movement retain explicit native Captain compatibility pending
+later original passes. Voices/costume/presentation assets are unchanged.
+
+The melee sphere follows all 48 actual packed book faces on engine joint 10.
+Local center is `(-8,-8,14)` and radius 64 native units. The radius includes the
+actual default actor size, 1.049999952, exactly once. Optional global Size scales
+it once through the existing native hook; the hand-local center passes through
+the real joint transform. Coverage spans every active frame, both facings and
+global Size 0.5/1/2. No proxy or unrendered projectile supplies these bounds.
+
+Current editable scene is 254,912 bytes, SHA-256
+`b82287921de1b40d6bd72a817dee3ddfebc13dfda9f624fe1f87c58041207cce`.
+Native source model/main/idle remain byte-exact: 75,368/2,000/956 bytes,
+1,249 total triangles including 48 book faces. Accepted stage:
+`artifacts/mises/exports/20261126-195215-489412/staged`.
+
+Visual evidence is in `artifacts/mises/signatures-20261126/`. The unchanged
+source front/side and saved v3 acting were reviewed. Ground sole trajectories
+deviate from the original idle by at most 0.879 native units across ground
+neutral, prelaunch Up B and landing; air neutral deviates by at most 0.270.
+The unchanged gate is 2 native units, without a floor clamp or physics change.
+Source camera margins are at least 21.45 pixels including book, boots and head.
+
+The first foot solution and cropped v2 source contacts were rejected and kept.
+The first v3 packed contacts also remain labeled rejected: sequential preview
+world-matrix assignment detached limbs despite valid export data. An independent
+actual source/native probe found book Hausdorff error at most 0.956 native units
+and all bone matrix components within 0.002911. Corrected deterministic local
+bases now match all 26 bones and 1,249 actual native triangles. The accepted
+44-frame `v3/packed-review/preview.json` reports maximum bone error 8.94e-7,
+actual vertex error 0.000349 native units and repeated-order error zero.
+
+Only that verified manifest supplies the six friendly labeled GIFs/contact
+sheets, indexed with frame/source/renderer/helper/profile/model hashes in
+`v3/verified-gifs.json`. Files end in `-three-quarter-packed.gif` for
+`nsp_ground`, `nsp_air`, `usp_ground`, `usp_air`, `fall_special`, and
+`landing_special`. These show fixed-camera packed poses, without simulated
+gameplay travel, stage collision or effects. Parent review accepted the first
+motion pass; final likeness and balance remain open.
+
+Installation atomically replaces all 13 source/native/move outputs and the
+compact manifest after validating the source lock, seven Action bindings,
+native foot/book audit and five runtime-source identities. Full rollback is
+tested. Durable tracked text identities normalize line endings; fresh-stage
+bytes and captured inputs retain exact raw checks. Routine exports read the
+saved scene without recreating or saving its body. Locked dependencies are used.
+
+Current capture: `artifacts/mises/builds/20261126-195539-340/`.
+
+- Scoped fighter ID: `0x4D`.
+- ROM: 65,536,000 bytes; SHA-256
+  `b9a5a400ae19534d4b1de54eb8184c65160b254d4e1e323d8e38c48a0a94ed97`.
+- Independently recomputed CIC-6103 CRC: `FFF2D560 / F13A74EA`.
+- Symbols SHA-256:
+  `a85237e24a59a262e7b70da3c97c1b1994874361b0ad196ae3dc5e25f71599f6`.
+
+`check_build.py` uses this capture's ROM, symbols, File.asm, raw input copies
+and processed package. Main, processed model and seven animations compare
+byte-for-byte at IDs from the captured File.asm. Appender relocation of the
+model is checked against the exact processed bytes, without arbitrary masks.
+No mutable shared build directory is read. Canonical InputDelay is unchanged.
+
+Twelve captured checks cover bindings, resources, frame-zero/terminal progress,
+single launch, actual SetAir jump accounting, stale/foreign callbacks,
+cleanup/helpless arguments, collision routes, actual air gravity, native melee
+schedule and packed book coverage with actual Size constructor/joint transforms.
+Initial logs remain separate from corrected verification: the fixture needed
+native `cvt.w.s` nearest-even support and the actual FTAttackColl radius field
+at +0x24, confirmed by native parser store `0x800DF3C0: swc1 f4,0x24(t0)`.
+Neither correction changes runtime/source/native animation bytes. The final
+`callbacks-joint-args-fixed` captured rerun passed all twelve checks, with zero
+failures, errors or skips; `compiled-runtime-summary.json` records that result.
+All earlier failed logs remain alongside it. The corrected test executes the
+actual native parser, constructor/Size hooks and joint transform throughout.
+
+The user still operates the emulator: selection/respawn, stage travel,
+interruptions, ledges, landing commitment, book clipping, hit/victim continuity,
+size options and balance need live review. Offline parity, callback execution
+and assembly do not establish those results. Original Down B/A/throws and
+further likeness/acting/presentation passes remain actionable later work.
+
+## Historical corrected baseline — 2026-11-25
+
+The following records the preceding source/identity baseline and its old build.
+Its pending-custom-combat statements describe that historical checkpoint; the
+current Neutral B / Up B implementation and capture are listed above.
 
 ## Source and identity
 

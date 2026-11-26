@@ -17,9 +17,12 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor, derive_profile
+from scripts.mises.signature_data import SLOTS,IMPLEMENTED
+from scripts.mises.source_contract import content_sha,content_bytes
 
 PACKAGE=ROOT/'extra_characters/Mises'
-OUTPUTS=('main.bin','character.bin','animations/IDLE.bin')
+OUTPUTS=('main.bin','character.bin',*(f'animations/{slot}.bin' for slot in SLOTS),
+         'moves_data.asm','signature-contract.json','animation_sources.json','mises.blend')
 
 
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -30,17 +33,27 @@ def install(staged,package):
     if set(report['files'])!=set(OUTPUTS):raise ValueError('Incomplete Mises export set')
     for name,record in report['files'].items():
         path=staged/name
-        if not path.is_file() or path.stat().st_size!=record['bytes'] or digest(path)!=record['sha256']:
+        if (not path.is_file() or path.stat().st_size!=record['stage_bytes'] or digest(path)!=record['stage_sha256']
+                or len(content_bytes(path))!=record['bytes'] or content_sha(path)!=record['sha256']):
             raise ValueError('Mises export hash mismatch: '+name)
-    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in OUTPUTS}
+    if report.get('source_blend_sha256')!=report['files']['mises.blend']['sha256']:
+        raise ValueError('Matched Mises source is not the exported scene')
+    required_runtime={'main.asm','MisesSpecial.asm','falcon_runtime.asm','config.yaml','signature-source.json'}
+    if set(report.get('runtime_sources',{}))!=required_runtime:raise ValueError('Incomplete Mises runtime source identity')
+    for name,expected in report['runtime_sources'].items():
+        if not (package/name).is_file() or content_sha(package/name)!=expected:raise ValueError('Runtime source changed after export: '+name)
+    compact=dict(report);compact['model']={key:value for key,value in report['model'].items() if key!='packed_triangles'}
+    payloads={name:(staged/name).read_bytes() for name in OUTPUTS}
+    payloads['export-manifest.json']=(json.dumps(compact,indent=2)+'\n').encode()
+    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in payloads}
     changed=[]
     temporary_files=[]
     try:
-        for name in OUTPUTS:
+        for name,data in payloads.items():
             target=package/name;target.parent.mkdir(parents=True,exist_ok=True)
             descriptor,temporary_name=tempfile.mkstemp(prefix=target.name+'.',suffix='.installing',dir=target.parent)
             temporary=Path(temporary_name);temporary_files.append(temporary)
-            with os.fdopen(descriptor,'wb') as stream:stream.write((staged/name).read_bytes())
+            with os.fdopen(descriptor,'wb') as stream:stream.write(data)
             os.replace(temporary,target);changed.append(name)
     except BaseException:
         for name in reversed(changed):
@@ -52,9 +65,6 @@ def install(staged,package):
         for temporary in temporary_files:temporary.unlink(missing_ok=True)
     # Keep per-vertex evidence in ignored staging. Commit only compact package
     # statistics and hashes; assets remain exactly the validated export set.
-    compact=dict(report)
-    compact['model']={key:value for key,value in report['model'].items() if key!='packed_triangles'}
-    (package/'export-manifest.json').write_text(json.dumps(compact,indent=2)+'\n')
     return report
 
 
@@ -67,6 +77,9 @@ def main():
     ap.add_argument('--correct-reviewed-nose',action='store_true',
                     help='One-time guarded edit of the exact reviewed saved scene; never recreates it')
     ap.add_argument('--timeout',type=int,default=600)
+    ap.add_argument('--blend',type=Path,default=PACKAGE/'mises.blend')
+    ap.add_argument('--bindings',type=Path,default=PACKAGE/'animation_sources.json')
+    ap.add_argument('--stage-only',action='store_true',help='Validate a complete candidate without replacing the active package')
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
@@ -77,7 +90,7 @@ def main():
     profile_path=PACKAGE/'profile.json'
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise ValueError('Native profile changed; do not overwrite an authored skeleton')
-    profile_path.write_text(json.dumps(profile,indent=2)+'\n')
+    if not profile_path.exists():profile_path.write_text(json.dumps(profile,indent=2)+'\n')
     for name in ('main','character'):
         lines=['${CHARACTER}' if file_id==0x14C else f'{file_id:04X} native donor resource'
                for file_id in resources[name]['dependencies']]
@@ -85,11 +98,11 @@ def main():
         req=PACKAGE/f'{name}_reqlist.txt'
         if req.exists() and req.read_text()!=content:
             raise ValueError('Dependencies changed outside matched export: '+str(req))
-        req.write_text(content)
+        if not req.exists():req.write_text(content)
     run=ROOT/'artifacts/mises/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
-    blend=PACKAGE/'mises.blend'
+    blend=args.blend.resolve()
     flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
     def step(name,command):
         with (run/f'{name}.stdout.log').open('w') as out,(run/f'{name}.stderr.log').open('w') as err:
@@ -106,15 +119,17 @@ def main():
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/mises/export_package.py'),'--','--donor-dir',str(donor),
-                   '--output-dir',str(staged)])
+                   '--output-dir',str(staged),'--bindings',str(args.bindings.resolve())])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
-    report=install(staged,PACKAGE)
-    if args.correct_reviewed_nose or args.refresh_identity or not (PACKAGE/'portrait.png').is_file() or not (PACKAGE/'stock_icon_0.png').is_file():
+    report=json.loads((staged/'report.json').read_text())
+    if not args.stage_only:report=install(staged,PACKAGE)
+    if not args.stage_only and (args.correct_reviewed_nose or args.refresh_identity or not (PACKAGE/'portrait.png').is_file() or not (PACKAGE/'stock_icon_0.png').is_file()):
         step('identity',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                         '--python',str(ROOT/'scripts/mises/render_identity.py'),'--','--evidence-dir',str(run/'identity')])
     print(json.dumps(dict(character='Mises',source_blend_sha256=source_hash,
                          model_bytes=report['files']['character.bin']['bytes'],logs=str(run),
-                         status='export_passed_runtime_unverified',custom_moves='pending')))
+                         stage=str(staged),installed=not args.stage_only,
+                         status='signature_export_passed_runtime_unverified',custom_moves=list(IMPLEMENTED))))
 
 
 if __name__=='__main__':main()

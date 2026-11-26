@@ -1,4 +1,30 @@
 {
-  "IDLE": {"action": "MISES_IDLE", "loop": true},
-  "_status": "Only idle is authored. Native Falcon combat and movement are temporary compatibility behavior. Custom attacks, taunts and lecturing gestures are pending original design; the user supplied no fighting kit."
+  "IDLE": {
+    "action": "MISES_IDLE",
+    "loop": true
+  },
+  "NSP_GROUND": {
+    "action": "MISES_NSP_GROUND",
+    "loop": false
+  },
+  "NSP_AIR": {
+    "action": "MISES_NSP_AIR",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "MISES_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "MISES_USP_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "MISES_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "MISES_LANDING_SPECIAL",
+    "loop": false
+  }
 }

@@ -1,18 +1,31 @@
 {
   "character": "Mises",
-  "status": "native_baseline_offline_export",
+  "status": "original_signature_group_offline_export",
   "model_source_kind": "original portrait-referenced suited figure",
-  "custom_moves": "pending",
+  "custom_moves": [
+    "physical_book_strike",
+    "finite_book_hop"
+  ],
   "photograph_mapped_to_face": false,
   "visual_props": {
     "book": {
       "object": "MisesVisualBook",
       "joint": "hand.L",
       "triangles": 48,
-      "mechanics": "pending; visual attachment only"
+      "mechanics": "physical held-book Neutral B and hop acting; no projectile"
     }
   },
-  "source_blend_sha256": "8d07d7914f84b87a23de3d1600ef26c3a91c441e97640b71b53c1d4037489bb8",
+  "source_blend_sha256": "b82287921de1b40d6bd72a817dee3ddfebc13dfda9f624fe1f87c58041207cce",
+  "baseline_source_lock_sha256": "f54edf75163588268322876278d6ee926081e973c642e34ad936031078da35dd",
+  "text_identity": "LF-normalized for tracked text; stage/raw capture byte hashes retained",
+  "original_body_rig_profile_idle_preserved": true,
+  "runtime_sources": {
+    "main.asm": "8ba2873786c44a4573e306fec86da4f10245fff5aabe0a779462196397aed7ea",
+    "MisesSpecial.asm": "dacb6ec21dbd077ea30a16418cf2681e31901cdff6f472d8e0c6a5e0752816d8",
+    "falcon_runtime.asm": "9f0f608b2c1476902e58452f9ea7ddf1d96e42ceaa0a636cd8094068b1f5e57d",
+    "config.yaml": "ba56975c0fce7d8ee11c5b157f5166be17bebbe8f859a26618905b0bea00a5ff",
+    "signature-source.json": "f54edf75163588268322876278d6ee926081e973c642e34ad936031078da35dd"
+  },
   "model": {
     "triangles": 1249,
     "joints_with_geometry": [
@@ -84,20 +97,469 @@
     "bytes": 956,
     "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48",
     "maximum_local_rotation_error_radians": 0.0009765625,
-    "maximum_local_translation_error_runtime_units": 0.124969482421875
+    "maximum_local_translation_error_runtime_units": 0.124969482421875,
+    "markers": {}
+  },
+  "animation_reports": {
+    "IDLE": {
+      "action": "MISES_IDLE",
+      "source_start": 0.0,
+      "source_end": 60.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 60,
+      "source_duration_ticks": 60.0,
+      "retimed": false,
+      "samples": 61,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 956,
+      "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48",
+      "maximum_local_rotation_error_radians": 0.0009765625,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {}
+    },
+    "NSP_GROUND": {
+      "action": "MISES_NSP_GROUND",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4820,
+      "sha256": "4fe39a3abdae4c755e41f91e021cace9f340e1773a438ccf682719f262793ed8",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 16
+      }
+    },
+    "NSP_AIR": {
+      "action": "MISES_NSP_AIR",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2884,
+      "sha256": "be864c27157214570b2c428d47a62836308296c50ca7894241e0a035d93d2405",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 16
+      }
+    },
+    "USP_GROUND": {
+      "action": "MISES_USP_GROUND",
+      "source_start": 0.0,
+      "source_end": 38.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 38,
+      "source_duration_ticks": 38.0,
+      "retimed": false,
+      "samples": 39,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4648,
+      "sha256": "dd56b03a731576cf9d5092e74bd68b732fa617e4b7ffeb8bfb4901a24b9b4976",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {
+        "LAUNCH": 6
+      }
+    },
+    "USP_AIR": {
+      "action": "MISES_USP_AIR",
+      "source_start": 0.0,
+      "source_end": 38.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 38,
+      "source_duration_ticks": 38.0,
+      "retimed": false,
+      "samples": 39,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4580,
+      "sha256": "d7f232882b989ca992f40ae7c8715fb88f8424d8950e28f312fdd487f08142bb",
+      "maximum_local_rotation_error_radians": 0.001953125,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {
+        "LAUNCH": 6
+      }
+    },
+    "FALL_SPECIAL": {
+      "action": "MISES_FALL_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 3808,
+      "sha256": "5aeb6ad0040662086b07e182fe6904e3bb3f425a07d23a018eb9ab24cedea7ca",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {}
+    },
+    "LANDING_SPECIAL": {
+      "action": "MISES_LANDING_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 18.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 18,
+      "source_duration_ticks": 18.0,
+      "retimed": false,
+      "samples": 19,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2924,
+      "sha256": "835bb0e5e32b9962af53e68c9062e89fc2d7e654483e0e32d65adbf0ae30bb81",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {}
+    }
+  },
+  "signature_contract": {
+    "schema": "mises-original-signatures-v1",
+    "design_kind": "fictional original game mechanics",
+    "historical_quotes_or_moves_claimed": false,
+    "implemented": [
+      "physical_book_strike",
+      "finite_book_hop"
+    ],
+    "pending": [
+      "down_special",
+      "A_attacks",
+      "grabs_throws",
+      "presentation_audio_refinement"
+    ],
+    "schedules": {
+      "NSP": {
+        "DURATION": 36,
+        "HIT_1_ON": 12,
+        "HIT_1_OFF": 16
+      },
+      "USP": {
+        "DURATION": 38,
+        "LAUNCH": 6
+      }
+    },
+    "physical_book": {
+      "source_object": "MisesVisualBook",
+      "source_triangles": 48,
+      "native_actual_faces_matched": 48,
+      "joint_index": 6,
+      "engine_joint": 10,
+      "local_vertices": [
+        [
+          -59,
+          -21,
+          -11
+        ],
+        [
+          -59,
+          -19,
+          -10
+        ],
+        [
+          -59,
+          -5,
+          -12
+        ],
+        [
+          -59,
+          -3,
+          -13
+        ],
+        [
+          -59,
+          0,
+          -13
+        ],
+        [
+          -58,
+          -24,
+          -10
+        ],
+        [
+          -58,
+          -21,
+          -5
+        ],
+        [
+          -58,
+          -2,
+          -8
+        ],
+        [
+          -54,
+          -18,
+          -7
+        ],
+        [
+          -54,
+          -5,
+          -9
+        ],
+        [
+          -47,
+          -15,
+          57
+        ],
+        [
+          -47,
+          -10,
+          56
+        ],
+        [
+          -47,
+          4,
+          54
+        ],
+        [
+          -47,
+          9,
+          54
+        ],
+        [
+          -44,
+          3,
+          50
+        ],
+        [
+          -43,
+          -10,
+          52
+        ],
+        [
+          28,
+          -20,
+          -21
+        ],
+        [
+          28,
+          -6,
+          -23
+        ],
+        [
+          31,
+          -23,
+          -26
+        ],
+        [
+          31,
+          -7,
+          -27
+        ],
+        [
+          31,
+          -4,
+          -28
+        ],
+        [
+          31,
+          -2,
+          -28
+        ],
+        [
+          32,
+          -25,
+          -25
+        ],
+        [
+          32,
+          -22,
+          -21
+        ],
+        [
+          32,
+          -20,
+          -26
+        ],
+        [
+          32,
+          -4,
+          -23
+        ],
+        [
+          38,
+          -12,
+          38
+        ],
+        [
+          38,
+          2,
+          36
+        ],
+        [
+          43,
+          -16,
+          42
+        ],
+        [
+          43,
+          -11,
+          41
+        ],
+        [
+          43,
+          2,
+          39
+        ],
+        [
+          43,
+          7,
+          38
+        ]
+      ],
+      "local_bounds": {
+        "min": [
+          -59,
+          -25,
+          -28
+        ],
+        "max": [
+          43,
+          9,
+          57
+        ]
+      },
+      "hitbox_center": [
+        -8,
+        -8,
+        14
+      ],
+      "hitbox_radius": 64,
+      "radius_local_before_default_size": 58.728187440104094,
+      "actual_default_size": 1.0499999523162842,
+      "default_size_baked_into_radius_once": true,
+      "center_remains_hand_local_for_full_native_joint_transform": true,
+      "actual_source_faces_in_native_display": true,
+      "geometry_sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb"
+    },
+    "neutral_damage": 6,
+    "neutral_element": "ordinary physical",
+    "projectile": false,
+    "book_always_held": true,
+    "up_damage": 0,
+    "launch_velocity": {
+      "forward": 8.0,
+      "upward": 70.0
+    },
+    "helpless_drift": 0.65,
+    "landing_ticks": 18,
+    "actual_gameplay_acceptance": false
   },
   "files": {
     "main.bin": {
       "bytes": 2000,
-      "sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964"
+      "sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964",
+      "stage_bytes": 2000,
+      "stage_sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964"
     },
     "character.bin": {
       "bytes": 75368,
-      "sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb"
+      "sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb",
+      "stage_bytes": 75368,
+      "stage_sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb"
     },
     "animations/IDLE.bin": {
       "bytes": 956,
-      "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48"
+      "sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48",
+      "stage_bytes": 956,
+      "stage_sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48"
+    },
+    "animations/NSP_GROUND.bin": {
+      "bytes": 4820,
+      "sha256": "4fe39a3abdae4c755e41f91e021cace9f340e1773a438ccf682719f262793ed8",
+      "stage_bytes": 4820,
+      "stage_sha256": "4fe39a3abdae4c755e41f91e021cace9f340e1773a438ccf682719f262793ed8"
+    },
+    "animations/NSP_AIR.bin": {
+      "bytes": 2884,
+      "sha256": "be864c27157214570b2c428d47a62836308296c50ca7894241e0a035d93d2405",
+      "stage_bytes": 2884,
+      "stage_sha256": "be864c27157214570b2c428d47a62836308296c50ca7894241e0a035d93d2405"
+    },
+    "animations/USP_GROUND.bin": {
+      "bytes": 4648,
+      "sha256": "dd56b03a731576cf9d5092e74bd68b732fa617e4b7ffeb8bfb4901a24b9b4976",
+      "stage_bytes": 4648,
+      "stage_sha256": "dd56b03a731576cf9d5092e74bd68b732fa617e4b7ffeb8bfb4901a24b9b4976"
+    },
+    "animations/USP_AIR.bin": {
+      "bytes": 4580,
+      "sha256": "d7f232882b989ca992f40ae7c8715fb88f8424d8950e28f312fdd487f08142bb",
+      "stage_bytes": 4580,
+      "stage_sha256": "d7f232882b989ca992f40ae7c8715fb88f8424d8950e28f312fdd487f08142bb"
+    },
+    "animations/FALL_SPECIAL.bin": {
+      "bytes": 3808,
+      "sha256": "5aeb6ad0040662086b07e182fe6904e3bb3f425a07d23a018eb9ab24cedea7ca",
+      "stage_bytes": 3808,
+      "stage_sha256": "5aeb6ad0040662086b07e182fe6904e3bb3f425a07d23a018eb9ab24cedea7ca"
+    },
+    "animations/LANDING_SPECIAL.bin": {
+      "bytes": 2924,
+      "sha256": "835bb0e5e32b9962af53e68c9062e89fc2d7e654483e0e32d65adbf0ae30bb81",
+      "stage_bytes": 2924,
+      "stage_sha256": "835bb0e5e32b9962af53e68c9062e89fc2d7e654483e0e32d65adbf0ae30bb81"
+    },
+    "moves_data.asm": {
+      "bytes": 1004,
+      "sha256": "136fcf9e910374e0e9049ef76aaad92ca545a029322f34f4f7f6f0c20ba400b0",
+      "stage_bytes": 1004,
+      "stage_sha256": "136fcf9e910374e0e9049ef76aaad92ca545a029322f34f4f7f6f0c20ba400b0"
+    },
+    "signature-contract.json": {
+      "bytes": 3305,
+      "sha256": "e782ea6ffbb32c163d211b4962ecb70ed4195a8f2d3c56c3c3386047220db418",
+      "stage_bytes": 3305,
+      "stage_sha256": "e782ea6ffbb32c163d211b4962ecb70ed4195a8f2d3c56c3c3386047220db418"
+    },
+    "animation_sources.json": {
+      "bytes": 516,
+      "sha256": "78009d6bd3bda011fa1686a72f1295567fb85d3964c1373ce50e17123c148de3",
+      "stage_bytes": 516,
+      "stage_sha256": "78009d6bd3bda011fa1686a72f1295567fb85d3964c1373ce50e17123c148de3"
+    },
+    "mises.blend": {
+      "bytes": 254912,
+      "sha256": "b82287921de1b40d6bd72a817dee3ddfebc13dfda9f624fe1f87c58041207cce",
+      "stage_bytes": 254912,
+      "stage_sha256": "b82287921de1b40d6bd72a817dee3ddfebc13dfda9f624fe1f87c58041207cce"
     }
+  },
+  "offline_book_and_ground_audit": {
+    "ground": {
+      "NSP_GROUND": 0.6960678504008673,
+      "NSP_AIR": 0.2691396409271316,
+      "USP_GROUND": 0.7172121450974411,
+      "LANDING_SPECIAL": 0.8785156884707419
+    },
+    "book": {
+      "NSP_GROUND": 1.167702994134448,
+      "NSP_AIR": 1.1677029941344088
+    },
+    "ground_bound_native": 2.0
   }
 }

@@ -8,12 +8,9 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` owns the complete Mises source/export/runtime set. First six
-  book-strike/hop/helpless/landing motions are reviewed, with exact original
-  model/book/rig/Idle. Source b82287921de1b40d6bd72a817dee3ddfebc13dfda9f624fe1f87c58041207cce
-  and thirteen matched files passed stage194156. Runtime now has own-actor/action,
-  initial-zero, stale-launch and post-SetAir jump guards. Captured native tests,
-  installation/build and final checkpoint remain pending. No live claim.
+- `/root/gengar` completes the Mises checkpoint and immediately refills with
+  Scorpion's remaining iconic specials, researching native teleport/fire routes.
+  Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
 - `/root/mundo` finishes the Rodman jump checkpoint, then immediately resumes
   complete Achilles ownership for its physical rising recovery and native
   catch/hold/forward/back throws. Preserve all32 reviewed clips/body/profile.
@@ -31,6 +28,16 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Mises first original move group:** matched NeutralB book strike/UpB hop,
+  helpless/landing source/runtime installed. Eleven source checks, twelve
+  captured runtime checks, nine exact resources and boot/CRC pass. Capture
+  `artifacts/mises/builds/20261126-195539-340/`, ROM SHA
+  b9a5a400ae19534d4b1de54eb8184c65160b254d4e1e323d8e38c48a0a94ed97,
+  fighter0x4D, CRCFFF2D560/F13A74EA. Original model/main/Idle/profile exact.
+  Fixture CVT support, radius-field and CPU-call-argument errors were corrected
+  without changing ROM/runtime. Full source/native poses and actual book center/
+  radius/constructor/kinetics are verified; manual play and remaining kit remain.
+  [Validation](mises-validation.md) and [previews](animation-previews.md).
 - **Rodman native jump correction:** actual SetAir now precedes the actual
   maximum-jump byte write at launch and startup floor loss. Two old-ROM failures
   reproduce; corrected15 captured checks (13native), ten resources and boot/CRC

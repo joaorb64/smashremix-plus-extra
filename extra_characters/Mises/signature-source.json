@@ -1,0 +1,87 @@
+{
+  "schema": "mises-signature-source-lock-v1",
+  "baseline_scene_sha256": "8d07d7914f84b87a23de3d1600ef26c3a91c441e97640b71b53c1d4037489bb8",
+  "profile_sha256": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
+  "preserved_assets": {
+    "meshes": {
+      "MisesOriginalSuitedFigure": "015594d04a060f4b360fc715bed3a0e755548c81290bb13a17cd0328788ab651",
+      "MisesVisualBook": "5fe588a441e787fa793179e7891e63d3b836d2ad97b3916523139823024f08f5"
+    },
+    "materials": {
+      "BookCover": "6e3ebdffcc69f932924c1d73082c18704d4e806b2c9a0b90f47a55f15c0dd205",
+      "BookPages": "4b5ecd54308eaf9ecc21321d2efbf56fd045272f687b9a76d10320526900c7ee",
+      "DarkSuit": "89e11ee8b28d8eb2f6900a4169cc228adecbd4f045f366fe32961a3f1792a756",
+      "DarkTieShoes": "ea40dbafd56d777c49241c9f6cf691b67464d7c1a027a47f896b993f8410a08d",
+      "Eye": "f495a2a4e3e372e3848b5d129e0a587e5a9889a83f4168f611ba56ed999fcb27",
+      "FaceLines": "cf2375fc9f30ff7991eff05c9e31c4ecf6f51f1484d9152f9dcdd138f0806a44",
+      "Lapels": "d638dc0c0d9cbe6ecaf0a79de65dacf5d620f60800b1f46d628a4cf27f94b597",
+      "LightHair": "0008c9c460da5c3215d684d67cab95704f35a34a7c703f322355845c5a8b5113",
+      "Skin": "c50f9974a05884475bd9725085fd1de3df9cb48d17c030ce385a1e7206b85c4e",
+      "WhiteShirt": "568041542a08d996bbadec9b26d2cd031f64e788ec861c5a937d551337c51c76"
+    },
+    "bones": "88f5f25d5adb90f29c0cbdb0acb5b5a09e5299b3f5d5c0379c9e4837c3c8ad24",
+    "rig_transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "rotation_modes": {
+      "root": "XYZ",
+      "pelvis": "XYZ",
+      "spine": "XYZ",
+      "shoulder.L": "XYZ",
+      "upper_arm.L": "XYZ",
+      "forearm.L": "XYZ",
+      "hand.L": "XYZ",
+      "neck": "XYZ",
+      "head": "XYZ",
+      "shoulder.R": "XYZ",
+      "upper_arm.R": "XYZ",
+      "forearm.R": "XYZ",
+      "hand.R": "XYZ",
+      "item_light": "XYZ",
+      "accessory": "XYZ",
+      "hip.L": "XYZ",
+      "thigh.L": "XYZ",
+      "shin.L": "XYZ",
+      "ankle.L": "XYZ",
+      "foot.L": "XYZ",
+      "hip.R": "XYZ",
+      "thigh.R": "XYZ",
+      "shin.R": "XYZ",
+      "ankle.R": "XYZ",
+      "foot.R": "XYZ",
+      "item_heavy": "XYZ"
+    },
+    "packed_images": {}
+  },
+  "preserved_actions": {
+    "MISES_IDLE": "3f9dd510f13ec8322e16f6a2a9c9063f1ae32c232518eb8dcc248db2ac3902bb"
+  },
+  "native_model_sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb",
+  "native_main_sha256": "81d7576f0f4de30dcb6fa6ae8c0effb3feaea4203cd565209f656a9e57bf9964",
+  "idle_sha256": "ef61af01da8ee31e137283b4d94e5c79824aa80c24c1321bc39fec6230cd8b48",
+  "reference_provenance_sha256": "ec5728534a3e577459046ad282df3a7550d352bb293e6c1b4b71e349de7cd150",
+  "text_identity": "LF-normalized tracked text; native model/scene/idle remain byte-exact"
+}

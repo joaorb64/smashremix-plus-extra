@@ -35,11 +35,18 @@ def transform(points,matrix):return points@matrix[:3,:3].T+matrix[:3,3]
 
 
 def audit(folder):
-    report=json.loads((folder/'authoring.json').read_text());profile=json.loads((PACKAGE/'profile.json').read_text());model=(PACKAGE/'character.bin').read_bytes()
-    default=struct.unpack_from('>f',(PACKAGE/'main.bin').read_bytes(),profile['engine']['attribute_offset'])[0]
+    author=folder/'authoring.json'
+    if author.exists():report=json.loads(author.read_text())
+    else:
+        export=folder/('report.json' if (folder/'report.json').exists() else 'export-manifest.json');report=json.loads(export.read_text());report['actual_book']=report['signature_contract']['physical_book']
+    profile_path=folder/'profile.json' if (folder/'profile.json').exists() else PACKAGE/'profile.json';profile=json.loads(profile_path.read_text())
+    model_path=folder/'character.bin' if (folder/'character.bin').exists() else PACKAGE/'character.bin';model=model_path.read_bytes()
+    main_path=folder/'main.bin' if (folder/'main.bin').exists() else PACKAGE/'main.bin'
+    default=struct.unpack_from('>f',main_path.read_bytes(),profile['engine']['attribute_offset'])[0]
     if default!=report['actual_book']['actual_default_size']:raise ValueError('Actual source default size changed')
     feet={s:next(j['index'] for j in profile['joints'] if j['name']=='foot.'+s) for s in 'LR'}
-    points={s:cloud(model,profile,j) for s,j in feet.items()};idle=worlds(decode_tracks((PACKAGE/'animations/IDLE.bin').read_bytes(),26),0,profile)
+    idle_path=folder/'animations/IDLE.bin' if (folder/'animations/IDLE.bin').exists() else PACKAGE/'animations/IDLE.bin'
+    points={s:cloud(model,profile,j) for s,j in feet.items()};idle=worlds(decode_tracks(idle_path.read_bytes(),26),0,profile)
     baseline={s:float(transform(points[s],idle[j])[:,1].min()*default) for s,j in feet.items()};ground={};book={};radius=report['actual_book']['hitbox_radius']
     for slot,entry in report['animation_reports'].items():
         path=folder/'animations'/f'{slot}.bin';tracks=decode_tracks(path.read_bytes(),26);rows=[];coverage=[]
@@ -60,7 +67,7 @@ def audit(folder):
                         if margin<0:raise ValueError('Actual packed book protrudes beyond its physical hit sphere')
                         coverage.append(dict(frame=frame,facing=facing,optional_size=size,maximum_vertex_distance=maximum,radius=radius*size,margin=margin))
             book[slot]=dict(records=coverage,all_actual_vertices_inside=True,minimum_margin_native=min(r['margin'] for r in coverage),actual_default_size_baked_once=default)
-    result=dict(schema='mises-packed-motion-audit-v1',installed_model_sha256=sha(PACKAGE/'character.bin'),actual_size=default,
+    result=dict(schema='mises-packed-motion-audit-v1',installed_model_sha256=sha(model_path),actual_size=default,
         baseline_installed_idle_sole_y=baseline,ground_contacts=ground,physical_book_coverage=book,
         ground_difference_bound_native=2.,ground_contact_pass=all(v['maximum_absolute_native_difference']<=2 for v in ground.values()),
         ground_measure_is_comparison_not_floor_clamp=True,book_radius_does_not_assume_native_melee_scales_default_size=True,

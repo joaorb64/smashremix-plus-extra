@@ -197,12 +197,12 @@ may proceed in parallel while heavy programs take turns.
   was acquired and inspected as an appearance reference. An explicitly original
   suited figure based on that reference exported at 1,249 triangles, with a
   visual book and owned idle. Eight checks and [scoped ROM/checksum checks pass](docs/mises-validation.md).
-  Custom attacks/taunts remain original design work; likeness refinement and
-  manual gameplay remain pending.
-  The active first original move pass has six source book-strike/hop/helpless/
-  landing Actions, reviewed source and verified packed GIFs. Original body/book/
-  rig/Idle are exact; grounded contacts and actual packed book coverage pass.
-  Source is still uninstalled while runtime and captured checks are completed.
+  The first original move group is now installed: ground/air Neutral B book
+  strike and finite Up B hop with owned helpless/landing motions. Original body/
+  book/rig/Idle remain exact; reviewed packed GIFs,11 source checks,12 captured
+  runtime checks, nine exact resources and boot/CRC pass. Down B, A attacks,
+  throws/taunts, likeness/presentation refinement and manual gameplay remain
+  pending original design work; no historical fighting style is claimed.
 
 ## How to work this list
 

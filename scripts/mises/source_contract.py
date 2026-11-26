@@ -12,6 +12,17 @@ PACKAGE=ROOT/'extra_characters/Mises'
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+TEXT_SUFFIXES={'.asm','.json','.txt','.yaml','.yml','.md'}
+
+
+def content_bytes(path):
+    path=Path(path);data=path.read_bytes()
+    return data.replace(b'\r\n',b'\n') if path.suffix.lower() in TEXT_SUFFIXES else data
+
+
+def content_sha(path):return hashlib.sha256(content_bytes(path)).hexdigest()
+
+
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 

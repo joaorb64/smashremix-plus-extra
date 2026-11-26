@@ -11,6 +11,8 @@ from scripts.blitz_humanoid.profile import load_profile,chain
 from smashremix_extra.character.hud_icons import _rgba5551
 from scripts.mises_pipeline import install,OUTPUTS
 from scripts.mises.nose import nose_geometry
+from scripts.mises.source_contract import content_sha,content_bytes
+from scripts.mises.signature_data import IMPLEMENTED
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/Mises'
@@ -33,8 +35,8 @@ class MisesExportTests(unittest.TestCase):
         self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
-            self.assertEqual(len(data),entry['bytes'])
-            self.assertEqual(hashlib.sha256(data).hexdigest(),entry['sha256'])
+            self.assertEqual(len(content_bytes(PACKAGE/name)),entry['bytes'])
+            self.assertEqual(content_sha(PACKAGE/name),entry['sha256'])
         self.assertEqual(hashlib.sha256((PACKAGE/'mises.blend').read_bytes()).hexdigest(),report['source_blend_sha256'])
         self.assertNotIn('packed_triangles',report['model'])
 
@@ -55,7 +57,7 @@ class MisesExportTests(unittest.TestCase):
             self.assertEqual(report['visual_props'][name]['joint'],joint)
             self.assertGreater(report['visual_props'][name]['triangles'],20)
         self.assertEqual(report['model_source_kind'],'original portrait-referenced suited figure')
-        self.assertEqual(report['custom_moves'],'pending')
+        self.assertEqual(report['custom_moves'],list(IMPLEMENTED))
         self.assertFalse(report['photograph_mapped_to_face'])
 
     def test_rendered_stock_obeys_native_ci4_color_budget(self):
@@ -71,8 +73,11 @@ class MisesInstallTests(unittest.TestCase):
         for name in OUTPUTS:
             for base,data in ((stage,b'new:'+name.encode()),(package,b'old:'+name.encode())):
                 path=base/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
-            data=(stage/name).read_bytes();records[name]=dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
-        report=dict(files=records,model=dict(triangles=2,packed_triangles=[{'large':'vertex evidence'}]))
+            data=(stage/name).read_bytes();records[name]=dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),stage_bytes=len(data),stage_sha256=hashlib.sha256(data).hexdigest())
+        runtime={}
+        for name in ('main.asm','MisesSpecial.asm','falcon_runtime.asm','config.yaml','signature-source.json'):
+            (package/name).write_bytes(b'fixture-runtime');runtime[name]=content_sha(package/name)
+        report=dict(files=records,source_blend_sha256=records['mises.blend']['sha256'],runtime_sources=runtime,model=dict(triangles=2,packed_triangles=[{'large':'vertex evidence'}]))
         (stage/'report.json').write_text(json.dumps(report))
         (package/'export-manifest.json').write_text('{"old":"manifest"}')
         return stage,package
@@ -109,6 +114,29 @@ class MisesInstallTests(unittest.TestCase):
             self.assertNotIn('packed_triangles',compact['model'])
             self.assertEqual(compact['model']['triangles'],2)
             for name in OUTPUTS:self.assertEqual((package/name).read_bytes(),(stage/name).read_bytes())
+
+    def test_manifest_replacement_failure_restores_source_and_native_group(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            stage,package=self.fixture(Path(temporary));expected={n:(package/n).read_bytes() for n in (*OUTPUTS,'export-manifest.json')}
+            import os
+            original=os.replace
+            def replace(source,destination):
+                if Path(destination).name=='export-manifest.json':raise OSError('manifest interrupted')
+                return original(source,destination)
+            with patch('scripts.mises_pipeline.os.replace',side_effect=replace):
+                with self.assertRaises(OSError):install(stage,package)
+            self.assertEqual({n:(package/n).read_bytes() for n in expected},expected)
+
+    def test_runtime_change_after_staging_refuses_install(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            stage,package=self.fixture(Path(temporary));(package/'MisesSpecial.asm').write_text('changed behavior')
+            with self.assertRaisesRegex(ValueError,'Runtime source changed'):install(stage,package)
+
+    def test_tracked_text_runtime_identity_accepts_only_line_ending_equivalence(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            stage,package=self.fixture(Path(temporary));path=package/'MisesSpecial.asm';path.write_bytes(b'first\nsecond\n')
+            report=json.loads((stage/'report.json').read_text());report['runtime_sources']['MisesSpecial.asm']=content_sha(path);(stage/'report.json').write_text(json.dumps(report))
+            path.write_bytes(b'first\r\nsecond\r\n');install(stage,package)
 
 
 if __name__=='__main__':unittest.main()

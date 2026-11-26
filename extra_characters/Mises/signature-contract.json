@@ -1,0 +1,231 @@
+{
+  "schema": "mises-original-signatures-v1",
+  "design_kind": "fictional original game mechanics",
+  "historical_quotes_or_moves_claimed": false,
+  "implemented": [
+    "physical_book_strike",
+    "finite_book_hop"
+  ],
+  "pending": [
+    "down_special",
+    "A_attacks",
+    "grabs_throws",
+    "presentation_audio_refinement"
+  ],
+  "schedules": {
+    "NSP": {
+      "DURATION": 36,
+      "HIT_1_ON": 12,
+      "HIT_1_OFF": 16
+    },
+    "USP": {
+      "DURATION": 38,
+      "LAUNCH": 6
+    }
+  },
+  "physical_book": {
+    "source_object": "MisesVisualBook",
+    "source_triangles": 48,
+    "native_actual_faces_matched": 48,
+    "joint_index": 6,
+    "engine_joint": 10,
+    "local_vertices": [
+      [
+        -59,
+        -21,
+        -11
+      ],
+      [
+        -59,
+        -19,
+        -10
+      ],
+      [
+        -59,
+        -5,
+        -12
+      ],
+      [
+        -59,
+        -3,
+        -13
+      ],
+      [
+        -59,
+        0,
+        -13
+      ],
+      [
+        -58,
+        -24,
+        -10
+      ],
+      [
+        -58,
+        -21,
+        -5
+      ],
+      [
+        -58,
+        -2,
+        -8
+      ],
+      [
+        -54,
+        -18,
+        -7
+      ],
+      [
+        -54,
+        -5,
+        -9
+      ],
+      [
+        -47,
+        -15,
+        57
+      ],
+      [
+        -47,
+        -10,
+        56
+      ],
+      [
+        -47,
+        4,
+        54
+      ],
+      [
+        -47,
+        9,
+        54
+      ],
+      [
+        -44,
+        3,
+        50
+      ],
+      [
+        -43,
+        -10,
+        52
+      ],
+      [
+        28,
+        -20,
+        -21
+      ],
+      [
+        28,
+        -6,
+        -23
+      ],
+      [
+        31,
+        -23,
+        -26
+      ],
+      [
+        31,
+        -7,
+        -27
+      ],
+      [
+        31,
+        -4,
+        -28
+      ],
+      [
+        31,
+        -2,
+        -28
+      ],
+      [
+        32,
+        -25,
+        -25
+      ],
+      [
+        32,
+        -22,
+        -21
+      ],
+      [
+        32,
+        -20,
+        -26
+      ],
+      [
+        32,
+        -4,
+        -23
+      ],
+      [
+        38,
+        -12,
+        38
+      ],
+      [
+        38,
+        2,
+        36
+      ],
+      [
+        43,
+        -16,
+        42
+      ],
+      [
+        43,
+        -11,
+        41
+      ],
+      [
+        43,
+        2,
+        39
+      ],
+      [
+        43,
+        7,
+        38
+      ]
+    ],
+    "local_bounds": {
+      "min": [
+        -59,
+        -25,
+        -28
+      ],
+      "max": [
+        43,
+        9,
+        57
+      ]
+    },
+    "hitbox_center": [
+      -8,
+      -8,
+      14
+    ],
+    "hitbox_radius": 64,
+    "radius_local_before_default_size": 58.728187440104094,
+    "actual_default_size": 1.0499999523162842,
+    "default_size_baked_into_radius_once": true,
+    "center_remains_hand_local_for_full_native_joint_transform": true,
+    "actual_source_faces_in_native_display": true,
+    "geometry_sha256": "4b739c76422fe8a692bfd6d42dff1d19cabc60eba890068077c4982497d77edb"
+  },
+  "neutral_damage": 6,
+  "neutral_element": "ordinary physical",
+  "projectile": false,
+  "book_always_held": true,
+  "up_damage": 0,
+  "launch_velocity": {
+    "forward": 8.0,
+    "upward": 70.0
+  },
+  "helpless_drift": 0.65,
+  "landing_ticks": 18,
+  "actual_gameplay_acceptance": false
+}

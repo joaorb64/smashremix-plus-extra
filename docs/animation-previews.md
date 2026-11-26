@@ -20,7 +20,7 @@ preview guides. Steep-crest foot contact, actual entry-camera framing, solid
 terrain and runtime integration remain open. See the
 [study notes](../extra_characters/Skellington/ENTRANCE_STUDY.md).
 
-## Mises original book motions (not installed)
+## Mises original book motions
 
 [Neutral B book strike](../artifacts/mises/signatures-20261126/v3/nsp_ground-three-quarter-packed.gif)
 and [Up B book hop](../artifacts/mises/signatures-20261126/v3/usp_ground-three-quarter-packed.gif)
@@ -30,8 +30,9 @@ These are fictional original game designs. Gameplay travel/effects are omitted.
 All1249 source faces match the native geometry; deterministic reconstruction,
 actual vertex parity and full-frame margins pass. Earlier cropped views and
 detached-limb packed previews are rejected and preserved. Original model/rig/
-Idle remain exact. Runtime installation and captured gameplay-code checks remain
-pending; these GIFs are not emulator footage.
+Idle remain exact. The matched source/runtime is installed; twelve captured
+runtime checks, nine resources and boot/CRC pass separately. These GIFs are not
+emulator footage and do not establish live acceptance.
 
 ## Achilles charge and shield source
 
