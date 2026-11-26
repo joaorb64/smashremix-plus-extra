@@ -67,6 +67,20 @@ remain local evidence. The matched set is installed at592f3b4;38 captured checks
 
 ## Classic Mundo physical recovery
 
+The newer first A group is shown in
+[punch and cleaver chain](../artifacts/drmundo/attacks/attacks-v1/mundo-jab-chain-three-quarter.gif),
+[high cleaver tilt](../artifacts/drmundo/attacks/attacks-v1/mundo-ftilt-high-side.gif),
+[middle tilt](../artifacts/drmundo/attacks/attacks-v1/mundo-ftilt-side.gif),
+[low tilt](../artifacts/drmundo/attacks/attacks-v1/mundo-ftilt-low-side.gif),
+[up tilt](../artifacts/drmundo/attacks/attacks-v1/mundo-utilt-side.gif) and
+[down tilt](../artifacts/drmundo/attacks/attacks-v1/mundo-dtilt-side.gif).
+All114 full-sequence source PNGs, source front/side contacts, fourteen actual
+packed contacts and all six encoded GIFs were reviewed. The original classic
+body/profile/bank/shield/hurt calibration and nine earlier clips remain exact.
+Capture225535-402331 passes56 unique checks,179 resources/214 routes, native heap
+and boot/CRC separately. These original actor motions omit gameplay travel;
+manual acceptance remains pending.
+
 [Ground recovery](../artifacts/drmundo/recovery/recovery-v3/mundo-usp-ground-side.gif),
 [air recovery](../artifacts/drmundo/recovery/recovery-v3/mundo-usp-air-side.gif) and
 [landing](../artifacts/drmundo/recovery/recovery-v3/mundo-landing-special-side.gif)

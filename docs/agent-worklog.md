@@ -15,7 +15,9 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   contact frames reviewed. Direct saved-source/all741-face/all-integer audit
   passes, active source sphere margin≥4.331native. Full packed168 side frames and
   all thirteen encoded GIFs reviewed, margin23.63449px/repeat error0; source
-  checkpoint now, then matched28-clip native gates follow.
+  checkpoint b3a4cdb is committed. Matched48-output/80-reference/28-clip stage
+  passes and is installed; canonical-only portable repeat is active. Fresh
+  compiled charge/landing/old45 callbacks/resource/boot gates follow.
   Prior A context:
   two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
   sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
@@ -38,10 +40,12 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Primary printedp17 flying-punch/kick spread is inspected. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Then continue A/throw/presentation.
-- `/root/mundo` owns DrMundo's first A group after recoveryedc76e1 and runtime
-  ledger73de32d: two finite cleaver/heavy-punch jabs, three forward tilt heights,
-  up/down tilts. Original Smash adaptations preserve all nine accepted clips,
-  ten old Actions, classic body/profile, bank/shield/hurt data and tested specials.
+- `/root/mundo` transfers to Sub-Zero's first A group after the verified Mundo
+  A checkpoint. DrMundo is frozen with sixteen clips and capture225535-402331:
+  56 unique checks/179 resources/214 routes/51488B native heap/boot all pass.
+  Preserve Sub-Zero's nine clips, actual blue MK4 body/rig/profile, tested
+  ice/freeze/Slide/recovery and lifecycle fixes at592f3b4. Exact next scope and
+  source author follow the checkpoint. Prior Mundo A context:
   A source v1 6f9740c0 passes all197-file/10Action/9clip preservation and readback.
   Seven new motions and fourteen source front/side contacts pass; angled full
   jab chain is next to resolve punch visibility beside cleaver. Native206-file
@@ -83,6 +87,17 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Mundo A group (checkpoint below):** original classic body/profile/bank,
+  shield/hurt calibration and old nine clips exact; sixteen owned clips total.
+  Source6f9740c0, all114 source frames, fourteen source+fourteen packed contacts
+  and six encoded GIFs reviewed. Capture225535-402331 passes56 unique checks
+  (32data+24native),179 resources/175 registered animations/214 routes,
+  native heap51488B across98fighters, boot/CRC. Root proves raw inputs/fixtures/
+  runtime/ROM/symbols/File identities. ROM SHA
+  9bbddb1672b73cc29e268a78453d20fbb27df48ae2d37032d17845ea8134c74c,
+  fighter0x4D, CRCFE3F9ABA/2B54D971; [validation](drmundo-validation.md).
+  Mundo's fifteen-clip next-combat design is saved in ignored attacks notes;
+  Sub-Zero A is the next free-slot task in new-character list order.
 - **Mundo recovery `edc76e1`:** nine owned clips; original classic
   body/profile,159-resource bank, old clips and calibrated shield/hurt data exact.
   Final sourceba1d3dbf and full source/packed review pass. Capture222500-167965

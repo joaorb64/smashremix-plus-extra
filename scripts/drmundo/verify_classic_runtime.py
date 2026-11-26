@@ -17,6 +17,7 @@ from scripts.blitz_humanoid.profile import chain,target
 from scripts.drmundo.verify_animation_heap import NativeRom
 from smashremix_extra.character import hud_icons
 from scripts.drmundo.recovery_data import RECOVERY
+from scripts.drmundo.attack_data import ATTACKS
 
 
 def expected_body_with_identity(package):
@@ -116,7 +117,8 @@ def verify(rom_path,symbol_path,package):
     definitions={name:int(value,16) for name,value in re.findall(r'^\s*constant DRMUNDO_ANIM_([A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',
         (rom_path.parent/'File.asm').read_text(),re.M)}
     recovery=bool(manifest.get('own_recovery'))
-    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())
+    attacks=bool(manifest.get('own_attacks'))
+    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -141,6 +143,7 @@ def verify(rom_path,symbol_path,package):
     own={}
     owned_actions=[(0xa,'IDLE'),(0xe4,'BONESAW_GROUND'),(0xe5,'BONESAW_AIR'),(0xe6,'DOSAGE_GROUND'),(0xe7,'DOSAGE_AIR')]
     if recovery:owned_actions.extend(((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL')))
+    if attacks:owned_actions.extend(((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC2,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC4,'FTILT_LOW'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT')))
     for action,name in owned_actions:
         offset=0xa45d8+action*20 if action<0xdc else old.offset(captain_action)+(action-0xdc)*20
         parameter=struct.unpack_from('>H',original,offset)[0]>>6;own[parameter]=name
@@ -154,7 +157,7 @@ def verify(rom_path,symbol_path,package):
         if resource not in compiled_files:compiled_files[resource]=bytes(table[resource].extract('data'))
         if compiled_files[resource]!=expected.read_bytes():raise ValueError('Actual compiled animation route differs: '+str(route))
         if name:
-            expected_flags=1;expected_command=(labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'else labels['DrMundoSpecials.empty_moveset'])
+            expected_flags=1;expected_command=(labels['DrMundoAttacksData.'+name.lower()]if name in ATTACKS else labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'else labels['DrMundoSpecials.empty_moveset'])
         else:expected_flags=route['flags'];expected_command=route['command']
         if (command,flags)!=(expected_command,expected_flags):raise ValueError('Native animation commands/format/hidden flags changed: '+str(route))
         routes.append(dict(kind=route['kind'],index=route['index'],compiled_resource=resource,source_resource=route['resource'],owned_override=name,flags=flags))
@@ -180,7 +183,7 @@ def verify(rom_path,symbol_path,package):
         ids={n:int(v,16)for n,v in re.findall(r'^\s*constant\s+(DRMUNDO_[A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',(capture_dir/'File.asm').read_text(),re.M)}
         expected={'DRMUNDO_MAIN':'main.bin','DRMUNDO_CHARACTER':'character.bin','DRMUNDO_FILE_BONESAW':'bonesaw.bin','DRMUNDO_SHIELD_POSE':'shield_pose.bin',
             **{'DRMUNDO_ANIM_'+n:'animations/'+n+'.bin'for n in expected_names}}
-        if set(ids)!=set(expected):raise ValueError('Actual captured172resource inventory differs')
+        if set(ids)!=set(expected):raise ValueError('Actual captured complete classic resource inventory differs')
         for n,path in expected.items():
             actual=bytes(table[ids[n]].extract('data'));reference=(capture_dir/'package'/path).read_bytes()
             if actual!=reference:raise ValueError('Actual injected resource differs from own captured processed input: '+n)
@@ -215,6 +218,7 @@ def verify(rom_path,symbol_path,package):
         actual_main_load_closure_contains_owned_cleaver=True,
         changed_unique_actions=changed,unrelated_callbacks_preserved=True,actual_compiled_muzzle_samples=muzzles,
         own_recovery=recovery,processed_owned_resources=processed,deliberate_recovery_motion_overrides=list(RECOVERY)if recovery else [],
+        own_attacks=attacks,deliberate_attack_motion_overrides=list(ATTACKS)if attacks else [],
         complete_actual_native_wp_constructor=constructors,
         callback_has_no_extra_weapon_scale=True,native_mechanics_preserved=True,live_gameplay_verified=False)
 

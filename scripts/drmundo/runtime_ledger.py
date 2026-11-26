@@ -17,7 +17,7 @@ def qualify(reference):
     reference=Path(reference).resolve()
     if reference.name!=RUNTIME or reference.parent.name!='source-inputs':raise ValueError('Use exact runtime from a qualified captured source-inputs directory')
     capture=reference.parent.parent;build=json.loads((capture/'build.json').read_text(encoding='utf-8-sig'));boot=json.loads((capture/'boot-verification.json').read_text())
-    if build.get('status')!='classic_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'or not build.get('own_recovery'):
+    if build.get('status')not in ('classic_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified','classic_recovery_and_A_callbacks_resources_heap_boot_passed_gameplay_unverified')or not build.get('own_recovery'):
         raise ValueError('Runtime capture is not fully qualified')
     if any(build.get(k)!='passed'for k in ('compiled_callback_checks','complete_classic_route_and_constructor_checks','actual_native_animation_heap_checks')):
         raise ValueError('Runtime capture callback/resource/heap qualification missing')

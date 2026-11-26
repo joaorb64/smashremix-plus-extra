@@ -1,5 +1,99 @@
 # Dr. Mundo validation
 
+## Original heavy-punch/cleaver A group — current captured checkpoint
+
+This pass extends the197file `73de32d` recovery/runtime-ledger checkpoint.
+It preserves the exact classic11.11 no-back-syringe body, calibrated profile,
+all159 transported assets/214 route records, eleven hurtboxes, shield and
+identity resources, ten old source Actions/nine native clips and the qualified
+cleaver/regeneration/recovery runtime. New attacks are original Smash acting
+and reversible tuning; no recovered League animation or timing is claimed.
+
+Seven saved editable Actions add a finite left punch/cleaver chop chain and
+cleaver forward high/middle/low, up and down tilts. Timings (ticks at60fps):
+
+| Clip | Duration | Active window | Damage | Angle | Contact |
+| --- | ---: | --- | ---: | ---: | --- |
+| JAB_1 |24|6–8|5|65|Left fist/Punch sound0|
+| JAB_2 |32|10–13|9|40|Cleaver/Slash sound5|
+| FTILT_HIGH |34|10–14|11|50|Cleaver|
+| FTILT |34|10–14|11|40|Cleaver|
+| FTILT_LOW |34|10–14|11|30|Cleaver|
+| UTILT |36|11–16|12|90|Cleaver|
+| DTILT |32|9–12|9|75|Cleaver|
+
+Jab1 reaches exact source rest at its native combo-flag event14; native common
+input/callbacks provide the second jab. The inherited third and rapid jab
+selectors are explicitly disabled. All windows use physical element0, one
+contact sphere/group0, finite clears and native Size/staling. The five native
+forward-tilt inputs select the three authored heights. No private action slots,
+new passive damage buff, healing, armor or animation-based travel are added.
+
+Saved/reloaded source: `artifacts/drmundo/attacks/attacks-v1.blend`, SHA-256
+`6f9740c0e3d7bb95915eb7de5bbfc7a4c69f51a86d632c5c68001e6dcf75eac6`.
+The full original mesh/UV/material/node/default/pixel/packed/rest/unused-ID
+contract, all ten old curves/markers and nine old exported clips pass. All197
+baseline identities are pinned; ground boot-cuff error is at most
+0.0000001819m and source rest/combo matrix error is0. Contact front/side views
+and the complete24image angled jab chain were inspected. The punch is clearer
+from three-quarter view beside the large held cleaver; the distinct chop follows.
+All five full tilt frame sheets/six GIFs and all fourteen actual packed contact
+views are reviewed; the packed5295face/16tile decoder proof is retained under
+`exports/20261126-225017-332658/native-attacks-review/native-review.json`.
+Source
+movies are actor-only with no victim/world behavior simulated; fixed full-group
+framing proves at least20pixels around all evaluated vertices (observed40).
+
+Strict candidate stage:
+`artifacts/drmundo/exports/20261126-225017-332658/package/`.
+Its206file ledger adds seven clips, `attacks_data.asm` and generated
+`DrMundoAttacks.asm`, permitting only the five declared saved-source, include,
+binding and provenance changes to the197baseline. All other192files remain
+exact. The old runtime's qualified identity is unchanged. Actual packed5295
+faces/16RGBA16 tiles and104held/86thrown source attribution remain exact.
+The fist sphere follows engine10 (261actual faces, radius99); the cleaver
+sphere follows engine16 (317hand/weapon faces, radius276). Radii include
+actual default1.05scale once; both facings and optional Size0.7/1/1.3 are audited.
+All new integer poses retain the calibrated eleven hurtboxes and ground bounds:
+contact outside≤−2.115003native, body hurt outside≤−1.570862native,
+floor/sole deltas±0.449056native. Forward-height means are505.904/429.470/
+352.324native, down253.901; up cleaver clears head origin by232.191native.
+
+The206file matched stage is installed. Fresh scoped capture
+`artifacts/drmundo/builds/20261126-225535-402331/` passes all56unique checks:
+32data and24native (old10signature,10recovery,4new A cases). The old callback
+log repeats three data checks. New A callbacks execute the real native parser
+through finite windows/clears, both facings and optional Size once, actual
+two-jab buffering/flag/second-jab branch, disabled third/rapid branches, native
+interrupt reset and stale routine. No hit/damage/Size/stale routine is stubbed.
+The complete175registered animation/179processed-resource and214route audit,
+actual cleaver constructor, eleven hurtboxes/shield, native animation heap and
+boot/CRC pass. Native allocation scans98fighters and requests51488bytes for
+both motion/menu heaps. Raw source-inputs, processed package, File.asm and
+source/runtime/test hashes remain frozen. Canonical InputDelay stays exact.
+Parent `root-verification.json` independently proves all captured raw inputs,
+fixtures/runtime hashes and actual ROM/symbol/File identities equal the
+installed canonical set. The complete scoped job finished in172.9seconds.
+
+- Candidate `DrMundo-bonesaw-dosage.z64`, fighter ID`0x4D`, SHA-256
+  `9bbddb1672b73cc29e268a78453d20fbb27df48ae2d37032d17845ea8134c74c`.
+- Matching `symbols.log` SHA-256
+  `83b9481b1f3b953aba14836e2362f05e6f996c62497a6cdeb0ea07fbb1e0c2f8`.
+- CIC6103 CRC `FE3F9ABA / 2B54D971`; `boot-verification.json` confirms native
+  entry/DMA/header integrity. `unit.stderr.log`, `callbacks.stderr.log`,
+  `recovery-callbacks.stderr.log`, `attacks-callbacks.stderr.log`,
+  `classic-runtime.json` and `animation-heap.json` retain all gates.
+- Preview GIFs under `artifacts/drmundo/attacks/attacks-v1/`:
+  `mundo-jab-chain-three-quarter.gif`, `mundo-ftilt-high-side.gif`,
+  `mundo-ftilt-side.gif`, `mundo-ftilt-low-side.gif`, `mundo-utilt-side.gif`,
+  `mundo-dtilt-side.gif`. Original raw renderer manifests retain actual slots
+  and source frames; the jab GIF uses a separately derived grouping annotation
+  with the raw manifest hash preserved.
+
+No live gameplay is claimed. Manual gates include jab buffering/finite return,
+all tilt directions, actual fist/cleaver contacts and sounds in both facings,
+hit/shield/clang/Size/staling, edge interruption and the unchanged specials.
+
 ## Original physical recovery — current captured checkpoint
 
 The current classic main source below is the preservation baseline for this

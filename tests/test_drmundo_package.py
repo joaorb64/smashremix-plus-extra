@@ -114,6 +114,9 @@ class DrMundoPackageTests(unittest.TestCase):
             from scripts.drmundo.recovery_data import RECOVERY
             expected|={'recovery_data.asm',*('animations/'+s+'.bin'for s in RECOVERY)}
         if manifest.get('recovery_runtime_reference'):expected.add('DrMundoRecovery.asm')
+        if manifest.get('own_attacks'):
+            from scripts.drmundo.attack_data import ATTACKS
+            expected|={'attacks_data.asm','DrMundoAttacks.asm',*('animations/'+s+'.bin'for s in ATTACKS)}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

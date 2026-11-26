@@ -107,7 +107,11 @@ may proceed in parallel while heavy programs take turns.
   review,48 unique checks,172 resources/214 routes, native heap and boot/CRC pass.
   The leap is a Smash adaptation. Its complete197-file runtime ledger and
   canonical-only routine export are now verified, with49 current unique checks.
-  The next custom A group follows; manual gameplay remains pending.
+  The first custom A group is installed: finite left punch/cleaver jab chain,
+  three forward cleaver heights and up/down tilts, sixteen owned clips total.
+  Full source/packed review,56 unique checks,179 resources/214 routes, native
+  heap and boot/CRC pass. Smashes/aerials/landings, throws, acting/presentation
+  and manual gameplay remain subsequent passes.
 
 ### Dennis Rodman — NBA Hangtime
 

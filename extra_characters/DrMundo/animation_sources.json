@@ -1,12 +1,13 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Five original owned clips/159 calibrated bank preserved; four original recovery clips extend classic source. Live acceptance pending.",
+    "mode": "Nine prior owned clips/159 calibrated bank preserved; seven original A clips extend classic source; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
       "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
-      "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim"
+      "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim",
+      "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim"
     },
     "source_game_animations_imported": false
   },
@@ -57,6 +58,34 @@
     },
     "LANDING_SPECIAL": {
       "action": "DRMUNDO_LANDING_SPECIAL",
+      "loop": false
+    },
+    "JAB_1": {
+      "action": "DRMUNDO_JAB_1",
+      "loop": false
+    },
+    "JAB_2": {
+      "action": "DRMUNDO_JAB_2",
+      "loop": false
+    },
+    "FTILT_HIGH": {
+      "action": "DRMUNDO_FTILT_HIGH",
+      "loop": false
+    },
+    "FTILT": {
+      "action": "DRMUNDO_FTILT",
+      "loop": false
+    },
+    "FTILT_LOW": {
+      "action": "DRMUNDO_FTILT_LOW",
+      "loop": false
+    },
+    "UTILT": {
+      "action": "DRMUNDO_UTILT",
+      "loop": false
+    },
+    "DTILT": {
+      "action": "DRMUNDO_DTILT",
       "loop": false
     }
   },

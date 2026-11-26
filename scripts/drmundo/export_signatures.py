@@ -17,6 +17,7 @@ from scripts.blitz_humanoid.export_animation import export_action
 from scripts.humanoid.neutral_special import append_bullet_dependency
 from scripts.drmundo.signature_data import SLOTS,move_data,projectile_bytes,artifact_digest,align_projectile_source
 from scripts.drmundo.recovery_data import RECOVERY,BASELINE_MODEL,BASELINE_PROFILE,move_data as recovery_moves
+from scripts.drmundo.attack_data import ATTACKS,move_data as attack_moves,bindings as attack_bindings
 
 
 def main():
@@ -31,6 +32,15 @@ def main():
     imported=json.loads(bpy.context.scene['mundo_import_report'])
     classic=imported.get('source_variant')=='classic-11.11'
     recovery=json.loads(bpy.context.scene['mundo_recovery_authoring'])if 'mundo_recovery_authoring'in bpy.context.scene else None
+    attacks=json.loads(bpy.context.scene['mundo_attacks_authoring'])if 'mundo_attacks_authoring'in bpy.context.scene else None
+    if attacks:
+        from scripts.drmundo.source_contract import snapshot,compare
+        original=json.loads(bpy.context.scene['mundo_attacks_original_source_contract'])
+        if not recovery or hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=attacks['original_source_contract_sha256']:raise ValueError('A original ten-Action source contract differs')
+        differences=compare(original,snapshot())
+        if differences:raise ValueError('A source changed original body/shaders/ten Actions: '+json.dumps(differences))
+        for name,expected in attacks['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('A changed original Action markers: '+name)
     if recovery:
         from scripts.drmundo.source_contract import snapshot,compare
         original=json.loads(bpy.context.scene['mundo_recovery_original_source_contract'])
@@ -43,12 +53,15 @@ def main():
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0] if classic else 1.0
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid actual fighter-size factor')
     animations={};clips={}
-    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ())):
+    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ())):
         action=bpy.data.actions['DRMUNDO_'+slot]
         payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False)))
         animations['animations/'+slot+'.bin']=payload
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
-        if recovery:
+        if attacks:
+            expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
+            if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
+        if recovery and slot not in ATTACKS:
             expected=recovery['original_native_clips'][slot]if slot in recovery['original_native_clips']else recovery['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Preserved/new recovery native clip differs: '+slot)
     projectile=bpy.data.objects['DrMundoBonesawSource'];mesh=projectile.data
@@ -78,6 +91,7 @@ def main():
     if classic:files['cleaver_visual.asm']=visual
     recovery_geometry=None
     runtime_reference=None
+    attack_geometry=None
     if recovery:
         from scripts.drmundo.runtime_ledger import select,RUNTIME
         files[RUNTIME],runtime_reference=select(package,args.runtime_reference)
@@ -98,6 +112,13 @@ def main():
         finally:(args.output/'native-recovery-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
         recovery_geometry['native_attribute_main_sha256']=hashlib.sha256(native_main).hexdigest()
         files['recovery_data.asm']=recovery_moves(clips,recovery_geometry)
+        if attacks:
+            from scripts.drmundo.native_attacks import geometry as audit_attacks
+            attack_proof={}
+            try:attack_geometry=audit_attacks(profile,native_main,{s:animations['animations/'+s+'.bin']for s in clips},proof,attack_proof)
+            finally:(args.output/'native-attacks-evidence.json').write_text(json.dumps(attack_proof,indent=2)+'\n')
+            files['attacks_data.asm']=attack_moves(clips,attack_geometry)
+            files['DrMundoAttacks.asm']=attack_bindings()
     if len(model)>256000:raise ValueError('Mundo actual-source model exceeds working budget')
     lock=ROOT/'scripts/drmundo'/('classic-source-lock.json' if classic else 'source-lock.json')
     manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch'+('11.11 classic pre-rework' if classic else '15.8')+' SKN geometry and diffuse textures',
@@ -111,6 +132,7 @@ def main():
                                **projectile_alignment),
         animations=clips,projectile_residency=residency,
         own_recovery=bool(recovery),recovery_authoring=recovery,recovery_geometry=recovery_geometry,
+        own_attacks=bool(attacks),attack_authoring=attacks,attack_geometry=attack_geometry,
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     if runtime_reference:manifest['recovery_runtime_reference']=runtime_reference
