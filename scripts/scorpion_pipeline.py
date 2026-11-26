@@ -22,9 +22,49 @@ PACKAGE=ROOT/'extra_characters/Scorpion'
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def install_specials(stage,package=PACKAGE):
+    """Validate fresh bytes/references, atomically replace the full matched set."""
+    from scripts.scorpion.verify_specials import verify
+    stage=Path(stage).resolve();package=Path(package).resolve();verified=verify(stage,stage=True)
+    report=json.loads((stage/'report.json').read_text());records={**report['files'],**report['reference_files']}
+    if set(report['files'])!=set(verified['matched_outputs'])|{'source-manifest.json'} or set(report['reference_files'])!=set(verified['reference_files']):raise ValueError('Staged transaction inventory differs')
+    targets={}
+    for name,row in records.items():
+        target=(package/name).resolve();source=(stage/name).resolve()
+        if not target.is_relative_to(package) or not source.is_relative_to(stage):raise ValueError('Matched output leaves explicit package/stage scope')
+        if not source.is_file() or sha(source)!=row['sha256'] or source.stat().st_size!=row['bytes']:raise ValueError('Fresh stage changed: '+name)
+        targets[name]=target
+    backups={n:p.read_bytes() if p.exists() else None for n,p in targets.items()}
+    try:
+        for name,target in targets.items():
+            target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(stage/name,target)
+            if sha(target)!=records[name]['sha256']:raise ValueError('Copied matched file differs: '+name)
+        verify(package)
+    except BaseException:
+        for name,target in targets.items():
+            if backups[name] is None:
+                if target.exists():target.unlink()
+            else:target.write_bytes(backups[name])
+        raise
+    return report
+
+
 def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
-    source=args.blend.resolve()
+    if args.install_stage:
+        report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=8,matched_files=len(report['files']),references=len(report['reference_files']))));return
+    if args.special_study or (PACKAGE/'special-source.json').exists():
+        study=(args.special_study or PACKAGE).resolve();run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True)
+        stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_specials.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
+        if args.blend:command+=['--blend',str(args.blend.resolve())]
+        for name in args.runtime_update:command+=['--runtime-update',name]
+        with (run_dir/'blender.stdout.log').open('w') as out,(run_dir/'blender.stderr.log').open('w') as err:
+            result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=600,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        if result.returncode:raise RuntimeError('Matched special export failed; see '+str(run_dir))
+        report=json.loads((stage/'report.json').read_text())
+        if not args.stage_only:install_specials(stage)
+        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=8)));return
+    source=(args.blend or PACKAGE/'scorpion.blend').resolve()
     if not source.is_file():
         raise FileNotFoundError('Supply the saved authored actual-source scene')
     resources,main,model=read_donor(args.rom)
@@ -98,7 +138,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
-    p.add_argument('--blend',type=Path,default=PACKAGE/'scorpion.blend')
+    p.add_argument('--blend',type=Path)
     p.add_argument('--source-assets',type=Path,help='Explicit staged selected-source and native texture assets')
     p.add_argument('--install-source',action='store_true')
+    p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
+    p.add_argument('--stage-only',action='store_true')
+    p.add_argument('--install-stage',type=Path,help='Validate and atomically install a complete pre-reviewed special stage')
+    p.add_argument('--runtime-update',action='append',choices=('ScorpionSpecial.asm','ScorpionFlame.asm'),default=[])
     run(p.parse_args())

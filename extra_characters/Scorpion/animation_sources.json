@@ -4,9 +4,11 @@
     "mode": "inherited native animation resources",
     "donor": "CAPTAIN",
     "custom_action_overrides": {
-      "Neutral B ground/air": "matched saved spear cast/retract animation with package-owned projectile/hitstun-pull runtime"
+      "Neutral B ground/air": "matched saved spear cast/retract animation with package-owned projectile/hitstun-pull runtime",
+      "Up B ground/air": "Finite directional stage-colliding teleport punch recovery; owned helpless/landing",
+      "Down B ground/air": "Finite original flame-breath acting with actual saved/rendered native flame puffs"
     },
-    "note": "Native26 skeleton unchanged; other actions remain inherited."
+    "note": "Native26 rig and selected MK4 body exact; remaining A/throws/movement inherited pending later passes."
   },
   "authored_source_actions": {
     "SCORPION_ARTICULATION_CHECK": {
@@ -29,6 +31,30 @@
     },
     "NSP_AIR": {
       "action": "SCORPION_SPEAR_AIR",
+      "loop": false
+    },
+    "USP_GROUND": {
+      "action": "SCORPION_USP_GROUND",
+      "loop": false
+    },
+    "USP_AIR": {
+      "action": "SCORPION_USP_AIR",
+      "loop": false
+    },
+    "DSP_GROUND": {
+      "action": "SCORPION_DSP_GROUND",
+      "loop": false
+    },
+    "DSP_AIR": {
+      "action": "SCORPION_DSP_AIR",
+      "loop": false
+    },
+    "FALL_SPECIAL": {
+      "action": "SCORPION_FALL_SPECIAL",
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "action": "SCORPION_LANDING_SPECIAL",
       "loop": false
     }
   }

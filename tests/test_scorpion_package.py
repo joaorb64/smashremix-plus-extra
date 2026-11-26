@@ -6,6 +6,7 @@ import struct
 import unittest
 
 from scripts.blitz_humanoid.profile import chain,target
+from scripts.scorpion.source_contract import content_sha
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/Scorpion'
@@ -79,7 +80,8 @@ class ScorpionPackageTests(unittest.TestCase):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
         for key,name in (('blend_sha256','scorpion.blend'),('main_sha256','main.bin'),
                          ('character_sha256','character.bin'),('profile_sha256','profile.json')):
-            self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[key])
+            if name=='profile.json' and 'reference_files' in manifest:self.assertEqual(content_sha(PACKAGE/name),manifest['reference_files'][name]['sha256'])
+            else:self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[key])
 
 
 if __name__=='__main__': unittest.main()

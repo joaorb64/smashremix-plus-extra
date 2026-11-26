@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import struct
 import sys
+import re
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tests'))
@@ -13,6 +14,8 @@ from scripts.blitz.boot_check import audit as boot_audit
 from scripts.blitz_humanoid.profile import chain
 from smashremix_extra.audio.vadpcm import decode_aifc
 from blitz_mips import CompiledRom,symbols
+from scripts.scorpion.verify_specials import verify
+from scripts.scorpion.specials_data import ALL_SLOTS
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -21,31 +24,49 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def audit(capture_path):
     capture=json.loads(capture_path.read_text());folder=capture_path.parent
     rom_path=Path(capture['rom']);symbol_path=Path(capture['symbols'])
-    package=ROOT/'extra_characters/Scorpion';manifest=json.loads((package/'source-manifest.json').read_text())
+    package=folder/'inputs' if (folder/'inputs').is_dir() else ROOT/'extra_characters/Scorpion';manifest=json.loads((package/'source-manifest.json').read_text())
     for path,key in ((rom_path,'rom_sha256'),(symbol_path,'symbols_sha256'),
         (package/'source-manifest.json','source_manifest_sha256')):
         if sha(path)!=capture[key]:raise ValueError(f'Capture identity differs: {path}')
     boot=boot_audit(rom_path,symbol_path);labels=symbols(symbol_path);rom=CompiledRom(rom_path)
+    captured_inputs=package==folder/'inputs'
+    if captured_inputs:
+        verify(package)
+        for path,key in ((folder/'File.asm','file_definitions_sha256'),(folder/'source-inputs.json','source_inputs_sha256')):
+            if sha(path)!=capture[key]:raise ValueError('Captured definitions/input snapshot identity differs')
+        raw=json.loads((folder/'source-inputs.json').read_text())
+        if any(sha(package/name)!=value for name,value in raw.items()):raise ValueError('A captured raw source input changed')
     heap=int(boot['boot_dma']['custom_heap'],16)
     resident={key:value for key,value in labels.items() if key.startswith('Scorpion.') and 0x80400000<=value<0x80800000}
     if not resident or any(value>=heap for value in resident.values()):raise ValueError('Spear code/data not covered by boot residency')
     table=SSBtbl.fromROM(N64(rom.data));own=labels['Character.SCORPION_character_struct']
     bindings={}
-    for action,slot in ((0xE4,'NSP_GROUND'),(0xE5,'NSP_AIR')):
-        record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20)
+    actions=((0xE4,'NSP_GROUND'),(0xE5,'NSP_AIR'))
+    if captured_inputs:actions+=((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0xE6,'DSP_GROUND'),(0xE7,'DSP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL'))
+    for action,slot in actions:
+        record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
         file_id=rom.word(rom.word(own+0x64)+parameter*12)
         payload=bytes(table[file_id].extract('data'))
         if hashlib.sha256(payload).hexdigest()!=manifest['animations'][slot]['sha256']:
             raise ValueError(f'Compiled native Action does not bind exported {slot}')
         bindings[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=hashlib.sha256(payload).hexdigest())
-    model=bytes(table[rom.word(own+0xC)].extract('data'));source=(package/'character.bin').read_bytes()
-    profile=json.loads((package/'profile.json').read_text())
-    if len(model)!=len(source):raise ValueError('Compiled body size differs')
-    masked=bytearray(model);expected=bytearray(source)
-    for field in chain(source,profile['donor']['character']['resource_head']):
-        masked[field:field+4]=expected[field:field+4]=bytes(4)
-    if masked!=expected:raise ValueError('Compiled body geometry differs outside dependency relocation words')
+    exact_resources={}
+    if captured_inputs:
+        definitions={name:int(value,16) for name,value in re.findall(r'constant\s+(SCORPION_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())}
+        expected={'SCORPION_MAIN':'main.bin','SCORPION_CHARACTER':'character.bin',**{'SCORPION_ANIM_'+slot:f'animations/{slot}.bin' for slot in ALL_SLOTS}}
+        if set(definitions)!=set(expected):raise ValueError('Incomplete/unexpected captured Scorpion resource inventory')
+        for name,relative in expected.items():
+            resource=bytes(table[definitions[name]].extract('data'));processed=folder/'package'/relative
+            if not processed.is_file() or resource!=processed.read_bytes():raise ValueError('Full processed resource bytes differ: '+name)
+            exact_resources[name]=dict(file_id=definitions[name],bytes=len(resource),sha256=hashlib.sha256(resource).hexdigest())
+    else:
+        # Historical pre-capture sets only supplied unprocessed geometry.
+        model=bytes(table[rom.word(own+0xC)].extract('data'));source=(package/'character.bin').read_bytes();profile=json.loads((package/'profile.json').read_text())
+        if len(model)!=len(source):raise ValueError('Compiled body size differs')
+        masked=bytearray(model);expected=bytearray(source)
+        for field in chain(source,profile['donor']['character']['resource_head']):masked[field:field+4]=expected[field:field+4]=bytes(4)
+        if masked!=expected:raise ValueError('Historical compiled body differs outside exact dependency relocation fields')
     encoded=folder/'get_over_here.aifc'
     if sha(encoded)!=capture['encoded_voice_sha256']:raise ValueError('Captured voice identity differs')
     audio=encoded.read_bytes();samples,rate=decode_aifc(audio)
@@ -59,7 +80,8 @@ def audit(capture_path):
     report=dict(schema='scorpion-native-spear-audit-v1',rom_sha256=capture['rom_sha256'],
         fighter_id=capture['fighter_id'],boot=boot,compiled_action_bindings=bindings,
         resident_labels=len(resident),resident_min=hex(min(resident.values())),resident_max=hex(max(resident.values())),
-        model_geometry_match_except_external_dependency_words=True,canonical_input_delay=True,
+        exact_captured_resources=exact_resources,captured_resource_count=len(exact_resources),captured_inputs_used=captured_inputs,
+        historical_model_external_relocations_only=not captured_inputs,canonical_input_delay=True,
         voice=dict(aifc_sha256=hashlib.sha256(audio).hexdigest(),rate=rate,samples=len(samples),
             seconds=len(samples)/rate,peak=max(map(abs,samples)),exact_sample_payload_rom_offset=hex(offset)),
         live_gameplay_verified=False)

@@ -6,6 +6,7 @@ import struct
 import unittest
 from scripts.blitz_humanoid.animation import decode_tracks
 from scripts.scorpion.spear_data import build_events,attribute_words,DURATION
+from scripts.scorpion.source_contract import content_sha
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/Scorpion'
@@ -26,8 +27,12 @@ class ScorpionSpearDataTests(unittest.TestCase):
     def test_two_native_spear_tracks_have_matching_duration_markers_and_endpoints(self):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
         bindings=json.loads((PACKAGE/'animation_sources.json').read_text())
-        self.assertEqual(set(bindings['bindings']),{'NSP_GROUND','NSP_AIR'})
-        for slot,record in manifest['animations'].items():
+        if manifest.get('custom_teleport_punch_implemented'):
+            from scripts.scorpion.specials_data import ALL_SLOTS
+            self.assertEqual(set(bindings['bindings']),set(ALL_SLOTS))
+        else:self.assertEqual(set(bindings['bindings']),{'NSP_GROUND','NSP_AIR'})
+        for slot in ('NSP_GROUND','NSP_AIR'):
+            record=manifest['animations'][slot]
             data=(PACKAGE/'animations'/f'{slot}.bin').read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(),record['sha256'])
             self.assertEqual(record['duration_ticks'],56)
@@ -42,7 +47,11 @@ class ScorpionSpearDataTests(unittest.TestCase):
                            ('bindings_sha256','animation_sources.json'),('runtime_sha256','ScorpionSpear.asm'),
                            ('config_sha256','config.yaml'),('audio_sources_sha256','audio_sources.json'),
                            ('voice_sha256','sounds/get_over_here.wav')):
-            self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[field])
+            if 'matched_outputs' in manifest and name in manifest['matched_outputs']:
+                self.assertEqual(content_sha(PACKAGE/name),manifest['matched_outputs'][name]['sha256'])
+            elif 'reference_files' in manifest and name in manifest['reference_files']:
+                self.assertEqual(content_sha(PACKAGE/name),manifest['reference_files'][name]['sha256'])
+            else:self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[field])
 
     def test_marker_mismatch_is_rejected_before_native_event_generation(self):
         profile=json.loads((PACKAGE/'profile.json').read_text())

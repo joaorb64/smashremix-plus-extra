@@ -1,0 +1,448 @@
+{
+  "schema": "scorpion-matched-specials-v1",
+  "adaptation": "Original Smash acting/tuning using named MK4 moves; no imported game animation",
+  "implemented": [
+    "spear_rope",
+    "teleport_punch_recovery",
+    "finite_flame_breath"
+  ],
+  "live_gameplay_verified": false,
+  "teleport": {
+    "duration": 44,
+    "transport_begin": 12,
+    "reappear": 24,
+    "punch_active": [
+      28,
+      32
+    ],
+    "speed_native": 96,
+    "maximum_default_transport_native": 1152,
+    "default_direction": "up",
+    "stick_deadzone": 11,
+    "stage_collision": "native swept fighter map pass every update; wall/ceiling stops transport",
+    "raw_position_warp": false,
+    "helpless_drift": 0.65,
+    "landing_ticks": 20,
+    "punch_damage": 8,
+    "punch": {
+      "engine_joint": 16,
+      "local_center": [
+        18.0,
+        -4.0,
+        4.0
+      ],
+      "radius": 34,
+      "actual_native_hand_vertex_count": 28,
+      "actual_default_baked_once": true,
+      "reach_samples": [
+        {
+          "slot": "USP_GROUND",
+          "frame": 28,
+          "fist_forward_max_native": 226.0519223299852,
+          "torso_forward_max_native": 80.18497843383652,
+          "fist_clearance_native": 145.86694389614865
+        },
+        {
+          "slot": "USP_GROUND",
+          "frame": 29,
+          "fist_forward_max_native": 227.3606969918182,
+          "torso_forward_max_native": 80.26934746948137,
+          "fist_clearance_native": 147.09134952233683
+        },
+        {
+          "slot": "USP_GROUND",
+          "frame": 30,
+          "fist_forward_max_native": 230.3009589803432,
+          "torso_forward_max_native": 80.39162114721124,
+          "fist_clearance_native": 149.90933783313199
+        },
+        {
+          "slot": "USP_GROUND",
+          "frame": 31,
+          "fist_forward_max_native": 232.18610119728936,
+          "torso_forward_max_native": 80.54669163349342,
+          "fist_clearance_native": 151.63940956379594
+        },
+        {
+          "slot": "USP_AIR",
+          "frame": 28,
+          "fist_forward_max_native": 226.0519223299852,
+          "torso_forward_max_native": 80.18497843383652,
+          "fist_clearance_native": 145.86694389614865
+        },
+        {
+          "slot": "USP_AIR",
+          "frame": 29,
+          "fist_forward_max_native": 227.3606969918182,
+          "torso_forward_max_native": 80.26934746948137,
+          "fist_clearance_native": 147.09134952233683
+        },
+        {
+          "slot": "USP_AIR",
+          "frame": 30,
+          "fist_forward_max_native": 230.3009589803432,
+          "torso_forward_max_native": 80.39162114721124,
+          "fist_clearance_native": 149.90933783313199
+        },
+        {
+          "slot": "USP_AIR",
+          "frame": 31,
+          "fist_forward_max_native": 232.18610119728936,
+          "torso_forward_max_native": 80.54669163349342,
+          "fist_clearance_native": 151.63940956379594
+        }
+      ],
+      "minimum_forward_torso_clearance_native": 145.86694389614865
+    }
+  },
+  "flame": {
+    "radius": 124,
+    "maximum_vertex_radius": 121.26417442921878,
+    "coverage_margin": 2.7358255707812162,
+    "attribute_fields": {
+      "size": 248,
+      "angle": 35,
+      "knockback_scale": 30,
+      "damage": 3,
+      "element": 1,
+      "knockback_weight": 0,
+      "shield_damage": 0,
+      "attack_count": 1,
+      "can_setoff": 1,
+      "sfx": 28,
+      "priority": 1,
+      "can_rehit_item": 0,
+      "can_rehit_fighter": 0,
+      "can_hop": 0,
+      "can_reflect": 1,
+      "can_absorb": 1,
+      "can_shield": 1,
+      "unused_0x2F_b6": 0,
+      "unused_0x2F_b7": 0,
+      "knockback_base": 20
+    },
+    "emission_frames": [
+      12,
+      18,
+      24
+    ],
+    "lifetime": 12,
+    "speed_native_world": 24.0,
+    "source_faces": 23,
+    "source_vertices": 29,
+    "actor_default_baked_once": true,
+    "geometry": {
+      "outer": {
+        "vertices": [
+          [
+            -37,
+            0,
+            0
+          ],
+          [
+            -5,
+            -27,
+            0
+          ],
+          [
+            31,
+            -38,
+            0
+          ],
+          [
+            24,
+            -16,
+            0
+          ],
+          [
+            73,
+            -31,
+            0
+          ],
+          [
+            59,
+            -3,
+            0
+          ],
+          [
+            121,
+            8,
+            0
+          ],
+          [
+            63,
+            14,
+            0
+          ],
+          [
+            82,
+            45,
+            0
+          ],
+          [
+            29,
+            28,
+            0
+          ],
+          [
+            0,
+            25,
+            0
+          ]
+        ],
+        "faces": [
+          [
+            10,
+            0,
+            1
+          ],
+          [
+            10,
+            1,
+            2
+          ],
+          [
+            10,
+            2,
+            3
+          ],
+          [
+            10,
+            3,
+            4
+          ],
+          [
+            10,
+            4,
+            5
+          ],
+          [
+            5,
+            6,
+            7
+          ],
+          [
+            10,
+            5,
+            7
+          ],
+          [
+            7,
+            8,
+            9
+          ],
+          [
+            7,
+            9,
+            10
+          ]
+        ],
+        "color": [
+          255,
+          46,
+          4,
+          255
+        ]
+      },
+      "core": {
+        "vertices": [
+          [
+            -22,
+            0,
+            -4
+          ],
+          [
+            7,
+            -14,
+            -4
+          ],
+          [
+            30,
+            -18,
+            -4
+          ],
+          [
+            21,
+            -5,
+            -4
+          ],
+          [
+            66,
+            -9,
+            -4
+          ],
+          [
+            92,
+            7,
+            -4
+          ],
+          [
+            46,
+            10,
+            -4
+          ],
+          [
+            52,
+            23,
+            -4
+          ],
+          [
+            17,
+            15,
+            -4
+          ],
+          [
+            -22,
+            0,
+            4
+          ],
+          [
+            7,
+            -14,
+            4
+          ],
+          [
+            30,
+            -18,
+            4
+          ],
+          [
+            21,
+            -5,
+            4
+          ],
+          [
+            66,
+            -9,
+            4
+          ],
+          [
+            92,
+            7,
+            4
+          ],
+          [
+            46,
+            10,
+            4
+          ],
+          [
+            52,
+            23,
+            4
+          ],
+          [
+            17,
+            15,
+            4
+          ]
+        ],
+        "faces": [
+          [
+            8,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            8,
+            1,
+            3
+          ],
+          [
+            8,
+            3,
+            4
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            8,
+            4,
+            6
+          ],
+          [
+            6,
+            7,
+            8
+          ],
+          [
+            17,
+            9,
+            10
+          ],
+          [
+            10,
+            11,
+            12
+          ],
+          [
+            17,
+            10,
+            12
+          ],
+          [
+            17,
+            12,
+            13
+          ],
+          [
+            13,
+            14,
+            15
+          ],
+          [
+            17,
+            13,
+            15
+          ],
+          [
+            15,
+            16,
+            17
+          ]
+        ],
+        "color": [
+          255,
+          209,
+          15,
+          255
+        ]
+      }
+    }
+  },
+  "mouth": {
+    "engine_joint": 12,
+    "local_native": [
+      11.317967414855957,
+      20.90887451171875,
+      69.08602905273438
+    ],
+    "source_bounds": [
+      [
+        -0.07030125707387924,
+        -0.12025808542966843,
+        1.6592915058135986
+      ],
+      [
+        0.13820905983448029,
+        0.06141594797372818,
+        1.938209056854248
+      ]
+    ],
+    "method": "Actual head front bound, lower35percent; visual calibration candidate"
+  },
+  "pending": [
+    "A_attacks",
+    "grabs_throws",
+    "taunt_presentation",
+    "manual_gameplay_balance"
+  ]
+}

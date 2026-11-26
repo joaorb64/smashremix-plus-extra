@@ -1,0 +1,920 @@
+{
+  "candidate": "scorpion.blend",
+  "candidate_sha256": "ac86dcececce4c255a8d5bfa21d17d3facacc7a3a56049d9858aa3ffa03f5ba6",
+  "baseline_scene_sha256": "82817d1fc7e27cfcf7a008a5b42a4793cc2be547dcf2015d0cee39b62bf28428",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "canonical_package_sha256": {
+    ".gitattributes": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0",
+    "animation_sources.json": "695619a0fe4468262ece305ac1c88b4026fef82fe86927f618a8f7777ffa8a82",
+    "audio_sources.json": "b6e4643530baf684ebdd386d32e57d447420f5f3c8e3df4c4868564ca91be648",
+    "character.bin": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
+    "character_reqlist.txt": "d1f3444e978fd732b057e0a28d7a18620c6f2fc0faaaf7ebb70d73127960ea4e",
+    "config.yaml": "cb9a880c4b39793adb5ae0bd475d01b72a7dd4e41105f5d77b3139da71b8b78a",
+    "falcon_runtime.asm": "44f17450702ab267918fbccd2c531964fe2798383f6564ade726b239306e88f1",
+    "main.asm": "6f257a1e20f5f0c58038dac9f3becd631323723aaeee4f1780130516e1ad8ccd",
+    "main.bin": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
+    "main_reqlist.txt": "460f72723db3d84b7bc99ae34fbe9d2a1ea05eeb86b3930596f5dfdb9d861be5",
+    "model_sources.json": "78068350a3533505663357e46534de24cf710d483fc4c19c45c4e4b0661c1997",
+    "moves_data.asm": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
+    "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "projectile_data.asm": "f1432f1c89cffe6afe8dca4042801fb49a2c2a6c1155982924ecd910d3b5baf8",
+    "README.md": "00710d765a4999c2c9223ca1881d4d05a95e6a432268e30f93a07f755482d070",
+    "scorpion.blend": "82817d1fc7e27cfcf7a008a5b42a4793cc2be547dcf2015d0cee39b62bf28428",
+    "ScorpionSpear.asm": "c020d3592cd91a0fd604d08b8978689279da39cf5bf86c57a5ba009b2b8b4bd2",
+    "source-manifest.json": "1d99044486c1370dbbbf8363c72d8d26e890b3c6f6abcde3ad96286147b1079f",
+    "additions/falcon_runtime.yaml": "b658c27f614e4d64e6dced7530f065c4f27f9847a8b4ee246caa3752ae0fb49e",
+    "animations/NSP_AIR.bin": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
+    "animations/NSP_GROUND.bin": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
+    "sounds/get_over_here.wav": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77",
+    "textures/mk4/00_00.png": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+    "textures/mk4/00_32.png": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+    "textures/mk4/01_00.png": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+    "textures/mk4/01_32.png": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+    "textures/mk4/02_00.png": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+    "textures/mk4/02_32.png": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+    "textures/mk4/03_00.png": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+    "textures/mk4/03_32.png": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+    "textures/mk4/04_00.png": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+    "textures/mk4/04_32.png": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+    "textures/mk4/05_00.png": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+    "textures/mk4/06_00.png": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+    "textures/mk4/06_32.png": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+    "textures/mk4/07_00.png": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+    "textures/mk4/07_32.png": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+    "textures/mk4/08_00.png": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+    "textures/mk4/08_32.png": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+    "textures/mk4/09_00.png": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+    "textures/mk4/10_00.png": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+    "textures/mk4/10_32.png": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+    "textures/mk4/11_00.png": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+    "textures/mk4/11_32.png": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+    "textures/mk4/12_00.png": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+    "textures/mk4/12_32.png": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+    "textures/mk4/13_00.png": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+    "textures/mk4/13_32.png": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+    "textures/mk4/14_00.png": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+    "textures/mk4/15_00.png": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+    "textures/mk4/16_00.png": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+    "textures/mk4/17_00.png": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+    "textures/mk4/17_32.png": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+    "textures/mk4/18_00.png": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+    "textures/mk4/18_32.png": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+    "textures/mk4/19_00.png": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+    "textures/mk4/20_00.png": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+    "textures/mk4/20_32.png": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+    "textures/mk4/21_00.png": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+    "textures/mk4/21_32.png": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+    "textures/mk4/22_00.png": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+    "textures/mk4/23_00.png": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+    "textures/mk4/23_32.png": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+    "textures/mk4/textures.json": "add2f6c31ab078f21af6cbc5ab52594eabf06c0d30b4c880facdad76365de2a9",
+    "source/mk4/Arm (1).png": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+    "source/mk4/Arm (2).png": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+    "source/mk4/Back.png": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+    "source/mk4/Bicep.png": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+    "source/mk4/Body (1).png": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+    "source/mk4/Body (3).png": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+    "source/mk4/Body2 (1).png": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+    "source/mk4/Cloth.png": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+    "source/mk4/Face.png": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+    "source/mk4/Foot (1).png": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+    "source/mk4/Foot (2).png": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+    "source/mk4/Front.png": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+    "source/mk4/Hand (1).png": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+    "source/mk4/Hand (2).png": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+    "source/mk4/Hip (1).png": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+    "source/mk4/Hip (2).png": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+    "source/mk4/Hip (3).png": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+    "source/mk4/Hip (4).png": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+    "source/mk4/Leg (1).png": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+    "source/mk4/Leg (2).png": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+    "source/mk4/Mask (1).png": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+    "source/mk4/Mask (2).png": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+    "source/mk4/Scorpion.mtl": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da",
+    "source/mk4/Scorpion.obj": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+    "source/mk4/Thigh (1).png": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+    "source/mk4/Thigh (2).png": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a"
+  },
+  "preserved_assets": {
+    "meshes": {
+      "Scorpion_actual_MK4_fitted": "a91165edf8793045c316fcf2c0ca49008ac25a25a45b308eda849b3e5a6e6f9e",
+      "ScorpionRopeSource": "bd1337479db625ceef567478348e87db3a56d8d8c724e1a31def8c77c4e1bde5",
+      "ScorpionSpearHeadSource": "5448e1961bfaa53a1d44f8a902eaba6330b277d4c674089dc8a0e599e2b6b991"
+    },
+    "materials": {
+      "Scorpion_00_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_00_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_01_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_01_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_02_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_02_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_03_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_03_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_04_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_04_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_05_00.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_06_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_06_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_07_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_07_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_08_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_08_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_09_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_10_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_10_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_11_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_11_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_12_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_12_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_13_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_13_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_14_00.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_15_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_16_00.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_17_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_17_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_18_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_18_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_19_00.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_20_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_20_32.png": "bf17eb9954d0b724c67398b25b4ef099ae1b37cc53a78e5a2268eb2f80130582",
+      "Scorpion_21_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_21_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_22_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_23_00.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_23_32.png": "f2d65151cfcd421489a91dd5aa983f7c5d503fc0b1df4509f986980405a22607",
+      "Scorpion_black_ninja_suit": "5dd2847f7dd19c966a2577b63c9e2ef7ce8358715d23824232c072a41d236365",
+      "Scorpion_exposed_arms": "6bc2f5003417504474f589475c3c08d9982405acb76ac28b56b05cbd5f189207",
+      "Scorpion_eyes": "4751d394b98722a35fcc25d9254db0c7d9602bce55e2d937cac2255bb0d17261",
+      "Scorpion_gold_cloth": "cb6a7e89279208f904808d2e856f10467a3ab63dd4e75b44a521b87d27fdba58",
+      "Scorpion_projectile_head": "9000c9ceb8564274367ab61216324134a4be13e51ad3e55b8a7b424810ed2d59",
+      "Scorpion_projectile_rope": "9000c9ceb8564274367ab61216324134a4be13e51ad3e55b8a7b424810ed2d59"
+    },
+    "material_properties": {
+      "Scorpion_00_00.png": "bdf34d1fd364a7735f4cdc2619de21d825717b6725adc3791779c43690b5d73f",
+      "Scorpion_00_32.png": "fae498b165c9838c7262fde5dc2114283e28a3851b5c790e456bc697b81e7690",
+      "Scorpion_01_00.png": "e7cce1871ee7356af8c63938119ffb6d68e7f5153a535d0008388179181fe42e",
+      "Scorpion_01_32.png": "bb8ebfc96ee4628092fbe517f5d7a59d6f453865a4edafe8b565b5b3aded971b",
+      "Scorpion_02_00.png": "1347a4d5510b812585d113d601568cd515940af464f998932a73a66281bca581",
+      "Scorpion_02_32.png": "c9fa907a71e562de77899a666182b94ae7feded703f7c112adf4dc7d7402f102",
+      "Scorpion_03_00.png": "488fc442c61d52b295fae86e3c11d07bf8403e64d273b67c274290855d01bfea",
+      "Scorpion_03_32.png": "8b408c7f6e7d60e4d094d9b8f79595273d1cf070a82ef7f79565d3a4785e8bf7",
+      "Scorpion_04_00.png": "ae1624457d3cee9b770d1d195272652435984f7eebb10adaa2e59237abdc4297",
+      "Scorpion_04_32.png": "ba9bfc5b973b9a4fe3c4024ad47bcd0850633f83124ee2b752a711c7071590a9",
+      "Scorpion_05_00.png": "1ba901b4efd5aade012ffbb5ff72cb8aa1abd7d5c46af3966b671d462fe47a78",
+      "Scorpion_06_00.png": "f471eaa62dbf14cee62b7ebd389aa98a51544559b7727b2f4a6c2d9b91e2361a",
+      "Scorpion_06_32.png": "b1ba92edc665edfbdd09a9d1350d475c3ff8463e97a858b6b296baefd4d9e8de",
+      "Scorpion_07_00.png": "377466a34b0117201115bb757a128d69a93f840fe47b33c85ef26ddcbc882151",
+      "Scorpion_07_32.png": "2354840d589213730ca4c991591698e6f69e2f05cffbb9b063ad312777d17c31",
+      "Scorpion_08_00.png": "d920b40a7d26a091375d4a87fc04eeffd969483339ac56c23168126fab1478bf",
+      "Scorpion_08_32.png": "f549fee53efe833f9ac91ac29db5e8f1d02222e70041cccce94cf3aeb1649cd0",
+      "Scorpion_09_00.png": "0852c4919bd74a6379b21087ede4d9d14da1baf47f9327891cbf95aceedb4eeb",
+      "Scorpion_10_00.png": "25d240fe5d9a8610f5d95bde905e9214811237220963060f44eb1aa9c9b0f77b",
+      "Scorpion_10_32.png": "c7f45629735420211770aec31de40a76f9a8ea01150d04a4b13a40e46ac78bdf",
+      "Scorpion_11_00.png": "8fac9e57e313fb8d7f586aa72a0f656fcb6c7eeaf8e9b2f21edd8c18c968de67",
+      "Scorpion_11_32.png": "0ac9bc2567da2cda71cc14fbe58274f9916db14f8b5e201023557c270d81dcfc",
+      "Scorpion_12_00.png": "37e4f12cfd9f0d20c3dadb776c42a533b1cf6cc96083fdfc461d6531e9aced4f",
+      "Scorpion_12_32.png": "5026a11d6c63ba546685b216d5445fb1865ff4651bc639d4433c7aaced8a6c1d",
+      "Scorpion_13_00.png": "d4cf9aeaa830a85da07cf977edd947ecfa0616c5f13e3e5883a6c4965ac71d54",
+      "Scorpion_13_32.png": "8ef0f30623fc9d644a06a7494bdb4f02f7a8d1ea8e4e58ab2f134f74a4ea8996",
+      "Scorpion_14_00.png": "7e01d667658f222e69795585193a642cca62a63d1be762fc75344aee2dca556e",
+      "Scorpion_15_00.png": "6d16ccd4551251e0d6939617c21e572484946065968a895d629aff091bbdcfa3",
+      "Scorpion_16_00.png": "30b868c9a61f93d1570a1055aa667cd82e4c90cc50df57bddd16632e98a69be5",
+      "Scorpion_17_00.png": "63d230f6946a3afb43728be968e97be9d345263bd533beacbd4d2ee3d7c7c426",
+      "Scorpion_17_32.png": "6a9968478383a14686998273535b9f0e066b6dc734792efd4abe7773e955f306",
+      "Scorpion_18_00.png": "381385e9d762bb9bb334c0e893471ac400a55a6177231162616706d4fc58687e",
+      "Scorpion_18_32.png": "76fb42d52576caa67342efcc1fbe38940c0b338e68ad6ceb074bae7b7143a209",
+      "Scorpion_19_00.png": "e1048b1af53e7dce2aef3126ff09ac219b578a506ddf8c9aed6d292257ee5014",
+      "Scorpion_20_00.png": "e08b34e820b296d30b6d9b76d9c62b4c43f514db681a08e9cfb18ea9f935fd30",
+      "Scorpion_20_32.png": "92b8ec86a799f27e22894d4b43feddc8b5e1013d21b5d0998e37ad4f4a8f23e5",
+      "Scorpion_21_00.png": "2b33d2c6ad10355e2d3708cad8e7cbc0755ebf06f4408426279406a653860cb0",
+      "Scorpion_21_32.png": "4449c7814d5c2a29298e77d174c58ad44700af302e9221486efc32b0a95186b1",
+      "Scorpion_22_00.png": "3dca41eb197d3c6253d77f8865af3e0892465c7c7f702e349b6915ef887f21c9",
+      "Scorpion_23_00.png": "15a4b354dc46f312fc8186d94bbcc605cac5d3a0299a80c1255399f9f5837e1e",
+      "Scorpion_23_32.png": "a7ce7a7e7d0bd28eea43dce60ee48e18a1a4f8dd4d0750c5cb97aad0ec0e3ece",
+      "Scorpion_black_ninja_suit": "35f34ab90f39adcd829030a1a6fb0c1bd7b639d4b8ce02fb982b1367b6249f5e",
+      "Scorpion_exposed_arms": "3136a895350a9a72264f56a2fc47fc0e2f58bd6f6cb812d54bd413e927e22d3b",
+      "Scorpion_eyes": "4be233c9009ea3062b6348e0d0b9ff626da06149e1c212f0ca8e573e039aacc1",
+      "Scorpion_gold_cloth": "f11d56841fdb4987b45f76e451eeed91e4dfb6f2483d8f5f778e362dc0f45811",
+      "Scorpion_projectile_head": "a710e5c35508c8021ff1be148e117f2ba8df634faadcfeb8a58e4f90c69408fc",
+      "Scorpion_projectile_rope": "0eb6a842f2e76073f37863566ce5f65946ee1625652db5e7567961dc3105f87c"
+    },
+    "bones": "88f5f25d5adb90f29c0cbdb0acb5b5a09e5299b3f5d5c0379c9e4837c3c8ad24",
+    "rig_transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "rotation_modes": {
+      "root": "XYZ",
+      "pelvis": "XYZ",
+      "spine": "XYZ",
+      "shoulder.L": "XYZ",
+      "upper_arm.L": "XYZ",
+      "forearm.L": "XYZ",
+      "hand.L": "XYZ",
+      "neck": "XYZ",
+      "head": "XYZ",
+      "shoulder.R": "XYZ",
+      "upper_arm.R": "XYZ",
+      "forearm.R": "XYZ",
+      "hand.R": "XYZ",
+      "item_light": "XYZ",
+      "accessory": "XYZ",
+      "hip.L": "XYZ",
+      "thigh.L": "XYZ",
+      "shin.L": "XYZ",
+      "ankle.L": "XYZ",
+      "foot.L": "XYZ",
+      "hip.R": "XYZ",
+      "thigh.R": "XYZ",
+      "shin.R": "XYZ",
+      "ankle.R": "XYZ",
+      "foot.R": "XYZ",
+      "item_heavy": "XYZ"
+    },
+    "packed_images": {
+      "00_00.png": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+      "00_32.png": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+      "01_00.png": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+      "01_32.png": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+      "02_00.png": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+      "02_32.png": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+      "03_00.png": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+      "03_32.png": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+      "04_00.png": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+      "04_32.png": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+      "05_00.png": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+      "06_00.png": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+      "06_32.png": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+      "07_00.png": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+      "07_32.png": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+      "08_00.png": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+      "08_32.png": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+      "09_00.png": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+      "10_00.png": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+      "10_32.png": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+      "11_00.png": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+      "11_32.png": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+      "12_00.png": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+      "12_32.png": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+      "13_00.png": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+      "13_32.png": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+      "14_00.png": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+      "15_00.png": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+      "16_00.png": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+      "17_00.png": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+      "17_32.png": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+      "18_00.png": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+      "18_32.png": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+      "19_00.png": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+      "20_00.png": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+      "20_32.png": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+      "21_00.png": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+      "21_32.png": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+      "22_00.png": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+      "23_00.png": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+      "23_32.png": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+      "Scorpion_original_gold_fabric": "fca09f612f8e16dadbc2d8f2800e2ad8c3373b3e7e6cf1c0c64cff3c7cde3cc0"
+    }
+  },
+  "preserved_actions": {
+    "SCORPION_ARTICULATION_CHECK": "acc90747561836d7c8a25b3041d33b01e3d107af54ed1d92aeea0f5916afed79",
+    "SCORPION_SPEAR_AIR": "a8f1a3ba3bba09a2e4c1271a15bcd47b89a4fa8c368eac96c3ee5348b337b07f",
+    "SCORPION_SPEAR_CAST": "a60d92625dee8fb182467e34984a4f19c2eecc978df495974a75672c941e261b"
+  },
+  "old_native_clips_exact": {
+    "NSP_GROUND": {
+      "bytes": 3044,
+      "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8"
+    },
+    "NSP_AIR": {
+      "bytes": 3044,
+      "sha256": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5"
+    }
+  },
+  "animation_reports": {
+    "USP_GROUND": {
+      "action": "SCORPION_USP_GROUND",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4572,
+      "sha256": "060ee25c935b3b83ba5a03e770c6a8efa861f6cf545db21e398137f551b4ee1b",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      }
+    },
+    "USP_AIR": {
+      "action": "SCORPION_USP_AIR",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4480,
+      "sha256": "bbf39a01f08c73601815d9967e78a0daccc9193dabea9c9e2037cfa6a08cbc6a",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      }
+    },
+    "DSP_GROUND": {
+      "action": "SCORPION_DSP_GROUND",
+      "source_start": 0.0,
+      "source_end": 48.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 48,
+      "source_duration_ticks": 48.0,
+      "retimed": false,
+      "samples": 49,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4856,
+      "sha256": "8da1d8e98063137520226deef923433bdc9ade822d3a1735c1ddd91f14b7b577",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "DSP_AIR": {
+      "action": "SCORPION_DSP_AIR",
+      "source_start": 0.0,
+      "source_end": 48.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 48,
+      "source_duration_ticks": 48.0,
+      "retimed": false,
+      "samples": 49,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 3828,
+      "sha256": "1a6cbb00414ddea659835aa7168fc3b7fa57a6c50e7de1c04fbe4c603b635ad7",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "FALL_SPECIAL": {
+      "action": "SCORPION_FALL_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 3868,
+      "sha256": "23afc9ecc711ea7e93e1ff73c8638780c1f24b7c4f2ff479cae9517e2e8bf329",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.124969482421875,
+      "markers": {}
+    },
+    "LANDING_SPECIAL": {
+      "action": "SCORPION_LANDING_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 20.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 20,
+      "source_duration_ticks": 20.0,
+      "retimed": false,
+      "samples": 21,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2212,
+      "sha256": "95d5102ff2ffdeb21576a64352e0326ced5696c9db7d920db86da6cef9e4eb8d",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "markers": {}
+    }
+  },
+  "feet_reference": {
+    "L": {
+      "head": [
+        0.2130240648984909,
+        0.03620977699756622,
+        0.08367136865854263
+      ],
+      "rotation": [
+        0.5142081379890442,
+        -0.4842575192451477,
+        0.5144461393356323,
+        -0.48624056577682495
+      ]
+    },
+    "R": {
+      "head": [
+        -0.20304760336875916,
+        0.3866610825061798,
+        0.12526199221611023
+      ],
+      "rotation": [
+        0.5522106289863586,
+        -0.429912269115448,
+        0.585792064666748,
+        -0.40876227617263794
+      ]
+    }
+  },
+  "default_actor_size": 1.0499999523162842,
+  "mouth": {
+    "engine_joint": 12,
+    "local_native": [
+      11.317967414855957,
+      20.90887451171875,
+      69.08602905273438
+    ],
+    "source_bounds": [
+      [
+        -0.07030125707387924,
+        -0.12025808542966843,
+        1.6592915058135986
+      ],
+      [
+        0.13820905983448029,
+        0.06141594797372818,
+        1.938209056854248
+      ]
+    ],
+    "method": "Actual head front bound, lower35percent; visual calibration candidate"
+  },
+  "flame_geometry": {
+    "outer": {
+      "vertices": [
+        [
+          -37,
+          0,
+          0
+        ],
+        [
+          -5,
+          -27,
+          0
+        ],
+        [
+          31,
+          -38,
+          0
+        ],
+        [
+          24,
+          -16,
+          0
+        ],
+        [
+          73,
+          -31,
+          0
+        ],
+        [
+          59,
+          -3,
+          0
+        ],
+        [
+          121,
+          8,
+          0
+        ],
+        [
+          63,
+          14,
+          0
+        ],
+        [
+          82,
+          45,
+          0
+        ],
+        [
+          29,
+          28,
+          0
+        ],
+        [
+          0,
+          25,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          10,
+          0,
+          1
+        ],
+        [
+          10,
+          1,
+          2
+        ],
+        [
+          10,
+          2,
+          3
+        ],
+        [
+          10,
+          3,
+          4
+        ],
+        [
+          10,
+          4,
+          5
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          10,
+          5,
+          7
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          7,
+          9,
+          10
+        ]
+      ],
+      "color": [
+        255,
+        46,
+        4,
+        255
+      ]
+    },
+    "core": {
+      "vertices": [
+        [
+          -22,
+          0,
+          -4
+        ],
+        [
+          7,
+          -14,
+          -4
+        ],
+        [
+          30,
+          -18,
+          -4
+        ],
+        [
+          21,
+          -5,
+          -4
+        ],
+        [
+          66,
+          -9,
+          -4
+        ],
+        [
+          92,
+          7,
+          -4
+        ],
+        [
+          46,
+          10,
+          -4
+        ],
+        [
+          52,
+          23,
+          -4
+        ],
+        [
+          17,
+          15,
+          -4
+        ],
+        [
+          -22,
+          0,
+          4
+        ],
+        [
+          7,
+          -14,
+          4
+        ],
+        [
+          30,
+          -18,
+          4
+        ],
+        [
+          21,
+          -5,
+          4
+        ],
+        [
+          66,
+          -9,
+          4
+        ],
+        [
+          92,
+          7,
+          4
+        ],
+        [
+          46,
+          10,
+          4
+        ],
+        [
+          52,
+          23,
+          4
+        ],
+        [
+          17,
+          15,
+          4
+        ]
+      ],
+      "faces": [
+        [
+          8,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          8,
+          1,
+          3
+        ],
+        [
+          8,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          8,
+          4,
+          6
+        ],
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          17,
+          9,
+          10
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          17,
+          10,
+          12
+        ],
+        [
+          17,
+          12,
+          13
+        ],
+        [
+          13,
+          14,
+          15
+        ],
+        [
+          17,
+          13,
+          15
+        ],
+        [
+          15,
+          16,
+          17
+        ]
+      ],
+      "color": [
+        255,
+        209,
+        15,
+        255
+      ]
+    }
+  },
+  "source_scene_unchanged": true,
+  "uninstalled": true,
+  "original_smash_acting": true,
+  "retained_original_unused_materials": [
+    "Scorpion_black_ninja_suit",
+    "Scorpion_exposed_arms",
+    "Scorpion_eyes",
+    "Scorpion_gold_cloth"
+  ],
+  "new_action_fingerprints": {
+    "USP_GROUND": "342a7ea7d52135a3645cae47f8fca48f7676981a1ac4f6e804286e93a5cdf4a9",
+    "USP_AIR": "83f80dbe4a57ef9ec7079290a48a0d9a7dd3fac2e54a198303cee6f2e9627f99",
+    "DSP_GROUND": "7b5cd3447d5b928fcc0376b51579bf8c125b338a7886f4bcb4a4888b50d84462",
+    "DSP_AIR": "57c4f7219004dccec21349a9195fcaf136a3b24bcdbc445ef2c744b5d5bfebca",
+    "FALL_SPECIAL": "9cad1579d122b73384bca1d44f76869625e456a1fd5764495c8edf2ccadfaed7",
+    "LANDING_SPECIAL": "d68f4c7d60d5a3724ac3db462c6b8bc06ef6e74ebb043eb5e8a3e81c3dd45435"
+  },
+  "reference_equivalence": {
+    "candidate_sha256": "893dbd77e253d089e34e82899aa2b5ace8dc6ef3a3e8f66dc79301970bdb8c23",
+    "all_six_source_action_curves_and_native_bytes_exact": true,
+    "only_change": "Retain original unused material data blocks via fake-user metadata; shader values/body/rig/motion unchanged"
+  },
+  "manual": {
+    "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+    "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+    "printed_page": 25,
+    "pdf_page": 14,
+    "names": [
+      "Teleport Punch",
+      "Flame Breath"
+    ]
+  },
+  "flame_refinement": {
+    "source_candidate_sha256": "6fa4da5f12aef327b773c01b48a8f64e731036efdb99766103770da27c57544d",
+    "only_changed_meshes": [
+      "ScorpionFlame_core",
+      "ScorpionFlame_outer"
+    ],
+    "all_original_materials_rig_images_actions_exact": true,
+    "all_six_packed_clips_exact": true,
+    "shape": "Original jagged double-sided flat VFX tongues; smaller visible core on both depth sides, no enclosed opaque shells",
+    "native_palette_from_actual_saved_materials": true,
+    "body_or_game_animation_imported": false
+  },
+  "preserved_package_content_sha256": {
+    ".gitattributes": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0",
+    "audio_sources.json": "ced0845c2a5b75a68cc7cc8cf8009fe9ff2dd5a73c6fe38d34eed225a8375172",
+    "character.bin": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "config.yaml": "6f9df74b136d700b4e3c21ded444cd278b327bf4257e2b9785158e11fe55eade",
+    "falcon_runtime.asm": "f0c79592f3b7c45503117c9a944bd1bd0e3039cfb81bd4cf6d6e4c3b6313d6bf",
+    "main.bin": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
+    "main_reqlist.txt": "a6d9d54aee56be4ef8a22299b40a8f58d5716292bbc381eeb87513a50f40d90d",
+    "model_sources.json": "859897ed2bdfea2476315832844e6cb2522cf51467a1a0a6549118365dba8e1b",
+    "moves_data.asm": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
+    "profile.json": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
+    "projectile_data.asm": "f1432f1c89cffe6afe8dca4042801fb49a2c2a6c1155982924ecd910d3b5baf8",
+    "README.md": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844",
+    "ScorpionSpear.asm": "c5741cf1aa69f409b2655fb33fc513f3189eeb676f7948b32222051860f50af8",
+    "additions/falcon_runtime.yaml": "e8272bfb808a68ceb1565cecbfe86f5a93047532a9925b213f32e949362c5361",
+    "animations/NSP_AIR.bin": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
+    "animations/NSP_GROUND.bin": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
+    "sounds/get_over_here.wav": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77",
+    "textures/mk4/00_00.png": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+    "textures/mk4/00_32.png": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+    "textures/mk4/01_00.png": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+    "textures/mk4/01_32.png": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+    "textures/mk4/02_00.png": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+    "textures/mk4/02_32.png": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+    "textures/mk4/03_00.png": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+    "textures/mk4/03_32.png": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+    "textures/mk4/04_00.png": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+    "textures/mk4/04_32.png": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+    "textures/mk4/05_00.png": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+    "textures/mk4/06_00.png": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+    "textures/mk4/06_32.png": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+    "textures/mk4/07_00.png": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+    "textures/mk4/07_32.png": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+    "textures/mk4/08_00.png": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+    "textures/mk4/08_32.png": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+    "textures/mk4/09_00.png": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+    "textures/mk4/10_00.png": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+    "textures/mk4/10_32.png": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+    "textures/mk4/11_00.png": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+    "textures/mk4/11_32.png": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+    "textures/mk4/12_00.png": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+    "textures/mk4/12_32.png": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+    "textures/mk4/13_00.png": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+    "textures/mk4/13_32.png": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+    "textures/mk4/14_00.png": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+    "textures/mk4/15_00.png": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+    "textures/mk4/16_00.png": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+    "textures/mk4/17_00.png": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+    "textures/mk4/17_32.png": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+    "textures/mk4/18_00.png": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+    "textures/mk4/18_32.png": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+    "textures/mk4/19_00.png": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+    "textures/mk4/20_00.png": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+    "textures/mk4/20_32.png": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+    "textures/mk4/21_00.png": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+    "textures/mk4/21_32.png": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+    "textures/mk4/22_00.png": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+    "textures/mk4/23_00.png": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+    "textures/mk4/23_32.png": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+    "textures/mk4/textures.json": "2ca57bb61d427849d66cf20ffc1455952fb2f43763e85711e1ce07ff8425a055",
+    "source/mk4/Arm (1).png": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+    "source/mk4/Arm (2).png": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+    "source/mk4/Back.png": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+    "source/mk4/Bicep.png": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+    "source/mk4/Body (1).png": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+    "source/mk4/Body (3).png": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+    "source/mk4/Body2 (1).png": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+    "source/mk4/Cloth.png": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+    "source/mk4/Face.png": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+    "source/mk4/Foot (1).png": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+    "source/mk4/Foot (2).png": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+    "source/mk4/Front.png": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+    "source/mk4/Hand (1).png": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+    "source/mk4/Hand (2).png": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+    "source/mk4/Hip (1).png": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+    "source/mk4/Hip (2).png": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+    "source/mk4/Hip (3).png": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+    "source/mk4/Hip (4).png": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+    "source/mk4/Leg (1).png": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+    "source/mk4/Leg (2).png": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+    "source/mk4/Mask (1).png": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+    "source/mk4/Mask (2).png": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+    "source/mk4/Scorpion.mtl": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da",
+    "source/mk4/Scorpion.obj": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+    "source/mk4/Thigh (1).png": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+    "source/mk4/Thigh (2).png": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a"
+  },
+  "documentation_update": {
+    "capture": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\scorpion\\builds\\20261126-210953-201873",
+    "captured_rom_sha256": "69a4677c918fcbd404192c124b811a7ca439de8c82feac3059ac3f8fc8435a1f",
+    "old_readme_sha256": "00710d765a4999c2c9223ca1881d4d05a95e6a432268e30f93a07f755482d070",
+    "current_readme_content_sha256": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844",
+    "source_native_runtime_unchanged": true
+  }
+}

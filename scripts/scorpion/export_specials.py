@@ -1,0 +1,113 @@
+"""Stage the complete selected-body/spear/new-special set; never install here."""
+import argparse
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import bpy
+from mathutils import Matrix
+
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.append(str(ROOT/'.venv/Lib/site-packages'))
+from scripts.scorpion.source_contract import PACKAGE,sha,content_sha,assert_preserved,action_fingerprint
+from scripts.blitz_humanoid.profile import read_donor,load_profile
+from scripts.blitz_humanoid.export_model import export_model
+from scripts.blitz_humanoid.export_animation import export_action
+from scripts.scorpion.spear_data import build_events,build_projectile
+from scripts.scorpion.flame_data import build as build_flame
+from scripts.scorpion.specials_data import build as build_specials,main_source,SLOTS,ALL_SLOTS
+from scripts.scorpion.audit_specials import audit
+from scripts.scorpion.verify_specials import logical_bytes,verify
+from scripts.scorpion.source_path import select_source
+
+
+def saved_flames(profile):
+    conversion=Matrix(profile['authoring_to_runtime']).to_4x4();geometry={}
+    for obj in bpy.data.scenes['ScorpionFlameSource'].objects:
+        role=obj['scorpion_flame_role'];points=[conversion@obj.matrix_world@v.co for v in obj.data.vertices]
+        if role not in ('outer','core') or role in geometry or max(abs(c-round(c)) for v in points for c in v)>.001:raise ValueError('Saved flame not at actual native coordinates')
+        geometry[role]=dict(vertices=[tuple(round(c) for c in v) for v in points],faces=[tuple(p.vertices) for p in obj.data.polygons],color=[round(v*255) for v in obj.data.materials[0].diffuse_color])
+    return geometry
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--study-dir',type=Path,required=True)
+    p.add_argument('--blend',type=Path);p.add_argument('--runtime-dir',type=Path);p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
+    p.add_argument('--runtime-update',action='append',choices=('ScorpionSpecial.asm','ScorpionFlame.asm'),default=[],help='Explicit bounded canonical-runtime correction; all source/native/reference guards stay strict')
+    a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=a.output_dir.resolve();study=a.study_dir.resolve()
+    if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared lease')
+    if (folder/'report.json').exists():raise ValueError('Preserve complete previous stage')
+    metadata=study/('authoring.json' if (study/'authoring.json').exists() else 'special-source.json');source_report=json.loads(metadata.read_text())
+    source=select_source(study,metadata,source_report['candidate'],explicit=a.blend)
+    if sha(source)!=source_report['candidate_sha256']:raise ValueError('Source is not the reviewed matched study')
+    runtime=(a.runtime_dir or PACKAGE).resolve()
+    runtime_hashes={n:sha(runtime/n) for n in ('ScorpionSpecial.asm','ScorpionFlame.asm')}
+    prior=json.loads((PACKAGE/'source-manifest.json').read_text());profile=load_profile(PACKAGE/'profile.json')
+    if (PACKAGE/'special-source.json').exists():verify(PACKAGE,allow_runtime_updates=a.runtime_update)
+    bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);rig=bpy.data.objects['HumanoidRig'];assert_preserved(source_report['preserved_assets'])
+    if any(action_fingerprint(bpy.data.actions[n])!=h for n,h in source_report['preserved_actions'].items()):raise ValueError('Reviewed source changed original Actions')
+    resources,donor_main,donor_model=read_donor(a.rom)
+    main_data,model_data,model_report=export_model(profile,rig,donor_main,donor_model)
+    if main_data!=(PACKAGE/'main.bin').read_bytes() or model_data!=(PACKAGE/'character.bin').read_bytes() or model_report['triangles']!=741:raise ValueError('New special export changed the selected MK4 native body/main')
+    folder.mkdir(parents=True,exist_ok=True);(folder/'animations').mkdir(exist_ok=True)
+    (folder/'main.bin').write_bytes(main_data);(folder/'character.bin').write_bytes(model_data);shutil.copyfile(source,folder/'scorpion.blend')
+    bindings=copy.deepcopy(json.loads((PACKAGE/'animation_sources.json').read_text()));reports={}
+    for slot in SLOTS:bindings['bindings'][slot]=dict(action='SCORPION_'+slot,loop=slot=='FALL_SPECIAL')
+    if set(bindings['bindings'])!=set(ALL_SLOTS):raise ValueError('Unexpected Scorpion clip binding set')
+    for slot in ALL_SLOTS:
+        binding=bindings['bindings'][slot];action=bpy.data.actions[binding['action']];data,report=export_action(profile,rig,action,loop=binding['loop']);report['markers']={m.name:m.frame for m in action.pose_markers};reports[slot]=report
+        if slot.startswith('NSP_') and data!=(PACKAGE/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Original spear native animation changed')
+        if slot in SLOTS and data!=(study/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Reviewed native clip changed')
+        (folder/'animations'/f'{slot}.bin').write_bytes(data)
+    moves=build_events(profile,{n:reports[n] for n in ('NSP_GROUND','NSP_AIR')})
+    if moves!=(PACKAGE/'moves_data.asm').read_bytes():raise ValueError('Original spear moves changed')
+    conversion=Matrix(profile['authoring_to_runtime']).to_4x4();spear={}
+    for obj in bpy.data.scenes['ScorpionProjectileSource'].objects:
+        spear[obj['scorpion_projectile_role']]=dict(vertices=[tuple(round(v) for v in conversion@point.co) for point in obj.data.vertices],faces=[tuple(p.vertices) for p in obj.data.polygons],color=[round(v*255) for v in obj.data.materials[0].diffuse_color])
+    projectile=build_projectile(spear)
+    if projectile!=(PACKAGE/'projectile_data.asm').read_bytes():raise ValueError('Original actual spear/rope geometry changed')
+    geometry=saved_flames(profile);flame_data,flame=build_flame(geometry)
+    # This audit decodes the real model/animations, independently of target IK.
+    audit_source=dict(source_report,animation_reports={n:reports[n] for n in SLOTS},flame_geometry=geometry,
+        canonical_package_sha256={n:sha(PACKAGE/n) for n in source_report['canonical_package_sha256']})
+    (folder/'authoring.json').write_text(json.dumps(audit_source,indent=2)+'\n');packed=audit(folder)
+    specials,contract=build_specials(reports,packed['physical_punch'],source_report['mouth'],flame);contract['flame']['geometry']=geometry
+    (folder/'moves_data.asm').write_bytes(moves);(folder/'projectile_data.asm').write_bytes(projectile);(folder/'specials_data.asm').write_bytes(specials);(folder/'flame_data.asm').write_bytes(flame_data)
+    for name in runtime_hashes:shutil.copyfile(runtime/name,folder/name)
+    (folder/'main.asm').write_bytes(main_source((PACKAGE/'main.asm').read_text().replace('\r\n','\n')))
+    bindings['gameplay']['custom_action_overrides'].update({'Up B ground/air':'Finite directional stage-colliding teleport punch recovery; owned helpless/landing',
+        'Down B ground/air':'Finite original flame-breath acting with actual saved/rendered native flame puffs'})
+    bindings['gameplay']['note']='Native26 rig and selected MK4 body exact; remaining A/throws/movement inherited pending later passes.'
+    (folder/'animation_sources.json').write_text(json.dumps(bindings,indent=2)+'\n');(folder/'signature-contract.json').write_text(json.dumps(contract,indent=2)+'\n')
+    preservation=dict(source_report);preservation['animation_reports']={n:reports[n] for n in SLOTS};preservation['candidate']='scorpion.blend'
+    changed_metadata={'main.asm','source-manifest.json','animation_sources.json','scorpion.blend'}
+    preservation['preserved_package_content_sha256']=source_report.get('preserved_package_content_sha256') or {n:content_sha(PACKAGE/n) for n in source_report['canonical_package_sha256'] if n not in changed_metadata}
+    (folder/'special-source.json').write_text(json.dumps(preservation,indent=2)+'\n')
+    outputs=('main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
+        'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in ALL_SLOTS))
+    references=tuple(sorted(({'profile.json','config.yaml','ScorpionSpear.asm','falcon_runtime.asm','main_reqlist.txt','character_reqlist.txt','audio_sources.json','sounds/get_over_here.wav',
+        *prior['source_assets'],*preservation['preserved_package_content_sha256']})-set(outputs)))
+    for name in references:
+        destination=folder/name;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,destination)
+    manifest=dict(prior,schema='scorpion-mk4-matched-specials-v4',blend_sha256=sha(source),bindings_sha256=sha(folder/'animation_sources.json'),
+        animations={n:dict(sha256=sha(folder/'animations'/f'{n}.bin'),duration_ticks=r['duration_ticks'],markers=r['markers']) for n,r in reports.items()},
+        custom_teleport_punch_implemented=True,custom_flame_breath_implemented=True,live_gameplay_verified=False,
+        matched_outputs={n:dict(sha256=content_sha(folder/n),raw_stage_sha256=sha(folder/n),bytes=len(logical_bytes(folder/n))) for n in outputs},
+        reference_files={n:dict(sha256=sha(folder/n) if n in prior['source_assets'] else content_sha(folder/n),raw_stage_sha256=sha(folder/n),
+            bytes=(folder/n).stat().st_size if n in prior['source_assets'] else len(logical_bytes(folder/n)),raw_source_asset=n in prior['source_assets']) for n in references},
+        runtime_sources={n:content_sha(folder/n) for n in ('main.asm','ScorpionSpecial.asm','ScorpionFlame.asm','ScorpionSpear.asm','falcon_runtime.asm','config.yaml','audio_sources.json')},
+        original_body_spears_callout_exact=True,original_source_baseline_sha256=source_report['baseline_scene_sha256'],signature_contract=contract,
+        packed_motion_audit=dict(ground_pass=packed['ground_pass'],native_joins_pass=packed['native_joins_pass'],ground_contacts={n:r['maximum_native_difference'] for n,r in packed['ground_contacts'].items()}))
+    (folder/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');outputs+=('source-manifest.json',)
+    if sha(source)!=source_report['candidate_sha256'] or any(sha(runtime/n)!=h for n,h in runtime_hashes.items()):raise ValueError('Source/runtime input changed during stage')
+    result=dict(files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in outputs},
+        reference_files={n:dict(sha256=sha(folder/n),content_sha256=content_sha(folder/n),bytes=(folder/n).stat().st_size) for n in references},
+        original_body_spears_callout_exact=True,source_sha256=sha(source),new_native_clips=list(SLOTS),native_body_bytes=len(model_data),native_triangles=741,flame=flame,
+        runtime_inputs={str(runtime/n):h for n,h in runtime_hashes.items()},live_gameplay_verified=False)
+    verify(folder,stage=True)
+    (folder/'report.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(dict(stage=str(folder),files=len(outputs),model_bytes=len(model_data),source_sha256=sha(source),clips=len(reports),flame_radius=flame['radius'])))
+
+
+if __name__=='__main__':main()

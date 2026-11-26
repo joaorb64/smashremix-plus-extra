@@ -1,0 +1,95 @@
+"""Complete matched resources and actual atomic rollback, using installed set."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
+from scripts.scorpion.verify_specials import verify,logical_bytes
+from scripts.scorpion.specials_data import ALL_SLOTS,SLOTS
+from scripts.scorpion.flame_data import build
+from scripts.scorpion_pipeline import install_specials
+from scripts.blitz_humanoid.animation import decode_tracks
+
+
+@unittest.skipUnless((PACKAGE/'special-source.json').exists(),'New matched Scorpion group not installed yet')
+class ScorpionSpecialPackageTests(unittest.TestCase):
+    def stage(self,root):
+        stage=root/'stage';stage.mkdir();manifest=verify(PACKAGE)
+        names=[*manifest['matched_outputs'],'source-manifest.json',*manifest['reference_files']]
+        for name in names:
+            dst=stage/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
+        # A real valid source-only comment change exercises replacement,
+        # including the manifest, without inventing fake model/animation data.
+        with (stage/'main.asm').open('ab') as stream:stream.write(b'\n// Atomic transaction fixture candidate.\n')
+        for name,row in manifest['matched_outputs'].items():row.update(sha256=content_sha(stage/name),bytes=len(logical_bytes(stage/name)),raw_stage_sha256=sha(stage/name))
+        for name,row in manifest['reference_files'].items():row['raw_stage_sha256']=sha(stage/name)
+        manifest['runtime_sources']['main.asm']=content_sha(stage/'main.asm');(stage/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+        report={group:{n:dict(sha256=sha(stage/n),bytes=(stage/n).stat().st_size) for n in values} for group,values in
+                (('files',[*manifest['matched_outputs'],'source-manifest.json']),('reference_files',manifest['reference_files']))}
+        (stage/'report.json').write_text(json.dumps(report));verify(stage,stage=True);return stage,names
+
+    def copy_package(self,root,names):
+        package=root/'package'
+        for name in names:
+            dst=package/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
+        return package
+
+    def snapshot(self,path):return {str(p.relative_to(path)):sha(p) for p in path.rglob('*') if p.is_file()}
+
+    def test_complete_eight_clips_original_body_and_visible_flame_surface(self):
+        manifest=verify(PACKAGE);self.assertEqual(set(manifest['animations']),set(ALL_SLOTS));contract=json.loads((PACKAGE/'signature-contract.json').read_text())
+        for slot in SLOTS:
+            tracks=decode_tracks((PACKAGE/'animations'/f'{slot}.bin').read_bytes(),26);self.assertEqual(len(tracks),26)
+            self.assertEqual({t.loop for t in tracks.values()},{slot=='FALL_SPECIAL'})
+        generated,flame=build(contract['flame']['geometry']);self.assertEqual(generated.replace(b'\r\n',b'\n'),logical_bytes(PACKAGE/'flame_data.asm'))
+        self.assertEqual((flame['source_faces'],flame['source_vertices'],flame['radius']),(23,29,124));self.assertGreater(flame['coverage_margin'],2)
+
+    def test_failure_midway_restores_every_managed_file_and_manifest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);stage,names=self.stage(root);package=self.copy_package(root,names);before=self.snapshot(package);copy=shutil.copyfile
+            def fail(source,target,*args,**kwargs):
+                if Path(source).name=='ScorpionFlame.asm':raise OSError('deliberate middle replacement interruption')
+                return copy(source,target,*args,**kwargs)
+            with patch('scripts.scorpion_pipeline.shutil.copyfile',side_effect=fail),self.assertRaises(OSError):install_specials(stage,package)
+            self.assertEqual(self.snapshot(package),before)
+
+    def test_failed_first_install_removes_only_new_transaction_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);stage,names=self.stage(root);package=root/'package';package.mkdir();(package/'unrelated.txt').write_text('preserve');before=self.snapshot(package);copy=shutil.copyfile
+            def fail(source,target,*args,**kwargs):
+                if Path(source).name=='ScorpionFlame.asm':raise OSError('deliberate first-install interruption')
+                return copy(source,target,*args,**kwargs)
+            with patch('scripts.scorpion_pipeline.shutil.copyfile',side_effect=fail),self.assertRaises(OSError):install_specials(stage,package)
+            self.assertEqual(self.snapshot(package),before)
+
+    def test_corrupt_native_or_reference_is_rejected_before_any_replacement(self):
+        for bad in ('character.bin','config.yaml','sounds/get_over_here.wav'):
+            with self.subTest(file=bad),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);stage,names=self.stage(root);package=self.copy_package(root,names);before=self.snapshot(package)
+                with (stage/bad).open('ab') as stream:stream.write(b'corruption')
+                with self.assertRaises(ValueError):install_specials(stage,package)
+                self.assertEqual(self.snapshot(package),before)
+
+    def test_partial_transaction_inventory_is_refused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);stage,names=self.stage(root);package=self.copy_package(root,names);before=self.snapshot(package)
+            report=json.loads((stage/'report.json').read_text());del report['files']['source-manifest.json'];(stage/'report.json').write_text(json.dumps(report))
+            with self.assertRaises(ValueError):install_specials(stage,package)
+            self.assertEqual(self.snapshot(package),before)
+
+    def test_durable_text_identity_accepts_crlf_but_fresh_stage_raw_guard_does_not(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);stage,names=self.stage(root);package=self.copy_package(root,names);manifest=verify(package)
+            for name in (*manifest['matched_outputs'],*manifest['reference_files']):
+                path=package/name
+                if name in manifest['reference_files'] and manifest['reference_files'][name]['raw_source_asset']:continue
+                if path.suffix.lower() in ('.asm','.json','.txt','.yaml','.md'):path.write_bytes(logical_bytes(path).replace(b'\n',b'\r\n'))
+            verify(package)
+            with self.assertRaises(ValueError):verify(package,stage=True)
+
+
+if __name__=='__main__':unittest.main()

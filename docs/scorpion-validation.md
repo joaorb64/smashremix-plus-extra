@@ -1,10 +1,85 @@
 # Scorpion actual MK4 source replacement validation
 
-## Pending matched specials — source/packed review, November 26
+## Current native signature group — captured verification passed
 
-The installed fighter still has the earlier spear group below. A separate saved
-candidate adds original Smash acting for Up B Teleport Punch recovery and Down B
-finite Flame Breath; native transport/weapon integration is still in progress.
+The complete Up B / Down B matched set is now installed from
+`artifacts/scorpion/exports/specials-stage-v5`. Source remains the reviewed v3
+scene/geometry/eight clips below. All 22 managed outputs plus 80 required
+references install in one validated rollback transaction. References include
+the original rig/profile/config, source/texture tiles, YAML additions, README
+and authentic audio. Six real-set fixtures pass: whole-transaction rollback,
+failed-first-install cleanup without touching unrelated files, corrupt
+model/config/audio rejection, partial-inventory refusal, and portable CRLF text
+identity with a separate strict fresh-stage raw-byte check.
+
+First native capture `artifacts/scorpion/builds/20261126-205746-534352` compiled
+successfully. Its original thirteen spear callbacks, all ten full processed
+resources (main/model/eight clips), all eight animation routes, boot/CRC and
+exact encoded callout checks passed. This capture is preserved as **superseded
+for the new specials**, because an added lifecycle regression proved that late
+same-actor cleanup could reinterpret another status's union fields and clear
+its flags. `special-callbacks-first` and `special-callbacks-processmap` logs
+retain the original failures and source identities.
+
+The correction changes only canonical `ScorpionSpecial.asm`: cleanup requires
+its registered callback pointer before reading or writing owned scratch. A
+current-action-only cleanup guard would reject legitimate cleanup: the native
+[SetStatus implementation](https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/src/ft/ftmain.c)
+stores the new status before invoking `proc_status`, and clears that callback
+pointer afterward. Captured checks now distinguish that valid transition from
+a stale callback belonging to a new status. Geometry, eight animation bytes,
+data, source scene and GIFs are unchanged. Fresh scoped build
+`20261126-210953-201873` passes all seventeen new-special and thirteen existing
+spear captured checks, all ten exact processed resources/eight bindings,
+unchanged encoded voice, and native boot prerequisites. No emulator was used.
+
+- Fighter ID: `0x4D`, specific to this scoped capture.
+- ROM SHA-256: `69a4677c918fcbd404192c124b811a7ca439de8c82feac3059ac3f8fc8435a1f`.
+- Symbols SHA-256: `75cbd1402d077b703bccfe70bb1301a5ce32fffea64986b1d58806a0e9b4a57e`.
+- Independently recomputed CIC6103 CRC: `00070878 / 17A6BA51`.
+- `captured-checks-final.json`, `special-runtime-summary.json` and
+  `native-audit.json` retain the exact fixture/source/resource identities.
+
+The subsequent explicit documentation update changes only `README.md` and its
+two declared preservation/manifest metadata records. All other **99 captured
+package inputs**—including editable scene, native data, all runtime, reference
+geometry/pixels/config and audio—remain raw-byte exact to that capture. Its raw
+input snapshots remain untouched. Before/after hashes, backup metadata and
+equality proof are in
+`artifacts/scorpion/metadata-updates/20261126-211459-239171/metadata-update.json`.
+The current strict package verifier passes; this does not imply a rebuilt ROM
+or live gameplay acceptance.
+
+The native weapon-process probe executes the actual scheduled function,
+`gcPlayAnimAll`, owned weapon update, native velocity integration and lifetime.
+It proves 24 native units of visible-root movement in one update. The fixture
+maps the actual resident animation functions and immutable constants, and
+initializes static native DObj parent/animation-null fields from the verified
+source descriptor. It does not replace the weapon process with a trap. GC
+allocation/render scheduling, stale-stat and stage-geometry services remain
+explicit offline boundaries. The movement/clock checks do not simulate a match.
+
+The flame display clears both F3DEX2 cull modes and lighting before triangles:
+`D9FDF9FF / 00000005`. The primary
+[SDK GBI definitions](https://github.com/VetriTheRetri/ssb-decomp-re/blob/main/include/PR/gbi.h)
+give cull-front `0x200`, cull-back `0x400`, lighting `0x20000`; the command clears
+their union. Actual compiled display words, vertices, RGBA and both facing
+transforms are checked. Native hit/shield/clang/reflect/absorb/dead callbacks
+**remove** the finite puff; reflection is not a rebounded/control mechanic.
+Teleport uses finite velocities and the normal native fighter map pass,
+stopping further travel on wall/ceiling flags, with owned helpless/landing.
+It never assigns an unchecked destination or edits the ECB/TopN position.
+
+Stage v2 correctly refused installation when three declared reference files
+were absent; the reference inventory now closes over every declared preserved
+path. Stage v4 failed only because an explicit relative blend path was resolved
+twice; v5 used its fully absolute path. Both failed stages/logs remain local.
+
+## Matched specials — source/packed review, November 26
+
+The saved candidate adds original Smash acting for Up B Teleport Punch recovery
+and Down B finite Flame Breath. The installed set and captured verification are
+described above; gameplay acceptance remains separate.
 This source-only checkpoint is not a gameplay or new-build completion claim.
 
 The actual [Midway MK4 PlayStation manual scan](https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf),
@@ -79,15 +154,18 @@ and `packed-flame-three-quarter-verified-gifs.json`. Each packet pins raw frame,
 render manifest, source, helper, profile and actual model hashes. Captions state
 that teleport transport/hide are not simulated and flame motion is a study,
 not emulator footage. Parent review accepts this first source/packed phase.
-Native matched installation/build, stage-aware transport and lifecycle tests,
-then user-operated gameplay/balance review remain separate required work.
+Native matched installation/build and captured lifecycle/transport route tests
+now pass as described above. User-operated selection, stage travel/collision,
+interruptions, contact/reflect/absorb, hit feel and balance remain required.
+
+## Historical selected-body / spear baseline
 
 November 25, 2026 (capture UTC November 26). The rejected procedural body is
 replaced with the user's exact MK4 Nintendo 64 source geometry/diffuses. Existing
 spear runtime, recorded callout, native26 rest rig and saved cast Actions remain.
 Offline/build qualification is complete; no live gameplay acceptance is claimed.
 
-## Current candidate
+## Historical baseline candidate
 
 - ROM: `artifacts/scorpion/builds/20261126-030146-236768/Scorpion-spear-first-pass.z64`.
 - Fighter ID: `0x4D` for this scoped build only.
