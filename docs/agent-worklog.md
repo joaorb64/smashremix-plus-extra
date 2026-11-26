@@ -11,8 +11,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 - `/root/gengar` owns Scorpion's remaining iconic specials, researching native
   teleport/fire routes. Mises is checkpointed at d2e2d6e.
   Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
-- `/root/mundo` owns Achilles for its physical rising recovery and native
-  catch/hold/forward/back throws. Preserve all32 reviewed clips/body/profile.
+- `/root/mundo` now owns Sub-Zero: first a bounded captured NeutralB lifecycle
+  audit/fix, then original Slide/recovery source and runtime passes. Preserve the
+  supplied MK4-derived body/guide, native profile, ice/freeze work and old clips.
+  Achilles recovery/throws are checkpointed at7f01b6a and ownership is released.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -30,6 +32,15 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   [previews](animation-previews.md). Native transport/weapon integration remains
   active; [validation](scorpion-validation.md) records primary manual provenance
   and the rejected material/white-arrow drafts. No canonical install yet.
+- **Achilles recovery/throws `7f01b6a`:**41 matched clips, original acquired
+  body/profile and earlier32 clips exact. Full source/native review,35 captured
+  checks (28native+7data),43 resources and boot/DMA/CRC pass. Capture
+  `artifacts/achilles/builds/20261126-203715-210491/`, ROM SHA
+  872b01ee5a920b691c3ac05ae75158b656f52c16f6a7b34876fae8ac3cb5c459,
+  fighter0x4D, CRCAEFFA5F3/EF1F454A. Concrete native hidden29/takeover and
+  replacement ownership counterexamples remain; final original-FP guard and
+  explicit resource-loader fixtures pass. Source seams, further kit/presentation
+  and manual gameplay remain. See [validation](achilles-validation.md).
 - **Mises first original move group `d2e2d6e`:** matched NeutralB book strike/UpB hop,
   helpless/landing source/runtime installed. Eleven source checks, twelve
   captured runtime checks, nine exact resources and boot/CRC pass. Capture
