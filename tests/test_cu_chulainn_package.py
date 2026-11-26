@@ -52,6 +52,11 @@ class CuChulainnExportTests(unittest.TestCase):
             self.assertEqual(report['actor_base_model_sha256'],visual['redesigned_base_model_sha256'])
             self.assertEqual(report['actor_base_triangles'],visual['base_triangles'])
             self.assertNotEqual(report['actor_base_model_sha256'],report['original_model_sha256'])
+            if 'native_shading' in visual:
+                proof=report['native_vertex_color_proof']
+                self.assertTrue(proof['all_native_positions_and_corner_rgba_exact'])
+                self.assertEqual(proof['source_triangles'],report['actor_base_triangles'])
+                self.assertEqual(proof['actual_decoded_triangles'],proof['source_triangles'])
             for name,sha in visual['action_sha256'].items():
                 slot=name.removeprefix('CUCHULAINN_')
                 self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),sha)

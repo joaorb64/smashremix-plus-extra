@@ -32,7 +32,8 @@ def mesh_data(data,pointers,triangles):
         for vertex in vertices:data.extend(vertex)
         batches.append((offset,len(vertices),indices))
     data.extend(bytes((-len(data))%8));display=len(data)
-    for first,second in ((0xe7000000,0),(0xd7000000,0),(0xd9fdffff,5),(0xfcffffff,0xfffe793c)):
+    smooth=any(len({tuple(color) for point,color in tri})>1 for tri in triangles)
+    for first,second in ((0xe7000000,0),(0xd7000000,0),(0xd9fdffff,5|(0x00200000 if smooth else 0)),(0xfcffffff,0xfffe793c)):
         data.extend(command(first,second))
     for offset,count,indices in batches:
         pointers[len(data)+4]=offset;data.extend(command(0x01000000|count<<12|count<<1,0))

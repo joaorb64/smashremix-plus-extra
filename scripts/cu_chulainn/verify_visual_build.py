@@ -52,6 +52,18 @@ def main():
     masked=bytearray(actual);masked_expected=bytearray(expected)
     for field in fields:masked[field:field+4]=masked_expected[field:field+4]=bytes(4)
     if masked!=masked_expected:raise ValueError('ROM model/stock palette differs from exact reviewed-source processing')
+    smooth_joints=manifest.get('native_vertex_color_proof',{}).get('explicit_smooth_geometry_joints',[])
+    for joint in smooth_joints:
+        field=profile['descriptor']['high_offset']+joint*profile['descriptor']['stride_bytes']+4
+        display=target(actual,field)
+        if struct.unpack_from('>II',actual,display+16)!=(0xd9fdffff,0x00200005):
+            raise ValueError('Compiled body joint lacks explicit native smooth shading')
+    if 'native_vertex_color_proof' in manifest and not smooth_joints:raise ValueError('No explicit native smooth shading proof')
+    smooth_variants=manifest.get('native_vertex_color_proof',{}).get('explicit_smooth_variants',[])
+    for name in smooth_variants:
+        display=manifest['props']['variants'][name]['display']
+        if struct.unpack_from('>II',actual,display+16)!=(0xd9fdffff,0x00200005):
+            raise ValueError('Compiled colored variant lacks explicit native smooth shading')
     # processor.py explicitly appends CSS portraits into resource0xA05 and emits
     # this captured offset to the Sprite, whose preceding16B bitmap holds pixels.
     # Bass exports labels, not compile-time constants. Follow the actual
@@ -71,6 +83,8 @@ def main():
         css_portrait_sprite_offset=sprite,css_portrait_pixel_offset=pixel_start,css_portrait_exact_pixel_bytes=len(portrait),
         portrait_png_sha256=sha((package/'portrait.png').read_bytes()),css_portrait_matches_refreshed_source=True,
         all12_action_binaries_preserved=manifest['visual_revision']['all_native_actions_markers_rig_profile_functional_props_exact'],
+        explicit_native_smooth_geometry_joints_verified=smooth_joints,
+        explicit_native_smooth_variants_verified=smooth_variants,
         live_gameplay_verified=False)
     (folder/'visual-verification.json').write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps(proof,indent=2))
 

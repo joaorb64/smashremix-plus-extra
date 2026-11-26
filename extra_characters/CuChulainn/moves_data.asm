@@ -16,12 +16,12 @@ scope CuMovesData {
     constant HAND_STRUCT_OFFSET(2344)
     constant PROBE_COUNT(3)
     constant PROBE_HEIGHT_COUNT(6)
-    constant HAND_EMPTY_DISPLAY(148280)
-    constant HAND_SWORD_DISPLAY(244112)
-    constant HAND_LANCE_DISPLAY(244088)
-    constant VEHICLE_DISPLAY_0(244136)
-    constant VEHICLE_DISPLAY_1(244176)
-    constant VEHICLE_DISPLAY_2(244216)
+    constant HAND_EMPTY_DISPLAY(149856)
+    constant HAND_SWORD_DISPLAY(245896)
+    constant HAND_LANCE_DISPLAY(245872)
+    constant VEHICLE_DISPLAY_0(245920)
+    constant VEHICLE_DISPLAY_1(245960)
+    constant VEHICLE_DISPLAY_2(246000)
     spear_grip:
     float32 0.06578689813613892,-5.752527236938477,-1.7041568756103516
     spear_velocity:

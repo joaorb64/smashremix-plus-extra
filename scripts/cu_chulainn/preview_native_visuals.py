@@ -15,7 +15,7 @@ from PIL import Image,ImageDraw
 
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import chain,target
-from scripts.cu_chulainn.native_audit import display_triangles,worlds,transform
+from scripts.cu_chulainn.native_audit import display_triangles,worlds,transform,local,multiply
 
 
 def projection(triangles,path,axes,label):
@@ -53,14 +53,30 @@ def projection(triangles,path,axes,label):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--package',type=Path,required=True);ap.add_argument('--output-dir',type=Path,required=True)
+    ap.add_argument('--inherited-poses',type=Path);ap.add_argument('--inherited-only',action='store_true')
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use shared heavy lease')
     folder=args.package;report=json.loads((folder/'source-manifest.json').read_text());model=(folder/'character.bin').read_bytes()
     if hashlib.sha256(model).hexdigest()!=report['model_sha256']:raise ValueError('Staged model/manifest mismatch')
     profile=json.loads((ROOT/'extra_characters/CuChulainn/profile.json').read_text());head=profile['donor']['character']['table_head'];fields=set(chain(model,head))
     props=report['props'];variants=props['variants'];views={};args.output_dir.mkdir(parents=True,exist_ok=True)
-    for slot,frame in (('IDLE',0),('SPEAR_GROUND',9),('SPEAR_GROUND',12),('SWORD_GROUND',9),('MOUNT_RUN',4)):
-        matrices=worlds(profile,(folder/'animations'/(slot+'.bin')).read_bytes(),frame);all_triangles=[];head_triangles=[]
+    samples=[] if args.inherited_only else [(slot,frame,worlds(profile,(folder/'animations'/(slot+'.bin')).read_bytes(),frame))
+        for slot,frame in (('IDLE',0),('SPEAR_GROUND',9),('SPEAR_GROUND',12),('SWORD_GROUND',9),('MOUNT_RUN',4))]
+    inherited_sha=None
+    if args.inherited_poses:
+        poses=json.loads(args.inherited_poses.read_text());inherited_sha=hashlib.sha256(args.inherited_poses.read_bytes()).hexdigest()
+        if poses['profile_sha256']!=hashlib.sha256((ROOT/'extra_characters/CuChulainn/profile.json').read_bytes()).hexdigest():
+            raise ValueError('Inherited source profile differs')
+        for slot,frame in (('WALK',18),('RUN',9),('JUMP_F',15),('FALL',5)):
+            matches=[p for p in poses['clips'][slot]['samples'] if p['frame']==frame]
+            if len(matches)!=1:raise ValueError('Expected exact inherited sample')
+            matrices=[]
+            for joint,values in zip(profile['joints'],matches[0]['local_trs']):
+                matrix=local(values);matrices.append(matrix if joint['parent'] is None else multiply(matrices[joint['parent']],matrix))
+            samples.append((slot,frame,matrices))
+    if not samples:raise ValueError('No native visual samples requested')
+    for slot,frame,matrices in samples:
+        all_triangles=[];head_triangles=[]
         for j in profile['joints']:
             index=j['index'];field=profile['descriptor']['high_offset']+index*profile['descriptor']['stride_bytes']+4
             if slot=='MOUNT_RUN' and j['engine_id']==4:offset=variants['vehicle_1']['display']
@@ -82,7 +98,7 @@ def main():
         if slot=='IDLE':views['head']=projection(head_triangles,args.output_dir/'head.png',(0,1,2),'Cu redesign / actual packed head')
     (args.output_dir/'native-visual-review.json').write_text(json.dumps(dict(model_sha256=report['model_sha256'],
         blend_sha256=report['blend_sha256'],geometry_from='actual relocated RSP displays, packed RGB and decoded animation FK',
-        live_gameplay_verified=False,views=views),indent=2)+'\n')
+        inherited_native_pose_source_sha256=inherited_sha,live_gameplay_verified=False,views=views),indent=2)+'\n')
     print(json.dumps(dict(views=len(views),output=str(args.output_dir))))
 
 

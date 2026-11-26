@@ -2,13 +2,13 @@
   "character": "Cu Chulainn",
   "identity": "Mythological Irish hero; user's weapon-rich concept",
   "source_kind": "Original supplied-reference Irish-warrior redesign with preserved actual CC0 horse/cart props",
-  "authorship": "Original authored blond warrior/anatomy/Celtic costume and baked palette shading; preserved functional spear, lance, sword and acquired CC0 vehicle sources",
+  "authorship": "Original authored anatomy/cloth/boot refinement and interpolated opaque native corner colors; separate spear/shield/sword/vehicle sources and all twelve Action binaries preserved",
   "source_game": null,
   "source_game_asset_obtained": false,
   "external_geometry_or_textures_used": true,
   "date": "2026-11-25",
-  "appearance_choice": "Swept blond hair; cobalt brow/cheek/chest paint; bare athletic torso; fitted emerald sash/layered wrap; bronze Celtic brooch/shield; iron greaves and leather wraps",
-  "appearance_status": "Two-pass user-requested redesign from three supplied illustrations; generated design sheet followed by authored native mesh, not an acquired human mesh/game rip",
+  "appearance_choice": "Softer blond head/face, slimmer curved arms/hands, cobalt paint, emerald sash/short asymmetric waist cloth, loose stone-grey trousers and rounded mid-calf leather boots; hard shoulder cap and tall iron shin plates removed",
+  "appearance_status": "Second visual refinement responds to nutcracker-like proportions, odd arms, stiff skirt and shin-guard boots; actual source/native views reviewed; live user acceptance pending",
   "research": [
     {
       "url": "https://www.smitegame.com/gods/cu-chulainn/",
@@ -133,9 +133,12 @@
     "date": "2026-11-26",
     "design_document": "docs/cu-chulainn-visual-design.md",
     "source_reference_role": "User-supplied JPG illustrations, inspiration only",
-    "native_actor_base_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968",
+    "native_actor_base_sha256": "0526637e8c998e2620ee98d2088f31cdb0af9706cdaa1ab089ecd5a6ca23da0e",
     "preserved_signature_source_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
     "all12_action_bytes_and_markers_exact": true,
-    "native_profile_rig_functional_props_and_source_prop_actions_exact": true
+    "native_profile_rig_functional_props_and_source_prop_actions_exact": true,
+    "revision": 2,
+    "native_shading": "CuVertexRGBA corner attribute serialized into actual native vertex RGBA",
+    "previous_visual_base_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968"
   }
 }

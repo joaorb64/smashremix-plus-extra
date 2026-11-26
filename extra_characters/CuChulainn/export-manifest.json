@@ -1,13 +1,13 @@
 {
   "schema": "cu-signatures-source-export-v1",
-  "blend_sha256": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2",
+  "blend_sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "original_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
   "original_idle_sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
   "original_actor_triangles": 1416,
-  "triangles": 6216,
-  "model_bytes": 244256,
-  "model_sha256": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68",
+  "triangles": 6908,
+  "model_bytes": 246040,
+  "model_sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
   "animations": {
     "IDLE": {
       "action": "CUCHULAINN_IDLE",
@@ -320,23 +320,23 @@
   "props": {
     "variants": {
       "hand_empty": {
-        "display": 148280,
-        "triangles": 88,
+        "display": 149856,
+        "triangles": 116,
         "bounds": {
           "min": [
-            -5,
-            -19,
-            -12
+            -4,
+            -16,
+            -14
           ],
           "max": [
-            38,
-            18,
-            24
+            31,
+            10,
+            19
           ]
         }
       },
       "lance": {
-        "display": 149840,
+        "display": 151624,
         "triangles": 80,
         "bounds": {
           "min": [
@@ -352,7 +352,7 @@
         }
       },
       "sword": {
-        "display": 151168,
+        "display": 152952,
         "triangles": 60,
         "bounds": {
           "min": [
@@ -368,7 +368,7 @@
         }
       },
       "chassis": {
-        "display": 152864,
+        "display": 154648,
         "triangles": 96,
         "bounds": {
           "min": [
@@ -384,7 +384,7 @@
         }
       },
       "horse_L_0": {
-        "display": 161592,
+        "display": 163376,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -400,7 +400,7 @@
         }
       },
       "horse_R_0": {
-        "display": 171760,
+        "display": 173544,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -416,7 +416,7 @@
         }
       },
       "wheels_0": {
-        "display": 181496,
+        "display": 183280,
         "triangles": 270,
         "bounds": {
           "min": [
@@ -432,7 +432,7 @@
         }
       },
       "horse_L_1": {
-        "display": 191720,
+        "display": 193504,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -448,7 +448,7 @@
         }
       },
       "horse_R_1": {
-        "display": 201888,
+        "display": 203672,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -464,7 +464,7 @@
         }
       },
       "wheels_1": {
-        "display": 211624,
+        "display": 213408,
         "triangles": 270,
         "bounds": {
           "min": [
@@ -480,7 +480,7 @@
         }
       },
       "horse_L_2": {
-        "display": 221848,
+        "display": 223632,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -496,7 +496,7 @@
         }
       },
       "horse_R_2": {
-        "display": 232016,
+        "display": 233800,
         "triangles": 262,
         "bounds": {
           "min": [
@@ -512,7 +512,7 @@
         }
       },
       "wheels_2": {
-        "display": 241752,
+        "display": 243536,
         "triangles": 270,
         "bounds": {
           "min": [
@@ -528,21 +528,21 @@
         }
       },
       "hand_lance": {
-        "display": 244088,
+        "display": 245872,
         "parts": [
           "hand_empty",
           "lance"
         ]
       },
       "hand_sword": {
-        "display": 244112,
+        "display": 245896,
         "parts": [
           "hand_empty",
           "sword"
         ]
       },
       "vehicle_0": {
-        "display": 244136,
+        "display": 245920,
         "parts": [
           "chassis",
           "wheels_0",
@@ -551,7 +551,7 @@
         ]
       },
       "vehicle_1": {
-        "display": 244176,
+        "display": 245960,
         "parts": [
           "chassis",
           "wheels_1",
@@ -560,7 +560,7 @@
         ]
       },
       "vehicle_2": {
-        "display": 244216,
+        "display": 246000,
         "parts": [
           "chassis",
           "wheels_2",
@@ -569,8 +569,8 @@
         ]
       }
     },
-    "bytes": 244256,
-    "sha256": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68",
+    "bytes": 246040,
+    "sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
     "default_actor_scale": 1.0499999523162842,
     "spear": {
       "display": 832,
@@ -835,601 +835,601 @@
           "slot": "MOUNT_START",
           "tick": 6,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 7,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 8,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 9,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 10,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 11,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 12,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 13,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 14,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 15,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 16,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 17,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 18,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 19,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_START",
           "tick": 20,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 0,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 1,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 2,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 3,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 4,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 5,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 6,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 7,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 8,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 9,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 10,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 11,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 12,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 13,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 14,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 15,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 16,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 17,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 18,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 19,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 20,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 21,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 22,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 23,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 24,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 25,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 26,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 27,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 28,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 29,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 30,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 31,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 32,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 33,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 34,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 35,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_RUN",
           "tick": 36,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 0,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 1,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 2,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 3,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 4,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 5,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 6,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         },
         {
           "slot": "MOUNT_END",
           "tick": 7,
           "actual_native_soles": {
-            "L": 115.46437939677554,
-            "R": 115.68060971141288
+            "L": 115.46782713190264,
+            "R": 115.51988625680178
           },
           "actual_native_deck": 114.75,
-          "error": 0.9306097114128846
+          "error": 0.769886256801783
         }
       ],
       "native_sampling": [
@@ -1613,13 +1613,13 @@
   "live_gameplay_verified": false,
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
-    "main.bin": "024a4c13b231f538111d14b08e66af37c8cfd314f8c8472f338f055323e81875",
-    "character.bin": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68",
+    "main.bin": "94ddc1dc14be72a732b46565e1895d5a6c85b8ad5ffd2c86d7512c4db67ac301",
+    "character.bin": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
     "spear.bin": "5b8a6f1a2e3e263b9a2c8ff965eb7b41a8b2149ad5bc970cf086bbd34a1b1e3e",
-    "moves_data.asm": "b9da1ff20daa893acd4e1a9d6664fe87c69dae52f1f209a04054bea16f3d56e0",
+    "moves_data.asm": "e36f88766f7bebb8ffa999739e31299b628cdebca5ee2859c9d4c7ff2be27ec7",
     "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "cu_chulainn.blend": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2",
+    "cu_chulainn.blend": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3",
     "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
     "animations/SPEAR_GROUND.bin": "6d18ea6d0c7ad9e8403a9f7c386796fdb11a91c2237b153c85602fe6fcd7f0d3",
     "animations/SPEAR_AIR.bin": "51423a24f1e35fa18d8e9c7f079d837128b16eedde65dd6987eae72a2ec9d303",
@@ -1633,17 +1633,18 @@
     "animations/FALL_SPECIAL.bin": "d21a7185458a3f736a1236b9bda70e33db040cb4504c725111f2d8649ac03d66",
     "animations/LANDING_SPECIAL.bin": "b7dea8c6132c4bbda4f4397ef6a52df860c4d5a12947d204a9cc76ccf7da9f06",
     "animation_sources.json": "cf40ca91aa7988faeb7f0f60aef0d3eb95fd8b17e9b1ac5abff1e931ee5ad63e",
-    "source-provenance.json": "27aed28a3e1b198d28fce45732a907cc41f48ec36619d4db4061e64ea533a683"
+    "source-provenance.json": "d8c425ce6998f81439d1f33f736adf144501c92de5d8a04ae59ee0e96e44d2da"
   },
   "visual_revision": {
     "source": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\cu_chulainn\\authoring\\signatures-v2.blend",
     "source_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
     "old_body_triangles": 1224,
-    "new_body_triangles": 3162,
+    "new_body_triangles": 3826,
     "shield_triangles": 268,
     "rig_exact": true,
     "functional_props_exact": [
       "CuChulainnVisualSpear",
+      "CuChulainnVisualShield",
       "CuChulainnCruadin",
       "CuChariotHorse.L",
       "CuChariotHorse.R",
@@ -1745,6 +1746,7 @@
     },
     "functional_prop_sha256": {
       "CuChulainnVisualSpear": "b592fc0ba319f1fa5ed3d91fb53927a8f6fd5871fda7bc50a1f93662f6f014dc",
+      "CuChulainnVisualShield": "33f4fd0323a959aa68c3ecb0fe73ce99abcdbacbf2c446809c0fa6f713d8e1de",
       "CuChulainnCruadin": "376e9857d9bb2d3025b11b822454db4009440e482437db7da41f8f64fcf61c95",
       "CuChariotHorse.L": "123d4586e6b4049d4a53cb239aaf94bf5c018a8338b0855cab71546272481058",
       "CuChariotHorse.R": "123d4586e6b4049d4a53cb239aaf94bf5c018a8338b0855cab71546272481058",
@@ -1766,20 +1768,11 @@
     "authored_subpixel_cleanup": [
       {
         "object": "CuChulainnOriginalWarrior",
-        "removed_zero_native_area_faces": 3,
+        "removed_zero_native_area_faces": 1,
         "source_face_indices": [
-          278,
-          342,
-          790
+          814
         ],
-        "retained_triangles": 3162,
-        "exporter_guard_unchanged": true
-      },
-      {
-        "object": "CuChulainnVisualShield",
-        "removed_zero_native_area_faces": 0,
-        "source_face_indices": [],
-        "retained_triangles": 268,
+        "retained_triangles": 3826,
         "exporter_guard_unchanged": true
       }
     ],
@@ -1800,24 +1793,62 @@
     "preview_pending": true,
     "installed": false,
     "prior_base_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
-    "redesigned_base_model_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968",
-    "base_model_bytes": 146296,
-    "base_triangles": 3510,
+    "redesigned_base_model_sha256": "0526637e8c998e2620ee98d2088f31cdb0af9706cdaa1ab089ecd5a6ca23da0e",
+    "base_model_bytes": 148576,
+    "base_triangles": 4174,
+    "revision": 2,
+    "revision_source_sha256": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2",
+    "revision_feedback": "nutcracker silhouette, weird arms, stiff skirt, blockiness, boots like shin guards",
+    "changed": "rounded anatomy/head/hands; loose grey trousers and asymmetrical green wrap; mid-calf leather boots; native interpolated colors",
+    "previous_visual_base_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968",
+    "native_shading": {
+      "attribute": "CuVertexRGBA",
+      "corners": 11478,
+      "native_interpolated": true,
+      "added_studio_lighting": false
+    },
     "authored_redesign_proof_passed": true,
     "historical_original_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
     "historical_original_scene_sha256": "635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b",
     "all_native_actions_markers_rig_profile_functional_props_exact": true
   },
-  "actor_base_model_sha256": "64e0b37fc2bd2a7f33e3113975034ac015e3af7394dc1cfa771b5b9a4819d968",
-  "actor_base_triangles": 3510,
+  "actor_base_model_sha256": "0526637e8c998e2620ee98d2088f31cdb0af9706cdaa1ab089ecd5a6ca23da0e",
+  "actor_base_triangles": 4174,
+  "native_vertex_color_proof": {
+    "source_triangles": 4174,
+    "actual_decoded_triangles": 4174,
+    "all_native_positions_and_corner_rgba_exact": true,
+    "shared_serializer_default_unchanged": true,
+    "explicit_smooth_geometry_joints": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      16,
+      17,
+      19,
+      21,
+      22,
+      24
+    ],
+    "explicit_smooth_variants": [
+      "hand_empty"
+    ]
+  },
   "files": {
     "main.bin": {
       "bytes": 2004,
-      "sha256": "024a4c13b231f538111d14b08e66af37c8cfd314f8c8472f338f055323e81875"
+      "sha256": "94ddc1dc14be72a732b46565e1895d5a6c85b8ad5ffd2c86d7512c4db67ac301"
     },
     "character.bin": {
-      "bytes": 244256,
-      "sha256": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68"
+      "bytes": 246040,
+      "sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958"
     },
     "spear.bin": {
       "bytes": 1536,
@@ -1825,7 +1856,7 @@
     },
     "moves_data.asm": {
       "bytes": 2410,
-      "sha256": "b9da1ff20daa893acd4e1a9d6664fe87c69dae52f1f209a04054bea16f3d56e0"
+      "sha256": "e36f88766f7bebb8ffa999739e31299b628cdebca5ee2859c9d4c7ff2be27ec7"
     },
     "main_reqlist.txt": {
       "bytes": 1195,
@@ -1836,8 +1867,8 @@
       "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
     },
     "cu_chulainn.blend": {
-      "bytes": 571155,
-      "sha256": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2"
+      "bytes": 620171,
+      "sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3"
     },
     "animations/IDLE.bin": {
       "bytes": 1028,
@@ -1892,12 +1923,12 @@
       "sha256": "cf40ca91aa7988faeb7f0f60aef0d3eb95fd8b17e9b1ac5abff1e931ee5ad63e"
     },
     "source-provenance.json": {
-      "bytes": 6655,
-      "sha256": "27aed28a3e1b198d28fce45732a907cc41f48ec36619d4db4061e64ea533a683"
+      "bytes": 6970,
+      "sha256": "d8c425ce6998f81439d1f33f736adf144501c92de5d8a04ae59ee0e96e44d2da"
     },
     "source-manifest.json": {
-      "bytes": 51430,
-      "sha256": "a48115e6ccbdd1609afc085fed21f9cc22d6fda92d22f39ab52cc4ae0c115e65"
+      "bytes": 52365,
+      "sha256": "f1550f5b438bc8e257ebea3ebac268923ebabf176177f7c2e34f1bb816dd84e5"
     }
   }
 }

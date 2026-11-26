@@ -1,6 +1,44 @@
 # Cú Chulainn visual redesign and signature kit
 
-## Current visual pass, November 26
+## Current anatomy/costume refinement, November 26
+
+The user's follow-up rejected the nutcracker-like appearance, odd arms, stiff
+skirt, blockiness and shin-guard boots. The second refinement is installed:
+slimmer curved arms/wrists/hands, softer head/face and swept hair, loose
+stone-grey breeches, short asymmetric green hip cloth and rounded leather
+boots. Hard shoulder/shin plates and broad face-color bands are removed.
+The preserved first visual checkpoint is `364c71e` below; it was not accepted
+visually by the user. [Current before/after and design evidence](cu-chulainn-visual-design.md).
+
+Current scene SHA256:
+`a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3`.
+Native model **246040 bytes /6908 triangles**, SHA256
+`08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958`.
+Actor/spear/shield base:4174tri; HUD-processed model:246320bytes. Strict native
+limits are unchanged. All12 actor clips/markers, rig/profile, separate props
+and source prop motions remain exact; runtime/move logic is unchanged.
+
+Authored corner colors survive actual native decoding on all4174base triangles.
+The compiled model explicitly enables smooth shading in16joint displays and
+the colored empty-hand variant. Four native shade tests cover byte-identical
+legacy output, real color round-trip, conflicting shared colors and opacity.
+All15 installed source/data checks and17 captured checks (14native execution)
+pass. All15 processed resources, both native spear constructors, boot/DMA/CRC,
+exact model/HUD/six stock palettes and2048 routed CSS portrait pixel bytes pass.
+
+Current ROM:
+`artifacts/cu_chulainn/builds/20261126-201617-509605/CuChulainn-signatures.z64`,
+fighter **0x4D**, SHA256
+`d5a05f3e5a8ef32f4a82884649b2732d828f6c7be88391c861981ae506c07076`.
+Symbols SHA256:
+`24463d80e187d2498881408523f424079dae1f03d4160c68c409c1ce2f94d65e`.
+CIC6103 CRC **001CCB2C / AE8277E9**. Reports are `verification.json` and
+`visual-verification.json` in that capture. Source side/head/cast/raised-arm/
+mounted studies and actual packed walk18/run9/jump15/fall5 were reviewed;
+pose review caught and corrected shoulder/knee openings and cuff intersections.
+User-run visual/gameplay acceptance remains pending. No emulator was operated.
+
+## Previous first visual pass, November 26
 
 The requested two-pass redesign is authored and installed: generated design
 sheet first, then original fitted mesh/materials inspired by the three supplied

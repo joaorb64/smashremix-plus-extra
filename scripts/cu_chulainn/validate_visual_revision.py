@@ -52,7 +52,7 @@ def validate(profile,rig,base_model):
 if __name__=='__main__':
     import argparse
     from scripts.blitz_humanoid.profile import load_profile,read_donor
-    from scripts.blitz_humanoid.model import build_model
+    from scripts.cu_chulainn.native_shading import build_model
     from scripts.cu_chulainn.export_signatures import owned_triangles
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use shared heavy lease')
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)

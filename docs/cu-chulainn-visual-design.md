@@ -5,6 +5,63 @@ The three user-supplied JPGs are appearance references, not supplied meshes.
 
 ## Ownership and integration
 
+**User feedback reopens visual work after `364c71e`.** The user finds the
+figure nutcracker-like: odd arms, stiff/unappealing skirt, blockiness, and
+boots that read as shin guards. The bounded visual task again owns the full
+Cú source/export set; the queue coordinator reserved it while other workers
+continue Mises/Rodman. Shared Git staging/commits stay with the coordinator.
+
+Second study: natural curved/slimmer arms and wrists, softer head/jaw/eyes,
+loose grey trousers with a short asymmetric green wrap inspired by photo3,
+mid-calf leather boots without the long iron plates, and native interpolated
+corner-color shading instead of broad face-color bands. The actual Blender
+study and front/side/posed renders come before installation. All12Action bytes,
+rest rig/profile, callbacks and separate weapon/shield/vehicle sources remain
+protected. Candidate evidence: `artifacts/cu_chulainn/visual-anatomy-20261126/`.
+
+The `364c71e` evidence below remains the previous accepted offline checkpoint;
+the user's visual acceptance was withheld and its visual polish is reopened.
+
+### Applied anatomy/costume refinement
+
+The reviewed second pass is now installed. Source scene:
+`a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3`;
+native model `08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958`,
+246040 bytes /6908 triangles, with a4174-triangle actor/spear/shield base.
+The scene is `visual-anatomy-20261126/anatomy-v6.blend`; accepted stage is
+`exports/20261126-201327-696640/staged` under Cu artifacts.
+
+Arm/wrist/hand contours are slimmer and curved; clavicle sockets and cloth knee
+joins were repaired in posed review. The head/eyes/jaw and hair are reshaped.
+Loose stone-grey breeches replace the stiff skirt, with a short asymmetric
+green hip cloth. Rounded mid-calf leather boots replace the long iron plates;
+the hard shoulder cap is removed. Separate shield/weapon/vehicle meshes,
+all12Action binaries/markers, source prop motion, rest rig/profile and runtime
+callbacks remain exact.
+
+`CuVertexRGBA` stores authored corner colors in the scene. Cu-owned serialization
+adapts only native vertex bytes and explicitly enables F3DEX2 smooth shading;
+the uncolored shared path remains byte-identical. The
+[SDK geometry-mode definition](https://n64decomp.github.io/mk64/gbi_8h_source.html)
+documents the interpolation flag. The same state is set in the colored empty-hand
+variant. Actual native decoding proves all4174 base triangles' positions/RGBA
+exact; four dedicated native round-trip/default/conflict/opacity checks pass.
+The final shading-state correction is byte-proven to alter only17 geometry-mode
+words, preserving all geometry, corner colors, clips and prior pose evidence.
+
+Source front/side/head, casts and mounted views are reviewed. Actual packed
+per-pixel depth views include walk18/run9/jump15/fall5; they use native matrices
+directly, avoiding state-dependent Blender pose replay. Comparison:
+`artifacts/cu_chulainn/visual-anatomy-20261126/before-after.png`.
+Final ROM/runtime/HUD/CSS checks pass. Capture:
+`artifacts/cu_chulainn/builds/20261126-201617-509605/`, fighter0x4D,
+ROM SHA`d5a05f3e5a8ef32f4a82884649b2732d828f6c7be88391c861981ae506c07076`,
+CRC001CCB2C/AE8277E9. Fifteen installed checks,17 captured checks,15 resource
+matches, real constructors, exact model/HUD/six stock palettes and2048 routed
+portrait pixel bytes pass. All16colored joint displays and the empty-hand
+variant initialize smoothing in the actual ROM. User visual/gameplay acceptance
+remains pending; this is the second delivered refinement, not user acceptance.
+
 **Current status: visual task complete, reviewed and committed at `364c71e`.**
 The queue coordinator reviewed the before/after and actual native side/cast/
 mount depth-buffer views, and saved the complete matched visual checkpoint.

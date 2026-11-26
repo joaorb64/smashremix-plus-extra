@@ -1,43 +1,91 @@
 {
-  "schema": "cu-visual-review-v1",
+  "schema": "cu-visual-review-v2",
+  "revision": 2,
   "date": "2026-11-26",
   "design_document": "docs/cu-chulainn-visual-design.md",
-  "source_blend_sha256": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2",
-  "model_sha256": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68",
-  "model_bytes": 244256,
-  "actor_base_triangles": 3510,
-  "total_triangles": 6216,
-  "preserved_signature_source_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
+  "source_blend_sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3",
+  "model_sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
+  "model_bytes": 246040,
+  "actor_base_triangles": 4174,
+  "total_triangles": 6908,
+  "previous_visual_source_sha256": "057af6925707c109bf19fa9803c184f84140f796cd40a9a7d96b8214bbc96ae2",
+  "previous_visual_model_sha256": "be50fa6f528ec23aac997b6dc41bd88b3197e04623237b2f297e5d4c748e5e68",
   "source_front_side_and_poses_reviewed": true,
   "actual_native_depth_buffer_reviewed": true,
-  "inherited_native_pose_samples": 32,
+  "inherited_native_pose_samples": 4,
   "identity": {
     "portrait.png": {
-      "sha256": "ee8c8e5ee8868c5eccaa92aa522f45050a37118ff2da8453259df7378848e9ae",
+      "sha256": "545311172c72ca9323d3a1aad86967a75b3a50542c04dfefb4f3b0439dc3c236",
       "dimensions": [
         32,
         32
       ]
     },
     "stock_icon_0.png": {
-      "sha256": "3f2e4b6f1c667763ddcdb8ab0f5746f8b08cbd44382a20a3cda09960700ec320",
+      "sha256": "b1215d8b05df241e2c75e7cd2ba886f27563c4e232787bc50f2895481403deb4",
       "dimensions": [
         8,
         10
       ]
     }
   },
-  "identity_render_sha256": "0f780ea6c60ff234089ad7a5d9b3379d07eb7fe8c42128e6362a460d7ecd6df5",
+  "identity_render_sha256": "26040c79496a58825920429b1538e40a67c34b6985fd5809867c6c419258adc0",
   "native_actions_rig_profile_functional_props_exact": true,
+  "native_vertex_color_proof": {
+    "source_triangles": 4174,
+    "actual_decoded_triangles": 4174,
+    "all_native_positions_and_corner_rgba_exact": true,
+    "shared_serializer_default_unchanged": true,
+    "explicit_smooth_geometry_joints": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      16,
+      17,
+      19,
+      21,
+      22,
+      24
+    ],
+    "explicit_smooth_variants": [
+      "hand_empty"
+    ]
+  },
+  "native_interpolation_mode_explicit": true,
+  "source_study_v5_to_final_v6_geometry_and_corner_colors_exact": true,
+  "smoothing_state_only_word_offsets": [
+    56044,
+    65948,
+    71932,
+    80244,
+    85316,
+    87156,
+    100444,
+    109148,
+    112820,
+    116412,
+    119908,
+    127004,
+    132292,
+    135164,
+    142260,
+    147548,
+    149876
+  ],
   "live_gameplay_verified": false,
-  "design_generation": "Built-in ImageGen, supplied JPGs as inspiration; no generated image used as a mesh or native texture",
-  "model_authorship": "Original authored fitted topology and baked palette shading; actual acquired horse/cart sources preserved",
+  "feedback": "nutcracker-like figure, weird arms, stiff skirt, blockiness and shin-guard boots",
+  "applied": "slimmer curved limbs/wrists, softer face, asymmetric swept hair, loose stone-grey breeches, short hip cloth, rounded leather boots, no hard shoulder/shin plates, native interpolated colors",
   "evidence": {
-    "design": "artifacts/cu_chulainn/visual-redesign-20261126/design-sheet.png",
-    "prompt": "artifacts/cu_chulainn/visual-redesign-20261126/design-inputs.json",
-    "comparison": "artifacts/cu_chulainn/visual-redesign-20261126/before-after.png",
-    "packed_review": "artifacts/cu_chulainn/visual-redesign-20261126/v5/native-zbuffer/native-visual-review.json",
-    "inherited_review": "artifacts/cu_chulainn/visual-redesign-20261126/v5/inherited/inherited-preview.json",
-    "strict_proof": "artifacts/cu_chulainn/visual-redesign-20261126/v5/strict-proof.json"
+    "comparison": "artifacts/cu_chulainn/visual-anatomy-20261126/before-after.png",
+    "source_study": "artifacts/cu_chulainn/visual-anatomy-20261126/v5/",
+    "final_source": "artifacts/cu_chulainn/visual-anatomy-20261126/v6/",
+    "native_review": "artifacts/cu_chulainn/visual-anatomy-20261126/v6/native/native-visual-review.json"
   }
 }

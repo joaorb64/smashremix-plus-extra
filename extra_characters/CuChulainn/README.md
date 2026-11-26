@@ -2,9 +2,12 @@
 
 The November 26 visual pass applies the user's three supplied illustrations in
 two phases: a generated design sheet, then an original authored native model.
-The fighter now has swept blond hair, cobalt face/chest paint, a shaped bare
-torso, emerald sash and layered wrap, Celtic bronze fittings and shield,
-leather wraps and iron greaves. Shading is baked into the native color palette.
+The user-feedback refinement gives the fighter slimmer curved limbs/wrists,
+a softer face and swept blond hair, cobalt paint, an emerald sash and short
+asymmetric hip cloth, loose stone-grey breeches and rounded leather boots.
+Hard shoulder/shin plates and the rigid skirt are removed. Authored corner
+colors are serialized into native vertex RGBA with explicit smooth shading;
+the previous broad face-color bands are gone.
 This is an original interpretation, not an acquired human mesh or game rip.
 See [the design and review evidence](../../docs/cu-chulainn-visual-design.md).
 
@@ -37,16 +40,17 @@ exports read the saved source and preserve Actions. Source/main/model, twelve
 animations, spear data, move data, residency requests and metadata install as
 a complete 22-file set with rollback. `-SkipExport` builds the matched set.
 
-The redesigned native model is 6216 total triangles / 244256 bytes. Its
-3510-triangle actor/spear/shield base has an explicit strict redesign proof;
+The refined native model is 6908 total triangles / 246040 bytes. Its
+4174-triangle actor/spear/shield base has an explicit strict redesign proof;
 the historical 1416-triangle baseline remains credited separately. Profile,
 Action/marker and functional-prop guards remain hard. `visual-review.json`
 ties the reviewed scene/model to its refreshed 32×32 portrait and CI4 stock.
 
 Source front/side/head, weapon/mounted poses, 32 inherited native samples and
 independently decoded native geometry with per-pixel depth were reviewed.
-Comparison and motion studies are under ignored
-`artifacts/cu_chulainn/visual-redesign-20261126/`. Current ROM, fighter ID and
+The latest comparison, source and actual packed movement views are under
+`artifacts/cu_chulainn/visual-anatomy-20261126/`; the first visual pass is kept
+in `visual-redesign-20261126/`. Current ROM, fighter ID and
 captured checks are recorded in
 [validation](../../docs/cu-chulainn-validation.md). Live gameplay and final
 visual acceptance remain user-operated.

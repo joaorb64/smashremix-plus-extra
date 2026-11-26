@@ -14,8 +14,8 @@ from mathutils import Matrix,Vector
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import load_profile,target
 from scripts.blitz_humanoid.rig import runtime_world_matrices
-from scripts.blitz_humanoid.export_model import collect_triangles,collect_material
-from scripts.blitz_humanoid.model import build_model
+from scripts.blitz_humanoid.export_model import collect_material
+from scripts.cu_chulainn.native_shading import collect_triangles,build_model
 from scripts.blitz_humanoid.export_animation import export_action
 from scripts.humanoid.neutral_special import append_bullet_dependency
 from scripts.cu_chulainn.native_props import append_variants,spear_bytes
@@ -38,7 +38,8 @@ def owned_triangles(profile,rig,names):
     with only_meshes(names):return collect_triangles(profile,rig)
 
 
-def flat(triangles):return [[(tuple(round(v) for v in point),tuple(t['color'])) for point in t['vertices']] for t in triangles]
+def flat(triangles):return [[(tuple(round(v) for v in point),tuple(color)) for point,color in
+    zip(t['vertices'],t.get('vertex_colors',[t['color']]*3))] for t in triangles]
 def points(triangles):return [point for tri in triangles for point,color in tri]
 def identity(data):return hashlib.sha256(data).hexdigest()
 def quantized(triangles):return Counter(tuple((tuple(p),tuple(c)) for p,c in t) for t in triangles)
@@ -86,6 +87,15 @@ def main():
     if 'cu_visual_redesign' in bpy.context.scene:
         from scripts.cu_chulainn.validate_visual_revision import validate
         visual_revision=validate(profile,rig,base_model)
+    color_proof=None
+    if any('vertex_colors' in t for t in baseline_triangles):
+        expected=Counter((t['joint'],tuple(flat([t])[0])) for t in baseline_triangles)
+        actual=Counter((joint,tuple(tri)) for joint,display in base_report['display_offsets'].items()
+            for tri in display_triangles(base_model,display,head=profile['donor']['character']['table_head']))
+        if actual!=expected:raise ValueError('Actual decoded actor triangles/corner colors differ from authored source')
+        color_proof=dict(source_triangles=len(baseline_triangles),actual_decoded_triangles=sum(actual.values()),
+            all_native_positions_and_corner_rgba_exact=True,shared_serializer_default_unchanged=True,
+            explicit_smooth_geometry_joints=base_report['explicit_smooth_geometry_joints'])
     # FTData.o_attributes is +0x60, not "the end of main". The profile pins
     # that published native offset; dependency residency appends more bytes.
     attribute_offset=profile['engine']['attribute_offset'];actor_size=struct.unpack_from('>f',main,attribute_offset)[0]
@@ -127,6 +137,12 @@ def main():
         groups['wheels_'+str(phase)]=wheels
         composites['vehicle_'+str(phase)]=['chassis','wheels_'+str(phase),'horse_L_'+str(phase),'horse_R_'+str(phase)]
     model,variants=append_variants(profile,base_model,groups,composites)
+    if color_proof:
+        smooth_variants=[name for name,tris in groups.items() if any(len({tuple(c) for p,c in tri})>1 for tri in tris)]
+        for name in smooth_variants:
+            if struct.unpack_from('>II',model,variants['variants'][name]['display']+16)!=(0xd9fdffff,0x00200005):
+                raise ValueError('Colored native hand variant lacks explicit smooth shading: '+name)
+        color_proof['explicit_smooth_variants']=smooth_variants
     head=profile['donor']['character']['table_head'];decoded={}
     for name,record in variants['variants'].items():
         decoded[name]=display_triangles(model,record['display'],head=head)
@@ -257,6 +273,12 @@ def main():
                 source_reference_role='User-supplied JPG illustrations, inspiration only',native_actor_base_sha256=identity(base_model),
                 preserved_signature_source_sha256=visual_revision['source_sha256'],all12_action_bytes_and_markers_exact=True,
                 native_profile_rig_functional_props_and_source_prop_actions_exact=True))
+        if visual_revision.get('revision',1)>=2:
+            provenance.update(appearance_choice='Softer blond head/face, slimmer curved arms/hands, cobalt paint, emerald sash/short asymmetric waist cloth, loose stone-grey trousers and rounded mid-calf leather boots; hard shoulder cap and tall iron shin plates removed',
+                authorship='Original authored anatomy/cloth/boot refinement and interpolated opaque native corner colors; separate spear/shield/sword/vehicle sources and all twelve Action binaries preserved',
+                appearance_status='Second visual refinement responds to nutcracker-like proportions, odd arms, stiff skirt and shin-guard boots; actual source/native views reviewed; live user acceptance pending')
+            provenance['visual_redesign'].update(revision=2,native_shading='CuVertexRGBA corner attribute serialized into actual native vertex RGBA',
+                previous_visual_base_sha256=visual_revision['previous_visual_base_sha256'])
     files['source-provenance.json']=(json.dumps(provenance,indent=2)+'\n').encode()
     manifest=dict(schema='cu-signatures-source-export-v1',blend_sha256=source_sha,
         profile_sha256=identity((package/'profile.json').read_bytes()),original_model_sha256=identity(base_model),
@@ -276,6 +298,7 @@ def main():
             actor_base_model_sha256=identity(base_model),actor_base_triangles=base_report['triangles'],
             original_model_sha256=visual_revision['historical_original_model_sha256'],original_actor_triangles=1416,
             actor_source='original supplied-reference redesign; original actor lineage retained; no acquired human game rip')
+    if color_proof:manifest['native_vertex_color_proof']=color_proof
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     for name,data in files.items():
         path=args.output_dir/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
