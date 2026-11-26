@@ -9,7 +9,7 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
-## Scorpion teleport and flame source study (not installed)
+## Scorpion teleport and flame
 
 [Teleport punch posing](../artifacts/scorpion/specials-20261126/v3/usp_ground-side-packed.gif),
 [flame breath profile](../artifacts/scorpion/specials-20261126/v3/dsp_ground-side-packed.gif)
@@ -18,7 +18,9 @@ show the new saved/packed motions and original flame mesh study. The actual
 741-face fighter, rig, original spear clips and textures remain exact. Full side
 and angled flame sequences, deterministic native-pose/vertex parity and framing
 were reviewed. Transport and hiding are omitted; puff motion is a labeled source
-study. Native mechanics, matched installation and live acceptance remain pending.
+study. The matched mechanics/source are installed at866377a; thirty captured
+checks, ten resources, voice and boot/CRC pass separately. Live acceptance remains
+manual; the GIFs do not simulate native transport or hiding.
 
 ## Skellington curled-hill study (not installed)
 

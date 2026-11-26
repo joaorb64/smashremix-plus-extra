@@ -8,19 +8,13 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` owns Scorpion's remaining iconic specials, researching native
-  teleport/fire routes. Mises is checkpointed at d2e2d6e.
-  Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
-  Complete matched stage `artifacts/scorpion/exports/specials-stage-v3` is now
-  installed (22 managed files,80 references/eight clips);16 source/rollback
-  checks pass. First capture205746-534352 compiles and passes13 old spear
-  checks/10 resources/voice/boot. New16-case suite passes15 including actual
-  gcPlayAnimAll/weapon movement; one real late-cleanup/new-status ownership
-  counterexample remains. Worker adds the exact callback-pointer guard, then
-  restages/rebuilds; do not present that first ROM as passed. Keep the local
+- `/root/gengar` owns Scorpion's separate spear-lifecycle audit/fix following
+  the complete new-special checkpoint866377a. Preserve the actual MK4 body,
+  rig/profile, all eight clips/projectile/tuning/callout and reviewed Up/Down kit.
+  Reproduce old NeutralB lifecycle behavior before any change, then fix only
+  concrete counterexamples in a separate checkpoint. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
-  installed package ASM is authoritative. Afterwards audit old spear lifecycle
-  separately before further A/throw/presentation passes.
+  installed package ASM is authoritative. Then continue A/throw/presentation.
 - `/root/mundo` now owns Sub-Zero: first a bounded captured NeutralB lifecycle
   audit/fix, then original Slide/recovery source and runtime passes. Preserve the
   supplied MK4-derived body/guide, native profile, ice/freeze work and old clips.
@@ -29,9 +23,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   source files/profile and passed25 focused checks/6 owned resources/Freeze/boot.
   The worker immediately continues with Slide and physical rising recovery;
   no new source assets are installed for those yet. Six new Actions exist in
-  ignored `artifacts/subzero/specials/specials-v1.blend`; strict readback found
-  four purged zero-user materials only. Retention-only v2 must preserve their
-  original shader data and all six clip bytes before source/packed visual review.
+  ignored source versions. Retention-only v2 passed full readback after v1 lost
+  four zero-user materials. Visual v3 improves Slide/raised palm; remaining three
+  packed Slide poses reach floor delta-2.07913native (bound-2). Worker refines
+  clearance and fixes contact-camera palm clipping before full/packed review.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -41,6 +36,16 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
+- **Scorpion specials `866377a`:** matched UpB directional teleport-punch and
+  DownB finite native flame puffs, owned helpless/landing. Thirty captured checks
+  (17special+13spear),10 exact resources/eight bindings, authentic voice and
+  native boot/CRC pass. Capture `artifacts/scorpion/builds/20261126-210953-201873/`,
+  ROM SHA69a4677c918fcbd404192c124b811a7ca439de8c82feac3059ac3f8fc8435a1f,
+  fighter0x4D, CRC00070878/17A6BA51. Original body/rig/two spear clips/audio exact.
+  Real native animation/weapon movement and legitimate NEWstatus cleanup execute;
+  first failed capture/process-map/late-cleanup evidence is preserved. README
+  metadata-only update leaves99 captured native inputs raw-exact; canonical
+  portable-export proof and3 path tests pass. [Validation](scorpion-validation.md).
 - **Sub-Zero lifecycle `ef4160b`:** valid initial0 and finite terminal playback,
   own-kind/action guards, once-owned cleanup and late kinetic callbacks corrected
   without changing source/model/profile/clips/ice tuning. Old030458 capture has

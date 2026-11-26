@@ -28,6 +28,11 @@ may proceed in parallel while heavy programs take turns.
   [Scoped build, resource/audio/CRC audit and compiled callback checks pass](docs/scorpion-validation.md).
   [Rendered animation and voice previews](docs/animation-previews.md) are available.
   Manual gameplay and further moves/polish remain pending.
+  Up B teleport-punch recovery and Down B finite flame breath are now installed
+  at866377a with six additional editable/native clips. Thirty captured checks,
+  ten exact resources/eight bindings, unchanged authentic voice and boot/CRC pass.
+  Source/packed previews were reviewed; actual stage/feel acceptance remains manual.
+  A separate spear-lifecycle audit follows before remaining A/throw/presentation.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.
