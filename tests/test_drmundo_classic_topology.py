@@ -19,6 +19,18 @@ class ClassicTopologyTests(unittest.TestCase):
     def test_v5_every_body_face_is_covered_once_with_original_interpolated_uv(self):
         self.check_recipe('v5')
 
+    @unittest.skipUnless(SOURCE.is_file(),'Requires pinned local classic source')
+    def test_calibrated_axis_cuts_preserve_body_area_and_source_uvs(self):
+        self.check_recipe('calibrated')
+
+    @unittest.skipUnless(SOURCE.is_file(),'Requires pinned local classic source')
+    def test_calibrated_whole_boot_cuts_preserve_body_area_and_source_uvs(self):
+        self.check_recipe('calibrated-v3')
+
+    @unittest.skipUnless(SOURCE.is_file(),'Requires pinned local classic source')
+    def test_calibrated_uniform_cuff_knee_cuts_preserve_body_area_and_source_uvs(self):
+        self.check_recipe('calibrated-v4')
+
     def check_recipe(self,recipe):
         ranges,vertices,indices=read_skn(SOURCE);count=0
         dot=lambda a,b:sum(x*y for x,y in zip(a,b))

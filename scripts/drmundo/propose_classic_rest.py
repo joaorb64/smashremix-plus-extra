@@ -34,6 +34,7 @@ def local(bind):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source','textures','output-dir','inherited-poses'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--surface-recipe',choices=('original','cut-collars','cut-collars-v3','cut-collars-v4'),default='original')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=args.output_dir.resolve()
     if not folder.is_relative_to((ROOT/'artifacts/drmundo').resolve()):raise ValueError('Feasibility output must remain ignored under artifacts/drmundo')
     if folder.exists():raise FileExistsError('Use a fresh separately named candidate directory')
@@ -52,6 +53,8 @@ def main():
         for base,point in {'shoulder':(53,153,0),'upper_arm':(53,153,0),'forearm':(80,108,0),
                 'hand':(99,64,0),'hip':(17,63,17),'thigh':(17,63,17),'shin':(17,35,15),
                 'ankle':(20,12,8),'foot':(20,12,8)}.items():markers[base+'.'+side]=(point[0]*sign,point[1],point[2])
+        if args.surface_recipe in ('cut-collars-v3','cut-collars-v4'):
+            for base in ('ankle','foot'):markers[base+'.'+side]=(sign*17,32,15)
     positions={name:Vector((x*.01,-z*.01,y*.01)) for name,(x,y,z) in markers.items()}
     desired={};following={'upper_arm':'forearm','forearm':'hand','thigh':'shin','shin':'foot'}
     for joint in profile['joints']:
@@ -114,7 +117,8 @@ def main():
     try:
         sys.argv=['blender','--','--source',str(args.source),'--textures',str(args.textures),
             '--output',str(folder/'classic-rest-feasibility.blend'),'--evidence-dir',str(folder/'fit-evidence'),
-            '--fit-mode','calibrated-rest','--profile',str(candidate_profile)]
+            '--fit-mode',{'original':'calibrated-rest','cut-collars':'calibrated-seams','cut-collars-v3':'calibrated-seams-v3','cut-collars-v4':'calibrated-seams-v4'}[args.surface_recipe],
+            '--profile',str(candidate_profile)]
         fit_source()
     finally:sys.argv=saved_argv
     if digest(canonical)!=scene_hash or digest(profile_path)!=profile_hash:raise ValueError('Canonical scene/profile changed')
@@ -122,6 +126,7 @@ def main():
         canonical_profile_sha256=profile_hash,candidate_profile_sha256=digest(candidate_profile),
         candidate_scene_sha256=digest(folder/'classic-rest-feasibility.blend'),native_engine_abi_preserved_except_rest_transforms=True,
         all_original_editable_actions_preserved=True,rig_profile_matrix_error=error,source_calibration_markers=markers,
+        surface_recipe=args.surface_recipe,
         original_native_actions_sha256={n:hashlib.sha256(d).hexdigest() for n,d in old_native.items()},
         retargeted_native_actions_sha256={n:hashlib.sha256(d).hexdigest() for n,d in new_native.items()},
         retarget_contract='6 existing editable Actions keep curves/markers/durations; local angular motion transported by changed rest axes. Four actual inherited clips transport local angular deltas and scale rest-relative translations.',

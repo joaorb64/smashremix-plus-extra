@@ -2,6 +2,15 @@
 
 ## Current state
 
+- Latest classic candidate `calibrated-rest-v4` passes offline visual review:
+  front/side, actual inherited contacts, ground/air throw, idle and dosage.
+ 234440B/5295tri; full native held/thrown cloud error≤1.205units (bound2).
+  Source face/UV accounting, original six editable Action curves/timing and
+  native ABI are preserved. Full inventory is159 resources (152motion+7menu),
+  with exact original route flags/hidden/control streams staged under
+  `classic-11.11/inherited-bank-v1`. `/root/gengar` is preparing their bounded
+  retarget; the canonical modern package remains unchanged until matched
+  source/profile/animation/move installation and build verification.
 - Zangief source-cut arm checkpoint: ignored arms-v6 preserves all9 native
   Actions/profile/skins, fixes source UV-island reduction cracks and uses
   verified closed sections/concave caps.2779tri/148256B; actual lariat/SPD and

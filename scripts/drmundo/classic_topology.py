@@ -48,10 +48,18 @@ def partition(poly,planes):
 def pieces(poly,original_owner,recipe='v4'):
     """Return owner/source polygons, accounting for the complete original area."""
     if original_owner in ('head','neck'):return [(original_owner,poly)]
-    if recipe=='calibrated':
+    if recipe in ('calibrated','calibrated-v3','calibrated-v4'):
         if original_owner in ('pelvis','spine'):return [(original_owner,poly)]
         if original_owner.startswith(('thigh.','shin.','foot.')):
             side=original_owner[-1]
+            if recipe=='calibrated-v4':
+                return [(('foot' if sum(v[0][1] for v in cut)/len(cut)<32 else
+                          'shin' if sum(v[0][1] for v in cut)/len(cut)<35 else 'thigh')+'.'+side,cut)
+                        for cut in partition(poly,((1,32),(1,35)))]
+            if recipe=='calibrated-v3':
+                if original_owner.startswith('foot.'):return [(original_owner,poly)]
+                return [(('shin' if sum(v[0][1] for v in cut)/len(cut)<35 else 'thigh')+'.'+side,cut)
+                        for cut in partition(poly,((1,35),))]
             return [(('foot' if sum(v[0][1] for v in cut)/len(cut)<12 else
                       'shin' if sum(v[0][1] for v in cut)/len(cut)<35 else 'thigh')+'.'+side,cut)
                     for cut in partition(poly,((1,12),(1,35)))]

@@ -88,6 +88,19 @@ The separate `bonesaw-native-views.png` decodes the actual installed projectile:
 model-to-world axis correction. Native vertex bounds are
 `(-115,-36,-8)` to `(116,36,7)`. Runtime checks remain separate from these images.
 
+## Classic Mundo visual candidate
+
+`artifacts/drmundo/classic-11.11/calibrated-rest-v4/` contains reviewed
+`classic-ground-throw.gif`, `classic-air-throw.gif`, `classic-idle.gif`,
+`classic-dosage-ground.gif` and `classic-dosage-air.gif`, with source hashes,
+frame records and contact sheets. These use the actual classic source without
+the back syringe, preserving the refined one-arm throw curves and timing.
+Front/side and actual inherited motion contacts were also inspected. Native
+held/thrown weapon shape equivalence passes; no projectile/healing effects or
+world physics are composited. The complete inherited-bank retarget/build is
+pending, so this is the accepted offline visual candidate, not an installed ROM
+or live gameplay result. Earlier modern-source previews remain historical.
+
 ## Zangief signature motion review
 
 `artifacts/zangief/signatures/` contains `zangief-spd-start.gif`,

@@ -45,7 +45,7 @@ def action_snapshot():
 
 def fitter(rig,mode='fixed-joint-v2'):
     target={b.name:b.head_local.copy() for b in rig.data.bones};transforms={}
-    if mode=='calibrated-rest':
+    if mode in ('calibrated-rest','calibrated-seams','calibrated-seams-v3','calibrated-seams-v4'):
         direct=lambda p:Vector((p[0]*.01,-p[2]*.01,p[1]*.01))
         return lambda name,p:direct(p),direct,target,((0,0),(219,2.19))
     silhouette=mode in ('silhouette-v3','topology-v4','topology-v5')
@@ -144,7 +144,7 @@ def make_projectile(source_vertices,source_faces,fit,target,profile,image_path):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('source','textures','output','evidence-dir'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--fit-mode',choices=('fixed-joint-v2','silhouette-v3','topology-v4','topology-v5','calibrated-rest'),default='fixed-joint-v2')
+    p.add_argument('--fit-mode',choices=('fixed-joint-v2','silhouette-v3','topology-v4','topology-v5','calibrated-rest','calibrated-seams','calibrated-seams-v3','calibrated-seams-v4'),default='fixed-joint-v2')
     p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);source_scene=Path(bpy.data.filepath).resolve()
     if args.output.exists() or args.output.resolve()==source_scene:raise FileExistsError('Preserve original scene; choose a fresh candidate')
@@ -163,8 +163,9 @@ def main():
     old=bpy.data.scenes.get('DrMundoBonesawSource')
     if old:bpy.data.scenes.remove(old)
     fit,surface,target,zmap=fitter(rig,args.fit_mode);mats=materials(args.textures);records=[];removed=[];weapon=[];owners=Counter()
-    source_accounting=[];topology_counts=Counter()
+    source_accounting=[];topology_counts=Counter();weapon_record_start=None
     for part in ranges:
+        if part.name=='DrMundo_Weapon':weapon_record_start=len(records)
         for cursor in range(part.first_index,part.first_index+part.index_count,3):
             triangle=indices[cursor:cursor+3];original=[vertices[i] for i in triangle]
             if syringe_triangle(original):removed.append(cursor//3);continue
@@ -181,8 +182,9 @@ def main():
             if part.name=='DrMundo_Weapon':weapon.append(triangle)
             name=weights.most_common(1)[0][0];owners[name]+=1
             fitted=[(name,poly)]
-            if args.fit_mode in ('topology-v4','topology-v5') and part.name!='DrMundo_Weapon':
-                parts=topology_pieces(source_poly,name,'v5' if args.fit_mode=='topology-v5' else 'v4')
+            if args.fit_mode in ('topology-v4','topology-v5','calibrated-seams','calibrated-seams-v3','calibrated-seams-v4') and part.name!='DrMundo_Weapon':
+                recipe='calibrated-v4' if args.fit_mode=='calibrated-seams-v4' else 'calibrated-v3' if args.fit_mode=='calibrated-seams-v3' else 'calibrated' if args.fit_mode=='calibrated-seams' else 'v5' if args.fit_mode=='topology-v5' else 'v4'
+                parts=topology_pieces(source_poly,name,recipe)
                 before_area=source_area(source_poly);after_area=sum(source_area(p) for n,p in parts)
                 if abs(before_area-after_area)>max(1e-6,before_area*1e-6):raise ValueError('Source triangle area changed during ownership cuts')
                 source_accounting.append(dict(source_triangle=cursor//3,area=before_area,partition_area=after_area,pieces=len(parts)))
@@ -200,10 +202,14 @@ def main():
                         for index in range(1,len(clipped)-1):
                             corners=[clipped[0],clipped[index],clipped[index+1]]
                             records.append((name,[point for point,uv in corners],[(uv.x*4-col,uv.y*4-row) for point,uv in corners],(3-row)*4+col))
+    source_record_count=len(records);collar_report={}
+    if args.fit_mode in ('calibrated-seams','calibrated-seams-v3','calibrated-seams-v4'):
+        from scripts.drmundo.classic_collars import close_source_rings
+        records,collar_report=close_source_rings(records,rig,compact=args.fit_mode in ('calibrated-seams-v3','calibrated-seams-v4'))
     local={joint['name']:world.inverted()@Matrix(profile['authoring_to_runtime']).to_4x4()
            for joint,world in zip(profile['joints'],runtime_world_matrices(profile))}
-    points=[];faces=[];uvs=[];indices_material=[];point_owners=[];dedup={};degenerate=0
-    for name,triangle,uv,material in records:
+    points=[];faces=[];uvs=[];indices_material=[];point_owners=[];dedup={};degenerate=0;native_source=native_support=0;weapon_faces=[]
+    for record_index,(name,triangle,uv,material) in enumerate(records):
         packed=[Vector(tuple(round(v) for v in local[name]@point)) for point in triangle]
         if (packed[1]-packed[0]).cross(packed[2]-packed[0]).length_squared==0:degenerate+=1;continue
         face=[]
@@ -212,9 +218,14 @@ def main():
             if key not in dedup:dedup[key]=len(points);points.append(tuple(point));point_owners.append(name)
             face.append(dedup[key])
         faces.append(face);uvs.append(uv);indices_material.append(material)
+        weapon_faces.append(weapon_record_start is not None and weapon_record_start<=record_index<source_record_count)
+        if record_index<source_record_count:native_source+=1
+        else:native_support+=1
     mesh=bpy.data.meshes.new('Classic_Riot_native_source_mesh');mesh.from_pydata(points,[],faces);mesh.update()
     for material in mats:mesh.materials.append(material)
     uv=mesh.uv_layers.new(name='Classic_Riot_UV')
+    source_weapon=mesh.attributes.new(name='ClassicSourceWeapon',type='BOOLEAN',domain='FACE')
+    for item,value in zip(source_weapon.data,weapon_faces):item.value=value
     for poly,values,material in zip(mesh.polygons,uvs,indices_material):
         poly.material_index=material
         for loop,value in zip(poly.loop_indices,values):uv.data[loop].uv=value
@@ -226,7 +237,9 @@ def main():
         source_visible_triangles=3129-len(removed),syringe_source_triangle_indices=removed,back_syringe_present=False,
         reduction=[],source_faces_decimated=False,anatomical_source_triangle_counts=dict(owners),clipped_triangles=len(records),
         quantization_degenerates_removed=degenerate,native_triangles=len(faces),source_skl_available=False,
-        fit=('separately named calibrated-rest proposal; actual classic source positions; original canonical profile untouched'
+        fit=('separately named calibrated source-axis cuts and verified source-contour collars; canonical untouched'
+             if args.fit_mode in ('calibrated-seams','calibrated-seams-v3','calibrated-seams-v4') else
+             'separately named calibrated-rest proposal; actual classic source positions; original canonical profile untouched'
              if args.fit_mode=='calibrated-rest' else
              'v5 anatomy-preserving source-plane cuts; no torso-to-forearm or cross-crotch ownership; original profile/Actions'
              if args.fit_mode=='topology-v5' else
@@ -238,7 +251,8 @@ def main():
         fit_mode=args.fit_mode,
         topology_source_faces_accounted=len(source_accounting),topology_partition_triangles=dict(topology_counts),
         topology_total_source_faces_accounted=len(source_accounting)+len(weapon) if source_accounting else 0,
-        topology_cap_triangles=0,topology_collar_triangles=0,
+        topology_cap_triangles=collar_report.get('cap_triangles',0),topology_collar_triangles=collar_report.get('collar_triangles',0),
+        native_source_triangles=native_source,native_support_triangles=native_support,source_clipped_triangles=source_record_count,
         fit_height_knots=[list(v) for v in zmap],source_weapon_triangles=len(weapon),projectile_source_triangles=projectile_count,
         source_lock='scripts/drmundo/classic-source-lock.json',source_game='League of Legends patch11.11')
     bpy.context.scene['mundo_import_report']=json.dumps(imported)
@@ -258,6 +272,7 @@ def main():
         original_native_actions_sha256={name:hashlib.sha256(data).hexdigest() for name,data in native_before.items()},
         import_report=imported,live_gameplay_verified=False),indent=2)+'\n')
     if source_accounting:(args.evidence_dir/'source-face-accounting.json').write_text(json.dumps(source_accounting,indent=2)+'\n')
+    if collar_report:(args.evidence_dir/'source-collars.json').write_text(json.dumps(collar_report,indent=2)+'\n')
     print(json.dumps(imported))
 
 

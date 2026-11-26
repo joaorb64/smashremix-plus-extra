@@ -1,5 +1,19 @@
 # Classic source and guarded fit
 
+Current offline visual candidate: `calibrated-rest-v4`,234440B/5295 native
+triangles. Source/fitted front/side, walk/run/jump/fall contacts, both throws,
+idle and both dosage clips were inspected. Source-axis cuts, source-contour
+support and the real boot-cuff pivot resolve the earlier visible joint gaps.
+All original non-syringe source faces retain area/UV accounting before native
+packing. The full held/thrown cleaver surfaces match within1.205native units
+against a2-unit quantization bound, with no scale change. Five labeled GIFs
+and exact provenance are in `artifacts/drmundo/classic-11.11/calibrated-rest-v4/`.
+This candidate is uninstalled pending the complete159-resource motion/menu
+retarget and matched runtime/build checks. The six original editable Action
+curves/markers/timing remain exact; their native payloads deliberately use the
+classic rest transforms. Original profile/scene remain recoverable and the
+native IDs/hierarchy/helper contract is retained.
+
 The requested main design is the classic pre-rework, cartoony Dr. Mundo in the
 user's second image (left side) and fourth image. The actual selected source
 is Riot's patch11.11 base SKN and original512×512 diffuse, distributed by
