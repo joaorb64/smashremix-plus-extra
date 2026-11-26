@@ -8,82 +8,29 @@ independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
 docs/agent-coordination.md. Before taking over, check existing workers and the
 shared heavy-resource lease so another coordinator/job is not duplicated.
 
-- `/root/gengar` owns Scorpion's combat group after stable A checkpoint52772e5:
-  combat capture230343-986746 now passes52 callback checks/30 resources/28 bindings,
-  voice/boot/CRC. Native scene/runtime unchanged after a fixture-only correction:
-  missing coherent active flag/actual guarded reset caused20 landing failures;
-  real guard controls and all seven new cases now pass on the same ROM.
-  Root independently proves all raw inputs/fixture/ROM/symbol identities. Commit
-  now, then immediately continue bounded native grab/pull/hold/F+B throws.
-  current combat v3e063f9b7 adds13 source motions (3smash/5air/5landing), keeping
-  all15 prior clips/16Actions/body exact. V1/v2 UAIR Euler-chart join failures are
-  retained; bounded FK v3 passes unchanged join/floor bounds. All156 source
-  contact frames reviewed. Direct saved-source/all741-face/all-integer audit
-  passes, active source sphere margin≥4.331native. Full packed168 side frames and
-  all thirteen encoded GIFs reviewed, margin23.63449px/repeat error0; source
-  checkpoint b3a4cdb is committed. Matched48-output/80-reference/28-clip stage
-  passes and is installed; canonical-only portable repeat is active. Fresh
-  compiled charge/landing/old45 callbacks/resource/boot gates follow.
-  Prior A context:
-  two finite punch jabs, three roundhouse forward-tilt angles, uppercut and low
-  sweep. Primary manual basic/crouching/spinning spreads are inspected; timing
-  and motion are original Smash adaptations. Preserve actual body/rig/profile,
-  all eight special clips, projectile/tuning/callout and tested special runtime.
-  Source-only checkpointd581d60 contains reviewed v3e84d8e71 A motions. V1
-  failed ankle drift because native
-  helper rest directions differ from nominal+Y by.0112838rad. A-only solver
-  correction preserves old pose.py and all nine earlier Actions/eight clips.
-  V2 sweep used a bind-style ankle height and failed its actual toe/heel floor
-  bound; v3 fixes only that new clip. Actual support.586976native, lowest boot
-  delta-.229068, joins, direct source/native741-face parity and all9 full GIFs
-  now pass. Matched15-clip stage attacks-stage-v1 (32outputs/80refs) is installed.
-  Build221001-199651 failed assembly because its fallback function was declared
-  after macros that inspect its value. Generator-only ordering correction keeps
-  instructions/data exact. Canonical-only attacks-stage-v2 passes15 clips/32
-  outputs without an ignored study; installed. Capture221700-368199 passes all45
-  callbacks/17 resources/15 bindings/voice/boot. Checkpoint52772e5 is committed;
-  this worker immediately continues three smashes/five aerials/landing motions.
-  Primary printedp17 flying-punch/kick spread is inspected. Keep the local
-  scripts/scorpion/runtime draft copies out of the final source checkpoint;
-  installed package ASM is authoritative. Then continue A/throw/presentation.
-- `/root/mundo` transfers to Sub-Zero's first A group after the verified Mundo
-  A checkpoint. DrMundo is frozen with sixteen clips and capture225535-402331:
-  56 unique checks/179 resources/214 routes/51488B native heap/boot all pass.
-  Preserve Sub-Zero's nine clips, actual blue MK4 body/rig/profile, tested
-  ice/freeze/Slide/recovery and lifecycle fixes at592f3b4. Exact next scope and
-  source author follow the checkpoint. Prior Mundo A context:
-  A source v1 6f9740c0 passes all197-file/10Action/9clip preservation and readback.
-  Seven new motions and fourteen source front/side contacts pass; angled full
-  jab chain is next to resolve punch visibility beside cleaver. Native206-file
-  stage/body/hurt/floor proof remains a gate. Sub-Zero is released at592f3b4.
-  Preserve current classic11.11 calibrated-rest-v4
-  source/body without back syringe,191 matched files/159 transported assets,
-  214 routes, five owned clips, shield/hurt calibration and tested cleaver/regen.
-  Do not rerun historical modern/donor-rest import. Primary kit research and
-  original Smash cleaver-leading physical recovery source are first. Ignored
-  recovery-v2dbab43fc passes191-file/6Action/5clip/source-ID preservation and
-  full source/contact/framing review. Exactly20 unused legacy image locators
-  rebase, with identical normalized identities/packed bytes/pixels; proof retains
-  the already-missing external legacy paths. Selected16 classic images exact.
-  Native stage first corrected104-held vs86-thrown face attribution, then an
-  empty nonrendering joint-cloud bookkeeping error. Stage221235-933591 then
-  exposed posed-body hurt coverage; worker is tracing exact frame/vertices
-  against calibrated baseline:62 new tucked-boot rows escape preserved shin
-  bounds, while sampled old motion passes. Minimal v3 foot-rotation correction
-  ba1d3dbf passes full source guard and strict native stage222233-728969, with
-  all other new curves/channels and old191 files protected. Actual8 packed views
-  and revised full3 GIFs reviewed;196 matched files installed. Capture222500
-  passes48 unique checks (28data+20native),172 resources/214routes,51488B native
-  heap across98fighters and boot/CRC. Root proves captured raw inputs/test/runtime
-  hashes exact to canonical. The stage omitted the new recovery ASM; its bytes
-  are captured by this build. The explicit197-file runtime ledger,
-  mutation rejection and canonical-only routine-export proof now pass. Stages
-  223309/223410 and installed canonical match all197 files raw; original195
-  managed nonmanifest files/runtime equal capture, and only two explicit manifest
-  additions differ. Twenty-nine source checks pass; with20 captured native cases,
-  current total is49 unique checks. Capture remains immutable. Then immediate
-  new A group; no manual acceptance wait.
-  SubZero is released/frozen with all nine clips/new specials/lifecycle fixes.
+- `/root/gengar` owns Scorpion grabs/throws after combat checkpoint ad1b514.
+  Preserve all28 accepted clips/29 old Actions, actual MK4 body/rig/profile,
+  voice and tested specials/A/charge/landing. Source checkpoint b3a4cdb remains.
+  Current capture230343-986746 passes52 callbacks/28data,30 resources/28 bindings,
+  voice/boot/CRC. Twenty initial landing failures were a status-loader fixture
+  omission; actual guarded reset controls and corrected7 cases pass on the same
+  immutable ROM. Original fixture/logs and root-verification.json are retained.
+  Native A6/A7/A9/AA grab/pull/F+B throw routes need existing hidden29; A8 has
+  sentinel motion0x3FE and held-terminal Pull. Do not invent a wait binding.
+  Next source job is being prepared; parent handles all heavy jobs/review.
+  Keep scripts/scorpion/runtime local drafts untracked.
+- `/root/mundo` owns Sub-Zero's first A group after Mundo A checkpoint184294c.
+  DrMundo is released/frozen with16 clips/17 Actions; capture225535-402331 passes
+  56 unique checks/179 resources/214routes/51488B native heap/boot. Its saved
+  fifteen-clip next-combat proposal remains queued in ignored attacks notes.
+  Sub-Zero source f26b9cf0 adds7 original physical punch/roundhouse/uppercut/sweep
+  Actions while preserving all30 baseline files/9 Actions/9 native clips, actual
+  blue body/profile/textures and tested ice/freeze/Slide/recovery. All14 source
+  front/side contacts reviewed. First39-file stage231250 stopped on the source
+  audit's float frame_set argument; whole-frame plus fractional-subframe fix is
+  source/pose/tolerance neutral. Strict39/native/source-parity retry is active;
+  no A source/runtime installed. Then full6 source GIFs and14 packed contacts,
+  matched install, fresh45-check/19-resource/Freeze/boot gates follow.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -93,7 +40,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
-- **Scorpion combat (checkpoint below):** three smashes/five aerials/five landings,
+- **Scorpion combat `ad1b514`:** three smashes/five aerials/five landings,
   twenty-eight total clips, old15/body/rig/profile/voice exact. Source checkpoint
   b3a4cdb and all13 full GIFs/168 packed frames/156 source contacts reviewed.
   Capture230343-986746 passes52 callbacks plus28data (80unique),30 resources/
@@ -103,7 +50,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   actual guarded-reset correction0869efc7 remain. Canonical-only portable proof
   preserves44 nonmetadata outputs raw; four JSON differences have exact semantic
   proof (existing audit embedding and dependent hashes). [Validation](scorpion-validation.md).
-- **Mundo A group (checkpoint below):** original classic body/profile/bank,
+- **Mundo A group `184294c`:** original classic body/profile/bank,
   shield/hurt calibration and old nine clips exact; sixteen owned clips total.
   Source6f9740c0, all114 source frames, fourteen source+fourteen packed contacts
   and six encoded GIFs reviewed. Capture225535-402331 passes56 unique checks
