@@ -73,6 +73,11 @@ The user likes the character as he is. Preserve what is working.
   associates with *Jack's Lament*: Skellington walks along the winding/spiral
   hill as it unfurls, then enters the fight. Investigate what can fit the game's
   entrance; the exact staging and feasibility are still open.
+  November26 reviewed study has a60-tick unfurl/strut and exact current-entry
+  endpoint, with two timed GIFs. All97 canonical files and65 original Actions
+  remain exact. It is an uninstalled thin-ribbon prop study; steep-crest foot
+  contact, final staging/native camera and separate-resource runtime work remain
+  open. See [entrance study and previews](extra_characters/Skellington/ENTRANCE_STUDY.md).
 - [x] **Check the current voice source.** The recorded attack, hurt, and KO
   clips are from *Kingdom Hearts* on PS2. The "Jack Skellington!" name call is
   synthetic Windows speech using Microsoft Mark. These are the sources recorded

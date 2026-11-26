@@ -2,6 +2,17 @@
 
 ## Current state
 
+- Skellington's uninstalled curled-hill feasibility study is reviewed: two full
+  60-tick GIFs and47 source PNGs show the unfurl, strut, saved-spawn arrival and
+  disappearance. All97 canonical files/65 original Actions remain exact;
+  saved-source/native actor bytes and11,224 packed prop samples pass. Candidate
+  `artifacts/skellington/curled-hill-study-20261126/v2/` retains the measured
+  steep-crest foot residual and thin-ribbon/camera limits. Separate71,512B prop
+  residency, per-actor buffer, native facing/end/menu/cleanup are documented,
+  not installed. The free `/root/gengar` slot immediately moves to Mises's first
+  original book-based signature group. `/root/mundo` corrects four incomplete
+  Achilles captured fixtures; the actual ROM compiled and remains frozen for
+  verification, then its requested spear A group follows. No live result claimed.
 - Achilles source-motion checkpoint: ten owned ground/air charge/hold/release
   and shield/one-recoil Actions preserve the actual gamekorp body/props/UV/
   textures/native rest and original diagnostic; inherited idle is untouched.

@@ -9,6 +9,17 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Skellington curled-hill study (not installed)
+
+[Profile GIF](../artifacts/skellington/curled-hill-study-20261126/v2/curled-hill-side.gif)
+and [angled GIF](../artifacts/skellington/curled-hill-study-20261126/v2/curled-hill-three-quarter.gif)
+show the full60-tick source study followed by a600ms rest. The47 source PNGs,
+two phase sheets, saved-source/native parity and97-file preservation were
+reviewed. The hill is an original thin-ribbon sketch; floor/spawn marks are
+preview guides. Steep-crest foot contact, actual entry-camera framing, solid
+terrain and runtime integration remain open. See the
+[study notes](../extra_characters/Skellington/ENTRANCE_STUDY.md).
+
 ## Classic Mundo matched source
 
 The installed classic patch11.11 model is shown in the five owned clips under
