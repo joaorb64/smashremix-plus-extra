@@ -6,30 +6,63 @@ character skill's new-character checklist. Keep tentative ideas tentative. Ask
 about an ambiguity when it affects implementation; continue clear, independent
 work meanwhile.
 
-1. The parent agent picks a small task and delegates independent character work
-   to subagents. Use at most two workers initially. Give each exact writable
-   paths so they do not overwrite each other. The parent handles shared files
-   and commits.
-2. Light editing and inspection can happen in parallel. Blender, model export,
+1. One parent coordinator reads both priority lists and the latest work log,
+   checks existing worker/job ownership, and selects concrete actionable tasks.
+   Honor the user's latest explicit priority, then the order within each list.
+   Keep both existing-fighter fixes and new-character passes moving when ready;
+   a task waiting for manual gameplay or a missing asset does not block the rest.
+2. Maintain at most two active workers across the entire agent tree, including
+   descendants. Give each exact writable paths and an observable finish condition.
+   One worker owns each character's complete source/export set; splitting files
+   inside the same package does not make concurrent exports safe. The parent
+   handles shared files, review and commits.
+3. Light editing and inspection can happen in parallel. Blender, model export,
    rendering, ROM builds, and expensive tests take turns through the existing
    resource helper. Do not nest resource wrappers. All character builds share
    src/, build/, ROM, and log outputs, so different characters cannot build at
    the same time.
-3. Preserve each character's scene, rig, and separate export pipeline. Install
+4. Preserve each character's scene, rig, and separate export pipeline. Install
    model, animation, and move data as a matched set. Use existing dependencies.
-4. After a useful step, record what changed, what was checked, any remaining
+5. After a worker finishes, inspect the actual result and relevant evidence,
+   fix issues, and commit a stable checkpoint. Refill that free worker slot with
+   the next independent actionable task immediately; do not wait for both
+   workers to finish or end the run after one pair. Continue subsequent moves,
+   animation, refinement and presentation passes using the character checklist.
+   A successful build or a baseline model does not finish the remaining kit.
+6. After a useful step, record what changed, what was checked, any remaining
    issue, and the exact next action. Commit stable source checkpoints. Keep
    ROMs, logs, and other generated evidence in ignored artifacts.
-5. The user runs Project64 manually. Keep offline/build results separate from
+7. The user runs Project64 manually. Keep offline/build results separate from
    live gameplay acceptance. Do not interrupt their emulator or another chat's
    processes.
-6. If a job times out, inspect its logs and owned process state before retrying.
+8. If a job times out, inspect its logs and owned process state before retrying.
    Preserve partial work, avoid duplicate jobs, and never kill another chat's
    job just to free resources. Record enough detail for the next agent.
+9. Keep working until all actionable requested items are implemented and checked,
+   the user stops the run, or every remaining item needs specific unavailable
+   input/resources or manual acceptance. Record each remaining gate honestly;
+   do not mark it done or invent new polish tasks just to keep the pool occupied.
+   Ask about the particular blocked item while continuing independent work.
 
 When context gets large, a new chat reads AGENTS.md, NEW_CHARACTERS.md,
 CHARACTER_PRIORITIES.md, and agent-worklog.md, checks Git status, and continues
 from the saved next step.
+
+For a new chat in this same repository, use this kickoff prompt:
+
+> Continue the character queue. Read AGENTS.md, NEW_CHARACTERS.md,
+> CHARACTER_PRIORITIES.md and docs/agent-worklog.md. Check for existing active
+> workers/jobs before taking over. Keep at most two workers active, refill each
+> free slot with the next actionable task, and continue through successive
+> passes until the actionable work is done. Serialize heavy jobs through the
+> existing lease, preserve each character's source/rig/move work, commit stable
+> checkpoints, and give me animation previews. Don't stop after one pair.
+
+These files preserve instructions and progress; they do not execute work by
+themselves. An active coordinator performs the rolling work. If a chat has
+ended or timed out, a new prompt or an explicitly configured app follow-up
+must start the next run. Use only one coordinator chat for this checkout;
+stop or transfer its existing follow-up before moving coordination to another.
 
 The user's preference is simple delegation and saved notes. The earlier
 launcher/scheduler proposal is superseded; do not make an infrastructure project

@@ -15,9 +15,15 @@ search for source assets first, establish a functional fighter, add moves and
 animations, refine them in passes, then finish presentation. Start clear first-pass
 work without waiting for a complete moveset specification. Use reversible
 defaults and record placeholders; keep existing-fighter fix requests separate.
-Keep the workflow simple: delegate independent character work to subagents with
-disjoint writable files, using at most two workers initially. The parent agent
-coordinates shared edits, heavy jobs, and commits. Run only one Blender/export/
+Keep the workflow simple: one coordinator delegates independent character work
+with disjoint ownership to at most two active workers in total, including any
+descendant agents. This is a rolling pool: when a worker finishes, review its
+result, save a stable checkpoint, and give the free slot the next actionable
+task. Do not stop after one pair or ask the user to start each round. Continue
+through successive character passes until all actionable requested work is done,
+the user stops the run, or only genuinely blocked/manual-acceptance work remains.
+One worker owns a character's entire matched source/export set at a time.
+The coordinator handles shared edits, heavy jobs, and commits. Run only one Blender/export/
 build/expensive-test job at a time; use the existing resource helper, without
 nesting wrappers. Different characters still share generated build outputs.
 
@@ -25,6 +31,10 @@ Do not make a new launcher, scheduler, or queue service a prerequisite for
 character work. Keep short progress notes and commit stable checkpoints so a
 new chat can resume. Preserve tentative ideas as tentative; clarify ambiguous
 gameplay changes before implementing them. See `docs/agent-coordination.md`.
+Before starting or resuming, check the work log and existing worker/job ownership
+so another coordinator or a still-running job is not duplicated. Missing manual
+gameplay acceptance does not stop independent offline work. A build alone does
+not complete a character's pending moves, visual review, animation or polish.
 
 ## Character integrity
 

@@ -4,6 +4,17 @@
 
 - Date: November 25, 2026.
 - Branch: codex/character-consolidation.
+- Standing execution request: keep a rolling pool of at most two workers,
+  refill each slot as it becomes free, and continue through actionable fixes,
+  moves, animation and polish passes without waiting for a new user prompt
+  between pairs. Preserve explicit blocked/manual gates and serialize heavy
+  work. New-chat kickoff and takeover rules: docs/agent-coordination.md.
+- App follow-up: ACTIVE heartbeat `continue-character-queue-two-workers`,
+  named "Continue character queue — two workers", attached to the coordinator
+  chat at a 30-minute cadence. It resumes from these files after a run ends;
+  within an active run, worker slots are refilled immediately. Pause or transfer
+  this existing follow-up before moving coordination to a different chat. Pause
+  it when only genuinely blocked/manual gates remain; do not create duplicates.
 - Character consolidation: 60e548c. Gengar working checkpoint: 95817f8.
 - Latest user correction: Scorpion and Sub-Zero procedural bodies are rejected.
   Visual replacement now takes priority over additional moves. Scorpion uses
@@ -153,11 +164,16 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
-User-run Scorpion/Sub-Zero selection, movement/jump, ground/air
+Manual checks: user-run Scorpion/Sub-Zero selection, movement/jump, ground/air
 Neutral B, contact/miss/shield, interruption and lifecycle checks are next for
 live acceptance. Both rejected procedural bodies have been replaced; the sourced
-meshes and preserved moves are exported as matched sets. Dr. Mundo's bonesaw/
-regeneration pass follows in the custom-move order after this visual correction.
+meshes and preserved moves are exported as matched sets.
+
+Agent work: continue the rolling two-worker queue while those manual checks
+remain pending. Dr. Mundo's bonesaw/regeneration is next in the new-roster
+custom-move order; Gengar's extra red Lick structure is a concrete independent
+existing-fighter visual fix. Claim disjoint tasks, check prior job ownership,
+then keep refilling slots with ready work from the two lists.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

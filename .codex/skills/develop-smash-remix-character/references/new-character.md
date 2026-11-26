@@ -85,8 +85,10 @@ refinement, then presentation polish and the user's fix priorities.
 
 ## Checkpoint and hand off
 
-- [ ] Delegate independent work with disjoint writable paths and at most two
-  workers initially. The parent handles shared files, heavy-job turns, and commits.
+- [ ] Delegate independent work with disjoint ownership and at most two active
+  workers across the entire tree. Refill each free slot with the next actionable
+  task; do not end after one pair. The parent handles shared files, review,
+  heavy-job turns, and commits. Keep one writer per matched character source/export set.
   Serialize Blender/export/build/expensive tests through the existing resource
   helper without nested wrappers; all characters share generated build outputs.
 - [ ] Commit stable source checkpoints after useful passes. Keep ROMs, logs,
