@@ -2,6 +2,19 @@
 
 ## Current state
 
+- Mises packed preview reader is corrected and all six timed clips are reviewed.
+  Old direct PoseBone.matrix assignment was state-dependent: book/hands/feet
+  detached despite coverage/framing tests. Those packed contacts are rejected.
+  Parent independently compared real source/book/native coordinates at14poses:
+  book error≤.955107native, source/native bone translation≤.001924m, confirming
+  no export/Action repair was needed. Direct basis reconstruction plus actual
+  quantized native geometry now verifies all1249 faces, boneerror8.94e−7,
+  vertexerror.0003483native and repeated/scrambled-order0 across all six clips.
+  Full GIFs/provenance are in `mises/signatures-20261126/v3/verified-gifs.json`.
+  Original source b822879… remains uninstalled; runtime phase/actor/jump guards
+  and matched export/captured build are pending. Achilles combat full9GIFs and
+  contacts are accepted; fresh42file direction-proof stage193400 passes. Parent
+  awaits worker's final main include/freeze, then installs/builds/checkpoints.
 - Mises source v3 is reviewed at corrected full-body/whole-book framing, with
   exact original suit/face/book/rig/Idle and six new original book/hop motions.
   v1 packed feet failed (4.48/3.67/16.32native); v2 fixed per-frame plants but

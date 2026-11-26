@@ -192,6 +192,10 @@ may proceed in parallel while heavy programs take turns.
   visual book and owned idle. Eight checks and [scoped ROM/checksum checks pass](docs/mises-validation.md).
   Custom attacks/taunts remain original design work; likeness refinement and
   manual gameplay remain pending.
+  The active first original move pass has six source book-strike/hop/helpless/
+  landing Actions, reviewed source and verified packed GIFs. Original body/book/
+  rig/Idle are exact; grounded contacts and actual packed book coverage pass.
+  Source is still uninstalled while runtime and captured checks are completed.
 
 ## How to work this list
 
