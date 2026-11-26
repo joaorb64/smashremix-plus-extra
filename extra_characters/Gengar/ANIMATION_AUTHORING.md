@@ -109,3 +109,8 @@ the leg angles on the existing keys; the packed bank's other joint streams
 remain identical. Separate hip/knee/ankle lag scales down for short segments,
 then fades at each gesture landmark and clip boundary. Knees stay tucked,
 limb lengths remain rigid, and feet express the motion without a running step.
+
+After changing bank bytes, refresh the checked-in animation inventory with
+`scripts/report_gengar_runtime.py --json extra_characters/Gengar/runtime-report.json`
+under the existing heavy-resource lease before the full Gengar checks. This
+records current byte sizes/hashes without changing the model ABI or baseline.

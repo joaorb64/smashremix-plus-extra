@@ -52,3 +52,15 @@ Next manual checks: stopped-to-run, direction changes, brake, takeoff, repeated
 air lifts, drift and landing. Compare the foot follow-through at normal camera
 scale, and confirm that the successful floating/ghost direction is retained.
 The ambiguous Lick upward-motion and elemental-punch ideas are unchanged.
+
+## Scoped build verification
+
+The refreshed animation inventory and all 149 Gengar tests pass. A fresh scoped
+build independently verifies all 165 injected resources, compiled Lick/flight/
+presentation callbacks, and final CIC6103 checksum `AD6D81F3 0E6D38CB`.
+Current scoped fighter ID: `0x4D`.
+Candidate: `artifacts/gengar-fluid-legs-20261126/Gengar-fluid-legs.z64`.
+SHA-256: `2a08e2907fba8be6556cbc26bc1cd8956275e4e6a1c9c3d288575efec5c3d18e`.
+Matching symbols, staged inputs, full proof and hashes are retained alongside
+the candidate. This includes the previous Lick surface correction. The manual
+movement checklist above remains pending; no emulator was operated.

@@ -26,7 +26,8 @@ turning every suggestion into a fixed specification.
   November 26 source pass adds restrained hip/knee/ankle arcs and separate
   trailing delays in 19 locomotion clips. Strict 161-clip audit and 18 focused
   checks pass; run/lift contact sheets were inspected. Physics and the other
-  142 clips are unchanged. Scoped rebuild and user-run feel review are pending;
+  142 clips are unchanged. All 149 checks and the scoped 165-resource rebuild
+  pass; user-run feel review remains pending;
   see [the pass notes](extra_characters/Gengar/FLUID_LEG_STATUS.md).
 - [ ] **Explore punch-focused A moves.** Move away from the inherited Mewtwo
   A attacks toward punches. The visual inspiration is a blue/ice punch from

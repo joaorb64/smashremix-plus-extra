@@ -8,9 +8,9 @@
   the shared heavy lease has no owner. Two workers claimed disjoint work:
   `/root/mundo` owns DrMundo mechanics/Actions (bonesaw and regeneration),
   `/root/gengar` completed the extra red Lick structure correction and preview;
-  its restrained leg/locomotion source pass is also reviewed. The next task
-  for that slot is Blitz's four requested team uniforms. Coordinator owns
-  the queued full Gengar build against its frozen matched source/export set.
+  its restrained leg/locomotion pass and full build are also verified. That
+  worker now owns Blitz's four requested team uniforms. Coordinator owns
+  review of the final aligned DrMundo projectile/build before the Rodman pass.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
   Lick's upward target and permission to choose punch/kick slots are pending;
@@ -75,9 +75,14 @@ at about 5.37 degrees/tick after a short-segment lag correction. The strict
 161-clip audit and 18 focused animation/transform checks pass. The matched
 editable 161-Action library was updated while preserving original source
 scenes. Parent inspected the run/lift contact sheets; GIFs and scope evidence
-are in `artifacts/gengar-fluid-legs-20261126`. Full scoped build is queued under
-coordinator ownership; no new build or manual gameplay acceptance is claimed
-by this source checkpoint. The free worker rolls immediately to Blitz uniforms.
+are in `artifacts/gengar-fluid-legs-20261126`. Source checkpoint: `a948090`.
+After refreshing the generated animation inventory, all 149 Gengar tests and
+the scoped 165-resource/compiled-callback audit pass. Current ID `0x4D`, ROM
+`artifacts/gengar-fluid-legs-20261126/Gengar-fluid-legs.z64`, SHA-256
+`2a08e2907fba8be6556cbc26bc1cd8956275e4e6a1c9c3d288575efec5c3d18e`,
+final CIC6103 `AD6D81F3 0E6D38CB`. This includes the Lick surface correction.
+Manual movement acceptance remains pending. The worker rolled immediately to
+Blitz uniforms while the coordinator performed the full build verification.
 
 November 26: Gengar's extra red Lick structure was the disconnected 16-triangle
 mouth cavity sharing tongue joint15. The owned presentation resource suppresses
