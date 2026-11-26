@@ -24,6 +24,13 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
   never nest wrappers. Check the lease before every next job.
+- The separately user-authorized Cú visual task
+  `01a218f6-1c4b-7c83-b3c5-ecf71e7d89f0` owns the complete Cú set for a second
+  bounded refinement (natural arms/head, trousers/wrap, leather boots, local
+  corner-color serialization). It spawns no workers, shares the heavy lease and
+  leaves the index/commits to this coordinator. Do not assign Cú work until it
+  returns ownership. Preserve all twelve clips, native rig/profile, props and
+  callbacks; strict model budget and source/native/HUD/portrait proofs remain.
 
 ## Latest stable checkpoints
 
@@ -50,7 +57,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   All97 canonical files/65 original Actions exact. Thin-ribbon terrain, steep
   foot contact, actual camera/staging and separate-resource runtime remain open;
   [study](../extra_characters/Skellington/ENTRANCE_STUDY.md).
-- **C� Chulainn `364c71e`:** separate user-requested blond-warrior redesign is
+- **Cú Chulainn `364c71e`:** separate user-requested blond-warrior redesign is
   installed/verified and ownership returned. All twelve actor clips/rig/functional
   props exact; eleven installed checks, seventeen captured checks, fifteen
   resources, native constructors and exact model/HUD/portrait checks pass.
@@ -71,7 +78,7 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
 and presentation in list order when slots free. Achilles recovery/throws and
 Mises runtime are immediate; then remaining Scorpion/Sub-Zero/Mundo/Rodman/
-Zangief/C� and other kit/presentation passes. C�'s hurley reflection and shield/
+Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
 Gengar Lick upward target, punch slots/element and Boris kick slots are unresolved
