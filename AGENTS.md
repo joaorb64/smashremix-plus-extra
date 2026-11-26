@@ -28,6 +28,10 @@ gameplay changes before implementing them. See `docs/agent-coordination.md`.
 
 ## Character integrity
 
+- Use the user's selected source meshes and textures when supplied. A blocked
+  download is a source-acquisition blocker, not a reason to substitute a
+  procedural body. Inspect source and fitted front/side previews before
+  advancing the visual pass. Passing builds do not establish visual quality.
 - Preserve unrelated and untracked work. Keep package changes scoped to their
   character unless shared support is required.
 - Preserve each package's authored Blender scene, native rig contract, profile,

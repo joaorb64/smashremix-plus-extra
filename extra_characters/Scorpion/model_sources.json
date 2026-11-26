@@ -1,5 +1,17 @@
 {
   "schema": "scorpion-model-sources-v1",
+  "visual_status": "User rejected the installed procedural proxy; replace with the user-selected source before another visual pass.",
+  "user_selected_source": {
+    "url": "https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/",
+    "game": "Mortal Kombat 4",
+    "platform": "Nintendo 64",
+    "uploader": "BillyGaming964",
+    "archive_url": "https://models.spriters-resource.com/media/assets/345/348275.zip?updated=1755513744",
+    "listed_contents": "OBJ/MTL meshes and PNG textures, including primary Scorpion/Scorpion.obj and alternate/frozen variants; 133 items total",
+    "downloaded": false,
+    "installed": false,
+    "blocker": "Normal ZIP request returned HTTP 403 Cloudflare challenge; local browser use disabled. No matching local archive found. Need the selected archive, not another procedural fallback."
+  },
   "installed_source": {
     "kind": "original procedural first-pass proxy",
     "authoring_script": "scripts/scorpion/create_source.py",
@@ -9,6 +21,7 @@
     "is_game_rip": false
   },
   "preferred_download": {
+    "selection_status": "Earlier research candidate, superseded by user_selected_source",
     "url": "https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/",
     "game": "Mortal Kombat Gold",
     "platform": "Dreamcast",

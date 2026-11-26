@@ -12,6 +12,11 @@ may proceed in parallel while heavy programs take turns.
 
 ### Scorpion
 
+- **Visual correction takes priority.** The user rejected the procedural body.
+  Replace it with [Mortal Kombat 4 N64 Scorpion](https://models.spriters-resource.com/nintendo_64/mortalkombat4/asset/348275/),
+  uploaded by BillyGaming964. Preserve the saved spear Actions, native rig and
+  move/audio work while fitting the actual source mesh and textures. Compare
+  source and fitted front/side previews before advancing the visual pass.
 - Must have **Neutral B spear/rope pull** with the iconic **"Get over here!" /
   "Come here!"** callout. Find the authentic line; the user is not insisting on
   one wording from memory.
@@ -21,10 +26,19 @@ may proceed in parallel while heavy programs take turns.
   [Scoped build, resource/audio/CRC audit and compiled callback checks pass](docs/scorpion-validation.md).
   [Rendered animation and voice previews](docs/animation-previews.md) are available.
   Manual gameplay, source-model replacement and further moves/polish remain pending.
-- Model candidate: [Mortal Kombat Gold Scorpion](https://models.spriters-resource.com/dreamcast/mortalkombatgold/asset/347930/).
+- Selected archive acquisition is blocked: the ordinary ZIP request returned
+  Cloudflare HTTP 403 and local browser use is disabled. No archive was acquired;
+  obtain the selected ZIP before replacing the mesh. Do not make another proxy.
 
 ### Sub-Zero
 
+- **Visual correction takes priority.** The user rejected the procedural body.
+  Replace it with [Mortal Kombat X Mobile Sub-Zero (Klassic)](https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/),
+  uploaded by Ecelon. Preserve the saved ice-shot Actions, native rig and
+  projectile/freeze work while fitting the actual source mesh and textures.
+  Compare source and fitted front/side previews before advancing the visual pass.
+  The ordinary ZIP request returned Cloudflare HTTP 403; local browser use is
+  disabled and no archive was acquired. Obtain that ZIP rather than another proxy.
 - Must **shoot ice**. Neutral B ice projectile is the recorded first-pass input
   choice; preserve recognizable freeze/ice identity.
 - Choose other iconic attacks and taunts rather than generic donor behavior.

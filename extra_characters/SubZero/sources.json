@@ -1,5 +1,18 @@
 {
   "character": "Sub-Zero",
+  "visual_status": "User rejected the installed procedural proxy; replace with the user-selected source before another visual pass.",
+  "user_selected_source": {
+    "url": "https://models.spriters-resource.com/mobile/mortalkombatx/asset/296712/",
+    "game": "Mortal Kombat X",
+    "platform": "Mobile",
+    "variant": "Sub-Zero (Klassic)",
+    "uploader": "Ecelon",
+    "archive_url": "https://models.spriters-resource.com/media/assets/294/296712.zip?updated=1755499439",
+    "listed_contents": "MK-X_iOS_EARTHREALM_Bi-Han_Sub-Zero_Klassic OBJ/MTL plus body diffuse, emissive, normal, specular and damage-map PNGs; 11 items total",
+    "downloaded": false,
+    "installed": false,
+    "blocker": "Normal ZIP request returned HTTP 403 Cloudflare challenge; local browser use disabled. No matching local archive found. Need the selected archive, not another procedural fallback."
+  },
   "model_kind": "original temporary approximation",
   "model_author": "project-authored procedural blue/black masked ninja",
   "not_a_game_rip": true,

@@ -5,6 +5,19 @@
 - Date: November 25, 2026.
 - Branch: codex/character-consolidation.
 - Character consolidation: 60e548c. Gengar working checkpoint: 95817f8.
+- Latest user correction: Scorpion and Sub-Zero procedural bodies are rejected.
+  Visual replacement now takes priority over additional moves. Selected sources
+  are MK4 N64 Scorpion (Models Resource asset 348275, BillyGaming964) and MKX
+  Mobile Sub-Zero (Klassic; asset 296712, Ecelon). Preserve the committed move,
+  audio, rig and Action work while fitting actual source geometry and textures.
+- Both selected pages and their normal ZIP links were inspected. Both download
+  requests returned Cloudflare HTTP 403. Local browser use is disabled; no
+  challenge or setting was bypassed. A search of Downloads, Desktop and these
+  characters' local artifacts found no matching source archive. No replacement
+  mesh has been imported. Ignored download diagnostics are under
+  artifacts/scorpion/source/models-resource-requested and
+  artifacts/subzero/source/models-resource-requested. Obtain the two ZIPs, then
+  inspect source-versus-fit front/side previews before accepting the visual pass.
 - Existing-fighter feedback is recorded in CHARACTER_PRIORITIES.md. New fighter
   ideas and build passes go in the separate NEW_CHARACTERS.md list.
 - Workflow: simple delegated tasks, disjoint file ownership, one heavy job at
@@ -136,11 +149,15 @@ first-pass packages and scoped-build repairs.
 
 ## Next action
 
+Obtain the two exact user-selected model archives and replace Scorpion/Sub-Zero
+proxy bodies first. Compare the source and fitted front/side views, preserve
+saved animations and move work, and export model/animation/move data together.
+Recheck the affected package and signature-special builds after replacement.
 The eight model baselines and first two signature-special checkpoints are saved.
 User-run Scorpion/Sub-Zero selection, ground/air Neutral B, contact/miss/shield,
 interruption and lifecycle checks are next for live acceptance. Continue clear
-offline work in parallel with feedback: Dr. Mundo's bonesaw/regeneration pass is
-next in the roster's custom-move order, followed by other signature mechanics.
+offline work in parallel with feedback after the requested visual correction:
+Dr. Mundo's bonesaw/regeneration pass follows in the custom-move order.
 Preserve clear source/proxy labels and
 distinguish pending iconic mechanics from inherited baseline behavior. Keep
 expensive programs serialized. Existing-fighter fixes remain in their priority

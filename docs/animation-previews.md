@@ -1,5 +1,10 @@
 # Animation previews
 
+The user rejected the Scorpion and Sub-Zero procedural bodies. Their cast GIFs
+below document motion only; they do not meet the requested visual quality.
+Replace the bodies with the exact selected source meshes in NEW_CHARACTERS.md
+before presenting another visual character pass.
+
 These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts/animation-previews`.
