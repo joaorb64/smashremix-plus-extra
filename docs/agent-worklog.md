@@ -13,7 +13,11 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
   Complete matched stage `artifacts/scorpion/exports/specials-stage-v3` is now
   installed (22 managed files,80 references/eight clips);16 source/rollback
-  checks pass. Captured runtime tests/build remain pending. Keep the local
+  checks pass. First capture205746-534352 compiles and passes13 old spear
+  checks/10 resources/voice/boot. New16-case suite passes15 including actual
+  gcPlayAnimAll/weapon movement; one real late-cleanup/new-status ownership
+  counterexample remains. Worker adds the exact callback-pointer guard, then
+  restages/rebuilds; do not present that first ROM as passed. Keep the local
   scripts/scorpion/runtime draft copies out of the final source checkpoint;
   installed package ASM is authoritative. Afterwards audit old spear lifecycle
   separately before further A/throw/presentation passes.
@@ -24,7 +28,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   Bounded lifecycle fix is checkpointed at ef4160b. It preserved all11 generated
   source files/profile and passed25 focused checks/6 owned resources/Freeze/boot.
   The worker immediately continues with Slide and physical rising recovery;
-  no new source assets are installed for those yet.
+  no new source assets are installed for those yet. Six new Actions exist in
+  ignored `artifacts/subzero/specials/specials-v1.blend`; strict readback found
+  four purged zero-user materials only. Retention-only v2 must preserve their
+  original shader data and all six clip bytes before source/packed visual review.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
