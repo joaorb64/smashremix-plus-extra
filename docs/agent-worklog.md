@@ -11,10 +11,20 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 - `/root/gengar` owns Scorpion's remaining iconic specials, researching native
   teleport/fire routes. Mises is checkpointed at d2e2d6e.
   Preserve the user's actual MK4 mesh, rig, existing spear/rope clips and callout.
+  Complete matched stage `artifacts/scorpion/exports/specials-stage-v3` is now
+  installed (22 managed files,80 references/eight clips);16 source/rollback
+  checks pass. Captured runtime tests/build remain pending. Keep the local
+  scripts/scorpion/runtime draft copies out of the final source checkpoint;
+  installed package ASM is authoritative. Afterwards audit old spear lifecycle
+  separately before further A/throw/presentation passes.
 - `/root/mundo` now owns Sub-Zero: first a bounded captured NeutralB lifecycle
   audit/fix, then original Slide/recovery source and runtime passes. Preserve the
   supplied MK4-derived body/guide, native profile, ice/freeze work and old clips.
   Achilles recovery/throws are checkpointed at7f01b6a and ownership is released.
+  Old030458 capture proves5 lifecycle failures plus2 legitimate native passes;
+  retained table-corrected logs distinguish the initial fixture fault. Bounded
+  runtime fix preserves all11 generated source files/profile; fresh build is
+  active. No new Slide/recovery assets are authored yet.
 - Parent owns shared notes, review, heavy jobs and commits. Two workers total,
   no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
   at most two threads/below-normal. Existing build wrappers own their lease;
@@ -24,14 +34,15 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 
 ## Latest stable checkpoints
 
-- **Scorpion source `f191410`:** uninstalled six-clip Teleport Punch/Flame Breath
+- **Scorpion source `f191410`:** six-clip Teleport Punch/Flame Breath
   study preserves the user's actual MK4 body/pixels/rig, old spear clips/callout.
   Saved jagged flame prop has23faces/29vertices and a visible golden core.
   Full93-frame packed side review and both angled breath sequences pass741-face
   parity, repeated order and framing. Eight GIFs are reviewed/linked in
   [previews](animation-previews.md). Native transport/weapon integration remains
   active; [validation](scorpion-validation.md) records primary manual provenance
-  and the rejected material/white-arrow drafts. No canonical install yet.
+  and the rejected material/white-arrow drafts. That source checkpoint was
+  uninstalled; current matched installation/runtime status is recorded above.
 - **Achilles recovery/throws `7f01b6a`:**41 matched clips, original acquired
   body/profile and earlier32 clips exact. Full source/native review,35 captured
   checks (28native+7data),43 resources and boot/DMA/CRC pass. Capture
@@ -67,16 +78,10 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
   ROM SHA69abab4ac1f7f9b26afb3b9d6a8391c91c2cb72511cddcae4bf82599c52f7567,
   fighter0x4D, CRCAEF1AE8D/5D55FD41. The only capture failure was a word-vs-byte
   jump-counter fixture, corrected without changing ROM/runtime. All nine combat
-  GIFs reviewed. See [validation](achilles-validation.md). Recovery/throws now
-  have nine additional saved source clips and an uninstalled52-file stage;
-  original32 clips/model/profile remain exact. Source/native review and a fresh
-  runtime capture are pending. Actual native hidden29/takeover counterexamples
-  are retained; implementation uses package callbacks without global hooks.
-  New source/packed review passed and the matched41-clip set is installed.
-  Capture20261126-202919-696628 compiled and all22 prior runtime checks passed;
-  new checks exposed three fixture assumptions plus a real post-matrix actor
-  replacement ownership bug. Preserve its failed traces; worker corrects the
-  ownership guard and prepares a fresh capture. Do not present this ROM as passed.
+  GIFs reviewed. This is the prior combat checkpoint; recovery/throws and its
+  current verified41-clip candidate are recorded above. Preserve the failed
+  intermediate202919 capture/trace as historical counterexample evidence;
+  it is superseded by203715 and must not be presented as the current candidate.
   Earlier kit6003d2d and jab/tilt9286336 remain historical.
 - **Mises source `555c3a9`/`adf8065`/`736af1d`:** original corrected suit/face/book
   preserved. Rejected first foot draft and cropped/incorrect packed previews are
@@ -112,8 +117,8 @@ shared heavy-resource lease so another coordinator/job is not duplicated.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Achilles recovery/throws and
-Scorpion teleport/flame are active; then remaining Sub-Zero/Mundo/Rodman/
+and presentation in list order when slots free. Sub-Zero lifecycle/specials and
+Scorpion teleport/flame are active; then remaining Mundo/Rodman/
 Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
