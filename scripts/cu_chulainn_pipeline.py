@@ -17,9 +17,12 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor, derive_profile
+from scripts.cu_chulainn.signature_data import SLOTS
 
 PACKAGE=ROOT/'extra_characters/CuChulainn'
-OUTPUTS=('main.bin','character.bin','animations/IDLE.bin')
+OUTPUTS=('main.bin','character.bin','spear.bin','moves_data.asm','main_reqlist.txt','character_reqlist.txt',
+    'cu_chulainn.blend','animation_sources.json','source-provenance.json','source-manifest.json',
+    *('animations/'+slot+'.bin' for slot in ('IDLE',*SLOTS)))
 
 
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -32,15 +35,19 @@ def install(staged,package):
         path=staged/name
         if not path.is_file() or path.stat().st_size!=record['bytes'] or digest(path)!=record['sha256']:
             raise ValueError('CuChulainn export hash mismatch: '+name)
-    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in OUTPUTS}
+    compact=dict(report)
+    if 'model' in report:compact['model']={key:value for key,value in report['model'].items() if key!='packed_triangles'}
+    payloads={name:(staged/name).read_bytes() for name in OUTPUTS}
+    payloads['export-manifest.json']=(json.dumps(compact,indent=2)+'\n').encode()
+    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in payloads}
     changed=[]
     temporary_files=[]
     try:
-        for name in OUTPUTS:
+        for name,data in payloads.items():
             target=package/name;target.parent.mkdir(parents=True,exist_ok=True)
             descriptor,temporary_name=tempfile.mkstemp(prefix=target.name+'.',suffix='.installing',dir=target.parent)
             temporary=Path(temporary_name);temporary_files.append(temporary)
-            with os.fdopen(descriptor,'wb') as stream:stream.write((staged/name).read_bytes())
+            with os.fdopen(descriptor,'wb') as stream:stream.write(data)
             os.replace(temporary,target);changed.append(name)
     except BaseException:
         for name in reversed(changed):
@@ -52,9 +59,6 @@ def install(staged,package):
         for temporary in temporary_files:temporary.unlink(missing_ok=True)
     # Keep per-vertex evidence in ignored staging. Commit only compact package
     # statistics and hashes; assets remain exactly the validated export set.
-    compact=dict(report)
-    compact['model']={key:value for key,value in report['model'].items() if key!='packed_triangles'}
-    (package/'export-manifest.json').write_text(json.dumps(compact,indent=2)+'\n')
     return report
 
 
@@ -63,10 +67,24 @@ def main():
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     ap.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
     ap.add_argument('--create-if-missing',action='store_true')
+    ap.add_argument('--source',type=Path,default=PACKAGE/'cu_chulainn.blend')
+    ap.add_argument('--stage-only',action='store_true',help='Audit ignored candidate without installing anything')
+    ap.add_argument('--install-staged',type=Path,help='Install an already inspected complete ignored stage without re-export')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if args.install_staged:
+        stage=args.install_staged.resolve();allowed=(ROOT/'artifacts/cu_chulainn/exports').resolve()
+        if not stage.is_relative_to(allowed) or stage.name!='staged' or args.stage_only:
+            raise ValueError('Install only an explicit complete ignored Cu export stage')
+        report=json.loads((stage/'report.json').read_text())
+        if report.get('signature_moves_implemented_offline') is not True or report['profile_sha256']!=digest(PACKAGE/'profile.json'):
+            raise ValueError('Signature stage/native profile contract differs')
+        report=install(stage,PACKAGE)
+        print(json.dumps(dict(character='CuChulainn',status='reviewed_signature_stage_installed_gameplay_unverified',
+            staged=str(stage),source_blend_sha256=report['blend_sha256'],model_bytes=report['model_bytes'])))
+        return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)
@@ -74,19 +92,13 @@ def main():
     profile_path=PACKAGE/'profile.json'
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise ValueError('Native profile changed; do not overwrite an authored skeleton')
-    profile_path.write_text(json.dumps(profile,indent=2)+'\n')
-    for name in ('main','character'):
-        lines=['${CHARACTER}' if file_id==0x14C else f'{file_id:04X} native donor resource'
-               for file_id in resources[name]['dependencies']]
-        content='\n'.join([*lines,'END OF REQ LIST'])+'\n'
-        req=PACKAGE/f'{name}_reqlist.txt'
-        if req.exists() and req.read_text()!=content:
-            raise ValueError('Dependencies changed outside matched export: '+str(req))
-        req.write_text(content)
+    if not profile_path.is_file():raise FileNotFoundError('Preserved authored native profile required')
     run=ROOT/'artifacts/cu_chulainn/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
-    blend=PACKAGE/'cu_chulainn.blend'
+    blend=args.source.resolve()
+    if blend!= (PACKAGE/'cu_chulainn.blend').resolve() and not blend.is_relative_to((ROOT/'artifacts/cu_chulainn').resolve()):
+        raise ValueError('Noncanonical source candidates must remain in ignored Cu artifacts')
     flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
     def step(name,command):
         with (run/f'{name}.stdout.log').open('w') as out,(run/f'{name}.stderr.log').open('w') as err:
@@ -98,16 +110,21 @@ def main():
     source_hash=digest(blend)
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
-                   '--python',str(ROOT/'scripts/cu_chulainn/export_package.py'),'--','--donor-dir',str(donor),
+                   '--disable-autoexec','--python',str(ROOT/'scripts/cu_chulainn/export_signatures.py'),'--','--donor-dir',str(donor),
                    '--output-dir',str(staged)])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
+    report=json.loads((staged/'report.json').read_text())
+    if args.stage_only:
+        print(json.dumps(dict(character='CuChulainn',status='signature_stage_passed_not_installed',source_blend_sha256=source_hash,
+            model_bytes=report['files']['character.bin']['bytes'],staged=str(staged),logs=str(run))))
+        return
     report=install(staged,PACKAGE)
     if not (PACKAGE/'portrait.png').is_file() or not (PACKAGE/'stock_icon_0.png').is_file():
         step('identity',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                         '--python',str(ROOT/'scripts/cu_chulainn/render_identity.py'),'--','--evidence-dir',str(run/'identity')])
     print(json.dumps(dict(character='CuChulainn',source_blend_sha256=source_hash,
                          model_bytes=report['files']['character.bin']['bytes'],logs=str(run),
-                         status='export_passed_runtime_unverified',signature_spear_chariot='pending')))
+                         status='signature_export_passed_runtime_unverified',signature_spear_chariot='implemented_offline_gameplay_unverified')))
 
 
 if __name__=='__main__':main()

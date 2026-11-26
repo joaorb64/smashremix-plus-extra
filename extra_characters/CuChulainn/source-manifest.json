@@ -1,0 +1,1638 @@
+{
+  "schema": "cu-signatures-source-export-v1",
+  "blend_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
+  "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "original_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
+  "original_idle_sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+  "original_actor_triangles": 1416,
+  "triangles": 4082,
+  "model_bytes": 173624,
+  "model_sha256": "8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c",
+  "animations": {
+    "IDLE": {
+      "action": "CUCHULAINN_IDLE",
+      "markers": [],
+      "report": {
+        "action": "CUCHULAINN_IDLE",
+        "source_start": 0.0,
+        "source_end": 60.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 60,
+        "source_duration_ticks": 60.0,
+        "retimed": false,
+        "samples": 61,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 1028,
+        "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+        "maximum_local_rotation_error_radians": 0.0009765625,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "SPEAR_GROUND": {
+      "action": "CUCHULAINN_SPEAR_GROUND",
+      "markers": [
+        [
+          "SPEAR_RELEASE",
+          12
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_SPEAR_GROUND",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2932,
+        "sha256": "6d18ea6d0c7ad9e8403a9f7c386796fdb11a91c2237b153c85602fe6fcd7f0d3",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "SPEAR_AIR": {
+      "action": "CUCHULAINN_SPEAR_AIR",
+      "markers": [
+        [
+          "SPEAR_RELEASE",
+          12
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_SPEAR_AIR",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5048,
+        "sha256": "51423a24f1e35fa18d8e9c7f079d837128b16eedde65dd6987eae72a2ec9d303",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "MOUNT_START": {
+      "action": "CUCHULAINN_MOUNT_START",
+      "markers": [
+        [
+          "VEHICLE_SHOW",
+          6
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_MOUNT_START",
+        "source_start": 0.0,
+        "source_end": 20.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 20,
+        "source_duration_ticks": 20.0,
+        "retimed": false,
+        "samples": 21,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1700,
+        "sha256": "8ddee366e03747fe4f3a180f964a450cd8cbd5047ba3616570420f79f68ecaad",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "MOUNT_RUN": {
+      "action": "CUCHULAINN_MOUNT_RUN",
+      "markers": [
+        [
+          "CHARGE_ON",
+          0
+        ],
+        [
+          "CHARGE_OFF",
+          36
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_MOUNT_RUN",
+        "source_start": 0.0,
+        "source_end": 36.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 36,
+        "source_duration_ticks": 36.0,
+        "retimed": false,
+        "samples": 37,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "d635e3a1abbd4e9cca1684d802cc18090ad0c9862439ef3e6509e560c3f5ff94",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "MOUNT_END": {
+      "action": "CUCHULAINN_MOUNT_END",
+      "markers": [
+        [
+          "VEHICLE_HIDE",
+          8
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_MOUNT_END",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3068,
+        "sha256": "8d065427f24b3b6fd4271320bd16b16c54e844c2174b1169fc1a1c9b93a8f9b1",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      }
+    },
+    "MOUNT_END_AIR": {
+      "action": "CUCHULAINN_MOUNT_END_AIR",
+      "markers": [],
+      "report": {
+        "action": "CUCHULAINN_MOUNT_END_AIR",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3068,
+        "sha256": "8d065427f24b3b6fd4271320bd16b16c54e844c2174b1169fc1a1c9b93a8f9b1",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      }
+    },
+    "MOUNT_AIR_WHIFF": {
+      "action": "CUCHULAINN_MOUNT_AIR_WHIFF",
+      "markers": [],
+      "report": {
+        "action": "CUCHULAINN_MOUNT_AIR_WHIFF",
+        "source_start": 0.0,
+        "source_end": 20.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 20,
+        "source_duration_ticks": 20.0,
+        "retimed": false,
+        "samples": 21,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3184,
+        "sha256": "a30b08dccbb7e39e9b57fe7139225f5d89375028bc20ed1d9d4f57632a659fc0",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "SWORD_GROUND": {
+      "action": "CUCHULAINN_SWORD_GROUND",
+      "markers": [
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          20
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_SWORD_GROUND",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5064,
+        "sha256": "0903e919edfeef5278379161a7dcbe307c210ec7f44d8a7284ba69a3a3e8acc0",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "SWORD_AIR": {
+      "action": "CUCHULAINN_SWORD_AIR",
+      "markers": [
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          20
+        ]
+      ],
+      "report": {
+        "action": "CUCHULAINN_SWORD_AIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5192,
+        "sha256": "b73b2c200bcbfe18f50d59eb0b6f62809cb8171ecc73a73c00efdb7a0ed8f1df",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "FALL_SPECIAL": {
+      "action": "CUCHULAINN_FALL_SPECIAL",
+      "markers": [],
+      "report": {
+        "action": "CUCHULAINN_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3664,
+        "sha256": "d21a7185458a3f736a1236b9bda70e33db040cb4504c725111f2d8649ac03d66",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    },
+    "LANDING_SPECIAL": {
+      "action": "CUCHULAINN_LANDING_SPECIAL",
+      "markers": [],
+      "report": {
+        "action": "CUCHULAINN_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 14.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 14,
+        "source_duration_ticks": 14.0,
+        "retimed": false,
+        "samples": 15,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1564,
+        "sha256": "b7dea8c6132c4bbda4f4397ef6a52df860c4d5a12947d204a9cc76ccf7da9f06",
+        "maximum_local_rotation_error_radians": 0.0011960399569943547,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      }
+    }
+  },
+  "props": {
+    "variants": {
+      "hand_empty": {
+        "display": 78000,
+        "triangles": 48,
+        "bounds": {
+          "min": [
+            -14,
+            -17,
+            -18
+          ],
+          "max": [
+            31,
+            17,
+            18
+          ]
+        }
+      },
+      "lance": {
+        "display": 79208,
+        "triangles": 80,
+        "bounds": {
+          "min": [
+            -593,
+            -25,
+            -108
+          ],
+          "max": [
+            321,
+            20,
+            58
+          ]
+        }
+      },
+      "sword": {
+        "display": 80536,
+        "triangles": 60,
+        "bounds": {
+          "min": [
+            -273,
+            -26,
+            -52
+          ],
+          "max": [
+            46,
+            17,
+            38
+          ]
+        }
+      },
+      "chassis": {
+        "display": 82232,
+        "triangles": 96,
+        "bounds": {
+          "min": [
+            -187,
+            -351,
+            -117
+          ],
+          "max": [
+            187,
+            -190,
+            420
+          ]
+        }
+      },
+      "horse_L_0": {
+        "display": 90960,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            26,
+            -440,
+            -17
+          ],
+          "max": [
+            201,
+            -38,
+            693
+          ]
+        }
+      },
+      "horse_R_0": {
+        "display": 101128,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            -205,
+            -443,
+            27
+          ],
+          "max": [
+            -28,
+            -36,
+            688
+          ]
+        }
+      },
+      "wheels_0": {
+        "display": 110864,
+        "triangles": 270,
+        "bounds": {
+          "min": [
+            -179,
+            -445,
+            -114
+          ],
+          "max": [
+            179,
+            -231,
+            100
+          ]
+        }
+      },
+      "horse_L_1": {
+        "display": 121088,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            28,
+            -445,
+            34
+          ],
+          "max": [
+            201,
+            -42,
+            692
+          ]
+        }
+      },
+      "horse_R_1": {
+        "display": 131256,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            -206,
+            -440,
+            -16
+          ],
+          "max": [
+            -33,
+            -38,
+            692
+          ]
+        }
+      },
+      "wheels_1": {
+        "display": 140992,
+        "triangles": 270,
+        "bounds": {
+          "min": [
+            -179,
+            -444,
+            -114
+          ],
+          "max": [
+            179,
+            -230,
+            102
+          ]
+        }
+      },
+      "horse_L_2": {
+        "display": 151216,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            29,
+            -440,
+            10
+          ],
+          "max": [
+            206,
+            -36,
+            686
+          ]
+        }
+      },
+      "horse_R_2": {
+        "display": 161384,
+        "triangles": 262,
+        "bounds": {
+          "min": [
+            -206,
+            -442,
+            11
+          ],
+          "max": [
+            -33,
+            -49,
+            693
+          ]
+        }
+      },
+      "wheels_2": {
+        "display": 171120,
+        "triangles": 270,
+        "bounds": {
+          "min": [
+            -179,
+            -445,
+            -114
+          ],
+          "max": [
+            179,
+            -230,
+            101
+          ]
+        }
+      },
+      "hand_lance": {
+        "display": 173456,
+        "parts": [
+          "hand_empty",
+          "lance"
+        ]
+      },
+      "hand_sword": {
+        "display": 173480,
+        "parts": [
+          "hand_empty",
+          "sword"
+        ]
+      },
+      "vehicle_0": {
+        "display": 173504,
+        "parts": [
+          "chassis",
+          "wheels_0",
+          "horse_L_0",
+          "horse_R_0"
+        ]
+      },
+      "vehicle_1": {
+        "display": 173544,
+        "parts": [
+          "chassis",
+          "wheels_1",
+          "horse_L_1",
+          "horse_R_1"
+        ]
+      },
+      "vehicle_2": {
+        "display": 173584,
+        "parts": [
+          "chassis",
+          "wheels_2",
+          "horse_L_2",
+          "horse_R_2"
+        ]
+      }
+    },
+    "bytes": 173624,
+    "sha256": "8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c",
+    "default_actor_scale": 1.0499999523162842,
+    "spear": {
+      "display": 832,
+      "triangles": 80,
+      "bounds": {
+        "min": [
+          -263,
+          -19,
+          -7
+        ],
+        "max": [
+          487,
+          20,
+          9
+        ]
+      },
+      "bytes": 1536,
+      "sha256": "5b8a6f1a2e3e263b9a2c8ff965eb7b41a8b2149ad5bc970cf086bbd34a1b1e3e",
+      "hitbox": {
+        "size": 102,
+        "angle": 35,
+        "knockback_scale": 75,
+        "damage": 12,
+        "element": 0,
+        "knockback_weight": 0,
+        "shield_damage": 2,
+        "attack_count": 1,
+        "can_setoff": 1,
+        "sfx": 28,
+        "priority": 1,
+        "can_rehit_item": 0,
+        "can_rehit_fighter": 0,
+        "can_hop": 0,
+        "can_reflect": 1,
+        "can_absorb": 0,
+        "can_shield": 1,
+        "unused_0x2F_b6": 0,
+        "unused_0x2F_b7": 0,
+        "knockback_base": 35
+      },
+      "attack_center": [
+        440,
+        0,
+        1
+      ],
+      "attack_radius": 51,
+      "native_map_bounds": [
+        108,
+        0,
+        -103,
+        538
+      ],
+      "hand_grip_native": [
+        0.06578689813613892,
+        -5.752527236938477,
+        -1.7041568756103516
+      ],
+      "full_cloud_checks": [
+        {
+          "slot": "SPEAR_GROUND",
+          "facing": -1,
+          "actor_scale": [
+            1.0499999523162842,
+            1.0499999523162842,
+            1.0499999523162842
+          ],
+          "maximum_full_cloud_error_native": 0.7817499563761846
+        },
+        {
+          "slot": "SPEAR_GROUND",
+          "facing": -1,
+          "actor_scale": [
+            0.9,
+            1.2,
+            1.4
+          ],
+          "maximum_full_cloud_error_native": 0.8941868364717327
+        },
+        {
+          "slot": "SPEAR_GROUND",
+          "facing": 1,
+          "actor_scale": [
+            1.0499999523162842,
+            1.0499999523162842,
+            1.0499999523162842
+          ],
+          "maximum_full_cloud_error_native": 0.7817284644783471
+        },
+        {
+          "slot": "SPEAR_GROUND",
+          "facing": 1,
+          "actor_scale": [
+            0.9,
+            1.2,
+            1.4
+          ],
+          "maximum_full_cloud_error_native": 0.8941667722092845
+        },
+        {
+          "slot": "SPEAR_AIR",
+          "facing": -1,
+          "actor_scale": [
+            1.0499999523162842,
+            1.0499999523162842,
+            1.0499999523162842
+          ],
+          "maximum_full_cloud_error_native": 0.7817499563761846
+        },
+        {
+          "slot": "SPEAR_AIR",
+          "facing": -1,
+          "actor_scale": [
+            0.9,
+            1.2,
+            1.4
+          ],
+          "maximum_full_cloud_error_native": 0.8941868364717327
+        },
+        {
+          "slot": "SPEAR_AIR",
+          "facing": 1,
+          "actor_scale": [
+            1.0499999523162842,
+            1.0499999523162842,
+            1.0499999523162842
+          ],
+          "maximum_full_cloud_error_native": 0.7817284644783471
+        },
+        {
+          "slot": "SPEAR_AIR",
+          "facing": 1,
+          "actor_scale": [
+            0.9,
+            1.2,
+            1.4
+          ],
+          "maximum_full_cloud_error_native": 0.8941667722092845
+        }
+      ],
+      "actual_source_iron_head_polygon_indices": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "default_size_source": {
+        "native_FTData_o_attributes_field": 96,
+        "main_attributes_offset": 1160
+      },
+      "actual_native_triangles": 80,
+      "map_shape": "whole packed source cloud enclosed by native MP diamond, head-radius forward slack"
+    },
+    "sword": {
+      "hitboxes": [
+        [
+          16,
+          [
+            -114,
+            -4,
+            -7
+          ],
+          168
+        ]
+      ],
+      "source_authorship": "original Cruadin double-edged interpretation"
+    },
+    "vehicle": {
+      "body_hitboxes": [
+        [
+          4,
+          [
+            0,
+            -327,
+            149
+          ],
+          313
+        ],
+        [
+          4,
+          [
+            116,
+            -271,
+            349
+          ],
+          368
+        ],
+        [
+          4,
+          [
+            -117,
+            -270,
+            349
+          ],
+          367
+        ]
+      ],
+      "spear_hitbox": [
+        16,
+        [
+          -536,
+          14,
+          -90
+        ],
+        62
+      ],
+      "body_maximum_outside_native": -1.2934071919556231,
+      "charge_lance_axial_factor": 1.3,
+      "actual_source_iron_head_polygon_indices": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "actual_root_local_bounds": {
+        "min": [
+          -206,
+          -445,
+          -117
+        ],
+        "max": [
+          206,
+          -36,
+          693
+        ]
+      },
+      "actual_floor_min": -0.25,
+      "minimum_sweetspot_center_forward_native": 750.3506469726562,
+      "maximum_body_front_native": 717,
+      "pelvis_hurt_offset": [
+        0.0,
+        -240.5,
+        188.0
+      ],
+      "pelvis_hurt_size": [
+        416.0,
+        413.0,
+        814.0
+      ],
+      "probe_distances": [
+        -121,
+        288.0,
+        697
+      ],
+      "probe_heights": [
+        5.75,
+        85.15,
+        164.55,
+        243.95,
+        323.35,
+        402.75
+      ],
+      "mounted_actual_native_contacts": [
+        {
+          "slot": "MOUNT_START",
+          "tick": 6,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 7,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 8,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 9,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 10,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 11,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 12,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 13,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 14,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 15,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 16,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 17,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 18,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 19,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_START",
+          "tick": 20,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 0,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 1,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 2,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 3,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 4,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 5,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 6,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 7,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 8,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 9,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 10,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 11,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 12,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 13,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 14,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 15,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 16,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 17,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 18,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 19,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 20,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 21,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 22,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 23,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 24,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 25,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 26,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 27,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 28,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 29,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 30,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 31,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 32,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 33,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 34,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 35,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_RUN",
+          "tick": 36,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 0,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 1,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 2,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 3,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 4,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 5,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 6,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        },
+        {
+          "slot": "MOUNT_END",
+          "tick": 7,
+          "actual_native_soles": {
+            "L": 115.50747608586424,
+            "R": 115.68060971141288
+          },
+          "actual_native_deck": 114.75,
+          "error": 0.9306097114128846
+        }
+      ],
+      "native_sampling": [
+        {
+          "object": "CuChariotPlatform",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotAxle",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.004",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotFrontRail",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.001",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotSideRail.L",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.001",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotShaft.L",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.004",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotSideRail.R",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.001",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotShaft.R",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.004",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotYoke",
+          "frame": 0,
+          "retained_triangles": 12,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Cube.004",
+          "source_role": "chassis"
+        },
+        {
+          "object": "CuChariotHorse.L",
+          "frame": 0,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotHorse.R",
+          "frame": 0,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotWheel.L",
+          "frame": 0,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.003",
+          "source_role": "wheel"
+        },
+        {
+          "object": "CuChariotWheel.R",
+          "frame": 0,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.000",
+          "source_role": "wheel"
+        },
+        {
+          "object": "CuChariotHorse.L",
+          "frame": 4,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotHorse.R",
+          "frame": 4,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotWheel.L",
+          "frame": 4,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.003",
+          "source_role": "wheel"
+        },
+        {
+          "object": "CuChariotWheel.R",
+          "frame": 4,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.000",
+          "source_role": "wheel"
+        },
+        {
+          "object": "CuChariotHorse.L",
+          "frame": 8,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotHorse.R",
+          "frame": 8,
+          "retained_triangles": 262,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": null,
+          "source_role": "horse"
+        },
+        {
+          "object": "CuChariotWheel.L",
+          "frame": 8,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.003",
+          "source_role": "wheel"
+        },
+        {
+          "object": "CuChariotWheel.R",
+          "frame": 8,
+          "retained_triangles": 135,
+          "native_quantized_zero_area_discarded": [],
+          "source_part": "Circle.000",
+          "source_role": "wheel"
+        }
+      ]
+    }
+  },
+  "projectile_residency": {
+    "field": 2000,
+    "token": "${FILE_6}",
+    "target_offset": 0,
+    "dependency_index": 77,
+    "dependency_count": 78
+  },
+  "actor_source": "original recorded Irish-warrior baseline; no acquired human game rip",
+  "acquired_props": "actual Quaternius CC0 Horse/Run and Lotnik CC0 selected wheel/board/axle geometry",
+  "prop_source_lock_sha256": "1200ec4daa80baa0697dc516b9fd5e71519212013cf548050f89d1faccd5a69b",
+  "original_scene_sha256": "635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b",
+  "original_prop_authorship": "Gae Bulg spear, longer charge-only derivative and Cruadin sword interpretation; new cart flat finish",
+  "native_root_anchor": "existing setup=true immutable root engine4; complete profile/hidden-parts contract unchanged",
+  "signature_moves_implemented_offline": true,
+  "live_gameplay_verified": false,
+  "generated_text_hash_mode": "lf_normalized",
+  "generated_files": {
+    "main.bin": "9e1f93a8fd8b8a77d6f99467ec31857bf98cda5b59d2f034886e82545a8b6d22",
+    "character.bin": "8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c",
+    "spear.bin": "5b8a6f1a2e3e263b9a2c8ff965eb7b41a8b2149ad5bc970cf086bbd34a1b1e3e",
+    "moves_data.asm": "cb04dccdfbe6514e7ee5b014957f01e7a7a551c88ef637929374a73809caf394",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "cu_chulainn.blend": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
+    "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+    "animations/SPEAR_GROUND.bin": "6d18ea6d0c7ad9e8403a9f7c386796fdb11a91c2237b153c85602fe6fcd7f0d3",
+    "animations/SPEAR_AIR.bin": "51423a24f1e35fa18d8e9c7f079d837128b16eedde65dd6987eae72a2ec9d303",
+    "animations/MOUNT_START.bin": "8ddee366e03747fe4f3a180f964a450cd8cbd5047ba3616570420f79f68ecaad",
+    "animations/MOUNT_RUN.bin": "d635e3a1abbd4e9cca1684d802cc18090ad0c9862439ef3e6509e560c3f5ff94",
+    "animations/MOUNT_END.bin": "8d065427f24b3b6fd4271320bd16b16c54e844c2174b1169fc1a1c9b93a8f9b1",
+    "animations/MOUNT_END_AIR.bin": "8d065427f24b3b6fd4271320bd16b16c54e844c2174b1169fc1a1c9b93a8f9b1",
+    "animations/MOUNT_AIR_WHIFF.bin": "a30b08dccbb7e39e9b57fe7139225f5d89375028bc20ed1d9d4f57632a659fc0",
+    "animations/SWORD_GROUND.bin": "0903e919edfeef5278379161a7dcbe307c210ec7f44d8a7284ba69a3a3e8acc0",
+    "animations/SWORD_AIR.bin": "b73b2c200bcbfe18f50d59eb0b6f62809cb8171ecc73a73c00efdb7a0ed8f1df",
+    "animations/FALL_SPECIAL.bin": "d21a7185458a3f736a1236b9bda70e33db040cb4504c725111f2d8649ac03d66",
+    "animations/LANDING_SPECIAL.bin": "b7dea8c6132c4bbda4f4397ef6a52df860c4d5a12947d204a9cc76ccf7da9f06",
+    "animation_sources.json": "cf40ca91aa7988faeb7f0f60aef0d3eb95fd8b17e9b1ac5abff1e931ee5ad63e",
+    "source-provenance.json": "8200dd1588ad7c4c6d542dbe23a91420f81015340b903169e9f04a552ae9cc1d"
+  }
+}

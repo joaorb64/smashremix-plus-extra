@@ -10,22 +10,24 @@ from PIL import Image
 from scripts.blitz_humanoid.profile import load_profile,chain
 from smashremix_extra.character.hud_icons import _rgba5551
 from scripts.cu_chulainn_pipeline import install,OUTPUTS
+from scripts.cu_chulainn.signature_data import artifact_digest,SLOTS
+from scripts.cu_chulainn.native_audit import display_triangles,coverage
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/CuChulainn'
 
 
-@unittest.skipUnless((PACKAGE/'export-manifest.json').is_file(),'Requires Cu Chulainn first export')
+@unittest.skipUnless((PACKAGE/'source-manifest.json').is_file(),'Requires reviewed matched signature install')
 class CuChulainnExportTests(unittest.TestCase):
     def test_source_and_complete_native_export_set_are_matched(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
-            self.assertEqual(len(data),entry['bytes'])
-            self.assertEqual(hashlib.sha256(data).hexdigest(),entry['sha256'])
-        self.assertEqual(hashlib.sha256((PACKAGE/'cu_chulainn.blend').read_bytes()).hexdigest(),report['source_blend_sha256'])
-        self.assertNotIn('packed_triangles',report['model'])
+            if not name.endswith(('.asm','.json','.txt')):self.assertEqual(len(data),entry['bytes'])
+            self.assertEqual(artifact_digest(name,data),entry['sha256'])
+        self.assertEqual(hashlib.sha256((PACKAGE/'cu_chulainn.blend').read_bytes()).hexdigest(),report['blend_sha256'])
+        self.assertEqual(set(report['animations']),{'IDLE',*SLOTS})
 
     def test_native_contract_and_internal_chains_remain_valid(self):
         profile=load_profile(PACKAGE/'profile.json')
@@ -36,15 +38,22 @@ class CuChulainnExportTests(unittest.TestCase):
             self.assertEqual(len(fields),len(set(fields)))
             self.assertTrue(all(0<=field<len(data)-3 for field in fields))
 
-    def test_actual_export_has_spear_and_shield_on_intended_native_joints(self):
+    def test_original_actor_and_actual_native_vehicle_geometry_coverage_are_preserved(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
-        expected={'spear':'hand.R','shield':'forearm.L'}
-        self.assertEqual(set(report['visual_props']),set(expected))
-        for name,joint in expected.items():
-            self.assertEqual(report['visual_props'][name]['joint'],joint)
-            self.assertGreater(report['visual_props'][name]['triangles'],20)
-        self.assertEqual(report['model_source_kind'],'original Irish-warrior approximation')
-        self.assertEqual(report['signature_spear_chariot'],'pending')
+        lock=json.loads((ROOT/'scripts/cu_chulainn/prop-source-lock.json').read_text())['preserved_warrior_baseline']
+        self.assertEqual(report['original_model_sha256'],lock['character.bin']['sha256'])
+        self.assertEqual(report['original_scene_sha256'],lock['cu_chulainn.blend']['sha256'])
+        self.assertEqual(report['original_idle_sha256'],lock['animations/IDLE.bin']['sha256'])
+        self.assertEqual(report['original_actor_triangles'],1416)
+        profile=load_profile(PACKAGE/'profile.json');data=(PACKAGE/'character.bin').read_bytes();props=report['props']
+        self.assertLess(len(data),256000);self.assertLessEqual(props['vehicle']['body_maximum_outside_native'],0)
+        for index in range(3):
+            triangles=display_triangles(data,props['variants']['vehicle_'+str(index)]['display'],head=profile['donor']['character']['table_head'])
+            points=[p for t in triangles for p,c in t]
+            self.assertLessEqual(coverage(points,[(center,radius) for joint,center,radius in props['vehicle']['body_hitboxes']]),0)
+        self.assertGreaterEqual(props['vehicle']['actual_floor_min'],-1)
+        self.assertLess(props['vehicle']['maximum_body_front_native'],props['vehicle']['minimum_sweetspot_center_forward_native']-20)
+        self.assertTrue(report['signature_moves_implemented_offline']);self.assertFalse(report['live_gameplay_verified'])
 
     def test_rendered_stock_obeys_native_ci4_color_budget(self):
         with Image.open(PACKAGE/'stock_icon_0.png') as source:

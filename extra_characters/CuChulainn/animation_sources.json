@@ -1,7 +1,129 @@
 {
   "IDLE": {
     "action": "CUCHULAINN_IDLE",
-    "loop": true
+    "loop": true,
+    "markers": [],
+    "duration_ticks": 60
   },
-  "_status": "Only idle is authored. Combat/movement retain native Falcon behavior. Visible spear/shield do not implement weapon hits or reflection. Down B mounted chariot and custom weapon moves remain pending."
+  "SPEAR_GROUND": {
+    "action": "CUCHULAINN_SPEAR_GROUND",
+    "loop": false,
+    "markers": [
+      [
+        "SPEAR_RELEASE",
+        12
+      ]
+    ],
+    "duration_ticks": 38
+  },
+  "SPEAR_AIR": {
+    "action": "CUCHULAINN_SPEAR_AIR",
+    "loop": false,
+    "markers": [
+      [
+        "SPEAR_RELEASE",
+        12
+      ]
+    ],
+    "duration_ticks": 38
+  },
+  "MOUNT_START": {
+    "action": "CUCHULAINN_MOUNT_START",
+    "loop": false,
+    "markers": [
+      [
+        "VEHICLE_SHOW",
+        6
+      ]
+    ],
+    "duration_ticks": 20
+  },
+  "MOUNT_RUN": {
+    "action": "CUCHULAINN_MOUNT_RUN",
+    "loop": false,
+    "markers": [
+      [
+        "CHARGE_ON",
+        0
+      ],
+      [
+        "CHARGE_OFF",
+        36
+      ]
+    ],
+    "duration_ticks": 36
+  },
+  "MOUNT_END": {
+    "action": "CUCHULAINN_MOUNT_END",
+    "loop": false,
+    "markers": [
+      [
+        "VEHICLE_HIDE",
+        8
+      ]
+    ],
+    "duration_ticks": 24
+  },
+  "MOUNT_END_AIR": {
+    "action": "CUCHULAINN_MOUNT_END_AIR",
+    "loop": false,
+    "markers": [],
+    "duration_ticks": 24
+  },
+  "MOUNT_AIR_WHIFF": {
+    "action": "CUCHULAINN_MOUNT_AIR_WHIFF",
+    "loop": false,
+    "markers": [],
+    "duration_ticks": 20
+  },
+  "SWORD_GROUND": {
+    "action": "CUCHULAINN_SWORD_GROUND",
+    "loop": false,
+    "markers": [
+      [
+        "LAUNCH",
+        5
+      ],
+      [
+        "HIT_ON",
+        7
+      ],
+      [
+        "HIT_OFF",
+        20
+      ]
+    ],
+    "duration_ticks": 44
+  },
+  "SWORD_AIR": {
+    "action": "CUCHULAINN_SWORD_AIR",
+    "loop": false,
+    "markers": [
+      [
+        "LAUNCH",
+        5
+      ],
+      [
+        "HIT_ON",
+        7
+      ],
+      [
+        "HIT_OFF",
+        20
+      ]
+    ],
+    "duration_ticks": 44
+  },
+  "FALL_SPECIAL": {
+    "action": "CUCHULAINN_FALL_SPECIAL",
+    "loop": true,
+    "markers": [],
+    "duration_ticks": 24
+  },
+  "LANDING_SPECIAL": {
+    "action": "CUCHULAINN_LANDING_SPECIAL",
+    "loop": false,
+    "markers": [],
+    "duration_ticks": 14
+  }
 }

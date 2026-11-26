@@ -14,9 +14,9 @@ def main():
     parser.add_argument('--capture',type=Path,required=True)
     args=parser.parse_args();capture=args.capture.resolve()
     build=json.loads((capture/'build.json').read_text(encoding='utf-8-sig'))
-    if build['character']!='CuChulainn' or build['signature_spear_chariot']!='pending':
-        raise ValueError('Expected an honestly labeled CuChulainn baseline capture')
-    rom=capture/'ssb64asm_extra.z64';symbols=capture/'logfile.log'
+    if build['character']!='CuChulainn' or build['signature_spear_chariot']!='implemented_offline_gameplay_unverified':
+        raise ValueError('Expected an honestly labeled CuChulainn signature capture')
+    rom=Path(build['rom']);symbols=Path(build['symbols'])
     # This helper checks only the common native boot/CRC contract. No Blitz
     # package, move bindings, fighter ID or presentation defaults are used.
     result=audit(rom,symbols)
@@ -26,7 +26,7 @@ def main():
     if 'Added Character: CUCHULAINN' not in output or ('CUCHULAINN ID: '+build['fighter_id']) not in output:
         raise ValueError('Captured assembly log lacks the expected CuChulainn identity')
     result.update(character='CuChulainn',fighter_id=build['fighter_id'],
-                  matches_build_manifest=True,signature_spear_chariot='pending')
+                  matches_build_manifest=True,signature_spear_chariot=build['signature_spear_chariot'])
     (capture/'verify.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 

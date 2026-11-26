@@ -1,109 +1,180 @@
-# Cú Chulainn first-pass validation
+# Cú Chulainn signature kit and visual handoff
 
-2026-11-25. Original Irish-warrior model baseline; native source/export,
-scoped assembly and independent captured-ROM integrity checks pass. Live
-gameplay and custom weapon/chariot mechanics remain unobserved/pending.
+November26,2026. Source/ABI implementation is frozen for the first coherent
+weapon group: physical Gáe Bulg NeutralB, required two-horse/two-wheel mounted
+DownB, and rising Crúadín UpB. The coordinator reviewed the actual acquired
+sources, fitted front/side views and five saved signature-motion previews.
+The final corrected packed stage, scoped ROM and captured callback results are
+being finalized by the coordinator. No live emulator acceptance is claimed.
 
-## Source choice
+## Source and authorship
 
-The existing [mythological source scout](mythological-fighter-source-scout.md)
-was read before authoring. A bounded follow-up found no ordinarily obtainable,
-suitable human-form mesh archive. The [official SMITE page](https://www.smitegame.com/gods/cu-chulainn/)
-was opened but supplied no mesh download in the retrieved content. An
-[Ancient Warrior marketplace listing](https://www.artstation.com/marketplace/p/369pW/ancient-warrior)
-could not be fetched, so its geometry was not inspected or acquired. A search
-result for [Hystrix's Gáe Bolg](https://sketchfab.com/3d-models/gae-bolg-cu-chulainn-b92555eef0b2433d81e72ef8dd038c3d)
-explicitly describes Fate/Stay Night; it was not adopted. No site challenge,
-account requirement or disabled browser setting was bypassed.
+The human actor is the preserved original copper-haired Irish-warrior baseline,
+not a SMITE, Fate or other game rip. Human-mesh acquisition remains unresolved.
+The actual external props are Quaternius's CC0 Horse/Run and selected Lotnik
+CC0 wagon wheel/axle/board surfaces adapted into an open two-wheel chariot.
+Original wood image files are unavailable; cart wood/bronze flat finishes are
+explicit original work. Horse colors come from the same acquired Horse.mtl.
+The original spear/shield, charge-only longer spear derivative and Crúadín
+sword are original interpretations. See [source credits and acquisition proof](cu-chulainn-prop-sources.md)
+and [the pinned source records](../scripts/cu_chulainn/prop-source-lock.json).
 
-The fallback is an original copper-haired warrior in green cloth/leather with
-bronze accents, an original spear and a round shield. This is a reversible
-appearance, not a historical reconstruction or borrowed game's costume.
-`extra_characters/CuChulainn/source-provenance.json` records authorship and
-research. No external mesh, texture or audio is used.
+The original native26 rest rig/profile, original actor/spear/shield geometry and
+idle remain exact. The original actor export still reconstructs to1416triangles,
+77584bytes, SHA256 `a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a`.
+Actual source horse rigs/Run and source cart surfaces are retained in the editable
+scene, separate from the native compatibility rig. Native horse/wheel motion
+uses three evaluated source phases0/4/8 on a12tick cycle; it adds no fighter joints.
 
-The native Falcon main/model pair supplies only the verified Smash skeleton,
-resource ABI and temporary compatibility gameplay. All source scene/profile,
-animation bindings, exported files, config, resource hooks and build entry
-points are character-owned. Shared native helpers receive explicit arguments;
-other character defaults are preserved.
+## Implemented first-pass behavior
 
-## Required gameplay after this baseline
+| Input | Finite timing and behavior |
+| --- | --- |
+| NeutralB, ground/air |38ticks; actual spear release12; speed58;48tick native WP lifetime; physical12damage/35degree launch; shield/reflect enabled, absorption disabled |
+| DownB, ground |20tick gather; vehicle appears6 after clearance;36tick charge at facing-relative speed52; lowered actual lance head16damage and weaker vehicle coverage8damage, one shared interaction group;24tick vulnerable dismount, props disappear8 |
+| DownB, air/floor loss |20tick unmounted air whiff; a mounted floor loss changes to finite air dismount and removes horses immediately; landing preserves the dismount/whiff clock |
+| UpB, ground/air |44tick sword cut; one launch at5 with velocity15forward/80up; actual sword coverage active7–20 for13damage; commits jumps after native SetAir; ends in native helpless fall,14tick landing animation at.7speed |
 
-The visible spear and left-arm shield are rigid attachments only. Gáe Bulg and
-the other ranked weapon attacks remain pending. **Down B mounted chariot** is
-the user's required mechanic: spear-tip sweet spot, weaker chariot-body hit,
-visible startup and vulnerable dismount. No native Falcon move is claimed to
-implement it. Retain the full [weapon concept](cu-chulainn-concept.md), including
-hurley reflection/sweet spot, razor-shield sweep and rising Crúadín sword cut,
-for coherent later passes rather than forcing seventeen weapons into the
-first baseline.
+These are reversible Smash adaptations of the user's ranked weapon concept.
+Hurley reflection/sweetspot, shield sweep, spear A attacks and other tentative
+options remain separate coherent weapon groups. No seventeen-option full
+moveset is claimed. The shield remains a visual attachment in this group.
 
-## Evidence and manual gates
+Mounted actors and the source Run/wheel clips are editable. Source previews
+show actor/prop motion, with native show/release/hide timing; they do not add
+flying spear motion, world travel, stage collision or emulator footage.
 
-The source, matched export and body/head render completed successfully in
-17.5 seconds. Export evidence is in
-`artifacts/cu_chulainn/exports/20261125-222619-727882/`.
+## Native boundaries and offline proof
 
-- Editable scene: `cu_chulainn.blend`, 143,352 bytes.
-- Scene SHA-256: `635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b`.
-- Exported triangles: 1,416, including the separate 80-triangle spear and
-  112-triangle shield; the exporter verified every prop vertex's rigid owner.
-- Native model: 77,584 bytes; main: 2,000 bytes; owned idle: 1,028 bytes.
-- The scene hash remained unchanged through export and preview rendering.
-- The 2,926-byte committed export manifest omits packed per-vertex evidence;
-  the full report remains in ignored staging.
+- Existing setup-enabled immutable root engine4 anchors chariot geometry in
+  root-local coordinates. Hand.R engine16 owns spear/lance/sword variants.
+  Render-only root/hand display substitutions restore both original pointers
+  synchronously. The complete hidden-parts profile, including engine29, is
+  preserved; no claim is made that a setup=false helper can never be created.
+- WP construction uses the real native manager, file6 residency dependency,
+  physical attributes and finite native lifetime. Projectile geometry derives
+  from the entire packed held spear at release with actual FTAttributes.size
+  from the published FTData+0x60 offset; main-resource tail length is not used.
+- Native WP hit offsets apply scaleX/Y and rotateZ, not visual rotateY. The
+  owned callback explicitly derives signedX/Z head offsets from constants,
+  preserves blade roll with visual Y half-turns, and executes native initial
+  hit-position refresh. Native radius/map dimensions follow actor/default size
+  ratios. Every actual packed vertex is enclosed by the native map diamond.
+- The vehicle shares normal fighter health. A real native existing pelvis
+  hurtbox expands over the actual horses/cart; native modify/reset routines
+  execute in the captured harness. No armor, independent horse health, capture
+  ownership edit or persistent ECB modification is introduced.
+- Ordinary native rider collision remains authoritative. Non-mutating native
+  ProjectFloor and both wall-segment queries test the actual scaled footprint.
+  ProjectFloor returns floorY-probeY. A +40scale probe and absolute gap<=80scale
+  admit floor delta±40scale; the captured suite exercises actual native floors
+  at the boundary and outside it, including moving-floor coordinates.
+- Initial frame0, terminal0 after playback, negative EOF, repeated/skipped
+  events, allocation failure, landing/floor loss, interrupted/hurt/KO states,
+  reused-character draw calls, reflection, hurtbox restoration and finite
+  dismount/helpless states have explicit captured-test cases. Allocation,
+  status/animation loading, stage wall queries, rendering and zero-angle vector
+  math are named engine boundaries; offline tests do not emulate a battle.
 
-All seven focused checks pass: matching source/output hashes, native joint and
-pointer-chain contract, actual spear/shield ownership, stock CI4 budget,
-corrupt-stage rejection, interrupted-install rollback, and compact-manifest
-preservation of full staging evidence. Run with the existing environment:
+The packed geometry is4082triangles/173624bytes, model SHA256
+`8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c`.
+Native floor minimum is−0.25units.60decoded mounted boot/deck samples have
+maximum error0.93061units. Eight actual full-cloud held→thrown comparisons cover
+both source clips, both facings and nonuniform scale, maximum error0.89419units.
+Exact final spear attributes and stronger-head/body fit are recorded in the
+final matched source manifest after the corrected iron-head/map-diamond export.
+The native working model budget is256000bytes; the absolute relocation limit
+is0x3FFFC.
+
+## Frozen source and visual-owner handoff
+
+The visual task may take the entire Cú source/export set only after the
+coordinator's reviewed checkpoint/release. Until then it owns only its separate
+refine_visuals.py and ignored visual-redesign folder. The signature worker
+will move to Achilles and make no further Cú edits after handoff.
+
+Use the exact frozen source candidate:
+
+- `artifacts/cu_chulainn/authoring/signatures-v2.blend`,416538bytes.
+- Scene SHA256 `5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b`.
+- Native profile `extra_characters/CuChulainn/profile.json`,26joints; recorded
+  current-host SHA256 `7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5`.
+- All12native Action binaries are exact across the reach-only v1→v2 revision;
+  hashes are in `signatures-v2/lance-refinement.json` and the matched canonical
+  source-manifest. Only the charge-only lance axial factor changed1.25→1.30.
+- Source37frame mounted proof: boot soles about3–4mm above the deck, tip at
+  least0.346879m ahead of the actual deformed horse surfaces. Original spear
+  geometry and every other mesh/rig remain exact.
+- Horse source reference collection, both actual horse rigs/meshes, editable
+  Run-derived clips, wheel Actions, chassis geometry and spear/sword/lance
+  rigid ownership must survive a body redesign.
+
+| Native slot | Saved Action | Duration / markers |
+| --- | --- | --- |
+| IDLE | CUCHULAINN_IDLE |60loop, original idle SHA `e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24` |
+| SPEAR_GROUND / SPEAR_AIR | CUCHULAINN_SPEAR_GROUND / CUCHULAINN_SPEAR_AIR |38, SPEAR_RELEASE12 |
+| MOUNT_START | CUCHULAINN_MOUNT_START |20, VEHICLE_SHOW6 |
+| MOUNT_RUN | CUCHULAINN_MOUNT_RUN |36, CHARGE_ON0 / CHARGE_OFF36 |
+| MOUNT_END / MOUNT_END_AIR | CUCHULAINN_MOUNT_END / CUCHULAINN_MOUNT_END_AIR |24, ground VEHICLE_HIDE8; air hides immediately |
+| MOUNT_AIR_WHIFF | CUCHULAINN_MOUNT_AIR_WHIFF |20, no vehicle |
+| SWORD_GROUND / SWORD_AIR | CUCHULAINN_SWORD_GROUND / CUCHULAINN_SWORD_AIR |44, LAUNCH5 / HIT_ON7 / HIT_OFF20 |
+| FALL_SPECIAL | CUCHULAINN_FALL_SPECIAL |24loop |
+| LANDING_SPECIAL | CUCHULAINN_LANDING_SPECIAL |14 |
+
+The source opens in mounted frame0 for fit review. Owned render_signatures.py
+applies state-timed source prop visibility, including props hidden at other
+frames. Original body/spear/shield are the base collector set; all other source
+props/reference meshes are explicitly excluded from that collector and baked
+into owned variants. Hide-render alone does not exclude native export.
+
+The current baseline reconstruction hash guard deliberately blocks incidental
+body edits. For the separately authorized redesign, the new owner must replace
+it with a reviewed new-visual-baseline proof, preserving the historical original
+hash/lineage. Re-derive actual body/hand variants and boot/deck contact using the
+new mesh, keep all12Action bytes/profile/spear release and native vehicle/weapon
+contracts hard, and export the entire source/model/animation/move/spear set.
+Do not relabel the redesigned actor as the unchanged1416triangle baseline or
+merely disable the guard. Pointer offsets may change and must be regenerated.
+
+## Commands and evidence
+
+All Blender/export/build/expensive checks use the existing shared lease, two
+threads and below-normal priority. No dependencies are installed or upgraded.
 
 ```powershell
-& .venv\Scripts\python.exe -m unittest tests.test_cu_chulainn_package -v
+# Read-only matched candidate stage, then inspect its exact printed path.
+.venv/Scripts/python.exe scripts/cu_chulainn_pipeline.py --source artifacts/cu_chulainn/authoring/signatures-v2.blend --stage-only
+# After source/native review, install that exact stage under the same lease.
+.venv/Scripts/python.exe scripts/cu_chulainn_pipeline.py --install-staged artifacts/cu_chulainn/exports/<capture>/staged
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_cu_chulainn*.py'
+.venv/Scripts/python.exe scripts/cu_chulainn/build.py --skip-export
 ```
 
-The source previews show the intended original spear/shield warrior silhouette
-without exploded geometry. Face, clothing, posture and articulation are coarse
-and need further animation/visual refinement. No screenshot or native resource
-check establishes actual in-game attachment/clipping behavior.
+Actual source GIFs are under `artifacts/cu_chulainn/authoring/signatures-v1/cu-*.gif`
+(spear/sword/start/run/end) and the reach-corrected mounted study under
+`signatures-v2/`. Source/fit validation and the packed/native RSP decoder are
+separate. Superseded failed stages remain ignored evidence: native coverage
+correctly blocked the shorter lance; the corrected source preserves all Action
+bytes and both strict coverage/leading-plane guards. Later corrected stages
+also separate the real iron leaf head from wood/collar/butt and enclose the
+actual native MP diamond. Canonical installation waits for the final exact stage.
 
-## Scoped build and captured verification
+Before final installation the light suite has6passes and18explicit skips
+(4installed-set checks,14captured-ROM checks). Final installed/captured results,
+ROM/CRC/resource hashes and the coordinator's stable checkpoint follow below.
 
-The direct current-host command completed successfully in 118.7 seconds:
+## Manual acceptance and subsequent passes
 
-```powershell
-& .\scripts\build-cu-chulainn.ps1 -SkipExport -TimeoutMinutes 12
-```
+The user operates the emulator. Verify selection/spawn/respawn, both facings,
+actual spear collision/reflect/shield behavior and weapon scale, charge health
+and grabs/hits/KO/interruption, narrow platforms/slopes/walls/ledges/moving floors,
+air whiff/dismount, recovery helpless/landing behavior and current fighter ID.
+The wide mounted footprint uses conservative sampled terrain queries; unusual
+thin ledges/walls need live review. Portrait, costume separation, weapon sound,
+new visual design, source pose seams and presentation remain separate passes.
 
-`artifacts/cu_chulainn/builds/20261125-222706-045/` contains the captured ROM,
-matching symbols, source/appender/assembly logs, `build.json` and independent
-`verify.json`. The fresh assembly identifies `CUCHULAINN`, fighter ID `0x4D`.
-
-- ROM: `ssb64asm_extra.z64`, 65,536,000 bytes.
-- ROM SHA-256: `27784dbcdf4d6b7efbb68b878082889ed41aea722aa4725882ad04b293dac650`.
-- Symbols SHA-256: `1825c40b23e681789f1796102029699b2eb2f6a0712cdf2127a7572461299e95`.
-- CIC-6103 CRC: `0002B304 / CF604FBF`, independently recalculated and matched.
-
-`scripts/cu_chulainn/check_build.py` confirmed the ROM matches its capture
-manifest and the assembly log's character identity. It calls the existing
-common native boot audit with explicit ROM/symbol paths; no other fighter's
-move/package defaults are used. USA bootcode, entry point, loader hook, heap
-pointer and Expansion Pak DMA bounds passed. Canonical InputDelay and the
-authored scene hash remained unchanged. Heavy phases used the existing lease
-one at a time, two threads and below-normal priority; the heavy slot was
-explicitly released after verification. No emulator was launched.
-
-## User-operated gameplay gates
-
-- Select, spawn, respawn, shield and take hits without missing resources.
-- Check weapon orientation and clipping through native movement/throws/effects.
-- Check hands/feet, joint seams and ground contact during jumps and landings.
-- Assess portrait/stock readability and basic combat, with inherited behavior
-  still clearly temporary.
-- Implement and test actual weapon mechanics and the required Down B chariot
-  before treating the signature moveset as complete.
-
-These gameplay results remain unobserved. Compilation and offline checks do
-not establish successful selection, spawn or combat. The user operates the
-emulator manually.
+The November25baseline ROM at
+`artifacts/cu_chulainn/builds/20261125-222706-045/ssb64asm_extra.z64`
+(SHA `27784dbcdf4d6b7efbb68b878082889ed41aea722aa4725882ad04b293dac650`,
+ID0x4D, CRC0002B304/CF604FBF) is historical baseline evidence and contains no
+owned signature kit. It is not the current kit acceptance candidate.

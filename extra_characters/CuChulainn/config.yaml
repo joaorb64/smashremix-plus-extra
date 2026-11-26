@@ -1,4 +1,4 @@
-# Native Falcon contract; original Irish-warrior body and visual spear/shield.
+# Preserved native26 actor; owned spear projectile, sourced two-horse chariot and sword.
 offsets:
   main: ["0164", "0000"]
   character: ["0004", "A1A4"]
@@ -7,7 +7,7 @@ definitions:
   select_pose: 4
 name: "Cu Chulainn"
 num_costumes: 6
-files: ["0x0", "0x15E", "0x14D", "0x0"]
+files: ["spear.bin", "0x15E", "0x14D", "0x0"]
 tag_team_preloads: ["0x14D", "0x15E"]
 shield_pose: "0x14E"
 attributes:
