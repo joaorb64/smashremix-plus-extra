@@ -20,6 +20,7 @@ from scripts.achilles.signature_data import SLOTS,TIMINGS,BASELINE_MODEL_SHA256,
 from scripts.achilles.native_audit import display_triangles,sphere,shaft_spheres,worlds,transform
 from scripts.achilles.attack_data import ATTACKS,move_data as attack_move_data
 from scripts.achilles.combat_data import COMBAT,AERIALS,move_data as combat_move_data
+from scripts.achilles.recovery_data import RECOVERY,GRABS,move_data as recovery_move_data
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -58,14 +59,17 @@ def main():
     if attack_author and attack_author['original_body_props_textures_rest_exact'] is not True:raise ValueError('Owned spear-A source preservation failed')
     combat_author=json.loads(bpy.context.scene['achilles_combat_authoring']) if 'achilles_combat_authoring' in bpy.context.scene else None
     if combat_author and (not attack_author or combat_author['original_body_props_textures_rest_exact'] is not True):raise ValueError('Owned spear combat source preservation failed')
-    slots=(*SLOTS,*ATTACKS,*COMBAT) if combat_author else (*SLOTS,*ATTACKS) if attack_author else SLOTS
+    recovery_author=json.loads(bpy.context.scene['achilles_recovery_authoring']) if 'achilles_recovery_authoring' in bpy.context.scene else None
+    if recovery_author and (not combat_author or recovery_author['original_body_props_textures_rest_exact'] is not True):raise ValueError('Owned recovery/throw source preservation failed')
+    slots=(*SLOTS,*ATTACKS,*COMBAT,*RECOVERY) if recovery_author else (*SLOTS,*ATTACKS,*COMBAT) if combat_author else (*SLOTS,*ATTACKS) if attack_author else SLOTS
     animations={};clips={}
     for slot in slots:
-        action=bpy.data.actions['ACHILLES_'+slot];data,report=export_action(profile,rig,action,loop='HOLD' in slot)
+        action=bpy.data.actions['ACHILLES_'+slot];data,report=export_action(profile,rig,action,loop='HOLD' in slot or slot in RECOVERY and RECOVERY[slot].get('loop',False))
         animations[slot]=data;clips[slot]=dict(action=action.name,report=report,markers=[(m.name,m.frame) for m in action.pose_markers])
         path=args.output/'encoded-actions'/(slot+'.bin');path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
         if attack_author and slot in SLOTS and sha(data)!=attack_author['original_signature_bytes'][slot]:raise ValueError('Reviewed KIT native Action bytes changed: '+slot)
         if combat_author and slot in (*SLOTS,*ATTACKS) and sha(data)!=combat_author['original_reviewed_bytes'][slot]:raise ValueError('Reviewed17clip native Action bytes changed: '+slot)
+        if recovery_author and slot in (*SLOTS,*ATTACKS,*COMBAT) and sha(data)!=recovery_author['original_reviewed_bytes'][slot]:raise ValueError('Reviewed32clip native Action bytes changed: '+slot)
     names=dict(shaft='Achilles_original_right_spear_shaft',head='Achilles_original_leaf_spearhead',shield='Achilles_original_left_round_shield')
     actual={key:prop_triangles(profile,rig,name) for key,name in names.items()}
     for key,joint in (('shaft',12),('head',12),('shield',6)):
@@ -86,6 +90,9 @@ def main():
         optional_size='Native Size.fix_size_ scales the script radius once; actor and offsets use full native world transforms'),
         shield=dict(**shield,engine_joint=10,native_size='Unscaled hand-local; actual native gmCollisionTestSphere uses parts.vec_scale',
             front_plane='Actual source-facing normal audited on every active brace/recoil frame',reflect_kind='NONE, ordinary reflectability',overload_damage=80))
+    if recovery_author:
+        geometry['grab']=dict(center=shield['center'],radius=math.ceil(shield['radius']*actor_size),engine_joint=10,
+            native_radius_default_size_baked_once=actor_size,meaning='Actual whole shield-hand surface; native common capture search, no ordinary damage')
     weapon_rows=[];direction_rows=[];rest=runtime_world_matrices(profile);hand=12;left=6;boot_rows=[]
     # Actual packed vertices, actual decoded active poses, native facing and
     # both optional native size factors. Geometry and native hit radius scale
@@ -93,15 +100,17 @@ def main():
     attacks={s:((6,10),) for s in ('SPEAR_RELEASE_GROUND','SPEAR_RELEASE_AIR')}
     if attack_author:attacks.update({s:((r['on'],r['off']),) for s,r in ATTACKS.items()})
     if combat_author:attacks.update({s:r['windows'] for s,r in COMBAT.items() if r['windows']})
+    if recovery_author:attacks.update({s:((r['on'],r['off']),) for s,r in RECOVERY.items() if s.startswith('USP_')})
     for slot,windows in attacks.items():
         for tick in [tick for on,off in windows for tick in range(on,off)]:
             matrices=worlds(profile,animations[slot],tick)
-            if slot in COMBAT:
+            if slot in COMBAT or slot.startswith('USP_'):
                 h=Matrix(matrices[hand]);head_points=[h@Vector(p) for p in cloud(actual['head'])]
                 direction=sum(head_points,Vector())/len(head_points)-h@Vector(grip);length=direction.length
                 axis=None;sign=1
                 if slot in ('USMASH','UAIR'):axis=1
                 elif slot=='DAIR':axis=1;sign=-1
+                elif slot.startswith('USP_'):axis=1
                 elif slot.startswith('FSMASH') or slot=='FAIR':axis=2
                 elif slot=='BAIR':axis=2;sign=-1
                 elif slot=='DSMASH':axis=2;sign=1 if tick<18 else -1
@@ -126,11 +135,26 @@ def main():
                     maximum=max((h@Vector(p)-center).length-radius for p in cloud(actual['shield']))
                     shield_rows.append(dict(slot=slot,tick=tick,facing=facing,optional_size=size,maximum_actual_vertex_outside_native=maximum))
                     if maximum>0:raise ValueError('Actual packed shield escapes native reflector sphere')
+    grab_rows=[]
+    if recovery_author:
+        for tick in range(RECOVERY['GRAB']['on'],RECOVERY['GRAB']['off']):
+            matrices=worlds(profile,animations['GRAB'],tick)
+            for facing in (-1,1):
+                for size in (.7,1.,1.3):
+                    h=Matrix.Rotation(facing*math.pi/2,4,'Y')@Matrix.Scale(actor_size*size,4)@Matrix(matrices[left]);box=geometry['grab']
+                    center=h@Vector(box['center']);radius=math.trunc(2*box['radius']*size)/2
+                    maximum=max((h@Vector(p)-center).length-radius for p in cloud(actual['shield']))
+                    grab_rows.append(dict(tick=tick,facing=facing,optional_size=size,maximum_actual_vertex_outside_native=maximum))
+                    if maximum>0:raise ValueError('Actual packed shield-hand escapes native common catch sphere')
     feet={side:[(tri['joint'],p) for tri in model_report['packed_triangles'] if profile['joints'][tri['joint']]['name']=='foot.'+side for p in tri['vertices']] for side in ('L','R')}
     for slot in slots:
-        if not slot.endswith('GROUND') and slot not in ATTACKS and (slot not in COMBAT or slot in AERIALS):continue
-        duration=TIMINGS[slot][0] if slot in TIMINGS else ATTACKS[slot]['duration'] if slot in ATTACKS else COMBAT[slot]['duration']
-        for tick in range(duration+1):
+        if slot in RECOVERY:
+            if slot not in GRABS and slot not in ('USP_GROUND','LANDING_SPECIAL'):continue
+            duration=RECOVERY[slot]['duration'];ticks=range(6) if slot=='USP_GROUND' else range(duration+1)
+        else:
+            if not slot.endswith('GROUND') and slot not in ATTACKS and (slot not in COMBAT or slot in AERIALS):continue
+            duration=TIMINGS[slot][0] if slot in TIMINGS else ATTACKS[slot]['duration'] if slot in ATTACKS else COMBAT[slot]['duration'];ticks=range(duration+1)
+        for tick in ticks:
             matrices=worlds(profile,animations[slot],tick)
             for side,points in feet.items():
                 delta=max((Vector(transform(matrices[j],p))-rest[j]@Vector(p)).length*actor_size for j,p in points)
@@ -144,7 +168,8 @@ def main():
         nair=[r['actual_grip_to_head_native'] for r in direction_rows if r['slot']=='NAIR']
         if not (max(v[2] for v in nair)>200 and min(v[2] for v in nair)<-200):raise ValueError('Actual neutral-air sweep does not cover front and rear')
         geometry['combat_intended_directions_verified']=True
-    evidence=dict(source_sha256=source_sha,geometry=geometry,spear_poses=weapon_rows,spear_pose_intent=direction_rows,shield_poses=shield_rows,actual_boots=boot_rows,actual_native_props=actual)
+    if recovery_author:geometry.update(grab_maximum_outside_native=max(r['maximum_actual_vertex_outside_native'] for r in grab_rows),recovery_intended_directions_verified=True)
+    evidence=dict(source_sha256=source_sha,geometry=geometry,spear_poses=weapon_rows,spear_pose_intent=direction_rows,shield_poses=shield_rows,grab_poses=grab_rows,actual_boots=boot_rows,actual_native_props=actual)
     (args.output/'native-pose-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
     requests={}
     for name in ('main','character'):
@@ -159,12 +184,17 @@ def main():
         down_b_shield_projectile_reflection='implemented offline; actual native special collision, finite brace/recoil',neutral_b_charging_spear_strike='implemented offline; finite wind/hold/release')
     if attack_author:bindings['signature_identity_targets']['a_attacks']='implemented offline; finite two-jab chain, three forward angles/up/down tilts and stronger actual spear tip; smashes/aerials remain native placeholders'
     if combat_author:bindings['signature_identity_targets']['a_attacks']='implemented offline; own spear jabs, angled tilts/smashes, five aerials and finite planted landing Actions with stronger physical tip; dash/getup/ledge attacks remain native placeholders'
+    if recovery_author:
+        bindings['gameplay']['mode']='Owned charge/reflector, anger, spear normals/combat, physical rising spear and native common catch/forward/back throws; remaining inherited motions are compatibility placeholders'
+        bindings['gameplay']['grab_wait']='Native GrabWait has no animation descriptor; holds exact terminal GRAB_PULL, matching the saved GRAB_WAIT study loop'
+        bindings['gameplay']['recovery_and_throw_preview']='Actor-only FK; native victim attachment and world trajectory checked separately, no source game motion supplied'
     files={'main.bin':main,'character.bin':model,'achilles.blend':source.read_bytes(),'moves_data.asm':move_data(clips,geometry),
         'animation_sources.json':(json.dumps(bindings,indent=2)+'\n').encode(),**requests,
         **{'animations/'+slot+'.bin':data for slot,data in animations.items()}}
     if attack_author:files['attacks_data.asm']=attack_move_data(clips,geometry)
     if combat_author:files['combat_data.asm']=combat_move_data(clips,geometry)
-    manifest=dict(schema='achilles-combat-source-export-v4' if combat_author else 'achilles-signature-attacks-source-export-v3' if attack_author else 'achilles-signature-source-export-v2',source='Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions',
+    if recovery_author:files['recovery_data.asm']=recovery_move_data(clips,geometry)
+    manifest=dict(schema='achilles-recovery-throws-source-export-v5' if recovery_author else 'achilles-combat-source-export-v4' if combat_author else 'achilles-signature-attacks-source-export-v3' if attack_author else 'achilles-signature-source-export-v2',source='Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions',
         source_lock_sha256=sha((ROOT/'scripts/achilles/source-lock.json').read_bytes()),blend_sha256=source_sha,profile_sha256=sha((package/'profile.json').read_bytes()),
         main_sha256=sha(main),character_sha256=sha(model),triangles=model_report['triangles'],model_bytes=len(model),
         original_baseline_scene_sha256=BASELINE_SCENE_SHA256,original_baseline_model_exact=True,geometry=geometry,animations=clips,
@@ -174,6 +204,8 @@ def main():
         spear_normal_contract=ATTACKS if attack_author else None,
         own_spear_combat=bool(combat_author),original_reviewed_animation_bytes=combat_author['original_reviewed_bytes'] if combat_author else None,
         spear_combat_contract=COMBAT if combat_author else None,
+        own_recovery_throws=bool(recovery_author),original_combat_animation_bytes=recovery_author['original_reviewed_bytes'] if recovery_author else None,
+        recovery_throw_contract=RECOVERY if recovery_author else None,
         generated_text_hash_mode='lf_normalized',generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     for name,data in files.items():

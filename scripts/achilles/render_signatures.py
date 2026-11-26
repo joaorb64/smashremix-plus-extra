@@ -14,13 +14,19 @@ from scripts.render_action_preview import use_native_unlit_surfaces
 from scripts.achilles.signature_data import ANGER_COLORS
 from scripts.achilles.attack_data import ATTACKS
 from scripts.achilles.combat_data import COMBAT
+from scripts.achilles.recovery_data import RECOVERY
 
 SEQUENCES=('spear-ground','spear-air','shield-ground','shield-air','jab-chain','attack-contacts',
     *('attack-'+slot.lower().replace('_','-') for slot in ATTACKS),'combat-contacts','landing-contacts',
-    *('combat-'+slot.lower().replace('_','-') for slot in COMBAT))
+    *('combat-'+slot.lower().replace('_','-') for slot in COMBAT),'recovery-contacts','grab-chain',
+    *('recovery-'+slot.lower().replace('_','-') for slot in RECOVERY))
 
 
 def timeline(sequence):
+    if sequence=='grab-chain':return [('GRAB',f) for f in range(6)]+[('GRAB_PULL',f) for f in range(12)]+[('GRAB_WAIT',f) for f in range(24)]+[('THROW_F',f) for f in range(35)]
+    if sequence=='recovery-contacts':return [('USP_GROUND',10),('USP_AIR',10),('FALL_SPECIAL',0),('LANDING_SPECIAL',3),('GRAB',6),('GRAB_PULL',6),('GRAB_WAIT',0),('THROW_F',16),('THROW_B',18)]
+    if sequence.startswith('recovery-'):
+        slot=sequence[9:].replace('-','_').upper();return [(slot,f) for f in range(RECOVERY[slot]['duration']+1)]
     if sequence=='combat-contacts':return [(slot,(on+off)//2) for slot,row in COMBAT.items() for on,off in row['windows']]
     if sequence=='landing-contacts':return [(slot,3) for slot in COMBAT if slot.startswith('LANDING_')]
     if sequence.startswith('combat-'):
@@ -99,12 +105,14 @@ def main():
         anger_tier=args.anger_tier,owned_native_color1_RGBA=ANGER_COLORS[args.anger_tier],
         material_view='Native-unlit source texture/color study; optional shader illustration of color1 tier, not native fog/VI emulation',
         gameplay_or_projectile_composite=False,
+        victim_and_native_world_motion_omitted=True,
         timing=('Saved wind12 +60hold ticks +release32' if args.sequence.startswith('spear') else
             'Saved jab1 through combo12 then jab2 from matching rest' if args.sequence=='jab-chain' else
             'Seven independent actual active contact poses; no interpolated motion sequence' if args.sequence=='attack-contacts' else
             'Saved finite owned spear normal' if args.sequence.startswith('attack-') else
             'Independent actual combat/landing contacts, no interpolated motion' if args.sequence in ('combat-contacts','landing-contacts') else
             'Saved finite spear combat/landing Action; actor-only native trajectory/terrain omitted' if args.sequence.startswith('combat-') else
+            'Saved actor-only recovery/catch/throw clips; victim, native attachment, terrain and trajectory omitted' if args.sequence.startswith('recovery-') or args.sequence=='grab-chain' else
             'Saved brace through14 then one owned recoil; example successful reflection transition, no shot composited'))
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(dict(sequence=args.sequence,images=len(records),source_sha256=sha)))
 

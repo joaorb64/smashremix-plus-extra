@@ -6,6 +6,7 @@ import unittest
 from scripts.achilles.attack_data import ATTACKS,markers,move_data
 from scripts.achilles.signature_data import SLOTS,artifact_digest
 from scripts.achilles.combat_data import COMBAT
+from scripts.achilles.recovery_data import RECOVERY
 
 ROOT=Path(__file__).resolve().parents[1];PACKAGE=ROOT/'extra_characters/Achilles'
 
@@ -24,7 +25,7 @@ class AchillesAttackDataTests(unittest.TestCase):
     def test_installed_full_group_preserves_all_original_native_signatures(self):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
         if not manifest.get('own_spear_normals'):self.skipTest('Reviewed spear-A matched stage not yet installed')
-        self.assertEqual(set(manifest['animations']),set(SLOTS)|set(ATTACKS)|(set(COMBAT) if manifest.get('own_spear_combat') else set()))
+        self.assertEqual(set(manifest['animations']),set(SLOTS)|set(ATTACKS)|(set(COMBAT) if manifest.get('own_spear_combat') else set())|(set(RECOVERY) if manifest.get('own_recovery_throws') else set()))
         for name,digest in manifest['original_signature_animation_bytes'].items():
             self.assertEqual(artifact_digest(name+'.bin',(PACKAGE/'animations'/(name+'.bin')).read_bytes()),digest)
         for name,digest in manifest['generated_files'].items():self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),digest,name)

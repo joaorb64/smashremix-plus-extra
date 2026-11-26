@@ -66,17 +66,26 @@ def main():
                 status='charge_reflect_anger_compiled_callbacks_pending',live_gameplay_verified=False,
                 custom_signature_mechanics_implemented=True,source_manifest_sha256=digest(ROOT/'extra_characters/Achilles/source-manifest.json'),
                 own_spear_normals=json.loads((ROOT/'extra_characters/Achilles/source-manifest.json').read_text()).get('own_spear_normals',False),
+                own_recovery_throws=json.loads((ROOT/'extra_characters/Achilles/source-manifest.json').read_text()).get('own_recovery_throws',False),
                 runtime_sources={path.relative_to(ROOT).as_posix():digest(path) for path in
                     sorted((ROOT/'extra_characters/Achilles').rglob('*.asm'))})
+    if result['own_recovery_throws']:result['status']='physical_recovery_native_throws_compiled_callbacks_pending'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
         completed=subprocess.run([sys.executable,str(ROOT/'tests/test_achilles_signatures.py'),
             '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
             timeout=180,creationflags=flags)
     if completed.returncode:raise RuntimeError('Achilles captured native callbacks failed; see '+str(folder))
+    if json.loads((folder/'source-inputs/source-manifest.json').read_text()).get('own_recovery_throws'):
+        with (folder/'recovery-callbacks.stdout.log').open('w') as out,(folder/'recovery-callbacks.stderr.log').open('w') as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'tests/test_achilles_recovery.py'),
+                '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
+                timeout=180,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Achilles captured recovery/throw callbacks failed; see '+str(folder))
     from scripts.achilles.verify_build import verify
     verify(folder)
     result['status']='charge_reflect_anger_build_and_captured_callbacks_passed_gameplay_unverified'
+    if result['own_recovery_throws']:result['status']='physical_recovery_native_throws_and_prior_combat_build_callbacks_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     (folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')

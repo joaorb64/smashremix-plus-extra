@@ -1,8 +1,8 @@
 {
-  "schema": "achilles-combat-source-export-v4",
+  "schema": "achilles-recovery-throws-source-export-v5",
   "source": "Preserved actual gamekorp CC0 body/diffuse; original spear/shield and new owned FK Actions",
   "source_lock_sha256": "39a7a69ad1b3a3f20f1a6cfa11c94566e4e4d960d8bc2b31fda50dc2e56233ad",
-  "blend_sha256": "8dbbb5c6846b3206cf227dcd59ebdc6a7e2ffb58e76daad8ab194431f2540d7a",
+  "blend_sha256": "f8ed98d3be7595dca0e673f37a2f6948767a4ccf19655defd05c2a2acf3feed1",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "7b5fbc1e72d8159ad78e0bfdb59aacb35d7af7ab872331b17f99ee475a6490ac",
   "character_sha256": "f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7",
@@ -119,12 +119,25 @@
       "reflect_kind": "NONE, ordinary reflectability",
       "overload_damage": 80
     },
+    "grab": {
+      "center": [
+        -32,
+        -36,
+        10
+      ],
+      "radius": 102,
+      "engine_joint": 10,
+      "native_radius_default_size_baked_once": 1.0499999523162842,
+      "meaning": "Actual whole shield-hand surface; native common capture search, no ordinary damage"
+    },
     "default_actor_size": 1.0499999523162842,
     "native_attribute_offset": 1160,
     "spear_maximum_outside_native": -3.0437154615003976,
     "shield_maximum_outside_native": -2.8136583529897052,
     "maximum_boot_delta_native": 1.1361648472873471,
-    "combat_intended_directions_verified": true
+    "combat_intended_directions_verified": true,
+    "grab_maximum_outside_native": -2.518670169159307,
+    "recovery_intended_directions_verified": true
   },
   "animations": {
     "SPEAR_WIND_GROUND": {
@@ -1122,6 +1135,284 @@
           18
         ]
       ]
+    },
+    "USP_GROUND": {
+      "action": "ACHILLES_USP_GROUND",
+      "report": {
+        "action": "ACHILLES_USP_GROUND",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2480,
+        "sha256": "a2f31f3208090241a3eeeea9bee513cc3b6d5b913c2c64b4993c9f07d50447e9",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ]
+    },
+    "USP_AIR": {
+      "action": "ACHILLES_USP_AIR",
+      "report": {
+        "action": "ACHILLES_USP_AIR",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2480,
+        "sha256": "8349f177b05f691de3b6efde621b800950b1d9d68fa026543c8570a09f668a78",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ]
+    },
+    "FALL_SPECIAL": {
+      "action": "ACHILLES_FALL_SPECIAL",
+      "report": {
+        "action": "ACHILLES_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "7903e55c132390643d90ad0dc1e06091f296d154463dc8a64e4c75a9977e7a80",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "END",
+          24
+        ]
+      ]
+    },
+    "LANDING_SPECIAL": {
+      "action": "ACHILLES_LANDING_SPECIAL",
+      "report": {
+        "action": "ACHILLES_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3856,
+        "sha256": "845f5a715becb0ff30ffbd4a958c31465fd778422e4d99543b7040cc106860a9",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          24
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ]
+    },
+    "GRAB": {
+      "action": "ACHILLES_GRAB",
+      "report": {
+        "action": "ACHILLES_GRAB",
+        "source_start": 0.0,
+        "source_end": 22.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 22,
+        "source_duration_ticks": 22.0,
+        "retimed": false,
+        "samples": 23,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3264,
+        "sha256": "047f77d28169d17ed9a62680e40bb4631313f9c7787fd87248ea7b5683929c2a",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          22
+        ],
+        [
+          "SEARCH_ON",
+          6
+        ],
+        [
+          "SEARCH_OFF",
+          10
+        ]
+      ]
+    },
+    "GRAB_PULL": {
+      "action": "ACHILLES_GRAB_PULL",
+      "report": {
+        "action": "ACHILLES_GRAB_PULL",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1180,
+        "sha256": "d93bcbf5b3b61ca29e9a9d4d11ac1a75872d851d18c05937c6e99a8bc1e6fc04",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "END",
+          12
+        ]
+      ]
+    },
+    "GRAB_WAIT": {
+      "action": "ACHILLES_GRAB_WAIT",
+      "report": {
+        "action": "ACHILLES_GRAB_WAIT",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 832,
+        "sha256": "96d2e7dab2dd05cbff701a5973a534cdcba02acd0f2efce534a96f9bac24b613",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "END",
+          24
+        ]
+      ]
+    },
+    "THROW_F": {
+      "action": "ACHILLES_THROW_F",
+      "report": {
+        "action": "ACHILLES_THROW_F",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3100,
+        "sha256": "3c3cc47e976898e3bde73f4d16db03f69a8acef7dafccfc999b530d44105d8f8",
+        "maximum_local_rotation_error_radians": 0.0016916433917444351,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          34
+        ],
+        [
+          "RELEASE",
+          16
+        ]
+      ]
+    },
+    "THROW_B": {
+      "action": "ACHILLES_THROW_B",
+      "report": {
+        "action": "ACHILLES_THROW_B",
+        "source_start": 0.0,
+        "source_end": 36.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 36,
+        "source_duration_ticks": 36.0,
+        "retimed": false,
+        "samples": 37,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3400,
+        "sha256": "66966a5396c708166b401fca41101a8610a663c22b7013d56e040affdfc94853",
+        "maximum_local_rotation_error_radians": 0.0016916433917444351,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          36
+        ],
+        [
+          "RELEASE",
+          18
+        ]
+      ]
     }
   },
   "inherited_native_idle_unchanged": true,
@@ -1516,13 +1807,99 @@
       "windows": []
     }
   },
+  "own_recovery_throws": true,
+  "original_combat_animation_bytes": {
+    "SPEAR_WIND_GROUND": "5faa253855a5ee2984b376c2a34fe7da80f53e2a38dad26eebba7d35f4cbb31b",
+    "SPEAR_WIND_AIR": "eafcb8a8f6cabb5a2d962d90d922c30ebe9e26b203ef2b206143cc7f2814cf33",
+    "SPEAR_HOLD_GROUND": "6eeb6d19f7b770bcaaf8497109e703b90499f001039bea530785e5243889e7a7",
+    "SPEAR_HOLD_AIR": "6551dfc7c00002f6e557ebf1e20b33c3131d52a9f9f68f341f05e5eb017b12c3",
+    "SPEAR_RELEASE_GROUND": "ddec1f80b05e7b53061154bf1088812ee4af63205d55a1e7443bb4feed97894a",
+    "SPEAR_RELEASE_AIR": "f2ec00721ca7bbc233e4181a7705aa539b5b66a130be9aa298099fd720fbf45c",
+    "SHIELD_GROUND": "94425a09caab0a931f1d8c808126f4c50531874b7726a054b97fc925951cc555",
+    "SHIELD_AIR": "49cce30bd86efcd979564f178d27ce3207f76c3d32b5a98f6b289aa67f0b69f8",
+    "SHIELD_REACT_GROUND": "5f400d7d6b4448c0bb17916785ce20dcaa0468ab5a5b01b3d978678f33476ffa",
+    "SHIELD_REACT_AIR": "f4b6f62133435bd2954654a5cb585b0c5d3899e519548fb0b0b8b39e9eb6da67",
+    "JAB_1": "660c662428768288ef8d28a06ea7ccb7ce30d12bbf942df88e32e0bba97c51d2",
+    "JAB_2": "13df8d268e9afb0d41901c186cacb8caa704c76bb99adbe338304a332da8fbd1",
+    "FTILT_HIGH": "83a7174680eb63a2376ec2139cda5f47432725a7df8e3437a118be5bb2cd3ad2",
+    "FTILT": "96de84a0c7fe6236f171c6e877cb2fee9e2d573603e3cbc3de8388b33a2f688c",
+    "FTILT_LOW": "354802b0d0f7518b542ac352d019f67bb0bd2673819f0c5c9f36b52f38430eaa",
+    "UTILT": "cafe0f581d676240dd150014e3c3a0398e0faf6cb4e67489a6296ac3e61ca38e",
+    "DTILT": "583b659eaf0f28d8505af22a33fd4534d7b8ee01f59b6187dda807c2dc4ff231",
+    "FSMASH_HIGH": "9de2d95264e1b6bc158cde4a7a29ab65ec19b4629799663fdc3a0c2268d0288c",
+    "FSMASH": "848397db469348427a1b65d2289efa043284768951e5bfa7c88040ebd965a4b2",
+    "FSMASH_LOW": "12d2da16a175e3a3125cacae7464d0e2794004b58b5591a09af1e100cf11559a",
+    "USMASH": "7c9456d89bbedea0b39cb0e37bfca41bcf045dd3d0a8c51b7e0dc105a566fac7",
+    "DSMASH": "c89fa743b606d8398f0e71979032043782bf7175b8154670d6b459ac701a037b",
+    "NAIR": "98ade92b99c404c03ac8f06c3c7ff8c2656d740e27dddd54f8748729c8ff86e6",
+    "FAIR": "4de5be2fd54418a05c8d67b953a648fb3b290f6994312aac2fd44442d20f2113",
+    "BAIR": "ae8fe52ade7e07ba0e008cb0b4a4b6599ec43108990c2ff0a0128a3411162e7a",
+    "UAIR": "55d6a3df6c4398373c2360fcaf9ade894837313e687c90cf6f0c708c6c617fd9",
+    "DAIR": "db5df38d27a52cbdf1a976493eb087eb903ffa7075bad44d475f7a701ddb5b89",
+    "LANDING_NAIR": "8c2c893623d3b949e57c5120058679ca4c0aa9a4ae3e32607302c1aa97c2613d",
+    "LANDING_FAIR": "cc9b160ba89e2e7ff78dcfa0a6f959111c053b2f5cf72712a644291170c4a0fd",
+    "LANDING_BAIR": "c434337199378cc9725f096f6ca4a4d235b73db6d7675290fc8a055bc5429e16",
+    "LANDING_UAIR": "8c2c893623d3b949e57c5120058679ca4c0aa9a4ae3e32607302c1aa97c2613d",
+    "LANDING_DAIR": "96cd67e9d1eb9c7c31d6aeec9c4cbc5ea982432c9ffcbb6b0bcf510ba8b01bde"
+  },
+  "recovery_throw_contract": {
+    "USP_GROUND": {
+      "duration": 38,
+      "launch": 6,
+      "on": 8,
+      "off": 14
+    },
+    "USP_AIR": {
+      "duration": 38,
+      "launch": 6,
+      "on": 8,
+      "off": 14
+    },
+    "FALL_SPECIAL": {
+      "duration": 24,
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "duration": 24
+    },
+    "GRAB": {
+      "duration": 22,
+      "on": 6,
+      "off": 10
+    },
+    "GRAB_PULL": {
+      "duration": 12
+    },
+    "GRAB_WAIT": {
+      "duration": 24,
+      "loop": true
+    },
+    "THROW_F": {
+      "duration": 34,
+      "release": 16,
+      "damage": 8,
+      "angle": 45,
+      "kbg": 85,
+      "bkb": 45,
+      "direction": 1
+    },
+    "THROW_B": {
+      "duration": 36,
+      "release": 18,
+      "damage": 9,
+      "angle": 45,
+      "kbg": 90,
+      "bkb": 45,
+      "direction": 2
+    }
+  },
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
     "main.bin": "7b5fbc1e72d8159ad78e0bfdb59aacb35d7af7ab872331b17f99ee475a6490ac",
     "character.bin": "f315b7b4fec3b67ee05110e230e18991c0a05309b78c4559500cea52da2791c7",
-    "achilles.blend": "8dbbb5c6846b3206cf227dcd59ebdc6a7e2ffb58e76daad8ab194431f2540d7a",
+    "achilles.blend": "f8ed98d3be7595dca0e673f37a2f6948767a4ccf19655defd05c2a2acf3feed1",
     "moves_data.asm": "ad1b3796cfd914ee6076b2a07bfb864bc903ea18fb289370cd14372d3e0f77c7",
-    "animation_sources.json": "5ae9aad88ad12ffea67a231ea2e336a33cbb5dfceab9765b7357719666c2e067",
+    "animation_sources.json": "35d583eeb0e02b88b4c02e536070a628f930edc134a35728166e2ac6f856b826",
     "main_reqlist.txt": "a6d9d54aee56be4ef8a22299b40a8f58d5716292bbc381eeb87513a50f40d90d",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
     "animations/SPEAR_WIND_GROUND.bin": "5faa253855a5ee2984b376c2a34fe7da80f53e2a38dad26eebba7d35f4cbb31b",
@@ -1557,7 +1934,17 @@
     "animations/LANDING_BAIR.bin": "c434337199378cc9725f096f6ca4a4d235b73db6d7675290fc8a055bc5429e16",
     "animations/LANDING_UAIR.bin": "8c2c893623d3b949e57c5120058679ca4c0aa9a4ae3e32607302c1aa97c2613d",
     "animations/LANDING_DAIR.bin": "96cd67e9d1eb9c7c31d6aeec9c4cbc5ea982432c9ffcbb6b0bcf510ba8b01bde",
+    "animations/USP_GROUND.bin": "a2f31f3208090241a3eeeea9bee513cc3b6d5b913c2c64b4993c9f07d50447e9",
+    "animations/USP_AIR.bin": "8349f177b05f691de3b6efde621b800950b1d9d68fa026543c8570a09f668a78",
+    "animations/FALL_SPECIAL.bin": "7903e55c132390643d90ad0dc1e06091f296d154463dc8a64e4c75a9977e7a80",
+    "animations/LANDING_SPECIAL.bin": "845f5a715becb0ff30ffbd4a958c31465fd778422e4d99543b7040cc106860a9",
+    "animations/GRAB.bin": "047f77d28169d17ed9a62680e40bb4631313f9c7787fd87248ea7b5683929c2a",
+    "animations/GRAB_PULL.bin": "d93bcbf5b3b61ca29e9a9d4d11ac1a75872d851d18c05937c6e99a8bc1e6fc04",
+    "animations/GRAB_WAIT.bin": "96d2e7dab2dd05cbff701a5973a534cdcba02acd0f2efce534a96f9bac24b613",
+    "animations/THROW_F.bin": "3c3cc47e976898e3bde73f4d16db03f69a8acef7dafccfc999b530d44105d8f8",
+    "animations/THROW_B.bin": "66966a5396c708166b401fca41101a8610a663c22b7013d56e040affdfc94853",
     "attacks_data.asm": "809110610f66f7f58f540da268b2a58c4e1f4e310c0becf7853e51e8d1eacab0",
-    "combat_data.asm": "8b640e692b5698a11bf9dfa2e8e658df66a343f79edda81ab3a3c3406913be76"
+    "combat_data.asm": "8b640e692b5698a11bf9dfa2e8e658df66a343f79edda81ab3a3c3406913be76",
+    "recovery_data.asm": "e8ef2fb49555285127f507ee16b5be953e590c95f2a0def9afe63a79f45de12b"
   }
 }

@@ -180,8 +180,11 @@ may proceed in parallel while heavy programs take turns.
   and boot/DMA/CRC pass. The subsequent smash/aerial/landing group is installed
   with32 total clips, all17 earlier clips/body preserved. All22 captured checks,
   34 exact resources and native optional charge/landing/boot checks pass.
-  Physical rising recovery and grabs/throws are next; manual gameplay,
-  remaining kit and presentation remain pending.
+  Physical rising Up B and native grab/forward/back throws are now installed,
+  with41 total clips and the prior32/body/profile exact. Full source/packed
+  review,35 combined captured checks,43 resources and boot/CRC pass. Native
+  attachment ownership and post-SetAir jump handling have explicit regressions.
+  Manual gameplay, remaining kit, source seams and presentation remain pending.
   [Source scout](docs/mythological-fighter-source-scout.md)
   records the archive and provenance. This is a modern mythological-warrior
   interpretation, not a SMITE or Troy game rip.

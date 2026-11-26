@@ -1,7 +1,7 @@
 {
   "schema": "achilles-animation-sources-v1",
   "gameplay": {
-    "mode": "Owned charge/reflector, anger and spear jab/tilt/smash/aerial/landing groups; remaining native Captain motions are compatibility placeholders",
+    "mode": "Owned charge/reflector, anger, spear normals/combat, physical rising spear and native common catch/forward/back throws; remaining inherited motions are compatibility placeholders",
     "custom_action_overrides": {
       "SPEAR_WIND_GROUND": {
         "action": "ACHILLES_SPEAR_WIND_GROUND",
@@ -518,9 +518,154 @@
           ]
         ],
         "duration_ticks": 18
+      },
+      "USP_GROUND": {
+        "action": "ACHILLES_USP_GROUND",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            38
+          ],
+          [
+            "LAUNCH",
+            6
+          ],
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            14
+          ]
+        ],
+        "duration_ticks": 38
+      },
+      "USP_AIR": {
+        "action": "ACHILLES_USP_AIR",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            38
+          ],
+          [
+            "LAUNCH",
+            6
+          ],
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            14
+          ]
+        ],
+        "duration_ticks": 38
+      },
+      "FALL_SPECIAL": {
+        "action": "ACHILLES_FALL_SPECIAL",
+        "loop": true,
+        "markers": [
+          [
+            "END",
+            24
+          ]
+        ],
+        "duration_ticks": 24
+      },
+      "LANDING_SPECIAL": {
+        "action": "ACHILLES_LANDING_SPECIAL",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            24
+          ],
+          [
+            "CONTACT",
+            0
+          ]
+        ],
+        "duration_ticks": 24
+      },
+      "GRAB": {
+        "action": "ACHILLES_GRAB",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            22
+          ],
+          [
+            "SEARCH_ON",
+            6
+          ],
+          [
+            "SEARCH_OFF",
+            10
+          ]
+        ],
+        "duration_ticks": 22
+      },
+      "GRAB_PULL": {
+        "action": "ACHILLES_GRAB_PULL",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            12
+          ]
+        ],
+        "duration_ticks": 12
+      },
+      "GRAB_WAIT": {
+        "action": "ACHILLES_GRAB_WAIT",
+        "loop": true,
+        "markers": [
+          [
+            "END",
+            24
+          ]
+        ],
+        "duration_ticks": 24
+      },
+      "THROW_F": {
+        "action": "ACHILLES_THROW_F",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            34
+          ],
+          [
+            "RELEASE",
+            16
+          ]
+        ],
+        "duration_ticks": 34
+      },
+      "THROW_B": {
+        "action": "ACHILLES_THROW_B",
+        "loop": false,
+        "markers": [
+          [
+            "END",
+            36
+          ],
+          [
+            "RELEASE",
+            18
+          ]
+        ],
+        "duration_ticks": 36
       }
     },
-    "source_game_animations_imported": false
+    "source_game_animations_imported": false,
+    "grab_wait": "Native GrabWait has no animation descriptor; holds exact terminal GRAB_PULL, matching the saved GRAB_WAIT study loop",
+    "recovery_and_throw_preview": "Actor-only FK; native victim attachment and world trajectory checked separately, no source game motion supplied"
   },
   "authored_source_actions": {
     "ACHILLES_ARTICULATION_CHECK": {

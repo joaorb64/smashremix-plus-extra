@@ -2,11 +2,137 @@
 
 The owned Neutral B charging spear, Down B native projectile reflector and
 damage-linked strength/red anger are implemented in the source/runtime group
-below. Source/packed review,22 captured checks,34 exact processed resources
+below. Source/packed review,35 combined captured checks,43 exact processed resources
 and native boot/DMA/CRC checks pass. The baseline ROM below is historical only.
 Spear jabs/tilts/smashes, five aerials and five landing clips are installed.
-Remaining recovery/throws, visual refinement and presentation are subsequent groups.
+Physical rising recovery and native forward/back throws are installed and
+verified offline. Source visual refinement and presentation remain subsequent groups.
 The user operates the emulator; no live gameplay acceptance is claimed.
+
+## Installed recovery and native throws
+
+The new matched group is an original physical rising-spear Up B and ordinary
+native catch/pull/hold/forward/back throws. Source candidate
+`artifacts/achilles/recovery/recovery-v1.blend` has SHA-256
+`f8ed98d3be7595dca0e673f37a2f6948767a4ccf19655defd05c2a2acf3feed1`.
+All32 reviewed native animation files, all33 previous editable Actions,
+actual acquired body/packed textures, original spear/shield, weights and native26
+rest profile remain exact. Nine new actor-only Actions have exact phase matrix
+boundaries (maximum error0) and source grounded foot drift below
+`1.826e-7m`. Victim animation, native attachment and world trajectory are omitted
+from source previews; these are not source-game motions or live gameplay.
+
+- Up B:38ticks, one launch at6, forward14/up60 native velocity, physical spear
+  tip10/shaft6 active8..13, then native helpless with.65drift. Its source landing
+  lasts24ticks. Actual attribute maximum jumps is committed as a byte after
+  every owned SetAir, including prelaunch floor loss; genuine SetGround resets
+  it. No Falcon grab/fire effect or incoming armor is part of this move.
+- Grab:22ticks, native shield-hand capture search6..9; pull12ticks into a held
+  pose. Native GrabWait has no descriptor and holds terminal GrabPull. The saved
+  24tick GRAB_WAIT loop matches that pose and is retained as an editable study;
+  no shared Idle alias is overwritten. Native common timeout/button/stick logic
+  selects only forward/back throws. Forward release16/base8damage, backward
+  release18/base9damage; stronger outgoing anger/staling remains the existing
+  central native path. Both descriptors include a no-damage interrupted-release
+  record. No up/down throw input is added.
+- New grab/pull/throw flags explicitly enable the existing fourth hidden part
+  with `0x10000001`; profile hidden29,parent4,initialize_matrix1 is unchanged.
+  Actual captured native hidden-mask instructions create/eject entry3 only
+  with bit`0x10000000`. Flags1 omit it, and the real CatchPull callback then
+  requests nodeNULL. This is established by the read-only native probe rather
+  than inferred merely from setup bits.
+- A second concrete baseline counterexample executes real native takeover:
+  the old actor retains ThrowF and motion flag2 value1 while native ownership clearing
+  sets catch=NULL. Its subsequent native throw update faults at`0x8014AB6C`,
+  read`0x74`. Character-owned callbacks validate live reciprocal pairs and abort
+  only their own stale state. No global capture or throw patch is added.
+- Victim physics executes the actual native pulled/thrown transform with a
+  synchronous hand-L slot substitution, conditionally restored while the same
+  GObj/FP and temporary slot are still owned. Native damage/release/status
+  loaders run only after restoration. Terminal/skip clocks can release once;
+  a missing release event separates the real pair without damage. Native
+  takeover and KO behavior remains native. Captured lifecycle tests pass;
+  terrain queries and live stage acceptance remain separate boundaries.
+
+Probe evidence is retained under
+`artifacts/achilles/recovery/recovery-v1/native-capture-counterexamples.json`
+and `native-capture-probe-4.{stdout,stderr}.log`. It uses the previous frozen
+combat ROM and verifies relevant pinned compiled/stock words match. Earlier
+probe fixtures/logs are retained: one lacked the native delay-slot flag mask
+register; another lacked the actual copied FTAttributes. The corrected probe
+executes native selection/takeover/throw code with explicit allocation,
+status-resource, initial terrain/position and AV boundaries. It never patches
+the ROM or claims emulator acceptance.
+
+The52file matched stage
+`artifacts/achilles/exports/20261126-201448-297637/staged/` is installed after
+review of all five full actor-only sequences and front/side contacts. Source
+GIFs are under `artifacts/achilles/recovery/recovery-v1/`:
+`achilles-recovery-usp-ground-side.gif`, `achilles-recovery-usp-air-side.gif`,
+`achilles-grab-chain-side.gif`, `achilles-recovery-throw-b-side.gif`, and
+`achilles-recovery-landing-special-side.gif`. The grab-chain explicitly includes
+the matching GRAB_WAIT source study; actual native Wait holds terminal Pull.
+
+Actual packed review used the existing deterministic model-files RSP/UV/RGBA16
+reader, cross-checked all2383faces with the strict Achilles display walker,
+verified all16 original texture tiles and decoded all nine contact poses into
+18 front/side images. Evidence is
+`artifacts/achilles/recovery/recovery-v1/packed-review/native-review.json`.
+This is nearest-sampled raw unlit texture/color with a per-pixel Zbuffer,
+not native VI or gameplay. Existing shoulder/armor/body seams remain pending.
+Actual hand-L versus helper29 separation is442..501native units in these poses,
+so the attachment correction is material. Captured native tests also supply the
+full actor TopN translation/facing/scale and a nonzero victim TransN/scale through
+the explicit joint-matrix service boundary; the real native RotateScale/world
+transform executes. No victim mesh/motion is composited in the images. Fresh
+captured callbacks, all43 resources and boot/CRC verification pass below.
+
+First new-group capture `artifacts/achilles/builds/20261126-202919-696628/`
+assembled successfully and passed the prior22 checks. Its new12check suite had
+three fixture failures: zero DObj.anim_speed prevented motion-event progress;
+direct fixture SetStatus retained Grab's flag1 rather than running real native
+ThrowSetStatus; and a stock-only block expectation omitted the existing named
+`DKShared.cargo_hold_fix_2` patch. The corrected fixture executes the actual
+native throw initializer, initializes the real DObj speed and reconstructs only
+that exact existing hook while checking all other native bytes.
+
+The separate read-only `captured-callback-trace.json` and
+`captured-failure-trace-2.{stdout,stderr}.log` retain a real ownership failure:
+replacement of the actor FP during the explicit joint-matrix boundary made a
+late abort clear replacement actor fields184/840. The runtime correction carries
+the original actor FP as a token through native calls and returns without any
+abort/release/status/write when ownership changes, including a same-kind active
+replacement. Pointer restoration still requires the original GObj/FP and exact
+temporary slot. The new regression snapshots the entire replacement FP with
+only its externally supplied reciprocal owner allowed to change. Source/model
+and all41 clips are unchanged. Fresh35 combined captured checks (22 prior plus
+13 recovery/throw checks), resource verification and boot/CRC now pass on the
+fresh capture below. The first capture remains failed validation evidence and
+is not the final candidate.
+
+Final capture is `artifacts/achilles/builds/20261126-203715-210491/`:
+
+- ROM `Achilles-charge-shield.z64`, fighter ID`0x4D`, SHA-256
+  `872b01ee5a920b691c3ac05ae75158b656f52c16f6a7b34876fae8ac3cb5c459`.
+- Matching `symbols.log` SHA-256
+  `824166d3d2c429bc22793558756c3ad7c215f1fd6af4a1ae63a69f2e7164ce76`.
+  Independently verified CIC6103 CRC`AEFFA5F3 / EF1F454A`.
+- Prior22 checks pass in `callbacks.stderr.log`. New13 pass in
+  `recovery-callbacks-loader-corrected.stderr.log`; its JSON records test SHA
+  `1a70d90084fc56b6341416615b04b21eae530b013a8aba13aa32e576e31c76a0`.
+  Original loader-failure logs remain. The corrected loader maps the actual
+  no-command sentinel toNULL; inherited Wait/Fall relative event loading is an
+  explicit boundary. Every own recovery/catch/throw event still executes the
+  actual native parser; unexpected unresolved formats fail.
+- All43 injected resources exactly match the captured processed package;
+  `verification.json` also passes native boot/DMA/heap/CRC. Raw `source-inputs/`,
+  processed `package/`, `File.asm`, build metadata and source/runtime hashes are
+  retained together. Model and all41 clips are unchanged by the token fix.
+- Source discovery46 checks:18 pass,28 capture-only skips. Actual native
+  first0, search window, F/B selection, scale/facing/victim offset, once-only
+  anger/staling damage, terminal/skip/missing release, helper restoration,
+  different/same-kind replacement, takeover/KO and post-SetAir jump byte paths
+  are covered. This remains bounded offline evidence, not live gameplay.
 
 ## Reviewed signature source and matched stage
 
@@ -259,7 +385,7 @@ in 0.106 seconds; appender and assembler succeeded with fresh ROM/log/symbols.
 ## Pending manual and custom gates
 
 The user runs the emulator. Pending checks: selection/spawn, move/turn,
-jump/fall/land, shield/hurt, jabs/tilts/smashes/aerials, inherited specials,
+jump/fall/land, shield/hurt, jabs/tilts/smashes/aerials, owned specials,
 grabs/throws, costume selection, KO/respawn and a complete match. Props follow
 their hand joints under inherited motions; spear hitboxes, charging behavior
 and shield reflection are now owned as described above. Native costume slots share the first
@@ -267,6 +393,6 @@ visual; final menu/stock/name art, announcer/voice/taunt and entrance/victory ar
 pending. No installs, emulator operation or changes to existing fighters were
 performed.
 
-Next develop the physical rising recovery and grabs/throws, then refine source
-joint seams, transitions and presentation. Live spear attacks,
+Next refine the remaining movement/attack placeholders, source joint seams,
+transitions and presentation. Live recovery/capture/release, spear attacks and
 charge/reflection/anger checks remain manual.

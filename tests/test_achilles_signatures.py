@@ -20,6 +20,7 @@ from scripts.achilles.signature_data import TIMINGS,ANGER_MULTIPLIERS,ANGER_COLO
 from scripts.achilles.native_audit import display_triangles,shaft_spheres,worlds,transform
 from scripts.achilles.attack_data import ATTACKS
 from scripts.achilles.combat_data import COMBAT,AERIALS
+from scripts.achilles.recovery_data import RECOVERY
 from scripts.blitz_humanoid.profile import target,chain
 from blitz_mips import CompiledRom,Mips,symbols,float_word,word_float,signed
 
@@ -83,9 +84,9 @@ class AchillesDataTests(unittest.TestCase):
 
     def test_installed_signature_hashes_decoded_actions_and_exact_actual_model(self):
         package=ROOT/'extra_characters/Achilles';manifest=json.loads((package/'source-manifest.json').read_text())
-        if manifest.get('schema') not in ('achilles-signature-source-export-v2','achilles-signature-attacks-source-export-v3','achilles-combat-source-export-v4'):self.skipTest('Reviewed signature stage not yet installed')
+        if manifest.get('schema') not in ('achilles-signature-source-export-v2','achilles-signature-attacks-source-export-v3','achilles-combat-source-export-v4','achilles-recovery-throws-source-export-v5'):self.skipTest('Reviewed signature stage not yet installed')
         for name,digest in manifest['generated_files'].items():self.assertEqual(artifact_digest(name,(package/name).read_bytes()),digest,name)
-        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set())|(set(COMBAT) if manifest.get('own_spear_combat') else set()))
+        self.assertTrue(manifest['original_baseline_model_exact']);self.assertEqual(set(manifest['animations']),set(TIMINGS)|(set(ATTACKS) if manifest.get('own_spear_normals') else set())|(set(COMBAT) if manifest.get('own_spear_combat') else set())|(set(RECOVERY) if manifest.get('own_recovery_throws') else set()))
         profile=json.loads((package/'profile.json').read_text())
         for slot,(duration,markers) in TIMINGS.items():
             data=(package/'animations'/(slot+'.bin')).read_bytes()
