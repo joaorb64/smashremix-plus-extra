@@ -2,6 +2,20 @@
 
 ## Current state
 
+- Mises source v3 is reviewed at corrected full-body/whole-book framing, with
+  exact original suit/face/book/rig/Idle and six new original book/hop motions.
+  v1 packed feet failed (4.48/3.67/16.32native); v2 fixed per-frame plants but
+  portrait previews cropped boots/book, so those images are rejected/preserved.
+  v3 also transports Nair across landing without a model-relative foot hover:
+  maximaNground.6961/Nair.2691/Upstartup.7172/landing.8785native, bound2 unchanged;
+  actual packed book remains covered both facings/Size variants. Thirty source
+  contact PNGs and dense vertex framing guards pass; packed views are running.
+  Source is `artifacts/mises/signatures-20261126/v3/mises-signatures.blend`.
+  `/root/gengar` fixes first-frame0/stale callbacks and native SetAir jump-counter
+  reset before captured runtime work. `/root/mundo` continues Achilles combat:
+  15 source Actions/42file packed stage191655 pass,17 old clips/body remain exact;
+  two-view contact and full motion/native landing/optional-charge review follows.
+  Previous Achilles jab/tilt checkpoint9286336 remains the current verified ROM.
 - Achilles's spear jab/tilt group passes19 captured checks (14native),19 exact
   processed resources and boot/DMA/CRC. Current ROM is
   `artifacts/achilles/builds/20261126-190644-010076/Achilles-charge-shield.z64`,
