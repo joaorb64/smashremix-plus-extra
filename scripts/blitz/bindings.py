@@ -23,7 +23,8 @@ SUPPORT_SLOTS = ('TAUNT', 'DASH', 'RUN_BRAKE', 'TURN', 'TURN_RUN', 'ENTRY',
 SLOTS = (*PHASE1_SLOTS, *MELEE_SLOTS, *SPECIAL_SLOTS, *SUPPORT_SLOTS)
 LOOPS = {'IDLE', 'WALK', 'RUN', 'FALL_SPECIAL', 'CSS', 'CLAP', 'CROUCH_IDLE', 'SHIELD'}
 ANIMATION_SLOTS = {slot: slot in LOOPS for slot in SLOTS}
-OUTPUTS = ('main.bin', 'character.bin', 'model_data.asm', 'moves_data.asm')
+OUTPUTS = ('main.bin', 'character.bin', 'model_data.asm', 'moves_data.asm',
+           'main_reqlist.txt', 'uniforms.bin', 'uniforms_reqlist.txt', 'uniform_data.asm', 'uniforms.json')
 TIMING_FIELDS = {'start', 'end', 'duration_ticks'}
 EVENT_SLOTS = {*MELEE_SLOTS, *SPECIAL_SLOTS} - {'FALL_SPECIAL', 'LANDING_SPECIAL'}
 

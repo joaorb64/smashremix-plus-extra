@@ -208,6 +208,30 @@
       "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/anim/CATCH.WAN",
       "bytes": 740758,
       "sha256": "f3348bef89994c605384e31edf3c26bd00a4146b93ae66b6f20e8e3ec68e875b"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/DOLHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/DOLHLOD.wms",
+      "bytes": 87422,
+      "sha256": "aef844a4fdc12beb7632783f4155abae589633926092d1e3ac87f8791cf49848"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/FORHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/FORHLOD.wms",
+      "bytes": 87422,
+      "sha256": "8682cf131c7b0c13459d77c62b883cb58a5dc08db27afabeefafa30e94edafc8"
+    },
+    {
+      "repository": "nflblitz2000",
+      "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+      "path": "img3d/COWHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/COWHLOD.wms",
+      "bytes": 87422,
+      "sha256": "34df0c5722a4106ae2b863d1bf0c7713cf5d75ec0ccf94956e01c179a143213a"
     }
   ],
   "provenance": "Archived Blitz 2000 arcade assets, not extracted from the N64 ROM.",

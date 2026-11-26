@@ -1,0 +1,12 @@
+blitz-per-actor-uniforms:
+  path: 'src/CharEnvColor.asm'
+  line:
+    - 'lli     t9, Character.id.BLITZ'
+    - 'bne     t2, t9, pc() + 16'
+    - 'nop'
+    - 'j       BlitzUniforms.render_update_'
+    - 'nop'
+  prefix: "\t\t"
+  suffix: "\n\t\t"
+  type: AfterFirst
+  where: '.*lw      t2, 0x0008\(s8\)              // t2 = char_id'

@@ -75,4 +75,5 @@ ${CHARACTER}
 014E native donor resource
 014E native donor resource
 014E native donor resource
+${FILE_6}
 END OF REQ LIST

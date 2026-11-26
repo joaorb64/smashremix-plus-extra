@@ -53,7 +53,7 @@ def main():
         expected_url = f"https://raw.githubusercontent.com/historicalsource/{entry['repository']}/{entry['revision']}/{entry['path']}"
         if entry["url"] != expected_url or len(entry["revision"]) != 40 or len(entry["sha256"]) != 64:
             raise ValueError("Source lock must pin an exact historicalsource revision and SHA256")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         paths = list(executor.map(lambda entry: fetch_entry(entry, args.output, args.verify_only, args.refresh), lock["files"]))
     if not args.verify_only:
         (args.output / "manifest.json").write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")

@@ -51,6 +51,8 @@ class PresentationTests(unittest.TestCase):
             reports = [prepare(render, root/f"package-{index}", root/f"output-{index}")
                        for index in range(2)]
             self.assertEqual(reports[0]["assets"], reports[1]["assets"])
+            self.assertTrue(reports[0]['identity']['custom_costume_variants'])
+            self.assertEqual(len(reports[0]['identity']['team_costumes']),4)
             package = root/"package-0"
             for name, size in NATIVE_SIZES.items():
                 with Image.open(package/name) as output:

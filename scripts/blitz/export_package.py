@@ -59,6 +59,12 @@ def main():
         files['main.bin'],files['shield_pose.bin'],shield_report = build_shield_pose(
             profile,args.donor_dir,files['animations/SHIELD.bin'],files['main.bin'])
         model_report['shield_pose'] = shield_report
+    from scripts.blitz.uniform_scene import collect_costumes
+    from scripts.blitz.uniforms import build_uniforms
+    files['main.bin'],files['uniforms.bin'],files['main_reqlist.txt'],files['uniforms_reqlist.txt'],files['uniform_data.asm'],uniform_report = build_uniforms(
+        profile,files['main.bin'],model_data,model_report,collect_costumes(),animations)
+    files['uniforms.json']=(json.dumps(uniform_report,indent=2)+'\n').encode('utf-8')
+    model_report['uniforms']=uniform_report
     model_report['main_sha256'] = sha256(files['main.bin'])
     files['model_data.asm'] = build_model_data(profile,model_report)
     files['moves_data.asm'] = build_move_data(animations,model_report)

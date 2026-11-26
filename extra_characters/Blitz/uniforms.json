@@ -1,0 +1,365 @@
+{
+  "schema": "blitz-uniforms-v1",
+  "bytes": 203776,
+  "sha256": "69327c924878c2bfdc01eea76fb6a6a3ca44600d92acc830945dd8ddc3873ae1",
+  "internal_head": 4,
+  "external_head": 28,
+  "internal_fields": 147,
+  "external_fields": 291,
+  "table_offset": 64,
+  "costume_stride": 64,
+  "joints": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12,
+    16,
+    17,
+    19,
+    21,
+    22,
+    24
+  ],
+  "teams": [
+    "Chicago Bears",
+    "Miami Dolphins",
+    "San Francisco 49ers",
+    "Dallas Cowboys"
+  ],
+  "variants": {
+    "0:1": 320,
+    "0:2": 1744,
+    "0:4": 2632,
+    "0:5": 3432,
+    "0:6": 4208,
+    "0:8": 4632,
+    "0:10": 7016,
+    "0:11": 7816,
+    "0:12": 8592,
+    "0:16": 9016,
+    "0:17": 10512,
+    "0:19": 11240,
+    "0:21": 11656,
+    "0:22": 13152,
+    "0:24": 13880,
+    "0:held": 14296,
+    "1:1": 14320,
+    "1:2": 28032,
+    "1:4": 33016,
+    "1:5": 37912,
+    "1:6": 38688,
+    "1:8": 39112,
+    "1:10": 57880,
+    "1:11": 58680,
+    "1:12": 59456,
+    "1:16": 59880,
+    "1:17": 69568,
+    "1:19": 74392,
+    "1:21": 74808,
+    "1:22": 76304,
+    "1:24": 77032,
+    "1:held": 77448,
+    "2:1": 77472,
+    "2:2": 91184,
+    "2:4": 96168,
+    "2:5": 101064,
+    "2:6": 101840,
+    "2:8": 102264,
+    "2:10": 121032,
+    "2:11": 121832,
+    "2:12": 122608,
+    "2:16": 123032,
+    "2:17": 132720,
+    "2:19": 137544,
+    "2:21": 137960,
+    "2:22": 139456,
+    "2:24": 140184,
+    "2:held": 140600,
+    "3:1": 140624,
+    "3:2": 154336,
+    "3:4": 159320,
+    "3:5": 164216,
+    "3:6": 164992,
+    "3:8": 165416,
+    "3:10": 184184,
+    "3:11": 184984,
+    "3:12": 185760,
+    "3:16": 186184,
+    "3:17": 195872,
+    "3:19": 200696,
+    "3:21": 201112,
+    "3:22": 202608,
+    "3:24": 203336,
+    "3:held": 203752
+  },
+  "textures": [
+    {
+      "offset": 15744,
+      "bytes": 4096,
+      "sha256": "0a0c43c30c7c6cdb1060fb27c472b5d25ad3dd708340f2b60e74e8c4439569de",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 19840,
+      "bytes": 4096,
+      "sha256": "0411f958c3a815e077ca3f6a47d2fea8b54cfbafd5c5711d4d7f59fd4559f15e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 23936,
+      "bytes": 4096,
+      "sha256": "df6cba9e1e42f3bc0583ed281c46e63882bfd45fd59c09732e43f07ce927d058",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 28920,
+      "bytes": 4096,
+      "sha256": "73589ab6876d3c65979c4ddd398deb4713d28e9b5434b6bd97f4448666179c61",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 33816,
+      "bytes": 4096,
+      "sha256": "836b1f9da7104ddd9381defbcdb9a9394caac869a0d3902ec16147b8f2593afd",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 41496,
+      "bytes": 4096,
+      "sha256": "c1fcac9b3d484bc05e9fa66eb1bbebfb4c3a052be22ca81a197a0d7f97f0d218",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 45592,
+      "bytes": 4096,
+      "sha256": "7dd94cd47757c9e676c65c5914134f1d5ef007f4320d952cca2f2510d63aeadc",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 49688,
+      "bytes": 4096,
+      "sha256": "535d6071ec02ca56a42ac9c2d8e21221112654a2cf14416115986036f8a4463c",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 53784,
+      "bytes": 4096,
+      "sha256": "58a1d00a2a745b0aee58663934d178e9c14339195c4e015851bc455d87c50b56",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 61376,
+      "bytes": 4096,
+      "sha256": "bef14c67e29c9c87de3dd282d4a116b1a2d029c64ecef4e8a96b7d55935d9963",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 65472,
+      "bytes": 4096,
+      "sha256": "98f66e2c67ca72eaebfb8608d8e67f491cce70e280691965357858e255527dbd",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 70296,
+      "bytes": 4096,
+      "sha256": "1cfaa49a6105ddd244dcc3e61a545451c2b9ccba3ba6c2ccf9d45d38bd397582",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 78896,
+      "bytes": 4096,
+      "sha256": "8be17b41e95b8735dd0701c4617564e32d03fc9b5dfe24934608d21e47759c97",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 82992,
+      "bytes": 4096,
+      "sha256": "e9552854ae4796bd9facf6f8221f9060657ae829f884e59e5b4a699ed745db4c",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 87088,
+      "bytes": 4096,
+      "sha256": "be60d23f5b05357df9ed50eadc5f0c143601eea526addd104848bc69746f9bbd",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 92072,
+      "bytes": 4096,
+      "sha256": "b951aa5675605415520bebbc2eb4a675d09a918771d7f6e4d4b624a247483e44",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 96968,
+      "bytes": 4096,
+      "sha256": "2f2a9e884c2b299c0e5959a16963dd2d844e68713e33408aa7373937117acf8f",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 104648,
+      "bytes": 4096,
+      "sha256": "8e2e13645ae1bff2552e2d92ffdd151eeb1d7bc91834c0ce032d5b98d05623ea",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 108744,
+      "bytes": 4096,
+      "sha256": "ce8ab2e3021675fe3c0b3d5c4c719fd282f2836c296a2b704ce4bebaec4b0c56",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 112840,
+      "bytes": 4096,
+      "sha256": "e1cb2d9ece6e1a36545050d8b4c06704edf3e420a1153a6da0a4d382c20f2cfe",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 116936,
+      "bytes": 4096,
+      "sha256": "89f8dc434c2ca40aec237629bc0828828a2a180851603c9e7add2aa4fd4f7ee6",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 124528,
+      "bytes": 4096,
+      "sha256": "de2a089156fa60368d5a3b4a097a350b3df181d1942aafca7fa0cbcd146e8135",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 128624,
+      "bytes": 4096,
+      "sha256": "6824a6a2e114d8b29a8c492b503af3e68c8e550f8da6b3e5217ed2e5aa1a4a29",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 133448,
+      "bytes": 4096,
+      "sha256": "7e09e257f0299fec98505f511db3a4279bcd04967d217d219e8e3693e344175e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 142048,
+      "bytes": 4096,
+      "sha256": "c72e79b26319a1ed4ae80b34394b79890bc6932688094ffaa5d2e2c9dd0f519e",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 146144,
+      "bytes": 4096,
+      "sha256": "6daf8ad3ea34d3bac0896ecb9356a7bae0706d397b216d0e87265e340676f14b",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 150240,
+      "bytes": 4096,
+      "sha256": "514c8801347a3b8a307cf4c0978d6a6f779f9292e6bd9b426f00c2e006308821",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 155224,
+      "bytes": 4096,
+      "sha256": "5c0553ff1caf1666b67a8a1f30d24e66da3d1b5c0b489c729070a54f4b2fc293",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 160120,
+      "bytes": 4096,
+      "sha256": "d23c07b63bc95e23f687c62111a13e091066753997f66779a648cd784aed6674",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 167800,
+      "bytes": 4096,
+      "sha256": "29487af004087e7143916df43785b42582591a75aa7d0a579d22ff544a642040",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 171896,
+      "bytes": 4096,
+      "sha256": "f84e1ebf00d78eedf89bef609e0a74708d3affefdc128e3768c136470622f55b",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 175992,
+      "bytes": 4096,
+      "sha256": "c0ac752ada95db73e7366a90a3cced6f6fd27bee33c7042c002360295ca5c8d8",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 180088,
+      "bytes": 4096,
+      "sha256": "a6e17aa3dc1986c5761a60cbe1cc6948dc6258b0f68fe89d7b0061f15d29abf6",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 187680,
+      "bytes": 4096,
+      "sha256": "c9127398b1d820c5fb500c59b732e01d318097befe8e375037a34d751ad1fd27",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 191776,
+      "bytes": 4096,
+      "sha256": "923cf7528dbe6c5e099e4f7a004b3b03f159aec26e126e8cf011293b3e6c44ea",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "offset": 196600,
+      "bytes": 4096,
+      "sha256": "74975e435181f9606706b32ec7257bec749c260b576bbfc34b93f62992b3c264",
+      "width": 64,
+      "height": 32
+    }
+  ],
+  "constants": {
+    "ATTRIBUTES_DEPENDENCY": 840,
+    "COSTUME_COUNT": 4,
+    "JOINT_COUNT": 15,
+    "COSTUME_SHIFT": 6,
+    "HELD_OFFSET": 60,
+    "BALL_SHOW_BITS": 1073741824,
+    "BALL_RELEASE_BITS": 1094713344
+  },
+  "canonical_model_sha256": "6177c2b0e2d0f29e1794a5ff47264d070bff6f3126fb12012804439948f9a2fe",
+  "geometry_and_actions_unchanged": true
+}

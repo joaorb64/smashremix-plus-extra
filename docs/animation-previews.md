@@ -29,6 +29,15 @@ preserved. These are restrained rotation changes in six leg tracks across 19
 locomotion clips, with a matched editable Action library. No attack, root,
 upper-body or physics changes are included. Gameplay feel remains untested.
 
+## Blitz four-team uniform lineup
+
+`artifacts/blitz/uniforms-20261126/lineup/team-uniform-lineup.png` shows Bears,
+Dolphins, 49ers and Cowboys from the front and side. The parent inspected all
+eight fitted views and the raw `uniform-source-atlases.png`: these are actual
+pinned arcade HLOD pixels/logos, including the 49ers' light arcade pants, not
+modern-uniform replicas. Geometry, rig and 86 saved Actions are unchanged.
+This static source review does not establish live costume/menu acceptance.
+
 ## Dr. Mundo bonesaw and medicine channel
 
 `artifacts/drmundo/previews/signatures/mundo-bonesaw.gif` (24 frames) and

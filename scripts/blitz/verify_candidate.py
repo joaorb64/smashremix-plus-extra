@@ -40,6 +40,7 @@ def main():
         ('installation', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_blitz_pipeline.py', '-v']),
         ('native-format', ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_blitz_humanoid_*.py', '-v']),
         ('presentation', ['-m', 'unittest', 'discover', '-s', 'scripts/blitz', '-p', 'test_presentation.py', '-v']),
+        ('team-uniforms', ['-m','unittest','tests.test_blitz_uniforms','tests.test_blitz_uniform_runtime','-v']),
         ('compiled-resources', ['scripts/blitz/validate_rom.py', '--rom', str(rom), '--symbols', str(symbols),
             '--export-report', str(report_path), '--processed-package', build['processed_package'],
             '--require-identity', '--output-dir', str(output/'resources')]),

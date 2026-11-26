@@ -165,6 +165,7 @@ def main():
     parser.add_argument("--samples", type=int, default=4)
     parser.add_argument("--profile", type=Path, default=ROOT/"extra_characters/Blitz/profile.json")
     parser.add_argument("--sheet", action="store_true")
+    parser.add_argument("--costume",type=int,default=0,choices=range(4),help="Saved team material set0..3")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     if args.frame_step < 1 or min(args.width, args.height, args.samples) < 1:
         raise ValueError("Frame step, output dimensions and samples must be positive")
@@ -182,6 +183,8 @@ def main():
     profile = load_profile(args.profile)
     if bpy.context.object and bpy.context.object.mode != "OBJECT":
         bpy.ops.object.mode_set(mode="OBJECT")
+    from scripts.blitz.uniform_scene import apply_costume
+    selected_team=apply_costume(args.costume)
     prepare_materials()
     scene.render.engine, scene.cycles.device, scene.cycles.samples = "CYCLES", "CPU", args.samples
     scene.render.resolution_x, scene.render.resolution_y = args.width, args.height
@@ -232,7 +235,7 @@ def main():
                 bpy.ops.render.render(write_still=True)
                 record = dict(slot=slot, action=action.name, frame=frame, facing=facing,
                               presentation=presentation, image=str(image_path),
-                              measured_pose=measure_pose(rig, profile))
+                              measured_pose=measure_pose(rig, profile),costume=args.costume,team=selected_team)
                 records.append(record)
                 group.append(record)
             if args.sheet and not args.contact_only:
@@ -245,7 +248,7 @@ def main():
         raise AssertionError("Preview changed the canonical source")
     (args.output_dir/"preview-manifest.json").write_text(json.dumps(dict(
         source=str(source), source_sha256=source_hash, source_saved=False,
-        native_particle_effects=False, gameplay_physics=False, records=records), indent=2)+"\n")
+        native_particle_effects=False, gameplay_physics=False,costume=args.costume,team=selected_team, records=records), indent=2)+"\n")
 
 
 if __name__ == "__main__":

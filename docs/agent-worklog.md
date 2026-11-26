@@ -10,8 +10,9 @@
   and is rolling immediately to Rodman's basketball/dunk pass.
   `/root/gengar` completed the extra red Lick structure correction and preview;
   its restrained leg/locomotion pass and full build are also verified. That
-  worker now owns Blitz's four requested team uniforms. Coordinator owns
-  reviewed builds and shared integration while both new worker passes continue.
+  worker completed Blitz's reviewed team-uniform source pass and is rolling
+  to Boris kick preview proposals. Coordinator handles the pending full Blitz
+  build/validation and shared integration while both worker passes continue.
   Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
   will roll to the next actionable pass after review/checkpoint. Questions on
   Lick's upward target and permission to choose punch/kick slots are pending;
@@ -67,6 +68,22 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+Blitz's four requested team costumes use exact pinned arcade BEA/DOL/FOR/COW
+HLOD source textures. Parent inspected raw atlases and all four front/side
+fitted variants. The scene adds packed team materials while preserving all
+three meshes, native rig and 86 Actions; the canonical model and 73 animation
+binaries remain exact. Immutable `uniforms.bin` is 203,776 bytes with validated
+147 internal/291 external relocations. The actor selector handles each costume,
+held hand/football phase, invalid indices and per-actor isolation. Four native
+stock palettes and bounded CSS/team routes are installed. Nineteen focused
+uniform/compiled-selector/transactional/identity checks pass, including both
+orders of the optional Gengar render hook. All 29 pinned source files verify
+locally; three missing original motion files were fetched with their existing
+hashes, no dependency installation. Full matched export/scoped build is running
+under the coordinator; ROM/captured validation remains explicitly pending.
+See extra_characters/Blitz/UNIFORMS.md. The free worker moves to Boris kick
+proposals without changing installed gameplay before the pending clarification.
 
 DrMundo's signature mechanics and saved Actions are complete offline: Neutral B
 throws the actual-source native bonesaw (117 faces, world-plane/facing aligned,
@@ -163,8 +180,9 @@ signature moves are not represented as completed donor defaults.
   Editable actual-source conversion and matched native export are complete:
   2,130 triangles, 169,816-byte model. Six checks pass; the scoped ROM, source
   hashes and captured CIC6103 checksum are verified. See
-  docs/drmundo-validation.md. Rough anatomy/seams/clothing, manual gameplay and
-  custom bonesaw/regeneration/acting remain pending.
+  docs/drmundo-validation.md. Signature bonesaw/regeneration and owned Actions
+  are now complete offline at `edf8a5a`, with the newer build/preview evidence
+  above. Anatomy/seams/clothing, manual gameplay, further kit and acting remain.
 - Zangief: actual OBJ/MTL/BMP archive acquired and extracted from CadNav. Source
   page/readme and hashes retained; exact game/ripper remain unverified. Native
   conversion and idle are exported: 1,894 triangles, 125,728-byte model. Six
@@ -230,8 +248,9 @@ Checked extra_characters/Skellington/audio_sources.json: battle voice clips
 come from Kingdom Hearts (PS2); the name announcement uses synthetic Microsoft
 Mark speech. No voice replacement was requested.
 
-The existing four character asset packages have not been changed by these new
-first-pass packages and scoped-build repairs.
+The original first-pass packages/scoped-build repair left the existing four
+packages unchanged. The November 26 queue has since refined Gengar's Lick
+surface and locomotion, and is adding the requested Blitz uniforms.
 
 ## Next action
 
@@ -240,16 +259,18 @@ Neutral B, contact/miss/shield, interruption and lifecycle checks are next for
 live acceptance. Both rejected procedural bodies have been replaced; the sourced
 meshes and preserved moves are exported as matched sets.
 
-Agent work: continue the rolling two-worker queue while those manual checks
-remain pending. Dr. Mundo's bonesaw/regeneration is next in the new-roster
-custom-move order; Gengar's extra red Lick structure is a concrete independent
-existing-fighter visual fix. Claim disjoint tasks, check prior job ownership,
-then keep refilling slots with ready work from the two lists.
-Preserve clear source/proxy labels and
-distinguish pending iconic mechanics from inherited baseline behavior. Keep
-expensive programs serialized. Existing-fighter fixes remain in their priority
-file; Gengar's extra red Lick structure is a concrete visual bug, while who should
-move upward needs clarification before that separate change.
+Agent work: active workers now own Blitz's actual arcade team uniforms and
+Rodman's basketball/dunk mechanics. Gengar's Lick and leg refinements and
+DrMundo's bonesaw/regeneration are checkpointed (Lick `1b74e3d`, movement source
+`a948090`, movement build `c4bab76`, Mundo `edf8a5a`). Refill the next free
+new-fighter slot with Zangief's SPD/lariat, then the remaining list in order.
+For existing fighters, finish Blitz's uniform integration and then investigate
+Boris kick proposals and Skellington's curled-hill entrance feasibility. The
+pending Lick upward target and A-move slot questions are not authorization for
+ambiguous gameplay changes; clear independent work continues. Preserve explicit
+source/proxy labels, matched source/export sets and manual gates. Continue
+subsequent kit/animation/visual/presentation passes after signature mechanics;
+no baseline or single build closes the remaining development work.
 
 For each implemented task, add changed files, verification, source commit,
 remaining manual checks, and the next action here. Keep verbose logs and

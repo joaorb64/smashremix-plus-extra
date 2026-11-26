@@ -1,0 +1,41 @@
+{
+  "revision": "89f840d58d152a2a9f230cb8d0cdffbd554c8ded",
+  "files": [
+    {
+      "path": "teamdata.c",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/teamdata.c",
+      "bytes": 119063,
+      "sha256": "62c6d07230185ed57dc8ecbe36214dfd7dce2b93a8b2e4a13c626ec25b9bb0e0"
+    },
+    {
+      "path": "include/TeamData.h",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/include/TeamData.h",
+      "bytes": 131,
+      "sha256": "9d0aa46a7b126ce512dbc1c25ee254e199518c391722b5d6af7590fcf9e269ff"
+    },
+    {
+      "path": "img3d/BEAHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/BEAHLOD.wms",
+      "bytes": 87422,
+      "sha256": "0324eed094da779271cc4db812db966c3ea02d58519320cb2e1deb940e1a45a8"
+    },
+    {
+      "path": "img3d/DOLHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/DOLHLOD.wms",
+      "bytes": 87422,
+      "sha256": "aef844a4fdc12beb7632783f4155abae589633926092d1e3ac87f8791cf49848"
+    },
+    {
+      "path": "img3d/FORHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/FORHLOD.wms",
+      "bytes": 87422,
+      "sha256": "8682cf131c7b0c13459d77c62b883cb58a5dc08db27afabeefafa30e94edafc8"
+    },
+    {
+      "path": "img3d/COWHLOD.wms",
+      "url": "https://raw.githubusercontent.com/historicalsource/nflblitz2000/89f840d58d152a2a9f230cb8d0cdffbd554c8ded/img3d/COWHLOD.wms",
+      "bytes": 87422,
+      "sha256": "34df0c5722a4106ae2b863d1bf0c7713cf5d75ec0ccf94956e01c179a143213a"
+    }
+  ]
+}

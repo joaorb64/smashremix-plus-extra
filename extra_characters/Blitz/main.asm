@@ -26,6 +26,12 @@ include "./BlitzUSP.asm"
 include "./BlitzFootball.asm"
 include "./BlitzVisuals.asm"
 include "./BlitzPresentation.asm"
+include "./BlitzUniforms.asm"
+// Explicit four-team selection and team-mode routes keep native Falcon's
+// inherited4/5/6 costume indices away from the four stock-palette array.
+Character.set_default_costumes(Character.id.BLITZ, 0, 1, 2, 3, 2, 0, 1)
+Teams.add_team_costume(YELLOW, BLITZ, 2)
+Character.set_costume_shield_colors(BLITZ, BLUE, TURQUOISE, RED, WHITE, BLUE, TURQUOISE, RED, WHITE)
 
 Character.edit_action_parameters(BLITZ, 0xE4, File.BLITZ_ANIM_NSP_GROUND, BlitzMovesData.NSP_moveset, 0x1)
 Character.edit_action(BLITZ, 0xE4, 0x12, BlitzSpecial.main_, 0, BlitzSpecial.physics_, BlitzSpecial.collision_)

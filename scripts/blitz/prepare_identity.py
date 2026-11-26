@@ -22,7 +22,8 @@ from smashremix_extra.character.gen_nameplate import generate_1p_name_image, gen
 
 PACKAGE = ROOT / "extra_characters/Blitz"
 NATIVE_SIZES = {"portrait.png": (32, 32), "portrait_flash.png": (32, 32),
-                "stock_icon_0.png": (8, 10), "nameplate.png": (72, 16),
+                "stock_icon_0.png": (8, 10), "stock_icon_1.png": (8, 10),
+                "stock_icon_2.png": (8, 10), "stock_icon_3.png": (8, 10), "nameplate.png": (72, 16),
                 "series_logo.png": (64, 48)}
 
 
@@ -36,13 +37,22 @@ def native_rgba(image):
     return result
 
 
-def helmet_icon():
+def helmet_icon(team=0):
     # Face right. An orange crown stripe and pale cage survive the native scale.
     rows = ("..rroo..", ".rnnnor.", "rnnnnnor", "rnbnnnor", "rnnnnbff",
             "rnnnff.f", ".rnnff.f", "..rn.fff", "..rn.ff.", "...rr...")
     palette = {".": (0, 0, 0, 0), "n": (24, 41, 66, 255),
                "r": (99, 123, 148, 255), "b": (66, 90, 123, 255), "o": (231, 82, 24, 255),
                "f": (214, 222, 222, 255)}
+    if team not in range(4):
+        raise ValueError('Blitz stock icons support the four saved team costumes')
+    # Same authored silhouette/CI4 texel indices, distinct native team palettes.
+    if team == 1:
+        palette.update(n=(239,247,247,255),r=(66,156,156,255),b=(0,115,123,255),o=(239,90,24,255))
+    elif team == 2:
+        palette.update(n=(198,156,82,255),r=(123,90,41,255),b=(173,24,33,255),o=(222,41,41,255))
+    elif team == 3:
+        palette.update(n=(181,198,206,255),r=(107,132,156,255),b=(24,49,99,255),o=(41,66,115,255))
     image = Image.new("RGBA", (8, 10))
     image.putdata([palette[code] for row in rows for code in row])
     return native_rgba(image)
@@ -123,7 +133,7 @@ def prepare(render, package, output_dir):
     flash.putdata([tuple(round(channel*.4+255*.6) for channel in pixel[:3]) + (255,)
                    if pixel[3] else pixel for pixel in portrait.get_flattened_data()])
     native_rgba(flash).save(package/"portrait_flash.png")
-    helmet_icon().save(package/"stock_icon_0.png")
+    for costume in range(4):helmet_icon(costume).save(package/f"stock_icon_{costume}.png")
     generate_css_nameplate("BLITZ", str(package/"nameplate.png"))
     visible_width = generate_1p_name_image("Blitz", str(package/"nameplate_singleplayer.png"))
     (package/"series_logo.obj").write_text(football_obj(), encoding="ascii")
@@ -148,9 +158,10 @@ def prepare(render, package, output_dir):
                   renderer_input_sha256=hashlib.sha256(render.read_bytes()).hexdigest(),
                   singleplayer_visible_width=visible_width,
                   logo=dict(logo_info, bytes=len(block)),
-                  identity=dict(name="Blitz", working_uniform="Chicago Bears home example",
-                                final_team_selected=False, custom_costume_variants=False,
-                                stock_palette_fallback="stock_icon_0.png for every costume"),
+                  identity=dict(name="Blitz", working_uniform="Chicago Bears arcade home",
+                                final_team_selected=True, custom_costume_variants=True,
+                                team_costumes=["Chicago Bears","Miami Dolphins","San Francisco 49ers","Dallas Cowboys"],
+                                stock_palettes="Four matching8x10 helmet palettes; shared CI4 silhouette"),
                   evidence="Offline art/export validation; emulator appearance is a separate gate")
     (output_dir/"identity-manifest.json").write_text(json.dumps(report, indent=2)+"\n")
     items = [(title, Image.open(package/name)) for title, name in

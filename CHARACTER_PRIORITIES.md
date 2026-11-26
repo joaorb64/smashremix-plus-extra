@@ -38,6 +38,11 @@ turning every suggestion into a fixed specification.
 
 - [ ] Add alternate team jerseys/colors for the **Chicago Bears**, **Miami
   Dolphins**, **San Francisco 49ers**, and **Dallas Cowboys**.
+  November 26 source pass installs the four exact pinned NFL Blitz 2000 arcade
+  atlas sets, matching stock palettes and valid CSS/team routes. Front/side
+  lineup inspected; 19 focused checks and all 29 source hashes pass. Geometry,
+  rig and 86 Actions are preserved. Full scoped build/validation is underway;
+  manual costume cycling remains pending. See [uniform notes](extra_characters/Blitz/UNIFORMS.md).
 
 ## Boris
 

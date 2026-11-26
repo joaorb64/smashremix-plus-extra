@@ -12,7 +12,8 @@ See [VALIDATION.md](VALIDATION.md) for the captured build and live evidence.
 Blitz selection, match play and individual moves still need live acceptance.
 
 **Blitz** is the NFL Blitz football player package. Its working appearance is a
-dark blue/orange Chicago Bears home uniform, with broad pads and helmet. The
+four saved team uniforms, with broad pads and helmet: Chicago Bears, Miami
+Dolphins, San Francisco 49ers and Dallas Cowboys. The default remains Bears. The
 model and original motions come from the locally archived Blitz 2000 arcade
 source kit; this is not a claim that the original N64 player mesh was extracted.
 The supplied N64 ROM contributes locally inventoried textures, an unnamed
@@ -128,8 +129,8 @@ The CSS portrait is a model-rendered helmet/bust, with a matching flash. The
 stock icon is deliberate 8×10 helmet pixel art. A single original football
 mesh supplies the series silhouette, HUD emblem and player-colored rotating
 results emblem. The native CSS nameplate is `BLITZ`; single-player and results
-use `Blitz`. All use the same identity. The working uniform is not a final
-team/player/costume decision; see [ASSET_NEEDS.md](ASSET_NEEDS.md).
+use `Blitz`. The four requested costumes use actual archived arcade atlases;
+see [UNIFORMS.md](UNIFORMS.md). No specific real player/number is selected.
 
 Render previews explicitly, through the machine-wide heavy-resource lease:
 
@@ -157,8 +158,8 @@ To recreate identity assets after a model revision:
 with nearest-neighbor pixels. `identity-manifest.json` records hashes, sizes,
 native logo measurements and the visible single-player name width. The 1P
 texture is padded to whole eight-byte rows to prevent native texture shearing;
-use its recorded visible width in config when needed. Missing costume stock
-palettes reuse `stock_icon_0.png` until alternate uniforms are authored.
+use its recorded visible width in config when needed. All four saved uniforms
+have matching helmet stock palettes, preserved by routine identity generation.
 
 ## Provenance and remaining inputs
 

@@ -198,6 +198,54 @@ def audit(rom_path, symbols_path, export_report, profile_path, identity_dir, out
 
     main = resource("main.bin", file_ids[0])
     model = resource("character.bin", file_ids[3])
+    uniforms = None
+    if 'uniforms.bin' in report['files']:
+        uniform_data=resource('uniforms.bin',file_ids[5])
+        expected=report['model']['uniforms']
+        if (u32(uniform_data,0),u32(uniform_data,12),u32(uniform_data,16)) != (0x424C5531,4,len(expected['joints'])):
+            raise ValueError('Compiled team uniform header differs')
+        if resources['uniforms.bin']['dependencies'] != [file_ids[3]]*expected['external_fields']:
+            raise ValueError('Team displays do not reference the selected Blitz model')
+        if resources['main.bin']['dependencies'][-1] != file_ids[5]:
+            raise ValueError('Blitz uniforms are not a resident main dependency')
+        dependency=profile['engine']['attribute_offset']+expected['constants']['ATTRIBUTES_DEPENDENCY']
+        if dependency != chain(main,resources['main.bin']['external_chain_head'])[-1] or target(main,dependency)!=0:
+            raise ValueError('Compiled main uniform pointer is stale')
+        for item in expected['textures']:
+            if item['bytes']>4096 or sha(uniform_data[item['offset']:item['offset']+item['bytes']])!=item['sha256']:
+                raise ValueError('Compiled team texture differs from the packed saved source')
+        dispatch=symbol('CharEnvColor.override_env_color_._fix_parts')
+        wrapper=symbols['BlitzUniforms.render_update_']
+        pattern=struct.pack('>5I',0x34190000|fighter_id,0x15590003,0,
+                            0x08000000|((wrapper>>2)&0x3FFFFFF),0)
+        if rom[dispatch:dispatch+128].count(pattern)!=1:
+            raise ValueError('Compiled team renderer dispatch/delay slots differ')
+        costumes=symbol('Character.default_costume.table')+fighter_id*8
+        if rom[costumes:costumes+7]!=bytes((0,1,2,3,2,0,1)):
+            raise ValueError('Compiled CSS/team selectors can escape the four saved uniforms')
+        yellow=symbol('Teams.new_costume_table')+fighter_id
+        if rom[yellow]!=2:
+            raise ValueError('Compiled yellow-team costume does not select a valid saved uniform')
+        if processed_package is None:
+            raise ValueError('Uniform stock verification requires the captured processed package')
+        from smashremix_extra.character.hud_icons import _read_sprite,_read_bitmap,_unpack4
+        sprites=target(main,profile['engine']['attribute_offset']+0x340)
+        stock=_read_sprite(model,target(main,sprites));bitmap=_read_bitmap(model,stock['bitmap'])
+        rows=_unpack4(model[bitmap['buf']:],bitmap['w_img'],bitmap['w'],bitmap['h'])
+        palettes=target(main,sprites+4);stock_reports=[]
+        for costume in range(4):
+            palette=target(main,palettes+costume*4)
+            colors=struct.unpack_from('>16H',model,palette)
+            actual=[colors[index] for row in rows for index in row]
+            with Image.open(processed_package/f'stock_icon_{costume}.png') as source:
+                image=source.convert('RGBA')
+                pixels=[((r>>3)<<11)|((g>>3)<<6)|((b>>3)<<1)|(a>=128) for r,g,b,a in image.get_flattened_data()]
+                if image.size!=(bitmap['w'],bitmap['h']) or actual!=pixels:
+                    raise ValueError('Compiled team stock palette/CI4 layout differs')
+            stock_reports.append(dict(costume=costume,palette_offset=palette,matched=True))
+        uniforms=dict(bytes=len(uniform_data),teams=expected['teams'],textures=len(expected['textures']),
+            stock_palettes=stock_reports,resident_dependency_offset=dependency,
+            actor_render_dispatch='compiled pointer/branch/delay-slot verified')
     animations = {}
     if not set(PHASE1_ACTIONS) <= set(report["bindings"]):
         raise ValueError("Captured export lacks a Phase 1 binding")
@@ -355,7 +403,7 @@ def audit(rom_path, symbols_path, export_report, profile_path, identity_dir, out
                   source_blend_sha256=report["source_blend_sha256"], profile_sha256=sha(profile_path.read_bytes()),
                   fighter_id=fighter_id, rom_file_count=len(table), character_files=list(file_ids),
                   resources=resources, animations=animations, skeleton=skeleton,
-                  model_textures=textures, identity=identity, identity_status="passed" if identity_passed else "incomplete",
+                  model_textures=textures,uniforms=uniforms, identity=identity, identity_status="passed" if identity_passed else "incomplete",
                   provenance=provenance,
                   limitations=["Structural checks do not replace a successful build-input provenance record",
                                "Does not establish live movement/combat/match acceptance",
