@@ -23,6 +23,7 @@ sys.path.insert(0,str(ROOT))
 from scripts.gengar_runtime_layout import CHARACTER, PACKAGE, RUNTIME_BLEND, PARENTS
 from scripts.gengar_figatree_runtime import simulate
 from scripts.gengar_lick import tongue_visible
+from scripts.gengar_tongue_geometry import CAVITY_MATERIAL, source_contract
 
 
 def set_pose(rig,world,context='preview',local=None,values=None):
@@ -76,7 +77,21 @@ def hide_tongue(model,visible=False):
     bm.to_mesh(model.data);bm.free();model.data.update()
 
 
-def setup(scene,model,size,texture_dir=None):
+def hide_mouth_cavity(model):
+    """Mirror presentation.bin's surface selection in this unsaved mesh."""
+    group=model.vertex_groups.get('j15_tongue_base')
+    if group is None: raise ValueError('missing tongue ownership group')
+    owners={v.index for v in model.data.vertices if any(g.group==group.index and g.weight>.5 for g in v.groups)}
+    import bmesh
+    bm=bmesh.new();bm.from_mesh(model.data)
+    remove=[f for f in bm.faces if all(v.index in owners for v in f.verts)
+            and model.data.materials[f.material_index].name.split('.')[0]==f'Texture_{CAVITY_MATERIAL}']
+    if len(remove)!=16: raise ValueError(f'mouth-cavity source contract changed: {len(remove)} faces')
+    bmesh.ops.delete(bm,geom=remove,context='FACES')
+    bm.to_mesh(model.data);bm.free();model.data.update()
+
+
+def setup(scene,model,size,texture_dir=None,native_unlit=False):
     # Headless Eevee crashes in this machine's display driver. A modest CPU
     # Cycles still avoids that GPU dependency and stays within two threads.
     scene.render.engine='CYCLES'
@@ -94,7 +109,7 @@ def setup(scene,model,size,texture_dir=None):
     background.inputs['Color'].default_value=(.8,.82,1.,1.)
     background.inputs['Strength'].default_value=.8
     # Preserve the decoded game palette's saturation at portrait scale.
-    scene.view_settings.view_transform='Standard';scene.view_settings.exposure=.5
+    scene.view_settings.view_transform='Standard';scene.view_settings.exposure=0 if native_unlit else .5
     for material in model.data.materials:
         suffix=material.name.removeprefix('Texture_').split('.')[0]
         if texture_dir is not None:
@@ -113,6 +128,11 @@ def setup(scene,model,size,texture_dir=None):
         if image:
             texture=nodes.new('ShaderNodeTexImage');texture.image=image;texture.interpolation='Closest'
             material.node_tree.links.new(texture.outputs['Color'],bsdf.inputs['Base Color'])
+            if native_unlit:
+                emission=nodes.new('ShaderNodeEmission')
+                emission.inputs['Strength'].default_value=1
+                material.node_tree.links.new(texture.outputs['Color'],emission.inputs['Color'])
+                material.node_tree.links.new(emission.outputs['Emission'],nodes.get('Material Output').inputs['Surface'])
     for obj in list(scene.objects):
         if obj.type in ('CAMERA','LIGHT'): bpy.data.objects.remove(obj,do_unlink=True)
     cam_data=bpy.data.cameras.new('GhostPortraitCamera');cam_data.type='ORTHO'
@@ -213,7 +233,10 @@ def main():
     parser.add_argument('--library',type=Path)
     parser.add_argument('--texture-dir',type=Path,help='decoded costume0 presentation textures for portrait colors')
     parser.add_argument('--no-render',action='store_true',help='write only the editable library; no render-device dependency')
+    parser.add_argument('--native-unlit',action='store_true',help='read-only native color/texture preview without studio shading')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+    source_path=Path(bpy.data.filepath)
+    source_hash=hashlib.sha256(source_path.read_bytes()).hexdigest()
     book=json.loads((PACKAGE/'ghost-pose-book.json').read_text())
     rig=bpy.data.objects['GengarRuntimeRig'];model=bpy.data.objects['GengarArticulated']
     for collection in bpy.data.collections:collection.hide_render=False
@@ -224,11 +247,16 @@ def main():
     if args.no_render:
         if args.library is None: raise ValueError('--no-render requires --library')
         return
+    # Never change or save the authored source. Match the installed native
+    # presentation filter before deriving visible/hidden temporary meshes.
+    source_mesh=model.data
+    model.data=source_mesh.copy()
+    hide_mouth_cavity(model)
     full_mesh=model.data
     model.data=full_mesh.copy()
     hide_tongue(model)
     hidden_mesh=model.data
-    camera,light=setup(bpy.context.scene,model,args.size,args.texture_dir)
+    camera,light=setup(bpy.context.scene,model,args.size,args.texture_dir,args.native_unlit)
     args.output_dir.mkdir(parents=True,exist_ok=True)
     evidence=[]
     camera_framed=False
@@ -260,7 +288,13 @@ def main():
         if not alpha or max(alpha)<=0:raise ValueError(f'Empty transparent render: {target}')
         evidence.append(dict(stem=stem,frame=frame,path=str(target.resolve()),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
                              binary_sha256=hashlib.sha256(data).hexdigest(),exact_binary_pose=True,gameplay_evidence=False,
-                             texture_dir=str(args.texture_dir.resolve()) if args.texture_dir else None,view=args.view))
+                             texture_dir=str(args.texture_dir.resolve()) if args.texture_dir else None,view=args.view,
+                             tongue_surface_filter=source_contract(),
+                             source_scene_sha256=source_hash,
+                             material_preview='native_unlit' if args.native_unlit else 'studio',
+                             presentation_sha256=hashlib.sha256((PACKAGE/'presentation.bin').read_bytes()).hexdigest()))
+    if hashlib.sha256(source_path.read_bytes()).hexdigest()!=source_hash:
+        raise ValueError('preview modified the source scene')
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(evidence,indent=2)+'\n')
 
 

@@ -9,6 +9,11 @@ turning every suggestion into a fixed specification.
 - [ ] **Clean up Down B Lick.** The main tongue is a good starting point, but
   an extra red structure appears from the middle of the face alongside it.
   Find and fix that visual problem while preserving the working part of Lick.
+  November 26 offline correction: omitted the disconnected 16-triangle mouth
+  cavity from the presentation display, retaining the exact 38 tongue triangles.
+  All 145 checks and the scoped 165-resource build audit pass; the corrected
+  packed-animation preview was inspected. User-run gameplay acceptance remains
+  pending. See [Lick evidence](extra_characters/Gengar/LICK_STATUS.md).
 - [ ] **Explore upward movement from Lick.** The user would like the move to
   "knock him up in the air." Clarify whether this means launching the opponent
   upward or lifting Gengar himself before changing physics or knockback.

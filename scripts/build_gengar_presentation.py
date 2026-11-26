@@ -22,6 +22,7 @@ from scripts.gengar_runtime_layout import (
     CHARACTER, CONTRACT, DESCRIPTOR_OFFSET, MATERIALS, PACKAGE, RUNTIME_TEXTURES,
 )
 from scripts.build_gengar_articulated_model import chain, target, SENTINEL
+from scripts.gengar_tongue_geometry import is_mouth_cavity, source_contract
 
 JOINTS = (1, 3, 4, 5, 11, 12, 13, 15, 19, 20, 21, 25, 26, 27)
 EXPRESSIONS = ("grin", "focused", "laugh", "hurt")
@@ -209,6 +210,14 @@ def build() -> tuple[bytes, dict]:
                             external.append(field)
                         elif w0 >> 24 == 0xDE:
                             raise ValueError("unexpected nested canonical display list")
+                        elif w0 >> 24 in (0x05, 0x06) and is_mouth_cavity(joint, material):
+                            # Joint15 includes a disconnected broad mouth
+                            # cavity as well as the actual tongue. Lick's
+                            # stretch pulls that cavity through the face.
+                            # Suppress only its draws in the owned resource.
+                            # Keep command layout, texture/vertex relocation
+                            # fields and the hidden-list/+8 ABI unchanged.
+                            struct.pack_into(">II", data, command, 0xE7000000, 0)
                 output = display_cache[key]
                 field = TABLE + ((costume * 4 + expression) * len(JOINTS) + joint_index) * 4
                 struct.pack_into(">I", data, field, output // 4)
@@ -234,6 +243,7 @@ def build() -> tuple[bytes, dict]:
                     costumes=[dict(id=i, name=n, rgb=f"{c:06X}") for i, (n, c) in enumerate(COSTUMES)],
                     display_lists=len(display_cache), variants=variants,
                     portrait_script="scripts/update_gengar_portraits.py",
+                    tongue_surface_filter=source_contract(),
                     audio_assets_pending=True,
                     effects="existing move effects retained; no new particle emitter")
     return bytes(data), metadata

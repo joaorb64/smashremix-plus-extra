@@ -2,7 +2,18 @@
 
 ## Current state
 
-- Date: November 25, 2026.
+- November 26 queue resumed in coordinator thread
+  `01a2161a-7400-7bb2-b1f7-e4958e19e140`. Git started clean at `0138964`;
+  no prior character worker or Blender/Python/build process was running, and
+  the shared heavy lease has no owner. Two workers claimed disjoint work:
+  `/root/mundo` owns DrMundo mechanics/Actions (bonesaw and regeneration),
+  `/root/gengar` completed the extra red Lick structure correction and preview;
+  its next pass owns Gengar's restrained leg/locomotion animation refinement.
+  Coordinator owns shared notes, heavy jobs, review and commits. Worker slots
+  will roll to the next actionable pass after review/checkpoint. Questions on
+  Lick's upward target and permission to choose punch/kick slots are pending;
+  these do not block the concrete assigned work. InputDelay hashes match.
+- Date: November 26, 2026.
 - Branch: codex/character-consolidation.
 - Standing execution request: keep a rolling pool of at most two workers,
   refill each slot as it becomes free, and continue through actionable fixes,
@@ -53,6 +64,24 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+November 26: Gengar's extra red Lick structure was the disconnected 16-triangle
+mouth cavity sharing tongue joint15. The owned presentation resource suppresses
+only its draw commands (64 TRI2 commands across eight costumes); all other
+presentation bytes and the exact 38-triangle tongue are preserved. Model,
+main, Lick attack/animations and authored scenes match the prior checkpoint.
+All 145 Gengar tests pass; the direct locked-dependency scoped build verifies
+165 injected resources and compiled Lick/flight/presentation. ID `0x4D`, ROM
+`artifacts/gengar-lick-fix-20261126/Gengar-lick-fix.z64`, SHA-256
+`2b4ed90ce24fed5eab7e0d317890a26f5481af03c8b63b0114d195ba3dade8db`;
+verified final CIC6103 `AD63560D D1BFE43C`. The 14-frame side-view GIF/contact
+sheet was inspected: one tongue, full reach/retract, no extra red surface.
+See docs/animation-previews.md and extra_characters/Gengar/LICK_STATUS.md.
+Builds and renders used the lease sequentially. Live acceptance remains manual.
+Next Gengar pass: bounded knee/ankle trailing motion and transitions in the
+19 existing locomotion clips, preserving physics and all combat timing.
+DrMundo signature author/export is also complete; its scoped build/callback
+verification and preview are next before checkpoint.
 
 Recorded eight new fighters in user order: Scorpion, Sub-Zero, Dr. Mundo,
 NBA Hangtime Dennis Rodman, Zangief, Cú Chulainn, Achilles, and Ludwig von Mises.

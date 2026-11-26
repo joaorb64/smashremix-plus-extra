@@ -9,6 +9,16 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+## Gengar Lick surface correction
+
+`artifacts/gengar-lick-fix-20261126/gengar-lick.gif` and its `.sheet.png` show
+14 exact packed-animation poses with the disconnected red mouth-cavity surface
+removed. The retained tongue extends/retracts normally. The fixed side camera
+shows the whole reach and return; source scene, canonical model, animation and
+hitbox bytes are unchanged. The native-unlit contact sheet was inspected.
+The GIF provenance JSON pins every source image; the render manifest also pins
+the source scene and installed presentation resource. Live acceptance is pending.
+
 ## Current sourced ninja previews
 
 - Scorpion: `artifacts/scorpion/mk4-fit/scorpion-mk4-spear-native.gif`, with

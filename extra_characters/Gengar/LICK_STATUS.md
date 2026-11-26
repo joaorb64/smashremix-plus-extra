@@ -59,9 +59,48 @@ ignored action edits or assembly errors. All 165 injected resources and the
 actual compiled lick/flight/presentation paths pass verification; fresh fighter
 ID is `0x4D`. Its CIC6103 header checksum matches the final payload.
 
-Candidate: `artifacts/gengar-lick-20261124/Gengar-lick-candidate.z64`.
+Original candidate (superseded by the surface correction below):
+`artifacts/gengar-lick-20261124/Gengar-lick-candidate.z64`.
 SHA-256: `7234e4584c0eb4c531d716ee8830359ecd1a1c00401a84949fb773e0b47a05a6`.
 Matching ROM, File.asm, assembler logs, proof JSON, exact packed-pose images
 and a slowed GIF are archived together outside source control. The verifier
 follows the compiled attack pointer directly because bass does not list
 `insert` constants as symbol labels.
+
+## November 26: extra red surface correction
+
+The source joint15 contains two disconnected mesh components. The actual
+tongue has 38 triangles using Texture_2/Texture_3. A separate 16-triangle
+dark-red mouth cavity uses Texture_1 and is wider and taller than the tongue.
+Lick's tongue stretch pulled that cavity out through the face, producing the
+extra red structure in the earlier packed-pose preview.
+
+The character-owned presentation generator now omits only the cavity's draw
+commands. Exactly 64 TRI2 commands (eight costumes, 16 cavity triangles each)
+become valid pipe-sync commands; every other presentation byte is unchanged.
+The hidden-list/+8-visible contract, palette tables and relocation fields stay
+identical. This selection also applies whenever the tongue is shown for FAIR.
+The cavity remains preserved in the source model and scenes. The canonical
+model ABI, main resource, Lick attack, both Lick animations, supplied animation
+scene and editable action library remain byte-for-byte unchanged.
+
+All 145 Gengar checks pass. Independent draw-command decoding verifies the
+same 38 exact tongue triangles for every costume/expression combination,
+preserves every triangle in the other 13 body parts, and confirms the original
+two disconnected source components. Compiled per-actor visibility, costume
+isolation, interruption resets and ground/air behavior checks still pass.
+The fresh scoped ROM audit verifies all 165 resources and the compiled
+Lick/flight/presentation paths. No launch physics, damage or timing was changed.
+
+Current candidate: `artifacts/gengar-lick-fix-20261126/Gengar-lick-fix.z64`.
+Fighter ID from this scoped build: `0x4D`.
+SHA-256: `2b4ed90ce24fed5eab7e0d317890a26f5481af03c8b63b0114d195ba3dade8db`.
+Captured CIC6103 checksum: `AD63560D D1BFE43C`.
+The folder retains exact build/resource proof, source preservation hashes and
+the command-level presentation diff. Its preview helper mirrors the same
+surface selection in an unsaved mesh and checks the original scene hash.
+
+Manual acceptance remains pending: inspect ground/air Lick and FAIR from both
+facings, hit/miss/shield, interruption into damage/landing, and costume changes.
+Confirm that the main tongue remains visible and the extra red structure is
+gone. The separate upward-movement idea still needs the target clarified.
