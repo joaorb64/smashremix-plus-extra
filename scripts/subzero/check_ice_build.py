@@ -111,6 +111,15 @@ def main():
         if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256'] or commands!=labels['SubZeroIce.empty_moveset'] or flags!=1:
             raise ValueError('Compiled cast animation/commands differ from authored export')
         routes[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=sha(payload))
+    if manifest.get('own_specials'):
+        for action,slot in ((0xE6,'SLIDE_GROUND'),(0xE7,'SLIDE_AIR_WHIFF'),(0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL')):
+            row=(0x80128DD8+action*20)if action<0xDC else labels['Character.SUBZERO_action_array']+(action-0xDC)*20
+            if action>=0xDC and [rom.word(row+i*4)for i in range(1,5)]!=[labels['SubZeroSpecials.main_'],0,labels['SubZeroSpecials.physics_'],labels['SubZeroSpecials.map_']]:raise ValueError('Compiled physical-special callbacks differ')
+            params=labels['Character.SUBZERO_param_array']+(rom.word(row)>>22)*12
+            file_id,commands,flags=[rom.word(params+i*4)for i in range(3)]
+            payload=bytes(table[file_id].extract('data'))
+            if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroSpecialData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned physical-special source/commands differ: '+slot)
+            routes[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

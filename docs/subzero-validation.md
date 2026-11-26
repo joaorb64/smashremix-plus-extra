@@ -4,6 +4,146 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
+## Physical Slide and rising-palm pass in progress
+
+This pass follows lifecycle checkpoint `ef4160b`. Its source iterations remain
+under ignored `artifacts/subzero/specials/`; the reviewed matched v4 stage is
+installed and its runtime wired. Fresh capture `20261126-214216-883973` passes
+the full38check suite and12resource/Freeze/native boot audit. The actual selected MK4-derived mesh,
+native26 profile/rest rig, UVs, all original material/node defaults and packed
+image pixels, three existing saved Actions and their exact native clips, ice
+bank, cast timing and real Freeze implementation are hard preservation guards.
+This is an original animation/mechanics adaptation, not recovered MK4 motion.
+
+The original [Midway N64 manual, PDF page16](https://manuals.plus/m/fdf59088f98518712a07d4447ed84d47e9838ddd2ebd0df57df71d9e7daca7c6.pdf)
+names Sub-Zero's Slide alongside Ice Blast and Ice Clone. The supplied selected
+MK4 OBJ/MTL/PNG archive has no rig or animation; the MKX Mobile asset remains
+visual guidance only. Public MK4 PC tools/decomp research supplied no verified
+compatible N64 animation. The editable low Slide and rising palm are authored
+here. UpB is an explicitly original Smash recovery choice, with physical damage.
+
+Reversible first defaults:
+
+- DownB: grounded Slide40ticks, launch6 at42 native units/tick in facing-local
+  ground velocity; native ground transfer applies facing/floor angle once,
+  normal ground friction, physical10damage boot window6..17, brake18, ordinary
+  Wait/Fall at40. Air input is a20tick guard/whiff with normal gravity/drift and
+  no hit or launch. Floor loss ends owned Slide speed/contact and enters that
+  finite air whiff; landing returns to ordinary native grounded behavior.
+- UpB: ground/air38ticks, physical9damage raised-palm window8..13, launch6
+  at horizontal13 times facing and vertical60, normal gravity/drift, then native
+  helpless with drift0.65. Actual attribute maximum jumps is stored as a byte
+  after each native SetAir, and on entry. Genuine native landing resets that
+  byte to0 and plays the owned20tick landing. No up/down throw or air Slide is
+  implied.
+- Six source clips: `SLIDE_GROUND`, `SLIDE_AIR_WHIFF`, `USP_GROUND`, `USP_AIR`,
+  `FALL_SPECIAL` (24tick loop) and `LANDING_SPECIAL`. Recovery endpoints match
+  the fall pose; fall/landing first poses match; Slide/whiff/landing finish at
+  unchanged rest. Source studies omit native world translation and gameplay.
+
+v1 save/reload auditing found four original zero-user material datablocks were
+purged by Blender. v2 retains exactly IceEye/LinKueiBlue/NinjaBlack/Skin using
+fake-user metadata; all original nodeless RGBA, node graphs, linked/unlinked
+defaults and image pixels are compared without exceptions. v2's six new clips
+were exact to v1. Source review then required the v3 extended leading heel,
+toe-up Slide and clearly overhead attacking palm. All original art/three clips
+remain exact through these iterations. v3's source direction is accepted; v4
+adds only a smooth sub-millimeter left-ankle clearance correction in the Slide
+transition. The original sole plane is derived from the exact rigid foot cloud
+under toe rotation. The independent packed floor limit remains unchanged.
+
+Rejected stages are retained: `20261126-211350-501944` found16 floor violations,
+worst−2.879394native at Slide3; `20261126-212236-452517` found only Slide ticks2,
+30,34 at−2.0791302/−2.0316184/−2.0181733native, all the original left shin cap
+vertex(208,−11,8). `full-floor-diagnostic.json` records every tested ground pose,
+not just the first failure. The fixed limit remains body floor≥baseline−2native
+and actual sole height change≤2native. Native contact proof uses all741 actual
+packed faces, the actual native attribute size1.05, full decoded bone matrices,
+both facings and optional Size0.7/1/1.3, with hit radius scaled exactly once.
+
+The corrected strict stage is
+`artifacts/subzero/exports/20261126-212824-122615/staged/`, sourced from
+`artifacts/subzero/specials/specials-v4.blend`, SHA-256
+`c27be5294707450bd1fc09dba32980a7ada6b58c2785cfe21502393f8f222504`.
+All19 managed source/export files pass strict validation; all10 original core
+outputs except the deliberately extended scene remain exact. Maximum contact
+outside is−2.6721188native, sole delta1.8568177native, body floor delta−1.8572078.
+Saved/reloaded original full source contracts and the three old native clips
+pass. All12 packed front/side contact views in `native-review/` pass741-face
+identity and32tile payload/dimension proofs; actual SlideSide and UpFront are
+reviewed. The complete Slide study is
+`artifacts/subzero/specials/specials-v4/subzero-slide-ground-side.gif`; the fixed
+camera keeps at least39.9999pixels around evaluated vertices. All five full
+source studies are reviewed: that Slide GIF, `subzero-usp-ground-side.gif`,
+`subzero-usp-air-side.gif`, `subzero-slide-air-whiff-side.gif` and
+`subzero-landing-special-side.gif`. They show actor motion, with native travel
+omitted. The matched19file stage is installed under the shared lease.
+
+The source renderer fits one camera per view over all six complete motions and
+repeated pose order. Every render retains actual evaluated vertex projection
+before/after rendering and must keep at least20pixels of margin. This replaces
+v3's inadequate sampled-pose framing, where the raised palm touched the edge.
+The separate packed review uses actual RSP/UV/RGBA16, all32 exact source tiles,
+741-face identity versus an independent display walker and decoded source FK.
+Neither preview is emulator or native VI/gameplay evidence.
+
+Native boundary research uses the pinned [mpcommon.c](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/572a747d8171137718fad472c5d7473dc7309ffd/src/mp/mpcommon.c)
+and [ftcommonfallspecial.c](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/572a747d8171137718fad472c5d7473dc7309ffd/src/ft/ftcommon/ftcommonfallspecial.c).
+Captured fixtures execute the actual floor/landing/cliff wrappers, with only
+their geometric sweep as a boundary. The real cliff mask chooses landing or
+ledge initialization; ledge animation/status loading remains a stated boundary.
+Native helpless initialization and genuine jump-byte reset still execute.
+The actual [native landing initializer](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/572a747d8171137718fad472c5d7473dc7309ffd/src/ft/ftcommon/ftcommonlanding.c)
+sets the common landing interrupt word explicitly false; direct status entry
+would otherwise retain an unrelated status's value. Ground speed is native
+facing-local; the real ground physics transfer applies facing/floor angle once.
+
+`SubZeroSpecials.asm` is included after the unchanged ice runtime. It uses no armor, ECB
+change, shared effect or ice-element flag. Owned kind/action/phase/callback
+markers reject late callbacks. Native new-status-before-cleanup is honored;
+incoming Hurt/KO velocities are not overwritten, and post-service writes require
+the same original FP. Source/native event timing, actual native reset/parser,
+Size/staling, SetAir/SetGround, finite/lifecycle and native helpless tests are
+prepared for a fresh capture. Geometry services and animation resource loading
+remain explicit test boundaries. Frozen source discovery:38 cases,11passed,
+27captured-only skips (0.409seconds). Fresh captured execution passes all38
+checks in6.781seconds:27native checks and11data/installation checks. The ten
+new native cases execute real physical contact/parser/Size/stale behavior,
+normal ground friction and facing transfer, floor/landing/cliff wrappers,
+SetAir/SetGround byte semantics, native helpless and landing initialization,
+finite/late/foreign/interruption cleanup and post-service FP ownership guards.
+
+Final capture: `artifacts/subzero/builds/20261126-214216-883973/`.
+
+- Scoped fighter ID `0x4D`, ROM `ssb64asm_extra.z64`, SHA-256
+  `b8bfb8faa3573e02420f586c6cade2c020ad4cfa49a15b88970deb9b5dd0d31e`.
+- Matching `logfile.log` SHA-256
+  `6f825875d32474854b10c143c8a3a99654394caad854fcc0495a1b8582352563`.
+  CIC6103 CRC `0009C1AE / EE8A014B`; ROM size65,536,000bytes.
+- `focused-tests.stderr.log`:38/38pass. `ice-verification.json` and
+  `ice-audit.stdout.log` record all12exact processed resources (main/body/nine
+  clips/ice), all32diffuse payloads, full source/HUD comparison, exact nine
+  native animation/command routes, ice residency, captured Freeze hook/texture
+  proof and native boot/DMA/CRC. No resource is substituted from a later build.
+- `source-inputs/`, processed `package/`, `File.asm`, raw ROM and symbols,
+  `freeze-textures.bin`, unit/append/assembly/test/audit logs and `build.json`
+  retain the exact inputs/results. Source manifest SHA-256
+  `40c95b43494ee991ecb489179afb33bcc83ddaab417ac509c7186078bb06697b`;
+  `File.asm` SHA-256
+  `cb5b76c540cf9ef73505dce01566c9edc33cac60a4d93045dcae506eae1cd84c`.
+  The shared Freeze bank SHA-256 in this capture is
+  `c39276465dca5305ebffb8de48f7f4d873f556529d5a8a314e9c6fbe18d57692`.
+- Runtime/code/export/tests are frozen. Source-only documentation changes after
+  capture do not alter any native input. The original selected body/profile,
+  three original clips, ice bank/tuning/Freeze and lifecycle fix remain exact.
+  This capture supersedes the lifecycle-only ROM as the current source match.
+
+After reviewed matched installation, manual gates include low Slide contact and
+hurt vulnerability, walls/edges/slopes/floor loss, both-facing recovery, ledge
+interaction, helpless/landing, interruption/KO/respawn and optional Size. Existing
+ice/freeze/thaw/reflection acceptance remains required. Baseline armor/rigid
+joint seams and remaining A/throws/presentation work remain separate passes.
+
 ## Bounded ice-cast lifecycle correction
 
 This correction is separate from new Slide/recovery tuning. The exact current

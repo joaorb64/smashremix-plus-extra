@@ -18,6 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.blitz_humanoid.profile import read_donor, derive_profile
 from scripts.subzero.ice_move import OUTPUTS
+from scripts.subzero.special_data import SPECIALS,BASELINE_MODEL
 
 PACKAGE=ROOT/'extra_characters/SubZero'
 
@@ -25,18 +26,37 @@ PACKAGE=ROOT/'extra_characters/SubZero'
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def outputs(report):
+    return (*OUTPUTS,*('animations/'+s+'.bin'for s in SPECIALS),'special_data.asm','animation_sources.json','export-manifest.json')if report.get('own_specials')else OUTPUTS
+
+
+def validate(staged):
+    report=json.loads((staged/'report.json').read_text());expected=outputs(report)
+    if set(report['files'])!=set(expected):raise ValueError('Incomplete Sub-Zero matched export set')
+    for name,entry in report['files'].items():
+        p=staged/name
+        if not p.is_file()or len(p.read_bytes())!=entry['bytes']or digest(p)!=entry['sha256']:raise ValueError('Staged Sub-Zero hash mismatch: '+name)
+    if report.get('own_specials'):
+        if digest(PACKAGE/'profile.json')!=report['profile_sha256']or digest(staged/'character.bin')!=BASELINE_MODEL:raise ValueError('Reviewed native profile/actual body changed')
+        if report['source_blend_sha256']!=digest(staged/'subzero.blend'):raise ValueError('Staged source differs')
+        for slot,entry in report['special_authoring']['original_native_bytes'].items():
+            if digest(staged/'animations'/(slot+'.bin'))!=entry:raise ValueError('Original reviewed clip changed')
+        g=report['special_geometry']
+        if g['maximum_contact_outside_native']>0 or g['maximum_sole_height_delta_native']>2 or g['minimum_body_floor_delta_native']< -2 or not g['source_pose_intent_verified']:raise ValueError('Actual packed pose proof failed')
+    return report
+
+
 def install(staged,package):
-    report=json.loads((staged/'report.json').read_text())
-    if set(report['files'])!=set(OUTPUTS):raise ValueError('Incomplete Sub-Zero export set')
+    report=validate(staged);expected=outputs(report)
     for name,record in report['files'].items():
         path=staged/name
         if not path.is_file() or path.stat().st_size!=record['bytes'] or digest(path)!=record['sha256']:
             raise ValueError('Sub-Zero export hash mismatch: '+name)
-    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in OUTPUTS}
+    originals={name:(package/name).read_bytes() if (package/name).is_file() else None for name in expected}
     changed=[]
     temporary_files=[]
     try:
-        for name in OUTPUTS:
+        for name in expected:
             target=package/name;target.parent.mkdir(parents=True,exist_ok=True)
             descriptor,temporary_name=tempfile.mkstemp(prefix=target.name+'.',suffix='.installing',dir=target.parent)
             temporary=Path(temporary_name);temporary_files.append(temporary)
@@ -51,9 +71,9 @@ def install(staged,package):
     finally:
         for temporary in temporary_files:temporary.unlink(missing_ok=True)
     # Preserve per-vertex export evidence in the ignored stage report.
-    manifest=dict(report,model={key:value for key,value in report.get('model',{}).items()
-                                if key!='packed_triangles'})
-    (package/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    if not report.get('own_specials'):
+        manifest=dict(report,model={key:value for key,value in report.get('model',{}).items()if key!='packed_triangles'})
+        (package/'export-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return report
 
 
@@ -65,12 +85,17 @@ def main():
     ap.add_argument('--author-ice-shot',action='store_true',help='Add original cast Actions in a fresh staged source candidate')
     ap.add_argument('--replace-ice-shot',action='store_true',help='Explicitly replace only existing owned ice-shot Actions')
     ap.add_argument('--source-candidate',type=Path,help='Export a separately reviewed fitted source, installing it with the complete matched set')
+    ap.add_argument('--stage-only',action='store_true',help='Export/validate for visual review without installation')
+    ap.add_argument('--install-staged',type=Path,help='Install an already reviewed complete matched stage')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
         raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if args.install_staged:
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot:raise ValueError('Choose stage export or install')
+        staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)
@@ -78,7 +103,7 @@ def main():
     profile_path=PACKAGE/'profile.json'
     if profile_path.exists() and json.loads(profile_path.read_text())!=profile:
         raise ValueError('Native profile changed; do not overwrite an authored skeleton')
-    profile_path.write_text(json.dumps(profile,indent=2)+'\n')
+    if not profile_path.exists():profile_path.write_text(json.dumps(profile,indent=2)+'\n')
     run=ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
     donor=run/'donor';donor.mkdir(parents=True)
     (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
@@ -102,10 +127,10 @@ def main():
                    '--python',str(ROOT/'scripts/subzero/export_package.py'),'--','--donor-dir',str(donor),
                    '--output-dir',str(staged)])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
-    report=install(staged,PACKAGE)
+    report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,
                          model_bytes=report['files']['character.bin']['bytes'],logs=str(run),
-                         status='export_passed_runtime_unverified',signature_ice_shot='implemented_offline_runtime_unverified')))
+                         status='matched_stage_review_pending'if args.stage_only else'export_passed_runtime_unverified',stage=str(staged),signature_ice_shot='implemented_offline_runtime_unverified')))
 
 
 if __name__=='__main__':main()

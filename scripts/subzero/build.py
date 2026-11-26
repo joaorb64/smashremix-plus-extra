@@ -43,16 +43,17 @@ def main():
     shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm');shutil.copytree(ROOT/'build/extra_characters/SubZero',folder/'package')
     shutil.copyfile(ROOT/'build/extra_imports/Freeze/textures.bin',folder/'freeze-textures.bin')
     rom,symbols=folder/'ssb64asm_extra.z64',folder/'logfile.log'
-    result=dict(character='Sub-Zero',fighter_id=match[1],captured_rom=str(rom),rom_sha256=sha(rom),symbols=str(symbols),symbols_sha256=sha(symbols),
+    owned_specials=bool(json.loads((folder/'source-inputs/export-manifest.json').read_text()).get('own_specials'))
+    result=dict(character='Sub-Zero',fighter_id=match[1],captured_rom=str(rom),rom_sha256=sha(rom),symbols=str(symbols),symbols_sha256=sha(symbols),own_specials=owned_specials,
         started_utc=start.isoformat(),source_manifest_sha256=sha(folder/'source-inputs/export-manifest.json'),file_definitions_sha256=sha(folder/'File.asm'),
-        freeze_texture_reference_sha256=sha(folder/'freeze-textures.bin'),status='lifecycle_build_compiled_callbacks_pending',live_gameplay_verified=False,
+        freeze_texture_reference_sha256=sha(folder/'freeze-textures.bin'),status=('physical_specials_build_compiled_callbacks_pending'if owned_specials else'lifecycle_build_compiled_callbacks_pending'),live_gameplay_verified=False,
         signature_ice_shot='implemented_offline_runtime_unverified',
         runtime_sources={p.relative_to(ROOT).as_posix():sha(p)for p in package.rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     env.update(SUBZERO_ICE_ROM=str(rom),SUBZERO_ICE_SYMBOLS=str(symbols))
-    step('focused-tests',[sys.executable,'-m','unittest','tests.test_subzero_ice','tests.test_subzero_lifecycle','tests.test_subzero_package','tests.test_subzero_install','-v'],180)
+    step('focused-tests',[sys.executable,'-m','unittest','tests.test_subzero_ice','tests.test_subzero_lifecycle','tests.test_subzero_package','tests.test_subzero_install','tests.test_subzero_specials','tests.test_subzero_special_runtime','-v'],180)
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
-    result.update(status='lifecycle_build_callbacks_and_resources_passed_gameplay_unverified',compiled_callback_checks='passed',finished_utc=datetime.now(timezone.utc).isoformat(),
+    result.update(status=('physical_specials_build_callbacks_and_resources_passed_gameplay_unverified'if owned_specials else'lifecycle_build_callbacks_and_resources_passed_gameplay_unverified'),compiled_callback_checks='passed',finished_utc=datetime.now(timezone.utc).isoformat(),
         tests_sha256={p.relative_to(ROOT).as_posix():sha(p)for p in (ROOT/'tests').glob('test_subzero*.py')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 

@@ -1,6 +1,39 @@
 {
-  "IDLE": {"action": "SUBZERO_IDLE", "loop": true},
-  "ICE_SHOT_GROUND": {"action": "SUBZERO_ICE_SHOT_GROUND", "loop": false},
-  "ICE_SHOT_AIR": {"action": "SUBZERO_ICE_SHOT_AIR", "loop": false},
-  "_status": "Original two-hand ice cast/recovery: release16f, duration44f. Other combat retains native Falcon; runtime acceptance pending."
+  "IDLE": {
+    "action": "SUBZERO_IDLE",
+    "loop": true
+  },
+  "ICE_SHOT_GROUND": {
+    "action": "SUBZERO_ICE_SHOT_GROUND",
+    "loop": false
+  },
+  "ICE_SHOT_AIR": {
+    "action": "SUBZERO_ICE_SHOT_AIR",
+    "loop": false
+  },
+  "_status": "Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.",
+  "SLIDE_GROUND": {
+    "action": "SUBZERO_SLIDE_GROUND",
+    "loop": false
+  },
+  "SLIDE_AIR_WHIFF": {
+    "action": "SUBZERO_SLIDE_AIR_WHIFF",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "SUBZERO_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "SUBZERO_USP_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "SUBZERO_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "SUBZERO_LANDING_SPECIAL",
+    "loop": false
+  }
 }

@@ -6,6 +6,7 @@ import unittest
 
 from scripts.blitz_humanoid.profile import load_profile, chain
 from scripts.subzero.ice_move import OUTPUTS
+from scripts.subzero.special_data import SPECIALS
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/SubZero'
@@ -15,7 +16,8 @@ PACKAGE=ROOT/'extra_characters/SubZero'
 class SubZeroBaselineTests(unittest.TestCase):
     def test_complete_export_bytes_match_qualified_manifest(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
-        self.assertEqual(set(report['files']),set(OUTPUTS))
+        expected=set(OUTPUTS)|({*('animations/'+s+'.bin'for s in SPECIALS),'special_data.asm','animation_sources.json'}if report.get('own_specials')else set())
+        self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
             self.assertEqual(len(data),entry['bytes'])
