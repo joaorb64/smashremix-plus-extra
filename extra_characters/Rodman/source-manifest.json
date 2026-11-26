@@ -1,13 +1,253 @@
 {
-  "schema": "rodman-source-export-v1",
-  "source": "genuine Hangtime head textures with newly authored athlete geometry",
+  "schema": "rodman-source-export-v2",
+  "source": "genuine Hangtime head textures with original preserved athlete and owned basketball",
   "source_lock_sha256": "c604b13fa1d805c645cf4ae452f4d105c7ede4c101d18dafe4b8bd1a7d28a70d",
-  "blend_sha256": "8e3396789f6abe86c513889054813461ba25acd8173c6bdee69c8cee69f163cb",
+  "blend_sha256": "51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "main_sha256": "e6358a1ff21874bf1c9668f9969e55a4830682ee1764aa78123f21269d307394",
-  "character_sha256": "dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170",
-  "triangles": 1744,
-  "model_bytes": 111296,
-  "custom_basketball_moves_implemented": false,
-  "live_gameplay_verified": false
+  "main_sha256": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
+  "character_sha256": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
+  "original_body_head_model_sha256": "dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170",
+  "original_body_head_triangles": 1744,
+  "triangles": 1968,
+  "model_bytes": 121496,
+  "custom_basketball_moves_implemented": true,
+  "live_gameplay_verified": false,
+  "source_game_motion_imported": false,
+  "animations": {
+    "IDLE": {
+      "action": "RODMAN_IDLE",
+      "report": {
+        "action": "RODMAN_IDLE",
+        "source_start": 0.0,
+        "source_end": 96.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 96,
+        "source_duration_ticks": 96.0,
+        "retimed": false,
+        "samples": 97,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3044,
+        "sha256": "4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "PASS_GROUND": {
+      "action": "RODMAN_PASS_GROUND",
+      "report": {
+        "action": "RODMAN_PASS_GROUND",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4604,
+        "sha256": "8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "BALL_RELEASE",
+          12
+        ]
+      ]
+    },
+    "PASS_AIR": {
+      "action": "RODMAN_PASS_AIR",
+      "report": {
+        "action": "RODMAN_PASS_AIR",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5196,
+        "sha256": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "BALL_RELEASE",
+          12
+        ]
+      ]
+    },
+    "DUNK_GROUND": {
+      "action": "RODMAN_DUNK_GROUND",
+      "report": {
+        "action": "RODMAN_DUNK_GROUND",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5952,
+        "sha256": "16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "BALL_RELEASE",
+          20
+        ]
+      ]
+    },
+    "DUNK_AIR": {
+      "action": "RODMAN_DUNK_AIR",
+      "report": {
+        "action": "RODMAN_DUNK_AIR",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6156,
+        "sha256": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "BALL_RELEASE",
+          20
+        ]
+      ]
+    },
+    "FALL_SPECIAL": {
+      "action": "RODMAN_FALL_SPECIAL",
+      "report": {
+        "action": "RODMAN_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3636,
+        "sha256": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "LANDING_SPECIAL": {
+      "action": "RODMAN_LANDING_SPECIAL",
+      "report": {
+        "action": "RODMAN_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2220,
+        "sha256": "35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    }
+  },
+  "projectile_residency": {
+    "field": 2000,
+    "token": "${FILE_6}",
+    "target_offset": 0,
+    "dependency_index": 77,
+    "dependency_count": 78
+  },
+  "basketball": {
+    "source_mesh": "Rodman_basketball",
+    "source_triangles": 224,
+    "texture_sha256": "8edc20d3380b736f13f0f8507e164e2197626ab89cc0ed600a2227d0a0f3813b",
+    "world_center_before_subtraction": [
+      -138.09164428710938,
+      314.32879638671875,
+      13.014764785766602
+    ],
+    "hand_grip_native": [
+      -5,
+      -35,
+      -11
+    ],
+    "held_display": 121312,
+    "native_attribute_offsets": {
+      "pass_ball": 0,
+      "dunk_ball": 64
+    }
+  },
+  "generated_text_hash_mode": "lf_normalized",
+  "generated_files": {
+    "main.bin": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
+    "character.bin": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
+    "animations/IDLE.bin": "4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93",
+    "animations/PASS_GROUND.bin": "8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde",
+    "animations/PASS_AIR.bin": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc",
+    "animations/DUNK_GROUND.bin": "16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2",
+    "animations/DUNK_AIR.bin": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2",
+    "animations/FALL_SPECIAL.bin": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
+    "animations/LANDING_SPECIAL.bin": "35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774",
+    "basketball.bin": "c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0",
+    "moves_data.asm": "d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "rodman.blend": "51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55"
+  }
 }

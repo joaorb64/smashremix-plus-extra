@@ -29,6 +29,19 @@ preserved. These are restrained rotation changes in six leg tracks across 19
 locomotion clips, with a matched editable Action library. No attack, root,
 upper-body or physics changes are included. Gameplay feel remains untested.
 
+## Rodman basketball pass and rising dunk
+
+`artifacts/rodman/previews/signatures/rodman-pass.gif` (18 frames) and
+`rodman-dunk.gif` (22 frames) show saved gather/pass and raised-ball/knee dunk
+Actions. The held ball follows exact saved show/release markers. Source head
+pixels, original body and rig are preserved; the simple original body still
+needs visual refinement. Contact sheets were inspected. The clips show neither
+world travel nor flying balls. `basketball-native-views.png` decodes the actual
+224-triangle native sphere and authored 32x32 seam texture in both world planes.
+The matched native muzzle is within 0.535 units of the rendered ball center at
+every sampled frame. The earlier preview helper's football-default offset was
+corrected against the installed export, preserving scene and PNG bytes.
+
 ## Blitz four-team uniform lineup
 
 `artifacts/blitz/uniforms-20261126/lineup/team-uniform-lineup.png` shows Bears,

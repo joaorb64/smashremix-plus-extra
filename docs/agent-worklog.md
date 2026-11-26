@@ -14,7 +14,7 @@
   no prior character worker or Blender/Python/build process was running, and
   the shared heavy lease has no owner. Two workers claimed disjoint work:
   `/root/mundo` completed DrMundo mechanics/Actions (bonesaw and regeneration)
-  and is rolling immediately to Rodman's basketball/dunk pass.
+  then completed Rodman's basketball/dunk pass and is rolling to Zangief.
   `/root/gengar` completed the extra red Lick structure correction and preview;
   its restrained leg/locomotion pass and full build are also verified. That
   worker completed Blitz's reviewed team-uniform source pass and is rolling
@@ -75,6 +75,25 @@
   GIFs/ROMs remain historical evidence. Gameplay acceptance is still manual.
 
 ## Latest completed step
+
+Rodman's first basketball pass is complete offline: Neutral B chest pass,
+Up B rising dunk/downward ball slam, owned ground/air/helpless/landing Actions,
+finite native ball physics/reflection and actor-owned held-ball rendering.
+Original Hangtime head pixels, authored body/rest rig and diagnostic remain
+preserved; filtering the new ball reproduces the exact 1,744-triangle baseline
+resource. The ball adds 224 authored triangles. Nine focused checks and 12
+captured compiled callbacks pass (standalone suite repeats two data checks).
+Parent audited all ten injected resources, hashes, CIC6103 and native boot.
+Candidate `artifacts/rodman/builds/20261126-145359-298765/Rodman-pass-dunk.z64`,
+ID `0x4D`, SHA-256
+`ea30577c2c9edfbbfadf971b4498723251f1a27058de60f5535020b4685c99f3`,
+CRC `0010A2C8 13A56703`. Pass/dunk contact sheets and native ball views were
+inspected. A preview-only football-default grip assumption and two verifier
+symbol aliases were corrected against the actual exported/compiled data;
+canonical source/ROM were unchanged by those fixes. See docs/rodman-validation.md.
+Remaining offline work includes blocky body/hand refinement, Down B/rebound,
+on-fire identity, A moves/throws/locomotion, audio/art. Manual acceptance remains
+pending. The free new-fighter slot rolls immediately to Zangief SPD/lariat.
 
 Blitz's four requested team costumes use exact pinned arcade BEA/DOL/FOR/COW
 HLOD source textures. Parent inspected raw atlases and all four front/side
@@ -206,9 +225,10 @@ signature moves are not represented as completed donor defaults.
 - Rodman: genuine original Hangtime heads and eight hair colors are decoded
   and inspected. Original basketball body with genuine head textures exported
   at 1,744 triangles, 111,296-byte model; editable packed scene is preserved.
-  Six checks and scoped ROM/SHA/CIC6103/source checks pass; see
-  docs/rodman-validation.md. No Hangtime 3D mesh is claimed. Manual gameplay,
-  basketball mechanics and custom animations remain pending.
+  Initial six-check baseline is superseded by the owned chest-pass/dunk and
+  native-ball pass above; see docs/rodman-validation.md. No Hangtime 3D mesh
+  or source-game motion is claimed. Manual gameplay, further kit/animation and
+  visual refinement remain pending.
 - Cú Chulainn: original Irish-warrior source, visual spear/shield bound to own
   native26 rig, matched model/main/idle exported. 1,416 triangles, 77,584-byte
   model; seven checks and scoped ROM/SHA/CIC6103/native-boot audit pass. See

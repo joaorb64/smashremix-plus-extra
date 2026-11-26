@@ -21,6 +21,9 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    if not args.create:
+        from scripts.rodman.signature_pipeline import run as signature_run
+        return signature_run(args)
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Invoke through scripts/heavy_resource.py; do not nest resource wrappers')
     blend=PACKAGE/'rodman.blend'
@@ -78,4 +81,6 @@ if __name__=='__main__':
     p.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
     p.add_argument('--source',type=Path,default=ROOT/'artifacts/rodman/source')
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
-    p.add_argument('--create',action='store_true');run(p.parse_args())
+    p.add_argument('--create',action='store_true')
+    p.add_argument('--author-signatures',action='store_true',help='Add owned pass/dunk Actions and ball in a fresh candidate')
+    run(p.parse_args())

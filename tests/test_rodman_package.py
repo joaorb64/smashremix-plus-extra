@@ -1,11 +1,13 @@
 """Check the installed Rodman resource pair independently of Blender."""
 import hashlib
 import json
+import math
 from pathlib import Path
 import struct
 import unittest
 
 from scripts.blitz_humanoid.profile import chain,target
+from scripts.rodman.signature_data import artifact_digest
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'extra_characters/Rodman'
@@ -29,6 +31,9 @@ class RodmanPackageTests(unittest.TestCase):
             lines=[line for line in (PACKAGE/f'{name}_reqlist.txt').read_text().splitlines()
                    if line and line!='END OF REQ LIST']
             self.assertEqual(len(external),len(lines))
+            if name=='main':
+                self.assertEqual(len(external),len(donor['dependencies'])+1)
+                self.assertEqual(lines[-1],'${FILE_6}')
 
     def test_all_anatomical_displays_point_to_terminated_valid_vertex_streams(self):
         required={'pelvis','spine','neck','head','upper_arm.L','forearm.L','hand.L',
@@ -77,6 +82,26 @@ class RodmanPackageTests(unittest.TestCase):
         for key,name in (('blend_sha256','rodman.blend'),('main_sha256','main.bin'),
                          ('character_sha256','character.bin'),('profile_sha256','profile.json')):
             self.assertEqual(hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest(),manifest[key])
+        for name,identity in manifest['generated_files'].items():
+            self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)
+        self.assertEqual(manifest['original_body_head_model_sha256'],'dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170')
+
+    def test_actual_native_ball_is_spherical_centered_textured_and_inside_hit_map_bounds(self):
+        from scripts.rodman.preview_basketball import decode
+        from scripts.projectile_bin_annotator import decode_wpattributes_bitfields
+        data=(PACKAGE/'basketball.bin').read_bytes();triangles,texture=decode(data)
+        points=[xyz for tri in triangles for xyz,uv in tri]
+        low=[min(p[i] for p in points) for i in range(3)];high=[max(p[i] for p in points) for i in range(3)]
+        self.assertTrue(all(abs(a+b)<=1 for a,b in zip(low,high)))
+        self.assertTrue(all(65<=b-a<=85 for a,b in zip(low,high)))
+        self.assertEqual((texture['width'],texture['height']),(32,32))
+        self.assertGreater(len(set(texture['pixels'])),2)
+        for offset in (0,64):
+            radius=decode_wpattributes_bitfields(data[offset:offset+64])['size']/2
+            self.assertGreaterEqual(radius,max(math.sqrt(sum(v*v for v in p)) for p in points))
+            top,center,bottom,width=struct.unpack_from('>4h',data,offset+0x1c)
+            self.assertGreaterEqual(top,high[1]);self.assertLessEqual(bottom,low[1])
+            self.assertGreaterEqual(width,max(abs(low[0]),abs(high[0])))
 
 
 if __name__=='__main__': unittest.main()

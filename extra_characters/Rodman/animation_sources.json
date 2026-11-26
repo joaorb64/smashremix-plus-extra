@@ -1,8 +1,13 @@
 {
   "schema": "rodman-animation-sources-v1",
   "gameplay": {
-    "mode": "inherited native CAPTAIN animations on unchanged native26 skeleton",
-    "custom_action_overrides": {},
+    "mode": "owned idle, chest pass, rising dunk, helpless and landing Actions on unchanged native26 skeleton; other actions remain native CAPTAIN",
+    "custom_action_overrides": {
+      "Neutral B ground/air": "RODMAN_PASS_GROUND / RODMAN_PASS_AIR; show2, release12, recovery34",
+      "Up B ground/air": "RODMAN_DUNK_GROUND / RODMAN_DUNK_AIR; show2, launch7, downward ball release20, helpless42",
+      "Idle": "RODMAN_IDLE;96tick original breathing loop",
+      "Helpless / special landing": "RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL12frames at0.6speed"
+    },
     "source_game_animations_imported": false
   },
   "authored_source_actions": {
@@ -12,11 +17,20 @@
     }
   },
   "signature_identity_targets": {
-    "basketball_handling": "pending",
-    "exaggerated_dunk": "required iconic identity; pending",
+    "basketball_handling": "owned chest-pass native basketball and marker-bounded held variant implemented offline; manual acceptance pending",
+    "exaggerated_dunk": "owned rising dunk with real downward native ball release and helpless/special landing implemented offline; manual acceptance pending",
     "rebounds": "required iconic identity; pending",
     "on_fire_style": "pending",
     "taunt_and_audio": "pending",
     "source_sequences": "archived Hangtime PLYRDSEQ/PLYRDSQ2/ARC DUNKS; reference only"
+  },
+  "bindings": {
+    "IDLE": {"action": "RODMAN_IDLE", "loop": true},
+    "PASS_GROUND": {"action": "RODMAN_PASS_GROUND", "loop": false},
+    "PASS_AIR": {"action": "RODMAN_PASS_AIR", "loop": false},
+    "DUNK_GROUND": {"action": "RODMAN_DUNK_GROUND", "loop": false},
+    "DUNK_AIR": {"action": "RODMAN_DUNK_AIR", "loop": false},
+    "FALL_SPECIAL": {"action": "RODMAN_FALL_SPECIAL", "loop": true},
+    "LANDING_SPECIAL": {"action": "RODMAN_LANDING_SPECIAL", "loop": false}
   }
 }

@@ -1,4 +1,114 @@
-# Rodman first-pass evidence
+# Rodman validation
+
+## November 26 chest-pass / rising-dunk pass
+
+The original1,744triangle athlete, genuine photographed Hangtime head/green hair,
+packed source textures, native26 rest rig and diagnostic Action were preserved.
+Filtering out only the new basketball recreates the exact baseline native body
+SHA-256 `dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170`.
+The complete model adds an owned224triangle ball/hand variant and is1,968triangles /
+121,496bytes. Source body geometry was not replaced or refitted.
+
+- Saved scene SHA-256:
+  `51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55`.
+- Complete native model SHA-256:
+  `3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894`.
+- Basketball resource SHA-256:
+  `c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0`.
+- Authoring/export evidence: `artifacts/rodman/exports/20261126-144253-420192/`.
+  Original body/head/materials/rest rig/diagnostic were compared before/after.
+  A full generated-file hash map identifies the installed matched set;
+  LF-normalized text hashes tolerate ordinary Git checkout line endings.
+
+The owned basketball and orange/seam texture are original art, rather than an
+extracted Hangtime3D prop. The real sphere and its packed32x32RGBA16 surface
+generate both the hand variant and native projectile. Independent decoding
+shows native world bounds`(-38,-38,-38)`to`(38,38,38)`, centered geometry and
+enclosing hit/map extents. `basketball-native-views.png` under
+`artifacts/rodman/previews/signatures/` was inspected in worldXY andZY views.
+
+Recognizable [archived Hangtime dunk sequence staging](https://github.com/historicalsource/nba-hangtime/blob/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/ARC/DUNKS.ASM)
+includes elevation, a held-ball pose, `seq_slamball` release and landing followthrough.
+It informed original pose design; no source3D animation was imported. Both
+original dunk IMG containers remain pinned/local. The new `inspect_dunk_source.py`
+can decode a bounded actual2D reference strip; it does not retarget source motion.
+
+Reversible Smash defaults:
+
+- **Neutral B:**34tick chest pass; held at2, release12; real9damage/35degree
+  native basketball, initial velocity55forward/10up.
+- **Up B:**42tick rising dunk; one impulse at7of16forward/84up, real downward
+  ball release at20with12damage/270degree knockback and18forward/70down speed.
+  Remaining jumps are committed. Native helpless follows completion, with a
+ 12frame owned landing played at0.6speed for20ticks; floor/ledge handling stays
+  native. No opponent capture or recovery reset is added.
+- Both physical balls reflect/shield, cannot be absorbed, use0.75gravity /
+ 95terminal downward speed, expire within75ticks, and end on stage contact.
+  Bounces/rebounds and the native Down B placeholder remain later-pass work.
+- Status events consume before dispatch, stay bounded across repeated/skipped
+  frames and kinetic changes, distinguish initial0from terminal0/negative EOF,
+  and reject stale unrelated callbacks. The held hand pointer restores in the
+  same draw call; another character reusing the GObj bypasses Rodman's layout.
+
+The first PASS render completed all18PNGs but its post-render validator used
+Blitz's football-default muzzle`(45,0,20)`: this produced68.20native units of
+error. The installed Rodman move data actually uses`(-5,-35,-11)`. A read-only
+audit checked both values rather than hiding the discrepancy: the real exported
+muzzle differs from the deformed sphere center by only0.5345native units across
+sampled pass/dunk poses. The canonical scene and all PNG bytes stayed unchanged.
+The validated18-frame PASS manifest now hashes every image, verifies exact
+source/export identities, and records actual runtime grip/visibility per frame.
+Future previews read the matched installed muzzle; no scene edit was needed.
+Evidence: `artifacts/rodman/previews/signatures/grip-audit.json` and
+`pass-ground/preview-manifest.json`.
+
+The parent inspected saved pass/dunk contact sheets and the actual native ball
+views. `rodman-pass.gif` and `rodman-dunk.gif`, with matching `.sheet.png` and
+JSON provenance, are in `artifacts/rodman/previews/signatures/`. The clips show
+the ball only between its saved show/release markers, readable gather/extension
+and raised-ball/knee dunk acting, and recovery. Both validated manifests use the
+actual installed muzzle; DUNK rendering/validation exited0. These are skeletal
+animation/held-prop previews: flying ball, travel physics, hitboxes, collision and
+live gameplay are not composited or demonstrated. The boxy body/head seams
+remain a later visual pass.
+
+Nine source/package/data checks pass. The matching captured-ROM verifier now
+passes all 14 checks: two data checks and twelve compiled callback checks.
+No emulator was operated.
+
+## Current signature candidate
+
+Captured folder: `artifacts/rodman/builds/20261126-145359-298765/`.
+Fresh scoped appender/assembly output identifies **Rodman ID `0x4D`**, applying
+only to this selected fighter set.
+
+- ROM: `Rodman-pass-dunk.z64`; SHA-256:
+  `ea30577c2c9edfbbfadf971b4498723251f1a27058de60f5535020b4685c99f3`.
+- Matching symbols: `symbols.log`; SHA-256:
+  `880b180d9f6ad7634df6089a3c767dc03f16c95ec3b8160b8802fde64b7e25fd`.
+- Independently recalculated CIC6103 header CRC: `0010A2C8 / 13A56703`.
+- All ten actual injected resources match the expected staged main/model,
+  seven owned animations and resident basketball. Captured hashes, native
+  boot/DMA and canonical InputDelay were independently verified.
+- Initial assembly completed; its first verifier run encountered two missing
+  symbol aliases, not failed runtime assertions. The verifier now reads the
+  real model-slot pointer from the captured fighter struct and decodes the
+  native initializer jump, checking it against Captain's captured table entry.
+  No runtime or ROM changes were needed. The final captured retest exited zero
+  and passed all 14 checks; earlier error logs remain as superseded diagnostics.
+- Callback checks cover initial/terminal frames, repeated/skipped events,
+  jump commitment and launch, helpless/special landing, interruptions and
+  kinetic changes, allocation failure/constructor ABI/both facings, native
+  gravity/lifetime/reflection/swept-map boundaries, bounded held visibility,
+  synchronous hand restoration and safe drawing after character reuse.
+
+The final build/latest manifests were updated only after actual callbacks and
+resource/CRC/boot checks passed. Exports, previews, build and captured tests used
+the existing shared lease with at most two threads and below-normal priority.
+This is offline evidence; live selection, appearance and gameplay acceptance
+remain the user's manual checks listed at the end of this note.
+
+## Historical November 25 baseline
 
 This is an offline native baseline with an original basketball body and genuine
 NBA Hangtime photographed head derivatives. It has not been tested in the
@@ -64,13 +174,17 @@ in 0.073 seconds; appender and assembler succeeded with fresh output/symbols.
 ## Manual gates and next pass
 
 User-operated checks remain pending: CSS selection/spawn, movement and turn,
-jump/fall/landing, shielding/hurt, jabs/tilts/smashes/aerials, inherited specials,
-grabs/throws, stock/KO/respawn, costume selection and a complete match. The six
+jump/fall/landing, ground/air chest passes, rising dunk and downward ball hits,
+misses/shields/reflection/stage contact/lifetime, interruptions, floor loss,
+ledge catch, helpless fall and special landing, jabs/tilts/smashes/aerials,
+native Down B, grabs/throws, stock/KO/respawn and character reuse, costume
+selection and a complete match. The six
 current native costume slots share the first visual; eight hair options are
 preserved references, not implemented costume variants. Names/stock/portrait,
 announcer, actor/audio, taunt, entrance and victory need a presentation pass.
 
 Next, refine the original body and photograph seams without losing the lean
-athlete physique. Add real basketball handling and exaggerated dunk/rebound
-poses with contact/release timing, then fire-style effects and taunt/audio.
+athlete physique. Add rebound/Down B and basketball A attacks/throws, refine
+movement and pass/dunk timing after manual feedback, then fire-style effects
+and taunt/audio.
 Keep user input decisions reversible; no side-special exists in Smash 64.

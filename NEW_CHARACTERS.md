@@ -56,6 +56,10 @@ may proceed in parallel while heavy programs take turns.
 
 ### Dr. Mundo
 
+- November 26 visual direction: **classic, cartoony pre-rework Mundo is the
+  required main look, without the back syringe**. The current modern source is
+  a possible alternate only if easy. See [the existing-fighter priorities](CHARACTER_PRIORITIES.md#dr-mundo)
+  for the supplied-reference direction and cleaver-throw feedback.
 - Build the League of Legends character, with his most iconic mechanics,
   attacks, personality, and taunts. Research his kit before assigning inputs.
 - No further custom moves were specified; choose reversible first-pass defaults
@@ -87,9 +91,14 @@ may proceed in parallel while heavy programs take turns.
   adaptation separately.
 - Current pass: [original Hangtime head/color and dunk source containers acquired](docs/rodman-source-scout.md).
   Head views and eight hair colors were decoded and inspected. A newly authored
-  body with genuine head textures exported at 1,744 triangles. Six checks and
-  [scoped ROM/checksum checks pass](docs/rodman-validation.md). Manual gameplay,
-  basketball mechanics and animation remain pending; no Hangtime 3D mesh is claimed.
+  body with genuine head textures has owned **Neutral B chest pass** and
+  **Up B rising dunk/downward ball slam**, ground/air Actions and native
+  basketballs. The original 1,744-triangle body/head remains exact; the held
+  ball adds 224 authored triangles. Nine focused checks, 12 compiled callbacks
+  and [ten-resource ROM/checksum checks pass](docs/rodman-validation.md).
+  [Animation previews](docs/animation-previews.md) were inspected. Manual
+  gameplay, body refinement, further kit/attacks and presentation remain pending;
+  no Hangtime 3D mesh or source-game animation import is claimed.
 
 ### Zangief
 

@@ -1,4 +1,4 @@
-"""Export and compile one Rodman baseline; invoke through heavy_resource.py."""
+"""Export/compile Rodman pass/dunk signatures through heavy_resource.py."""
 from __future__ import annotations
 
 import argparse
@@ -49,14 +49,23 @@ def main():
     match=re.search(r'^RODMAN ID: (0x[0-9A-Fa-f]+)',text,re.M)
     if not match or not re.search(r'Added Character:\s*RODMAN\b',text):
         raise RuntimeError('Fresh build did not register Rodman')
-    for source,destination in ((rom,'Rodman-baseline.z64'),(log,'output.log'),(symbols,'symbols.log')):
+    for source,destination in ((rom,'Rodman-pass-dunk.z64'),(log,'output.log'),(symbols,'symbols.log')):
         shutil.copyfile(source,folder/destination)
-    result=dict(character='Rodman',fighter_id=match[1],rom=str(folder/'Rodman-baseline.z64'),
+    result=dict(character='Rodman',fighter_id=match[1],rom=str(folder/'Rodman-pass-dunk.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
-                status='hangtime_head_original_body_build_passed_runtime_not_tested',
-                custom_basketball_moves_implemented=False,source_manifest_sha256=digest(ROOT/'extra_characters/Rodman/source-manifest.json'))
+                status='pass_dunk_compiled_callbacks_pending',
+                custom_basketball_moves_implemented=True,live_gameplay_verified=False,
+                source_manifest_sha256=digest(ROOT/'extra_characters/Rodman/source-manifest.json'))
+    (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
+    with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
+        completed=subprocess.run([sys.executable,str(ROOT/'tests/test_rodman_signatures.py'),
+            '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
+            timeout=180,creationflags=flags)
+    if completed.returncode:raise RuntimeError(f'Rodman compiled callbacks failed; see {folder}')
+    result['status']='pass_dunk_build_and_compiled_callbacks_passed_gameplay_unverified'
+    result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     (folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

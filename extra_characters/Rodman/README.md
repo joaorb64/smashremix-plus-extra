@@ -2,9 +2,10 @@
 
 This package combines **genuine photographed Hangtime head textures** with a
 **newly authored basketball body** on the unchanged native26 Captain skeleton.
-It is not an extracted Hangtime 3D model. Combat and gameplay animation are the
-inherited native baseline. Basketball handling, dunks, rebounds, fire effects,
-taunt and authentic audio are still pending.
+It is not an extracted Hangtime 3D model. Neutral B now throws an owned native
+basketball from a chest pass; Up B performs an exaggerated rising dunk with a
+real downward ball slam and helpless recovery. Other combat remains inherited.
+Rebounds, fire effects, attacks, taunt and authentic audio still need passes.
 
 ## Source and editable assets
 
@@ -36,9 +37,12 @@ taunt and authentic audio are still pending.
 - `profile.json` fixes the native rig contract. `animation_sources.json`
   distinguishes inherited gameplay from the offline `RODMAN_ARTICULATION_CHECK`
   source Action. Diagnostic poses are not installed as gameplay animation.
+  Owned idle/pass/dunk/helpless/landing Actions were added without changing the
+  original body, head pixels, native rest rig or diagnostic Action.
 - `main.bin`, `character.bin`, dependency lists and `source-manifest.json` are
   one matched export. The package-specific Falcon resource hooks keep inherited
-  effects selecting loaded native resources; they add no basketball mechanics.
+  effects selecting loaded native resources. The basketball is separately
+  authored editable geometry with an original packed32x32 orange/seam texture.
 
 ## Reproduce
 
@@ -58,6 +62,26 @@ characters' builds together. Scope is `--single_character Rodman`.
 
 ## Acceptance and next pass
 
+Neutral B's reversible default is a34tick chest pass, held ball from2until12,
+9damage,35degree knockback, initial velocity55forward/10up. Up B launches once
+at7with16forward/84up, releases a12damage/270degree ball at20with18forward/70down,
+then enters native helpless at42. The owned landing clip has12source frames at
+0.6speed, giving20ticks of special landing. Up B commits remaining jumps and
+uses native floor/ledge handling; it does not capture an opponent or reset recovery.
+
+Both physical ball variants shield/reflect, cannot be absorbed, use0.75gravity
+with95terminal downward speed, and expire within75ticks. Stage contact ends the
+ball; automatic bounces/rebounds are a subsequent pass. Actual saved sphere/UV/
+RGBA16 texture bytes generate the resident projectile. The held hand variant
+appears only before release and the original hand display restores in the same
+draw call, including interrupted moves and character reuse.
+
+Saved Actions use original curves and named markers. Archived Hangtime dunk
+sequence code supplies staging reference; no archived source3D rig/motion is
+claimed. Normal exports read the saved scene and preserve the entire matched
+move/animation/model/projectile set. `scripts/rodman_pipeline.py --author-signatures`
+is the explicit one-time fresh-candidate authoring option, not a routine refit.
+
 The source preview and offline checks do not establish gameplay acceptance.
 The user still needs to select/spawn Rodman and check movement, jump/fall/landing,
 shield/hurt, basic attacks, inherited specials, grabs/throws, KO/respawn and
@@ -67,10 +91,10 @@ art, announcer, entrance/victory and actual hair costumes need presentation work
 The initial body is visibly angular at shoulders, limbs, hands and torso panel;
 anatomy, joint seams, uniform lettering and the photographed-head side seams
 need a later visual pass. Preserve a natural athlete silhouette while refining.
-Then add basketball handling and readable exaggerated dunk/rebound animations,
-with actual ball release/contact timing, followed by fire-style presentation
-and iconic taunt/audio. Source dunk sequences are references, not imported
-native animations. Smash 64 has neutral/up/down specials and no side-special.
+Continue with rebound/Down B, basketball-oriented A attacks/throws, movement
+refinement, fire-style presentation and iconic taunt/audio. Source dunk
+sequences are references, not imported native animations. Smash 64 has neutral/
+up/down specials and no side-special.
 
 See `docs/rodman-validation.md` for the exact current compiled candidate and
 pending manual gates.
