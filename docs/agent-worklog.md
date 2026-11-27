@@ -16,6 +16,26 @@
 
 ## Active handoff
 
+November27,19:10UTC: coordinator owns Scorpion; two workers remain active:
+`/root/gengar` owns Mundo taunt and `/root/mundo` owns Sub-Zero air.
+Scorpion181 assembly recovery passes130.0s after the exact missing BASS label
+colon repair. Fresh capture `20261127-190319-859714`, fighter0x4D, ROM
+add067ccd5a9f9b1d2509027e425701fbb86070df6e1a8d7616481c77113d4f9.
+The original177-case suite passed1753.936s/93 native skips, then assembly
+failed on `ScorpionEntrance.begin_`; that failure remains preserved. Only the
+generated scope label/manifest hashes changed. All six entry data controls,
+including real positive and original-defect negative BASS assembly, rerun
+successfully158.067s. Corrected stage/current/canonical repeat match181 RAW;
+179 other files, all58 BINs and source/body/visual proof remain unchanged.
+Explicit source union is78 retained+6 revalidated=84; no fresh177-run claim.
+Readiness-v4 SHA489bb954/capture_entrance_gates_v4.py SHAa6d4461c bind that
+union and recovered ROM. All112 native/resource/heap/boot gates remain pending;
+177 is still the last fully qualified ROM. Mundo full131 preview V2 is the
+sole heavy job/session3534. Sub-Zero first84 stage V3 SHA64c90b65 is next:
+one JSON roundtrip of the complete model report after actual RAW equality
+resolves integer/string keys in both metadata comparisons without changing
+model values/bytes or guards. Canonical Sub-Zero72/Mundo250 remain unchanged.
+
 November27,18:18UTC: Sub-Zero flight passes812.7s:328 world samples/eight
 ejections/zero nominal terrain stops, maximum FK0 and AIR_B exit.811915494
 against independently audited same residual (arithmeticdelta1.07e−14).

@@ -7,7 +7,7 @@ def integration():
     lines=['// Original quiet90+30 ninja arrival; native lifecycle/physics/map retained.',
            '// flags40000001 select16-bit TransN AND body scripts, all roots neutral.',
            '// No donor car, new teleport effect, sound, persistent cache or callback.',
-           'scope ScorpionEntrance {','    scope begin_ {',
+           'scope ScorpionEntrance {','    scope begin_: {',
            begin_body('Character.id.SCORPION').rstrip(),'    }','    OS.align(4)',
            '    start_moves:','    Moveset.AFTER(1)','    Moveset.SET_FLAG(2)',
            '    Moveset.END()','    end_moves:','    Moveset.END()','}']

@@ -1499,9 +1499,9 @@
       "bytes": 2192
     },
     "ScorpionEntrance.asm": {
-      "sha256": "e31d96a48133d71728b1e6d8076322d5c1eb6e555636969e4d8c396eec09d652",
-      "raw_stage_sha256": "e31d96a48133d71728b1e6d8076322d5c1eb6e555636969e4d8c396eec09d652",
-      "bytes": 1481
+      "sha256": "64023d7dea9aaf01490eab25feecf977a54c2849be461dba9522bff823c2b7b8",
+      "raw_stage_sha256": "64023d7dea9aaf01490eab25feecf977a54c2849be461dba9522bff823c2b7b8",
+      "bytes": 1482
     }
   },
   "reference_files": {
@@ -2000,7 +2000,7 @@
     "ScorpionAirMotions.asm": "0e553d01f98ed0f202fb278b5f56f9e1da891d3f069f7d049b5129a872269d88",
     "ScorpionTaunt.asm": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748",
     "menus_data.asm": "4a400179463e35f2104e608cd5859e42ff0a60617762977caaf43affea4a3cca",
-    "ScorpionEntrance.asm": "e31d96a48133d71728b1e6d8076322d5c1eb6e555636969e4d8c396eec09d652"
+    "ScorpionEntrance.asm": "64023d7dea9aaf01490eab25feecf977a54c2849be461dba9522bff823c2b7b8"
   },
   "original_body_spears_callout_exact": true,
   "original_source_baseline_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",

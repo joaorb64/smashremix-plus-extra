@@ -2,7 +2,7 @@
 // flags40000001 select16-bit TransN AND body scripts, all roots neutral.
 // No donor car, new teleport effect, sound, persistent cache or callback.
 scope ScorpionEntrance {
-    scope begin_ {
+    scope begin_: {
         lw t0, 0x0084(s1)
         bne t0, s0, _continue
         nop

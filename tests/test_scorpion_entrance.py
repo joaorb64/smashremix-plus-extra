@@ -1,5 +1,5 @@
 """Six real181-file source/preservation/format corruption controls."""
-import argparse,copy,hashlib,json,shutil,sys,tempfile,unittest
+import argparse,copy,hashlib,json,shutil,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -40,6 +40,26 @@ class ScorpionEntranceSourceTests(unittest.TestCase):
         proof,prior=baseline_subject(self.package);text=integration();self.assertEqual((self.package/'ScorpionEntrance.asm').read_bytes(),text);self.assertEqual(text.count(b'Character.edit_action_parameters('),4);self.assertEqual(text.count(b'Moveset.SET_FLAG(2)'),1)
         for forbidden in(b'Character.edit_action(',b'Moveset.VOICE(',b'Moveset.HITBOX(',b'entry_action,',b'SET_ARMOR',b'0x8010356C'):self.assertNotIn(forbidden,text)
         self.assertIn(b'Moveset.AFTER(1)',text);self.assertIn(b'j 0x8013DD68',text)
+        # Assemble the actual generated scope and resolve its externally
+        # referenced function pointer. A namespace alone is not a BASS label.
+        header=('arch n64.cpu\nendian msb\norigin 0\nbase 0x81740000\n'
+                'constant r0(0)\nconstant t0(8)\nconstant t1(9)\nconstant t2(10)\n'
+                'constant s0(16)\nconstant s1(17)\nscope Character {\nscope id {\n'
+                'constant SCORPION(0x4D)\n}\n}\n').encode('ascii')
+        scope=text.split(b'    OS.align(4)',1)[0]+b'}\ndw ScorpionEntrance.begin_\n'
+        with tempfile.TemporaryDirectory()as folder:
+            folder=Path(folder)
+            for valid in(True,False):
+                source=folder/('valid.asm'if valid else'missing-label.asm');binary=source.with_suffix('.bin')
+                program=scope if valid else scope.replace(b'scope begin_: {',b'scope begin_ {')
+                source.write_bytes(header+program)
+                result=subprocess.run([str(ROOT/'smashremix/assembler/bass.exe'),'-o',str(binary),str(source)],cwd=ROOT,capture_output=True,timeout=15,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                if valid:
+                    self.assertEqual(result.returncode,0,(result.stdout+result.stderr).decode(errors='replace'))
+                    self.assertEqual(int.from_bytes(binary.read_bytes()[-4:],'big'),0x81740000)
+                else:
+                    self.assertNotEqual(result.returncode,0)
+                    self.assertIn(b'unrecognized variable: ScorpionEntrance.begin_',result.stdout+result.stderr)
         for slot,row in ENTRY.items():
             path=self.package/'animations'/f'{slot}.bin';self.assertEqual(sha(path),NATIVE_SHA[slot]);tracks=split_body(path.read_bytes(),bytes.fromhex(proof['strict_body_hex'][slot]),row['duration_ticks']);self.assertEqual(len(tracks),26);self.assertEqual(binding(slot)['native_flags'],NATIVE_FLAGS)
 

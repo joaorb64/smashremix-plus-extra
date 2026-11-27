@@ -2,6 +2,21 @@
 
 ## Entrance - installed candidate, fresh qualification pending
 
+Fresh181 capture `20261127-190319-859714` now assembles after a one-colon
+BASS label repair (`scope begin_: {`). ROM SHA
+add067ccd5a9f9b1d2509027e425701fbb86070df6e1a8d7616481c77113d4f9,
+symbols SHA49587ff147c2383ebeca30bdd61b64be187865f9eb742ef02f16ba90f15314d0,
+fighter0x4D. Recovery130.0s retains the successful1753.936s/177-case source
+suite from181649 (93 expected native skips) and revalidates all six updated
+entry data cases158.067s, including actual positive/negative BASS assembly.
+The exact named union is78 retained+6 updated=84 data cases; the recovery
+does not claim a fresh177-case run. Only Entrance.asm and manifest hashes
+changed among181 inputs. Corrected stage/current/canonical repeat/capture
+match every RAW input; all58 BINs and source/body/visual/ownership code stay
+exact. The failed assembly and all prior inputs remain archived. Readiness-v4
+489bb954 and gate capturer a6d4461c bind this provenance. Fresh112 native,
+resource/heap and boot acceptance remain pending; qualified177 remains below.
+
 Qualified177/59 Actions/56 clips is the last qualified stock/HUD subject below.
 The181-file entry candidate is installed; canonical reproduction correction
 and fresh compiled qualification remain pending as recorded below.
