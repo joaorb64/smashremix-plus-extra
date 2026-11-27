@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,10:30UTC: rolling pool remains active with two workers and no descendants.
+November27,11:10UTC: rolling pool remains active with two workers and no descendants.
 `/root/gengar` owns Sub-Zero ground motions; `/root/mundo` owns Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
 qualification/presentation preflights. Do not duplicate an active lease/job.
@@ -34,22 +34,24 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   screen callbacks. Its sentinel positive control executes the optional branch.
   Source-menu acting and actual-source32x32 portrait remain future worker work;
   no menu/image changes are installed yet.
-- Sub-Zero canonical64/36 remains unchanged. V5ff55/43-action study passes the
-  complete native-only floor scan but fails full source audit at four right-boot
-  exposure poses. Source-study checkpointa6ed8b6 preserves all diagnostics.
-  V6 ankle-only refinementaa6ea287 savesf26eaaf2 in34.5s and preserves the
-  other40 Actions/BINs. Its unchanged full audit stops46.1s at Run4.5 planted
-  sole−2.11547; complete1347-quarter scan finds exactly that one remaining bad
-  pose, all body floors passing. A RUN-only one-grid-step pelvisY correction
-  at keys4/5 is being prepared within unchanged±2 sole bounds, preserving the
-  other42 Actions/BINs. Strict fullaudit/contact/fullmovie review,
-  matched export and freshnative qualification remain required before install.
+- Sub-Zero canonical64/36 remains unchanged. V10e591/a97bd2fa matched Run/Brake
+  two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
+  strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
+  comparisons and seven joins. The measured hip.R TY half-cell alias is explicit;
+  other41 clips/Actions and all original64 files remain exact. Root reviewed all
+  49 front+49 side source contacts, accepting framing, intact source textures,
+  connected limbs and distinct walk/sprint acting. Full timed source/packed
+  review, matched export and fresh native/heap/portable qualification remain.
 - Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;
   the first8131 attempt retains its58RunTurn rows and unmapped resident-vector
   fault. Only exact own-ROM vector mappings change in the passing fixture.
-  Original ten-clip air source planning now follows; authored25-body/root/world
+  First ten-clip air author fails20.2s before save at the actual short-cuff lower
+  reach shell. Read-only2c6a diagnostic passes6.9s: ten compression rows exceed
+  the unchanged65-degree/1mm shell. Pose9e9cce66 derives bounded compression
+  from both actual targets, preserves positive airborne lift and adds0.5mm
+  construction margin; source-v2 is now authoring. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
   helpers are not authoritative dependencies.

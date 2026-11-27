@@ -2,6 +2,38 @@
 
 ## Seven ground motions - uninstalled first source study
 
+Current V10 saves/reloads in37.8s at
+`artifacts/subzero/motions-20261127/v10/subzero-ground-motions.blend`, SHA
+`e59176bb2298733c825d0036b0c232209dd0b150f7a5d6c804d9651f3213c153`.
+The unchanged strict audit now PASSES all342 integer/1347 quarter poses,
+3762 regional-hurt comparisons, seven loops/Idle joins and the exact fractional
+Dash-to-Run hold. Actual evaluated741-face source/packed maximum is1.518353
+default-native; rigid-skin error.000161967, fixed-link error.125, body floor
+-1.741301, all-boot floor -1.852970, planted-sole maximum1.723389 and quarter
+leg-angle maximum.105609rad. Model-root and pelvis horizontal carry remain0.
+All eleven original descriptors and the inherited exposure envelope remain
+unchanged; this is not a claim that every source vertex is covered by a box.
+
+V10 changes only four existing Run/Brake pelvis location keys (4/5 in each),
+preserving the other41 Actions/BINs, every marker and all source non-pelvis
+curves. The source ankle targets/dip guides explicitly record the common
+.00075m vertical lift. Native pelvis TY gains exactly one.25-unit grid step;
+the ONLY additional packed difference is the measured hip.R joint20 TY
+half-cell alias: source bind -76.125, key5 old/new -76.0/-76.25, exact linear
+fade over4..6 (14 quarter rows across both clips). Both endpoints keep the
+unchanged.125 fixed-link bound. No source hip placement/curves, exporter,
+binary, geometry limit, physics or horizontal backstroke is patched.
+
+All49 front and49 side source contacts rendered successfully after the full
+audit (43.8s/42.9s). The coordinator reviewed both complete contact sheets:
+retained MK4 textures, connected limbs, full framing, relaxed walking arms and
+a distinct compact sprint guard with raised recovery knees. Full timed
+source/packed visual review, matched72-file installation, six new
+own-ROM motion cases, actual native heap/resource/boot checks and raw portable
+repeat are still pending. All64 currently installed files/36 old clips/Actions
+remain untouched. The evidence below preserves the rejected construction
+attempts; a successful geometry audit alone does not establish gait quality.
+
 The qualified64-file/36-clip fighter below remains installed and unchanged.
 Own-ROM preflight passes4.0s (seven routes,12 speed traces,72 walk-phase cases,
 26 Turn samples). Saved-source inspection passes24.12s, re-exporting all36
@@ -103,6 +135,47 @@ correction or source/native acceptance. The next distinct saved-copy refiner
 may change only R-ankle rotation in three run-family Actions while preserving
 the other 40 Actions/BINs/markers, all old 36 and canonical 64 inputs. Full source
 parity/quarter floor/sole/hurt/joins and visual review still gate that attempt.
+
+V6 saves/reloads in34.5s at
+`artifacts/subzero/motions-20261127/v6/subzero-ground-motions.blend`, SHA
+`f26eaaf23f35a8f81883cd090904a21320ce13f8d377e49733812087b08c2e30`.
+Its52 existing R-foot rotation-key operations preserve all other40 Actions/BINs,
+all markers and every untouched packed channel. The unchanged audit clears
+the prior exposure failure but stops at RUN4.5: L sole -2.115470 against the
+existing all-boot -2 guard; whole-body floor is -1.343956 and horizontal carry0.
+This is still partial (282 integer/1115 quarter/3102 regional rows), with no
+contact renders. A complete1347-quarter scan confirms all body floors pass
+(minimum -1.872551); the same L-sole deviation occurs at RUN_BRAKE4.5 too.
+The scan's support-only failure list does not replace the audit's all-boot gate.
+
+A matched Run/Brake correction is proposed at existing pelvis translation
+keys4/5: +.25 unscaled native TY (+.00075 source-world Z), linearly zero outside
+keys3..6. Predicted default-size4.5 sole becomes -1.852970 and keyed source
+flat-sole clearance1.225 becomes1.4875, both within the original2-unit bounds.
+All rotations, relative regional geometry, horizontal/backstroke channels,
+native physics/TopN/ECB and status joins stay exact; changed source ankle heads
+must be recorded honestly in the guides. Other41 Actions/BINs remain protected.
+The first V7 attempt stops before save in19.5s because FCurve.update recalculates
+adjacent automatic handles. Its executed helper/logs remain preserved. The V8
+retry edits only existing sorted LINEAR keys and tags the Action without
+recalculating unrelated handles; full source-snapshot save/reload and exact
+packed TY-only grid checks remain mandatory. V8 stops before save in23.7s at
+that exact packed-channel check; source-key clearance and outside-key identity
+have passed, but no channel allowance is added. A fresh diagnostic reports the
+precise slot/clock/joint/channel and expected delta before another decision.
+Neither attempt is installed or accepted.
+
+V9's diagnostic fails closed in25.1s and finds exactly14 differences: only
+hip.R joint20 TY in Run/Brake4.25..5.75. The source bind value -76.125 is exactly
+a half-cell; key5 rounds from the prior -76.0 to -76.25 while keys4/6 retain
+their previous values. Both endpoints stay within the original.125-native
+fixed-link bound. Source hip curves and all other source/non-pelvis channels
+remain exact. The next refiner may accept only that measured key5 rounding
+switch and its exact4..6 linear interpolation, while keeping the intended
+pelvis increment, other41 BINs and every other packed field exact. It records
+the exception explicitly and uses ordinary shared-exporter bytes, without a
+binary patch or exporter change. The unchanged complete geometry audit and
+all source/packed visual review remain pending.
 
 The eleven inherited hurt descriptors remain RAW exact. Their dimensions are
 halved into joint-local extents by native ftParamResetFighterDamageCollsAll at
