@@ -117,6 +117,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   changes only those two message strings, keeps all predicates/assertions/174
   package bytes exact, and prepares distinct v2 pins for a full standard retry.
   No standalone test rerun or partial-build machinery is being introduced.
+  Root verifies contract61bff2f9 is exactly the two authorized string replacements
+  and no other RAW source change. V2 readiness7827d94f retains42 helper names,
+  changing only that hash; new phase capturerdfd27df9/finalizere7f3302a preserve
+  v1. The full standard retry follows Mundo's currently active target05/audits.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt

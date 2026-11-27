@@ -15,8 +15,11 @@ each mutation is correctly rejected, but two new portrait guard messages miss
 the legacy `protected qualified input` error phrase. The other68 data cases,
 including all six new portrait controls, pass. Both original messages and all
 42 frozen helpers are preserved under `portrait-20261127/guard-wording-first-v1`.
-Only those two messages will change; predicates, mutation assertions and all
-174 package inputs remain exact. A full standard build retry follows.
+Only those two messages are corrected in contract61bff2f9; a raw comparison
+proves the exact two string replacements and no other changes. Predicates,
+mutation assertions and all174 package inputs remain exact. Distinct v2
+readiness7827d94f pins the same42 helpers with only that contract hash changed.
+A full standard build retry and all fresh compiled checks remain pending.
 
 The first actual-source crop/native-codec study passes in 36.2 s at
 `artifacts/scorpion/portrait-20261127`. It renders the existing fitted
