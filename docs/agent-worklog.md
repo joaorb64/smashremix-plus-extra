@@ -34,13 +34,20 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
 - Sub-Zero canonical64/36 remains unchanged. V5ff55/43-action study passes the
   complete native-only floor scan but fails full source audit at four right-boot
   exposure poses. Source-study checkpointa6ed8b6 preserves all diagnostics.
-  V6 ankle-only refinementaa6ea287 is running under the lease; it preserves the
-  other40 Actions/BINs. Unchanged strict fullaudit/contact/fullmovie review,
+  V6 ankle-only refinementaa6ea287 savesf26eaaf2 in34.5s and preserves the
+  other40 Actions/BINs. Its unchanged full audit stops46.1s at Run4.5 planted
+  sole−2.11547; complete1347-quarter scan finds exactly that one remaining bad
+  pose, all body floors passing. A RUN-only one-grid-step pelvisY correction
+  at keys4/5 is being prepared within unchanged±2 sole bounds, preserving the
+  other42 Actions/BINs. Strict fullaudit/contact/fullmovie review,
   matched export and freshnative qualification remain required before install.
 - Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
-  6b56e0a saves it. Distinct native phase helper8131 is frozen/queued and must
-  measure root/facing/launch/landing before new air acting. Preserve the selected
+  6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;
+  the first8131 attempt retains its58RunTurn rows and unmapped resident-vector
+  fault. Only exact own-ROM vector mappings change in the passing fixture.
+  Original ten-clip air source planning now follows; authored25-body/root/world
+  composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
   helpers are not authoritative dependencies.
 

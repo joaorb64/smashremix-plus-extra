@@ -13,6 +13,13 @@ c49d05fd and current fighter4D identify this candidate. Live gameplay and
 audible/device playback remain unobserved. The partial checkpoints below are
 retained as the validation sequence, not current pending gates.
 
+Ignored `artifacts/scorpion/finalize_taunt_capture.py`, SHA-256
+`b4160ec8392238635e6ff16e5a1fdf179d99ab3d8d858e6ff5d9ea863dc2f6b2`,
+reconciles these exact receipts in1.35s without another test/export/build. It
+archives the pre-qualification build metadata and writes root-verification,
+portable-review and build/latest metadata. The actual source/export/native
+evidence remains unchanged.
+
 Earlier095802 preserved checks pass:71 earlier runtime cases90.67s, four
 special-air continuity cases91.96s and seven ground-motion cases59.47s. The
 new four taunt cases below also pass, giving86 executed native checks so far.

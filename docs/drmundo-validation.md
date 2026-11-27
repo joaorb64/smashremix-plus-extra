@@ -26,6 +26,32 @@ preflight. No source Action, gameplay input/physics, bank resource or binding
 has been authored or changed for this study. The qualified239/43 checkpoint
 below remains current.
 
+The separate own-ROM phase preflight now passes8.8s with helpera0444ca1:
+`air-motions-20261127/native-phase-v2.json`, SHA-256
+`1640e8720bc96383d47c4840500487562ac1bf1375d0b354ad1097e52cf6dc3d`.
+All212 root rows and32 phase rows pass. Actual hidden creation/reuse/detach/
+ejection and native16-bit root playback, RunTurn facing flag19 and terminal
+Run request/yaw28 execute. Actual ground/aerial setters update the jump BYTE
+to1/2 while preserving adjacent sentinels; Fall selection is1A/1B, and native
+landing clears the byte. Squat's private length is4 updates; source scheduler
+cut is not inferred from that count. Light landing requests1x and heavy.5x.
+
+The first8131 attempt remains retained: both RunTurn facings passed58 rows,
+then Root2 initialization read unmapped resident8003B8E0. Retry adds only the
+three actual12-byte resident default-vector ranges with independently checked
+own-ROM zero/zero/unit-vector bytes and established resident delta7FFFF400.
+No native function is bypassed to fix that fault; qualified ground/dash code,
+source and all239 package bytes remain unchanged.
+
+GC/FTParts/XObj construction, status/resource/body playback and ParamMakeEffect
+visual output are explicit services in this bounded root/phase witness.
+Its all5295-rest-point pivot calculation proves a prospective translation-only
+compensation and that every selected point descends from pelvis1; it does not
+prove authored compensation or future25-body playback. Complete stored FK
+matrices match across current Idle0/NAIR0+end/BonesawAir0/USP_Air0; the existing
+helpless family stays separate. Source authoring and full source/packed review
+are the next gates; no new movement animation is installed yet.
+
 ## Seven ground motions - current offline-qualified239/43 checkpoint
 
 Fresh capture `artifacts/drmundo/builds/20261127-085217-095166/` passes all103
