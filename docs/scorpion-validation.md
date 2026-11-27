@@ -1,6 +1,14 @@
 # Scorpion actual MK4 source replacement validation
 
-## Menu acting - uninstalled source study
+## Menu acting - installed candidate; fresh native qualification pending
+
+The reviewed 171-file menu candidate is installed. Atomic copy/verification
+passes in 14.74 s; a canonical-only repeat passes in 64.94 s at
+`artifacts/scorpion/exports/20261127-122928-694074/package`. All 171 RAW files
+are identical across first stage, installed package and repeat, with zero
+exceptions. The exact prior 165-file backup remains preserved. Fresh scoped
+assembly, all prior native regressions, six new menu checks, actual native
+heap/resource/boot gates and final qualification remain pending.
 
 The first saved/reloaded source study passes authoring in46.7s at
 `artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
@@ -8,8 +16,8 @@ The first saved/reloaded source study passes authoring in46.7s at
 All165 current package files,52 native clips and55 original editable Actions
 remain exact; the selected741-face MK4 body, textures, native26 rig/profile,
 recorded callout, taunt and complete gameplay kit are unchanged. Four new
-original quiet Actions are saved separately; no canonical menu binding,
-portrait or sound asset is changed.
+original quiet Actions were saved separately. At that source-only checkpoint,
+no canonical menu binding, portrait or sound asset was changed.
 
 Native preflight below supplies finite120-tick menus1/2/shared3&4, selected
 config4, NULL update callbacks/held terminal, and36-tick Lose5 loop. Menu0 will
@@ -56,11 +64,12 @@ four declared scene/main/binding/manifest overlays and six additions are
 proposed. Quiet END events target menu rows 0 through 5; row 0 reuses owned
 Idle, rows 3/4 alias the selected guard, and the other nine rows stay intact.
 
-Atomic installation, canonical-only RAW repeat, actual captured menu
-load/player/events/terminal behavior, all prior gameplay regressions, complete
-native menu heap/resources/boot and fresh qualification remain pending.
-The fully qualified165-file taunt fighter below remains the installed candidate;
-source authoring alone does not qualify the menu presentation or live UI.
+Atomic installation and canonical-only RAW repeat now pass. Actual captured
+menu load/player/events/terminal behavior, all prior gameplay regressions,
+complete native menu heap/resources/boot and fresh qualification remain pending.
+The fully qualified 165-file taunt fighter below remains the recoverable
+baseline; the installed menu candidate is not yet qualified by a fresh ROM.
+Source authoring and previews alone do not qualify native menu behavior or live UI.
 Portrait32x32/native5551/CSS work remains the next separate image pass.
 
 ## Next presentation preflight — read-only menu evidence
