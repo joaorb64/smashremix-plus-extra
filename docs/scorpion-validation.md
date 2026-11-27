@@ -1,5 +1,60 @@
 # Scorpion actual MK4 source replacement validation
 
+## Dash attack — uninstalled source checkpoint
+
+This bounded pass preserves the accepted actual MK4 body/profile/materials/
+diffuse/rig, authentic16kHz Get-over-here recording, all32native clips/33editable
+Actions and the complete matched source/export set. The selected upstream OBJ
+has no source rig or motions; this new close forearm/palm is original reversible
+Smash acting, with publisher-manual printed15 supplying close elbow identity
+only. First tuning:40ticks, contact8–13 (exclusive clear14),10physical damage/
+angle45, forearm15 and palm16 in one hit group. No new fire/ice/projectile/voice.
+
+The original C0 resource659 is3040bytes/40ticks with actual callbacks
+`800D94C4,0,800D8C14,800DDF44` and flags`40000000`. Its native TransN script is
+48raw bytes, SHA-256
+`6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c`:
+cubic keytimes0/6/19/26/40, native forward translation0→1136.75, no root rotation/
+scale/loop. The new clip preserves those exact bytes and native physics, while
+explicitly serializing the actual26roles`[TransN1,descriptor4..28]`. Unused29
+is omitted only in this dash native layout; no profile bone is added/changed.
+Owned flag`40000001` retains TransN and declares the existing owned low1
+animation-lock convention. Merely ORing that bit onto the ordinary26descriptor
+clip would shift the body tracks and is not used.
+
+Read-only reference probe under `artifacts/scorpion/dash-20261127/reference-v1/`
+pins the original captured659/root/tree/callbacks, all32old clips/33Actions/art
+and22actual inherited-versus-owned endpoint routes. Different endpoints are an
+inventory for the following movement pass, not a visual-quality failure inferred
+from donor provenance. First probe failures were helper-only: iterating codec
+dictionary keys as tracks, then assuming the capture symbols filename instead
+of reading its explicit build.json paths/hashes. Both failed helpers/logs remain
+retained; no source or native runtime was changed by these corrections.
+
+Saved/reloaded candidate
+`artifacts/scorpion/dash-20261127/v1/scorpion-dash.blend`, SHA-256
+`215b722faa72f7ef9fb3671c14d8fedf8dfe8ec743ec0b949baa09ef4919a749`,
+passes all32old BINs/33Actions, original art/unused-ID/material/rig and complete
+package guards. Both front/side source contact sets (12frames) and the full
+21frame source movie/19frame encoded GIF were reviewed. Identical rendered frames
+coalesce in the GIF with timing preserved. Preview:
+`v1/dash-attack-source-side.gif`. The fixed whole40tick source camera retains the
+rear guard, readable thrust/recovery, stable planted stance and exact endpoints.
+Its labels explicitly OMIT native inherited world carry; body motion is in place.
+
+`v1/packed-dash-audit.json` passes in6.1seconds: all741actual native faces,
+exact26tree/raw root, every25body channel, body forward carry0, actual source/
+packed vertex error≤.918677native, support sole error≤.481831native, body floor
+delta≥−.383033native, fixed-link error≤.125native, stance joins0. Actual forearm15/
+palm16 full clouds pass both facings and optional Size. Source/native local/
+derived codec contracts and2native support/floor bounds remain unchanged.
+
+This is an uninstalled source study. Matched pipeline installation, full actual
+packed movie, captured native hidden-tree/TransN physics/root-once/lifecycle,
+old+new callbacks/resources/audio/boot and portable matched-set proof are pending.
+No emulator gameplay or native world traversal is claimed from source movies.
+The following locomotion/taunt/entrance/menu/presentation work remains separate.
+
 ## Native grab/throw group — captured verification passed
 
 The matched source adds four original actor motions: 24-tick

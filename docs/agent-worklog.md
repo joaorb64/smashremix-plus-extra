@@ -45,9 +45,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
  26-pointer clip. Captured reference-v1 probe passes32 oldclips/33Actions and22
   endpoint routes. Original dash659 has40ticks, root48B6c0cc2f4, tree[1,4..28].
   New source-v1 author215b722f passes19.2sec with exactoldsource/art/clips and
-  no baked carrier. All12front/side source contacts reviewed; full21-frame side
-  render is complete and awaits GIF review. Native tree/root-once/contact/floor
-  proof is next. Two early reference-probe helper errors (dictiteration and
+  no baked carrier. All12front/side source contacts,21 full source frames and
+  19-coalesced-frame encoded GIF reviewed/shown. Native tree/source audit passes
+  6.1sec:741faces, exact48B/41root samples, maxvertex.918677, soles.481831,
+  floor-.383033, fixedlinks.125, zero stancejoins/bodyforwardcarry; actual
+  forearm15/palm16 cloud coverage passes facings/Size. Sourcecheckpoint is
+  stable/uninstalled; next matchedpipeline, fullpackedmovie, actualnative
+  TransN/physics once-only/interruption capture, portable proof and installation. Two early reference-probe helper errors (dictiteration and
   symbolfilename) are preserved; no package inputs changed. Compare actual inherited/owned major-motion endpoints next,
   then coherent motion/presentation passes. Keep authentic MK4 body/profile/
   voice and all32 earlier clips/kit/grabs exact. No descendants or heavy launches.
