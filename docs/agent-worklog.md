@@ -16,6 +16,18 @@
 
 ## Active handoff
 
+Scorpion preserved early phase completes242.3s:71 earlier native cases90.67s,
+four continuity cases91.96s and seven ground cases59.47s, plus the separate
+new taunt4. Native audit verifies54 resources/53 bindings, unchanged voice and
+bootCRCFF6087EC/A5FF6CEF. Remaining: eight air cases and actual heap scan before
+full154 qualification. Mundo source/air reference d870 passes56.3s; all239 RAW,
+44 Actions/43 exact reexports and eleven routes are preserved/measured. The
+untracked motion_export/boots/align/probe helpers are failed experiments, not
+authoritative dependencies. Sub-Zero V5 full audit stops42.3s atDASH7 right
+boot regional exposure; no new movement previews are accepted. All three walks
+complete their geometry/hurt checks before that point. The worker measures a
+bounded free-ankle correction while preserving the other40 candidate Actions.
+
 The fresh Scorpion four-case taunt gate passes63.2s against095802:
 actual5497/A4/flags1/unchanged callbacks/six event words,61 complete body clocks,
 natural Idle60,186 catch/guard predicates, positive VOICE12/normal-end retention,

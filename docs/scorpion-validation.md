@@ -2,6 +2,14 @@
 
 ## Current installed taunt candidate — new native checks pass, regression qualification pending
 
+Fresh095802 preserved checks now pass:71 earlier runtime cases90.67s, four
+special-air continuity cases91.96s and seven ground-motion cases59.47s. The
+new four taunt cases below also pass, giving86 executed native checks so far.
+Actual boot/resource/voice audit matches54 complete resources and53 bindings,
+including Taunt5497/A4/flags1 and its exact six words/common callbacks. CRC is
+FF6087EC/A5FF6CEF. The eight air-motion cases and native allocation scan remain
+pending; this is not yet the full154-unique-check qualification.
+
 Fresh SkipExport build `builds/20261127-095802-579310` passes439.2s; unit
 discovery passes135 cases with60 data checks and75 capture-only skips. Its ROM
 SHA-256 is `a0764c25ae57ae2af8f71bfa254d885edc226f9bce829eeb81bd97a51aaef351`,

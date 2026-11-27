@@ -58,6 +58,7 @@ def audit(capture_path,output=None):
         from scripts.scorpion.air_contract import json_record
         air_proof=json.loads((package/'air-source.json').read_text(encoding='utf-8'));air_author=json_record(air_proof,'authoring');air_reference={r['action']:r for r in air_author['measured_native_routes']}
         actions+=tuple((action,slot)for slot,row in AIR_MOTIONS.items()for action in row['actions'])
+    if manifest.get('own_taunt'):actions+=((0xBD,'TAUNT'),)
     for action,slot in actions:
         binding_key='SHIELD_JUMP_SQUAT'if manifest.get('own_air_motions')and slot=='JUMP_SQUAT'and action==0x15 else slot
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
@@ -88,6 +89,14 @@ def audit(capture_path,output=None):
             native_record=struct.unpack('>5I',rom.block(0x80128DD8+action*20,20));address=rom.word(own+0x64)+(native_record[0]>>22)*12;actual_file,moveset,flags=struct.unpack('>3I',rom.block(address,12));expected=re.findall(r'constant\s+SCORPION_ANIM_'+slot+r'\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text());reference=air_reference[action]
             if len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or flags!=AIR_MOTIONS[slot]['flags']or moveset!=reference['moveset']or native_record[0]>>22!=reference['motion_index']or list(native_record[1:])!=reference['callbacks']:raise ValueError('Actual air mixed/ordinary file/flags/original events/callbacks differ: '+binding_key)
             bindings[binding_key].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),resource_slot=slot,preserved_native_callbacks=[hex(v)for v in native_record[1:]])
+        if slot=='TAUNT':
+            native_record=struct.unpack('>5I',rom.block(0x80128DD8+0xBD*20,20));address=rom.word(own+0x64)+(native_record[0]>>22)*12;actual_file,moveset,flags=struct.unpack('>3I',rom.block(address,12));expected=re.findall(r'constant\s+SCORPION_ANIM_TAUNT\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text());commands=[v for k,v in labels.items()if k.endswith('.ScorpionTaunt.taunt')]
+            if len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or native_record[0]>>22!=0xA4 or flags!=1:raise ValueError('Actual TauntBD own file/parameter/flags differ')
+            if len(commands)!=1 or moveset!=commands[0]or native_record[1:]!=(0x800D94C4,0x8014E6A0,0x800D8BB4,0x800DDEE8):raise ValueError('Taunt replaced native callbacks/physics/map or owned event pointer')
+            if not 0x80400000<=moveset<moveset+24<=heap:raise ValueError('Owned taunt event stream is outside actual boot residency')
+            events=struct.unpack('>6I',rom.block(moveset,24))
+            if events!=(0xBC000003,0x0800000C,0x44000609,0x0800003C,0x58000001,0):raise ValueError('Taunt authentic VOICE12/flag60 stream differs')
+            bindings[slot].update(parameter_index=0xA4,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]],actual_command_words=[hex(v)for v in events])
     expected_binding_keys=set(slots_for_manifest(manifest))|({'SHIELD_JUMP_SQUAT'}if manifest.get('own_air_motions')else set())
     if captured_inputs and set(bindings)!=expected_binding_keys:raise ValueError('Compiled binding audit does not cover every owned clip/native alias')
     exact_resources={}
