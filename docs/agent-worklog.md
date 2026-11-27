@@ -147,6 +147,15 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   Blender lacks Pillow for host icon verification. Worker1 is moving only that
   preflight to host .venv; do not install dependencies or inject venv NumPy into
   Blender. All177/59/56 remain unchanged; first failed attempt is preserved.
+  Separate host-preflight source author10350 now passes42.9s. Saved scene
+  6265a1ba1ea81d6b591b22f40946c3820b6c656922b0faadad26fa8e3dace191
+  adds only two shared entrance Actions; all59 old Actions/56 native clips/
+  177 canonical inputs and assets survive save/reload. Start90-to-End0 joins
+  exactly; End30-to-ownedIdle0 differs only7.45e-9 in source matrices. This is
+  uninstalled source acting; strict quarter/geometry/native-script/visual gates
+  remain. Root directly runs the frozen Sub-Zero renderer for all247 source
+  side poses into source-v3b/source-full-side-v1; consume those frames for
+  movies, do not rerender the already reviewed88 contacts or this sequence.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
