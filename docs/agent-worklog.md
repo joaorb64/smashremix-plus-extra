@@ -129,6 +129,12 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   source-v3 exports and original13df helper are preserved, V1/V2/72 unchanged.
   Worker2 prepares a separate minimal retry: retain the historical field, store
   new ID bookkeeping separately and update the existing scene report property.
+  Separate V3b retry24463 now passes68.8s with only those metadata fixes.
+  Source28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc,
+  author1ff4cd50: all43 old/seven other new source/eight native pairs, AIR_B
+  native BIN, V1/V2 and72 canonical files exact;22 source joins recomputed.
+  Full unchanged41b49 strict audit is now running against source-v3b; no
+  source/packed render or installation has been authorized before its result.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
