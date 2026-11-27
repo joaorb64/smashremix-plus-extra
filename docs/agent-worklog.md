@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,15:55UTC: rolling pool remains active with two workers and no descendants.
+November27,15:58UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 has qualified Scorpion portrait and immediately continues stock/HUD presentation. Mundo air is qualified;
 `/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
@@ -39,6 +39,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   and assembly pass; ROM7c3782c3, symbolsa98c168e, fighter0x4D, original2fec
   voice and canonical InputDelay are exact. Native gates remain pending;
   next compiled icons/portrait, then all earlier native regression phases.
+  Compiled icons now pass14.3s (three actual cases/zero skips): entire Main/model
+  bytes, File/reqlist palette ordering, decoded pixels,72 stock combinations,
+  four HUD ports and hide/NULL controls. Portrait's three actual cases pass13.6s.
+  Menus, prior kit/movement, fresh heap/resource and boot checks remain pending.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -50,6 +54,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Next: coherent quarter-amplitude rapid arm gather/settle in five new source
   Actions, preserving slow tuck/Fall and all43 old clips; unchanged full strict
   audit and source/native animation review remain pending.
+  V2 author now passes69.5s: sourcebceada9a/author59b10529 saved and reloaded,
+  all43 old Actions/BINs, five protected new clips, first2c6a source and72
+  canonical files remain exact. Both ground-jump starts match revised squat
+  bases exactly;22 source FK joins are recomputed. Full unchanged strict audit
+  is running; no installation or visual acceptance yet.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,

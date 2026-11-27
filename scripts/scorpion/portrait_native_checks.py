@@ -53,7 +53,8 @@ class PortraitNativeChecks(unittest.TestCase):
         for name,key in(('ssb64asm_extra.z64','rom_sha256'),('symbols.log','symbols_sha256'),('source-inputs.json','source_inputs_sha256'),('File.asm','file_definitions_sha256')):
             if sha(cls.capture/name)!=cls.build[key]:raise ValueError('Fresh portrait capture identity differs: '+name)
         cls.inputs=json.loads((cls.capture/'source-inputs.json').read_text(encoding='utf-8'))
-        if len(cls.inputs)!=174 or any(sha(cls.package/n)!=h for n,h in cls.inputs.items()):raise ValueError('Use exact fresh174 captured inputs')
+        expected_count=177 if json.loads((cls.package/'source-manifest.json').read_text(encoding='utf-8')).get('own_stock_hud_icons')else 174
+        if len(cls.inputs)!=expected_count or any(sha(cls.package/n)!=h for n,h in cls.inputs.items()):raise ValueError('Use exact fresh portrait/icon captured input inventory')
         cls.manifest=verify(cls.package);cls.proof,cls.prior=baseline_subject(cls.package,cls.manifest);unused,cls.records=validate_proof(cls.proof)
         if not cls.manifest.get('own_source_portrait'):raise ValueError('Actual portrait image layer missing')
         cls.labels=symbols(cls.capture/'symbols.log');cls.rom=PortraitRom(cls.capture/'ssb64asm_extra.z64');cls.fighter=int(cls.build['fighter_id'],16)
