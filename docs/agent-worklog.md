@@ -39,6 +39,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   the actual275-tick owned Idle for0 and measured120/36 clocks. Quiet owned
   events replace donor voices; all55 old Actions/52 clips remain protected.
   Actual-source32x32 portrait follows separately; no menu/image change installed.
+  First menu audit3b17 stops31.0s at Selected.25/upper_arm.L localcodec.018243
+  against unchanged.01201. Read-only5b718 probe passes4.8s and measures zero-
+  weight arm-roll switches L.661612rad/R.269712rad. New Victory2-R and Selected
+  L/R source construction will preserve actual Idle roll continuously, keeping
+  exact targets/links/closed hands, other2 new Actions and all55/52 originals.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -82,6 +87,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   body/textures/cleaver, connected limbs and full framing. Minimum margins46.29/
   42.23px. Two-Fall derivative and repeated-cycle source/packed review follow;
   no canonical source change or limit widening.
+  Two-Fall source-v4 now saves4381cd31 in56.1s; unchanged d75 audit passes81.1s,
+  all958/10538/22 joins, max1.988751. Only two new Fall Actions change; allother
+  52 source Actions/51 native clips and239 inputs exact. Short finite/8-cycle
+  source+packed review is next before any full247 rendering or installation.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
