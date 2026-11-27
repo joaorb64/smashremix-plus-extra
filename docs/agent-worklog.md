@@ -16,6 +16,33 @@
 
 ## Active handoff
 
+The fresh Scorpion four-case taunt gate passes63.2s against095802:
+actual5497/A4/flags1/unchanged callbacks/six event words,61 complete body clocks,
+natural Idle60,186 catch/guard predicates, positive VOICE12/normal-end retention,
+damage stop and recycled-handle negative. This is a useful native checkpoint,
+not full154-check qualification:90 preserved native/resource/heap/boot gates
+remain with the coordinator. Scorpion inputs/helpers are frozen. Queued
+menu9293 and source-portrait notes remain read-only, unexecuted follow-ups.
+
+`/root/mundo` refills Mundo air movement after this taunt native checkpoint:
+preserve qualified239files/43clips/44Actions/source605e0fea, selected classic5295
+body/profile/cleaver/Idle, measure own085217 native routes/root clocks first,
+then original cartoon-heavy air acting. No Scorpion skeleton/default reuse.
+`/root/gengar` continues Sub-Zero ground motions; V5 source author is active.
+No descendants. Root owns all heavy jobs, shared edits and commits.
+
+Asset checkpoint89d3e63 saves Scorpion's165-file taunt set. Fresh SkipExport
+capture095802-579310 passes439.2s: ROMa0764c25/symbolsc49d05fd/fighter4D.
+Unit135 completes247.891s with60 data passes and75 expected native skips.
+The four new taunt native checks are running under their own single lease;
+the90 preserved native checks, resource/heap/boot audit and final qualification
+remain pending. Do not duplicate the capture. Both workers continue light
+next-pass preparation: Scorpion menu0..5 native presentation preflight and
+Sub-Zero's original2-tick sprint path. V4 source construction stops26.0s at
+predicted−1.876588floor: strict−2 is met by that proxy, but the extra−1.5 reserve
+is not. V5 may attempt the maximum-margin bounded fit with the reserve explicitly
+unmet; full unchanged source/native quarter audit still decides acceptance.
+
 Scorpion matched taunt installation and no-context canonical-only repeat pass
 59.4s: first095103-480897/repeat095457-051799/current all165 RAW files are
 identical, with zero exceptions. Canonical now contains52 native clips/55 Actions

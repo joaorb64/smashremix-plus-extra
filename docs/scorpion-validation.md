@@ -1,6 +1,23 @@
 # Scorpion actual MK4 source replacement validation
 
-## Current installed taunt candidate — fresh native qualification pending
+## Current installed taunt candidate — new native checks pass, regression qualification pending
+
+Fresh SkipExport build `builds/20261127-095802-579310` passes439.2s; unit
+discovery passes135 cases with60 data checks and75 capture-only skips. Its ROM
+SHA-256 is `a0764c25ae57ae2af8f71bfa254d885edc226f9bce829eeb81bd97a51aaef351`,
+symbols `c49d05fd5f1429b9f7d0144aaaaf523c604e2590d33d02719a03a02b90666288`,
+fighter `0x4D`. The four new native taunt checks pass first execution63.2s:
+actual File5497/indexA4/flags1, unchanged native callbacks/exact six event
+words, all61 body clocks and natural Idle at60,186 native catch/guard cases,
+and installed positive voice1545 retained at normal end then stopped by real
+damage cleanup, with recycled-handle negative control. Sound IO, earlier
+status/resource setup and successful catch/guard construction remain explicit
+boundaries; audible device playback/full scheduling are not claimed.
+
+The coordinator is qualifying the90 preserved native checks,54 resources/
+53 bindings, actual98-fighter heap and boot/CRC against that same fresh ROM.
+Those remaining gates are pending; the aggregate154-check qualification is
+not claimed yet. Native helper7f9b97e4 and qualified69ed/c96c helpers are frozen.
 
 First strict stage `exports/20261127-095103-480897/package` passes41.15s;
 all five focused corruption controls pass26.90s. Coordinator review in
@@ -20,8 +37,9 @@ scene, animation and events remain independently pinned physical inputs.
 Installation passes9.11s and the no-context canonical-only repeat
 `exports/20261127-095457-051799/package` passes49.81s. Coordinator comparison
 proves all165 RAW files equal across first stage, repeat and canonical with
-zero exceptions. Fresh captured native body/input/positive-voice/resource/heap/
-boot qualification is pending; the earlier145-check ROM remains historical.
+zero exceptions. The four fresh native checks above pass; complete preserved
+regression/resource/heap/boot qualification remains pending. The earlier
+145-check ROM remains historical.
 
 ## Taunt source study — reviewed before installation
 
