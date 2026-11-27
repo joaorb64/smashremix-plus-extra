@@ -1,5 +1,39 @@
 # Scorpion actual MK4 source replacement validation
 
+## Taunt source study — native reference passed, source unchanged
+
+Qualified e5e5f11/083205 remains canonical:162 RAW files,51 native clips and54
+editable Actions, selected741-face MK4 body and sourceb9144685. No taunt source,
+new animation binding, model/profile/audio or gameplay runtime is installed.
+
+Two read-only native probes pass27.7s total on the immutable eceaff083205 ROM.
+`presentation-next-20261127/native-cancel-v1.json` records186 controls across62
+event clocks and three input cases. Actual TauntBD/F64 contains donor voice337
+and right-hand16 model swaps at20/50; native event parsing reaches flag1 at60.
+The actual8014E6A0 predicate blocks catch/guard before that flag and permits
+those specific requests at60. It is not a blanket movement cancel. Sound,
+rumble/model presentation and successful status constructors are explicit
+boundaries; full game update ordering is not claimed.
+
+`native-clock-v1.json` independently plays the original resource630,flags0 and
+all25 body scripts, records61 rows, and reaches native Idle at update60 through
+common800D94C4. Therefore the earlier108-tick proposal is superseded: the new
+original closed-fist whole-arm challenge will preserve60 ticks/flag60, return
+to exact owned Idle by54, and request the existing authentic line once at12.
+No articulated fingers, copied source-game motion, attack or new input lock is
+implied. The donor voice/hand-swap events will be replaced. Native source
+inspection distinguishes nonloop p_voice from loop-SFX stopped by ordinary
+SetStatus; positive voice-handle/normal-end versus damage-stop execution and
+live audio acceptance are still required before claiming continuation beyond
+the gesture.
+
+Executed helpers, unchanged after their first passing captures:
+`probe_taunt_cancel.py` SHA2bd85788af022a3739b13eb4f64c3c69e4ccf9164c0591ebf4a2f8252a8b05d3;
+`probe_taunt_clock.py` SHAac8f082de3a6e228a6ea31a30f85b916177f31d07f9aa4a69c68b66c0cd83c5a.
+Both reuse qualified69ed figure/GC fixture boundaries. Saved-source readback,
+all54 old fingerprints/51 original reexports, actual741-face geometry, full
+source/packed previews and a fresh matched native capture remain future gates.
+
 ## Current qualified special-air neutral continuity
 
 Canonical now contains the accepted162-file/51-clip/54-Action continuity set,
