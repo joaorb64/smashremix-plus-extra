@@ -103,7 +103,7 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
-The qualified menu candidate now has reviewed
+The current Scorpion candidate retains these reviewed menu animations:
 [selection guard](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_selected-packed.gif),
 [fist salute](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_2-packed.gif),
 [quiet acknowledgment](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_1-packed.gif)
@@ -113,11 +113,16 @@ with16 RAW/actual-decoded boards pass review. Three finite gestures show121
 GAME ticks/2020ms each; the36-tick losing loop shows600ms with its duplicate
 endpoint omitted. Indexed-palette pixels and decoded10ms timing match exactly.
 The strict1588-quarter/360-join audit passes unchanged. Menus reuse the owned
-275-tick Idle. The installed171-file set reproduces RAW-exact; fresh123856
-passes166 distinct data/native checks,58resources/53gameplay+6menu rows,
-actual16304-byte heap, preserved voice and boot/CRC. Native finite/loop/held
-behavior is verified offline. Live UI, audio-device output and gameplay are
-unobserved. [Current ROM, fighter4D](../artifacts/scorpion/builds/20261127-123856-690295/ssb64asm_extra.z64).
+275-tick Idle. Their original171-file/166-check qualification is preserved.
+Current177-file stock/HUD capture153812 retains all clips and passes184
+distinct checks (78data/106native),58 resources/53gameplay+6menu rows,
+98-fighter16304-byte heap, original voice and boot/CRC. All177 first/repeat/
+current/captured inputs reproduce RAW-exact. The
+[stock/HUD context board](../artifacts/scorpion/stock-hud-20261127/v1/native-size-context-4x.png)
+shows the accepted source art at4x; native logical stock/HUD scales are1x.
+Native finite/loop/held behavior is verified offline. Live UI, audio-device
+output and gameplay remain unobserved.
+[Current ROM, fighter4D](../artifacts/scorpion/builds/20261127-153812-557124/ssb64asm_extra.z64).
 
 The installed original taunt candidate has reviewed
 [saved source](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-source.gif)
