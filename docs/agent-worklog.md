@@ -9,29 +9,37 @@ the parent owns shared notes, review, heavy jobs and commits. Serialize heavy
 jobs with scripts/heavy_resource.py (two threads/below-normal); existing build
 wrappers own their lease and must never be nested. The user runs gameplay.
 
-- `/root/gengar` owns Skellington entrance work. V3 foot/contact/native-buffer
-  technical checkpoint fb36051 is saved (all65Actions/97protectedfiles intact,
-  source/native/packedboot proofs and full52frames/twoGIFs accepted). V4diagonal
-  source6b7f25f7/10408B body and26contacts are preserved; frontprojection shows
-  curl clearly, but its old outward-unfurl direction is superseded.
-  NEW USER STEERING from explicitly-authorized Fix Skellington Entrance Direction
-  task (sender inspected only; no edits/builds/workers): hill must curl FORWARD
-  and disappear DOWN+INWARD, Jack near the top taking1–2forward steps while it
-  curls beneath him (step count tentative). Fresh v5-direction study is now the
-  priority. Preserve v2–v4 and working fighter. Review combinedbody+hill forward
-  motion/disappearance in timedpreviews before installation, retain actualboot/
-  source/native guards and exact ENTRY join. No duplicate character ownership.
-  Native resource binding/allocation/GPU/TopN/callerstate/fractional-clock and
-  both-facing implementation remain explicit future gates; no runtime claim.
-  Parent owns shared notes/heavyjobs/review/commits. No descendants.
-- `/root/mundo` completed Sub-Zero grabs/throws at the checkpoint below and
-  immediately continues DrMundo's saved15-clip combat proposal. Preserve the
-  classic5295tri body/profile,16oldnative clips/17Actions, all206managed files,
-  inherited159-resource bank/214routes, own shield/hurt calibration and tested
-  cleaver/Dosage/recovery/A behavior. Source/body assets and old raw bytes must
-  remain exact. New smashes/aerials/landings use reversible physical defaults;
-  source/packed/full-animation/native hurt/contact/floor/heap/boot gates follow.
-  Parent handles shared edits/heavy jobs/commits; no descendants.
+- `/root/gengar` owns Skellington entrance work. Technical v3 checkpointfb36051
+  preserves65Actions/97protectedfiles; source/native/packedboot/fullGIF/prototype
+  proofs pass. V4 diagonal camera contacts are preserved, outward-motion work
+  superseded by USER forward-curl/down+inward request (1–2steps tentative).
+  V5-direction sourcef8eaeef2/body10304B71b69f29 has29contacts+65fullsource
+  frames/threeGIFs reviewed; actual actor advances.638948m withtwoforwardsteps.
+  Native3502tri/61frame bodyproof passes1.596633vertex/-0.915067boot. Initial
+  direction receipt proved onlytranslation/shape; stronger tracked material
+  phase audit correctly rejects v5 clockwise rotation. Both receipts preserved.
+  V6-forward-roll a307d9a4 changes PROP ONLY; exact samebodyBIN/65oldActions/97
+  protectedfiles. All10 actual material rows nowCCW+2.006..2.357rad; sameforward
+  center/down+inwithdraw, actualboot/hillmin-1.380746>=-2. Combinedsourcecontacts
+  job83771 is running, fulltimed movies/nativeaudit/packed views follow. Earlier
+  studies stay preserved. Compact coil visualreadability remains underreview;
+  fullericonic coil is a separate tentative option, never silently changebody.
+  Working fighter remains uninstalled/unchanged. Native resource/allocation/
+  display/TopN/callerstate/fractionalclock/bothfacings remain explicitfuturegates.
+  Parent owns shared notes/heavy jobs/review/commits; no descendants.
+- `/root/mundo` owns classic DrMundo15combat pass after SubZero651c7ba. Preserve
+ 5295tri body/profile/16oldBINs/17Actions/all206files/159bank/214routes/11hurtcaps/
+  shield/runtime. Sourcev1 ddc91ca8 and32contacts reviewed. Stage005748-411925
+  stops on left-fist vsforearm9 hurt escapes(max17.359native). V2 source390d8286
+  fits onlynewhand.L(128rows/max29.236deg), allothernewcurves/nativechannels,
+  fivefull landings andalloldsource exact. Stage010608-481672 passesallhurt
+  (margin1.427), contact2.115/floor.425/physicalrear+up+down intent, thenfails
+  source/native2limit ONLY FAIR22 hand12(2.182992) and FSMASH_LOW27(2.107883).
+  Other8203rows<=1.948685. Read-onlycell diagnostic passed4.5sec; worker is
+  preparing only2source wrist keys within SAME native cells, requiring ALL15
+  newBINs byte-exact to v2, caps/profile/sharedexporter/2bound unchanged. Freshv3
+  source/stage/visual passes next. Full15movies/native65checks/194resources/
+  heap/portable proof remain. Oldcanonical package still16clips.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
   remains queued. The separate Cú visual task returned ownership at a90c94b.
