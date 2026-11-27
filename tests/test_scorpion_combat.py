@@ -14,6 +14,7 @@ from scripts.scorpion.combat_data import COMBAT,markers
 from scripts.scorpion.grab_data import GRABS
 from scripts.scorpion.motion_data import MOTIONS
 from scripts.scorpion.air_data import AIR_MOTIONS
+from scripts.scorpion.menu_data import MENU
 from scripts.scorpion.combat_moves import move_data,integration_source
 from scripts.scorpion.verify_specials import verify,PROTECTED_NORMAL_FILES
 
@@ -53,7 +54,7 @@ class ScorpionCombatSourceTests(unittest.TestCase):
         manifest=verify(PACKAGE)
         if not manifest.get('own_mk_power_and_air'):self.skipTest('Reviewed power/air group not installed yet')
         expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()),*(MOTIONS if manifest.get('own_major_motions')else ()),*(AIR_MOTIONS if manifest.get('own_air_motions')else ()),*(('TAUNT',)if manifest.get('own_taunt')else ()))
-        self.assertEqual(set(manifest['animations']),set(expected))
+        self.assertEqual(set(manifest['animations']),set(expected)|set(MENU if manifest.get('own_menu_presentation')else ()))
         from scripts.scorpion.special_air_contract import historical_raw_reader
         old_raw=historical_raw_reader(PACKAGE)
         for slot in (*ALL_SLOTS,*ATTACKS):self.assertEqual(old_raw(f'animations/{slot}.bin'),manifest['protected_prior_animation_bytes'][slot])

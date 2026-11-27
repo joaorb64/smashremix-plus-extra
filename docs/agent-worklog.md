@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:42UTC: rolling pool remains active with two workers and no descendants.
+November27,12:51UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -62,9 +62,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   no exceptions; original165 backup retained. The menu candidate is installed;
   fresh scoped build/native qualification remains pending after Mundo previews.
   Candidate checkpointcef8c42 preserves the complete installed171-file set.
-  Fresh scoped build started12:38UTC, wrapper-owned task Scorpion export and
-  scoped build, capture123856-690295. Readinessf2c933c8 verifies34 frozen helpers,
-  all171 canonical RAW inputs and canonical InputDelay. Native gates follow.
+  Fresh scoped build123856-690295 passes560.2s:147 discovery cases=66data plus
+  81 expected native skips (441.796s), append/assembly success, fighter4D,
+  ROMebbdd0ac/symbolsa98c168e/source8cd4/voice2fec unchanged. Readinessf2c933c8
+  verifies34 frozen helpers, all171 canonical RAW inputs and InputDelay.
+  New six-menu native phase started12:49UTC, task
+  scorpion-fresh-native-menu-playback. Capture is not yet fully qualified;
+  old94 native checks, native58-resource/53gameplay+6menu audit and heap follow.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt

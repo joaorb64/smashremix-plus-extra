@@ -31,7 +31,7 @@ class ScorpionMotionSourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):main_overlay(b'include "./ScorpionMotions.asm"')
 
     def test_complete149_set_and_pinned_old33_subject_are_not_rebased(self):
-        manifest,proof,prior,author=self.installed();self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(85,80,52)if manifest.get('own_taunt')else(82,80,51)if manifest.get('own_special_air_continuity')else(81,80,51)if manifest.get('own_air_motions')else(69,80,41));self.assertEqual(len(prior['animations']),33)
+        manifest,proof,prior,author=self.installed();self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(91,80,56)if manifest.get('own_menu_presentation')else(85,80,52)if manifest.get('own_taunt')else(82,80,51)if manifest.get('own_special_air_continuity')else(81,80,51)if manifest.get('own_air_motions')else(69,80,41));self.assertEqual(len(prior['animations']),33)
         subject=manifest
         if manifest.get('own_air_motions'):
             from scripts.scorpion.air_contract import baseline_subject as air_subject

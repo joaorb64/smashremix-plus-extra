@@ -6,9 +6,20 @@ The reviewed 171-file menu candidate is installed. Atomic copy/verification
 passes in 14.74 s; a canonical-only repeat passes in 64.94 s at
 `artifacts/scorpion/exports/20261127-122928-694074/package`. All 171 RAW files
 are identical across first stage, installed package and repeat, with zero
-exceptions. The exact prior 165-file backup remains preserved. Fresh scoped
-assembly, all prior native regressions, six new menu checks, actual native
-heap/resource/boot gates and final qualification remain pending.
+exceptions. The exact prior 165-file backup remains preserved.
+
+Fresh scoped assembly passes in 560.2 s at
+`artifacts/scorpion/builds/20261127-123856-690295`. This exact candidate is
+fighter `0x4D`, ROM
+`ebbdd0acaf063273f0e7ac94ca6e25a2d6d02d3a745d657ef78806908e9fdf45`,
+symbols `a98c168ecfd62d6dccc2d1cee49f40bd762651b3bd57a7dfcaa847bb7d762492`.
+Discovery passes 147 cases in 441.796 s: 66 actual data checks and 81 expected
+native-wrapper skips. The six stage controls repeat six of those data IDs;
+they add no extra unique checks. Native checks execute separately against
+this immutable captured ROM. The original encoded voice remains SHA2fec33f7.
+All prior native regressions, six new menu checks, actual native heap/resource/
+boot gates and final qualification remain pending; assembly is not native
+menu or live gameplay acceptance.
 
 The first saved/reloaded source study passes authoring in46.7s at
 `artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
@@ -68,7 +79,7 @@ Atomic installation and canonical-only RAW repeat now pass. Actual captured
 menu load/player/events/terminal behavior, all prior gameplay regressions,
 complete native menu heap/resources/boot and fresh qualification remain pending.
 The fully qualified 165-file taunt fighter below remains the recoverable
-baseline; the installed menu candidate is not yet qualified by a fresh ROM.
+baseline; the fresh menu ROM still requires its captured native gates.
 Source authoring and previews alone do not qualify native menu behavior or live UI.
 Portrait32x32/native5551/CSS work remains the next separate image pass.
 
