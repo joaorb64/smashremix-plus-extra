@@ -83,13 +83,22 @@ def validate_proof(proof):
 
 def baseline_subject(package,manifest):
     """Verify outer derivation before historical dash checks use its old subject."""
-    package=Path(package);proof=json.loads((package/'motion-source.json').read_text(encoding='utf-8'));prior,author=validate_proof(proof)
-    if not manifest.get('own_major_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current ground-motion source/schema differs')
+    package=Path(package);air_proof=None
+    if manifest.get('own_air_motions'):
+        # Only the explicitly verified outer51-clip layer may supply the
+        # exact historical41-clip subject. No historical proof is rewritten.
+        from scripts.scorpion.air_contract import baseline_subject as air_subject
+        air_proof,manifest=air_subject(package,manifest)
+    proof=json.loads((package/'motion-source.json').read_text(encoding='utf-8'));prior,author=validate_proof(proof)
+    subject_blend=manifest['blend_sha256']if air_proof else sha(package/'scorpion.blend')
+    if not manifest.get('own_major_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current ground-motion source/schema differs')
     for name,value in author['canonical_package_sha256'].items():
         if name not in OVERLAYS and sha(package/name)!=value:raise ValueError('Motion layer changed protected qualified input: '+name)
-    if (package/'main.asm').read_bytes()!=main_overlay(proof['prior_main_text'].encode('utf-8'))or (package/'ScorpionMotions.asm').read_bytes()!=integration():raise ValueError('Movement script/callback-preserving binding derivation differs')
+    subject_main=air_proof['prior_main_text'].encode('utf-8')if air_proof else(package/'main.asm').read_bytes()
+    if subject_main!=main_overlay(proof['prior_main_text'].encode('utf-8'))or (package/'ScorpionMotions.asm').read_bytes()!=integration():raise ValueError('Movement script/callback-preserving binding derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings'].update(binding_rows())
-    if json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))!=expected:raise ValueError('Ground-motion binding overlay changed an unrelated entry')
+    subject_bindings=json.loads(air_proof['prior_bindings_text'])if air_proof else json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))
+    if subject_bindings!=expected:raise ValueError('Ground-motion binding overlay changed an unrelated entry')
     if set(manifest['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or manifest['reference_files']!=prior['reference_files']:raise ValueError('Incomplete69managed/80reference motion inventory')
     unchanged=set(prior)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if any(manifest[k]!=prior[k]for k in unchanged):raise ValueError('Motion layer rebased historical metadata')

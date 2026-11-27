@@ -25,6 +25,10 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_air_motions'):
+        from scripts.scorpion.motion_data import MOTIONS
+        from scripts.scorpion.air_data import AIR_MOTIONS
+        return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS,'DASH_ATTACK',*MOTIONS,*AIR_MOTIONS)
     if manifest.get('own_major_motions'):
         from scripts.scorpion.motion_data import MOTIONS
         return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS,'DASH_ATTACK',*MOTIONS)
@@ -42,8 +46,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if dash and updates:raise ValueError('Dash stage does not rebase protected old runtimes')
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     validate_ledger(source,manifest)
-    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
+    schema='scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if air and not motions:raise ValueError('Air motions require qualified major ground motions')
     if motions and not dash:raise ValueError('Major motions require the qualified native dash baseline')
     if power and not combat:raise ValueError('Power/air group requires the accepted finite normals')
     if grabs and not power:raise ValueError('Grab group requires accepted power/air moves')
@@ -58,6 +63,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if motions:
         from scripts.scorpion.motion_contract import ADDITIONS as MOTION_ADDITIONS
         expected.update(MOTION_ADDITIONS)
+    if air:
+        from scripts.scorpion.air_contract import ADDITIONS as AIR_ADDITIONS
+        expected.update(AIR_ADDITIONS)
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
@@ -130,6 +138,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if motions:
         from scripts.scorpion.motion_contract import verify_motions
         verify_motions(package,manifest)
+    if air:
+        from scripts.scorpion.air_contract import verify_air
+        verify_air(package,manifest)
     return manifest
 
 

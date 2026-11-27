@@ -38,10 +38,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Source v1 preserved all231 files/36clips/37Actions but failed the strict
   boot/shin-box audit; keep that rejected study and its logs. The revised
   reach-derived pelvis diagnostic fixes centered plants, but lifted right-boot
-  margins still fail in two sampled poses. A bounded world-up toe-out search
-  is being assessed without changing source meshes, hurtboxes or sole limits.
-  Next: accepted pose correction, fresh v2 author and the unchanged full
-  geometry audit before rendering. No descendants.
+  margins still fail in two sampled poses. Toe-out/rest-blend options and the
+  bounded fixed-boot knee-plane attempt remain rejected diagnostics; v4 has no
+  solution at WALK_SLOW0R. Next v2 caps airborne lift from actual lower-link
+  direction and uses bounded periodic local hip sway, preserving planted world
+  targets and zero cumulative root carry. The explicit periodic bound/loop
+  closure must be checked alongside unchanged sole/hurt/codec/link/quarter-pose
+  limits before rendering. No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its
@@ -131,8 +134,10 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   247 full source/247 full packed frames have been reviewed, including all
   decoded frames of20 timed GIFs. Heavy landing is23 game ticks; squat tail
   5..11 is explicitly unused. These are actor studies, not emulator footage.
-  Root accepted this source pass; worker now prepares the minimal161-file/
-  51-clip/52-Action matched layer, with145 oldRAW files protected. Installation,
+  Root accepted this source pass. Minimal matched stage061952-629078 passes
+  19.2s:161files/51clips/52Actions,145 oldRAW exact, precisely four declared
+  overlays/twelve additions. Root independently checked every161 actual hash,
+  original149 canonical unchanged, exact body/InputDelay and scope. Installation,
   own-ROM native/heap/boot and canonical-only portability remain pending.
   No descendants.
   Fresh reference-v2 passes11routes/all149files/42Actions/41clips. Coherent

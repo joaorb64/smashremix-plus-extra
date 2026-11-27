@@ -160,8 +160,23 @@ timing receipts bind phase-v8: heavy landing is11/0.5 plus one terminal GAME tic
 =23 ticks (380ms after GIF centisecond quantization); the squat movie labels
 unused source5–11. Root accepts source728736e1 for the minimal matched pass.
 No extra RunTurn transition movie is needed: opposed seam and the unchanged
-previously reviewed RUN are independently identified. Matched161-file staging,
-installation, portable repeat and fresh compiled qualification remain pending.
+previously reviewed RUN are independently identified. Source checkpoint ecf4a1d
+preserves the ten author/audit/render/encoder helpers and reviewed scene evidence.
+
+First strict matched stage passes19.2s:
+`artifacts/scorpion/exports/20261127-061952-629078/package`. Root independently
+reviews `root-stage-review.json`: all161 staged hashes,145 prior RAW files,
+exactly four declared overlays and12 additions; canonical149 remains unchanged.
+The candidate has81 managed files/80 references,51 native clips/52 editable
+Actions, exact selected741-face model `aa515887...` and original main/profile,
+textures, voice,41 old clip bytes and canonical InputDelay. The parameter-only
+runtime edits eleven existing native rows (including separate14/15 shared-file
+routes), preserving original events/callbacks/physics. The v10 layer supplies
+an explicitly verified old-v9 subject to historical movement/dash checks; it
+does not rebase their proofs. Fifteen accepted receipt byte hashes are pinned.
+Host-only proof collection avoids the Blender/Pillow ABI mismatch; routine
+export uses canonical embedded data alone. Installation, portable161 repeat,
+fresh compiled52-binding/53-resource audit, native heap and boot remain pending.
 Attempts1–7 retain exact helpers/failure logs; no runtime/canonical source was
 modified to satisfy those fixture corrections.
 

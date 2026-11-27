@@ -53,14 +53,20 @@ def audit(capture_path,output=None):
         from scripts.scorpion.motion_contract import json_record
         motion_proof=json.loads((package/'motion-source.json').read_text(encoding='utf-8'));motion_author=json_record(motion_proof,'authoring');motion_offsets=dict(zip(MOTIONS,(0x6C,0x74,0x7C,0x84,0x8C,0xA4,0xE4,0x104)))
         actions+=tuple((r['action'],s)for s,r in MOTIONS.items())
+    if manifest.get('own_air_motions'):
+        from scripts.scorpion.air_data import AIR_MOTIONS
+        from scripts.scorpion.air_contract import json_record
+        air_proof=json.loads((package/'air-source.json').read_text(encoding='utf-8'));air_author=json_record(air_proof,'authoring');air_reference={r['action']:r for r in air_author['measured_native_routes']}
+        actions+=tuple((action,slot)for slot,row in AIR_MOTIONS.items()for action in row['actions'])
     for action,slot in actions:
+        binding_key='SHIELD_JUMP_SQUAT'if manifest.get('own_air_motions')and slot=='JUMP_SQUAT'and action==0x15 else slot
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
         file_id=rom.word(rom.word(own+0x64)+parameter*12)
         payload=bytes(table[file_id].extract('data'))
         if hashlib.sha256(payload).hexdigest()!=manifest['animations'][slot]['sha256']:
             raise ValueError(f'Compiled native Action does not bind exported {slot}')
-        bindings[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=hashlib.sha256(payload).hexdigest())
+        bindings[binding_key]=dict(action=hex(action),file_id=hex(file_id),sha256=hashlib.sha256(payload).hexdigest())
         if slot=='DASH_ATTACK':
             # Independent actual common-C0 record/parameter proof, in addition
             # to the new native execution fixture and resource-byte inventory.
@@ -78,7 +84,12 @@ def audit(capture_path,output=None):
             if len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or flags!=1 or moveset!=motion_offsets[slot]:raise ValueError('Actual movement resource/ordinary flags/original event offset differs: '+slot)
             if list(native_record[1:])!=motion_author['captured_native_baseline']['entries'][slot]['callbacks']:raise ValueError('Movement replaced native callbacks/physics/map: '+slot)
             bindings[slot].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]])
-    if captured_inputs and set(bindings)!=set(slots_for_manifest(manifest)):raise ValueError('Compiled binding audit does not cover every owned clip')
+        if manifest.get('own_air_motions')and slot in AIR_MOTIONS:
+            native_record=struct.unpack('>5I',rom.block(0x80128DD8+action*20,20));address=rom.word(own+0x64)+(native_record[0]>>22)*12;actual_file,moveset,flags=struct.unpack('>3I',rom.block(address,12));expected=re.findall(r'constant\s+SCORPION_ANIM_'+slot+r'\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text());reference=air_reference[action]
+            if len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or flags!=AIR_MOTIONS[slot]['flags']or moveset!=reference['moveset']or native_record[0]>>22!=reference['motion_index']or list(native_record[1:])!=reference['callbacks']:raise ValueError('Actual air mixed/ordinary file/flags/original events/callbacks differ: '+binding_key)
+            bindings[binding_key].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),resource_slot=slot,preserved_native_callbacks=[hex(v)for v in native_record[1:]])
+    expected_binding_keys=set(slots_for_manifest(manifest))|({'SHIELD_JUMP_SQUAT'}if manifest.get('own_air_motions')else set())
+    if captured_inputs and set(bindings)!=expected_binding_keys:raise ValueError('Compiled binding audit does not cover every owned clip/native alias')
     exact_resources={}
     if captured_inputs:
         definitions={name:int(value,16) for name,value in re.findall(r'constant\s+(SCORPION_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())}

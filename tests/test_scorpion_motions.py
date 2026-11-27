@@ -31,8 +31,12 @@ class ScorpionMotionSourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):main_overlay(b'include "./ScorpionMotions.asm"')
 
     def test_complete149_set_and_pinned_old33_subject_are_not_rebased(self):
-        manifest,proof,prior,author=self.installed();self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(69,80,41));self.assertEqual(len(prior['animations']),33)
-        self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST);self.assertEqual(manifest['blend_sha256'],REVIEWED_BLEND)
+        manifest,proof,prior,author=self.installed();self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(81,80,51)if manifest.get('own_air_motions')else(69,80,41));self.assertEqual(len(prior['animations']),33)
+        subject=manifest
+        if manifest.get('own_air_motions'):
+            from scripts.scorpion.air_contract import baseline_subject as air_subject
+            unused,subject=air_subject(PACKAGE,manifest)
+        self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST);self.assertEqual(subject['blend_sha256'],REVIEWED_BLEND)
         for name,value in author['canonical_package_sha256'].items():
             if name not in OVERLAYS:self.assertEqual(sha(PACKAGE/name),value,name)
         for slot,row in prior['animations'].items():self.assertEqual(manifest['animations'][slot],row);self.assertEqual(sha(PACKAGE/'animations'/f'{slot}.bin'),row['sha256'])
