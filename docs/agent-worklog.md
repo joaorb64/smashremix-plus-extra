@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:24UTC: rolling pool remains active with two workers and no descendants.
+November27,12:31UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -57,7 +57,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   First strict171-file stage122033-799259 passes64.0s; all six physical/provenance
   corruption controls pass42.22s. All161 protected prior files and52 old clips
   are RAW exact, all55 old Actions remain exact, canonical165 unchanged.
-  Atomic install/canonical-only repeat is prepared, not yet executed.
+  Atomic install/canonical-only repeat now passes80.5s (14.74 install/verification,
+  64.94 repeat122928-694074). All171 first/current/repeat RAW files match with
+  no exceptions; original165 backup retained. The menu candidate is installed;
+  fresh scoped build/native qualification remains pending after Mundo previews.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -115,10 +118,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   camera/projection/source/native checks. All20 RAW/decoded boards and44front
   contacts are reviewed/accepted;246 visible/decoded integer resource poses,
   heavy12 poses over23 GAME ticks. Packed full family remains pending.
-  Native body/world5475a129 started12:22UTC, task
-  drmundo-v4-prospective-native-body-and-world; actual25-node prospective mixed
-  resource load/player and nominal jump bounds run against immutable085217.
-  Preserve native dbe7d70f and frozen preview helpers until jobs close.
+  Native body/world5475a129 passes371.0s:22 actual25-node loads/247body clocks/
+  328nominal world samples against immutable085217. Actual packed FK error0;
+  minimum floor delta-.249263 native within unchanged2. Receipt83012dce.
+  This is prospective binding/nominal motion, not installed-ROM or terrain proof.
+  Packed full-family18fa2501 started12:30UTC, task
+  drmundo-v4-full-packed-air-animation-previews:44front/247side/10movies.
+  Preserve frozen native/preview helpers; do not duplicate the active lease.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
   Authored25-body/root/world composition still requires independent proof.
   Preserve the selected

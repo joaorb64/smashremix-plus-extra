@@ -10,6 +10,7 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
 import sys
 import bpy
 import numpy as np
@@ -30,10 +31,11 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use coordinator existing lease')
-    p=argparse.ArgumentParser();p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--native-phase',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);p.add_argument('--sequence',choices=('contacts','all',*SLOTS),required=True);p.add_argument('--view',choices=('front','side','three-quarter'),default='side');p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--slots',nargs='+',choices=SLOTS)
+    p=argparse.ArgumentParser();p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--native-phase',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);p.add_argument('--sequence',choices=('contacts','all',*SLOTS),required=True);p.add_argument('--view',choices=('front','side','three-quarter'),default='side');p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--slots',nargs='+',choices=SLOTS);p.add_argument('--reuse-manifest',type=Path)
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=args.study_dir.resolve();output=args.output_dir.resolve()
     if output.exists():raise FileExistsError('Keep prior renders and raw manifests')
     if args.slots and(args.sequence not in('contacts','all')or len(args.slots)!=len(set(args.slots))):raise ValueError('Unique --slots may filter contacts/all only')
+    if args.reuse_manifest and(args.sequence!='all'or args.slots):raise ValueError('Reuse accepted Fall frames only within a complete family movie')
     author=json.loads((folder/'authoring.json').read_text(encoding='utf-8'));source=Path(author['candidate']);source_hash=sha(source);audit=json.loads(args.audit.read_text(encoding='utf-8'));phase=json.loads(args.native_phase.read_text(encoding='utf-8'))
     if source_hash!=author['candidate_sha256']or not audit['pass_all']or audit['source_sha256']!=source_hash or not phase['pass_all']or sha(args.native_phase)!=author['native_phase_sha256']or any(sha(PACKAGE/n)!=h for n,h in author['baseline239_files'].items()):raise ValueError('Exact saved source, full strict audit, native phase and qualified239 required')
     bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig'];obj=bpy.data.objects['DrMundo_Riot_import'];contract=json.loads(scene['drmundo_air_original_source_contract'])
@@ -79,6 +81,15 @@ def main():
     if repeat>1e-6:raise ValueError('Repeated pose order changed actual evaluated source vertices: '+str(repeat))
     center=Vector((minimum+maximum)/2);center+=Vector(right)*((xmin+xmax)/2-center.dot(Vector(right)))+Vector(up)*((ymin+ymax)/2-center.dot(Vector(up)));span=max(xmax-xmin,ymax-ymin);margin=40.;scale=span/(1-2*(margin+1)/512)
     bpy.ops.object.camera_add(location=center+direction*max(6.,float(np.linalg.norm(maximum-minimum))*2));camera=bpy.context.object;camera.rotation_euler=rotation.to_euler();camera.data.type='ORTHO';camera.data.ortho_scale=scale;scene.camera=camera;bpy.context.view_layer.update()
+    reused={};reuse_hash=None
+    if args.reuse_manifest:
+        reuse_hash=sha(args.reuse_manifest);prior=json.loads(args.reuse_manifest.read_text(encoding='utf-8'))
+        if not prior['pass_all']or prior['mode']!='source'or prior['view']!=args.view or prior['source_sha256']!=source_hash or prior['audit_sha256']!=sha(args.audit)or prior['native_phase_sha256']!=sha(args.native_phase)or prior['native_clip_hashes']!=native_hashes or prior['full_family_camera_pose_count']!=len(whole)or prior['camera_scale']!=scale or prior['camera_matrix']!=[list(r)for r in camera.matrix_world]or not prior['native_world_travel_omitted']:raise ValueError('Accepted same-source/native/framing/render contract is required for reuse')
+        for entry in prior['records']:
+            key=(entry['slot'],entry['source_frame'])
+            if key in reused or sha(entry['image'])!=entry['sha256']or entry['actual_evaluated_prefix_once_error_native']>.003:raise ValueError('Accepted source frame identity/prefix differs')
+            reused[key]=entry
+        if set(reused)!={(s,t)for s in('FALL','FALL_AERIAL')for t in range(9)}:raise ValueError('Only the18 accepted Fall-family source frames may be reused')
     def projection(points):
         projected=[world_to_camera_view(scene,camera,Vector(q))for q in points];bounds=[min(p.x for p in projected),min(p.y for p in projected),max(p.x for p in projected),max(p.y for p in projected)]
         return dict(bounds=bounds,minimum_margin_pixels=min(bounds[0],bounds[1],1-bounds[2],1-bounds[3])*512,all_in_front=all(p.z>0 for p in projected))
@@ -86,10 +97,19 @@ def main():
     def save(): (output/'preview-manifest.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     save()
     for index,(slot,tick)in enumerate(timeline):
-        entry=pose(slot,tick);points=cloud();before=projection(points);path=output/f'frame-{index:03}.png';scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);after_points=cloud();after=projection(after_points);delta=float(np.abs(after_points-points).max());entry.update(frame=index,sequence_tick=index,action=slot,slot=slot,source_frame=tick,image=str(path),sha256=sha(path),projection_before=before,projection_after=after,render_pose_delta_source_m=delta);records.append(entry);save()
+        entry=pose(slot,tick);points=cloud();before=projection(points);path=output/f'frame-{index:03}.png';prior=reused.get((slot,tick))
+        if prior:
+            projection_delta=max(abs(x-y)for x,y in zip(before['bounds'],prior['projection_after']['bounds']))
+            if projection_delta>1e-7 or not before['all_in_front']:raise ValueError('Accepted source frame pose/framing differs at reuse')
+            shutil.copyfile(prior['image'],path)
+            if sha(path)!=prior['sha256']:raise ValueError('Reused PNG must remain RAW exact')
+            entry.update(render_executed=False,reused_from_manifest=str(args.reuse_manifest.resolve()),reused_manifest_sha256=reuse_hash,reused_image=prior['image'],reused_image_sha256=prior['sha256'],reuse_projection_error=projection_delta)
+        else:scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);entry['render_executed']=True
+        after_points=cloud();after=projection(after_points);delta=float(np.abs(after_points-points).max());entry.update(frame=index,sequence_tick=index,action=slot,slot=slot,source_frame=tick,image=str(path),sha256=sha(path),projection_before=before,projection_after=after,render_pose_delta_source_m=delta);records.append(entry);save()
         if min(before['minimum_margin_pixels'],after['minimum_margin_pixels'])<margin or not before['all_in_front']or not after['all_in_front']or delta>1e-6:raise ValueError('Actual source framing/render determinism failed: '+str(entry))
     if sha(source)!=source_hash or any(sha(PACKAGE/n)!=h for n,h in author['baseline239_files'].items())or any(sha(folder/'animations'/f'{s}.bin')!=h for s,h in native_hashes.items()):raise ValueError('Read-only preview changed selected source/canonical/native clips')
-    receipt.update(pass_all=True,minimum_margin_pixels=min(r['projection_after']['minimum_margin_pixels']for r in records),meaning='Original actor-only chunky Mundo air acting; actual copied Root2 once, detached RunTurn TransN external/pre-callback TopN. Native travel/terrain/events omitted. Full squat resource5..11 is unused tail; heavy landing uses native .5 animation rate when encoded. '+('Fall holds remain labeled first-study placeholders.'if author['placeholder_Fall_holds']else'Fall and FallAerial are restrained original acting; repeated8-tick loop requires buzz review, no slow-breath claim.'));save();print(json.dumps(dict(images=len(records),source_sha256=source_hash,minimum_margin_pixels=receipt['minimum_margin_pixels'])))
+    if args.reuse_manifest and(sha(args.reuse_manifest)!=reuse_hash or any(sha(e['image'])!=e['sha256']for e in reused.values())):raise ValueError('Reuse changed accepted original manifest or PNGs')
+    receipt.update(pass_all=True,reused_accepted_PNGs=sum(not r['render_executed']for r in records),newly_rendered_PNGs=sum(r['render_executed']for r in records),minimum_margin_pixels=min(r['projection_after']['minimum_margin_pixels']for r in records),meaning='Original actor-only chunky Mundo air acting; actual copied Root2 once, detached RunTurn TransN external/pre-callback TopN. Native travel/terrain/events omitted. Full squat resource5..11 is unused tail; heavy landing uses native .5 animation rate when encoded. '+('Fall holds remain labeled first-study placeholders.'if author['placeholder_Fall_holds']else'Fall and FallAerial are restrained original acting; repeated8-tick loop reviewed separately, no slow-breath claim.'));save();print(json.dumps(dict(images=len(records),source_sha256=source_hash,minimum_margin_pixels=receipt['minimum_margin_pixels'])))
 
 
 if __name__=='__main__':main()

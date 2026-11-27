@@ -30,9 +30,34 @@ preserved. Encoding-only retry0c2d2ca9 passes10.7s without rerendering or changi
 any of the36 RAW PNGs/manifests; decoded indexed-palette10ms timelines are exact.
 RAW PNG colors are palette-quantized for GIF, not claimed pixel-identical.
 
-Full247 source/packed side motion, current front contacts, nominal native world
-and actual body execution, matched/portable export and fresh ROM qualification
-remain pending. Nothing from this study is installed or fresh-ROM-qualified.
+The complete source family now passes and is root-reviewed: all247 RAW side
+poses,44 current front contacts and20 RAW/actual-decoded boards from10 GIFs.
+The side movie reuses all18 accepted Fall PNGs RAW-exact after matching scene,
+audit/phase/10 clips, camera matrix/scale and evaluated projection contracts;
+229 side frames render afresh. Source front/full/encoding take58.3/197.6/16.7s.
+The GIFs show246 visible/decoded integer resource poses, with FallAerial's
+duplicate8 endpoint separately checked. Heavy landing displays12 integer poses
+over23 GAME ticks; fractional images are not rendered. Root source review:
+`source-v4/root-source-visual-review-v1.json`, SHA
+`16a97302d8e77c1d8519cd215691bff39831b1df7cd4d5d7fc6cd6d2f27e73d4`.
+
+The prospective actual-native body/world probe passes in371.0 seconds on the
+immutable own085217 ROM:22 frame0 loads (both facings and shield-squat alias),
+247 complete25-DObj body clocks and328 nominal flight rows. Native reset,
+new mixed-pointer/root selection, actual TransN detachment, copied Root2
+programs, all25 parsers/players, jump initializers/byte, actual Size and common
+air physics/position stores execute. Packed-body FK error is0; minimum nominal
+floor delta is−.249263 native. Source/canonical239/ROM/helpers remain exact.
+Receipt `source-v4/native-body-world-v1-all.json`, SHA
+`83012dcee71a95d624c284ed3b224dce7546604413aaa396823f171fc0de4931`.
+Resource relocation/selection, GC/DObj/AObj/FTParts construction and graphics
+cache refresh are explicit prototype boundaries. Native event/update scheduling
+and terrain after position stores are omitted; terminal resource snapshots do
+not claim a live post-landing state. This is not new installed-binding proof.
+
+Actual packed full-family/front review, matched/portable export and fresh ROM
+qualification remain pending. Nothing from this study is installed or fresh-
+ROM-qualified.
 
 The reviewed pre-Fall corrected study is
 `artifacts/drmundo/air-motions-20261127/source-v3/drmundo-air-motions.blend`,
