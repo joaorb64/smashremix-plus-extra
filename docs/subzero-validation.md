@@ -24,9 +24,23 @@ normal/shield squat11, ground jumps35/40, air jumps50/35, finite/looping Falls8,
 and both landing resources11. Ordinary trees have25 body pointers; mixed trees
 have one hidden root plus25 body pointers. The full original hidden spans are
 36/48/60bytes for RunTurn/JumpB/AirJumpB, with bounded executed prefixes34/46/58;
-opaque tails remain retained. No new source Action has been authored. Actual
-native hidden topology/parser/phase, launch/landing rates and world behavior
-are the next distinct gate; body-only endpoint decoding does not establish them.
+opaque tails remain retained. No new source Action has been authored. Actual native hidden topology/parser/phase now passes:212 root rows and32
+phase rows under both facings on the same own112639 ROM, receipt
+`artifacts/subzero/air-next-20261127/native-phase-v1.json` SHA
+`3113afb832f4579014858b28c5363e2bf73aa1dad913966e4367c1b8d030f152`.
+The exact full hash is bound by its capture receipt. Native hidden allocation,
+selector/reparent/detach/eject,16-bit root playback, RunTurn facing/velocity and
+nextRun yaw, squat private updates, real ground/air jump and jump-byte neighbor
+sentinels, Fall selection and light/heavy landing initialization execute.
+The original root spans/tails and all72 RAW inputs remain unchanged.
+
+The selected741 rest-cloud pivot calculation is a prospective construction
+witness. It does not establish authored25-body playback, evaluated new source
+skin, body compensation or nominal world/terrain clearance. Resource/body load,
+graphics/GC allocation/output and terrain are explicit fixture boundaries.
+The shared squat source bridge will hold3..4; private updates alone do not claim
+an exact animation scheduler cut. New source authoring and full source/packed
+visual/native-body/world proof remain pending.
 
 ## Seven ground motions — current offline-qualified candidate
 
