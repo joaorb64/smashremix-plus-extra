@@ -82,13 +82,18 @@ def baseline_subject(package,manifest=None):
     if actual.get('own_stock_hud_icons'):
         from scripts.scorpion.icon_contract import baseline_subject as icon_subject
         unused,current=icon_subject(package,actual)
+    from scripts.scorpion.entrance_contract import historical_view
+    entry=historical_view(package)
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,records=validate_proof(proof)
     if current.get('own_source_portrait')is not True or current['schema']!=SCHEMA or not current.get('own_menu_presentation'):raise ValueError('Current portrait schema/required menu subject differs')
     expected=json.loads(proof['prior_manifest_text']);expected.update(schema=SCHEMA,own_source_portrait=True)
     if set(current)!=set(expected)or any(current[n]!=v for n,v in expected.items()if n!='matched_outputs'):raise ValueError('Portrait changed protected qualified input metadata/config/runtime')
     if set(current['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or any(current['matched_outputs'][n]!=r for n,r in prior['matched_outputs'].items()):raise ValueError('Portrait changed protected qualified input identities')
     for name,row in{**prior['matched_outputs'],**prior['reference_files']}.items():
-        raw=(package/name).read_bytes();data=raw if row.get('raw_source_asset')else logical(raw,name)
+        if entry is not None and name=='scorpion.blend':
+            if row!=entry['scene_record']or records['qualified_inputs'][name]!=entry['scene_sha256']:raise ValueError('Portrait changed protected qualified input historical scene')
+            continue
+        raw=entry['raw'](name)if entry else(package/name).read_bytes();data=raw if row.get('raw_source_asset')else logical(raw,name)
         if hashlib.sha256(raw).hexdigest()!=records['qualified_inputs'][name]:raise ValueError('Portrait changed protected qualified input RAW bytes: '+name)
         if hashlib.sha256(data).hexdigest()!=row['sha256']or len(data)!=row['bytes']:raise ValueError('Portrait changed protected qualified input: '+name)
     for name in ADDITIONS:

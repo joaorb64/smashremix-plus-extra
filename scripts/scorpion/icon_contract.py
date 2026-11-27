@@ -70,11 +70,22 @@ def baseline_subject(package,manifest=None):
     """Verify177 files; expose only the pinned historical174 portrait manifest."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
     if manifest is not None and manifest!=current:raise ValueError('Supplied stock/HUD subject differs from actual manifest')
+    entry=None
+    if current.get('own_grounded_entry'):
+        from scripts.scorpion.entrance_contract import baseline_subject as entry_subject
+        entry,current=entry_subject(package,current)
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,r=validate_proof(proof);expected=json.loads(proof['prior_manifest_text']);expected.update(schema=SCHEMA,own_stock_hud_icons=True)
     if current.get('own_stock_hud_icons')is not True or current['schema']!=SCHEMA or set(current)!=set(expected)or any(current[n]!=v for n,v in expected.items()if n!='matched_outputs'):raise ValueError('Icons changed protected qualified input metadata/config/runtime')
     if set(current['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or any(current['matched_outputs'][n]!=row for n,row in prior['matched_outputs'].items()):raise ValueError('Icons changed protected qualified input identities')
     for n,row in{**prior['matched_outputs'],**prior['reference_files']}.items():
-        raw=(package/n).read_bytes();data=raw if row.get('raw_source_asset')else logical(raw,n)
+        if entry is not None and n=='scorpion.blend':
+            # Exactly the qualified177 historical scene, after the outer
+            # entry guard validated current6265 and all59 old source Actions.
+            old=json.loads(entry['prior_manifest_text'])['matched_outputs'][n]
+            if row!=old or r['qualified_inputs'][n]!=old['raw_stage_sha256']:raise ValueError('Icons changed protected qualified input historical scene')
+            continue
+        fields={'main.asm':'prior_main_text','animation_sources.json':'prior_bindings_text'}
+        raw=entry[fields[n]].encode('utf-8')if entry is not None and n in fields else(package/n).read_bytes();data=raw if row.get('raw_source_asset')else logical(raw,n)
         if hashlib.sha256(raw).hexdigest()!=r['qualified_inputs'][n]or hashlib.sha256(data).hexdigest()!=row['sha256']or len(data)!=row['bytes']:raise ValueError('Icons changed protected qualified input RAW bytes: '+n)
     for n in ADDITIONS:
         row=current['matched_outputs'][n];data=logical((package/n).read_bytes(),n)

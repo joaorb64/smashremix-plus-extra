@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November27,17:40UTC: Scorpion first entry stage passes210.5s (50.35s export,
+159.61s six controls/zero skips), exports/20261127-173506-864964/package.
+All181 fresh files, two actual Blender Action reexports,59 old Actions/56
+old clips and173 protected RAW inputs pass; canonical177 remains unchanged.
+Worker1 has prepared existing atomic installation with177 backup and a
+canonical-only181 repeat. Legacy inventory/transaction fixture adaptations
+and build unit1200s timeout are reviewed but await execution in the next build.
+Sub-Zero native material paths now execute: v8 adds both backward-jump loads,
+for10 retained positives across frozen6+2+2 receipts. Its next aerial-jump
+load reaches a different sound caller800E810C and fails the exact guard.
+Worker2 is tracing that caller/return ABI before any new IO boundary; source,
+reviewed visuals and all72 installed inputs remain unchanged.
+
 November27,17:25UTC: Scorpion full preview passes133.2s/258 RAW images;
 encoding passes11.7s/two121-sample2020ms movies. Root inspected all14 packed
 front contacts and all four complete RAW/actual-decoded movie sheets.

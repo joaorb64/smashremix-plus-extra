@@ -106,20 +106,25 @@ def baseline_subject(package,manifest=None):
         from scripts.scorpion.portrait_contract import baseline_subject as portrait_subject
         unused,current=portrait_subject(package,actual)
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,a=validate_proof(proof)
-    if not current.get('own_menu_presentation')or current['schema']!=SCHEMA or current['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current menu source/schema differs')
+    from scripts.scorpion.entrance_contract import historical_view
+    entry=historical_view(package);subject_bytes=entry['raw']if entry else lambda name:(package/name).read_bytes();subject_scene=entry['scene_sha256']if entry else sha(package/'scorpion.blend')
+    if not current.get('own_menu_presentation')or current['schema']!=SCHEMA or current['blend_sha256']!=REVIEWED_BLEND or subject_scene!=REVIEWED_BLEND:raise ValueError('Current menu source/schema differs')
     for n,h in a['canonical_package_sha256'].items():
         if n not in OVERLAYS and content_sha(package/n)!=a['canonical_package_content_sha256'][n]:raise ValueError('Menu changed protected qualified input: '+n)
-    if(package/'main.asm').read_bytes()!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'menus_data.asm').read_bytes()!=integration():raise ValueError('Six-row menu main/event derivation differs')
+    if subject_bytes('main.asm')!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'menus_data.asm').read_bytes()!=integration():raise ValueError('Six-row menu main/event derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings'].update({s:binding(s)for s in MENU})
-    if json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))!=expected or sha(package/'animation_sources.json')!=current['bindings_sha256']:raise ValueError('Menu changed an unrelated binding')
+    if json.loads(subject_bytes('animation_sources.json').decode('utf-8'))!=expected or hashlib.sha256(subject_bytes('animation_sources.json')).hexdigest()!=current['bindings_sha256']:raise ValueError('Menu changed an unrelated binding')
     if set(current['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or current['reference_files']!=prior['reference_files']:raise ValueError('Incomplete171-file or changed reference inventory')
     unchanged=set(prior)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if set(current)!=set(prior)|{'own_menu_presentation'}or any(current[k]!=prior[k]for k in unchanged):raise ValueError('Menu rebased historical provenance')
     expected_anim=dict(prior['animations'],**{s:dict(sha256=NATIVE_SHA[s],duration_ticks=MENU[s]['duration_ticks'],markers=MARKERS[s])for s in MENU})
     if current['animations']!=expected_anim or any(sha(package/'animations'/f'{s}.bin')!=r['sha256']for s,r in expected_anim.items()):raise ValueError('Actual reviewed56 native clips differ')
-    expected_runtime=dict(prior['runtime_sources'],**{'main.asm':content_sha(package/'main.asm'),'menus_data.asm':content_sha(package/'menus_data.asm')})
+    expected_runtime=dict(prior['runtime_sources'],**{'main.asm':hashlib.sha256(subject_bytes('main.asm').replace(b'\r\n',b'\n')).hexdigest(),'menus_data.asm':content_sha(package/'menus_data.asm')})
     if current['runtime_sources']!=expected_runtime or any(current['matched_outputs'][n]!=r for n,r in prior['matched_outputs'].items()if n not in OVERLAYS):raise ValueError('Menu changed old runtime/output ledger identities')
     for n,row in current['matched_outputs'].items():
-        raw=(package/n).read_bytes();logical=raw.replace(b'\r\n',b'\n')if(package/n).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else raw
+        if entry is not None and n=='scorpion.blend':
+            if row!=entry['scene_record']:raise ValueError('Menu changed protected qualified input historical scene')
+            continue
+        raw=subject_bytes(n);logical=raw.replace(b'\r\n',b'\n')if(package/n).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else raw
         if hashlib.sha256(logical).hexdigest()!=row['sha256']or len(logical)!=row['bytes']:raise ValueError('Actual menu managed byte identity differs: '+n)
     return proof,prior

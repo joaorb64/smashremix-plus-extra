@@ -25,6 +25,9 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_grounded_entry'):
+        from scripts.scorpion.entrance_data import ENTRY
+        return(*slots_for_manifest(dict(manifest,own_grounded_entry=False)),*ENTRY)
     if manifest.get('own_menu_presentation'):
         from scripts.scorpion.menu_data import MENU
         return(*slots_for_manifest(dict(manifest,own_menu_presentation=False)),*MENU)
@@ -54,6 +57,10 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     menus=manifest.get('own_menu_presentation',False)
     portrait=manifest.get('own_source_portrait',False)
     icons=manifest.get('own_stock_hud_icons',False)
+    entry=manifest.get('own_grounded_entry',False)
+    if entry:
+        from scripts.scorpion.entrance_contract import baseline_subject as entry_subject
+        entry_subject(package,manifest)
     if icons:
         from scripts.scorpion.icon_contract import baseline_subject as icon_subject
         icon_subject(package,manifest)
@@ -69,7 +76,8 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     else:old_raw=lambda name:sha(package/name)
     validate_ledger(source,manifest)
     combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-stock-hud-v15'if icons else 'scorpion-mk4-matched-portrait-v14'if portrait else 'scorpion-mk4-matched-menus-v13'if menus else 'scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    schema='scorpion-mk4-matched-entry-v16'if entry else 'scorpion-mk4-matched-stock-hud-v15'if icons else 'scorpion-mk4-matched-portrait-v14'if portrait else 'scorpion-mk4-matched-menus-v13'if menus else 'scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if entry and not icons:raise ValueError('Entry requires the exact qualified177 stock/HUD subject')
     if icons and not portrait:raise ValueError('Stock/HUD requires the qualified174 portrait subject')
     if portrait and not menus:raise ValueError('Portrait requires the qualified171 menu subject')
     if menus and not taunt:raise ValueError('Menu presentation requires the qualified taunt subject')
@@ -98,6 +106,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if menus:expected.update(('menus_data.asm','menu-source.json'))
     if portrait:expected.update(('portrait.png','portrait_flash.png','portrait-source.json'))
     if icons:expected.update(('stock_icon_0.png','hud.png','stock-hud-source.json'))
+    if entry:
+        from scripts.scorpion.entrance_contract import ADDITIONS as ENTRY_ADDITIONS
+        expected.update(ENTRY_ADDITIONS)
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name

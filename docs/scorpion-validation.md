@@ -72,9 +72,14 @@ one actual Idle endpoint and exact decoded indexed-palette pixel timeline.
 Root reviewed all14 packed front contacts and all four RAW/actual-decoded
 movie boards. Visual acceptance `v4-native16/root-visual-review-v1.json`
 SHAe0a30fb6 binds the source, native proof, render/encoding receipts and boards.
-Strict matched staging, installation and fresh compiled resource/native/
+Strict matched staging now passes210.5s:50.35s source-authoritative export
+and159.61s for all six real corruption controls with zero skips. Stage
+`exports/20261127-173506-864964/package` has181 files, two actual Blender
+Action reexports,61 source Actions/58 clips and173 protected predecessor
+physical inputs RAW-exact. The old59 Actions/56 clips, art/profile/voice/UI
+and original native entry callbacks remain exact. Canonical177 is unchanged.
+Installation, canonical-only repeat and fresh compiled resource/native/
 heap/boot qualification remain pending.
-No entrance source, binding, code or native resource is installed yet.
 
 ## Stock/HUD - qualified offline
 
