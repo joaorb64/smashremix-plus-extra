@@ -14,7 +14,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   checkpoint `ebf9c96`. Preserve qualified35clips/62inputs, actualblueMK4 art,
   profile/Freeze, nativeTransN/physics and all oldActions. Read-only ownC0
   reference and authorv1 PASS(source17a72da7,35oldActions/35clips/62files);
-  strictsource/nativeaudit and7front+7side contacts are running. Source/native/full
+  strictsource/nativeaudit,14contacts,63fullsource/packedPNGs and3encodedGIFs
+  pass/reviewed. Source-ready checkpoint precedesmatchedstage/nativepreflight;
+  original48BTransN andallcallbacksretained, noiceeffect guessed. Source/native/full
   previews before strictstage/install; no iceelement guessed. Untracked
   `scripts/subzero/runtime/` drafts are unrelated and protected.
 - Skellington is frozen at `ebf9c96`. Selected reversible v7 source b57a962d and

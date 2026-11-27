@@ -4,6 +4,56 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
+## Physical shoulder/forearm dash — reviewed source candidate
+
+The next reversible original Smash move is C0: a finite40-tick guarded shoulder/
+forearm check, active9–14 (exclusive clear15), physical10damage/50degree launch.
+This is original acting and tuning, with no imported game animation, extra ice,
+freeze, armor or changed native movement tuning. It is **not installed** yet.
+The qualified `651c7ba`35-clip/62-file fighter remains exact, including all35
+measured original source Actions, body, pixels, rig/profile, voice, Freeze and kit.
+
+Own capture`20261127-003155-541397` independently establishes C0's actual file659,
+flags40000000, four native callbacks, mixed26-track order`1,4..28` and40-tick
+cubic TransN. The exact48-byte root SHA is
+`6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c`;
+its1136.75native carry remains external to body FK. No Scorpion character
+defaults or source motions are substituted. Proposed owned flags40000001 only
+unlock the owned body pose; actual hidden-tree/physics execution is the next gate.
+
+Candidate`artifacts/subzero/dash-20261127/v1/subzero-dash.blend`, SHA
+`17a72da7fd5e2718a7907c811435a7a9a40e98388c9a5a18196aa333ab0ed3af`,
+holds one new editable Action and preserves every original source datablock,
+curve/marker and35native payloads after save/reload. Its ordinary body is5052B;
+the matched mixed native clip is5072B. Raw62-file identities and LF-normalized
+text identities are both retained, with no rebasing of source contents.
+
+All41integer source/native poses and741actual faces pass: maximum default-size
+vertex delta`.947010`native, sole change`.842363`, floor delta`−.803183`, unchanged
+fixed links≤`.125`, body forward carry0, exact0/40 joins. Both-facing real shoulder/
+forearm surface spheres include default1.05 exactly once, with optional Size
+coverage. All14front/side source contacts,63complete movie PNGs and three actual
+encoded GIF timelines were reviewed. The fixed cameras cover the complete
+41-tick motion. The source-side and packed-side view conventions have opposite
+horizontal headings; they are labeled separate views rather than world motion.
+
+| Evidence | Preview |
+| --- | --- |
+| Saved source, side | [GIF](../artifacts/subzero/dash-20261127/v1/source-side-full.gif) |
+| Actual native vertices/UV/RGBA16, side | [GIF](../artifacts/subzero/dash-20261127/v1/packed-side-full.gif) |
+| Actual native vertices/UV/RGBA16, front | [GIF](../artifacts/subzero/dash-20261127/v1/packed-front-full.gif) |
+
+These are in-place actor studies: native TransN/world integration and gameplay
+are omitted. The GIFs cover41ticks at60Hz/1x, encoded680ms after centisecond
+quantization, with one terminal tick and no editorial450ms hold. Adjacent
+identical palette frames may merge; every10ms decoded visual state exactly
+matches its indexed source image timeline. A first count-only encoder rejection
+is preserved locally; no source or render changed to satisfy it. Executed
+wrapper bytes/hash are archived before UTF8-log/disable-autoexec hardening.
+`root-source-review.json` independently pins the reviewed source/PNG/GIF identities.
+Strict matched export/install, captured native tree/cubic/contact/Size/finite
+lifecycle, resource/Freeze/boot and canonical-only portability remain pending.
+
 ## Native catch/pull/front-back toss — matched native checkpoint
 
 This pass extends combat checkpoint`e77e9d5` while preserving all56matched

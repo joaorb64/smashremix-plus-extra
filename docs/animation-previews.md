@@ -103,6 +103,15 @@ manual; the GIFs do not simulate native transport or hiding.
 
 ## Sub-Zero Slide and recovery
 
+The reviewed **uninstalled** physical shoulder/forearm dash has
+[source side](../artifacts/subzero/dash-20261127/v1/source-side-full.gif),
+[packed side](../artifacts/subzero/dash-20261127/v1/packed-side-full.gif)
+and [packed front](../artifacts/subzero/dash-20261127/v1/packed-front-full.gif).
+All14 source contacts,63 movie PNGs and three encoded timelines are reviewed.
+The actual741-face source/native audit passes, preserving all35 original
+Actions/clips and62 installed files. Native world carry is omitted from these
+actor views; matched installation/build and native verification follow.
+
 The installed grab/throw group has [reach](../artifacts/subzero/grabs/grabs-v2/subzero-grab-side.gif), [pull to hold](../artifacts/subzero/grabs/grabs-v2/subzero-grab-pull-side.gif), [forward knee/toss](../artifacts/subzero/grabs/grabs-v2/subzero-throw-f-side.gif) and [rear toss](../artifacts/subzero/grabs/grabs-v2/subzero-throw-b-side.gif). All61 rendered source frames/four encoded GIFs,16 source and16 packed contact views are reviewed. Actual741-face source/native proof and the separate60sample upright anchor feasibility probe pass; capture003155 separately passes70 focused checks/38resources/39bindings/Freeze/bodyHUD/boot, and canonical-only62raw files reproduce exactly. Full packed [reach](../artifacts/subzero/grabs/grabs-v2/subzero-native-grab-side.gif), [pull](../artifacts/subzero/grabs/grabs-v2/subzero-native-grab-pull-side.gif), [front toss](../artifacts/subzero/grabs/grabs-v2/subzero-native-throw-f-side.gif) and [rear toss](../artifacts/subzero/grabs/grabs-v2/subzero-native-throw-b-side.gif) movies were also reviewed frame by frame. Live gameplay remains manual. Prior31 Actions/clips and all actual blue body/rig/profile/kit are preserved.
 
 Sub-Zero's installed combat group has [double-punch smash](../artifacts/subzero/combat/combat-v1/subzero-fsmash-side.gif), [rising palms](../artifacts/subzero/combat/combat-v1/subzero-usmash-side.gif), [front/back sweep](../artifacts/subzero/combat/combat-v1/subzero-dsmash-side.gif), [back kick](../artifacts/subzero/combat/combat-v1/subzero-bair-side.gif), [rising kick](../artifacts/subzero/combat/combat-v1/subzero-uair-side.gif) and [downward kick](../artifacts/subzero/combat/combat-v1/subzero-dair-side.gif). All fifteen complete source sequences, their full frame sheets, fifteen encoded GIFs and thirty-two front/side contacts were reviewed. The old sixteen Actions/clips and all original art remain exact. Actual741-face contact/floor/source-parity checks and all32 packed views pass. Matched capture000430-899401 passes54 focused checks,34 resources/35bindings, captured Freeze/bodyHUD and boot/CRC; canonical-only56 raw files reproduce exactly. Live gameplay remains manual. These original physical moves add no freeze effect.
