@@ -34,6 +34,16 @@ and actual GPU/camera acceptance remains manual. See
 
 ## Classic Mundo free-hand grab and throws
 
+The complete uninstalled air study now has ten source/exported movie pairs,
+including [backward aerial jump](../artifacts/drmundo/air-motions-20261127/source-v4/timed-review-packed-v1/drmundo-air_jump_b-packed.gif),
+[run turn](../artifacts/drmundo/air-motions-20261127/source-v4/timed-review-packed-v1/drmundo-run_turn-packed.gif)
+and [heavy landing](../artifacts/drmundo/air-motions-20261127/source-v4/timed-review-packed-v1/drmundo-landing_heavy-packed.gif).
+All247 side poses and44 front views per mode,20 movies and40 RAW/actual-decoded
+boards pass review. Heavy landing shows12 integer resource poses over23 GAME
+ticks; its fractional native poses remain a fresh-ROM gate. The separate
+prospective native probe passes22 loads,247 body clocks and328 nominal world
+samples. Matched installation and fresh-ROM qualification remain pending.
+
 The uninstalled air study now includes a reviewed
 [finite fall settle](../artifacts/drmundo/air-motions-20261127/source-v4/fall-timed-review-v2/drmundo-fall-packed.gif)
 and [eight-cycle aerial hold](../artifacts/drmundo/air-motions-20261127/source-v4/fall-timed-review-v2/drmundo-fall_aerial-packed-cycles8.gif).

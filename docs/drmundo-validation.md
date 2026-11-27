@@ -55,9 +55,21 @@ cache refresh are explicit prototype boundaries. Native event/update scheduling
 and terrain after position stores are omitted; terminal resource snapshots do
 not claim a live post-landing state. This is not new installed-binding proof.
 
-Actual packed full-family/front review, matched/portable export and fresh ROM
-qualification remain pending. Nothing from this study is installed or fresh-
-ROM-qualified.
+Complete source and packed visual review is accepted:247+247 RAW side frames,
+44+44 front contacts, all40 RAW/actual-decoded boards and20 GIFs/492 decoded
+integer poses. Packed front/side/encoding take77.55/368.96/15.9s; all frames
+retain the selected classic model/textures/cleaver, connected limbs, readable
+turn/tuck/backflip acting and complete framing. Packed FallAerial endpoint
+frame222 is reviewed directly. Full review:
+`source-v4/root-visual-review-v1.json`, SHA
+`aa7c860a3270d1d95fccd305901def250fa46357339c5925b29c355ca0cba617`.
+Source/packed timing receipts begin61a33c83/72b7be16. Heavy landing's12 integer
+images over23 GAME ticks remain explicit; new installed .5-rate/23-step native
+proof is still pending. No new acting change is requested.
+
+Matched250-file export/portable installation and fresh53-clip native/resource/
+heap/boot qualification remain pending. The canonical239-file/43-clip baseline
+is unchanged; none of this air study is installed or fresh-ROM-qualified.
 
 The reviewed pre-Fall corrected study is
 `artifacts/drmundo/air-motions-20261127/source-v3/drmundo-air-motions.blend`,

@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:31UTC: rolling pool remains active with two workers and no descendants.
+November27,12:42UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -61,6 +61,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   64.94 repeat122928-694074). All171 first/current/repeat RAW files match with
   no exceptions; original165 backup retained. The menu candidate is installed;
   fresh scoped build/native qualification remains pending after Mundo previews.
+  Candidate checkpointcef8c42 preserves the complete installed171-file set.
+  Fresh scoped build started12:38UTC, wrapper-owned task Scorpion export and
+  scoped build, capture123856-690295. Readinessf2c933c8 verifies34 frozen helpers,
+  all171 canonical RAW inputs and canonical InputDelay. Native gates follow.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -122,9 +126,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   328nominal world samples against immutable085217. Actual packed FK error0;
   minimum floor delta-.249263 native within unchanged2. Receipt83012dce.
   This is prospective binding/nominal motion, not installed-ROM or terrain proof.
-  Packed full-family18fa2501 started12:30UTC, task
-  drmundo-v4-full-packed-air-animation-previews:44front/247side/10movies.
-  Preserve frozen native/preview helpers; do not duplicate the active lease.
+  Packed full-family18fa2501 passes463.4s (77.55front/368.96full/15.9encoding),
+  all44front/247side/10movies. Full root reviewaa7c860a accepts all582RAW views,
+  40boards/20movies/492 actual decoded integer poses, including loop endpoints
+  separately. Source timing61a33c83/packed72b7be16; no limit changes. Heavy .5
+  fractional native playback remains a fresh-ROM gate. Matched250-file overlay,
+  physical/provenance controls, installation/repeat/build/native qualification
+  follow; canonical239 still unchanged. New air_moves/air_stage remain drafts.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
   Authored25-body/root/world composition still requires independent proof.
   Preserve the selected
