@@ -55,6 +55,18 @@ body/event proof, installation/repeat and fresh qualification remain pending.
 No live gameplay acceptance is claimed. Primary11.11 audio bank requests403
 leave authentic utterances unavailable; the original acting remains quiet.
 
+Prospective native quiet-taunt playback now passes54.4s against the immutable
+qualified132951 engine:122 actual25-joint body samples at both facings,
+372 native event/input-predicate rows and four optional-Size initial loads.
+Real quiet parsing releases flag1 at60; actual main requests Wait8013E1C8
+at completion, with no voice/rumble/model command reached. Receipt2793ee13
+records the boundaries: prospective resource/event selection, fixture-created
+graphics objects/cache, successful catch/guard and Wait constructor sinks.
+It does not prove a new compiled File, loaded Idle constructor, interruption,
+KO, ownership or new heap. All28 imported own helpers were archived under an
+explicit worker freeze during the run and matched afterward. Full253 staging
+and fresh qualification remain pending;250 is still installed unchanged.
+
 ## Air motions — qualified offline
 
 The matched250-file/53-clip/54-Action air package is qualified offline with

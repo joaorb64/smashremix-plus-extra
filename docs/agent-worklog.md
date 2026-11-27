@@ -16,6 +16,22 @@
 
 ## Active handoff
 
+November27,19:23UTC: fresh Sub-Zero84 build is sole heavy job/session58569,
+folder `builds/20261127-192143-893682`, existing build-subzero.ps1 -SkipExport
+-TimeoutMinutes90. Frozen32-helper readiness e89bf5df (archived during run
+under explicit worker freeze) pins stage28 plus prepared fresh4; actual104
+remains pending. Worker2 now prepares original quiet60 taunt source after
+own72 reference passes33.1s/61clocks/186inputs/end60 (receipt512d69d8).
+No new taunt source/audio/visual acceptance. Scorpion icons24.3s and portrait
+23.2s pass on190319; entry6 already passed180.4s. Menus/old/movement remain.
+Mundo prospective taunt native passes54.4s/122body/372input/4Sizeinitial,
+receipt2793ee13, with real quiet parser/finiteWait/native cancel predicates.
+Its newFile/Idle constructor/interruption/ownership/heap remain explicit
+future gates. All28 imported own helpers were archived during the explicit
+freeze and matched after completion. Worker1 is wiring253 using actual
+model/all53 source reexports,245 oldRAW preservation and six corruption cases.
+No canonical Mundo changes. Two workers remain active, no descendants.
+
 November27,19:19UTC: Sub-Zero84 installation/canonical-only repeat passes77.4s,
 all84 RAW exact/zero exceptions, complete72 backup and protected68 exact.
 Repeat `exports/20261127-191708-450068/staged`; source28695/53Actions/53clips

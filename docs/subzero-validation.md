@@ -9,6 +9,17 @@ exact. Repeat stage is `exports/20261127-191708-450068/staged`. The installed
 source has53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
 qualification remains pending;112639/72 below is the last qualified ROM.
 
+The first fresh84 build is active at `builds/20261127-192143-893682`, using
+the existing scoped wrapper with90-minute outer timeout. Frozen32-helper
+readiness e89bf5df includes the four prepared compiled-air fixture/test/audit/
+builder files6371232d/70d676ef/0317876b/408114ba. Expected104=35data+69native
+remains prospective until actual named cases/resource/heap/boot pass.
+The next read-only taunt reference passes33.1s against qualified112639/72:
+61 actual body clocks end at60 and186 input rows verify the native flag/cancel
+gate. Receipt512d69d8/helperdd97b8f7 retain original630/F64/flags0, exact
+VOICE151 NULL handling and model-part requests20/50 as explicit service
+boundaries. No new taunt source, authentic audio or visual claim follows.
+
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.
 Stage `exports/20261127-191120-894995/staged` has53 clips, ten new BINs plus

@@ -34,12 +34,12 @@ def main():
     env=dict(os.environ,PYTHONUNBUFFERED='1');flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
     for name in ('SUBZERO_ICE_ROM','SUBZERO_ICE_SYMBOLS'):env.pop(name,None)
     def step(label,command,timeout=900):
-        with (folder/(label+'.stdout.log')).open('w')as out,(folder/(label+'.stderr.log')).open('w')as err:
+        with (folder/(label+'.stdout.log')).open('w',encoding='utf-8')as out,(folder/(label+'.stderr.log')).open('w',encoding='utf-8')as err:
             result=subprocess.run(command,cwd=ROOT,env=env,stdout=out,stderr=err,timeout=timeout,creationflags=flags)
         if result.returncode:raise RuntimeError(label+' failed; retained evidence '+str(folder))
     if not args.skip_export:step('export',[sys.executable,'scripts/subzero_pipeline.py'])
     package=ROOT/'extra_characters/SubZero';shutil.copytree(package,folder/'source-inputs')
-    step('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_subzero*.py'])
+    step('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_subzero*.py'],1800)
     step('append',[sys.executable,'character_appender.py','--single_character','SubZero'])
     step('assemble',['cmd.exe','/d','/c','patch_extra.bat'])
     log=(ROOT/'output.log').read_text(errors='replace')
@@ -53,7 +53,7 @@ def main():
     shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm');shutil.copytree(ROOT/'build/extra_characters/SubZero',folder/'package')
     shutil.copyfile(ROOT/'build/extra_imports/Freeze/textures.bin',folder/'freeze-textures.bin')
     rom,symbols=folder/'ssb64asm_extra.z64',folder/'logfile.log'
-    frozen=json.loads((folder/'source-inputs/export-manifest.json').read_text());owned_specials=bool(frozen.get('own_specials'));owned_attacks=bool(frozen.get('own_attacks'));owned_combat=bool(frozen.get('own_combat'));owned_grabs=bool(frozen.get('own_grabs'))
+    frozen=json.loads((folder/'source-inputs/export-manifest.json').read_text());owned_specials=bool(frozen.get('own_specials'));owned_attacks=bool(frozen.get('own_attacks'));owned_combat=bool(frozen.get('own_combat'));owned_grabs=bool(frozen.get('own_grabs'));owned_air=bool(frozen.get('own_air_motions'))
     result=dict(character='Sub-Zero',fighter_id=match[1],captured_rom=str(rom),rom_sha256=sha(rom),symbols=str(symbols),symbols_sha256=sha(symbols),own_specials=owned_specials,own_attacks=owned_attacks,own_combat=owned_combat,own_grabs=owned_grabs,
         started_utc=start.isoformat(),source_manifest_sha256=sha(folder/'source-inputs/export-manifest.json'),file_definitions_sha256=sha(folder/'File.asm'),
         freeze_texture_reference_sha256=sha(folder/'freeze-textures.bin'),status=('physical_specials_build_compiled_callbacks_pending'if owned_specials else'lifecycle_build_compiled_callbacks_pending'),live_gameplay_verified=False,
@@ -67,9 +67,14 @@ def main():
     if owned_grabs:focused.extend(('tests.test_subzero_grabs','tests.test_subzero_grabs_runtime'))
     if frozen.get('own_dash'):focused.extend(('tests.test_subzero_dash','tests.test_subzero_dash_runtime'))
     if frozen.get('own_motions'):focused.append('tests.test_subzero_motions')
-    step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],360)
+    if owned_air:focused.append('tests.test_subzero_air')
+    step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],1200 if owned_air else 360)
     if frozen.get('own_motions'):
         step('motions-runtime',[sys.executable,'tests/test_subzero_motions_runtime.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motions-runtime.json'),'-v'],360)
+    if owned_air:
+        step('air-runtime',[sys.executable,'tests/test_subzero_air_runtime.py','--capture',str(folder),'--output',str(folder/'air-runtime.json'),'-v'],1800)
+        air_result=json.loads((folder/'air-runtime.json').read_text(encoding='utf-8'))
+        if not air_result['pass_all']or (air_result['checks'],air_result['skips'],air_result['failures'],air_result['errors'])!=(8,0,0,0):raise ValueError('Fresh actual eight air cases required, without skips')
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
     if frozen.get('own_motions'):
         step('motion-heap',[sys.executable,'scripts/subzero/verify_motion_heap.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motion-heap.json')],120)
@@ -81,17 +86,25 @@ def main():
     if frozen.get('own_dash'):result.update(status='physical_dash_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_dash_group_compiled_checks='passed',own_dash=True)
     if frozen.get('own_motions'):
         old_and_data=executed_cases(folder/'focused-tests.stderr.log');new=executed_cases(folder/'motions-runtime.stderr.log')
-        case_ids={'.'.join(name.split('.')[-2:])for name in old_and_data+new}
-        if len(case_ids)!=len(old_and_data)+len(new):raise ValueError('Unexpected repeated captured motion cases')
+        air_cases=executed_cases(folder/'air-runtime.stderr.log')if owned_air else []
+        case_ids={'.'.join(name.split('.')[-2:])for name in old_and_data+new+air_cases}
+        if len(case_ids)!=len(old_and_data)+len(new)+len(air_cases):raise ValueError('Unexpected repeated captured motion cases')
         native_classes={'IceCompiledTests','SubZeroLifecycleTests','SubZeroSpecialCompiledTests','SubZeroAttackCompiledTests',
-            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests'}
+            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests','SubZeroAirCompiledTests'}
         native_ids=sorted(n for n in case_ids if n.split('.')[0]in native_classes);data_ids=sorted(case_ids-set(native_ids))
-        if (len(case_ids),len(data_ids),len(native_ids),len(new))!=(90,29,61,6):
+        expected=(104,35,69,6,8)if owned_air else(90,29,61,6,0)
+        if (len(case_ids),len(data_ids),len(native_ids),len(new),len(air_cases))!=expected:
             raise ValueError('Actual captured case inventory differs from the declared old/new scope')
+        case_logs=['focused-tests.stderr.log','motions-runtime.stderr.log']
+        if owned_air:case_logs.append('air-runtime.stderr.log')
         result.update(status='ground_motions_dash_grabs_kit_callbacks_resources_heap_passed_gameplay_unverified',own_motions=True,
             native_ground_motions_compiled_checks='passed',native_ground_motion_heap='passed',unique_checks=len(case_ids),data_checks=len(data_ids),native_checks=len(native_ids),
             executed_native_case_ids=native_ids,executed_data_case_ids=data_ids,
-            captured_case_logs_sha256={name:sha(folder/name)for name in('focused-tests.stderr.log','motions-runtime.stderr.log')})
+            captured_case_logs_sha256={name:sha(folder/name)for name in case_logs})
+        if owned_air:
+            result.update(status='air_ground_motions_dash_grabs_kit_callbacks_resources_heap_passed_gameplay_unverified',own_air_motions=True,
+                native_air_motions_compiled_checks='passed',native_air_fixture_sha256=sha(ROOT/'scripts/subzero/native_air_fixture.py'),
+                native_air_result_sha256=sha(folder/'air-runtime.json'),source_air_proof_sha256=sha(folder/'source-inputs/air-source.json'))
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

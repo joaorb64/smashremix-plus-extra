@@ -170,6 +170,41 @@ def main():
             if mainmotion[commands:commands+len(preview)]!=preview:
                 raise ValueError('Retained native movement/footstep/Turn command bytes differ: '+slot)
             routes['GROUND_'+slot]=dict(action=hex(tuning['action']),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
+    if manifest.get('own_air_motions'):
+        from scripts.subzero.air_stage import outer_guard,record_json
+        from scripts.subzero.air_data import SLOTS
+        from scripts.subzero.air_layout import split_body
+        proof,prior=outer_guard(package)
+        author,reference=record_json(proof,'authoring'),record_json(proof,'reference')
+        mainmotion=bytes(table[rom.word(labels['Character.SUBZERO_character_struct']+4)].extract('data'))
+        added=0
+        for slot in SLOTS:
+            tuning=author['motion_tuning'][slot]
+            for action_id in tuning['native_actions']:
+                original=reference['routes']['SHIELD_JUMP_SQUAT']if action_id==0x15 else reference['routes'][slot]
+                action=0x80128DD8+action_id*20
+                index=rom.word(action)>>22
+                params=labels['Character.SUBZERO_param_array']+index*12
+                file_id,commands,flags=[rom.word(params+i*4)for i in range(3)]
+                payload=bytes(table[file_id].extract('data'))
+                if (index,commands,flags)!=(original['index'],original['command'],original['flags']|1)or file_id!=ids['SUBZERO_ANIM_'+slot]or sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']:
+                    raise ValueError('Compiled own air resource/retained commands/mixed-root flags differ: '+slot)
+                if [rom.word(action+i*4)for i in range(1,5)]!=original['callbacks']:
+                    raise ValueError('Air motion changed native callback/physics/input routes: '+slot)
+                # Original commands include phase flags, actual model-part and
+                # sound events. Compare their captured bytes, never suppress them.
+                preview_hex=original['original_command_preview_hex']
+                if preview_hex is None:
+                    if commands!=0x80000000:raise ValueError('Measured native no-command sentinel differs: '+slot)
+                else:
+                    preview=bytes.fromhex(preview_hex)
+                    if mainmotion[commands:commands+len(preview)]!=preview:
+                        raise ValueError('Retained native air event bytes differ: '+slot)
+                split_body(slot,payload,bytes.fromhex(proof['strict_body_hex'][slot]),reference)
+                routes['AIR_'+hex(action_id)]=dict(action=hex(action_id),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags),original_native_callbacks_and_commands_verified=True,opaque_root_span_and_mixed_tree_verified=True)
+                added+=1
+        if added!=11 or len(routes)!=58 or len(processed)!=56:
+            raise ValueError('Actual complete air/old resource-binding inventory differs')
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]
