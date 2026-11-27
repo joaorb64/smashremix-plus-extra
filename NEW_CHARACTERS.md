@@ -237,8 +237,11 @@ may proceed in parallel while heavy programs take turns.
   253files/54clips/55Actions, sourcec06f. Full source/packed visuals,241-quarter
   geometry, prospective native122body/372input rows and six source controls
   pass. All253 first/current/canonical-repeat RAW files reproduce exactly,
-  245 predecessor inputs preserved. Fresh129 qualification remains pending;
-  250/132951 is last qualified. Further acting/presentation and manual follow.
+  245 predecessor inputs preserved. Fresh203859 now qualifies129 distinct
+  checks (61data/68native),217resources/213animations/214routes,98-fighter
+  51,488-byte heaps and bootCRC057A0020/BA581E38. Four original taunt passes
+  plus two targeted countdown-fixture recoveries are reconciled; no full-six
+  successful rerun is claimed. Further acting/presentation and manual follow.
 
 ### Dennis Rodman — NBA Hangtime
 

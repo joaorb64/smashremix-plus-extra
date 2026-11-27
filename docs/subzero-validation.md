@@ -65,14 +65,24 @@ review rejects V1 for further movies: the fist remains near hip height and
 reads mostly as a small outward/behind-torso arm motion, despite intact art,
 rig and feet. No V1 full movie or canonical taunt installation is claimed.
 
-A separate unexecuted V2 study now aims for a clear chest-level forward fist
-and visible recovery, preserving5cf5fc7c/7885/all22 V1 PNGs and all53 old clips/
-Actions/84 RAW inputs. Forward is derived from the actual profile conversion:
-source−Y maps to native body+Z, then ordinary TopN+pi/2 to world+X. Direct rigid
-upper/forearm rotations use forward/up and the actual spine/neck chest height,
-not the near-collinear Idle/rest elbow plane; hand/lower/foot channels and exact
-Idle0/54..60 stay fixed. Fresh source save/readback, the unchanged strict audit,
-new contacts, full source/packed visuals and compiled binding remain pending.
+A separate V2 source author passes55.1s. Ignored sourceSHA5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd,
+authorb6bcb7d3, preserves all53 old Actions/BINs/markers/unused IDs/art/rig,
+all84 canonical RAW inputs and every existing V1 file/helper. Forward is derived
+from the actual profile conversion: source−Y maps to native body+Z, then
+ordinary TopN+pi/2 to world+X. Direct rigid upper/forearm rotations use these
+axes and the actual spine/neck chest height, without the Idle/rest elbow plane
+or IK. All15 peak source ticks16..30 put the fist0.461845m ahead of chest at
+z1.469186m; hand/lower/foot channels and exact Idle0/54..60 stay fixed.
+
+The unchanged5359 strict audit passes35.7s as4907c9e1: all241 quarters/2651
+inherited-region comparisons/26 evaluated joins, zero violations. Motion0.632919,
+TOTAL evaluated mesh1.130837, skin0.000126902 and fixed0.125 preserve the existing
+bounds; carry/support/floor remain0. New22 source contacts pass44.1s and root
+accepts every front/side view for full previews: the side shows a chest-level
+forward fist and the front shows coherent foreshortening, connected arms,
+planted feet and exact recovery. Full61 source/61 packed timed movies plus
+packed-front contacts are prepared, not yet executed or visually accepted.
+No canonical taunt installation or new compiled binding qualification is claimed.
 
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.

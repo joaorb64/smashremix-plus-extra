@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November27,21:19UTC: Mundo253 qualifies129=61data68native, all117 prior IDs,
+217resources/213animations/214routes/98-fighter51488heaps/boot. Capture203859,
+ROM62c5f26c/ID4D/CRC057A0020-BA581E38/symbolsd4fe1ee4; qualification3aa762f9.
+Originalnewtaunt6 has four passes/two fixture failures; complete native AFTER60
+countdown fixes only05/06. Target2 PASS21.673s; remaining resources22.943s/
+heap33.547s/boot close recovery80137 PASS82.2s. All78 original helpers/failed
+logs remain archived; first4/shared AST exact. Receipt-onlyV3 corrects the
+V2 finalizer's absent motions-JSON skips key using the actual successful
+zero-skip stderr; originalV1/V2 preserved, no suite rerun or ROM change.
+Mundo sourceHUD candidate2.2s passes actual fourdraw/hide/NULL, only320B
+temporarytexture scope; no canonicalHUD or freshcompiledHUD claim yet.
+Sub-Zero V2 author55.1/audit36.2/contacts44.7/full124.0 pass; root all61RAW+
+61actualdecoded per mode/all11packedfront reviewbfad4adc accepts quiet
+chest-forward gesture. Canonical84 unchanged. Rodman authorV3 PASS11.4s,
+8→13Actions/old7+new5 exports/all54 RAW exact, source8bd500e2. Strict audit
+failsTOTAL2.035 at4.5; full637 diagnosis71654 is solelease, unchangedlimits.
+Sub-Zero menu reference8266 waits next; worker1Rodman/worker2SubZero continue.
+
 November27,20:52UTC: Mundo fresh253/expected129 is soleheavy job53913,
 capture203859-879896. Actual129-source suite PASS596.436s with68 expected
 native skips; append completes and assembly is running. Qualification is
@@ -1358,7 +1376,7 @@ Continue new-character specials, coherent A/throw groups, motion/visual refineme
 and presentation in list order when slots free. Scorpion entrance and all
 earlier owned groups are qualified offline. Sub-Zero air is qualified; its
 separate taunt V2 source study and remaining presentation are active. Mundo's
-253-file taunt qualification is running under root ownership; its earlier
+253-file taunt qualification is complete under root ownership; its earlier
 throws/dash/ground/air are qualified. Worker1 owns Rodman's next kit pass,
 worker2 owns Sub-Zero's complete matched source/export set.
 Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and

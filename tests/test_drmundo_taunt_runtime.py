@@ -130,7 +130,10 @@ class MundoTauntCompiledTests(unittest.TestCase):
                 finally:c.r[29]=sp
                 self.assertEqual(requests,['BD']);self.assertEqual(c.read(R.FP+0x180),0);self.assertIn(hex(hook),c.taunt_flag_resets)
                 c.run(0x800E02A8,a0=R.O,limit=120000);self.assertEqual(c.read(R.FP+0x180),0)
-                c.float_at(R.O+0x78,float(clock));c.run(0x800E02A8,a0=R.O,limit=120000);self.assertEqual(c.read(R.FP+0x180),int(clock>=60))
+                # AFTER is a per-parser-call countdown at FP+0x868. Changing
+                # the visible animation clock does not advance that timer.
+                for event_tick in range(1,clock+1):
+                    c.float_at(R.O+0x78,float(event_tick));c.run(0x800E02A8,a0=R.O,limit=120000);self.assertEqual(c.read(R.FP+0x180),int(event_tick>=60))
                 # Real reset/load slice with the verified compiled Idle body;
                 # generic status construction and event-resource selection
                 # remain the same explicit fixture boundary as ordinary25.
@@ -139,14 +142,17 @@ class MundoTauntCompiledTests(unittest.TestCase):
                 c.write(R.FP+0x28,idle['index']);c.write(R.FP+0x198,idle['flags']);M.load(self,c)
                 self.assertEqual(c.read(R.FP+0x24),0xA);self.assertEqual(c.read(R.FP+0x86C),0);self.assertLess(self.error(c,tracks,0),.0001)
                 flag=c.read(R.FP+0x180);before=len(c.taunt_flag_writes);c.float_at(R.O+0x78,120.);c.run(0x800E02A8,a0=R.O);self.assertEqual(len(c.taunt_flag_writes),before);self.assertEqual(c.read(R.FP+0x180),flag)
-                self.reset_rows.append(dict(facing=facing,old_taunt_clock=clock,actual_entrytail_itemhook_clears_poison=True,actual_clear_PC=hex(hook),no_item_table_actual=True,separate_real25_Idle_reset_load=True,old_taunt_event_not_replayed=True,FP180_clear_not_attributed_to_body_loader=True,full_Idle_or_KO_constructor_executed=False))
+                self.reset_rows.append(dict(facing=facing,old_taunt_clock=clock,actual_event_countdown_calls_after_frame0=clock,actual_entrytail_itemhook_clears_poison=True,actual_clear_PC=hex(hook),no_item_table_actual=True,separate_real25_Idle_reset_load=True,old_taunt_event_not_replayed=True,FP180_clear_not_attributed_to_body_loader=True,full_Idle_or_KO_constructor_executed=False))
 
     def test_06_actual_event_parser_is_actor_local_and_no_new_cleanup_callback(self):
         c=self.fixture();self.load(c);foreign,fp=0x81400000,0x81401000;c.map(foreign,bytes(0x4000));c.write(foreign+0x84,fp);c.write(fp+4,foreign);c.write(fp+8,0);c.write(fp+0x180,0x12345678);c.write(fp+0x86C,0);c.float_at(fp+0x868,1.)
-        data,offset=c.region(fp,0x2000);before=bytes(data[offset:offset+0x2000]);c.float_at(R.O+0x78,60.);c.run(0x800E02A8,a0=R.O);self.assertEqual(c.read(R.FP+0x180),1);self.assertEqual(bytes(data[offset:offset+0x2000]),before)
+        data,offset=c.region(fp,0x2000);before=bytes(data[offset:offset+0x2000])
+        for event_tick in range(1,61):
+            c.float_at(R.O+0x78,float(event_tick));c.run(0x800E02A8,a0=R.O);self.assertEqual(c.read(R.FP+0x180),int(event_tick==60))
+        self.assertEqual(bytes(data[offset:offset+0x2000]),before)
         c.float_at(foreign+0x78,60.);c.run(0x800E02A8,a0=foreign);self.assertEqual(c.read(fp+0x180),0x12345678);self.assertEqual(c.read(R.FP+0x180),1)
         self.assertEqual([self.rom.word(self.record(0xBD)+i*4) for i in range(1,5)],list(CALLBACKS))
-        self.isolation_rows.append(dict(own_event_uses_actual_FP=True,foreign_FP_unchanged=True,foreign_empty_event_no_write=True,no_custom_taunt_callback_or_scratch=True,KO_constructor_executed=False))
+        self.isolation_rows.append(dict(own_event_uses_actual_FP=True,actual_event_countdown_calls_after_frame0=60,foreign_FP_unchanged=True,foreign_empty_event_no_write=True,no_custom_taunt_callback_or_scratch=True,KO_constructor_executed=False))
 
 
 if __name__=='__main__':

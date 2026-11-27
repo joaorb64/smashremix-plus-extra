@@ -17,9 +17,19 @@ Root reviewed all61 RAW poses per mode,49/61 actual decoded images and nine
 packed front contacts: free-left boast/head acknowledgment, fixed boots,
 connected classic body and low held cleaver. Full pixels131/strict241 quarters
 pass. The matched253 package is installed and canonical-only reproduction is
-RAW-exact. Fresh native qualification is running; the qualified250-file ROM
-remains the last accepted capture until it closes. The acting is quiet and
-actor-only; live gameplay remains manual.
+RAW-exact. Fresh203859 qualifies129 distinct offline checks/217resources/
+98-fighter native heaps/boot. The acting is quiet and actor-only; live gameplay
+remains manual.
+
+Sub-Zero's revised original quiet challenge now has reviewed
+[source](../artifacts/subzero/presentation-next-20261127/source-v2/timed-review-v1/subzero-taunt-source.gif)
+and [packed](../artifacts/subzero/presentation-next-20261127/source-v2/timed-review-v1/subzero-taunt-packed.gif)
+movies,61 poses/1020ms each. Root reviewed every RAW and actual decoded image
+plus11 packed front contacts: clear chest-forward closed fist, smooth recovery,
+connected original blue741 body and planted feet. Strict241-quarter geometry
+passes unchangedTOTAL2; source5ea88e retains53 old Actions/clips and84 inputs.
+V1's geometry pass/visual rejection is preserved. V2 remains uninstalled;
+compiled binding and live acceptance are separate pending gates.
 
 Scorpion's reviewed original quiet entrance has matching
 [source](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-source.gif)

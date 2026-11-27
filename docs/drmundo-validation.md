@@ -1,14 +1,35 @@
 # Dr. Mundo validation
 
-## Original taunt — installed253 reproduces exactly, fresh qualification pending
+## Original taunt — qualified253,129 distinct offline checks
+
+Fresh `artifacts/drmundo/builds/20261127-203859-879896/` now qualifies129
+distinct checks (61data/68native), retaining every117 predecessor method.
+All217 resources/213 registered animations/214 routes,98-fighter51,488-byte
+motion/menu heaps and boot pass. ROM62c5f26cae3afe4c0647757ab63e5920b2336cd3610d76bf54433fe0e192d72b,
+fighter0x4D, symbols d4fe1ee4ed1373cb6bdff0b488d588876f5afe750165998eaa563d5b062702ee,
+CRC057A0020/BA581E38. Qualification3aa762f9 reconciles all253 first/current/
+repeat/captured RAW inputs and245 protected predecessor files.
+
+The source129 suite passes596.436s with68 expected native skips. All earlier
+native groups pass fresh, including ground6/129.726s and air8/606.262s.
+The initial taunt6 attempt passes01..04 but fails05/06 because those two
+fixtures jumped the visible clock after priming AFTER60, skipping its native
+FP+0x868 countdown. Original failed log/receipt0c95a57d and78 helpers remain
+archived. Only those two test bodies change: actual parser ticks advance
+through25/60; all shared code and first four cases remain AST-exact. Targeted
+two-case run passes21.673s; resources22.943s/heap33.547s/boot follow on the same
+unchanged ROM. Receipt-only finalizerV3 reconciles four original passes plus
+two targets, not a fabricated successful full-six rerun. Trace coverage is
+122body/372input/4Size/4reset/1ownership, with real entry-tail/item-hook clearing
+kept separate from the bounded Idle body handoff. Gameplay remains manual.
 
 Atomic installation/canonical-only repeat pass192.9s, including55.086s install
 and109.958s actual canonical export. All253 first/current/repeat RAW files
 match with zero exceptions;245 protected predecessor inputs stay exact and
 the complete250 backup is preserved. Repeat is
 `exports/20261127-195917-776541/package`. Installed sourcec06f has55 Actions/
-54 owned clips. Fresh129 native/resource/heap/boot qualification remains pending;
-the250-file132951 capture below is the last fully qualified ROM.
+54 owned clips. The fresh253 qualification above supersedes the250-file132951
+capture below; all original source/visual evidence remains intact.
 
 Exact matched text now has scoped LF rules in root `.gitattributes`.
 Read-only native Git checkout-filter comparisons match all70 proven LF paths
@@ -23,8 +44,8 @@ cover compiled File/quiet words,122 body rows,372 cancel-input rows, four
 Size loads, real entry-tail/item-hook poison clearing and actor-local events.
 Idle body handoff remains separate from a full status constructor. The
 existing scoped wrapper owns its lease; conditional taunt units fail fast
-with1800s limit and the outer budget is5400s. No fresh129 execution is
-claimed by this preparation checkpoint.
+with1800s limit and the outer budget is5400s. This historical preparation
+was followed by the actual source/native execution and targeted recovery above.
 
 First253 stage `exports/20261127-195209-155901/package` passes313.0s:
 112.926s actual source/model/all54 native export and full guard validation,
