@@ -44,7 +44,21 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   First v1 fixture wrongly relocated eight genuine NULL descriptor fields;
   failure/helper are preserved and parser equality stays strict. Full actual
   TopN/Size/uncached placement, caller-preserving wrapper/repeat begin and
-  productionFile6/nativecapacity remain. No source/body install.
+  productionFile6/nativecapacity remain. Actual uncached gcPrepDObjMatrix
+  placement now passes67344 vertex samples/bothfacings/Size: zero root/shared
+  error, maxnative-reference error5.68e-14. Original idealfloat.1 test failed
+  1.581226 because nativeKind28 quantizes scale toQ8(default1.05→1.046875);
+  originalfailures/diagnostic retained, same.1 actual-Q8 reference guard and
+  1e-9 cancellation guard pass. Full3020Bwrapper/begin probe-v2 passes all
+  GPR/FPU32/HILO/FCSR baseline/delegate states,tenactions,recursive/failure and
+  fourportbegin/innerinitializer controls; firstmissingACTIVE_HEAD fixture kept.
+  Secondary saved-scene export-v1 had Windowscase-insensitive actor/prop filename
+  collision (invalid complete-output proof). Freshv2 nowwrites animations/
+  ENTRY_HILL.bin10304/71b69 andentry_hill.bin251216/64d505, verifies BOTHafter
+  finalwrites, all65oldActions/assets/profile/source unchanged. Actual4148
+  savedpropvertices/palette read, no proceduralrecipe replay. Currentworking
+  fighter remains uninstalled. Next: strictstage, File6+explicitTagTeam preload,
+  extend_main_reqlist footer and actualnativecapacity/freshinitializer capture.
   Preserve the menu Entry binding and current working fighter. No descendants.
 - `/root/mundo` now owns Scorpion's complete source/export set after Mundo
   checkpointf714168. Next: bounded DashAttack C0 elbow/palm, preserving native
@@ -59,7 +73,16 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   floor-.383033, fixedlinks.125, zero stancejoins/bodyforwardcarry; actual
   forearm15/palm16 cloud coverage passes facings/Size. Sourcecheckpoint is
   stable/uninstalled; next matchedpipeline, fullpackedmovie, actualnative
-  TransN/physics once-only/interruption capture, portable proof and installation. Two early reference-probe helper errors (dictiteration and
+  TransN/physics once-only/interruption capture, portable proof and installation.
+  Firststage021124-616141 passes59managed+80references/33clips, old135-fileledger
+  pinnedRAWexceptfourexplicitoverlays. Actualpacked side21frames/front6contacts
+  and19-coalescedGIF reviewed. Fivepreflightiterations preserved native-entry
+  ABI, erasedreadonlytables and exactcapturedSize-compensation corrections;
+  v5passes hiddenselector/create/reuse/detach/eject/locks and246realcubic/physics
+  rows(facings/threeSizes), no runtime/source changes. Installedall139RAWexact;
+  directSkipExportbuild session4349 is running, fresh106checks35data/71native,
+  exactresource/roottrace/portable gates follow. CanonicalScorpion now33clips
+  pendingcapture, priorqualified32clipcapture remains preserved. Two early reference-probe helper errors (dictiteration and
   symbolfilename) are preserved; no package inputs changed. Compare actual inherited/owned major-motion endpoints next,
   then coherent motion/presentation passes. Keep authentic MK4 body/profile/
   voice and all32 earlier clips/kit/grabs exact. No descendants or heavy launches.

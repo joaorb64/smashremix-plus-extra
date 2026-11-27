@@ -269,6 +269,65 @@ TopN/Size placement. Those checks, production File6 residency/capacity, an
 entry-begin reset and a complete caller-preserving wrapper remain the next
 integration gates. The 97-file working fighter snapshot remains unchanged.
 
+### Uncached matrix and complete-wrapper preparation
+
+The next native placement probe executes **gcPrepDObjMatrix 0x80010D70** and
+its resident math calls with uncached translation-kind18 and TRS-kind28
+fixtures, without native service traps. Actual native ROOT4 and inverse matrix
+bytes match the resource exactly, and their shared-prefix cancellation error
+is **zero**. Across both facings, Size 0.5/default/2 and **67,344 transformed
+prop-vertex samples**, the native-Q8 reference difference is at most
+**5.685e-14 native**. Positive vertical scaling and the shared planar affine
+map preserve the previously measured signed body/hill support distances;
+the two-model-native-unit guard is unchanged.
+
+Two failed ideal-float fixtures are preserved. The primary native
+`syMatrixTraRotRpyRSca` quantizes scale as `s32(scale * 256)`: requested
+1.0499999523 becomes **1.046875** on that specific native kind28 path. This
+explains the **1.581226-native** ideal-float diagnostic, rather than a prop/body
+placement mismatch. Independent native bucket controls 1.05, 1.0501,
+1.05078125 and 1.0546875 yield Q8 integers **268, 268, 269, 270**. The original
+0.1 reference-error and 1e-9 shared-prefix guards remain intact. This fixture
+does **not** claim the live actor's loaded hidden-prefix kinds are established;
+those constructor/binding checks belong to the fresh captured candidate.
+Evidence: `native-entry-v2/uncached-placement-probe-v3/placement.json`.
+
+The generated full wrapper remains separate under ignored
+`native-entry-v3/runtime-v2/SkellingtonEntry.asm`, SHA-256
+`db8075ef7650ae26e37657dc4de6065142ab87f14fd8a8215f336d03c8b15aad`.
+Its **3,020-byte** combined assembly with the unchanged owned display and
+initial-script fragment passes the wrapper/begin probe, assembled SHA-256
+`0498adefce95be3f42526974ef1c40aa4c67f7a20c652941556380e7cb9d63eb`.
+Ten entry/head-toss/scare/taunt/menu cases retain exact caller GPR, all 32 FPU
+registers, HI/LO and FCSR before native delegation and after cleanup, compared
+with the original display callback. The only incoming stack difference is the
+declared private 0x130-byte wrapper frame. Recursive drawing, absent resource,
+busy root, exhausted scratch heap and foreign ownership pass. Four-port entry
+begin resets private clock state while preserving the native inner initializer
+context; initial installation preserves foreign callbacks and the original
+head reset. Native display and inner continuations are explicit service/stop
+boundaries in this wrapper fixture, qualified independently where described
+above. The first missing-`ACTIVE_HEAD` fixture declaration failure is retained.
+
+The separate editable `entry_hill.blend` passed saved-source readback: all 65
+original Actions/assets/materials are exact, all **4,148 actual
+saved prop vertex poses** (68 vertices × 61 frames) are read from evaluated
+shape keys, and the actual saved face/material palette is exported. The resulting
+body was computed as 71b69f29 and immutable prop as 64d5054e. The coordinator
+caught a **Windows filename collision** in the first output: actor `ENTRY_HILL.bin`
+and prop `entry_hill.bin` shared a case-insensitive path. The prop overwrote the
+actor after its first check, invalidating that export's claimed complete output.
+The failed folder/first exporter remain intact. The correction uses
+`animations/ENTRY_HILL.bin` for the actor, retains root `entry_hill.bin` for the
+prop, and checks both final byte counts/hashes after all writes. The fresh
+`saved-source-export-v2` passes: the actual distinct actor file is **10,304
+bytes / 71b69f29**, the root prop file is **251,216 bytes / 64d5054e**, and the
+typed receipt records both paths, sizes, hashes and final separate verification.
+No curve, pose or terrain recipe is used by this exporter. The original
+`skellington.blend` and menu ENTRY remain intact. Production File6 loading/capacity,
+the fresh complete native initializer, matched installation/build and manual
+GPU/camera review remain pending. No candidate has been installed yet.
+
 ## Refined v3 technical study
 
 The fresh editable copy is

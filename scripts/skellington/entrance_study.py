@@ -98,10 +98,11 @@ def hill_faces():
 def runtime_xyz(v):return round(v[0]*1000/3),round(v[2]*1000/3),round(-v[1]*1000/3)
 
 
-def native_prop(folder):
+def native_prop(folder, *, vertices=None, faces=None, colors=None,clear_mode=None):
     """Actual F3DEX2/Vtx + per-tick coordinates; no fighter resource is bound."""
-    colors=((63,54,72,255),(26,22,31,255),(43,34,49,255));batches=[];cache={};triangles=[]
-    for a,b,c,color in hill_faces():
+    colors=colors or ((63,54,72,255),(26,22,31,255),(43,34,49,255));get_vertices=vertices or hill_vertices;source_faces=faces if faces is not None else hill_faces()
+    batches=[];cache={};triangles=[]
+    for a,b,c,color in source_faces:
         keys=[(i,color) for i in (a,b,c)]
         if len(set(keys)-cache.keys())+len(cache)>30:
             batches.append((list(cache),triangles));cache={};triangles=[]
@@ -109,14 +110,14 @@ def native_prop(folder):
             if key not in cache:cache[key]=len(cache)
         triangles.append(tuple(cache[k] for k in keys))
     batches.append((list(cache),triangles));data=bytearray(64);vertex_keys=[];batch_addresses=[]
-    points=hill_vertices(0)
+    points=get_vertices(0)
     for keys,triangles in batches:
         batch_addresses.append(len(data))
         for vertex,color in keys:
             xyz=runtime_xyz(points[vertex]);data.extend(struct.pack('>hhhHhhBBBB',*xyz,0,0,0,*colors[color]));vertex_keys.append(vertex)
     vertex_bytes=len(data)-64;display=len(data);fields={8:display}
     def command(a,b=0):data.extend(struct.pack('>II',a,b))
-    command(0xE7000000);command(0xD7000000);command(PROP_CLEAR_MODE,5);command(0xFCFFFFFF,0xFFFE793C)
+    command(0xE7000000);command(0xD7000000);command(PROP_CLEAR_MODE if clear_mode is None else clear_mode,5);command(0xFCFFFFFF,0xFFFE793C)
     for (keys,triangles),address in zip(batches,batch_addresses):
         count=len(keys);fields[len(data)+4]=address;command(0x01000000|count<<12|count<<1,address//4)
         for a,b,c in triangles:command(0x05000000|a*2<<16|b*2<<8|c*2)
@@ -124,7 +125,7 @@ def native_prop(folder):
     display_bytes=len(data)-display;motion=len(data);fields[12]=motion
     maximum_error=0.
     for frame in range(DURATION+1):
-        points=hill_vertices(frame)
+        points=get_vertices(frame)
         for vertex in vertex_keys:
             xyz=runtime_xyz(points[vertex]);source=(points[vertex][0]*1000/3,points[vertex][2]*1000/3,-points[vertex][1]*1000/3)
             maximum_error=max(maximum_error,max(abs(a-b) for a,b in zip(xyz,source)))
@@ -145,7 +146,7 @@ def native_prop(folder):
         field=(word>>16)*4
     if set(seen)!=set(fields):raise ValueError('Missing prop relocation')
     path=folder/'hill-native-feasibility.bin';path.write_bytes(data)
-    report=dict(schema='skellington-hill-native-probe-v1',bytes=len(data),sha256=sha(path),triangle_count=len(hill_faces()),
+    report=dict(schema='skellington-hill-native-probe-v1',bytes=len(data),sha256=sha(path),triangle_count=len(source_faces),
         editable_vertices=68,packed_cache_vertices=len(vertex_keys),vertex_buffer_bytes=vertex_bytes,display_bytes=display_bytes,
         motion_table_bytes=(DURATION+1)*len(vertex_keys)*6,frames=DURATION+1,table_head=ordered[0],resource_head=0x3fffc,
         relocations=fields,maximum_coordinate_error_native=maximum_error,
