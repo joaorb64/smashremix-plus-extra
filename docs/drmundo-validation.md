@@ -1,5 +1,34 @@
 # Dr. Mundo validation
 
+## Air-motion source study — uninstalled
+
+Fresh source-v2 authoring passes in 47.2 seconds, saving
+`artifacts/drmundo/air-motions-20261127/source-v2/drmundo-air-motions.blend`,
+SHA `5cbbe30120f211f770b28ef0c803f9487c97ef9dfb1dc3b1cf654d128acb6b4e`.
+Ten new Actions/native clips bring the study to 54 editable Actions/53 clips.
+All 44 original Actions, 43 clips and 239 canonical files remain exact after
+saved-scene readback. This study is not installed or visually accepted yet.
+
+The first author attempt stops before save at the actual short-cuff lower
+reach shell. A read-only diagnostic measures upper/lower lengths .280713/.030m
+and ten excessive compression poses. Corrected pose helper `9e9cce66` derives
+both-leg compression capacity from the unchanged 65-degree/1mm shell, adds
+0.5mm construction margin and smoothly bounds only downward compression.
+Positive airborne hip lift and the actual lifted-target solver are preserved.
+
+Source joins compare actual 5295-face rigid clouds: RunTurn begins at owned
+RUN0 and ends under the opposed TopN facing; ground jumps share held squat
+poses 3/4. Backward jumps preserve the entire original Root2 spans and apply
+translation-only pelvis compensation. AirJumpB's retained native terminal
+rotation produces a measured 1.032307-native residual, within the existing
+2-native visible seam bound. RunTurn resource-end review must use pre-callback
+TopN yaw; actual handoff loads owned RUN0 with the new yaw. Combining the old
+terminal body with post-load yaw would rotate twice.
+
+Fall/FallAerial are explicitly neutral-hold placeholders requiring an acting
+pass. Full evaluated-source/packed quarter, hurtbox, root/world, visual,
+matched-export, native body playback, heap and portable checks remain pending.
+
 ## Air-motion reference — read-only, source unchanged
 
 Own085217 reference `air-motions-20261127/reference-v1/reference.json` passes

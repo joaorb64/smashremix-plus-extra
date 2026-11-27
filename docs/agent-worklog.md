@@ -51,7 +51,9 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   reach shell. Read-only2c6a diagnostic passes6.9s: ten compression rows exceed
   the unchanged65-degree/1mm shell. Pose9e9cce66 derives bounded compression
   from both actual targets, preserves positive airborne lift and adds0.5mm
-  construction margin; source-v2 is now authoring. Authored25-body/root/world
+  construction margin. Source-v2 passes47.2s, saving5cbbe301 with ten new Actions;
+  all239/44/43 remain exact after readback. Full audit/visual review is next.
+  Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
   helpers are not authoritative dependencies.
