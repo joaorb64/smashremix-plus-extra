@@ -9,6 +9,19 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Sub-Zero's uninstalled air study now has eleven reviewed source/packed pairs:
+[forward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_f-packed.gif),
+[backward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_b-packed.gif),
+[source heavy landing](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-source-v1/subzero-landing_heavy-source.gif),
+[packed heavy landing](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-landing_heavy-packed.gif)
+and [eight-cycle aerial hold](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-fall_aerial-packed-cycles8.gif).
+All247 side poses/44 front contacts per mode,22 movies,44 RAW/decoded sheets
+and620 decoded observations passed visual review. The unchanged strict audit
+passes958 quarters/10538 regions/22 mesh joins. Heavy landing shows12 integer
+images over23 GAME ticks; unused squat tail and actor-only world omission are
+labeled. Native body/world playback, matched installation and fresh build
+qualification remain pending. The installed ground72 candidate stays intact.
+
 The reviewed Sub-Zero ground study now has seven source/packed movie pairs:
 [source Run](../artifacts/subzero/motions-20261127/v10/source-run-side.gif),
 [packed Run](../artifacts/subzero/motions-20261127/v10/native-run-side.gif),
