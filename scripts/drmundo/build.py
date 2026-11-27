@@ -55,14 +55,14 @@ def main():
                                (ROOT/'src/File.asm','File.asm')):
         shutil.copyfile(source,folder/destination)
     shutil.copytree(ROOT/'build/extra_characters/DrMundo',folder/'package')
-    frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'));own_attacks=bool(frozen_manifest.get('own_attacks'));own_combat=bool(frozen_manifest.get('own_combat'));own_grabs=bool(frozen_manifest.get('own_grabs'))
+    frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'));own_attacks=bool(frozen_manifest.get('own_attacks'));own_combat=bool(frozen_manifest.get('own_combat'));own_grabs=bool(frozen_manifest.get('own_grabs'));own_dash=bool(frozen_manifest.get('own_dash'))
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 file_definitions_sha256=digest(folder/'File.asm'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='physical_recovery_compiled_callbacks_pending'if own_recovery else'signatures_compiled_callbacks_pending',
-                custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,
+                custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,own_dash=own_dash,
                 live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
                 runtime_sources={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'extra_characters/DrMundo').rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -95,6 +95,12 @@ def main():
                 cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
         if completed.returncode:raise RuntimeError('Captured classic free-left-palm grab checks failed; see '+str(folder))
         result['grab_group_compiled_checks']='passed'
+    if own_dash:
+        with (folder/'dash-callbacks.stdout.log').open('w',encoding='utf-8')as out,(folder/'dash-callbacks.stderr.log').open('w',encoding='utf-8')as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_dash_runtime.py'),'--rom',result['rom'],'--symbols',result['symbols'],'-v'],
+                cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Captured classic physical C0 dash checks failed; see '+str(folder))
+        result['dash_compiled_checks']='passed'
     if (ROOT/'extra_characters/DrMundo/classic-integration.json').exists():
         result['status']='classic_runtime_and_animation_heap_pending'
         # Helpers verify this exact captured identity before reading resources.
@@ -114,6 +120,7 @@ def main():
     if own_attacks:result['status']='classic_recovery_and_A_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_combat:result['status']='classic_combat_A_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_grabs:result['status']='classic_grabs_combat_A_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'
+    if own_dash:result['status']='classic_dash_grabs_combat_A_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     result['finished_utc']=datetime.now(timezone.utc).isoformat()
     result['tests_sha256']={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'tests').glob('test_drmundo*.py')}

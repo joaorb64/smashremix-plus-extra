@@ -123,6 +123,7 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_grabs'):
             from scripts.drmundo.grab_data import GRABS
             expected|={'grabs_data.asm','DrMundoGrabs.asm',*('animations/'+s+'.bin'for s in GRABS)}
+        if manifest.get('own_dash'):expected|={'dash_data.asm','animations/DASH_ATTACK.bin'}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

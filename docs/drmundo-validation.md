@@ -1,6 +1,22 @@
 # Dr. Mundo validation
 
-## Physical cleaver/shoulder dash — reviewed study, matched integration pending
+## Physical cleaver/shoulder dash — current offline-qualified checkpoint
+
+Installed matched set: 231 files, 36 owned clips/37 editable Actions. Capture
+`artifacts/drmundo/builds/20261127-050251-270939/` passes all 91 unique checks
+(43 data + 48 native), including five new C0 cases and all 43 prior native kit
+cases. All 199 processed resources/195 registered animations/214 routes, the
+actual 98-fighter size scan and 51,488-byte motion/menu heap, constructor and
+boot/CRC checks pass. Canonical-only repeat `20261127-051230-897461/package`
+matches all 231 captured/canonical files RAW exact, with zero exceptions.
+`dash-native-resume.json` and `dash-qualification.json` bind original passes,
+all failed fixture versions, accepted retry and immutable resource/portable
+proofs. No ROM rebuild or duplicate passing resource checks were needed.
+
+ROM SHA `3bd24c77ff2f945a9b84102fc0224df26c9d565c6f5fc03293ab295d339ddd0a`;
+symbols SHA `23618780f1ee09844af053cd47b6ddd9dd2fd74093a2b5854fae7f30a30c2ab2`;
+fighter ID `0x4D`, CRC `05582F5A/72672DFB`. Source checkpoint `c3dfbd5`
+preserves the already-reviewed acting/audit/preview helpers.
 
 Source `artifacts/drmundo/dash-20261127/v1/drmundo-dash.blend`, SHA
 `af09c714258da98f0cee0b8e17f5d2183af4a306916b948347277ad57957ad17`,
@@ -48,13 +64,33 @@ Preinstallation own-ROM native probe passes two cases/246 cubic-physics rows
 on the qualified grab ROM: actual hidden create/reuse/detach/eject/lock-clear,
 native cubic playback, both facings and Size .5/default/2, existing native
 scale compensation and once-only carrier velocity. Allocation/cache-refresh
-boundaries are explicit; world position integration is not simulated. This
-does not qualify the new C0 resource binding, contact parser or installed
-candidate. Strict matched export, fresh captured callbacks/resources/heap/boot
-and canonical-only portability remain the next gates. Canonical229 stays
-unchanged until the reviewed matched stage installs.
+boundaries are explicit; world position integration is not simulated. Fresh
+five-case capture additionally proves the actual new C0 binding/mixed tree,
+native contact parser/Size/real joint points/shared same-victim hitgroup,
+finite native end/map and interruption reset. The original voice at0 and
+native GFX/AV words at6 remain exact; all four native C0 callbacks are unchanged.
 
-## Free-left-hand grab/shove/toss — current offline-qualified checkpoint
+The first direct CLI stopped before tests because ROOT was absent from
+`sys.path`. Six subsequent preserved fixture versions reached progressively
+deeper original AV paths: deterministic native RNG selection, the exact
+four-byte Accessibility effect-owner cell, genuine TopN owner/cache/position
+links and complete native Size construction, then the precise graphics API
+signature. The accepted `corrected-v7` fixture SHA is
+`88ee14729a9911b1c82a25573ac5e3d1c71eff53321209561403abe491454cd1`;
+all five cases pass on the same immutable ROM. No runtime/resource, codec,
+threshold or original contact/root/state assertion changed.
+
+Graphics are an explicit service boundary at native `ParamMakeEffect800EABDC`:
+the real motion opcode/argument decoder runs and asserts caller `800DFBBC`,
+frame6/effect19/joint **index0**, genuine FP→TopN linkage, zero offset/range and
+actual facing/flags. Particle allocation and GPU output are not executed.
+The real nonzero-point `800EDF24` transform runs after actual Size construction;
+cached transform construction, RNG and sound IO are stated boundaries. These
+limits preserve the core parser/collision/root/state checks without making
+unrelated particle internals a prerequisite. Live graphics/travel, contact and
+miss/shield/edge behavior, interruptions/KO/respawn and feel remain manual.
+
+## Free-left-hand grab/shove/toss — preceding offline-qualified checkpoint
 
 The reviewed 229-file candidate is installed and offline-qualified:
 35 native clips/36 editable Actions, original right-held cleaver/body/profile

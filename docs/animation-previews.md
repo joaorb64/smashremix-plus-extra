@@ -27,8 +27,10 @@ The subsequent physical dash study has reviewed
 [packed front](../artifacts/drmundo/dash-20261127/v1/packed-front-full.gif) movies.
 All14 contacts/63 full frames/three680ms timelines were reviewed. The actor
 braces behind the cleaver and shoulder; these movies omit the original native
-world carrier. The native selector/root-physics preflight passes246rows, while
-new C0 binding/contact capture and matched installation remain pending.
+world carrier. The native selector/root-physics preflight passes246rows; current
+capture050251-270939 now passes91unique checks,199resources/native heap/boot and
+all231RAW portable files. Native C0 binding/contact/cleanup are qualified
+offline; graphics allocation/cache output and live gameplay remain manual.
 
 The reviewed source checkpoint `49dd3bc` has four complete packed movies:
 [left-hand grab](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-native.gif),

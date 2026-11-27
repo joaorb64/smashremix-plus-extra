@@ -26,7 +26,7 @@ class MundoCombatDataTests(unittest.TestCase):
         return m
 
     def test_installed223_preserves206_art_kit_bank_and_all_sixteen_clips(self):
-        m=self.installed();self.assertEqual(len(m['generated_files'])+1,229 if m.get('own_grabs')else 223);self.assertEqual(len(m['animations']),35 if m.get('own_grabs')else 31);guard(PACKAGE,m)
+        m=self.installed();self.assertEqual(len(m['generated_files'])+1,231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223);self.assertEqual(len(m['animations']),36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31);guard(PACKAGE,m)
         self.assertEqual(len(m['combat_authoring']['original_native_clips']),16);self.assertEqual(len(m['combat_authoring']['original_pose_markers']),17)
 
     def test_unrelated_existing_A_runtime_cannot_rebase_the_combat_ledger(self):

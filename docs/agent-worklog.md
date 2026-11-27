@@ -39,7 +39,17 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   selector/root playback/groundphysics, bothfacings/.5/1/2Size. Current229
   strict stage045948-606248 passes231files/36clips, with exactly five declared
   overlays/two additions and224oldRAW inputs exact. Matched install/fullbuild
-  is running; newC0 parser/contact/finite and canonical-only export remain.
+  capture050251-270939 assembled ROM3bd24c77/symbols23618780/fighter4D.
+  All91unique(43data/48native) now pass, including accepted5-case corrected-v7
+  on that SAMEimmutableROM.199resources/195animations/214routes, actual98fighter
+  51488heap andbootCRC05582F5A/72672DFB pass. Canonical-only051230-897461
+  reproduces231RAW files exactly. Narrow fixture import/RNG/effect global/
+  TopN-cache/graphics-interface failures and all7prior fixture versions are
+  preserved; actual native parser/contact/Size/root/state remain real, precise
+  unallocatedgraphics service boundary explicit. Light resume/finalizer qualify
+  build/latest with no native/export reruns. Save installation checkpoint and
+  refill this slot immediately with major Mundo ground motions, preserving
+  ownedIDLE/all36clips/37Actions/231files. Live gameplay remains manual.
   Failed next-greater-pointer reference helper is preserved (root was last).
   The completed free-left-hand grab/throw evidence follows.
   That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
@@ -107,6 +117,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Native knee-bend4 launch/pivot/RunTurn phase CPU preflight precedes authoring.
   First probe failed only incompatible venv NumPy import; ROOT-only correction
   uses Blender's existing NumPy, no dependencies changed. Attempts preserved.
+  Actual native air/root phase preflight is pending: genuineNULL display
+  descriptors now skipped with741face assertion; exact4byte effect scratch
+  global mapped. Current v3 stops at graphics-object allocation; a precise
+  service boundary is being added without masking parser/19tick/physics work.
+  No air scene is authored yet. Prepared squat holds exact takeoff3..4 through
+  unusedtail11 to avoid guessing visibleclock from private4-update counter.
+  Fall/FallAerial are selected by jump usage, not an automatic state chain.
   The completed ground-motion evidence follows. Reviewed RUNv3 source
   e3d80a11 corrects the short v1 stride using measured native75/tick physics.
   All618 source/native poses pass; source stance slip.00008644/packed.483553

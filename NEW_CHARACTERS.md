@@ -150,8 +150,13 @@ may proceed in parallel while heavy programs take turns.
   clips/36 source Actions, retaining the held right cleaver. Capture043110-621871
   passes82 unique checks (39data/43native),198resources/194registered animations,
   214routes, actual51488-byte heap and boot/CRC. Full source/packed movies are
-  reviewed; all229 canonical files reproduce raw-exact. Dash/major motion,
-  acting/presentation and manual gameplay remain.
+  reviewed; all229 canonical files reproduce raw-exact. The physical cleaver/
+  shoulder dash is now installed with36clips/37Actions, retaining its original
+  native40-tick root program/callbacks and AV clocks. Capture050251-270939
+  passes91unique checks(43data/48native),199resources/195animations/214routes,
+  actual51488-byte native heap and boot/CRC. All14contacts/63frames/3GIFs are
+  reviewed; canonical-only051230-897461 reproduces all231RAW files exactly.
+  Major motion, acting/presentation and manual gameplay remain.
 
 ### Dennis Rodman — NBA Hangtime
 

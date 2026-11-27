@@ -21,6 +21,8 @@ from scripts.drmundo.attack_data import ATTACKS,move_data as attack_moves,bindin
 from scripts.drmundo.combat_data import COMBAT,move_data as combat_moves,bindings as combat_bindings
 from scripts.drmundo.grab_data import GRABS
 from scripts.drmundo.grabs_moves import move_data as grab_moves
+from scripts.drmundo.dash_data import native_clip as dash_clip
+from scripts.drmundo.dash_moves import move_data as dash_moves
 
 
 def main():
@@ -39,6 +41,15 @@ def main():
     attacks=json.loads(bpy.context.scene['mundo_attacks_authoring'])if 'mundo_attacks_authoring'in bpy.context.scene else None
     combat=json.loads(bpy.context.scene['mundo_combat_authoring'])if 'mundo_combat_authoring'in bpy.context.scene else None
     grabs=json.loads(bpy.context.scene['mundo_grabs_authoring'])if 'mundo_grabs_authoring'in bpy.context.scene else None
+    dash=json.loads(bpy.context.scene['drmundo_dash_authoring'])if 'drmundo_dash_authoring'in bpy.context.scene else None
+    if dash:
+        from scripts.drmundo.source_contract import snapshot,compare
+        original=json.loads(bpy.context.scene['drmundo_dash_original_source_contract'])
+        if not grabs or hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=dash['original_source_contract_sha256']:raise ValueError('Dash original36Action/source contract differs')
+        differences=compare(original,snapshot())
+        if differences:raise ValueError('Dash changed original classic art/rig/36Actions: '+json.dumps(differences))
+        for name,expected in dash['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Dash changed original36Action markers: '+name)
     if grabs:
         from scripts.drmundo.source_contract import snapshot,compare
         original=json.loads(bpy.context.scene['mundo_grabs_original_source_contract'])
@@ -75,22 +86,28 @@ def main():
     main,requests,residency=append_bullet_dependency(profile,main)
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0] if classic else 1.0
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid actual fighter-size factor')
-    animations={};clips={}
-    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ())):
+    animations={};clips={};dash_body=None
+    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ()),*(['DASH_ATTACK']if dash else [])):
         action=bpy.data.actions['DRMUNDO_'+slot]
         payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False)))
+        if slot=='DASH_ATTACK':
+            dash_body=payload
+            if hashlib.sha256(payload).hexdigest()!=dash['actions'][slot]['body_sha256']:raise ValueError('Dash source/body identity differs')
+            payload=dash_clip(payload,bytes.fromhex(dash['original_root_script_hex']),dash['native_reference'])
+            if hashlib.sha256(payload).hexdigest()!=dash['actions'][slot]['sha256']:raise ValueError('Dash mixed native root/body identity differs')
+        elif dash and hashlib.sha256(payload).hexdigest()!=dash['original_native_clips'][slot]:raise ValueError('Dash changed old35native clip: '+slot)
         animations['animations/'+slot+'.bin']=payload
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
-        if grabs:
+        if grabs and slot!='DASH_ATTACK':
             expected=grabs['original_native_clips'][slot]if slot in grabs['original_native_clips']else grabs['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Grab preserved/new native clip differs: '+slot)
-        if combat and slot not in GRABS:
+        if combat and slot not in GRABS and slot!='DASH_ATTACK':
             expected=combat['original_native_clips'][slot]if slot in combat['original_native_clips']else combat['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Combat preserved/new native clip differs: '+slot)
-        if attacks and slot not in COMBAT and slot not in GRABS:
+        if attacks and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK':
             expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
-        if recovery and slot not in ATTACKS and slot not in COMBAT and slot not in GRABS:
+        if recovery and slot not in ATTACKS and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK':
             expected=recovery['original_native_clips'][slot]if slot in recovery['original_native_clips']else recovery['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Preserved/new recovery native clip differs: '+slot)
     projectile=bpy.data.objects['DrMundoBonesawSource'];mesh=projectile.data
@@ -124,6 +141,7 @@ def main():
     combat_geometry=None
     grab_geometry=None
     grab_runtime_identity=None
+    dash_geometry=None
     if recovery:
         from scripts.drmundo.runtime_ledger import select,RUNTIME
         files[RUNTIME],runtime_reference=select(package,args.runtime_reference)
@@ -173,6 +191,14 @@ def main():
             files['DrMundoGrabs.asm']=runtime.read_bytes()
             grab_runtime_identity=dict(path='DrMundoGrabs.asm',artifact_sha256=artifact_digest('DrMundoGrabs.asm',files['DrMundoGrabs.asm']),
                 role='New character-owned left-palm native grab/throw module; compiled qualification is captured separately')
+        if dash:
+            from scripts.drmundo.native_dash import geometry as audit_dash,source_parity as dash_parity
+            dash_proof={}
+            try:
+                dash_geometry=audit_dash(profile,native_main,animations['animations/IDLE.bin'],dash_body,animations['animations/DASH_ATTACK.bin'],dash,proof,dash_proof)
+                dash_parity(profile,rig,dash_body,clips['DASH_ATTACK'],proof,dash_proof)
+            finally:(args.output/'native-dash-evidence.json').write_text(json.dumps(dash_proof,indent=2)+'\n')
+            files['dash_data.asm']=dash_moves(clips['DASH_ATTACK'],dash_geometry,dash['native_reference'])
     if len(model)>256000:raise ValueError('Mundo actual-source model exceeds working budget')
     lock=ROOT/'scripts/drmundo'/('classic-source-lock.json' if classic else 'source-lock.json')
     manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch'+('11.11 classic pre-rework' if classic else '15.8')+' SKN geometry and diffuse textures',
@@ -189,6 +215,7 @@ def main():
         own_attacks=bool(attacks),attack_authoring=attacks,attack_geometry=attack_geometry,
         own_combat=bool(combat),combat_authoring=combat,combat_geometry=combat_geometry,
         own_grabs=bool(grabs),grab_authoring=grabs,grab_geometry=grab_geometry,grab_runtime_identity=grab_runtime_identity,
+        own_dash=bool(dash),dash_authoring=dash,dash_geometry=dash_geometry,dash_body_animation_hex=dash_body.hex()if dash else None,
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     if runtime_reference:manifest['recovery_runtime_reference']=runtime_reference

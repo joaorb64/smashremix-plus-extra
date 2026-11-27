@@ -53,8 +53,8 @@ class MundoGrabDataTests(unittest.TestCase):
 
     def test_installed229_preserves223_art_kit_31_clips_32_actions_and_A8_sentinel(self):
         manifest = self.installed(); guard(PACKAGE, manifest)
-        self.assertEqual(len(manifest['generated_files'])+1, 229)
-        self.assertEqual(len(manifest['animations']), 35)
+        self.assertEqual(len(manifest['generated_files'])+1, 231 if manifest.get('own_dash')else 229)
+        self.assertEqual(len(manifest['animations']), 36 if manifest.get('own_dash')else 35)
         author = manifest['grab_authoring']
         self.assertEqual((len(author['original_native_clips']), len(author['original_pose_markers'])), (31, 32))
         self.assertTrue(author['original_right_held_cleaver_preserved'])

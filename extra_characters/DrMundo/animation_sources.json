@@ -1,7 +1,7 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Thirty-one prior owned clips/159 calibrated bank preserved; four original free-left-hand grab/throw clips extend classic source; live acceptance pending.",
+    "mode": "Thirty-five prior clips/159 calibrated bank/214routes preserved; original physical C0 dash with unchanged native carry; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
@@ -9,7 +9,8 @@
       "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim",
       "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
       "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
-      "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim"
+      "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
+      "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim"
     },
     "source_game_animations_imported": false
   },
@@ -164,6 +165,10 @@
     },
     "THROW_B": {
       "action": "DRMUNDO_THROW_B",
+      "loop": false
+    },
+    "DASH_ATTACK": {
+      "action": "DRMUNDO_DASH_ATTACK",
       "loop": false
     }
   },

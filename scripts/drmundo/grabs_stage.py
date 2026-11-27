@@ -72,7 +72,10 @@ def guard(stage, manifest):
     for name, text in ref.items():
         if artifact_digest(name, text.encode()) != baseline[name]:
             raise ValueError('Grab original binding reference differs: '+name)
-    if (stage/'main.asm').read_text() != expected_main(ref) or json.loads((stage/'animation_sources.json').read_text()) != expected_bindings(ref):
+    # The later dash overlay pins this exact accepted229 binding set as its
+    # hashed input and separately verifies the complete final bindings.
+    actual=manifest['dash_binding_reference']if manifest.get('own_dash')else{name:(stage/name).read_text()for name in ('main.asm','animation_sources.json')}
+    if actual['main.asm'].replace('\r\n','\n') != expected_main(ref) or json.loads(actual['animation_sources.json']) != expected_bindings(ref):
         raise ValueError('Grab source bindings differ from the explicit overlay')
     if (geometry['actual_native_faces'], geometry['held_uv_weapon_faces'], geometry['original_thrown_weapon_faces']) != (5295, 104, 86):
         raise ValueError('Grab actual classic body/cleaver identity differs')

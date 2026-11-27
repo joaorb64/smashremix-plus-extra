@@ -1,9 +1,9 @@
 {
-  "schema": "drmundo-classic-grabs-source-v1",
+  "schema": "drmundo-classic-dash-source-v1",
   "source": "Riot League of Legends patch11.11 classic pre-rework SKN geometry and diffuse textures",
   "source_variant": "classic-11.11",
   "source_lock_sha256": "00e55681d6e0250b2e781b8d7d1e8c36a60fe994021a7459233ab6f257fa3801",
-  "blend_sha256": "f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f",
+  "blend_sha256": "af09c714258da98f0cee0b8e17f5d2183af4a306916b948347277ad57957ad17",
   "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
   "main_sha256": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
   "character_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
@@ -1525,6 +1525,48 @@
         [
           "RELEASE",
           22
+        ]
+      ]
+    },
+    "DASH_ATTACK": {
+      "action": "DRMUNDO_DASH_ATTACK",
+      "report": {
+        "action": "DRMUNDO_DASH_ATTACK",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4312,
+        "sha256": "ab1d21ff0aa72d1221d38d596aa9ffd39c9f5554a98ffafcf1fa08ce1fcf60ac",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.122802734375
+      },
+      "markers": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "CLEAVER_SHOULDER_CONTACT",
+          9
+        ],
+        [
+          "INHERITED_ROOT_END",
+          40
         ]
       ]
     }
@@ -9680,6 +9722,3727 @@
     "artifact_sha256": "2b2bfe392d923c288f600f8bc6b43ddd30dac56afb8a1918ae60901ebffa6249",
     "role": "New character-owned left-palm native grab/throw module; compiled qualification is captured separately"
   },
+  "own_dash": true,
+  "dash_authoring": {
+    "source_sha256": "f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f",
+    "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+    "model_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+    "baseline229_files": {
+      "portrait.png": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
+      "animations/JAB_2.bin": "9aaa1eda00a2c8c5326c1511ef6c35aa2448b68264ac8bacc340a25315052b95",
+      "body-coverage.json": "133b5f1c4ce1f591d413aba7ae1bd82e386785ad66c8d1039c8d0d548bcf04a4",
+      "animation_sources.json": "491c2f8fc993a879969f37d7281cd24c3f1c8cd7ae1ee40928476e76db2ea1b5",
+      "animations/NATIVE_05E8.bin": "a04f4f673a5a1b248016c828ee4a2e4aa70cfaeab35c6f4aaadbf8a22aed6f14",
+      "animations/NATIVE_0660.bin": "de01e2692d8060f9317e8d2b2b09115761abe2d9a91d5a3da1a00552afeaad9d",
+      "animations/NATIVE_0642.bin": "acd6f9f34ac70eee3a572a338ee6860f57c9f2e89986d5d8ba7a105a02fc3fe6",
+      "animations/NATIVE_0602.bin": "984b77ee40ef5c23bc1d7904426ce52980d92d352b8f1fc9cb783f6d4dbfd153",
+      "animations/NATIVE_0619.bin": "c8a809e4c42b3e3b2ce91e0e09055fb3354780066f9c7c7ee72cd3dbcd2ec794",
+      "moves_data.asm": "b523a46c240d9efca9f69ba251fcce11cfd8b5607373c932d248a0f3b3601120",
+      "animations/NAIR.bin": "31e2ef220a5564dd8499861df661ea775db050a1c213a3f304329d858f7ff62e",
+      "animations/NATIVE_01B2.bin": "740647c6e27497c69612a0c794ebe67031b7d151e5c02bc1df158d2cad1162e6",
+      "animations/NATIVE_05FC.bin": "d3ca4533048077b7001adb878dd322934faf3fcaa0199e5412b9a3d04e2da4d6",
+      "animations/NATIVE_0643.bin": "eccbf29edd62a86d0afdfe170b17b6ec9be7e21e0f64d683a3636982a12faf71",
+      "animations/NATIVE_01AE.bin": "6f4421dc5444d46b52293a1f93c46fc6741b32c7f86b38dd46f65cc66e5f0f15",
+      "animations/NATIVE_0666.bin": "01263c0d9024b3bf7136cb5c558e7f7e28a5e7bcef492a45ec5474940c0ac093",
+      "animations/NATIVE_0674.bin": "f9ad58a499c75bde385bdaf786e4f7666443ae4e9d39b77c337e43199be438ac",
+      "animations/NATIVE_0629.bin": "23d5f75b1bcab09effd47c2b400d6bf5bb99ddcdeb79b77c97a5b7348587600b",
+      "animations/NATIVE_0668.bin": "83b4f346b251aeed1a1d7db59040edc9e9ea54b80e34eadf6949420651728751",
+      "main_reqlist.txt": "1c0c768c0dfcc5a0b8dcaec7fd09c077bdb496ddaf8a3d98a647662db6358a20",
+      "animations/NATIVE_0624.bin": "b7f33d5c81d6c968013251e55d4f679a12047f74efd0cd1f4f299c5984919429",
+      "animations/NATIVE_0628.bin": "fb14dbfe84196da234cb15062e01ac714437f8fa184bf88bd4e32ae4ddb87084",
+      "animations/NATIVE_063B.bin": "0a80c0e8e0d40f7a85ffc3239edb4e0fd0557b979d0dcec02f71f2c5528e6a90",
+      "animations/FAIR.bin": "2a3427a018273911498b9d5185eaf4878591ae305e81e706410c564dd20d85d2",
+      "animations/NATIVE_066D.bin": "9baadfffcc4e6337906f2247775ae0c8455fe74df6b6f15bf3b1361d5b0e3139",
+      "animations/NATIVE_066C.bin": "d569880512200f962f13cd10eb63e0b670d662e419995b4051999fe360d6997f",
+      "animations/FTILT_LOW.bin": "9aaa2fdc52117843fb2c092861f6abe471ab86518c2d75ffc98ab7d7d930c402",
+      "animations/NATIVE_0638.bin": "0ccaa0c93b3cb66711896f76545f87bd6d3257e7a0df264dbc7d877f84afc50b",
+      "animations/NATIVE_061C.bin": "9016a1b70e76b9acb8fbda403caec917c9771da9622e2f8cb745e16d22745da8",
+      "animations/NATIVE_05F4.bin": "81504055f18384e335461cb8e081688c93d42e0b5b6e5f363b75cfc6aca47b10",
+      "animations/NATIVE_0603.bin": "fdc7c239c9a15c6ff673681ceaa1f84aec2a00dc0f674a7284683b4bf8f86d14",
+      "animations/NATIVE_0644.bin": "105585ba25f7104c83fcc436ff7b32a0fc6c92d483693c876e098648791a302a",
+      "animations/NATIVE_060F.bin": "a6541530a90b8913e8bf6c89ac9c8762411277930a37d4ccbe0324c3f3b71a93",
+      "animations/NATIVE_0616.bin": "d11ae027cfbf2236d46ab289af52d9972d21f2f750f20a516c2b9f38158281be",
+      "combat_data.asm": "385fe7a45ac521f77884b79032a74d487911173623e27fc2c98af5ee68471999",
+      "animations/NATIVE_0623.bin": "42d6e8f3fc509813e5167c3c9db230c8113827201534b51a7066ca3aa5b41843",
+      "animations/NATIVE_05F3.bin": "f95f020b1ef57e08656aaeeb269033a7ae711313392fa98bc20d020c4bc89bc8",
+      "animations/FSMASH_LOW.bin": "8afa4f623ef0fc07badea006b7f0adb94372f93f11231e540a882c47f8359155",
+      "animations/NATIVE_0622.bin": "d765e338ed76193656ca0bc5f5a8a045a8249109495a2b0e06eae12aa8c838d4",
+      "animations/NATIVE_0678.bin": "1f92305136a5b7ae8c7f2b8af50af3e7d73bc9984ed5236cac1e219bdf947198",
+      "animations/NATIVE_05F5.bin": "6828c89a4f21b1f1470e99fc08c4998c15d7f4ce9a86fb987a987a512b9a5378",
+      "animations/NATIVE_0645.bin": "6e35cf00edb305f63f295bd8aeab671a52a516b418c743abcca16741e7c0c06e",
+      "animations/NATIVE_0657.bin": "e1229c2fefe28d4897262e7ace34e73b84c1df8e408d6266eda802305de4b26a",
+      "animations/NATIVE_065E.bin": "48d1ec0cbde5aedb07f73253466aef3ac1173dfc6db1b7e10d9b1f2a657e8899",
+      "animations/NATIVE_061F.bin": "a9f749787bd61acf3e5811e232dc1b6023fb50c4388510285302a6964d705287",
+      "animations/USP_GROUND.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/NATIVE_0665.bin": "6afe0a5b7b58cf992d0d31aad8c2718df7410f8aff7b27ea9a789b9497670504",
+      "animations/NATIVE_05ED.bin": "fa91b38ec09f6e2f4b18a46972f5f4829bbe6752f793456c64314fdd392b974d",
+      "animations/NATIVE_064C.bin": "c2d07b392a857f123bd3b097f7e26b0aa3a5746528b705f0025dd9ad8f7cfb78",
+      "animations/USP_AIR.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/GRAB.bin": "65f08ef0ea45919725573cf85863825d81a00b3dba302e76aed1a8d1058786e2",
+      "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
+      "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
+      "DrMundoGrabs.asm": "8c0787e83f25605ad488c0f49e0a05fb45cfb2a605df67a11360272c85960f3c",
+      "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "animations/NATIVE_062A.bin": "15bb7188f9ffb5618123fe156dbcb3c28280554718dc7d0d370918f65ef02fde",
+      "animations/NATIVE_0621.bin": "ead4e6516abf591c3a76d09fbcddf265a0ba5a6e17c1d9c782d2e6683b43c302",
+      "animations/NATIVE_066A.bin": "5927e14f9f839d951c3fe33152c24c15d6be64093a80f5439dcd7267d9bdaba3",
+      "animations/NATIVE_05F0.bin": "60b095c8c5c1da704396ec2fa58c8b9db9ff76200a3a9ddd8f6946467c5602e0",
+      "animations/NATIVE_05EB.bin": "a475c7a6694b42ce1393481847a4e484f0cfdd06f6dcac03fc69cb96a5785a20",
+      "animations/NATIVE_0612.bin": "c6711f9098e745b47887d89c66af2a0e450a860fb342793e58d6178b3c3eb719",
+      "animations/NATIVE_05EC.bin": "7bf4d554167d5803894727f71f8c0cda2441d7b54f74fead2a77c9558b87ad8b",
+      "animations/NATIVE_0608.bin": "991642d1b7ce12a274177f4e6ed280b17fa33684a2ecb8f70bbf1738187d6b31",
+      "animations/NATIVE_0613.bin": "148533715038a52cb3c9ccb76a40eda56ee1b9a854b2eb7dba71191d2efd11d4",
+      "animations/LANDING_UAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "drmundo.blend": "f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f",
+      "animations/NATIVE_0637.bin": "e0ec9b7be7df4db88f7b233e60329dbc4cd9bad9b6b92c167ba39ab5c647e22f",
+      "animations/NATIVE_0658.bin": "aec60c4b31f7cf6beacf0b127d1bb3b7ae433136ea0b08477d0febcba8e455df",
+      "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
+      "animations/NATIVE_0615.bin": "8bc92aa8efc9ff8129be6b8492de96e26997f17fbb482dc0e13421e13351084d",
+      "animations/NATIVE_05EF.bin": "ac725d8e516c044232237e672f032c89ce5937237f3799d0d606fc779d58d92f",
+      "animations/NATIVE_0636.bin": "d3562bba9e50327fc97ed840a5685699b8588a7392b1a4fb24f18d205406b63e",
+      "animations/NATIVE_0650.bin": "de56ca10cc44c698f6a07ac676deab9eb1d64375d4b31419c2c7911a3a20d125",
+      "profile.json": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+      "animations/DTILT.bin": "1fd3cfb66130d31c966b153327d546b2ade042791d1f237801aae6611bb0c6cd",
+      "animations/UAIR.bin": "038adb610583cdb8833e35114b60c697e0e57a6f5782bd1da6ede153c963806a",
+      "animations/NATIVE_0604.bin": "4775d7843d212d844c3fd48ec02680d2b0cdc590289d31fc74cf3454e3b5e3b3",
+      "animations/NATIVE_066B.bin": "a72ba363f2dfcbb1c21e9c36a46d18343ce743aa0aaaf9538db7e81ca385be03",
+      "animations/NATIVE_063D.bin": "3ccfa4fbde71b85cd45a6232a34d89b9b28b8abcf3e800bf7d5c692a249697a4",
+      "animations/NATIVE_0609.bin": "2d46ab32dfc289d546d19e666dfae499030c073f6ad8d28380436261d241e927",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "animations/NATIVE_065F.bin": "a93888abc21417de995c6ef5a9a41331b8aa7d80716ce677ebd688de38a709d1",
+      "animations/IDLE.bin": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "animations/NATIVE_05FE.bin": "a95715b4ffb3efe0d936ff7f2561fb0c74397a07369c321327177725f6788704",
+      "animations/NATIVE_05F8.bin": "f0d90663f63185584c240c1aaf6329b102108c40b50ee156be366285efaf5d7a",
+      "animations/NATIVE_065C.bin": "6bcb59586c6c1659f271d7255704b8c2f693d4d0c530a6c1dd877ba0fab0b981",
+      "animations/NATIVE_0600.bin": "9e911394508c3eee87c1b7994e2a5cf49982fb3b2a41a55fa99e72b8b1c6f456",
+      "animations/NATIVE_061B.bin": "bf07a5e49915be30c1949397c3518ddeca44891d9dd4a3c8df2fcf7b02f251d3",
+      "animations/THROW_F.bin": "eb385eb10e4773378adcd3a174321c62b1ed960f8b087977a141cb00504b30d3",
+      "animations/NATIVE_066F.bin": "b2900bb48c118bd070f67ab985a3b92ab63b099728da7293aaea6fec789ce95c",
+      "animations/NATIVE_062F.bin": "4d82dc5c578434f07b5cf38432e3d9ac3f4716e4f2aedfdb2f49e7194d531aab",
+      "animations/FSMASH.bin": "4aa6c3cf46dd8faaa044a25197edae269a28aa5dae1a7691aca4400c8569dae3",
+      "animations/NATIVE_0662.bin": "9356aa3d2d061e919c0951bfe87c11d2101a18ca7d288992ac47cf115a330c15",
+      "animations/NATIVE_01AD.bin": "140ebca73a1ca1bd59d56023c24c51092ce37391c718dd04c226931718af7edd",
+      "animations/FSMASH_HIGH.bin": "e9dc120585cd4094867cecfe5c667e999c54bfc86edd5ad383a6a3c2fbeff8be",
+      "animations/GRAB_PULL.bin": "098e405984759bbdc973ac1f3e60b68aca8095d26b9b1199af57cc90a4e5951b",
+      "animations/NATIVE_062E.bin": "b4a494e1b128a40d9a99fbd316c4402c187dc726ce872d9bd7362ef4f82b53b8",
+      "animations/LANDING_DAIR.bin": "44e3922eca04600e999bcb1c086f29d43bd747c20985b69d017f61a04bc40e87",
+      "animations/NATIVE_0656.bin": "029c61f4c450c4c6cac7412f75dd8293349863c8b51f9d2dd1e92ca9637aa8fb",
+      "animations/NATIVE_067F.bin": "795d5c841391df742fabe40ee9102ea9398377ce917cdc82a11057a3daab1acd",
+      "animations/NATIVE_05FF.bin": "7a9be71e3df97e495e07b1e9cf1197c3dc7fbe603ad6f84c8030fa27280141f3",
+      "animations/NATIVE_01B1.bin": "1cdf103332163da550f700cb10e8df1efbbe2177375c4041e9569d38b9db180f",
+      "animations/NATIVE_01B0.bin": "6bc595297ffdd93635ce1366b52976519d593e68d1bfc1431f3f80415a860077",
+      "animations/NATIVE_067A.bin": "8f3408c4bd7de145c7e1ec877bc3c31a4347d9b232807ae70bc7cc627888ff45",
+      "animations/LANDING_FAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "animations/NATIVE_05FA.bin": "f0d620984e36b2737a2c6f0ebeddc3ad40808f327ac0a0910d71d8a7ea9ddd70",
+      "animations/NATIVE_05EE.bin": "93cd1eb67edf7efad3c91932dcc5e2fd44fef5d1f99162ff9f7128bac6f55ca2",
+      "animations/NATIVE_0606.bin": "a8c957ed5220f82e0855e5f0b9c01e56ca3277e72793d72d92253481413b676a",
+      "animations/NATIVE_060B.bin": "f5a97946a1b7f9d4cbe21f17d6bfdd2a61457e5403a84c6197ec6433c9c6b72c",
+      "animations/NATIVE_061D.bin": "5ef45ac590480a2e205cc2cd1b83b931debb883a56c826d967ddfc1fd8502cdb",
+      "animations/NATIVE_063F.bin": "1ccf9ec06461311f776d094dfd3420ce0dbd0d7b664ccc47cb72733e9c68a1e9",
+      "DrMundoCombat.asm": "08ccc8929940b66a217d1606d4725049b4f44da248651d54e147d5325dde6e4a",
+      "animations/NATIVE_064A.bin": "85608da2e3e830e800f7ce0b31bfdcb016fcb8df7ba62458279cf8ea313b729a",
+      "animations/NATIVE_0669.bin": "45f39d767f50f559bf9e769d797f00bbb764d4d4dc2d91811adc7b6d269095b8",
+      "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "animations/NATIVE_062C.bin": "9ecc42245ac92fd7f7b18431fbc89df6c6b8d132f4a77bffeff844209763b367",
+      "animations/NATIVE_0617.bin": "6f9a0eadc079fadaed526c24df77a029165eaf5caa62c9e23e5de913cc4c4c73",
+      "animations/NATIVE_067D.bin": "6d1928b6019711013702534a3f869ce5acb4aab80d730a26f1a5395c2f8a4baa",
+      "animations/NATIVE_060D.bin": "5c5abaf93c394442f3d499f18e7978626adea2537bbad110c742f0c11e64131d",
+      "animations/NATIVE_05EA.bin": "ca7e8cbf2caadd18f1506612b2b27fbd67f2ef985e5296d713327db4bda6c16c",
+      "animations/DAIR.bin": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+      "animations/NATIVE_0640.bin": "2a176cbd4f24f153fd1ddb2442b299887ab4a761a3cb456a2fac27f540a29799",
+      "animations/NATIVE_0620.bin": "7fe6319eda591219a2254c29d40a097d6dcdd6a99ad6c69b8ea207ed0c65460e",
+      "animations/NATIVE_064D.bin": "22470654ac015835985d8d2ab14486dbc20844e1f0a7e54f40b53903fe9d041b",
+      "animations/NATIVE_05FD.bin": "09c1443e6dcbb3f6e24cf1df519f058133553cfa83c761a5f309e19c6e21c21c",
+      "animations/NATIVE_0661.bin": "977980785ce65bbe64583a96e23ed84a8b9b38027ed8ec4c7071eb2c83fb215a",
+      "native-bank-report.json": "3c81c44180ce44c72adb2965c21195e37cc040536f35f600139aa74887c3e347",
+      "animations/NATIVE_0635.bin": "9a2e308f84ac2488b2dcc1e498b3821d453dd18f8771c223da3906ba044315b6",
+      "animations/NATIVE_0641.bin": "db76cb9909a70fec3fa6dcc6b3221fe9a7e5cd0ca2cf1c3c680e0844af3ee299",
+      "animations/LANDING_NAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
+      "animations/NATIVE_066E.bin": "487209e6702bd2b6b09ddcde1f31d044aa2d8412cdf157e5e7849de3ab2dc6da",
+      "animations/NATIVE_064F.bin": "588717b04c0c3a0fa7eedb377722e52e5051a467c8418edb1a94d1482dce847e",
+      "animations/NATIVE_064B.bin": "ca2c9b13fca7c16d4c4a0d22dff628d15151f483a1ad6983be72f08115a69467",
+      "animations/NATIVE_05F7.bin": "11cf862ed618353977195235ff2f60afb32c64d6c41b71c27604a654be6f5f2d",
+      "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
+      "animations/NATIVE_0648.bin": "96f91341c5393395b518ab51dcaabbc8b3b4550da98ed059744f2d134315b1f9",
+      "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
+      "animations/NATIVE_061A.bin": "75ff598daf802b9a1ce646a226a2c408199b7ded85041998cbebd2e1a579009a",
+      "animations/NATIVE_060C.bin": "16e4feb098efd866edf8d347d59e3e35ac326fa4383bfb5aba3586663d23497d",
+      "animations/NATIVE_0659.bin": "612e194d022873133b4ee98e72d4eda9c8923a65a1b1eb50591444293854d850",
+      "animations/NATIVE_0605.bin": "bb0086a938c028a0a080e0b5bf2e4f7bc8381c421a177b356f6f5269dddc01ad",
+      "animations/NATIVE_0671.bin": "a5c579b185396c7eaeac019a2aa925f9608a38e3be4ecd97adccdc8a76f780cd",
+      "animations/DSMASH.bin": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
+      "inherited_bank.asm": "b9697660992dd7f624584a4559065f3b01ed173f2e9bb75df5d2baf1a6b38a31",
+      "animations/NATIVE_0634.bin": "2bc17585e6709f08da4b0bd48eb6da2ad38e35d306b61e51293b1aa051186ace",
+      "animations/JAB_1.bin": "4a03b44b1793317ddf44d1788b155186482479bd9323492548432d4fa2924abe",
+      "animations/NATIVE_01AF.bin": "2cd054c24eada0b7d4fdd0ef5a32ed8aa167ca0c1e0ac389755e2964bffc36fa",
+      "animations/NATIVE_05F6.bin": "47a5b88ec2dfc8ab38e62000d35d04a5ac5a7a06a8b7913eab766c9f368e2875",
+      "animations/NATIVE_062B.bin": "38274064b017ad65ad8437fa177e104cd64ea1f795a2107dacc5d424a2b6cd09",
+      "animations/NATIVE_060E.bin": "9ace13778d562ce09d08a7f88545d87cf4177010f84ec9036dde73f478c20de5",
+      "animations/NATIVE_0655.bin": "9a77cc8c14980f26923ede57613a04b2564d9d713173743db5cd62379e65d3ed",
+      "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
+      "main.asm": "657930a6c88efbf1d7a9aee1076a4c55702487aab09a01d5054b757411801212",
+      "animations/NATIVE_065A.bin": "545587545461bd242abf8c422e21591bbef7f706a603d05ea74145a75a0481de",
+      "animations/NATIVE_01B3.bin": "82f913f665060777593edcefbbc39cc71d75aba42317013b983545237f6d948b",
+      "animations/NATIVE_0647.bin": "4da0f1dad14662e8df0b51593c05aa1cb12b2976fbd8f7ea29ecbf157498b38a",
+      "animations/NATIVE_067B.bin": "ea03cd88f7818170378e1439a0fe7618a0a7b377122b73c83ce6c766516b93bc",
+      "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+      "animations/NATIVE_0618.bin": "7fdfe4cec88f75510c86983e9a23cb67a1e82cfd61e99f13d60d63d9991cdf5a",
+      "animations/LANDING_BAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "recovery_data.asm": "da8239655b3dc369fe6b16d6313a588601c3950ed7c8e44db97a369d07af74c9",
+      "animations/NATIVE_065D.bin": "9ac14306894063eaf0a7409eb8c4f4f2977428a99009984de156a22975393899",
+      "animations/NATIVE_0633.bin": "5a4c64601bdb57df9f264c5e6f2f8cdd9045503b453017be0190adec794442b9",
+      "animations/NATIVE_0627.bin": "85f8d2d4d4e7f430815d6d57b43f03e8fe41d3a590436c893fb17c6bb140ee7f",
+      "animations/NATIVE_0614.bin": "3b6258797227381cdf4453f108560a2e53e7c654664566c1cad63754d1b6795f",
+      "animations/NATIVE_0639.bin": "104c60485b5d5811d6777c38fd052bdde31287437733eacd9e394ffabb48d9f1",
+      "animations/NATIVE_064E.bin": "1b9ea5f7a77319e192bbfadc0250857cf94c3a335b03e0515de188e0961bbd71",
+      "animations/NATIVE_0679.bin": "5f0488bd4285e9ff1b3d06980b4dfebc03bac5fa4e31ed345261ab684a1e3cc4",
+      "animations/UTILT.bin": "61d1287492da37efdb5be3515dcaea4f11604ab496d90aedfcd73cdc5e1d73f3",
+      "portrait_flash.png": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
+      "animations/NATIVE_0676.bin": "5f9f16d6c75ba07371d7335a35e25e9a58841df0297f88e6b46d5b18cbbac674",
+      "animations/LANDING_SPECIAL.bin": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+      "animations/NATIVE_05FB.bin": "79b1a54708593b3f98339b2c1361ae226076e9a304d37cb1f0e343d611bbfff2",
+      "animations/NATIVE_0611.bin": "086ccb559f2cbdafa6a3fb08a9b538a54e1273a4976f759150068edc6d2786be",
+      "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "animations/NATIVE_0610.bin": "04bf7b7cdfcd8b036ec5ee6965abb84a068547227c4ecbe483ce1eb1db14835c",
+      "animations/NATIVE_0646.bin": "158cdc82bbece7be3eff51702560b0a387de59e3e285582bb272405af02468ee",
+      "animations/NATIVE_05F9.bin": "c50d65c358c6a6a5ac0c4967883e80b586a0d21ce4418b048216e9018fab3e19",
+      "shield-retarget.json": "c605b3e58a440854feeff09e861880052466bc14e5ac3b97768f246e3d573656",
+      "animations/NATIVE_05F1.bin": "8ed86d8bfc3d464ae873d65ecf27e93d40646954a4a164f442230bc508096a2e",
+      "source-manifest.json": "4b144b3a34de3f3cdbff8e502eaf2246ac13a1c788900ca67886bcdf5de99ac5",
+      "animations/NATIVE_063C.bin": "b8eb001b365acd2adb6c5f49995a70b438e2a18acf238dbe50af3d04a529bf1e",
+      "animations/NATIVE_0649.bin": "972c1355f18d5a59ac64214258f3b9d0c2e98ba6b597e971805d875f9b4be8aa",
+      "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "animations/NATIVE_0632.bin": "1254985991b268262549688bad4950ff8bb5558837df520286496e6ad9a52f4c",
+      "animations/NATIVE_0651.bin": "7a33320b38164e446336caa381c9178febe5885563cf9bc3f6c36e2a7ccc668d",
+      "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
+      "DrMundoAttacks.asm": "db57348ce11adf2edc7b617b5673f0cc9a92d4f0f1a1d9fd345024bd2c5affbb",
+      "classic-integration.json": "50bc7d475be7cb82a563241a44abc0fda153b4239e3916ab3d74a29a85c10585",
+      "animations/NATIVE_0607.bin": "52cf4f70a7c0138d2bb4d46fb59a56637ecdb4ec4ed4032f09124d7a319fb89c",
+      "animations/NATIVE_067E.bin": "3f084c7e5f9ab3dc4ad43e2a399bda4374ac2c5bdc7cac71918348ac6158b23a",
+      "animations/NATIVE_0601.bin": "3855d101075db58c301010732d844b477a8d9bba31113ffc9eb511b2b7fa4c08",
+      "animations/NATIVE_0664.bin": "5ade875f9ab284af765c6dff995b634c9e97e1164ecd470a7d4b4d23f60e04cf",
+      "animations/NATIVE_0667.bin": "d1eac7fc9e1558c677ca5d159a2da4fb5701608a98cc44489f9a90b074f3542f",
+      "grabs_data.asm": "95bd92fb83ab2eab1dc1b929c423f939b9ccd2e58c72b7e5eff1513b95cf41e3",
+      "animations/NATIVE_0625.bin": "a8daa86c55e0813a169d2b4aff68ab99f3b4c47dd292f8b1db332d6dd57d0cea",
+      "animations/THROW_B.bin": "f809499644f1aadef3fea52d42c7f7d69ad08bae44936c78802c5f405a62410c",
+      "animations/NATIVE_0653.bin": "843e84d7a1b5c4e9e1526ec134f26a2053257e4315c8597d2d6faf523c068fc4",
+      "animations/NATIVE_0672.bin": "2cc0df93ff53ec056299040bd97b36e125f1f1d45b091d62c00f4b65ec1bb2a0",
+      "animations/NATIVE_063E.bin": "9f67a096bae8cdb2df62f629c75c31b4ffca1330fea5b5c6d17d99cee7d7d8a5",
+      "animations/FALL_SPECIAL.bin": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+      "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
+      "animations/NATIVE_0670.bin": "674e3c77604ee6db061e96e2d98809e62462d53fb56f1336980186792856e51f",
+      "animations/FTILT.bin": "cc6a440e2e6335e177316df4d2fdd9fc5eacc106ac1750a892821b044b68bec4",
+      "animations/FTILT_HIGH.bin": "97c2e74d759b22fb2def21d366ccc5ce5466264fea482e87e3fec228cf8af7da",
+      "animations/NATIVE_061E.bin": "c6be3ebeb2357a028f5059baf66e1ee291206f0be8ae8c19fb7987b71d48d474",
+      "animations/NATIVE_065B.bin": "d2964b9e19970330ce909a4879c6d14affb68e79820ccba7f0401342753c0fcc",
+      "animations/NATIVE_0673.bin": "57b80f26954b64dd730d623516ed6513f2e716d15298dfd6919820deedc9c0b6",
+      "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
+      "animations/NATIVE_0652.bin": "27dfc2ed6cd5f7fe8086e39954faadd1df05a2f73913cfff0904d1ad16db8e54",
+      "animations/NATIVE_0675.bin": "48d14378230d514efbde59db5956d5c142ac8661991c989c3975a27e901c1c17",
+      "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
+      "animations/NATIVE_0630.bin": "d01b8f233472694493f5c73cebf4edc5ec312ecbfedb1f241bce77791df5cb0b",
+      "animations/NATIVE_0626.bin": "0dc5ac9d95b2f12482a266e6ecef2eaa763ffb4865d009cd85d649ee1f827d6f",
+      "native-original-profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "animations/NATIVE_05E9.bin": "e54b47d21c0c107691ec82d6ae99a86e744f54881fbaea68366ae394459b62f0",
+      "attacks_data.asm": "dc7c9bf3d7d7bcf6777f45dff9a29962feb586ff19719b3467edd3f097be194a",
+      "animations/USMASH.bin": "3888bae30f8e09626c07793b42dc6572a75cdf650a522fcc00849de39fe61ac0",
+      "animations/NATIVE_0663.bin": "406ad1e2e89735ba428e90d58b9513583d7980afa43c5fc10f8012bfc5bf8cae",
+      "animations/NATIVE_063A.bin": "f44aaa37ec362b7f91b11f93368c4543a420978bf6afc2bd0fd1f14446ca51d7",
+      "animations/NATIVE_0654.bin": "d42b3c221b216ae44d73e8eb11085b8dedc40fac140f379a2407fd7f90dc353a",
+      "animations/NATIVE_060A.bin": "fc03a72734bc5b8820cb339ea4f9dbd562b5b64d125a20a4cd54af43a1ee9210",
+      "animations/NATIVE_0677.bin": "cbe288ff8e7f28736a23239eca033c88a68f82d18c27616e17f1ed805ec65060",
+      "animations/NATIVE_067C.bin": "01b93296d610ca18cce7bf9182e4c169ea763a943379153071a782a46d69382e",
+      "animations/NATIVE_0631.bin": "e1e7600a751b82a3e3fe6f6602711330f5d09262407b7006ae78581dd2d98f80",
+      "animations/NATIVE_062D.bin": "4a71c9beec3af7b78f9fa2cbfcf2bec0acc3966b3a5af0457393fed04a734b32",
+      "animations/NATIVE_05F2.bin": "2632ff6159c7546855c06a1444d672c866c6d920771e9d412151902b9e843600",
+      "animations/BAIR.bin": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3"
+    },
+    "baseline229_content_sha256": {
+      "portrait.png": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
+      "animations/JAB_2.bin": "9aaa1eda00a2c8c5326c1511ef6c35aa2448b68264ac8bacc340a25315052b95",
+      "body-coverage.json": "ba03e182c950481dd9db10e7afd35058217a02c0b7a8ab41dd1373ba6b899d98",
+      "animation_sources.json": "0128ec3083704f0d6f4bbe904d11a9887eb39dfeb5327ca56369191b53f3a059",
+      "animations/NATIVE_05E8.bin": "a04f4f673a5a1b248016c828ee4a2e4aa70cfaeab35c6f4aaadbf8a22aed6f14",
+      "animations/NATIVE_0660.bin": "de01e2692d8060f9317e8d2b2b09115761abe2d9a91d5a3da1a00552afeaad9d",
+      "animations/NATIVE_0642.bin": "acd6f9f34ac70eee3a572a338ee6860f57c9f2e89986d5d8ba7a105a02fc3fe6",
+      "animations/NATIVE_0602.bin": "984b77ee40ef5c23bc1d7904426ce52980d92d352b8f1fc9cb783f6d4dbfd153",
+      "animations/NATIVE_0619.bin": "c8a809e4c42b3e3b2ce91e0e09055fb3354780066f9c7c7ee72cd3dbcd2ec794",
+      "moves_data.asm": "b523a46c240d9efca9f69ba251fcce11cfd8b5607373c932d248a0f3b3601120",
+      "animations/NAIR.bin": "31e2ef220a5564dd8499861df661ea775db050a1c213a3f304329d858f7ff62e",
+      "animations/NATIVE_01B2.bin": "740647c6e27497c69612a0c794ebe67031b7d151e5c02bc1df158d2cad1162e6",
+      "animations/NATIVE_05FC.bin": "d3ca4533048077b7001adb878dd322934faf3fcaa0199e5412b9a3d04e2da4d6",
+      "animations/NATIVE_0643.bin": "eccbf29edd62a86d0afdfe170b17b6ec9be7e21e0f64d683a3636982a12faf71",
+      "animations/NATIVE_01AE.bin": "6f4421dc5444d46b52293a1f93c46fc6741b32c7f86b38dd46f65cc66e5f0f15",
+      "animations/NATIVE_0666.bin": "01263c0d9024b3bf7136cb5c558e7f7e28a5e7bcef492a45ec5474940c0ac093",
+      "animations/NATIVE_0674.bin": "f9ad58a499c75bde385bdaf786e4f7666443ae4e9d39b77c337e43199be438ac",
+      "animations/NATIVE_0629.bin": "23d5f75b1bcab09effd47c2b400d6bf5bb99ddcdeb79b77c97a5b7348587600b",
+      "animations/NATIVE_0668.bin": "83b4f346b251aeed1a1d7db59040edc9e9ea54b80e34eadf6949420651728751",
+      "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
+      "animations/NATIVE_0624.bin": "b7f33d5c81d6c968013251e55d4f679a12047f74efd0cd1f4f299c5984919429",
+      "animations/NATIVE_0628.bin": "fb14dbfe84196da234cb15062e01ac714437f8fa184bf88bd4e32ae4ddb87084",
+      "animations/NATIVE_063B.bin": "0a80c0e8e0d40f7a85ffc3239edb4e0fd0557b979d0dcec02f71f2c5528e6a90",
+      "animations/FAIR.bin": "2a3427a018273911498b9d5185eaf4878591ae305e81e706410c564dd20d85d2",
+      "animations/NATIVE_066D.bin": "9baadfffcc4e6337906f2247775ae0c8455fe74df6b6f15bf3b1361d5b0e3139",
+      "animations/NATIVE_066C.bin": "d569880512200f962f13cd10eb63e0b670d662e419995b4051999fe360d6997f",
+      "animations/FTILT_LOW.bin": "9aaa2fdc52117843fb2c092861f6abe471ab86518c2d75ffc98ab7d7d930c402",
+      "animations/NATIVE_0638.bin": "0ccaa0c93b3cb66711896f76545f87bd6d3257e7a0df264dbc7d877f84afc50b",
+      "animations/NATIVE_061C.bin": "9016a1b70e76b9acb8fbda403caec917c9771da9622e2f8cb745e16d22745da8",
+      "animations/NATIVE_05F4.bin": "81504055f18384e335461cb8e081688c93d42e0b5b6e5f363b75cfc6aca47b10",
+      "animations/NATIVE_0603.bin": "fdc7c239c9a15c6ff673681ceaa1f84aec2a00dc0f674a7284683b4bf8f86d14",
+      "animations/NATIVE_0644.bin": "105585ba25f7104c83fcc436ff7b32a0fc6c92d483693c876e098648791a302a",
+      "animations/NATIVE_060F.bin": "a6541530a90b8913e8bf6c89ac9c8762411277930a37d4ccbe0324c3f3b71a93",
+      "animations/NATIVE_0616.bin": "d11ae027cfbf2236d46ab289af52d9972d21f2f750f20a516c2b9f38158281be",
+      "combat_data.asm": "385fe7a45ac521f77884b79032a74d487911173623e27fc2c98af5ee68471999",
+      "animations/NATIVE_0623.bin": "42d6e8f3fc509813e5167c3c9db230c8113827201534b51a7066ca3aa5b41843",
+      "animations/NATIVE_05F3.bin": "f95f020b1ef57e08656aaeeb269033a7ae711313392fa98bc20d020c4bc89bc8",
+      "animations/FSMASH_LOW.bin": "8afa4f623ef0fc07badea006b7f0adb94372f93f11231e540a882c47f8359155",
+      "animations/NATIVE_0622.bin": "d765e338ed76193656ca0bc5f5a8a045a8249109495a2b0e06eae12aa8c838d4",
+      "animations/NATIVE_0678.bin": "1f92305136a5b7ae8c7f2b8af50af3e7d73bc9984ed5236cac1e219bdf947198",
+      "animations/NATIVE_05F5.bin": "6828c89a4f21b1f1470e99fc08c4998c15d7f4ce9a86fb987a987a512b9a5378",
+      "animations/NATIVE_0645.bin": "6e35cf00edb305f63f295bd8aeab671a52a516b418c743abcca16741e7c0c06e",
+      "animations/NATIVE_0657.bin": "e1229c2fefe28d4897262e7ace34e73b84c1df8e408d6266eda802305de4b26a",
+      "animations/NATIVE_065E.bin": "48d1ec0cbde5aedb07f73253466aef3ac1173dfc6db1b7e10d9b1f2a657e8899",
+      "animations/NATIVE_061F.bin": "a9f749787bd61acf3e5811e232dc1b6023fb50c4388510285302a6964d705287",
+      "animations/USP_GROUND.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/NATIVE_0665.bin": "6afe0a5b7b58cf992d0d31aad8c2718df7410f8aff7b27ea9a789b9497670504",
+      "animations/NATIVE_05ED.bin": "fa91b38ec09f6e2f4b18a46972f5f4829bbe6752f793456c64314fdd392b974d",
+      "animations/NATIVE_064C.bin": "c2d07b392a857f123bd3b097f7e26b0aa3a5746528b705f0025dd9ad8f7cfb78",
+      "animations/USP_AIR.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/GRAB.bin": "65f08ef0ea45919725573cf85863825d81a00b3dba302e76aed1a8d1058786e2",
+      "rest-calibration.json": "3777689d192608fd4b4406237524707a7949c2ccfb11f6df34a4b942d1df9b15",
+      "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
+      "DrMundoGrabs.asm": "2b2bfe392d923c288f600f8bc6b43ddd30dac56afb8a1918ae60901ebffa6249",
+      "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "animations/NATIVE_062A.bin": "15bb7188f9ffb5618123fe156dbcb3c28280554718dc7d0d370918f65ef02fde",
+      "animations/NATIVE_0621.bin": "ead4e6516abf591c3a76d09fbcddf265a0ba5a6e17c1d9c782d2e6683b43c302",
+      "animations/NATIVE_066A.bin": "5927e14f9f839d951c3fe33152c24c15d6be64093a80f5439dcd7267d9bdaba3",
+      "animations/NATIVE_05F0.bin": "60b095c8c5c1da704396ec2fa58c8b9db9ff76200a3a9ddd8f6946467c5602e0",
+      "animations/NATIVE_05EB.bin": "a475c7a6694b42ce1393481847a4e484f0cfdd06f6dcac03fc69cb96a5785a20",
+      "animations/NATIVE_0612.bin": "c6711f9098e745b47887d89c66af2a0e450a860fb342793e58d6178b3c3eb719",
+      "animations/NATIVE_05EC.bin": "7bf4d554167d5803894727f71f8c0cda2441d7b54f74fead2a77c9558b87ad8b",
+      "animations/NATIVE_0608.bin": "991642d1b7ce12a274177f4e6ed280b17fa33684a2ecb8f70bbf1738187d6b31",
+      "animations/NATIVE_0613.bin": "148533715038a52cb3c9ccb76a40eda56ee1b9a854b2eb7dba71191d2efd11d4",
+      "animations/LANDING_UAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "drmundo.blend": "f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f",
+      "animations/NATIVE_0637.bin": "e0ec9b7be7df4db88f7b233e60329dbc4cd9bad9b6b92c167ba39ab5c647e22f",
+      "animations/NATIVE_0658.bin": "aec60c4b31f7cf6beacf0b127d1bb3b7ae433136ea0b08477d0febcba8e455df",
+      "identity-source.json": "16a0edb6ee3c6e02e76a56360bf992259a69feae8b31fe64e22df3b8653152a4",
+      "animations/NATIVE_0615.bin": "8bc92aa8efc9ff8129be6b8492de96e26997f17fbb482dc0e13421e13351084d",
+      "animations/NATIVE_05EF.bin": "ac725d8e516c044232237e672f032c89ce5937237f3799d0d606fc779d58d92f",
+      "animations/NATIVE_0636.bin": "d3562bba9e50327fc97ed840a5685699b8588a7392b1a4fb24f18d205406b63e",
+      "animations/NATIVE_0650.bin": "de56ca10cc44c698f6a07ac676deab9eb1d64375d4b31419c2c7911a3a20d125",
+      "profile.json": "44e9902914b4fff79f1972279a036d5a79d4c32ac88ec60f5a033a832c5bf18a",
+      "animations/DTILT.bin": "1fd3cfb66130d31c966b153327d546b2ade042791d1f237801aae6611bb0c6cd",
+      "animations/UAIR.bin": "038adb610583cdb8833e35114b60c697e0e57a6f5782bd1da6ede153c963806a",
+      "animations/NATIVE_0604.bin": "4775d7843d212d844c3fd48ec02680d2b0cdc590289d31fc74cf3454e3b5e3b3",
+      "animations/NATIVE_066B.bin": "a72ba363f2dfcbb1c21e9c36a46d18343ce743aa0aaaf9538db7e81ca385be03",
+      "animations/NATIVE_063D.bin": "3ccfa4fbde71b85cd45a6232a34d89b9b28b8abcf3e800bf7d5c692a249697a4",
+      "animations/NATIVE_0609.bin": "2d46ab32dfc289d546d19e666dfae499030c073f6ad8d28380436261d241e927",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "animations/NATIVE_065F.bin": "a93888abc21417de995c6ef5a9a41331b8aa7d80716ce677ebd688de38a709d1",
+      "animations/IDLE.bin": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "animations/NATIVE_05FE.bin": "a95715b4ffb3efe0d936ff7f2561fb0c74397a07369c321327177725f6788704",
+      "animations/NATIVE_05F8.bin": "f0d90663f63185584c240c1aaf6329b102108c40b50ee156be366285efaf5d7a",
+      "animations/NATIVE_065C.bin": "6bcb59586c6c1659f271d7255704b8c2f693d4d0c530a6c1dd877ba0fab0b981",
+      "animations/NATIVE_0600.bin": "9e911394508c3eee87c1b7994e2a5cf49982fb3b2a41a55fa99e72b8b1c6f456",
+      "animations/NATIVE_061B.bin": "bf07a5e49915be30c1949397c3518ddeca44891d9dd4a3c8df2fcf7b02f251d3",
+      "animations/THROW_F.bin": "eb385eb10e4773378adcd3a174321c62b1ed960f8b087977a141cb00504b30d3",
+      "animations/NATIVE_066F.bin": "b2900bb48c118bd070f67ab985a3b92ab63b099728da7293aaea6fec789ce95c",
+      "animations/NATIVE_062F.bin": "4d82dc5c578434f07b5cf38432e3d9ac3f4716e4f2aedfdb2f49e7194d531aab",
+      "animations/FSMASH.bin": "4aa6c3cf46dd8faaa044a25197edae269a28aa5dae1a7691aca4400c8569dae3",
+      "animations/NATIVE_0662.bin": "9356aa3d2d061e919c0951bfe87c11d2101a18ca7d288992ac47cf115a330c15",
+      "animations/NATIVE_01AD.bin": "140ebca73a1ca1bd59d56023c24c51092ce37391c718dd04c226931718af7edd",
+      "animations/FSMASH_HIGH.bin": "e9dc120585cd4094867cecfe5c667e999c54bfc86edd5ad383a6a3c2fbeff8be",
+      "animations/GRAB_PULL.bin": "098e405984759bbdc973ac1f3e60b68aca8095d26b9b1199af57cc90a4e5951b",
+      "animations/NATIVE_062E.bin": "b4a494e1b128a40d9a99fbd316c4402c187dc726ce872d9bd7362ef4f82b53b8",
+      "animations/LANDING_DAIR.bin": "44e3922eca04600e999bcb1c086f29d43bd747c20985b69d017f61a04bc40e87",
+      "animations/NATIVE_0656.bin": "029c61f4c450c4c6cac7412f75dd8293349863c8b51f9d2dd1e92ca9637aa8fb",
+      "animations/NATIVE_067F.bin": "795d5c841391df742fabe40ee9102ea9398377ce917cdc82a11057a3daab1acd",
+      "animations/NATIVE_05FF.bin": "7a9be71e3df97e495e07b1e9cf1197c3dc7fbe603ad6f84c8030fa27280141f3",
+      "animations/NATIVE_01B1.bin": "1cdf103332163da550f700cb10e8df1efbbe2177375c4041e9569d38b9db180f",
+      "animations/NATIVE_01B0.bin": "6bc595297ffdd93635ce1366b52976519d593e68d1bfc1431f3f80415a860077",
+      "animations/NATIVE_067A.bin": "8f3408c4bd7de145c7e1ec877bc3c31a4347d9b232807ae70bc7cc627888ff45",
+      "animations/LANDING_FAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "animations/NATIVE_05FA.bin": "f0d620984e36b2737a2c6f0ebeddc3ad40808f327ac0a0910d71d8a7ea9ddd70",
+      "animations/NATIVE_05EE.bin": "93cd1eb67edf7efad3c91932dcc5e2fd44fef5d1f99162ff9f7128bac6f55ca2",
+      "animations/NATIVE_0606.bin": "a8c957ed5220f82e0855e5f0b9c01e56ca3277e72793d72d92253481413b676a",
+      "animations/NATIVE_060B.bin": "f5a97946a1b7f9d4cbe21f17d6bfdd2a61457e5403a84c6197ec6433c9c6b72c",
+      "animations/NATIVE_061D.bin": "5ef45ac590480a2e205cc2cd1b83b931debb883a56c826d967ddfc1fd8502cdb",
+      "animations/NATIVE_063F.bin": "1ccf9ec06461311f776d094dfd3420ce0dbd0d7b664ccc47cb72733e9c68a1e9",
+      "DrMundoCombat.asm": "08ccc8929940b66a217d1606d4725049b4f44da248651d54e147d5325dde6e4a",
+      "animations/NATIVE_064A.bin": "85608da2e3e830e800f7ce0b31bfdcb016fcb8df7ba62458279cf8ea313b729a",
+      "animations/NATIVE_0669.bin": "45f39d767f50f559bf9e769d797f00bbb764d4d4dc2d91811adc7b6d269095b8",
+      "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "animations/NATIVE_062C.bin": "9ecc42245ac92fd7f7b18431fbc89df6c6b8d132f4a77bffeff844209763b367",
+      "animations/NATIVE_0617.bin": "6f9a0eadc079fadaed526c24df77a029165eaf5caa62c9e23e5de913cc4c4c73",
+      "animations/NATIVE_067D.bin": "6d1928b6019711013702534a3f869ce5acb4aab80d730a26f1a5395c2f8a4baa",
+      "animations/NATIVE_060D.bin": "5c5abaf93c394442f3d499f18e7978626adea2537bbad110c742f0c11e64131d",
+      "animations/NATIVE_05EA.bin": "ca7e8cbf2caadd18f1506612b2b27fbd67f2ef985e5296d713327db4bda6c16c",
+      "animations/DAIR.bin": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+      "animations/NATIVE_0640.bin": "2a176cbd4f24f153fd1ddb2442b299887ab4a761a3cb456a2fac27f540a29799",
+      "animations/NATIVE_0620.bin": "7fe6319eda591219a2254c29d40a097d6dcdd6a99ad6c69b8ea207ed0c65460e",
+      "animations/NATIVE_064D.bin": "22470654ac015835985d8d2ab14486dbc20844e1f0a7e54f40b53903fe9d041b",
+      "animations/NATIVE_05FD.bin": "09c1443e6dcbb3f6e24cf1df519f058133553cfa83c761a5f309e19c6e21c21c",
+      "animations/NATIVE_0661.bin": "977980785ce65bbe64583a96e23ed84a8b9b38027ed8ec4c7071eb2c83fb215a",
+      "native-bank-report.json": "84f4120374738485fdcd56e48b98d5369021f2b826e80853fc791b4bdb93ac9e",
+      "animations/NATIVE_0635.bin": "9a2e308f84ac2488b2dcc1e498b3821d453dd18f8771c223da3906ba044315b6",
+      "animations/NATIVE_0641.bin": "db76cb9909a70fec3fa6dcc6b3221fe9a7e5cd0ca2cf1c3c680e0844af3ee299",
+      "animations/LANDING_NAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "config.yaml": "955965e1ef351bee8a9c4ad7a8f88ff479f07a78dced08ebb17dc7f25646cfc8",
+      "animations/NATIVE_066E.bin": "487209e6702bd2b6b09ddcde1f31d044aa2d8412cdf157e5e7849de3ab2dc6da",
+      "animations/NATIVE_064F.bin": "588717b04c0c3a0fa7eedb377722e52e5051a467c8418edb1a94d1482dce847e",
+      "animations/NATIVE_064B.bin": "ca2c9b13fca7c16d4c4a0d22dff628d15151f483a1ad6983be72f08115a69467",
+      "animations/NATIVE_05F7.bin": "11cf862ed618353977195235ff2f60afb32c64d6c41b71c27604a654be6f5f2d",
+      "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
+      "animations/NATIVE_0648.bin": "96f91341c5393395b518ab51dcaabbc8b3b4550da98ed059744f2d134315b1f9",
+      "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
+      "animations/NATIVE_061A.bin": "75ff598daf802b9a1ce646a226a2c408199b7ded85041998cbebd2e1a579009a",
+      "animations/NATIVE_060C.bin": "16e4feb098efd866edf8d347d59e3e35ac326fa4383bfb5aba3586663d23497d",
+      "animations/NATIVE_0659.bin": "612e194d022873133b4ee98e72d4eda9c8923a65a1b1eb50591444293854d850",
+      "animations/NATIVE_0605.bin": "bb0086a938c028a0a080e0b5bf2e4f7bc8381c421a177b356f6f5269dddc01ad",
+      "animations/NATIVE_0671.bin": "a5c579b185396c7eaeac019a2aa925f9608a38e3be4ecd97adccdc8a76f780cd",
+      "animations/DSMASH.bin": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
+      "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
+      "animations/NATIVE_0634.bin": "2bc17585e6709f08da4b0bd48eb6da2ad38e35d306b61e51293b1aa051186ace",
+      "animations/JAB_1.bin": "4a03b44b1793317ddf44d1788b155186482479bd9323492548432d4fa2924abe",
+      "animations/NATIVE_01AF.bin": "2cd054c24eada0b7d4fdd0ef5a32ed8aa167ca0c1e0ac389755e2964bffc36fa",
+      "animations/NATIVE_05F6.bin": "47a5b88ec2dfc8ab38e62000d35d04a5ac5a7a06a8b7913eab766c9f368e2875",
+      "animations/NATIVE_062B.bin": "38274064b017ad65ad8437fa177e104cd64ea1f795a2107dacc5d424a2b6cd09",
+      "animations/NATIVE_060E.bin": "9ace13778d562ce09d08a7f88545d87cf4177010f84ec9036dde73f478c20de5",
+      "animations/NATIVE_0655.bin": "9a77cc8c14980f26923ede57613a04b2564d9d713173743db5cd62379e65d3ed",
+      "model_sources.json": "27223594858adf0482d39c5781f4d8cea629303a12b6463a6e4fc36ddf6b2aff",
+      "main.asm": "28d16f98400a62894e06c73afa0aab6a5474a62978e42edf913c77109af969e3",
+      "animations/NATIVE_065A.bin": "545587545461bd242abf8c422e21591bbef7f706a603d05ea74145a75a0481de",
+      "animations/NATIVE_01B3.bin": "82f913f665060777593edcefbbc39cc71d75aba42317013b983545237f6d948b",
+      "animations/NATIVE_0647.bin": "4da0f1dad14662e8df0b51593c05aa1cb12b2976fbd8f7ea29ecbf157498b38a",
+      "animations/NATIVE_067B.bin": "ea03cd88f7818170378e1439a0fe7618a0a7b377122b73c83ce6c766516b93bc",
+      "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+      "animations/NATIVE_0618.bin": "7fdfe4cec88f75510c86983e9a23cb67a1e82cfd61e99f13d60d63d9991cdf5a",
+      "animations/LANDING_BAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "recovery_data.asm": "da8239655b3dc369fe6b16d6313a588601c3950ed7c8e44db97a369d07af74c9",
+      "animations/NATIVE_065D.bin": "9ac14306894063eaf0a7409eb8c4f4f2977428a99009984de156a22975393899",
+      "animations/NATIVE_0633.bin": "5a4c64601bdb57df9f264c5e6f2f8cdd9045503b453017be0190adec794442b9",
+      "animations/NATIVE_0627.bin": "85f8d2d4d4e7f430815d6d57b43f03e8fe41d3a590436c893fb17c6bb140ee7f",
+      "animations/NATIVE_0614.bin": "3b6258797227381cdf4453f108560a2e53e7c654664566c1cad63754d1b6795f",
+      "animations/NATIVE_0639.bin": "104c60485b5d5811d6777c38fd052bdde31287437733eacd9e394ffabb48d9f1",
+      "animations/NATIVE_064E.bin": "1b9ea5f7a77319e192bbfadc0250857cf94c3a335b03e0515de188e0961bbd71",
+      "animations/NATIVE_0679.bin": "5f0488bd4285e9ff1b3d06980b4dfebc03bac5fa4e31ed345261ab684a1e3cc4",
+      "animations/UTILT.bin": "61d1287492da37efdb5be3515dcaea4f11604ab496d90aedfcd73cdc5e1d73f3",
+      "portrait_flash.png": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
+      "animations/NATIVE_0676.bin": "5f9f16d6c75ba07371d7335a35e25e9a58841df0297f88e6b46d5b18cbbac674",
+      "animations/LANDING_SPECIAL.bin": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+      "animations/NATIVE_05FB.bin": "79b1a54708593b3f98339b2c1361ae226076e9a304d37cb1f0e343d611bbfff2",
+      "animations/NATIVE_0611.bin": "086ccb559f2cbdafa6a3fb08a9b538a54e1273a4976f759150068edc6d2786be",
+      "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "animations/NATIVE_0610.bin": "04bf7b7cdfcd8b036ec5ee6965abb84a068547227c4ecbe483ce1eb1db14835c",
+      "animations/NATIVE_0646.bin": "158cdc82bbece7be3eff51702560b0a387de59e3e285582bb272405af02468ee",
+      "animations/NATIVE_05F9.bin": "c50d65c358c6a6a5ac0c4967883e80b586a0d21ce4418b048216e9018fab3e19",
+      "shield-retarget.json": "539dad2b8900ab5135c683aa4482ce824c43d294efb3ed735c42d8ea0384827b",
+      "animations/NATIVE_05F1.bin": "8ed86d8bfc3d464ae873d65ecf27e93d40646954a4a164f442230bc508096a2e",
+      "source-manifest.json": "b8ed7b282ce4f496633099cc135404207ae0e6d8a75cd25c6989093e4f419ca8",
+      "animations/NATIVE_063C.bin": "b8eb001b365acd2adb6c5f49995a70b438e2a18acf238dbe50af3d04a529bf1e",
+      "animations/NATIVE_0649.bin": "972c1355f18d5a59ac64214258f3b9d0c2e98ba6b597e971805d875f9b4be8aa",
+      "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "animations/NATIVE_0632.bin": "1254985991b268262549688bad4950ff8bb5558837df520286496e6ad9a52f4c",
+      "animations/NATIVE_0651.bin": "7a33320b38164e446336caa381c9178febe5885563cf9bc3f6c36e2a7ccc668d",
+      "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
+      "DrMundoAttacks.asm": "db57348ce11adf2edc7b617b5673f0cc9a92d4f0f1a1d9fd345024bd2c5affbb",
+      "classic-integration.json": "108fce259158bc50ec12c341d42795488d11db866819bd5d67b901304043f8a3",
+      "animations/NATIVE_0607.bin": "52cf4f70a7c0138d2bb4d46fb59a56637ecdb4ec4ed4032f09124d7a319fb89c",
+      "animations/NATIVE_067E.bin": "3f084c7e5f9ab3dc4ad43e2a399bda4374ac2c5bdc7cac71918348ac6158b23a",
+      "animations/NATIVE_0601.bin": "3855d101075db58c301010732d844b477a8d9bba31113ffc9eb511b2b7fa4c08",
+      "animations/NATIVE_0664.bin": "5ade875f9ab284af765c6dff995b634c9e97e1164ecd470a7d4b4d23f60e04cf",
+      "animations/NATIVE_0667.bin": "d1eac7fc9e1558c677ca5d159a2da4fb5701608a98cc44489f9a90b074f3542f",
+      "grabs_data.asm": "95bd92fb83ab2eab1dc1b929c423f939b9ccd2e58c72b7e5eff1513b95cf41e3",
+      "animations/NATIVE_0625.bin": "a8daa86c55e0813a169d2b4aff68ab99f3b4c47dd292f8b1db332d6dd57d0cea",
+      "animations/THROW_B.bin": "f809499644f1aadef3fea52d42c7f7d69ad08bae44936c78802c5f405a62410c",
+      "animations/NATIVE_0653.bin": "843e84d7a1b5c4e9e1526ec134f26a2053257e4315c8597d2d6faf523c068fc4",
+      "animations/NATIVE_0672.bin": "2cc0df93ff53ec056299040bd97b36e125f1f1d45b091d62c00f4b65ec1bb2a0",
+      "animations/NATIVE_063E.bin": "9f67a096bae8cdb2df62f629c75c31b4ffca1330fea5b5c6d17d99cee7d7d8a5",
+      "animations/FALL_SPECIAL.bin": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+      "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
+      "animations/NATIVE_0670.bin": "674e3c77604ee6db061e96e2d98809e62462d53fb56f1336980186792856e51f",
+      "animations/FTILT.bin": "cc6a440e2e6335e177316df4d2fdd9fc5eacc106ac1750a892821b044b68bec4",
+      "animations/FTILT_HIGH.bin": "97c2e74d759b22fb2def21d366ccc5ce5466264fea482e87e3fec228cf8af7da",
+      "animations/NATIVE_061E.bin": "c6be3ebeb2357a028f5059baf66e1ee291206f0be8ae8c19fb7987b71d48d474",
+      "animations/NATIVE_065B.bin": "d2964b9e19970330ce909a4879c6d14affb68e79820ccba7f0401342753c0fcc",
+      "animations/NATIVE_0673.bin": "57b80f26954b64dd730d623516ed6513f2e716d15298dfd6919820deedc9c0b6",
+      "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
+      "animations/NATIVE_0652.bin": "27dfc2ed6cd5f7fe8086e39954faadd1df05a2f73913cfff0904d1ad16db8e54",
+      "animations/NATIVE_0675.bin": "48d14378230d514efbde59db5956d5c142ac8661991c989c3975a27e901c1c17",
+      "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
+      "animations/NATIVE_0630.bin": "d01b8f233472694493f5c73cebf4edc5ec312ecbfedb1f241bce77791df5cb0b",
+      "animations/NATIVE_0626.bin": "0dc5ac9d95b2f12482a266e6ecef2eaa763ffb4865d009cd85d649ee1f827d6f",
+      "native-original-profile.json": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
+      "animations/NATIVE_05E9.bin": "e54b47d21c0c107691ec82d6ae99a86e744f54881fbaea68366ae394459b62f0",
+      "attacks_data.asm": "dc7c9bf3d7d7bcf6777f45dff9a29962feb586ff19719b3467edd3f097be194a",
+      "animations/USMASH.bin": "3888bae30f8e09626c07793b42dc6572a75cdf650a522fcc00849de39fe61ac0",
+      "animations/NATIVE_0663.bin": "406ad1e2e89735ba428e90d58b9513583d7980afa43c5fc10f8012bfc5bf8cae",
+      "animations/NATIVE_063A.bin": "f44aaa37ec362b7f91b11f93368c4543a420978bf6afc2bd0fd1f14446ca51d7",
+      "animations/NATIVE_0654.bin": "d42b3c221b216ae44d73e8eb11085b8dedc40fac140f379a2407fd7f90dc353a",
+      "animations/NATIVE_060A.bin": "fc03a72734bc5b8820cb339ea4f9dbd562b5b64d125a20a4cd54af43a1ee9210",
+      "animations/NATIVE_0677.bin": "cbe288ff8e7f28736a23239eca033c88a68f82d18c27616e17f1ed805ec65060",
+      "animations/NATIVE_067C.bin": "01b93296d610ca18cce7bf9182e4c169ea763a943379153071a782a46d69382e",
+      "animations/NATIVE_0631.bin": "e1e7600a751b82a3e3fe6f6602711330f5d09262407b7006ae78581dd2d98f80",
+      "animations/NATIVE_062D.bin": "4a71c9beec3af7b78f9fa2cbfcf2bec0acc3966b3a5af0457393fed04a734b32",
+      "animations/NATIVE_05F2.bin": "2632ff6159c7546855c06a1444d672c866c6d920771e9d412151902b9e843600",
+      "animations/BAIR.bin": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3"
+    },
+    "original_native_clips": {
+      "IDLE": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "BONESAW_GROUND": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "BONESAW_AIR": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "DOSAGE_GROUND": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "DOSAGE_AIR": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "USP_GROUND": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "USP_AIR": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "FALL_SPECIAL": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+      "LANDING_SPECIAL": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+      "JAB_1": "4a03b44b1793317ddf44d1788b155186482479bd9323492548432d4fa2924abe",
+      "JAB_2": "9aaa1eda00a2c8c5326c1511ef6c35aa2448b68264ac8bacc340a25315052b95",
+      "FTILT_HIGH": "97c2e74d759b22fb2def21d366ccc5ce5466264fea482e87e3fec228cf8af7da",
+      "FTILT": "cc6a440e2e6335e177316df4d2fdd9fc5eacc106ac1750a892821b044b68bec4",
+      "FTILT_LOW": "9aaa2fdc52117843fb2c092861f6abe471ab86518c2d75ffc98ab7d7d930c402",
+      "UTILT": "61d1287492da37efdb5be3515dcaea4f11604ab496d90aedfcd73cdc5e1d73f3",
+      "DTILT": "1fd3cfb66130d31c966b153327d546b2ade042791d1f237801aae6611bb0c6cd",
+      "FSMASH_HIGH": "e9dc120585cd4094867cecfe5c667e999c54bfc86edd5ad383a6a3c2fbeff8be",
+      "FSMASH": "4aa6c3cf46dd8faaa044a25197edae269a28aa5dae1a7691aca4400c8569dae3",
+      "FSMASH_LOW": "8afa4f623ef0fc07badea006b7f0adb94372f93f11231e540a882c47f8359155",
+      "USMASH": "3888bae30f8e09626c07793b42dc6572a75cdf650a522fcc00849de39fe61ac0",
+      "DSMASH": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
+      "NAIR": "31e2ef220a5564dd8499861df661ea775db050a1c213a3f304329d858f7ff62e",
+      "FAIR": "2a3427a018273911498b9d5185eaf4878591ae305e81e706410c564dd20d85d2",
+      "BAIR": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3",
+      "UAIR": "038adb610583cdb8833e35114b60c697e0e57a6f5782bd1da6ede153c963806a",
+      "DAIR": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+      "LANDING_NAIR": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "LANDING_FAIR": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "LANDING_BAIR": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "LANDING_UAIR": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "LANDING_DAIR": "44e3922eca04600e999bcb1c086f29d43bd747c20985b69d017f61a04bc40e87",
+      "GRAB": "65f08ef0ea45919725573cf85863825d81a00b3dba302e76aed1a8d1058786e2",
+      "GRAB_PULL": "098e405984759bbdc973ac1f3e60b68aca8095d26b9b1199af57cc90a4e5951b",
+      "THROW_F": "eb385eb10e4773378adcd3a174321c62b1ed960f8b087977a141cb00504b30d3",
+      "THROW_B": "f809499644f1aadef3fea52d42c7f7d69ad08bae44936c78802c5f405a62410c"
+    },
+    "original_pose_markers": {
+      "DRMUNDO_BAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "DRMUNDO_BONESAW_AIR": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ],
+      "DRMUNDO_BONESAW_GROUND": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ],
+      "DRMUNDO_DAIR": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          19
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          6
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          35
+        ]
+      ],
+      "DRMUNDO_DOSAGE_AIR": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ],
+      "DRMUNDO_DOSAGE_GROUND": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ],
+      "DRMUNDO_DSMASH": [
+        [
+          "END",
+          54
+        ],
+        [
+          "HIT_ON",
+          15
+        ],
+        [
+          "HIT_OFF",
+          20
+        ],
+        [
+          "HIT_2_ON",
+          32
+        ],
+        [
+          "HIT_2_OFF",
+          37
+        ],
+        [
+          "CHARGE_READY",
+          10
+        ]
+      ],
+      "DRMUNDO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "CLEAVER_CONTACT",
+          9
+        ]
+      ],
+      "DRMUNDO_FAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "DRMUNDO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "DRMUNDO_FSMASH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FSMASH_HIGH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FSMASH_LOW": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_GRAB": [
+        [
+          "END",
+          26
+        ],
+        [
+          "SEARCH_ON",
+          10
+        ],
+        [
+          "SEARCH_OFF",
+          14
+        ]
+      ],
+      "DRMUNDO_GRAB_PULL": [
+        [
+          "END",
+          18
+        ],
+        [
+          "HELD_TERMINAL",
+          18
+        ]
+      ],
+      "DRMUNDO_IDLE": [],
+      "DRMUNDO_JAB_1": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          24
+        ],
+        [
+          "FIST_CONTACT",
+          6
+        ],
+        [
+          "COMBO_ON",
+          14
+        ]
+      ],
+      "DRMUNDO_JAB_2": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_LANDING_BAIR": [
+        [
+          "END",
+          16
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          16
+        ]
+      ],
+      "DRMUNDO_LANDING_DAIR": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          20
+        ]
+      ],
+      "DRMUNDO_LANDING_FAIR": [
+        [
+          "END",
+          16
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          16
+        ]
+      ],
+      "DRMUNDO_LANDING_NAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "DRMUNDO_LANDING_SPECIAL": [
+        [
+          "END",
+          22
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "DRMUNDO_LANDING_UAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "DRMUNDO_NAIR": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          29
+        ]
+      ],
+      "DRMUNDO_THROW_B": [
+        [
+          "END",
+          48
+        ],
+        [
+          "RELEASE",
+          22
+        ]
+      ],
+      "DRMUNDO_THROW_F": [
+        [
+          "END",
+          44
+        ],
+        [
+          "RELEASE",
+          20
+        ]
+      ],
+      "DRMUNDO_UAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "DRMUNDO_USMASH": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          19
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ],
+      "DRMUNDO_USP_AIR": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ],
+      "DRMUNDO_USP_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ],
+      "DRMUNDO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "CLEAVER_CONTACT",
+          11
+        ]
+      ],
+      "MUNDO_ARTICULATION_CHECK": []
+    },
+    "original_source_contract_sha256": "551855427750e544c6d1acba9354a2085abeb6625f69a173c38b6915ca944d0a",
+    "retained_zero_user_ids": [],
+    "support_guides": [
+      {
+        "frame": 1,
+        "actual_support_ankle_error_m": {
+          "L": 9.06402249678704e-08,
+          "R": 1.228781230931777e-07
+        }
+      },
+      {
+        "frame": 2,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 9.541398640621973e-08
+        }
+      },
+      {
+        "frame": 3,
+        "actual_support_ankle_error_m": {
+          "L": 1.341104507446289e-07,
+          "R": 1.4136482746161726e-07
+        }
+      },
+      {
+        "frame": 4,
+        "actual_support_ankle_error_m": {
+          "L": 7.450580596923828e-08,
+          "R": 9.657056180250437e-08
+        }
+      },
+      {
+        "frame": 5,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 6,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 7,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 8,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 9,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 10,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 11,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 12,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 13,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 14,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 15,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 16,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 17,
+        "actual_support_ankle_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "frame": 18,
+        "actual_support_ankle_error_m": {
+          "L": 7.450580596923828e-08,
+          "R": 1.4136482746161726e-07
+        }
+      },
+      {
+        "frame": 19,
+        "actual_support_ankle_error_m": {
+          "L": 6.828569911354542e-08,
+          "R": 1.1733186057227569e-07
+        }
+      },
+      {
+        "frame": 20,
+        "actual_support_ankle_error_m": {
+          "L": 1.0848209096909341e-07,
+          "R": 1.2731557704981462e-07
+        }
+      },
+      {
+        "frame": 21,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.4136482746161726e-07
+        }
+      },
+      {
+        "frame": 22,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.4136482746161726e-07
+        }
+      },
+      {
+        "frame": 23,
+        "actual_support_ankle_error_m": {
+          "L": 9.541398640621973e-08,
+          "R": 1.3818768405162847e-07
+        }
+      },
+      {
+        "frame": 24,
+        "actual_support_ankle_error_m": {
+          "L": 1.0106459234841567e-07,
+          "R": 1.1638178938488147e-07
+        }
+      },
+      {
+        "frame": 25,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.1733186057227569e-07
+        }
+      },
+      {
+        "frame": 26,
+        "actual_support_ankle_error_m": {
+          "L": 6.664001874625056e-08,
+          "R": 1.0745380149674383e-07
+        }
+      },
+      {
+        "frame": 27,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.1733186057227569e-07
+        }
+      },
+      {
+        "frame": 28,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.0745380149674383e-07
+        }
+      },
+      {
+        "frame": 29,
+        "actual_support_ankle_error_m": {
+          "L": 9.424321830774485e-08,
+          "R": 1.2818463544611077e-07
+        }
+      },
+      {
+        "frame": 30,
+        "actual_support_ankle_error_m": {
+          "L": 1.0106459234841567e-07,
+          "R": 1.2818463544611077e-07
+        }
+      },
+      {
+        "frame": 31,
+        "actual_support_ankle_error_m": {
+          "L": 9.996002811937585e-08,
+          "R": 1.2731557704981462e-07
+        }
+      },
+      {
+        "frame": 32,
+        "actual_support_ankle_error_m": {
+          "L": 9.424321830774485e-08,
+          "R": 1.2377834115800373e-07
+        }
+      },
+      {
+        "frame": 33,
+        "actual_support_ankle_error_m": {
+          "L": 1.2818463544611077e-07,
+          "R": 1.341104507446289e-07
+        }
+      },
+      {
+        "frame": 34,
+        "actual_support_ankle_error_m": {
+          "L": 1.2377834115800373e-07,
+          "R": 9.424321830774485e-08
+        }
+      },
+      {
+        "frame": 35,
+        "actual_support_ankle_error_m": {
+          "L": 6.828569911354542e-08,
+          "R": 9.424321830774485e-08
+        }
+      },
+      {
+        "frame": 36,
+        "actual_support_ankle_error_m": {
+          "L": 9.424321830774485e-08,
+          "R": 1.228781230931777e-07
+        }
+      },
+      {
+        "frame": 37,
+        "actual_support_ankle_error_m": {
+          "L": 9.18569267238524e-08,
+          "R": 9.06402249678704e-08
+        }
+      },
+      {
+        "frame": 38,
+        "actual_support_ankle_error_m": {
+          "L": 1.228781230931777e-07,
+          "R": 1.210576058124894e-07
+        }
+      },
+      {
+        "frame": 39,
+        "actual_support_ankle_error_m": {
+          "L": 1.2013700229374393e-07,
+          "R": 1.2013700229374393e-07
+        }
+      }
+    ],
+    "rest_boundaries": [
+      {
+        "frame": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "frame": 40,
+        "maximum_matrix_error": 0.0
+      }
+    ],
+    "actions": {
+      "DASH_ATTACK": {
+        "sha256": "cad88563e6690f157d0be58e5d4c65a24842c989a20a645d58fe1ac4c4fdbbc5",
+        "body_sha256": "ab1d21ff0aa72d1221d38d596aa9ffd39c9f5554a98ffafcf1fa08ce1fcf60ac",
+        "report": {
+          "action": "DRMUNDO_DASH_ATTACK",
+          "source_start": 0.0,
+          "source_end": 40.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 40,
+          "source_duration_ticks": 40.0,
+          "retimed": false,
+          "samples": 41,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4312,
+          "sha256": "ab1d21ff0aa72d1221d38d596aa9ffd39c9f5554a98ffafcf1fa08ce1fcf60ac",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.122802734375
+        },
+        "markers": [
+          [
+            "END",
+            40
+          ],
+          [
+            "HIT_ON",
+            9
+          ],
+          [
+            "HIT_OFF",
+            17
+          ],
+          [
+            "CLEAVER_SHOULDER_CONTACT",
+            9
+          ],
+          [
+            "INHERITED_ROOT_END",
+            40
+          ]
+        ]
+      }
+    },
+    "native_reference": {
+      "file_id": 5607,
+      "file_id_hex": "0x15e7",
+      "original_flags": 1073741824,
+      "owned_flags": 1073741825,
+      "callbacks": [
+        2148373700,
+        0,
+        2148371476,
+        2148392772
+      ],
+      "moveset_pointer": 4364,
+      "duration_ticks": 40,
+      "resource_bytes": 9452,
+      "resource_sha256": "612e194d022873133b4ee98e72d4eda9c8923a65a1b1eb50591444293854d850",
+      "root_bytes": 2936,
+      "root_sha256": "a32e808d48bfe4c38d68d3858dc7471f57b592629137c0d9cbf84cfbee1e7270",
+      "root_source_range": [
+        6516,
+        9452
+      ],
+      "joint_order": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "pointer_count": 26,
+      "root_keys": {
+        "rotation": [],
+        "location": [
+          0,
+          6,
+          19,
+          26,
+          40
+        ],
+        "scale": []
+      },
+      "root_values": {
+        "rx": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ry": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tx": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ty": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tz": [
+          0.0,
+          96.6646412037037,
+          161.71296296296293,
+          205.8203125,
+          239.66203703703704,
+          273.9134837962963,
+          319.25,
+          374.8663518434228,
+          432.3812585343651,
+          490.918496813837,
+          549.6018434228494,
+          607.5550751024124,
+          663.9019685935367,
+          717.7663006372327,
+          768.2718479745107,
+          814.5423873463815,
+          855.7016954938553,
+          890.8735491579426,
+          919.1817250796541,
+          939.75,
+          957.6490524781342,
+          977.693695335277,
+          998.6239067055393,
+          1019.1796647230321,
+          1038.100947521866,
+          1054.1277332361517,
+          1066.0,
+          1075.1148870262389,
+          1083.6946064139943,
+          1091.716745626822,
+          1099.1588921282798,
+          1105.9986333819243,
+          1112.2135568513118,
+          1117.78125,
+          1122.6793002915454,
+          1126.8852951895044,
+          1130.3768221574344,
+          1133.1314686588921,
+          1135.1268221574344,
+          1136.3404701166182,
+          1136.75
+        ],
+        "sx": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sy": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sz": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "reference_capture": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\drmundo\\builds\\20261127-043110-621871",
+    "original_root_script_hex": "288000000e814860000000002081000604fd06ce308006cc2081000d0eaf020d2081000710a8012c3881000e11c3000010e0000005dfffb010e10004000004e2ffb040810024000010610002000004801061000d0018049f106100070000034a106100070000045c10610007000006400000000040ec00000000000000000000100200f240ed001a000000000000000000001003000400df1003000201de1003000d01de10030007013e28ed00070000000700000000000000020000ffd50000000510030007013e40ed0007006b00000004ffb400091003000700000000000010ee005c00e6fff50023fffb001810ef000400b8000000000000fff3004110ef0002007d01af002a003bffea000e10ef000d007d01af002a003bffea000e18e100070017001bffed100f0006ffb100b5fffe100f00010101006f004c10ef0007ff9a0099fff90017001bffed10ef000700bd000000000000ffe1002f00000000200ef93b000c075e001afbe9ffec200f0001f948ffdf0778ffcffbd4ffb9200f0001f8f9ffd306fbffa7fb5aff8c28030003f8e7fff8200d000206a2ffcafaca0046200d00010658ffcbfb79008628090003fbf5000d28050005065d001020030001f8e0fff62803000bf8c800140801000220090001fc02000d2809000ffc23ffde0801000120050001066f00132805000a0719fff50801000620030001f8de001728030007f99e00270801000320050001070cfff32805000a073e000e0801000220090001fbfeffdb28090007fa54ff9620030001f9c5001a20030006fa5e003d200f0001faa8001b074afffff9deff9d28090003f8b9ff93280500060656ffe120030002fa98000820030001faa6000d28030003faaffffa20090001f84effa020090002f7bfffdb200f0001faa8fff90642ffedf7acffed00002808fc08ffe748060000000020090004fba0001720090001fbd7006320090001fc68005720090001fc86001d2009000cfd71000120090001fd6dfff420090009fccc000520090001fcd4000b20090002fcfd002120090001fd26fff020090002fca6ffdb20090001fc90fffa20090003fcd6001520090001fce3000d00000000500e0983ffa7fe7c0801002800000000500e0000000000000801002800000000500e0000000000000801002800000000200e0083ff37011f008dfd83002e200f0001ffbbfecc01ac0040fdb1ffda200f0001fe1bfeb701a1ffa6fd36ffa7200f0002fcbafff40069ffbbfcfe0043200f0001fd0e0043006d0010fd86007d28050002007dfff128030005fd2bfff720090001fdf8004020090001fe07000c2809000bfdb9fff320050001006cffed2805000bffca00160801000220030001fd20fff520030007fcc5fff5200b0001fcba000cfdad001128090003fe25001e28030006fdd6003820050001ffed003028050005013100200801000220090001fe42001d28090004fe95fff60801000220070001fe0e001c0147001a28030005fe16000c2805000701e8000f0801000120090001fe87fff328090006ff3f00990801000320030001fe29001a28030003ff000059080100012005000101f3fffc2805000500c7ffc520090001fffa00c32809000301ed005e20030001ff4c002f28030003ff5e0013080100022009000102310031200f0001ff7f00200090ffc90250001e00002808fb99ffea48060000000020090002fba5006320090001fc4900a820090001fcf7003120090001fcacff9e20090001fc32ffbd20090001fc25fff62009000efc0efff120090001fc03fffe2009000cfc33ffb020090001fbd9ffb320090003fbb2002d20090001fbe7002620090001fc00001800000000500e010e0113003e080100280000000050ee0602fc150077005500310026080100280000280a000000120000fffd48040000280900280000fffd20030019010700002003000f000000120000200e00180021ffadfffafc4100742803000400450025200d0003ff60ffd7fdb6004d200d0001ff320009fdeaff87280d0002ffc70024fb9bff7e20030001008700372803000500a6fffc08010001200d0001ffbbfff5fbbd00222809000bfc60ffe62805000dffa20010080100032003000100a2fffd2803000b00a5fffb0801000720090001fc3fffe728090008fc05ffdc0801000120050001ffaf000c2805000bfff3fff8080100012003000100a0fffd28030009006afff50801000420090001fbe7ffe920090004fbd70008200f0001005d0024ffea002bfbe20035280b000200e3001efc98005020050001004800432005000100700017280500040057fff1200b000100f00002fce20048200b000300c8fff4fdc80059200f000100bffff70046ffeffe28006000002808036700bc480600000000200900010423007b20090001045f002f2009000204ae004420090001050a0048200900050540000020090001053f0000200900070563000e200900010573ffff2009000604dcffe22009000104bdffdf2009000b0271ffcb20090001023cffc9200900010201ffc12009000101bdffbc00000000200efff0ffe40002ffff0016fff228050012ffdbfffe200b0007fff5fffcff1dfff6200b0001fff0fffcff15fffa2809000efec1ffe428030011ff8ffff20801000a20050001ffd8fffc2805000cffbb00070801000320090001fea5ffe728090008ff3500330801000220030001ff7e000020030005ffbd000a200f0001ffc9000fffc30006ff69002f280d0007ffd60000004b000820030001ffddffb020030001ff27ff8a20030003ff16002320030001ff3d002620030001ff620022200f0001ff82001fffd60000005000040000200effe8001e00320006ffb9009428030002ffe1ffd228050003000effda20090001004cffd220090001ff5cfeef28090002fd95006a20030001ffaaffd720070001ff8f0018ffea0016200f0001ffda004a003a0020ff0101a5200f000100230025002bfff800e000f12805000a00440004200b00010023000000e300042803000affdaffdb2009000600f600002009000100f7ffbf20090002ffccff64200d00010045fffbff3dff6b28050003ffedfff5200b0001ffacffc0fea0ff4d200b0001ff59ffd1fdd5ff7528090002fd50ffd220030001ff4efffb28030008ffab000520050001ffe7000128050006003a000020090001fd2dffe620090005fd0ffff0200d0001003b0001fd04fffa28090004fd1e000f280500060078001d20030001ffb1000628030005000200270801000320090001fd2f003228090004fe96005d080100012007000100260022008b000c28070004008e0012007bfff40801000220090001fef4005e20090001ff520060200f000100a00011006efff3ffb4006100002808025eff36480600000000200900010193003d2009000102d80126200900020427ffb020090001033efded200900010000fe632009000100040002200900060004fffe2009000100000077200900020223010f20090001031200ea2009000103f800e62009000104df00812009000104fb0010200900010500fffd20090007045affe420090001043cffe12009000a0278ffaf20090001021dffa600000000200ef9c3ffec0641fff7faedffb328030003f9d50009280500040612001920090001faa0ff6420090001f9b4ff0928090002f86400990801000120030001f9db0022200f0001fa1bffed06420027f9e401382805000606610000200b0001f9b3ffcbfad5007828030002f9b0000020090001fad500002809000bf8feff7b0801000120030001f9af000028030007fa1800300801000220050001065fffff2805000c0609fff50801000420030001fa48002728030004fa70ffe90801000120090001f875ffa520090002f812ffca200b0001fa57ffe8f7daffc928090006f75c001128030008fa6f0013080100022005000105fcfff22805000d04e0fffb0801000320090001f77100182809000af89c00080801000120030001fa85001720030002fabcfff220030001fa82ffd128030005fa5d0000080100042005000104dcfffe200f0001fa59fffd04dbfffff8a000040000",
+    "executable_root_bytes": 48,
+    "preserved_unexecuted_original_tail_bytes": 2888,
+    "executable_root_sha256": "6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c",
+    "root_is_external_native_world_carrier": true,
+    "body_world_carry_baked": false,
+    "left_wrist_fit": [],
+    "tuning": {
+      "duration": 40,
+      "on": 9,
+      "off": 17,
+      "damage": 12,
+      "shoulder_damage": 8,
+      "angle": 50,
+      "kbg": 80,
+      "bkb": 30
+    },
+    "adaptation": "Original physical classic cleaver-leading/shoulder Smash dash; no imported League motion/timing, armor, healing, magic or native root/physics tuning",
+    "preserved_source_action_count": 36
+  },
+  "dash_geometry": {
+    "default_actor_size": 1.0499999523162842,
+    "actual_native_faces": 5295,
+    "held_uv_weapon_faces": 104,
+    "original_thrown_weapon_faces": 86,
+    "physical_bounds": {
+      "cleaver": {
+        "joint_index": 12,
+        "engine_joint": 16,
+        "center_local_native": [
+          -13.0,
+          -150.0,
+          -56.0
+        ],
+        "radius_native": 284,
+        "actual_native_faces": 104,
+        "actual_native_points": 312,
+        "same_native_hit_group": 0,
+        "default_actor_size_baked_once": 1.0499999523162842
+      },
+      "shoulder": {
+        "joint_index": 10,
+        "engine_joint": 14,
+        "center_local_native": [
+          83.0,
+          12.0,
+          28.0
+        ],
+        "radius_native": 142,
+        "actual_native_faces": 285,
+        "actual_native_points": 145,
+        "same_native_hit_group": 0,
+        "default_actor_size_baked_once": 1.0499999523162842
+      }
+    },
+    "saved_source_held_weapon_triangles_native": [
+      [
+        [
+          2,
+          -21,
+          -35
+        ],
+        [
+          -1,
+          -40,
+          4
+        ],
+        [
+          58,
+          -51,
+          -45
+        ]
+      ],
+      [
+        [
+          58,
+          -51,
+          -45
+        ],
+        [
+          -1,
+          -40,
+          4
+        ],
+        [
+          54,
+          -70,
+          -5
+        ]
+      ],
+      [
+        [
+          -11,
+          -74,
+          -16
+        ],
+        [
+          54,
+          -70,
+          -5
+        ],
+        [
+          -1,
+          -40,
+          4
+        ]
+      ],
+      [
+        [
+          41,
+          -107,
+          -28
+        ],
+        [
+          54,
+          -70,
+          -5
+        ],
+        [
+          -11,
+          -74,
+          -16
+        ]
+      ],
+      [
+        [
+          -11,
+          -74,
+          -16
+        ],
+        [
+          -8,
+          -58,
+          -50
+        ],
+        [
+          41,
+          -107,
+          -28
+        ]
+      ],
+      [
+        [
+          41,
+          -107,
+          -28
+        ],
+        [
+          -8,
+          -58,
+          -50
+        ],
+        [
+          43,
+          -91,
+          -61
+        ]
+      ],
+      [
+        [
+          41,
+          -107,
+          -28
+        ],
+        [
+          58,
+          -51,
+          -45
+        ],
+        [
+          54,
+          -70,
+          -5
+        ]
+      ],
+      [
+        [
+          43,
+          -91,
+          -61
+        ],
+        [
+          58,
+          -51,
+          -45
+        ],
+        [
+          41,
+          -107,
+          -28
+        ]
+      ],
+      [
+        [
+          43,
+          -91,
+          -61
+        ],
+        [
+          -8,
+          -58,
+          -50
+        ],
+        [
+          58,
+          -51,
+          -45
+        ]
+      ],
+      [
+        [
+          58,
+          -51,
+          -45
+        ],
+        [
+          -8,
+          -58,
+          -50
+        ],
+        [
+          2,
+          -21,
+          -35
+        ]
+      ],
+      [
+        [
+          -8,
+          -58,
+          -50
+        ],
+        [
+          -1,
+          -40,
+          4
+        ],
+        [
+          2,
+          -21,
+          -35
+        ]
+      ],
+      [
+        [
+          -11,
+          -74,
+          -16
+        ],
+        [
+          -1,
+          -40,
+          4
+        ],
+        [
+          -8,
+          -58,
+          -50
+        ]
+      ],
+      [
+        [
+          -25,
+          -69,
+          -54
+        ],
+        [
+          -35,
+          -66,
+          -13
+        ],
+        [
+          -33,
+          -49,
+          -49
+        ]
+      ],
+      [
+        [
+          -27,
+          -83,
+          -24
+        ],
+        [
+          -35,
+          -66,
+          -13
+        ],
+        [
+          -25,
+          -69,
+          -54
+        ]
+      ],
+      [
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          -27,
+          -83,
+          -24
+        ],
+        [
+          -25,
+          -69,
+          -54
+        ]
+      ],
+      [
+        [
+          -28,
+          -97,
+          -33
+        ],
+        [
+          -27,
+          -83,
+          -24
+        ],
+        [
+          -26,
+          -84,
+          -60
+        ]
+      ],
+      [
+        [
+          -28,
+          -97,
+          -33
+        ],
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          -71,
+          -150,
+          -63
+        ]
+      ],
+      [
+        [
+          -71,
+          -150,
+          -63
+        ],
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          -69,
+          -138,
+          -88
+        ]
+      ],
+      [
+        [
+          -71,
+          -150,
+          -63
+        ],
+        [
+          -69,
+          -138,
+          -88
+        ],
+        [
+          -114,
+          -203,
+          -94
+        ]
+      ],
+      [
+        [
+          -114,
+          -203,
+          -94
+        ],
+        [
+          -69,
+          -138,
+          -88
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ]
+      ],
+      [
+        [
+          14,
+          -79,
+          -29
+        ],
+        [
+          -35,
+          -66,
+          -13
+        ],
+        [
+          -27,
+          -83,
+          -24
+        ]
+      ],
+      [
+        [
+          -28,
+          -97,
+          -33
+        ],
+        [
+          14,
+          -79,
+          -29
+        ],
+        [
+          -27,
+          -83,
+          -24
+        ]
+      ],
+      [
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          14,
+          -79,
+          -29
+        ],
+        [
+          -28,
+          -97,
+          -33
+        ]
+      ],
+      [
+        [
+          -71,
+          -150,
+          -63
+        ],
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          -28,
+          -97,
+          -33
+        ]
+      ],
+      [
+        [
+          78,
+          -240,
+          -102
+        ],
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          -71,
+          -150,
+          -63
+        ]
+      ],
+      [
+        [
+          53,
+          -243,
+          -105
+        ],
+        [
+          78,
+          -240,
+          -102
+        ],
+        [
+          -71,
+          -150,
+          -63
+        ]
+      ],
+      [
+        [
+          53,
+          -243,
+          -105
+        ],
+        [
+          -71,
+          -150,
+          -63
+        ],
+        [
+          68,
+          -266,
+          -115
+        ]
+      ],
+      [
+        [
+          -114,
+          -203,
+          -94
+        ],
+        [
+          68,
+          -266,
+          -115
+        ],
+        [
+          -71,
+          -150,
+          -63
+        ]
+      ],
+      [
+        [
+          -69,
+          -138,
+          -88
+        ],
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          78,
+          -240,
+          -102
+        ]
+      ],
+      [
+        [
+          -69,
+          -138,
+          -88
+        ],
+        [
+          78,
+          -240,
+          -102
+        ],
+        [
+          53,
+          -243,
+          -105
+        ]
+      ],
+      [
+        [
+          53,
+          -243,
+          -105
+        ],
+        [
+          68,
+          -266,
+          -115
+        ],
+        [
+          -69,
+          -138,
+          -88
+        ]
+      ],
+      [
+        [
+          -69,
+          -138,
+          -88
+        ],
+        [
+          68,
+          -266,
+          -115
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ]
+      ],
+      [
+        [
+          -112,
+          -192,
+          -116
+        ],
+        [
+          68,
+          -266,
+          -115
+        ],
+        [
+          65,
+          -277,
+          -124
+        ]
+      ],
+      [
+        [
+          65,
+          -277,
+          -124
+        ],
+        [
+          68,
+          -266,
+          -115
+        ],
+        [
+          -114,
+          -203,
+          -94
+        ]
+      ],
+      [
+        [
+          51,
+          -277,
+          -128
+        ],
+        [
+          65,
+          -277,
+          -124
+        ],
+        [
+          -114,
+          -203,
+          -94
+        ]
+      ],
+      [
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          51,
+          -277,
+          -128
+        ],
+        [
+          -114,
+          -203,
+          -94
+        ]
+      ],
+      [
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          -114,
+          -203,
+          -94
+        ]
+      ],
+      [
+        [
+          -114,
+          -203,
+          -94
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ]
+      ],
+      [
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          -69,
+          -138,
+          -88
+        ]
+      ],
+      [
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          15,
+          -73,
+          -42
+        ]
+      ],
+      [
+        [
+          15,
+          -73,
+          -42
+        ],
+        [
+          -26,
+          -84,
+          -60
+        ],
+        [
+          -25,
+          -69,
+          -54
+        ]
+      ],
+      [
+        [
+          15,
+          -73,
+          -42
+        ],
+        [
+          -25,
+          -69,
+          -54
+        ],
+        [
+          -33,
+          -49,
+          -49
+        ]
+      ],
+      [
+        [
+          -33,
+          -49,
+          -49
+        ],
+        [
+          -35,
+          -66,
+          -13
+        ],
+        [
+          15,
+          -73,
+          -42
+        ]
+      ],
+      [
+        [
+          15,
+          -73,
+          -42
+        ],
+        [
+          -35,
+          -66,
+          -13
+        ],
+        [
+          14,
+          -79,
+          -29
+        ]
+      ],
+      [
+        [
+          14,
+          -79,
+          -29
+        ],
+        [
+          112,
+          -142,
+          -62
+        ],
+        [
+          15,
+          -73,
+          -42
+        ]
+      ],
+      [
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ]
+      ],
+      [
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ]
+      ],
+      [
+        [
+          -158,
+          -245,
+          -117
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          -156,
+          -232,
+          -143
+        ]
+      ],
+      [
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -157,
+          -238,
+          -141
+        ],
+        [
+          -158,
+          -246,
+          -123
+        ]
+      ],
+      [
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -158,
+          -246,
+          -123
+        ],
+        [
+          -158,
+          -245,
+          -117
+        ]
+      ],
+      [
+        [
+          -157,
+          -238,
+          -141
+        ],
+        [
+          -158,
+          -249,
+          -135
+        ],
+        [
+          -158,
+          -246,
+          -123
+        ]
+      ],
+      [
+        [
+          -158,
+          -245,
+          -117
+        ],
+        [
+          -158,
+          -246,
+          -123
+        ],
+        [
+          -97,
+          -285,
+          -133
+        ]
+      ],
+      [
+        [
+          -158,
+          -246,
+          -123
+        ],
+        [
+          -158,
+          -249,
+          -135
+        ],
+        [
+          32,
+          -371,
+          -167
+        ]
+      ],
+      [
+        [
+          -158,
+          -246,
+          -123
+        ],
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -97,
+          -285,
+          -133
+        ]
+      ],
+      [
+        [
+          -157,
+          -238,
+          -141
+        ],
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -96,
+          -277,
+          -151
+        ]
+      ],
+      [
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -158,
+          -249,
+          -135
+        ],
+        [
+          -157,
+          -238,
+          -141
+        ]
+      ],
+      [
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -157,
+          -238,
+          -141
+        ],
+        [
+          -96,
+          -277,
+          -151
+        ]
+      ],
+      [
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ],
+        [
+          -46,
+          -311,
+          -154
+        ]
+      ],
+      [
+        [
+          -156,
+          -232,
+          -143
+        ],
+        [
+          -46,
+          -311,
+          -154
+        ],
+        [
+          -96,
+          -277,
+          -151
+        ]
+      ],
+      [
+        [
+          -46,
+          -311,
+          -154
+        ],
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -96,
+          -277,
+          -151
+        ]
+      ],
+      [
+        [
+          -158,
+          -245,
+          -117
+        ],
+        [
+          -97,
+          -285,
+          -133
+        ],
+        [
+          -46,
+          -314,
+          -147
+        ]
+      ],
+      [
+        [
+          -158,
+          -245,
+          -117
+        ],
+        [
+          -46,
+          -314,
+          -147
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ]
+      ],
+      [
+        [
+          -97,
+          -285,
+          -133
+        ],
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -46,
+          -314,
+          -147
+        ]
+      ],
+      [
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          -46,
+          -314,
+          -147
+        ],
+        [
+          24,
+          -349,
+          -159
+        ]
+      ],
+      [
+        [
+          -46,
+          -314,
+          -147
+        ],
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          35,
+          -356,
+          -162
+        ]
+      ],
+      [
+        [
+          -46,
+          -314,
+          -147
+        ],
+        [
+          35,
+          -356,
+          -162
+        ],
+        [
+          24,
+          -349,
+          -159
+        ]
+      ],
+      [
+        [
+          -46,
+          -311,
+          -154
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ],
+        [
+          24,
+          -348,
+          -160
+        ]
+      ],
+      [
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          -46,
+          -311,
+          -154
+        ],
+        [
+          24,
+          -348,
+          -160
+        ]
+      ],
+      [
+        [
+          32,
+          -371,
+          -167
+        ],
+        [
+          24,
+          -348,
+          -160
+        ],
+        [
+          35,
+          -356,
+          -162
+        ]
+      ],
+      [
+        [
+          24,
+          -348,
+          -160
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ],
+        [
+          61,
+          -288,
+          -133
+        ]
+      ],
+      [
+        [
+          24,
+          -348,
+          -160
+        ],
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          35,
+          -355,
+          -161
+        ]
+      ],
+      [
+        [
+          35,
+          -356,
+          -162
+        ],
+        [
+          24,
+          -348,
+          -160
+        ],
+        [
+          35,
+          -355,
+          -161
+        ]
+      ],
+      [
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          -144,
+          -235,
+          -138
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ]
+      ],
+      [
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          -112,
+          -192,
+          -116
+        ],
+        [
+          51,
+          -277,
+          -128
+        ]
+      ],
+      [
+        [
+          -112,
+          -192,
+          -116
+        ],
+        [
+          65,
+          -277,
+          -124
+        ],
+        [
+          51,
+          -277,
+          -128
+        ]
+      ],
+      [
+        [
+          35,
+          -355,
+          -161
+        ],
+        [
+          61,
+          -288,
+          -133
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ]
+      ],
+      [
+        [
+          35,
+          -355,
+          -161
+        ],
+        [
+          -146,
+          -242,
+          -121
+        ],
+        [
+          24,
+          -349,
+          -159
+        ]
+      ],
+      [
+        [
+          35,
+          -356,
+          -162
+        ],
+        [
+          35,
+          -355,
+          -161
+        ],
+        [
+          24,
+          -349,
+          -159
+        ]
+      ],
+      [
+        [
+          45,
+          -52,
+          -38
+        ],
+        [
+          9,
+          -32,
+          -32
+        ],
+        [
+          91,
+          0,
+          -6
+        ]
+      ],
+      [
+        [
+          91,
+          0,
+          -6
+        ],
+        [
+          9,
+          -32,
+          -32
+        ],
+        [
+          57,
+          38,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          -32,
+          -32
+        ],
+        [
+          7,
+          -45,
+          -5
+        ],
+        [
+          57,
+          38,
+          10
+        ]
+      ],
+      [
+        [
+          57,
+          38,
+          10
+        ],
+        [
+          7,
+          -45,
+          -5
+        ],
+        [
+          55,
+          25,
+          37
+        ]
+      ],
+      [
+        [
+          7,
+          -45,
+          -5
+        ],
+        [
+          89,
+          -12,
+          22
+        ],
+        [
+          55,
+          25,
+          37
+        ]
+      ],
+      [
+        [
+          43,
+          -64,
+          -11
+        ],
+        [
+          89,
+          -12,
+          22
+        ],
+        [
+          7,
+          -45,
+          -5
+        ]
+      ],
+      [
+        [
+          43,
+          -64,
+          -11
+        ],
+        [
+          91,
+          0,
+          -6
+        ],
+        [
+          89,
+          -12,
+          22
+        ]
+      ],
+      [
+        [
+          45,
+          -52,
+          -38
+        ],
+        [
+          91,
+          0,
+          -6
+        ],
+        [
+          43,
+          -64,
+          -11
+        ]
+      ],
+      [
+        [
+          84,
+          49,
+          16
+        ],
+        [
+          91,
+          0,
+          -6
+        ],
+        [
+          57,
+          38,
+          10
+        ]
+      ],
+      [
+        [
+          84,
+          49,
+          16
+        ],
+        [
+          57,
+          38,
+          10
+        ],
+        [
+          83,
+          36,
+          44
+        ]
+      ],
+      [
+        [
+          83,
+          36,
+          44
+        ],
+        [
+          57,
+          38,
+          10
+        ],
+        [
+          55,
+          25,
+          37
+        ]
+      ],
+      [
+        [
+          89,
+          -12,
+          22
+        ],
+        [
+          83,
+          36,
+          44
+        ],
+        [
+          55,
+          25,
+          37
+        ]
+      ],
+      [
+        [
+          122,
+          1,
+          30
+        ],
+        [
+          83,
+          36,
+          44
+        ],
+        [
+          89,
+          -12,
+          22
+        ]
+      ],
+      [
+        [
+          122,
+          1,
+          30
+        ],
+        [
+          89,
+          -12,
+          22
+        ],
+        [
+          124,
+          13,
+          2
+        ]
+      ],
+      [
+        [
+          124,
+          13,
+          2
+        ],
+        [
+          89,
+          -12,
+          22
+        ],
+        [
+          91,
+          0,
+          -6
+        ]
+      ],
+      [
+        [
+          124,
+          13,
+          2
+        ],
+        [
+          91,
+          0,
+          -6
+        ],
+        [
+          84,
+          49,
+          16
+        ]
+      ],
+      [
+        [
+          84,
+          49,
+          16
+        ],
+        [
+          132,
+          58,
+          24
+        ],
+        [
+          124,
+          13,
+          2
+        ]
+      ],
+      [
+        [
+          101,
+          72,
+          28
+        ],
+        [
+          132,
+          58,
+          24
+        ],
+        [
+          84,
+          49,
+          16
+        ]
+      ],
+      [
+        [
+          101,
+          72,
+          28
+        ],
+        [
+          84,
+          49,
+          16
+        ],
+        [
+          99,
+          59,
+          55
+        ]
+      ],
+      [
+        [
+          99,
+          59,
+          55
+        ],
+        [
+          84,
+          49,
+          16
+        ],
+        [
+          83,
+          36,
+          44
+        ]
+      ],
+      [
+        [
+          99,
+          59,
+          55
+        ],
+        [
+          83,
+          36,
+          44
+        ],
+        [
+          130,
+          46,
+          51
+        ]
+      ],
+      [
+        [
+          130,
+          46,
+          51
+        ],
+        [
+          83,
+          36,
+          44
+        ],
+        [
+          122,
+          1,
+          30
+        ]
+      ],
+      [
+        [
+          130,
+          46,
+          51
+        ],
+        [
+          122,
+          1,
+          30
+        ],
+        [
+          132,
+          58,
+          24
+        ]
+      ],
+      [
+        [
+          132,
+          58,
+          24
+        ],
+        [
+          122,
+          1,
+          30
+        ],
+        [
+          124,
+          13,
+          2
+        ]
+      ],
+      [
+        [
+          99,
+          59,
+          55
+        ],
+        [
+          130,
+          46,
+          51
+        ],
+        [
+          101,
+          72,
+          28
+        ]
+      ],
+      [
+        [
+          101,
+          72,
+          28
+        ],
+        [
+          130,
+          46,
+          51
+        ],
+        [
+          132,
+          58,
+          24
+        ]
+      ]
+    ],
+    "root_span_exact": true,
+    "root_span_bytes": 2936,
+    "executable_root_bytes": 48,
+    "native_flags": 1073741825,
+    "actual_native_tree": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "root_is_native_world_carrier_not_rendered_body_parent": true,
+    "maximum_contact_outside_native": -2.4161404195488956,
+    "maximum_body_hurtbox_outside_native": -1.999999999999858,
+    "maximum_support_sole_delta_native": 0.38880815812239206,
+    "minimum_body_floor_delta_native": -0.38880815812239206,
+    "maximum_body_pelvis_forward_change_native": 0.0,
+    "maximum_rest_join_rotation": 0.0,
+    "maximum_rest_join_translation": 0.0,
+    "minimum_cleaver_forward_reach_native": 425.62658592151445,
+    "maximum_direct_source_native_vertex_delta_native": 1.8018937142645541
+  },
+  "dash_body_animation_hex": "0001001a00020021000300420004008e00050095000600f000070148000801a3000901aa000a01b1000b01b8000c0213000d026e000e0275000f027c001002830011028a001202ba001303060014030d001503590016036000170390001803dc001903e3ffff042f57ee000000000000000006f30000100010001000080100280000000057ee0000000000000000fe00008510001000100010410001fdff10410003fdf910410001fdf810410010fdf810410001fdf910410001fdf910410001fdfa10410002fdfa10410001fdfb10410001fdfb10410002fdfd10410001fdfd10410001fdfe10410002fdfe10410001fdff10410002fdff10410001fe0010410002fe000000000057ee000000000000000001ed0000100010001000100f0005000000000000100f0001000800090000100f0001001a001c0001100f0001002b002f0004100f0001003400380006100f0007003400380006100f0001003300380006100f0001003200370005100f0001003100360005100f0001003000340005100f0001002e00320004100f0001002b002f0004100f00010029002d0004100f00010026002a0003100f0001002300260003100f0001002000230002100f0001001d00200002100f0001001a001c0001100f0001001600190001100f0001001300150001100f0001001000120001100f0001000d000f0000100f0001000b000c0000100f0001000800090000100f0001000600060000100f0002000200020000100f0002000000000000100f00010000000000000000000057eefcdc0000fcdc02c30118ff7b100010001000080100280000000057ee0044feeb0000000000000000100010001000100f0001001efe59003b100f0001ffcbfdca009e100f0001ff00fd6f0179100f0001fe06fd610284100f0001fdc7fd6b02cd100f0001fdeffd68029e100f0001fe60fd60021c100f0001fef1fd5b0178100f0001ff3afd5b0126100f0007ff3afd5b0126100f0001ff38fd5b0128100f0001ff31fd5b0130100f0001ff26fd5b013c100f0001ff17fd5b014d100f0001ff05fd5a0161100f0001fef1fd590178100f0001fedcfd58018f100f0001fecafd5701a2100f0001febffd5501ae100f0001fec0fd5401ae100f0001fed0fd54019d100f0001fef1fd57017a100f0001ff21fd5e0149100f0001ff56fd6b0111100f0001ff8afd7e00dc100f0001ffb6fd9800ae100f0001ffd9fdb80089100f0001fff4fddd006b100f00010009fe070054100f0001001afe340040100f00010027fe65002f100f00010032fe980020100f0001003afecb0012100f00010044feeb00000000000057ee00000043fff702bc00000000100010001000100f0001ffc00163ff55100f0001fe600244fdb1100f0001fc7001f8fb7f100f0001fc0f0156fad6100f0001fc11010efaaf100f0001fc2b00fefab9100f0001fc5c00deface100f0001fc8100c2fae1100f0001fc8f00b7fae8100f0008fc8f00b7fae8100f0001fc8d00b9fae7100f0001fc8b00bbfae7100f0001fc8800bffae6100f0001fc8500c5fae6100f0001fc8000cffae8100f0001fc7a00ddfaec100f0001fc7300f0faf2100f0001fc6c010afafc100f0001fc670129fb0a100f0001fc64014ffb1e100f0001fc69017bfb3a100f0001fc7b01abfb64100f0001fca101ddfba2100f0001fce8020dfc00100f0001fd5f0231fc8d100f0001fe06023efd48100f0001feb40228fe0b100f0001ff3b01f3fea8100f0001ff9301a6ff16100f0001ffc9014cff64100f0001ffe900e8ff9e100f0001fff90083ffcc100f000100000043fff7000057eefffe0079ffed027f00000000100010001000100f0001fff9ffe10036100f0001ffdaff47008d100f0001ff9cfed50101100f0001ff46fe96018e100f0001ff14fe8601df100f0001ff06fe910200100f0001feebfea60245100f0001fed4feba0281100f0001fecbfec20299100f0007fecbfec20299100f0001fecbfec20298100f0001feccfec10296100f0001fecefec00291100f0001fed1febe028a100f0001fed7febd027e100f0001fedffebb026e100f0001feebfeb90257100f0001fefbfeb70239100f0001ff0efeb70215100f0001ff25feb801eb100f0001ff3efebc01bd100f0001ff59fec4018c100f0001ff74fed1015b100f0001ff8efee3012b100f0001ffa6fefa00fd100f0001ffbcff1700d3100f0001ffceff3900ac100f0001ffdeff600089100f0001ffeaff8c006a100f0001fff3ffbb004d100f0001fff9ffee0032100f0001fffd0023001a100f0001fffe00580003100f0001fffe0079ffed0000000057ee0000000000000000023000e3100010001000080100280000000057ee00000000000000000118006b100010001000080100280000000057eefcdc0000fcdcfd3d0118ff7b100010001000080100280000000057eeff6d01150000000000000000100010001000100f0001ff9601b20040100f0001000b025300c7100f000101a802aa027c100f000102fb026503f6100f000102f402250413100f0001020802330318100f0001000c026f0092100f0001fe9b022ffe9a100f0001fe530203fe1d100f0007fe530203fe1d100f0001fe550205fe20100f0001fe5b0209fe2a100f0001fe640210fe3c100f0001fe740219fe57100f0001fe8b0224fe7d100f0001fead0230feb1100f0001fedc023dfef5100f0001ff1b024aff4d100f0001ff680254ffb6100f0001ffbf025c0029100f0001001402610099100f0001005b026600f4100f00010088026a012e100f00010093026e0141100f0001007d026e012c100f0001004e026500fc100f00010018025100c3100f0001ffe702330090100f0001ffc1020b0068100f0001ffa601dc004b100f0001ff9101a80034100f0001ff8201710022100f0001ff77013a0013100f0001ff6d011500000000000057ee0002ffbfffed02bc00000000100010001000100f00010054feb1ff12100f000101adfe00fd55100f0001030cfe5bfb96100f0001032aff03faf9100f000102e7ff5cfad6100f0001027dffb3fadf100f000102d9ffe8fb05100f00010373ffe3fb79100f00010391ffd9fbbe100f00070391ffd9fbbe100f00010390ffdafbbc100f0001038fffdbfbb5100f0001038bffdcfbab100f00010383ffddfb9d100f00010375ffddfb8d100f00010360ffdcfb7c100f00010342ffd8fb6c100f0001031dffd0fb5f100f000102f4ffc3fb57100f000102cfffaffb56100f000102b4ff92fb5e100f000102a6ff6afb71100f000102a1ff36fb8f100f0001029cfef9fbb9100f0001028bfeb7fbf5100f00010261fe79fc4a100f00010211fe48fcc3100f0001019bfe31fd5f100f00010116fe3efe08100f000100a5fe70fe9e100f00010055febcff13100f00010024ff1aff6c100f0001000bff7fffb3100f00010002ffbfffed0000000057ee0005ff8dffd8027f00000000100010001000080100280000000057ee00fafc4202250056fff60026100010001000080100280000000057ee000000000000ff41ff2effb0100010001000080100280000000057eefcdc0000fcdc00e3fe55005d100010001000080100280000000057ee003900000025000000000000100010001000100d0001fffe0016100d0001fffc000e100d0001fffb0008100d0001fffa0004100d0001fffa0003100d000ffffa0003100d0001fffa0004100d0001fffa0004100d0002fffa0006100d0001fffb0007100d0003fffb000a100d0001fffc000b100d0001fffc000d100d0001fffc000e100d0001fffd0010100d0002fffd0014100d0001fffe0015100d0002fffe0019100d0001ffff001b100d0001ffff001d100d0001000000250000000057ee00020000ffd8017600000000100010001000100f000100060028006b100f0001000e004200c2100f0001001800560109100f0001002100630139100f000100250067014c100f000c00250067014c100f000100240067014b100f0001002400660148100f0001002300650143100f000100220064013d100f0001002000620136100f0001001f0060012d100f0001001d005d0123100f0001001b005a0118100f000100190057010b100f00010017005300fe100f00010015004f00ef100f00010012004b00e0100f0002000e004100be100f0001000c003c00ac100f0001000a0036009a100f0001000800300087100f00010006002a0073100f000100050024005f100f00010004001d004b100f0001000300170037100f0001000200120027100f000100020000ffd80000000057ee0037fffffcf4002800000000100010001000080100280000000057eeffcaffca0017000000000000100010001000100f0001ffefffbfff8f100f0001000affbdff3e100f00010020ffbffefc100f0001002effc2fed0100f00010034ffc3febf100f000c0034ffc3febf100f00010034ffc3fec0100f00010033ffc3fec2100f00010031ffc3fec6100f00010030ffc2fecc100f0001002dffc2fed3100f0001002bffc1fedb100f00010028ffc0fee4100f00010024ffc0feef100f00010020ffbffefa100f0001001cffbfff07100f00010018ffbeff14100f00010013ffbeff22100f0001000effbdff31100f00010009ffbdff41100f0002fffdffbdff63100f0001fff7ffbeff75100f0001fff1ffbeff88100f0001ffebffbfff9a100f0001ffe5ffc0ffad100f0001ffdfffc1ffbf100f0001ffdaffc3ffcf100f0001ffcaffca00170000000057eefcdc0000fcdcff1dfe55005d100010001000080100280000000057eeffc700000025000000000000100010001000100d000100020016100d00010004000e100d000100050008100d000100060004100d000100060003100d000f00060003100d000100060004100d000100060004100d000200060006100d000100050007100d00030005000a100d00010004000b100d00010004000d100d00010004000e100d000100030010100d000200030014100d000100020015100d000200020019100d00010001001b100d00010001001d100d0001000000250000000057eefffe0009ffd8017600000000100010001000100f0001fffaffe1006b100f0001fff2ffc700c2100f0001ffe8ffb30108100f0001ffdfffa60139100f0001ffdcffa2014b100f000cffdcffa2014b100f0001ffdcffa2014a100f0001ffdcffa30147100f0001ffddffa40143100f0001ffdeffa5013d100f0001ffe0ffa70135100f0001ffe1ffa9012d100f0002ffe5ffaf0117100f0001ffe7ffb2010b100f0001ffe9ffb600fd100f0001ffecffba00ef100f0001ffeeffbe00df100f0001fff0ffc300cf100f0001fff2ffc800be100f0001fff4ffcd00ac100f0001fff6ffd3009a100f0001fff8ffd90087100f0001fffaffdf0073100f0001fffbffe5005f100f0001fffcffec004b100f0001fffdfff20037100f0001fffefff70027100f0001fffe0009ffd80000000057eeffd20001fcf4002800000000100010001000080100280000000057ee001d00420017000000000000100010001000100f0001fff7004dff8e100f0001ffdc004eff3d100f0001ffc6004cfefa100f0001ffb80049fecd100f0001ffb20048febc100f000cffb20048febc100f0001ffb20048febd100f0001ffb30048fec0100f0001ffb40049fec4100f0001ffb60049fec9100f0001ffb8004afed0100f0001ffbb004afed9100f0001ffbe004bfee2100f0001ffc2004cfeec100f0001ffc5004cfef8100f0001ffca004dff05100f0001ffce004eff12100f0002ffd8004eff30100f0001ffdd004fff40100f0001ffe3004fff51100f0001ffe9004eff62100f0001ffef004eff74100f0001fff5004dff87100f0001fffb004dff9a100f00010001004bffad100f00010007004affbf100f0001000c0049ffcf100f0001001d004200170000000057ee0000000000000000f90d00001000100010000801002800000000",
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
     "DrMundoAttacks.asm": "db57348ce11adf2edc7b617b5673f0cc9a92d4f0f1a1d9fd345024bd2c5affbb",
@@ -9687,11 +13450,12 @@
     "DrMundoGrabs.asm": "2b2bfe392d923c288f600f8bc6b43ddd30dac56afb8a1918ae60901ebffa6249",
     "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
     "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
-    "animation_sources.json": "491c2f8fc993a879969f37d7281cd24c3f1c8cd7ae1ee40928476e76db2ea1b5",
+    "animation_sources.json": "a0ffb4ad9ac817a04d21e8d155159de3e16319edeeec1b72b094c4e98ad0e428",
     "animations/BAIR.bin": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3",
     "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
     "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
     "animations/DAIR.bin": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+    "animations/DASH_ATTACK.bin": "cad88563e6690f157d0be58e5d4c65a24842c989a20a645d58fe1ac4c4fdbbc5",
     "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
     "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
     "animations/DSMASH.bin": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
@@ -9887,15 +13651,16 @@
     "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
     "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "classic-integration.json": "50bc7d475be7cb82a563241a44abc0fda153b4239e3916ab3d74a29a85c10585",
+    "classic-integration.json": "7048b1baccf7ac12d11668c69f7be2f8691234b7bd31782044f16173db59b6c4",
     "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
     "combat_data.asm": "385fe7a45ac521f77884b79032a74d487911173623e27fc2c98af5ee68471999",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
-    "drmundo.blend": "f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f",
+    "dash_data.asm": "d0a39dfa09b1bd9d55f643be3f8af5c0dd16381b1c57c5bd5a88f0826d393d35",
+    "drmundo.blend": "af09c714258da98f0cee0b8e17f5d2183af4a306916b948347277ad57957ad17",
     "grabs_data.asm": "95bd92fb83ab2eab1dc1b929c423f939b9ccd2e58c72b7e5eff1513b95cf41e3",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
-    "main.asm": "28d16f98400a62894e06c73afa0aab6a5474a62978e42edf913c77109af969e3",
+    "main.asm": "32f5b376ff23f42c87826bc8399a2924e79dd188cc56fb5a75f20128b9b9fd5c",
     "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
     "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
@@ -9929,7 +13694,7 @@
   "owned_shield_lookup_and_sectors": true,
   "source_body_hurtboxes": 11,
   "source_profile_original_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "classic_integration_sha256": "50bc7d475be7cb82a563241a44abc0fda153b4239e3916ab3d74a29a85c10585",
+  "classic_integration_sha256": "7048b1baccf7ac12d11668c69f7be2f8691234b7bd31782044f16173db59b6c4",
   "original197_preserved_except_declared_source_and_bindings": true,
   "declared_original197_changes": [
     "animation_sources.json",
@@ -9956,6 +13721,17 @@
   },
   "original223_preserved_except_declared_source_and_bindings": true,
   "declared_original223_changes": [
+    "animation_sources.json",
+    "classic-integration.json",
+    "drmundo.blend",
+    "main.asm",
+    "source-manifest.json"
+  ],
+  "dash_binding_reference": {
+    "main.asm": "// Actual Riot source model with owned bonesaw/medicine Actions and specials.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./inherited_bank.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./cleaver_visual.asm\"\r\ninclude \"./DrMundoSpecials.asm\"\r\ninclude \"./DrMundoRecovery.asm\"\r\ninclude \"./DrMundoAttacks.asm\"\r\ninclude \"./DrMundoCombat.asm\"\r\ninclude \"./DrMundoGrabs.asm\"\r\nCharacter.edit_action_parameters(DRMUNDO, Action.Idle, File.DRMUNDO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(DRMUNDO, 0xE4, File.DRMUNDO_ANIM_BONESAW_GROUND, DrMundoSpecials.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(DRMUNDO, 0xE5, File.DRMUNDO_ANIM_BONESAW_AIR, DrMundoSpecials.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(DRMUNDO, 0xE6, File.DRMUNDO_ANIM_DOSAGE_GROUND, DrMundoSpecials.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(DRMUNDO, 0xE7, File.DRMUNDO_ANIM_DOSAGE_AIR, DrMundoSpecials.empty_moveset, 0x1)\r\nCharacter.edit_action(DRMUNDO, 0xE4, 0x12, DrMundoSpecials.throw_main_, 0, DrMundoSpecials.physics_, DrMundoSpecials.collision_)\r\nCharacter.edit_action(DRMUNDO, 0xE5, 0x12, DrMundoSpecials.throw_main_, 0, DrMundoSpecials.physics_, DrMundoSpecials.collision_)\r\nCharacter.edit_action(DRMUNDO, 0xE6, 0x12, DrMundoSpecials.dosage_main_, 0, DrMundoSpecials.physics_, DrMundoSpecials.collision_)\r\nCharacter.edit_action(DRMUNDO, 0xE7, 0x12, DrMundoSpecials.dosage_main_, 0, DrMundoSpecials.physics_, DrMundoSpecials.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.DRMUNDO, 4)\r\ndw DrMundoSpecials.throw_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.DRMUNDO, 4)\r\ndw DrMundoSpecials.throw_air_\r\nOS.patch_end()\r\nCharacter.table_patch_start(ground_dsp, Character.id.DRMUNDO, 4)\r\ndw DrMundoSpecials.dosage_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_dsp, Character.id.DRMUNDO, 4)\r\ndw DrMundoSpecials.dosage_air_\r\nOS.patch_end()\r\n// Preserve a neutral generic name placeholder and mute the inherited crowd chant.\r\nCharacter.table_patch_start(crowd_chant_fgm, Character.id.DRMUNDO, 0x2)\r\ndh 0x02B7\r\nOS.patch_end()\r\n",
+    "animation_sources.json": "{\r\n  \"schema\": \"drmundo-animation-sources-v2\",\r\n  \"gameplay\": {\r\n    \"mode\": \"Thirty-one prior owned clips/159 calibrated bank preserved; four original free-left-hand grab/throw clips extend classic source; live acceptance pending.\",\r\n    \"custom_action_overrides\": {\r\n      \"Neutral B ground/air\": \"DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46\",\r\n      \"Down B ground/air\": \"DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150\",\r\n      \"Idle\": \"DRMUNDO_IDLE; original breathing96tick loop\",\r\n      \"Up B ground/air\": \"Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim\",\r\n      \"A jabs/tilts\": \"Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim\",\r\n      \"smashes/aerials/landings\": \"Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim\",\r\n      \"Grab/Pull/ForwardThrow/BackThrow\": \"Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim\"\r\n    },\r\n    \"source_game_animations_imported\": false\r\n  },\r\n  \"authored_source_actions\": {\r\n    \"MUNDO_ARTICULATION_CHECK\": {\r\n      \"purpose\": \"offline native rig diagnostic only\",\r\n      \"installed_as_gameplay_animation\": false\r\n    }\r\n  },\r\n  \"signature_identity_targets\": {\r\n    \"infected_bonesaw_cleaver_projectile\": \"implemented offline; physical actual-source bonesaw, normal hitstun, no separate movement slow yet; manual acceptance pending\",\r\n    \"maximum_dosage_regeneration\": \"implemented offline; vulnerable channel removes up to5percent, never below0; manual acceptance pending\",\r\n    \"mad_physician_acting_and_taunt\": \"pending\",\r\n    \"official_reference\": \"https://www.leagueoflegends.com/en-au/champions/drmundo/\"\r\n  },\r\n  \"bindings\": {\r\n    \"IDLE\": {\r\n      \"action\": \"DRMUNDO_IDLE\",\r\n      \"loop\": true\r\n    },\r\n    \"BONESAW_GROUND\": {\r\n      \"action\": \"DRMUNDO_BONESAW_GROUND\",\r\n      \"loop\": false\r\n    },\r\n    \"BONESAW_AIR\": {\r\n      \"action\": \"DRMUNDO_BONESAW_AIR\",\r\n      \"loop\": false\r\n    },\r\n    \"DOSAGE_GROUND\": {\r\n      \"action\": \"DRMUNDO_DOSAGE_GROUND\",\r\n      \"loop\": false\r\n    },\r\n    \"DOSAGE_AIR\": {\r\n      \"action\": \"DRMUNDO_DOSAGE_AIR\",\r\n      \"loop\": false\r\n    },\r\n    \"USP_GROUND\": {\r\n      \"action\": \"DRMUNDO_USP_GROUND\",\r\n      \"loop\": false\r\n    },\r\n    \"USP_AIR\": {\r\n      \"action\": \"DRMUNDO_USP_AIR\",\r\n      \"loop\": false\r\n    },\r\n    \"FALL_SPECIAL\": {\r\n      \"action\": \"DRMUNDO_FALL_SPECIAL\",\r\n      \"loop\": true\r\n    },\r\n    \"LANDING_SPECIAL\": {\r\n      \"action\": \"DRMUNDO_LANDING_SPECIAL\",\r\n      \"loop\": false\r\n    },\r\n    \"JAB_1\": {\r\n      \"action\": \"DRMUNDO_JAB_1\",\r\n      \"loop\": false\r\n    },\r\n    \"JAB_2\": {\r\n      \"action\": \"DRMUNDO_JAB_2\",\r\n      \"loop\": false\r\n    },\r\n    \"FTILT_HIGH\": {\r\n      \"action\": \"DRMUNDO_FTILT_HIGH\",\r\n      \"loop\": false\r\n    },\r\n    \"FTILT\": {\r\n      \"action\": \"DRMUNDO_FTILT\",\r\n      \"loop\": false\r\n    },\r\n    \"FTILT_LOW\": {\r\n      \"action\": \"DRMUNDO_FTILT_LOW\",\r\n      \"loop\": false\r\n    },\r\n    \"UTILT\": {\r\n      \"action\": \"DRMUNDO_UTILT\",\r\n      \"loop\": false\r\n    },\r\n    \"DTILT\": {\r\n      \"action\": \"DRMUNDO_DTILT\",\r\n      \"loop\": false\r\n    },\r\n    \"FSMASH_HIGH\": {\r\n      \"action\": \"DRMUNDO_FSMASH_HIGH\",\r\n      \"loop\": false\r\n    },\r\n    \"FSMASH\": {\r\n      \"action\": \"DRMUNDO_FSMASH\",\r\n      \"loop\": false\r\n    },\r\n    \"FSMASH_LOW\": {\r\n      \"action\": \"DRMUNDO_FSMASH_LOW\",\r\n      \"loop\": false\r\n    },\r\n    \"USMASH\": {\r\n      \"action\": \"DRMUNDO_USMASH\",\r\n      \"loop\": false\r\n    },\r\n    \"DSMASH\": {\r\n      \"action\": \"DRMUNDO_DSMASH\",\r\n      \"loop\": false\r\n    },\r\n    \"NAIR\": {\r\n      \"action\": \"DRMUNDO_NAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"FAIR\": {\r\n      \"action\": \"DRMUNDO_FAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"BAIR\": {\r\n      \"action\": \"DRMUNDO_BAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"UAIR\": {\r\n      \"action\": \"DRMUNDO_UAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"DAIR\": {\r\n      \"action\": \"DRMUNDO_DAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"LANDING_NAIR\": {\r\n      \"action\": \"DRMUNDO_LANDING_NAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"LANDING_FAIR\": {\r\n      \"action\": \"DRMUNDO_LANDING_FAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"LANDING_BAIR\": {\r\n      \"action\": \"DRMUNDO_LANDING_BAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"LANDING_UAIR\": {\r\n      \"action\": \"DRMUNDO_LANDING_UAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"LANDING_DAIR\": {\r\n      \"action\": \"DRMUNDO_LANDING_DAIR\",\r\n      \"loop\": false\r\n    },\r\n    \"GRAB\": {\r\n      \"action\": \"DRMUNDO_GRAB\",\r\n      \"loop\": false\r\n    },\r\n    \"GRAB_PULL\": {\r\n      \"action\": \"DRMUNDO_GRAB_PULL\",\r\n      \"loop\": false\r\n    },\r\n    \"THROW_F\": {\r\n      \"action\": \"DRMUNDO_THROW_F\",\r\n      \"loop\": false\r\n    },\r\n    \"THROW_B\": {\r\n      \"action\": \"DRMUNDO_THROW_B\",\r\n      \"loop\": false\r\n    }\r\n  },\r\n  \"inherited_retarget\": {\r\n    \"assets\": 159,\r\n    \"motion_resources\": 152,\r\n    \"menu_only_resources\": 7,\r\n    \"report\": \"native-bank-report.json\",\r\n    \"hidden_control_blobs_preserved\": true\r\n  }\r\n}\r\n"
+  },
+  "declared_original229_changes": [
     "animation_sources.json",
     "classic-integration.json",
     "drmundo.blend",
