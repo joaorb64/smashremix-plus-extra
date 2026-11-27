@@ -1,6 +1,13 @@
 # Dr. Mundo validation
 
-## Physical cleaver smashes/aerials/landings — source candidate
+## Physical cleaver smashes/aerials/landings — current captured checkpoint
+
+Current matched set:31owned native clips/32editable source Actions/223managed
+files. Capture `artifacts/drmundo/builds/20261127-013326-685563/` passes all65
+unique checks (35data+30native),194processed resources/190registered animations/
+214routes, measured51488byte animation heap and native boot/CRC. All15full
+source GIFs/281frames and32source+32packed contacts are reviewed. Canonical
+repeat reproduces all223files RAW exact. Live gameplay remains unobserved.
 
 This pass extends accepted A checkpoint`184294c`, protecting all206managed
 files/17source Actions/16native clips, the actual classic11.11 no-back-syringe
@@ -26,10 +33,10 @@ packed/unused-ID/rest/17old Action and16old BIN guards. All206baseline files
 remain protected;15new editable Actions and their saved native bytes agree.
 Both source contact views/all32images are reviewed: cleaver height families,
 up/down blade orientation and finite grounded poses read clearly. Source is
-actor-only; travel/victim/gameplay are omitted. Full15source movies, actual
+actor-only; travel/victim/gameplay are omitted. Subsequent full15source movies, actual
 packed5295face contact/hurt/floor/directional/source-parity proof, full matched
 223file export, fresh compiled capture/resources/routes/heap/boot and portable
-repeat remain pending. No candidate has been installed by this source author.
+repeat gates are recorded below. This source author never installed a candidate.
 
 First strict stage `exports/20261127-005748-411925/package/` stopped honestly
 on left-fist hurt coverage. All escapes are engine9 forearm.L/child10 fist:
@@ -78,8 +85,8 @@ Saved/reloaded all31native clips are byte-exact v2. Only six scalar Euler key
 values at the two stated right-wrist recovery frames change; every other curve/
 key value, v2 left-wrist fit, all five landing motions and old206/17/16source/
 export set remain exact. `combat-v3/authoring.json` pins the read-only audit
-SHA and records the precise.059187/.052120degree changes. Fresh strict stage
-and final v3 visual review are pending; no canonical package change is made.
+SHA and records the precise.059187/.052120degree changes. Its later strict stage
+and final v3 visual review pass below; this derivative never modified canonical.
 
 Strict fresh v3 stage now passes44.9seconds:
 `artifacts/drmundo/exports/20261127-011807-186907/package/`,223managed files/
@@ -92,14 +99,83 @@ source/include/binding/provenance overlays, old16clips and159bank/214routes stay
 strict. Cleaver engine16 covers317hand/weapon faces/radius276; fist engine10
 covers261faces/radius99; belly engine6 covers1036faces/radius293. Full source
 movies/final v3 contacts, actual packed32contact views, native build/callbacks/
-resource/heap/boot and canonical portability remain pending before acceptance.
+resource/heap/boot and canonical portability were separate later gates below.
 
-Light discovery currently passes33data checks with32skips before installation
-(two new installed-data checks and30native checks). Expected final inventory
-is65unique=35data+30native, adding3data/six actual parser/charge/landing/lifecycle
-cases to the existing56. Prepared tests are not reported captured passes.
+Final v3 source32front/side contacts and all32actual packed contact views are
+now reviewed and accepted; height families, rear/up/down motion and unchanged
+classic art read clearly. Packed proof under011807/native-combat-review pins
+5295actual faces/16source texture payloads and read-only source/model identities.
+Source helpers/diagnosis were checkpointed at`b685667`. All15complete source
+movies, all281rendered frames/full sheets and all15actual encoded GIFs have now
+been reviewed and accepted. These retain actor-only/world-omitted labels,
+exact60fps source timing and fixed whole-group/evaluated-vertex framing
+(minimum39.99985pixels against the unchanged20pixel gate). Source
+movie records/receipts are under `artifacts/drmundo/combat/combat-v3/`;32source
+contacts and32actual packed contacts remain pinned to that same final source.
 
-## Original heavy-punch/cleaver A group — current captured checkpoint
+The011807matched set is now installed RAW exact:223managed files,31owned native
+clips/32editable source Actions, plus the exact159inherited assets/214routes.
+All206prior identities remain protected except the five declared saved-source,
+include/binding/provenance overlays. The new contribution is15native clips,
+`combat_data.asm` and generated `DrMundoCombat.asm`; old signature/recovery/A
+code, actual model/profile/shader/unusedIDs, shield and eleven hurtboxes remain
+unchanged. The direct scoped build/captured verification passes as recorded
+below. Package/README/runtime remain RAW exact to the frozen captured inputs.
+Canonical-only223file repeat now passes:
+`artifacts/drmundo/exports/20261127-013805-818335/root-portable-proof.json`
+proves all223managed files RAW exact across the reviewed011807stage, repeat
+and installed package, without a source/runtime override or metadata rebase.
+
+Fresh capture `builds/20261127-013326-685563/` assembled and passed35data checks
+(30native skipped during discovery), prior13signature checks (3repeated data/
+10native),10recovery and4A callbacks. First new combat fixture95fd5bcd passed
+five of six cases; the last case directly called an unregistered legacy
+`DrMundoSpecials.cleanup_` after aerial interruption. It cleared the shared
+word`FP+0x180` (actual changed byte`FP+0x183`,100→0), while `FP+0xA0C` was0.
+No production dispatch path for that artificial call was established.
+
+`cleanup-dispatch-diagnostic-v2.json` executes the actual pinned native NEWstatus
+store`800E6F9C` and proc_status dispatcher`800E74B4..74D0`. The old registered
+cleanup clears its30and callback pointer before the new aerial initializes100;
+a second NULL dispatcher leaves all`0xC00`fighter bytes exact. The first probe
+stopped at74CC, which the actual BEQL(NULL) skips; its retained fault was an
+incorrect probe boundary into unrelated stats/resource code. The corrected
+common stop74D0 preserves both real paths. These diagnostic corrections change
+no protected runtime or ROM.
+
+Corrected fixturee5f6dd1c keeps every other case and all10attack interruption/
+HIT-reset/stale-main full-byte guards, replacing the artificial private cleanup
+call with real registered cleanup/new-parser/NULL-dispatch controls for all five
+aerials. First fixture/copy95fd, original5/6log and both probe attempts remain
+retained. Its six-case rerun on the same immutable ROM passes in14.127seconds:
+`combat-callbacks-corrected.{stdout,stderr}.log`. This is a fixture protocol
+correction, with no gameplay fix, runtime change or relaxed damage/hurt/landing
+assertion. Accepted fixture SHA-256:
+`e5f6dd1cd166ec1798c4d5626ef229687d3c999d2040f95d5ad8f8d1df6c06a2`.
+
+Final count is65unique=35data+30native, adding3data/six actual parser/charge/
+landing/lifecycle cases to the existing56. Discovery passes35data/30captured
+skips; separate callback logs pass10signature native+10recovery+4A+6combat.
+The signature log repeats3data checks, counted once overall.
+
+Exact candidate: `013326-685563/DrMundo-bonesaw-dosage.z64`, fighter`0x4D`:
+
+- ROM SHA-256`1906dea2ef5cd05d5cbb2597c749934900e70197a9855edc9c9e8d6172f63a44`.
+- Symbols SHA-256`712fd76916ac8fb7523abb0f0717fda106eae334a850499707896e476046ae3b`.
+- CRC`055AA83E /799C9FA2`; source manifest SHA-256
+  `568b8877746d134f8812fad095f7b8f85c2d482e75cc94e1cb6953edaf932b79`.
+- Actual resource/214route proof:`classic-runtime.json`; heap51488byte proof:
+  `animation-heap.json`; native boot proof:`boot-verification.json` in that
+  same capture. All190registered clips include159inherited+31owned; all194
+  processed resources match the frozen processed package exactly.
+
+Manual acceptance remains separate: charged option on/off, both facings/Size,
+cleaver/body versus rear-fist contact, down-air direction, both sweep windows,
+early/active/late aerial landings, interruptions/KO and preserved cleaver/
+regeneration/recovery interactions. Source movies omit world travel and no
+emulator observation is claimed. Further grabs/motion/presentation remain work.
+
+## Preserved heavy-punch/cleaver A checkpoint
 
 This pass extends the197file `73de32d` recovery/runtime-ledger checkpoint.
 It preserves the exact classic11.11 no-back-syringe body, calibrated profile,

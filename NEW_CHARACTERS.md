@@ -128,8 +128,12 @@ may proceed in parallel while heavy programs take turns.
   The first custom A group is installed: finite left punch/cleaver jab chain,
   three forward cleaver heights and up/down tilts, sixteen owned clips total.
   Full source/packed review,56 unique checks,179 resources/214 routes, native
-  heap and boot/CRC pass. Smashes/aerials/landings, throws, acting/presentation
-  and manual gameplay remain subsequent passes.
+  heap and boot/CRC pass. Fifteen physical cleaver/fist smashes, aerials and
+  finite landings now bring the set to31 owned clips. All281 source frames,
+  fifteen encoded GIFs and32 source+32 actual packed contact views are reviewed.
+  Capture013326-685563 passes65 unique checks,194 resources/214 routes, native
+  heap and boot/CRC. The223-file canonical-only export reproduces raw-exact.
+  Throws, dash/major motion, acting/presentation and manual gameplay remain.
 
 ### Dennis Rodman — NBA Hangtime
 

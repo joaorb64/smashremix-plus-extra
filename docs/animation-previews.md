@@ -98,6 +98,25 @@ sole/floor checks pass. Rejected purged-material, floor and cropped-palm drafts
 remain local evidence. The matched set is installed at592f3b4;38 captured checks,
 12 resources/Freeze and boot/CRC pass separately. Live gameplay remains manual.
 
+## Classic Mundo combat
+
+The installed physical combat group has
+[high cleaver smash](../artifacts/drmundo/combat/combat-v3/mundo-fsmash-high-side.gif),
+[front/rear down smash](../artifacts/drmundo/combat/combat-v3/mundo-dsmash-side.gif),
+[forward aerial](../artifacts/drmundo/combat/combat-v3/mundo-fair-side.gif) and
+[downward blade aerial](../artifacts/drmundo/combat/combat-v3/mundo-dair-side.gif).
+All fifteen clips, including the five landing braces, are beside them. All281
+source frames/fifteen encoded GIFs and32 source+32 actual packed contact views
+were reviewed. Strict5295-face source/native parity, real weapon/fist contact,
+unchanged eleven hurtboxes, floor and physical direction checks pass.
+
+The matched31-clip capture013326-685563 separately passes65 unique checks,
+194 resources/214 routes, the native animation heap and boot/CRC. An original
+fixture invoked an unregistered cleanup directly; the retained counterexample
+and actual native dispatcher controls establish the corrected test order on the
+same immutable ROM. Original body/profile/sixteen clips/runtime remain exact.
+These are actor-animation renders; live gameplay remains manual.
+
 ## Classic Mundo physical recovery
 
 The newer first A group is shown in

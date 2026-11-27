@@ -631,11 +631,11 @@
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
-    "main.asm": "d68c906e56de163b4ee1ed70b3d20059d5b5772cfcbf846a0224788665319e5d",
+    "main.asm": "04bc389f04af4e076534348f8cd929abcbe29154d869d2c7d7c9e00822ff1d81",
     "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
-    "animation_sources.json": "c6ebe9ce3cc1475a803ac1ee27a8f00857facc30b662a0cf222e6e23f4f2da6c"
+    "animation_sources.json": "9ba092d41d9a8372d5d6adeb315231ec19fa1d6d316aff7fb4af3f77c3547e41"
   },
   "geometry_default_size_policy": "Bake existingFTAttributes.size once into WP geometry/bounds; local hand muzzle remains unscaled; native WP scale1",
   "native_ids_hierarchy_setup_attachments_preserved": true,
@@ -672,6 +672,32 @@
       "FTILT_LOW",
       "UTILT",
       "DTILT"
+    ]
+  },
+  "combat_overlay": {
+    "original_carried_hashes": {
+      "main.asm": "0fc9a321245a4fca8bf3f466a5605057a9ef3531e2d132ff6cbcb3fe87d8831e",
+      "animation_sources.json": "c6ebe9ce3cc1475a803ac1ee27a8f00857facc30b662a0cf222e6e23f4f2da6c"
+    },
+    "preserved_159_bank": true,
+    "preserved_shield_and_eleven_hurtboxes": true,
+    "preserved_sixteen_owned_clips": true,
+    "deliberate_motion_overrides": [
+      "FSMASH_HIGH",
+      "FSMASH",
+      "FSMASH_LOW",
+      "USMASH",
+      "DSMASH",
+      "NAIR",
+      "FAIR",
+      "BAIR",
+      "UAIR",
+      "DAIR",
+      "LANDING_NAIR",
+      "LANDING_FAIR",
+      "LANDING_BAIR",
+      "LANDING_UAIR",
+      "LANDING_DAIR"
     ]
   }
 }

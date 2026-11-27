@@ -36,12 +36,16 @@ def finalize(stage):
     if manifest.get('own_attacks'):
         from scripts.drmundo.attacks_stage import overlay
         overlay(stage,manifest,record)
+    if manifest.get('own_combat'):
+        from scripts.drmundo.combat_stage import overlay
+        overlay(stage,manifest,record,Path(__file__).resolve().parents[2]/'extra_characters/DrMundo')
     (stage/'classic-integration.json').write_text(json.dumps(record,indent=2)+'\n')
     names=set(manifest['generated_files'])
     manifest.update(schema='drmundo-classic-recovery-source-v1',own_recovery=True,original191_preserved_except_declared_source_and_bindings=True,
         declared_original191_changes=sorted(CHANGED_BASELINE),classic_integration_sha256=digest(stage/'classic-integration.json'))
     manifest['generated_files']={n:artifact_digest(n,(stage/n).read_bytes())for n in sorted(names)}
     if manifest.get('own_attacks'):manifest['schema']='drmundo-classic-recovery-attacks-source-v1'
+    if manifest.get('own_combat'):manifest['schema']='drmundo-classic-combat-source-v1'
     (stage/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     expected=(*sorted(names),'source-manifest.json')
     (stage/'report.json').write_text(json.dumps(dict(**manifest,files={n:dict(bytes=(stage/n).stat().st_size,sha256=digest(stage/n))for n in expected}),indent=2)+'\n')
@@ -53,7 +57,7 @@ def validate(stage):
     report=json.loads((stage/'report.json').read_text());manifest=json.loads((stage/'source-manifest.json').read_text())
     if not manifest.get('own_recovery'):raise ValueError('Reviewed recovery stage required')
     if set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:raise ValueError('Incomplete recovery matched set')
-    if len(report['files'])!=(206 if manifest.get('own_attacks')else 197) or RUNTIME not in report['files']:raise ValueError('Expected complete197 recovery or206 A matched ledger')
+    if len(report['files'])!=(223 if manifest.get('own_combat')else 206 if manifest.get('own_attacks')else 197) or RUNTIME not in report['files']:raise ValueError('Expected complete197/206/223 matched ledger')
     validate_identity(stage/RUNTIME,manifest.get('recovery_runtime_reference',{}))
     for name,entry in report['files'].items():
         if (stage/name).stat().st_size!=entry['bytes']or digest(stage/name)!=entry['sha256']:raise ValueError('Tampered recovery stage: '+name)
@@ -65,5 +69,8 @@ def validate(stage):
     if geometry['maximum_contact_outside_native']>0 or geometry['maximum_body_hurtbox_outside_native']>0 or geometry['maximum_sole_height_delta_native']>2 or geometry['minimum_body_floor_delta_native']< -2 or geometry['peak_cleaver_above_head_native']<50:raise ValueError('Strict actual packed recovery proof failed')
     if manifest.get('own_attacks'):
         from scripts.drmundo.attacks_stage import guard
+        guard(stage,manifest)
+    if manifest.get('own_combat'):
+        from scripts.drmundo.combat_stage import guard
         guard(stage,manifest)
     return report

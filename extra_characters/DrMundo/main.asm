@@ -6,6 +6,7 @@ include "./cleaver_visual.asm"
 include "./DrMundoSpecials.asm"
 include "./DrMundoRecovery.asm"
 include "./DrMundoAttacks.asm"
+include "./DrMundoCombat.asm"
 Character.edit_action_parameters(DRMUNDO, Action.Idle, File.DRMUNDO_ANIM_IDLE, -1, 0x1)
 Character.edit_action_parameters(DRMUNDO, 0xE4, File.DRMUNDO_ANIM_BONESAW_GROUND, DrMundoSpecials.empty_moveset, 0x1)
 Character.edit_action_parameters(DRMUNDO, 0xE5, File.DRMUNDO_ANIM_BONESAW_AIR, DrMundoSpecials.empty_moveset, 0x1)

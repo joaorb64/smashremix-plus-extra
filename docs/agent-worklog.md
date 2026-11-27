@@ -27,23 +27,25 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Previews are shown; the art option is tentative. Next: separate native prop
   resource, actor buffers, display/TopN/state preservation, timing and cleanup.
   Preserve the menu Entry binding and current working fighter. No descendants.
-- `/root/mundo` owns classic DrMundo's fifteen-clip combat pass after SubZero
-  checkpoint651c7ba. Source checkpoint `b685667` preserves the5295-triangle body,
-  profile, original16 clips/17 Actions/206 files,159-bank,214 routes,11 hurtboxes
-  and shield/runtime. V1 failed left-hand hurt coverage; V2 changes only new
-  left-hand rotations and passes that coverage. V2 failed the2-native parity
-  limit at only two post-hit right-wrist frames. V3 changes six source scalar
-  keys at FAIR22/FSMASH_LOW27 by.059/.052degrees while retaining all31 native
-  clip bytes exactly. Saved source69691e47c268a61debb74294b0f215ef7a771f6582c29257c8962a2959a47b71.
-  Strict stage `artifacts/drmundo/exports/20261127-011807-186907/package` passes:
-  223 files/31 clips,8205 parity rows max1.948684635, hurt margin1.4271095,
-  contact margin2.115003 and floor/sole delta.425064. All32 source and32 actual
-  packed contact views plus all ten complete smash/aerial source movies are
-  reviewed. Five full landing movies are rendering in root session74570;
-  then review, install the complete matched set, direct scoped build,65 unique
-  checks(35data/30native),194-resource/heap/boot proof and canonical portable
-  reproduction. Canonical package remains qualified16 clips at184294c until
-  installation. The worker prepares character-only acceptance/integration.
+- `/root/mundo` has finished classic DrMundo's fifteen-clip combat pass and is
+  ready for the Scorpion dash/major-motion slot after the parent's checkpoint.
+  Installed223 files/31 native clips/32 Actions preserve the5295-triangle body,
+  profile, all16 original clips,159-bank,214 routes, shield and11 hurtboxes.
+  Source69691e47 and strict stage011807-186907 pass; V1 hurt/V2 two-key parity
+  counterexamples remain. V3 changes two tiny source wrist keys while retaining
+  all31 native clip bytes from V2. All281 full source frames/fifteen encoded GIFs
+  and32 source+32 actual packed contacts are reviewed. Capture013326-685563 ROM
+  1906dea2ef5cd05d5cbb2597c749934900e70197a9855edc9c9e8d6172f63a44,
+  symbols712fd76916ac8fb7523abb0f0717fda106eae334a850499707896e476046ae3b,
+  fighter4D, CRC055AA83E/799C9FA2 passes65 unique(35data/30native),194 resources,
+  214 routes, actual51488-byte heap and boot. First combat fixture95fd failed
+  one case by directly calling unregistered cleanup(A0C0); actual native NEWstatus
+  store/registered dispatcher order proves old cleanup precedes new aerial init.
+  Corrected fixturee5f6 passes6/6 on the same ROM; original failure/helper and
+  first branch-boundary diagnostic error are retained. No runtime/source changes.
+  Canonical-only013805-818335 reproduces all223 RAW files exactly, no metadata
+  exceptions. Root identities/qualification receipts are saved. Further Mundo
+  throws, dash/motion and presentation remain actionable after other queue work.
 - Gengar's upward Lick target/punch slot and Boris's kick slot remain ambiguous.
   Their missing choices and manual gameplay do not block independent work.
   Scorpion/SubZero dash attacks, major motion and presentation remain actionable;
@@ -52,6 +54,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 ## Latest stable checkpoints
 
+- **Mundo combat capture013326-685563:**31 owned clips/32 source Actions,
+  all original16/body/profile/runtime preserved. Full281-frame/fifteen-GIF and
+  source/packed contact review pass. All65 unique checks,194 resources/214 routes,
+  native51488-byte heap/boot/CRC pass on ROM1906dea2 (fighter4D,
+  CRC055AA83E/799C9FA2). First5/6 fixture failure and actual dispatcher correction
+  remain preserved; corrected6/6 uses the same ROM. Canonical223-file raw portable
+  proof passes. [Validation](drmundo-validation.md). Further kit/motion follows.
 - **Sub-Zero native grabs `651c7ba`:**35clips, prior31/source/body/rig/
   profile/ice/kit exact. Source89a57c3 and all16source+16packed contacts/61source+
   61packed fullframes/eight encodedGIFs reviewed. Capture003155-541397 passes

@@ -1,13 +1,14 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Nine prior owned clips/159 calibrated bank preserved; seven original A clips extend classic source; live acceptance pending.",
+    "mode": "Sixteen prior owned clips/159 calibrated bank preserved; fifteen original combat clips extend classic source; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
       "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
       "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim",
-      "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim"
+      "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
+      "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim"
     },
     "source_game_animations_imported": false
   },
@@ -86,6 +87,66 @@
     },
     "DTILT": {
       "action": "DRMUNDO_DTILT",
+      "loop": false
+    },
+    "FSMASH_HIGH": {
+      "action": "DRMUNDO_FSMASH_HIGH",
+      "loop": false
+    },
+    "FSMASH": {
+      "action": "DRMUNDO_FSMASH",
+      "loop": false
+    },
+    "FSMASH_LOW": {
+      "action": "DRMUNDO_FSMASH_LOW",
+      "loop": false
+    },
+    "USMASH": {
+      "action": "DRMUNDO_USMASH",
+      "loop": false
+    },
+    "DSMASH": {
+      "action": "DRMUNDO_DSMASH",
+      "loop": false
+    },
+    "NAIR": {
+      "action": "DRMUNDO_NAIR",
+      "loop": false
+    },
+    "FAIR": {
+      "action": "DRMUNDO_FAIR",
+      "loop": false
+    },
+    "BAIR": {
+      "action": "DRMUNDO_BAIR",
+      "loop": false
+    },
+    "UAIR": {
+      "action": "DRMUNDO_UAIR",
+      "loop": false
+    },
+    "DAIR": {
+      "action": "DRMUNDO_DAIR",
+      "loop": false
+    },
+    "LANDING_NAIR": {
+      "action": "DRMUNDO_LANDING_NAIR",
+      "loop": false
+    },
+    "LANDING_FAIR": {
+      "action": "DRMUNDO_LANDING_FAIR",
+      "loop": false
+    },
+    "LANDING_BAIR": {
+      "action": "DRMUNDO_LANDING_BAIR",
+      "loop": false
+    },
+    "LANDING_UAIR": {
+      "action": "DRMUNDO_LANDING_UAIR",
+      "loop": false
+    },
+    "LANDING_DAIR": {
+      "action": "DRMUNDO_LANDING_DAIR",
       "loop": false
     }
   },

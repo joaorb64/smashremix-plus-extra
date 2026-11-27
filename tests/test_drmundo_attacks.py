@@ -22,7 +22,7 @@ class MundoAttackDataTests(unittest.TestCase):
     def test_installed_A_group_preserves197_baseline_and_native_geometry(self):
         package=Path(__file__).resolve().parents[1]/'extra_characters/DrMundo';m=json.loads((package/'source-manifest.json').read_text())
         if not m.get('own_attacks'):self.skipTest('Reviewed A matched stage not installed')
-        self.assertEqual(len(m['generated_files'])+1,206);self.assertEqual(len(m['animations']),16);guard(package,m)
+        self.assertEqual(len(m['generated_files'])+1,223 if m.get('own_combat')else 206);self.assertEqual(len(m['animations']),31 if m.get('own_combat')else 16);guard(package,m)
         self.assertEqual(len(m['attack_authoring']['original_pose_markers']),10);self.assertTrue(m['attack_authoring']['original_ten_actions_and_art_exact'])
 
     def test_enabling_inherited_third_jab_rejects_the_matched_A_stage(self):
