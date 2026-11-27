@@ -128,10 +128,12 @@ def verify(rom_path,symbol_path,package):
     dash=bool(manifest.get('own_dash'))
     major_motions=bool(manifest.get('own_major_motions'))
     air_motions=bool(manifest.get('own_air_motions'))
+    taunt=bool(manifest.get('own_taunt'))
     if air_motions:
         from scripts.drmundo.air_stage import outer_guard
         outer_guard(package,manifest)
     expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())|(set(COMBAT)if combat else set())|(set(GRABS)if grabs else set())|({'DASH_ATTACK'}if dash else set())|(set(GROUND_MOTIONS)if major_motions else set())|(set(AIR_MOTIONS)if air_motions else set())
+    if taunt:expected_names.add('TAUNT')
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -162,6 +164,7 @@ def verify(rom_path,symbol_path,package):
     if dash:owned_actions.append((0xC0,'DASH_ATTACK'))
     if major_motions:owned_actions.extend((manifest['motion_authoring']['motion_tuning'][slot]['action'],slot)for slot in GROUND_MOTIONS)
     if air_motions:owned_actions.extend((action,slot)for slot in AIR_MOTIONS for action in manifest['air_authoring']['motion_tuning'][slot]['native_actions'])
+    if taunt:owned_actions.append((0xBD,'TAUNT'))
     for action,name in owned_actions:
         offset=0xa45d8+action*20 if action<0xdc else old.offset(captain_action)+(action-0xdc)*20
         parameter=struct.unpack_from('>H',original,offset)[0]>>6;own[parameter]=name
@@ -178,8 +181,12 @@ def verify(rom_path,symbol_path,package):
             expected_flags=0x40000001 if name=='DASH_ATTACK'else 0x10000001 if name in GRABS else 1;expected_command=(labels['DrMundoDashData.dash_attack']if name=='DASH_ATTACK'else labels['DrMundoGrabsData.'+name.lower()]if name in GRABS else labels['DrMundoCombatData.'+name.lower()]if name in COMBAT else labels['DrMundoAttacksData.'+name.lower()]if name in ATTACKS else labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'or name in GROUND_MOTIONS else labels['DrMundoSpecials.empty_moveset'])
             if name in AIR_MOTIONS:
                 expected_flags=manifest['air_authoring']['motion_tuning'][name]['native_flags'];expected_command=route['command']
+            if name=='TAUNT':expected_command=labels['DrMundoTaunt.taunt']
         else:expected_flags=route['flags'];expected_command=route['command']
         if (command,flags)!=(expected_command,expected_flags):raise ValueError('Native animation commands/format/hidden flags changed: '+str(route))
+        if name=='TAUNT':
+            from scripts.drmundo.taunt_moves import EVENT_WORDS,CALLBACKS
+            if tuple(rom.word(command+i*4) for i in range(3))!=EVENT_WORDS or tuple(rom.word(0x80128DD8+0xBD*20+i*4) for i in range(1,5))!=CALLBACKS:raise ValueError('Actual quiet taunt words/common callbacks differ')
         routes.append(dict(kind=route['kind'],index=route['index'],compiled_resource=resource,source_resource=route['resource'],owned_override=name,flags=flags))
     # Resources not currently selected by a source alias must still be present
     # and identical in the installed generated bank, checked in package tests.

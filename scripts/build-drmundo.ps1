@@ -3,7 +3,7 @@ param([switch]$SkipExport)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $python = Join-Path $repo '.venv\Scripts\python.exe'
-$arguments = @('--task', 'DrMundo export and scoped build', '--timeout', '3600', '--',
+$arguments = @('--task', 'DrMundo export and scoped build', '--timeout', '5400', '--',
                $python, (Join-Path $repo 'scripts\drmundo\build.py'))
 if ($SkipExport) { $arguments += '--skip-export' }
 & $python (Join-Path $repo 'scripts\heavy_resource.py') @arguments

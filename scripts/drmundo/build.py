@@ -38,9 +38,17 @@ def main():
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
         if name=='unit':shutil.copytree(ROOT/'extra_characters/DrMundo',folder/'source-inputs')
+        timeout=900
+        if name=='unit' and json.loads((folder/'source-inputs/source-manifest.json').read_text(encoding='utf-8')).get('own_taunt'):
+            # Prior250 took275s; the six253 controls alone measured198s.
+            # Nested physical-history guards also run in legacy source tests.
+            # Successful discovery still executes every case. On a source
+            # failure preserve its first traceback and stop before assembly.
+            timeout=1800
+            command=[*command,'-f']
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
-                                  timeout=900,creationflags=flags)
+                                  timeout=timeout,creationflags=flags)
         if result.returncode: raise RuntimeError(f'{name} failed; see {folder}')
     rom=ROOT/'ssb64asm_extra.z64';log=ROOT/'output.log';symbols=ROOT/'logfile.log'
     for output in (rom,log,symbols):
@@ -56,13 +64,14 @@ def main():
         shutil.copyfile(source,folder/destination)
     shutil.copytree(ROOT/'build/extra_characters/DrMundo',folder/'package')
     frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'));own_attacks=bool(frozen_manifest.get('own_attacks'));own_combat=bool(frozen_manifest.get('own_combat'));own_grabs=bool(frozen_manifest.get('own_grabs'));own_dash=bool(frozen_manifest.get('own_dash'));own_major_motions=bool(frozen_manifest.get('own_major_motions'));own_air_motions=bool(frozen_manifest.get('own_air_motions'))
+    own_taunt=bool(frozen_manifest.get('own_taunt'))
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
                 file_definitions_sha256=digest(folder/'File.asm'),
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='physical_recovery_compiled_callbacks_pending'if own_recovery else'signatures_compiled_callbacks_pending',
-                custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,own_dash=own_dash,own_major_motions=own_major_motions,own_air_motions=own_air_motions,
+                custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,own_dash=own_dash,own_major_motions=own_major_motions,own_air_motions=own_air_motions,own_taunt=own_taunt,
                 live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
                 runtime_sources={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'extra_characters/DrMundo').rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -113,6 +122,14 @@ def main():
                 cwd=ROOT,stdout=out,stderr=err,timeout=1200,creationflags=flags)
         if completed.returncode:raise RuntimeError('Captured classic ten-air-motion native checks failed; see '+str(folder))
         result['major_air_motion_compiled_checks']='passed'
+    if own_taunt:
+        with(folder/'taunt-callbacks.stdout.log').open('w',encoding='utf-8')as out,(folder/'taunt-callbacks.stderr.log').open('w',encoding='utf-8')as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_taunt_runtime.py'),'--rom',result['rom'],'--symbols',result['symbols'],'--output',str(folder/'taunt-runtime.json'),'-v'],
+                cwd=ROOT,stdout=out,stderr=err,timeout=600,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Captured classic quiet taunt native checks failed; see '+str(folder))
+        taunt_native=json.loads((folder/'taunt-runtime.json').read_text(encoding='utf-8'))
+        if not taunt_native['pass_all']or taunt_native['checks']!=6 or taunt_native['skips']or len(set(taunt_native['case_ids']))!=6:raise ValueError('Six actual named quiet-taunt cases required')
+        result['quiet_taunt_compiled_checks']='passed';result['quiet_taunt_actual_case_ids']=taunt_native['case_ids']
     if (ROOT/'extra_characters/DrMundo/classic-integration.json').exists():
         result['status']='classic_runtime_and_animation_heap_pending'
         # Helpers verify this exact captured identity before reading resources.
@@ -135,6 +152,7 @@ def main():
     if own_dash:result['status']='classic_dash_grabs_combat_A_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_major_motions:result['status']='classic_major_ground_motions_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_air_motions:result['status']='classic_ground_air_motions_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
+    if own_taunt:result['status']='classic_quiet_taunt_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     result['finished_utc']=datetime.now(timezone.utc).isoformat()
     result['tests_sha256']={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'tests').glob('test_drmundo*.py')}

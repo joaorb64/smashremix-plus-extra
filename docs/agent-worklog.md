@@ -16,6 +16,17 @@
 
 ## Active handoff
 
+November27,20:29UTC: preparedMundo129 native/audit/build/receipt code is
+checkpointed before execution. Readinessfea42241 freezes78 helpers; expected
+129=61data68native is not acceptance. Native fixture8fb3e899 keeps actual
+entry-tail/item-hook reset separate from bounded Idle body loading. Builder
+dbd9323a uses conditional1800s/failfast source units and existing5400s wrapper.
+Installed253 remains RAWexact/lastqualified250. Subzero newtaunt strictaudit
+V2b37540d3 and conditional22contactsV25ab45f25 now assert exact declaration
+hashes/counts24/28; originalunexecutedV1capturers are preserved. Source5cf5
+and audit5359 remain unchanged; no jobyet. Scorpionmovement26085 remains
+solelease before receipt-only196 reconciliation. Bothworkersactive.
+
 November27,20:24UTC: exactLF checkout rules are scoped to70 proven currentLF
 paths acrossScorpion181/SubZero84/Mundo253. Read-only Gitfilter proofaf03c684
 matchesall70HEAD outputs and confirmsall518managedRAWunchanged; no checkout,

@@ -105,7 +105,7 @@ class MundoMotionsCompiledTests(unittest.TestCase):
         if self.manifest.get('own_air_motions'):
             from scripts.drmundo.air_stage import outer_guard
             outer_guard(self.package,self.manifest)
-        self.assertEqual((len(self.manifest['animations']),len(self.motion_author['original_native_clips']),len(self.motion_author['original_pose_markers'])),(53 if self.manifest.get('own_air_motions')else 43,36,37))
+        self.assertEqual((len(self.manifest['animations']),len(self.motion_author['original_native_clips']),len(self.motion_author['original_pose_markers'])),(54 if self.manifest.get('own_taunt')else 53 if self.manifest.get('own_air_motions')else 43,36,37))
         original_commands=bytes(self.table[self.rom.word(self.struct+4)].extract('data'))
         for slot in SLOTS:
             binding=self.binding(slot);self.binding_rows.append(dict(slot=slot,**{k:v for k,v in binding.items()if k!='binary'}))
