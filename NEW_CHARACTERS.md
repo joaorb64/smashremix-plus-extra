@@ -66,8 +66,11 @@ may proceed in parallel while heavy programs take turns.
   The original60-tick taunt is now installed as165files/52clips/55Actions,
   source88437455, after241 quarter poses,44 fitted contacts and both61-frame
   source/packed movies pass review. First095103/repository-only095457 reproduce
-  every RAW byte; five focused corruption controls pass. Fresh Taunt ROM/native
-  qualification, further presentation and manual gameplay follow.
+  every RAW byte; five focused corruption controls pass. Fresh095802 passes154
+  unique checks=60data+94native,54resources/53bindings, actual16304-byte native
+  heap, authentic voice and boot/CRC. The native60-end and positive voice12/
+  normal/damage/recycle controls pass. Further presentation and manual gameplay
+  follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

@@ -1,14 +1,25 @@
 # Scorpion actual MK4 source replacement validation
 
-## Current installed taunt candidate — new native checks pass, regression qualification pending
+## Current installed taunt candidate — fully qualified offline
 
-Fresh095802 preserved checks now pass:71 earlier runtime cases90.67s, four
+All154 unique checks now pass against095802:60 data and94 native
+(71 earlier runtime,7 ground,8 air,4 continuity and4 taunt). The eight preserved
+air cases pass378.97s; the native allocation scan passes25.09s, measuring98
+fighters and16304-byte motion/menu capacity. All54 resources/53 bindings and
+bootCRCFF6087EC/A5FF6CEF pass. Coordinator receipt reconciliation verifies
+all165 RAW files across first095103/repository-only095457/current/captured,
+zero exceptions, before updating build/latest metadata. ROMa0764c25, symbols
+c49d05fd and current fighter4D identify this candidate. Live gameplay and
+audible/device playback remain unobserved. The partial checkpoints below are
+retained as the validation sequence, not current pending gates.
+
+Earlier095802 preserved checks pass:71 earlier runtime cases90.67s, four
 special-air continuity cases91.96s and seven ground-motion cases59.47s. The
 new four taunt cases below also pass, giving86 executed native checks so far.
 Actual boot/resource/voice audit matches54 complete resources and53 bindings,
 including Taunt5497/A4/flags1 and its exact six words/common callbacks. CRC is
 FF6087EC/A5FF6CEF. The eight air-motion cases and native allocation scan remain
-pending; this is not yet the full154-unique-check qualification.
+pending at that intermediate checkpoint.
 
 Fresh SkipExport build `builds/20261127-095802-579310` passes439.2s; unit
 discovery passes135 cases with60 data checks and75 capture-only skips. Its ROM

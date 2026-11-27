@@ -75,9 +75,12 @@ alongside44 front/side contacts and241 quarter-pose geometry checks. Two
 closed-fist whole-arm draws return to exact owned Idle by54 of60 native ticks;
 each1020ms movie includes one terminal GAME sample. Audio and world movement
 are omitted. Source88437455 and its165-file/52-clip matched binding are installed;
-canonical-only repeat095457 reproduces every RAW byte. The fresh Taunt ROM and
-native qualification remain pending. The special-air ROM below is the previous
-qualified candidate.
+canonical-only repeat095457 reproduces every RAW byte. Fresh095802 passes154
+unique checks,54resources/53bindings, actual16304-byte native heap and boot/CRC.
+The gesture naturally ends at60, with the positive voice handle retained until
+damage cleanup; live audio/gameplay remains manual. Current
+[ROM, fighter4D](../artifacts/scorpion/builds/20261127-095802-579310/ssb64asm_extra.z64).
+The special-air ROM below is the previous qualified candidate.
 
 The reviewed special-air continuity candidate has complete
 [packed spear](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-nsp_air-packed.gif)

@@ -16,6 +16,40 @@
 
 ## Active handoff
 
+November27,10:30UTC: rolling pool remains active with two workers and no descendants.
+`/root/gengar` owns Sub-Zero ground motions; `/root/mundo` owns Mundo air movement.
+The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
+qualification/presentation preflights. Do not duplicate an active lease/job.
+
+- Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
+  checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
+  unchanged voice and bootCRCFF6087EC/A5FF6CEF. ROMa0764c25/symbolsc49d05fd/ID4D.
+  Current165files/52clips/55Actions/source88437455 reproduce everyRAW byte across
+  first095103, canonical-only095457 and captured/current inputs, zeroexceptions.
+  All51 prior clips remain exact. New gesture/callout12/nativeend60/body/input/
+  damage/recycled-handle evidence is complete; live audio/gameplay is unobserved.
+  Finalizer only reconciles receipts and updates ignored build/latest metadata.
+  Next presentation work is read-only menu0..5 probe9293 and actual-source32x32
+  portrait prep; no menu/image changes are installed yet.
+- Sub-Zero canonical64/36 remains unchanged. V5ff55/43-action study passes the
+  complete native-only floor scan but fails full source audit at four right-boot
+  exposure poses. Source-study checkpointa6ed8b6 preserves all diagnostics.
+  V6 ankle-only refinementaa6ea287 is running under the lease; it preserves the
+  other40 Actions/BINs. Unchanged strict fullaudit/contact/fullmovie review,
+  matched export and freshnative qualification remain required before install.
+- Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
+  passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
+  6b56e0a saves it. Distinct native phase helper8131 is frozen/queued and must
+  measure root/facing/launch/landing before new air acting. Preserve the selected
+  classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
+  helpers are not authoritative dependencies.
+
+Gengar Lick/punch choices and Boris kick/timing remain unanswered; their studies
+stay uninstalled. Manual acceptance does not block the independent queue. One
+heavy job at a time, two threads/below-normal, existing lease without nesting.
+
+### Earlier source and qualification checkpoints
+
 Scorpion preserved early phase completes242.3s:71 earlier native cases90.67s,
 four continuity cases91.96s and seven ground cases59.47s, plus the separate
 new taunt4. Native audit verifies54 resources/53 bindings, unchanged voice and
