@@ -58,7 +58,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   all43 old Actions/BINs, five protected new clips, first2c6a source and72
   canonical files remain exact. Both ground-jump starts match revised squat
   bases exactly;22 source FK joins are recomputed. Full unchanged strict audit
-  is running; no installation or visual acceptance yet.
+  now completes70.6s: all958 quarters/10538 regions/22 joins, but seven
+  violations prohibit installation/render acceptance. Squat passes; AIR_JUMP_B5.5
+  evaluated error2.006335 exceeds unchanged2, and light/heavy landings retain
+  six floor/support violations (worst native/source floor-3.752355/-3.757655).
+  All43 old Actions/clips and72 inputs remain exact. Worker2 is measuring
+  targeted landing-fold and AIR_B chart/grid corrections; sourceV2 stays frozen.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,

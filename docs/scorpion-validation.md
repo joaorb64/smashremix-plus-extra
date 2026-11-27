@@ -47,10 +47,22 @@ only the three additions and manifest overlay. Atomic installation and
 canonical-only repeat153641-823633 pass87.4s: all177 first-stage/current/
 repeat inputs are RAW-exact, with all173 predecessor physical files preserved
 and no exceptions. The original174-file backup remains available.
-The installed candidate is not yet qualified. Actual processed Main/model/
-reqlist bindings and fresh compiled native/resource/heap/boot checks remain
-pending. Native draw/GPU and full resource-loader boundaries stay explicit;
-live UI remains manual.
+Fresh standard build153812-557124 passes992.8s. Its data suite passes165 cases
+in853.057s:78 actual data checks and87 expected native skips, zero failures.
+ROM7c3782c3ebeed266bcaf1257ff92b83485c8feedf6aa4361305cd7e2ce681303
+uses fighter0x4D; symbolsa98c, source177, encoded voice2fec and canonical
+InputDelay remain exact. The native skips are not counted as native passes.
+The three fresh compiled icon cases pass14.3s with zero skips: Main2000 and
+model198632 bytes independently match the complete source/PNG derivation,
+including the exact palette dependency insertion at52 and all six original
+yellow palettes. Actual model445f945e/Main05bdfe49 and decoded CI4/I4 pixels
+are exact. Native execution passes72 stock rows, four ordinary HUD rows,
+hidden and NULL controls; logical SObj scale1x and native tint copying are
+observed. Three existing portrait cases also pass13.6s on this same ROM.
+The installed candidate is not yet fully qualified: fresh menus, old fighter
+regressions, movement, heap, complete resources/voice and boot remain pending.
+Native draw/GPU and full resource-loader boundaries stay explicit; live UI
+remains manual.
 
 ## Portrait - qualified offline
 
