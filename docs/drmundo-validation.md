@@ -63,8 +63,15 @@ Idle pose. Only112+48+56 exact read-only overlay bytes are permitted; adjacent
 boundaries/BSS reject. Generic resource/DObj allocation, color and audio IO
 remain explicit services. All255 canonical inputs/82 helpers stay exact.
 
-Four original source menu Actions and full5295 geometry/contact review are
-running separately, without installation. Menu0 will reuse owned96-tick Idle;
+Four original source menu Actions and full5295 geometry/contact review pass
+441.2s, sourcecff05821/authorb38cbfe2/auditf28e87f2. All55 old Actions/54 native
+reexports/255 canonical RAW files and89 helpers remain exact. Strict1,588
+quarters/17,468 body regions pass Mundo's unchanged motion2 plus independent
+grid/skin bounds: motion1.898230, evaluated2.180152, grid.861980, skin.00024634,
+fixed links.103333, floor/carry/lower-world0. This is not a TOTAL2 claim.
+Root reviewed all44 source front/side contacts, review6c77b303, accepting them
+for full source/packed movies. No menu installation or new compiled binding
+is claimed. Menu0 will reuse owned96-tick Idle;
 the two victories return neutral,3/4 hold a compact free-left flex and5 loops
 a low-head breath. All existing55Actions/54clips and the held cleaver must
 remain exact. Source/native full previews and compiled menu gates follow.

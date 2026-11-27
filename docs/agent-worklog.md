@@ -16,6 +16,22 @@
 
 ## Active handoff
 
+November27,23:04UTC: Sub fresh113 standard52220 is soleheavyjob, capture
+225356-018341. Unit113 PASS245.523s/73 expected native skips; append/assembly
+complete, focused old callback/data groups running, then ground6/air8/newtaunt4/
+resourceFreeze/heap/boot. Readinessebca88c6 freezes80, checkpoint126e353;
+finalizerda0f5c7f is revised/prepared, stdlib-only, not executed. Rodman3712
+V5/cffe2652 waits next: only stop19C8→19CC correction for actual NULL branch;
+V4 retains2ctors/72body/2neutral seams, no complete326 claim. Worker1 also
+scouts next Zangief read-only while preserving whole Rodman ownership.
+Mundo source98074 PASS441.2s: sourcecff05821/authorb38cbfe2/auditf28e87f2,
+59Actions/58prospectiveclips, all55old/54BIN/255RAW/89helpers exact. Geometry
+1588quarters/17468regions, motion1.898230/evaluated2.180152/grid.861980/
+skin.00024634/fixed.103333/floorcarry0 under unchanged Mundo2+grid+skin.
+Root all44 source contacts accepted6c77b303. Full822 RAW source/packed capture
+c35102f4 is prepared/unexecuted; full movies/native menus/matched261 remain.
+Worker2 drafts Sub menus/head UI outside80; no new source/image generation.
+
 November27,22:46UTC: Mundo menu10007 PASS341.6s, proof6c1f0bad: twelve
 initializers/fivefullbanks/3&4alias/nineprotected/NULL+positive dispatcher,
 275/120/36 clocks. Source89pinsff2d10f6/capturere40d8d2d is soleheavy98074:
