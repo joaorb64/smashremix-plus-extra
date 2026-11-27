@@ -21,7 +21,7 @@ and actual GPU/camera acceptance remains manual. See
 
 ## Classic Mundo free-hand grab and throws
 
-The reviewed, uninstalled seven-motion source pass now includes the refined
+The reviewed seven-motion ground candidate now includes the refined
 [Run](../artifacts/drmundo/motions-20261127/v8-run-joint-clearance/source-run-side.gif),
 [Dash startup](../artifacts/drmundo/motions-20261127/v9-source-cell/source-dash-side.gif)
 and [Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/source-run_brake-side.gif).
@@ -34,9 +34,10 @@ front/side contacts pass. The complete packed pass is also reviewed:
 and [Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run_brake-side.gif).
 All342 packed RAW frames/338 actual decoded frames across seven GIFs and98
 front/side contact views pass, with exact encoded10ms pixel/timing checks.
-Native world movement and Turn facing are omitted. Matched export and fresh
-compiled-resource qualification remain pending; current canonical remains the
-qualified231-file dash baseline below.
+Native world movement and Turn facing are omitted. The239-file/43-clip candidate
+is installed and reproduces everyRAW byte from the repository alone. Fresh
+compiled-resource qualification is pending; the231-file dash ROM below remains
+the previous fully qualified offline baseline.
 
 The subsequent physical dash study has reviewed
 [source side](../artifacts/drmundo/dash-20261127/v1/source-side-full.gif),

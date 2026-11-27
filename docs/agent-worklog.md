@@ -59,9 +59,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Root-packed-review-v9 pins all RAW/GIF hashes and exact10ms encoded timeline.
   Minimal239-file/43-clip integration is prepared with six data/six native cases;
   actual compiled25-node/28Dash controls will supersede the prospective V9 rerun.
-  First239stage/226protectedRAW, six-data zero-skip gate, portable install and
-  fresh103total=49data+54native/resource/heap qualification remain. Canonical231
-  unchanged. Root owns renders/encoding; no more preview jobs needed this pass.
+  First239stage083656-081165 plus six-data zero-skip gate pass92.4s. Root
+  verifies all239report hashes, exact5overlays+8additions,226protectedRAW and
+  all36old/43currentBINs; previous231canonical exact beforeinstall. Installed
+  239files/43clips/44Actions. Canonical-only083952-364487 reproduces all239RAW
+  bytes acrossfirst/repeat/current, zeroexceptions (install+repeat94.0s).
+  Fresh103total=49data+54native/resource/actualheap/boot qualification remains.
+  Root owns renders/encoding; no more preview jobs needed this pass.
   No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
@@ -163,10 +167,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   canonical-only081751-661543 reproduces everyRAW byte acrossfirst/repeat/current,
   zeroexceptions (install+repeat42.3s). Fresh145-check compiled/resource/heap/
   voice/boot qualification remains next. Assets checkpoint16f755c is saved.
-  Fresh SkipExport build083205-550192 now passes126discovery=55data/71expected
-  native skips in142.354s and is assembling. No freshROM/CRC claimed yet. Native
-  c96c four-case helper stays frozen; existing old71/ground7/air8 and fresh heap/
-  resources/voice/boot remain mandatory. UpB helpless family remains separate.
+  Fresh SkipExport build083205-550192 passes264.9s: unit126=55data/71expected
+  skips (142.354s), ROMeceaff5a/symbols3d1580a1/fighter4D. All162RAWcaptured
+  inputs matchfirst/repeat/current. Old71native cases now pass78.85s on that
+  SAME ROM; newc96c continuity4 then ground7/air8/actualheap remain running.
+  Do not mark145qualified until all receipts pass. UpB helpless family separate.
   No descendants.
   The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled

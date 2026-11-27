@@ -166,7 +166,13 @@ may proceed in parallel while heavy programs take turns.
   passes91unique checks(43data/48native),199resources/195animations/214routes,
   actual51488-byte native heap and boot/CRC. All14contacts/63frames/3GIFs are
   reviewed; canonical-only051230-897461 reproduces all231RAW files exactly.
-  Major motion, acting/presentation and manual gameplay remain.
+  The seven-motion ground candidate is now installed with43clips/44Actions:
+  three walks, Dash, Run, Brake and Turn retain measured native movement/scripts
+  and byte-exact owned Idle. Full source/packed seven-movie sets are reviewed;
+  strict342-pose/quarter/hurtbox/transition checks pass. First083656 stage and
+  repository-only083952 reproduce all239RAW inputs exactly, with226 prior files
+  preserved. Fresh103-check/native/resource/heap/boot qualification is pending;
+  further motion/acting/presentation and manual gameplay follow.
 
 ### Dennis Rodman — NBA Hangtime
 

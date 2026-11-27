@@ -1,11 +1,14 @@
 # Dr. Mundo validation
 
-## Seven ground motions - source/packed accepted, native qualification pending
+## Seven ground motions - installed239 candidate, native qualification pending
 
-The installed offline-qualified dash baseline below remains unchanged: 231
-matched files, 36 owned clips and 37 source Actions, including byte-exact IDLE
+The installed matched candidate now has239 files,43 owned clips and44 editable
+Actions, source605e0fea. It preserves all36 prior clips/37 source Actions,
+including byte-exact IDLE
 `2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de`.
-The uninstalled study adds three walks, Dash startup, Run, RunBrake and Turn.
+The previous offline-qualified231-file dash ROM below remains recoverable; the
+new seven resources still await fresh compiled qualification. The candidate
+adds three walks, Dash startup, Run, RunBrake and Turn.
 Classic 5295-face body, calibrated profile, 159-bank/214-route, eleven hurtboxes,
 cleavers, voices and the existing kit remain protected.
 
@@ -66,7 +69,8 @@ the prototype uses the V3 payload, not final V9. The planned fresh own-ROM suite
 repeats all28 threshold/facing/stick/poison controls and actual25-node reset/load
 against compiled V9 Dash/Run resources. Passing those cases supersedes a
 separate prospective V9 rerun; new-resource/status/physics qualification is still
-pending. The new seven resources are not installed or compiled in the current ROM.
+pending. The new seven resources are installed in the matched package, but have
+not yet passed a fresh compiled own-ROM capture.
 
 The coordinator reviewed all98 source and98 actual-packed front/side contact
 PNGs, all342 full source PNGs and all seven encoded source GIFs. The packed
@@ -151,7 +155,7 @@ accepted packed views: [Run](../artifacts/drmundo/motions-20261127/v9-source-cel
 [medium walk](../artifacts/drmundo/motions-20261127/v9-source-cell/native-walk_medium-side.gif),
 [Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run_brake-side.gif).
 
-The prepared minimal matched layer targets239 files/43 owned clips/44 editable
+The installed minimal matched layer has239 files/43 owned clips/44 editable
 Actions: eight additions (seven animation BINs and motions_data.asm), five
 declared source/binding/provenance overlays and226 previous files RAW-exact.
 Existing native commands/callbacks/physics are retained by parameter-only
@@ -159,11 +163,21 @@ bindings with command=-1. Accepted evidence and seven Action/marker fingerprints
 are retained in classic-integration.json for canonical-only portable exports;
 the reviewed V9 scene is not resaved just to add metadata. All103 planned unique
 checks (49 data/54 native),206 resources/202 registered animations/214 routes,
-fresh actual native allocation/boot and239-RAW portable qualification remain
-pending. No stage/export or canonical installation has run yet.
+fresh actual native allocation/boot qualification remain pending. First strict
+stage `20261127-083656-081165/package` passes all239 managed digests, the exact
+five overlays/eight additions,226 protected previous files RAW-exact, all36
+old clips and all43 reviewed BINs. Its preinstall data gate executes all6 cases
+with zero skips. Installation uses the existing matched transaction.
+
+Canonical-only repeat `20261127-083952-364487/package` passes: all239 first-stage,
+current-canonical and repeated files are RAW exact with zero exceptions. Routine
+export needs no ignored study/source argument. Proof:
+`v9-install-portable-attempt-v1/root-verification.json`. These stage/data/portable
+passes do not qualify the new native callbacks/resources/physics; the103-unique
+fresh build/capture is still pending.
 
 All study artifacts/logs remain under `artifacts/drmundo/motions-20261127/`.
-No matched seven-motion stage or installation has occurred. Native world carry,
+The matched candidate is installed; the fresh native capture is pending. Native world carry,
 Turn facing changes, terrain/VI/gameplay are omitted from actor-only movies.
 Fresh compiled resources/routes/heap/physics/portable checks and user-run live
 feel acceptance remain separate later gates.

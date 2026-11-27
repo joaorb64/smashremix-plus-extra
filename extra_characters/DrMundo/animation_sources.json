@@ -1,7 +1,7 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Thirty-five prior clips/159 calibrated bank/214routes preserved; original physical C0 dash with unchanged native carry; live acceptance pending.",
+    "mode": "Forty-three owned clips/159 calibrated bank/214routes; original classic seven-motion ground acting with preserved physics/events; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
@@ -10,7 +10,8 @@
       "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
       "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
-      "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim"
+      "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim",
+      "Major ground movement": "Original heavy classic seven-motion gait; measured native clocks/speeds/callbacks/commands retained; owned idle and all36 prior clips exact; no world carry baked twice"
     },
     "source_game_animations_imported": false
   },
@@ -169,6 +170,34 @@
     },
     "DASH_ATTACK": {
       "action": "DRMUNDO_DASH_ATTACK",
+      "loop": false
+    },
+    "WALK_SLOW": {
+      "action": "DRMUNDO_WALK_SLOW",
+      "loop": true
+    },
+    "WALK_MEDIUM": {
+      "action": "DRMUNDO_WALK_MEDIUM",
+      "loop": true
+    },
+    "WALK_FAST": {
+      "action": "DRMUNDO_WALK_FAST",
+      "loop": true
+    },
+    "DASH": {
+      "action": "DRMUNDO_DASH",
+      "loop": false
+    },
+    "RUN": {
+      "action": "DRMUNDO_RUN",
+      "loop": true
+    },
+    "RUN_BRAKE": {
+      "action": "DRMUNDO_RUN_BRAKE",
+      "loop": false
+    },
+    "TURN": {
+      "action": "DRMUNDO_TURN",
       "loop": false
     }
   },
