@@ -105,14 +105,16 @@ def find_blender(explicit: str | None) -> tuple[Path, str]:
     return path, version
 
 
-def install_outputs(staged: Path, package: Path) -> dict:
+def install_outputs(staged: Path, package: Path, *, outputs=None) -> dict:
     """Validate and prepare the whole set; restore originals if installation fails."""
+    outputs=tuple(OUTPUTS if outputs is None else outputs)
+    if not outputs or len(outputs)!=len(set(outputs)):raise ValueError('Expected a nonempty unique complete output inventory')
     report_path = staged / "report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    if not isinstance(report, dict) or set(report.get("files", {})) != set(OUTPUTS):
+    if not isinstance(report, dict) or set(report.get("files", {})) != set(outputs):
         raise ValueError("Exporter report must identify exactly the complete Skellington package output set")
     hashes = {}
-    for relative in OUTPUTS:
+    for relative in outputs:
         path = staged / relative
         if not path.is_file() or not path.stat().st_size:
             raise ValueError(f"Exporter did not produce a nonempty {relative}")
@@ -184,6 +186,9 @@ def install_outputs(staged: Path, package: Path) -> dict:
 
 
 def export(args: argparse.Namespace) -> dict:
+    if (PACKAGE/'entry_sources.json').is_file():
+        from scripts.skellington.entry_pipeline import routine_export
+        return routine_export(args)
     blend = args.blend.expanduser().resolve()
     rom = args.rom.expanduser().resolve()
     profile_path = PACKAGE / "profile.json"

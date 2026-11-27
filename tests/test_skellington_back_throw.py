@@ -32,7 +32,8 @@ class SkellingtonBackThrowTests(unittest.TestCase):
         cls.labels = symbols(CONFIG.symbols)
         cls.own = cls.labels['Character.SKELLINGTON_character_struct']
         cls.own_id = cls.rom.fighter_id(cls.own)
-        source = (ROOT/'extra_characters/Skellington/model_data.asm').read_text()
+        captured=CONFIG.rom.parent/'inputs/model_data.asm'
+        source = (captured if captured.is_file()else ROOT/'extra_characters/Skellington/model_data.asm').read_text()
         cls.hand_offset = int(re.search(r'constant HAND_STRUCT_OFFSET\((0x[0-9A-Fa-f]+|\d+)\)', source)[1], 0)
 
     def fixture(self, action, facing=1):

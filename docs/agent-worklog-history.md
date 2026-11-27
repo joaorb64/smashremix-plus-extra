@@ -623,3 +623,58 @@ the finished separate Cú visual task or old worker jobs.
 For each implemented task, add changed files, verification, source commit,
 remaining manual checks, and the next action here. Keep verbose logs and
 build evidence under ignored artifacts.
+
+
+## Skellington pre-capture handoff, superseded November27 03:10UTC
+
+- `/root/gengar` owns Skellington's entrance source, exports and runtime work.
+  Checkpoint `b849b0b` adds forward steps and measured forward material rolling.
+  V5's actor moved forward but its coil material rotated backward; preserve its
+  failed receipt. V6 corrects the prop phase with the exact same10304-byte body
+  animation (SHA71b69f29). V7 is a separate, fuller spiral option: source
+  b57a962d721739022ca94a2e3b924a94159597458b1fbb6285a003be5cf89260,
+  same actor, all65 original Actions and97 protected files unchanged. All29
+  source contacts,65 full source frames,27 actual packed contacts,63 full packed
+  frames and six encoded GIFs are reviewed. Native body3502/prop132 triangles,
+  body vertex reconstruction error.000399591 and prop error.000052858 pass.
+  Actual boot/hill clearance is-1.380746 within the unchanged-2 limit; all ten
+  material tracks rotate forward CCW. A failed curvature audit mistakenly
+  included the connector; frozen helper/logs and raw coordinates are preserved.
+  The same zero-sign gate now measures the actual radial coil, reporting the
+  opposite-curving connector separately. No shape, body or threshold changed.
+  Previews are shown; the art option is tentative. Separate immutable HIL2
+  resource93916903 is251216B, with exact61 native poses/132 triangles and no
+  mutable vertex buffers. Dense864-clock measurement passes nearest-pose
+  contact[-1.790010,+1.383716] within the unchanged model-native±2 bound;
+  floor selection fails-2.968046 and stays rejected. Actor interpolation is
+  untouched; world errors scale with actual Size. An uninstalled1092-byte
+  assembled prepare/restore kernel passes48 fractional/E0/E1/facing samples,
+  actual ROOT4 Y444.75,64-byte graphics-arena allocation, pointer restoration,
+  takeover/failure and four-port controls (root-pointer-probe-v1). Full native
+  renderer/lighting/cull-context parity, File6 residency/heap, repeat-entry begin
+  and complete caller preservation remain. Next: separate double-winding prop
+  variant (264 oriented/132 unique faces, samebytes) to preserve caller culling,
+  followed by actual renderer/delegation/state proof. Derived resource64d5054e
+  stays251216B and passes the reciprocal FP+4 owner restore control. Actual
+  native-context probe-v2 passes: unchanged SkellVisuals, captured Master,
+  native recursive traversal/cached matrices/material/fog paths; all3502 actor
+  triangle contexts and next-actor finalstate exact, matrixdepth0, heap64B.
+  First v1 fixture wrongly relocated eight genuine NULL descriptor fields;
+  failure/helper are preserved and parser equality stays strict. Full actual
+  TopN/Size/uncached placement, caller-preserving wrapper/repeat begin and
+  productionFile6/nativecapacity remain. Actual uncached gcPrepDObjMatrix
+  placement now passes67344 vertex samples/bothfacings/Size: zero root/shared
+  error, maxnative-reference error5.68e-14. Original idealfloat.1 test failed
+  1.581226 because nativeKind28 quantizes scale toQ8(default1.05→1.046875);
+  originalfailures/diagnostic retained, same.1 actual-Q8 reference guard and
+  1e-9 cancellation guard pass. Full3020Bwrapper/begin probe-v2 passes all
+  GPR/FPU32/HILO/FCSR baseline/delegate states,tenactions,recursive/failure and
+  fourportbegin/innerinitializer controls; firstmissingACTIVE_HEAD fixture kept.
+  Secondary saved-scene export-v1 had Windowscase-insensitive actor/prop filename
+  collision (invalid complete-output proof). Freshv2 nowwrites animations/
+  ENTRY_HILL.bin10304/71b69 andentry_hill.bin251216/64d505, verifies BOTHafter
+  finalwrites, all65oldActions/assets/profile/source unchanged. Actual4148
+  savedpropvertices/palette read, no proceduralrecipe replay. Currentworking
+  fighter remains uninstalled. Next: strictstage, File6+explicitTagTeam preload,
+  extend_main_reqlist footer and actualnativecapacity/freshinitializer capture.
+  Preserve the menu Entry binding and current working fighter. No descendants.

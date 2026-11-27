@@ -9,6 +9,16 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+The current reversible Skellington entrance candidate has reviewed
+[forward steps and curl](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front.gif)
+and the [actual packed body and hill](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front-native.gif).
+The coil rolls forward, then descends inward. All 65 source frames and 63 packed
+frames across three views were reviewed, with six timed GIFs. Capture024946
+passes106 unique data/native checks,68 resources/64 animations and native file
+capacity;104 raw inputs reproduce exactly. The art/staging remains tentative,
+and actual GPU/camera acceptance remains manual. See
+[the matched candidate](skellington-entry-validation.md).
+
 ## Scorpion punch and kick group
 
 The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)

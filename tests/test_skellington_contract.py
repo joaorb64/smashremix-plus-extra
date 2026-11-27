@@ -4,6 +4,7 @@ from pathlib import Path
 import struct
 import sys
 import unittest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -20,7 +21,12 @@ class SkellingtonContractTests(unittest.TestCase):
                        profile['donor']['main']['resource_head'])
         entries = [line.strip() for line in (package/'main_reqlist.txt').read_text().splitlines()
                    if line.strip() and not line.startswith('END OF')]
-        self.assertEqual(len(entries), len(fields))
+        extension=yaml.safe_load((package/'config.yaml').read_text()).get('extend_main_reqlist',0)
+        self.assertEqual(extension,1 if (package/'entry_sources.json').is_file()else 0)
+        if extension:
+            self.assertEqual(entries[-1],'${FILE_6}')
+            self.assertEqual(entries.count('${FILE_6}'),1)
+        self.assertEqual(len(entries), len(fields)+extension)
         shield = {profile['engine']['attribute_offset']+0x2D8+4*i for i in range(9)}
         self.assertEqual({field for field, entry in zip(fields, entries)
                           if entry == '${SHIELD_POSE}'}, shield)

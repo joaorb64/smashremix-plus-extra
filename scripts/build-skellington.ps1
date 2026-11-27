@@ -6,6 +6,7 @@ param(
     [int]$TimeoutMinutes = 30,
     [switch]$AllowModifiedInputDelay,
     [switch]$SkipExport,
+    [string]$MatchedExportManifest,
     [string]$BlenderPath,
     [string]$BlendPath,
     [string]$Action
@@ -126,7 +127,7 @@ function Get-PackageHashes {
     # Assembly includes and appender additions participate in the built ROM,
     # even when a Blender export leaves the binary assets unchanged.
     $packageFiles += @(Get-ChildItem -LiteralPath $package -Recurse -File |
-        Where-Object { @('.asm', '.yaml', '.bin', '.json', '.blend', '.png', '.obj', '.wav') -contains $_.Extension } |
+        Where-Object { @('.blend1', '.blend2') -notcontains $_.Extension -and $_.Name -ne 'ENTRANCE_STUDY.md' } |
         ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') })
     foreach ($packageFile in ($packageFiles | Sort-Object -Unique)) {
         $packagePath = Join-Path $package $packageFile
@@ -141,6 +142,10 @@ try {
     $sourceRomHash = (Get-FileHash -LiteralPath $sourceRom -Algorithm SHA256).Hash
     $vanillaRomHash = (Get-FileHash -LiteralPath $vanillaRom -Algorithm SHA256).Hash
     $exportManifest = $null
+    if ($MatchedExportManifest) {
+        if (-not $SkipExport) { throw '-MatchedExportManifest describes the installed set and requires -SkipExport.' }
+        $exportManifest = (Resolve-Path -LiteralPath $MatchedExportManifest).Path
+    }
     if (-not $SkipExport) {
         $exportArguments = @('-u', (Join-Path $repo 'scripts\skellington_pipeline.py'),
                             '--rom', $sourceRom, '--build-lock-held')
@@ -156,6 +161,14 @@ try {
         }
     }
     $packageHashes = Get-PackageHashes
+    $capturedInputs = Join-Path $runDirectory 'inputs'
+    New-Item -ItemType Directory -Path $capturedInputs | Out-Null
+    foreach ($relative in $packageHashes.Keys) {
+        $destination = Join-Path $capturedInputs $relative
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+        Copy-Item -LiteralPath (Join-Path $package $relative) -Destination $destination
+        if ((Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash -ne $packageHashes[$relative]) { throw "Captured input differs: $relative" }
+    }
     Invoke-BuildStep -Name 'append' -Executable $python -Arguments @(
         '-u', ('"{0}"' -f (Join-Path $repo 'character_appender.py')),
         '--single_character', $Character
@@ -163,6 +176,19 @@ try {
     Invoke-BuildStep -Name 'assemble' -Executable $env:ComSpec -Arguments @(
         '/d', '/s', '/c', ('call "{0}"' -f (Join-Path $repo 'patch_extra.bat'))
     )
+    Copy-Item -LiteralPath (Join-Path $repo "build\extra_characters\$Character") -Destination (Join-Path $runDirectory 'package') -Recurse
+    Copy-Item -LiteralPath (Join-Path $repo 'src\File.asm') -Destination (Join-Path $runDirectory 'File.asm')
+    Copy-Item -LiteralPath $activeInput -Destination (Join-Path $runDirectory 'InputDelay.asm')
+    Copy-Item -LiteralPath $canonicalInput -Destination (Join-Path $runDirectory 'canonical-InputDelay.asm')
+    if ($exportManifest) {
+        Copy-Item -LiteralPath $exportManifest -Destination (Join-Path $runDirectory 'export.json')
+        $exportInfo = Get-Content -LiteralPath $exportManifest -Raw | ConvertFrom-Json
+        $stageDirectory = $exportInfo.stage
+        Copy-Item -LiteralPath (Join-Path $stageDirectory 'package\report.json') -Destination (Join-Path $runDirectory 'export-report.json')
+        if (Test-Path -LiteralPath (Join-Path $stageDirectory 'donor') -PathType Container) {
+            Copy-Item -LiteralPath (Join-Path $stageDirectory 'donor') -Destination (Join-Path $runDirectory 'donor') -Recurse
+        }
+    }
     foreach ($freshOutput in @($outputRom, $outputLog, $outputSymbols)) {
         if (-not (Test-Path -LiteralPath $freshOutput -PathType Leaf) -or
             (Get-Item -LiteralPath $freshOutput).LastWriteTimeUtc -lt $started) {

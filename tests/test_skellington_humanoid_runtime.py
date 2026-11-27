@@ -235,10 +235,12 @@ class CompiledRuntimeTests(unittest.TestCase):
         self.assertEqual(head, self.labels[f"TagTeam.preload_{self.own_id}"])
         # The framework prepends the donor's primary moveset to explicit
         # effect preloads. Verify the complete list, including its terminator.
-        files = struct.unpack(">4H", self.rom.block(head, 8))
-        self.assertEqual(files, (self.rom.word(self.own_struct + 0x04),
-                                 self.rom.word(self.own_struct + 0x1C),
-                                 self.rom.word(self.own_struct + 0x18), 0))
+        expected=[self.rom.word(self.own_struct+0x04),self.rom.word(self.own_struct+0x1C),self.rom.word(self.own_struct+0x18)]
+        file6=self.rom.word(self.own_struct+0x14)
+        if file6:expected.append(file6) # selected separate hill resource
+        expected.append(0)
+        files=struct.unpack('>'+str(len(expected))+'H',self.rom.block(head,len(expected)*2))
+        self.assertEqual(files,tuple(expected))
 
     def test_other_fighter_selections_match_previous_immutable_rom(self):
         if CONFIG.baseline_rom is None:

@@ -1,0 +1,67 @@
+{
+  "schema": "skellington-secondary-saved-source-export-v1",
+  "pass_all": true,
+  "source_sha256": "b57a962d721739022ca94a2e3b924a94159597458b1fbb6285a003be5cf89260",
+  "original_source_sha256": "9da84acff6294be68c82cd4309fc992a25a5d9002d6c19b397c1dc682822c659",
+  "profile_sha256": "1ab900b6d35774f0093397f865258220f903fddede22909da2ad7e89d2a690af",
+  "profile_content_sha256": "13ca668af42601516832519baf3da1299cd7fc41e835ce0377afdc2f4d17e64e",
+  "profile_json_sha256": "f67491afd405df4a333698ec5182e25930640878958172c1400a918d13b3f339",
+  "profile_identity": "LF-normalized text and exact JSON values; raw SHA retained as original provenance",
+  "all_original_actions_exact": 65,
+  "original_assets_materials_exact": true,
+  "actual_saved_mesh_faces": 132,
+  "submitted_oriented_triangles": 264,
+  "actual_saved_prop_samples": 4148,
+  "actual_source_palette": [
+    [
+      63,
+      54,
+      72,
+      255
+    ],
+    [
+      26,
+      22,
+      31,
+      255
+    ],
+    [
+      43,
+      34,
+      49,
+      255
+    ]
+  ],
+  "no_procedural_pose_or_prop_recipe_used": true,
+  "body": {
+    "action": "SKELLINGTON_STUDY_FORWARD_CURL_ENTRY_60",
+    "source_start": 0.0,
+    "source_end": 60.0,
+    "source_fps": 60.0,
+    "game_fps": 60,
+    "duration_ticks": 60,
+    "source_duration_ticks": 60.0,
+    "retimed": false,
+    "samples": 61,
+    "loop": false,
+    "pointer_count": 26,
+    "bytes": 10304,
+    "sha256": "71b69f295c5b4d9f8ec852b5757c30ddff72ad71143aed845b0fc9738b9b414a",
+    "maximum_local_rotation_error_radians": 0.001691455952823162,
+    "maximum_local_translation_error_runtime_units": 0.125
+  },
+  "body_sha256": "71b69f295c5b4d9f8ec852b5757c30ddff72ad71143aed845b0fc9738b9b414a",
+  "prop_sha256": "64d5054ee973afbadbac0c9362f96a12534af81cc6de127361b4049e4c2a4398",
+  "actor_file": {
+    "path": "animations/ENTRY_HILL.bin",
+    "bytes": 10304,
+    "sha256": "71b69f295c5b4d9f8ec852b5757c30ddff72ad71143aed845b0fc9738b9b414a"
+  },
+  "prop_file": {
+    "path": "entry_hill.bin",
+    "bytes": 251216,
+    "sha256": "64d5054ee973afbadbac0c9362f96a12534af81cc6de127361b4049e4c2a4398"
+  },
+  "final_actor_and_prop_files_separately_verified": true,
+  "installed": false
+}

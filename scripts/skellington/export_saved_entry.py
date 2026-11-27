@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT),str(ROOT/'.venv
 import bpy
 from scripts.skellington import entrance_study as base
 from scripts.skellington.entry_resource import build,double_winding
+from scripts.skellington.entry_source_contract import verify_profile
 from scripts.skellington.import_animation_return import action_fingerprint,asset_fingerprints
 from scripts.skellington.create_scare_head import fingerprint_materials
 from scripts.skellington_humanoid.profile import load_profile
@@ -23,7 +24,8 @@ from scripts.skellington_humanoid.export_animation import export_action
 def run(a):
     contract=json.loads(a.contract.read_text());folder=a.contract.parent;source=folder/contract['source'];profile_path=a.profile.resolve()
     if source.resolve()==base.SOURCE.resolve():raise ValueError('Secondary entry source must remain separate from original scene')
-    if base.sha(source)!=contract['source_sha256']or base.sha(profile_path)!=contract['profile_sha256']:raise ValueError('Source/profile contract mismatch')
+    if base.sha(source)!=contract['source_sha256']:raise ValueError('Source contract mismatch')
+    actual_profile=verify_profile(profile_path,contract)
     if base.sha(base.SOURCE)!=contract['original_source_sha256']:raise ValueError('Original source changed')
     output=a.output_dir.resolve()
     if output.exists():raise FileExistsError('Use fresh saved-source export output')
@@ -57,7 +59,7 @@ def run(a):
     if base.sha(output/'entry_hill.bin')!=contract['immutable_prop_sha256']:raise ValueError('Saved source produced a different immutable prop')
     if actor_path.resolve()==(output/'entry_hill.bin').resolve()or actor_path.read_bytes()!=body or len(body)!=10304 or (output/'entry_hill.bin').read_bytes()!=immutable or len(immutable)!=251216:raise ValueError('Final actor/prop files collided, changed or have incorrect byte counts')
     (output/'entry-hill-report.json').write_text(json.dumps(report,indent=2)+'\n')
-    result=dict(schema='skellington-secondary-saved-source-export-v1',pass_all=True,source_sha256=base.sha(source),original_source_sha256=base.sha(base.SOURCE),profile_sha256=base.sha(profile_path),
+    result=dict(schema='skellington-secondary-saved-source-export-v1',pass_all=True,source_sha256=base.sha(source),original_source_sha256=base.sha(base.SOURCE),**actual_profile,
         all_original_actions_exact=len(contract['original_action_fingerprints']),original_assets_materials_exact=True,actual_saved_mesh_faces=132,submitted_oriented_triangles=264,
         actual_saved_prop_samples=61*68,actual_source_palette=colors,no_procedural_pose_or_prop_recipe_used=True,body=body_report,body_sha256=base.sha(actor_path),prop_sha256=report['sha256'],
         actor_file=dict(path='animations/ENTRY_HILL.bin',bytes=actor_path.stat().st_size,sha256=base.sha(actor_path)),

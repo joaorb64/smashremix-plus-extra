@@ -91,6 +91,14 @@ The user likes the character as he is. Preserve what is working.
   two forward steps as the hill curls beneath him. Step count remains tentative.
   Review forward walking, curl and disappearance together in timed previews
   before any installation. Preserve the working fighter and all earlier studies.
+  The fuller forward-curl option is now installed as a reversible matched
+  candidate after full source and packed movie review. Capture
+  `20261127-024946-026-Skellington` passes 59 data and 47 native checks,
+  all 68 resources / 64 animations, exact native file loading and boot/CRC.
+  Routine export reproduces all 104 captured inputs byte for byte. The original
+  65 Actions, fighter scene/body/profile and menu ENTRY remain intact; the hill
+  uses a separate saved scene and resource. Live GPU/camera and game-start
+  acceptance remain pending. See [current evidence](docs/skellington-entry-validation.md).
 - [x] **Check the current voice source.** The recorded attack, hurt, and KO
   clips are from *Kingdom Hearts* on PS2. The "Jack Skellington!" name call is
   synthetic Windows speech using Microsoft Mark. These are the sources recorded

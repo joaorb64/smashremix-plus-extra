@@ -4,9 +4,24 @@ import json
 from pathlib import Path
 import shutil
 import sys
+import hashlib
 
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from scripts.skellington import entrance_study as base
+
+
+def profile_identity(path):
+    raw=path.read_bytes();normal=raw.replace(b'\r\n',b'\n');value=json.loads(normal)
+    semantic=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+    return dict(profile_sha256=hashlib.sha256(raw).hexdigest(),profile_content_sha256=hashlib.sha256(normal).hexdigest(),profile_json_sha256=hashlib.sha256(semantic).hexdigest(),profile_identity='LF-normalized text and exact JSON values; raw SHA retained as original provenance')
+
+
+def verify_profile(path,contract):
+    actual=profile_identity(path)
+    if 'profile_content_sha256'not in contract:
+        if actual['profile_sha256']!=contract['profile_sha256']:raise ValueError('Historical raw profile differs')
+    elif any(actual[key]!=contract[key]for key in ('profile_content_sha256','profile_json_sha256')):raise ValueError('Profile content/values differ from the pinned selected contract')
+    return actual
 
 
 def prepare(study,output):
@@ -15,7 +30,7 @@ def prepare(study,output):
     scene=study/'skellington-curled-hill-study.blend'
     if base.sha(scene)!=author['candidate_sha256']or base.sha(study/'ENTRY_STUDY.bin')!='71b69f295c5b4d9f8ec852b5757c30ddff72ad71143aed845b0fc9738b9b414a':raise ValueError('Selected source/body is not the reviewed option')
     result=dict(schema='skellington-secondary-entry-source-v1',source='entry_hill.blend',source_sha256=base.sha(scene),body_action=manifest['body_action'],hill_object='OriginalCurledHillStudy',
-        original_source='skellington.blend',original_source_sha256=base.sha(base.SOURCE),profile_sha256=base.sha(base.PACKAGE/'profile.json'),
+        original_source='skellington.blend',original_source_sha256=base.sha(base.SOURCE),**profile_identity(base.PACKAGE/'profile.json'),
         original_action_fingerprints=author['original_action_fingerprints'],original_assets=author['original_assets'],original_materials=author['original_materials'],
         body_native_sha256=base.sha(study/'ENTRY_STUDY.bin'),coordinate_prop_sha256=base.sha(study/'hill-native-feasibility.bin'),
         immutable_prop_sha256='64d5054ee973afbadbac0c9362f96a12534af81cc6de127361b4049e4c2a4398',

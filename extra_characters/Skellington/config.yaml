@@ -7,9 +7,9 @@ definitions:
   select_pose: 4
 name: "Skellington"
 num_costumes: 6
-files: ["0x0", "0x15E", "0x14D", "0x0"]
+files: [["entry_hill", "0008", "3FFFC"], "0x15E", "0x14D", "0x0"]
 # Keep native kick/entry and punch resources resident through Tag Team swaps.
-tag_team_preloads: ["0x14D", "0x15E"]
+tag_team_preloads: ["0x14D", "0x15E", "entry_hill"]
 shield_pose: ["04D4", "3FFFC"]
 attributes:
   run_speed: 65.0
@@ -41,3 +41,6 @@ results:
   name_scale: 0.8
   name_x: 32
   wins_x: 174
+
+# One real external dependency makes the separate entry hill resident.
+extend_main_reqlist: 1

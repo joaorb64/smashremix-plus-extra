@@ -10,6 +10,7 @@ include "./SkellingtonUSP.asm"
 include "./SkellingtonHead.asm"
 include "./SkellingtonVisuals.asm"
 include "./SkellingtonPresentation.asm"
+include "./SkellingtonEntry.asm"
 
 // Full native-model tracks; no hidden Falcon translation/rotation channels.
 Character.edit_action_parameters(SKELLINGTON, Action.Idle, File.SKELLINGTON_ANIM_IDLE, SkellingtonMovesData.empty_moveset, 0x1)
@@ -70,7 +71,7 @@ Character.table_patch_start(air_usp, Character.id.SKELLINGTON, 0x4)
 dw SkellingtonUSP.initial_air_
 OS.patch_end()
 Character.table_patch_start(initial_script, Character.id.SKELLINGTON, 0x4)
-dw SkellingtonSpecial.initial_script_
+dw SkellingtonEntry.initial_script_
 OS.patch_end()
 // Preserve the active-head passive word across normal ground contact.
 Character.table_patch_start(grounded_script, Character.id.SKELLINGTON, 0x4)
@@ -131,10 +132,10 @@ Character.table_patch_start(entry_action, Character.id.SKELLINGTON, 0x8)
 dw 0xE0, 0xE1
 OS.patch_end()
 Character.table_patch_start(entry_script, Character.id.SKELLINGTON, 0x4)
-dw 0x8013DD68
+dw SkellingtonEntry.entry_begin_
 OS.patch_end()
-Character.edit_action_parameters(SKELLINGTON, 0xE0, File.SKELLINGTON_ANIM_ENTRY, SkellingtonPresentation.entry_moveset, 0x1)
-Character.edit_action_parameters(SKELLINGTON, 0xE1, File.SKELLINGTON_ANIM_ENTRY, SkellingtonPresentation.entry_moveset, 0x1)
+Character.edit_action_parameters(SKELLINGTON, 0xE0, File.SKELLINGTON_ANIM_ENTRY_HILL, SkellingtonPresentation.entry_moveset, 0x1)
+Character.edit_action_parameters(SKELLINGTON, 0xE1, File.SKELLINGTON_ANIM_ENTRY_HILL, SkellingtonPresentation.entry_moveset, 0x1)
 Character.edit_action(SKELLINGTON, 0xE0, -1, SkellingtonPresentation.entry_main_, 0, SkellingtonPresentation.entry_physics_, 0)
 Character.edit_action(SKELLINGTON, 0xE1, -1, SkellingtonPresentation.entry_main_, 0, SkellingtonPresentation.entry_physics_, 0)
 

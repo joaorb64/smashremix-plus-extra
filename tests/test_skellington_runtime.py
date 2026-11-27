@@ -74,6 +74,9 @@ def constants(name):
 class SkellingtonCompiledTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        global PACKAGE
+        captured=CONFIG.rom.parent
+        if (captured/'inputs/skellington.blend').is_file():PACKAGE=captured/'inputs'
         cls.rom = CompiledRom(CONFIG.rom)
         cls.labels = symbols(CONFIG.symbols)
         cls.own_struct = cls.labels['Character.SKELLINGTON_character_struct']
@@ -83,10 +86,19 @@ class SkellingtonCompiledTests(unittest.TestCase):
         cls.model = bytes(cls.table[cls.model_id].extract('data'))
         cls.md, cls.moves = constants('model_data.asm'), constants('moves_data.asm')
         capture = json.loads((CONFIG.rom.parent/'build.json').read_text(encoding='utf-8-sig'))
-        export = json.loads(Path(capture['export_manifest']).read_text(encoding='utf-8-sig'))
-        cls.export_stage = Path(export['stage'])
-        cls.export_report = json.loads((cls.export_stage/'package/report.json').read_text())
+        if (captured/'export-report.json').is_file():
+            cls.export_stage=captured
+            cls.export_report=json.loads((captured/'export-report.json').read_text())
+        else:
+            export = json.loads(Path(capture['export_manifest']).read_text(encoding='utf-8-sig'))
+            cls.export_stage = Path(export['stage'])
+            cls.export_report = json.loads((cls.export_stage/'package/report.json').read_text())
+        if 'animations'not in cls.export_report:cls.export_report=dict(cls.export_report['original_export_report'])
         cls.bindings = load_bindings(PACKAGE/'animation_sources.json')
+        if (PACKAGE/'entry_sources.json').is_file():
+            entry=json.loads((PACKAGE/'entry_sources.json').read_text());cls.bindings['ENTRY_HILL']=dict(action=entry['body_action'],loop=False)
+            cls.export_report['animations']['ENTRY_HILL']=json.loads((PACKAGE/'entry_source_export.json').read_text())['body']
+        cls.processed_package=captured/'package'if (captured/'package/character.bin').is_file()else ROOT/'build/extra_characters/Skellington'
 
     def label(self, scope, name):
         return self.labels[f'Skellington{scope}.{name}']
@@ -97,6 +109,7 @@ class SkellingtonCompiledTests(unittest.TestCase):
         cpu.map(MODEL, self.model)
         cpu.write(GOBJ + 0x84, PLAYER)
         cpu.write(GOBJ + 0x74, TOP)
+        cpu.write(PLAYER + 0x8E8, TOP) # actual constructor links this same TopN
         cpu.write(PLAYER + 4, GOBJ)
         cpu.write(PLAYER + 8, self.own_id)
         cpu.write(PLAYER + 0x24, action)
@@ -113,6 +126,8 @@ class SkellingtonCompiledTests(unittest.TestCase):
         cpu.write(WEAPON + 0x2A0, GOBJ)
         slot = self.rom.word(self.own_struct + 0x34)
         cpu.map(slot, struct.pack('>I', MODEL))
+        if 'SkellingtonEntry.cache'in self.labels:
+            cache=self.labels['SkellingtonEntry.cache'];cpu.map(cache,self.rom.block(cache,128))
         return cpu
 
     def boundaries(self, cpu):
@@ -131,7 +146,7 @@ class SkellingtonCompiledTests(unittest.TestCase):
 
     def test_all_bound_animation_resources_are_exact_full_track_exports(self):
         # The appender installs the new HUD/stock icon into its model copy.
-        self.assertEqual(self.model, (ROOT/'build/extra_characters/Skellington/character.bin').read_bytes())
+        self.assertEqual(self.model, (self.processed_package/'character.bin').read_bytes())
         bindings = re.findall(r'Character\.edit_action_parameters\(SKELLINGTON,\s*([^,]+),\s*File\.SKELLINGTON_ANIM_(\w+),\s*([^,]+),\s*(0x[0-9A-Fa-f]+)\)', (PACKAGE / 'main.asm').read_text())
         action_ids = {'Idle': 0xA, 'Taunt': 0xBD, 'Walk1': 0xB, 'Walk2': 0xC, 'Walk3': 0xD,
                       'Dash': 0xF, 'Run': 0x10, 'RunBrake': 0x11, 'Turn': 0x12, 'TurnRun': 0x13,
@@ -159,6 +174,7 @@ class SkellingtonCompiledTests(unittest.TestCase):
                     self.assertEqual(moveset, self.labels[script])
             slots.add(slot)
         slots.update(('CSS','VICTORY','CLAP','SHIELD','SHIELD_STUN'))
+        if 'ENTRY_HILL'in self.bindings:slots.add('ENTRY') # retained original menu-only entry
         self.assertEqual(slots,set(self.bindings))
 
     def body_resource(self,slot,resource):
@@ -200,7 +216,8 @@ class SkellingtonCompiledTests(unittest.TestCase):
     def test_entry_initialization_and_native_exit_keep_spawn_and_emit_one_puff(self):
         self.assertEqual(struct.unpack('>2I',self.rom.block(
             self.labels['Character.entry_action.table']+self.own_id*8,8)),(0xE0,0xE1))
-        self.assertEqual(self.rom.word(self.labels['Character.entry_script.table']+self.own_id*4),0x8013DD68)
+        expected_entry=self.labels['SkellingtonEntry.entry_begin_']if 'ENTRY_HILL'in self.bindings else 0x8013DD68
+        self.assertEqual(self.rom.word(self.labels['Character.entry_script.table']+self.own_id*4),expected_entry)
         for facing in (-1,1):
             cpu = self.fixture(action=5,facing=facing)
             changes = self.boundaries(cpu)
@@ -281,7 +298,7 @@ class SkellingtonCompiledTests(unittest.TestCase):
         sys.path.insert(0,str(ROOT/'scripts/ssb64_model'))
         import model_files as MF
         import shieldpose as SP
-        model_path = ROOT/'build/extra_characters/Skellington'
+        model_path = self.processed_package
         mainid = self.rom.word(self.own_struct)
         entry = self.table[mainid]
         main = bytes(entry.extract('data'))
@@ -418,7 +435,7 @@ class SkellingtonCompiledTests(unittest.TestCase):
         bind_y = sum(bind[1] for bind in binds)
         self.assertAlmostEqual(bind_y, 150, places=4)
         own_main = bytes(self.table[self.rom.word(self.own_struct)].extract('data'))
-        own_size = struct.unpack_from('>f', own_main, len(own_main) - 0x348)[0]
+        own_size = struct.unpack_from('>f', own_main, self.rom.word(self.own_struct+0x60))[0]
         for action, slot in ((0xE6, 'DSP_GROUND'), (0xE7, 'DSP_AIR')):
             tracks = decode_tracks((PACKAGE / f'animations/{slot}.bin').read_bytes(), 26)
             for facing in (-1, 1):
