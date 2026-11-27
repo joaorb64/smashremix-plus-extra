@@ -4,7 +4,84 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Physical smash/aerial/landing group — current captured checkpoint
+## Native catch/pull/front-back toss — source reviewed, runtime pending
+
+This pass extends combat checkpoint`e77e9d5` while preserving all56matched
+files/31editable Actions/markers/native clips, exact selected blue MK4 body,
+profile/rest/UV/material/shader/pixels/unused IDs and tested ice/Freeze/lifecycle/
+special/A/charge/landing behavior. New source is original actor-only acting,
+with no imported game animation, added ice/freeze, armor or up/down throw input.
+Pinned MK4 publisher-manual printed15 supplies close knee/throw identity only.
+
+Four reversible source defaults: Grab24/search7–10 (exclusive clear11), Pull14,
+front knee/toss36/release16 (native damage8/angle45), rear toss40/release18
+(native damage9/angle45). Native A8 Wait has sentinel motion`0x3FE` and retains
+terminal Pull; there is no invented wait animation file. Search/pull/held/throw
+joins are explicitly audited. Actor studies omit victim/world/native facing-
+turn behavior; they do not demonstrate native attachment or thrown damage.
+
+Source `artifacts/subzero/grabs/grabs-v2.blend`, SHA-256
+`f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50`,
+passes saved/reloaded full source and all56/31old Action/BIN guards. Four new
+editable Actions retain exact saved native bytes. All source joins have zero
+matrix difference; encoded search7→Pull0 differs only`.001954861` rotation /
+`.125775821` native translation, within unchanged`.004/.25` limits. Held14→
+front/back0 joins are exact. Both source contact views (16frames), all61full-
+motion frames/four sheets and four encoded-GIF identity/timing proofs were
+reviewed without requested pose changes. The whole-actor fixed camera covers
+all four complete clips/repeated order with the unchanged20pixel vertex margin.
+
+V1 stopped before save because a decoded-join local list shadowed the argparse
+holder; its exact error/logs remain under `grabs/grabs-v1/`. Renaming the argument
+holder fixes only the author tool. V2 source poses/joins/thresholds are unchanged;
+canonical source was untouched. No counterexample was hidden by a bound change.
+
+Stage `artifacts/subzero/exports/20261127-001922-999064/staged/` passes62managed
+files/35clips. All52nonoverlay baseline files/31old BINs remain exact; only source,
+main include, bindings and manifest change. The stage bundles four clips, grab
+events and the explicit character-owned runtime. Actual741faces/right-hand16/
+54fist faces give radius34 with real default1.05scale once. Both-facing/optional
+Size contact margin≥2.672119native, support sole change≤1.761208native,
+floor delta≥−.346610native and minimum search reach193.313native pass. All1888
+source/native joint-pose/full-cloud rows differ≤1.000718native under unchanged2.
+
+The first reviewed runtime draft lives only in ignored
+`artifacts/subzero/grabs/runtime/SubZeroGrabs.asm`, supplied explicitly with
+`--grab-runtime`. A local scripts/runtime experiment is excluded from Git and
+is never a default authority. After accepted install, routine export uses only
+canonical package runtime with exact pinned code identity/mutation rejection.
+Current captured on-action-changed table entry is0; existing character hooks
+must be preserved if that boundary changes. No global native hook is patched.
+
+Pending actual native gates preserve genuine29's upright basis and replace
+only its world translation using the actual right16 point through an owned
+unrendered cache. A whole wrist-basis copy can invert a victim and is rejected.
+Current profile/29 construction is preserved; setup=false alone does not prove
+absence. Native point/matrix/Euler/victim RotateScale, reciprocal ownership,
+takeover, original actor/victim FP after services, temporary95C restoration
+before damage/status loaders, once-only real throw damage and no-damage abort
+must execute against captured native code. Standalone
+`artifacts/subzero/grabs/anchor-v1/anchor-probe.json` now passes all60actor/victim
+scale/facing cases in2.9seconds: actual right16 zero-local point, private-cache
+native matrix/normalization/Euler and victim RotateScale/world positioning run.
+Grip error≤0.00009357native and victim up-axisY=1.0; original95C and free cache
+tokens restore. Original29 matrix construction remains a declared source-pose
+boundary. Actual captured pi/2 constants are pinned. This prototype is not a
+candidate ROM or full capture/release validation. Probe runtime RAW SHA
+`9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82`,
+helper SHA `95ff44cddce0a96062a603c441f25e50e946191cc577623c1ab082ab68c42c07`,
+standalone binary SHA
+`261eb743dac5d818d326c3edf4e96d597203d8c73e62b03a34d4417277f02d93`.
+The immutable native source ROM is the qualified000430combat capture.
+
+Actual packed16contact views under001922/native-grab-review pass6.5seconds,
+with741faces/32source tiles and read-only source/model identities. Full packed
+movies, lifecycle/capture/release callbacks, scoped35clip ROM and portable proof
+remain pending before canonical installation.
+Manual gameplay remains separate; no victim/world simulation or completion is
+claimed from the accepted source movies alone.
+
+## Preserved physical smash/aerial/landing checkpoint
 
 This pass extends A checkpoint`6c6f5de`, protecting all39current files/sixteen
 editable Actions/markers/native clips, actual blue adapted MK4 body/UV/material/

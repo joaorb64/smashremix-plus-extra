@@ -31,8 +31,12 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   that pass; apply genuine29/right16 orientation and owner-token lessons.
   Grab sourcev1 stopped beforeSave on argparse/list shadowing; no canonical
   writes. Narrow variable fix givesv2 f3fb2083, saved/reloaded35Actions with
-  all31oldActions/31BINs/56files exact. Root is rendering8front+8sidecontacts;
-  full4GIFs/native35clip matched stage and nativeownership/anchor gates follow.
+  all31oldActions/31BINs/56files exact. All16source+16packed contacts,61complete
+  source frames/four encodedGIFs are reviewed. Stage001922-999064 passes62files/
+  35clips/1888source-cloud rows(max1.000718native<2)/unchangedcontact+floor gates.
+  Native60sample anchor-v1 passes2.9sec, grip9.35699e-5native/up-axis1.0; original29
+  matrix construction explicit source boundary. Source-only checkpoint now;
+  compiled35clip ROM/fullcallback+Freeze audits/portable62 remain pending.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
   remains queued. The separate Cú visual task returned ownership at a90c94b.
