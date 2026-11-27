@@ -54,6 +54,11 @@ class Case(B.Case):
 
     def fixture(self, index, facing=1):
         cpu = super().fixture(index, facing)
+        # FP34 is shield health, not an animation duration. Supply the actual
+        # shared constructor55; the header/player owns every menu clock.
+        self.assertEqual(self.rom.word(0x800D7A60), 0x24180037)
+        self.assertEqual(self.rom.word(0x800D7A68), 0xAC780034)
+        cpu.write(B.R.FP + 0x34, 55)
         cpu.map(QUIET, bytes(4))  # Explicit prospective empty END event program.
 
         def reject_audio(state):
@@ -130,7 +135,7 @@ def main():
                 cpu.r[5] = 0x10000 + index
                 cpu.run(0x803905CC, a0=B.R.O, limit=250000)
                 case.assertEqual((cpu.read(B.R.FP + 0x24), cpu.read(B.R.FP + 0x9D4)), (0x10000 + index, 0))
-                result['initializer_rows'].append(dict(slot=index, facing=facing, native_screen_setter_and_Sonic_hook=True, actual25_body=True, supplied_new_resource_and_parameters=True))
+                result['initializer_rows'].append(dict(slot=index, facing=facing, native_screen_setter_and_Sonic_hook=True, actual25_body=True, supplied_new_resource_and_parameters=True, fixture_shield_health=55))
                 rows = []
                 end = 3 if index == 4 else spec['duration_ticks'] + 3
                 for update in range(end + 1):
