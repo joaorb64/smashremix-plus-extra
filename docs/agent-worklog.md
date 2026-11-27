@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+November27,22:46UTC: Mundo menu10007 PASS341.6s, proof6c1f0bad: twelve
+initializers/fivefullbanks/3&4alias/nineprotected/NULL+positive dispatcher,
+275/120/36 clocks. Source89pinsff2d10f6/capturere40d8d2d is soleheavy98074:
+four original menuActions, all55old/54BIN/255RAW preservation,1588-quarter/
+17468region geometry and44source contacts, no install/fullmovies claim yet.
+Rodman V3 second2.0s failure reaches native reset/load, PC800E77E4 read74;
+no body/constructor positives. Worker1 diagnoses actual pre-restore registers
+and synthetic frame/topology, V3 archived before any V4. Worker2 seals fresh
+Sub113 gates/readiness after accepted87. Both workers stay active.
+
 November27,22:41UTC: Sub87 installed/reproduced97.1s (install29.482,
 actual canonical-only export64.124), receipt88f9eeec; repeat223832-059831.
 All87 first/installed-snapshot/current/repeat physical BYTES exact,80protected,

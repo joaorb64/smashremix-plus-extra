@@ -52,6 +52,23 @@ HUD/GPU acceptance. All renders/proofs and original attempts stay ignored.
 
 ## Original taunt — qualified253,129 distinct offline checks
 
+The next menu lifecycle preflight is complete on this immutable253 capture:
+`presentation-next-20261127/menu-lifecycle-v2/menu-lifecycle.json`, SHA
+6c1f0bad55940427a5b4728a2dcdbab663ab97b099f4b66590e9feae9dba38fb.
+It passes341.6s, twelve both-facing initializers, five unique complete clocks,
+the exact3/4 resource/event/flag alias, all nine protected rows and one positive
+callback dispatch. Actual clocks are275-loop/120-finite/36-loop. Real NULL
+screen callbacks keep finite terminal posing; clock0 does not establish an
+Idle pose. Only112+48+56 exact read-only overlay bytes are permitted; adjacent
+boundaries/BSS reject. Generic resource/DObj allocation, color and audio IO
+remain explicit services. All255 canonical inputs/82 helpers stay exact.
+
+Four original source menu Actions and full5295 geometry/contact review are
+running separately, without installation. Menu0 will reuse owned96-tick Idle;
+the two victories return neutral,3/4 hold a compact free-left flex and5 loops
+a low-head breath. All existing55Actions/54clips and the held cleaver must
+remain exact. Source/native full previews and compiled menu gates follow.
+
 Fresh `artifacts/drmundo/builds/20261127-203859-879896/` now qualifies129
 distinct checks (61data/68native), retaining every117 predecessor method.
 All217 resources/213 registered animations/214 routes,98-fighter51,488-byte
