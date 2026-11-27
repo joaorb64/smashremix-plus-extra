@@ -54,6 +54,17 @@ def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     if args.install_stage:
         report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
+    if args.dash_study or (PACKAGE/'dash-source.json').exists():
+        from scripts.scorpion.verify_specials import verify
+        verify(PACKAGE) # reject canonical/draft mutation before Blender
+        study=(args.dash_study or PACKAGE).resolve();run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True)
+        stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_dash.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
+        with (run_dir/'blender.stdout.log').open('w')as out,(run_dir/'blender.stderr.log').open('w')as err:
+            result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=600,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        if result.returncode:raise RuntimeError('Matched dash export failed; see '+str(run_dir))
+        report=json.loads((stage/'report.json').read_text())
+        if not args.stage_only:install_specials(stage)
+        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=33)));return
     if args.special_study or (PACKAGE/'special-source.json').exists():
         study=(args.special_study or PACKAGE).resolve();run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True)
         stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_specials.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
@@ -144,6 +155,7 @@ if __name__=='__main__':
     p.add_argument('--blend',type=Path)
     p.add_argument('--source-assets',type=Path,help='Explicit staged selected-source and native texture assets')
     p.add_argument('--install-source',action='store_true')
+    p.add_argument('--dash-study',type=Path,help='Reviewed original dash source; installed routine export uses canonical33-clip set')
     p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
     p.add_argument('--grab-runtime',type=Path,help='Explicit reviewed first-stage grab draft; default routine export reads canonical runtime')
     p.add_argument('--stage-only',action='store_true')

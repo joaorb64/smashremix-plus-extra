@@ -50,7 +50,8 @@ class ScorpionCombatSourceTests(unittest.TestCase):
     def test_installed_full_group_protects_every_prior_clip_runtime_and_real_sphere(self):
         manifest=verify(PACKAGE)
         if not manifest.get('own_mk_power_and_air'):self.skipTest('Reviewed power/air group not installed yet')
-        self.assertEqual(set(manifest['animations']),set((*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()))))
+        expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()))
+        self.assertEqual(set(manifest['animations']),set(expected))
         for slot in (*ALL_SLOTS,*ATTACKS):self.assertEqual(sha(PACKAGE/'animations'/f'{slot}.bin'),manifest['protected_prior_animation_bytes'][slot])
         for name in PROTECTED_NORMAL_FILES:self.assertEqual(content_sha(PACKAGE/name),manifest['protected_normal_files'][name])
         source=json.loads((PACKAGE/'combat-source.json').read_text());packed=source['packed_combat_audit']

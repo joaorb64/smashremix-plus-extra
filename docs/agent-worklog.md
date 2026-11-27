@@ -60,32 +60,27 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   fighter remains uninstalled. Next: strictstage, File6+explicitTagTeam preload,
   extend_main_reqlist footer and actualnativecapacity/freshinitializer capture.
   Preserve the menu Entry binding and current working fighter. No descendants.
-- `/root/mundo` now owns Scorpion's complete source/export set after Mundo
-  checkpointf714168. Next: bounded DashAttack C0 elbow/palm, preserving native
-  physics and decoding original659 TransN carry/joint order before authoring.
-  C0 and TurnRun use0x40000000 TransN; never merely OR that bit onto an ordinary
- 26-pointer clip. Captured reference-v1 probe passes32 oldclips/33Actions and22
-  endpoint routes. Original dash659 has40ticks, root48B6c0cc2f4, tree[1,4..28].
-  New source-v1 author215b722f passes19.2sec with exactoldsource/art/clips and
-  no baked carrier. All12front/side source contacts,21 full source frames and
-  19-coalesced-frame encoded GIF reviewed/shown. Native tree/source audit passes
-  6.1sec:741faces, exact48B/41root samples, maxvertex.918677, soles.481831,
-  floor-.383033, fixedlinks.125, zero stancejoins/bodyforwardcarry; actual
-  forearm15/palm16 cloud coverage passes facings/Size. Sourcecheckpoint is
-  stable/uninstalled; next matchedpipeline, fullpackedmovie, actualnative
-  TransN/physics once-only/interruption capture, portable proof and installation.
-  Firststage021124-616141 passes59managed+80references/33clips, old135-fileledger
-  pinnedRAWexceptfourexplicitoverlays. Actualpacked side21frames/front6contacts
-  and19-coalescedGIF reviewed. Fivepreflightiterations preserved native-entry
-  ABI, erasedreadonlytables and exactcapturedSize-compensation corrections;
-  v5passes hiddenselector/create/reuse/detach/eject/locks and246realcubic/physics
-  rows(facings/threeSizes), no runtime/source changes. Installedall139RAWexact;
-  directSkipExportbuild session4349 is running, fresh106checks35data/71native,
-  exactresource/roottrace/portable gates follow. CanonicalScorpion now33clips
-  pendingcapture, priorqualified32clipcapture remains preserved. Two early reference-probe helper errors (dictiteration and
-  symbolfilename) are preserved; no package inputs changed. Compare actual inherited/owned major-motion endpoints next,
-  then coherent motion/presentation passes. Keep authentic MK4 body/profile/
-  voice and all32 earlier clips/kit/grabs exact. No descendants or heavy launches.
+- `/root/mundo` completed Scorpion's dash pass and is being refilled with an
+  eight-motion source group: own Idle, three Walks, Dash, Run, Brake and Turn.
+  Preserve33 native clips/34 source Actions, all139 qualified inputs, actual MK4
+  body/profile/voice, all mechanics and native clocks/physics. Source-only first;
+  compare real inherited endpoints and retain owned neutral joins. RunTurn's
+  TransN and backwards jumps' XRotN require separate later handling, not a blind
+  ordinary-tree replacement. Parent handles shared edits/heavy jobs/commits.
+- Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34
+  Actions, source215b722f, all32 prior clips/body/profile/voice exact. Original
+  48-byte TransN6c0cc2f4 and40-tick carry remain exact; native mixed tree[1,4..28]
+  uses40000001. Full source+packed side movies/all21frames each,12sourcecontact
+  and6frontpacked views reviewed. All106 unique(35data/71native) checks,35
+  resources/33 bindings, exactvoice and bootCRCFF4773D4/4EEBC3C3 pass. ROM SHA
+ 465b5490687e5eb6d54255c68ab8eb7c36b8ff48ce237c0c9dc43038ca129c77,
+  symbols3d1580a1c2d9db7a1bdbb74602222b2e129aec73f0db76d94cadc90afcc82fab,
+  fighter4D. Firststage021124-616141/canonical/portable023346-319740 reproduce
+  all139RAW files exactly, zero metadata exceptions. Root-verification and
+  latest-build status saved. Legacydata exception fixture, native-entry/table/
+  Size compensation preflight failures and first32-binding audit gap retained;
+  acceptednative-audit-v2 independently covers newC0 and all33 slots. Original
+  strict tolerances and production physics remain unchanged.
 - DrMundo's combat set is released/frozen atf714168.
   Installed223 files/31 native clips/32 Actions preserve the5295-triangle body,
   profile, all16 original clips,159-bank,214 routes, shield and11 hurtboxes.
@@ -112,6 +107,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 ## Latest stable checkpoints
 
+- **Scorpion native dash capture022912-330328:**33 native clips/34 Actions,
+  original32/body/profile/voice exact. Source/packed movies,106 unique checks,
+ 35 resources/33bindings and boot/CRC pass. All139 firststage/canonical/portable
+  files RAW identical. ROM465b5490, fighter4D, CRCFF4773D4/4EEBC3C3. Real hidden
+  selector/cubic/root-velocity controls retain native Size hooks. Accepted
+  [validation](scorpion-validation.md) records prior failures. Next: eight own
+  major motions, then further presentation; gameplay remains manual.
 - **Mundo combat `f714168`, capture013326-685563:**31 owned clips/32 source Actions,
   all original16/body/profile/runtime preserved. Full281-frame/fifteen-GIF and
   source/packed contact review pass. All65 unique checks,194 resources/214 routes,

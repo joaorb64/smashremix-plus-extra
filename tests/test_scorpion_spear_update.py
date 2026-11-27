@@ -51,13 +51,18 @@ class ScorpionSpearReferenceTests(unittest.TestCase):
     def test_explicit_spear_exception_still_rejects_actual_unrelated_inputs(self):
         with tempfile.TemporaryDirectory() as temporary:
             package=Path(temporary)/'package';shutil.copytree(PACKAGE,package)
-            verify(package,allow_runtime_updates=(SPEAR,))
+            manifest=verify(package) # positive complete canonical identity, no exception
+            updates=()if manifest.get('own_native_dash')else (SPEAR,)
+            if manifest.get('own_native_dash'):
+                with self.assertRaisesRegex(ValueError,'does not rebase protected old runtimes'):verify(package,allow_runtime_updates=(SPEAR,))
+            else:verify(package,allow_runtime_updates=updates)
             for name in ('ScorpionSpecial.asm','animations/NSP_GROUND.bin','profile.json','sounds/get_over_here.wav'):
                 with self.subTest(file=name):
                     path=package/name;original=path.read_bytes();path.write_bytes(original+b'corruption')
                     try:
-                        with self.assertRaises(ValueError):verify(package,allow_runtime_updates=(SPEAR,))
+                        with self.assertRaises(ValueError):verify(package,allow_runtime_updates=updates)
                     finally:path.write_bytes(original)
+            verify(package) # every negative restored the real matched set
 
 
 if __name__=='__main__':unittest.main()

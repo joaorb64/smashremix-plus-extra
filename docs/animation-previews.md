@@ -11,13 +11,18 @@ checks. Renders and GIFs stay in ignored `artifacts` directories.
 
 ## Scorpion punch and kick group
 
-The uninstalled [dash forearm/palm study](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
+The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
 preserves all32 prior native clips and the original40-tick TransN root script.
 All21 source frames, twelve contact views and the encoded GIF are reviewed.
 The original forward carrier is deliberately omitted from this actor-only
 preview; it is never baked into the body a second time. Actual native-tree,
-source/packed pose, contact and floor checks pass. Compiled root-motion behavior
-and the matched installation remain pending.
+source/packed pose, contact and floor checks pass. The
+[actual packed movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-packed-side.gif)
+also has all21 frames/six front contacts reviewed. Capture022912-330328 passes
+106 unique checks,35 resources/33 bindings, exact voice and boot/CRC. Native
+hidden-part lifecycle,16-bit cubic playback and root velocity are exercised
+with both facings and three sizes.139 canonical files reproduce raw-exact.
+These movies omit world travel; live gameplay remains manual.
 
 The installed grab/throw group has
 [grab reach](../artifacts/scorpion/grabs-20261126/v1/grab-side-packed.gif),

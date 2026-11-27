@@ -24,7 +24,11 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
             dst=stage/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
         # A real valid source-only comment change exercises replacement,
         # including the manifest, without inventing fake model/animation data.
-        with (stage/'main.asm').open('ab') as stream:stream.write(b'\n// Atomic transaction fixture candidate.\n')
+        if manifest.get('own_native_dash'):
+            note=json.loads((stage/'dash-source.json').read_text());note['transaction_fixture_note']='Documentary-only valid transaction replacement control'
+            (stage/'dash-source.json').write_text(json.dumps(note,indent=2)+'\n')
+        else:
+            with (stage/'main.asm').open('ab')as stream:stream.write(b'\n// Atomic transaction fixture candidate.\n')
         for name,row in manifest['matched_outputs'].items():row.update(sha256=content_sha(stage/name),bytes=len(logical_bytes(stage/name)),raw_stage_sha256=sha(stage/name))
         for name,row in manifest['reference_files'].items():row['raw_stage_sha256']=sha(stage/name)
         manifest['runtime_sources']['main.asm']=content_sha(stage/'main.asm');(stage/'source-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -52,7 +56,7 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);stage,names=self.stage(root);package=self.copy_package(root,names);before=self.snapshot(package);copy=shutil.copyfile
             def fail(source,target,*args,**kwargs):
-                if Path(source).name=='ScorpionFlame.asm':raise OSError('deliberate middle replacement interruption')
+                if Path(source).name==('source-manifest.json'if (stage/'dash-source.json').exists()else 'ScorpionFlame.asm'):raise OSError('deliberate middle replacement interruption')
                 return copy(source,target,*args,**kwargs)
             with patch('scripts.scorpion_pipeline.shutil.copyfile',side_effect=fail),self.assertRaises(OSError):install_specials(stage,package)
             self.assertEqual(self.snapshot(package),before)
@@ -61,7 +65,7 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);stage,names=self.stage(root);package=root/'package';package.mkdir();(package/'unrelated.txt').write_text('preserve');before=self.snapshot(package);copy=shutil.copyfile
             def fail(source,target,*args,**kwargs):
-                if Path(source).name=='ScorpionFlame.asm':raise OSError('deliberate first-install interruption')
+                if Path(source).name==('source-manifest.json'if (stage/'dash-source.json').exists()else 'ScorpionFlame.asm'):raise OSError('deliberate first-install interruption')
                 return copy(source,target,*args,**kwargs)
             with patch('scripts.scorpion_pipeline.shutil.copyfile',side_effect=fail),self.assertRaises(OSError):install_specials(stage,package)
             self.assertEqual(self.snapshot(package),before)

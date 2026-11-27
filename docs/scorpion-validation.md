@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Dash attack — uninstalled source checkpoint
+## Dash attack — captured/native/portable verification passed
 
 This bounded pass preserves the accepted actual MK4 body/profile/materials/
 diffuse/rig, authentic16kHz Get-over-here recording, all32native clips/33editable
@@ -49,11 +49,106 @@ delta≥−.383033native, fixed-link error≤.125native, stance joins0. Actual f
 palm16 full clouds pass both facings and optional Size. Source/native local/
 derived codec contracts and2native support/floor bounds remain unchanged.
 
-This is an uninstalled source study. Matched pipeline installation, full actual
-packed movie, captured native hidden-tree/TransN physics/root-once/lifecycle,
-old+new callbacks/resources/audio/boot and portable matched-set proof are pending.
-No emulator gameplay or native world traversal is claimed from source movies.
-The following locomotion/taunt/entrance/menu/presentation work remains separate.
+The full actual packed movie and front contacts now pass: all21 native side
+PNGs/six front contacts and the19-frame coalesced encoded GIF were reviewed,
+with fixed framing and scrambled/repeated pose reconstruction. Preview:
+`v1/dash-attack-packed-side.gif`. The first renderer incorrectly fed the inherited
+cubic TransN script to the strict owned linear codec; its helper/logs remain.
+The correction extracts actual native body slots1..25, appends only the proven
+unused descriptor29 placeholder, and requires reconstructed body bytes to equal
+the saved source body before decoding. The native cubic root stays unchanged.
+No shared decoder change or source reauthoring was needed.
+
+Matched stage `artifacts/scorpion/exports/20261127-021124-616141/package`
+passes:33 clips/59 managed files plus80 reference files. All139 files were
+installed raw exact after source/packed review. `dash-source.json` pins the
+qualified32-clip manifest9787101e…c3ae and complete135-file baseline. All32 clips,
+historical special/A/combat/grab proof JSON, selected body/profile, spear/callout
+and old runtime remain raw exact. Declared overlays are only the editable scene,
+main include, animation bindings and manifest; four new dash files enter the
+ledger explicitly. Installed routine export uses canonical source only and
+cannot rebase historical runtime identities. Five dash data cases pass against
+the stage, including ordinary-layout and forged prior-runtime controls.
+
+Original-ROM native preflight `v1/native-root-preflight-v5.json` passes2/2
+in5.865seconds, including all41frames ×two facings ×three optionalSizes =246
+actual cubic/root-physics rows. This is native algorithm preflight, not the
+new33-clip candidate-ROM qualification. Actual hidden selection, creation,
+reuse/add/eject, post-load body detachment and lock clearing execute. The real
+16-bit cubic parser/playback and C0 physics preserve root0→1136.75 once; the
+rendering body stays parented to TopN with TransN a separate sibling.
+
+Four rejected preflight receipts and frozen helpers/fixtures remain. The first
+bounded entry skipped native75AC's t6 motion pointer load (read9); the second
+also skipped75B0's hidden-index reset, exposing incorrect reuse topology. Entry
+now executes from75A8 with actual loaded-resource preconditions. The third
+fixture's general80130000 zero arena erased native parser tables; exactly116
+captured readonly bytes restore two native jump tables/four wait literals,
+without trapping the parser or extending a generic RAM fallback. The fourth
+expected optionalSize speed from TopN scale alone; actual preserved Remix
+translation hooks also apply the per-port multiplier and exact captured LUI
+Size factors0x3F19/3FCC (0.59765625/1.59375). Expected math now derives those
+captured instructions/table values, retaining.004 per-tick/.02 cumulative bounds.
+NormalSize1 had already passed both facings. No production physics changed.
+
+GC/FTParts allocation, transform-cache refresh, resource loading and terrain/
+status services are explicit fixture boundaries. Receipts retain each actual
+root/previous root/speed/Size factor and cumulative native velocity; world
+position integration is explicitly not executed. Fresh captured33-clip routing,
+actual hit parser/shared-group records, completion/map/cleanup and all prior
+callbacks/resources/audio/boot now pass below. Current focused suite inventory
+is106 cases:35data and71captured native (prior95 plus five data/six native dash
+cases); all106 unique checks and canonical-only portability now pass.
+No emulator gameplay or live terrain traversal is claimed.
+The first candidate build `20261127-022530-401522` stopped before append or
+assembly:34data passed/71native skipped, while one legacy reference-update
+fixture still expected schema7's explicit spear exception to be permitted.
+Schema8 intentionally rejects historical runtime rebasing. Its original fixture
+is preserved as `spear-update-first-fixture.py` (SHA737bfd67…86b31). The corrected
+fixture (SHAc1bf853e…33fa) asserts that ban, positively verifies the complete
+canonical set, and retains all four unrelated-input corruption controls without
+any exception flag; their success cannot be a trivial consequence of the ban.
+All139 installed raw inputs remain unchanged; no ROM was produced by this unit
+failure. The fresh unit/build verification below passes.
+
+Fresh assembly `artifacts/scorpion/builds/20261127-022912-330328` now passes:
+all106 discovery cases completed with35data passed/71captured-native skipped
+at the unit phase. FighterID4D; ROM SHA-256
+`465b5490687e5eb6d54255c68ab8eb7c36b8ff48ce237c0c9dc43038ca129c77`;
+symbols SHA-256
+`3d1580a1c2d9db7a1bdbb74602222b2e129aec73f0db76d94cadc90afcc82fab`.
+Authentic encoded voice remains SHA-256
+`2fec33f78cc4783b426d21adfeaf375890031432f4acbb3a5953faae45f4ae3f`.
+All71 actual captured-native cases pass, yielding106 unique checks together
+with35data. New dash6/6 passes in7.680seconds; its fixture SHA-256 is
+`fdc7e3a030992a7dcc77120d7a8de01fe5671bb8016acbedc93d6914e1ec1dcd`.
+`dash-runtime-summary.json` retains246 actual root/physics samples. The compiled
+C0 binding selects the exact4932-byte mixed-tree clip SHA-256
+`8fb322f690a698f431887becfe419f7ac816c8ace5075fe18ca46d0512297ee3`,
+flags40000001 and original callbacks. Actual parser contact windows, all forearm/
+palm vertices, native shared hit records, finite wait/floor delegation, real
+interruption reset and stale special guards pass. Current owned set is33native
+clips/34editable Actions. `captured-checks-dash.json` preserves all eight process
+exit codes/fixture hashes; `native-audit.json` proves35exact processed resources,
+32old bindings, authentic voice and boot/CRC `FF4773D4 / 4EEBC3C3` for fighter4D.
+The independent audit initially omitted newC0 from its binding enumeration even
+though all35resources and the new six-case native C0 fixture passed. Its first
+helper/JSON remain as `native-audit-first-helper.py`/`native-audit-first.json`.
+Corrected same-ROM `native-audit-v2.json` passes all33bindings/35resources:
+C0 parameter index167 selects file1553, moveset8059D784, flags40000001 and all
+four original callbacks. It rejects any owned-slot binding omission. The first
+32-binding audit remains preserved; no ROM/runtime/fixture change was needed.
+Canonical-only `20261127-023346-319740` repeats all139raw files exactly against
+first stage/current canonical, with no exceptions. Final independent
+`builds/20261127-022912-330328/root-verification.json` passes: all139 captured
+raw inputs, source/runtime/fixture hashes, actual ROM/symbol/File identity and
+portable equality are qualified. Accepted audit is `native-audit-v2.json`;
+build/latest status is
+`dash_grabs_combat_and_special_callbacks_resources_voice_passed_gameplay_unverified`.
+No runtime correction was needed following the successful assembly.
+
+Both movies explicitly omit external world carry. The following locomotion/
+taunt/entrance/menu/presentation work remains separate.
 
 ## Native grab/throw group — captured verification passed
 

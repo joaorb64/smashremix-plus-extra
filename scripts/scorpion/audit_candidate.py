@@ -22,7 +22,7 @@ from scripts.scorpion.combat_data import AERIALS
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def audit(capture_path):
+def audit(capture_path,output=None):
     capture=json.loads(capture_path.read_text());folder=capture_path.parent
     rom_path=Path(capture['rom']);symbol_path=Path(capture['symbols'])
     package=folder/'inputs' if (folder/'inputs').is_dir() else ROOT/'extra_characters/Scorpion';manifest=json.loads((package/'source-manifest.json').read_text())
@@ -47,6 +47,7 @@ def audit(capture_path):
     if manifest.get('own_mk_normals'):actions+=((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT'))
     if manifest.get('own_mk_power_and_air'):actions+=((0xCC,'FSMASH'),(0xCF,'USMASH'),(0xD0,'DSMASH'),*zip(range(0xD1,0xD6),AERIALS),*zip(range(0xD6,0xDB),('LANDING_'+s for s in AERIALS)))
     if manifest.get('own_native_grabs'):actions+=((0xA6,'GRAB'),(0xA7,'GRAB_PULL'),(0xA9,'THROW_F'),(0xAA,'THROW_B'))
+    if manifest.get('own_native_dash'):actions+=((0xC0,'DASH_ATTACK'),)
     for action,slot in actions:
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
@@ -55,6 +56,19 @@ def audit(capture_path):
         if hashlib.sha256(payload).hexdigest()!=manifest['animations'][slot]['sha256']:
             raise ValueError(f'Compiled native Action does not bind exported {slot}')
         bindings[slot]=dict(action=hex(action),file_id=hex(file_id),sha256=hashlib.sha256(payload).hexdigest())
+        if slot=='DASH_ATTACK':
+            # Independent actual common-C0 record/parameter proof, in addition
+            # to the new native execution fixture and resource-byte inventory.
+            native_record=struct.unpack('>5I',rom.block(0x80128DD8+0xC0*20,20))
+            parameter_address=rom.word(own+0x64)+(native_record[0]>>22)*12
+            actual_file,moveset,flags=struct.unpack('>3I',rom.block(parameter_address,12))
+            expected_files=re.findall(r'constant\s+SCORPION_ANIM_DASH_ATTACK\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())
+            expected_moves=[v for k,v in labels.items()if k.endswith('.ScorpionDashData.dash_attack')]
+            if len(expected_files)!=1 or actual_file!=int(expected_files[0],16)or actual_file!=file_id:raise ValueError('Actual C0 does not select captured own dash resource')
+            if len(expected_moves)!=1 or moveset!=expected_moves[0]or flags!=0x40000001:raise ValueError('Actual C0 dash moveset/TransN/own flags differ')
+            if native_record[1:]!=(0x800D94C4,0,0x800D8C14,0x800DDF44):raise ValueError('Dash replaced preserved native callbacks/physics/map')
+            bindings[slot].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]])
+    if captured_inputs and set(bindings)!=set(slots_for_manifest(manifest)):raise ValueError('Compiled binding audit does not cover every owned clip')
     exact_resources={}
     if captured_inputs:
         definitions={name:int(value,16) for name,value in re.findall(r'constant\s+(SCORPION_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())}
@@ -89,10 +103,11 @@ def audit(capture_path):
         voice=dict(aifc_sha256=hashlib.sha256(audio).hexdigest(),rate=rate,samples=len(samples),
             seconds=len(samples)/rate,peak=max(map(abs,samples)),exact_sample_payload_rom_offset=hex(offset)),
         live_gameplay_verified=False)
-    (folder/'native-audit.json').write_text(json.dumps(report,indent=2)+'\n')
+    destination=Path(output)if output else folder/'native-audit.json'
+    destination.write_text(json.dumps(report,indent=2)+'\n')
     return report
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--capture',type=Path,required=True)
-    print(json.dumps(audit(p.parse_args().capture),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--capture',type=Path,required=True);p.add_argument('--output',type=Path,help='Explicit separate receipt to retain earlier audit evidence')
+    args=p.parse_args();print(json.dumps(audit(args.capture,args.output),indent=2))

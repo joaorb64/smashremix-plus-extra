@@ -42,7 +42,11 @@ may proceed in parallel while heavy programs take turns.
   Native grab/pull/forward+back throws now bring the owned set to32 clips.
   All65 compiled checks plus30data,34resources/32bindings, unchanged voice and
   boot/CRC pass. Source/packed/full four GIFs and portable native-byte proof
-  pass; dash attack, major motion/presentation and manual gameplay follow.
+  pass. The original40-tick forearm/palm dash is now installed with33 owned
+  clips, preserving the native TransN root script and originalC0 physics.
+  All106 unique checks,35 resources/33 bindings, exact voice and boot/CRC pass;
+  source/packed movies and139-file raw portable reproduction are reviewed.
+  Major motion/presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.
