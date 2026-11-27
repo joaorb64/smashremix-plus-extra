@@ -2,18 +2,31 @@
 
 ## Air movement — uninstalled source candidate
 
-The first53-Action/53-clip source2c6a8b4a remains frozen and uninstalled. The
-accepted read-only.25-arm/target-preserving fold trial now passes all45 Squat
-quarters/495 regional checks: source/native floor minima−1.231482/−1.194597,
-sole maxima1.400040/1.661483, strict motion/evaluated errors.837924/1.338989.
-It preserves the original foot targets and shared3..4 hold; provisional coherent
-ground-jump starts match within.00009333native. All43 old Actions/clips and72
-canonical inputs remain exact. V2 authoring is prepared for the five new rapid
-contact Actions with slow tuck/Fall and the other five new clips protected;
-it has not yet executed or saved a derivative. Full958-quarter audit, source/
-packed visual/native-body/world and matched-package qualification remain pending.
-Earlier failed audit and sweep evidence stays preserved below. No visual or
-fresh-ROM acceptance is claimed for this uninstalled air study.
+The saved V2 air source is uninstalled: `source-v2/subzero-air-motions.blend`
+SHA `bceada9acbb6026355828a7dd432a9b24bca427e6237e795f122f7596a1169f3`,
+authoring SHA `59b105294b5e830208ffe7b24ea60c58729131662f2f4f4d5f83ce70d5b48ee6`.
+It passes69.5s saved/readback preservation of all43 old Actions/clips, the
+other five new Actions/clips, all72 canonical inputs and first source2c6a8b4a.
+There are53 total Actions/clips and22 source joins; both ground-jump0 full
+source-basis joins are exactly0. The approved.25 rapid arm construction and
+Squat1/2 target-preserving fold are applied; the Squat now passes completely.
+
+The unchanged full audit completes958 quarters/10538 regional comparisons/
+22 evaluated-mesh joins in70.6s, retaining seven violations. AIR_JUMP_B5.5 has
+motion error1.507016 but actual evaluated-mesh error2.006335 against the strict
+2-native limit. Light landing0.5 has source/native floor−2.101452/−2.133627;
+heavy landing0.25/0.5/0.75/1.5/1.75 also penetrates, worst source/native floor
+−3.757655/−3.752355 and native sole−3.277485. These are source-study failures,
+not accepted visuals. Audit SHA `4a890d49afb9a89eefd7bb4a3fc66a7b6ac5436da5aa687dccee524cccf56f6b`
+and `audit-attempt-v2` preserve the complete report and frozen helper41b49f87.
+
+One read-only landing construction is approved for keys1/2 only: measured
+neutral-to-unchanged-peak3 leg-fold redistribution with original foot targets
+and integer foot world orientations; endpoints/peak, torso and arms stay exact.
+AIR_B4..7 remains diagnosis-only to separate actual skin/grid vectors from
+source/runtime interpolation. No new derivative, render, threshold change or
+fresh-ROM qualification is claimed; canonical remains the qualified ground set.
+Earlier first-source, audit, sweep and passing Squat-trial histories stay below.
 
 ### Source and native preflight history
 

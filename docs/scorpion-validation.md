@@ -59,8 +59,11 @@ yellow palettes. Actual model445f945e/Main05bdfe49 and decoded CI4/I4 pixels
 are exact. Native execution passes72 stock rows, four ordinary HUD rows,
 hidden and NULL controls; logical SObj scale1x and native tint copying are
 observed. Three existing portrait cases also pass13.6s on this same ROM.
-The installed candidate is not yet fully qualified: fresh menus, old fighter
-regressions, movement, heap, complete resources/voice and boot remain pending.
+All six fresh menu cases pass368.697s with zero skips (phase370.6s), including
+owned275-tick Idle, finite120-tick gestures,36-tick Lose, aliases, quiet events,
+NULL callbacks and actual native full-body/terminal behavior.
+The installed candidate is not yet fully qualified: old fighter regressions,
+movement, heap, complete resources/voice and boot remain pending.
 Native draw/GPU and full resource-loader boundaries stay explicit; live UI
 remains manual.
 
