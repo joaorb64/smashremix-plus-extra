@@ -24,7 +24,7 @@ import figatree as FT
 from scripts.blitz_humanoid.animation import decode_tracks, unpack_pose
 from scripts.blitz_humanoid.export_animation import export_action
 from scripts.blitz_humanoid.rig import runtime_world_matrices
-from scripts.drmundo.source_contract import snapshot
+from scripts.drmundo.source_contract import snapshot, compare
 from scripts.drmundo.author_taunt import fingerprints
 from scripts.drmundo.audit_taunt import worlds, transform
 from scripts.drmundo.native_recovery import local
@@ -77,7 +77,10 @@ def main():
         def original_guard():
             contract = snapshot()
             actual = fingerprints(contract)
-            for kind, rows in author['preserved55_fingerprints'].items():
+            original = json.loads(scene['drmundo_menu_original_source_contract'])
+            if fingerprints(original) != author['preserved55_fingerprints'] or compare(original, contract):
+                raise ValueError('Original complete persistent source contract differs')
+            for kind, rows in author['saved55_fingerprints'].items():
                 if any(actual[kind].get(name) != value for name, value in rows.items()):
                     raise ValueError('An original source record changed: ' + kind)
             if len(bpy.data.actions) != 59 or author['old55_markers'] != {name: [[marker.name, marker.frame] for marker in bpy.data.actions[name].pose_markers] for name in author['old55_markers']}:

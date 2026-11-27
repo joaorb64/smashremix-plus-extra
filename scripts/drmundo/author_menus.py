@@ -23,6 +23,7 @@ from scripts.drmundo.taunt_pose import channels, restore
 from scripts.drmundo.menu_data import MENU, MARKERS, CHANGED
 from scripts.drmundo.menu_pose import pose
 from scripts.drmundo.hud_contract import guard
+from scripts.drmundo.image_identity import relocation
 from scripts.drmundo.dash_data import native_clip as dash_clip
 from scripts.drmundo.air_layout import native_clip as air_clip
 from scripts.drmundo.air_data import SLOTS as AIR
@@ -183,8 +184,12 @@ def main():
             raise ValueError('Saved new source/native export differs: ' + slot)
     if any(sha(PACKAGE / name) != expected for name, expected in baseline.items()):
         raise ValueError('Source study changed a canonical255 RAW input')
+    saved_fingerprints = fingerprints(after)
+    saved55 = {kind: {name: value for name, value in rows.items() if name in before[kind]} for kind, rows in saved_fingerprints.items()}
+    relocations = [relocation(name, original, after['images'][name]) for name, original in before['images'].items() if original != after['images'][name]]
     report = dict(pass_all=True, candidate=str(target), candidate_sha256=sha(target), baseline_source_sha256=SOURCE,
-        baseline255_RAW=baseline, preserved55_fingerprints=fingerprints(before), old55_markers=old_markers,
+        baseline255_RAW=baseline, preserved55_fingerprints=fingerprints(before), saved55_fingerprints=saved55,
+        image_relocation_records=relocations, old55_markers=old_markers,
         old54_native_reexports=old_native, retained_zero_user_IDs=retained, menu_tuning=MENU, markers=MARKERS,
         new_animation_reports=new, pose_guides=guides, exact_source_joins=joins, native_menu_sha256=sha(args.native_menu),
         native_menu_helper_sha256=OBSERVER, saved_reload_passed=True, source_actions=59, prospective_native_clips=58,
