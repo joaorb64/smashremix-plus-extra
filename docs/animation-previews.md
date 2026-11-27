@@ -17,7 +17,9 @@ The reviewed Sub-Zero ground study now has seven source/packed movie pairs:
 [Brake](../artifacts/subzero/motions-20261127/v10/native-run_brake-side.gif).
 All342 source/342 packed poses,98 contact views per mode and all14 encoded GIFs
 passed root review. The unchanged strict geometry audit passes1347 quarters;
-matched export and fresh native qualification follow. World movement and Turn's
+fresh112639 qualification passes90 unique checks,46resources/47bindings and
+actual13648-byte native heap/boot. All72 matched inputs reproduce exactly.
+World movement and Turn's
 facing flip are omitted. Source/packed side cameras have opposite headings.
 
 The current reversible Skellington entrance candidate has reviewed

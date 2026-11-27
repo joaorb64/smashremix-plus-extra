@@ -122,8 +122,10 @@ may proceed in parallel while heavy programs take turns.
   raw-exact. The reviewed seven-motion candidate is now installed as72 files/
   43 clips/43 Actions, sourcee59176bb. Strict1347-quarter geometry and all14
   source/packed movie reviews pass; first112232/repository-only112413 reproduce
-  all72 RAW inputs with60 old files/36 clips preserved. Fresh112639 native/heap/
-  resource/boot qualification is running; no new live gameplay claim is made.
+  all72 RAW inputs with60 old files/36 clips preserved. Fresh112639 passes90
+  unique checks=29data+61native,46resources/47bindings, actual13648-byte native
+  heap, retained32 tiles/Freeze and boot/CRC. All72 captured/first/repeat/current
+  RAW inputs are exact; live gameplay remains unobserved.
   Air movement/presentation and user-run gameplay follow.
 
 ### Dr. Mundo

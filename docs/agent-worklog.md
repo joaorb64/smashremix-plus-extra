@@ -16,8 +16,9 @@
 
 ## Active handoff
 
-November27,11:10UTC: rolling pool remains active with two workers and no descendants.
-`/root/gengar` owns Sub-Zero ground motions; `/root/mundo` owns Mundo air movement.
+November27,11:34UTC: rolling pool remains active with two workers and no descendants.
+Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
+presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
 qualification/presentation preflights. Do not duplicate an active lease/job.
 
@@ -47,8 +48,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   expanded10ms pixels/timing. First112232 stage/six controls pass; atomic install
   and canonical-only112413 repeat reproduce all72 RAW files, zero exceptions,
   preserving60 old files/36 BINs and the64-file local predecessor backup.
-  Fresh112639 scoped build is running;29 data checks pass,61 native cases are
-  expected pre-ROM skips. Native/heap/resource/boot qualification remains.
+  Fresh112639 qualification passes385.4s:90 unique=29data+61native,46resources/
+  47bindings, actual98-fighter13648-byte heap, retained32 tiles/Freeze andboot.
+  ROMe2809811/symbols99f60c3a,ID4D,CRCFF42DA24/FB715DA7. New six native cases
+  pass178.3s; all72 first/repeat/current/capturedRAW exact. Qualification receipt
+  and build/latest are reconciled. Manual terrain/feel/GPU remain unobserved.
 - Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;

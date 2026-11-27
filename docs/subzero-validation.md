@@ -1,6 +1,24 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Seven ground motions — installed candidate, native qualification running
+## Seven ground motions — current offline-qualified candidate
+
+Fresh112639-090707 qualification passes in385.4s:90 unique checks=29data+61native,
+46 resources/47 bindings, actual98-fighter13648-byte motion/menu allocation
+(21757 size queries), retained32 diffuse tiles/Freeze hooks and boot/CRC.
+ROM SHA `e2809811543a596f7ed87f0214a376391eae1f1f152a2942e75d510363019435`,
+symbols `99f60c3a5bd72e6d10c3c06079b0ecb0629f362c5f186223ed029c653db45066`,
+fighter `0x4D`, CRC `FF42DA24/FB715DA7`.
+
+All six new native cases pass178.3s: seven poisoned25-body initial loads,
+349 root clocks,126 full native Run/Size/facing rows,494 representative walk
+world rows,72 walk phase transfers,26 Turn rows and28 Dash gates/12 positives.
+Walk world checks combine independently audited packed body poses with actual
+native root clock/physics/position; full25-body Run executes separately.
+The lightweight reconciler binds all72 first/repeat/current/captured RAW files,
+all90 named successes, complete visual evidence, geometry/helper identities and
+canonical InputDelay. `ground-motions-qualification.json` and qualified build/
+latest metadata are saved. Live gameplay, variable input, terrain and GPU remain
+manual gates; these offline previews do not establish them.
 
 Current V10 saves/reloads in37.8s at
 `artifacts/subzero/motions-20261127/v10/subzero-ground-motions.blend`, SHA
@@ -48,10 +66,9 @@ The matched candidate has43 clips/43 editable Actions;60 prior files and all36
 old clips remain RAW exact. Four declared source/binding/metadata overlays and
 eight additions are explicit. The64-file predecessor is backed up locally.
 
-Fresh112639-090707 scoped build is running. Its29 data checks pass5.82s;61 native
-cases are expected skips before the fresh ROM exists, not executed successes.
-Fresh six motion cases, preserved native kit, actual heap/resources and boot/CRC
-remain required. Manual gameplay remains unobserved.
+The29 pre-ROM data checks pass5.82s with61 expected native skips. The separate
+fresh-ROM focused run passes84 checks55.1s; six motion checks178.3s bring the
+executed unique total to90. Native/heap/resource/boot gates now pass above.
 
 ### Earlier source-study checkpoints
 
