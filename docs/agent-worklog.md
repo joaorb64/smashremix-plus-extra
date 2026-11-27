@@ -49,7 +49,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   All25front+25side source contacts are reviewed/accepted. The single live job
   started12:06UTC, task scorpion-v2-full-source-packed-menu-animation-previews,
   captures25packedfront +400source/400packedside through the existing lease.
-  Do not duplicate it. Full timed review, matched menus and native qualification
+  It now passes365.7s; encoderfa394 passes34.5s. All800RAW poses/798decoded
+  samples/eight GIFs/16 boards and packed25front+25side contacts are reviewed
+  and accepted. Root receipt85725f14 binds exact source/audit/timing/boards;
+  loop endpoints are reviewed separately. Matched menus/native qualification
   follow; portrait remains the next separate presentation pass.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
@@ -103,6 +106,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   movies/12RAW+actualdecoded sheets/162samples, including8true loop cycles;
   restrained lag/near-hold accepted with no visible pose flashes/seam/pumping.
   Full247/front/native-world/body/portable/fresh-ROM gates remain pending.
+  Source full-family job started12:15UTC, task
+  drmundo-v4-full-source-air-animation-previews. Capturer18fa2501 runs44front,
+  247side and10movies, reusing18 accepted source PNGs only after exact camera/
+  projection/source/native checks. Packed full family follows under a separate
+  lease. Both render dependency sets are frozen; do not duplicate jobs.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
   Authored25-body/root/world composition still requires independent proof.
   Preserve the selected

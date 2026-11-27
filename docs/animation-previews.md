@@ -87,6 +87,19 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
+The uninstalled menu presentation now has reviewed
+[selection guard](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_selected-packed.gif),
+[fist salute](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_2-packed.gif),
+[quiet acknowledgment](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_1-packed.gif)
+and [losing hold](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_lose-packed.gif).
+All400 source/400 packed RAW poses,100 front/side contacts and eight movies
+with16 RAW/actual-decoded boards pass review. Three finite gestures show121
+GAME ticks/2020ms each; the36-tick losing loop shows600ms with its duplicate
+endpoint omitted. Indexed-palette pixels and decoded10ms timing match exactly.
+The strict1588-quarter/360-join audit passes unchanged. Menus reuse the owned
+275-tick Idle; matched export and fresh native menu qualification remain pending.
+UI, audio and live gameplay are omitted.
+
 The installed original taunt candidate has reviewed
 [saved source](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-source.gif)
 and [actual packed body](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-packed.gif)
