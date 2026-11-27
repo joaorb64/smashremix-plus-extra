@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,13:45UTC: rolling pool remains active with two workers and no descendants.
+November27,14:04UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 continues Scorpion portrait presentation. `/root/mundo` continues Mundo air.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -101,6 +101,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Contract30770 checks embedded qualified171 RAW directly as well as logical
   identities. Atomic install/canonical-only174 repeat and fresh compiled175
   expected distinct checks remain pending; do not count expectations as passes.
+  Atomic install/canonical-only repeat04c13 now passes72.2s:18.59install/27.18
+  repeat140343-358957 plus verification. All174 first/current/repeatRAW exact,
+  no exceptions,170priorRAW protected;171predecessor backup preserved. Proof
+  f8f9f211 records the installed candidate. Fresh standard scoped build and
+  actual three portrait/native103/data72 expected175 qualification follow;
+  those counts remain expectations until execution. Worker1 continues offline
+  presentation inventory while the42 helper inputs stay frozen.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt

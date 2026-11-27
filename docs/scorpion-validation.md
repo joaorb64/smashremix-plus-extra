@@ -1,6 +1,12 @@
 # Scorpion actual MK4 source replacement validation
 
-## Portrait - uninstalled source and native texture studies
+## Portrait - installed portable candidate; fresh compiled checks pending
+
+The accepted source portrait is installed as a174-file matched candidate.
+All174 first-stage/installed/canonical-only inputs reproduce RAW-exact, with
+zero exceptions, preserving170 prior files. Source8cd46e0b,59 Actions and56
+native clips remain unchanged. Fresh compiled portrait/resource/heap/boot
+qualification and live UI/GPU acceptance remain pending.
 
 The first actual-source crop/native-codec study passes in 36.2 s at
 `artifacts/scorpion/portrait-20261127`. It renders the existing fitted
@@ -30,13 +36,13 @@ RGBA5551 and measured 26/32-pixel context boards were reviewed. The selected
 receipt `portrait-20261127/root-tight-portrait-visual-review-v2.json` is
 SHAc149599c. V1 and its executed helpers remain preserved.
 
-The approved next matched layer adds only `portrait.png`, the identical
+The approved matched layer adds only `portrait.png`, the identical
 same-source `portrait_flash.png`, and embedded `portrait-source.json`, with
 only `source-manifest.json` overlaid. All 170 other prior files, the existing
 scene, 59 Actions, 56 native clips, configuration, README, body and gameplay
 stay exact. File presence uses the existing character processor; no YAML or
-shared CSS edit is proposed. This 174-file layer is not installed yet. Strict
-stage/portable evidence, fresh compiled actual 0A05/CSS normal-and-flash
+shared CSS edit is needed. This174-file layer is installed and portable. Fresh
+compiled actual 0A05/CSS normal-and-flash
 binding, old kit resources, heap and boot checks remain pending. Live UI/GPU
 acceptance remains manual. No new face, model, rig or source pose is authored.
 
@@ -47,8 +53,12 @@ review/historical subject, rehashed protected configuration/model/source/voice/
 runtime/README/clip rejection and pre-launch routine override rejection.
 All170 protected predecessor RAW files remain exact; canonical171 is unchanged.
 Contract30770 checks actual RAW hashes from the embedded qualified171 inventory
-alongside historical logical identities. Installation,174-file canonical-only
-repeat and fresh compiled portrait/resource/heap/boot checks remain pending.
+alongside historical logical identities. Atomic install/canonical-only repeat
+passes72.2s:18.59s installation and27.18s repeat export plus verification.
+Repeat `exports/20261127-140343-358957/package` matches all174 first/current
+RAW files, with zero exceptions; original171 backup is preserved.
+Receipt `portrait-20261127/install-portable-attempt-v1/portable-proof.json`
+is SHAf8f9f211. Fresh compiled portrait/resource/heap/boot checks remain pending.
 
 ## Menu acting - qualified offline
 
