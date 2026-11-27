@@ -30,6 +30,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   unchanged. Fourteen tested helpers are frozen; separate native/build drafts
   remain unexecuted. Next: backed-up atomic installation and canonical-only
   repeat, then fresh compiled resource/draw, prior regression, heap and boot gates.
+  Atomic installation and canonical-only repeat now pass87.4s: first152803,
+  repeat153641/current all177 RAW exact, zero exceptions and173 prior inputs
+  preserved. Complete174 backup and inventory are retained under
+  `artifacts/scorpion/stock-hud-20261127/install-portable-attempt-v1/`.
+  Installed candidate remains unqualified until fresh compiled/native gates.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit

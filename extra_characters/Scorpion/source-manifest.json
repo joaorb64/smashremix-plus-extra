@@ -1,5 +1,5 @@
 {
-  "schema": "scorpion-mk4-matched-portrait-v14",
+  "schema": "scorpion-mk4-matched-stock-hud-v15",
   "source": "actual MK4 N64 Scorpion mesh and diffuse",
   "blend_sha256": "8cd46e0b3fd9eef3ef61196a151167d13919237a81ae983ac84b26b396cda855",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
@@ -1446,6 +1446,21 @@
       "sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc",
       "raw_stage_sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc",
       "bytes": 1798
+    },
+    "hud.png": {
+      "sha256": "aaabf7035908a94ca2ce0e6d93148f061446366a9ab623b11d1556734f5d4b02",
+      "raw_stage_sha256": "aaabf7035908a94ca2ce0e6d93148f061446366a9ab623b11d1556734f5d4b02",
+      "bytes": 928
+    },
+    "stock-hud-source.json": {
+      "sha256": "a0aa3c861574e5c7fa9b631e7ba4046acb15245d8f187f2d7af5aa433e29a4ea",
+      "raw_stage_sha256": "a0aa3c861574e5c7fa9b631e7ba4046acb15245d8f187f2d7af5aa433e29a4ea",
+      "bytes": 480310
+    },
+    "stock_icon_0.png": {
+      "sha256": "f71191b687a9b21895c6c9642406c5877253ad2cbcd465b3df9b16233bc98c6e",
+      "raw_stage_sha256": "f71191b687a9b21895c6c9642406c5877253ad2cbcd465b3df9b16233bc98c6e",
+      "bytes": 221
     }
   },
   "reference_files": {
@@ -2993,5 +3008,6 @@
   "own_special_air_continuity": true,
   "own_taunt": true,
   "own_menu_presentation": true,
-  "own_source_portrait": true
+  "own_source_portrait": true,
+  "own_stock_hud_icons": true
 }
