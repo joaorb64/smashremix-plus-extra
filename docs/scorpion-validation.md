@@ -64,10 +64,16 @@ anchor/floor and terminal hidden-root/visibility cleanup pass. The original
 begin runtime df420/events stay unchanged; all177 installed RAW inputs stay
 exact. This is a prospective source-resource/GC-service witness, not fresh
 compiled File loading, terrain/GPU or gameplay acceptance. Full source122
-side, packed14 front and packed122 side previews are now running under the
-coordinator lease; no accepted28 source contacts or482 geometry rows repeat.
-Timed121-sample source/packed review, strict matched staging, installation
-and fresh compiled resource/native/heap/boot qualification remain pending.
+side, packed14 front and packed122 side previews pass133.2s, with39.9998px
+minimum margin, repeat error zero and packed741-face error.000296665native.
+No accepted28 source contacts or482 geometry rows repeat. Encoding passes
+11.7s: two121-sample movies/2020ms with the duplicate stage join omitted,
+one actual Idle endpoint and exact decoded indexed-palette pixel timeline.
+Root reviewed all14 packed front contacts and all four RAW/actual-decoded
+movie boards. Visual acceptance `v4-native16/root-visual-review-v1.json`
+SHAe0a30fb6 binds the source, native proof, render/encoding receipts and boards.
+Strict matched staging, installation and fresh compiled resource/native/
+heap/boot qualification remain pending.
 No entrance source, binding, code or native resource is installed yet.
 
 ## Stock/HUD - qualified offline

@@ -9,6 +9,15 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Scorpion's reviewed original quiet entrance has matching
+[source](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-source.gif)
+and [packed](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-packed.gif)
+movies. Each covers90+30 native ticks and one Idle endpoint,121 images over
+2020ms. All RAW/actual-decoded sheets and packed front contacts passed root
+review. Both native facings pass242 body rows and five ownership controls.
+Matched installation and fresh-ROM qualification remain pending. This is
+grounded guard/head acting; effects, world travel and audio are omitted.
+
 Sub-Zero's uninstalled air study now has eleven reviewed source/packed pairs:
 [forward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_f-packed.gif),
 [backward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_b-packed.gif),

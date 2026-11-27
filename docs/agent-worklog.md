@@ -16,6 +16,15 @@
 
 ## Active handoff
 
+November27,17:25UTC: Scorpion full preview passes133.2s/258 RAW images;
+encoding passes11.7s/two121-sample2020ms movies. Root inspected all14 packed
+front contacts and all four complete RAW/actual-decoded movie sheets.
+Visual acceptance e0a30fb6 permits matched staging; worker1 now implements
+the scoped181-file entrance layer, with no canonical installation yet.
+Sub-Zero remaining16 native loads d898 run as sole heavy job/session40438;
+the six original sound-unreachable positives remain pinned for an honest
+22-load union. Source/art/model/qualified72 and tight mappings remain frozen.
+
 November27,17:21UTC: Scorpion codec-only derivation now passes0.9s into
 v4-native16. Its first retry failure was validator naming (TransN versus
 joint_00), not another encoding fault; isolated diagnosticea4f3e85 preserves
