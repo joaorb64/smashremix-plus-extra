@@ -5,8 +5,13 @@
 Current corrected study is
 `artifacts/drmundo/air-motions-20261127/source-v3/drmundo-air-motions.blend`,
 SHA `11921509fbb944ecd517ecbdb5f9ae6d0e36d89317a2e11da4e25ef736f46277`.
-It is uninstalled; fitted contact/full-motion review, two-Fall acting,
-nominal world/body playback, matched export and fresh ROM gates are pending.
+It is uninstalled. All44 fitted source-front and44 source-side contacts pass
+and are root-reviewed: classic mesh/textures/held cleaver, connected limbs,
+tuck/turn/backflip poses and full framing are accepted. The119.8-second
+contact capture has minimum front/side margins46.29/42.23px; actual evaluated
+pre/post-prefix vertices prove TopN/size/Root2 once, including rig parenting.
+Two-Fall acting, packed/full-motion review, nominal world/body playback,
+matched export and fresh ROM gates remain pending.
 
 The unchanged full audit passes all 958 quarter poses, 10,538 calibrated
 hurtbox rows and 22 actual skin/packed mesh joins. Codec maximum is
