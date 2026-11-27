@@ -36,7 +36,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   renderer/lighting/cull-context parity, File6 residency/heap, repeat-entry begin
   and complete caller preservation remain. Next: separate double-winding prop
   variant (264 oriented/132 unique faces, samebytes) to preserve caller culling,
-  followed by actual renderer/delegation/state proof. No source/body install.
+  followed by actual renderer/delegation/state proof. Derived resource64d5054e
+  stays251216B and passes the reciprocal FP+4 owner restore control. Actual
+  native-context probe-v2 passes: unchanged SkellVisuals, captured Master,
+  native recursive traversal/cached matrices/material/fog paths; all3502 actor
+  triangle contexts and next-actor finalstate exact, matrixdepth0, heap64B.
+  First v1 fixture wrongly relocated eight genuine NULL descriptor fields;
+  failure/helper are preserved and parser equality stays strict. Full actual
+  TopN/Size/uncached placement, caller-preserving wrapper/repeat begin and
+  productionFile6/nativecapacity remain. No source/body install.
   Preserve the menu Entry binding and current working fighter. No descendants.
 - `/root/mundo` now owns Scorpion's complete source/export set after Mundo
   checkpointf714168. Next: bounded DashAttack C0 elbow/palm, preserving native

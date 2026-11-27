@@ -195,7 +195,7 @@ scope SkellingtonEntry {
         sw r0, 28(t6)
         li t7, 0xD9FFFFFF
         sw t7, 32(t6)
-        li t7, 0x00020400 //native renderer's CullBack+Lighting
+        li t7, GEOMETRY_RESTORE_MASK //qualified actual native Master bits
         sw t7, 36(t6)
         lui t7, 0xDF00
         sw t7, 40(t6)
@@ -232,6 +232,9 @@ scope SkellingtonEntry {
         lw t0, 0x84(a0)
         lw t1, 4(a1)
         bne t0, t1, _return
+        nop
+        lw t1, 4(t0)
+        bne t1, a0, _return
         nop
         lw t1, 8(t0)
         lli t2, OWN_KIND

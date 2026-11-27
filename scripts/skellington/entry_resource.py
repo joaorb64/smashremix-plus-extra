@@ -87,12 +87,55 @@ def build(prop,body,info):
     return bytes(out),report
 
 
+def double_winding(data,report):
+    """Derived renderer option: retain cull state and submit both orientations.
+
+    Each actual source TRI1 becomes one TRI2 with its exact reverse. No new
+    positions, attributes, terrain or body geometry is authored by this step.
+    """
+    out=bytearray(data);pairs=0;lighting_changes=0
+    for row in report['pose_records']:
+        for offset in range(row['display'],row['display']+1160,8):
+            first,second=struct.unpack_from('>II',out,offset)
+            if first>>24==5:
+                a,b,c=(first>>16&255,first>>8&255,first&255)
+                if second:raise ValueError('Source TRI1 has unexpected second payload')
+                struct.pack_into('>II',out,offset,0x06000000|a<<16|b<<8|c,a<<16|c<<8|b);pairs+=1
+            elif first==0xD9FDF9FF:
+                if second!=5:raise ValueError('Unexpected source hill geometry flags')
+                struct.pack_into('>I',out,offset,0xD9FDFFFF);lighting_changes+=1
+    if pairs!=132*61 or lighting_changes!=61:raise ValueError('Incomplete source double-winding conversion')
+    struct.pack_into('>I',out,60,3)
+    changed={i for i,(a,b)in enumerate(zip(data,out))if a!=b};allowed=set(range(60,64))
+    for row in report['pose_records']:
+        for offset in range(row['display'],row['display']+1160,8):
+            first=struct.unpack_from('>I',data,offset)[0]
+            if first>>24==5:allowed.update(range(offset,offset+8))
+            elif first==0xD9FDF9FF:allowed.update(range(offset,offset+4))
+    if not changed<=allowed or len(out)!=len(data):raise ValueError('Double winding mutated positions, attributes or resource layout')
+    # Independently read every submitted orientation, not only changed bytes.
+    for row in report['pose_records']:
+        for offset in range(row['display'],row['display']+1160,8):
+            first,second=struct.unpack_from('>II',data,offset)
+            if first>>24==5:
+                x,y=struct.unpack_from('>II',out,offset);ids=tuple(first>>s&255 for s in (16,8,0))
+                if x>>24!=6 or tuple(x>>s&255 for s in (16,8,0))!=ids or tuple(y>>s&255 for s in (16,8,0))!=(ids[0],ids[2],ids[1]):raise ValueError('Submitted forward/reverse pair differs')
+    report=dict(report,schema='skellington-immutable-entry-hill-double-winding-v1',sha256=sha(out),original_immutable_resource_sha256=sha(data),
+        unique_source_triangles=132,submitted_oriented_triangles=264,triangles=264,source_triangle_pairs_verified=pairs,
+        all_positions_uv_colors_layout_exact=True,all_original_cull_bits_preserved=True,clears_only_native_lighting=True,
+        source_topology_and_commands_retained=False,source_topology_retained_with_explicit_reverse_submission=True,
+        derived_double_winding=True,byte_count_unchanged=True)
+    return bytes(out),report
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True)
+    p.add_argument('--double-winding',action='store_true');a=p.parse_args()
     folder=a.output_dir.resolve()
     if folder.exists():raise FileExistsError('Use fresh preparation folder and preserve existing evidence')
     info=json.loads((a.study_dir/'hill-native-feasibility.json').read_text())
     data,report=build((a.study_dir/'hill-native-feasibility.bin').read_bytes(),(a.study_dir/'ENTRY_STUDY.bin').read_bytes(),info)
+    if a.double_winding:data,report=double_winding(data,report)
     folder.mkdir(parents=True);(folder/'entry_hill.bin').write_bytes(data);(folder/'entry-hill-report.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('pose_records','relocations')}))
 

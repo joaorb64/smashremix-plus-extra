@@ -223,6 +223,52 @@ caller-state preservation, delegation through existing head/hand substitutions,
 entry-begin cache reset, production resource binding and allocation capacity
 remain pending. No canonical source/runtime is installed by these helpers.
 
+### Derived cull-preserving resource and native render-context check
+
+The next reversible resource retains **132 unique source faces** and submits
+**264 oriented triangles**: every actual forward face is paired with its exact
+reverse in one F3DEX2 TRI2 command. All **8,052** forward/reverse pairs across
+61 poses are verified. Positions, UV, colors, relocation layout and the
+**251,216-byte** size remain exact. The original 93916903 resource above is
+preserved. The derived SHA-256 is
+`64d5054ee973afbadbac0c9362f96a12534af81cc6de127361b4049e4c2a4398`.
+This display **preserves both native cull bits** instead of clearing them. It
+clears only Lighting and restores the Lighting bit actually established by the
+captured native Master setup. No body, terrain shape or acting changes result.
+
+The updated pointer kernel also rechecks reciprocal **FP+4 → GObj** ownership
+before restoring a temporary root field. Its new negative control passes,
+along with the previous pointer/arena cases. The 1,104-byte assembled payload
+SHA-256 is
+`e2914f5f74d336734489c0afdc7cf9f2fbf81e7dc8cd1620c05bcd06a1a8b222`.
+Both older probe/kernel receipts remain intact.
+
+`probe_entry_render_context.py` executes the actual native Master setup
+fragment **0x800F2CB8..0x800F2D20**, the unchanged current
+`SkellingtonVisuals.asm`, native recursive DObj traversal, cached matrix
+submission, and native no-MObj/fog paths from the immutable ABI-reference ROM.
+Its emitted Master geometry word is **D9FFFFFF / 00220405**, establishing
+Lighting **0x00020000**. Across the complete **3,502-triangle** body draw,
+every triangle's material/geometry context is exactly equal with and without
+the hill, as is the final state inherited by the next actor. The combined draw
+submits 3,766 triangles, retains balanced matrix depth zero, consumes exactly
+64 additional graphics-arena bytes, and restores head/hand/root pointers.
+
+The first fixture incorrectly converted genuine unlinked NULL descriptor
+fields into resource-byte-zero pointers. Its failure and original helper are
+retained under `native-entry-v2/render-context-probe-v1`; the correction
+relocates **only actual linked fields**, with an explicit NULL assertion.
+No display parser or equality check was weakened. The passing receipt is
+`native-entry-v2/render-context-probe-v2/render-context.json`; helper SHA-256
+`b050d301e9a3e48ed2100f7a59b891d200963543b6460d4ccff6a4b54f45734c`.
+
+This remains an **uninstalled CPU/state probe**, not a GPU result. Native
+top-level camera/visibility is an explicit service boundary; the supplied
+cached matrices do not establish uncached native matrix construction or full
+TopN/Size placement. Those checks, production File6 residency/capacity, an
+entry-begin reset and a complete caller-preserving wrapper remain the next
+integration gates. The 97-file working fighter snapshot remains unchanged.
+
 ## Refined v3 technical study
 
 The fresh editable copy is

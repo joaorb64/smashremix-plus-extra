@@ -48,7 +48,8 @@ def run(a):
     root_pose=unpack_pose(decode_tracks((study/'ENTRY_STUDY.bin').read_bytes(),26)[0].sample(0))
     if root_pose!=(0.,0.,0.,0.,444.75,0.,1.,1.,1.):raise ValueError('Review actual ROOT4 contract')
     source=a.runtime.resolve();include=Path(os.path.relpath(ROOT/'smashremix/assembler/N64.inc',folder)).as_posix()
-    definitions=dict(OWN_KIND=KIND,RESOURCE_BYTES=len(raw),INVERSE_OFFSET=report['relocations']['12'],POSE_STRIDE=4112,POSE0_DL=3328)
+    geometry_restore=0x20000 if report.get('derived_double_winding')else 0x20400
+    definitions=dict(OWN_KIND=KIND,RESOURCE_BYTES=len(raw),INVERSE_OFFSET=report['relocations']['12'],POSE_STRIDE=4112,POSE0_DL=3328,GEOMETRY_RESTORE_MASK=geometry_restore)
     text=f'arch n64.cpu\nendian msb\ninclude "{include}"\norigin 0\nbase {CODE}\n'
     text+='scope OS {\n macro align(size) {\n while (pc() % {size}) {\n db 0\n }\n }\n}\n'
     text+=''.join(f'constant {k}({v})\n' for k,v in definitions.items())
@@ -88,7 +89,7 @@ def run(a):
                 c=fixture();c.write(FP+0x24,action);c.write(FP+0xB1C,facing)
                 if not call(c,frame):raise AssertionError('Qualified active draw rejected')
                 pointer=c.read(JOINT+0x50);pose=min(60,math.floor(frame+.5))
-                expected=[(0xDA380000,RESOURCE+320),(0xDE000000,RESOURCE+3328+pose*4112),(0xD8380002,0x40),(0xE7000000,0),(0xD9FFFFFF,0x20400),(0xDF000000,0)]
+                expected=[(0xDA380000,RESOURCE+320),(0xDE000000,RESOURCE+3328+pose*4112),(0xD8380002,0x40),(0xE7000000,0),(0xD9FFFFFF,geometry_restore),(0xDF000000,0)]
                 actual=[(c.read(pointer+i*8),c.read(pointer+i*8+4)) for i in range(6)]
                 if actual!=expected or pointer!=HEAP+16 or c.read(ARENA+12)!=pointer+64:raise AssertionError('Real wrapper/heap/pose mismatch')
                 if c.float_at(GOBJ+0x78)!=struct.unpack('>f',struct.pack('>f',frame))[0]:raise AssertionError('Actor clock snapped')
@@ -116,10 +117,10 @@ def run(a):
     if c.read(JOINT+0x50)!=0x82300000:raise AssertionError('Restore overwrote later owner pointer')
     checks.append('Recursive busy path, interrupted own draw restore, repeated draw unique task space, later pointer takeover')
 
-    for modify in (lambda c:c.write(GOBJ+0x84,FP+0x2000),lambda c:c.write(FP+8,0),lambda c:c.write(FP+0x8F8,JOINT+0x400)):
+    for modify in (lambda c:c.write(GOBJ+0x84,FP+0x2000),lambda c:c.write(FP+4,GOBJ+0x400),lambda c:c.write(FP+8,0),lambda c:c.write(FP+0x8F8,JOINT+0x400)):
         c=fixture();assert call(c,4);old=c.read(JOINT+0x50);modify(c);end(c)
         if c.read(JOINT+0x50)!=old:raise AssertionError('Stale restore wrote previous actor/node')
-    checks.append('Replacement FP, foreign identity and replacement root never overwritten by stale restore')
+    checks.append('Replacement FP, changed reciprocal FP owner, foreign identity and replacement root never overwritten by stale restore')
 
     for label,modify in (
         ('foreign kind',lambda c:c.write(FP+8,0)),('wrong owner',lambda c:c.write(FP+4,GOBJ+0x400)),
