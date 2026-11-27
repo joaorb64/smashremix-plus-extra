@@ -2,14 +2,18 @@
 
 ## Air movement — uninstalled source candidate
 
-The first53-Action/53-clip candidate is retained only in ignored artifacts.
-All43 old Actions/clips and72 canonical inputs are preserved. Its first strict
-audit stops at JUMP_SQUAT.25; the interpolation diagnostic identifies forearm
-chart error between otherwise accurate integer poses. A read-only five-preset
-sweep finds .25/.125 arm amplitudes below the unchanged2-native mesh bound,
-but all presets retain two sole errors up to2.179997native. A squat-only change
-also breaks the old ground-jump handoffs. No derivative is saved or installed;
-coherent takeoff-group and minimal sole corrections remain under investigation.
+The first53-Action/53-clip source2c6a8b4a remains frozen and uninstalled. The
+accepted read-only.25-arm/target-preserving fold trial now passes all45 Squat
+quarters/495 regional checks: source/native floor minima−1.231482/−1.194597,
+sole maxima1.400040/1.661483, strict motion/evaluated errors.837924/1.338989.
+It preserves the original foot targets and shared3..4 hold; provisional coherent
+ground-jump starts match within.00009333native. All43 old Actions/clips and72
+canonical inputs remain exact. V2 authoring is prepared for the five new rapid
+contact Actions with slow tuck/Fall and the other five new clips protected;
+it has not yet executed or saved a derivative. Full958-quarter audit, source/
+packed visual/native-body/world and matched-package qualification remain pending.
+Earlier failed audit and sweep evidence stays preserved below. No visual or
+fresh-ROM acceptance is claimed for this uninstalled air study.
 
 ### Source and native preflight history
 
@@ -35,7 +39,8 @@ normal/shield squat11, ground jumps35/40, air jumps50/35, finite/looping Falls8,
 and both landing resources11. Ordinary trees have25 body pointers; mixed trees
 have one hidden root plus25 body pointers. The full original hidden spans are
 36/48/60bytes for RunTurn/JumpB/AirJumpB, with bounded executed prefixes34/46/58;
-opaque tails remain retained. No new source Action has been authored. Actual native hidden topology/parser/phase now passes:212 root rows and32
+opaque tails remain retained. At that reference stage, source authoring had not
+begun. Actual native hidden topology/parser/phase passes212 root rows and32
 phase rows under both facings on the same own112639 ROM, receipt
 `artifacts/subzero/air-next-20261127/native-phase-v1.json` SHA
 `3113afb832f4579014858b28c5363e2bf73aa1dad913966e4367c1b8d030f152`.
