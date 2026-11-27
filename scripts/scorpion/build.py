@@ -80,6 +80,7 @@ def main():
                 custom_taunt_implemented=bool(manifest.get('own_taunt')),
                 custom_menu_presentation_implemented=bool(manifest.get('own_menu_presentation')),
                 custom_source_portrait_implemented=bool(manifest.get('own_source_portrait')),
+                custom_source_stock_HUD_implemented=bool(manifest.get('own_stock_hud_icons')),
                 source_manifest_sha256=digest(folder/'inputs/source-manifest.json'),source_inputs_sha256=digest(folder/'source-inputs.json'),file_definitions_sha256=digest(folder/'File.asm'),
                 source_blend_sha256=manifest['blend_sha256'],live_gameplay_verified=False)
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')

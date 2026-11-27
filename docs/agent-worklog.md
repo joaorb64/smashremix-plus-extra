@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,15:39UTC: rolling pool remains active with two workers and no descendants.
+November27,15:55UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 has qualified Scorpion portrait and immediately continues stock/HUD presentation. Mundo air is qualified;
 `/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
@@ -34,6 +34,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   preserved. Complete174 backup and inventory are retained under
   `artifacts/scorpion/stock-hud-20261127/install-portable-attempt-v1/`.
   Installed candidate remains unqualified until fresh compiled/native gates.
+  Fresh standard build153812-557124 now passes992.8s, including165 discovered
+  cases:78 successful data cases/87 expected native skips in853.057s. Append
+  and assembly pass; ROM7c3782c3, symbolsa98c168e, fighter0x4D, original2fec
+  voice and canonical InputDelay are exact. Native gates remain pending;
+  next compiled icons/portrait, then all earlier native regression phases.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
