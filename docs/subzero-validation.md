@@ -9,11 +9,21 @@ exact. Repeat stage is `exports/20261127-191708-450068/staged`. The installed
 source has53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
 qualification remains pending;112639/72 below is the last qualified ROM.
 
-The first fresh84 build is active at `builds/20261127-192143-893682`, using
-the existing scoped wrapper with90-minute outer timeout. Frozen32-helper
+The first fresh84 build at `builds/20261127-192143-893682` is preserved after
+a native-fixture failure1779.2s. Source discovery104 passes163.731s with69
+expected native skips; focused90 passes231.184s and ground6 passes191.081s.
+Fresh ROM is966fe5a6ca7ee19f29dd2925fac180d7361c2ce3abe2175edf694f21d80ec284,
+fighter0x4D/symbols99f60c3a. Seven air cases pass in the1083.094s eight-case
+run, including11 routes/22 loads,247body/106hidden clocks, squat, jump exits,
+RunTurn and cleanup. Landing reaches13 successful rows (light12+Idle) then
+fails while loading heavy at rate.5: instruction read0x8000BB04 is not mapped
+by the bounded fixture. Receipt04e7a374 preserves all case marks and the
+traceback. No source/ROM/limits changed. Worker2 traces that exact path for a
+targeted landing retry; seven passing banks will be retained, not rerun.
+Frozen32-helper
 readiness e89bf5df includes the four prepared compiled-air fixture/test/audit/
 builder files6371232d/70d676ef/0317876b/408114ba. Expected104=35data+69native
-remains prospective until actual named cases/resource/heap/boot pass.
+remains incomplete; resource/heap/boot follow the recovered landing case.
 The next read-only taunt reference passes33.1s against qualified112639/72:
 61 actual body clocks end at60 and186 input rows verify the native flag/cancel
 gate. Receipt512d69d8/helperdd97b8f7 retain original630/F64/flags0, exact

@@ -67,6 +67,15 @@ KO, ownership or new heap. All28 imported own helpers were archived under an
 explicit worker freeze during the run and matched afterward. Full253 staging
 and fresh qualification remain pending;250 is still installed unchanged.
 
+Read-only compiled UI inspection97e4041d confirms both English nameplates,
+normal/flash portraits and all six CI4 stock palettes already match the
+existing source-derived classic art. Root viewed the comparison board.
+The actual30x20 I4 HUD is still pixel-exact to the original Captain Falcon
+bird. A source-head HUD proposal is the concrete remaining identity-art gap;
+alreadycorrect names/portraits/stocks will be preserved. The fifteen menu rows
+retain275-loop Idle,120 finite gestures with exact3/4 alias and36-loop Lose;
+the next lifecycle probe is prepared, without a new source/visual claim.
+
 ## Air motions — qualified offline
 
 The matched250-file/53-clip/54-Action air package is qualified offline with

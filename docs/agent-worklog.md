@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November27,19:54UTC: Sub-Zero58569 CLOSEDFAIL1779.2s, fresh192143 ROM966fe5a6/
+ID4D. Source104 PASS163.731s/69expectedskips, focused90 PASS231.184s, ground6
+PASS191.081s. Nativeair8 ran1083.094s: sevenPASS, only07 heavy landing fails
+on instruction read0x8000BB04 during rate.5 loading. Light12+Idle13 rows pass;
+all other source/runtime banks remain archived in receipt04e7a374. Worker2
+diagnoses exact bounded native path; no edits/source changes or reruns yet.
+Resource/heap/boot and final104 remain pending; qualified72 remains current
+qualified ROM. Root immediately started Mundo253 stage8cb6, sole lease24211.
+Sub-Zero source-only taunt author c20f5f55/13pins3b122d5f is reviewed/held for
+actual104 completion. Mundo prospective menu helper13831 and install/repeat
+bc889f04 are reviewed, unexecuted. Actual compiled identity board97e4041d
+shows correct source-derived classic names/portraits/sixstocks; only HUD is
+the original Falcon bird30x20I4. Root viewed it; worker1 prepares a source-head
+HUD proposal while preserving alreadycorrect art. Two workers remain active.
+
 November27,19:23UTC: fresh Sub-Zero84 build is sole heavy job/session58569,
 folder `builds/20261127-192143-893682`, existing build-subzero.ps1 -SkipExport
 -TimeoutMinutes90. Frozen32-helper readiness e89bf5df (archived during run
