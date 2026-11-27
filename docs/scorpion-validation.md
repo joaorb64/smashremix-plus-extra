@@ -1,10 +1,12 @@
 # Scorpion actual MK4 source replacement validation
 
-## Special-air neutral continuity — reviewed, uninstalled source study
+## Special-air neutral continuity — installed, fresh native capture pending
 
-Qualified c562c9b remains canonical:161 RAW files/51 native clips/52 Actions,
-source728736e1 and capture062252-741749. The next bounded pass changes no inputs,
-runtime, physics, weapon geometry/tuning, audio, source body or profile.
+Canonical now contains the accepted162-file/51-clip/54-Action continuity set,
+sourceb9144685, installed from081622-623733 after source62112d5 and integration
+281ff61. Qualified c562c9b/capture062252-741749 is the previous baseline, not a
+fresh continuity ROM. Inputs, runtime, physics, weapon geometry/tuning, audio,
+selected source body and profile remain exact.
 
 Read-only `special-air-continuity-20261127/native-entry-exit-v1.json` passes
 all four actual captured controls in65.5s. Natural spear57 and flame49 clock
@@ -49,15 +51,29 @@ centisecond quantization. `source-v1/decoded-review-v1` retains the actual decod
 boards. Reviewed packed previews: [air spear](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-nsp_air-packed.gif)
 and [air flame](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-dsp_air-packed.gif).
 
-Candidate b9144685 is accepted for this bounded source pass. Minimal matched
-integration is next: exactly five declared overlays plus one continuity proof,
-156 prior RAW files and49 other native clips preserved. Current canonical still
-contains qualified c562c9b; no continuity files are installed and no fresh
-continuity ROM is claimed. Live gameplay remains unverified.
+Candidate b9144685 and its minimal matched layer are installed. Strict first
+stage `artifacts/scorpion/exports/20261127-081622-623733/package` passes: exactly
+five declared overlays plus `continuity-source.json`, all156 protected prior
+RAW files and49 other native clips exact. Canonical-only repeat
+`20261127-081751-661543/package` passes; the coordinator independently compared
+all162 first-stage/repeat/canonical files RAW, with zero exceptions. Every old
+subject verifier first validates the actual current layer; only the two pinned
+retained original BINs supply historical-preservation checks. Current new BINs,
+missing resources and all other physical files are checked independently.
 
-## Current qualified air-motion candidate
+Five focused data controls pass16.014s, including both current BIN mutations
+with rehashed ledgers, missing resources, embedded-original changes, rehashed
+review evidence, protected model/runtime/voice/other-clip changes and canonical-
+only export rejection. Thirty-six existing data/geometry/transaction controls
+pass137.453s against an ignored copy of the actual new162 set. Receipts/logs:
+`special-air-continuity-20261127/integration-data-v1/{focused-controls-v1.json,prior-data-v1.json,prior-data-v1.log}`.
+Fresh scoped ROM, complete prior native regressions, four new continuity/native
+seek controls, resources/heap/boot and captured-input qualification remain
+pending. No fresh ROM/CRC or live gameplay claim is made.
 
-Canonical contains the matched161-file/51-clip/52-Action air group, installed
+## Previous qualified air-motion candidate (c562c9b baseline)
+
+That baseline contained the matched161-file/51-clip/52-Action air group, installed
 from061952-629078 after source checkpoint ecf4a1d, implementation6901596 and
 intermediate installed-assets checkpoint964006f. Original145 non-overlay RAW
 files and all41 prior clip bytes remain exact. All236 source/packed contacts,

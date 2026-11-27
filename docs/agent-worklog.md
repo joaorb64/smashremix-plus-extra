@@ -53,8 +53,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   two actualdecodedGIFs pass review. V8Run21 andV3Walk/Turn260 have exact
   curve/marker/BIN bridges:342sourceframes/sevenmovies with original camera
   provenance retained. Root accepts bounded lean/carry/recovery. Checkpoint
-  522d01c saves six executed helpers and validation. Packedfront49 runs next;
-  packedside342, V9native-status prototype, matched239 export/install and own-ROM
+  522d01c saves six executed helpers and validation; bd52a0a links previews.
+  All49 new packedfront contacts pass review; packedside342 is now rendering.
+  V9native-status prototype, matched239 export/install and own-ROM
   qualification remain. Canonical231 unchanged. Root owns renders/encoding.
   No descendants.
   Completed dash evidence:
@@ -149,9 +150,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   retained old subject validation plus independent new current checks. Minimal
   exporter/contracts and five focused data controls are ready:16.0sPASS on an
   ignored actual-source/new-BIN copy, including rehashed new/old/evidence and
-  protected-asset/missing-resource negatives. Current canonical161 unchanged;
-  first strict162 stage is next, then own-ROM/portable qualification. UpB helpless
-  family remains separate. No descendants.
+  protected-asset/missing-resource negatives. All36 prior data controls also
+  pass137.453s on the ignored actual candidate; future nontrivial host gates use
+  the parent's lease. Implementation checkpoint281ff61 is saved. First strict
+  stage081622-623733 passes26.2s; root verifies all162hashes/exact5overlays+1,
+  156 protectedRAW and49 otherBIN exact. Installed162files/51clips/54Actions;
+  canonical-only081751-661543 reproduces everyRAW byte acrossfirst/repeat/current,
+  zeroexceptions (install+repeat42.3s). Fresh145-check compiled/resource/heap/
+  voice/boot qualification remains next; no newROM claimed. UpB helpless family
+  remains separate. No descendants.
   The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the

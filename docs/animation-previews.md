@@ -59,14 +59,16 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
-The reviewed, uninstalled special-air continuity study has complete
+The reviewed special-air continuity candidate has complete
 [packed spear](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-nsp_air-packed.gif)
 and [packed flame](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-dsp_air-packed.gif)
 movies. All106 source/106 packed frames,60 contacts and four actual decoded
 GIF boards pass review. Neutral entry/return joins improve while the complete
 active intervals and release/emission poses remain exact. These finite950/820ms
-actor studies omit projectiles/world movement. The qualified c562c9b package
-is still canonical; matched integration and a fresh ROM are next.
+actor studies omit projectiles/world movement. The matched162-file candidate
+is now installed and reproduces RAW-exact from the repository alone. Fresh
+compiled/native/resource qualification is pending; c562c9b remains the previous
+fully qualified offline ROM.
 
 Source checkpoint `ecf4a1d` adds the reviewed, installed ten-clip air group.
 Full packed movies include the

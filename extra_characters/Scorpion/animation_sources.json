@@ -34,7 +34,7 @@
       "loop": false
     },
     "NSP_AIR": {
-      "action": "SCORPION_SPEAR_AIR",
+      "action": "SCORPION_NSP_AIR_CONTINUITY",
       "loop": false
     },
     "USP_GROUND": {
@@ -50,7 +50,7 @@
       "loop": false
     },
     "DSP_AIR": {
-      "action": "SCORPION_DSP_AIR",
+      "action": "SCORPION_DSP_AIR_CONTINUITY",
       "loop": false
     },
     "FALL_SPECIAL": {

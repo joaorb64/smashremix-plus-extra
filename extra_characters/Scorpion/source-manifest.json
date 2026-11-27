@@ -1,7 +1,7 @@
 {
-  "schema": "scorpion-mk4-matched-air-motions-v10",
+  "schema": "scorpion-mk4-matched-special-air-continuity-v11",
   "source": "actual MK4 N64 Scorpion mesh and diffuse",
-  "blend_sha256": "728736e10a95ce141c9377eaeb07487b903c3da4985c1d3889bf7ecedaf45f88",
+  "blend_sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
   "character_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
@@ -454,7 +454,7 @@
   },
   "custom_spear_implemented": true,
   "live_gameplay_verified": false,
-  "bindings_sha256": "b69b1595caddbe14611c1afdf06d244a0fa9e6ce5f782ca1b35cf512a8f7b680",
+  "bindings_sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
   "animations": {
     "NSP_GROUND": {
       "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -466,7 +466,7 @@
       }
     },
     "NSP_AIR": {
-      "sha256": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
+      "sha256": "b48f2eb4711dfee0c34d9b4f67aed98e5576230e5233e41baea8e7ceb4440e93",
       "duration_ticks": 56,
       "markers": {
         "SPEAR_RELEASE": 12,
@@ -504,7 +504,7 @@
       }
     },
     "DSP_AIR": {
-      "sha256": "1a6cbb00414ddea659835aa7168fc3b7fa57a6c50e7de1c04fbe4c603b635ad7",
+      "sha256": "ae3b486a15dd7b08caebaf5ab8bd61abcb8f1845cc1d2583a91bb15d71756db0",
       "duration_ticks": 48,
       "markers": {
         "FLAME_BEGIN": 12,
@@ -976,9 +976,9 @@
       "bytes": 2449681
     },
     "animation_sources.json": {
-      "sha256": "b69b1595caddbe14611c1afdf06d244a0fa9e6ce5f782ca1b35cf512a8f7b680",
-      "raw_stage_sha256": "b69b1595caddbe14611c1afdf06d244a0fa9e6ce5f782ca1b35cf512a8f7b680",
-      "bytes": 15877
+      "sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
+      "raw_stage_sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
+      "bytes": 15897
     },
     "animations/AIR_JUMP_B.bin": {
       "sha256": "8e6607173255dec96743394a793937d01f2ac4483e9198b5aa5ab6c028782e30",
@@ -1016,9 +1016,9 @@
       "bytes": 5864
     },
     "animations/DSP_AIR.bin": {
-      "sha256": "1a6cbb00414ddea659835aa7168fc3b7fa57a6c50e7de1c04fbe4c603b635ad7",
-      "raw_stage_sha256": "1a6cbb00414ddea659835aa7168fc3b7fa57a6c50e7de1c04fbe4c603b635ad7",
-      "bytes": 3828
+      "sha256": "ae3b486a15dd7b08caebaf5ab8bd61abcb8f1845cc1d2583a91bb15d71756db0",
+      "raw_stage_sha256": "ae3b486a15dd7b08caebaf5ab8bd61abcb8f1845cc1d2583a91bb15d71756db0",
+      "bytes": 5972
     },
     "animations/DSP_GROUND.bin": {
       "sha256": "8da1d8e98063137520226deef923433bdc9ade822d3a1735c1ddd91f14b7b577",
@@ -1156,9 +1156,9 @@
       "bytes": 4960
     },
     "animations/NSP_AIR.bin": {
-      "sha256": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
-      "raw_stage_sha256": "f3a1a70a955d034b1422c435758933c14e60fe1fd5746181b8c9d3746b5917a5",
-      "bytes": 3044
+      "sha256": "b48f2eb4711dfee0c34d9b4f67aed98e5576230e5233e41baea8e7ceb4440e93",
+      "raw_stage_sha256": "b48f2eb4711dfee0c34d9b4f67aed98e5576230e5233e41baea8e7ceb4440e93",
+      "bytes": 5844
     },
     "animations/NSP_GROUND.bin": {
       "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -1260,6 +1260,11 @@
       "raw_stage_sha256": "7563b4a2d09f37a2e2db7e840984fcbe1901ff36408e080d38f387d216025319",
       "bytes": 3252
     },
+    "continuity-source.json": {
+      "sha256": "30c45533992c886738fc1c0b1167382115bbe4748411af144d40624a47d44712",
+      "raw_stage_sha256": "30c45533992c886738fc1c0b1167382115bbe4748411af144d40624a47d44712",
+      "bytes": 525405
+    },
     "dash-source.json": {
       "sha256": "f813b9ffb2e7c9a8f85fbe75e65251d54ec6c0ba8cd1cd65931e7f620e113dcd",
       "raw_stage_sha256": "416d87fdd4a5dc6cdb253a813f3ca93f443b8a27927c7732595e083d264c390d",
@@ -1311,9 +1316,9 @@
       "bytes": 1511
     },
     "scorpion.blend": {
-      "sha256": "728736e10a95ce141c9377eaeb07487b903c3da4985c1d3889bf7ecedaf45f88",
-      "raw_stage_sha256": "728736e10a95ce141c9377eaeb07487b903c3da4985c1d3889bf7ecedaf45f88",
-      "bytes": 1553016
+      "sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
+      "raw_stage_sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
+      "bytes": 1577888
     },
     "signature-contract.json": {
       "sha256": "4cecb4686fe0d366680066c1cf068506a49980528891e006f7224ceac6c392a2",
@@ -2870,5 +2875,6 @@
   },
   "own_native_dash": true,
   "own_major_motions": true,
-  "own_air_motions": true
+  "own_air_motions": true,
+  "own_special_air_continuity": true
 }

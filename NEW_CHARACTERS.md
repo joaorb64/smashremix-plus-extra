@@ -55,8 +55,13 @@ may proceed in parallel while heavy programs take turns.
   the set to51clips/52Actions. Capture062252-741749 passes136 unique checks
   (50data/86native),53resources/52bindings, native16304-byte heap, voice and
   boot/CRC. Full source/packed20GIFs are reviewed; canonical-only063054-365561
-  reproduces all161 RAW files exactly. Special-air transition continuity,
-  taunt/presentation and manual gameplay follow.
+  reproduces all161 RAW files exactly. The reviewed two-special neutral-air
+  continuity candidate is now installed as162files/51clips/54Actions: active
+  spear/flame intervals and all52 old Actions remain exact, four packed neutral
+  joins become0, and all106 source/106 packed frames/four GIFs pass review.
+  First stage081622 and repository-only081751 reproduce all162 RAW files;
+  fresh compiled/native/heap/boot qualification is pending. Taunt/presentation
+  and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.
