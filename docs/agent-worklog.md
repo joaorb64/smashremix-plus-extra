@@ -24,14 +24,31 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   included the connector; frozen helper/logs and raw coordinates are preserved.
   The same zero-sign gate now measures the actual radial coil, reporting the
   opposite-curving connector separately. No shape, body or threshold changed.
-  Previews are shown; the art option is tentative. Next: separate native prop
-  resource, actor buffers, display/TopN/state preservation, timing and cleanup.
+  Previews are shown; the art option is tentative. Separate immutable HIL2
+  resource93916903 is251216B, with exact61 native poses/132 triangles and no
+  mutable vertex buffers. Dense864-clock measurement passes nearest-pose
+  contact[-1.790010,+1.383716] within the unchanged model-native±2 bound;
+  floor selection fails-2.968046 and stays rejected. Actor interpolation is
+  untouched; world errors scale with actual Size. An uninstalled1092-byte
+  assembled prepare/restore kernel passes48 fractional/E0/E1/facing samples,
+  actual ROOT4 Y444.75,64-byte graphics-arena allocation, pointer restoration,
+  takeover/failure and four-port controls (root-pointer-probe-v1). Full native
+  renderer/lighting/cull-context parity, File6 residency/heap, repeat-entry begin
+  and complete caller preservation remain. Next: separate double-winding prop
+  variant (264 oriented/132 unique faces, samebytes) to preserve caller culling,
+  followed by actual renderer/delegation/state proof. No source/body install.
   Preserve the menu Entry binding and current working fighter. No descendants.
 - `/root/mundo` now owns Scorpion's complete source/export set after Mundo
   checkpointf714168. Next: bounded DashAttack C0 elbow/palm, preserving native
   physics and decoding original659 TransN carry/joint order before authoring.
   C0 and TurnRun use0x40000000 TransN; never merely OR that bit onto an ordinary
- 26-pointer clip. Compare actual inherited/owned major-motion endpoints next,
+ 26-pointer clip. Captured reference-v1 probe passes32 oldclips/33Actions and22
+  endpoint routes. Original dash659 has40ticks, root48B6c0cc2f4, tree[1,4..28].
+  New source-v1 author215b722f passes19.2sec with exactoldsource/art/clips and
+  no baked carrier. All12front/side source contacts reviewed; full21-frame side
+  render is complete and awaits GIF review. Native tree/root-once/contact/floor
+  proof is next. Two early reference-probe helper errors (dictiteration and
+  symbolfilename) are preserved; no package inputs changed. Compare actual inherited/owned major-motion endpoints next,
   then coherent motion/presentation passes. Keep authentic MK4 body/profile/
   voice and all32 earlier clips/kit/grabs exact. No descendants or heavy launches.
 - DrMundo's combat set is released/frozen atf714168.

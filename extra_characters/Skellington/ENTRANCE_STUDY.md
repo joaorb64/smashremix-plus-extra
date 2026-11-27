@@ -12,7 +12,9 @@ under him, then disappears down and inward**. The step count remains tentative;
 v5 uses two reversible forward steps in the existing 60-tick window. The previous
 outward-unfurl/flatten direction in v2–v4 is preserved as technical evidence and
 is **not the intended final direction**. The fresh ignored `v5-direction` copy
-uses `scripts/skellington/forward_entrance.py`; final visual review is pending.
+uses `scripts/skellington/forward_entrance.py`. The fuller v7 option now passes
+the complete source and packed-geometry reviews below; runtime integration is
+being qualified separately.
 The working canonical fighter remains unchanged.
 
 The first v5 copy is now authored, SHA-256
@@ -170,6 +172,56 @@ using this qualified source option. It must keep the prop in its own explicitly
 loaded resource, preserve the existing body resource/profile/old animation and
 menu bindings, and use actual native transforms and cleanup. Nothing has been
 installed; user camera/gameplay acceptance is separate from this offline work.
+
+### Incremental native pointer and graphics-heap proof
+
+The first integration preparation retains every actual v7 prop position, UV,
+color and source triangle in an immutable per-pose resource. This trades the
+older 71,512-byte coordinate resource plus mutable Vtx storage for **251,216
+resident bytes** and **64 graphics-arena bytes per visible draw**. It stays
+10,924 bytes below the strict `0x3FFFC` resource limit. The original 247,808-byte
+fighter resource is unchanged. This larger separate resource has **not** yet
+passed production File6 loading or real fighter-heap capacity checks.
+
+`entry_resource.py` verifies all **11,224** cached positions and exact UV/RGBA
+against the qualified source-backed export. The HIL2 resource SHA-256 is
+`93916903e5d97b2402e1a866d6118d55482a253fd1f5120e41b74626ae0f2698`.
+It contains 61 immutable vertex/display snapshots and an inverse matrix for
+the actual packed ROOT4 translation **Y=444.75**, rather than the unquantized
+descriptor's 444.7287. No new fighter joint or root/profile edit is needed.
+
+Fractional-clock policy measurements decode the **actual interpolated actor**
+without snapping it. Across **864 clocks**, including 1/16-tick subdivisions
+and ±0.0001 neighborhoods of every half-tick switch, nearest-pose prop selection
+has minimum clearance **−1.790010 native** at 28.4999 and maximum planted-sole
+gap **+1.383717 native**. Both remain within the unchanged two-native-unit
+model-space guard. Flooring the clock fails at **−2.968047** and is retained as
+a negative control. Both saved facings and Size 0.5, actual default
+**1.0499999523**, and Size 2 are measured with a common TopN prefix; world-space
+packing error scales with the actual actor Size. These are contact-policy
+measurements, not execution of a native draw callback.
+
+The BASS-assembled draft `entry_display_study.asm` passes the incremental
+`probe_entry_display.py` check. Its **1,092-byte** payload SHA-256 is
+`b1db25800dda770f01cc560582a873f6c5d57be278aea191d0129acf7b1d48b8`.
+It executes 48 active clock/facing/E0–E1 cases against the actual relocated
+resource and packed ROOT4 fields, temporarily sets ROOT4's display pointer,
+allocates from the native graphics-arena layout at **0x800465D8**, then restores
+the owned pointer synchronously. Initial zero, terminal zero after a positive
+frame, hide54, invalid clocks, foreign/replaced actors, interrupted own draws,
+recursive busy draws, later pointer takeover, resource/root/heap failures,
+distinct port caches and a new graphics task's arena all pass. The actor's FP
+data and clock remain exact; callee-saved GPR/FPU state is checked.
+
+Evidence lives in ignored `native-entry-v1/fractional-dense-boundaries.json`
+and `native-entry-v1/root-pointer-probe-v1/probe.json`, with assembly and durable
+exception logs retained. This small probe **does not** execute native matrix
+preparation, full renderer/delegation, GPU submission or production residency.
+Its balanced matrix push/pop and geometry-restore request are decoded, but
+actual inherited render-state parity is still a separate gate. Full display
+caller-state preservation, delegation through existing head/hand substitutions,
+entry-begin cache reset, production resource binding and allocation capacity
+remain pending. No canonical source/runtime is installed by these helpers.
 
 ## Refined v3 technical study
 
