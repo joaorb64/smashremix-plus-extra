@@ -56,8 +56,23 @@ The subsequent source-only quiet-taunt author passes54.5s. Ignored
 markers/art/rig/unused IDs and84 canonical inputs survive save/reload exactly.
 Direct rigid right-arm folding uses its own measured Idle elbow plane and
 retains closed hands/lower body,61 integer poses and26 exact Idle joins.
-Strict241-quarter/2651-region audit, source contacts/full timed review and
-new native binding qualification remain pending; the installed84 stays intact.
+V1 strict audit7885b263 passes38.2s:241 quarters/2651 inherited-region rows/
+26 evaluated Idle joins, zero violations. Motion0.632919 and TOTAL evaluated
+mesh1.108847 remain below the unchanged2-native bounds; skin0.000139709,
+fixed0.125 and carry/support/floor0. The22 front/side contacts pass43.9s and
+all actual PNGs are preserved in the478c6fd1 sealed board mapping. Root visual
+review rejects V1 for further movies: the fist remains near hip height and
+reads mostly as a small outward/behind-torso arm motion, despite intact art,
+rig and feet. No V1 full movie or canonical taunt installation is claimed.
+
+A separate unexecuted V2 study now aims for a clear chest-level forward fist
+and visible recovery, preserving5cf5fc7c/7885/all22 V1 PNGs and all53 old clips/
+Actions/84 RAW inputs. Forward is derived from the actual profile conversion:
+source−Y maps to native body+Z, then ordinary TopN+pi/2 to world+X. Direct rigid
+upper/forearm rotations use forward/up and the actual spine/neck chest height,
+not the near-collinear Idle/rest elbow plane; hand/lower/foot channels and exact
+Idle0/54..60 stay fixed. Fresh source save/readback, the unchanged strict audit,
+new contacts, full source/packed visuals and compiled binding remain pending.
 
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.

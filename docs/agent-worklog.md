@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November27,20:52UTC: Mundo fresh253/expected129 is soleheavy job53913,
+capture203859-879896. Actual129-source suite PASS596.436s with68 expected
+native skips; append completes and assembly is running. Qualification is
+pending all compiled gates. Root owns Mundo253 and deferred menu/HUD work;
+worker1 has transferred fully to Rodman54, worker2 owns Sub-Zero84/newtaunt.
+Rodman reference resource decoding is light/read-only and may proceed while
+the build holds the lease. Original44-tick box-out and three finite jabs are
+approved reversible defaults, retaining pass/dunk, no armor/jump refund or
+new projectile. Sub-Zero V1 taunt passes strict geometry but root rejects all22
+source contacts for hip-height/outward/behind-torso acting. Separate V2
+chest-forward source author6b7e/13pins28ff is next on the heavy queue;
+unchanged strict audit and contacts follow before any movies/install.
+V1 source/evidence and canonical84 remain exact. Two workers, no descendants.
+
 November27,20:35UTC: Scorpion181 is fully qualified offline. Movement26085
 PASS492.5s: ground7/73.397s, air8/388.768s, actual98-fighter16304heap; all
 other phases passed. Receipt-only finalizer3.8s reconciles196=84data112native,
