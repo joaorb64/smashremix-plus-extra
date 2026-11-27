@@ -393,9 +393,11 @@ may proceed in parallel while heavy programs take turns.
   Review its appearance before selecting it; the source game's character identity
   is not an additional requirement.
 - Current pass: queued; initial [source research](docs/giant-fighter-source-scout.md)
-  recorded, no asset acquired or imported. Next acquire/review candidate sources,
-  assess jaw/tail/leg rigging and giant-scale support, then establish the matched
-  functional first pass. Exact scale, moves and inputs remain development choices.
+  now includes an acquired original CC0 Quaternius T. rex candidate:1820 fan
+  triangles, five authored colors, Blender/FBX present; creator poster reviewed.
+  It remains unselected/unimported. Next inspect its actual rig/materials and
+  fitted front/side appearance, then assess jaw/tail/legs and giant-scale support
+  before establishing the matched first pass. Exact scale/moves remain choices.
 
 ## How to work this list
 

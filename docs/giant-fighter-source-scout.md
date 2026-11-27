@@ -44,6 +44,38 @@ fighter's costume contract still needs investigation. No film era was chosen
 by the user. The T. rex candidate likewise needs appearance review against the
 requested imposing dinosaur direction.
 
+## Acquired T. rex candidate and preferred Stadium blockers — November27
+
+The creator's [Quaternius Animated Dinosaur Pack](https://quaternius.com/packs/animateddinosaurs.html)
+and [own itch upload](https://quaternius.itch.io/animated-lowpoly-dinosaurs)
+supplied the ordinary free December2018 ZIP,10,849,959 bytes, SHA
+`d9ca7d3568bd98b323b0be9a82b546af66d77c2a18e355c1bee5c50061b8931c`.
+Its included license and creator page identify CC0. This is original creator
+art, with five authored diffuse colors and no image maps. Actual Trex.obj has
+912 vertices/838 polygons/1820 fan triangles and no UVs. Blender2.79 and FBX
+sources are present; rig and advertised six motion types remain unverified.
+Root inspected the unmodified creator poster: faceted green/pale adult T. rex,
+large toothed jaw, tiny arms and long tail. It is an acquired, unselected
+candidate; no isolated/fitted/native front/side review or giant baseline exists.
+The user's generic T. rex concept does not require the Dinosaur King franchise.
+Original ZIP, member hashes, license and receipts remain ignored under
+`artifacts/giants/trex-source-scout-20261127/`. Next inspect its actual scene,
+rig/materials and fitted front/side appearance through the shared heavy lease.
+
+The preferred Stadium path is more concrete but still blocked on a source
+input and species mapping. The recorded [Stadium1 source](https://github.com/pret/pokestadium/blob/6995f32445e344c03f9b0c774eabcd157559f867/tools/extract_assets.sh)
+splits the0x920000..0x15C0000 bank into215 PERS-SZP/Yay0 entries. This does
+not establish Gyarados/Dragonite entry IDs or a geometry/UV/rig exporter; Dex
+numbers130/149 must not be used as assumed container indices. Its US1.0 input
+MD5 is `ed1378bc12115f71209a77844965ba50`; the checked local source roots have
+only Smash/Remix ROM headers. Stadium2's reviewed extraction hook is commented
+out. No input ROM, tool installation or heavy extraction was attempted.
+Evidence remains in `artifacts/giants/stadium-scout-20261127/`.
+
+Earlier TMR ZIP requests403 and the automatic approval rejection of a browser
+tab opening for URL verification remain preserved; neither was retried or
+bypassed. Missing preferred assets have not been replaced with procedural bodies.
+
 ## Stadium preference and next steps
 
 The checked [Pokémon Stadium](https://models.spriters-resource.com/nintendo_64/pokemonstadium/),
