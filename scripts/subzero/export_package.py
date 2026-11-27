@@ -18,12 +18,14 @@ from scripts.subzero.native_specials import geometry as native_geometry
 from scripts.subzero.source_contract import snapshot as source_snapshot,compare as compare_source
 from scripts.subzero.attack_data import ATTACKS,move_data as attack_moves,bindings as attack_bindings
 from scripts.subzero.combat_data import COMBAT,move_data as combat_moves,bindings as combat_bindings
+from scripts.subzero.grab_data import GRABS,move_data as grab_moves
 
 
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--donor-dir',type=Path,required=True)
     ap.add_argument('--output-dir',type=Path,required=True)
+    ap.add_argument('--grab-runtime',type=Path)
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     package=ROOT/'extra_characters/SubZero'
     profile=load_profile(package/'profile.json')
@@ -36,6 +38,14 @@ def main():
     special=json.loads(bpy.context.scene['subzero_special_authoring'])if 'subzero_special_authoring'in bpy.context.scene else None
     attacks=json.loads(bpy.context.scene['subzero_attacks_authoring'])if 'subzero_attacks_authoring'in bpy.context.scene else None
     combat=json.loads(bpy.context.scene['subzero_combat_authoring'])if 'subzero_combat_authoring'in bpy.context.scene else None
+    grabs=json.loads(bpy.context.scene['subzero_grab_authoring'])if 'subzero_grab_authoring'in bpy.context.scene else None
+    if grabs:
+        contract=json.loads(bpy.context.scene['subzero_grab_original_source_contract'])
+        if not combat or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=grabs['original_source_contract_sha256']:raise ValueError('Grab original full source contract differs')
+        differences=compare_source(contract,source_snapshot())
+        if differences:raise ValueError('Grab changed original body/shaders/thirtyoneActions: '+json.dumps(differences))
+        for name,expected in grabs['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Grab changed original source markers: '+name)
     if combat:
         contract=json.loads(bpy.context.scene['subzero_combat_original_source_contract'])
         if not attacks or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=combat['original_source_contract_sha256']:raise ValueError('Combat original full source contract differs')
@@ -64,8 +74,9 @@ def main():
         bindings['_status']='Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.'
     if attacks:bindings.update({slot:dict(action='SUBZERO_'+slot,loop=False)for slot in ATTACKS})
     if combat:bindings.update({slot:dict(action='SUBZERO_'+slot,loop=False)for slot in COMBAT})
+    if grabs:bindings.update({slot:dict(action='SUBZERO_'+slot,loop=False)for slot in GRABS})
     animations={};actions={}
-    for slot in ('IDLE',*SLOTS,*(SPECIALS if special else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ())):
+    for slot in ('IDLE',*SLOTS,*(SPECIALS if special else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ())):
         binding=bindings[slot];action=bpy.data.actions[binding['action']]
         data,animation_report=export_action(profile,rig,action,loop=binding['loop'])
         animations['animations/'+slot+'.bin']=data
@@ -73,12 +84,15 @@ def main():
             markers=[(marker.name,marker.frame) for marker in action.pose_markers])
         if special and slot in ('IDLE',*SLOTS)and hashlib.sha256(data).hexdigest()!=special['original_native_bytes'][slot]:raise ValueError('Original three reviewed clips changed')
         if special and slot in SPECIALS and hashlib.sha256(data).hexdigest()!=special['actions'][slot]['sha256']:raise ValueError('Saved owned special Action changed')
-        if attacks and slot not in COMBAT:
+        if attacks and (slot in attacks['original_native_clips']or slot in ATTACKS):
             expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
             if hashlib.sha256(data).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
-        if combat:
+        if combat and slot not in GRABS:
             expected=combat['original_native_clips'][slot]if slot in combat['original_native_clips']else combat['actions'][slot]['sha256']
             if hashlib.sha256(data).hexdigest()!=expected:raise ValueError('Combat preserved/new native clip differs: '+slot)
+        if grabs:
+            expected=grabs['original_native_clips'][slot]if slot in grabs['original_native_clips']else grabs['actions'][slot]['sha256']
+            if hashlib.sha256(data).hexdigest()!=expected:raise ValueError('Grab preserved/new native clip differs: '+slot)
     main_data,main_requests,residency=append_bullet_dependency(profile,main_data)
     character_requests=('\n'.join([f'{file_id:04X} native donor resource'
         for file_id in profile['donor']['character']['dependencies']]+['END OF REQ LIST'])+'\n').encode('ascii')
@@ -92,6 +106,7 @@ def main():
     geometry=None
     attack_geometry=None
     combat_geometry=None
+    grab_geometry=None;grab_runtime_identity=None
     if special:
         from scripts.subzero.ice_move import OUTPUTS
         for name in OUTPUTS:
@@ -118,6 +133,15 @@ def main():
                     source_parity(profile,rig,native_animations,actions,proof,rows=COMBAT)
                 finally:(args.output_dir/'native-combat-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
                 files['combat_data.asm']=combat_moves(actions,combat_geometry);files['SubZeroCombat.asm']=combat_bindings()
+                if grabs:
+                    from scripts.subzero.native_grabs import geometry as audit_grabs
+                    from scripts.subzero.grabs_stage import select_runtime
+                    proof={}
+                    try:
+                        grab_geometry=audit_grabs(profile,main_data,model_data,native_animations,grabs,proof)
+                        source_parity(profile,rig,native_animations,actions,proof,rows=GRABS)
+                    finally:(args.output_dir/'native-grab-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
+                    files['grabs_data.asm']=grab_moves(actions,grab_geometry);files['SubZeroGrabs.asm'],grab_runtime_identity=select_runtime(package,args.grab_runtime)
     for name,data in files.items():
         path=args.output_dir/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
     report=dict(character='Sub-Zero',status='ice_shot_offline_export_runtime_unverified',
@@ -129,6 +153,7 @@ def main():
         own_specials=bool(special),special_authoring=special,special_geometry=geometry,
         own_attacks=bool(attacks),attack_authoring=attacks,attack_geometry=attack_geometry,
         own_combat=bool(combat),combat_authoring=combat,combat_geometry=combat_geometry,
+        own_grabs=bool(grabs),grab_authoring=grabs,grab_geometry=grab_geometry,grab_runtime_identity=grab_runtime_identity,
         profile_sha256=hashlib.sha256((package/'profile.json').read_bytes()).hexdigest(),
         files={name:dict(bytes=len(data),
         sha256=hashlib.sha256(data).hexdigest()) for name,data in files.items()})
@@ -143,6 +168,9 @@ def main():
         if combat:
             from scripts.subzero.combat_stage import finalize as finalize_combat
             finalize_combat(args.output_dir,package)
+            if grabs:
+                from scripts.subzero.grabs_stage import finalize as finalize_grabs
+                finalize_grabs(args.output_dir,package)
     print(json.dumps(dict(character='Sub-Zero',model_bytes=len(model_data),
                          triangles=model['triangles'],idle_bytes=len(animations['animations/IDLE.bin']))))
 

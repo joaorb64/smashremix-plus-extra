@@ -26,32 +26,14 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   Separate v4-diagonal author is ready (60degree matched actor+prop turn fading
   42–54, exact ENTRY60), queued after SubZero native grabportable job. Release
   optional packed-render hardening only after this v3 checkpoint is saved.
-- `/root/mundo` owns Sub-Zero grabs/throws after combat checkpoint e77e9d5.
-  Source checkpoint228d8ec, candidate392b7e6c preserves39 prior files/16Actions/
-  16clips/body/profile/ice/Slide/recovery. All15 full GIFs/frame sheets/encoded
-  GIFs,32 source and32 packed views are accepted. Native7776 source/cloud rows
-  differ <=1.054399 against2limit; contact/floor bounds pass unchanged. First
- 235100 metadata-only CRLF failure is preserved; raw-reference fix passes235852.
-  Fresh capture `20261127-000430-899401` passes54 unique checks (17data/37native),
-  34resources/31clips/35bindings, Freeze/32diffuse/bodyHUD/boot. ROMa94c238e,
-  fighter4D, CRC003634A0/46856538; root raw-input/runtime/fixture identity passes.
-  Canonical-only000742 repeats ALL56 RAW files exactly. Matched checkpoint e77e9d5 is saved,
-  then immediately execute saved native-grab proposal; unbound grab_data was
-  excluded from combat commit. Preserve all56 files/31Actions/31clips during
-  that pass; apply genuine29/right16 orientation and owner-token lessons.
-  Grab sourcev1 stopped beforeSave on argparse/list shadowing; no canonical
-  writes. Narrow variable fix givesv2 f3fb2083, saved/reloaded35Actions with
-  all31oldActions/31BINs/56files exact. All16source+16packed contacts,61complete
-  source frames/four encodedGIFs are reviewed. Stage001922-999064 passes62files/
-  35clips/1888source-cloud rows(max1.000718native<2)/unchangedcontact+floor gates.
-  Native60sample anchor-v1 passes2.9sec, grip9.35699e-5native/up-axis1.0; original29
-  matrix construction explicit source boundary. Source-only checkpoint now;
-  Sourcecheckpoint89a57c3 is saved. Capture003155-541397 initially69/70passes:
-  onlywrong Scorpion-specific wrist-negative expectation fails (SubZero up-dot
-  .0376263, sideways). Original4cb7fixture/logs preserved. Corrected60dc fixture
-  passes70/70 and38resources/39bindings/Freeze/bodyHUD/boot on same ROM7a6f287e.
-  All61packedframes/fourpackedGIFs nowreviewed alongside source4movies. Native
-  cache/runtime/source unchanged; canonical-only62repeat is currentlyrunning.
+- `/root/mundo` completed Sub-Zero grabs/throws at the checkpoint below and
+  immediately continues DrMundo's saved15-clip combat proposal. Preserve the
+  classic5295tri body/profile,16oldnative clips/17Actions, all206managed files,
+  inherited159-resource bank/214routes, own shield/hurt calibration and tested
+  cleaver/Dosage/recovery/A behavior. Source/body assets and old raw bytes must
+  remain exact. New smashes/aerials/landings use reversible physical defaults;
+  source/packed/full-animation/native hurt/contact/floor/heap/boot gates follow.
+  Parent handles shared edits/heavy jobs/commits; no descendants.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
   remains queued. The separate Cú visual task returned ownership at a90c94b.
@@ -61,6 +43,15 @@ wrappers own their lease and must never be nested. The user runs gameplay.
 
 ## Latest stable checkpoints
 
+- **Sub-Zero native grabs (checkpoint now):**35clips, prior31/source/body/rig/
+  profile/ice/kit exact. Source89a57c3 and all16source+16packed contacts/61source+
+  61packed fullframes/eight encodedGIFs reviewed. Capture003155-541397 passes
+  70focused checks (20data/50native),38resources/39bindings/Freeze/32tiles/bodyHUD/
+  boot. First69/70fixture-onlywrong-wrist expectation4cb7 is retained; corrected
+  60dc passes on same immutableROM. Cache1536B lies inside actualDMA belowheap.
+  ROM SHA7a6f287e7eb0b5e318e6726e671b47176d170f0be8849aed569aaf30dd41ab7f,
+  fighter4D, CRCFF46D8B8/526A3CEF. Canonical004015 repeats all62raw files exactly;
+  [validation](subzero-validation.md). Next: Mundo combat, later motion/presentation.
 - **Scorpion native grabs `bbaff28`:** four finite reach/pull/F+B throw motions,
   32clips; prior28/body/profile/voice exact. All source/packed/full four GIFs
   reviewed. Capture000010-172984 passes65native+30data=95unique,34resources/

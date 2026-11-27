@@ -26,7 +26,7 @@ class SubZeroCombatDataTests(unittest.TestCase):
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))});return r
 
     def test_installed_full56ledger_preserves_all_sixteen_clips_actual_body_and_runtime(self):
-        r=self.installed();self.assertEqual(len(r['files']),56);self.assertEqual(len(r['animations']),31);guard(PACKAGE,r)
+        r=self.installed();self.assertEqual(len(r['files']),62 if r.get('own_grabs')else 56);self.assertEqual(len(r['animations']),35 if r.get('own_grabs')else 31);guard(PACKAGE,r)
         self.assertEqual(len(r['combat_authoring']['original_native_clips']),16);self.assertEqual(len(r['combat_authoring']['original_pose_markers']),16)
 
     def test_unrelated_A_runtime_mutation_cannot_rebase_combat_source(self):

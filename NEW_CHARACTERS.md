@@ -83,7 +83,11 @@ may proceed in parallel while heavy programs take turns.
   landings are now installed with31 total clips. All54 focused checks (17data/
   37native),34 resources/35bindings, Freeze/bodyHUD and boot/CRC pass. All15 full
   GIFs/32source+32packed views are reviewed; canonical-only56 files reproduce
-  raw-exact. Grabs/throws, remaining motion/presentation and gameplay follow.
+  raw-exact. Native grab/pull/forward+back throws now bring the owned set to35
+  clips. All70 focused checks (20data/50native),38resources/39bindings, captured
+  Freeze/bodyHUD/boot pass. Source+packed full four-movie groups and62-file raw
+  portable reproduction pass. Remaining dash/motion/presentation and user-run
+  gameplay follow.
 
 ### Dr. Mundo
 

@@ -4,7 +4,7 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Native catch/pull/front-back toss — source reviewed, runtime pending
+## Native catch/pull/front-back toss — matched native checkpoint
 
 This pass extends combat checkpoint`e77e9d5` while preserving all56matched
 files/31editable Actions/markers/native clips, exact selected blue MK4 body,
@@ -50,17 +50,24 @@ The first reviewed runtime draft lives only in ignored
 `--grab-runtime`. A local scripts/runtime experiment is excluded from Git and
 is never a default authority. After accepted install, routine export uses only
 canonical package runtime with exact pinned code identity/mutation rejection.
-Current captured on-action-changed table entry is0; existing character hooks
+Review caught a selector bypass before installation: supplying an explicit
+runtime could previously create a new identity even for an already installed
+grab set. Explicit first-stage selection is now allowed only before
+`own_grabs`; afterward both the explicit file and canonical runtime must match
+the retained identity. Data controls prove matching explicit bytes retain the
+record and changed explicit/canonical bytes are rejected without rebasing.
+The prior000430combat capture's on-action-changed table entry is0; existing character hooks
 must be preserved if that boundary changes. No global native hook is patched.
 
-Pending actual native gates preserve genuine29's upright basis and replace
+Actual captured native gates preserve genuine29's upright basis and replace
 only its world translation using the actual right16 point through an owned
-unrendered cache. A whole wrist-basis copy can invert a victim and is rejected.
+unrendered cache. This source's whole wrist-basis copy tilts the victim almost
+sideways and is rejected.
 Current profile/29 construction is preserved; setup=false alone does not prove
 absence. Native point/matrix/Euler/victim RotateScale, reciprocal ownership,
 takeover, original actor/victim FP after services, temporary95C restoration
 before damage/status loaders, once-only real throw damage and no-damage abort
-must execute against captured native code. Standalone
+execute against captured native code. Standalone
 `artifacts/subzero/grabs/anchor-v1/anchor-probe.json` now passes all60actor/victim
 scale/facing cases in2.9seconds: actual right16 zero-local point, private-cache
 native matrix/normalization/Euler and victim RotateScale/world positioning run.
@@ -76,10 +83,72 @@ The immutable native source ROM is the qualified000430combat capture.
 
 Actual packed16contact views under001922/native-grab-review pass6.5seconds,
 with741faces/32source tiles and read-only source/model identities. Full packed
-movies, lifecycle/capture/release callbacks, scoped35clip ROM and portable proof
-remain pending before canonical installation.
+motion rendering now passes all61frames in `grabs/grabs-v2/native-*-side/`:
+Grab13/Pull8/front19/back21. Each manifest certifies one camera across all four
+complete clips,43.0pixel minimum actual vertex margin, exact repeated forward/
+reverse pose clouds and first-PNG bytes,741native faces/32source tiles, and all
+62managed source/export files unchanged. All61packed frames/four complete sheets
+and four actual encoded packed GIFs were reviewed and accepted without a pose
+change. These are actor-only decoded native clips/UV/RGBA16, with no victim,
+world trajectory, native VI or gameplay claim. Canonical-only stage
+`artifacts/subzero/exports/20261127-004015-378930/staged/` passes in53seconds:
+all62managed files are RAW identical to the reviewed001922stage and installed
+canonical package. Proof:`004015-378930/root-portable-proof.json`. No explicit
+runtime/source argument or metadata rebase is needed for routine export.
+The corrected fresh focused capture passes70checks:20data and50native,
+including thirteen new grab/capture/attachment/release/lifecycle checks.
+Full packed studies use one camera over
+all four complete decoded clips, exact741faces/32tiles, repeated pose-cloud and
+PNG determinism,20pixel framing and read-only whole-managed-set identities.
+First fresh capture `builds/20261127-003155-541397/` reached all70checks with
+69passing. The sole failure was an imported Scorpion negative-control
+expectation that wrist-upY<−.8. Actual Sub-Zero THROW_F16 wrist-up is
+`(−.282770023,.037626267,−.958449466)`,87.843665degrees from upright; its
+real native victim-point/up-axis/restoration assertions passed. Only the
+fixture now requires the actual near-horizontal wrist's absolute dot with
+native upright<.25, retaining six facing/Size observations in stdout. Runtime,
+source, bindings and captured ROM are unchanged. Original70-test logs and
+first fixture identity remain retained. The same immutable ROM passes all70
+in43.338seconds (`focused-tests-wrist-corrected.stderr.log`); all six wrong-
+wrist dots are`.0376262668`, versus actual native victim-upY=1.0, in its
+matching stdout log. No runtime/source/ROM change was required.
+
+Current35clip candidate is
+`artifacts/subzero/builds/20261127-003155-541397/ssb64asm_extra.z64`:
+
+- Fighter ID`0x4D`; CRC`FF46D8B8 /526A3CEF`.
+- ROM SHA-256`7a6f287e7eb0b5e318e6726e671b47176d170f0be8849aed569aaf30dd41ab7f`.
+- Symbols SHA-256`8d5808cbf09af8edcca28b2a38251f09ba42db903b58055b127092e868841736`.
+- Source manifest SHA-256`9b9de3f91981e3aa0f94689c2c8f04e9b497462caeaac3b253ac4f06d20e0874`.
+- Actual audit:38processed resources,35registered clips/39bindings,32exact
+  diffuse payloads,198632byte processed body with exact HUD/dependency handling,
+  captured Freeze bank and native boot/CRC. Proof:`ice-verification.json` and
+  `ice-audit.{stdout,stderr}.log` in that capture.
+
+Coordinator `003155-541397/root-verification.json` independently qualifies all
+current62raw inputs/runtime/fixture identities, actual ROM/symbol/File/Freeze
+hashes and successful retained logs. The entire1536byte private cache is inside
+the actual native boot DMA below the heap. Build/latest status was finalized
+only after the corrected70checks and38resource/boot audit passed; the initial
+69/70result remains preserved. InputDelay is canonical; no shared native patch,
+new dependency, model/profile change or emulator operation was introduced.
+
+The thirteen new native cases exercise actual search timing/right16/full-fist
+coverage with facing/Size, native capture/pull/terminal-hold/F+B input, original29
+upright attachment with actual matrix/Euler/RotateScale, real release/staling/
+damage once, skipped/terminal clocks, missing-event no-damage release, takeover/
+KO, same-kind original-FP replacement after service, foreign callbacks and
+four-port cache residency/busy/abort controls. Shared native throw/matrix text
+is unchanged apart from the separately pinned existing DK compatibility hook.
+Original29 source-matrix construction, resource/status loading, terrain queries,
+damage-state/knockback initialization and AV/stat storage are explicit fixture
+boundaries; source movies alone do not establish victim/world behavior.
 Manual gameplay remains separate; no victim/world simulation or completion is
 claimed from the accepted source movies alone.
+Live acceptance should cover ground whiff/catch/hold/F+B throws in both
+directions, different victim sizes, ledges/slopes, interrupted/KO captures,
+takeover/port changes and coexistence with the preserved ice/freeze kit. Actual
+victim appearance/terrain contact and practical timing/balance remain manual.
 
 ## Preserved physical smash/aerial/landing checkpoint
 

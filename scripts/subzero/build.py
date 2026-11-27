@@ -43,8 +43,8 @@ def main():
     shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm');shutil.copytree(ROOT/'build/extra_characters/SubZero',folder/'package')
     shutil.copyfile(ROOT/'build/extra_imports/Freeze/textures.bin',folder/'freeze-textures.bin')
     rom,symbols=folder/'ssb64asm_extra.z64',folder/'logfile.log'
-    frozen=json.loads((folder/'source-inputs/export-manifest.json').read_text());owned_specials=bool(frozen.get('own_specials'));owned_attacks=bool(frozen.get('own_attacks'));owned_combat=bool(frozen.get('own_combat'))
-    result=dict(character='Sub-Zero',fighter_id=match[1],captured_rom=str(rom),rom_sha256=sha(rom),symbols=str(symbols),symbols_sha256=sha(symbols),own_specials=owned_specials,own_attacks=owned_attacks,own_combat=owned_combat,
+    frozen=json.loads((folder/'source-inputs/export-manifest.json').read_text());owned_specials=bool(frozen.get('own_specials'));owned_attacks=bool(frozen.get('own_attacks'));owned_combat=bool(frozen.get('own_combat'));owned_grabs=bool(frozen.get('own_grabs'))
+    result=dict(character='Sub-Zero',fighter_id=match[1],captured_rom=str(rom),rom_sha256=sha(rom),symbols=str(symbols),symbols_sha256=sha(symbols),own_specials=owned_specials,own_attacks=owned_attacks,own_combat=owned_combat,own_grabs=owned_grabs,
         started_utc=start.isoformat(),source_manifest_sha256=sha(folder/'source-inputs/export-manifest.json'),file_definitions_sha256=sha(folder/'File.asm'),
         freeze_texture_reference_sha256=sha(folder/'freeze-textures.bin'),status=('physical_specials_build_compiled_callbacks_pending'if owned_specials else'lifecycle_build_compiled_callbacks_pending'),live_gameplay_verified=False,
         signature_ice_shot='implemented_offline_runtime_unverified',
@@ -54,12 +54,14 @@ def main():
     focused=['tests.test_subzero_ice','tests.test_subzero_lifecycle','tests.test_subzero_package','tests.test_subzero_install','tests.test_subzero_specials','tests.test_subzero_special_runtime']
     if owned_attacks:focused.extend(('tests.test_subzero_attacks','tests.test_subzero_attacks_runtime'))
     if owned_combat:focused.extend(('tests.test_subzero_combat','tests.test_subzero_combat_runtime'))
+    if owned_grabs:focused.extend(('tests.test_subzero_grabs','tests.test_subzero_grabs_runtime'))
     step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],180)
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
     result.update(status=('physical_specials_build_callbacks_and_resources_passed_gameplay_unverified'if owned_specials else'lifecycle_build_callbacks_and_resources_passed_gameplay_unverified'),compiled_callback_checks='passed',finished_utc=datetime.now(timezone.utc).isoformat(),
         tests_sha256={p.relative_to(ROOT).as_posix():sha(p)for p in (ROOT/'tests').glob('test_subzero*.py')})
     if owned_attacks:result.update(status='physical_A_specials_callbacks_and_resources_passed_gameplay_unverified',first_A_group_compiled_checks='passed')
     if owned_combat:result.update(status='physical_combat_A_specials_callbacks_and_resources_passed_gameplay_unverified',combat_group_compiled_checks='passed')
+    if owned_grabs:result.update(status='native_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_grab_group_compiled_checks='passed')
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

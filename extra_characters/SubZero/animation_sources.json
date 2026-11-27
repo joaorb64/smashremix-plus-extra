@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Sixteen prior owned clips/specials/A preserved; original physical smashes/aerials/finite landings; native charge/autocancel/common callbacks, live acceptance pending.",
+  "_status": "Thirty-one prior owned clips/kit preserved; original physical native catch/pull/F+B toss; nativeA8 holds terminalPull sentinel3FE, live acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -122,6 +122,22 @@
   },
   "LANDING_DAIR": {
     "action": "SUBZERO_LANDING_DAIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "SUBZERO_GRAB",
+    "loop": false
+  },
+  "GRAB_PULL": {
+    "action": "SUBZERO_GRAB_PULL",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "SUBZERO_THROW_F",
+    "loop": false
+  },
+  "THROW_B": {
+    "action": "SUBZERO_THROW_B",
     "loop": false
   }
 }

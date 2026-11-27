@@ -140,6 +140,15 @@ def main():
             file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
             if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroCombatData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned combat source/commands differ: '+slot)
             routes['COMBAT_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
+    if manifest.get('own_grabs'):
+        from scripts.subzero.grab_data import ACTIONS
+        for action,slot in ACTIONS.items():
+            params=labels['Character.SUBZERO_param_array']+(rom.word(0x80128DD8+action*20)>>22)*12
+            file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
+            if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroGrabsData.'+slot.lower()]or flags!=0x10000001:raise ValueError('Compiled owned native grab source/commands/hidden29 differ: '+slot)
+            routes['GRAB_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
+        if rom.word(0x80128DD8+0xA8*20)>>22!=0x3FE:raise ValueError('Native held-wait sentinel replaced')
+        if rom.word(labels['Character.on_action_changed.table']+rom.fighter_id(labels['Character.SUBZERO_character_struct'])*4)!=labels['SubZeroGrabs.on_action_changed_']:raise ValueError('Owned native grab hook missing')
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

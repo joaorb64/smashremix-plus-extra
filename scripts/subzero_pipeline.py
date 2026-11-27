@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_grabs'):
+        from scripts.subzero.grabs_stage import ADDED
+        return tuple(sorted(set(report['grab_authoring']['baseline56_files'])|ADDED))
     if report.get('own_combat'):
         from scripts.subzero.combat_stage import ADDED
         return tuple(sorted(set(report['combat_authoring']['baseline39_files'])|ADDED))
@@ -51,6 +54,9 @@ def validate(staged):
         if g['maximum_contact_outside_native']>0 or g['maximum_sole_height_delta_native']>2 or g['minimum_body_floor_delta_native']< -2 or not g['source_pose_intent_verified']:raise ValueError('Actual packed pose proof failed')
     if report.get('own_attacks'):
         from scripts.subzero.attacks_stage import guard
+        guard(staged,report)
+    if report.get('own_grabs'):
+        from scripts.subzero.grabs_stage import guard
         guard(staged,report)
     if report.get('own_combat'):
         from scripts.subzero.combat_stage import guard
@@ -99,6 +105,7 @@ def main():
     ap.add_argument('--source-candidate',type=Path,help='Export a separately reviewed fitted source, installing it with the complete matched set')
     ap.add_argument('--stage-only',action='store_true',help='Export/validate for visual review without installation')
     ap.add_argument('--install-staged',type=Path,help='Install an already reviewed complete matched stage')
+    ap.add_argument('--grab-runtime',type=Path,help='Explicit reviewed draft for first native grab stage; routine default is canonical only')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
@@ -106,7 +113,7 @@ def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     if args.install_staged:
-        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot:raise ValueError('Choose stage export or install')
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
@@ -126,6 +133,9 @@ def main():
             subprocess.run(command,cwd=ROOT,check=True,timeout=args.timeout,stdout=out,stderr=err,creationflags=flags)
     if not blend.exists():
         raise FileNotFoundError('The reviewed actual-mesh source is required; procedural fallback is disabled')
+    if json.loads((PACKAGE/'export-manifest.json').read_text()).get('own_grabs'):
+        from scripts.subzero.grabs_stage import select_runtime
+        select_runtime(PACKAGE,args.grab_runtime) # reject unreviewed canonical code changes before Blender
     if args.author_ice_shot or args.replace_ice_shot:
         shutil.copy2(blend,run/'source-before.blend')
         candidate=run/'authored/subzero-ice-shot.blend'
@@ -137,7 +147,7 @@ def main():
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/subzero/export_package.py'),'--','--donor-dir',str(donor),
-                   '--output-dir',str(staged)])
+                   '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else [])])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
     report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,
