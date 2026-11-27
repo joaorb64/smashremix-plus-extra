@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November27,20:35UTC: Scorpion181 is fully qualified offline. Movement26085
+PASS492.5s: ground7/73.397s, air8/388.768s, actual98-fighter16304heap; all
+other phases passed. Receipt-only finalizer3.8s reconciles196=84data112native,
+60resources/57gameplay/6menu/4entry,CRCFF6FCF68-99C57792, all181RAWexact and
+all184 predecessor IDs. Qualification38bf37f7; ROMadd067cc/ID4D/symbols49587f.
+Original177unit pass plus updatedsixsourcecases are explicit78+6; no new
+full177run claim. All112 native cases are fresh on190319. Live remains manual.
+Sub-Zero newtaunt strictaudit35149 PASS38.2s, proof7885b263:241quarters/2651
+regions/26joins, motion.632919/evaluated1.108847/skin.000139709/fixed.125,
+carry/sole/floor0. Source22contactsV2 are solelease17736; rootreview follows.
+Mundo129 remains ready/frozen, notexecuted. Two workers continue distinct
+Mundo presentation and Sub-Zero acting passes; remainingroster staysqueued.
+
 November27,20:29UTC: preparedMundo129 native/audit/build/receipt code is
 checkpointed before execution. Readinessfea42241 freezes78 helpers; expected
 129=61data68native is not acceptance. Native fixture8fb3e899 keeps actual

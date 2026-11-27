@@ -93,7 +93,11 @@ may proceed in parallel while heavy programs take turns.
   181files/61Actions/58clips. Full source/packed movies,482-quarter body audit,
   prospective242 native body rows/five ownership controls and six actual
   corruption checks pass. Canonical-only repeat reproduces every181 RAW byte;
-  fresh compiled resource/native/heap/boot qualification remains pending.
+  Fresh190319 now qualifies196 distinct checks=84data+112native,60resources,
+  57gameplay/sixmenu/fourentry rows,98-fighter16304-byte heaps, exact voice
+  and bootCRCFF6FCF68/99C57792. All184 predecessor cases remain; source data
+  uses78 retained+6 revalidated after the exact BASS-label repair, while all112
+  native cases execute fresh. Live entrance/camera/audio/gameplay stay manual.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

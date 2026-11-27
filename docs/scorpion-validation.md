@@ -1,6 +1,27 @@
 # Scorpion actual MK4 source replacement validation
 
-## Entrance - installed candidate, fresh qualification pending
+## Entrance — qualified offline
+
+Fresh181 capture `20261127-190319-859714` qualifies196 distinct checks:
+84 data/112 native,60 resources,57 gameplay rows/six menu rows/four entry
+rows,98-fighter scan,16,304-byte motion/menu allocations and
+bootCRCFF6FCF68/99C57792. ROM
+add067ccd5a9f9b1d2509027e425701fbb86070df6e1a8d7616481c77113d4f9,
+symbols49587ff147c2383ebeca30bdd61b64be187865f9eb742ef02f16ba90f15314d0,
+fighter0x4D. All181 first/current/canonical-repeat/captured RAW inputs match;
+all184 predecessor cases remain. Qualification38bf37f7 is the current result.
+
+Fresh entry6 passes180.4s; icons24.3s/portrait23.2s/menus360.3s pass. The
+legacy/resource/taunt/continuity phase passes367.3s. Final movement/allocation
+passes492.5s (ground7/73.397s, air8/388.768s and actual heap). Receipt-only
+reconciliation passes3.8s. Source61 Actions/58 clips, the old59 Actions/56
+clips,173 protected predecessor physical inputs and exact voice2fec33f7 stay
+preserved. Body482-quarter/full source-packed visual acceptance is unchanged.
+Source data evidence is explicitly78 retained+6 revalidated after the one-colon
+BASS label repair, not a new full177-case run. All112 native cases execute
+against this fresh compiled ROM. The original failed attempts remain archived.
+This is quiet original grounded acting; effects/audio/terrain/GPU and live
+gameplay acceptance remain separate. The user operates the emulator.
 
 Fresh181 capture `20261127-190319-859714` now assembles after a one-colon
 BASS label repair (`scope begin_: {`). ROM SHA
@@ -15,11 +36,11 @@ changed among181 inputs. Corrected stage/current/canonical repeat/capture
 match every RAW input; all58 BINs and source/body/visual/ownership code stay
 exact. The failed assembly and all prior inputs remain archived. Readiness-v4
 489bb954 and gate capturer a6d4461c bind this provenance. Fresh112 native,
-resource/heap and boot acceptance remain pending; qualified177 remains below.
+resource/heap and boot acceptance subsequently pass as recorded above; the
+qualified177 result remains below as the predecessor.
 
-Qualified177/59 Actions/56 clips is the last qualified stock/HUD subject below.
-The181-file entry candidate is installed; canonical reproduction correction
-and fresh compiled qualification remain pending as recorded below.
+Qualified177/59 Actions/56 clips below is the preserved stock/HUD predecessor.
+The181-file entry package now reproduces exactly and qualifies as above.
 The measured inherited entry is two stages: E0/E1 to E2/E3 at update90,
 then native Wait/owned Idle at120. Parser counts91/31 include endpoints.
 Both saved facings, spawn coordinates and floor line restore at completion;
