@@ -23,9 +23,8 @@ to exact owned Idle by54, and request the existing authentic line once at12.
 No articulated fingers, copied source-game motion, attack or new input lock is
 implied. The donor voice/hand-swap events will be replaced. Native source
 inspection distinguishes nonloop p_voice from loop-SFX stopped by ordinary
-SetStatus; positive voice-handle/normal-end versus damage-stop execution and
-live audio acceptance are still required before claiming continuation beyond
-the gesture.
+SetStatus. The bounded positive-handle witness below now proves that native
+cleanup distinction; audible playback and live audio acceptance remain manual.
 
 Executed helpers, unchanged after their first passing captures:
 `probe_taunt_cancel.py` SHA2bd85788af022a3739b13eb4f64c3c69e4ccf9164c0591ebf4a2f8252a8b05d3;
@@ -60,11 +59,25 @@ pixel/time equivalence claim. Reviewed previews: [source taunt](../artifacts/sco
 and [packed taunt](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-packed.gif).
 
 Candidate88437455 is accepted for the bounded original gesture source pass.
-No native Taunt binding, new command stream, positive voice-handle continuation
-proof or fresh matched Taunt ROM is claimed yet. Minimal165-file integration
+No native Taunt binding, installed new command stream or fresh matched Taunt
+ROM is claimed yet. The separate positive-handle preflight below proves native
+reference/cleanup behavior, not device playback. Minimal165-file integration
 is proposed: preserve158 prior RAW files and all51 previous BINs, with four
 source/main/binding/manifest overlays and only a TAUNT BIN, combined parameter/
 event ASM and source proof added. Canonical e5e5f11 remains unchanged.
+
+Positive-handle `presentation-next-20261127/native-voice-v1.json` passes4.2s.
+The real prototype VOICE event44000609 uses authentic existingFGM1545 derived
+from compiled Spear.fire_. Native parsing and Wario voice hook store a non-NULL
+p_voice; actual SetStatus cleanup7240..72C8 retains it under preserve0/800,
+while independently clearing/preserving the loop-SFX handle. Actual damage
+entry823C..8254, including OnHit and Peach hooks, stops and clears the voice.
+The recycled-ID negative clears the reference without stopping the different
+sound. Sound allocation/stop IO and earlier/later unrelated status/damage work
+are explicit boundaries. This supports retaining the native nonloop VOICE type
+for the new taunt; no audible sample/device progression, full scheduler or
+installed new binding is claimed. Executed helper SHA-256:
+`3851a4629acfe6227370fb4ddb16dc64c2da62f1d0bfb38202e4b4043685cb4f`.
 
 ## Current qualified special-air neutral continuity
 
