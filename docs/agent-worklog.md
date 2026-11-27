@@ -66,7 +66,14 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   and0/3..11 poses;45 quarters/495 regions per landing. AIR_B4..7 remains
   diagnosis only until the actual worst evaluated vertex/grid vectors and
   native/source chart/word contributions are measured. The frozen combined
-  diagnostic is now running; no saved derivative or render/install yet.
+  diagnostic now passes19.8s, preserving53 Actions/72 inputs and both scenes.
+  Light landing's one private construction passes all45 quarters/495 regions.
+  Heavy has one remaining native shin-floor violation at2.5 (-2.087479 versus
+  source-1.943179); all soles/mesh checks pass. AIR_B's actual worst evaluated
+  vertex1460/hand.L shows forearm.L chart error.011348rad dominates; skin error
+  is negligible. Next proposal: measured target-preserving heavy key2 grid-cell
+  correction and source/runtime Euler midpoint alignment atAIR_B5.5. Neither
+  correction is yet executed/approved as a derivative; no render/install yet.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,

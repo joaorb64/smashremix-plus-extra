@@ -62,8 +62,12 @@ observed. Three existing portrait cases also pass13.6s on this same ROM.
 All six fresh menu cases pass368.697s with zero skips (phase370.6s), including
 owned275-tick Idle, finite120-tick gestures,36-tick Lose, aliases, quiet events,
 NULL callbacks and actual native full-body/terminal behavior.
-The installed candidate is not yet fully qualified: old fighter regressions,
-movement, heap, complete resources/voice and boot remain pending.
+The old-kit phase passes300.0s: all71 prior special/spear/lifecycle/A/combat/
+grab/dash native cases and the complete resource audit, followed by taunt4
+in61.650s and continuity4 in102.208s. Audit independently confirms58 exact
+resources,53 gameplay+6 menu bindings, unchanged encoded voice2fec and
+bootCRCFF5F00EC/FEF4E79F. The installed candidate is not yet fully qualified:
+movement, actual allocation/heap and final receipt reconciliation remain pending.
 Native draw/GPU and full resource-loader boundaries stay explicit; live UI
 remains manual.
 
