@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:51UTC: rolling pool remains active with two workers and no descendants.
+November27,13:03UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -69,9 +69,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   New six-menu native phase passes342.1s, six actual cases in339.268s,
   receiptded6bf1a. All727 actual25-body clocks, quiet events, held finite ends,
   loops, sixrows/othernine/alias/facing/poison/NULL+positive callback pass.
-  Capture is not yet fully qualified. Preserved native kit/resource phase
-  started12:55UTC, task scorpion-preserved-native-kit-and-menu-resource-audit;
-  remaining old94 native checks,58resources/53gameplay+6menu and heap follow.
+  Preserved native kit/resource phase passes271.9s:old71+audit107.44s,
+  taunt4/61.8s and continuity4/102.0s. Current85 native cases pass;58resources,
+  53gameplay+6menu rows, voice and bootCRCFF5C13A0/0B2B85E2 pass. Remaining:
+  ground7/air8/actual98fighterheap and final166 reconciliation. No live claim.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -140,6 +141,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   fractional native playback remains a fresh-ROM gate. Matched250-file overlay,
   physical/provenance controls, installation/repeat/build/native qualification
   follow; canonical239 still unchanged. New air_moves/air_stage remain drafts.
+  First matched-stage job started13:00UTC, task
+  drmundo-reviewed-air-matched-stage-and-controls. Corrected capturer1b5e458d
+  pins18 dependencies; collector passes5.78s, stage then six controls run next.
+  Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
+  launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
   Authored25-body/root/world composition still requires independent proof.
   Preserve the selected

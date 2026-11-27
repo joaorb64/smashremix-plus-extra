@@ -68,7 +68,7 @@ class TauntNativeChecks(A.NativeAirChecks):
         finally:A.restore(c,saved)
 
     def test_taunt_01_current_parameter_file_event_stream_and_old_callbacks(self):
-        self.binding('TAUNT');self.assertEqual(len(self.manifest['animations']),52);self.assertEqual(len(self.prior['animations']),51)
+        self.binding('TAUNT');self.assertEqual(len(self.manifest['animations']),56 if self.manifest.get('own_menu_presentation')else 52);self.assertEqual(len(self.prior['animations']),51)
         self.assertEqual(self.rom.word(self.labels['Character.on_hit.table']+self.own_id*4),0)
         self.rows.append(dict(group='actual_installed_binding',binding=self.actual_bindings['TAUNT'],callbacks_unchanged=True,no_owned_status_hook=True))
 

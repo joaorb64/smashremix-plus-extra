@@ -97,7 +97,25 @@ def audit(capture_path,output=None):
             events=struct.unpack('>6I',rom.block(moveset,24))
             if events!=(0xBC000003,0x0800000C,0x44000609,0x0800003C,0x58000001,0):raise ValueError('Taunt authentic VOICE12/flag60 stream differs')
             bindings[slot].update(parameter_index=0xA4,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]],actual_command_words=[hex(v)for v in events])
-    expected_binding_keys=set(slots_for_manifest(manifest))|({'SHIELD_JUMP_SQUAT'}if manifest.get('own_air_motions')else set())
+    menu_bindings={};menu_roles=set()
+    if manifest.get('own_menu_presentation'):
+        from scripts.scorpion.menu_data import MENU
+        from scripts.scorpion.motion_contract import json_record
+        proof=json.loads((package/'menu-source.json').read_text(encoding='utf-8'));native=json_record(proof,'native_menu');old_rows={r['slot']:r for r in native['actual_menu_rows']};array=rom.word(own+0x68);count=rom.word(rom.word(own+0x70))
+        if count!=15:raise ValueError('Actual menu row allocation changed; slotF is not allocated')
+        role={0:'IDLE',**{i:s for s,row in MENU.items()for i in row['slots']}};quiet=[v for k,v in labels.items()if k.endswith('.ScorpionMenuData.quiet')]
+        if len(quiet)!=1 or not 0x80400000<=quiet[0]<quiet[0]+4<=heap or rom.word(quiet[0])!=0:raise ValueError('Owned quiet menu END is absent/outside actual boot residency')
+        definitions={n:int(v,16)for n,v in re.findall(r'constant\s+(SCORPION_ANIM_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text(encoding='utf-8'))}
+        for index in range(15):
+            file,event,flags=struct.unpack('>3I',rom.block(array+index*12,12))
+            if index>=6:
+                if dict(slot=index,file=file,event=event,flags=flags)!=old_rows[index]:raise ValueError('One of nine protected native menu rows changed: '+str(index))
+                continue
+            slot=role[index];payload=bytes(table[file].extract('data'));expected=manifest['animations'][slot]['sha256']
+            if file!=definitions['SCORPION_ANIM_'+slot]or event!=quiet[0]or flags!=1 or hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Actual menu own file/quiet stream/ordinary flags differ: '+str(index))
+            menu_bindings[str(index)]=dict(status=hex(0x10000+index),resource_slot=slot,file_id=hex(file),sha256=expected,event_pointer=hex(event),actual_command_words=['0x0'],native_flags='0x1');menu_roles.add(slot)
+        if menu_bindings['3']|{'status':hex(0x10004)}!=menu_bindings['4']:raise ValueError('Actual selected3/4 resource/event alias differs')
+    expected_binding_keys=(set(slots_for_manifest(manifest))-menu_roles)|({'IDLE'}if menu_roles else set())|({'SHIELD_JUMP_SQUAT'}if manifest.get('own_air_motions')else set())
     if captured_inputs and set(bindings)!=expected_binding_keys:raise ValueError('Compiled binding audit does not cover every owned clip/native alias')
     exact_resources={}
     if captured_inputs:
@@ -126,7 +144,7 @@ def audit(capture_path,output=None):
     if (ROOT/'src/InputDelay.asm').read_bytes()!=(ROOT/'smashremix/src/InputDelay.asm').read_bytes():
         raise ValueError('InputDelay differs from canonical')
     report=dict(schema='scorpion-native-spear-audit-v1',rom_sha256=capture['rom_sha256'],
-        fighter_id=capture['fighter_id'],boot=boot,compiled_action_bindings=bindings,
+        fighter_id=capture['fighter_id'],boot=boot,compiled_action_bindings=bindings,compiled_menu_bindings=menu_bindings,
         resident_labels=len(resident),resident_min=hex(min(resident.values())),resident_max=hex(max(resident.values())),
         exact_captured_resources=exact_resources,captured_resource_count=len(exact_resources),captured_inputs_used=captured_inputs,
         historical_model_external_relocations_only=not captured_inputs,canonical_input_delay=True,

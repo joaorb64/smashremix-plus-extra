@@ -28,9 +28,15 @@ controls pass. Owned quiet END streams issue no sound or particle requests.
 Earlier unrelated status/resource/GC construction, color animation and audio
 device IO remain explicit services; this is not rendered UI/GPU acceptance.
 
-All prior 94 native regressions, actual native heap/resource/boot gates and
-final qualification remain pending. No prior-ROM native result is counted as
-a fresh pass, and assembly alone is not gameplay acceptance.
+The next captured phase passes in 271.9 s: 71 legacy native cases, four
+taunt cases and four special-air continuity cases all execute successfully
+on this same ROM. Its independent audit confirms 58 complete resources,
+53 gameplay rows and six menu rows, original encoded voice and boot CRC
+`FF5C13A0/0B2B85E2`. Together with the six menu cases, 85 actual native
+cases now pass. Seven ground-motion cases, eight air-motion cases, the
+actual 98-fighter native heap scan/allocation and final qualification remain
+pending. No prior-ROM native result is counted as a fresh pass, and assembly
+alone is not gameplay acceptance.
 
 The first saved/reloaded source study passes authoring in46.7s at
 `artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
@@ -87,9 +93,10 @@ proposed. Quiet END events target menu rows 0 through 5; row 0 reuses owned
 Idle, rows 3/4 alias the selected guard, and the other nine rows stay intact.
 
 Atomic installation and canonical-only RAW repeat now pass. Actual captured
-menu load/player/events/terminal behavior now passes its six checks. All prior
-gameplay regressions, complete native menu heap/resources/boot and fresh
-qualification remain pending.
+menu load/player/events/terminal behavior passes its six checks. The current
+58-resource/53-gameplay/six-menu/voice/boot audit and 79 legacy/taunt/continuity
+native cases also pass. Remaining ground/air movement regressions, actual
+native menu heap allocation and fresh final qualification remain pending.
 The fully qualified 165-file taunt fighter below remains the recoverable
 baseline; the fresh menu ROM still requires its captured native gates.
 Source authoring and previews alone do not qualify native menu behavior or live UI.
