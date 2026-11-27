@@ -1,18 +1,33 @@
 # Dr. Mundo validation
 
-## Source-derived HUD — installed255 reproduces exactly, fresh build pending
+## Source-derived HUD — qualified255,133 distinct offline checks
+
+Fresh capture `artifacts/drmundo/builds/20261127-220717-011058/` passes all
+133 distinct checks (65data/68native), retaining every129 predecessor intent,
+plus six supplementary actual native HUD controls. ROM
+`0ba9959987a55324624fd41e45dea859be1cbddadad987a072c2f08ffcd10191`,
+fighter0x4D, matching symbols d4fe1ee4ed1373cb6bdff0b488d588876f5afe750165998eaa563d5b062702ee,
+CRC **0579FD60 / 64F97D3C**. The full standard build passes1640.4s: source
+133/613.012s with68 expected native skips, all68 native methods fresh,
+including full air8/580.708s and taunt6/77.654s. All217 resources/213 registered
+animations/214 routes,98-fighter51,488-byte motion/menu heaps and boot pass.
+
+The six actual captured draw/hide/NULL cases verify the compiled File/model,
+independent I4 pixels and exact320-byte HUD scope50936..51255. Model headers,
+geometry, palettes and every non-HUD byte remain exact. Receipt-only HUD
+qualification archives original successful build/latest metadata and reconciles
+all255 first/current/repeat/captured RAW files, all252 protected predecessor
+files and82 frozen helpers. Source scene/55Actions/54clips remain exact.
+This is offline resource/native evidence; GPU and gameplay remain manual.
 
 Atomic installation/canonical-only reproduction passes206.0s (9.236s install,
 182.548s actual canonical re-export). Receipt9860dec2 reconciles all255
 first/current/repeat RAW files with zero exceptions, every252 protected
 predecessor file and all81 helpers unchanged. Backup253 is retained beside the
 receipt. Repeat `exports/20261127-214803-337314/package` uses only the canonical
-scene/PNG and embedded proof. Fresh capture220717 is running: its133 source
-intents pass613.012s with68 expected native skips. All existing
-native/resource/heap/boot gates plus six supplemental actual HUD draw/hide/NULL
-controls must finish before qualification. All82 build helpers stay frozen;
-the receipt-only HUD finalizer is prepared, unexecuted. The255 source is
-installed;253 remains the last qualified ROM.
+scene/PNG and embedded proof. Fresh capture220717 and its write-once
+receipt-only HUD finalizer have now passed as recorded above. Do not rerun
+the finalizer. The255 source and matching ROM are qualified offline.
 
 Actual source export stage `exports/20261127-213253-892022/package` passes
 442.6s:178.105s source/model/all54 export and complete guard, four new HUD
@@ -22,8 +37,8 @@ inputs. Only `hud.png`/`hud-source.json` are added; only the manifest is overlai
 protecting every252 other predecessor RAW file. The exact253 manifest is
 reconstructed and checked against qualification3aa762f9 before its physical
 taunt/source guards run. Names/portraits/stocks, model-source/rig/moves/54 clips
-remain exact. Successful installation/reproduction is recorded above; fresh
-compiled pixels/native draw/heap/boot are pending.
+remain exact. Successful installation/reproduction and fresh compiled
+pixels/native draw/heap/boot are recorded above.
 
 The first47.1s staging failure is retained. Moving a binary-identical scene
 copy altered its resolved image-path fingerprint. The retry exports the actual
