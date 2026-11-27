@@ -1,13 +1,14 @@
 # Dr. Mundo validation
 
-## Original taunt — uninstalled preparation
+## Original taunt — source and full visuals accepted, uninstalled
 
 The rolling worker now owns a reversible original classic-Mundo boast/acting
 study over the qualified250-file baseline below. Planned free-left-hand chest
 acknowledgment, lifted chin and restrained outboard cleaver carry retain the
 actual classic5295-face body, held cleaver, fixed lower body and Idle endpoints.
 All54 existing Actions/53 clips, source4381, rig/profile/physics and250 inputs
-remain unchanged; no new animation or visual acceptance is claimed yet.
+remain unchanged in the installed package. The new ignored study and its full
+source/packed visuals are now accepted as detailed below.
 
 The5.7s source/audio/native resource preflight reads the own132951 capture:
 inherited BD is finite60 ticks/61 parser frames, flags0 and25 ordinary joints.
@@ -30,9 +31,29 @@ native reexports. Ignored candidate
 prospective55 Actions/54 clips. All old54 Actions/markers/unused IDs/art/rig,
 old53 native clips and250 installed RAW inputs remain exact. Five upper bones
 carry the free-left flex/head acknowledgment; all local wrist, lower-body,
-pelvis and foot channels remain Idle. Strict241-quarter/5295-face/hurt/weapon
-audit, fitted front/side and full timed source/packed review remain pending.
-No candidate is installed and no live gameplay acceptance is claimed.
+pelvis and foot channels remain Idle. The corrected audit33f8f1b0 passes90.9s:
+241 quarters,5295 actual faces,2651 eleven-box rows, held104-face cleaver,
+two exact Idle mesh joins and zero lower-body/sole/floor/carry change.
+Motion-codec error1.769780 is within the unchanged2-native motion bound.
+Actual evaluated total2.155110 passes Mundo's existing separate motion2 plus
+independent integer-grid and measured-skin policy; it is not claimed below2.
+The first audit failed before geometry on a header-note assumption; its exact
+26-entry/25-native-body correction checks all1525 integer joint rows and the
+unused item_heavy29 at every quarter. Source and geometry limits did not change.
+
+Root reviewed18 source front/side contacts, then all131 full source/packed
+pixels. Full rendering passes185.5s and encoding7.6s. Two1020ms movies cover
+60 native ticks plus one ordinary endpoint without extra hold; the source GIF
+merges duplicate indexed frames into49 decoded images and packed retains61.
+All61 RAW poses per mode, all actual decoded images and nine packed front
+contacts were displayed and reviewed. Root acceptance af7eec5c binds the sealed
+boards/receipts: readable free-left boast/head acknowledgment, planted boots,
+connected joints, low outboard cleaver and smooth return to original Idle.
+GIF quantization versus RAW is lossy; only the indexed decoded timeline is exact.
+See [animation previews](animation-previews.md). Matched253 staging, new native
+body/event proof, installation/repeat and fresh qualification remain pending.
+No live gameplay acceptance is claimed. Primary11.11 audio bank requests403
+leave authentic utterances unavailable; the original acting remains quiet.
 
 ## Air motions — qualified offline
 

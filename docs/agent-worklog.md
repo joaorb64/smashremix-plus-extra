@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November27,19:13UTC: Mundo full131 previews pass185.5s; encoding passes7.6s.
+Root reviewed all61 RAW poses per mode,49 source/61 packed actual decoded
+frames and9 packed front contacts. Full timed acceptance af7eec5c records the
+readable quiet left-arm boast, connected classic body, planted boots, low
+cleaver and original Idle endpoint. Both movies1020ms; duplicate indexed
+source frames merge without changing timing. RAW quantization is explicitly
+lossy. Sourcec06f, strict audit61ad and all250 installed inputs stay exact.
+The241-quarter audit reports motion1.769780 and evaluated2.155110 under the
+existing Mundo motion2+independent-grid+skin policy, never total<=2. Worker1
+now drafts minimal253/245-preserved integration/six data controls. Native
+prospective body/event probe c65014fe is ready, unexecuted. Sub-Zero first84
+stage V3 is sole heavy job/session97648: actual source export succeeded and
+six preservation/corruption controls are running. Scorpion entry6 follows.
+
 November27,19:10UTC: coordinator owns Scorpion; two workers remain active:
 `/root/gengar` owns Mundo taunt and `/root/mundo` owns Sub-Zero air.
 Scorpion181 assembly recovery passes130.0s after the exact missing BASS label

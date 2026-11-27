@@ -9,6 +9,16 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Classic Mundo's original quiet boast now has reviewed
+[source](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-source.gif)
+and [packed](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-native.gif)
+movies. Each shows60 native ticks plus one ordinary Idle endpoint over1020ms.
+Root reviewed all61 RAW poses per mode,49/61 actual decoded images and nine
+packed front contacts: free-left boast/head acknowledgment, fixed boots,
+connected classic body and low held cleaver. Full pixels131/strict241 quarters
+pass; matched253 installation/native qualification remain pending. The study
+is quiet, actor-only and uninstalled; the qualified250-file fighter is preserved.
+
 Scorpion's reviewed original quiet entrance has matching
 [source](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-source.gif)
 and [packed](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-packed.gif)
