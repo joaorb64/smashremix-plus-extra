@@ -1,5 +1,33 @@
 # Scorpion actual MK4 source replacement validation
 
+## Portrait - uninstalled source and native texture studies
+
+The first actual-source crop/native-codec study passes in 36.2 s at
+`artifacts/scorpion/portrait-20261127`. It renders the existing fitted
+hood/eyes/mask from owned Idle0 in front and three-quarter views, then derives
+exactly 32x32 RGBA images with a recorded 128 alpha cutoff. The original
+171 files, all 59 editable Actions, body, profile, source pixels and rig stay
+unchanged. No portrait or README has been installed or rewritten.
+
+The existing appender runs on a local copy of the qualified ROM's actual
+0A05 resource. Both normal and same-image flash decode to the expected
+RGBA5551 pixels after the actual odd-row half swaps; their offset difference
+is exactly 0x860. Only the old resource's two-byte previous-tail link changes
+before the new pair. Source/decoded dark and light comparisons are reviewed.
+The read-only CSS context also uses actual captured neighbor textures and
+the captured .8125/1x draw-scale instructions: 26-pixel ordinary CSS and
+32-pixel 12CB samples are reviewed in clearly labeled test-cell compositions,
+not claimed as screenshots, roster changes or hardware filtering proof.
+
+Three-quarter shows more of the existing mask/face, but V1's head is smaller
+than neighboring portraits and includes more chest. One separate tighter V2
+is pending review: the same three-quarter view, centered on actual head bounds
+without the downward shift, approximately 1.20 times head height, still
+requiring at least 1.8 planned native pixels around the entire head/hood.
+V1 and its executed helpers remain preserved. Final crop selection, matched
+portrait integration, fresh compiled CSS/table/resource checks and live UI
+acceptance remain pending. No new face, model, rig or source pose is authored.
+
 ## Menu acting - qualified offline
 
 The reviewed 171-file menu set is installed and qualified offline with

@@ -85,6 +85,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   remain exact; normal/flash images match. Root reviewed both crops/dark-light
   native5551 boards and provisionally selects three-quarter for clearer face/
   mask. Actual26px/32px CSS-context review and compiled binding follow.
+  Context9111 passes as a light read-only composition: all four26/32px boards
+  reviewed. Three-quarter identity is clear, but head occupancy is smaller than
+  neighboring sprites. One bounded centered1.20H crop93a7/6bde is prepared,
+  unexecuted; V1/default helpers and current171 remain exact. No binding yet.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -169,6 +173,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   build, wrapper-owned lease. Readiness verifies26 frozen support/native/test
   helpers, all250 RAW inputs and InputDelay. Expected117/55data/62native and
   216resources/212registered/214routes remain unexecuted expectations.
+  First132323 build stops before append/assembly after117 discovery cases:
+  54data pass/62native skips/one fixture error. New positive air test incorrectly
+  required unmanaged report.json in canonical package. Original0f4f fixture and
+  full traceback retained. Minimal83799 fix validates canonical bytes first,
+  then generates only a temporary-copy report; no production/manifest mutation.
+  Standard retry132951-337619 started13:29UTC with readinessv2/all26 helpers,
+  all250 RAW inputs and InputDelay checked. Do not edit frozen inputs mid-job.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
   launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
