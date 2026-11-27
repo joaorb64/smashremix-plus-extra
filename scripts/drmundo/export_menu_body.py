@@ -23,13 +23,7 @@ from scripts.drmundo.menu_data import MENU, MARKERS
 from scripts.drmundo.dash_data import native_clip as dash_clip
 from scripts.drmundo.air_data import SLOTS as AIR
 from scripts.drmundo.air_layout import native_clip as air_clip
-
-SOURCE = 'cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf'
-RECORD_SHA = dict(authoring='b38cbfe210268ae1a703e0a2f8d8e4374779dc4a6c31bb900f9d6182af1ffb66',
-    geometry='f28e87f2f90fdfb89be4c5d02bf076965dba5c77cb9791a6dd46570be405a40a',
-    contact_review='6c77b3035a0bbb761179d533493e692dc94f6f9042f4ccd94552dcd345710fab',
-    qualified133='1929c691381379967a61b9232fc324aa20ee9fd713eaf1c0e052447f1b8470e5',
-    full_movie_review=None, native_menu=None)
+from scripts.drmundo.menu_contract import SOURCE, RECORD_SHA, proof_guard
 
 
 def sha(path):
@@ -52,6 +46,7 @@ def main():
     if sha(source) != SOURCE or sha(args.evidence) != args.evidence_sha256:
         raise ValueError('Exact reviewed physical source/evidence required')
     evidence = json.loads(args.evidence.read_text(encoding='utf-8'))
+    proof_guard(evidence)
     if evidence['schema'] != 'drmundo-reviewed-original-menus-v1' or set(evidence['subjects']) != set(RECORD_SHA):
         raise ValueError('Exact complete source/menu proof family required')
     for name, expected in RECORD_SHA.items():
