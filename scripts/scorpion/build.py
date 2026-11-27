@@ -52,7 +52,7 @@ def main():
     for name,command in steps:
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
-                                  timeout=900,creationflags=flags)
+                                  timeout=1800 if name=='unit' else 900,creationflags=flags)
         if result.returncode: raise RuntimeError(f'{name} failed; see {folder}')
     rom=ROOT/'ssb64asm_extra.z64';log=ROOT/'output.log';symbols=ROOT/'logfile.log'
     for output in (rom,log,symbols):
@@ -81,6 +81,7 @@ def main():
                 custom_menu_presentation_implemented=bool(manifest.get('own_menu_presentation')),
                 custom_source_portrait_implemented=bool(manifest.get('own_source_portrait')),
                 custom_source_stock_HUD_implemented=bool(manifest.get('own_stock_hud_icons')),
+                custom_quiet_entrance_implemented=bool(manifest.get('own_grounded_entry')),
                 source_manifest_sha256=digest(folder/'inputs/source-manifest.json'),source_inputs_sha256=digest(folder/'source-inputs.json'),file_definitions_sha256=digest(folder/'File.asm'),
                 source_blend_sha256=manifest['blend_sha256'],live_gameplay_verified=False)
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')

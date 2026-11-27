@@ -29,10 +29,13 @@ class ScorpionIconSourceTests(unittest.TestCase):
 
     def test_complete177_preserves173_RAW56_clips59_source_Actions(self):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);inputs=json.loads(proof['records']['qualified_inputs']['text'])
-        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(97,80,56));self.assertEqual(set(m['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS);self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST);self.assertEqual(len(inputs)-1,173)
+        from scripts.scorpion.entrance_contract import historical_view
+        entry=historical_view(self.package);subject=entry['prior']if entry else m
+        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(101,80,58)if entry else(97,80,56));self.assertEqual(set(subject['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS);self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST);self.assertEqual(len(inputs)-1,173)
         for n,h in inputs.items():
-            if n!='source-manifest.json':self.assertEqual(sha(self.package/n),h,n)
-        for key in('animations','runtime_sources','config_sha256','blend_sha256','profile_sha256','character_sha256','voice_sha256'):self.assertEqual(m[key],prior[key],key)
+            if n=='source-manifest.json':continue
+            actual=entry['scene_sha256']if entry and n=='scorpion.blend'else hashlib.sha256(entry['raw'](n)).hexdigest()if entry else sha(self.package/n);self.assertEqual(actual,h,n)
+        for key in('animations','runtime_sources','config_sha256','blend_sha256','profile_sha256','character_sha256','voice_sha256'):self.assertEqual(subject[key],prior[key],key)
         self.assertEqual(json.loads(proof['records']['qualification']['text'])['source_actions'],59)
 
     def test_exact_native_file_dimensions_color_alpha_and_explicit_boundaries(self):

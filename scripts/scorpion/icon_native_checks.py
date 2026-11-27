@@ -98,14 +98,16 @@ class IconNativeChecks(unittest.TestCase):
         for name,key in(('ssb64asm_extra.z64','rom_sha256'),('symbols.log','symbols_sha256'),('source-inputs.json','source_inputs_sha256'),('File.asm','file_definitions_sha256')):
             if sha(cls.capture/name)!=cls.build[key]:raise ValueError('Fresh icon capture identity differs: '+name)
         cls.inputs=read(cls.capture/'source-inputs.json')
-        if len(cls.inputs)!=177 or any(sha(cls.package/n)!=h for n,h in cls.inputs.items()):raise ValueError('Use exact177 fresh captured inputs')
+        current=read(cls.package/'source-manifest.json');expected_inputs=181 if current.get('own_grounded_entry')else 177
+        if len(cls.inputs)!=expected_inputs or any(sha(cls.package/n)!=h for n,h in cls.inputs.items()):raise ValueError('Use exact fresh icon/entry captured inputs')
         cls.manifest=verify(cls.package);cls.proof,cls.prior=baseline_subject(cls.package,cls.manifest);unused,cls.records=validate_proof(cls.proof)
         cls.labels=symbols(cls.capture/'symbols.log');cls.rom=CompiledRom(cls.capture/'ssb64asm_extra.z64');cls.table=SSBtbl.fromROM(N64(cls.rom.data));cls.fighter=int(cls.build['fighter_id'],16)
         cls.own=cls.labels['Character.SCORPION_character_struct']
         if cls.rom.fighter_id(cls.own)!=cls.fighter:raise ValueError('Actual fresh fighter ID differs')
         cls.ids={n:int(v,16)for n,v in re.findall(r'constant\s+(SCORPION_\w+)\((?:0x)?([0-9A-Fa-f]+)\)',(cls.capture/'File.asm').read_text(encoding='utf-8'))}
         expected={'SCORPION_MAIN','SCORPION_CHARACTER'}|{'SCORPION_ANIM_'+n for n in cls.manifest['animations']}
-        if set(cls.ids)!=expected or len(set(cls.ids.values()))!=58:raise ValueError('Actual captured58 File-resource identities differ')
+        expected_resources_count=60 if cls.manifest.get('own_grounded_entry')else 58
+        if set(cls.ids)!=expected or len(set(cls.ids.values()))!=expected_resources_count:raise ValueError('Actual captured icon/entry File-resource identities differ')
         if(cls.rom.word(cls.own),cls.rom.word(cls.own+0xC))!=(cls.ids['SCORPION_MAIN'],cls.ids['SCORPION_CHARACTER']):raise ValueError('Actual fighter Main/model File binding differs')
         cls.raw_main=bytes(cls.table[cls.ids['SCORPION_MAIN']].extract('data'));cls.raw_model=bytes(cls.table[cls.ids['SCORPION_CHARACTER']].extract('data'))
         cls.expected_main,cls.expected_model,cls.entries,cls.meta=expected_resources(cls.package,cls.proof)

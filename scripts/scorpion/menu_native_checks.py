@@ -25,7 +25,8 @@ class MenuNativeChecks(ObservedCase):
     def setUpClass(cls):
         if sha(A.__file__)!=FIXTURE_SHA:raise ValueError('Qualified full-body native fixture changed')
         A.CONFIG=SimpleNamespace(capture=CONFIG.capture);A.NativeAirChecks.setUpClass.__func__(cls);cls.rom=MenuRom(cls.capture/'ssb64asm_extra.z64')
-        if not cls.manifest.get('own_menu_presentation')or len(cls.manifest['animations'])!=56:raise ValueError('Use the fresh installed56-clip menu capture')
+        expected_clips=58 if cls.manifest.get('own_grounded_entry')else 56
+        if not cls.manifest.get('own_menu_presentation')or len(cls.manifest['animations'])!=expected_clips:raise ValueError('Use the exact fresh menu/entry clip inventory')
         cls.menu_proof=json.loads((cls.package/'menu-source.json').read_text(encoding='utf-8'));cls.menu_author=json_record(cls.menu_proof,'authoring');cls.original_menu=json_record(cls.menu_proof,'native_menu')
         cls.menu=cls.rom.word(cls.struct+0x68);cls.menu_count=cls.rom.word(cls.rom.word(cls.struct+0x70))
         if cls.menu_count!=15:raise ValueError('Native menu allocation changed; never write slotF')

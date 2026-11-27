@@ -1,8 +1,10 @@
 # Scorpion actual MK4 source replacement validation
 
-## Entrance - uninstalled original source study
+## Entrance - installed candidate, fresh qualification pending
 
-Qualified177/59 Actions/56 clips remains the installed stock/HUD subject below.
+Qualified177/59 Actions/56 clips is the last qualified stock/HUD subject below.
+The181-file entry candidate is installed; canonical reproduction correction
+and fresh compiled qualification remain pending as recorded below.
 The measured inherited entry is two stages: E0/E1 to E2/E3 at update90,
 then native Wait/owned Idle at120. Parser counts91/31 include endpoints.
 Both saved facings, spawn coordinates and floor line restore at completion;
@@ -77,9 +79,16 @@ and159.61s for all six real corruption controls with zero skips. Stage
 `exports/20261127-173506-864964/package` has181 files, two actual Blender
 Action reexports,61 source Actions/58 clips and173 protected predecessor
 physical inputs RAW-exact. The old59 Actions/56 clips, art/profile/voice/UI
-and original native entry callbacks remain exact. Canonical177 is unchanged.
-Installation, canonical-only repeat and fresh compiled resource/native/
-heap/boot qualification remain pending.
+and original native entry callbacks remain exact. Atomic installation succeeds
+41.764s with the complete177-file backup retained. Canonical-only export also
+succeeds69.572s, but its final181 RAW comparison rejects JSON insertion order
+in source-manifest.json. Parsed manifests and the other180 physical files are
+identical. The original failure is preserved; exporter91e037 changes only the
+routine manifest seed to retain validated canonical ordering. The repeat-only
+check now passes69.6s: all181 first/current/repeat RAW files and173 protected
+predecessor inputs match with zero exceptions. Both source Actions are actually
+re-exported from canonical Blender source. Fresh scoped build and compiled
+resource/native/heap/boot qualification remain pending.
 
 ## Stock/HUD - qualified offline
 

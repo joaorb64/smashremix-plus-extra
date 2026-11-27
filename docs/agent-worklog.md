@@ -16,6 +16,34 @@
 
 ## Active handoff
 
+November27,17:49UTC: Scorpion repeat-only v2 passes69.6s; every181 RAW file
+matches first stage/current/canonical repeat, all173 predecessor inputs exact,
+no exceptions. Exporter91e037 retains canonical manifest order; failed first
+repeat remains preserved. Candidate source61/58 is ready for fresh scoped
+build and full compiled qualification. Reviewed legacy inventory fixtures,
+six compiled-entry cases and60-resource audit are prepared; none is described
+as executed native qualification yet. Standard unit ceiling is1800s (prior
+853s plus measured new six159.61s and new outer validation overhead), other
+steps remain900s and the existing heavy wrapper remains3600s/two threads.
+Sub-Zero's remaining12 native loads pass66.17s; the outer postcheck incorrectly
+requires a new material event in that partial bank. Worker2 will finalize the
+22-load union from retained6+2+2 and new12, using actual completed backward-
+jump material positives; no native rerun. Full body/world gates still pending.
+
+November27,17:44UTC: Scorpion181 is now installed, with original177 fully
+backed up under install-repeat-attempt-v1/baseline177. Atomic install succeeds
+41.764s and canonical export succeeds69.572s, but final RAW check rejects
+source-manifest key ordering only: parsed manifests and other180 files are
+identical. The failed attempt is preserved. Exporter91e037 changes only the
+routine manifest seed to preserve validated canonical insertion order; a
+fresh repeat-only capture is being prepared, with no reinstall/exclusions.
+Do not describe181 as qualified yet;177 remains the last qualified ROM.
+Sub-Zero voice observation passes8.5s: actual ftParamPlayVoice caller800E810C,
+FGM0161 and pointer/ID initially0. Unlike opcode38 this consumes the result.
+Worker2 prepares exact NULL-device return with actual native pointer/ID clear
+assertions, preserving10 prior successful loads and targeting remaining12.
+All72 installed Sub-Zero inputs remain unchanged; no body/world claim yet.
+
 November27,17:40UTC: Scorpion first entry stage passes210.5s (50.35s export,
 159.61s six controls/zero skips), exports/20261127-173506-864964/package.
 All181 fresh files, two actual Blender Action reexports,59 old Actions/56

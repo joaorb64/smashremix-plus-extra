@@ -59,8 +59,12 @@ def audit(capture_path,output=None):
         air_proof=json.loads((package/'air-source.json').read_text(encoding='utf-8'));air_author=json_record(air_proof,'authoring');air_reference={r['action']:r for r in air_author['measured_native_routes']}
         actions+=tuple((action,slot)for slot,row in AIR_MOTIONS.items()for action in row['actions'])
     if manifest.get('own_taunt'):actions+=((0xBD,'TAUNT'),)
+    if manifest.get('own_grounded_entry'):
+        from scripts.scorpion.entrance_data import ENTRY
+        actions+=tuple((action,slot)for slot,row in ENTRY.items()for action in row['slots'])
     for action,slot in actions:
         binding_key='SHIELD_JUMP_SQUAT'if manifest.get('own_air_motions')and slot=='JUMP_SQUAT'and action==0x15 else slot
+        if manifest.get('own_grounded_entry')and action in(0xE1,0xE3):binding_key=slot+'_LEFT'
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
         file_id=rom.word(rom.word(own+0x64)+parameter*12)
@@ -97,6 +101,13 @@ def audit(capture_path,output=None):
             events=struct.unpack('>6I',rom.block(moveset,24))
             if events!=(0xBC000003,0x0800000C,0x44000609,0x0800003C,0x58000001,0):raise ValueError('Taunt authentic VOICE12/flag60 stream differs')
             bindings[slot].update(parameter_index=0xA4,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]],actual_command_words=[hex(v)for v in events])
+        if manifest.get('own_grounded_entry')and slot in ENTRY:
+            native_record=struct.unpack('>5I',record);address=rom.word(own+0x64)+parameter*12;actual_file,moveset,flags=struct.unpack('>3I',rom.block(address,12));event='start_moves'if slot=='ENTRY_START'else'end_moves';events=[v for k,v in labels.items()if k.endswith('.ScorpionEntrance.'+event)];expected=re.findall(r'constant\s+SCORPION_ANIM_'+slot+r'\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text(encoding='utf-8'))
+            callbacks=(0x8013DF7C if slot=='ENTRY_START'else 0x8013DA94,0,0x8013DB2C,0x800DE348)
+            if len(events)!=1 or len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or moveset!=events[0]or flags!=0x40000001 or parameter!=0xC7+action-0xE0 or native_record[1:]!=callbacks:raise ValueError('Actual owned entry File/flags/quiet events/native callbacks differ: '+binding_key)
+            expected_words=(0x08000001,0x5C000001,0)if slot=='ENTRY_START'else(0,)
+            if not 0x80400000<=moveset<moveset+len(expected_words)*4<=heap or tuple(rom.word(moveset+i*4)for i in range(len(expected_words)))!=expected_words:raise ValueError('Actual owned quiet entry stream/residency differs')
+            bindings[binding_key].update(parameter_index=parameter,native_flags=hex(flags),moveset_pointer=hex(moveset),preserved_native_callbacks=[hex(v)for v in native_record[1:]],resource_slot=slot,entrance_row=True)
     menu_bindings={};menu_roles=set()
     if manifest.get('own_menu_presentation'):
         from scripts.scorpion.menu_data import MENU
@@ -116,6 +127,9 @@ def audit(capture_path,output=None):
             menu_bindings[str(index)]=dict(status=hex(0x10000+index),resource_slot=slot,file_id=hex(file),sha256=expected,event_pointer=hex(event),actual_command_words=['0x0'],native_flags='0x1');menu_roles.add(slot)
         if menu_bindings['3']|{'status':hex(0x10004)}!=menu_bindings['4']:raise ValueError('Actual selected3/4 resource/event alias differs')
     expected_binding_keys=(set(slots_for_manifest(manifest))-menu_roles)|({'IDLE'}if menu_roles else set())|({'SHIELD_JUMP_SQUAT'}if manifest.get('own_air_motions')else set())
+    if manifest.get('own_grounded_entry'):
+        expected_binding_keys|={'ENTRY_START_LEFT','ENTRY_END_LEFT'};begin=[v for k,v in labels.items()if k.endswith('.ScorpionEntrance.begin_')];fighter=int(capture['fighter_id'],16)
+        if len(begin)!=1 or rom.word(labels['Character.entry_script.table']+fighter*4)!=begin[0]or tuple(rom.word(labels['Character.entry_action.table']+fighter*8+i*4)for i in range(2))!=(0xE0,0xE1):raise ValueError('Actual entry script/action table ownership differs')
     if captured_inputs and set(bindings)!=expected_binding_keys:raise ValueError('Compiled binding audit does not cover every owned clip/native alias')
     exact_resources={}
     if captured_inputs:
@@ -144,7 +158,7 @@ def audit(capture_path,output=None):
     if (ROOT/'src/InputDelay.asm').read_bytes()!=(ROOT/'smashremix/src/InputDelay.asm').read_bytes():
         raise ValueError('InputDelay differs from canonical')
     report=dict(schema='scorpion-native-spear-audit-v1',rom_sha256=capture['rom_sha256'],
-        fighter_id=capture['fighter_id'],boot=boot,compiled_action_bindings=bindings,compiled_menu_bindings=menu_bindings,
+        fighter_id=capture['fighter_id'],boot=boot,compiled_action_bindings=bindings,compiled_menu_bindings=menu_bindings,compiled_entrance_bindings={n:r for n,r in bindings.items()if r.get('entrance_row')},
         resident_labels=len(resident),resident_min=hex(min(resident.values())),resident_max=hex(max(resident.values())),
         exact_captured_resources=exact_resources,captured_resource_count=len(exact_resources),captured_inputs_used=captured_inputs,
         historical_model_external_relocations_only=not captured_inputs,canonical_input_delay=True,

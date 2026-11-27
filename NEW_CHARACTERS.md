@@ -89,7 +89,11 @@ may proceed in parallel while heavy programs take turns.
   heap and bootCRCFF5F00EC/FEF4E79F. Actual compiled Main/model/reqlist/palettes,
   stock72 and HUD4/hide/NULL native paths pass. Six stock palettes intentionally
   retain original yellow; no distinct body costumes or official dragon logo
-  are claimed. Worker1 immediately continues the entrance preflight and pass.
+  are claimed. The original quiet90+30 entrance candidate is now installed as
+  181files/61Actions/58clips. Full source/packed movies,482-quarter body audit,
+  prospective242 native body rows/five ownership controls and six actual
+  corruption checks pass. Canonical-only repeat reproduces every181 RAW byte;
+  fresh compiled resource/native/heap/boot qualification remains pending.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

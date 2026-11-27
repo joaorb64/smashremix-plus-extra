@@ -37,7 +37,7 @@ def export(package,folder,*,study=None,capture=None,blender='C:/Program Files/Bl
     bindings=json.loads(proof['prior_bindings_text']);bindings['bindings'].update({s:binding(s)for s in ENTRY});write_json(folder/'animation_sources.json',bindings)
     for slot in ENTRY:shutil.copyfile(body_dir/(slot+'.bin'),folder/'animations'/f'{slot}.bin')
     if not routine:write_json(folder/PROOF_FILE,proof)
-    manifest=copy.deepcopy(prior);manifest.update(schema=SCHEMA,own_grounded_entry=True,blend_sha256=SOURCE_SHA,bindings_sha256=sha(folder/'animation_sources.json'));manifest['animations'].update({s:dict(sha256=sha(folder/'animations'/f'{s}.bin'),duration_ticks=row['duration_ticks'],markers=MARKERS[s])for s,row in ENTRY.items()})
+    manifest=copy.deepcopy(current if routine else prior);manifest.update(schema=SCHEMA,own_grounded_entry=True,blend_sha256=SOURCE_SHA,bindings_sha256=sha(folder/'animation_sources.json'));manifest['animations'].update({s:dict(sha256=sha(folder/'animations'/f'{s}.bin'),duration_ticks=row['duration_ticks'],markers=MARKERS[s])for s,row in ENTRY.items()})
     for n in(OVERLAYS-{'source-manifest.json'})|ADDITIONS:manifest['matched_outputs'][n]=dict(sha256=content_sha(folder/n),raw_stage_sha256=sha(folder/n),bytes=len(logical_bytes(folder/n)))
     manifest['runtime_sources'].update({'main.asm':content_sha(folder/'main.asm'),'ScorpionEntrance.asm':content_sha(folder/'ScorpionEntrance.asm')});write_json(folder/'source-manifest.json',manifest);verify(folder,stage=True)
     inputs=r['qualified_inputs'];protected=set(inputs)-OVERLAYS

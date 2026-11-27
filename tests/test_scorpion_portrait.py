@@ -33,12 +33,15 @@ class ScorpionPortraitSourceTests(unittest.TestCase):
         if m.get('own_stock_hud_icons'):
             from scripts.scorpion.icon_contract import baseline_subject as icon_subject
             unused,subject=icon_subject(self.package,m)
-        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(97,80,56)if m.get('own_stock_hud_icons')else(94,80,56));self.assertEqual(set(subject['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS)
+        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(101,80,58)if m.get('own_grounded_entry')else(97,80,56)if m.get('own_stock_hud_icons')else(94,80,56));self.assertEqual(set(subject['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS)
         self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST)
         self.assertEqual(len(inputs)-1,170)
+        from scripts.scorpion.entrance_contract import historical_view
+        entry=historical_view(self.package)
         for n,h in inputs.items():
-            if n!='source-manifest.json':self.assertEqual(sha(self.package/n),h,n)
-        self.assertEqual(m['animations'],prior['animations']);self.assertEqual(m['runtime_sources'],prior['runtime_sources']);self.assertEqual(m['config_sha256'],prior['config_sha256'])
+            if n=='source-manifest.json':continue
+            actual=entry['scene_sha256']if entry and n=='scorpion.blend'else hashlib.sha256(entry['raw'](n)).hexdigest()if entry else sha(self.package/n);self.assertEqual(actual,h,n)
+        self.assertEqual(subject['animations'],prior['animations']);self.assertEqual(subject['runtime_sources'],prior['runtime_sources']);self.assertEqual(subject['config_sha256'],prior['config_sha256'])
         self.assertEqual(json.loads(proof['records']['qualification']['text'])['source_actions'],59)
 
     def test_exact32_source_rgba_and_same_image_flash_no_auto_resize(self):

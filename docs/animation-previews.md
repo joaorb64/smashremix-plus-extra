@@ -15,7 +15,8 @@ and [packed](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/ti
 movies. Each covers90+30 native ticks and one Idle endpoint,121 images over
 2020ms. All RAW/actual-decoded sheets and packed front contacts passed root
 review. Both native facings pass242 body rows and five ownership controls.
-Matched installation and fresh-ROM qualification remain pending. This is
+The181-file matched candidate is installed and reproduces RAW-exact; fresh-ROM
+qualification remains pending. This is
 grounded guard/head acting; effects, world travel and audio are omitted.
 
 Sub-Zero's uninstalled air study now has eleven reviewed source/packed pairs:
