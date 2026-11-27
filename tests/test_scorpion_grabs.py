@@ -44,7 +44,9 @@ class ScorpionGrabSourceTests(unittest.TestCase):
         self.assertIn(b'lw t1,0x928(v0)',runtime);self.assertNotIn(b'lw t1,0x910(v0)',runtime)
         self.assertEqual(len(manifest['animations']),51 if manifest.get('own_air_motions')else 41 if manifest.get('own_major_motions')else 33 if manifest.get('own_native_dash')else 32);self.assertEqual(len(source['preserved_actions']),29)
         self.assertEqual(len(manifest['protected_full_animation_bytes']),28)
-        for slot,value in manifest['protected_full_animation_bytes'].items():self.assertEqual(sha(PACKAGE/'animations'/f'{slot}.bin'),value)
+        from scripts.scorpion.special_air_contract import historical_raw_reader
+        old_raw=historical_raw_reader(PACKAGE)
+        for slot,value in manifest['protected_full_animation_bytes'].items():self.assertEqual(old_raw(f'animations/{slot}.bin'),value)
         self.assertEqual(source['source_native_audit']['old_source_actions_readback'],29);self.assertEqual(source['source_native_audit']['native_triangles_verified'],741)
         self.assertGreaterEqual(source['source_native_audit']['minimum_active_source_fist_boot_sphere_margin_native'],0)
         self.assertLessEqual(source['packed_grab_audit']['maximum_support_sole_difference_native'],2)

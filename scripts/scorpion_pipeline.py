@@ -54,6 +54,21 @@ def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     if args.install_stage:
         report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
+    if getattr(args,'special_air_study',None)or(PACKAGE/'continuity-source.json').exists():
+        from scripts.scorpion.verify_specials import verify
+        from scripts.scorpion.special_air_contract import collect_study,validate_proof
+        current=verify(PACKAGE);study=(getattr(args,'special_air_study',None)or PACKAGE).resolve();routine=current.get('own_special_air_continuity',False)
+        legacy=[getattr(args,n,None)for n in('air_study','motion_study','dash_study','special_study','blend','grab_runtime','runtime_update_evidence')]
+        if any(legacy)or getattr(args,'runtime_update',[])or(routine and study!=PACKAGE.resolve()):raise ValueError('Special-air routine export uses canonical source only; no legacy or runtime overrides')
+        run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True);stage=run_dir/'package'
+        command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_special_air_continuity.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
+        if not routine:
+            proof=collect_study(PACKAGE,study);validate_proof(proof);proof_path=run_dir/'host-collected-continuity-proof.json';proof_path.write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8');command+=['--proof',str(proof_path)]
+        with(run_dir/'blender.stdout.log').open('w',encoding='utf-8')as out,(run_dir/'blender.stderr.log').open('w',encoding='utf-8')as err:result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,timeout=900,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        if result.returncode:raise RuntimeError('Matched special-air continuity export failed; see '+str(run_dir))
+        report=json.loads((stage/'report.json').read_text(encoding='utf-8'))
+        if not args.stage_only:install_specials(stage)
+        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=51)));return
     if getattr(args,'air_study',None)or(PACKAGE/'air-source.json').exists():
         from scripts.scorpion.verify_specials import verify
         from scripts.scorpion.air_contract import collect_study,validate_proof
@@ -185,6 +200,7 @@ if __name__=='__main__':
     p.add_argument('--dash-study',type=Path,help='Reviewed original dash source; installed routine export uses canonical33-clip set')
     p.add_argument('--motion-study',type=Path,help='Reviewed8-motion source first stage; installed routine uses canonical41-clip set only')
     p.add_argument('--air-study',type=Path,help='Reviewed10-air-motion first stage; installed routine uses canonical51-clip set only')
+    p.add_argument('--special-air-study',type=Path,help='Reviewed two-special continuity first stage; installed routine uses canonical source only')
     p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
     p.add_argument('--grab-runtime',type=Path,help='Explicit reviewed first-stage grab draft; default routine export reads canonical runtime')
     p.add_argument('--stage-only',action='store_true')

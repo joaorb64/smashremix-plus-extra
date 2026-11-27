@@ -84,6 +84,8 @@ def validate_proof(proof):
 def baseline_subject(package,manifest):
     """Verify outer derivation before historical dash checks use its old subject."""
     package=Path(package);air_proof=None
+    from scripts.scorpion.special_air_contract import historical_raw_reader
+    old_raw=historical_raw_reader(package)
     if manifest.get('own_air_motions'):
         # Only the explicitly verified outer51-clip layer may supply the
         # exact historical41-clip subject. No historical proof is rewritten.
@@ -93,7 +95,7 @@ def baseline_subject(package,manifest):
     subject_blend=manifest['blend_sha256']if air_proof else sha(package/'scorpion.blend')
     if not manifest.get('own_major_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current ground-motion source/schema differs')
     for name,value in author['canonical_package_sha256'].items():
-        if name not in OVERLAYS and sha(package/name)!=value:raise ValueError('Motion layer changed protected qualified input: '+name)
+        if name not in OVERLAYS and old_raw(name)!=value:raise ValueError('Motion layer changed protected qualified input: '+name)
     subject_main=air_proof['prior_main_text'].encode('utf-8')if air_proof else(package/'main.asm').read_bytes()
     if subject_main!=main_overlay(proof['prior_main_text'].encode('utf-8'))or (package/'ScorpionMotions.asm').read_bytes()!=integration():raise ValueError('Movement script/callback-preserving binding derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings'].update(binding_rows())
@@ -103,7 +105,7 @@ def baseline_subject(package,manifest):
     unchanged=set(prior)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if any(manifest[k]!=prior[k]for k in unchanged):raise ValueError('Motion layer rebased historical metadata')
     for slot,row in prior['animations'].items():
-        if manifest['animations'][slot]!=row or sha(package/'animations'/f'{slot}.bin')!=row['sha256']:raise ValueError('Motion layer changed old33/C0 clip: '+slot)
+        if manifest['animations'][slot]!=row or old_raw(f'animations/{slot}.bin')!=row['sha256']:raise ValueError('Motion layer changed old33/C0 clip: '+slot)
     return proof,prior
 
 

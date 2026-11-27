@@ -45,9 +45,15 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     updates=set(allow_runtime_updates)
     if dash and updates:raise ValueError('Dash stage does not rebase protected old runtimes')
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
+    continuity=manifest.get('own_special_air_continuity',False)
+    if continuity:
+        from scripts.scorpion.special_air_contract import baseline_subject,historical_raw_reader
+        baseline_subject(package,manifest);old_raw=historical_raw_reader(package)
+    else:old_raw=lambda name:sha(package/name)
     validate_ledger(source,manifest)
     combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    schema='scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if continuity and not air:raise ValueError('Special-air continuity requires qualified air motions')
     if air and not motions:raise ValueError('Air motions require qualified major ground motions')
     if motions and not dash:raise ValueError('Major motions require the qualified native dash baseline')
     if power and not combat:raise ValueError('Power/air group requires the accepted finite normals')
@@ -66,6 +72,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if air:
         from scripts.scorpion.air_contract import ADDITIONS as AIR_ADDITIONS
         expected.update(AIR_ADDITIONS)
+    if continuity:expected.add('continuity-source.json')
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
@@ -89,7 +96,8 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         if content_sha(package/name)!=value:raise ValueError('Runtime source differs: '+name)
     for name,value in source['preserved_package_content_sha256'].items():
         if name in updates:continue
-        if content_sha(package/name)!=value:raise ValueError('Original source/spear/callout changed: '+name)
+        historical_binary=name in ('animations/NSP_AIR.bin','animations/DSP_AIR.bin')
+        if (old_raw(name)if historical_binary else content_sha(package/name))!=value:raise ValueError('Original source/spear/callout changed: '+name)
     for name,value in manifest['source_assets'].items():
         if sha(package/name)!=value:raise ValueError('Exact selected upstream asset bytes changed: '+name)
     for name,field in (('main.bin','main_sha256'),('character.bin','character_sha256')):
@@ -99,7 +107,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if combat:
         if set(manifest['protected_special_animation_bytes'])!=set(ALL_SLOTS):raise ValueError('Original eight-special preservation inventory differs')
         for name,value in manifest['protected_special_animation_bytes'].items():
-            if sha(package/'animations'/f'{name}.bin')!=value:raise ValueError('A-group changed an accepted special clip')
+            if old_raw(f'animations/{name}.bin')!=value:raise ValueError('A-group changed an accepted special clip')
         if set(manifest['protected_signature_files'])!=set(PROTECTED_SIGNATURE_FILES):raise ValueError('Incomplete body/special-runtime preservation inventory')
         for name,value in manifest['protected_signature_files'].items():
             if name in updates:continue
@@ -109,7 +117,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if power:
         if set(manifest['protected_prior_animation_bytes'])!=set((*ALL_SLOTS,*ATTACKS)):raise ValueError('Original fifteen-clip inventory differs')
         for name,value in manifest['protected_prior_animation_bytes'].items():
-            if sha(package/'animations'/f'{name}.bin')!=value:raise ValueError('Power/air changed an accepted clip: '+name)
+            if old_raw(f'animations/{name}.bin')!=value:raise ValueError('Power/air changed an accepted clip: '+name)
         if set(manifest['protected_normal_files'])!=set(PROTECTED_NORMAL_FILES):raise ValueError('Incomplete protected A/special inventory')
         for name,value in manifest['protected_normal_files'].items():
             if content_sha(package/name)!=value:raise ValueError('Power/air changed existing body/runtime/data: '+name)
@@ -130,7 +138,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
             if set(manifest[key])!=set(names):raise ValueError('Incomplete28-clip/body/runtime preservation: '+key)
             for name,value in manifest[key].items():
                 path=package/'animations'/f'{name}.bin'if key.endswith('animation_bytes')else package/name
-                if (sha(path)if key.endswith('animation_bytes')else content_sha(path))!=value:raise ValueError('Grab group changed accepted source/runtime: '+name)
+                if (old_raw(f'animations/{name}.bin')if key.endswith('animation_bytes')else content_sha(path))!=value:raise ValueError('Grab group changed accepted source/runtime: '+name)
         study=json.loads((package/'grab-source.json').read_text());proof=study['source_native_audit'];receipt=study['reviewed_previews']['packed-grab-side']
         if study['candidate_sha256']!=historical_blend or proof['candidate_sha256']!=historical_blend or not proof['pass_all']or not study['packed_grab_audit']['pass_all']:raise ValueError('Incomplete grab source/native proof')
         if receipt['candidate_sha256']!=historical_blend or len(receipt['outputs'])!=len(GRABS)or study['native_action_flags']!=0x10000001:raise ValueError('Incomplete native hidden29 grab source/review contract')

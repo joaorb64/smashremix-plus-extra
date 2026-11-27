@@ -111,18 +111,24 @@ def validate_proof(proof):
 
 def baseline_subject(package,manifest):
     """Validate outer scope before any old-v9 verifier uses its old subject."""
-    package=Path(package);proof=json.loads((package/'air-source.json').read_text(encoding='utf-8'));prior,author=validate_proof(proof)
-    if not manifest.get('own_air_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current air source/schema differs')
+    package=Path(package);continuity=None
+    from scripts.scorpion.special_air_contract import historical_raw_reader
+    if manifest.get('own_special_air_continuity'):
+        from scripts.scorpion.special_air_contract import baseline_subject as continuity_subject
+        continuity,manifest=continuity_subject(package,manifest)
+    old_raw=historical_raw_reader(package);proof=json.loads((package/'air-source.json').read_text(encoding='utf-8'));prior,author=validate_proof(proof);subject_blend=manifest['blend_sha256']if continuity else sha(package/'scorpion.blend')
+    if not manifest.get('own_air_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current air source/schema differs')
     for name,value in author['canonical_package_sha256'].items():
-        if name not in OVERLAYS and sha(package/name)!=value:raise ValueError('Air layer changed protected qualified input: '+name)
+        if name not in OVERLAYS and old_raw(name)!=value:raise ValueError('Air layer changed protected qualified input: '+name)
     if(package/'main.asm').read_bytes()!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'ScorpionAirMotions.asm').read_bytes()!=integration():raise ValueError('Air native parameter-only derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings'].update(binding_rows())
-    if json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))!=expected:raise ValueError('Air binding overlay changed an unrelated source entry')
+    subject_bindings=json.loads(continuity['prior_bindings_text'])if continuity else json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))
+    if subject_bindings!=expected:raise ValueError('Air binding overlay changed an unrelated source entry')
     if set(manifest['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or manifest['reference_files']!=prior['reference_files']:raise ValueError('Incomplete81managed/80reference inventory')
     unchanged=set(prior)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if any(manifest[k]!=prior[k]for k in unchanged):raise ValueError('Air layer rebased historical metadata')
     for slot,row in prior['animations'].items():
-        if manifest['animations'][slot]!=row or sha(package/'animations'/f'{slot}.bin')!=row['sha256']:raise ValueError('Air layer changed an old41 clip: '+slot)
+        if manifest['animations'][slot]!=row or old_raw(f'animations/{slot}.bin')!=row['sha256']:raise ValueError('Air layer changed an old41 clip: '+slot)
     return proof,prior
 
 

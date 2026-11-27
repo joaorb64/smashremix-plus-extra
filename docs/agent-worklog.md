@@ -146,8 +146,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   frames and four actual decoded GIF boards are reviewed and accepted. Source
   checkpoint saves six executed helpers and validation. Next minimal162-file
   layer: exactly five overlays/one proof,156 old RAW/49 other BIN exact; explicit
-  retained old subject validation plus independent new current checks. No stage,
-  install or new ROM yet. UpB helpless family remains separate. No descendants.
+  retained old subject validation plus independent new current checks. Minimal
+  exporter/contracts and five focused data controls are ready:16.0sPASS on an
+  ignored actual-source/new-BIN copy, including rehashed new/old/evidence and
+  protected-asset/missing-resource negatives. Current canonical161 unchanged;
+  first strict162 stage is next, then own-ROM/portable qualification. UpB helpless
+  family remains separate. No descendants.
   The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the

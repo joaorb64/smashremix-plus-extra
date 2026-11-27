@@ -24,7 +24,10 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
             dst=stage/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
         # A real valid source-only comment change exercises replacement,
         # including the manifest, without inventing fake model/animation data.
-        if manifest.get('own_air_motions'):
+        if manifest.get('own_special_air_continuity'):
+            note=json.loads((stage/'continuity-source.json').read_text(encoding='utf-8'));note['transaction_fixture_note']='Documentary-only valid transaction replacement control'
+            (stage/'continuity-source.json').write_text(json.dumps(note,indent=2)+'\n',encoding='utf-8')
+        elif manifest.get('own_air_motions'):
             note=json.loads((stage/'air-source.json').read_text());note['transaction_fixture_note']='Documentary-only valid transaction replacement control'
             (stage/'air-source.json').write_text(json.dumps(note,indent=2)+'\n')
         elif manifest.get('own_major_motions'):

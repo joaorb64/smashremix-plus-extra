@@ -23,7 +23,8 @@ def prior_blend(package,manifest):
 
 def verify_dash(package,manifest,*,stage=False):
     from scripts.scorpion.verify_specials import logical_bytes
-    package=Path(package);motion_proof=None
+    from scripts.scorpion.special_air_contract import historical_raw_reader
+    package=Path(package);motion_proof=None;old_raw=historical_raw_reader(package)
     if manifest.get('own_major_motions'):
         # The old dash derivation remains byte-for-byte historical. A verified
         # outer motion layer supplies its exact qualified33-clip subject; it
@@ -39,11 +40,11 @@ def verify_dash(package,manifest,*,stage=False):
     inventory=author['canonical_package_sha256']
     if len(inventory)!=135 or inventory['source-manifest.json']!=BASELINE_MANIFEST or inventory['scorpion.blend']!=BASELINE_BLEND:raise ValueError('Incomplete qualified135-file preservation ledger')
     for name,value in inventory.items():
-        if name not in OVERLAYS and sha(package/name)!=value:
+        if name not in OVERLAYS and old_raw(name)!=value:
             row=old['matched_outputs'].get(name,old['reference_files'].get(name))
             if stage or not row or row.get('raw_source_asset')or hashlib.sha256(logical_bytes(package/name)).hexdigest()!=row['sha256']:raise ValueError('Dash changed a protected prior file: '+name)
     for slot,row in old['animations'].items():
-        if manifest['animations'][slot]!=row or author['old_native_clips_exact'][slot]!=row['sha256']or sha(package/'animations'/f'{slot}.bin')!=row['sha256']:raise ValueError('Dash changed accepted native32 clips')
+        if manifest['animations'][slot]!=row or author['old_native_clips_exact'][slot]!=row['sha256']or old_raw(f'animations/{slot}.bin')!=row['sha256']:raise ValueError('Dash changed accepted native32 clips')
     if set(manifest['matched_outputs'])!=set(old['matched_outputs'])|ADDITIONS or manifest['reference_files']!=old['reference_files']:raise ValueError('Dash portable inventory differs')
     unchanged_keys=set(old)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if any(manifest[k]!=old[k]for k in unchanged_keys):raise ValueError('Dash rebased historical provenance')

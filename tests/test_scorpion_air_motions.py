@@ -14,6 +14,7 @@ from scripts.scorpion.air_data import AIR_MOTIONS,ROOT_PROGRAM_SHA
 from scripts.scorpion.air_moves import integration,binding_rows
 from scripts.scorpion.air_layout import native_clip,split_body
 from scripts.scorpion.air_contract import BASELINE_MANIFEST,REVIEWED_BLEND,OVERLAYS,baseline_subject,validate_proof,verify_air,json_record
+from scripts.scorpion.special_air_contract import historical_raw_reader,baseline_subject as continuity_subject
 
 
 class ScorpionAirSourceTests(unittest.TestCase):
@@ -28,11 +29,16 @@ class ScorpionAirSourceTests(unittest.TestCase):
         for name in('JUMP_B','AIR_JUMP_B'):self.assertEqual(rows[name]['native_roles'],[2,*range(4,29)]);self.assertTrue(rows[name]['original_root_rotation_external'])
 
     def test_full161_inventory_keeps145_old_RAW_and_qualified41_subject(self):
-        manifest,proof,prior,author=self.installed();self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(81,80,51));self.assertEqual(manifest['blend_sha256'],REVIEWED_BLEND);self.assertEqual(len(prior['animations']),41);self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode()).hexdigest(),BASELINE_MANIFEST)
+        manifest,proof,prior,author=self.installed()
+        old51=continuity_subject(PACKAGE,manifest)[1]if manifest.get('own_special_air_continuity')else manifest
+        expected_inventory=(82,80,51)if manifest.get('own_special_air_continuity')else(81,80,51)
+        self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),expected_inventory)
+        self.assertEqual(old51['blend_sha256'],REVIEWED_BLEND);self.assertEqual(len(prior['animations']),41);self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode()).hexdigest(),BASELINE_MANIFEST)
         self.assertEqual(len(author['preserved_actions']),42);self.assertEqual(len(author['new_action_fingerprints']),10)
+        old_raw=historical_raw_reader(PACKAGE)
         for n,h in author['canonical_package_sha256'].items():
-            if n not in OVERLAYS:self.assertEqual(sha(PACKAGE/n),h,n)
-        for s,r in prior['animations'].items():self.assertEqual(manifest['animations'][s],r);self.assertEqual(sha(PACKAGE/'animations'/f'{s}.bin'),r['sha256'])
+            if n not in OVERLAYS:self.assertEqual(old_raw(n),h,n)
+        for s,r in prior['animations'].items():self.assertEqual(old51['animations'][s],r);self.assertEqual(old_raw(f'animations/{s}.bin'),r['sha256'])
 
     def test_actual_original_root_copy_and_ordinary_masquerade_negative(self):
         manifest,proof,prior,author=self.installed()
@@ -51,7 +57,7 @@ class ScorpionAirSourceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'protected qualified input'):baseline_subject(folder,manifest)
                 (folder/name).write_bytes(original)
             name='ScorpionAirMotions.asm';original=(folder/name).read_bytes();(folder/name).write_bytes(original+b'\n// plausible replacement\n')
-            with self.assertRaisesRegex(ValueError,'parameter-only derivation'):baseline_subject(folder,manifest)
+            with self.assertRaisesRegex(ValueError,'protected qualified input|parameter-only derivation'):baseline_subject(folder,manifest)
 
     def test_rehashed_native_receipt_or_timing_rewrite_is_still_rejected(self):
         manifest,proof,prior,author=self.installed()
