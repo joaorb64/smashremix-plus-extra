@@ -56,7 +56,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   the unchanged65-degree/1mm shell. Pose9e9cce66 derives bounded compression
   from both actual targets, preserves positive airborne lift and adds0.5mm
   construction margin. Source-v2 passes47.2s, saving5cbbe301 with ten new Actions;
-  all239/44/43 remain exact after readback. Full audit/visual review is next.
+  all239/44/43 remain exact after readback. Full auditd75c completes82.3s with
+  all958 quarters/10538 hurt rows/22 actual source+packed mesh joins, rejecting
+  only RunTurn25 held-cleaver codec2.045049 against unchanged2. Other geometry,
+  actual skin/rigid FK, support and all joins pass. A bounded one-key source
+  correction is being diagnosed; no canonical source change or limit widening.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion

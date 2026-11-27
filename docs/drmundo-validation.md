@@ -29,6 +29,24 @@ Fall/FallAerial are explicitly neutral-hold placeholders requiring an acting
 pass. Full evaluated-source/packed quarter, hurtbox, root/world, visual,
 matched-export, native body playback, heap and portable checks remain pending.
 
+The first full strict audit completes in 82.3 seconds with all 958 quarter poses,
+10,538 hurtbox rows and 22 actual source/packed mesh joins. It rejects exactly
+one pose: RunTurn25, joint12/held-cleaver point `[32,-371,-167]`, codec error
+2.045049 against the unchanged 2-native limit. This candidate is not accepted.
+The saved source, all239 canonical files and audit helpers remain unchanged.
+Full failure receipt: `source-v2/audit-v1/source-native-air-audit.json`, SHA
+`f84123a5e85ce4750f0bd37b2ad01f75aba25508fad571798bfcb5bbbcd4dc31`.
+
+Actual 5295-face source/native ownership counters match. Evaluated skin versus
+rigid FK peaks at .000258821 native; separately measured integer model rounding
+is .861980, checked against its theoretical grid bound. Fixed-link error is
+.103333; source/native hurtbox margins remain at least1.499985/1.400382.
+Ground body/boot minima are -1.434212/-1.474197, source support maximum1.136076,
+native support .790132, model-root carry0. RunTurn's packed terminal seam is
+.463359; all actual evaluated source mesh joins pass. Next is a measured,
+bounded correction of only this new RunTurn source key, preserving the other
+nine new clips, all44 originals and the strict audit limits.
+
 ## Air-motion reference — read-only, source unchanged
 
 Own085217 reference `air-motions-20261127/reference-v1/reference.json` passes
