@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November27,18:06UTC: Sub-Zero independent body passes297.9s:247 body/106
+hidden-root samples, maximum native FK/root error0, all72 inputs unchanged.
+Flight is sole heavy job/session32059; no world/ejection acceptance yet.
+Mundo taunt resource preflight passes5.7s: inherited60 ticks/61frames/25
+ordinary joints/flags0, no physical owned audio. The first ten callback rows
+used the wrong finish spy and are observations only. Exact Wait8013E1C8
+six-control follow-up is ready; no resource/250 inventory repeat is needed.
+Worker1 prepares original quiet60 upper-body acting while preserving54 old
+Actions/53clips/250 files, actual classic5295 mesh and held cleaver.
+Scorpion static native audit also updates old taunt count56→58 only under
+the explicit entry flag. New readiness-v3 SHAdbe229ff/capture-gates-v3
+SHAc123878f preserve versions1/2 and pin that metadata correction. Package181
+remains exact. After flight and the tiny Mundo follow-up, retry the existing
+Scorpion build wrapper -SkipExport with fail-fast units; no old ROM claimed.
+
 November27,17:58UTC: rolling pool refilled. Coordinator owns frozen Scorpion
 source/fresh qualification; `/root/gengar` now owns Dr. Mundo acting/taunt
 against qualified250/source4381; `/root/mundo` still owns Sub-Zero air. No

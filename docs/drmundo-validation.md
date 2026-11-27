@@ -1,5 +1,24 @@
 # Dr. Mundo validation
 
+## Original taunt — uninstalled preparation
+
+The rolling worker now owns a reversible original classic-Mundo boast/acting
+study over the qualified250-file baseline below. Planned free-left-hand chest
+acknowledgment, lifted chin and restrained outboard cleaver carry retain the
+actual classic5295-face body, held cleaver, fixed lower body and Idle endpoints.
+All54 existing Actions/53 clips, source4381, rig/profile/physics and250 inputs
+remain unchanged; no new animation or visual acceptance is claimed yet.
+
+The5.7s source/audio/native resource preflight reads the own132951 capture:
+inherited BD is finite60 ticks/61 parser frames, flags0 and25 ordinary joints.
+No owned physical voice files are present; all existing donor mutes stay intact.
+The first ten main-callback observations use a finish spy at800DEE54, while
+the actual native target is Wait8013E1C8. They do not prove the finite transition.
+A six-control exact-target follow-up is prepared without repeating the resource
+inventory. Quiet owned events are the first-pass audio placeholder. Source/
+packed timed review, strict mesh/hurt/weapon/floor/joins and matched/fresh native
+qualification remain subsequent gates; the installed250 fighter is preserved.
+
 ## Air motions — qualified offline
 
 The matched250-file/53-clip/54-Action air package is qualified offline with
