@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,13:26UTC: rolling pool remains active with two workers and no descendants.
+November27,13:45UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 continues Scorpion portrait presentation. `/root/mundo` continues Mundo air.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -88,7 +88,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Context9111 passes as a light read-only composition: all four26/32px boards
   reviewed. Three-quarter identity is clear, but head occupancy is smaller than
   neighboring sprites. One bounded centered1.20H crop93a7/6bde is prepared,
-  unexecuted; V1/default helpers and current171 remain exact. No binding yet.
+  now passes36.3s. Root accepts actual512 crop, source/native5551 board and
+  both original26/32px contexts plus4x boards; fullhood/head margin2.666666px,
+  clear eyes/yellowmask and improved head occupancy. Root receiptc149599c binds
+  the exact evidence. All171/source/59Actions remain exact; V1/default helpers
+  are preserved. Worker1 continues character-owned portrait/flash integration;
+  compiled CSS offsets/headers/textures and portable reproduction remain pending.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -180,8 +185,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   then generates only a temporary-copy report; no production/manifest mutation.
   Standard retry132951-337619 started13:29UTC with readinessv2/all26 helpers,
   all250 RAW inputs and InputDelay checked. Its117-case data discovery now
-  passes275.203s:55 actual data/62 expected native skips. Append/assembly and
-  captured native/material/resource/heap/boot gates remain pending. Count final
+  passes275.203s:55 actual data/62 expected native skips. Append/assembly passes:
+  ROM795404c4/symbols23618780, fighter4D. Preserved native groups through ground
+  pass, but newair8 ends3pass/5fail in206.868s; standard wrapper exits1/765.6s.
+  All five share one pre-play JUMP_B HNODE+70 assertion (0 vs81340068).
+  Worker2 investigates actual Root2-create/TransN-eject ordering and fixture
+  allocation aliasing read-only before changing any production data. Original
+  554c fixture/capture/all250 inputs remain frozen; resource/heap/boot gates and
+  qualification remain pending. No live acceptance or production fault claimed.
+  Count final
   native IDs carefully: runtime CLIs include three signature-data duplicates;
   expected unique55+62 is117, not the unfiltered CLI sum. Inputs stay frozen.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
