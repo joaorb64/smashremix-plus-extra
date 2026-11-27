@@ -9,6 +9,18 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Rodman's original five-clip study now has reviewed packed movies for
+[ground box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-ground-native.gif),
+[air box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-air-native.gif),
+[left check](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-jab-1-native.gif),
+[right forearm](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-jab-2-native.gif)
+and [two-hand shove](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-jab-3-native.gif).
+All163 RAW/actual decoded poses per mode and25 packed front contacts passed
+review40e2852d; ten source/native movies cover750/750/320/380/520ms.
+Strict637-quarter geometry passes unchangedTOTAL2, maximum1.246217. These
+standalone animations are uninstalled; delayed jab composition, compiled
+mechanics and world/gameplay acceptance remain pending.
+
 Classic Mundo's original quiet boast now has reviewed
 [source](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-source.gif)
 and [packed](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-native.gif)

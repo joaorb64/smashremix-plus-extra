@@ -1,6 +1,31 @@
 # Rodman validation
 
-## Next original kit study — source preserved, geometry refinement pending
+## Next original kit study — source and full previews accepted, native integration pending
+
+SourceV3 `artifacts/rodman/kit-20261127/source-v3/rodman-kit.blend`, SHA
+57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981,
+corrects the left elbow's fractional interpolation with an anatomical hinge.
+All8 old Actions/7 old BINs/54 canonical RAW files remain exact, as do15,288
+decoded non-left quarter-pose channels. Strict637-quarter/7,007 regional rows/
+10 joins pass unchanged TOTAL2: maximum1.246217, motion.631456, skin.00014832,
+fixed links.125 and floor/boots0. Audit218b4d2b and contact review61092ffe
+retain the original1,744-face body/224-face held ball and actual Hangtime head.
+
+Root reviewed all163 RAW and163 actual decoded images in each of source and
+native modes, plus25 packed front contacts. Ten complete movies pass exact
+indexed/decoded10ms timelines; RAW palette quantization remains lossy.
+Review40e2852d accepts the standalone acting for native kit development.
+[Animation previews](animation-previews.md) include the box-out and all three
+jabs. Source and native side cameras have explicitly different horizontal
+conventions; no cross-camera pixel equivalence is claimed.
+
+Native composition will queue fresh A at9..17/11..21 and change jabs only at
+the neutral18/22 endpoints. Measured early changes would jump185.563/206.330
+native units. All five source Actions/markers/BINs remain fixed. Actual finite
+callbacks, delayed-chain composition, matched export and fresh compiled
+File/physics/Size/resource/heap/boot qualification are still pending.
+
+The following V2 failure is retained historical evidence.
 
 Read-only reference74e1576e verifies all54 current physical inputs against the
 corrected capture below. Five uninstalled original clips add44-tick ground/air
@@ -22,8 +47,9 @@ guide, while the right arm retains its measured original pole.
 Strict source/native audit rejects BOXOUT_GROUND at tick4.5: total2.035055
 exceeds2, despite motion1.623324 and skin0.000093. Source/native limits stay
 unchanged. A separate full637-quarter measurement precedes source refinement;
-no contacts/full movies, matched export or new-kit native qualification is
-claimed. The canonical pass/dunk/jump-corrected fighter remains unchanged.
+V2 received no contacts/full movies or matched export. Its preserved failure
+led to the V3 correction above. The canonical pass/dunk/jump-corrected fighter
+remains unchanged.
 
 ## Native jump-counter correction after the signature checkpoint
 

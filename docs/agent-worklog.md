@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November27,22:29UTC: rolling ownership remains worker1Rodman/worker2SubZero,
+no descendants. Mundo fresh255/133 build62759 is soleheavy job, capture220717;
+source/old native groups have progressed into air, all82 helpers frozen48aee58e.
+Sub first87 stage60224 waits on the existing lease with35 exactpins559207f1;
+capturer1b47f8af performs real model/all54 export and five physical/no-launch
+controls, no canonical install/native replay. Quiet prospective unionab79c703
+retains61/181/ICE plus five actual positive-health predicates and NULL/reentry;
+heterogeneous contexts stay explicit. Full V2 visualbfad remains accepted.
+Rodman V3 fullmovies accepted40e2852d: all163RAW+163actualdecoded per mode,
+25packedfront, strict218b4d2b maxTOTAL1.246217. Six executed source/audit/render/
+encoding helpers are checkpointed; delayedqueue/native kit75971143 is frozen
+for review after Sub stage. Workers continue light matched/presentation work.
+Mundo253 remains last qualified ROM; no emulator/live/GPU claim.
+
 November27,22:04UTC: Mundo255 atomic/canonical repeat60865 PASS206.0s,
 install9.236/re-export182.548, all255 RAW/noexceptions/all252protected/all81
 helpers exact. Receipt9860dec2, repeat214803-337314/package, complete253backup
