@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,15:32UTC: rolling pool remains active with two workers and no descendants.
+November27,15:39UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 has qualified Scorpion portrait and immediately continues stock/HUD presentation. Mundo air is qualified;
 `/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
@@ -26,10 +26,9 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
 - Scorpion stock/HUD first stage `152803-684210` passes114.7s, including all
   six actual data controls in84.953s with zero skips. The177-file candidate adds
   actual-source8x10 CI4 stock and30x20 I4 HUD art plus embedded source proof;
-  all173 predecessor physical inputs remain RAW exact. Canonical174 is still
-  unchanged. Fourteen tested helpers are frozen; separate native/build drafts
-  remain unexecuted. Next: backed-up atomic installation and canonical-only
-  repeat, then fresh compiled resource/draw, prior regression, heap and boot gates.
+  all173 predecessor physical inputs remain RAW exact. Fourteen tested stage
+  helpers are frozen. Fresh standard build153812-557124 is now running;
+  compiled resource/draw, prior regression, heap and boot gates follow.
   Atomic installation and canonical-only repeat now pass87.4s: first152803,
   repeat153641/current all177 RAW exact, zero exceptions and173 prior inputs
   preserved. Complete174 backup and inventory are retained under
@@ -38,8 +37,14 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
-  installation. One read-only target-preserving leg-fold trial is ready;
-  full strict audit and source/native animation review remain pending.
+  installation. One read-only target-preserving leg-fold trial now passes24.8s:
+  45 quarters/495 regions, no violations, motion/evaluated errors.837924/1.338989,
+  source/native floor minima-1.231482/-1.194597 and sole bounds1.400040/1.661483.
+  Only squat1/2 hip/fold keys change with exact original foot targets; all other
+  integer source poses and packed words remain exact. Nothing is saved/installed.
+  Next: coherent quarter-amplitude rapid arm gather/settle in five new source
+  Actions, preserving slow tuck/Fall and all43 old clips; unchanged full strict
+  audit and source/native animation review remain pending.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,

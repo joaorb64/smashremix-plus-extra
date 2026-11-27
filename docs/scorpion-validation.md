@@ -1,13 +1,13 @@
 # Scorpion actual MK4 source replacement validation
 
-## Stock/HUD - reviewed first stage, installation pending
+## Stock/HUD - installed matched candidate, fresh native qualification pending
 
 The next bounded layer retains the qualified174-file portrait set below.
-It proposes only stock_icon_0.png, hud.png and stock-hud-source.json, with
+It adds only stock_icon_0.png, hud.png and stock-hud-source.json, with
 only the manifest overlaid:177 files and all173 old physical files RAW-exact.
 Source8cd/59 Actions/56 native clips, selected mesh/textures/profile, gameplay,
-configuration, README, portraits and audio remain unchanged. No icon is
-installed yet and configured voice mutes remain in place.
+configuration, README, portraits and audio remain unchanged. The icons are
+now installed as a matched candidate; configured voice mutes remain in place.
 
 The accepted actual-source head render supplies an8x10 CI4 stock icon with
 15 opaque colors and a30x20 player-tinted I4 head/mask HUD emblem. All six
@@ -43,10 +43,14 @@ and every173 prior physical byte sequence, with97 managed files/80 references.
 Controls cover accepted PNG dimensions/colors/alpha, missing or undeclared
 costume files, rehashed original assets/configuration/runtime, pinned
 historical/review subjects and routine external overrides. Stage includes
-only the three additions and manifest overlay. Atomic installation/canonical
-repeat, actual processed Main/model/reqlist bindings, fresh native/resource/
-heap/boot checks and live UI remain pending. Native draw/GPU and full
-resource-loader boundaries stay explicit.
+only the three additions and manifest overlay. Atomic installation and
+canonical-only repeat153641-823633 pass87.4s: all177 first-stage/current/
+repeat inputs are RAW-exact, with all173 predecessor physical files preserved
+and no exceptions. The original174-file backup remains available.
+The installed candidate is not yet qualified. Actual processed Main/model/
+reqlist bindings and fresh compiled native/resource/heap/boot checks remain
+pending. Native draw/GPU and full resource-loader boundaries stay explicit;
+live UI remains manual.
 
 ## Portrait - qualified offline
 
