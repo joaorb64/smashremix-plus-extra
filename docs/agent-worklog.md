@@ -16,6 +16,22 @@
 
 ## Active handoff
 
+November27,18:18UTC: Sub-Zero flight passes812.7s:328 world samples/eight
+ejections/zero nominal terrain stops, maximum FK0 and AIR_B exit.811915494
+against independently audited same residual (arithmeticdelta1.07e−14).
+All72 inputs stay exact. Worker2 now prepares matched84 pipeline/data/eight
+fresh-native cases; complete source/body/world evidence is prospective,
+with compiled bindings/RunTurn/landing/cleanup/fresh qualification still pending.
+Mundo exact-Wait follow-up passes1.3s/six controls. Source author then passes
+48.9s and save/reload: new sourcec06f28c0/55Actions/54clips, all old54 Actions/
+53native/250RAW exact. It remains ignored/uninstalled;241-quarter geometry
+and full source/packed review are next. Executed author/pose/data/finish helpers
+are frozen; worker1 prepares strict audit and preview captures.
+Scorpion build retry is sole heavy job/session80015, fresh folder
+20261127-181649-159773. It uses frozen readiness-v3/dbe229ff and fail-fast
+177-case units. Its exact named discovery671e1e92 is recorded, not executed
+acceptance. Use capture_entrance_gates_v3.py after successful fresh build.
+
 November27,18:06UTC: Sub-Zero independent body passes297.9s:247 body/106
 hidden-root samples, maximum native FK/root error0, all72 inputs unchanged.
 Flight is sole heavy job/session32059; no world/ejection acceptance yet.

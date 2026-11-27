@@ -94,12 +94,32 @@ MObj allocations to the completed JumpB−1/+1 rows. Their native material
 pointers match the selected own-model tables. The failed AirF trace stops on
 its first VOICE command and is not used as a material witness.
 
-Prospective resources are supplied at a declared loader boundary on the own
-ROM; this is not evidence of new compiled bindings. Independent full247 body
-clocks/hidden-root playback and actual nominal-world/ejection checks remain
-pending as separate executions after the accepted22-load union. Matched export/fresh-ROM qualification
-also remain pending. Canonical ground72 is unchanged; visual previews do not
-establish live gameplay.
+Independent actual25-body playback then passes297.9s: all247 body clocks and
+106 hidden-root samples, zero packed741 FK/root-TRS error, five real model-part
+events/twelve MObj allocations and two native VOICE NULL-clear paths. The22
+route bank is not repeated. Result6ba64eed and receiptd39c07ba preserve all72.
+
+Independent nominal-world execution passes812.7s:328 actual physics/position
+samples, eight completed jump/ejection paths, no nominal terrain stops and
+minimum floor delta−.584026native against unchanged−2. Actual packed-body FK
+error is0. AIR_B ejection residual.8119154936020309 matches its separately
+audited.8119154936020294 oracle; this is distinct from the same-retained-root
+near-zero join. Maximum exit arithmetic difference is1.07e−14 under the
+unchanged.03 arithmetic/2-native source bounds. Result
+`00d45f9bce48bf98732c587aa0f3c217212e1bf3de14ad6e6aa4d41d219b546b`
+and receipt
+`819294f29247516df26c1d43dfdcf77db209ca6f28c7b3b33302d5da186dafb6`
+preserve source28695, current72 and own112639 ROM;48 real MObj allocations
+execute. No separate initial22 bank is repeated.
+
+These prospective resources are supplied at an explicit loader boundary on the
+old own ROM; no new compiled binding is claimed. RunTurn body playback uses
+pre-callback resource orientation; the earlier phase witness executes19/28 on
+topology/rest data. A focused actual25-body RunTurn→ownRUN scenario remains in
+the forthcoming own-ROM checks. Terrain/map/collision scheduling, GPU output
+and audible devices are bounded or omitted. Matched84 export and fresh-ROM
+qualification remain pending. Canonical ground72 is unchanged; offline visual
+and native witnesses do not establish live gameplay.
 
 The first V3 attempt stopped before scene save at56.0s on historical retention
 metadata type (dict plus list). Its13df helper,604a capture, partial native/body

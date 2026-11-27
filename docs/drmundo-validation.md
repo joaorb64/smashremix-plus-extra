@@ -19,6 +19,21 @@ inventory. Quiet owned events are the first-pass audio placeholder. Source/
 packed timed review, strict mesh/hurt/weapon/floor/joins and matched/fresh native
 qualification remain subsequent gates; the installed250 fighter is preserved.
 
+The targeted exact-Wait follow-up now passes1.3s: both facings atclock1
+request nothing andclock0/−1 request8013E1C8 with nativeRA800D94AC. This closes
+the spy-target limitation; Wait/status loading is still an explicit boundary.
+
+Original source authoring passes48.9s, including save/reload and actual old53
+native reexports. Ignored candidate
+`artifacts/drmundo/taunt-20261127/source-v1/drmundo-taunt.blend` has SHA
+`c06f28c016d802104fb8acde292295cb91fa25416131a7d14b2061a1453ea595`,
+prospective55 Actions/54 clips. All old54 Actions/markers/unused IDs/art/rig,
+old53 native clips and250 installed RAW inputs remain exact. Five upper bones
+carry the free-left flex/head acknowledgment; all local wrist, lower-body,
+pelvis and foot channels remain Idle. Strict241-quarter/5295-face/hurt/weapon
+audit, fitted front/side and full timed source/packed review remain pending.
+No candidate is installed and no live gameplay acceptance is claimed.
+
 ## Air motions — qualified offline
 
 The matched250-file/53-clip/54-Action air package is qualified offline with
