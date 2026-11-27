@@ -127,6 +127,11 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_major_motions'):
             from scripts.drmundo.motion_data import SLOTS as GROUND_MOTIONS
             expected|={'motions_data.asm',*('animations/'+s+'.bin'for s in GROUND_MOTIONS)}
+        if manifest.get('own_air_motions'):
+            from scripts.drmundo.air_stage import outer_guard
+            from scripts.drmundo.air_data import SLOTS as AIR_MOTIONS
+            outer_guard(PACKAGE,manifest)
+            expected|={'air_motions_data.asm',*('animations/'+s+'.bin'for s in AIR_MOTIONS)}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

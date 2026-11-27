@@ -42,7 +42,16 @@ class MundoAirDataTests(unittest.TestCase):
         if not cls.manifest.get('own_air_motions'):raise unittest.SkipTest('Matched ten-clip air source not installed')
 
     def test_complete250_preserves_original239_and_all_physical_new_resources(self):
-        report=validate(PACKAGE);evidence=outer_guard(PACKAGE,self.manifest);self.assertEqual((len(report['files']),len(self.manifest['animations'])),(250,53));self.assertEqual(len(historical_inventory(PACKAGE,self.manifest)),239);self.assertEqual(sha(PACKAGE/'drmundo.blend'),SOURCE_SHA)
+        evidence=outer_guard(PACKAGE,self.manifest)
+        # report.json is a staged-export receipt, intentionally unmanaged and
+        # absent from installed packages. Build one only in an unchanged
+        # temporary copy; retain the actual installed manifest/hash checks.
+        with duplicate()as stage:
+            names=set(self.manifest['generated_files'])|{'source-manifest.json'}
+            report=dict(self.manifest,files={n:dict(bytes=(stage/n).stat().st_size,sha256=sha(stage/n))for n in names})
+            (stage/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+            report=validate(stage)
+        self.assertEqual((len(report['files']),len(self.manifest['animations'])),(250,53));self.assertEqual(len(historical_inventory(PACKAGE,self.manifest)),239);self.assertEqual(sha(PACKAGE/'drmundo.blend'),SOURCE_SHA)
         parameters=(PACKAGE/'air_motions_data.asm').read_text(encoding='utf-8');self.assertEqual(parameters.count('Character.edit_action_parameters('),11);self.assertNotIn('Character.edit_action(',parameters);self.assertEqual(len(evidence['authoring']['original_native_clips']),43);self.assertEqual(len(evidence['geometry']['new_saved_action_curves']),10)
 
     def test_new_physical_native_clip_corruption_cannot_rehash_into_acceptance(self):

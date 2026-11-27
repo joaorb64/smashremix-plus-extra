@@ -22,7 +22,10 @@ class MundoAttackDataTests(unittest.TestCase):
     def test_installed_A_group_preserves197_baseline_and_native_geometry(self):
         package=Path(__file__).resolve().parents[1]/'extra_characters/DrMundo';m=json.loads((package/'source-manifest.json').read_text())
         if not m.get('own_attacks'):self.skipTest('Reviewed A matched stage not installed')
-        self.assertEqual(len(m['generated_files'])+1,239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223 if m.get('own_combat')else 206);self.assertEqual(len(m['animations']),43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16);guard(package,m)
+        if m.get('own_air_motions'):
+            from scripts.drmundo.air_stage import outer_guard
+            outer_guard(package,m)
+        self.assertEqual(len(m['generated_files'])+1,250 if m.get('own_air_motions')else 239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223 if m.get('own_combat')else 206);self.assertEqual(len(m['animations']),53 if m.get('own_air_motions')else 43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16);guard(package,m)
         self.assertEqual(len(m['attack_authoring']['original_pose_markers']),10);self.assertTrue(m['attack_authoring']['original_ten_actions_and_art_exact'])
 
     def test_enabling_inherited_third_jab_rejects_the_matched_A_stage(self):

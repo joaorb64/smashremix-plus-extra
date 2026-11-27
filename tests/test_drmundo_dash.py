@@ -44,7 +44,10 @@ class MundoDashDataTests(unittest.TestCase):
 
     def test_installed231_preserves_all229_files_35_clips_and36_actions(self):
         manifest=self.installed();guard(PACKAGE,manifest)
-        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(239,43)if manifest.get('own_major_motions')else(231,36))
+        if manifest.get('own_air_motions'):
+            from scripts.drmundo.air_stage import outer_guard
+            outer_guard(PACKAGE,manifest)
+        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(250,53)if manifest.get('own_air_motions')else(239,43)if manifest.get('own_major_motions')else(231,36))
         author=manifest['dash_authoring'];self.assertEqual((len(author['original_native_clips']),len(author['original_pose_markers'])),(35,36))
         for slot,expected in author['original_native_clips'].items():self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),expected)
 

@@ -179,7 +179,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   full traceback retained. Minimal83799 fix validates canonical bytes first,
   then generates only a temporary-copy report; no production/manifest mutation.
   Standard retry132951-337619 started13:29UTC with readinessv2/all26 helpers,
-  all250 RAW inputs and InputDelay checked. Do not edit frozen inputs mid-job.
+  all250 RAW inputs and InputDelay checked. Its117-case data discovery now
+  passes275.203s:55 actual data/62 expected native skips. Append/assembly and
+  captured native/material/resource/heap/boot gates remain pending. Count final
+  native IDs carefully: runtime CLIs include three signature-data duplicates;
+  expected unique55+62 is117, not the unfiltered CLI sum. Inputs stay frozen.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
   launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.

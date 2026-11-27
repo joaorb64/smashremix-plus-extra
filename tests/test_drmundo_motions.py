@@ -24,10 +24,14 @@ class MundoMotionDataTests(unittest.TestCase):
 
     def test_matched239_inventory_preserves231_except_exact5_declared_overlays(self):
         manifest,record=self.installed();author=manifest['motion_authoring']
-        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(239,43))
+        if manifest.get('own_air_motions'):
+            from scripts.drmundo.air_stage import historical_inventory
+            inventory=historical_inventory(PACKAGE,manifest)
+        else:inventory=set(manifest['generated_files'])|{'source-manifest.json'}
+        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(250,53)if manifest.get('own_air_motions')else(239,43))
         self.assertEqual((len(author['baseline231_files']),len(author['original_native_clips']),len(author['original_pose_markers'])),(231,36,37))
         self.assertEqual(set(manifest['declared_original231_changes']),CHANGED_BASELINE)
-        self.assertEqual((set(manifest['generated_files'])|{'source-manifest.json'})-set(author['baseline231_files']),{'motions_data.asm',*('animations/'+s+'.bin'for s in SLOTS)})
+        self.assertEqual(inventory-set(author['baseline231_files']),{'motions_data.asm',*('animations/'+s+'.bin'for s in SLOTS)})
         guard(PACKAGE,manifest)
 
     def test_all36_previous_clips_owned_idle_and_classic_model_stay_exact(self):
@@ -75,7 +79,7 @@ if __name__=='__main__':
     parser.add_argument('--output',type=Path)
     args,rest=parser.parse_known_args();PACKAGE=args.package.resolve()
     manifest=json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))
-    if not manifest.get('own_major_motions')or len(manifest['generated_files'])+1!=239:raise ValueError('Direct six-data gate requires the actual239-file stage; no baseline skips')
+    if not manifest.get('own_major_motions')or len(manifest['generated_files'])+1!=(250 if manifest.get('own_air_motions')else 239):raise ValueError('Direct six-data gate requires actual239 or reviewed250-file stage; no baseline skips')
     if args.output and args.output.exists():raise FileExistsError('Preserve earlier preinstall data receipt')
     result=unittest.main(argv=[sys.argv[0],*rest],exit=False).result
     passed=result.wasSuccessful()and result.testsRun==6 and not result.skipped

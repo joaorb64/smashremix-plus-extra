@@ -11,6 +11,19 @@ Install/repeat take181.4s (22.4s install,156.3s repeat). Durable proof:
 Repeated stage: `artifacts/drmundo/exports/20261127-131724-379873/package`.
 The fresh117-check ROM/resource/heap/boot qualification remains pending.
 
+Fresh capture `artifacts/drmundo/builds/20261127-132951-337619` passes its full
+unit discovery in275.203s:117 collected,55 actual data checks passed and62
+expected native-only skips. Append/assembly and the62 captured-native checks
+are still pending. The first132323-308305 attempt stopped before append on one
+fixture error: the positive air data case expected unmanaged `report.json` in
+the installed package. Its other54 data checks passed; full traceback is kept
+in that capture's `unit.stderr.log`. Corrected fixture SHA
+`83799a669a17aa4f6e098c3f41f2a564a4a912be31e866fc1872ea75340d3f0a`
+first validates actual canonical bytes, then constructs only a temporary report
+from an unchanged temporary package copy. No canonical file, source manifest,
+outer guard, animation or runtime was modified. All six focused controls and
+all seven legacy conditional inventory fixtures now execute successfully.
+
 The first strict250-file/53-clip air stage passes at
 `artifacts/drmundo/exports/20261127-130110-583124/package`.
 The coordinator's single-lease capture takes375.6 seconds: actual visual-proof
