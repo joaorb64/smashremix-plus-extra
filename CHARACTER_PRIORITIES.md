@@ -77,7 +77,14 @@ The user likes the character as he is. Preserve what is working.
   endpoint, with two timed GIFs. All97 canonical files and65 original Actions
   remain exact. It is an uninstalled thin-ribbon prop study; steep-crest foot
   contact, final staging/native camera and separate-resource runtime work remain
-  open. See [entrance study and previews](extra_characters/Skellington/ENTRANCE_STUDY.md).
+  open. A further uninstalled v3 study now fixes the measured crest contact:
+  exact leg IK and actual boot/surface support preserve all65Actions/97protected
+  files, with negligible source residual and packed boot/hill clearance within
+  the unchanged2native limit. All52 rendered frames/two GIFs and61-frame native
+  body proof pass. A separate prop-buffer lifecycle prototype passes; native
+  resource binding, display integration and camera staging remain subsequent
+  gates. A diagonal option is being studied separately. See
+  [entrance study and previews](extra_characters/Skellington/ENTRANCE_STUDY.md).
 - [x] **Check the current voice source.** The recorded attack, hurt, and KO
   clips are from *Kingdom Hearts* on PS2. The "Jack Skellington!" name call is
   synthetic Windows speech using Microsoft Mark. These are the sources recorded

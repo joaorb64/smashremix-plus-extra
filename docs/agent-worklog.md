@@ -16,6 +16,16 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   separate prop residency. Source/native/render gates before any installation.
   See current ENTRANCE_STUDY.md and v2 source572bc96e; canonical9da84acf exact.
   Parent owns shared notes, heavy jobs, review and commits. No descendants.
+  V3 sourcee94c193c passes65oldActions/97protectedfiles; sourceboot residual
+  2.616e-7m/positive.29987mmclearance with no pelvis shift. All26contacts and
+  52fullsourcePNGs/two encodedGIFs reviewed. Native3502tri/61frame proof passes
+  vertex1.596633/floor-0.831751; actual quantized boot/toptri contact>=-0.901129
+  afterdefaultSize, zero unsupportedvertices. Prop prototype39744positions/
+  620Bcode/4136Bperactor passes, with residentbase/allocation/GPU/TopN/callerstate
+  explicitfutureboundaries. Source-only checkpoint now; working package intact.
+  Separate v4-diagonal author is ready (60degree matched actor+prop turn fading
+  42–54, exact ENTRY60), queued after SubZero native grabportable job. Release
+  optional packed-render hardening only after this v3 checkpoint is saved.
 - `/root/mundo` owns Sub-Zero grabs/throws after combat checkpoint e77e9d5.
   Source checkpoint228d8ec, candidate392b7e6c preserves39 prior files/16Actions/
   16clips/body/profile/ice/Slide/recovery. All15 full GIFs/frame sheets/encoded
@@ -36,7 +46,12 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   35clips/1888source-cloud rows(max1.000718native<2)/unchangedcontact+floor gates.
   Native60sample anchor-v1 passes2.9sec, grip9.35699e-5native/up-axis1.0; original29
   matrix construction explicit source boundary. Source-only checkpoint now;
-  compiled35clip ROM/fullcallback+Freeze audits/portable62 remain pending.
+  Sourcecheckpoint89a57c3 is saved. Capture003155-541397 initially69/70passes:
+  onlywrong Scorpion-specific wrist-negative expectation fails (SubZero up-dot
+  .0376263, sideways). Original4cb7fixture/logs preserved. Corrected60dc fixture
+  passes70/70 and38resources/39bindings/Freeze/bodyHUD/boot on same ROM7a6f287e.
+  All61packedframes/fourpackedGIFs nowreviewed alongside source4movies. Native
+  cache/runtime/source unchanged; canonical-only62repeat is currentlyrunning.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
   remains queued. The separate Cú visual task returned ownership at a90c94b.

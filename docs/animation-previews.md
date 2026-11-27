@@ -430,3 +430,7 @@ effects or physics. Its contact sheet and provenance JSON are saved beside
 the GIF. Character-specific rendering helpers should continue to handle native
 binary playback and display-part visibility where those differ from a saved
 humanoid Action.
+
+## Skellington refined curled-hill study
+
+The uninstalled v3 [side](../artifacts/skellington/curled-hill-study-20261126/v3/curled-hill-side.gif) and [angled](../artifacts/skellington/curled-hill-study-20261126/v3/curled-hill-three-quarter.gif) movies preserve the working fighter and all65 original Actions. All52 source frames/two encoded GIFs were reviewed. Actual boot/surface contact,61-frame decoded-body parity and a separate assembled prop-buffer prototype pass. These are original-prop/source studies with preview floor/spawn guides; native resource/display/camera integration remains pending. Front projection foreshortens the curl, so a separate diagonal-staging option follows. The original v2 study remains preserved.

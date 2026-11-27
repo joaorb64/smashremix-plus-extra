@@ -22,6 +22,7 @@ SOURCE=PACKAGE/'skellington.blend'
 DURATION=60
 ARRIVAL=46
 HIDE=54
+PROP_CLEAR_MODE=0xD9FDFFFF  # historical v2: lighting only; refinement clears culling too
 CONTROL=((0,0),(.20,.03),(.40,.10),(.60,.22),(.80,.38),(1,.60),(1.12,.85),
          (1.10,1.07),(.95,1.25),(.70,1.33),(.47,1.24),(.37,1.05),(.43,.89),
          (.60,.84),(.72,.92),(.70,1.05),(.60,1.10))
@@ -115,7 +116,7 @@ def native_prop(folder):
             xyz=runtime_xyz(points[vertex]);data.extend(struct.pack('>hhhHhhBBBB',*xyz,0,0,0,*colors[color]));vertex_keys.append(vertex)
     vertex_bytes=len(data)-64;display=len(data);fields={8:display}
     def command(a,b=0):data.extend(struct.pack('>II',a,b))
-    command(0xE7000000);command(0xD7000000);command(0xD9FDFFFF,5);command(0xFCFFFFFF,0xFFFE793C)
+    command(0xE7000000);command(0xD7000000);command(PROP_CLEAR_MODE,5);command(0xFCFFFFFF,0xFFFE793C)
     for (keys,triangles),address in zip(batches,batch_addresses):
         count=len(keys);fields[len(data)+4]=address;command(0x01000000|count<<12|count<<1,address//4)
         for a,b,c in triangles:command(0x05000000|a*2<<16|b*2<<8|c*2)
@@ -166,7 +167,7 @@ def prepare(a):
     print(json.dumps(dict(output=str(folder),native_prop_bytes=report['bytes'],source_unchanged=True,duration=DURATION)))
 
 
-def author(a):
+def author(a, *, support_solver=None):
     import bpy
     from mathutils import Matrix,Vector
     from scripts.skellington.import_animation_return import action_fingerprint,asset_fingerprints
@@ -207,7 +208,7 @@ def author(a):
         # only this permitted body translation receives the scenic path.
         y,z,slope=at_arc(frame,body_arc(frame));root=rig.pose.bones['pelvis'];root.matrix=Matrix.Translation((0,y,z))@root.matrix;bpy.context.view_layer.update()
         feet={}
-        for side in 'LR':
+        for side in (() if support_solver else 'LR'):
             foot=rig.pose.bones['foot.'+side];oldhead=foot.head.copy();world=[foot.matrix@v for v in foot_clouds[side]]
             lift=max(0,min(v.z for v in world)-z);distance=body_arc(frame)+oldhead.y-y
             fy,fz,angle=at_arc(frame,distance);normal=Vector((0,-math.sin(angle),math.cos(angle)))
@@ -221,6 +222,8 @@ def author(a):
             bpy.context.view_layer.update();actual=[foot.matrix@v for v in foot_clouds[side]]
             feet[side]=dict(head=tuple(foot.head),sole_z=min(v.z for v in actual),surface_z=fz,source_swing_lift=lift,
                 tangent_plane_minimum=min((v-Vector((0,fy,fz))).dot(normal) for v in actual),target_error=(foot.head-target).length)
+        if support_solver is not None:
+            feet=support_solver(rig,body,frame,foot_clouds,y,z)
         if frame==DURATION:apply_pose(rig,final)
         bpy.context.view_layer.update();savedposes.append(copy_pose(rig));samples.append(dict(frame=frame,body_arc=body_arc(frame),path=(y,z),feet=feet))
     for frame,pose in enumerate(savedposes):
@@ -319,7 +322,7 @@ def audit_saved_study(folder,manifest,report,rig,hill):
     (folder/'saved-source-audit.json').write_text(json.dumps(result,indent=2)+'\n');return result
 
 
-def render(a):
+def render(a, *, packed_prepare=None):
     import bpy
     from mathutils import Vector
     from scripts.skellington.render_preview import split_preview_heads,prepare_materials
@@ -328,10 +331,11 @@ def render(a):
     if sha(candidate)!=report['candidate_sha256']:raise ValueError('Candidate differs')
     bpy.ops.wm.open_mainfile(filepath=str(candidate),load_ui=False);scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig'];hill=bpy.data.objects['OriginalCurledHillStudy']
     audit_saved_study(folder,manifest,report,rig,hill)
+    packed_pose=packed_prepare(rig,folder,manifest) if packed_prepare else None
     split_preview_heads();prepare_materials()
     for o in scene.objects:
         if o.get('skellington_role'):o.hide_render=True
-    scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=4;scene.render.threads_mode='FIXED';scene.render.threads=2
+    scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=4;scene.cycles.use_denoising=False;scene.cycles.max_bounces=1;scene.render.threads_mode='FIXED';scene.render.threads=2
     scene.render.resolution_x=480;scene.render.resolution_y=420;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False;scene.view_settings.view_transform='Standard'
     scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.055,.07,.10,1)
@@ -350,7 +354,7 @@ def render(a):
     guide_material=material.copy();guide_material.name='Spawn guide ONLY';guide_material.node_tree.nodes.get('Emission').inputs['Color'].default_value=(.34,.24,.10,1)
     guide_mesh.materials.append(guide_material);guide.hide_render=True
     prop_collection=hill.users_collection[0]
-    output=folder/'review';output.mkdir(exist_ok=True);records=[]
+    output=folder/getattr(a,'review_name','review');output.mkdir(exist_ok=True);records=[]
     def corners():
         graph=bpy.context.evaluated_depsgraph_get();points=[]
         for obj in scene.objects:
@@ -366,13 +370,19 @@ def render(a):
         return direction,target,max(highh-lowh,(highv-lowv)*480/420)*1.12
     def save(label,frame,view,frame_spec):
         scene.frame_set(frame);hill.hide_render=label=='source' or frame>=HIDE
+        if label!='source' and packed_pose:packed_pose.set(frame)
         # Collection visibility is not animated, so Blender cannot override
         # source-only isolation when it evaluates the object's visibility Action.
         prop_collection.hide_render=label=='source';guide.hide_render=label=='source'
         direction,target,scale=frame_spec
         camera.location=target+direction*8;camera.rotation_euler=(target-camera.location).to_track_quat('-Z','Y').to_euler();camera.data.ortho_scale=scale
+        from bpy_extras.object_utils import world_to_camera_view
+        bpy.context.view_layer.update()
+        projected=[world_to_camera_view(scene,camera,p) for p in corners()]
+        margin=min(min(p.x*480,(1-p.x)*480,p.y*420,(1-p.y)*420) for p in projected)
+        if margin<2:raise ValueError(f'Actual study framing clips geometry at {label}/{view}/{frame}: {margin}px')
         path=output/f'{label}-{view}-{frame:03}.png';scene.render.filepath=str(path);bpy.ops.render.render(write_still=True)
-        records.append(dict(clip=label,frame=frame,view=view,path=str(path)))
+        records.append(dict(clip=label,frame=frame,view=view,path=str(path),sha256=sha(path),minimum_framing_margin_px=margin))
     rig.animation_data.action=bpy.data.actions['SKELLINGTON_IDLE'];rig.animation_data.action_slot=rig.animation_data.action.slots[0]
     scene.frame_set(0);hill.hide_render=True;source_points=corners()
     for view in ('front','side'):
@@ -381,9 +391,11 @@ def render(a):
     guide.hide_render=False
     points=[]
     for frame in range(0,DURATION+1,2):
-        scene.frame_set(frame);hill.hide_render=frame>=HIDE;points.extend(corners())
+        scene.frame_set(frame)
+        if packed_pose:packed_pose.set(frame)
+        hill.hide_render=frame>=HIDE;points.extend(corners())
     for view in ('front','side','three-quarter'):
-        frames=(0,30,60) if a.contacts_only or view=='front' else range(0,DURATION+1,a.step)
+        frames=getattr(a,'contact_frames',(0,30,60)) if a.contacts_only or view=='front' else range(0,DURATION+1,a.step)
         for frame in frames:
             save('hill-study',frame,view,framing(points,view))
     verify(manifest)
@@ -391,12 +403,13 @@ def render(a):
     (output/'preview.json').write_text(json.dumps(dict(records=records,candidate_sha256=sha(candidate),source_unchanged=True,
         fixed_camera_across_timeline=True,source_fps=60,step=a.step,contacts_only=a.contacts_only,
         shading='source-palette approximation, not game/film footage',temporary_floor_not_engine_collision=True,
-        spawn_cross_preview_guide_only=True),indent=2)+'\n')
+        spawn_cross_preview_guide_only=True,mode='decoded native body and prop' if packed_pose else 'saved source',
+        native_pose_proof=packed_pose.report() if packed_pose else None),indent=2)+'\n')
 
 
 def assemble(a):
     from PIL import Image,ImageDraw,ImageFont
-    folder=a.output_dir.resolve();preview=json.loads((folder/'review/preview.json').read_text())
+    folder=a.output_dir.resolve();preview=json.loads((folder/getattr(a,'review_name','review')/'preview.json').read_text())
     if preview['contacts_only']:raise ValueError('Full motion required')
     font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',18);results={}
     for view in ('side','three-quarter'):
