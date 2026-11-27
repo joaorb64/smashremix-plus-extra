@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,16:20UTC: rolling pool has two workers and no descendants.
+November27,16:28UTC: rolling pool has two workers and no descendants.
 `/root/gengar` has qualified Scorpion stock/HUD and immediately owns entrance
 preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns
 shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
@@ -53,6 +53,12 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   during E0 update30. Exact first report/exception preserves29 completed body
   clocks and actual E0/E1 starts91/E2/E3 endings31. Worker1 owns a minimal
   fixture-boundary diagnosis; qualified177/184 source/helpers remain exact.
+  V2ede764 adds only a guarded controller-rumble IO boundary, preserving actual
+  opcode/port selection; it reaches E0-to-E2 at update90, then stops on a Python
+  saved-callback name collision. Separate V36e4543 fixes only that identifier:
+  right-facing E0/E2/Idle completes120 updates, but left initializer faults at
+  PC80470d34/address06400635. All negatives and the right120 positive bank are
+  preserved; worker1 is tracing the left dispatch before a targeted repair.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -93,7 +99,16 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   verified bad/good controls and measured secant/bisection on actual native
   floor2.5+2. Only key2 changes, original targets/orientations and all other
   keys remain fixed. Select the actually evaluated feasible largest hipZ,
-  then require complete45-quarter/495-region strict acceptance; no save yet.
+  then require complete45-quarter/495-region strict acceptance. It now passes
+  19.4s: exactly8 scalar evaluations, selected hipZ-.06918930365177783,
+  bodyf2b51d11, all45 quarters/495 regions and zero violations. Source/native
+  floor minima-1.890988/-1.973968, max evaluated1.222396, target/orientation/
+  other-key/source53/canonical72 protections exact. New V3 derivative is now
+  authorized for only light/heavy landings plus AIR_B's fractional forearm key,
+  reusing measured accepted constructions without another scalar search.
+  Keep all43 old and seven other new source Actions/BINs exact; preserve AIR_B
+  native BIN, original targets,22 joins and both older scenes after save/reload.
+  Full unchanged41b49 audit precedes any source/packed preview or installation.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
