@@ -15,19 +15,29 @@ TITLES=dict(WALK_SLOW='Slow walk: heavy shuffle',WALK_MEDIUM='Medium walk: heavy
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def assemble(study,mode,view,manifest_path=None):
-    author=json.loads((study/'authoring.json').read_text());font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',14);outputs=[]
-    family=json.loads(manifest_path.read_text())if manifest_path else None
-    if family and family.get('sequence')!='all':raise ValueError('Only a complete all-seven family manifest may be partitioned')
-    for slot in SLOTS:
+def assemble(study,mode,view,manifest_path=None,selected_slot=None):
+    author=json.loads((study/'authoring.json').read_text(encoding='utf-8'));font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',14);outputs=[]
+    family=json.loads(manifest_path.read_text(encoding='utf-8'))if manifest_path else None
+    if family and family.get('sequence')!='all'and(not selected_slot or family.get('sequence')!=selected_slot):
+        raise ValueError('Use a complete family manifest, or --slot with that exact single-clip manifest')
+    slots=(selected_slot,)if selected_slot else SLOTS
+    summary=study/f'verified-{mode}-{view}-{selected_slot.lower()+"-"if selected_slot else""}motion-gifs.json'
+    targets=[summary]
+    for slot in slots:
+        stem=f'{mode}-{slot.lower()}-{view}'
+        targets.extend(study/(stem+ending)for ending in('.gif','.json','-raw-all-frames.png','-encoded-all-frames.png'))
+    if any(path.exists()for path in targets):raise FileExistsError('Preserve existing motion GIFs/receipts; use a fresh output study')
+    for slot in slots:
         row=author['motion_tuning'][slot];name=f'{mode}-full-{slot}'+(f'-{view}'if mode=='native'else'')
-        path=manifest_path or study/name/'preview-manifest.json';manifest=family or json.loads(path.read_text());end=row['duration_ticks']
+        path=manifest_path or study/name/'preview-manifest.json';manifest=family or json.loads(path.read_text(encoding='utf-8'));end=row['duration_ticks']
         if manifest['view']!=view:raise ValueError('GIF view label differs from the actual camera')
-        if family:
+        if family and family.get('sequence')=='all':
             records=[dict(r,frame=r['source_frame'],sequence_tick=r['source_frame'],family_manifest_frame=r['frame'])for r in manifest['records']if r['slot']==slot]
             if [r['frame']for r in records]!=list(range(end+1)):raise ValueError('All native ticks of the selected clip are required')
         else:records=manifest['records']
         ticks=[r['frame']for r in records]
+        if selected_slot and(ticks!=list(range(end+1))or any(r.get('slot',slot)!=slot for r in records)):
+            raise ValueError('The selected complete single clip must contain every native tick and no other slot')
         if manifest['source_sha256']!=author['candidate_sha256']or not manifest['native_world_motion_omitted']or manifest['source_fps']!=60 or ticks[0]!=0 or ticks[-1]!=end or ticks!=sorted(set(ticks)):
             raise ValueError('Complete accepted actual-time source/native manifest required: '+slot)
         # The loop endpoint is a proof sample equal to frame0. Displaying it
@@ -66,10 +76,10 @@ def assemble(study,mode,view,manifest_path=None):
             finite_terminal_tick_count=0 if row['loop']else 1,editorial_terminal_hold=False,exact_10ms_visual_timeline=True,native_world_movement_omitted=True,game_footage=False,
             view_heading='Source and native side projections have opposite horizontal headings'if view=='side'else'Front projection')
         output.with_suffix('.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');outputs.append(receipt)
-    (study/f'verified-{mode}-{view}-motion-gifs.json').write_text(json.dumps(dict(outputs=outputs),indent=2)+'\n',encoding='utf-8')
+    summary.write_text(json.dumps(dict(outputs=outputs),indent=2)+'\n',encoding='utf-8')
     return [r['output']for r in outputs]
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--mode',choices=('source','native'),required=True);p.add_argument('--view',choices=('front','side'),default='side');p.add_argument('--manifest',type=Path)
-    a=p.parse_args();print(json.dumps(assemble(a.study_dir.resolve(),a.mode,a.view,a.manifest.resolve()if a.manifest else None)))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--mode',choices=('source','native'),required=True);p.add_argument('--view',choices=('front','side'),default='side');p.add_argument('--manifest',type=Path);p.add_argument('--slot',choices=SLOTS)
+    a=p.parse_args();print(json.dumps(assemble(a.study_dir.resolve(),a.mode,a.view,a.manifest.resolve()if a.manifest else None,a.slot)))

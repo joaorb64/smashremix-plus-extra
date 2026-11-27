@@ -28,14 +28,33 @@ def angle(a,b):
 def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing coordinator lease')
     p=argparse.ArgumentParser();p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True)
+    p.add_argument('--bridge-study-dir',type=Path,help='Explicit earlier four-Walk/Turn preview source; never needed for routine export')
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);prior=a.study_dir.resolve();folder=a.output_dir.resolve()
     if folder.exists():raise FileExistsError('Preserve rejected source candidates')
-    report=json.loads((prior/'authoring.json').read_text());source=Path(report['candidate']);proof=json.loads(a.audit.read_text())
+    report=json.loads((prior/'authoring.json').read_text(encoding='utf-8'));source=Path(report['candidate']);proof=json.loads(a.audit.read_text(encoding='utf-8'))
     if sha(source)!=proof['source_sha256']or proof['source_saved']or not proof['all_best_below_2_native']or not proof['rows']:raise ValueError('Exact read-only same-cell proposals required')
     if any(sha(PACKAGE/n)!=h for n,h in report['baseline231_files'].items()):raise ValueError('Old231 inputs changed')
-    bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);rig=bpy.data.objects['HumanoidRig'];before=snapshot();profile=json.loads((PACKAGE/'profile.json').read_text());manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    bridge_snapshot=None;bridge={}
+    def fingerprint(slot,contents,action):
+        return dict(action=action,curves_sha256=hashlib.sha256(json.dumps(contents['actions'][action],sort_keys=True).encode('utf-8')).hexdigest(),
+            markers_sha256=hashlib.sha256(json.dumps([[m.name,m.frame]for m in bpy.data.actions[action].pose_markers]).encode('utf-8')).hexdigest())
+    if a.bridge_study_dir:
+        bridge_dir=a.bridge_study_dir.resolve();earlier=json.loads((bridge_dir/'authoring.json').read_text(encoding='utf-8'));bridge_source=Path(earlier['candidate'])
+        if sha(bridge_source)!=earlier['candidate_sha256']or earlier['baseline231_files']!=report['baseline231_files']:raise ValueError('Exact earlier preview source/baseline required')
+        bpy.ops.wm.open_mainfile(filepath=str(bridge_source),load_ui=False);bridge_snapshot=snapshot();four={}
+        for slot in('WALK_SLOW','WALK_MEDIUM','WALK_FAST','TURN'):
+            if earlier['motion_tuning'][slot]!=report['motion_tuning'][slot]:raise ValueError('Retained preview native tuning differs: '+slot)
+            four[slot]=dict(**fingerprint(slot,bridge_snapshot,report['motion_tuning'][slot]['action_name']),native_sha256=sha(bridge_dir/'animations'/f'{slot}.bin'))
+        bridge=dict(reference_source_sha256=sha(bridge_source),protected_four=four,original_camera_and_source_provenance_retained=True,no_cross_candidate_camera_equality_claim=True)
+    bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);rig=bpy.data.objects['HumanoidRig'];before=snapshot();profile=json.loads((PACKAGE/'profile.json').read_text(encoding='utf-8'));manifest=json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))
+    if bridge_snapshot is not None:
+        protected=copy.deepcopy(bridge_snapshot)
+        for slot in('DASH','RUN','RUN_BRAKE'):del protected['actions']['DRMUNDO_'+slot]
+        if compare(protected,before):raise ValueError('Earlier protected41 Actions/art/rig changed')
+        bridge['source_41_protected_actions_art_and_rig_exact']=True
+        bridge['retained_run_preview']=dict(**fingerprint('RUN',before,report['motion_tuning']['RUN']['action_name']),reference_source_sha256=sha(source),native_sha256=sha(prior/'animations/RUN.bin'))
     if len(before['actions'])!=44:raise ValueError('Preserve original37 and seven proposed Actions')
-    bindings=json.loads((PACKAGE/'animation_sources.json').read_text())['bindings'];all_bindings=dict(bindings,**{s:dict(action=r['action_name'],loop=r['loop'])for s,r in report['motion_tuning'].items()})
+    bindings=json.loads((PACKAGE/'animation_sources.json').read_text(encoding='utf-8'))['bindings'];all_bindings=dict(bindings,**{s:dict(action=r['action_name'],loop=r['loop'])for s,r in report['motion_tuning'].items()})
     native={}
     def exported(slot):
         row=all_bindings[slot];data,unused=export_action(profile,rig,bpy.data.actions[row['action']],loop=row['loop'])
@@ -46,6 +65,10 @@ def main():
         data=exported(slot);expected=(prior/'animations'/f'{slot}.bin').read_bytes()if slot in report['motion_tuning']else(PACKAGE/'animations'/f'{slot}.bin').read_bytes()
         if data!=expected:raise ValueError('Reference43-clip source/native mismatch: '+slot)
         native[slot]=data
+    if bridge:
+        for slot,expected in bridge['protected_four'].items():
+            current=dict(**fingerprint(slot,before,expected['action']),native_sha256=hashlib.sha256(native[slot]).hexdigest())
+            if current!=expected:raise ValueError('Earlier source/marker/native preview identity differs: '+slot)
     allowed={};changes=[]
     for row in proof['rows']:
         if not row['handled']or row['joint']not in(6,12)or row['slot']not in report['motion_tuning']:raise ValueError('Only diagnosed new hand cells permitted')
@@ -78,7 +101,12 @@ def main():
         if differences:raise ValueError('Preserved old37Actions/art/rig or another new curve changed: '+json.dumps(differences))
         for slot,expected_bytes in native.items():
             if exported(slot)!=expected_bytes:raise ValueError('Same-cell correction changed native bytes: '+slot)
+        if bridge:
+            for slot,expected in {**bridge['protected_four'],'RUN':bridge['retained_run_preview']}.items():
+                current=fingerprint(slot,after,expected['action'])
+                if any(current[key]!=expected[key]for key in current):raise ValueError('Saved retained preview Action/markers differ: '+slot)
     check();refinement=dict(reference_candidate_sha256=sha(source),audit_sha256=sha(a.audit),changes=changes,all43_native_clips_exact=True,old37_actions_exact=True,other_new_key_values_and_interpolations_exact=True)
+    if bridge:refinement['preview_identity_bridge']=bridge
     metadata=json.loads(bpy.context.scene['drmundo_motion_authoring']);metadata['same_native_cell_source_hand_refinement']=refinement;bpy.context.scene['drmundo_motion_authoring']=json.dumps(metadata)
     rig.animation_data.action=None
     for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)

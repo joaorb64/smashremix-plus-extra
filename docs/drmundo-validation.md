@@ -1,6 +1,6 @@
 # Dr. Mundo validation
 
-## Seven ground motions - audited source study, Run refinement pending
+## Seven ground motions - refined source audited, full preview pending
 
 The installed offline-qualified dash baseline below remains unchanged: 231
 matched files, 36 owned clips and 37 source Actions, including byte-exact IDLE
@@ -36,7 +36,7 @@ the same native cells, preserving all43 candidate BINs and all37 old Actions.
 V3 RAW source is
 `1b9be532bf73e52fb94b8015bdafc8219e0d1dfad7225e90d7d7c2e6c7322042`.
 
-The full unchanged geometry audit now passes all342 integer poses,1347 quarter
+The V3 baseline geometry audit passes all342 integer poses,1347 quarter
 samples and3762 hurtbox rows, including Turn. Actual5295 faces and104 held
 cleaver faces are checked. Maximum default-size source/native vertex error is
 1.921400, support-sole error .413142, body/boot floor deltas -1.470684/-1.497782,
@@ -62,18 +62,19 @@ reset/FigaTree load and all25 body players overwrite both equivalent old Euler
 charts and poisoned values without tweening; Run starts at0 with speed75.
 Resource selection/allocation, DObj/AObj construction and graphics-cache work
 remain explicit prototype service boundaries. This is prospective evidence;
-the new seven resources are not installed or compiled in the current ROM.
+the prototype uses the V3 payload, not final V9. A new V9-payload run and actual
+own compiled-resource/status/physics qualification are still required. The new
+seven resources are not installed or compiled in the current ROM.
 
 The coordinator reviewed all98 source and98 actual-packed front/side contact
 PNGs, all342 full source PNGs and all seven encoded source GIFs. The packed
 contacts retain actual5295 faces/16 RGBA16 tiles, cleaver/grip and a fixed family
 camera. Source and packed side projections have opposite horizontal headings,
-explicitly labeled. Full packed342 movies are deferred: the Run family still
-reads too restrained, with little visible recovery behind the large boots and
-a nearly rigid carry. A fresh reversible Run/Dash/Brake-only refinement will
-increase readable lean/alternating carry and airborne boot recovery under the
-same anatomy, plants, geometry and native20/75 limits. Four Walk/Turn Actions
-and BINs, all37 old Actions/36 old clips and baseline231 files stay protected.
+explicitly labeled. Baseline Run read too restrained, with little visible
+recovery behind the large boots and a nearly rigid carry. Full packed342 movies
+were deferred for the bounded Run/Dash/Brake-only refinement below. Four
+Walk/Turn Actions and BINs, all37 old Actions/36 old clips and baseline231 files
+remain protected throughout.
 
 Reviewed baseline source movies are `v3/source-{walk_slow,walk_medium,walk_fast,
 dash,run,run_brake,turn}-side.gif`, with raw/encoded all-frame boards and JSON
@@ -84,6 +85,55 @@ completed coordinator encoding; there was no independent pre-encode binary-SHA
 archive, so prior byte equality is not claimed. Current encoded pixels/timing
 against that immutable manifest are authoritative. Current hashes are preserved
 in `post-duplicate-encode-current-hashes.json`; no further baseline overwrites.
+
+The Run-family followup preserves native20/75, model root0, periodic .075m hip
+bound and exact whole-boot plants4..5/14..15. It adds .14rad forward lean,
+alternating torso/contralateral carry and controlled airborne recovery; this is
+original acting, not a source-game animation import. Failed attempts remain:
+V5 passed authoring but failed fractional Dash1.25 floor (boot -2.420730/body
+-2.380745); V6's heel-only pitch limiter fixed that early floor but failed
+Dash5 left calf/boot box (native9.558136/source9.484617 outside). V7 stopped
+before saving because a pitch-branch local shadowed the IK pole sign; no
+geometry gate ran. Exact failed helpers/logs are retained in
+`run-readability-author-audit-attempt-v1` through `-v3`.
+
+V8 source `1e93227d338d6b0e75058e63d1339b6c68048d86579f2d8619e02e0cc7c912f7`
+jointly fits unsupported lift/pitch using actual calf/boot clouds, unchanged
+engine21/26 boxes and heel clearance. It preserves every planted target and
+orientation, searches from the requested85degree shell toward the known65degree
+shell, and uses positive construction reserves rather than resizing boxes or
+moving the floor. The full audit reaches Brake20 before a source/native
+hand.R error2.319252 stops it. A complete342-pose cell sweep finds only that
+leaf-hand outlier; its best same-cell proposal is1.128959. The coordinator then
+reviews all20 decoded Run GIF frames/21 RAW proof frames as an unqualified
+diagnostic: lean/carry/recovery improvement is acceptable for this pass.
+
+V9 source `605e0feaf6b060c144a74548a68243fd5d99dc5b57cc6b9c21ac9dcf0f12c074`
+changes only Brake20 hand.R by .080758 degrees in the same native cell, with
+all43 V8 BINs byte-exact; the selected minimum-angle correction proves1.823521.
+The full unchanged audit now passes342 integer/1347 quarter poses,3762 hurtbox
+rows, all7 endpoint joins and5 fractional Dash holds. Maximum default-size
+source/native vertex error is1.942638, fixed-link .103333, support sole .413142,
+body/boot floor -1.470684/-1.497782, maximum quarter leg angle .243839rad,
+root carry0 and analytic hip error .205591native with23native periodic travel.
+Minimum actual hurtbox interior margin is1.400382native. Admitted source-key
+airborne lift is at most .025634m and pitch .051057rad under the fixed anatomy;
+all geometry/floor/codec limits remain unchanged. Receipt:
+`v9-source-cell/audit-v1/source-native-motion-audit.json`.
+
+The refiner records exact four Walk/Turn curve, marker and BIN SHA identities
+against V3, plus exact Run identities against V8, and repeats the preserved
+41-Action/art/rig comparison after saving. Those four original V3 movies
+(260 RAW frames) and the accepted V8 Run movie retain their original source and
+camera provenance; cross-candidate camera equality is not claimed. The V9
+front/side changed-family contacts42 frames and all61 new Dash/Brake source
+frames (Dash30, Brake31) with encoded GIFs are reviewed and accepted. The
+complete retained/new source bridge covers342 RAW frames across seven movies:
+V3 four Walk/Turn260, V8 Run21, V9 Dash/Brake61. Explicit curve/marker/BIN,
+GIF/manifest/image and final source-audit identities are captured in
+`artifacts/drmundo/motions-20261127/source-review-bridge-v9.json`.
+Full packed342 movies,
+matched export/install and new-resource native qualification remain pending.
 
 All study artifacts/logs remain under `artifacts/drmundo/motions-20261127/`.
 No matched seven-motion stage or installation has occurred. Native world carry,

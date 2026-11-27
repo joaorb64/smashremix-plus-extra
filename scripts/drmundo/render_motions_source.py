@@ -20,12 +20,15 @@ def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared lease')
     ap=argparse.ArgumentParser();ap.add_argument('--blend',type=Path,required=True);ap.add_argument('--sequence',choices=('contacts','all',*SPECIALS),required=True)
     ap.add_argument('--view',choices=('front','side','three-quarter'),default='side');ap.add_argument('--step',type=int,default=2);ap.add_argument('--output-dir',type=Path,required=True)
+    ap.add_argument('--slots',nargs='+',choices=SPECIALS,help='Explicit subset for contacts/all; camera still fits the complete seven-motion family')
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:]);source=args.blend.resolve();before=hashlib.sha256(source.read_bytes()).hexdigest();bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False)
-    scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig'];report=json.loads((source.parent/'authoring.json').read_text());contract=json.loads(scene['drmundo_motion_original_source_contract'])
+    scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig'];report=json.loads((source.parent/'authoring.json').read_text(encoding='utf-8'));contract=json.loads(scene['drmundo_motion_original_source_contract'])
     if before!=report['candidate_sha256']or compare(contract,snapshot()):raise ValueError('Saved original art/rig/Actions changed')
     if any(hashlib.sha256((ROOT/'extra_characters/DrMundo'/n).read_bytes()).hexdigest()!=h for n,h in report['baseline231_files'].items()):raise ValueError('Canonical source package changed')
     meshes=[o for o in scene.objects if o.type=='MESH'and not o.hide_render]
     specs=report['motion_tuning']
+    selected=[slot for slot in SPECIALS if slot in(args.slots or SPECIALS)]
+    if args.slots and(args.sequence not in('contacts','all')or len(args.slots)!=len(set(args.slots))):raise ValueError('Unique --slots may filter contacts/all only')
     def contacts(slot):
         row=specs[slot];end=row['duration_ticks']
         if slot=='RUN':return [0,2,4,9,14,19,end]
@@ -35,8 +38,8 @@ def main():
         period=row['period'];return sorted({round(v)for v in (0,period/4,period/2,3*period/4,period,end/2,end)})
     if args.sequence=='all':
         if args.step!=1:raise ValueError('The full family manifest preserves every native tick')
-        timeline=[(slot,t)for slot in SLOTS for t in range(specs[slot]['duration_ticks']+1)]
-    else:timeline=[(slot,t)for slot in SLOTS for t in contacts(slot)]if args.sequence=='contacts'else[(args.sequence,t)for t in range(specs[args.sequence]['duration_ticks']+1)]
+        timeline=[(slot,t)for slot in selected for t in range(specs[slot]['duration_ticks']+1)]
+    else:timeline=[(slot,t)for slot in selected for t in contacts(slot)]if args.sequence=='contacts'else[(args.sequence,t)for t in range(specs[args.sequence]['duration_ticks']+1)]
     indices=list(range(0,len(timeline),1 if args.sequence=='contacts'else args.step))
     if indices[-1]!=len(timeline)-1:indices.append(len(timeline)-1)
     def pose_pair(slot,tick):
@@ -85,7 +88,7 @@ def main():
         if max(abs(a-b)for a,b in zip(before_projection['bounds'],after_projection['bounds']))>1e-5:raise ValueError('Render changed evaluated source pose bounds')
     if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise ValueError('Source preview changed saved scene')
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(dict(source=str(source),source_sha256=before,source_fps=60,view=args.view,sequence=args.sequence,records=records,
-        source_saved=False,native_world_motion_omitted=True,source_game_motion_supplied=False,fixed_camera_over_complete_source_sequence=True,minimum_evaluated_vertex_margin_pixels=min(r['projection_after']['margin_pixels']for r in records),
+        selected_slots=selected if args.sequence in('contacts','all')else[args.sequence],source_saved=False,native_world_motion_omitted=True,source_game_motion_supplied=False,fixed_camera_over_complete_source_sequence=True,minimum_evaluated_vertex_margin_pixels=min(r['projection_after']['margin_pixels']for r in records),
         meaning='Original heavy classic-Mundo ground motions: source actor only. Native world physics and exact movement command scripts remain external and are omitted; three walk beat-pairs per retained native loop, one Run beat-pair with original footsteps4/14. No armor/healing/new effects or gameplay acceptance claim.'),indent=2)+'\n');print(json.dumps(dict(images=len(records),source_sha256=before)))
 
 
