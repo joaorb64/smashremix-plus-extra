@@ -1,5 +1,62 @@
 # Dr. Mundo validation
 
+## Seven ground motions — source study, installation pending
+
+The qualified installed baseline below stays unchanged: 231 matched files,
+36 owned clips and 37 source Actions, including byte-exact owned IDLE
+`2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de`.
+The new study covers three walks, Dash startup, Run, RunBrake and Turn.
+Classic 5295-face body, calibrated profile, 159-bank/214-route, all eleven
+hurtboxes, cleavers, voices and existing kit remain protected.
+
+Own-ROM `artifacts/drmundo/motions-20261127/reference-v1/` measures native
+walk loops85/95/64, finite Dash29, Run20 loop, Brake30 and Turn12. Its actual
+12 speed traces, 72 walk-phase cases and 26 Turn samples find walking speeds
+3.2/12.8/22.4 at representative sticks10/40/70 and Run75. Dash starts80 and
+decelerates by6 from tick7; Brake decelerates2.25/tick. Turn consumes its native
+facing/velocity flag once at4. `playback-v1/phase.json` executes all25 inherited
+nodes for one complete loop of each walk and Run: every rate is1x; each old
+loop has one two-foot beat pair. These are Mundo's measured values, not copied
+character defaults.
+
+V1 source `88e3a1c47c465731383db7dbb1c4a51d4d7fd8e67924a0d8babaee654211f671`
+preserves every old Action, clip and matched file but fails the first strict
+shin/boot hurtbox pose. Four retained boot diagnostics reject simple deep-crouch,
+large boot-rotation and knee-plane-only repairs. No source contacts were rendered.
+All failed scenes, executed helpers and logs remain under
+`artifacts/drmundo/motions-20261127/`.
+
+V2 source `e484eb54de88cfd3f7e5205b925d66e37c31b7295f99779470ccc8157128a554`
+uses actual leg lengths and a bounded lower-link-down lift policy, with explicit
+periodic model-local hip sway below .075m. Model root0, native TransN/TopN,
+physics, input, callbacks and movement commands remain unchanged. Pelvis1 must
+match its analytic curve at keys/quarters and close with zero net loop movement.
+The original acting adds three beat pairs per walk loop and one Run pair;
+Run plants start at retained footsteps4/14. Source Dash16..17 holds Run0.
+
+The complete read-only342-pose/5295-face codec sweep finds exactly two hand.R
+outliers: WALK_SLOW17 (2.190011 default-native units), RUN_BRAKE20 (2.493750).
+V3 changes only those new hand keys by .054091°/.108853° inside their original
+native cells, preserving all43 candidate BINs and all37 old Actions. Saved RAW
+source: `1b9be532bf73e52fb94b8015bdafc8219e0d1dfad7225e90d7d7c2e6c7322042`.
+The selected corrections prove1.839688/1.837907 cloud errors. The strict audit
+then passes329 integer poses,1298 quarter samples and3619 hurtbox rows through
+Brake30: max source/native1.921400, planted sole .413142, floor−1.497782,
+fixed-link .103333, root horizontal carry0, declared periodic sway23native.
+Turn's final13 integer poses and full visual review remain pending.
+
+The stopping check at Brake30 applies the local .25-unit translation limit to
+composed world origins: equivalent quantized XYZ charts give .346547 maximum
+component delta while source returns to rest. A transient-neutral representation
+attemptV4 also fails that check; it remains rejected and unused. Current work
+retains V3 RAW/all seven BINs: prove complete source bone/mesh equality, retain
+local .25/rotation .004 and actual visible-vertex seam≤2 limits, derive composed
+world error bounds from measured local operators, and prove real native status
+load overwrites rather than interpolating old Euler fields. Dash's intra-clip
+hold must stay exact; cross-status Run0 comparison is geometric. Native proof
+is prospective until an own compiled new-seven capture qualifies it. No geometry
+limit is widened, and no source visual, installation or live acceptance is claimed.
+
 ## Physical cleaver/shoulder dash — current offline-qualified checkpoint
 
 Installed matched set: 231 files, 36 owned clips/37 editable Actions. Capture

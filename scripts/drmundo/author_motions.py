@@ -1,0 +1,134 @@
+"""Seven original classic-Mundo ground Actions, retaining owned idle and all prior art."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import bpy
+from mathutils import Matrix
+
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+from scripts.blitz_humanoid.profile import load_profile
+from scripts.blitz_humanoid.export_animation import export_action,_curves
+from scripts.blitz_humanoid.animation import decode_tracks,unpack_pose
+from scripts.drmundo.source_contract import snapshot,compare,retain_original_ids
+from scripts.drmundo.author_combat import fit_left_wrist
+from scripts.drmundo.dash_data import native_clip,content_digest
+from scripts.drmundo.motion_data import SLOTS,configuration,markers
+from scripts.drmundo.motion_pose import pose
+
+PACKAGE=ROOT/'extra_characters/DrMundo'
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use coordinator existing heavy lease')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--reference-dir',type=Path,required=True);p.add_argument('--playback-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True)
+    a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=a.output_dir.resolve()
+    if folder.exists():raise FileExistsError('Preserve previous source candidates')
+    reference=json.loads((a.reference_dir/'reference.json').read_text());phase=json.loads((a.playback_dir/'phase.json').read_text())
+    if not phase['pass_all']or phase['reference_sha256']!=sha(a.reference_dir/'reference.json'):raise ValueError('Actual playback/rate/sole measurement required before cadence')
+    specs=configuration(reference,phase)
+    source=Path(bpy.data.filepath).resolve();manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    names=set(manifest['generated_files'])|{'source-manifest.json'};baseline={name:sha(PACKAGE/name)for name in names}
+    if len(baseline)!=231 or baseline!=reference['canonical231_files']or len(manifest['animations'])!=36 or sha(source)!=reference['source_sha256']:raise ValueError('Use the current classic231file/36clip matched source')
+    profile=load_profile(PACKAGE/'profile.json');rig=bpy.data.objects['HumanoidRig'];scene=bpy.context.scene
+    if profile['authoring_to_runtime']!=[[1000/3,0.,0.],[0.,0.,1000/3],[0.,-1000/3,0.]]:raise ValueError('Measured native/source conversion differs')
+    before=snapshot();retained=retain_original_ids();old_markers={act.name:[(m.name,m.frame)for m in act.pose_markers]for act in bpy.data.actions}
+    bindings=json.loads((PACKAGE/'animation_sources.json').read_text())['bindings']
+    if len(bindings)!=36 or len(before['actions'])!=37:raise ValueError('All36 old native clips/37 old Actions must remain')
+    old_native={}
+    def old_export(slot):
+        binding=bindings[slot];data,unused=export_action(profile,rig,bpy.data.actions[binding['action']],loop=binding['loop'])
+        if slot=='DASH_ATTACK':
+            old=manifest['dash_authoring'];data=native_clip(data,bytes.fromhex(old['original_root_script_hex']),old['native_reference'])
+        return data
+    for slot in bindings:
+        data=old_export(slot)
+        if data!=(PACKAGE/'animations'/f'{slot}.bin').read_bytes():raise ValueError('Old source/native mismatch: '+slot)
+        old_native[slot]=hashlib.sha256(data).hexdigest()
+    if old_native['IDLE']!=reference['owned_idle_sha256']:raise ValueError('Owned idle changed')
+    rig.animation_data.action=None;wrist_rows=[];wrist_fit=fit_left_wrist(rig,profile,PACKAGE,wrist_rows)
+    reports={};payloads={};guides=[];loop_endpoints=[];saved_poses={}
+    for slot in SLOTS:
+        row=specs[slot];name=row['action_name']
+        if name in bpy.data.actions:raise ValueError('Do not overwrite an old Action: '+name)
+        poses=[]
+        for tick in range(row['duration_ticks']+1):
+            rig.animation_data.action=None;scene.frame_set(tick);guide=pose(rig,slot,tick,row,wrist_fit)
+            errors={s:(rig.pose.bones['foot.'+s].head-v).length for s,v in guide['targets'].items()}
+            if max(errors.values(),default=0)>.002:raise ValueError('Actual source boot misses unchanged2mm target: '+str((slot,tick,errors)))
+            poses.append({b.name:b.matrix_basis.copy()for b in rig.pose.bones})
+            guides.append(dict(slot=slot,frame=tick,support=guide['support'],source_foot_targets={s:list(v)for s,v in guide['targets'].items()},source_ankle_error_m=errors,
+                source_path=guide['path'],source_lift_coordination=guide.get('lift_coordination',{}),source_weight=guide['weight'],source_pelvis_dip_m=guide.get('pelvis_dip_m',0.)))
+            guides[-1]['source_pelvis_periodic_sway_m']=guide.get('pelvis_periodic_sway_m',0.)
+        if row['loop']:
+            error=max(abs(poses[0][n][r][c]-poses[-1][n][r][c])for n in poses[0]for r in range(4)for c in range(4))
+            if error>2e-5:raise ValueError('Source loop pose differs: '+slot)
+            loop_endpoints.append(dict(slot=slot,source_matrix_error=error))
+        saved_poses[slot]=poses
+        action=bpy.data.actions.new(name);action.use_fake_user=True;rig.animation_data.action=action;previous={}
+        for tick,matrices in enumerate(poses):
+            scene.frame_set(tick)
+            for bone in rig.pose.bones:bone.matrix_basis=matrices[bone.name]
+            for joint in profile['joints']:
+                if joint['index']in profile['authoring']['immutable_joints']:continue
+                bone=rig.pose.bones[joint['name']];bone.rotation_mode='XYZ'
+                angle=bone.matrix_basis.to_euler('XYZ',previous[bone.name])if bone.name in previous else bone.matrix_basis.to_euler('XYZ');bone.rotation_euler=angle;previous[bone.name]=angle.copy()
+                bone.keyframe_insert('rotation_euler',frame=tick,group=bone.name)
+                if joint['index']in profile['authoring']['translation_joints']:bone.keyframe_insert('location',frame=tick,group=bone.name)
+        for curve in _curves(action):
+            for key in curve.keyframe_points:key.interpolation='LINEAR'
+        for label,tick in markers(slot,row).items():action.pose_markers.new(label).frame=tick
+        data,detail=export_action(profile,rig,action,loop=row['loop']);payloads[slot]=data
+        reports[slot]=dict(report=detail,sha256=hashlib.sha256(data).hexdigest(),markers=list(markers(slot,row).items()))
+    join=[]
+    for first,tick,last,other in [('DASH',specs['DASH']['run_transition_tick'],'RUN',0),('RUN',0,'RUN_BRAKE',0)]:
+        left=saved_poses[first][int(tick)];right=saved_poses[last][other]
+        error=max(abs(left[n][r][c]-right[n][r][c])for n in left for r in range(4)for c in range(4))
+        join.append(dict(first=[first,tick],second=[last,other],source_matrix_error=error))
+        if error>2e-5:raise ValueError('Measured native status reset lacks exact authored join: '+str(join[-1]))
+    for tick in (specs['DASH']['run_transition_tick'],specs['DASH']['run_transition_tick']+1):
+        if any(max(abs(saved_poses['DASH'][int(tick)][name][r][c]-saved_poses['RUN'][0][name][r][c])for r in range(4)for c in range(4))>2e-5 for name in saved_poses['RUN'][0]):
+            raise ValueError('Whole native fractional Dash-to-Run window must hold Run0')
+    differences=compare(before,snapshot())
+    if differences:raise ValueError('Old37Actions/art/pixels/native rig changed: '+json.dumps(differences))
+    report=dict(source_sha256=sha(source),profile_sha256=sha(PACKAGE/'profile.json'),model_sha256=sha(PACKAGE/'character.bin'),
+        baseline231_files=baseline,baseline231_content_sha256={n:content_digest(n,(PACKAGE/n).read_bytes())for n in baseline},
+        reference_sha256=sha(a.reference_dir/'reference.json'),playback_sha256=sha(a.playback_dir/'phase.json'),
+        original_native_clips=old_native,original_pose_markers=old_markers,preserved_source_action_count=len(before['actions']),
+        original_source_contract_sha256=hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest(),retained_zero_user_ids=retained,
+        actions=reports,motion_tuning=specs,source_support_guides=guides,loop_endpoints=loop_endpoints,native_status_pose_joins=join,left_wrist_fit=wrist_rows,
+        adaptation='Original heavy classic-Mundo in-place gait; measured native input/physics/clocks/commands preserved; no League animation import',
+        native_world_travel_omitted=True,body_world_carry_baked=False,owned_idle_byte_exact=True,uninstalled=True)
+    scene['drmundo_motion_authoring']=json.dumps(report);scene['drmundo_motion_original_source_contract']=json.dumps(before)
+    rig.animation_data.action=None
+    for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
+    scene.frame_start=0;scene.frame_end=max(r['duration_ticks']for r in specs.values());scene.render.fps=60;scene.frame_set(0)
+    bpy.context.view_layer.update();bpy.context.preferences.filepaths.save_version=0;folder.mkdir(parents=True);(folder/'animations').mkdir()
+    for slot,data in payloads.items():(folder/'animations'/f'{slot}.bin').write_bytes(data)
+    target=folder/'drmundo-ground-motions.blend';bpy.ops.wm.save_as_mainfile(filepath=str(target));bpy.ops.wm.open_mainfile(filepath=str(target),load_ui=False)
+    rig=bpy.data.objects['HumanoidRig'];differences=compare(before,snapshot())
+    if differences:raise ValueError('Saved old source changed: '+json.dumps(differences))
+    for name,expected in old_markers.items():
+        if [(m.name,m.frame)for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Old source marker changed')
+    for slot in bindings:
+        if hashlib.sha256(old_export(slot)).hexdigest()!=old_native[slot]:raise ValueError('Saved old native clip changed: '+slot)
+    for slot,row in specs.items():
+        data,unused=export_action(profile,rig,bpy.data.actions[row['action_name']],loop=row['loop'])
+        if data!=payloads[slot]:raise ValueError('Saved source/new native mismatch: '+slot)
+        tracks=decode_tracks(data,26)
+        if row['loop']:
+            maximum=max(abs(a-b)for i in range(26)for a,b in zip(unpack_pose(tracks[i].sample(0)),unpack_pose(tracks[i].sample(row['duration_ticks']))))
+            if maximum>.25:raise ValueError('Native packed loop join differs: '+slot)
+    if any(sha(PACKAGE/n)!=h for n,h in baseline.items()):raise ValueError('Canonical231 files changed')
+    report.update(candidate=str(target),candidate_sha256=sha(target),saved_reload_full_source_guard_passed=True)
+    (folder/'authoring.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(dict(candidate=str(target),sha256=sha(target),old_actions=37,old_clips=36,new_clips=list(payloads))))
+
+
+if __name__=='__main__':main()
