@@ -2,6 +2,37 @@
 
 ## Air-motion source study — uninstalled
 
+Current corrected study is
+`artifacts/drmundo/air-motions-20261127/source-v3/drmundo-air-motions.blend`,
+SHA `11921509fbb944ecd517ecbdb5f9ae6d0e36d89317a2e11da4e25ef736f46277`.
+It is uninstalled; fitted contact/full-motion review, two-Fall acting,
+nominal world/body playback, matched export and fresh ROM gates are pending.
+
+The unchanged full audit passes all 958 quarter poses, 10,538 calibrated
+hurtbox rows and 22 actual skin/packed mesh joins. Codec maximum is
+1.988751 against the existing 2-native limit. All 5295 source/native face
+and owner identities match; actual evaluated skin/FK error is .000258821,
+model rounding .861980 below the independently derived .909327 grid bound.
+Both native and actual-source grounded support stay within 2 native units;
+maxima are .790132 and1.136076. Hurtboxes, profile, geometry, physics and
+all239 baseline files remain unchanged. Exact audit:
+`source-v3/audit-v1/source-native-air-audit.json`, SHA
+`3b8ba998c91261845073bdd5eff21a161a138732e76817d552fff1288d211c66`.
+
+The only source correction is RunTurn hand.R key25 Y rotation,
+0 to−.0014 radians (.079129 degrees). Ordinary re-export changes only
+that new clip's joint12/tick25 RX packed value5→4; all43 original and nine
+other new native clips, all44 original and nine other new Action curves,
+all markers/unused LINEAR handles and complete inherited root spans are exact.
+The read-only fit's full113 RunTurn quarter sweep peaks at1.927201.
+The rejected same-new-byte diagnostic and the next stale-RNA-key diagnostic
+remain retained. Reacquiring live key objects after FCurve.update and checking
+actual evaluated Euler resolved the latter; it was not a rejected pose.
+Source save/reload confirms the intended key and every protected source field.
+
+The earlier source-v2 and its single failing audit below remain historical
+receipts; they are not silently rebased onto the corrected source.
+
 Fresh source-v2 authoring passes in 47.2 seconds, saving
 `artifacts/drmundo/air-motions-20261127/source-v2/drmundo-air-motions.blend`,
 SHA `5cbbe30120f211f770b28ef0c803f9487c97ef9dfb1dc3b1cf654d128acb6b4e`.

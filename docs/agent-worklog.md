@@ -73,8 +73,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   only joint12/tick25 packedRX5→4, full113 RunTurn quarters max1.927201. First
   same-cell preference fails19.8s; first ordinary fit halts9.5s on stale RNA
   Keyframe handles. Retry reacquires keys/restores unused LINEAR handles and
-  asserts actual evaluation. Source-v3/full unchanged audit/contact review next;
-  no canonical source change or limit widening.
+  asserts actual evaluation. Source-v3 now saves11921509 in53.0s; unchanged d75
+  full audit passes78.7s, all958 quarters/10538 hurt rows/22 actual mesh joins,
+  max1.988751. All239/44/43 and other9 new clips/Actions remain exact; first
+  front/side44 contacts per view are now rendering. No canonical source change
+  or limit widening.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
