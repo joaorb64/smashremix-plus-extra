@@ -1,5 +1,30 @@
 # Rodman validation
 
+## Next original kit study — source preserved, geometry refinement pending
+
+Read-only reference74e1576e verifies all54 current physical inputs against the
+corrected capture below. Five uninstalled original clips add44-tick ground/air
+box-out braces and18/22/30-tick left/right/two-hand jabs. No armor, jump refund,
+new projectile or extracted Hangtime skeletal-motion claim is introduced.
+Actual inherited jab clocks22/20/32 and FalconKick/TransN/rapid-jab routes are
+recorded separately; finite owned callback/selector integration is pending.
+
+SourceV2 `artifacts/rodman/kit-20261127/source-v2/rodman-kit.blend`, SHA
+8bd500e244aab6f528e47d13c5830f3875fc371f3956a87423ca12942c38d573,
+passes11.4s author/save/reload:8 oldActions→13, all7 old+5 new reexports,
+all54 canonical RAW files, original body/ball/rig/materials/pixels preserved.
+The first saved attempt is retained; its only preservation mismatch was
+Blender rebasing five packed-image path strings. Explicit relative_remap=False
+preserves every original path, and all five new BINs equal that first attempt.
+The left near-straight Idle arm uses an explicitly reported authored elbow
+guide, while the right arm retains its measured original pole.
+
+Strict source/native audit rejects BOXOUT_GROUND at tick4.5: total2.035055
+exceeds2, despite motion1.623324 and skin0.000093. Source/native limits stay
+unchanged. A separate full637-quarter measurement precedes source refinement;
+no contacts/full movies, matched export or new-kit native qualification is
+claimed. The canonical pass/dunk/jump-corrected fighter remains unchanged.
+
 ## Native jump-counter correction after the signature checkpoint
 
 The corrected runtime consumes the actual attribute-defined remaining jumps
