@@ -34,7 +34,11 @@ def guard(stage,manifest):
         if name not in CHANGED_BASELINE and content_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Dash changed protected229 baseline: '+name)
     for name,text in ref.items():
         if content_digest(name,text.encode())!=baseline[name]:raise ValueError('Dash original binding reference differs: '+name)
-    if (stage/'main.asm').read_text()!=expected_main(ref)or json.loads((stage/'animation_sources.json').read_text())!=expected_bindings(ref):raise ValueError('Dash final main/bindings differ')
+    if manifest.get('own_major_motions'):
+        record=json.loads((stage/'classic-integration.json').read_text(encoding='utf-8'));carried=record['major_motion_overlay']['original_binding_reference']
+        main_text=carried['main.asm'].replace('\r\n','\n');bindings=json.loads(carried['animation_sources.json'])
+    else:main_text=(stage/'main.asm').read_text();bindings=json.loads((stage/'animation_sources.json').read_text())
+    if main_text!=expected_main(ref)or bindings!=expected_bindings(ref):raise ValueError('Dash final or exactly retained231 main/bindings differ')
     body=bytes.fromhex(manifest['dash_body_animation_hex']);root=bytes.fromhex(author['original_root_script_hex']);native=(stage/'animations/DASH_ATTACK.bin').read_bytes();clip=author['actions']['DASH_ATTACK']
     if hashlib.sha256(body).hexdigest()!=clip['body_sha256']or hashlib.sha256(native).hexdigest()!=clip['sha256']or native_clip(body,root,author['native_reference'])!=native:raise ValueError('Dash saved body/native/root correspondence differs')
     if executable_root_bytes(root)!=author['executable_root_bytes']or len(root)-executable_root_bytes(root)!=author['preserved_unexecuted_original_tail_bytes']:raise ValueError('Dash executed/root-span boundary differs')

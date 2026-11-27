@@ -124,6 +124,9 @@ class DrMundoPackageTests(unittest.TestCase):
             from scripts.drmundo.grab_data import GRABS
             expected|={'grabs_data.asm','DrMundoGrabs.asm',*('animations/'+s+'.bin'for s in GRABS)}
         if manifest.get('own_dash'):expected|={'dash_data.asm','animations/DASH_ATTACK.bin'}
+        if manifest.get('own_major_motions'):
+            from scripts.drmundo.motion_data import SLOTS as GROUND_MOTIONS
+            expected|={'motions_data.asm',*('animations/'+s+'.bin'for s in GROUND_MOTIONS)}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

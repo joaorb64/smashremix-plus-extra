@@ -50,7 +50,8 @@ def run(args):
     step('export',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/drmundo/export_signatures.py'),'--','--donor',str(donor),'--output',str(stage),
                    *(['--runtime-reference',str(args.runtime_reference.resolve())]if getattr(args,'runtime_reference',None)else []),
-                   *(['--grab-runtime',str(args.grab_runtime.resolve())]if getattr(args,'grab_runtime',None)else [])])
+                   *(['--grab-runtime',str(args.grab_runtime.resolve())]if getattr(args,'grab_runtime',None)else []),
+                   *(['--motion-audit',str(args.motion_audit.resolve())]if getattr(args,'motion_audit',None)else [])])
     if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise ValueError('Routine export changed source')
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
               'drmundo.blend','moves_data.asm','bonesaw.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))
@@ -65,6 +66,10 @@ def run(args):
         from scripts.drmundo.recovery_stage import finalize
         expected=finalize(stage);report=json.loads((stage/'report.json').read_text())
     if set(report['files'])!=set(expected):raise ValueError('Signature set is incomplete')
+    if report.get('own_major_motions'):
+        from scripts.drmundo.motion_stage import check_fresh_raw
+        raw_proof=check_fresh_raw(stage,PACKAGE,report)
+        (folder/'motion-fresh-raw-proof.json').write_text(json.dumps(raw_proof,indent=2)+'\n',encoding='utf-8')
     if refine:
         for name in expected:
             if name in ('drmundo.blend','source-manifest.json','animations/BONESAW_GROUND.bin','animations/BONESAW_AIR.bin'):continue

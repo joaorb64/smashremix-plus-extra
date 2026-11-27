@@ -1,6 +1,6 @@
 # Dr. Mundo validation
 
-## Seven ground motions - refined source audited, full preview pending
+## Seven ground motions - source/packed accepted, native qualification pending
 
 The installed offline-qualified dash baseline below remains unchanged: 231
 matched files, 36 owned clips and 37 source Actions, including byte-exact IDLE
@@ -62,9 +62,11 @@ reset/FigaTree load and all25 body players overwrite both equivalent old Euler
 charts and poisoned values without tweening; Run starts at0 with speed75.
 Resource selection/allocation, DObj/AObj construction and graphics-cache work
 remain explicit prototype service boundaries. This is prospective evidence;
-the prototype uses the V3 payload, not final V9. A new V9-payload run and actual
-own compiled-resource/status/physics qualification are still required. The new
-seven resources are not installed or compiled in the current ROM.
+the prototype uses the V3 payload, not final V9. The planned fresh own-ROM suite
+repeats all28 threshold/facing/stick/poison controls and actual25-node reset/load
+against compiled V9 Dash/Run resources. Passing those cases supersedes a
+separate prospective V9 rerun; new-resource/status/physics qualification is still
+pending. The new seven resources are not installed or compiled in the current ROM.
 
 The coordinator reviewed all98 source and98 actual-packed front/side contact
 PNGs, all342 full source PNGs and all seven encoded source GIFs. The packed
@@ -132,8 +134,33 @@ complete retained/new source bridge covers342 RAW frames across seven movies:
 V3 four Walk/Turn260, V8 Run21, V9 Dash/Brake61. Explicit curve/marker/BIN,
 GIF/manifest/image and final source-audit identities are captured in
 `artifacts/drmundo/motions-20261127/source-review-bridge-v9.json`.
-Full packed342 movies,
-matched export/install and new-resource native qualification remain pending.
+The full actual-packed preview now passes: all342 RAW frames, all338 decoded
+GIF frames across seven movies, all49 front contacts and49 side contacts
+extracted from that same full render are reviewed and accepted. Four duplicate
+loop endpoints are reviewed in the side contacts; no additional side render
+was needed. Actual5295 faces/16 RGBA16 tiles, full framing, repeated-pose hashes
+and the unoptimized-raster first-frame control pass. Root receipt:
+`root-packed-review-v9.json`. The full render took760.6seconds. These remain
+actor-only CPU previews, with native world movement/Turn facing and VI/GPU
+presentation omitted; live gameplay is not claimed.
+
+The immutable source review and final packed review are joined by
+`source-and-packed-review-v9.json`, retaining every earlier provenance and GIF
+hash without overwriting the earlier source-only pending receipt. Example
+accepted packed views: [Run](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run-side.gif),
+[medium walk](../artifacts/drmundo/motions-20261127/v9-source-cell/native-walk_medium-side.gif),
+[Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run_brake-side.gif).
+
+The prepared minimal matched layer targets239 files/43 owned clips/44 editable
+Actions: eight additions (seven animation BINs and motions_data.asm), five
+declared source/binding/provenance overlays and226 previous files RAW-exact.
+Existing native commands/callbacks/physics are retained by parameter-only
+bindings with command=-1. Accepted evidence and seven Action/marker fingerprints
+are retained in classic-integration.json for canonical-only portable exports;
+the reviewed V9 scene is not resaved just to add metadata. All103 planned unique
+checks (49 data/54 native),206 resources/202 registered animations/214 routes,
+fresh actual native allocation/boot and239-RAW portable qualification remain
+pending. No stage/export or canonical installation has run yet.
 
 All study artifacts/logs remain under `artifacts/drmundo/motions-20261127/`.
 No matched seven-motion stage or installation has occurred. Native world carry,

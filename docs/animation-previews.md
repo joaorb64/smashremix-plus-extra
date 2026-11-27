@@ -28,9 +28,15 @@ and [Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/source-run_brak
 All342 source frames across seven movies are reviewed, with explicit unchanged
 Action/marker/native-byte bridges for retained walks, Turn and Run. Final
 605e0fea source passes complete geometry/quarter-frame/hurtbox checks; new42
-front/side contacts pass. Native world movement is omitted. Full packed movies,
-matched export and fresh compiled-resource qualification remain pending; current
-canonical remains the qualified231-file dash baseline below.
+front/side contacts pass. The complete packed pass is also reviewed:
+[Run](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run-side.gif),
+[medium walk](../artifacts/drmundo/motions-20261127/v9-source-cell/native-walk_medium-side.gif)
+and [Brake](../artifacts/drmundo/motions-20261127/v9-source-cell/native-run_brake-side.gif).
+All342 packed RAW frames/338 actual decoded frames across seven GIFs and98
+front/side contact views pass, with exact encoded10ms pixel/timing checks.
+Native world movement and Turn facing are omitted. Matched export and fresh
+compiled-resource qualification remain pending; current canonical remains the
+qualified231-file dash baseline below.
 
 The subsequent physical dash study has reviewed
 [source side](../artifacts/drmundo/dash-20261127/v1/source-side-full.gif),

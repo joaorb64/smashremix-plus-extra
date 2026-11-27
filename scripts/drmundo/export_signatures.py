@@ -23,6 +23,8 @@ from scripts.drmundo.grab_data import GRABS
 from scripts.drmundo.grabs_moves import move_data as grab_moves
 from scripts.drmundo.dash_data import native_clip as dash_clip
 from scripts.drmundo.dash_moves import move_data as dash_moves
+from scripts.drmundo.motion_data import SLOTS as GROUND_MOTIONS
+from scripts.drmundo.motion_moves import move_data as motion_moves
 
 
 def main():
@@ -30,6 +32,7 @@ def main():
     p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
     p.add_argument('--runtime-reference',type=Path)
     p.add_argument('--grab-runtime',type=Path,help='Explicit new grab runtime for an uninstalled reviewed source; canonical runtime otherwise')
+    p.add_argument('--motion-audit',type=Path,help='Explicit reviewed seven-motion proof for first staging; embedded integration proof on repeat')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);package=ROOT/'extra_characters/DrMundo'
     source=Path(bpy.data.filepath);before=hashlib.sha256(source.read_bytes()).hexdigest()
     if args.profile.resolve()!=(package/'profile.json').resolve() and not args.output.resolve().is_relative_to((ROOT/'artifacts/drmundo').resolve()):
@@ -42,6 +45,21 @@ def main():
     combat=json.loads(bpy.context.scene['mundo_combat_authoring'])if 'mundo_combat_authoring'in bpy.context.scene else None
     grabs=json.loads(bpy.context.scene['mundo_grabs_authoring'])if 'mundo_grabs_authoring'in bpy.context.scene else None
     dash=json.loads(bpy.context.scene['drmundo_dash_authoring'])if 'drmundo_dash_authoring'in bpy.context.scene else None
+    motions=json.loads(bpy.context.scene['drmundo_motion_authoring'])if 'drmundo_motion_authoring'in bpy.context.scene else None
+    motion_evidence=None
+    if motions:
+        from scripts.drmundo.source_contract import snapshot,compare
+        from scripts.drmundo.motion_stage import select_proof
+        original=json.loads(bpy.context.scene['drmundo_motion_original_source_contract']);current=snapshot()
+        if not dash or len(original['actions'])!=37 or hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=motions['original_source_contract_sha256']:
+            raise ValueError('Ground movement requires exact original37-Action classic dash source')
+        differences=compare(original,current)
+        if differences:raise ValueError('Ground movement changed original art/rig/37 Actions: '+json.dumps(differences))
+        for name,expected in motions['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Movement changed original source markers: '+name)
+        markers={row['action_name']:[[m.name,m.frame]for m in bpy.data.actions[row['action_name']].pose_markers]for row in motions['motion_tuning'].values()}
+        motion_evidence=select_proof(package,source,motions,current,markers,args.motion_audit)
+    elif args.motion_audit:raise ValueError('Motion audit requires matching saved seven-motion source')
     if dash:
         from scripts.drmundo.source_contract import snapshot,compare
         original=json.loads(bpy.context.scene['drmundo_dash_original_source_contract'])
@@ -87,27 +105,30 @@ def main():
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0] if classic else 1.0
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid actual fighter-size factor')
     animations={};clips={};dash_body=None
-    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ()),*(['DASH_ATTACK']if dash else [])):
+    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ()),*(['DASH_ATTACK']if dash else []),*(GROUND_MOTIONS if motions else ())):
         action=bpy.data.actions['DRMUNDO_'+slot]
-        payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False)))
+        payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False))or bool(motions and slot in GROUND_MOTIONS and motions['motion_tuning'][slot]['loop']))
         if slot=='DASH_ATTACK':
             dash_body=payload
             if hashlib.sha256(payload).hexdigest()!=dash['actions'][slot]['body_sha256']:raise ValueError('Dash source/body identity differs')
             payload=dash_clip(payload,bytes.fromhex(dash['original_root_script_hex']),dash['native_reference'])
             if hashlib.sha256(payload).hexdigest()!=dash['actions'][slot]['sha256']:raise ValueError('Dash mixed native root/body identity differs')
-        elif dash and hashlib.sha256(payload).hexdigest()!=dash['original_native_clips'][slot]:raise ValueError('Dash changed old35native clip: '+slot)
+        elif dash and slot not in GROUND_MOTIONS and hashlib.sha256(payload).hexdigest()!=dash['original_native_clips'][slot]:raise ValueError('Dash changed old35native clip: '+slot)
+        if motions:
+            expected=motions['actions'][slot]['sha256']if slot in GROUND_MOTIONS else motions['original_native_clips'][slot]
+            if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Movement changed previous36 or reviewed new seven clip: '+slot)
         animations['animations/'+slot+'.bin']=payload
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
-        if grabs and slot!='DASH_ATTACK':
+        if grabs and slot!='DASH_ATTACK'and slot not in GROUND_MOTIONS:
             expected=grabs['original_native_clips'][slot]if slot in grabs['original_native_clips']else grabs['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Grab preserved/new native clip differs: '+slot)
-        if combat and slot not in GRABS and slot!='DASH_ATTACK':
+        if combat and slot not in GRABS and slot!='DASH_ATTACK'and slot not in GROUND_MOTIONS:
             expected=combat['original_native_clips'][slot]if slot in combat['original_native_clips']else combat['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Combat preserved/new native clip differs: '+slot)
-        if attacks and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK':
+        if attacks and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK'and slot not in GROUND_MOTIONS:
             expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
-        if recovery and slot not in ATTACKS and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK':
+        if recovery and slot not in ATTACKS and slot not in COMBAT and slot not in GRABS and slot!='DASH_ATTACK'and slot not in GROUND_MOTIONS:
             expected=recovery['original_native_clips'][slot]if slot in recovery['original_native_clips']else recovery['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Preserved/new recovery native clip differs: '+slot)
     projectile=bpy.data.objects['DrMundoBonesawSource'];mesh=projectile.data
@@ -135,6 +156,7 @@ def main():
            'moves_data.asm':move_data(clips),'main_reqlist.txt':requests,'character_reqlist.txt':character_requests,
            'drmundo.blend':source.read_bytes()}
     if classic:files['cleaver_visual.asm']=visual
+    if motions:files['motions_data.asm']=motion_moves(clips,motions)
     recovery_geometry=None
     runtime_reference=None
     attack_geometry=None
@@ -219,6 +241,7 @@ def main():
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     if runtime_reference:manifest['recovery_runtime_reference']=runtime_reference
+    if motions:manifest.update(own_major_motions=True,motion_authoring=motions,motion_reviewed_evidence=motion_evidence)
     files['source-manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     args.output.mkdir(parents=True,exist_ok=True)
     for name,data in files.items():

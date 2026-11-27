@@ -54,9 +54,14 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   curve/marker/BIN bridges:342sourceframes/sevenmovies with original camera
   provenance retained. Root accepts bounded lean/carry/recovery. Checkpoint
   522d01c saves six executed helpers and validation; bd52a0a links previews.
-  All49 new packedfront contacts pass review; packedside342 is now rendering.
-  V9native-status prototype, matched239 export/install and own-ROM
-  qualification remain. Canonical231 unchanged. Root owns renders/encoding.
+  Fullpacked342 passes760.6s; all338actualdecodedframes/sevenGIFs and49front/
+  49extractedsidecontacts are reviewed and accepted, including four loop ends.
+  Root-packed-review-v9 pins all RAW/GIF hashes and exact10ms encoded timeline.
+  Minimal239-file/43-clip integration is prepared with six data/six native cases;
+  actual compiled25-node/28Dash controls will supersede the prospective V9 rerun.
+  First239stage/226protectedRAW, six-data zero-skip gate, portable install and
+  fresh103total=49data+54native/resource/heap qualification remain. Canonical231
+  unchanged. Root owns renders/encoding; no more preview jobs needed this pass.
   No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
@@ -157,8 +162,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   156 protectedRAW and49 otherBIN exact. Installed162files/51clips/54Actions;
   canonical-only081751-661543 reproduces everyRAW byte acrossfirst/repeat/current,
   zeroexceptions (install+repeat42.3s). Fresh145-check compiled/resource/heap/
-  voice/boot qualification remains next; no newROM claimed. UpB helpless family
-  remains separate. No descendants.
+  voice/boot qualification remains next. Assets checkpoint16f755c is saved.
+  Fresh SkipExport build083205-550192 now passes126discovery=55data/71expected
+  native skips in142.354s and is assembling. No freshROM/CRC claimed yet. Native
+  c96c four-case helper stays frozen; existing old71/ground7/air8 and fresh heap/
+  resources/voice/boot remain mandatory. UpB helpless family remains separate.
+  No descendants.
   The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the
