@@ -40,8 +40,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   comparisons and seven joins. The measured hip.R TY half-cell alias is explicit;
   other41 clips/Actions and all original64 files remain exact. Root reviewed all
   49 front+49 side source contacts, accepting framing, intact source textures,
-  connected limbs and distinct walk/sprint acting. Full timed source/packed
-  review, matched export and fresh native/heap/portable qualification remain.
+  connected limbs and distinct walk/sprint acting. Full358.7s render and34.8s
+  encoding now pass:342 frames per mode,98 contacts per mode, all14 movies and
+  all28 raw/decoded boards reviewed. Timed samples338 each; actual decoded
+  source337/packed338, one identical source Dash pair coalesced with exact
+  expanded10ms pixels/timing. First72-file stage/six controls are running;
+  installation and fresh native/heap/portable qualification remain.
 - Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;

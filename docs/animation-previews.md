@@ -9,6 +9,17 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+The reviewed Sub-Zero ground study now has seven source/packed movie pairs:
+[source Run](../artifacts/subzero/motions-20261127/v10/source-run-side.gif),
+[packed Run](../artifacts/subzero/motions-20261127/v10/native-run-side.gif),
+[packed medium walk](../artifacts/subzero/motions-20261127/v10/native-walk_medium-side.gif),
+[Dash](../artifacts/subzero/motions-20261127/v10/native-dash-side.gif) and
+[Brake](../artifacts/subzero/motions-20261127/v10/native-run_brake-side.gif).
+All342 source/342 packed poses,98 contact views per mode and all14 encoded GIFs
+passed root review. The unchanged strict geometry audit passes1347 quarters;
+matched export and fresh native qualification follow. World movement and Turn's
+facing flip are omitted. Source/packed side cameras have opposite headings.
+
 The current reversible Skellington entrance candidate has reviewed
 [forward steps and curl](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front.gif)
 and the [actual packed body and hill](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front-native.gif).

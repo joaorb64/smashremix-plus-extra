@@ -28,9 +28,21 @@ All49 front and49 side source contacts rendered successfully after the full
 audit (43.8s/42.9s). The coordinator reviewed both complete contact sheets:
 retained MK4 textures, connected limbs, full framing, relaxed walking arms and
 a distinct compact sprint guard with raised recovery knees. Full timed
-source/packed visual review, matched72-file installation, six new
-own-ROM motion cases, actual native heap/resource/boot checks and raw portable
-repeat are still pending. All64 currently installed files/36 old clips/Actions
+source/packed visual review now also passes. Full rendering takes358.7s:
+342 source side frames,49 packed front contacts and342 packed side frames.
+Encoding takes34.8s for seven source and seven packed GIFs. Root inspected all
+28 raw/actual-decoded boards and both packed contact sheets, accepting framing,
+connected limbs and continuous acting. Each movie set has338 timed samples;
+source decodes337 frames because one identical Dash pair coalesces, packed338.
+The encoder proves identical expanded10ms pixels/timing, omits duplicate loop
+endpoints and keeps one finite terminal tick without editorial holds.
+`v10/root-visual-review-v1.json` binds the completed review to every board/GIF.
+Native world motion and Turn facing flip remain explicitly omitted; source and
+packed side cameras face opposite horizontal directions.
+
+The reviewed72-file stage/six data controls are now running. Matched installation,
+six new own-ROM motion cases, actual native heap/resource/boot checks and raw
+portable repeat remain pending. All64 currently installed files/36 old clips/Actions
 remain untouched. The evidence below preserves the rejected construction
 attempts; a successful geometry audit alone does not establish gait quality.
 
