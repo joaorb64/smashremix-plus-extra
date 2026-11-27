@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November27,22:41UTC: Sub87 installed/reproduced97.1s (install29.482,
+actual canonical-only export64.124), receipt88f9eeec; repeat223832-059831.
+All87 first/installed-snapshot/current/repeat physical BYTES exact,80protected,
+84backup/53oldBIN/35helpers intact. First stage60224 passed144.6s/export74.381/
+fivecontrols66.309, receipt34a6846f. Checkpoint764105e saves source/support;
+all87 staged checkout-filtered bytes matchRAW, oldCRLF preserved, two newLF
+rules scoped. Worker2 released35 for held ground inventory54 and fresh113
+readiness, canonical87 fixed. Root Mundo lifecycle10007 is soleheavyjob;
+observercfec4894 narrows ROM reads to112+48+56 actualbytes, denies bounds/BSS,
+preserving unexecuted1383V1. Rodman native V2 failed2.0s before positives on
+fixture a0=0; exactsnapshot archived. One-line a0=O V3/345a5a6a/85970 waits
+next, all ABI assertions/runtime/maps/limits retained. No emulator/live claim.
+
 November27,22:35UTC: Mundo255 qualifies133=65data68native plus6 supplemental
 HUD controls. Build62759 PASS1640.4s, capture220717-011058, ROM0ba99599/ID4D/
 CRC0579FD60-64F97D3C/symbolsd4fe1ee4. All217resources/213animations/214routes,
