@@ -47,10 +47,28 @@ defect, not an IO boundary or a defect in the qualified177 fighter. Both
 failed probes, zero/assembled binaries, pre-restoration state and all48
 qualified helper identities remain archived. The passed482-quarter result
 remains exact source/body geometry evidence; its32-bit root claim is rejected.
-A fresh derived study will keep source6265 and both strict bodies RAW-exact,
-replace only the two new neutral roots using the existing16-bit identity
-encoder, and revalidate actual native begin/facing/anchor/cleanup. No entrance
-source, binding, code or native resource is installed yet.
+The first16-bit derivation stops at a validator-name error after its first
+asset: FT.load calls hidden engine1 TransN and body engine4 joint_00. The
+read-only diagnostic proves91 neutral-root rows exact and preserved body
+channel error zero. Its partial v3 output remains preserved. The corrected
+v4-native16 derivation passes0.9s, copying source6265 and both strict bodies
+RAW-exact and replacing only the two new neutral root programs. Its122
+actual mixed-tree parser rows have identity roots/body channel error zero.
+The482-quarter body geometry proof is reused by exact source/strict-body
+identities; no geometry rerun or acceptance of the rejected32-bit root occurs.
+
+The owned native begin probe then passes140.2s:242 actual body rows at both
+saved facings plus all five write-ownership controls. Native Start90→End30
+→Idle transitions, zero TransN/unit scale, saved-LR yaw±pi/2, fixed spawn
+anchor/floor and terminal hidden-root/visibility cleanup pass. The original
+begin runtime df420/events stay unchanged; all177 installed RAW inputs stay
+exact. This is a prospective source-resource/GC-service witness, not fresh
+compiled File loading, terrain/GPU or gameplay acceptance. Full source122
+side, packed14 front and packed122 side previews are now running under the
+coordinator lease; no accepted28 source contacts or482 geometry rows repeat.
+Timed121-sample source/packed review, strict matched staging, installation
+and fresh compiled resource/native/heap/boot qualification remain pending.
+No entrance source, binding, code or native resource is installed yet.
 
 ## Stock/HUD - qualified offline
 
