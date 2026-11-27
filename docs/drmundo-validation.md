@@ -1,22 +1,28 @@
 # Dr. Mundo validation
 
-## Original taunt — matched253 stage passed, installation/repeat active
+## Original taunt — installed253 reproduces exactly, fresh qualification pending
+
+Atomic installation/canonical-only repeat pass192.9s, including55.086s install
+and109.958s actual canonical export. All253 first/current/repeat RAW files
+match with zero exceptions;245 protected predecessor inputs stay exact and
+the complete250 backup is preserved. Repeat is
+`exports/20261127-195917-776541/package`. Installed sourcec06f has55 Actions/
+54 owned clips. Fresh129 native/resource/heap/boot qualification remains pending;
+the250-file132951 capture below is the last fully qualified ROM.
 
 First253 stage `exports/20261127-195209-155901/package` passes313.0s:
 112.926s actual source/model/all54 native export and full guard validation,
 then six real preservation/corruption controls198.624s/zero skips. Every245
 protected predecessor RAW file and all53 old native reexports match. The
 classic5295 model/base Main are actually re-exported, with exact shield/hurt
-patches rebuilt. Atomic installation/full250 backup and canonical-only253
-repeat are active; fresh129 native/resource/heap/boot acceptance remains pending.
+patches rebuilt. The successful installation/repeat is recorded above.
 
-The rolling worker now owns a reversible original classic-Mundo boast/acting
-study over the qualified250-file baseline below. Planned free-left-hand chest
+The installed original classic-Mundo boast/acting retains the qualified250
+baseline's original source content. Free-left-hand chest
 acknowledgment, lifted chin and restrained outboard cleaver carry retain the
 actual classic5295-face body, held cleaver, fixed lower body and Idle endpoints.
-All54 existing Actions/53 clips, source4381, rig/profile/physics and250 inputs
-remain unchanged in the installed package. The new ignored study and its full
-source/packed visuals are now accepted as detailed below.
+All54 old Actions/53 clips, rig/profile/physics and245 protected inputs remain
+exact. Source/packed visuals are accepted as detailed below.
 
 The5.7s source/audio/native resource preflight reads the own132951 capture:
 inherited BD is finite60 ticks/61 parser frames, flags0 and25 ordinary joints.

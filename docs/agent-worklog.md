@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+November27,20:03UTC: Mundo253 installation/canonical-only repeat PASS192.9s,
+all253 RAWexact/noexceptions/245protected; complete250backup retained.
+Repeat195917-776541/package, installedsourcec06f/55Actions54clips. Last
+qualified ROM remains250/132951 until fresh129. Scorpion sixmenu phase is
+sole heavy lease73319 (~370s baseline). Sub-Zero target07 is next once frozen;
+source-only taunt author remains held for honest104 completion. Worker1 owns
+Mundo fullmatchedset/menu/HUDprep; worker2 owns Sub-Zero landing recovery and
+nextacting. No descendants or parallel expensive jobs. CurrentUI/HUDsource
+fit review e9d4c562 is accepted for laterintegration, withoutbinarychange.
+
 November27,19:59UTC: Mundo253 firststage8cb6 PASS313.0s, exact stage
 `exports/20261127-195209-155901/package`. Actualmodel/all54 exports and full
 validation112.926s, six real controls198.624s/zero skips; old53 and245 RAW

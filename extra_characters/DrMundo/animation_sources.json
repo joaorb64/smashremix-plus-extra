@@ -1,7 +1,7 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Fifty-three owned clips plus159 calibrated bank/214 routes; original classic movement acting with preserved gameplay and separate helpless family; live acceptance pending.",
+    "mode": "Fifty-four owned clips plus159 calibrated bank/214 routes; original classic acting with all existing mechanics preserved; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
@@ -12,7 +12,8 @@
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
       "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim",
       "Major ground movement": "Original heavy classic seven-motion gait; measured native clocks/speeds/callbacks/commands retained; owned idle and all36 prior clips exact; no world carry baked twice",
-      "Major air movement": "Original chunky classic-Mundo ten-clip air acting on eleven measured native routes; shared normal/shield squat; copied TransN/Root2; native callbacks, commands, inputs and physics retained; heavy landing keeps half animation rate"
+      "Major air movement": "Original chunky classic-Mundo ten-clip air acting on eleven measured native routes; shared normal/shield squat; copied TransN/Root2; native callbacks, commands, inputs and physics retained; heavy landing keeps half animation rate",
+      "Taunt": "Original quiet classic-Mundo free-left boast/head acknowledgment; finite60ticks, exact ownedIdle endpoints, native callbacks/physics retained; no League animation or authentic voice claim"
     },
     "source_game_animations_imported": false
   },
@@ -239,6 +240,10 @@
     },
     "LANDING_HEAVY": {
       "action": "DRMUNDO_LANDING_HEAVY",
+      "loop": false
+    },
+    "TAUNT": {
+      "action": "DRMUNDO_TAUNT_BOAST",
       "loop": false
     }
   },
