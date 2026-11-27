@@ -73,6 +73,24 @@ RAW files, with zero exceptions; original171 backup is preserved.
 Receipt `portrait-20261127/install-portable-attempt-v1/portable-proof.json`
 is SHAf8f9f211. Fresh compiled portrait/resource/heap/boot checks remain pending.
 
+## Next presentation studies - reviewed, uninstalled
+
+The bounded stock/HUD study uses the accepted source head render71a39a5a.
+Root reviewed actual8x10 CI4 stock and30x20 I4 head/mask HUD, source/native
+dark/light boards and original-size/4x offline player-tinted contexts.
+Receipt `stock-hud-20261127/v1/root-visual-review-v1.json` is SHAe01ac714.
+All six stock palettes deliberately share the original yellow; no distinct
+costume or official dragon-logo claim is made. These are native file dimensions,
+with actual game draw scale, processed Main/reqlist/palette binding, matched
+177-file integration and fresh native checks still pending after portrait
+qualification. Current174 inputs and42 helpers are unchanged by the study.
+
+The read-only audio scout retains two archive-labelled MK1 name/win MP3s in
+`artifacts/scorpion/audio-scout-20261127`. Its provenance note records unknown
+per-file platform/revision/performer details and the blocked MK4 PC archive.
+No audition, role-verified hurt/KO mapping, audio binding or mute change is
+claimed. See the preserved scout before choosing any later authentic audio.
+
 ## Menu acting - qualified offline
 
 The reviewed 171-file menu set is installed and qualified offline with

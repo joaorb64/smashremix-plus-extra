@@ -122,6 +122,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   and no other RAW source change. V2 readiness7827d94f retains42 helper names,
   changing only that hash; new phase capturerdfd27df9/finalizere7f3302a preserve
   v1. The full standard retry follows Mundo's currently active target05/audits.
+  Full standard retry142008-570468 is now running, session26585, with all42v2
+  helper hashes/174RAW/InputDelay checked. The first formerly failing legacy
+  mutation block now passes; no completion claim until the wrapper ends.
+  Ignored source-derived stock/HUD study passes its native CI4/I4 codec and
+  root reviewe01ac714 at file sizes8x10/30x20; actual draw scale and processed
+  Main/reqlist proof remain pending. All six icon palettes stay originalyellow.
+  The177-file next-layer plan is ignored/uninstalled, preserving current174.
+  MK1 name/win audio scout is uninstalled; unknown role/platform credits and
+  blocked MK4 archive are documented, with existing voice mutes preserved.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -869,7 +878,7 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
 and presentation in list order when slots free. Scorpion portrait presentation
-and Mundo air qualification are active; Scorpion ground/air/taunt/menus,
+and Sub-Zero air development are active; Scorpion ground/air/taunt/menus,
 Sub-Zero ground and Mundo throws/dash/ground/air are qualified offline. Worker2
 now takes Sub-Zero air, using the preserved whole-character handoff.
 Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and
