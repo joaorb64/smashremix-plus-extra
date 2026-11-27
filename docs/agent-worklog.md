@@ -135,6 +135,18 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   native BIN, V1/V2 and72 canonical files exact;22 source joins recomputed.
   Full unchanged41b49 strict audit is now running against source-v3b; no
   source/packed render or installation has been authorized before its result.
+  That full audit now passes70.6s:958 quarters/10538 regions/22 evaluated joins,
+  zero violations, max motion1.487326/evaluated1.977691/skin.000173895, floor
+  minimum-1.973968. Front44+side44 source contacts pass100.4s, fixed whole247-
+  pose camera/minimum41px margin and exact evaluated TopN/Size/Root prefix.
+  Root reviewed all88 actual RAW views via four labeled boards; accepted for
+  full source/packed movie review only. Root receiptf1067f10 preserves board
+  hashes, unused squat tail/pre-callback/actor-only limitations; full timed
+  movies, native25-body/world, matched stage and fresh qualification remain.
+  Scorpion's first source author separately stops4.3s before scene open because
+  Blender lacks Pillow for host icon verification. Worker1 is moving only that
+  preflight to host .venv; do not install dependencies or inject venv NumPy into
+  Blender. All177/59/56 remain unchanged; first failed attempt is preserved.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,

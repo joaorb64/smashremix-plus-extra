@@ -2,7 +2,30 @@
 
 ## Air movement — uninstalled source candidate
 
-The saved V2 air source is uninstalled: `source-v2/subzero-air-motions.blend`
+Current saved V3b source is
+`artifacts/subzero/air-next-20261127/source-v3b/subzero-air-motions.blend`, SHA
+`28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc`;
+authoring SHA `1ff4cd5013a3f7b44e887e5d94ba784f7aa49c3498863e93c0d1437a760fbd3f`.
+The68.8s save/readback pass preserves all43 old Actions/BINs, seven other new
+Actions/eight new native clips (including complete AIR_B bytes), original
+art/rig/shaders/pixels/unused IDs/markers, both earlier scenes and72 canonical
+files. Accepted light/heavy bodies reproduce85d9fc9d/f2b51d11; all22 source FK
+joins pass. This is an uninstalled53-Action/53-clip source study. The unchanged
+41b49f87 full958-quarter audit is running separately; source/packed visual,
+authored native-body/world, matched export and fresh-ROM qualification remain
+pending. No visual or gameplay acceptance is claimed.
+
+The first V3 attempt stopped before scene save at56.0s on historical retention
+metadata type (dict plus list). Its13df helper,604a capture, partial native/body
+outputs and logs remain preserved under`refine-attempt-v3`/`source-v3`. The
+separate V3b retry preserves that historical dictionary, records new retention
+metadata separately, strips old identity fields and updates the established
+scene report property. All pose math, accepted native bytes and limits stay
+unchanged. No scalar search is rerun in the saved derivative.
+
+### Earlier V2 source and trial history
+
+The earlier V2 air source remained uninstalled: `source-v2/subzero-air-motions.blend`
 SHA `bceada9acbb6026355828a7dd432a9b24bca427e6237e795f122f7596a1169f3`,
 authoring SHA `59b105294b5e830208ffe7b24ea60c58729131662f2f4f4d5f83ce70d5b48ee6`.
 It passes69.5s saved/readback preservation of all43 old Actions/clips, the
