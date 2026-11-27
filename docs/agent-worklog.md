@@ -6,8 +6,9 @@ November 26, 2026 (latest captures use November 27 UTC). The rolling queue is
 active. Keep two workers total, refill each after review and a stable checkpoint,
 and continue further character passes. The parent handles shared notes, review,
 heavy jobs and commits. Run one heavy job at a time through the existing lease,
-two threads and below-normal priority. Scorpion/Mundo wrappers own their lease;
-Skellington uses one external heavy_resource lease.
+two threads and below-normal priority. Scorpion/Mundo/Sub-Zero PowerShell wrappers
+own their lease; direct character Python jobs and Skellington use one external
+heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
 - `/root/gengar` owns Sub-Zero's physical dash-attack pass after Skellington
@@ -15,9 +16,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   profile/Freeze, nativeTransN/physics and all oldActions. Read-only ownC0
   reference and authorv1 PASS(source17a72da7,35oldActions/35clips/62files);
   strictsource/nativeaudit,14contacts,63fullsource/packedPNGs and3encodedGIFs
-  pass/reviewed. Source-ready checkpoint precedesmatchedstage/nativepreflight;
-  original48BTransN andallcallbacksretained, noiceeffect guessed. Source/native/full
-  previews before strictstage/install; no iceelement guessed. Untracked
+  pass/reviewed andsaved at `e59e309`. Corrected nativepreflightv2 passes2cases/
+  246cubicphysicsrows, bothfacings/threeSizes. Firstfixture missed resident
+  gcPlayDObjAnimJoint text; exactnarrowROMmapping fixed it without runtimechanges.
+  Strict64file/36clip stage is running; canonical62 remainsuntouched untilreview.
+  Original48BTransN/allcallbacksretained, noiceeffect guessed. Untracked
   `scripts/subzero/runtime/` drafts are unrelated and protected.
 - Skellington is frozen at `ebf9c96`. Selected reversible v7 source b57a962d and
   actor71b69/prop64d505 are installed from strict matched stage-v2. Capture
@@ -40,7 +43,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   All324 source+324 packedframes/16GIFs reviewed; maxsource/native1.470742,
   support.516617/floor-.773988, carry0 and alloldinputs exact. Candidate stays
   UNINSTALLED: firstRunstride too small; measured run/world-rate refinement
-  follows stable sourcecheckpoint. Actualoldnativeheap10784 <newIdlealigned
+  follows sourcecheckpoint `bd6d795`. Nativewalk/Turn preflight passes72phase/
+  26eventrows. Runworldv2 executes actual25nodeplayback/20tickloop/nativephysics/
+  positionstores: actualrun_speed75 (earlier65guesswrong),1500units/cycle and
+  ~645stancefootslip. All42nativecalls terminate in6710..21153instructions;
+  first12000instructionbudget was too small, preserved firsthelper/failure.
+  IsolatedRUNv2 will retain other7Actions/BINsexact. Actualoldnativeheap10784 <newIdlealigned
   16304; finalmatchedcapture must provefreshcomputedallocation.
   Initial wrongnativeIDs/reachphase/cameraupdate/Actionname/26versus25header
   fixture failures and helpers retained. No motion installation yet.
