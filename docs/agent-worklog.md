@@ -37,9 +37,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   boundedplants/crouch/recovery rather than Scorpion's stride defaults.
   Source v1 preserved all231 files/36clips/37Actions but failed the strict
   boot/shin-box audit; keep that rejected study and its logs. The revised
-  reach-derived pelvis diagnostic passes the seven critical poses without
-  changing source meshes, hurtboxes or sole limits. Next: fresh v2 author and
-  the unchanged full geometry audit before rendering. No descendants.
+  reach-derived pelvis diagnostic fixes centered plants, but lifted right-boot
+  margins still fail in two sampled poses. A bounded world-up toe-out search
+  is being assessed without changing source meshes, hurtboxes or sole limits.
+  Next: accepted pose correction, fresh v2 author and the unchanged full
+  geometry audit before rendering. No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its

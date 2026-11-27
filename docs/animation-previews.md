@@ -48,12 +48,26 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
+Source checkpoint `ecf4a1d` adds a reviewed, **uninstalled** ten-clip air group.
+Full packed movies include the
+[run turn](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-run_turn-packed.gif),
+[forward jump](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-jump_f-packed.gif),
+[back aerial flip](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-air_jump_b-packed.gif)
+and [heavy landing](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-landing_heavy-packed.gif).
+All247 raw frames per mode and all decoded frames of20 source/packed GIFs were
+reviewed. The original hidden carrier/pivot is composed once; jump-world travel,
+gravity and terrain are omitted from these actor movies. Native heavy landing
+uses half rate:23 game ticks including one terminal tick. Squat source5..11 is
+labeled as unused by its four-update native launch. Matched installation and
+fresh native/resource/portable qualification are next; see
+[source and native evidence](scorpion-validation.md).
+
 The current41-clip ground-motion candidate passes121unique source/native checks,
 43resources/41bindings, actual16304-byte native heap and149RAW portable identity.
 The accepted RUNv3 and DASHv4 movies below are the installed animation bytes.
 Live movement/feel acceptance remains manual; earlier v1 movies are historical.
 
-The separate **uninstalled** ground-motion study has
+The historical first ground-motion study has
 [source run](../artifacts/scorpion/motions-20261127/v1/review-v1/source-run.gif),
 [packed run](../artifacts/scorpion/motions-20261127/v1/review-v1/packed-run.gif)
 and [packed fast walk](../artifacts/scorpion/motions-20261127/v1/review-v1/packed-walk_fast.gif).
@@ -69,12 +83,12 @@ The later reviewed RUN-only revision has a
 and [new packed loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/packed-run.gif).
 All36 contacts/42 raw frames and both330ms GIFs are reviewed. Measured packed
 stance slip drops to.484native; the other seven study motions remain exact.
-This revision remains uninstalled. The later DASH-only join has reviewed
+This revision is included in the installed41-clip set. The later DASH-only join has reviewed
 [source transition](../artifacts/scorpion/motions-20261127/v4/transition-review-v1/source-transition-dash_to_run.gif)
 and [packed transition](../artifacts/scorpion/motions-20261127/v4/transition-review-v1/packed-transition-dash_to_run.gif)
 movies. All36contacts/134rawframes/fourGIFs pass visual review, with actual
 RUN0 at sequence16 and exact fractional16..17 joins. The complete eight-motion
-study now proceeds to matched export and native heap/resource verification.
+study is installed and qualified by the native/resource/portable checks above.
 
 The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
 preserves all32 prior native clips and the original40-tick TransN root script.
