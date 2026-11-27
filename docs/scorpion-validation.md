@@ -1,5 +1,24 @@
 # Scorpion actual MK4 source replacement validation
 
+## Next presentation preflight — read-only menu evidence
+
+`presentation-next-20261127/native-menu-v1.json` passes252.1s with frozen
+helper9293485a. It executes the actual screen setter/existing Sonic hook,
+25-body/event updater and optional callback branch against qualified095802.
+The actual table has15 rows; selected config4 and the3/4 resource/event alias
+are confirmed. Menu0 loops275 ticks; menus1..4 are finite120; Lose5 loops36.
+All six generic screen proc_update fields areNULL. Finite statuses remain
+unchanged through the bounded post-terminal updates; no automatic gameplay
+Idle callback is assumed. One callback sentinel control exercises the real
+optional branch without installing a callback for these rows.
+
+Actual donor sound requests are observed at84 for1, and2/54 for2..4.
+New presentation must replace those events together with its poses. This is
+clock/status/event evidence; color animation, sound IO, earlier status/resource
+setup and screen scheduling/rendered acceptance remain explicit boundaries.
+No menu binding, source Action, portrait or gameplay byte changes in this pass.
+The fully qualified165-file taunt candidate below remains installed.
+
 ## Current installed taunt candidate — fully qualified offline
 
 All154 unique checks now pass against095802:60 data and94 native

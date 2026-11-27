@@ -29,8 +29,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   All51 prior clips remain exact. New gesture/callout12/nativeend60/body/input/
   damage/recycled-handle evidence is complete; live audio/gameplay is unobserved.
   Finalizer only reconciles receipts and updates ignored build/latest metadata.
-  Next presentation work is read-only menu0..5 probe9293 and actual-source32x32
-  portrait prep; no menu/image changes are installed yet.
+  Read-only menu0..5 probe9293 passes252.1s: actual15 rows/config4/alias3&4,
+  Menu0 loop275, finite1..4 clocks120, Lose5 loop36, actual donor voices andNULL
+  screen callbacks. Its sentinel positive control executes the optional branch.
+  Source-menu acting and actual-source32x32 portrait remain future worker work;
+  no menu/image changes are installed yet.
 - Sub-Zero canonical64/36 remains unchanged. V5ff55/43-action study passes the
   complete native-only floor scan but fails full source audit at four right-boot
   exposure poses. Source-study checkpointa6ed8b6 preserves all diagnostics.
