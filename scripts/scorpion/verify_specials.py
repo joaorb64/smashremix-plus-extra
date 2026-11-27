@@ -25,6 +25,9 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_major_motions'):
+        from scripts.scorpion.motion_data import MOTIONS
+        return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS,'DASH_ATTACK',*MOTIONS)
     if manifest.get('own_native_dash'):return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS,'DASH_ATTACK')
     if manifest.get('own_native_grabs'):return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS)
     if manifest.get('own_mk_power_and_air'):return (*ALL_SLOTS,*ATTACKS,*COMBAT)
@@ -39,8 +42,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if dash and updates:raise ValueError('Dash stage does not rebase protected old runtimes')
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     validate_ledger(source,manifest)
-    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);slots=slots_for_manifest(manifest)
+    schema='scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if motions and not dash:raise ValueError('Major motions require the qualified native dash baseline')
     if power and not combat:raise ValueError('Power/air group requires the accepted finite normals')
     if grabs and not power:raise ValueError('Grab group requires accepted power/air moves')
     if manifest['schema']!=schema or set(manifest['animations'])!=set(slots):raise ValueError('Incomplete Scorpion matched set')
@@ -51,6 +55,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if power:expected.update(('ScorpionCombat.asm','combat_data.asm','combat-source.json'))
     if grabs:expected.update(('ScorpionGrabs.asm','grabs_data.asm','grab-source.json'))
     if dash:expected.update(ADDITIONS)
+    if motions:
+        from scripts.scorpion.motion_contract import ADDITIONS as MOTION_ADDITIONS
+        expected.update(MOTION_ADDITIONS)
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
@@ -120,6 +127,9 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         if study['candidate_sha256']!=historical_blend or proof['candidate_sha256']!=historical_blend or not proof['pass_all']or not study['packed_grab_audit']['pass_all']:raise ValueError('Incomplete grab source/native proof')
         if receipt['candidate_sha256']!=historical_blend or len(receipt['outputs'])!=len(GRABS)or study['native_action_flags']!=0x10000001:raise ValueError('Incomplete native hidden29 grab source/review contract')
     if dash:verify_dash(package,manifest,stage=stage)
+    if motions:
+        from scripts.scorpion.motion_contract import verify_motions
+        verify_motions(package,manifest)
     return manifest
 
 

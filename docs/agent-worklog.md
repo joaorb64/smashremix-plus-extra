@@ -86,8 +86,10 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   preserving other41 Actions/seven study clips/old33/139. All618-pose audit
   and36source/packed contacts pass. All134rawframes/four timedGIFs reviewed;
   clean16tick handoff/source-packed match accepted; source checkpoint0be0d7a.
-  The worker is implementing the149-file/41-clip matched layer. Next strict matched
-  installation/capture must prove new Idle's16304-byte allocation (old10784).
+  Strict stage043436-413964 passes69managed/80references/41clips; root confirms
+  all135 protected old files RAW-exact with precisely four declared overlays.
+  Canonical source remains the33-clip candidate pending matched installation.
+  Next capture must prove new Idle's16304-byte allocation (old10784).
   RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34
   Actions, source215b722f, all32 prior clips/body/profile/voice exact. Original

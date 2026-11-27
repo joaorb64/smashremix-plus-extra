@@ -23,9 +23,17 @@ def prior_blend(package,manifest):
 
 def verify_dash(package,manifest,*,stage=False):
     from scripts.scorpion.verify_specials import logical_bytes
-    package=Path(package);proof=json.loads((package/'dash-source.json').read_text());old=json.loads(proof['prior_manifest_text']);author=proof['authoring'];audit=proof['packed_dash_audit']
+    package=Path(package);motion_proof=None
+    if manifest.get('own_major_motions'):
+        # The old dash derivation remains byte-for-byte historical. A verified
+        # outer motion layer supplies its exact qualified33-clip subject; it
+        # separately validates today's scene/main/bindings against that subject.
+        from scripts.scorpion.motion_contract import baseline_subject
+        motion_proof,manifest=baseline_subject(package,manifest)
+    proof=json.loads((package/'dash-source.json').read_text());old=json.loads(proof['prior_manifest_text']);author=proof['authoring'];audit=proof['packed_dash_audit']
     prior_blend(package,manifest)
-    if author['baseline_scene_sha256']!=BASELINE_BLEND or author['candidate_sha256']!=manifest['blend_sha256']or sha(package/'scorpion.blend')!=author['candidate_sha256']:raise ValueError('Dash editable source bridge differs')
+    subject_blend=manifest['blend_sha256']if motion_proof else sha(package/'scorpion.blend')
+    if author['baseline_scene_sha256']!=BASELINE_BLEND or author['candidate_sha256']!=manifest['blend_sha256']or subject_blend!=author['candidate_sha256']:raise ValueError('Dash editable source bridge differs')
     if len(author['preserved_actions'])!=33 or len(author['old_native_clips_exact'])!=32 or not author['saved_reloaded_original_source_exact']:raise ValueError('All33 old Actions/32clips must survive saved readback')
     if author['root_motion_baked_into_body']or not author['unused_descriptor29_omitted_only_in_new_dash']or author['native_action_flags']!=FLAGS:raise ValueError('Dash hidden-tree/body contract differs')
     inventory=author['canonical_package_sha256']
@@ -45,8 +53,9 @@ def verify_dash(package,manifest,*,stage=False):
     if hashlib.sha256(root).hexdigest()!=ROOT_SHA or native_clip(body,root)!=(package/'animations/DASH_ATTACK.bin').read_bytes():raise ValueError('Mixed26 native root/body payload differs')
     if moves(audit)!=logical_bytes(package/'dash_data.asm')or integration()!=logical_bytes(package/'ScorpionDash.asm'):raise ValueError('Dash native timing/physical data differs')
     prior_main=proof['prior_main_text'].encode()
-    if hashlib.sha256(prior_main).hexdigest()!=inventory['main.asm']or main_overlay(prior_main).replace(b'\r\n',b'\n')!=logical_bytes(package/'main.asm'):raise ValueError('Dash overwrote existing action hooks')
-    prior_binding=json.loads(proof['prior_bindings_text']);current=json.loads((package/'animation_sources.json').read_text())
+    subject_main=motion_proof['prior_main_text'].encode('utf-8').replace(b'\r\n',b'\n')if motion_proof else logical_bytes(package/'main.asm')
+    if hashlib.sha256(prior_main).hexdigest()!=inventory['main.asm']or main_overlay(prior_main).replace(b'\r\n',b'\n')!=subject_main:raise ValueError('Dash overwrote existing action hooks')
+    prior_binding=json.loads(proof['prior_bindings_text']);current=json.loads(motion_proof['prior_bindings_text'])if motion_proof else json.loads((package/'animation_sources.json').read_text())
     expected=dict(prior_binding);expected['bindings']=dict(prior_binding['bindings'],DASH_ATTACK=dict(action='SCORPION_DASH_ATTACK',loop=False,native_flags=FLAGS,native_roles=[1,*range(4,29)]))
     if hashlib.sha256(proof['prior_bindings_text'].encode()).hexdigest()!=inventory['animation_sources.json']or current!=expected:raise ValueError('Dash changed unrelated animation binding/gameplay metadata')
     if proof['dash_tuning']!=DASH:raise ValueError('Unreviewed dash tuning')
