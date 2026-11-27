@@ -91,25 +91,39 @@ def validate_proof(proof):
 
 def baseline_subject(package,manifest=None):
     """Validate every current byte and derivation before exposing old v11."""
-    package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
-    if manifest is not None and manifest!=current:raise ValueError('Supplied taunt subject differs from actual manifest')
+    package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest is not None and manifest!=actual:raise ValueError('Supplied taunt subject differs from actual manifest')
+    current=actual;outer=None
+    if actual.get('own_menu_presentation'):
+        from scripts.scorpion.menu_contract import baseline_subject as menu_subject
+        outer,current=menu_subject(package,actual)
+    def subject_bytes(name):
+        fields={'main.asm':'prior_main_text','animation_sources.json':'prior_bindings_text'}
+        return outer[fields[name]].encode('utf-8')if outer is not None and name in fields else(package/name).read_bytes()
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,a=validate_proof(proof)
-    if not current.get('own_taunt')or current['schema']!=SCHEMA or current['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current taunt scene/schema differs')
+    subject_blend=current['blend_sha256']if outer is not None else sha(package/'scorpion.blend')
+    if not current.get('own_taunt')or current['schema']!=SCHEMA or current['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current taunt scene/schema differs')
     for n,h in a['canonical_package_sha256'].items():
         if n not in OVERLAYS and sha(package/n)!=h:raise ValueError('Taunt layer changed protected qualified input: '+n)
-    if(package/'main.asm').read_bytes()!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'ScorpionTaunt.asm').read_bytes()!=integration():raise ValueError('Taunt parameter/event/main derivation differs')
+    if subject_bytes('main.asm')!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'ScorpionTaunt.asm').read_bytes()!=integration():raise ValueError('Taunt parameter/event/main derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings']['TAUNT']=binding()
-    if json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))!=expected or sha(package/'animation_sources.json')!=current['bindings_sha256']:raise ValueError('Taunt changed unrelated binding metadata')
+    if json.loads(subject_bytes('animation_sources.json').decode('utf-8'))!=expected or hashlib.sha256(subject_bytes('animation_sources.json')).hexdigest()!=current['bindings_sha256']:raise ValueError('Taunt changed unrelated binding metadata')
     if set(current['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or current['reference_files']!=prior['reference_files']:raise ValueError('Incomplete165-file or changed reference inventory')
     unchanged=set(prior)-{'schema','blend_sha256','bindings_sha256','animations','matched_outputs','runtime_sources'}
     if set(current)!=set(prior)|{'own_taunt'}or any(current[k]!=prior[k]for k in unchanged):raise ValueError('Taunt rebased historical metadata')
     if any(current['animations'][s]!=r or sha(package/'animations'/f'{s}.bin')!=r['sha256']for s,r in prior['animations'].items()):raise ValueError('Taunt changed an original51 native clip')
     expected_anim=dict(prior['animations'],TAUNT=dict(sha256=NATIVE_SHA,duration_ticks=DURATION,markers=MARKERS))
     if current['animations']!=expected_anim or sha(package/'animations/TAUNT.bin')!=NATIVE_SHA:raise ValueError('Actual reviewed TAUNT native/clock differs')
-    expected_runtime=dict(prior['runtime_sources'],**{'main.asm':content_sha(package/'main.asm'),'ScorpionTaunt.asm':content_sha(package/'ScorpionTaunt.asm')})
+    expected_runtime=dict(prior['runtime_sources'],**{'main.asm':hashlib.sha256(subject_bytes('main.asm').replace(b'\r\n',b'\n')).hexdigest(),'ScorpionTaunt.asm':content_sha(package/'ScorpionTaunt.asm')})
     if current['runtime_sources']!=expected_runtime or any(current['matched_outputs'][n]!=r for n,r in prior['matched_outputs'].items()if n not in OVERLAYS):raise ValueError('Taunt changed old runtime/output ledger identities')
     for n,r in current['matched_outputs'].items():
-        data=(package/n).read_bytes();logical=data.replace(b'\r\n',b'\n')if(package/n).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else data
+        if outer is not None and n=='scorpion.blend':
+            # The verified outer menu source retains all55 old Actions/assets
+            # and all52 old reexports; it exposes this exact qualified scene
+            # identity only to the historical taunt derivation.
+            if r['sha256']!=REVIEWED_BLEND or r['raw_stage_sha256']!=REVIEWED_BLEND:raise ValueError('Qualified taunt scene subject differs')
+            continue
+        data=subject_bytes(n);logical=data.replace(b'\r\n',b'\n')if(package/n).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else data
         if hashlib.sha256(logical).hexdigest()!=r['sha256']or len(logical)!=r['bytes']or hashlib.sha256(data).hexdigest()!=r['raw_stage_sha256']:raise ValueError('Actual taunt managed byte identity differs: '+n)
     return proof,prior
 

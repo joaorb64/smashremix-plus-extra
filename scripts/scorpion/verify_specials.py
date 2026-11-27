@@ -25,6 +25,9 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_menu_presentation'):
+        from scripts.scorpion.menu_data import MENU
+        return(*slots_for_manifest(dict(manifest,own_menu_presentation=False)),*MENU)
     if manifest.get('own_taunt'):return(*slots_for_manifest(dict(manifest,own_taunt=False)),'TAUNT')
     if manifest.get('own_air_motions'):
         from scripts.scorpion.motion_data import MOTIONS
@@ -48,6 +51,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     continuity=manifest.get('own_special_air_continuity',False)
     taunt=manifest.get('own_taunt',False)
+    menus=manifest.get('own_menu_presentation',False)
     if taunt:
         from scripts.scorpion.taunt_contract import baseline_subject as taunt_subject
         taunt_subject(package,manifest)
@@ -57,7 +61,8 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     else:old_raw=lambda name:sha(package/name)
     validate_ledger(source,manifest)
     combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    schema='scorpion-mk4-matched-menus-v13'if menus else 'scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if menus and not taunt:raise ValueError('Menu presentation requires the qualified taunt subject')
     if taunt and not continuity:raise ValueError('Taunt requires qualified continuity baseline')
     if continuity and not air:raise ValueError('Special-air continuity requires qualified air motions')
     if air and not motions:raise ValueError('Air motions require qualified major ground motions')
@@ -80,6 +85,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         expected.update(AIR_ADDITIONS)
     if continuity:expected.add('continuity-source.json')
     if taunt:expected.update(('ScorpionTaunt.asm','taunt-source.json'))
+    if menus:expected.update(('menus_data.asm','menu-source.json'))
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name

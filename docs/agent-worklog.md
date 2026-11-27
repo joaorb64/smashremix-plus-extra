@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:13UTC: rolling pool remains active with two workers and no descendants.
+November27,12:24UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -54,6 +54,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   and accepted. Root receipt85725f14 binds exact source/audit/timing/boards;
   loop endpoints are reviewed separately. Matched menus/native qualification
   follow; portrait remains the next separate presentation pass.
+  First strict171-file stage122033-799259 passes64.0s; all six physical/provenance
+  corruption controls pass42.22s. All161 protected prior files and52 old clips
+  are RAW exact, all55 old Actions remain exact, canonical165 unchanged.
+  Atomic install/canonical-only repeat is prepared, not yet executed.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -106,11 +110,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   movies/12RAW+actualdecoded sheets/162samples, including8true loop cycles;
   restrained lag/near-hold accepted with no visible pose flashes/seam/pumping.
   Full247/front/native-world/body/portable/fresh-ROM gates remain pending.
-  Source full-family job started12:15UTC, task
-  drmundo-v4-full-source-air-animation-previews. Capturer18fa2501 runs44front,
-  247side and10movies, reusing18 accepted source PNGs only after exact camera/
-  projection/source/native checks. Packed full family follows under a separate
-  lease. Both render dependency sets are frozen; do not duplicate jobs.
+  Source full-family18fa2501 passes273.5s (58.3front/197.6full/16.7encoding):
+  44front/247side/10movies, with18 accepted source PNGs reused RAW exact after
+  camera/projection/source/native checks. All20 RAW/decoded boards and44front
+  contacts are reviewed/accepted;246 visible/decoded integer resource poses,
+  heavy12 poses over23 GAME ticks. Packed full family remains pending.
+  Native body/world5475a129 started12:22UTC, task
+  drmundo-v4-prospective-native-body-and-world; actual25-node prospective mixed
+  resource load/player and nominal jump bounds run against immutable085217.
+  Preserve native dbe7d70f and frozen preview helpers until jobs close.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
   Authored25-body/root/world composition still requires independent proof.
   Preserve the selected

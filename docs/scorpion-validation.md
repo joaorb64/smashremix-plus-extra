@@ -46,9 +46,19 @@ actual decoded frame boards label each cell's start and duration. No extra
 hold, world movement, source-game animation or gameplay acceptance is claimed.
 Earlier unexecuted encoder drafts remain preserved alongside the failed v1.
 
-Matched export/install, real menu load/player/events/terminal behavior,
-complete native menu heap/resources/boot and canonical-only portable proof
-remain pending.
+The first strict matched stage passes in 64.0 s at
+`artifacts/scorpion/exports/20261127-122033-799259/package`; six real
+self-consistent corruption/preservation controls then pass in 42.22 s with
+zero skips. It contains 91 managed files and 80 references (171 total), 56
+native clips and 59 source Actions. All 161 protected prior files and 52 old
+BINs remain RAW exact; the 165 canonical files are still untouched. Only the
+four declared scene/main/binding/manifest overlays and six additions are
+proposed. Quiet END events target menu rows 0 through 5; row 0 reuses owned
+Idle, rows 3/4 alias the selected guard, and the other nine rows stay intact.
+
+Atomic installation, canonical-only RAW repeat, actual captured menu
+load/player/events/terminal behavior, all prior gameplay regressions, complete
+native menu heap/resources/boot and fresh qualification remain pending.
 The fully qualified165-file taunt fighter below remains the installed candidate;
 source authoring alone does not qualify the menu presentation or live UI.
 Portrait32x32/native5551/CSS work remains the next separate image pass.
