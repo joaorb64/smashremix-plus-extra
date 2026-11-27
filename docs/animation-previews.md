@@ -67,16 +67,17 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
-The uninstalled original taunt study has reviewed
+The installed original taunt candidate has reviewed
 [saved source](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-source.gif)
 and [actual packed body](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-packed.gif)
 movies. All61 frames per view and both actual decoded boards are reviewed,
 alongside44 front/side contacts and241 quarter-pose geometry checks. Two
 closed-fist whole-arm draws return to exact owned Idle by54 of60 native ticks;
 each1020ms movie includes one terminal GAME sample. Audio and world movement
-are omitted. Source88437455 is accepted; the new binding and fresh matched
-Taunt ROM remain pending. The qualified special-air candidate below is still
-canonical.
+are omitted. Source88437455 and its165-file/52-clip matched binding are installed;
+canonical-only repeat095457 reproduces every RAW byte. The fresh Taunt ROM and
+native qualification remain pending. The special-air ROM below is the previous
+qualified candidate.
 
 The reviewed special-air continuity candidate has complete
 [packed spear](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-nsp_air-packed.gif)

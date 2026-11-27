@@ -1,7 +1,7 @@
 {
-  "schema": "scorpion-mk4-matched-special-air-continuity-v11",
+  "schema": "scorpion-mk4-matched-taunt-v12",
   "source": "actual MK4 N64 Scorpion mesh and diffuse",
-  "blend_sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
+  "blend_sha256": "88437455ac5707a35c3b1004040bd4b3d451e0227f9908fcb8fa0729558b5233",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
   "character_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
@@ -454,7 +454,7 @@
   },
   "custom_spear_implemented": true,
   "live_gameplay_verified": false,
-  "bindings_sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
+  "bindings_sha256": "db23936258f0ba2a537fe13701d741f89783140b0a9319b6a572bfff4c069971",
   "animations": {
     "NSP_GROUND": {
       "sha256": "529ad4c8122e2976210aee0f016711f2415072a9fb9746b70169ad3d0f720bd8",
@@ -919,6 +919,19 @@
         "CONTACT": 0,
         "NATIVE_INITIALIZER_CONTROLS_RATE": 0
       }
+    },
+    "TAUNT": {
+      "sha256": "1f0bb9f8db4d38138fdc685fd9df68ecb11481798d391c7cdade19c926045254",
+      "duration_ticks": 60,
+      "markers": {
+        "VOICE": 12,
+        "CHALLENGE": 18,
+        "PULL_1": 28,
+        "REACH_2": 34,
+        "PULL_2": 42,
+        "NEUTRAL": 54,
+        "CANCEL": 60
+      }
     }
   },
   "moves_sha256": "023c84a932a1648f7bb3078ade11b4bead013b96be7d59c196c651b4c923106e",
@@ -970,15 +983,20 @@
       "raw_stage_sha256": "173dc703ccac568d1c2cd74606f6c0d80c29fa37fa0715b76d38aa696ecba6ab",
       "bytes": 16683
     },
+    "ScorpionTaunt.asm": {
+      "sha256": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748",
+      "raw_stage_sha256": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748",
+      "bytes": 460
+    },
     "air-source.json": {
       "sha256": "0bb98c1ba75b7043f8dbd1de47cc03062f25367fe4644acf195e1e05a21cb307",
       "raw_stage_sha256": "0bb98c1ba75b7043f8dbd1de47cc03062f25367fe4644acf195e1e05a21cb307",
       "bytes": 2449681
     },
     "animation_sources.json": {
-      "sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
-      "raw_stage_sha256": "7bff7bc366973091a8d794e74183b8d6fb0513d40f9ccb99deedb07b32e3b153",
-      "bytes": 15897
+      "sha256": "db23936258f0ba2a537fe13701d741f89783140b0a9319b6a572bfff4c069971",
+      "raw_stage_sha256": "db23936258f0ba2a537fe13701d741f89783140b0a9319b6a572bfff4c069971",
+      "bytes": 16536
     },
     "animations/AIR_JUMP_B.bin": {
       "sha256": "8e6607173255dec96743394a793937d01f2ac4483e9198b5aa5ab6c028782e30",
@@ -1180,6 +1198,11 @@
       "raw_stage_sha256": "1b40d28d91de1306a22b6cdb6f163ebd6681ca12a5336f464db36fe47e7610bb",
       "bytes": 4696
     },
+    "animations/TAUNT.bin": {
+      "sha256": "1f0bb9f8db4d38138fdc685fd9df68ecb11481798d391c7cdade19c926045254",
+      "raw_stage_sha256": "1f0bb9f8db4d38138fdc685fd9df68ecb11481798d391c7cdade19c926045254",
+      "bytes": 2460
+    },
     "animations/THROW_B.bin": {
       "sha256": "ace2b8fbc3cbca10713b6c0072dc41a737aecaaaffd9bee3527c762e91ba80c4",
       "raw_stage_sha256": "ace2b8fbc3cbca10713b6c0072dc41a737aecaaaffd9bee3527c762e91ba80c4",
@@ -1291,9 +1314,9 @@
       "bytes": 1093
     },
     "main.asm": {
-      "sha256": "f7937bab2bcd99cdfa331ff5689fd6091550d9fd7d0f069b96145d6211f9cddb",
-      "raw_stage_sha256": "f7937bab2bcd99cdfa331ff5689fd6091550d9fd7d0f069b96145d6211f9cddb",
-      "bytes": 3268
+      "sha256": "249dfb8c5fb3dae82d33268212f64aa79d59e9296d38d205b045dc0a1a869243",
+      "raw_stage_sha256": "249dfb8c5fb3dae82d33268212f64aa79d59e9296d38d205b045dc0a1a869243",
+      "bytes": 3298
     },
     "main.bin": {
       "sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
@@ -1316,9 +1339,9 @@
       "bytes": 1511
     },
     "scorpion.blend": {
-      "sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
-      "raw_stage_sha256": "b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0",
-      "bytes": 1577888
+      "sha256": "88437455ac5707a35c3b1004040bd4b3d451e0227f9908fcb8fa0729558b5233",
+      "raw_stage_sha256": "88437455ac5707a35c3b1004040bd4b3d451e0227f9908fcb8fa0729558b5233",
+      "bytes": 1605439
     },
     "signature-contract.json": {
       "sha256": "4cecb4686fe0d366680066c1cf068506a49980528891e006f7224ceac6c392a2",
@@ -1334,6 +1357,11 @@
       "sha256": "98d96acf704b1107d292c062aff51ac11d98b97e43d0705080af44f26a04ea05",
       "raw_stage_sha256": "98d96acf704b1107d292c062aff51ac11d98b97e43d0705080af44f26a04ea05",
       "bytes": 847
+    },
+    "taunt-source.json": {
+      "sha256": "684f0b2e3c96754edb70953dfef377b4bb1cb17c7da51acaea35ce89128f1824",
+      "raw_stage_sha256": "684f0b2e3c96754edb70953dfef377b4bb1cb17c7da51acaea35ce89128f1824",
+      "bytes": 498235
     }
   },
   "reference_files": {
@@ -1819,7 +1847,7 @@
     }
   },
   "runtime_sources": {
-    "main.asm": "f7937bab2bcd99cdfa331ff5689fd6091550d9fd7d0f069b96145d6211f9cddb",
+    "main.asm": "249dfb8c5fb3dae82d33268212f64aa79d59e9296d38d205b045dc0a1a869243",
     "ScorpionSpecial.asm": "173dc703ccac568d1c2cd74606f6c0d80c29fa37fa0715b76d38aa696ecba6ab",
     "ScorpionFlame.asm": "49d1c32ad6764b547a8b6115133edf9177c0747deb4c0d90817d2de0f89bc08c",
     "ScorpionSpear.asm": "1385c26950d75254dd1fde1278c43e88c2cf20900059024ceb04db9e17880f3d",
@@ -1829,7 +1857,8 @@
     "ScorpionGrabs.asm": "7e370ce95797f9d191fe37711f68330475b041ced62184290157c28db53ec32d",
     "ScorpionDash.asm": "59efd8d17357a48905b4a1967be361188281ecf3d82cf86f5c8375a661fc8808",
     "ScorpionMotions.asm": "73f7e445e22d7f82d648965b447d119c553ab07ba3525877f1fcfcb2ca53a383",
-    "ScorpionAirMotions.asm": "0e553d01f98ed0f202fb278b5f56f9e1da891d3f069f7d049b5129a872269d88"
+    "ScorpionAirMotions.asm": "0e553d01f98ed0f202fb278b5f56f9e1da891d3f069f7d049b5129a872269d88",
+    "ScorpionTaunt.asm": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748"
   },
   "original_body_spears_callout_exact": true,
   "original_source_baseline_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",
@@ -2876,5 +2905,6 @@
   "own_native_dash": true,
   "own_major_motions": true,
   "own_air_motions": true,
-  "own_special_air_continuity": true
+  "own_special_air_continuity": true,
+  "own_taunt": true
 }

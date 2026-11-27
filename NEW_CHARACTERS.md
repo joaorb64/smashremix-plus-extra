@@ -63,7 +63,11 @@ may proceed in parallel while heavy programs take turns.
   Fresh083205 capture passes145unique=55data+90native,53resources/52bindings,
   actual16304-byte native heap, authentic voice and boot/CRC. All four native
   neutral joins are0, active channels remain exact and retract seek28 executes.
-  Taunt/presentation and manual gameplay follow.
+  The original60-tick taunt is now installed as165files/52clips/55Actions,
+  source88437455, after241 quarter poses,44 fitted contacts and both61-frame
+  source/packed movies pass review. First095103/repository-only095457 reproduce
+  every RAW byte; five focused corruption controls pass. Fresh Taunt ROM/native
+  qualification, further presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

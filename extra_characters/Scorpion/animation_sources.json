@@ -857,6 +857,45 @@
       "original_hidden_root_external": false,
       "original_root_rotation_external": false,
       "moving_pivot_translation_compensation": false
+    },
+    "TAUNT": {
+      "action": "SCORPION_TAUNT_CHALLENGE",
+      "loop": false,
+      "native_actions": [
+        189
+      ],
+      "native_flags": 1,
+      "native_roles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "preserved_native_duration": 60,
+      "preserved_cancel_flag": 60,
+      "original_source_game_motion": false
     }
   }
 }

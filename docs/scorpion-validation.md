@@ -1,14 +1,15 @@
 # Scorpion actual MK4 source replacement validation
 
-## Taunt matched stage — accepted, not installed
+## Current installed taunt candidate — fresh native qualification pending
 
 First strict stage `exports/20261127-095103-480897/package` passes41.15s;
 all five focused corruption controls pass26.90s. Coordinator review in
 `presentation-next-20261127/root-first-stage-review-v1.json` independently
 verifies all165 reported RAW identities, exactly four overlays and three
 additions, all158 protected prior files and all51 old native BINs exact.
-The current162-file canonical package remains unchanged. Stage source88437455
-contains52 clips/55 editable Actions. Only the new TauntBD parameter/event
+At that first review the canonical162-file package was unchanged. The accepted
+stage is now installed:165 RAW files,52 clips/55 editable Actions, source88437455.
+Only the new TauntBD parameter/event
 stream is added; native callbacks/input predicates/physics remain unchanged.
 
 The controls reject self-consistently rehashed new BIN/scene/ASM/main and old
@@ -16,14 +17,17 @@ BIN/model/runtime/voice mutations, missing TAUNT, altered retained historical
 subjects/native proofs and external routine-export overrides. Historical main
 and bindings are exposed only after complete current v12 validation; current
 scene, animation and events remain independently pinned physical inputs.
-Matched installation, no-context canonical-only repeat and fresh captured
-native body/input/positive-voice/resource/heap/boot qualification are pending.
+Installation passes9.11s and the no-context canonical-only repeat
+`exports/20261127-095457-051799/package` passes49.81s. Coordinator comparison
+proves all165 RAW files equal across first stage, repeat and canonical with
+zero exceptions. Fresh captured native body/input/positive-voice/resource/heap/
+boot qualification is pending; the earlier145-check ROM remains historical.
 
-## Taunt source study — reviewed source/packed, uninstalled
+## Taunt source study — reviewed before installation
 
-Qualified e5e5f11/083205 remains canonical:162 RAW files,51 native clips and54
-editable Actions, selected741-face MK4 body and sourceb9144685. No taunt source,
-new animation binding, model/profile/audio or gameplay runtime is installed.
+Qualified e5e5f11/083205 was the protected study baseline:162 RAW files,51 native
+clips and54 editable Actions, selected741-face MK4 body and sourceb9144685.
+The following source/native preflight evidence predates matched installation.
 
 Two read-only native probes pass27.7s total on the immutable eceaff083205 ROM.
 `presentation-next-20261127/native-cancel-v1.json` records186 controls across62
@@ -78,12 +82,11 @@ pixel/time equivalence claim. Reviewed previews: [source taunt](../artifacts/sco
 and [packed taunt](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-packed.gif).
 
 Candidate88437455 is accepted for the bounded original gesture source pass.
-No native Taunt binding, installed new command stream or fresh matched Taunt
-ROM is claimed yet. The separate positive-handle preflight below proves native
-reference/cleanup behavior, not device playback. Minimal165-file integration
-is proposed: preserve158 prior RAW files and all51 previous BINs, with four
-source/main/binding/manifest overlays and only a TAUNT BIN, combined parameter/
-event ASM and source proof added. Canonical e5e5f11 remains unchanged.
+The separate positive-handle preflight below proves native reference/cleanup
+behavior, not device playback. The implemented165-file layer preserves158
+prior RAW files and all51 previous BINs, with four source/main/binding/manifest
+overlays and only a TAUNT BIN, combined parameter/event ASM and source proof
+added. Fresh compiled qualification of that installed layer is still pending.
 
 Positive-handle `presentation-next-20261127/native-voice-v1.json` passes4.2s.
 The real prototype VOICE event44000609 uses authentic existingFGM1545 derived
@@ -98,9 +101,9 @@ for the new taunt; no audible sample/device progression, full scheduler or
 installed new binding is claimed. Executed helper SHA-256:
 `3851a4629acfe6227370fb4ddb16dc64c2da62f1d0bfb38202e4b4043685cb4f`.
 
-## Current qualified special-air neutral continuity
+## Previous qualified special-air neutral continuity
 
-Canonical now contains the accepted162-file/51-clip/54-Action continuity set,
+That baseline contained the accepted162-file/51-clip/54-Action continuity set,
 sourceb9144685, installed from081622-623733 after source62112d5 and integration
 281ff61. Qualified c562c9b/capture062252-741749 is the previous baseline, not a
 fresh continuity ROM. Inputs, runtime, physics, weapon geometry/tuning, audio,

@@ -16,6 +16,13 @@
 
 ## Active handoff
 
+Scorpion matched taunt installation and no-context canonical-only repeat pass
+59.4s: first095103-480897/repeat095457-051799/current all165 RAW files are
+identical, with zero exceptions. Canonical now contains52 native clips/55 Actions
+at reviewed source88437455. Integration source checkpoint5803186 is saved;
+asset checkpoint and fresh SkipExport build/native qualification are next.
+The previous145-check083205 ROM remains the last qualified gameplay candidate.
+
 November 27, 09:53 UTC: Scorpion first taunt stage095103-480897 passes export
 41.15s and five focused data controls26.90s (68.8s total). Root independently
 checks all165 RAW report identities, exact four overlays/three additions,
