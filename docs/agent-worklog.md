@@ -189,8 +189,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   ROM795404c4/symbols23618780, fighter4D. Preserved native groups through ground
   pass, but newair8 ends3pass/5fail in206.868s; standard wrapper exits1/765.6s.
   All five share one pre-play JUMP_B HNODE+70 assertion (0 vs81340068).
-  Worker2 investigates actual Root2-create/TransN-eject ordering and fixture
-  allocation aliasing read-only before changing any production data. Original
+  Read-only2fc52692 trace passes7.8s, confirming two creates reuse81020000 while
+  both roots are live; actual old-TransN eject clears the aliased newRoot2.
+  Worker2 prepares bounded distinct-live-node allocation in the fixture only.
+  Original
   554c fixture/capture/all250 inputs remain frozen; resource/heap/boot gates and
   qualification remain pending. No live acceptance or production fault claimed.
   Count final

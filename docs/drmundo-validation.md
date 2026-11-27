@@ -1,6 +1,6 @@
 # Dr. Mundo validation
 
-## Air-motion candidate — installed; fresh ROM pending
+## Air-motion candidate — installed; native qualification pending
 
 The reviewed250-file/53-clip/54-Action air candidate is now installed. First
 stage130110, canonical-only repeat131724 and current package reproduce all250
@@ -13,8 +13,20 @@ The fresh117-check ROM/resource/heap/boot qualification remains pending.
 
 Fresh capture `artifacts/drmundo/builds/20261127-132951-337619` passes its full
 unit discovery in275.203s:117 collected,55 actual data checks passed and62
-expected native-only skips. Append/assembly and the62 captured-native checks
-are still pending. The first132323-308305 attempt stopped before append on one
+expected native-only skips. Append/assembly succeeds as fighter0x4D, ROM
+`795404c47a687e5e0ac89894e917ff8eab751fa897f745e51941a2fdb9fb671e`,
+symbols `23618780f1ee09844af053cd47b6ddd9dd2fd74093a2b5854fae7f30a30c2ab2`.
+Preserved captured-native groups through the six ground cases pass. Newair8
+finishes3pass/5fail in206.868s, all five at the same pre-play JUMP_B script
+assertion. The wrapper exits1 after765.6s; this ROM is not qualified.
+Read-only diagnostic2fc52692 reproduces the fault in7.8s: the fixture assigns
+the same0x81020000 DObj address to two simultaneously live hidden roots, then
+the real selector ejects the old TransN and clears the newly aliased Root2.
+The original554c fixture, failed logs and trace remain preserved. A bounded
+fixture allocation correction is being prepared; character data is unchanged.
+Actual newair8/resource/heap/boot qualification remains pending.
+
+The first132323-308305 attempt stopped before append on one
 fixture error: the positive air data case expected unmanaged `report.json` in
 the installed package. Its other54 data checks passed; full traceback is kept
 in that capture's `unit.stderr.log`. Corrected fixture SHA
