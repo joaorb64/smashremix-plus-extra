@@ -79,6 +79,7 @@ def main():
                 custom_mk_normals_implemented=bool(manifest.get('own_mk_normals')),custom_dash_attack_implemented=bool(manifest.get('own_native_dash')),native_animation_count=len(manifest['animations']),
                 custom_taunt_implemented=bool(manifest.get('own_taunt')),
                 custom_menu_presentation_implemented=bool(manifest.get('own_menu_presentation')),
+                custom_source_portrait_implemented=bool(manifest.get('own_source_portrait')),
                 source_manifest_sha256=digest(folder/'inputs/source-manifest.json'),source_inputs_sha256=digest(folder/'source-inputs.json'),file_definitions_sha256=digest(folder/'File.asm'),
                 source_blend_sha256=manifest['blend_sha256'],live_gameplay_verified=False)
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')

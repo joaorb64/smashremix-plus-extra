@@ -131,6 +131,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   The177-file next-layer plan is ignored/uninstalled, preserving current174.
   MK1 name/win audio scout is uninstalled; unknown role/platform credits and
   blocked MK4 archive are documented, with existing voice mutes preserved.
+  Retry142008 now passes740.4s:unit156/616.126s all72data/84expected skips,
+  append/assembly success, ROMe480f9ee/symbolsa98c168e/fighter4D, source8cd4/
+  voice2fec/174 inputs exact. V2 newportrait3 now pass9.899s (12.0s phase),
+  actual full0A05/native5551/ownCSS+97unchanged/four flash paths/both scales.
+  Remaining100 native kit/menu/movement,resource/heap/boot and175 final
+  reconciliation are pending. Keep all42 helpers/current174 frozen.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -149,6 +155,16 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   ROMe2809811/symbols99f60c3a,ID4D,CRCFF42DA24/FB715DA7. New six native cases
   pass178.3s; all72 first/repeat/current/capturedRAW exact. Qualification receipt
   and build/latest are reconciled. Manual terrain/feel/GPU remain unobserved.
+  Worker2's next air source reference4558/c9be passes47.1s (46.04s child),
+  receipt3cb8a9d5:all72 RAW/43Actions/43reexports/741faces/11routes exact.
+  Actual Euclidean links .482698+.572016=1.054714m beforeSize1.05; use these
+  measured lengths rather than earlier approximate prose. RunTurn28/TransN,
+  JumpB40/Root2,AirJumpB35/Root2 and full opaque spans are preserved. Owned
+  Idle/NAIR0/ice-air0/USP-air0 FK match; RUN and helpless remain distinct.
+  Native phase98b756/027d now passes11.2s (9.19s child):212root/32phase rows,
+  all72 RAW exact, result3113afb8. Root approves measured ten-clip source work
+  in a new ignored scene, protecting43 originals; authored25-body/world/strict
+  source audit and full front/side/exported previews remain next gates.
 - Mundo's prior239/43/44/source605e0fea is qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;

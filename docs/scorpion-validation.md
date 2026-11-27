@@ -21,6 +21,18 @@ mutation assertions and all174 package inputs remain exact. Distinct v2
 readiness7827d94f pins the same42 helpers with only that contract hash changed.
 A full standard build retry and all fresh compiled checks remain pending.
 
+The complete retry142008-570468 now passes740.4s:156 discovery cases in
+616.126s, all72 data checks passed and84 expected native-wrapper skips,
+then append/assembly. Fighter0x4D, ROM
+`e480f9ee04a08606c7acd79c15b9b7b397f248403f35a9a4177a80fc6080551c`,
+symbols `a98c168ecfd62d6dccc2d1cee49f40bd762651b3bd57a7dfcaa847bb7d762492`.
+Source8cd46e0b,174 inputs,56 clips and original voice2fec33f7 remain exact.
+The three new actual portrait cases pass9.899s (12.0s captured phase): full
+203624-byte0A05 packet/pixels and4288-byte pair, own CSS cell with other97
+unchanged, and four native flash paths at both measured scales. Remaining100
+native kit/menu/movement cases, resource/heap/boot and final175 reconciliation
+are pending. Native UI/GPU/gameplay acceptance is not claimed.
+
 The first actual-source crop/native-codec study passes in 36.2 s at
 `artifacts/scorpion/portrait-20261127`. It renders the existing fitted
 hood/eyes/mask from owned Idle0 in front and three-quarter views, then derives

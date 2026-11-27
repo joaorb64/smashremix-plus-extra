@@ -1,5 +1,33 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Air movement — read-only route/source reference
+
+The new air pass is uninstalled; the qualified ground candidate below remains
+canonical. The first own112639 reference passes46.04s without saving source:
+all72 current/captured RAW files,43 editable Actions,43 exact native reexports
+and selected741-face blue MK4 body are preserved. Receipt
+`artifacts/subzero/air-next-20261127/reference-attempt-v1/receipt.json` binds
+`reference-v1/reference.json` SHA
+`3cb8a9d5ae1558729456ee503082ebace190f8fe00e9ef50e41f20f79fb47bbf`.
+Source remains`e59176bb2298733c825d0036b0c232209dd0b150f7a5d6c804d9651f3213c153`.
+
+Actual source thigh-to-shin and shin-to-foot Euclidean distances are about
+.482698m/.572016m, total1.054714m before actorSize. They are distinct from local
+translation components and Size-scaled native world lengths. Full741-point
+body-FK anchors show Idle0=NAIR0=ice-air0=USP-air0 exactly. CurrentRUN0/end
+match each other but differ from Idle by206.748382native; helpless differs by
+194.283314native. Future RunTurn joins must use that actualRUN family and its
+measured prefix, while the existing helpless family remains separate.
+
+Eleven actual native routes are measured: RunTurn28ticks with TransN, shared
+normal/shield squat11, ground jumps35/40, air jumps50/35, finite/looping Falls8,
+and both landing resources11. Ordinary trees have25 body pointers; mixed trees
+have one hidden root plus25 body pointers. The full original hidden spans are
+36/48/60bytes for RunTurn/JumpB/AirJumpB, with bounded executed prefixes34/46/58;
+opaque tails remain retained. No new source Action has been authored. Actual
+native hidden topology/parser/phase, launch/landing rates and world behavior
+are the next distinct gate; body-only endpoint decoding does not establish them.
+
 ## Seven ground motions — current offline-qualified candidate
 
 Fresh112639-090707 qualification passes in385.4s:90 unique checks=29data+61native,
