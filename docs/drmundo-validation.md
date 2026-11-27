@@ -1,6 +1,15 @@
 # Dr. Mundo validation
 
-## Air-motion matched stage — uninstalled
+## Air-motion candidate — installed; fresh ROM pending
+
+The reviewed250-file/53-clip/54-Action air candidate is now installed. First
+stage130110, canonical-only repeat131724 and current package reproduce all250
+RAW files exactly, with zero exceptions. The original239 managed inputs are
+backed up in `air-motions-20261127/install-repeat-attempt-v1/canonical239-before`.
+Install/repeat take181.4s (22.4s install,156.3s repeat). Durable proof:
+`artifacts/drmundo/air-motions-20261127/install-repeat-attempt-v1/receipt.json`.
+Repeated stage: `artifacts/drmundo/exports/20261127-131724-379873/package`.
+The fresh117-check ROM/resource/heap/boot qualification remains pending.
 
 The first strict250-file/53-clip air stage passes at
 `artifacts/drmundo/exports/20261127-130110-583124/package`.
@@ -21,13 +30,13 @@ scene/model/profile, old runtime/clip, missing Fall resource and embedded proof.
 Installed-air public dispatch also rejects eight external authoring/qualification
 options, including `--create`, before donor extraction or Blender can launch.
 First reviewed239-source staging remains explicit. Routine250 export must use
-its validated canonical source and embedded evidence. No installation, portable
-repeat or fresh53-clip ROM qualification is claimed yet; those remain the next
-gates. The older qualified085217 ROM below is historical for this candidate.
+its validated canonical source and embedded evidence. Installation and canonical-only portable reproduction now pass as recorded
+above. Fresh53-clip ROM qualification remains the next gate. The older
+qualified085217 ROM below is historical for this candidate.
 
-## Air-motion source study — uninstalled
+## Reviewed air-motion source study
 
-Current two-Fall derivative is
+The accepted two-Fall source archive is
 `artifacts/drmundo/air-motions-20261127/source-v4/drmundo-air-motions.blend`,
 SHA `4381cd310a0ef2ae29ab565e85a21ef369aa750597c17545520f9f9f9373be0a`.
 Source save/readback and the unchanged full audit pass in138.2 seconds:

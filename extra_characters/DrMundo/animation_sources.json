@@ -1,7 +1,7 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Forty-three owned clips/159 calibrated bank/214routes; original classic seven-motion ground acting with preserved physics/events; live acceptance pending.",
+    "mode": "Fifty-three owned clips plus159 calibrated bank/214 routes; original classic movement acting with preserved gameplay and separate helpless family; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
@@ -11,7 +11,8 @@
       "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
       "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim",
-      "Major ground movement": "Original heavy classic seven-motion gait; measured native clocks/speeds/callbacks/commands retained; owned idle and all36 prior clips exact; no world carry baked twice"
+      "Major ground movement": "Original heavy classic seven-motion gait; measured native clocks/speeds/callbacks/commands retained; owned idle and all36 prior clips exact; no world carry baked twice",
+      "Major air movement": "Original chunky classic-Mundo ten-clip air acting on eleven measured native routes; shared normal/shield squat; copied TransN/Root2; native callbacks, commands, inputs and physics retained; heavy landing keeps half animation rate"
     },
     "source_game_animations_imported": false
   },
@@ -198,6 +199,46 @@
     },
     "TURN": {
       "action": "DRMUNDO_TURN",
+      "loop": false
+    },
+    "RUN_TURN": {
+      "action": "DRMUNDO_RUN_TURN",
+      "loop": false
+    },
+    "JUMP_SQUAT": {
+      "action": "DRMUNDO_JUMP_SQUAT",
+      "loop": false
+    },
+    "JUMP_F": {
+      "action": "DRMUNDO_JUMP_F",
+      "loop": false
+    },
+    "JUMP_B": {
+      "action": "DRMUNDO_JUMP_B",
+      "loop": false
+    },
+    "AIR_JUMP_F": {
+      "action": "DRMUNDO_AIR_JUMP_F",
+      "loop": false
+    },
+    "AIR_JUMP_B": {
+      "action": "DRMUNDO_AIR_JUMP_B",
+      "loop": false
+    },
+    "FALL": {
+      "action": "DRMUNDO_FALL",
+      "loop": false
+    },
+    "FALL_AERIAL": {
+      "action": "DRMUNDO_FALL_AERIAL",
+      "loop": true
+    },
+    "LANDING_LIGHT": {
+      "action": "DRMUNDO_LANDING_LIGHT",
+      "loop": false
+    },
+    "LANDING_HEAVY": {
+      "action": "DRMUNDO_LANDING_HEAVY",
       "loop": false
     }
   },

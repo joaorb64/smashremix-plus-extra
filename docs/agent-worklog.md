@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,13:18UTC: rolling pool remains active with two workers and no descendants.
+November27,13:26UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 continues Scorpion portrait presentation. `/root/mundo` continues Mundo air.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -80,6 +80,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Menu qualification is complete offline. Worker1 immediately refills into
   actual-source portrait source/codec study0d266; dependencies8 frozen. Manual
   UI/GPU/audio-device/gameplay remain unobserved.
+  Qualification checkpoint603836e is committed. Portrait source/codec0d266 now
+  passes36.2s (two512 crops +actual0A05 append/decode). All171 inputs/59Actions
+  remain exact; normal/flash images match. Root reviewed both crops/dark-light
+  native5551 boards and provisionally selects three-quarter for clearer face/
+  mask. Actual26px/32px CSS-context review and compiled binding follow.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -157,9 +162,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   fixture must relocate the actual own model-part event tables for retained
   JumpB commands; do not stub their display/material effects. No production
   model-part defect has yet been established.
-  Install/canonical-only repeat started13:16UTC, task
-  drmundo-air-install-and-canonical-only-reexport, capturerd84d86db. Preserve
-  frozen seven support pins and canonical239 backup; do not duplicate this job.
+  Install/canonical-only repeatd84d passes181.4s (22.4install/156.3repeat),
+  all250 first/current/repeat RAW bytes exact, zero exceptions;239 backup kept.
+  Current installed source4381/53clips/54Actions is an unqualified candidate.
+  Fresh standard scoped build started13:23UTC, task DrMundo export and scoped
+  build, wrapper-owned lease. Readiness verifies26 frozen support/native/test
+  helpers, all250 RAW inputs and InputDelay. Expected117/55data/62native and
+  216resources/212registered/214routes remain unexecuted expectations.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
   launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
