@@ -261,6 +261,58 @@ may proceed in parallel while heavy programs take turns.
   throws/taunts, likeness/presentation refinement and manual gameplay remain
   pending original design work; no historical fighting style is claimed.
 
+### Godzilla
+
+- **Giant fighter:** oversized like Giga Bowser. This is the intended normal
+  scale for this fighter; exact dimensions and gameplay tuning remain open.
+- **Mecha Godzilla (Mechagodzilla) is a skin of Godzilla**, sharing the fighter
+  slot and moveset. Include it in the same character's source/costume work.
+- Find recognizable online source meshes and textures. Initial candidates are
+  [Heisei Godzilla](https://models.spriters-resource.com/playstation_3/godzilla/asset/331412/)
+  and [Mechagodzilla II](https://models.spriters-resource.com/playstation_3/godzilla/asset/331418/)
+  from *Godzilla* on PS3. These are source leads, not a user-selected film era.
+- Current pass: queued; initial [source research](docs/giant-fighter-source-scout.md)
+  recorded. Next acquire/review sources, assess native model/rig budgets and
+  giant-scale support, then establish the matched functional first pass.
+
+### Gyarados
+
+- **Giant fighter:** oversized like Giga Bowser. Preserve the recognizable long,
+  serpentine body when fitting and animating it.
+- Prefer **Pokémon Stadium / Stadium 2 meshes and textures** if obtainable.
+  Continue targeted source research or extraction; the checked archive indexes
+  did not list Gyarados. A [Pokédex 3D Pro source candidate](https://models.spriters-resource.com/3ds/pokedex3dpro/asset/337715/)
+  is recorded separately, with its actual game provenance.
+- Current pass: queued; [source leads](docs/giant-fighter-source-scout.md) recorded,
+  no asset acquired or imported. Next resolve the preferred source, inspect its
+  geometry/textures and rig needs, and establish a giant functional first pass.
+  Exact scale, moves and inputs remain development choices.
+
+### Dragonite
+
+- **Giant fighter:** oversized like Giga Bowser.
+- Prefer **Pokémon Stadium / Stadium 2 meshes and textures** if obtainable.
+  Continue targeted source research or extraction; the checked archive indexes
+  did not list Dragonite. An [N64 Pokémon Snap source candidate](https://models.spriters-resource.com/nintendo_64/pokemonsnap/asset/287730/)
+  is recorded separately, with its actual game provenance.
+- Current pass: queued; [source leads](docs/giant-fighter-source-scout.md) recorded,
+  no asset acquired or imported. Next resolve the preferred source, inspect its
+  geometry/textures and rig needs, and establish a giant functional first pass.
+  Exact scale, moves and inputs remain development choices.
+
+### T. rex
+
+- **Giant fighter:** oversized like Giga Bowser; the user's concept is simply
+  **"just a badass T rex"**, without a specified franchise or named dinosaur.
+- Find a strong online Tyrannosaurus source mesh and textures. Initial candidate:
+  [Tyrannosaurus from Dinosaur King (DS)](https://models.spriters-resource.com/ds_dsi/dinoking/asset/329814/).
+  Review its appearance before selecting it; the source game's character identity
+  is not an additional requirement.
+- Current pass: queued; initial [source research](docs/giant-fighter-source-scout.md)
+  recorded, no asset acquired or imported. Next acquire/review candidate sources,
+  assess jaw/tail/leg rigging and giant-scale support, then establish the matched
+  functional first pass. Exact scale, moves and inputs remain development choices.
+
 ## How to work this list
 
 When the user adds a character, record their ideas faithfully and start with

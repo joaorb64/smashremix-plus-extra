@@ -1,5 +1,19 @@
 # Character work log
 
+## Giant roster additions — November 26, 2026
+
+- Appended Godzilla, Gyarados, Dragonite and T. rex to `NEW_CHARACTERS.md` in
+  the user's order. All are giant/oversized like Giga Bowser; Mecha Godzilla is
+  a Godzilla skin sharing its slot/moveset. Exact scale and moves remain open.
+- [Initial online source scout](giant-fighter-source-scout.md) records asset
+  pages, actual game/platform, uploaders and listed contents. Stadium is the
+  preferred Pokémon source; neither species appeared in the checked Stadium
+  indexes. Other-game candidates remain clearly labeled and unselected.
+- This pass updates the queue and source notes only. No assets downloaded,
+  packages changed, heavy jobs launched or gameplay/build claims made. Existing
+  worker ownership below is preserved. Next: source acquisition/review and giant
+  baseline work when these entries reach the rolling queue.
+
 ## Active handoff
 
 November 26, 2026 (latest captures use November 27 UTC). The rolling queue is
