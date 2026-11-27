@@ -8,6 +8,16 @@ zero exceptions, preserving170 prior files. Source8cd46e0b,59 Actions and56
 native clips remain unchanged. Fresh compiled portrait/resource/heap/boot
 qualification and live UI/GPU acceptance remain pending.
 
+The first fresh build attempt, `builds/20261127-140602-282260`, stops before
+append/assembly after156 collected cases in607.446s. Its84 native wrappers
+skip as expected. Four legacy corruption methods report20 failed subcases:
+each mutation is correctly rejected, but two new portrait guard messages miss
+the legacy `protected qualified input` error phrase. The other68 data cases,
+including all six new portrait controls, pass. Both original messages and all
+42 frozen helpers are preserved under `portrait-20261127/guard-wording-first-v1`.
+Only those two messages will change; predicates, mutation assertions and all
+174 package inputs remain exact. A full standard build retry follows.
+
 The first actual-source crop/native-codec study passes in 36.2 s at
 `artifacts/scorpion/portrait-20261127`. It renders the existing fitted
 hood/eyes/mask from owned Idle0 in front and three-quarter views, then derives

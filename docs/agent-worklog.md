@@ -108,6 +108,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   actual three portrait/native103/data72 expected175 qualification follow;
   those counts remain expectations until execution. Worker1 continues offline
   presentation inventory while the42 helper inputs stay frozen.
+  First fresh140602-282260 build stops before append/assembly in617.8s:
+  unit156/607.446s has84 expected native skips and20 failed mutation subcases
+  in four legacy methods. All20 correctly reject modified protected inputs,
+  but two portrait messages lack the expected protected-qualified-input phrase.
+  Other68 data methods, including allsix new portrait controls, pass. Original
+  42 helpers/readiness/drafts are archived in guard-wording-first-v1. Worker1
+  changes only those two message strings, keeps all predicates/assertions/174
+  package bytes exact, and prepares distinct v2 pins for a full standard retry.
+  No standalone test rerun or partial-build machinery is being introduced.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
