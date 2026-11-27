@@ -39,8 +39,17 @@ witness. It does not establish authored25-body playback, evaluated new source
 skin, body compensation or nominal world/terrain clearance. Resource/body load,
 graphics/GC allocation/output and terrain are explicit fixture boundaries.
 The shared squat source bridge will hold3..4; private updates alone do not claim
-an exact animation scheduler cut. New source authoring and full source/packed
-visual/native-body/world proof remain pending.
+an exact animation scheduler cut. The first ignored author now passes43.3s: `source-v1/subzero-air-motions.blend`
+SHA `2c6a8b4ab1f421f50b3ed77a5ba2a88ffd356e1c273ea71edbf9ad0ffb17bf23`,
+authoring receipt `652929f2` under the same air-next evidence folder. It saves
+and reloads ten new Actions/clips,53 total editable Actions,247 integer poses;
+all43 old Actions/clips,72 canonical RAW files and selected art/unused IDs stay
+exact. Integer source-target/floor and22 composed741-point FK joins pass,
+including actualRun/opposedTopN and the separately recorded retained AIR_B
+terminal residual (about.811873native). This is an uninstalled source study:
+strict958-quarter/evaluated-skin/inherited-hurt checks, authored full native
+body/world playback, contacts and complete source/packed visual review remain
+pending. No visual or fresh-ROM qualification is claimed.
 
 ## Seven ground motions — current offline-qualified candidate
 
