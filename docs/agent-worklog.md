@@ -37,8 +37,16 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   keeps all35 native BINs exact and brings2100-row parity max to1.808444.
   All11 hurtboxes/search/floor pass (margins1.4187/2.1150, soles±.4195).
   24 source+24 packed contacts and72 source movie frames/four timed GIFs are
-  reviewed. Four full packed movies and native free-left grip/throw lifecycle
-  checks follow. Import-path and first over2native wrist failures are preserved.
+  reviewed. Source checkpoint `49dd3bc` saves ten executed helpers and validation.
+  All72 packed movie frames/four encoded timelines are now reviewed as well.
+  Corrected anchor-v2 quick and anchor-v3 full prototypes pass on the immutable
+  old combat ROM: actual left-palm API/upright29/native victim physics, both
+  facings/actor and victim scales, max point error.000108813 and upright1.
+  Original29 matrix construction remains an explicit boundary; installed
+  lifecycle is not yet qualified. Import-path, first over2native wrist and
+  missing captor-attribute fixture failures are preserved. Proceed matched
+  229-file/35-clip integration with authored44/48 fallback clocks, then own-ROM
+  capture/takeover/release/cleanup proofs and canonical-only raw reproduction.
   Canonical223 files stay untouched; no assumed right16 orientation/defaults.
 - Sub-Zero is frozen at `f498c9a`: physical shoulder/forearm dash,36 clips,
   prior35 source Actions/clips and body/profile/Freeze preserved.14 contacts,
@@ -77,7 +85,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   DASH-only v4 source1c41debc exports exact16..17/fractional RUN0 joins,
   preserving other41 Actions/seven study clips/old33/139. All618-pose audit
   and36source/packed contacts pass. All134rawframes/four timedGIFs reviewed;
-  clean16tick handoff/source-packed match accepted. Next strict matched
+  clean16tick handoff/source-packed match accepted; source checkpoint0be0d7a.
+  The worker is implementing the149-file/41-clip matched layer. Next strict matched
   installation/capture must prove new Idle's16304-byte allocation (old10784).
   RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34

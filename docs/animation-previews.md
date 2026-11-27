@@ -19,6 +19,20 @@ capacity;104 raw inputs reproduce exactly. The art/staging remains tentative,
 and actual GPU/camera acceptance remains manual. See
 [the matched candidate](skellington-entry-validation.md).
 
+## Classic Mundo free-hand grab and throws
+
+The reviewed source checkpoint `49dd3bc` has four complete packed movies:
+[left-hand grab](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-native.gif),
+[pull and hold](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-native.gif),
+[forward shove](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_f-native.gif) and
+[back toss](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_b-native.gif).
+All72 packed frames and four encoded timelines were reviewed against the
+source study. The original classic body, textures and right-hand cleaver are
+preserved. These actor-only movies omit victim/world movement and native facing
+turns. The separate left-palm attachment prototype passes both facings and scale
+cases; installation and own-ROM lifecycle checks remain active. See
+[validation](drmundo-validation.md).
+
 ## Scorpion punch and kick group
 
 The separate **uninstalled** ground-motion study has
