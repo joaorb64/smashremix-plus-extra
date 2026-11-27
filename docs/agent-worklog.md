@@ -16,8 +16,8 @@
 
 ## Active handoff
 
-November27,16:10UTC: rolling pool has two workers and no descendants.
-`/root/gengar` owns Scorpion stock/HUD qualification and subsequent entrance
+November27,16:20UTC: rolling pool has two workers and no descendants.
+`/root/gengar` has qualified Scorpion stock/HUD and immediately owns entrance
 preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns
 shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
 
@@ -29,7 +29,7 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   repeat153641/current all177 RAW exact, zero exceptions and173 prior inputs
   preserved. Complete174 backup and inventory are retained under
   `artifacts/scorpion/stock-hud-20261127/install-portable-attempt-v1/`.
-  Installed candidate remains unqualified until fresh compiled/native gates.
+  The installed177-file candidate is now fully qualified offline.
   Fresh standard build153812-557124 now passes992.8s, including165 discovered
   cases:78 successful data cases/87 expected native skips in853.057s. Append
   and assembly pass; ROM7c3782c3, symbolsa98c168e, fighter0x4D, original2fec
@@ -40,9 +40,15 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   All six actual menu checks now pass370.6s (tests368.697s), including owned
   Idle275, three finite120 gestures, Lose36 loops and controls. Prior kit71,
   taunt4 and continuity4 now pass300.0s;58 resources/53 gameplay+6 menu rows,
-  original voice and bootCRCFF5F00EC/FEF4E79F pass. Movement15 and fresh heap
-  checks remain. All48 helpers remain frozen. Only after qualification: run
-  the ignored read-only native entrance probe, then author/review its next pass.
+  original voice and bootCRCFF5F00EC/FEF4E79F pass. Movement/heap pass471.1s:
+  ground7/61.558s, air8/380.101s and98-fighter16304-byte motion/menu allocation.
+  Frozen finalizer a9b258f5 ran ONCE, receipt-only PASS4.1s:184 distinct actual
+  checks=78data/106native,177 first/repeat/current/captured RAW exact, zero
+  exceptions; the six stage controls are deduplicated. Qualification receipt
+  SHA88d1afbea9ffc2ffd589ca69a43562ea5a4086b48459ef845d22f74ce05a885f
+  preserves the prior175 qualification and original hide-failure evidence.
+  Worker1 immediately takes the ignored native entrance probe and next pass;
+  keep177/source/helpers fixed until the measured entrance contract is reviewed.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -969,8 +975,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Scorpion portrait presentation
-and Sub-Zero air development are active; Scorpion ground/air/taunt/menus,
+and presentation in list order when slots free. Scorpion entrance preflight
+and Sub-Zero air development are active; Scorpion ground/air/taunt/menus/icons,
 Sub-Zero ground and Mundo throws/dash/ground/air are qualified offline. Worker2
 now takes Sub-Zero air, using the preserved whole-character handoff.
 Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and

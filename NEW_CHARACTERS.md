@@ -83,7 +83,13 @@ may proceed in parallel while heavy programs take turns.
   53gameplay+6menu rows, actual98-fighter16,304-byte heap, preserved voice and
   bootCRCFF5EF4C0/CFFD1A74. Actual native32px texture/own CSS entry/four flash
   paths pass; live UI/gameplay remain manual. Source-derived stock/HUD art is
-  reviewed but uninstalled; remaining presentation follows.
+  now installed and qualified as177 RAW-reproducible files, preserving all173
+  predecessor physical inputs. Fresh153812 capture passes184 distinct checks
+  (78data/106native),58 resources/53gameplay+6menu rows,98-fighter16304-byte
+  heap and bootCRCFF5F00EC/FEF4E79F. Actual compiled Main/model/reqlist/palettes,
+  stock72 and HUD4/hide/NULL native paths pass. Six stock palettes intentionally
+  retain original yellow; no distinct body costumes or official dragon logo
+  are claimed. Worker1 immediately continues the entrance preflight and pass.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.
