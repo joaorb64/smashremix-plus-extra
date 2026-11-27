@@ -815,11 +815,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Scorpion taunt/presentation and
-Sub-Zero major ground motions are active; Scorpion ground/air motion and Mundo
-throws/dash/ground motion are qualified offline. Sub-Zero and Mundo air movement,
-remaining presentation, and Rodman/Zangief/Cú/Achilles/Mises kit and visual passes
-remain actionable. Cú's hurley reflection and shield/spear groups remain requested
+and presentation in list order when slots free. Scorpion portrait presentation
+and Mundo air qualification are active; Scorpion ground/air/taunt/menus,
+Sub-Zero ground and Mundo throws/dash/ground are qualified offline. Worker2
+takes Sub-Zero air after Mundo qualifies, using the preserved whole-character
+handoff. Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and
+visual passes remain actionable. Cú's hurley reflection and shield/spear groups remain requested
 directions. The appended giant fighters need source acquisition and matched
 baselines in their queue order. No baseline/build closes a character.
 

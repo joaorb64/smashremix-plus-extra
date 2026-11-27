@@ -19,14 +19,26 @@ the captured .8125/1x draw-scale instructions: 26-pixel ordinary CSS and
 32-pixel 12CB samples are reviewed in clearly labeled test-cell compositions,
 not claimed as screenshots, roster changes or hardware filtering proof.
 
-Three-quarter shows more of the existing mask/face, but V1's head is smaller
-than neighboring portraits and includes more chest. One separate tighter V2
-is pending review: the same three-quarter view, centered on actual head bounds
-without the downward shift, approximately 1.20 times head height, still
-requiring at least 1.8 planned native pixels around the entire head/hood.
-V1 and its executed helpers remain preserved. Final crop selection, matched
-portrait integration, fresh compiled CSS/table/resource checks and live UI
-acceptance remain pending. No new face, model, rig or source pose is authored.
+Three-quarter shows more of the existing mask/face, but V1's head was smaller
+than neighboring portraits and included more chest. The separate tighter V2
+passes in 36.3 s and is now visually accepted: the same three-quarter view is
+centered on actual head bounds without the downward shift, at approximately
+1.20 times head height. The full hood/head retains 2.666666 native pixels of
+margin; the shoulder crop is intentional. Actual 512-pixel, source/native
+RGBA5551 and measured 26/32-pixel context boards were reviewed. The selected
+32-pixel PNG is SHA06f3c94a and decoded native image SHAab384a6f; coordinator
+receipt `portrait-20261127/root-tight-portrait-visual-review-v2.json` is
+SHAc149599c. V1 and its executed helpers remain preserved.
+
+The approved next matched layer adds only `portrait.png`, the identical
+same-source `portrait_flash.png`, and embedded `portrait-source.json`, with
+only `source-manifest.json` overlaid. All 170 other prior files, the existing
+scene, 59 Actions, 56 native clips, configuration, README, body and gameplay
+stay exact. File presence uses the existing character processor; no YAML or
+shared CSS edit is proposed. This 174-file layer is not installed yet. Strict
+stage/portable evidence, fresh compiled actual 0A05/CSS normal-and-flash
+binding, old kit resources, heap and boot checks remain pending. Live UI/GPU
+acceptance remains manual. No new face, model, rig or source pose is authored.
 
 ## Menu acting - qualified offline
 
