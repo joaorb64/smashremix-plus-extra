@@ -31,8 +31,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   31 clips/32 Actions/223 files,159 inherited bank/214 routes and11 hurtboxes.
   Preserve held104-face/right-hand cleaver, thrown86-face bonesaw and all
   dosage/leap/combat mechanics. Investigate the free LEFT hand for capture;
-  source/contact/floor/hurt and full source/packed preview review precede
-  matched installation. No assumed right16 orientation/default timings.
+  actual LEFT engine10/palm[70,-16,-11] is used for the source capture study.
+  V2 sourcef65238bb preserves all223 files/old32 Actions/31 clips, adding four
+  original clips. A.05319-degree source-only THROW_B35 right-wrist correction
+  keeps all35 native BINs exact and brings2100-row parity max to1.808444.
+  All11 hurtboxes/search/floor pass (margins1.4187/2.1150, soles±.4195).
+  24 source+24 packed contacts and72 source movie frames/four timed GIFs are
+  reviewed. Four full packed movies and native free-left grip/throw lifecycle
+  checks follow. Import-path and first over2native wrist failures are preserved.
+  Canonical223 files stay untouched; no assumed right16 orientation/defaults.
 - Sub-Zero is frozen at `f498c9a`: physical shoulder/forearm dash,36 clips,
   prior35 source Actions/clips and body/profile/Freeze preserved.14 contacts,
   63 movie frames/3 GIFs reviewed. Capture033745-939943 passes78 unique checks
@@ -66,8 +73,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   the measured perpendicular knee plane closes the packed loop naturally and
   passes81 quarter-tick samples. Source/packed world movement remains a bounded
   offline reconstruction, not live gameplay. Current package stays at33 clips.
-  Next: bounded DASH-only join at actual native Run transition16..17, including
-  blend behavior; preserve RUN and other six study clips. Then strict matched
+  Native Dash/Run probe14controls/6transitions proves no tween at16..17.
+  DASH-only v4 source1c41debc exports exact16..17/fractional RUN0 joins,
+  preserving other41 Actions/seven study clips/old33/139. All618-pose audit
+  and36source/packed contacts pass. All134rawframes/four timedGIFs reviewed;
+  clean16tick handoff/source-packed match accepted. Next strict matched
   installation/capture must prove new Idle's16304-byte allocation (old10784).
   RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34

@@ -17,13 +17,14 @@ from scripts.scorpion.source_contract import assert_preserved,action_fingerprint
 
 def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared lease')
-    ap=argparse.ArgumentParser();ap.add_argument('--study-dir',type=Path,required=True);ap.add_argument('--output-dir',type=Path,required=True);ap.add_argument('--view',choices=('front','side','three-quarter'),default='side');ap.add_argument('--contacts',action='store_true');ap.add_argument('--slots',default=','.join(MOTIONS));ap.add_argument('--step',type=int,default=2);args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
+    ap=argparse.ArgumentParser();ap.add_argument('--study-dir',type=Path,required=True);ap.add_argument('--output-dir',type=Path,required=True);ap.add_argument('--view',choices=('front','side','three-quarter'),default='side');ap.add_argument('--contacts',action='store_true');ap.add_argument('--slots',default=','.join(MOTIONS));ap.add_argument('--step',type=int,default=2);ap.add_argument('--dash-run',action='store_true');args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     if args.output_dir.exists():raise FileExistsError('Keep earlier preview evidence')
     report=json.loads((args.study_dir/'authoring.json').read_text());source=Path(report['candidate']);source_hash=sha(source)
     if source_hash!=report['candidate_sha256']:raise ValueError('Reviewed motion source changed')
     bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False);scene=bpy.context.scene;rig=bpy.data.objects['HumanoidRig'];assert_preserved(report['preserved_assets'])
     if any(action_fingerprint(bpy.data.actions[n])!=h for n,h in report['preserved_actions'].items()):raise ValueError('An old34 source Action changed')
-    slots=args.slots.split(',')
+    slots=['DASH','RUN']if args.dash_run else args.slots.split(',')
+    if args.dash_run and(args.contacts or args.step!=1 or report.get('dash_transition_refinement',{}).get('actual_native_run_threshold')!=16.):raise ValueError('Actual16-tick Dash-to-Run sequence requires reviewed join and all ticks/step1')
     if not set(slots)<=MOTIONS.keys()or args.step<1:raise ValueError('Unknown source motion/nonpositive step')
     meshes=[o for o in scene.objects if o.type=='MESH'and not o.hide_render]
     def pose(slot,tick):
@@ -55,13 +56,16 @@ def main():
     if margin<20 or any(p.z<=0 for p in projection):
         args.output_dir.parent.mkdir(parents=True,exist_ok=True);args.output_dir.with_name(args.output_dir.name+'-projection-failed.json').write_text(json.dumps(projection_evidence,indent=2)+'\n');raise ValueError('Whole evaluated motion family/source frame cropped: '+str(projection_evidence))
     args.output_dir.mkdir(parents=True);(args.output_dir/'projection-evidence.json').write_text(json.dumps(projection_evidence,indent=2)+'\n');records=[]
-    for slot in slots:
-        end=MOTIONS[slot]['duration'];phase_ticks=report['animation_reports'][slot]['markers'].values();ticks=sorted({0,end//4,end//2,end*3//4,end,*phase_ticks})if args.contacts else sorted(set(range(0,end+1,args.step))|{end,*phase_ticks})
-        for tick in ticks:
-            pose(slot,tick);path=(args.output_dir/f'{slot.lower()}-{tick:03}.png').resolve();scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);records.append(dict(frame=tick,sequence_tick=tick,action=slot,slot=slot,source_frame=tick,image=str(path),sha256=sha(path)))
+    sequence=[]
+    if args.dash_run:sequence=[('DASH',t,t,'DASH_TO_RUN')for t in range(16)]+[('RUN',t,16+t,'DASH_TO_RUN')for t in range(21)]
+    else:
+        for slot in slots:
+            end=MOTIONS[slot]['duration'];phase_ticks=report['animation_reports'][slot]['markers'].values();ticks=sorted({0,end//4,end//2,end*3//4,end,*phase_ticks})if args.contacts else sorted(set(range(0,end+1,args.step))|{end,*phase_ticks});sequence.extend((slot,t,t,slot)for t in ticks)
+    for slot,tick,sequence_tick,action in sequence:
+        pose(slot,tick);path=(args.output_dir/f'{action.lower()}-{sequence_tick:03}.png').resolve();scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);records.append(dict(frame=sequence_tick,sequence_tick=sequence_tick,action=action,slot=slot,source_frame=tick,image=str(path),sha256=sha(path)))
     if sha(source)!=source_hash:raise ValueError('Read-only preview changed source')
     (args.output_dir/'preview-manifest.json').write_text(json.dumps(dict(source=str(source),source_sha256=source_hash,source_fps=60,view=args.view,records=records,contacts_only=args.contacts,fixed_camera_across_selected_family=True,
-        evaluated_all_integer_pose_samples=len(samples),actual_evaluated_vertex_samples=len(points),minimum_vertex_margin_pixels=float(margin),required_margin_pixels=20,maximum_repeated_pose_error_m=maximum_repeat,
+        evaluated_all_integer_pose_samples=len(samples),actual_evaluated_vertex_samples=len(points),minimum_vertex_margin_pixels=float(margin),required_margin_pixels=20,maximum_repeated_pose_error_m=maximum_repeat,actual_native_run_switch_tick=16 if args.dash_run else None,sequence_duration_ticks=36 if args.dash_run else None,
         meaning='Original actor-only ground gait/neutral/brake/turn. Native world movement, native Turn facing switch, terrain and air transitions are OMITTED; these are not game footage.',source_saved=False),indent=2)+'\n')
 
 

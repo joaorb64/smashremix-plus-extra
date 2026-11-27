@@ -37,7 +37,12 @@ The later reviewed RUN-only revision has a
 and [new packed loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/packed-run.gif).
 All36 contacts/42 raw frames and both330ms GIFs are reviewed. Measured packed
 stance slip drops to.484native; the other seven study motions remain exact.
-This revision remains uninstalled while the real dash-to-run join is refined.
+This revision remains uninstalled. The later DASH-only join has reviewed
+[source transition](../artifacts/scorpion/motions-20261127/v4/transition-review-v1/source-transition-dash_to_run.gif)
+and [packed transition](../artifacts/scorpion/motions-20261127/v4/transition-review-v1/packed-transition-dash_to_run.gif)
+movies. All36contacts/134rawframes/fourGIFs pass visual review, with actual
+RUN0 at sequence16 and exact fractional16..17 joins. The complete eight-motion
+study now proceeds to matched export and native heap/resource verification.
 
 The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
 preserves all32 prior native clips and the original40-tick TransN root script.

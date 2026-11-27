@@ -110,13 +110,47 @@ Blender. The fresh-directory reproducer remains separate from this reused-frame
 assembly; neither changes the source. Native world travel/Turn facing remain
 explicitly omitted from these actor-only previews.
 
-None of the8 motions is installed. A bounded DASH-only follow-up must inspect
-the actual native Dash-to-Run transition at attr+0x70=16, interval16..17, before
-matched integration. Current DASH16 and RUN0 raw same-position pose deltas are
-61.50/61.14native at the foot pivots and96.51native at the worst body point;
-these are **not** yet a live-snap claim because native status-path blend behavior
-must first be traced. RUN v3 and the other six study clips remain protected.
-The40-tick C0 attack/TransN and all canonical139 files stay separate and exact.
+RUN study checkpoint e6516c5 preserves that accepted source/packed evidence.
+None of the8 motions is installed. The bounded DASH follow-up uses
+`v3/native-dash-run-transition-v1.json`:14 native threshold/stick/facing controls,
+six transitions,8.1s, all pass. Actual RunCheck/RunSetStatus selects at attr+0x70=16
+only over16..17; the real status DObj reset, existing StaticPart loader hooks,
+GC animation-kind clearing and25-node native parse/play replace the old pose
+with RUN0 immediately. No native tween masks the raw same-position difference
+(foot pivots61.50/61.14native, worst body point96.51native). The probe's prospective
+uninstalled resource/descriptor provider, earlier unrelated status cleanup,
+empty moveset-event provider and cache construction are explicit boundaries;
+this is captured CPU evidence, not live emulator footage. Existing patched
+loader words/hooks execute unchanged. Pinned decomp source hashes are retained
+in `native-reference/status-transition-sources.json` for interpretation.
+
+The DASH-only v4 source author passed saved readback; candidate
+`1c41debcc7bc2e0aa93a9abbb43b05c6f5931420143626f0a83f197d7e2b27a2`
+at `v4/scorpion-motions.blend`. Drive/return finishes before16, exact RUN0 pose
+holds through16..17 including fractional samples, then restrained brace17..29
+appears only when Run is not selected. DASH is4740bytes/29ticks, finite; native
+clock/physics are unchanged. RUN v3, the other six study clips and all41 other
+Action curves survive exact saved readback, as do all33 old native clips/139
+canonical files/art/IDs. Historical RUN proof remains immutable behind the
+explicit one-Action DASH overlay; its superseded DASH identity is not rebased.
+
+`v4/audit-v1/source-native-motion-audit.json` passes all618 poses/741 faces:
+source/native vertex error1.470742native, support.540139, floor-1.004374,
+body carry0/fixed links.125, unchanged bounds. RUN world plant remains.483553native.
+At16/16.25/16.5/16.75/17 all actual evaluated source vertices differ from RUN0
+by exactly0 and all26 native nine-word poses are identical. Root reviewed all36
+source/packed front/side contact PNGs: match/neutral join/late brace accepted.
+Four full jobs produced134 raw PNGs (30 finite DASH and37 actual-transition ticks
+per mode), with all-frame sheets/four GIFs under `v4/transition-review-v1`.
+The light-only encoder preserves raw manifests/scene/eight BINs, retains actual
+slot/source_frame in derived sequence grouping, and bridges the other seven
+reviewed motion identities. Finite DASH encodes500ms (29ticks plus one terminal
+tick); the actual-switch sequence encodes36 visible ticks/600ms, RUN0 at sequence16,
+with duplicate endpoint36 omitted. World travel remains omitted; these are actor
+studies. Root reviewed all134 raw frames and four encoded GIFs: source/packed
+match, clean16-tick handoff, no cropped or detached geometry. The source study
+is accepted for matched149-file/41-clip integration. C0 attack/TransN and all canonical139 files
+remain separate and exact.
 
 `v1/native-inherited-heap.json` passes the actual98-fighter native scan/setup/
 allocation on the qualified dash ROM:10784bytes for flags2/1/3. New Idle is
