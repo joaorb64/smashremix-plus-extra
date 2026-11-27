@@ -39,12 +39,20 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   boot/shin-box audit; keep that rejected study and its logs. The revised
   reach-derived pelvis diagnostic fixes centered plants, but lifted right-boot
   margins still fail in two sampled poses. Toe-out/rest-blend options and the
-  bounded fixed-boot knee-plane attempt remain rejected diagnostics; v4 has no
-  solution at WALK_SLOW0R. Next v2 caps airborne lift from actual lower-link
-  direction and uses bounded periodic local hip sway, preserving planted world
-  targets and zero cumulative root carry. The explicit periodic bound/loop
-  closure must be checked alongside unchanged sole/hurt/codec/link/quarter-pose
-  limits before rendering. No descendants.
+  bounded fixed-boot knee-plane attempt remain rejected diagnostics; boot-fit-v4
+  has no solution at WALK_SLOW0R. Source v2 e484eb54 caps airborne lift and adds
+  bounded periodic local hip sway, preserving planted targets/root carry0.
+  The342-pose codec sweep finds only two right-hand cells; v3 source1b9be532
+  corrects those within.2degrees, preserving all43 candidate BINs and37 old
+  Actions. Audit reaches329integer/1298quarter poses with vertex1.92140,
+  support.41314/floor-1.49778 and all encountered hurtboxes passing. Brake's
+  source-rest ending differs.346547 native world-origin units because of
+  equivalent Euler charts; the.25 join gate stops it. Neutral-leadin source-v4
+  serialization reproduces that discrepancy and is rejected, with source v3
+  RAW preserved. Next: prove complete source/packed geometric seam and derived
+  codec bounds, including the Dash16..17 hold/Run0 handoff, without a global
+  tolerance increase. No contacts/install yet; canonical231 stays unchanged.
+  No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its
@@ -137,8 +145,19 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Root accepted this source pass. Minimal matched stage061952-629078 passes
   19.2s:161files/51clips/52Actions,145 oldRAW exact, precisely four declared
   overlays/twelve additions. Root independently checked every161 actual hash,
-  original149 canonical unchanged, exact body/InputDelay and scope. Installation,
-  own-ROM native/heap/boot and canonical-only portability remain pending.
+  original149 canonical unchanged, exact body/InputDelay and scope. Installed
+  candidate capture062252-741749 now assembles with50data/78preserved native
+  checks,53resources/52bindings/exactvoice/InputDelay/nativeboot passing.
+  ROMb802adc5, symbols3d1580a1, fighter4D, CRCFF59E768/3BBA368C. Actual98fighter
+  heap remains16304bytes. Canonical-only063054-365561 reproduces all161RAW
+  inputs exactly across firststage/repeat/current/capturedinputs, zeroexceptions.
+  New eight-case air execution qualification is pending: native branch-stop and
+  resident material-reset mapping fixture counterexamples are preserved. Four
+  new cases pass; the remaining four reach still-encoded FTAttributes+328 in
+  the fixture's raw main resource. Focused diagnostic v4 records actualevent/
+  PC/registers and three successful loads. Next: proper captured-resource
+  relocation, focused retry, then full eight-case qualification on SAME ROM.
+  Canonical candidate/assets remain unchanged during fixture diagnosis.
   No descendants.
   Fresh reference-v2 passes11routes/all149files/42Actions/41clips. Coherent
   next group is10clips: RunTurn/shared jump squat/four jumps/two falls/two

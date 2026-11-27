@@ -1,9 +1,53 @@
 # Scorpion actual MK4 source replacement validation
 
-## Current installed ground motions — native/resource/portable qualification passed
+## Current installed air candidate — final native execution checks pending
 
-The current installed candidate is the reviewed eight-motion group: Idle, three
-walks, Dash, Run, Brake and Turn. Canonical package149 files (69 managed plus80
+Canonical now contains the matched161-file/51-clip/52-Action air candidate,
+installed from061952-629078 after source checkpoint ecf4a1d and implementation
+checkpoint6901596. Original145 non-overlay RAW files and all41 prior clip bytes
+remain exact. Source/packed contacts,20 decoded timed movies,247-pose/741-face
+geometry/seams and328 nominal native-world rows pass as detailed below.
+
+Fresh capture `artifacts/scorpion/builds/20261127-062252-741749` assembles with
+all50 data checks passing;71 expected unit-discovery native skips are executed
+separately. The preserved71 native cases plus seven ground-motion cases pass.
+Independent native audit passes53 resources/52 bindings, original voice,
+InputDelay and native boot (fighter0x4D, CRC`FF59E768 / 3BBA368C`). Actual native
+98-fighter/21,757-query heap scan passes16304 bytes for both motion/menu paths,
+as recorded in `animation-heap.json`; no allocation constant was guessed.
+ROM SHA-256 is
+`b802adc54f79f57b6a62309cc3aa622b4781d372e0983657f328ff85f807e1c6`.
+The first new eight-case air execution attempt retains its exact aa1b8e3f
+helper and failure logs in `air-native-attempt-v1`: the binding case passed,
+while seven load-dependent cases reached the fixture's incorrect native-fragment
+stop. Actual BGEZL at800E7810 targets7848 and skips7844; the ordinary/XRotN
+path therefore continued into unrelated callback-table work with absent loader
+stack+80 and faulted at800E7A30/read4. Corrected fixture12be40f9 stops at the
+actual common convergence7848, pins four captured instruction words and retains
+full native TransN detach/parser/body/root checks. The second attempt passes
+binding, real four-update launch/jump-byte, RunTurn19/28 seam and light/heavy
+landing cases; four remaining cases reach resident `gcRemoveMObjAll`800091F4,
+which was absent from the fixture ROM mapper. Third fixture69771967 maps only
+that exact resident function through8000926B, pins its entry/list-clear/return
+instructions and preserves the native selector's s0 state. It executes the real
+material-list walk, with no new trap. Third attempt retains those four positive
+cases; the other four now reach a raw encoded main-resource pointer in the
+fixture. Focused `air-load-diagnostic-v4.json` proves RunTurn, squat and forward
+jump load, then retained JumpB event188 requests native modelpart joint10/id2;
+after real material clear it reads the unre-based FTAttributes+328 pointer
+01EE0053 plus joint-index24, faulting80599118/read01EE006B. Captured main
+relocation chain resolves that pointer to mainoffset14C. Correct captured resource
+relocation and focused-load rerun remain pending; no production/source/runtime
+change is indicated. This installed candidate is not yet natively qualified.
+Canonical-only export063054-365561 passes19s; independent
+`root-raw-portable-review.json` proves all161 RAW files exact across first
+stage061952, repeat063054, canonical and captured inputs, with zero exceptions.
+No gameplay acceptance is claimed.
+
+## Prior qualified ground-motion checkpoint e062dda
+
+That qualified candidate is the reviewed eight-motion group: Idle, three
+walks, Dash, Run, Brake and Turn. Its package has149 files (69 managed plus80
 references),41 native clips and42 editable Actions; actual MK4 body741faces,
 rig/profile/materials/unused IDs/authentic voice, old33 clips and every old
 mechanic remain preserved. Only the declared scene/main/bindings/manifest overlays

@@ -14,6 +14,7 @@ include "./ScorpionCombat.asm"
 include "./ScorpionGrabs.asm"
 include "./ScorpionDash.asm"
 include "./ScorpionMotions.asm"
+include "./ScorpionAirMotions.asm"
 Character.edit_action_parameters(SCORPION, 0xE4, File.SCORPION_ANIM_NSP_GROUND, ScorpionMovesData.empty_moveset, 0x1)
 Character.edit_action_parameters(SCORPION, 0xE5, File.SCORPION_ANIM_NSP_AIR, ScorpionMovesData.empty_moveset, 0x1)
 Character.edit_action(SCORPION, 0xE4, 0x12, ScorpionSpear.main_, 0, ScorpionSpear.physics_, ScorpionSpear.collision_)
