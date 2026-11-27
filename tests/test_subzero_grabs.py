@@ -34,7 +34,7 @@ class SubZeroGrabDataTests(unittest.TestCase):
         m=json.loads((PACKAGE/'export-manifest.json').read_text())
         if not m.get('own_grabs'):self.skipTest('Reviewed native grab set not installed')
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))})
-        self.assertEqual(len(r['files']),62);self.assertEqual(len(r['animations']),35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
+        self.assertEqual(len(r['files']),64 if r.get('own_dash')else 62);self.assertEqual(len(r['animations']),36 if r.get('own_dash')else 35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
 
 
 if __name__=='__main__':unittest.main()

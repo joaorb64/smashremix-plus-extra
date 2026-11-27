@@ -103,14 +103,17 @@ manual; the GIFs do not simulate native transport or hiding.
 
 ## Sub-Zero Slide and recovery
 
-The reviewed **uninstalled** physical shoulder/forearm dash has
+The installed physical shoulder/forearm dash has
 [source side](../artifacts/subzero/dash-20261127/v1/source-side-full.gif),
 [packed side](../artifacts/subzero/dash-20261127/v1/packed-side-full.gif)
 and [packed front](../artifacts/subzero/dash-20261127/v1/packed-front-full.gif).
 All14 source contacts,63 movie PNGs and three encoded timelines are reviewed.
 The actual741-face source/native audit passes, preserving all35 original
-Actions/clips and62 installed files. Native world carry is omitted from these
-actor views; matched installation/build and native verification follow.
+Actions/clips and the original62 files apart from four declared overlays.
+Capture033745 passes78 unique checks,39 resources/40 bindings and boot/CRC;
+all64 current files reproduce raw-exact. Native world carry is omitted from
+these actor views; actual hidden-tree/cubic/physics checks are separate.
+Live gameplay remains manual.
 
 The installed grab/throw group has [reach](../artifacts/subzero/grabs/grabs-v2/subzero-grab-side.gif), [pull to hold](../artifacts/subzero/grabs/grabs-v2/subzero-grab-pull-side.gif), [forward knee/toss](../artifacts/subzero/grabs/grabs-v2/subzero-throw-f-side.gif) and [rear toss](../artifacts/subzero/grabs/grabs-v2/subzero-throw-b-side.gif). All61 rendered source frames/four encoded GIFs,16 source and16 packed contact views are reviewed. Actual741-face source/native proof and the separate60sample upright anchor feasibility probe pass; capture003155 separately passes70 focused checks/38resources/39bindings/Freeze/bodyHUD/boot, and canonical-only62raw files reproduce exactly. Full packed [reach](../artifacts/subzero/grabs/grabs-v2/subzero-native-grab-side.gif), [pull](../artifacts/subzero/grabs/grabs-v2/subzero-native-grab-pull-side.gif), [front toss](../artifacts/subzero/grabs/grabs-v2/subzero-native-throw-f-side.gif) and [rear toss](../artifacts/subzero/grabs/grabs-v2/subzero-native-throw-b-side.gif) movies were also reviewed frame by frame. Live gameplay remains manual. Prior31 Actions/clips and all actual blue body/rig/profile/kit are preserved.
 

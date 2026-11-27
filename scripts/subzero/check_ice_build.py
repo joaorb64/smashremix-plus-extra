@@ -149,6 +149,12 @@ def main():
             routes['GRAB_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
         if rom.word(0x80128DD8+0xA8*20)>>22!=0x3FE:raise ValueError('Native held-wait sentinel replaced')
         if rom.word(labels['Character.on_action_changed.table']+rom.fighter_id(labels['Character.SUBZERO_character_struct'])*4)!=labels['SubZeroGrabs.on_action_changed_']:raise ValueError('Owned native grab hook missing')
+    if manifest.get('own_dash'):
+        action=0x80128DD8+0xC0*20;params=labels['Character.SUBZERO_param_array']+(rom.word(action)>>22)*12
+        file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
+        if sha(payload)!=manifest['files']['animations/DASH_ATTACK.bin']['sha256']or commands!=labels['SubZeroDashData.dash_attack']or flags!=0x40000001:raise ValueError('Compiled own dash source/commands/hiddenTransN differ')
+        if [rom.word(action+i*4)for i in range(1,5)]!=manifest['dash_authoring']['native_reference']['callbacks']:raise ValueError('Dash changed native C0 callbacks')
+        routes['DASH_ATTACK']=dict(action='0xc0',slot='DASH_ATTACK',file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

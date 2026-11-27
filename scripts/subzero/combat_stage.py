@@ -72,6 +72,9 @@ def guard(stage,report):
         from scripts.subzero.grabs_stage import expected_main as full_main,expected_bindings as full_bindings
         main=full_main(report['grab_binding_reference']);sources=full_bindings(report['grab_binding_reference'])
     else:main=expected_main(reference);sources=expected_bindings(reference)
+    if report.get('own_dash'):
+        from scripts.subzero.dash_moves import expected_main as full_main,expected_bindings as full_bindings
+        main=full_main(report['dash_binding_reference']);sources=full_bindings(report['dash_binding_reference'])
     if (stage/'main.asm').read_text()!=main or json.loads((stage/'animation_sources.json').read_text())!=sources:raise ValueError('Unexpected combat/grab source binding overlay')
     for name,data in [('SubZeroCombat.asm',bindings()),('combat_data.asm',move_data(report['animations'],report['combat_geometry']))]:
         if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,data):raise ValueError('Generated A bindings/contact data differ: '+name)
@@ -83,6 +86,9 @@ def guard(stage,report):
     if report.get('own_grabs'):
         from scripts.subzero.grabs_stage import ADDED as GRAB_ADDED
         names|=GRAB_ADDED
+    if report.get('own_dash'):
+        from scripts.subzero.dash_stage import ADDED as DASH_ADDED
+        names|=DASH_ADDED
     if set(report['files'])!=names:raise ValueError('Incomplete full combat/grab source ledger')
     manifest=json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')

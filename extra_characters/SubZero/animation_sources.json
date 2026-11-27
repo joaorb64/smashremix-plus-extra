@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Thirty-one prior owned clips/kit preserved; original physical native catch/pull/F+B toss; nativeA8 holds terminalPull sentinel3FE, live acceptance pending.",
+  "_status": "Thirty-five prior clips/kit preserved; original physical shoulder/forearm dash; original native TransN/physics retained, live acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -138,6 +138,10 @@
   },
   "THROW_B": {
     "action": "SUBZERO_THROW_B",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "SUBZERO_DASH_ATTACK",
     "loop": false
   }
 }

@@ -39,6 +39,14 @@ def main():
     attacks=json.loads(bpy.context.scene['subzero_attacks_authoring'])if 'subzero_attacks_authoring'in bpy.context.scene else None
     combat=json.loads(bpy.context.scene['subzero_combat_authoring'])if 'subzero_combat_authoring'in bpy.context.scene else None
     grabs=json.loads(bpy.context.scene['subzero_grab_authoring'])if 'subzero_grab_authoring'in bpy.context.scene else None
+    dash=json.loads(bpy.context.scene['subzero_dash_authoring'])if 'subzero_dash_authoring'in bpy.context.scene else None
+    if dash:
+        contract=json.loads(bpy.context.scene['subzero_dash_original_source_contract'])
+        if not grabs or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=dash['original_source_contract_sha256']:raise ValueError('Dash original full source contract differs')
+        differences=compare_source(contract,source_snapshot())
+        if differences:raise ValueError('Dash changed original35Actions/body/shaders/rig: '+json.dumps(differences))
+        for name,expected in dash['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Dash changed original source markers: '+name)
     if grabs:
         contract=json.loads(bpy.context.scene['subzero_grab_original_source_contract'])
         if not combat or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=grabs['original_source_contract_sha256']:raise ValueError('Grab original full source contract differs')
@@ -171,6 +179,20 @@ def main():
             if grabs:
                 from scripts.subzero.grabs_stage import finalize as finalize_grabs
                 finalize_grabs(args.output_dir,package)
+                if dash:
+                    from scripts.subzero.dash_data import native_clip,DASH
+                    from scripts.subzero.native_dash import geometry as dash_geometry
+                    from scripts.subzero.native_attacks import source_parity
+                    from scripts.subzero.dash_stage import finalize as finalize_dash
+                    action=bpy.data.actions['SUBZERO_DASH_ATTACK'];body,detail=export_action(profile,rig,action)
+                    native=native_clip(body,bytes.fromhex(dash['original_root_script_hex']),dash['native_reference'])
+                    if hashlib.sha256(body).hexdigest()!=dash['actions']['DASH_ATTACK']['body_sha256']or hashlib.sha256(native).hexdigest()!=dash['actions']['DASH_ATTACK']['sha256']:raise ValueError('Saved dash source/native payload differs')
+                    clip=dict(action=action.name,report=detail,markers=[[m.name,m.frame]for m in action.pose_markers]);proof={}
+                    try:
+                        g=dash_geometry(profile,main_data,model_data,animations['animations/ICE_SHOT_GROUND.bin'],body,native,dash,proof)
+                        source_parity(profile,rig,{'DASH_ATTACK':body},{'DASH_ATTACK':clip},proof,rows={'DASH_ATTACK':DASH})
+                    finally:(args.output_dir/'native-dash-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
+                    finalize_dash(args.output_dir,package,dash,body,native,clip,g)
     print(json.dumps(dict(character='Sub-Zero',model_bytes=len(model_data),
                          triangles=model['triangles'],idle_bytes=len(animations['animations/IDLE.bin']))))
 

@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_dash'):
+        from scripts.subzero.dash_stage import ADDED
+        return tuple(sorted(set(report['dash_authoring']['baseline62_files'])|ADDED))
     if report.get('own_grabs'):
         from scripts.subzero.grabs_stage import ADDED
         return tuple(sorted(set(report['grab_authoring']['baseline56_files'])|ADDED))
@@ -60,6 +63,9 @@ def validate(staged):
         guard(staged,report)
     if report.get('own_combat'):
         from scripts.subzero.combat_stage import guard
+        guard(staged,report)
+    if report.get('own_dash'):
+        from scripts.subzero.dash_stage import guard
         guard(staged,report)
     return report
 

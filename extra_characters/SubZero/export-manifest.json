@@ -3,7 +3,7 @@
   "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
   "signature_ice_shot": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50",
+  "source_blend_sha256": "17a72da7fd5e2718a7907c811435a7a9a40e98388c9a5a18196aa333ab0ed3af",
   "model": {
     "triangles": 741,
     "joints_with_geometry": [
@@ -1593,6 +1593,48 @@
         [
           "RELEASE",
           18
+        ]
+      ]
+    },
+    "DASH_ATTACK": {
+      "action": "SUBZERO_DASH_ATTACK",
+      "report": {
+        "action": "SUBZERO_DASH_ATTACK",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5052,
+        "sha256": "b697964f184ddef303da2879ef5d85c075e29b2714035069909c597914e8c457",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "SHOULDER_CONTACT",
+          9
+        ],
+        [
+          "INHERITED_ROOT_END",
+          40
         ]
       ]
     }
@@ -12515,6 +12557,1654 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+  "schema": "subzero-full-original-native-dash-v1",
+  "attack_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
+    "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
+  },
+  "original30_preserved_except_declared_source_and_bindings": true,
+  "declared_original30_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "combat_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
+    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Nine prior owned clips/specials preserved; original finite physical punches/roundhouse heights/uppercut/sweep; native common callbacks, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
+  },
+  "original39_preserved_except_declared_source_and_bindings": true,
+  "declared_original39_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "grab_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\ninclude \"./SubZeroCombat.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
+    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Sixteen prior owned clips/specials/A preserved; original physical smashes/aerials/finite landings; native charge/autocancel/common callbacks, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_HIGH\": {\r\n    \"action\": \"SUBZERO_FSMASH_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH\": {\r\n    \"action\": \"SUBZERO_FSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_LOW\": {\r\n    \"action\": \"SUBZERO_FSMASH_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"USMASH\": {\r\n    \"action\": \"SUBZERO_USMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"DSMASH\": {\r\n    \"action\": \"SUBZERO_DSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"NAIR\": {\r\n    \"action\": \"SUBZERO_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FAIR\": {\r\n    \"action\": \"SUBZERO_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"BAIR\": {\r\n    \"action\": \"SUBZERO_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"UAIR\": {\r\n    \"action\": \"SUBZERO_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"DAIR\": {\r\n    \"action\": \"SUBZERO_DAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_NAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_FAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_BAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_UAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_DAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_DAIR\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
+  },
+  "original56_preserved_except_declared_source_and_bindings": true,
+  "declared_original56_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "own_dash": true,
+  "dash_authoring": {
+    "source_sha256": "f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50",
+    "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "model_sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+    "baseline62_files": {
+      "animation_sources.json": "ee6a88103fecba463d25d5570c07e1475e9509c76451d2665e67c670b134fec0",
+      "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "combat_data.asm": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "export-manifest.json": "9b9de3f91981e3aa0f94689c2c8f04e9b497462caeaac3b253ac4f06d20e0874",
+      "falcon_runtime.asm": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6",
+      "grabs_data.asm": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "main.asm": "d9f2714e2ccf664f03348f75d58bbcad482b1a1aeeed8588024c3fd6dcde91b5",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+      "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "subzero.blend": "f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50",
+      "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+      "SubZeroCombat.asm": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d",
+      "SubZeroGrabs.asm": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+      "animations/BAIR.bin": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "animations/DAIR.bin": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "animations/DSMASH.bin": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "animations/FAIR.bin": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/FSMASH.bin": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "animations/FSMASH_HIGH.bin": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "animations/FSMASH_LOW.bin": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "animations/GRAB.bin": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "animations/GRAB_PULL.bin": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "animations/LANDING_BAIR.bin": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "animations/LANDING_DAIR.bin": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "animations/LANDING_FAIR.bin": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "animations/LANDING_NAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "animations/LANDING_UAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/NAIR.bin": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "animations/THROW_B.bin": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "animations/THROW_F.bin": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "animations/UAIR.bin": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "animations/USMASH.bin": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016"
+    },
+    "baseline62_content_sha256": {
+      "animation_sources.json": "7c9b10d7835433fde88d13f6b5d5f26e6d9c48505de8a993a07484a507f70c1d",
+      "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "combat_data.asm": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "export-manifest.json": "fe03b80623a2520fa87665156ca94eac01747e9431f86085767b94acd78af21c",
+      "falcon_runtime.asm": "effb41542fcb4c6b907fecd51a6e1c43988dd852ba5e898c491bd5feab008579",
+      "grabs_data.asm": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "main.asm": "5fb4332190860fc83196492d3b889677a46560a2e7dfede1c6f8a570b902f5df",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "profile.json": "0f3d22f772bb6de1be65278ebf32b0b939a2e34914228ea4c297ca1e25afc09e",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+      "sources.json": "32893ba8230f93cc7fe2e615df2e378235c18a1012868612b33f0e106e8d61ac",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "subzero.blend": "f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50",
+      "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+      "SubZeroCombat.asm": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d",
+      "SubZeroGrabs.asm": "5e1710026ed0121dfa9e5d03a242a16766bbfbb8bdddf2e08dc17b551c26ed20",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "additions/falcon_runtime.yaml": "0b13e3a0f9604e6568e7d4bd055784c64bf976f38f8c9f3ec8f7ca2cec917f57",
+      "animations/BAIR.bin": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "animations/DAIR.bin": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "animations/DSMASH.bin": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "animations/FAIR.bin": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/FSMASH.bin": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "animations/FSMASH_HIGH.bin": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "animations/FSMASH_LOW.bin": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "animations/GRAB.bin": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "animations/GRAB_PULL.bin": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "animations/LANDING_BAIR.bin": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "animations/LANDING_DAIR.bin": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "animations/LANDING_FAIR.bin": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "animations/LANDING_NAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "animations/LANDING_UAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/NAIR.bin": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "animations/THROW_B.bin": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "animations/THROW_F.bin": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "animations/UAIR.bin": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "animations/USMASH.bin": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016"
+    },
+    "original_native_clips": {
+      "IDLE": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "ICE_SHOT_GROUND": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "ICE_SHOT_AIR": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "SLIDE_GROUND": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "SLIDE_AIR_WHIFF": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "USP_GROUND": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "USP_AIR": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "FALL_SPECIAL": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "LANDING_SPECIAL": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "JAB_1": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "JAB_2": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "FTILT_HIGH": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "FTILT": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "FTILT_LOW": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "UTILT": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "DTILT": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "FSMASH_HIGH": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "FSMASH": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "FSMASH_LOW": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "USMASH": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "DSMASH": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "NAIR": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "FAIR": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "BAIR": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "UAIR": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "DAIR": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "LANDING_NAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_FAIR": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "LANDING_BAIR": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "LANDING_UAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_DAIR": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "GRAB": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "GRAB_PULL": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "THROW_F": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "THROW_B": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53"
+    },
+    "original_pose_markers": {
+      "SUBZERO_BAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_DAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "SUBZERO_DSMASH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "HIT_2_ON",
+          24
+        ],
+        [
+          "HIT_2_OFF",
+          29
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ],
+      "SUBZERO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "KICK_CONTACT",
+          9
+        ]
+      ],
+      "SUBZERO_FAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "SUBZERO_FSMASH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_HIGH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_LOW": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_GRAB": [
+        [
+          "END",
+          24
+        ],
+        [
+          "SEARCH_ON",
+          7
+        ],
+        [
+          "SEARCH_OFF",
+          11
+        ]
+      ],
+      "SUBZERO_GRAB_PULL": [
+        [
+          "END",
+          14
+        ],
+        [
+          "HELD_TERMINAL_POSE",
+          14
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_AIR": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_GROUND": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_IDLE": [],
+      "SUBZERO_JAB_1": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          22
+        ],
+        [
+          "PUNCH_CONTACT",
+          4
+        ],
+        [
+          "COMBO_ON",
+          11
+        ]
+      ],
+      "SUBZERO_JAB_2": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "END",
+          28
+        ],
+        [
+          "PUNCH_CONTACT",
+          7
+        ]
+      ],
+      "SUBZERO_LANDING_BAIR": [
+        [
+          "END",
+          15
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          15
+        ]
+      ],
+      "SUBZERO_LANDING_DAIR": [
+        [
+          "END",
+          18
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          18
+        ]
+      ],
+      "SUBZERO_LANDING_FAIR": [
+        [
+          "END",
+          14
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          14
+        ]
+      ],
+      "SUBZERO_LANDING_NAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_LANDING_SPECIAL": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "SUBZERO_LANDING_UAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_NAIR": [
+        [
+          "END",
+          34
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_SLIDE_AIR_WHIFF": [
+        [
+          "END",
+          20
+        ]
+      ],
+      "SUBZERO_SLIDE_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "BRAKE",
+          18
+        ]
+      ],
+      "SUBZERO_THROW_B": [
+        [
+          "END",
+          40
+        ],
+        [
+          "RELEASE",
+          18
+        ]
+      ],
+      "SUBZERO_THROW_F": [
+        [
+          "END",
+          36
+        ],
+        [
+          "RELEASE",
+          16
+        ]
+      ],
+      "SUBZERO_UAIR": [
+        [
+          "END",
+          32
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_USMASH": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "CHARGE_READY",
+          7
+        ]
+      ],
+      "SUBZERO_USP_AIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_USP_GROUND": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "PUNCH_CONTACT",
+          11
+        ]
+      ]
+    },
+    "original_source_contract_sha256": "77052ac5b5cc3159faf556f9f9a2b5240b2529e6a490e0e21a84f8ac059757bf",
+    "retained_zero_user_ids": [],
+    "support_guides": [
+      {
+        "frame": 1,
+        "actual_support_ankle_error_m": {
+          "L": 1.3883892561185526e-07,
+          "R": 1.3075715880680267e-07
+        }
+      },
+      {
+        "frame": 2,
+        "actual_support_ankle_error_m": {
+          "L": 1.275877936895468e-07,
+          "R": 1.257802770743827e-07
+        }
+      },
+      {
+        "frame": 3,
+        "actual_support_ankle_error_m": {
+          "L": 1.519626234052415e-07,
+          "R": 7.670842216154189e-08
+        }
+      },
+      {
+        "frame": 4,
+        "actual_support_ankle_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 4.012260442327338e-08
+        }
+      },
+      {
+        "frame": 5,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 6,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 7,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 8,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 9,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 10,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 11,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 12,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 13,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 14,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 15,
+        "actual_support_ankle_error_m": {
+          "L": 1.3333208984265686e-07,
+          "R": 9.8067869105102e-08
+        }
+      },
+      {
+        "frame": 16,
+        "actual_support_ankle_error_m": {
+          "L": 1.3783574104309082e-07,
+          "R": 7.459888009168501e-08
+        }
+      },
+      {
+        "frame": 17,
+        "actual_support_ankle_error_m": {
+          "L": 1.8521849654102404e-07,
+          "R": 8.971687092477304e-08
+        }
+      },
+      {
+        "frame": 18,
+        "actual_support_ankle_error_m": {
+          "L": 1.666000468656264e-07,
+          "R": 7.233205377663523e-08
+        }
+      },
+      {
+        "frame": 19,
+        "actual_support_ankle_error_m": {
+          "L": 1.341104507446289e-07,
+          "R": 6.54846274526676e-08
+        }
+      },
+      {
+        "frame": 20,
+        "actual_support_ankle_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 4.012260442327338e-08
+        }
+      },
+      {
+        "frame": 21,
+        "actual_support_ankle_error_m": {
+          "L": 1.3207717166271684e-07,
+          "R": 1.2036781326982014e-07
+        }
+      },
+      {
+        "frame": 22,
+        "actual_support_ankle_error_m": {
+          "L": 9.002570788260231e-08,
+          "R": 8.69677776838001e-08
+        }
+      },
+      {
+        "frame": 23,
+        "actual_support_ankle_error_m": {
+          "L": 1.4938367646756338e-07,
+          "R": 6.705522537231445e-08
+        }
+      },
+      {
+        "frame": 24,
+        "actual_support_ankle_error_m": {
+          "L": 1.4466410755327046e-07,
+          "R": 5.21540641784668e-08
+        }
+      },
+      {
+        "frame": 25,
+        "actual_support_ankle_error_m": {
+          "L": 1.519626234052415e-07,
+          "R": 7.670842216154189e-08
+        }
+      },
+      {
+        "frame": 26,
+        "actual_support_ankle_error_m": {
+          "L": 9.606627343764623e-08,
+          "R": 8.979417974646353e-08
+        }
+      },
+      {
+        "frame": 27,
+        "actual_support_ankle_error_m": {
+          "L": 2.1709207124014892e-07,
+          "R": 6.05288029062447e-08
+        }
+      },
+      {
+        "frame": 28,
+        "actual_support_ankle_error_m": {
+          "L": 1.1667951765183974e-07,
+          "R": 6.244724472701628e-08
+        }
+      },
+      {
+        "frame": 29,
+        "actual_support_ankle_error_m": {
+          "L": 1.3918833205304597e-07,
+          "R": 1.0516937236110198e-07
+        }
+      },
+      {
+        "frame": 30,
+        "actual_support_ankle_error_m": {
+          "L": 1.275877936895468e-07,
+          "R": 1.257802770743827e-07
+        }
+      },
+      {
+        "frame": 31,
+        "actual_support_ankle_error_m": {
+          "L": 1.4042911548145685e-07,
+          "R": 1.1299364930468128e-07
+        }
+      },
+      {
+        "frame": 32,
+        "actual_support_ankle_error_m": {
+          "L": 1.834492720998098e-07,
+          "R": 9.335550730035951e-08
+        }
+      },
+      {
+        "frame": 33,
+        "actual_support_ankle_error_m": {
+          "L": 7.487740830422111e-08,
+          "R": 9.940314340685557e-08
+        }
+      },
+      {
+        "frame": 34,
+        "actual_support_ankle_error_m": {
+          "L": 7.375698489406456e-08,
+          "R": 3.668985441996196e-08
+        }
+      },
+      {
+        "frame": 35,
+        "actual_support_ankle_error_m": {
+          "L": 1.3883892561185526e-07,
+          "R": 1.3075715880680267e-07
+        }
+      },
+      {
+        "frame": 36,
+        "actual_support_ankle_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.1445799094242763e-07
+        }
+      },
+      {
+        "frame": 37,
+        "actual_support_ankle_error_m": {
+          "L": 5.819089469244073e-08,
+          "R": 9.094592642585711e-08
+        }
+      },
+      {
+        "frame": 38,
+        "actual_support_ankle_error_m": {
+          "L": 9.453726962543667e-08,
+          "R": 1.7409505613964682e-07
+        }
+      },
+      {
+        "frame": 39,
+        "actual_support_ankle_error_m": {
+          "L": 4.360340502381185e-08,
+          "R": 9.8067869105102e-08
+        }
+      }
+    ],
+    "rest_boundaries": [
+      {
+        "frame": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "frame": 40,
+        "maximum_matrix_error": 0.0
+      }
+    ],
+    "actions": {
+      "DASH_ATTACK": {
+        "sha256": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+        "body_sha256": "b697964f184ddef303da2879ef5d85c075e29b2714035069909c597914e8c457",
+        "report": {
+          "action": "SUBZERO_DASH_ATTACK",
+          "source_start": 0.0,
+          "source_end": 40.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 40,
+          "source_duration_ticks": 40.0,
+          "retimed": false,
+          "samples": 41,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5052,
+          "sha256": "b697964f184ddef303da2879ef5d85c075e29b2714035069909c597914e8c457",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            40
+          ],
+          [
+            "HIT_ON",
+            9
+          ],
+          [
+            "HIT_OFF",
+            15
+          ],
+          [
+            "SHOULDER_CONTACT",
+            9
+          ],
+          [
+            "INHERITED_ROOT_END",
+            40
+          ]
+        ]
+      }
+    },
+    "native_reference": {
+      "file_id": 1625,
+      "file_id_hex": "0x659",
+      "original_flags": 1073741824,
+      "owned_flags": 1073741825,
+      "callbacks": [
+        2148373700,
+        0,
+        2148371476,
+        2148392772
+      ],
+      "moveset_pointer": 4364,
+      "duration_ticks": 40,
+      "resource_bytes": 3040,
+      "resource_sha256": "e1d8c1a9b240810c611a675808972773ef7ff9c9be3a803470194ab313703b19",
+      "root_bytes": 48,
+      "root_sha256": "6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c",
+      "root_source_range": [
+        104,
+        152
+      ],
+      "joint_order": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "pointer_count": 26,
+      "root_keys": {
+        "rotation": [],
+        "location": [
+          0,
+          6,
+          19,
+          26,
+          40
+        ],
+        "scale": []
+      },
+      "root_values": {
+        "rx": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ry": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tx": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ty": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tz": [
+          0.0,
+          96.6646412037037,
+          161.71296296296293,
+          205.8203125,
+          239.66203703703704,
+          273.9134837962963,
+          319.25,
+          374.8663518434228,
+          432.3812585343651,
+          490.918496813837,
+          549.6018434228494,
+          607.5550751024124,
+          663.9019685935367,
+          717.7663006372327,
+          768.2718479745107,
+          814.5423873463815,
+          855.7016954938553,
+          890.8735491579426,
+          919.1817250796541,
+          939.75,
+          957.6490524781342,
+          977.693695335277,
+          998.6239067055393,
+          1019.1796647230321,
+          1038.100947521866,
+          1054.1277332361517,
+          1066.0,
+          1075.1148870262389,
+          1083.6946064139943,
+          1091.716745626822,
+          1099.1588921282798,
+          1105.9986333819243,
+          1112.2135568513118,
+          1117.78125,
+          1122.6793002915454,
+          1126.8852951895044,
+          1130.3768221574344,
+          1133.1314686588921,
+          1135.1268221574344,
+          1136.3404701166182,
+          1136.75
+        ],
+        "sx": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sy": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sz": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "reference_capture": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\subzero\\builds\\20261127-003155-541397",
+    "original_root_script_hex": "288000000e814860000000002081000604fd06ce308006cc2081000d0eaf020d2081000710a8012c3881000e11c30000",
+    "root_is_external_native_world_carrier": true,
+    "body_world_carry_baked": false,
+    "tuning": {
+      "duration": 40,
+      "on": 9,
+      "off": 15,
+      "damage": 10,
+      "angle": 50,
+      "kbg": 80,
+      "bkb": 25
+    },
+    "adaptation": "Original physical guarded shoulder/forearm Smash dash; no imported game motion, extra ice/freeze, armor or native root/physics tuning",
+    "preserved_source_action_count": 35
+  },
+  "dash_geometry": {
+    "default_actor_size": 1.0499999523162842,
+    "actual_native_faces": 741,
+    "physical_bounds": {
+      "upper_arm.R": {
+        "joint_index": 10,
+        "engine_joint": 14,
+        "center_local_native": [
+          51.0,
+          -2.0,
+          4.0
+        ],
+        "radius_native": 82,
+        "actual_native_faces": 36,
+        "default_actor_size_baked_once": 1.0499999523162842,
+        "same_native_hit_group": 0
+      },
+      "forearm.R": {
+        "joint_index": 11,
+        "engine_joint": 15,
+        "center_local_native": [
+          46.0,
+          -4.0,
+          -2.0
+        ],
+        "radius_native": 69,
+        "actual_native_faces": 31,
+        "default_actor_size_baked_once": 1.0499999523162842,
+        "same_native_hit_group": 0
+      }
+    },
+    "root_exact": true,
+    "native_flags": 1073741825,
+    "actual_native_tree": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "root_is_native_world_carrier_not_rendered_body_parent": true,
+    "maximum_contact_outside_native": -2.3976358908248017,
+    "maximum_support_sole_delta_native": 0.8423623420584633,
+    "minimum_body_floor_delta_native": -0.8031827374649152,
+    "maximum_body_pelvis_forward_change_native": 0.0,
+    "maximum_rest_join_rotation": 0.0,
+    "maximum_rest_join_translation": 0.0,
+    "maximum_direct_source_native_vertex_delta_native": 0.9470080929305722
+  },
+  "dash_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\ninclude \"./SubZeroCombat.asm\"\r\ninclude \"./SubZeroGrabs.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
+    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Thirty-one prior owned clips/kit preserved; original physical native catch/pull/F+B toss; nativeA8 holds terminalPull sentinel3FE, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_HIGH\": {\r\n    \"action\": \"SUBZERO_FSMASH_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH\": {\r\n    \"action\": \"SUBZERO_FSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_LOW\": {\r\n    \"action\": \"SUBZERO_FSMASH_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"USMASH\": {\r\n    \"action\": \"SUBZERO_USMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"DSMASH\": {\r\n    \"action\": \"SUBZERO_DSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"NAIR\": {\r\n    \"action\": \"SUBZERO_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FAIR\": {\r\n    \"action\": \"SUBZERO_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"BAIR\": {\r\n    \"action\": \"SUBZERO_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"UAIR\": {\r\n    \"action\": \"SUBZERO_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"DAIR\": {\r\n    \"action\": \"SUBZERO_DAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_NAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_FAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_BAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_UAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_DAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_DAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"GRAB\": {\r\n    \"action\": \"SUBZERO_GRAB\",\r\n    \"loop\": false\r\n  },\r\n  \"GRAB_PULL\": {\r\n    \"action\": \"SUBZERO_GRAB_PULL\",\r\n    \"loop\": false\r\n  },\r\n  \"THROW_F\": {\r\n    \"action\": \"SUBZERO_THROW_F\",\r\n    \"loop\": false\r\n  },\r\n  \"THROW_B\": {\r\n    \"action\": \"SUBZERO_THROW_B\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
+  },
+  "dash_body_animation_hex": "0001001a0002002100030048000400940005009b000600fb0007015b000801bb000901c2000a01c9000b01d0000c0230000d0290000e02f0000f02f7001002fe00110305001203510013039d001403a4001503e60016040a001704510018049d001904a4ffff04e857ee000000000000000006f30000100010001000080100280000000057ee00000000000000000000000010001000100010410001fffb10410001fff010410001ffe210410001ffd610410001ffd11041000affd110410001ffd210410001ffd210410001ffd310410001ffd510410001ffd610410002ffda10410001ffdd10410001ffdf10410001ffe210410001ffe410410004fff010410001fff210410001fff510410004fffd1041000300001041000100000000000057ee000000000000000000000000100010001000100f0005000000000000100f0001000a000e0000100f00010021002e0003100f00010039004d0009100f00010044005b000c100f00050044005b000c100f00010043005b000c100f00010042005a000c100f000100410058000b100f0001003f0056000b100f0001003d0053000a100f0003003400470007100f0001003100420006100f0001002d003e0005100f0001002900380005100f00020021002e0003100f0001001e00290002100f0001001a00230002100f00010016001e0001100f0001001200190001100f0001000f00150001100f0001000c00100000100f00010009000c0000100f0001000600090000100f0002000200030000100f0001000100020000100f0001000000000000100f00010000000000000000000057eefcdc0000fcdc018c0166ff9c100010001000080100280000000057ee0045ffaafffd000000000000100010001000100f0001003ffef6000e100f00010038fe710018100f00010038fe2e0015100f00010052fe44ffe4100f0001006bfe6effaf100f00010094fe82ff65100f000100ddfeb2fed5100f0001010ffee8fe61100f0001011dff03fe35100f0005011dff03fe35100f0001011dff02fe36100f0001011cff00fe3a100f0001011afefcfe40100f00010117fef7fe49100f00010113fef0fe56100f0001010efee6fe67100f00010107fedbfe7c100f000100fffeccfe96100f000100f5febbfeb5100f000100e8fea8fed8100f000100d9fe94fefd100f000100c8fe80ff25100f000100b5fe6eff4b100f000100a2fe60ff70100f00010090fe57ff90100f0001007ffe56ffac100f00010071fe5dffc3100f00010064fe6bffd5100f0001005afe80ffe4100f00010052fe9cfff0100f0001004dfebefff9100f00010048fee5ffff100f00010046ff110003100f00010044ff400004100f00010044ff740002100f00010045ffaafffd0000000057ee00000000000001e900000000100010001000100f0001ffca0184ff7f100f0001fdfa0284fd7f100f0001fba701f8fb06100f0001fb330149fa8f100f0001faee0109fa73100f0001faec0106fa96100f0001faf2010afae9100f0001fb170117fb47100f0001fb33011ffb75100f0005fb33011ffb75100f0001fb32011ffb73100f0001fb30011efb70100f0001fb2e011efb6a100f0001fb2d011efb63100f0001fb2e011efb5a100f0001fb32011ffb51100f0001fb3c0122fb47100f0001fb4b0127fb3e100f0001fb5f012ffb36100f0001fb79013bfb31100f0001fb95014cfb30100f0001fbb20164fb35100f0001fbcf0184fb40100f0001fbee01abfb56100f0001fc1501d8fb7a100f0001fc4d020afbb5100f0001fca9023afc19100f0001fd43025ffcbd100f0001fe190265fd9e100f0001fee00244fe72100f0001ff630202ff03100f0001ffaf01adff5d100f0001ffd9014bff98100f0001fff100e2ffc1100f0001fffd0073ffe2100f00010000000000000000000057ee00000000000001a800000000100010001000100f0001fff2ff280043100f0001ffb0fe6400b9100f0001fed1fdc501d2100f0001fcd1fda703f9100f0001fbd0fdd804f4100f0001fbcefde604ff100f0001fbecfdf704f6100f0001fc3dfe0504c8100f0001fc6dfe0d04ac100f0005fc6dfe0d04ac100f0001fc6bfe0d04ad100f0001fc68fe0c04af100f0001fc64fe0b04b1100f0001fc61fe0904b2100f0001fc61fe0704b0100f0001fc67fe0504a9100f0001fc74fe01049c100f0001fc8dfdfd0486100f0001fcb3fdf80463100f0001fce6fdf20431100f0001fd29fdeb03ee100f0001fd79fde50399100f0001fdd5fde20333100f0001fe37fde502c1100f0001fe98fdf0024b100f0001fef1fe0401dc100f0001ff3bfe220179100f0001ff76fe480126100f0001ffa3fe7300e2100f0001ffc3fea400ab100f0001ffdafed8007e100f0001ffeaff0f005a100f0001fff5ff49003d100f0001fffcff850025100f0001ffffffc20011100f00010000000000000000000057ee00000000000000000168ff94100010001000080100280000000057ee000000000000000000780000100010001000080100280000000057eefcdc0000fcdcfe740166ff9c100010001000080100280000000057eeff6c0059ffff000000000000100010001000100f0001ff71010c000e100f0001ff7801910018100f0001ff7901d30016100f0001ff5e01bdffe4100f0001ff460192ffaf100f0001ff310161ff4c100f0001ff120124fe83100f0001ff0200fefddc100f0001ff0100eafd99100f0005ff0100eafd99100f0001ff0100ebfd9b100f0001ff0100ecfda0100f0001ff0100effda9100f0001ff0200f3fdb7100f0001ff0400f8fdc9100f0001ff0700fefde1100f0001ff0b0105fdfe100f0001ff10010efe22100f0001ff180119fe4c100f0001ff220126fe7e100f0001ff2d0136feb4100f0001ff3b0148feef100f0001ff49015cff2a100f0001ff580170ff61100f0001ff660181ff92100f0001ff71018bffb8100f0001ff78018fffd4100f0001ff7b0189ffe6100f0001ff7b017afff2100f0001ff7a0163fffa100f0001ff770145ffff100f0001ff75011f0002100f0001ff7200f40004100f0001ff7000c50004100f0001ff6d00900002100f0001ff6c0059ffff0000000057ee00000000fffb01e900000000100010001000100f0001004dfe94ff3b100f000101eefdc9fd4b100f000103a4fe3efb56100f00010423fedcfac0100f0001046bff16fa9a100f0001049aff1ffacb100f000104daff0efb5a100f0001048bfee6fc1a100f00010438fed1fc86100f00050438fed1fc86100f0001043afed2fc83100f00010442fed3fc7a100f0001044cfed6fc6b100f00010458fed9fc58100f00010464feddfc41100f0001046dfee0fc28100f00010471fee4fc0c100f0001046dfee7fbef100f0001045efee9fbd4100f00010443fee8fbbb100f0001041cfee3fba7100f000103effed9fb9a100f000103befec7fb97100f0001038ffeacfba1100f00010361fe89fbb9100f0001032efe5efbe6100f000102ebfe31fc2d100f0001028afe09fc9a100f00010204fdf2fd32100f00010168fdf8fde1100f000100ddfe21fe82100f0001007bfe66fefd100f0001003cfebeff56100f00010018ff22ff98100f00010006ff8effcf100f000100000000fffb0000000057ee00000000000001a800000000100010001000100f0001001400cb0062100f00010064017b00fd100f0001013701f9021d100f000102a1020e03c2100f0001037101f00495100f000103bf01d904e1100f000103e701ce0504100f0001035c01b904b8100f000102fc01a30488100f000502fc01a30488100f000102ff01a30489100f0001030701a5048d100f0001031301a90493100f0001032101ad0499100f0001032f01b104a0100f0001033d01b504a6100f0001034501b904a8100f0001034401bc04a5100f0001033701be0499100f0001031a01c00480100f000102ea01c20458100f000102aa01c5041d100f0001025d01c903ce100f0001020601cb036d100f000101ad01c902ff100f0001015501c2028a100f0001010401b10218100f000100bf019801af100f0001008601760152100f00010059014d0104100f00010038011e00c2100f0001002100eb008c100f0001001100b3005f100f0001000700790039100f00010002003d0019100f00010000000000000000000057ee00fafc4202250056fff60026100010001000080100280000000057ee000000000000ff41ff2effb0100010001000080100280000000057eefcdc0000fcdc0085fed0ffbe100010001000080100280000000057ee003affcc000b000000000000100010001000100f0001003fffbfffe1100f00010044ffb7ffba100f00010048ffb1ff9b100f0001004cffacff87100f0001004dffabff7f100f000b004dffabff7f100f0001004dffabff80100f0001004cffabff82100f0001004cffacff84100f0001004cffacff87100f0001004bffadff8a100f0001004bffaeff8e100f00020049ffb0ff96100f00010048ffb1ff9b100f00010048ffb2ffa1100f00010047ffb3ffa6100f00010046ffb4ffad100f00010045ffb5ffb3100f00010044ffb7ffba100f00010043ffb8ffc1100f00010042ffbaffc8100f00010041ffbcffd0100f00010040ffbdffd8100f0001003fffbfffe1100f0001003effc1ffe9100f0002003cffc5fffb100f0001003bffc60004100f0001003affcc000b0000000057ee000000000004028400000000100010001000100f000100020020004f100f0001000700360094100f0001000e004700cb100f00010013005200f0100f00010015005600fe100f000a0015005600fe100f00010015005600fd100f00010015005500fb100f00010014005500f8100f00010014005300f4100f00010013005200f0100f00010012005000ea100f00020010004c00dc100f0001000f004a00d4100f0001000e004700cb100f0001000c004400c1100f0001000b004100b7100f0001000a003e00ac100f00010009003a00a0100f0001000700360094100f00020005002e007a100f000100040029006c100f000100030025005e100f00020001001b0040100f0001000100160030100f0001000000100020100f00010000000b0010100f00010000000000040000000057ee00000000fcdc02fb00050007100010001000080100280000000057eeffcaffca0017000000000000100010001000100f0001ffd8ffcafff4100f0001ffe2ffcbffd3100f0001ffeaffccffb9100f0001ffefffcdffa8100f0001fff1ffceffa2100f000bfff1ffceffa2100f0001fff0ffceffa3100f0001fff0ffceffa4100f0001ffefffceffa6100f0001ffefffcdffa8100f0002ffedffcdffae100f0001ffecffcdffb2100f0001ffebffcdffb5100f0001ffeaffccffb9100f0001ffe8ffccffbe100f0002ffe6ffccffc8100f0001ffe4ffcbffcd100f0003ffdeffcbffdf100f0001ffdcffcbffe6100f0001ffdaffcaffed100f0002ffd6ffcafffb100f0001ffd3ffca0002100f0002ffcfffca0012100f0001ffcaffca00170000000057eefcdc0000fcdcff7bfecfffbe10001000100010410001fecf10410001fed010410001fed010410001fecf1041000bfecf10410001fed010410001fecf10410004fecf10410001fed010410001fecf10410001fed010410001fed010410001fecf10410001fecf10410001fed010410001fecf10410001fed010410003fed010410001fecf10410006fecf0000000057eeffc60034000b000000000000100010001000100f0001ffc1003cffe1100f0001ffbc0044ffba100f0001ffb8004aff9c100f0001ffb5004fff87100f0001ffb40050ff80100f000bffb40050ff80100f0001ffb40050ff81100f0001ffb40050ff83100f0001ffb5004fff85100f0001ffb5004fff87100f0001ffb6004eff8b100f0001ffb6004dff8e100f0001ffb7004cff92100f0001ffb7004bff97100f0002ffb90049ffa1100f0002ffbb0047ffad100f0001ffbb0046ffb4100f0001ffbc0044ffba100f0001ffbd0043ffc2100f0001ffbe0041ffc9100f0001ffbf0040ffd1100f0002ffc1003cffe1100f0002ffc30038fff3100f0001ffc40037fffc100f0001ffc500350005100f0001ffc60034000b0000000057ee000000000004028400000000100010001000100f0001fffeffe9004f100f0001fff9ffd30094100f0001fff3ffc200ca100f0001ffedffb700ef100f0001ffebffb300fd100f000bffebffb300fd100f0001ffecffb300fb100f0001ffecffb400f8100f0001ffedffb500f4100f0001ffedffb700ef100f0001ffeeffb900ea100f0001ffefffba00e3100f0001fff0ffbd00dc100f0001fff1ffbf00d3100f0001fff3ffc200ca100f0001fff4ffc500c1100f0001fff5ffc800b7100f0001fff6ffcb00ac100f0001fff8ffcf00a0100f0001fff9ffd30094100f0002fffbffdb007a100f0001fffcffe0006c100f0001fffdffe4005e100f0002ffffffee0040100f0001fffffff30030100f00010000fff90020100f00010000fffe0010100f00010000000000040000000057ee00000000fcdc02fb00050007100010001000080100280000000057ee001d00420017000000000000100010001000100f000100120042fff4100f000100080042ffd3100f000100000041ffb9100f0001fffb0040ffa8100f0001fff90040ffa1100f000afff90040ffa1100f0001fff90040ffa2100f0001fffa0040ffa2100f0001fffa0040ffa4100f0001fffb0040ffa6100f0001fffb0040ffa8100f0001fffc0040ffab100f0001fffd0041ffae100f0001fffe0041ffb1100f000200000041ffb9100f000100020041ffbe100f000100030041ffc3100f000100050041ffc8100f000100060042ffcd100f0003000c0042ffdf100f000400140042fffb100f0001001700420003100f000100190042000a100f0001001c00420012100f0001001d00420017000057ee0000000000000000f90d00001000100010000801002800000000",
+  "declared_original62_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "original62_preserved_except_declared_source_and_bindings": true,
   "files": {
     "README.md": {
       "bytes": 5228,
@@ -12545,8 +14235,8 @@
       "sha256": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae"
     },
     "animation_sources.json": {
-      "bytes": 2895,
-      "sha256": "ee6a88103fecba463d25d5570c07e1475e9509c76451d2665e67c670b134fec0"
+      "bytes": 2968,
+      "sha256": "de3086948eede23afbff2ed9098c1f5cce05861b04f0960dc4c65612cc0dba8d"
     },
     "animations/BAIR.bin": {
       "bytes": 4988,
@@ -12555,6 +14245,10 @@
     "animations/DAIR.bin": {
       "bytes": 5648,
       "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b"
+    },
+    "animations/DASH_ATTACK.bin": {
+      "bytes": 5072,
+      "sha256": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf"
     },
     "animations/DSMASH.bin": {
       "bytes": 5768,
@@ -12708,6 +14402,10 @@
       "bytes": 627,
       "sha256": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee"
     },
+    "dash_data.asm": {
+      "bytes": 610,
+      "sha256": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b"
+    },
     "falcon_runtime.asm": {
       "bytes": 2168,
       "sha256": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6"
@@ -12721,8 +14419,8 @@
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
     },
     "main.asm": {
-      "bytes": 1043,
-      "sha256": "d9f2714e2ccf664f03348f75d58bbcad482b1a1aeeed8588024c3fd6dcde91b5"
+      "bytes": 1070,
+      "sha256": "05ef5aec528c8c75066543f94cab6f658cc1ae9b04bb49263acb1ca844f456c9"
     },
     "main.bin": {
       "bytes": 2004,
@@ -12757,42 +14455,8 @@
       "sha256": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31"
     },
     "subzero.blend": {
-      "bytes": 3711692,
-      "sha256": "f3fb208312750f1fd7bb927536db22733a0bba59f2add0376ea8b89d8537fb50"
+      "bytes": 5106746,
+      "sha256": "17a72da7fd5e2718a7907c811435a7a9a40e98388c9a5a18196aa333ab0ed3af"
     }
-  },
-  "schema": "subzero-full-original-grabs-source-v1",
-  "attack_binding_reference": {
-    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
-    "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
-  },
-  "original30_preserved_except_declared_source_and_bindings": true,
-  "declared_original30_changes": [
-    "animation_sources.json",
-    "export-manifest.json",
-    "main.asm",
-    "subzero.blend"
-  ],
-  "combat_binding_reference": {
-    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
-    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Nine prior owned clips/specials preserved; original finite physical punches/roundhouse heights/uppercut/sweep; native common callbacks, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
-  },
-  "original39_preserved_except_declared_source_and_bindings": true,
-  "declared_original39_changes": [
-    "animation_sources.json",
-    "export-manifest.json",
-    "main.asm",
-    "subzero.blend"
-  ],
-  "grab_binding_reference": {
-    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\ninclude \"./SubZeroCombat.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
-    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Sixteen prior owned clips/specials/A preserved; original physical smashes/aerials/finite landings; native charge/autocancel/common callbacks, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_HIGH\": {\r\n    \"action\": \"SUBZERO_FSMASH_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH\": {\r\n    \"action\": \"SUBZERO_FSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"FSMASH_LOW\": {\r\n    \"action\": \"SUBZERO_FSMASH_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"USMASH\": {\r\n    \"action\": \"SUBZERO_USMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"DSMASH\": {\r\n    \"action\": \"SUBZERO_DSMASH\",\r\n    \"loop\": false\r\n  },\r\n  \"NAIR\": {\r\n    \"action\": \"SUBZERO_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FAIR\": {\r\n    \"action\": \"SUBZERO_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"BAIR\": {\r\n    \"action\": \"SUBZERO_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"UAIR\": {\r\n    \"action\": \"SUBZERO_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"DAIR\": {\r\n    \"action\": \"SUBZERO_DAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_NAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_NAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_FAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_FAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_BAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_BAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_UAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_UAIR\",\r\n    \"loop\": false\r\n  },\r\n  \"LANDING_DAIR\": {\r\n    \"action\": \"SUBZERO_LANDING_DAIR\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
-  },
-  "original56_preserved_except_declared_source_and_bindings": true,
-  "declared_original56_changes": [
-    "animation_sources.json",
-    "export-manifest.json",
-    "main.asm",
-    "subzero.blend"
-  ]
+  }
 }

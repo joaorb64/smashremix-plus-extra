@@ -4,14 +4,15 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Physical shoulder/forearm dash — reviewed source candidate
+## Physical shoulder/forearm dash — matched native checkpoint
 
 The next reversible original Smash move is C0: a finite40-tick guarded shoulder/
 forearm check, active9–14 (exclusive clear15), physical10damage/50degree launch.
 This is original acting and tuning, with no imported game animation, extra ice,
-freeze, armor or changed native movement tuning. It is **not installed** yet.
-The qualified `651c7ba`35-clip/62-file fighter remains exact, including all35
-measured original source Actions, body, pixels, rig/profile, voice, Freeze and kit.
+freeze, armor or changed native movement tuning. The reviewed64-file/36-clip
+matched set is installed and offline-qualified. All35
+measured source Actions/native clips from `651c7ba`, body, pixels, rig/profile,
+voice, Freeze and prior kit remain exact.
 
 Own capture`20261127-003155-541397` independently establishes C0's actual file659,
 flags40000000, four native callbacks, mixed26-track order`1,4..28` and40-tick
@@ -19,7 +20,7 @@ cubic TransN. The exact48-byte root SHA is
 `6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c`;
 its1136.75native carry remains external to body FK. No Scorpion character
 defaults or source motions are substituted. Proposed owned flags40000001 only
-unlock the owned body pose; actual hidden-tree/physics execution is the next gate.
+unlock the owned body pose; actual hidden-tree/physics execution now passes.
 
 Candidate`artifacts/subzero/dash-20261127/v1/subzero-dash.blend`, SHA
 `17a72da7fd5e2718a7907c811435a7a9a40e98388c9a5a18196aa333ab0ed3af`,
@@ -52,7 +53,80 @@ is preserved locally; no source or render changed to satisfy it. Executed
 wrapper bytes/hash are archived before UTF8-log/disable-autoexec hardening.
 `root-source-review.json` independently pins the reviewed source/PNG/GIF identities.
 Strict matched export/install, captured native tree/cubic/contact/Size/finite
-lifecycle, resource/Freeze/boot and canonical-only portability remain pending.
+lifecycle, resource/Freeze/boot and canonical-only portability are separate gates.
+The first strict stage failed only at its in-memory metadata equality: freshly
+constructed marker tuples differed from their JSON list representation. Both
+persisted metadata trees were independently identical. Constructing lists before
+insertion preserves the exact guard. Fresh accepted stage
+`artifacts/subzero/exports/20261127-033505-781843/staged` passes all64files; all64
+raw files equal the preserved failed-stage outputs. Source, geometry and native
+bytes did not change. Installation used the existing matched transaction. New
+bindings/moves are the parameter-only C0 overlay; every native callback stays
+unchanged. Fresh capture and canonical-only repeat now pass as recorded below.
+
+Own-ROM native preflight now passes two cases and246actual cubic/physics rows
+in6.6seconds on unchanged`7a6f287e`capture. Actual hidden selector allocation/
+reuse/detachment/ejection, lock clearing, every0–40root value, native ground
+velocity, both facings and optional Size.5/1/2 execute. Actual native Size/
+translation compensation is retained; TopN is not moved by the detached carrier
+and the body never inherits that carrier as a parent. The246rows report native
+velocity/cumulative velocity, not position integration or simulated gameplay.
+
+The first preflight reached unmapped resident`8000CCBC`before any cubic samples.
+Its own captured ROM has the actual canonical16-bit-parser jump`081605A7`at
+ROM`D8BC`. The Sub-Zero-only fixture now maps only the resident animation text
+and immutable constants under the actual ROM1000→RAM80000400load convention;
+it executes that jump and native routines, adding no service trap or tolerance
+change. Both first helpers/logs and the passing-v2helper bytes are retained.
+The native GC node/FTParts allocation and transform-cache refresh are explicit
+service boundaries; fresh new C0 asset/binding/contact gates also pass.
+
+Fresh capture`artifacts/subzero/builds/20261127-033745-939943/` qualifies all
+**78unique checks:23data/55native**, **39processed resources/40bindings/36clips**,
+the exact original35clips,32diffuse tiles/bodyHUD, captured Freeze and boot/CRC.
+Its candidate is`ssb64asm_extra.z64`, fighter **0x4D**, CRC **FF3B7A28/205A1158**:
+
+- ROM SHA`01fe658728657b02954875ee2aa9cb80985c8ddff70b6cb700d34c7ff1b97303`.
+- Symbols SHA`99f60c3a5bd72e6d10c3c06079b0ecb0629f362c5f186223ed029c653db45066`.
+- Source-manifest SHA`4b63837808ecc22a1c9e3731f60fa15012b415a90d3911ccbf9edc1343168811`.
+
+The first78-case run passed77; only the added real same-victim recording control
+reached an omitted writable scratch span. Actual native`800E284C/2854`clears
+one of two four-word collision-search arrays at`801311A0/801311B0`, indexed by
+active hitbox. That runtime work address is not ROM data at the unrelated
+overlay numeric alias. The fixture now maps exactly32bytes with eight distinct
+nonzero controls. Real native victim-record calls must clear only active A0/A1,
+leave inactive/unselected entries exact, share the group0victim record across
+both actual limb volumes and avoid duplicate victim slots. No routine is trapped,
+runtime changed or bound relaxed. Original fixture`07f0fd6a...`and failed log
+remain; corrected fixture`1924cc4c...`passes all five dash cases in9.1seconds on
+the same immutable ROM. The earlier77passes plus the five-case retry overlap
+in four already passing cases: they prove78unique checks, not82.
+
+Actual native C0 binding/flags and all four original callbacks, hidden selector/
+lock clearing, cubic/root carry, Size compatibility, parser/physical surfaces,
+shared group/victim records, finite end, floor-loss delegation and interruption
+reset execute. The source's0/40joins also exactly equal current native IDLE0.
+The5072-byte dash is smaller than the preserved6140-byte largest registered
+clip; it does not increase the registered animation-bank maximum. This is a
+resource-size bound, distinct from untested full-scene memory competition.
+
+Canonical-only stage`artifacts/subzero/exports/20261127-034217-921392/staged/`
+passes in64.1seconds: all64captured/current/portable files are **RAW identical**,
+with zero metadata exceptions and no ignored source/runtime argument. Ordinary
+`scripts/subzero_pipeline.py --stage-only`reads the installed saved source and
+retained reference data. `root-portable-proof.json`records the repeat.
+`finalize_dash_capture.py`checks every named initial/retried case, executed
+helper identities, immutable capture/resource/Freeze/boot receipts and64raw
+inputs before writing`dash-qualification.json`and qualified build/latest status.
+It preserves the original partial-run and predecessor metadata. A first qualifier
+receipt-key mismatch is retained: normalizing only Windows backslashes to slashes
+preserves the exact expected keyset and archived fixture SHA. No rebuild or
+old-suite rerun was required for either fixture-only correction.
+
+Actual dash movement/appearance/feel, hits and interruptions at ledges/slopes,
+Size variations and coexistence with the full ice/grab kit remain user-run
+gameplay checks. No emulator or full-world position integration is claimed.
 
 ## Native catch/pull/front-back toss — matched native checkpoint
 

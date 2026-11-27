@@ -1,0 +1,100 @@
+"""Strict64file dash overlay; original62file source/runtime remains pinned."""
+import hashlib
+import json
+from pathlib import Path
+from scripts.subzero.dash_data import content_digest, native_clip
+from scripts.subzero.dash_moves import expected_main, expected_bindings, move_data
+
+CHANGED = {'subzero.blend', 'animation_sources.json', 'main.asm', 'export-manifest.json'}
+ADDED = {'animations/DASH_ATTACK.bin', 'dash_data.asm'}
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def binding_reference(package, author):
+    current = json.loads((package/'export-manifest.json').read_text())
+    if current.get('own_dash'):
+        reference = current['dash_binding_reference']
+    else:
+        reference = {n: (package/n).read_bytes().decode('utf-8') for n in ('main.asm', 'animation_sources.json')}
+    if set(reference) != {'main.asm', 'animation_sources.json'}:
+        raise ValueError('Complete original dash binding reference required')
+    for name, text in reference.items():
+        if content_digest(name, text.encode()) != author['baseline62_content_sha256'][name]:
+            raise ValueError('Original35clip source binding reference changed')
+    return reference
+
+
+def finalize(stage, package, author, body, native, clip, geometry):
+    report = json.loads((stage/'report.json').read_text())
+    baseline = author['baseline62_content_sha256']
+    if len(baseline) != 62 or len(author['original_native_clips']) != 35:
+        raise ValueError('Full62file/35clip baseline required')
+    reference = binding_reference(package, author)
+    for name, expected in baseline.items():
+        if name in CHANGED:
+            continue
+        if content_digest(name, (package/name).read_bytes()) != expected or content_digest(name, (stage/name).read_bytes()) != expected:
+            raise ValueError('Protected original source/runtime differs: '+name)
+    (stage/'animations/DASH_ATTACK.bin').write_bytes(native)
+    (stage/'dash_data.asm').write_bytes(move_data(clip, geometry, author['native_reference']))
+    (stage/'main.asm').write_text(expected_main(reference))
+    (stage/'animation_sources.json').write_text(json.dumps(expected_bindings(reference), indent=2)+'\n')
+    report.update(schema='subzero-full-original-native-dash-v1', own_dash=True, dash_authoring=author,
+                  dash_geometry=geometry, dash_binding_reference=reference, dash_body_animation_hex=body.hex(),
+                  declared_original62_changes=sorted(CHANGED), original62_preserved_except_declared_source_and_bindings=True)
+    report['animations']['DASH_ATTACK'] = clip
+    names = set(baseline)|ADDED
+    if len(names) != 64:
+        raise ValueError('Complete64file matched dash inventory differs')
+    manifest = {k: v for k, v in report.items() if k != 'files'}
+    manifest['model'] = {k: v for k, v in report['model'].items() if k != 'packed_triangles'}
+    manifest['files'] = {name: dict(bytes=(stage/name).stat().st_size, sha256=digest(stage/name))
+                         for name in sorted(names) if name != 'export-manifest.json'}
+    (stage/'export-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    report['files'] = {name: dict(bytes=(stage/name).stat().st_size, sha256=digest(stage/name)) for name in sorted(names)}
+    (stage/'report.json').write_text(json.dumps(report, indent=2)+'\n')
+    guard(stage, report)
+    return report
+
+
+def guard(stage, report):
+    author = report['dash_authoring']; baseline = author['baseline62_content_sha256']
+    if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != 36:
+        raise ValueError('Complete original62/35clip dash ledger differs')
+    reference = report['dash_binding_reference']
+    for name, expected in baseline.items():
+        if name not in CHANGED and content_digest(name, (stage/name).read_bytes()) != expected:
+            raise ValueError('Protected original source/runtime differs: '+name)
+    for name, text in reference.items():
+        if content_digest(name, text.encode()) != baseline[name]:
+            raise ValueError('Original source binding reference changed')
+    if (stage/'main.asm').read_text() != expected_main(reference) or json.loads((stage/'animation_sources.json').read_text()) != expected_bindings(reference):
+        raise ValueError('Unexpected dash source binding overlay')
+    for slot, expected in author['original_native_clips'].items():
+        if digest(stage/'animations'/(slot+'.bin')) != expected:
+            raise ValueError('Original35 native clips changed: '+slot)
+    body = bytes.fromhex(report['dash_body_animation_hex']); native = (stage/'animations/DASH_ATTACK.bin').read_bytes()
+    if native_clip(body, bytes.fromhex(author['original_root_script_hex']), author['native_reference']) != native:
+        raise ValueError('Exact original root/new body correspondence differs')
+    if hashlib.sha256(body).hexdigest() != author['actions']['DASH_ATTACK']['body_sha256'] or digest(stage/'animations/DASH_ATTACK.bin') != author['actions']['DASH_ATTACK']['sha256']:
+        raise ValueError('Saved new source/native payload differs')
+    geometry = report['dash_geometry']
+    if geometry['actual_native_faces'] != 741 or geometry['maximum_contact_outside_native'] > 0 or geometry['maximum_support_sole_delta_native'] > 2 or geometry['minimum_body_floor_delta_native'] < -2 or geometry['maximum_direct_source_native_vertex_delta_native'] > 2:
+        raise ValueError('Strict actual dash geometry/source proof failed')
+    if geometry['maximum_body_pelvis_forward_change_native'] > .25 or geometry['maximum_rest_join_rotation'] > .004 or geometry['maximum_rest_join_translation'] > .25:
+        raise ValueError('Dash body carrier/finite stance join differs')
+    expected = move_data(report['animations']['DASH_ATTACK'], geometry, author['native_reference'])
+    if content_digest('dash_data.asm', (stage/'dash_data.asm').read_bytes()) != content_digest('dash_data.asm', expected):
+        raise ValueError('Generated finite dash events/binding differs')
+    if set(report['files']) != set(baseline)|ADDED:
+        raise ValueError('Incomplete64file dash ledger')
+    manifest = json.loads((stage/'export-manifest.json').read_text())
+    if {k: v for k, v in report.items() if k not in ('model', 'files')} != {k: v for k, v in manifest.items() if k not in ('model', 'files')}:
+        raise ValueError('Dash installed metadata/report differ')
+    if {n: r for n, r in report['files'].items() if n != 'export-manifest.json'} != manifest['files']:
+        raise ValueError('Dash report/manifest file ledger differs')
+    if {k: v for k, v in report['model'].items() if k != 'packed_triangles'} != manifest['model']:
+        raise ValueError('Dash actual body report differs')

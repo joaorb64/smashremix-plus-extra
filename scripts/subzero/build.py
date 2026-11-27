@@ -55,6 +55,7 @@ def main():
     if owned_attacks:focused.extend(('tests.test_subzero_attacks','tests.test_subzero_attacks_runtime'))
     if owned_combat:focused.extend(('tests.test_subzero_combat','tests.test_subzero_combat_runtime'))
     if owned_grabs:focused.extend(('tests.test_subzero_grabs','tests.test_subzero_grabs_runtime'))
+    if frozen.get('own_dash'):focused.extend(('tests.test_subzero_dash','tests.test_subzero_dash_runtime'))
     step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],180)
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
     result.update(status=('physical_specials_build_callbacks_and_resources_passed_gameplay_unverified'if owned_specials else'lifecycle_build_callbacks_and_resources_passed_gameplay_unverified'),compiled_callback_checks='passed',finished_utc=datetime.now(timezone.utc).isoformat(),
@@ -62,6 +63,7 @@ def main():
     if owned_attacks:result.update(status='physical_A_specials_callbacks_and_resources_passed_gameplay_unverified',first_A_group_compiled_checks='passed')
     if owned_combat:result.update(status='physical_combat_A_specials_callbacks_and_resources_passed_gameplay_unverified',combat_group_compiled_checks='passed')
     if owned_grabs:result.update(status='native_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_grab_group_compiled_checks='passed')
+    if frozen.get('own_dash'):result.update(status='physical_dash_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_dash_group_compiled_checks='passed',own_dash=True)
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

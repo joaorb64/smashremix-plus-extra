@@ -90,8 +90,12 @@ may proceed in parallel while heavy programs take turns.
   raw-exact. Native grab/pull/forward+back throws now bring the owned set to35
   clips. All70 focused checks (20data/50native),38resources/39bindings, captured
   Freeze/bodyHUD/boot pass. Source+packed full four-movie groups and62-file raw
-  portable reproduction pass. Remaining dash/motion/presentation and user-run
-  gameplay follow.
+  portable reproduction pass. The original physical shoulder/forearm dash is
+  now installed with36 clips, preserving its native40-tick TransN curve and
+  four original callbacks. Capture033745-939943 passes78 unique checks
+  (23data/55native),39 resources/40 bindings, Freeze/bodyHUD and boot/CRC.
+  All three source/packed movies are reviewed;64 canonical files reproduce
+  raw-exact. Major motion/presentation and user-run gameplay follow.
 
 ### Dr. Mundo
 

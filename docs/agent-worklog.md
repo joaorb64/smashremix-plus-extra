@@ -25,17 +25,19 @@ own their lease; direct character Python jobs and Skellington use one external
 heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` owns Sub-Zero's physical dash-attack pass after Skellington
-  checkpoint `ebf9c96`. Preserve qualified35clips/62inputs, actualblueMK4 art,
-  profile/Freeze, nativeTransN/physics and all oldActions. Read-only ownC0
-  reference and authorv1 PASS(source17a72da7,35oldActions/35clips/62files);
-  strictsource/nativeaudit,14contacts,63fullsource/packedPNGs and3encodedGIFs
-  pass/reviewed andsaved at `e59e309`. Corrected nativepreflightv2 passes2cases/
-  246cubicphysicsrows, bothfacings/threeSizes. Firstfixture missed resident
-  gcPlayDObjAnimJoint text; exactnarrowROMmapping fixed it without runtimechanges.
-  Strict64file/36clip stage is running; canonical62 remainsuntouched untilreview.
-  Original48BTransN/allcallbacksretained, noiceeffect guessed. Untracked
-  `scripts/subzero/runtime/` drafts are unrelated and protected.
+- `/root/gengar` is finishing Sub-Zero's dash checkpoint, then immediately
+  takes classic Mundo's grab/throw group. Sub-Zero source17a72da7 adds one
+  physical shoulder/forearm dash, preserving35 prior Actions/clips and body/
+  profile/Freeze.14 contacts,63 movie frames and3 timed GIFs are reviewed.
+  Installed64-file/36-clip set matches strict stage033505 and canonical-only
+  portable034217 raw-exact, zero exceptions. Capture033745-939943 passes78
+  unique checks(23data/55native),39 resources/40 bindings, Freeze/bodyHUD and
+  bootCRCFF3B7A28/205A1158. ROM01fe6587/symbols99f60c3a, fighter4D.
+  Native root/selector/physics and same-victim shared-hitgroup cases pass;
+  first resident-text, metadata-container and collision-array fixture failures
+  are preserved.77 original passes plus corrected5 cases yield78unique, no
+  old-suite rerun or ROM/runtime change. Qualification/build/latest saved.
+  Live movement/contact/feel remains manual. Unrelated runtime drafts protected.
 - Skellington is frozen at `ebf9c96`. Selected reversible v7 source b57a962d and
   actor71b69/prop64d505 are installed from strict matched stage-v2. Capture
   `artifacts/skellington/builds/20261127-024946-026-Skellington/` passes106

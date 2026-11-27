@@ -83,7 +83,11 @@ def guard(stage,report):
         if name not in CHANGED and artifact_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Protected original source/runtime differs: '+name)
     for name,text in reference.items():
         if artifact_digest(name,text.encode())!=baseline[name]:raise ValueError('Original source binding identity differs: '+name)
-    if (stage/'main.asm').read_text()!=expected_main(reference)or json.loads((stage/'animation_sources.json').read_text())!=expected_bindings(reference):raise ValueError('Unexpected A source binding overlay')
+    main=expected_main(reference);sources=expected_bindings(reference)
+    if report.get('own_dash'):
+        from scripts.subzero.dash_moves import expected_main as full_main,expected_bindings as full_bindings
+        main=full_main(report['dash_binding_reference']);sources=full_bindings(report['dash_binding_reference'])
+    if (stage/'main.asm').read_text()!=main or json.loads((stage/'animation_sources.json').read_text())!=sources:raise ValueError('Unexpected A source binding overlay')
     validate_runtime(stage/'SubZeroGrabs.asm',report['grab_runtime_identity'])
     for name,data in [('grabs_data.asm',move_data(report['animations'],report['grab_geometry']))]:
         if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,data):raise ValueError('Generated A bindings/contact data differ: '+name)
@@ -91,7 +95,11 @@ def guard(stage,report):
         if digest(stage/'animations'/(slot+'.bin'))!=row['sha256']:raise ValueError('Saved A native clip differs: '+slot)
     geometry=report['grab_geometry']
     if geometry['actual_native_faces']!=741 or geometry['maximum_contact_outside_native']>0 or geometry['maximum_support_sole_delta_native']>2 or geometry['minimum_body_floor_delta_native']< -2 or geometry['maximum_direct_source_native_vertex_delta_native']>2:raise ValueError('Strict actual A geometry/source proof fails')
-    if set(report['files'])!=set(baseline)|ADDED:raise ValueError('Incomplete full62file A source ledger')
+    names=set(baseline)|ADDED
+    if report.get('own_dash'):
+        from scripts.subzero.dash_stage import ADDED as DASH_ADDED
+        names|=DASH_ADDED
+    if set(report['files'])!=names:raise ValueError('Incomplete full grab/dash source ledger')
     manifest=json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')
     if {n:r for n,r in report['files'].items()if n!='export-manifest.json'}!=manifest['files']:raise ValueError('A manifest/report file ledger differs')
