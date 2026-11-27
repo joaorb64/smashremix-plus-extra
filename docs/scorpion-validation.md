@@ -1,5 +1,35 @@
 # Scorpion actual MK4 source replacement validation
 
+## Menu acting - uninstalled source study
+
+The first saved/reloaded source study passes authoring in46.7s at
+`artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
+`3a58347bddbdb4c44c674738064659e7dd7548fae182cbc580c24e2f922dd954`.
+All165 current package files,52 native clips and55 original editable Actions
+remain exact; the selected741-face MK4 body, textures, native26 rig/profile,
+recorded callout, taunt and complete gameplay kit are unchanged. Four new
+original quiet Actions are saved separately; no canonical menu binding,
+portrait or sound asset is changed.
+
+Native preflight below supplies finite120-tick menus1/2/shared3&4, selected
+config4, NULL update callbacks/held terminal, and36-tick Lose5 loop. Menu0 will
+reuse the current owned275-tick Idle. The new source uses a small head/torso
+acknowledgment, one closed-fist acknowledgment, a held two-fist selected guard,
+and a subdued low-head breath loop. The original lower-body/foot pose and
+closed-hand local basis stay exact; actual shoulder-relative targets retain
+20mm reach reserve. These are reversible original Smash presentation choices,
+not imported MK4 motions or articulated-finger gestures. Integration must bind
+owned empty events for1..5 to remove the measured donor voice requests; other
+nine menu rows, including6 Run and9/A hidden roots, remain separate and intact.
+
+Full actual741-face source/native quarter geometry, complete loop/neutral/held
+joins, front/side contacts and timed source/packed review are pending. Matched
+export/install, real menu load/player/events/terminal behavior, complete native
+menu heap/resources/boot and canonical-only portable proof follow visual review.
+The fully qualified165-file taunt fighter below remains the installed candidate;
+source authoring alone does not qualify the menu presentation or live UI.
+Portrait32x32/native5551/CSS work remains the next separate image pass.
+
 ## Next presentation preflight — read-only menu evidence
 
 `presentation-next-20261127/native-menu-v1.json` passes252.1s with frozen

@@ -33,7 +33,9 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Read-only menu0..5 probe9293 passes252.1s: actual15 rows/config4/alias3&4,
   Menu0 loop275, finite1..4 clocks120, Lose5 loop36, actual donor voices andNULL
   screen callbacks. Its sentinel positive control executes the optional branch.
-  Worker1 now prepares four original menu Actions (1/2/shared3&4/Lose5), reusing
+  Worker1's four original menu Actions (1/2/shared3&4/Lose5) save3a58347b in46.7s,
+  all165 files/52 native clips/55 old Actions exact after reload. Four new clips
+  and400 source poses preserve the lower-body/closed-hand pose. They reuse
   the actual275-tick owned Idle for0 and measured120/36 clocks. Quiet owned
   events replace donor voices; all55 old Actions/52 clips remain protected.
   Actual-source32x32 portrait follows separately; no menu/image change installed.
@@ -76,8 +78,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   asserts actual evaluation. Source-v3 now saves11921509 in53.0s; unchanged d75
   full audit passes78.7s, all958 quarters/10538 hurt rows/22 actual mesh joins,
   max1.988751. All239/44/43 and other9 new clips/Actions remain exact; first
-  front/side44 contacts per view are now rendering. No canonical source change
-  or limit widening.
+  front/side44 contacts per view pass119.8s and root review, with retained classic
+  body/textures/cleaver, connected limbs and full framing. Minimum margins46.29/
+  42.23px. Two-Fall derivative and repeated-cycle source/packed review follow;
+  no canonical source change or limit widening.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
