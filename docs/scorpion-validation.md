@@ -24,12 +24,31 @@ nine menu rows, including6 Run and9/A hidden roots, remain separate and intact.
 
 The first strict audit failed before contacts at selected tick 0.25: left upper-arm local rotation error 0.01824299 rad exceeded the unchanged 0.01201 bound. A read-only first-interval probe found a rest-relative IK roll switch of 37.9 degrees on the left and 15.45 degrees on the right as weight became positive. The original source, audit, probe and exact executed helpers remain preserved.
 
-A fresh source-only correction passes in 25.9 s at v2/scorpion-menu-study.blend, SHA 8cd46e0b3fd9eef3ef61196a151167d13919237a81ae983ac84b26b396cda855. It transports actual posed Idle roll through the moving spine for Victory2 right arm and both selected arms, retaining the same solved elbow/hand targets, fixed lengths, reach and closed-hand basis. Only 2,178 existing arm-rotation keys change. The other 57 Actions, all non-arm curves/keys/markers in the changed two, every untouched native sampled channel, all 52 old BINs and 165 canonical files remain exact. Zero-weight construction approaches actual Idle within 6.26e-7 matrix units; sampled new integer 1 matches construction within 5.96e-8 before save and after reload. This corrects the source jump without changing the shared solver/exporter or codec limits. The unchanged 3b17 audit then passes in 46.51 s: all 1,588 quarter poses and 360 neutral/held/loop comparisons, all 741 actual native faces, maximum source/native vertex error 1.240981 native, rigid-source error 0.00024235, fixed-link error 0.125, sole difference 0.000002484, body-floor delta 0 and horizontal carry 0. Minimum actual source/native arm reach reserve is 31.55 mm. No shared codec, geometry or acceptance limit changes. All 25 front and 25 side source contact PNGs are reviewed and accepted for connected limbs, retained texture pixels, closed fists, quiet acting and complete framing. Full timed source/packed review remains pending.
+A fresh source-only correction passes in 25.9 s at v2/scorpion-menu-study.blend, SHA 8cd46e0b3fd9eef3ef61196a151167d13919237a81ae983ac84b26b396cda855. It transports actual posed Idle roll through the moving spine for Victory2 right arm and both selected arms, retaining the same solved elbow/hand targets, fixed lengths, reach and closed-hand basis. Only 2,178 existing arm-rotation keys change. The other 57 Actions, all non-arm curves/keys/markers in the changed two, every untouched native sampled channel, all 52 old BINs and 165 canonical files remain exact. Zero-weight construction approaches actual Idle within 6.26e-7 matrix units; sampled new integer 1 matches construction within 5.96e-8 before save and after reload. This corrects the source jump without changing the shared solver/exporter or codec limits. The unchanged 3b17 audit then passes in 46.51 s: all 1,588 quarter poses and 360 neutral/held/loop comparisons, all 741 actual native faces, maximum source/native vertex error 1.240981 native, rigid-source error 0.00024235, fixed-link error 0.125, sole difference 0.000002484, body-floor delta 0 and horizontal carry 0. Minimum actual source/native arm reach reserve is 31.55 mm. No shared codec, geometry or acceptance limit changes. All 25 front and 25 side source contact PNGs are reviewed and accepted for connected limbs, retained texture pixels, closed fists, quiet acting and complete framing. Full timed source/packed review is accepted as described below.
 
 Full source/native quarter geometry and loop/neutral/held joins now pass.
-Complete timed source/packed review remains pending. Matched
-export/install, real menu load/player/events/terminal behavior, complete native
-menu heap/resources/boot and canonical-only portable proof follow visual review.
+The coordinator has reviewed all 800 full source/packed raw frames, 50 source
+contacts, 25 packed front contacts and 25 packed side contacts extracted from
+the full sequence. All eight encoded movies and their 798 actual decoded
+frames are reviewed, including the separate duplicate loop endpoints. The
+selected guard now transitions smoothly from the actual Idle arm roll.
+Actual packed reconstruction covers 741 faces, with matrix error 7.16e-7,
+vertex error 0.00027677 native, repeated-order error 0 and minimum frame
+margin approximately 40 pixels. Native screen/UI, audio and GPU context are
+omitted from these actor studies.
+
+`v2/root-visual-review-v1.json` (SHA85725f14) binds the completed review;
+`v2/timed-review-v1/timed-preview-review.json` (SHA81b2993a) records indexed-
+palette versus actual decoded pixel/timeline equality. Finite 121-frame
+previews last 2,020 ms, including one terminal game tick; the 36-frame Lose
+loop lasts 600 ms after omitting only its exact duplicate endpoint. Raw and
+actual decoded frame boards label each cell's start and duration. No extra
+hold, world movement, source-game animation or gameplay acceptance is claimed.
+Earlier unexecuted encoder drafts remain preserved alongside the failed v1.
+
+Matched export/install, real menu load/player/events/terminal behavior,
+complete native menu heap/resources/boot and canonical-only portable proof
+remain pending.
 The fully qualified165-file taunt fighter below remains the installed candidate;
 source authoring alone does not qualify the menu presentation or live UI.
 Portrait32x32/native5551/CSS work remains the next separate image pass.
