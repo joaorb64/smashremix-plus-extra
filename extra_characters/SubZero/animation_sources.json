@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Forty-three owned clips; original guarded ninja ground acting, measured native clocks/speeds/callbacks/events retained; exact original idle/36 clips and blue MK4 body/Freeze/voice; live gameplay acceptance pending.",
+  "_status": "Fifty-three owned clips; original physical ninja ground/air acting, measured native clocks/root spans/callbacks/events/physics retained; all original43 clips, blue MK4 body/Freeze/voice preserved; live gameplay acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -170,6 +170,46 @@
   },
   "TURN": {
     "action": "SUBZERO_TURN",
+    "loop": false
+  },
+  "RUN_TURN": {
+    "action": "SUBZERO_AIR_MOTION_RUN_TURN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "SUBZERO_AIR_MOTION_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP_F": {
+    "action": "SUBZERO_AIR_MOTION_JUMP_F",
+    "loop": false
+  },
+  "JUMP_B": {
+    "action": "SUBZERO_AIR_MOTION_JUMP_B",
+    "loop": false
+  },
+  "AIR_JUMP_F": {
+    "action": "SUBZERO_AIR_MOTION_AIR_JUMP_F",
+    "loop": false
+  },
+  "AIR_JUMP_B": {
+    "action": "SUBZERO_AIR_MOTION_AIR_JUMP_B",
+    "loop": false
+  },
+  "FALL": {
+    "action": "SUBZERO_AIR_MOTION_FALL",
+    "loop": false
+  },
+  "FALL_AERIAL": {
+    "action": "SUBZERO_AIR_MOTION_FALL_AERIAL",
+    "loop": true
+  },
+  "LANDING_LIGHT": {
+    "action": "SUBZERO_AIR_MOTION_LANDING_LIGHT",
+    "loop": false
+  },
+  "LANDING_HEAVY": {
+    "action": "SUBZERO_AIR_MOTION_LANDING_HEAVY",
     "loop": false
   }
 }

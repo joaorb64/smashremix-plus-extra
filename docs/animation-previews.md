@@ -29,7 +29,7 @@ The181-file matched candidate is installed and reproduces RAW-exact; fresh-ROM
 qualification remains pending. This is
 grounded guard/head acting; effects, world travel and audio are omitted.
 
-Sub-Zero's uninstalled air study now has eleven reviewed source/packed pairs:
+Sub-Zero's installed air candidate has eleven reviewed source/packed pairs:
 [forward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_f-packed.gif),
 [backward aerial jump](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-packed-v1/subzero-air_jump_b-packed.gif),
 [source heavy landing](../artifacts/subzero/air-next-20261127/source-v3b/timed-review-source-v1/subzero-landing_heavy-source.gif),
@@ -39,8 +39,9 @@ All247 side poses/44 front contacts per mode,22 movies,44 RAW/decoded sheets
 and620 decoded observations passed visual review. The unchanged strict audit
 passes958 quarters/10538 regions/22 mesh joins. Heavy landing shows12 integer
 images over23 GAME ticks; unused squat tail and actor-only world omission are
-labeled. Native body/world playback, matched installation and fresh build
-qualification remain pending. The installed ground72 candidate stays intact.
+labeled. Prospective native body/world playback passes; matched84 installation
+and canonical-only RAW reproduction now pass. Fresh compiled qualification
+remains pending; the qualified ground72 predecessor is backed up intact.
 
 The reviewed Sub-Zero ground study now has seven source/packed movie pairs:
 [source Run](../artifacts/subzero/motions-20261127/v10/source-run-side.gif),

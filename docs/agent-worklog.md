@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+November27,19:19UTC: Sub-Zero84 installation/canonical-only repeat passes77.4s,
+all84 RAW exact/zero exceptions, complete72 backup and protected68 exact.
+Repeat `exports/20261127-191708-450068/staged`; source28695/53Actions/53clips
+is installed. Fresh104 qualification remains pending,72/112639 last qualified.
+Scorpion fresh six entry cases pass180.4s:4compiled rows/2Files,242body rows,
+5ownership controls,3native reset/reentry departures,6Size/facing rows,0skip.
+Icons phase/session44860 is sole heavy job; portrait then Mundo prospective
+quiet-taunt probe precede the next long Sub-Zero build. Remaining Scorpion
+menu/legacy/movement/resource/heap gates still pending. No live claims.
+
 November27,19:14UTC: Sub-Zero first matched84 stage passes126.2s, export52.548s
 plus all six data controls72.466s/zero skips. Actual stage
 `exports/20261127-191120-894995/staged` has53clips/68 protected old RAW exact,

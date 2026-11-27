@@ -1,6 +1,13 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Air movement — uninstalled source candidate
+## Air movement — installed matched candidate, fresh qualification pending
+
+Reversible installation and canonical-only repeat pass77.4s. All84
+first-stage/installed/repeated physical files match RAW with zero exceptions;
+the complete qualified72 backup and68 protected predecessor inputs remain
+exact. Repeat stage is `exports/20261127-191708-450068/staged`. The installed
+source has53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
+qualification remains pending;112639/72 below is the last qualified ROM.
 
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.
@@ -13,8 +20,8 @@ main/model/reqlist bytes passed: Python integer display-offset keys differed
 from persisted JSON string keys. Exporter040e0395 normalizes the complete
 model report once after those RAW checks, preserving every metadata value,
 packed triangle and guard. V3 capturer64c90b65 changes only that dependency.
-Atomic installation with72 backup, canonical-only all84 RAW repeat and fresh
-104-case/resource/heap/boot qualification remain pending;72 stays qualified.
+The subsequent installation/repeat is recorded above. Fresh104-case/resource/
+heap/boot qualification remains pending;72 stays the last qualified ROM.
 
 Current saved V3b source is
 `artifacts/subzero/air-next-20261127/source-v3b/subzero-air-motions.blend`, SHA
@@ -24,7 +31,7 @@ The68.8s save/readback pass preserves all43 old Actions/BINs, seven other new
 Actions/eight new native clips (including complete AIR_B bytes), original
 art/rig/shaders/pixels/unused IDs/markers, both earlier scenes and72 canonical
 files. Accepted light/heavy bodies reproduce85d9fc9d/f2b51d11; all22 source FK
-joins pass. This is an uninstalled53-Action/53-clip source study. The unchanged
+joins pass. This53-Action/53-clip source is now installed as recorded above. The unchanged
 41b49f87 audit now passes70.6s: all958 quarters/10538 regional comparisons/
 22 actual evaluated-mesh joins, zero violations; motion1.487326, actual mesh
 1.977691, rigid-skin error.000173895 and minimum native ground floor−1.973968.
