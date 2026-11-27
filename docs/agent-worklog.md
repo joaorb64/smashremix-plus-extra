@@ -16,7 +16,19 @@
 
 ## Active handoff
 
-November27,22:29UTC: rolling ownership remains worker1Rodman/worker2SubZero,
+November27,22:34UTC: Mundo fresh air8 PASS580.708s and taunt6 PASS77.654s;
+resource/heap/compiledHUD/boot closure is pending in the same62759 capture.
+Root prepares four original menu Actions and full5295 motion2+grid+skin audit,
+all unexecuted and outside the82 frozen build helpers. Existing lifecycle
+observer13831ce6/capturer are next after Sub first87 and Rodman's prospective
+native kit. Menu0 may reuse owned96Idle,1/2 return neutral,3/4 share a held
+flex and5 loops36; actual old clock0 is never assumed to mean an Idle pose.
+Rodman native V2 diagnostics-only9edd4087 preserves unexecutedV1, captures
+fault registers before fixture restoration, and leaves runtime/moves unchanged.
+Sub install/repeat5648fff7 is prepared with84backup and physical87 four-way
+comparisons;35 pins stay held through that repeat. Two workers continue.
+
+November27,22:27UTC: rolling ownership remains worker1Rodman/worker2SubZero,
 no descendants. Mundo fresh255/133 build62759 is soleheavy job, capture220717;
 source/old native groups have progressed into air, all82 helpers frozen48aee58e.
 Sub first87 stage60224 waits on the existing lease with35 exactpins559207f1;
