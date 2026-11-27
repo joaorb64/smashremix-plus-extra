@@ -59,6 +59,14 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   right-facing E0/E2/Idle completes120 updates, but left initializer faults at
   PC80470d34/address06400635. All negatives and the right120 positive bank are
   preserved; worker1 is tracing the left dispatch before a targeted repair.
+  Targeted V47fe7cbb2 now passes51.6s: LEFT120 updates E1/E3/Idle with actual
+  GO_TO aliases18F0/1900 relocated from FileEB's37-field internal chain; only
+  those two loader fields change in fixture RAM, native Command code untouched.
+  Exact V3 RIGHT120 positive bank is retained without rerun. Both facings show
+  actual90-start/30-end update clocks (parser frames91/31) and restored saved
+  LR/anchor/floor, removed TransN and ground Idle. Own entrance source acting
+  follows after verifying codec flags/root/effect behavior; no authored entrance
+  is installed or visually accepted by this contract study.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
