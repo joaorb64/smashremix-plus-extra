@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,14:21UTC: rolling pool remains active with two workers and no descendants.
+November27,14:58UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
 continues Scorpion portrait presentation. Mundo air is now qualified;
 `/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
@@ -137,6 +137,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   actual full0A05/native5551/ownCSS+97unchanged/four flash paths/both scales.
   Remaining100 native kit/menu/movement,resource/heap/boot and175 final
   reconciliation are pending. Keep all42 helpers/current174 frozen.
+  Menus-v2 now passes349.9s:all six cases348.140s,receipt5f464c3d, all727
+  full-body clocks/quiet events/finite holds/loops/alias/positive controls.
+  Old-v2 passes285.3s:old71/resource122.36s,taunt4/60.07s,continuity4/102.21s.
+  Actual58 resources/53gameplay+6menu rows, unchanged2fec voice and native
+  bootCRCFF5EF4C0/CFFD1A74 pass. Current88 native cases are green; fifteen
+  movement cases/heap/final175 reconciliation remain. Movement-v2 runs as9928;
+  ground7 already pass56.084s, fullair8 and fresh heap still pending.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -165,6 +172,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   all72 RAW exact, result3113afb8. Root approves measured ten-clip source work
   in a new ignored scene, protecting43 originals; authored25-body/world/strict
   source audit and full front/side/exported previews remain next gates.
+  First ignored ten-clip author1740/43d4 passes43.3s, candidate2c6a8b4a/
+  author652929f2, old43Actions/43BIN/72RAW preserved after save/reload. All247
+  integer target/reach rows and22 preliminary composed joins pass; source53
+  is not yet visually or runtime accepted. Helpers checkpoint6fe9ffd.
+  Strict first audit23a4/41b4 stops17.9s at JUMP_SQUAT.25 after114 completed
+  quarters (RunTurn113+Squat0): motion error4.30237/evaluated4.77405 exceeds
+  unchanged2-native guards and independent grid bound; skin/rigid.00016875.
+  All72/source preserved. Contacts remain unlaunched; worker2 prepares a bounded
+  actual source/native interpolation probe before any refinement or limit change.
 - Mundo's prior239/43/44/source605e0fea is qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;
