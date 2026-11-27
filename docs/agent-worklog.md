@@ -25,8 +25,13 @@ own their lease; direct character Python jobs and Skellington use one external
 heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` owns classic DrMundo's Grab/Pull/ForwardThrow/BackThrow pass,
-  refilled immediately after Sub-Zero checkpoint `f498c9a`. Preserve current
+- `/root/gengar` now owns classic DrMundo's physical dash attack, refilled
+  immediately after qualified grab/throw checkpoint `a88bedf`. Preserve current
+  229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Inspect
+  actual native C0 tree/TransN/callbacks first; source, packed movies and native
+  root/contact/floor/physics proofs precede installation. No armor or magic is
+  implied. The completed free-left-hand grab/throw evidence follows.
+  That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
   classic source69691e47/body5295tri/no back syringe, calibrated native26,
   31 clips/32 Actions/223 files,159 inherited bank/214 routes and11 hurtboxes.
   Preserve held104-face/right-hand cleaver, thrown86-face bonesaw and all
@@ -52,8 +57,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   own-ROM lifecycle checks pass; no runtime or fixture corrections were needed.
   Canonical-only043504-205499 reproduces all229RAW files exactly; finalizer
   0f7d3d98 saves qualification/build/latest. No assumed right16 orientation.
-  Save the installation checkpoint and immediately continue Mundo's physical
-  dash, then major motion and presentation passes. Live acceptance stays manual.
+  Installation checkpoint `a88bedf` is saved; physical dash is active, then
+  major motion and presentation passes follow. Live acceptance stays manual.
 - Sub-Zero is frozen at `f498c9a`: physical shoulder/forearm dash,36 clips,
   prior35 source Actions/clips and body/profile/Freeze preserved.14 contacts,
   63 movie frames/3 GIFs reviewed. Capture033745-939943 passes78 unique checks
