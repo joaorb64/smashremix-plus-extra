@@ -42,15 +42,20 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   native28-case constructor/no-tween prototype passes with explicit prospective
   resource/cache boundaries. All98 source/98 packed contacts and342 complete
   source frames/seven actual decoded timed GIFs were reviewed. Checkpoints
-  00b0e44/d42ea8d preserve executed helpers and evidence. Run reads too restrained,
-  so installation and full packed movies wait for bounded Run/Dash/Brake acting
-  refinement; three walks/Turn and all37 old Actions remain protected. V5 source
-  fbc44b57 fails DASH1.25 heel floor; V6 fixes that floor but fails DASH5 shin21
-  box by9.56native. Neither advances. V7 joint lift/pitch fit stops before save
-  on an initialization error; worker is correcting it. Keep all failed evidence,
-  no loosened geometry/physics/box gates. Canonical231 remains unchanged. Next:
-  complete same full audit, review21-frame Run movie, then matched family movies
-  and portable/native qualification. Root schedules all renders/encoding.
+  00b0e44/d42ea8d preserve the baseline. Run's restrained read prompted bounded
+  Run/Dash/Brake refinement. V5 heel-floor/V6 shin-box failures are preserved;
+  V7 stops pre-save on a helper local-variable error. V8 joint calf/boot fit
+  fixes those but reveals one Brake20 right-hand source/codec outlier. Full342
+  cell sweep isolates it; V9 source605e0fea corrects only that key by.080758
+  degrees with all43 V8 BINs exact. Full342integer/1347quarter/3762hurt/7join
+  audit passes unchanged limits: vertex1.942638, sole.413142/floor-1.497782,
+  rootcarry0/hipsway23native. All42 new sourcecontacts and61 Dash/Brake frames/
+  two actualdecodedGIFs pass review. V8Run21 andV3Walk/Turn260 have exact
+  curve/marker/BIN bridges:342sourceframes/sevenmovies with original camera
+  provenance retained. Root accepts bounded lean/carry/recovery. Checkpoint
+  522d01c saves six executed helpers and validation. Packedfront49 runs next;
+  packedside342, V9native-status prototype, matched239 export/install and own-ROM
+  qualification remain. Canonical231 unchanged. Root owns renders/encoding.
   No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
