@@ -16,6 +16,17 @@
 
 ## Active handoff
 
+November27,20:24UTC: exactLF checkout rules are scoped to70 proven currentLF
+paths acrossScorpion181/SubZero84/Mundo253. Read-only Gitfilter proofaf03c684
+matchesall70HEAD outputs and confirmsall518managedRAWunchanged; no checkout,
+normalization or source/helper edits. OldCRLF/binary inputs retain theirrules.
+Scorpion old/resource phase20307 PASS367.3s: retained71/nativeaudit182.930,
+taunt74.290/continuity109.230. Actual60resources/57gameplay/6menu/4entry/boot
+pass. Finalmovement26085 is solelease; ground7 PASS73.397s, air8+heap pending.
+Subzero strictnewtaunt audit/sourcecontacts are prepared; pin-declaration
+checksum guards are being sealed beforelaunch, source5cf5 untouched. Mundo
+fresh129 readinessfea42241/78pins remainsfrozen andunexecuted. Workersstay2.
+
 November27,20:15UTC: Sub-Zero target20761 PASS97.0s, originalunchanged07
 62.980s/actual37body+35landing rows, resourceFreezeBoot4.899s/heap27.259s.
 Exact172RO-map44ed is the sole fixture change; seven earlier air passes are

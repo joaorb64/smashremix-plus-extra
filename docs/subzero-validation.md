@@ -70,8 +70,8 @@ main/model/reqlist bytes passed: Python integer display-offset keys differed
 from persisted JSON string keys. Exporter040e0395 normalizes the complete
 model report once after those RAW checks, preserving every metadata value,
 packed triangle and guard. V3 capturer64c90b65 changes only that dependency.
-The subsequent installation/repeat is recorded above. Fresh104-case/resource/
-heap/boot qualification remains pending;72 stays the last qualified ROM.
+The subsequent installation/repeat and completed104-case/resource/heap/boot
+qualification are recorded above;72 remains the preserved predecessor.
 
 Current saved V3b source is
 `artifacts/subzero/air-next-20261127/source-v3b/subzero-air-motions.blend`, SHA
