@@ -25,9 +25,15 @@ own their lease; direct character Python jobs and Skellington use one external
 heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` now owns classic DrMundo's physical dash attack, refilled
-  immediately after qualified grab/throw checkpoint `a88bedf`. Preserve current
-  229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Inspect
+- `/root/gengar` now owns classic DrMundo's seven major ground motions,
+  immediately refilled after qualified dash checkpoint `c9facad`. Preserve
+  current231files/36clips/37Actions and existing ownedIDLE exactly; measure
+  current native walk/run speeds/phase first. Author three walks, Dash, Run,
+  Brake and Turn with heavy classic acting/cleaver carry, preserving original
+  movement scripts/callbacks/physics. Source/packed fullmovies and native/portable
+  qualification precede installation. No descendants. Completed dash evidence:
+  it followed qualified grab/throw checkpoint `a88bedf`, preserving the
+  229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its
   actual native C0 tree/TransN/callbacks first; source, packed movies and native
   root/contact/floor/physics proofs precede installation. No armor or magic is
   implied. Reference-v2 measures40ticks/the original four callbacks and48
@@ -47,9 +53,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   TopN-cache/graphics-interface failures and all7prior fixture versions are
   preserved; actual native parser/contact/Size/root/state remain real, precise
   unallocatedgraphics service boundary explicit. Light resume/finalizer qualify
-  build/latest with no native/export reruns. Save installation checkpoint and
-  refill this slot immediately with major Mundo ground motions, preserving
-  ownedIDLE/all36clips/37Actions/231files. Live gameplay remains manual.
+  build/latest with no native/export reruns. Installation checkpoint `c9facad`
+  is saved; the slot is refilled with major Mundo ground motions. Live gameplay
+  remains manual.
   Failed next-greater-pointer reference helper is preserved (root was last).
   The completed free-left-hand grab/throw evidence follows.
   That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
@@ -117,11 +123,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Native knee-bend4 launch/pivot/RunTurn phase CPU preflight precedes authoring.
   First probe failed only incompatible venv NumPy import; ROOT-only correction
   uses Blender's existing NumPy, no dependencies changed. Attempts preserved.
-  Actual native air/root phase preflight is pending: genuineNULL display
-  descriptors now skipped with741face assertion; exact4byte effect scratch
-  global mapped. Current v3 stops at graphics-object allocation; a precise
-  service boundary is being added without masking parser/19tick/physics work.
-  No air scene is authored yet. Prepared squat holds exact takeoff3..4 through
+  Actual native air/root phase v8 now passes212root/32phase rows in8.4s.
+  GenuineNULL display descriptors are skipped with741face assertion; exact
+  effect scratch/global/GC boundaries and XRotN native initializer are explicit.
+  RunTurn actualphysics uses TopNyaw compensation, with19tick facing flip and
+  nextRun oppositeTopYaw store proven. Source endpoint must be bodyRπ under
+  oldTopYaw to matchRUN0 under newTopYaw. Earlierfixture/import/graphics/phase/
+  ovl0 failures and helpers are preserved; no gamecode/physics changed.
+  No air scene is authored yet; next is measured10-clip source author.
+  Prepared squat holds exact takeoff3..4 through
   unusedtail11 to avoid guessing visibleclock from private4-update counter.
   Fall/FallAerial are selected by jump usage, not an automatic state chain.
   The completed ground-motion evidence follows. Reviewed RUNv3 source
