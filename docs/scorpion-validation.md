@@ -1,5 +1,65 @@
 # Scorpion actual MK4 source replacement validation
 
+## Major ground motions — reviewed uninstalled v1; sprint refinement pending
+
+After dash checkpoint eb6b2c2, a separate source copy adds original Idle, three
+walks, Dash, Run, Brake and Turn. All33 native clips/34 old Actions/139 qualified
+files, actual MK4 body/pixels/materials/unused IDs/profile/voice and mechanics
+remain exact. Source `artifacts/scorpion/motions-20261127/v1/scorpion-motions.blend`
+has SHA-256
+`23e998ed1237be834217cbb36d7c1c904bb5c88a01f9e1e6dea40c9097972dc7`;
+42 source Actions survive save/reload. Clocks are275/85/95/64/29/20/30/12ticks;
+Idle, walks and Run loop. All618 source guides pass: minimum fixed-link reach
+reserve11.00725mm, maximum ankle target error1.335e-6m and support-height error
+6.706e-7m. The first author rejected off-by-one action IDs before any scene write;
+all8 now match actual reference/captured IDs (DashF/Run10/Brake11/Turn12).
+Read-only reach analysis also corrected the original stagger direction, which
+predicted39.837native of R overreach. Original helper/data/pose/logs remain.
+
+`v1/review-v1/audit/source-native-motion-audit.json` passes all618 poses:
+actual evaluated-source/native vertex error1.470742native, support sole error
+.516617native, minimum whole-body/sole floor delta-.773988native, horizontal
+body carry0 and fixed-link error.125native. Existing local/accumulated codec
+bounds and2native floor/support gates are unchanged. All741 actual native faces
+are accounted. Actual native tree has25 body nodes4..28; ordinary source codec
+retains26 entries with a proven constant unused29, exactly as accepted NSP.
+The first audit's assumed action name and then its zero-note expectation were
+rejected; frozen helpers/logs/layout diagnostics remain. It now reads the actual
+NSP binding and requires the precise26/25 layout plus constant immutable tail,
+never ignoring arbitrary decoder notes. The first camera guard also failed
+before rendering because the newly set camera matrix had not been evaluated;
+explicit dependency update/projection evidence fixed it without lowering20px.
+
+Root reviewed all80 source front/side contacts, all324 source and324 actual
+packed side PNGs, their full-frame sheets and all16 encoded GIFs (eight per
+mode) under `v1/review-v1/`. Packed reconstruction error is.000326959native,
+bone-matrix error8.34465e-7, repeat error0; fixed whole-family margins are40px.
+Loop GIFs omit the identical endpoint and retain actual60-tick intervals with
+only10ms GIF quantization; finite clips retain one terminal tick. No450ms pause
+is added to judge rhythm. Source/packed correspond and the selected silhouette
+is intact. This does **not** accept v1 Run's movement quality: its guarded short
+steps read as a shuffle and need a measured sprint revision.
+
+Current RUN fore-aft excursions are about100native (.30m before default actor
+scale), versus the inherited65native/tick movement over20ticks (1300native per
+cycle before Size nuances). Actual native clock/rate/world-position execution
+and a stance-slip diagnostic are next before a v2 decision. Preserve v1, physics,
+clocks, codec/floor bounds and body; consider a wider swing, clear knees/arms
+and short stance/flight phases rather than certifying only pose validity.
+All source/native movies explicitly omit native world travel/Turn facing.
+
+`v1/native-inherited-heap.json` passes the actual98-fighter native scan/setup/
+allocation on the qualified dash ROM:10784bytes for flags2/1/3. New Idle is
+16292bytes, aligned16304, so it does **not** fit that current inherited heap.
+This is an uninstalled proposal, not a masked runtime pass. New binding/resource
+capture must prove the native scan grows the real allocation; no manual size
+fudge, clock reduction or hidden source-clip truncation is authorized by this
+receipt. Existing movement scripts must survive: walk attrs85/95/64 drive native
+phase conversion; original Turn flag1 event at tick4 flips facing/velocity once.
+RunTurn TransN, back-jump XRotN and32-bit entrances stay separate. Matched
+installation, new native clock/lock/physics/heap/resource/voice/boot and portable
+verification remain pending after source refinement. Manual gameplay is separate.
+
 ## Dash attack — captured/native/portable verification passed
 
 This bounded pass preserves the accepted actual MK4 body/profile/materials/

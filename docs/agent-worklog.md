@@ -12,7 +12,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 - `/root/gengar` owns Sub-Zero's physical dash-attack pass after Skellington
   checkpoint `ebf9c96`. Preserve qualified35clips/62inputs, actualblueMK4 art,
-  profile/Freeze, nativeTransN/physics and all oldActions. Source/native/full
+  profile/Freeze, nativeTransN/physics and all oldActions. Read-only ownC0
+  reference and authorv1 PASS(source17a72da7,35oldActions/35clips/62files);
+  strictsource/nativeaudit and7front+7side contacts are running. Source/native/full
   previews before strictstage/install; no iceelement guessed. Untracked
   `scripts/subzero/runtime/` drafts are unrelated and protected.
 - Skellington is frozen at `ebf9c96`. Selected reversible v7 source b57a962d and
@@ -32,7 +34,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 - `/root/mundo` owns Scorpion's eight-motion pass: Idle, three Walks, Dash,
   Run, Brake and Turn. Source23e998ed adds eightActions/42total; all34oldActions,
   33oldclips/139files exact. All80front/side contacts inspected. Combined
-  audit/fullsource+packed review-v1 is running under one lease, step2timing.
+  audit/fullsource+packed review-v1 passed under one lease, step2timing.
+  All324 source+324 packedframes/16GIFs reviewed; maxsource/native1.470742,
+  support.516617/floor-.773988, carry0 and alloldinputs exact. Candidate stays
+  UNINSTALLED: firstRunstride too small; measured run/world-rate refinement
+  follows stable sourcecheckpoint. Actualoldnativeheap10784 <newIdlealigned
+  16304; finalmatchedcapture must provefreshcomputedallocation.
   Initial wrongnativeIDs/reachphase/cameraupdate/Actionname/26versus25header
   fixture failures and helpers retained. No motion installation yet.
   Preserve33 native clips/34 source Actions, all139 qualified inputs, actual MK4

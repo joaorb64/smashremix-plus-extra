@@ -21,6 +21,18 @@ and actual GPU/camera acceptance remains manual. See
 
 ## Scorpion punch and kick group
 
+The separate **uninstalled** ground-motion study has
+[source run](../artifacts/scorpion/motions-20261127/v1/review-v1/source-run.gif),
+[packed run](../artifacts/scorpion/motions-20261127/v1/review-v1/packed-run.gif)
+and [packed fast walk](../artifacts/scorpion/motions-20261127/v1/review-v1/packed-walk_fast.gif).
+All eight motions have source/packed movies:324 rendered frames per mode,
+16 encoded GIFs and80 front/side contacts reviewed. The actual741-face pose
+audit passes, preserving all139 qualified inputs. The first run stride is too
+small for the intended running read and is being refined before installation.
+Native allocation must also be recaptured for the larger idle resource; the
+old10784-byte heap does not establish capacity for the16304-byte proposal.
+The installed dash candidate below remains current.
+
 The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
 preserves all32 prior native clips and the original40-tick TransN root script.
 All21 source frames, twelve contact views and the encoded GIF are reviewed.
