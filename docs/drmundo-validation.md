@@ -7,10 +7,12 @@ Atomic installation/canonical-only reproduction passes206.0s (9.236s install,
 first/current/repeat RAW files with zero exceptions, every252 protected
 predecessor file and all81 helpers unchanged. Backup253 is retained beside the
 receipt. Repeat `exports/20261127-214803-337314/package` uses only the canonical
-scene/PNG and embedded proof. The new scoped compiled-HUD step is prepared,
-not executed: expected133 distinct unit intents (65data/68native), all existing
+scene/PNG and embedded proof. Fresh capture220717 is running: its133 source
+intents pass613.012s with68 expected native skips. All existing
 native/resource/heap/boot gates plus six supplemental actual HUD draw/hide/NULL
-controls. The255 source is installed;253 remains the last qualified ROM.
+controls must finish before qualification. All82 build helpers stay frozen;
+the receipt-only HUD finalizer is prepared, unexecuted. The255 source is
+installed;253 remains the last qualified ROM.
 
 Actual source export stage `exports/20261127-213253-892022/package` passes
 442.6s:178.105s source/model/all54 export and complete guard, four new HUD
