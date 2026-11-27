@@ -66,9 +66,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   81 expected native skips (441.796s), append/assembly success, fighter4D,
   ROMebbdd0ac/symbolsa98c168e/source8cd4/voice2fec unchanged. Readinessf2c933c8
   verifies34 frozen helpers, all171 canonical RAW inputs and InputDelay.
-  New six-menu native phase started12:49UTC, task
-  scorpion-fresh-native-menu-playback. Capture is not yet fully qualified;
-  old94 native checks, native58-resource/53gameplay+6menu audit and heap follow.
+  New six-menu native phase passes342.1s, six actual cases in339.268s,
+  receiptded6bf1a. All727 actual25-body clocks, quiet events, held finite ends,
+  loops, sixrows/othernine/alias/facing/poison/NULL+positive callback pass.
+  Capture is not yet fully qualified. Preserved native kit/resource phase
+  started12:55UTC, task scorpion-preserved-native-kit-and-menu-resource-audit;
+  remaining old94 native checks,58resources/53gameplay+6menu and heap follow.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt

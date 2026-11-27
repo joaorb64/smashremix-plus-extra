@@ -17,9 +17,20 @@ Discovery passes 147 cases in 441.796 s: 66 actual data checks and 81 expected
 native-wrapper skips. The six stage controls repeat six of those data IDs;
 they add no extra unique checks. Native checks execute separately against
 this immutable captured ROM. The original encoded voice remains SHA2fec33f7.
-All prior native regressions, six new menu checks, actual native heap/resource/
-boot gates and final qualification remain pending; assembly is not native
-menu or live gameplay acceptance.
+The six new captured native menu checks now pass in 339.268 s (342.1 s
+including capture), receipt `menus-native-v1.json` SHA ded6bf1a. Actual screen
+setter/existing Sonic hook, 25-body/event player, finite terminal holds, loops,
+NULL dispatch and its positive callback control execute. The five full-body
+traces cover slots 0/1/2/4/5 with 279/124/124/124/76 clocks (727 total), with
+exact packed TRS playback error 0. All six bindings, the other nine unchanged
+rows, selected 3/4 alias, both facings and copied-header unused-slot-25 poison
+controls pass. Owned quiet END streams issue no sound or particle requests.
+Earlier unrelated status/resource/GC construction, color animation and audio
+device IO remain explicit services; this is not rendered UI/GPU acceptance.
+
+All prior 94 native regressions, actual native heap/resource/boot gates and
+final qualification remain pending. No prior-ROM native result is counted as
+a fresh pass, and assembly alone is not gameplay acceptance.
 
 The first saved/reloaded source study passes authoring in46.7s at
 `artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
@@ -76,8 +87,9 @@ proposed. Quiet END events target menu rows 0 through 5; row 0 reuses owned
 Idle, rows 3/4 alias the selected guard, and the other nine rows stay intact.
 
 Atomic installation and canonical-only RAW repeat now pass. Actual captured
-menu load/player/events/terminal behavior, all prior gameplay regressions,
-complete native menu heap/resources/boot and fresh qualification remain pending.
+menu load/player/events/terminal behavior now passes its six checks. All prior
+gameplay regressions, complete native menu heap/resources/boot and fresh
+qualification remain pending.
 The fully qualified 165-file taunt fighter below remains the recoverable
 baseline; the fresh menu ROM still requires its captured native gates.
 Source authoring and previews alone do not qualify native menu behavior or live UI.
