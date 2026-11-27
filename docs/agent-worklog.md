@@ -31,7 +31,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   current native walk/run speeds/phase first. Author three walks, Dash, Run,
   Brake and Turn with heavy classic acting/cleaver carry, preserving original
   movement scripts/callbacks/physics. Source/packed fullmovies and native/portable
-  qualification precede installation. No descendants. Completed dash evidence:
+  qualification precede installation. Bounded native reference-v1 passes4.2s,
+  including actual7routes/physics/108walk-phase/Turn and protectedIDLE.
+  Actual ownRUN is75; short93.57+10native leg chain requires source-specific
+  boundedplants/crouch/recovery rather than Scorpion's stride defaults.
+  Next savedsource author from these measurements. No descendants.
+  Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its
   actual native C0 tree/TransN/callbacks first; source, packed movies and native
@@ -130,7 +135,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   nextRun oppositeTopYaw store proven. Source endpoint must be bodyRπ under
   oldTopYaw to matchRUN0 under newTopYaw. Earlierfixture/import/graphics/phase/
   ovl0 failures and helpers are preserved; no gamecode/physics changed.
-  No air scene is authored yet; next is measured10-clip source author.
+  Air source-v1 author now passes26.2s: candidate728736e1 adds10Actions while
+  preserving149files/42oldActions/41oldBINs and allrootspans. Actual saved-source
+  bridge checks five old combat-air endpoints againstNAIR0; historicalNSP_AIR
+  alternate is separate and unchanged. Next composed-root source/packed audit,
+  full front/side contacts and timed movie review before any installation.
   Prepared squat holds exact takeoff3..4 through
   unusedtail11 to avoid guessing visibleclock from private4-update counter.
   Fall/FallAerial are selected by jump usage, not an automatic state chain.
