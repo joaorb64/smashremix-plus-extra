@@ -2,69 +2,60 @@
 
 ## Active handoff
 
-November26,2026. The rolling queue is active. Continue successive actionable
-character passes; do not stop after a pair or wait for manual play to continue
-independent work. Read AGENTS.md, NEW_CHARACTERS.md, CHARACTER_PRIORITIES.md and
-docs/agent-coordination.md. Before taking over, check existing workers and the
-shared heavy-resource lease so another coordinator/job is not duplicated.
+November 26, 2026 (latest captures use November 27 UTC). This rolling queue is
+active. Read both priority lists and docs/agent-coordination.md, check existing
+workers and the shared lease, and continue successive passes. Two workers total;
+the parent owns shared notes, review, heavy jobs and commits. Serialize heavy
+jobs with scripts/heavy_resource.py (two threads/below-normal); existing build
+wrappers own their lease and must never be nested. The user runs gameplay.
 
-- `/root/gengar` owns Scorpion grabs/throws after combat checkpoint ad1b514.
-  Preserve all28 accepted clips/29 old Actions, actual MK4 body/rig/profile,
-  voice and tested specials/A/charge/landing. Source checkpoint b3a4cdb remains.
-  Current capture230343-986746 passes52 callbacks/28data,30 resources/28 bindings,
-  voice/boot/CRC. Twenty initial landing failures were a status-loader fixture
-  omission; actual guarded reset controls and corrected7 cases pass on the same
-  immutable ROM. Original fixture/logs and root-verification.json are retained.
-  Native A6/A7/A9/AA grab/pull/F+B throw routes need existing hidden29; A8 has
-  sentinel motion0x3FE and held-terminal Pull. Do not invent a wait binding.
-  New grab sourcead1ec124 passes all741-face/all-integer proof and exact old29
-  Actions/28clips. All40 source contacts,46 packed frames/four GIFs reviewed.
-  Source-only checkpoint d4f9df0 is saved; native32-clip stage and victim physics
-  remain pending. Right16 supplies position; genuine29 supplies upright orientation
-  through a private unrendered native cache. No wrist/profile mutation.
-  Anchor probes v1/v2 preserve unmapped resident ArcTan traces; v3/v4 exposed
-  fixture-zeroed native pi/2 constants (30.594native discrepancy). Exact captured
- 8byte constants fix only the fixture; same runtime7f53e2a8/source passes v5
-  quick and v6 full60 samples across both facings/Size/victim scales, maximum
-  grip error0.000062284native and up-axis1.0. Original29 matrix construction is
-  explicit boundary; native auxiliary matrix/Euler/victim physics/right16 point
-  execute. No grab runtime installed;32-clip stage is frozen/queued next. Keep scripts/scorpion/runtime local drafts untracked.
-- `/root/mundo` continues Sub-Zero combat after the verified first A checkpoint:
-  three forward smash heights, up/down smashes, five aerials/five landings from
-  its saved fifteen-clip proposal. Preserve all39 baseline files/16Actions/16clips,
-  source f26b9cf0, body/profile and tested ice/Freeze/Slide/recovery/lifecycle.
-  First A capture233527-850546 passes45 unique checks/19resources/16clips/18bindings,
-  Freeze/32diffuse/bodyHUD/boot. Source/packed/full/GIF and portable39 proof pass.
-  Checkpoint6c6f5de is saved and implementation refilled immediately. Combat-v1
-  source392b7e6c adds15Actions while preserving all39 files/16 oldActions/16BINs;
-  saved readback passes. All32 source front/side contacts reviewed. Stage235100
-  passes native741/contact/floor/7776source-parity rows (max1.054399native), then
-  stops at original JSON binding identity because read_text translates67CRLF.
-  Worker preserves exact raw UTF8 reference (no guard/tolerance changes); retry
-  is ready after all15 complete source GIFs finish rendering. No combat install. Prior source context:
-  DrMundo is released/frozen with16 clips/17 Actions; capture225535-402331 passes
-  56 unique checks/179 resources/214routes/51488B native heap/boot. Its saved
-  fifteen-clip next-combat proposal remains queued in ignored attacks notes.
-  Sub-Zero source f26b9cf0 adds7 original physical punch/roundhouse/uppercut/sweep
-  Actions while preserving all30 baseline files/9 Actions/9 native clips, actual
-  blue body/profile/textures and tested ice/freeze/Slide/recovery. All14 source
-  front/side contacts reviewed. First39-file stage231250 stopped on the source
-  audit's float frame_set argument; whole-frame plus fractional-subframe fix is
-  source/pose/tolerance neutral. Retry231601 passes3632 source/native rows,
-  worst1.008451native (<2). All6 full GIFs/source frames/14packed contacts reviewed.
-  Installed39 set and canonical-only233125 reproduce all39 files raw-exact.
-  Capture233527-850546 now passes45 unique checks/19resources/16clips/18bindings,
-  Freeze/32diffuse/bodyHUD/boot; root raw-input/runtime/fixture identity proof
-  passes. Current next action is the active15-clip SubZero combat group.
-- Parent owns shared notes, review, heavy jobs and commits. Two workers total,
-  no descendants. Heavy jobs are serialized through scripts/heavy_resource.py,
-  at most two threads/below-normal. Existing build wrappers own their lease;
-  never nest wrappers. Check the lease before every next job.
-- The separately user-authorized Cú visual task returned complete ownership
-  after checkpoint a90c94b. No external Cú edits or jobs remain active.
+- `/root/gengar` owns Scorpion grabs/throws. Source checkpoint d4f9df0 and
+  source ad1ec124 preserve all 29 prior Actions/28 clips/body/profile/voice.
+  All 40 source contacts, 46 packed frames/four GIFs and direct741-face proof
+  are reviewed. Native 55-output/80-reference/32-clip set is installed. Fresh
+  capture `20261127-000010-172984` ROM d14018ef passes all 52 prior native cases,
+  34 resources/32 bindings, voice/boot and 30 data checks. The 13 new grab cases
+  initially had fixture-only naming/owner omissions; after correction12 pass.
+  Last assertion incorrectly required hidden29 after native Idle unload. Current
+  fixture5b310956 derives residency from compiled flags and strengthens actual
+  create/eject/private-cache cleanup controls; retry is running. Earlier fixtures,
+  summaries and logs are preserved. Actual right16 supplies grip position;
+  genuine29 supplies upright orientation through a private1.5KB cache. Full60
+  prototype samples pass <=0.000063native error, up-axis1.0, with native Euler/
+  victim physics. Original29 matrix construction remains explicit boundary.
+  A8 sentinel3FE holds terminal Pull; no invented Wait clip. Canonical-only
+  grab export passes13.8sec; exact output comparison remains. Keep local
+  scripts/scorpion/runtime drafts untracked. Next clear inventory is saved at
+  artifacts/scorpion/next-pass-20261126: dash, major motion and presentation.
+- `/root/mundo` has completed Sub-Zero combat and is being refilled into grabs.
+  Source checkpoint228d8ec, candidate392b7e6c preserves39 prior files/16Actions/
+  16clips/body/profile/ice/Slide/recovery. All15 full GIFs/frame sheets/encoded
+  GIFs,32 source and32 packed views are accepted. Native7776 source/cloud rows
+  differ <=1.054399 against2limit; contact/floor bounds pass unchanged. First
+ 235100 metadata-only CRLF failure is preserved; raw-reference fix passes235852.
+  Fresh capture `20261127-000430-899401` passes54 unique checks (17data/37native),
+  34resources/31clips/35bindings, Freeze/32diffuse/bodyHUD/boot. ROMa94c238e,
+  fighter4D, CRC003634A0/46856538; root raw-input/runtime/fixture identity passes.
+  Canonical-only000742 repeats ALL56 RAW files exactly. Matched checkpoint now,
+  then immediately execute saved native-grab proposal; unbound grab_data was
+  excluded from combat commit. Preserve all56 files/31Actions/31clips during
+  that pass; apply genuine29/right16 orientation and owner-token lessons.
+- DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
+  56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
+  remains queued. The separate Cú visual task returned ownership at a90c94b.
+- Gengar Lick target/punch-slot and Boris kick-slot choices remain unresolved;
+  manual gameplay does not stop independent work. Existing priority fixes and
+  further new-character kit/motion/presentation passes remain actionable.
 
 ## Latest stable checkpoints
 
+- **Sub-Zero combat (checkpoint now):** three forward-smash heights/up/down,
+  five physical aerials/five finite landings,31clips; old16/body/rig/profile/
+  runtime exact. All15 full GIFs/32source+32packed views accepted. Capture000430
+  passes54 unique checks (17data/37native),34resources/35bindings, Freeze/32tiles/
+  bodyHUD/boot. ROM SHA a94c238e0403dcdda904cf35cba9cd37c2bf7bb5a63aba0923cb70db7349b157,
+  fighter0x4D, CRC003634A0/46856538. Canonical-only000742 repeats all56raw files
+  exactly. [Validation](subzero-validation.md). Next: native grabs/throws.
 - **Sub-Zero A group `6c6f5de`:** two physical jabs/three roundhouse
   heights/uppercut/sweep, sixteen total clips, old nine/body/rig/profile/runtime
   exact. Sourcef26b9cf0, all six complete GIFs/14source+14packed contacts and

@@ -26,7 +26,7 @@ class SubZeroAttackDataTests(unittest.TestCase):
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))});return r
 
     def test_installed_full39ledger_preserves_nine_clips_and_actual_source_geometry(self):
-        r=self.installed();self.assertEqual(len(r['files']),39);self.assertEqual(len(r['animations']),16);guard(PACKAGE,r)
+        r=self.installed();self.assertEqual(len(r['files']),56 if r.get('own_combat')else 39);self.assertEqual(len(r['animations']),31 if r.get('own_combat')else 16);guard(PACKAGE,r)
         self.assertEqual(len(r['attack_authoring']['original_native_clips']),9);self.assertEqual(len(r['attack_authoring']['original_pose_markers']),9)
 
     def test_replaced_ice_runtime_is_rejected_by_A_source_ledger(self):

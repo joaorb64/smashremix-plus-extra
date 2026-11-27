@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Nine prior owned clips/specials preserved; original finite physical punches/roundhouse heights/uppercut/sweep; native common callbacks, live acceptance pending.",
+  "_status": "Sixteen prior owned clips/specials/A preserved; original physical smashes/aerials/finite landings; native charge/autocancel/common callbacks, live acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -62,6 +62,66 @@
   },
   "DTILT": {
     "action": "SUBZERO_DTILT",
+    "loop": false
+  },
+  "FSMASH_HIGH": {
+    "action": "SUBZERO_FSMASH_HIGH",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "SUBZERO_FSMASH",
+    "loop": false
+  },
+  "FSMASH_LOW": {
+    "action": "SUBZERO_FSMASH_LOW",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "SUBZERO_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "SUBZERO_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "SUBZERO_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "SUBZERO_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "SUBZERO_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "SUBZERO_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "SUBZERO_DAIR",
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "SUBZERO_LANDING_NAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "SUBZERO_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "SUBZERO_LANDING_BAIR",
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "SUBZERO_LANDING_UAIR",
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "SUBZERO_LANDING_DAIR",
     "loop": false
   }
 }

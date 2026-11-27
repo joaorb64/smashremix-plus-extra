@@ -131,6 +131,15 @@ def main():
             file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
             if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroAttacksData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned A source/commands differ: '+slot)
             routes['A_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
+    if manifest.get('own_combat'):
+        from scripts.subzero.combat_data import AERIALS
+        combat_routes={0xCA:'FSMASH_HIGH',0xCB:'FSMASH_HIGH',0xCC:'FSMASH',0xCD:'FSMASH_LOW',0xCE:'FSMASH_LOW',0xCF:'USMASH',0xD0:'DSMASH',
+            **dict(zip(range(0xD1,0xD6),AERIALS)),**dict(zip(range(0xD6,0xDB),('LANDING_'+s for s in AERIALS)))}
+        for action,slot in combat_routes.items():
+            params=labels['Character.SUBZERO_param_array']+(rom.word(0x80128DD8+action*20)>>22)*12
+            file_id,commands,flags=[rom.word(params+i*4)for i in range(3)];payload=bytes(table[file_id].extract('data'))
+            if sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=labels['SubZeroCombatData.'+slot.lower()]or flags!=1:raise ValueError('Compiled owned combat source/commands differ: '+slot)
+            routes['COMBAT_'+hex(action)]=dict(action=hex(action),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands))
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

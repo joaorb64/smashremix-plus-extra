@@ -3,7 +3,7 @@
   "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
   "signature_ice_shot": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004",
+  "source_blend_sha256": "392b7e6ce173bd560f7149afe5ed6b1ed2b22e9f9895910fcb85469b72750efc",
   "model": {
     "triangles": 741,
     "joints_with_geometry": [
@@ -891,6 +891,584 @@
         [
           "KICK_CONTACT",
           9
+        ]
+      ]
+    },
+    "FSMASH_HIGH": {
+      "action": "SUBZERO_FSMASH_HIGH",
+      "report": {
+        "action": "SUBZERO_FSMASH_HIGH",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5412,
+        "sha256": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ]
+    },
+    "FSMASH": {
+      "action": "SUBZERO_FSMASH",
+      "report": {
+        "action": "SUBZERO_FSMASH",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5404,
+        "sha256": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ]
+    },
+    "FSMASH_LOW": {
+      "action": "SUBZERO_FSMASH_LOW",
+      "report": {
+        "action": "SUBZERO_FSMASH_LOW",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5284,
+        "sha256": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ]
+    },
+    "USMASH": {
+      "action": "SUBZERO_USMASH",
+      "report": {
+        "action": "SUBZERO_USMASH",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5340,
+        "sha256": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "CHARGE_READY",
+          7
+        ]
+      ]
+    },
+    "DSMASH": {
+      "action": "SUBZERO_DSMASH",
+      "report": {
+        "action": "SUBZERO_DSMASH",
+        "source_start": 0.0,
+        "source_end": 48.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 48,
+        "source_duration_ticks": 48.0,
+        "retimed": false,
+        "samples": 49,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5768,
+        "sha256": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "HIT_2_ON",
+          24
+        ],
+        [
+          "HIT_2_OFF",
+          29
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ]
+    },
+    "NAIR": {
+      "action": "SUBZERO_NAIR",
+      "report": {
+        "action": "SUBZERO_NAIR",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4564,
+        "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          34
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ]
+    },
+    "FAIR": {
+      "action": "SUBZERO_FAIR",
+      "report": {
+        "action": "SUBZERO_FAIR",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5024,
+        "sha256": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ]
+    },
+    "BAIR": {
+      "action": "SUBZERO_BAIR",
+      "report": {
+        "action": "SUBZERO_BAIR",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4988,
+        "sha256": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ]
+    },
+    "UAIR": {
+      "action": "SUBZERO_UAIR",
+      "report": {
+        "action": "SUBZERO_UAIR",
+        "source_start": 0.0,
+        "source_end": 32.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 32,
+        "source_duration_ticks": 32.0,
+        "retimed": false,
+        "samples": 33,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 4256,
+        "sha256": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+        "maximum_local_rotation_error_radians": 0.0019529501544397476,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          32
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ]
+    },
+    "DAIR": {
+      "action": "SUBZERO_DAIR",
+      "report": {
+        "action": "SUBZERO_DAIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 5648,
+        "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ]
+    },
+    "LANDING_NAIR": {
+      "action": "SUBZERO_LANDING_NAIR",
+      "report": {
+        "action": "SUBZERO_LANDING_NAIR",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2336,
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ]
+    },
+    "LANDING_FAIR": {
+      "action": "SUBZERO_LANDING_FAIR",
+      "report": {
+        "action": "SUBZERO_LANDING_FAIR",
+        "source_start": 0.0,
+        "source_end": 14.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 14,
+        "source_duration_ticks": 14.0,
+        "retimed": false,
+        "samples": 15,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2616,
+        "sha256": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          14
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          14
+        ]
+      ]
+    },
+    "LANDING_BAIR": {
+      "action": "SUBZERO_LANDING_BAIR",
+      "report": {
+        "action": "SUBZERO_LANDING_BAIR",
+        "source_start": 0.0,
+        "source_end": 15.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 15,
+        "source_duration_ticks": 15.0,
+        "retimed": false,
+        "samples": 16,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2700,
+        "sha256": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          15
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          15
+        ]
+      ]
+    },
+    "LANDING_UAIR": {
+      "action": "SUBZERO_LANDING_UAIR",
+      "report": {
+        "action": "SUBZERO_LANDING_UAIR",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2336,
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ]
+    },
+    "LANDING_DAIR": {
+      "action": "SUBZERO_LANDING_DAIR",
+      "report": {
+        "action": "SUBZERO_LANDING_DAIR",
+        "source_start": 0.0,
+        "source_end": 18.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 18,
+        "source_duration_ticks": 18.0,
+        "retimed": false,
+        "samples": 19,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 3104,
+        "sha256": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "END",
+          18
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          18
         ]
       ]
     }
@@ -5312,6 +5890,4359 @@
     "minimum_contact_forward_native": 106.31194125193399,
     "maximum_direct_source_native_vertex_delta_native": 1.0084513262252093
   },
+  "own_combat": true,
+  "combat_authoring": {
+    "source_sha256": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004",
+    "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "model_sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+    "baseline39_files": {
+      "animation_sources.json": "d5afc678f6da5fb5b7be1b343a4681d0b4e948ca33954dd30e06c7ed2c8680f1",
+      "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "export-manifest.json": "4b994f8349bcd049e2627df071cb3e1b2f025fa59e182cf56e12bd7294af777c",
+      "falcon_runtime.asm": "effb41542fcb4c6b907fecd51a6e1c43988dd852ba5e898c491bd5feab008579",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "main.asm": "ac26e1b12e96f51de6afa7cddf6e074f465814976abeef93dafebbc30288c656",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+      "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "subzero.blend": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004",
+      "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+      "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016"
+    },
+    "original_native_clips": {
+      "IDLE": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "ICE_SHOT_GROUND": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "ICE_SHOT_AIR": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "SLIDE_GROUND": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "SLIDE_AIR_WHIFF": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "USP_GROUND": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "USP_AIR": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "FALL_SPECIAL": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "LANDING_SPECIAL": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "JAB_1": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "JAB_2": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "FTILT_HIGH": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "FTILT": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "FTILT_LOW": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "UTILT": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "DTILT": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990"
+    },
+    "original_pose_markers": {
+      "SUBZERO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "KICK_CONTACT",
+          9
+        ]
+      ],
+      "SUBZERO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "SUBZERO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_AIR": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_GROUND": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_IDLE": [],
+      "SUBZERO_JAB_1": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          22
+        ],
+        [
+          "PUNCH_CONTACT",
+          4
+        ],
+        [
+          "COMBO_ON",
+          11
+        ]
+      ],
+      "SUBZERO_JAB_2": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "END",
+          28
+        ],
+        [
+          "PUNCH_CONTACT",
+          7
+        ]
+      ],
+      "SUBZERO_LANDING_SPECIAL": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "SUBZERO_SLIDE_AIR_WHIFF": [
+        [
+          "END",
+          20
+        ]
+      ],
+      "SUBZERO_SLIDE_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "BRAKE",
+          18
+        ]
+      ],
+      "SUBZERO_USP_AIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_USP_GROUND": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "PUNCH_CONTACT",
+          11
+        ]
+      ]
+    },
+    "original_source_contract_sha256": "a042673408bc0ced49ff454afe2031d3ca2fa0e3460cc36a17b378612eaac6ea",
+    "retained_zero_user_ids": [],
+    "actions": {
+      "FSMASH_HIGH": {
+        "sha256": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+        "report": {
+          "action": "SUBZERO_FSMASH_HIGH",
+          "source_start": 0.0,
+          "source_end": 42.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 42,
+          "source_duration_ticks": 42.0,
+          "retimed": false,
+          "samples": 43,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5412,
+          "sha256": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+          "maximum_local_rotation_error_radians": 0.001953125,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            42
+          ],
+          [
+            "HIT_ON",
+            13
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            9
+          ]
+        ]
+      },
+      "FSMASH": {
+        "sha256": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+        "report": {
+          "action": "SUBZERO_FSMASH",
+          "source_start": 0.0,
+          "source_end": 42.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 42,
+          "source_duration_ticks": 42.0,
+          "retimed": false,
+          "samples": 43,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5404,
+          "sha256": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            42
+          ],
+          [
+            "HIT_ON",
+            13
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            9
+          ]
+        ]
+      },
+      "FSMASH_LOW": {
+        "sha256": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+        "report": {
+          "action": "SUBZERO_FSMASH_LOW",
+          "source_start": 0.0,
+          "source_end": 42.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 42,
+          "source_duration_ticks": 42.0,
+          "retimed": false,
+          "samples": 43,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5284,
+          "sha256": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            42
+          ],
+          [
+            "HIT_ON",
+            13
+          ],
+          [
+            "HIT_OFF",
+            18
+          ],
+          [
+            "CHARGE_READY",
+            9
+          ]
+        ]
+      },
+      "USMASH": {
+        "sha256": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+        "report": {
+          "action": "SUBZERO_USMASH",
+          "source_start": 0.0,
+          "source_end": 40.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 40,
+          "source_duration_ticks": 40.0,
+          "retimed": false,
+          "samples": 41,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5340,
+          "sha256": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+          "maximum_local_rotation_error_radians": 0.001953125,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            40
+          ],
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            16
+          ],
+          [
+            "CHARGE_READY",
+            7
+          ]
+        ]
+      },
+      "DSMASH": {
+        "sha256": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+        "report": {
+          "action": "SUBZERO_DSMASH",
+          "source_start": 0.0,
+          "source_end": 48.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 48,
+          "source_duration_ticks": 48.0,
+          "retimed": false,
+          "samples": 49,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5768,
+          "sha256": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            48
+          ],
+          [
+            "HIT_ON",
+            12
+          ],
+          [
+            "HIT_OFF",
+            17
+          ],
+          [
+            "HIT_2_ON",
+            24
+          ],
+          [
+            "HIT_2_OFF",
+            29
+          ],
+          [
+            "CHARGE_READY",
+            8
+          ]
+        ]
+      },
+      "NAIR": {
+        "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+        "report": {
+          "action": "SUBZERO_NAIR",
+          "source_start": 0.0,
+          "source_end": 34.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 34,
+          "source_duration_ticks": 34.0,
+          "retimed": false,
+          "samples": 35,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4564,
+          "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            34
+          ],
+          [
+            "HIT_ON",
+            5
+          ],
+          [
+            "HIT_OFF",
+            11
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            3
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            23
+          ]
+        ]
+      },
+      "FAIR": {
+        "sha256": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+        "report": {
+          "action": "SUBZERO_FAIR",
+          "source_start": 0.0,
+          "source_end": 38.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 38,
+          "source_duration_ticks": 38.0,
+          "retimed": false,
+          "samples": 39,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5024,
+          "sha256": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            38
+          ],
+          [
+            "HIT_ON",
+            8
+          ],
+          [
+            "HIT_OFF",
+            14
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            4
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            27
+          ]
+        ]
+      },
+      "BAIR": {
+        "sha256": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+        "report": {
+          "action": "SUBZERO_BAIR",
+          "source_start": 0.0,
+          "source_end": 38.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 38,
+          "source_duration_ticks": 38.0,
+          "retimed": false,
+          "samples": 39,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4988,
+          "sha256": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+          "maximum_local_rotation_error_radians": 0.001953125,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            38
+          ],
+          [
+            "HIT_ON",
+            7
+          ],
+          [
+            "HIT_OFF",
+            13
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            4
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            27
+          ]
+        ]
+      },
+      "UAIR": {
+        "sha256": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+        "report": {
+          "action": "SUBZERO_UAIR",
+          "source_start": 0.0,
+          "source_end": 32.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 32,
+          "source_duration_ticks": 32.0,
+          "retimed": false,
+          "samples": 33,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4256,
+          "sha256": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+          "maximum_local_rotation_error_radians": 0.0019529501544397476,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            32
+          ],
+          [
+            "HIT_ON",
+            5
+          ],
+          [
+            "HIT_OFF",
+            11
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            3
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            23
+          ]
+        ]
+      },
+      "DAIR": {
+        "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+        "report": {
+          "action": "SUBZERO_DAIR",
+          "source_start": 0.0,
+          "source_end": 44.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 44,
+          "source_duration_ticks": 44.0,
+          "retimed": false,
+          "samples": 45,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5648,
+          "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            44
+          ],
+          [
+            "HIT_ON",
+            10
+          ],
+          [
+            "HIT_OFF",
+            17
+          ],
+          [
+            "AUTO_CANCEL_OFF",
+            5
+          ],
+          [
+            "AUTO_CANCEL_ON",
+            32
+          ]
+        ]
+      },
+      "LANDING_NAIR": {
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+        "report": {
+          "action": "SUBZERO_LANDING_NAIR",
+          "source_start": 0.0,
+          "source_end": 12.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 12,
+          "source_duration_ticks": 12.0,
+          "retimed": false,
+          "samples": 13,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2336,
+          "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            12
+          ],
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            12
+          ]
+        ]
+      },
+      "LANDING_FAIR": {
+        "sha256": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+        "report": {
+          "action": "SUBZERO_LANDING_FAIR",
+          "source_start": 0.0,
+          "source_end": 14.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 14,
+          "source_duration_ticks": 14.0,
+          "retimed": false,
+          "samples": 15,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2616,
+          "sha256": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            14
+          ],
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            14
+          ]
+        ]
+      },
+      "LANDING_BAIR": {
+        "sha256": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+        "report": {
+          "action": "SUBZERO_LANDING_BAIR",
+          "source_start": 0.0,
+          "source_end": 15.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 15,
+          "source_duration_ticks": 15.0,
+          "retimed": false,
+          "samples": 16,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2700,
+          "sha256": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            15
+          ],
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            15
+          ]
+        ]
+      },
+      "LANDING_UAIR": {
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+        "report": {
+          "action": "SUBZERO_LANDING_UAIR",
+          "source_start": 0.0,
+          "source_end": 12.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 12,
+          "source_duration_ticks": 12.0,
+          "retimed": false,
+          "samples": 13,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2336,
+          "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            12
+          ],
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            12
+          ]
+        ]
+      },
+      "LANDING_DAIR": {
+        "sha256": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+        "report": {
+          "action": "SUBZERO_LANDING_DAIR",
+          "source_start": 0.0,
+          "source_end": 18.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 18,
+          "source_duration_ticks": 18.0,
+          "retimed": false,
+          "samples": 19,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 3104,
+          "sha256": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "END",
+            18
+          ],
+          [
+            "CONTACT",
+            0
+          ],
+          [
+            "RECOVER",
+            18
+          ]
+        ]
+      }
+    },
+    "support_guides": [
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.6203942277231475e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.704294865384381e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4336318824361158e-07,
+          "R": 4.360340502381185e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3087785292187583e-07,
+          "R": 1.7022579399937187e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.32882791878101e-07,
+          "R": 1.3395514038477243e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.787549853461561e-08,
+          "R": 5.78320573876054e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.010275172030794e-08,
+          "R": 1.058926463391773e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3186685756167664e-07,
+          "R": 6.705522537231445e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.931770468125369e-07,
+          "R": 1.1667951765183974e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0854603562007446e-07,
+          "R": 7.300048299977713e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.102219136707943e-08,
+          "R": 9.996002811937585e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.907188555027575e-07,
+          "R": 7.598131170262075e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 3.889317255061325e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 28,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 3.003425057343598e-08,
+          "R": 1.641243008666537e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 29,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.660994947672483e-07,
+          "R": 1.1057274102908246e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 30,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08,
+          "R": 1.0667607980427409e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 31,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.823513449972131e-08,
+          "R": 4.485843546238652e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 32,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.485843546238652e-08,
+          "R": 1.0168063688245551e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 33,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.8125324976707808e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 34,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 35,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.679882693323606e-08,
+          "R": 9.714368589524402e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 36,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.971687092477304e-08,
+          "R": 3.592539862168191e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 37,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6036065854155186e-07,
+          "R": 7.955043205642187e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 38,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.919419624286409e-08,
+          "R": 1.5359765386647212e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 39,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3682520145332036e-07,
+          "R": 1.3918833205304597e-07
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 40,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.012260442327338e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 41,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1903453848265453e-07,
+          "R": 3.7438704152110554e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.6203942277231475e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.704294865384381e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4336318824361158e-07,
+          "R": 4.360340502381185e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3087785292187583e-07,
+          "R": 1.7022579399937187e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.32882791878101e-07,
+          "R": 1.3395514038477243e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.787549853461561e-08,
+          "R": 5.78320573876054e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.010275172030794e-08,
+          "R": 1.058926463391773e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3186685756167664e-07,
+          "R": 6.705522537231445e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.931770468125369e-07,
+          "R": 1.1667951765183974e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0854603562007446e-07,
+          "R": 7.300048299977713e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.102219136707943e-08,
+          "R": 9.996002811937585e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.907188555027575e-07,
+          "R": 7.598131170262075e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 3.889317255061325e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 28,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 3.003425057343598e-08,
+          "R": 1.641243008666537e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 29,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.660994947672483e-07,
+          "R": 1.1057274102908246e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 30,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08,
+          "R": 1.0667607980427409e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 31,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.823513449972131e-08,
+          "R": 4.485843546238652e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 32,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.485843546238652e-08,
+          "R": 1.0168063688245551e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 33,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.8125324976707808e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 34,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 35,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.679882693323606e-08,
+          "R": 9.714368589524402e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 36,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.971687092477304e-08,
+          "R": 3.592539862168191e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 37,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6036065854155186e-07,
+          "R": 7.955043205642187e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 38,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.919419624286409e-08,
+          "R": 1.5359765386647212e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 39,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3682520145332036e-07,
+          "R": 1.3918833205304597e-07
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 40,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.012260442327338e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 41,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1903453848265453e-07,
+          "R": 3.7438704152110554e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.6203942277231475e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.704294865384381e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4336318824361158e-07,
+          "R": 4.360340502381185e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3087785292187583e-07,
+          "R": 1.7022579399937187e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.32882791878101e-07,
+          "R": 1.3395514038477243e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.787549853461561e-08,
+          "R": 5.78320573876054e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.010275172030794e-08,
+          "R": 1.058926463391773e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3186685756167664e-07,
+          "R": 6.705522537231445e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.931770468125369e-07,
+          "R": 1.1667951765183974e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0854603562007446e-07,
+          "R": 7.300048299977713e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.102219136707943e-08,
+          "R": 9.996002811937585e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.907188555027575e-07,
+          "R": 7.598131170262075e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 3.889317255061325e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 28,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 3.003425057343598e-08,
+          "R": 1.641243008666537e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 29,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.660994947672483e-07,
+          "R": 1.1057274102908246e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 30,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08,
+          "R": 1.0667607980427409e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 31,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.823513449972131e-08,
+          "R": 4.485843546238652e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 32,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.485843546238652e-08,
+          "R": 1.0168063688245551e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 33,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.8125324976707808e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 34,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 35,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.679882693323606e-08,
+          "R": 9.714368589524402e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 36,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.971687092477304e-08,
+          "R": 3.592539862168191e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 37,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6036065854155186e-07,
+          "R": 7.955043205642187e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 38,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.919419624286409e-08,
+          "R": 1.5359765386647212e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 39,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3682520145332036e-07,
+          "R": 1.3918833205304597e-07
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 40,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.012260442327338e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 41,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1903453848265453e-07,
+          "R": 3.7438704152110554e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1850873917778482e-07,
+          "R": 7.450580596923828e-09
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.109930376282605e-08,
+          "R": 1.557955418998486e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.536428230054772e-07,
+          "R": 7.459888009168501e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.5136739623304215e-07,
+          "R": 6.590711330232818e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.341104507446289e-07,
+          "R": 1.2561466768449073e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.887807169455279e-07,
+          "R": 1.5632908983794812e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.431209796093296e-07,
+          "R": 1.7237268837182633e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.5341684432308377e-07,
+          "R": 5.5755039852469285e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.2693349299878494e-07,
+          "R": 7.82310962677002e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 5.268356063861754e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.342980536806921e-08,
+          "R": 1.0777619586504573e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 18,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.835048602852289e-08,
+          "R": 9.365234591049355e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 19,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.03872875410735e-08,
+          "R": 6.233602959916559e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 20,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.7650958508971533e-07,
+          "R": 9.548668278736097e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 21,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.249500351492198e-07,
+          "R": 3.0719530773294423e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 22,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.08250058582033e-07,
+          "R": 1.2013700229374393e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 23,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 5.735011517383401e-08,
+          "R": 3.0719530773294423e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 24,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3410122608192229e-07,
+          "R": 4.998001405968792e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 25,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.037745794444093e-07,
+          "R": 1.280221363711326e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 26,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.928832118881033e-08,
+          "R": 1.222553780780877e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 27,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.828569911354542e-08,
+          "R": 1.0030651105818346e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 28,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.666000468656264e-07,
+          "R": 1.377853900857786e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 29,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.854913952950174e-08,
+          "R": 1.0030651105818346e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 30,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.560713716757953e-07,
+          "R": 5.1214274335159065e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 31,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1206871983774993e-07,
+          "R": 8.79200080126967e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 32,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.82310962677002e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 33,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.197320124506071e-07,
+          "R": 1.0536712127723509e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 34,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.9894584898380473e-07,
+          "R": 2.6863450374185958e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 35,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.499000702984396e-08,
+          "R": 1.320246245463889e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 36,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 3.268928970170067e-08,
+          "R": 8.600500509601232e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 37,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4374987320285096e-07,
+          "R": 1.2013700229374393e-07
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 38,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.624670582108368e-08,
+          "R": 6.143906154658885e-08
+        }
+      },
+      {
+        "slot": "USMASH",
+        "tick": 39,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.998537478440958e-08,
+          "R": 6.018390663491007e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.054321122014856e-07,
+          "R": 2.5809568279517847e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.228781230931777e-07,
+          "R": 1.005138275268081e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.010275172030794e-08,
+          "R": 1.4136482746161726e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.164413959390505e-07,
+          "R": 3.650024149988857e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.2067432432800363e-07,
+          "R": 6.365778852490731e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3457530638715954e-07,
+          "R": 2.010276550536162e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.69677776838001e-08,
+          "R": 1.1132324336084675e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08,
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 9,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 10,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 11,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 12,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 13,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 14,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 15,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 16,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 17,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 18,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 19,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 20,
+        "support_sides": [
+          "L"
+        ],
+        "support_target_error_m": {
+          "L": 6.244724472701628e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 21,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 22,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 23,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 24,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 25,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 26,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 27,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 28,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 29,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 7.634573255449234e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 30,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 2.090482092886895e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 31,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 1.1667951765183974e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 32,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 1.7958835949292705e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 33,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 2.285519488182361e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 34,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 1.284009809763289e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 35,
+        "support_sides": [
+          "R"
+        ],
+        "support_target_error_m": {
+          "R": 5.4241045484546706e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 36,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4774897705802277e-07,
+          "R": 7.955043205642187e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 37,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.8984365919591348e-07,
+          "R": 4.029517556127894e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 38,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0975390570354636e-07,
+          "R": 7.385100275873769e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 39,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.0950072449966572e-07,
+          "R": 1.3758380198940178e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 40,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.385100275873769e-08,
+          "R": 1.6780355020694745e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 41,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.570444061357624e-08,
+          "R": 7.487740830422111e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 42,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.537857940340133e-08,
+          "R": 1.4975481660844222e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 43,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.7706993203109864e-08,
+          "R": 1.0242854867031813e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 44,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.1107363936212341e-07,
+          "R": 2.2351741790771484e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 45,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.2128666487410446e-07,
+          "R": 8.979417974646353e-08
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 46,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.537857940340133e-08,
+          "R": 1.2472770394968396e-07
+        }
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 47,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.280032699210963e-08,
+          "R": 6.71586259354649e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.32882791878101e-07,
+          "R": 1.3395514038477243e-07
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3087785292187583e-07,
+          "R": 1.7022579399937187e-07
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4336318824361158e-07,
+          "R": 4.360340502381185e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.704294865384381e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.6203942277231475e-07
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4737278554478647e-07,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.721508883461273e-08,
+          "R": 1.1403283376257097e-07
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.3075715880680267e-07,
+          "R": 9.891329740994985e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.028863677424642e-08,
+          "R": 5.587935447692871e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.2780514954334827e-07,
+          "R": 8.823513449972131e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.634573255449234e-08,
+          "R": 9.483040914951157e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.322027276634104e-08,
+          "R": 5.228694099045619e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.7075488919564843e-07,
+          "R": 1.884864366154897e-07
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 5.538042168065349e-08,
+          "R": 9.215859231988326e-08
+        }
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.367744784853296e-07,
+          "R": 1.2270859697461578e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.010275172030794e-08,
+          "R": 1.058926463391773e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.931770468125369e-07,
+          "R": 1.1667951765183974e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.102219136707943e-08,
+          "R": 9.996002811937585e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 3.003425057343598e-08,
+          "R": 1.641243008666537e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4901161193847656e-08,
+          "R": 1.0667607980427409e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.485843546238652e-08,
+          "R": 1.0168063688245551e-07
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.971687092477304e-08,
+          "R": 3.592539862168191e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.919419624286409e-08,
+          "R": 1.5359765386647212e-08
+        }
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.012260442327338e-08,
+          "R": 8.462232866585662e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.32882791878101e-07,
+          "R": 1.3395514038477243e-07
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3087785292187583e-07,
+          "R": 1.7022579399937187e-07
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 5.3726900748371916e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.4336318824361158e-07,
+          "R": 4.360340502381185e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.704294865384381e-07,
+          "R": 9.69291614834792e-08
+        }
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.365778852490731e-08,
+          "R": 1.6203942277231475e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 1,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 2,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 3,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.13266142616515e-08,
+          "R": 5.0669426131007984e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 4,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.660994947672483e-07,
+          "R": 2.0061302211636692e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 5,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.7221159236619205e-07,
+          "R": 1.8005141576520461e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 6,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 7.598131170262075e-08,
+          "R": 5.735011517383401e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 7,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.9884118653956829e-07,
+          "R": 1.2671464198600464e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 8,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.6912161503458272e-07,
+          "R": 1.0457388198091238e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 9,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.7265424469495516e-07,
+          "R": 6.332993507385254e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 10,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.9936394930272776e-07,
+          "R": 6.959416602652298e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 11,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 9.215859231988326e-08,
+          "R": 7.893748618817736e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 12,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 1.9428737179048804e-07,
+          "R": 1.187427151986154e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 13,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 2.3853496601554932e-08,
+          "R": 7.271476572730816e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 14,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 5.5755039852469285e-08,
+          "R": 5.385589709431291e-08
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 15,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 8.592428710066376e-08,
+          "R": 1.619109050341005e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 16,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 4.998001405968792e-08,
+          "R": 1.1451859883173852e-07
+        }
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 17,
+        "support_sides": [
+          "L",
+          "R"
+        ],
+        "support_target_error_m": {
+          "L": 6.869095904598301e-08,
+          "R": 1.1662003280593849e-07
+        }
+      }
+    ],
+    "rest_and_combo_boundaries": [
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FSMASH_HIGH",
+        "tick": 42,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FSMASH",
+        "tick": 42,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FSMASH_LOW",
+        "tick": 42,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "USMASH",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "USMASH",
+        "tick": 40,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DSMASH",
+        "tick": 48,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "NAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "NAIR",
+        "tick": 34,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "FAIR",
+        "tick": 38,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "BAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "BAIR",
+        "tick": 38,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "UAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "UAIR",
+        "tick": 32,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "DAIR",
+        "tick": 44,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_NAIR",
+        "tick": 12,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_FAIR",
+        "tick": 14,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_BAIR",
+        "tick": 15,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_UAIR",
+        "tick": 12,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 0,
+        "maximum_matrix_error": 0.0
+      },
+      {
+        "slot": "LANDING_DAIR",
+        "tick": 18,
+        "maximum_matrix_error": 0.0
+      }
+    ],
+    "adaptation": "Original physical Smash smashes/aerials/landings; no recovered motion/timing or extra ice/freeze claim"
+  },
+  "combat_geometry": {
+    "actual_native_faces": 741,
+    "default_actor_size": 1.0499999523162842,
+    "hand.L": {
+      "center": [
+        18,
+        -4,
+        2
+      ],
+      "radius": 35,
+      "unscaled_radius": 33,
+      "engine_joint": 10,
+      "actual_native_faces": 54
+    },
+    "hand.R": {
+      "center": [
+        18,
+        -4,
+        4
+      ],
+      "radius": 34,
+      "unscaled_radius": 32,
+      "engine_joint": 16,
+      "actual_native_faces": 54
+    },
+    "foot.L": {
+      "center": [
+        28,
+        -2,
+        5
+      ],
+      "radius": 55,
+      "unscaled_radius": 52,
+      "engine_joint": 23,
+      "actual_native_faces": 18
+    },
+    "foot.R": {
+      "center": [
+        28,
+        -2,
+        -2
+      ],
+      "radius": 55,
+      "unscaled_radius": 52,
+      "engine_joint": 28,
+      "actual_native_faces": 18
+    },
+    "maximum_contact_outside_native": -2.6721187923599174,
+    "maximum_support_sole_delta_native": 1.8199998224392056,
+    "minimum_body_floor_delta_native": -1.3300712340363634,
+    "forward_smash_mean_heights": {
+      "FSMASH_HIGH": 530.699499379561,
+      "FSMASH": 450.1818144003244,
+      "FSMASH_LOW": 381.96019736692017
+    },
+    "up_smash_minimum_above_head": 122.81524126231852,
+    "up_air_minimum_above_head": 149.61465656364908,
+    "back_air_maximum_forward": -278.09201907545145,
+    "back_sweep_maximum_forward": -274.62213568121047,
+    "down_air_minimum_below_pelvis": 333.0687259088139,
+    "down_air_minimum_vertical_span": 90.39253034429068,
+    "down_air_minimum_toe_drop": 73.04360908603836,
+    "maximum_direct_source_native_vertex_delta_native": 1.0543985421114999
+  },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "files": {
     "README.md": {
@@ -5321,6 +10252,10 @@
     "SubZeroAttacks.asm": {
       "bytes": 1339,
       "sha256": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d"
+    },
+    "SubZeroCombat.asm": {
+      "bytes": 2215,
+      "sha256": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d"
     },
     "SubZeroIce.asm": {
       "bytes": 7590,
@@ -5335,16 +10270,44 @@
       "sha256": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae"
     },
     "animation_sources.json": {
-      "bytes": 1449,
-      "sha256": "d5afc678f6da5fb5b7be1b343a4681d0b4e948ca33954dd30e06c7ed2c8680f1"
+      "bytes": 2608,
+      "sha256": "b480d9c7932ddd8e52f87b0a3f1c886e91c76456e73f6f6ed658142f0caddfe1"
+    },
+    "animations/BAIR.bin": {
+      "bytes": 4988,
+      "sha256": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698"
+    },
+    "animations/DAIR.bin": {
+      "bytes": 5648,
+      "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b"
+    },
+    "animations/DSMASH.bin": {
+      "bytes": 5768,
+      "sha256": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49"
     },
     "animations/DTILT.bin": {
       "bytes": 4940,
       "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990"
     },
+    "animations/FAIR.bin": {
+      "bytes": 5024,
+      "sha256": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71"
+    },
     "animations/FALL_SPECIAL.bin": {
       "bytes": 832,
       "sha256": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1"
+    },
+    "animations/FSMASH.bin": {
+      "bytes": 5404,
+      "sha256": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568"
+    },
+    "animations/FSMASH_HIGH.bin": {
+      "bytes": 5412,
+      "sha256": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567"
+    },
+    "animations/FSMASH_LOW.bin": {
+      "bytes": 5284,
+      "sha256": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a"
     },
     "animations/FTILT.bin": {
       "bytes": 5156,
@@ -5378,9 +10341,33 @@
       "bytes": 3856,
       "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf"
     },
+    "animations/LANDING_BAIR.bin": {
+      "bytes": 2700,
+      "sha256": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846"
+    },
+    "animations/LANDING_DAIR.bin": {
+      "bytes": 3104,
+      "sha256": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd"
+    },
+    "animations/LANDING_FAIR.bin": {
+      "bytes": 2616,
+      "sha256": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136"
+    },
+    "animations/LANDING_NAIR.bin": {
+      "bytes": 2336,
+      "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50"
+    },
     "animations/LANDING_SPECIAL.bin": {
       "bytes": 3356,
       "sha256": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0"
+    },
+    "animations/LANDING_UAIR.bin": {
+      "bytes": 2336,
+      "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50"
+    },
+    "animations/NAIR.bin": {
+      "bytes": 4564,
+      "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053"
     },
     "animations/SLIDE_AIR_WHIFF.bin": {
       "bytes": 3428,
@@ -5389,6 +10376,14 @@
     "animations/SLIDE_GROUND.bin": {
       "bytes": 4720,
       "sha256": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0"
+    },
+    "animations/UAIR.bin": {
+      "bytes": 4256,
+      "sha256": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17"
+    },
+    "animations/USMASH.bin": {
+      "bytes": 5340,
+      "sha256": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9"
     },
     "animations/USP_AIR.bin": {
       "bytes": 4184,
@@ -5414,6 +10409,10 @@
       "bytes": 124,
       "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
     },
+    "combat_data.asm": {
+      "bytes": 3669,
+      "sha256": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78"
+    },
     "config.yaml": {
       "bytes": 627,
       "sha256": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee"
@@ -5427,8 +10426,8 @@
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
     },
     "main.asm": {
-      "bytes": 982,
-      "sha256": "1853de4861f9c65f112ad59059c1d75e61d25b0fbc8899fa8f13e7f226abdf8c"
+      "bytes": 1013,
+      "sha256": "38e44286b86d35b0a20a43d69255daf553dfef8a13224018f48f6107d58391ca"
     },
     "main.bin": {
       "bytes": 2004,
@@ -5463,17 +10462,28 @@
       "sha256": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31"
     },
     "subzero.blend": {
-      "bytes": 1343955,
-      "sha256": "f26b9cf04f5fdb3de86619deb1c67aa39904b55a93cc7add8c471d017595a004"
+      "bytes": 2349328,
+      "sha256": "392b7e6ce173bd560f7149afe5ed6b1ed2b22e9f9895910fcb85469b72750efc"
     }
   },
-  "schema": "subzero-full-original-attacks-source-v1",
+  "schema": "subzero-full-original-combat-source-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
   },
   "original30_preserved_except_declared_source_and_bindings": true,
   "declared_original30_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "combat_binding_reference": {
+    "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\r\ninclude \"./falcon_runtime.asm\"\r\ninclude \"./moves_data.asm\"\r\ninclude \"./SubZeroIce.asm\"\r\ninclude \"./SubZeroSpecials.asm\"\r\ninclude \"./SubZeroAttacks.asm\"\r\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\r\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\r\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_ground_\r\nOS.patch_end()\r\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\r\ndw SubZeroIce.initial_air_\r\nOS.patch_end()\r\n",
+    "animation_sources.json": "{\r\n  \"IDLE\": {\r\n    \"action\": \"SUBZERO_IDLE\",\r\n    \"loop\": true\r\n  },\r\n  \"ICE_SHOT_GROUND\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"ICE_SHOT_AIR\": {\r\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"_status\": \"Nine prior owned clips/specials preserved; original finite physical punches/roundhouse heights/uppercut/sweep; native common callbacks, live acceptance pending.\",\r\n  \"SLIDE_GROUND\": {\r\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"SLIDE_AIR_WHIFF\": {\r\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_GROUND\": {\r\n    \"action\": \"SUBZERO_USP_GROUND\",\r\n    \"loop\": false\r\n  },\r\n  \"USP_AIR\": {\r\n    \"action\": \"SUBZERO_USP_AIR\",\r\n    \"loop\": false\r\n  },\r\n  \"FALL_SPECIAL\": {\r\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\r\n    \"loop\": true\r\n  },\r\n  \"LANDING_SPECIAL\": {\r\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_1\": {\r\n    \"action\": \"SUBZERO_JAB_1\",\r\n    \"loop\": false\r\n  },\r\n  \"JAB_2\": {\r\n    \"action\": \"SUBZERO_JAB_2\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_HIGH\": {\r\n    \"action\": \"SUBZERO_FTILT_HIGH\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT\": {\r\n    \"action\": \"SUBZERO_FTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"FTILT_LOW\": {\r\n    \"action\": \"SUBZERO_FTILT_LOW\",\r\n    \"loop\": false\r\n  },\r\n  \"UTILT\": {\r\n    \"action\": \"SUBZERO_UTILT\",\r\n    \"loop\": false\r\n  },\r\n  \"DTILT\": {\r\n    \"action\": \"SUBZERO_DTILT\",\r\n    \"loop\": false\r\n  }\r\n}\r\n"
+  },
+  "original39_preserved_except_declared_source_and_bindings": true,
+  "declared_original39_changes": [
     "animation_sources.json",
     "export-manifest.json",
     "main.asm",

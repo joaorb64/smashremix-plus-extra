@@ -4,7 +4,7 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
-## Physical smash/aerial/landing group — source study, native review pending
+## Physical smash/aerial/landing group — current captured checkpoint
 
 This pass extends A checkpoint`6c6f5de`, protecting all39current files/sixteen
 editable Actions/markers/native clips, actual blue adapted MK4 body/UV/material/
@@ -65,13 +65,60 @@ matches raw bytes; universal `read_text` translated all67CRLF pairs and changed
 the hash. Reference capture now preserves exact decoded raw JSON bytes; original
 locators/text and hash remain intact. Only generated ASM line endings use the
 existing LF-normalized code-identity policy. Source, poses, BINs, data, bounds
-and JSON pin are unchanged. A fresh complete56file stage, packed/full-source
-visual acceptance, canonical-only repeat and captured native evidence precede
-installation. Pending tests execute real charge, parser/Size/facing, native
-landing HIT-preserve/active guard, jump BYTE, finite common ends/interruption
-and old callbacks. Manual acceptance remains separate.
+and JSON pin are unchanged. Fresh complete56file stage
+`artifacts/subzero/exports/20261126-235852-642919/staged/` passes all gates and
+is installed. All32actual packed front/side contact/landing views under its
+`native-combat-review/` were reviewed alongside all fifteen source movies.
+Parent preinstall proof confirms all39current inputs equal the qualified A
+capture, all35protected staged files are RAW exact and all16earlier BINs remain
+exact. Source-only checkpoint`228d8ec` preserves the reviewed author/geometry/
+renderer evidence separately from runtime integration. Canonical-only repeat
+`artifacts/subzero/exports/20261127-000742-307581/staged/` passes in38.6seconds.
+Parent `root-portable-proof.json` proves all56managed files RAW identical to
+the first235852stage and installed canonical set; no ignored-source argument
+or experimental runtime is required. Native inputs/qualified ROM stay unchanged.
 
-## First original punch/kick A group — current captured checkpoint
+Current scoped capture: `artifacts/subzero/builds/20261127-000430-899401/`.
+The full job passed in145.4seconds; focused tests have54/54pass without skips:
+17data and37native (31preserved plus6new combat cases).
+
+- `ssb64asm_extra.z64` SHA-256
+  `a94c238e0403dcdda904cf35cba9cd37c2bf7bb5a63aba0923cb70db7349b157`;
+  scoped ID`0x4D`, CIC6103 CRC `003634A0 / 46856538`.
+- Matching `logfile.log` SHA-256
+  `799a3b5b1cb82c2253d23b928fcaf68339c84e12690c4574e7e0845097d4774b`.
+- The six new captured cases execute all17combat/common parameter entries,
+  finite full-parser hit windows/groups, both facings/Size once without new
+  freeze, actual optional charge gather freeze/finite release/damage once,
+  genuine landing/autocancel/SetGround/jump BYTE and neighbor preservation,
+  actual common animation ends/no Link down-air bounce, real interrupt reset
+  and late old special callbacks. The actual native SetStatus HIT guard at
+  `0x800E6FB0..0x800E6FDC` runs positive preserve/active/inactive controls;
+  the fixture does not manufacture an unconditional hit clear. Resource loading,
+  terrain, animation-clock setter and charge sound/dust remain explicit service
+  boundaries. Existing actual parser/Size/stale/Freeze paths are preserved.
+- `ice-verification.json` proves all34owned processed resources,31registered
+  clips/35owned bindings,32diffuse payloads, full expected body/HUD transform,
+  ice residency, real Freeze hooks/bank and native boot/DMA/CRC. Raw model stays
+  198352bytes; exact HUD processing produces198632bytes in the ROM.
+- Frozen `source-inputs/`, processed `package/`, `File.asm`, ROM/symbols,
+  `freeze-textures.bin`, logs/runtime/fixture hashes are retained. Manifest SHA
+  `296fdca140c2a4fdbae5e9a158ab16976dd6e12eb93120f0c61a36e29c5a165f`;
+  File definitions SHA
+  `c7e20c7207779252317399e111063f6850f272ed78717ec5c58bfe244b4c750a`.
+  Frozen Freeze texture bank remains
+  `c39276465dca5305ebffb8de48f7f4d873f556529d5a8a314e9c6fbe18d57692`.
+- Parent `root-verification.json` independently proves raw package/runtime/
+  fixture and actual ROM/symbol/File/Freeze identities. README/package/fixtures
+  remain raw-exact after capture; only this validation prose is updated.
+
+Manual acceptance remains separate: uncharged/optional charged power strikes,
+front/back sweep once-per-window contact, aerials/Size/staling/clang, early/late
+autocancel/landing/ledge/interruption/KO/respawn, original ice/Freeze and both
+physical specials. No emulator was operated. Native grab/throw work remains
+the next offline pass; the unbound data proposal is outside this combat set.
+
+## Preserved original punch/kick A checkpoint
 
 This pass starts from the nine-clip `592f3b4` checkpoint. All30 existing package
 files, the actual blue adapted MK4 body, native26 profile/rest rig, every mesh/

@@ -75,8 +75,12 @@ may proceed in parallel while heavy programs take turns.
   The first custom A group is now installed with sixteen total clips: two
   physical punch jabs, three roundhouse heights, uppercut and low sweep. Full
   source/packed review,45 unique checks (14data/31native),19 resources/16clips,
-  captured Freeze/32 diffuse tiles/bodyHUD and boot/CRC pass. Smashes/aerials/
-  landings, grabs/throws, presentation and user-run gameplay follow.
+  captured Freeze/32 diffuse tiles/bodyHUD and boot/CRC pass. Three forward-
+  smash heights, rising palms, front/back sweep, five aerials and five finite
+  landings are now installed with31 total clips. All54 focused checks (17data/
+  37native),34 resources/35bindings, Freeze/bodyHUD and boot/CRC pass. All15 full
+  GIFs/32source+32packed views are reviewed; canonical-only56 files reproduce
+  raw-exact. Grabs/throws, remaining motion/presentation and gameplay follow.
 
 ### Dr. Mundo
 
