@@ -9,8 +9,11 @@ source meshes or textures were acquired. The exact links, response errors and
 elapsed times are preserved in ignored
 `artifacts/giants/source-candidates-20261127/acquisition.json`. This is a source-
 acquisition blocker for these two candidates, with no substitute body implied.
-Normal browser acquisition or another traceable source remains to investigate
-when this entry reaches a worker. The earlier fighter passes continue meanwhile.
+An ordinary Chrome acquisition attempt was also stopped by Computer Use before
+download: it could not verify the current Windows browser URL well enough to
+enforce policy. Browser automation ended; no archive was acquired. A user-supplied
+archive or another traceable source remains necessary for these candidates.
+The earlier fighter passes continue meanwhile.
 
 ## User direction
 
