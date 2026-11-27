@@ -25,8 +25,16 @@ own their lease; direct character Python jobs and Skellington use one external
 heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` now owns classic DrMundo's seven major ground motions,
-  immediately refilled after qualified dash checkpoint `c9facad`. Preserve
+- `/root/gengar` refills Sub-Zero's seven major ground motions after qualified
+  Mundo103 checkpoint. Preserve current64files/36clips/source17a72da7, owned
+  60tickIdle e4d398a0 and exact selected blue741-face MK4 body/profile/Freeze/
+  voice. Measure actual own033745 walk/run speeds/phase/rates/Turn first, then
+  reachable guarded ninja acting with parameter-only inherited-command bindings.
+  Actual rest leg links160.899+190.672native differ from Mundo's short cuff;
+  do not reuse that shuffle/clearance shell. Source/fullpacked/native/portable
+  qualification precede installation. No draft-runtime adoption/descendants.
+  The completed classic-Mundo ground pass follows. It was refilled after
+  qualified dash checkpoint `c9facad`, preserving
   current231files/36clips/37Actions and existing ownedIDLE exactly; measure
   current native walk/run speeds/phase first. Author three walks, Dash, Run,
   Brake and Turn with heavy classic acting/cleaver carry, preserving original
@@ -64,8 +72,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   all36old/43currentBINs; previous231canonical exact beforeinstall. Installed
   239files/43clips/44Actions. Canonical-only083952-364487 reproduces all239RAW
   bytes acrossfirst/repeat/current, zeroexceptions (install+repeat94.0s).
-  Assets checkpoint7a0bf58 is saved. Fresh SkipExport build085217-095166 is
-  running;103total=49data+54native/resource/actualheap/boot qualification remains.
+  Assets checkpoint7a0bf58 is saved. Fresh SkipExport085217-095166 passes
+  267.4s, unit103=49data/54expectedskips10.228s; all54uniquenative pass, including
+  six new movement cases93.683s (349clocks/126Run/72phase/26Turn/28Dash12positive).
+  Three source-data repeats in the57compiledCLIcases are deduplicated. Fresh
+  206resources/202registeredanimations/214routes, actual98fighter51488-byteheap
+  andbootCRC05626F48/E90297F2 pass. ROMcecf492a/symbols23618780/fighter4D. All239
+  captured/current/first/repeatRAWfiles match, zeroexceptions. Reviewedlight
+  qualifier1684 saves motion-qualification/build/latest in2.34s with no reruns.
+  All103unique=49data+54native qualified offline; livegameplay remains manual.
   Root owns renders/encoding; no more preview jobs needed this pass.
   No descendants.
   Completed dash evidence:
@@ -149,8 +164,10 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
 - `/root/mundo` refills Scorpion taunt/presentation after the qualified145-check
   continuity checkpoint. First execute the prepared native TauntBD flag/input
-  probe on083205, then author a bounded closed-fist whole-arm challenge study
-  with existing authentic callout, preserving native cancel behavior and all54
+  probes on083205 pass27.7s:186event/inputrows and61actual25-body clocks prove
+  stocktaunt naturally endsat60. Author a60tick closed-fist whole-arm challenge
+  (108tentative superseded), exactownedIdle by54/60 and existingcallout12,
+  preserving native flag60/catch-guard behavior and all54
   old Actions/162 files. Source/native full previews precede any matched install;
   no new recording/finger rig or blanket-input-cancel claim. Current static
   source finds explicit donor VOICE337/hand swaps/flag1 at60, so replace those

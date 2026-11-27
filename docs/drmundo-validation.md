@@ -1,13 +1,28 @@
 # Dr. Mundo validation
 
-## Seven ground motions - installed239 candidate, native qualification pending
+## Seven ground motions - current offline-qualified239/43 checkpoint
+
+Fresh capture `artifacts/drmundo/builds/20261127-085217-095166/` passes all103
+unique checks:49 data and54 native. The three data cases repeated by the
+signature callback CLI are counted once. All206 processed resources/202
+registered animations/214 routes, fresh actual98-fighter51,488-byte motion/menu
+allocation and boot/CRC checks pass. All239 captured/first-stage/current/
+canonical-only-repeat files are RAW exact, with zero exceptions.
+
+Candidate `DrMundo-bonesaw-dosage.z64`, fighter `0x4D`, CRC
+`05626F48/E90297F2`; ROM SHA
+`cecf492af3cd23e7a4ceb42b57d2a7d4e174e2b3dab2db8c163d309181a702b7`,
+symbols SHA `23618780f1ee09844af053cd47b6ddd9dd2fd74093a2b5854fae7f30a30c2ab2`.
+`motion-qualification.json` binds executed logs/helpers, visual receipts,
+resource/heap/boot proof and all239 RAW identities; build/latest metadata is
+qualified. The actor previews and offline checks do not establish live gameplay.
 
 The installed matched candidate now has239 files,43 owned clips and44 editable
 Actions, source605e0fea. It preserves all36 prior clips/37 source Actions,
 including byte-exact IDLE
 `2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de`.
 The previous offline-qualified231-file dash ROM below remains recoverable; the
-new seven resources still await fresh compiled qualification. The candidate
+new seven resources now pass fresh compiled qualification. The matched set
 adds three walks, Dash startup, Run, RunBrake and Turn.
 Classic 5295-face body, calibrated profile, 159-bank/214-route, eleven hurtboxes,
 cleavers, voices and the existing kit remain protected.
@@ -65,12 +80,16 @@ reset/FigaTree load and all25 body players overwrite both equivalent old Euler
 charts and poisoned values without tweening; Run starts at0 with speed75.
 Resource selection/allocation, DObj/AObj construction and graphics-cache work
 remain explicit prototype service boundaries. This is prospective evidence;
-the prototype uses the V3 payload, not final V9. The planned fresh own-ROM suite
-repeats all28 threshold/facing/stick/poison controls and actual25-node reset/load
-against compiled V9 Dash/Run resources. Passing those cases supersedes a
-separate prospective V9 rerun; new-resource/status/physics qualification is still
-pending. The new seven resources are installed in the matched package, but have
-not yet passed a fresh compiled own-ROM capture.
+the prototype uses the V3 payload, not final V9. The fresh six-case own-ROM suite
+now passes against compiled V9 resources:7 binding witnesses,349 native clocks,
+126 actual Run physics/boot rows,72 walk-phase cases,26 Turn samples and28
+threshold/facing/stick/poison controls with12 positive transitions. Actual25-node
+reset/load and new Run0 overwrite execute. This supersedes a separate
+prospective V9 rerun. Default-size whole-boot plant slip is at most .379129native.
+Existing nonlinear optional-Size speed compatibility remains unchanged;
+Size.5/2 witnesses report23.918714/47.458759native slip rather than silently
+retuning physics to match scaled geometry. GPU/cache/terrain service boundaries
+remain explicit in the captured fixture.
 
 The coordinator reviewed all98 source and98 actual-packed front/side contact
 PNGs, all342 full source PNGs and all seven encoded source GIFs. The packed
@@ -161,9 +180,9 @@ declared source/binding/provenance overlays and226 previous files RAW-exact.
 Existing native commands/callbacks/physics are retained by parameter-only
 bindings with command=-1. Accepted evidence and seven Action/marker fingerprints
 are retained in classic-integration.json for canonical-only portable exports;
-the reviewed V9 scene is not resaved just to add metadata. All103 planned unique
+the reviewed V9 scene is not resaved just to add metadata. All103 unique
 checks (49 data/54 native),206 resources/202 registered animations/214 routes,
-fresh actual native allocation/boot qualification remain pending. First strict
+fresh actual native allocation/boot qualification now pass. First strict
 stage `20261127-083656-081165/package` passes all239 managed digests, the exact
 five overlays/eight additions,226 protected previous files RAW-exact, all36
 old clips and all43 reviewed BINs. Its preinstall data gate executes all6 cases
@@ -173,11 +192,13 @@ Canonical-only repeat `20261127-083952-364487/package` passes: all239 first-stag
 current-canonical and repeated files are RAW exact with zero exceptions. Routine
 export needs no ignored study/source argument. Proof:
 `v9-install-portable-attempt-v1/root-verification.json`. These stage/data/portable
-passes do not qualify the new native callbacks/resources/physics; the103-unique
-fresh build/capture is still pending.
+passes were followed by the fresh103-unique build/capture above. The six native
+motion cases pass in93.683seconds; the complete wrapper passes in267.4seconds.
+Read-only finalizer `1684d74e...` passes in2.34seconds without rerunning tests,
+exporting resources or changing accepted evidence receipts.
 
 All study artifacts/logs remain under `artifacts/drmundo/motions-20261127/`.
-The matched candidate is installed; the fresh native capture is pending. Native world carry,
+The matched set is installed and offline-qualified. Native world carry,
 Turn facing changes, terrain/VI/gameplay are omitted from actor-only movies.
 Fresh compiled resources/routes/heap/physics/portable checks and user-run live
 feel acceptance remain separate later gates.

@@ -36,8 +36,9 @@ All342 packed RAW frames/338 actual decoded frames across seven GIFs and98
 front/side contact views pass, with exact encoded10ms pixel/timing checks.
 Native world movement and Turn facing are omitted. The239-file/43-clip candidate
 is installed and reproduces everyRAW byte from the repository alone. Fresh
-compiled-resource qualification is pending; the231-file dash ROM below remains
-the previous fully qualified offline baseline.
+085217 capture passes103unique checks,206resources/202animations/214routes,
+actual51488-byte native heap and boot/CRC. Live gameplay remains manual; the
+231-file dash ROM below is the previous qualified baseline.
 
 The subsequent physical dash study has reviewed
 [source side](../artifacts/drmundo/dash-20261127/v1/source-side-full.gif),

@@ -173,8 +173,10 @@ may proceed in parallel while heavy programs take turns.
   and byte-exact owned Idle. Full source/packed seven-movie sets are reviewed;
   strict342-pose/quarter/hurtbox/transition checks pass. First083656 stage and
   repository-only083952 reproduce all239RAW inputs exactly, with226 prior files
-  preserved. Fresh103-check/native/resource/heap/boot qualification is pending;
-  further motion/acting/presentation and manual gameplay follow.
+  preserved. Fresh085217 capture passes103unique=49data+54native,206resources/
+  202animations/214routes, actual51488-byte native heap and boot/CRC. Newmovement
+  cases cover native clocks, phase transfer, plants/Size, Turn and28Dash gates.
+  Further motion/acting/presentation and manual gameplay follow.
 
 ### Dennis Rodman — NBA Hangtime
 
