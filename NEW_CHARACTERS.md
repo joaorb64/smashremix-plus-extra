@@ -241,7 +241,13 @@ may proceed in parallel while heavy programs take turns.
   checks (61data/68native),217resources/213animations/214routes,98-fighter
   51,488-byte heaps and bootCRC057A0020/BA581E38. Four original taunt passes
   plus two targeted countdown-fixture recoveries are reconciled; no full-six
-  successful rerun is claimed. Further acting/presentation and manual follow.
+  successful rerun is claimed on203859. Source-head HUD now brings the matched
+  package to255files, protecting all252 other predecessor RAW inputs. Canonical
+  reproduction is byte-exact; fresh220717 qualifies133=65data68native plus six
+  actual HUD draw/hide/NULL controls, all217resources/98-fighter51488heaps/boot.
+  ROM0ba99599, ID4D, CRC0579FD60/64F97D3C. This capture freshly passes all six
+  taunt and eight air cases. Original menu acting/entrance passes remain active;
+  gameplay and GPU acceptance remain manual.
 
 ### Dennis Rodman — NBA Hangtime
 
