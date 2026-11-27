@@ -16,16 +16,16 @@
 
 ## Active handoff
 
-November27,13:11UTC: rolling pool remains active with two workers and no descendants.
-Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
-presentation. `/root/mundo` continues Mundo air movement.
+November27,13:18UTC: rolling pool remains active with two workers and no descendants.
+Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
+continues Scorpion portrait presentation. `/root/mundo` continues Mundo air.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
 qualification/presentation preflights. Do not duplicate an active lease/job.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
   unchanged voice and bootCRCFF6087EC/A5FF6CEF. ROMa0764c25/symbolsc49d05fd/ID4D.
-  Current165files/52clips/55Actions/source88437455 reproduce everyRAW byte across
+  The qualified165-file/52-clip/55-Action taunt baseline88437455 reproduces RAW across
   first095103, canonical-only095457 and captured/current inputs, zeroexceptions.
   All51 prior clips remain exact. New gesture/callout12/nativeend60/body/input/
   damage/recycled-handle evidence is complete; live audio/gameplay is unobserved.
@@ -73,9 +73,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   taunt4/61.8s and continuity4/102.0s. Current85 native cases pass;58resources,
   53gameplay+6menu rows, voice and bootCRCFF5C13A0/0B2B85E2 pass. Remaining:
   ground7/air8/actual98fighterheap and final166 reconciliation. No live claim.
-  Remaining movement/heap phase started13:08UTC, task
-  scorpion-ground-air-native-playback-and-complete-heap; ground7 passes60.10s,
-  complete air playback and heap are still running. Do not duplicate this lease.
+  Movement/heap phase passes460.2s:ground7/60.10s,air8/372.57s,actual98fighter
+  16304-byte motion/menu allocation. Finalizerdf722 runs once in2.76s, reconciling
+  166 distinct checks=66data+100native and all171 first/repeat/current/captured
+  RAW bytes. No exceptions or test reruns; build/latest metadata archived first.
+  Menu qualification is complete offline. Worker1 immediately refills into
+  actual-source portrait source/codec study0d266; dependencies8 frozen. Manual
+  UI/GPU/audio-device/gameplay remain unobserved.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -94,7 +98,7 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   ROMe2809811/symbols99f60c3a,ID4D,CRCFF42DA24/FB715DA7. New six native cases
   pass178.3s; all72 first/repeat/current/capturedRAW exact. Qualification receipt
   and build/latest are reconciled. Manual terrain/feel/GPU remain unobserved.
-- Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
+- Mundo's prior239/43/44/source605e0fea is qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;
   the first8131 attempt retains its58RunTurn rows and unmapped resident-vector
@@ -153,6 +157,9 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   fixture must relocate the actual own model-part event tables for retained
   JumpB commands; do not stub their display/material effects. No production
   model-part defect has yet been established.
+  Install/canonical-only repeat started13:16UTC, task
+  drmundo-air-install-and-canonical-only-reexport, capturerd84d86db. Preserve
+  frozen seven support pins and canonical239 backup; do not duplicate this job.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
   launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.

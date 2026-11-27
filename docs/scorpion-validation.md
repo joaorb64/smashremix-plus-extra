@@ -1,8 +1,15 @@
 # Scorpion actual MK4 source replacement validation
 
-## Menu acting - installed candidate; fresh native qualification pending
+## Menu acting - qualified offline
 
-The reviewed 171-file menu candidate is installed. Atomic copy/verification
+The reviewed 171-file menu set is installed and qualified offline with
+166 distinct checks: 66 data and 100 actual native cases. All 58 complete
+resources, 53 gameplay rows, six menu rows, original voice, boot CRC and
+actual 98-fighter heap scan/allocation pass. Motion and menu buffers are
+both 16,304 bytes. All 171 RAW files are exact across first stage, canonical
+repeat, installed package and captured inputs, with no exceptions.
+
+Atomic copy/verification
 passes in 14.74 s; a canonical-only repeat passes in 64.94 s at
 `artifacts/scorpion/exports/20261127-122928-694074/package`. All 171 RAW files
 are identical across first stage, installed package and repeat, with zero
@@ -32,11 +39,15 @@ The next captured phase passes in 271.9 s: 71 legacy native cases, four
 taunt cases and four special-air continuity cases all execute successfully
 on this same ROM. Its independent audit confirms 58 complete resources,
 53 gameplay rows and six menu rows, original encoded voice and boot CRC
-`FF5C13A0/0B2B85E2`. Together with the six menu cases, 85 actual native
-cases now pass. Seven ground-motion cases, eight air-motion cases, the
-actual 98-fighter native heap scan/allocation and final qualification remain
-pending. No prior-ROM native result is counted as a fresh pass, and assembly
-alone is not gameplay acceptance.
+`FF5C13A0/0B2B85E2`. Together with the six menu cases, that intermediate
+checkpoint accounted for 85 actual native cases. The final movement phase
+passes in 460.2 s: seven ground-motion cases, eight air-motion cases and the
+actual 98-fighter native heap scan/allocation complete the fresh evidence.
+The receipt-only finalizer runs once in 2.76 s and reconciles all actual case
+IDs/counts, deduplicates the six stage controls, preserves prequalification
+metadata, and records `menu-qualification.json` plus qualified build/latest
+metadata. No prior-ROM native result is counted as a fresh pass. Native
+screen/UI/GPU and audible device acceptance remain user-operated manual gates.
 
 The first saved/reloaded source study passes authoring in46.7s at
 `artifacts/scorpion/menus-20261127/v1/scorpion-menu-study.blend`, SHA
@@ -94,12 +105,13 @@ Idle, rows 3/4 alias the selected guard, and the other nine rows stay intact.
 
 Atomic installation and canonical-only RAW repeat now pass. Actual captured
 menu load/player/events/terminal behavior passes its six checks. The current
-58-resource/53-gameplay/six-menu/voice/boot audit and 79 legacy/taunt/continuity
-native cases also pass. Remaining ground/air movement regressions, actual
-native menu heap allocation and fresh final qualification remain pending.
+58-resource/53-gameplay/six-menu/voice/boot audit, 79 legacy/taunt/continuity
+cases, 15 ground/air movement cases and actual native menu heap allocation
+also pass. Full offline qualification is complete.
 The fully qualified 165-file taunt fighter below remains the recoverable
-baseline; the fresh menu ROM still requires its captured native gates.
-Source authoring and previews alone do not qualify native menu behavior or live UI.
+baseline. The fresh menu ROM passes its captured native gates; rendered live
+UI/GPU behavior remains manual. Source authoring and previews alone are not
+claimed as gameplay acceptance.
 Portrait32x32/native5551/CSS work remains the next separate image pass.
 
 ## Next presentation preflight — read-only menu evidence

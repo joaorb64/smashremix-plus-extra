@@ -69,8 +69,14 @@ may proceed in parallel while heavy programs take turns.
   every RAW byte; five focused corruption controls pass. Fresh095802 passes154
   unique checks=60data+94native,54resources/53bindings, actual16304-byte native
   heap, authentic voice and boot/CRC. The native60-end and positive voice12/
-  normal/damage/recycle controls pass. Further presentation and manual gameplay
-  follow.
+  normal/damage/recycle controls pass. Four original menu clips now bring the
+  matched set to171 files/56 clips/59 Actions, source8cd46e0b. All400 source and
+  400 exported poses/eight movies are reviewed; first122033/repository-only122928
+  reproduce all171 RAW inputs exactly. Fresh123856 passes166 distinct checks
+  (66data/100native),58resources,53gameplay+6menu rows, actual16304-byte heap,
+  preserved voice and boot/CRC. Native Idle275, finite120 gestures/held ends,
+  Lose36 loop and quiet menu events pass; other nine menu rows remain exact.
+  Actual-source portrait work continues next; live UI/gameplay remain manual.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

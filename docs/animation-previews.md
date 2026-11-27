@@ -97,7 +97,7 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
-The uninstalled menu presentation now has reviewed
+The qualified menu candidate now has reviewed
 [selection guard](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_selected-packed.gif),
 [fist salute](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_2-packed.gif),
 [quiet acknowledgment](../artifacts/scorpion/menus-20261127/v2/timed-review-v1/scorpion-menu_victory_1-packed.gif)
@@ -107,8 +107,11 @@ with16 RAW/actual-decoded boards pass review. Three finite gestures show121
 GAME ticks/2020ms each; the36-tick losing loop shows600ms with its duplicate
 endpoint omitted. Indexed-palette pixels and decoded10ms timing match exactly.
 The strict1588-quarter/360-join audit passes unchanged. Menus reuse the owned
-275-tick Idle; matched export and fresh native menu qualification remain pending.
-UI, audio and live gameplay are omitted.
+275-tick Idle. The installed171-file set reproduces RAW-exact; fresh123856
+passes166 distinct data/native checks,58resources/53gameplay+6menu rows,
+actual16304-byte heap, preserved voice and boot/CRC. Native finite/loop/held
+behavior is verified offline. Live UI, audio-device output and gameplay are
+unobserved. [Current ROM, fighter4D](../artifacts/scorpion/builds/20261127-123856-690295/ssb64asm_extra.z64).
 
 The installed original taunt candidate has reviewed
 [saved source](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-source.gif)
