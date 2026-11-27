@@ -1,5 +1,104 @@
 # Dr. Mundo validation
 
+## Physical cleaver smashes/aerials/landings — source candidate
+
+This pass extends accepted A checkpoint`184294c`, protecting all206managed
+files/17source Actions/16native clips, the actual classic11.11 no-back-syringe
+5295face body, calibrated native26/profile,159transported resources/214routes,
+owned shield/eleven hurtboxes and tested cleaver/Dosage/recovery/A runtime.
+Fifteen new motions are original reversible Smash acting, with no recovered
+League animation/timing, extra signature input, healing, armor or passive buff.
+
+First defaults at60fps (window ends exclusive): forward-smash high/mid/low48,
+hit17–22/damage18/angles50/40/30/optional gather11; up-smash44,13–19/16/90/gather8;
+down-smash54, front cleaver15–20 then actual rear left fist32–37/damage14/35/
+gather10. Neutral air40 uses cleaver10/belly7 in one group7–14; front air44 uses
+cleaver13 at11–17/45; rear air44 uses left fist12 at10–16/40; up air38 uses
+cleaver11 at7–13/85; down air48 uses a physically lowered/pitched cleaver14 at
+13–19/270. Early/late native autocancel windows are explicitly marked; five
+finite own landings last12/16/16/12/20ticks. No donor down-air bounce or extra
+jump is intended. Cleaver slash sound5 and physical fist/body sound0 differ.
+
+Ignored source `artifacts/drmundo/combat/combat-v1.blend`, SHA-256
+`ddc91ca8972e19372ab7bbf93188fe7eabcf5e8002c6e62d309246e5f70889da`,
+passes saved/reloaded full original art/mesh/UV/material/shader/default/pixel/
+packed/unused-ID/rest/17old Action and16old BIN guards. All206baseline files
+remain protected;15new editable Actions and their saved native bytes agree.
+Both source contact views/all32images are reviewed: cleaver height families,
+up/down blade orientation and finite grounded poses read clearly. Source is
+actor-only; travel/victim/gameplay are omitted. Full15source movies, actual
+packed5295face contact/hurt/floor/directional/source-parity proof, full matched
+223file export, fresh compiled capture/resources/routes/heap/boot and portable
+repeat remain pending. No candidate has been installed by this source author.
+
+First strict stage `exports/20261127-005748-411925/package/` stopped honestly
+on left-fist hurt coverage. All escapes are engine9 forearm.L/child10 fist:
+DSmash29 peaks17.359006native at packed point`[148,29,−20]`/axis2; rear air
+peaks11.681491native during transition, with eight other attack clips having
+wrist-only escapes≤.457532native. Contact margin2.115003native, support/floor
+±.425064native and all physical directional gates pass: rear fist/sweep reach
+−235.188/−235.338native; up-smash/up-air blades clear head by235.345/222.960;
+down-air distal blade sits329.144below its hand with479.286vertical span.
+Saved-source/packed parity was not reached after this failure. Thresholds,
+eleven calibrated hurtboxes/profile/body/contact radii remain unchanged.
+
+V2 is a bounded source correction only: the new hand.L rotation may slerp
+toward its actual forearm-relative rest against the exact261packed-fist cloud
+and existing engine9 box, with a stricter1.5native interior quantization reserve.
+An explicit v1 reference must prove all other new curves/native joint channels,
+all five landing clips and the full old source/export set exact. Fresh saved
+readback, native gate and visual review remain required; no failed stage is
+installed or accepted as a completed motion pass.
+
+V2 `combat-v2.blend` SHA-256
+`390d8286e63023f89ee78aa369833f9c2f45ba9e0ccb148940a5e9be7393e370`
+passes saved/reloaded206/17old Action/16old BIN preservation and the explicit
+v1 comparison: every other new source curve/native joint channel and all five
+landing clips exact.128fitted wrist samples use at most29.236038degrees toward
+relative rest. Stage `exports/20261127-010608-481672/package/` now passes all
+eleven unchanged hurtboxes (maxoutside−1.427110native), contact/floor/directional
+gates. Its next strict gate fails only2of8205source/native cloud rows: FAIR22
+hand12=2.182992native and FSMASH_LOW27 hand12=2.107883native; all other8203rows
+are≤1.948685. Both outliers occur after the attack window and reflect source
+Euler/native-cell quantization accumulation on the long held cleaver.
+
+Read-only `combat-v2/quantization-cell-audit.json` proves same-nine-word native
+cell source adjustments using all168actual hand/weapon points. The smallest
+precise-angle candidates with1.9native reserve move FAIR22 by.059187degrees
+(cloud error1.758238) and FSMASH_LOW27 by.052120degrees (1.826075). V3 is prepared
+to change only those two right-wrist source keys under a hard.2degree bound;
+all31native clips must remain byte-exact v2 before and after saved reload.
+Shared encoder/profile/body/caps/data and the2native bound remain unchanged.
+This diagnostic does not install a source or qualify a candidate by itself.
+
+Fresh source-only v3 now passes in32seconds:
+`artifacts/drmundo/combat/combat-v3.blend`, SHA-256
+`69691e47c268a61debb74294b0f215ef7a771f6582c29257c8962a2959a47b71`.
+Saved/reloaded all31native clips are byte-exact v2. Only six scalar Euler key
+values at the two stated right-wrist recovery frames change; every other curve/
+key value, v2 left-wrist fit, all five landing motions and old206/17/16source/
+export set remain exact. `combat-v3/authoring.json` pins the read-only audit
+SHA and records the precise.059187/.052120degree changes. Fresh strict stage
+and final v3 visual review are pending; no canonical package change is made.
+
+Strict fresh v3 stage now passes44.9seconds:
+`artifacts/drmundo/exports/20261127-011807-186907/package/`,223managed files/
+31clips. All8205direct saved-source/actual-packed-cloud rows are≤1.948685native
+under the unchanged2bound. Contact outside≤−2.115003native; all eleven calibrated
+body hurtboxes outside≤−1.427110native; grounded support/floor deltas remain
+±.425064native. Actual5295faces/104held/86thrown attribution,16RGBA16tiles,
+default1.05scale once, all206protected identities except the five declared
+source/include/binding/provenance overlays, old16clips and159bank/214routes stay
+strict. Cleaver engine16 covers317hand/weapon faces/radius276; fist engine10
+covers261faces/radius99; belly engine6 covers1036faces/radius293. Full source
+movies/final v3 contacts, actual packed32contact views, native build/callbacks/
+resource/heap/boot and canonical portability remain pending before acceptance.
+
+Light discovery currently passes33data checks with32skips before installation
+(two new installed-data checks and30native checks). Expected final inventory
+is65unique=35data+30native, adding3data/six actual parser/charge/landing/lifecycle
+cases to the existing56. Prepared tests are not reported captured passes.
+
 ## Original heavy-punch/cleaver A group — current captured checkpoint
 
 This pass extends the197file `73de32d` recovery/runtime-ledger checkpoint.

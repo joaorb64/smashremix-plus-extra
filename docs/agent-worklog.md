@@ -20,8 +20,8 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   phase audit correctly rejects v5 clockwise rotation. Both receipts preserved.
   V6-forward-roll a307d9a4 changes PROP ONLY; exact samebodyBIN/65oldActions/97
   protectedfiles. All10 actual material rows nowCCW+2.006..2.357rad; sameforward
-  center/down+inwithdraw, actualboot/hillmin-1.380746>=-2. Combinedsourcecontacts
-  job83771 is running, fulltimed movies/nativeaudit/packed views follow. Earlier
+  center/down+inwithdraw, actualboot/hillmin-1.380746>=-2. All29sourcecontacts/65fullsourceframes/threeencodedGIFs reviewed; frontGIF
+  shown. Fresh nativeaudit passes; actualpacked prop/body views pending. Earlier
   studies stay preserved. Compact coil visualreadability remains underreview;
   fullericonic coil is a separate tentative option, never silently changebody.
   Working fighter remains uninstalled/unchanged. Native resource/allocation/
@@ -37,8 +37,10 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   source/native2limit ONLY FAIR22 hand12(2.182992) and FSMASH_LOW27(2.107883).
   Other8203rows<=1.948685. Read-onlycell diagnostic passed4.5sec; worker is
   preparing only2source wrist keys within SAME native cells, requiring ALL15
-  newBINs byte-exact to v2, caps/profile/sharedexporter/2bound unchanged. Freshv3
-  source/stage/visual passes next. Full15movies/native65checks/194resources/
+  newBINs byte-exact to v2, caps/profile/sharedexporter/2bound unchanged. V3source69691e47 fixes onlysixscalar wrist keys atFAIR22/FSMASH_LOW27
+  by.059/.052degrees, saved32Actions/all31nativeBINexact tov2. Strictv3stage
+  011807-186907 passes44.9sec/223files/31clips,8205parityrowsmax1.948684635.
+  Completev3source/packed visual passes next. Full15movies/native65checks/194resources/
   heap/portable proof remain. Oldcanonical package still16clips.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
