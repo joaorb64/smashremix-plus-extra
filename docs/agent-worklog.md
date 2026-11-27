@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November27,19:59UTC: Mundo253 firststage8cb6 PASS313.0s, exact stage
+`exports/20261127-195209-155901/package`. Actualmodel/all54 exports and full
+validation112.926s, six real controls198.624s/zero skips; old53 and245 RAW
+protected. Root starts existing atomic250backup/install/canonical-only253
+repeat bc889f04, sole lease15835. Source-fit HUD review e9d4c562 accepts the
+exact classic face/tongue14x20 uniform crop for30x20I4 integration; native
+draw/header/resource gates remain pending and currentart stays unchanged.
+Sub-Zero heavy landing diagnosis e78c71c6 identifies native gcSetAnimSpeed
+BB04..BB4C and gcGetTreeDObjNext BAA0..BB04, exact172-byte RO closure47f1d798.
+Worker2 is authorized to add only that bounded map/opcode/hash witnesses,
+retain negative boundaries, then target07 only and reconcile seven+one on
+the same966f ROM. No source/ROM changes or full8/old61/rebuild rerun. Current
+104 remains incomplete; V1 full8 finalizer is unexecuted/preserved forV2.
+
 November27,19:54UTC: Sub-Zero58569 CLOSEDFAIL1779.2s, fresh192143 ROM966fe5a6/
 ID4D. Source104 PASS163.731s/69expectedskips, focused90 PASS231.184s, ground6
 PASS191.081s. Nativeair8 ran1083.094s: sevenPASS, only07 heavy landing fails

@@ -28,7 +28,7 @@ class MundoMotionDataTests(unittest.TestCase):
             from scripts.drmundo.air_stage import historical_inventory
             inventory=historical_inventory(PACKAGE,manifest)
         else:inventory=set(manifest['generated_files'])|{'source-manifest.json'}
-        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(250,53)if manifest.get('own_air_motions')else(239,43))
+        self.assertEqual((len(manifest['generated_files'])+1,len(manifest['animations'])),(253,54)if manifest.get('own_taunt')else(250,53)if manifest.get('own_air_motions')else(239,43))
         self.assertEqual((len(author['baseline231_files']),len(author['original_native_clips']),len(author['original_pose_markers'])),(231,36,37))
         self.assertEqual(set(manifest['declared_original231_changes']),CHANGED_BASELINE)
         self.assertEqual(inventory-set(author['baseline231_files']),{'motions_data.asm',*('animations/'+s+'.bin'for s in SLOTS)})

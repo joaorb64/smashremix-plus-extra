@@ -51,7 +51,11 @@ class MundoAirDataTests(unittest.TestCase):
             report=dict(self.manifest,files={n:dict(bytes=(stage/n).stat().st_size,sha256=sha(stage/n))for n in names})
             (stage/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
             report=validate(stage)
-        self.assertEqual((len(report['files']),len(self.manifest['animations'])),(250,53));self.assertEqual(len(historical_inventory(PACKAGE,self.manifest)),239);self.assertEqual(sha(PACKAGE/'drmundo.blend'),SOURCE_SHA)
+        if self.manifest.get('own_taunt'):
+            from scripts.drmundo.taunt_contract import SOURCE_SHA as expected_source
+            expected_counts=(253,54)
+        else:expected_source=SOURCE_SHA;expected_counts=(250,53)
+        self.assertEqual((len(report['files']),len(self.manifest['animations'])),expected_counts);self.assertEqual(len(historical_inventory(PACKAGE,self.manifest)),239);self.assertEqual(sha(PACKAGE/'drmundo.blend'),expected_source)
         parameters=(PACKAGE/'air_motions_data.asm').read_text(encoding='utf-8');self.assertEqual(parameters.count('Character.edit_action_parameters('),11);self.assertNotIn('Character.edit_action(',parameters);self.assertEqual(len(evidence['authoring']['original_native_clips']),43);self.assertEqual(len(evidence['geometry']['new_saved_action_curves']),10)
 
     def test_new_physical_native_clip_corruption_cannot_rehash_into_acceptance(self):

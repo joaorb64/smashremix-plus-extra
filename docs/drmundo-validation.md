@@ -1,6 +1,14 @@
 # Dr. Mundo validation
 
-## Original taunt — source and full visuals accepted, uninstalled
+## Original taunt — matched253 stage passed, installation/repeat active
+
+First253 stage `exports/20261127-195209-155901/package` passes313.0s:
+112.926s actual source/model/all54 native export and full guard validation,
+then six real preservation/corruption controls198.624s/zero skips. Every245
+protected predecessor RAW file and all53 old native reexports match. The
+classic5295 model/base Main are actually re-exported, with exact shield/hurt
+patches rebuilt. Atomic installation/full250 backup and canonical-only253
+repeat are active; fresh129 native/resource/heap/boot acceptance remains pending.
 
 The rolling worker now owns a reversible original classic-Mundo boast/acting
 study over the qualified250-file baseline below. Planned free-left-hand chest
@@ -65,7 +73,7 @@ graphics objects/cache, successful catch/guard and Wait constructor sinks.
 It does not prove a new compiled File, loaded Idle constructor, interruption,
 KO, ownership or new heap. All28 imported own helpers were archived under an
 explicit worker freeze during the run and matched afterward. Full253 staging
-and fresh qualification remain pending;250 is still installed unchanged.
+now passes as recorded above; fresh qualification remains pending.
 
 Read-only compiled UI inspection97e4041d confirms both English nameplates,
 normal/flash portraits and all six CI4 stock palettes already match the

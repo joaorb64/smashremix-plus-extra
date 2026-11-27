@@ -19,6 +19,10 @@ PACKAGE=ROOT/'extra_characters/DrMundo'
 def canonical_air_request(package,args,current_manifest=None):
     """Installed air exports use only their validated, embedded source contract."""
     current=current_manifest if current_manifest is not None else json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if current.get('own_taunt'):
+        from scripts.drmundo.taunt_contract import canonical_request
+        canonical_request(package,args,current)
+        return
     if not current.get('own_air_motions'):return
     from scripts.drmundo.air_stage import outer_guard
     outer_guard(package,current)
@@ -30,6 +34,9 @@ def canonical_air_request(package,args,current_manifest=None):
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
     current_manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    if current_manifest.get('own_taunt') or getattr(args,'taunt_evidence',None):
+        from scripts.drmundo.export_taunt import run as taunt_run
+        return taunt_run(args,PACKAGE)
     canonical_air_request(PACKAGE,args,current_manifest) # Reject mutation/overrides before donor extraction or Blender.
     if current_manifest.get('own_recovery'):
         from scripts.drmundo.runtime_ledger import select

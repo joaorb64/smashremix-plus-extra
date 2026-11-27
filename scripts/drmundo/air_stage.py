@@ -63,7 +63,13 @@ def select_proof(package,source,scene_author,snapshot,markers,explicit=None):
     if not installed:
         baseline=selected['baseline239_content_sha256']
         if set(current['generated_files'])|{'source-manifest.json'}!=set(baseline)or any(content_digest(n,(package/n).read_bytes())!=h for n,h in baseline.items()):raise ValueError('First air export may not rebase an unreviewed canonical239 mutation')
-    if sha(source)!=SOURCE_SHA:raise ValueError('Air source physical bytes changed')
+    expected_source=SOURCE_SHA
+    if current.get('own_taunt'):
+        # outer_guard above already validates the complete actual253 source
+        # and its exact original54 Action records before this old air subject.
+        from scripts.drmundo.taunt_contract import SOURCE_SHA as TAUNT_SOURCE_SHA
+        expected_source=TAUNT_SOURCE_SHA
+    if sha(source)!=expected_source:raise ValueError('Air source physical bytes changed')
     names={scene_author['motion_tuning'][s]['action_name']for s in SLOTS};actual=dict(curves={n:snapshot['actions'][n]for n in sorted(names)},markers=markers)
     if actual!=selected['source_action_fingerprint']:raise ValueError('Reviewed air curves/markers changed')
     expected=selected['authoring']
@@ -84,13 +90,20 @@ def overlay(stage,manifest,record):
 
 def outer_guard(stage,manifest):
     """Current physical bytes first; no historical reader can bypass this."""
-    record=json.loads((stage/'classic-integration.json').read_text(encoding='utf-8'));overlay=record['air_motion_overlay'];evidence=proof_guard(overlay['reviewed_evidence']);author=manifest['air_authoring'];baseline=evidence['baseline239_content_sha256'];reference=evidence['previous_binding_reference']
+    historical=None
+    if manifest.get('own_taunt'):
+        from scripts.drmundo.taunt_contract import qualified250_view
+        historical=qualified250_view(stage,manifest);manifest=historical['manifest']
+    record=historical['record'] if historical else json.loads((stage/'classic-integration.json').read_text(encoding='utf-8'));overlay=record['air_motion_overlay'];evidence=proof_guard(overlay['reviewed_evidence']);author=manifest['air_authoring'];baseline=evidence['baseline239_content_sha256'];reference=evidence['previous_binding_reference']
     if author!=evidence['authoring']:raise ValueError('Current air authoring identity differs')
     if not manifest.get('own_air_motions')or stable(evidence)!=overlay['reviewed_evidence_sha256']or stable(evidence)!=manifest['air_reviewed_evidence_sha256']:raise ValueError('Outer air evidence identity differs')
-    if sha(stage/'drmundo.blend')!=SOURCE_SHA or sha(stage/'profile.json')!=PROFILE_SHA or sha(stage/'character.bin')!=MODEL_SHA:raise ValueError('Actual selected scene/profile/5295 model changed')
+    source_sha=historical['raw']['drmundo.blend'] if historical else sha(stage/'drmundo.blend')
+    if source_sha!=SOURCE_SHA or sha(stage/'profile.json')!=PROFILE_SHA or sha(stage/'character.bin')!=MODEL_SHA:raise ValueError('Actual selected scene/profile/5295 model changed')
     for name,expected in baseline.items():
         if name not in OVERLAYS and content_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Protected239 input changed: '+name)
-    if(stage/'main.asm').read_text(encoding='utf-8')!=expected_main(reference)or json.loads((stage/'animation_sources.json').read_text(encoding='utf-8'))!=expected_bindings(reference,author):raise ValueError('Actual current air main/bindings differ')
+    current_main=historical['bindings']['main.asm'].replace('\r\n','\n') if historical else (stage/'main.asm').read_text(encoding='utf-8')
+    current_bindings=json.loads(historical['bindings']['animation_sources.json']) if historical else json.loads((stage/'animation_sources.json').read_text(encoding='utf-8'))
+    if current_main!=expected_main(reference)or current_bindings!=expected_bindings(reference,author):raise ValueError('Actual current air main/bindings differ')
     bodies=manifest['air_body_animation_hex'];clips=manifest['animations']
     if set(clips)!=set(author['original_native_clips'])|set(SLOTS)or len(clips)!=53 or set(bodies)!=set(SLOTS):raise ValueError('Exact53 native clips and ten strict bodies required')
     for slot in SLOTS:
@@ -101,7 +114,12 @@ def outer_guard(stage,manifest):
     if len(manifest['generated_files'])!=249 or set(manifest['generated_files'])|{'source-manifest.json'}!=set(baseline)|{'air_motions_data.asm',*('animations/'+s+'.bin'for s in SLOTS)}:raise ValueError('Complete250-file air managed inventory required')
     for name,expected in manifest['generated_files'].items():
         from scripts.drmundo.signature_data import artifact_digest
-        if artifact_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Air managed physical file differs: '+name)
+        # Only the exact five named taunt overlays use the pinned historical
+        # subject. Every actual253 byte was already checked before projection.
+        if historical and name in OVERLAYS:
+            actual=artifact_digest(name,historical['bindings'][name].encode('utf-8')) if name in historical['bindings'] else historical['raw'][name]
+        else:actual=artifact_digest(name,(stage/name).read_bytes())
+        if actual!=expected:raise ValueError('Air managed physical file differs: '+name)
     return evidence
 
 

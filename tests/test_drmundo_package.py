@@ -132,6 +132,9 @@ class DrMundoPackageTests(unittest.TestCase):
             from scripts.drmundo.air_data import SLOTS as AIR_MOTIONS
             outer_guard(PACKAGE,manifest)
             expected|={'air_motions_data.asm',*('animations/'+s+'.bin'for s in AIR_MOTIONS)}
+        if manifest.get('own_taunt'):
+            from scripts.drmundo.taunt_contract import ADDITIONS,outer_guard
+            outer_guard(PACKAGE,manifest);expected|=ADDITIONS
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)
