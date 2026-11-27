@@ -94,6 +94,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   the exact evidence. All171/source/59Actions remain exact; V1/default helpers
   are preserved. Worker1 continues character-owned portrait/flash integration;
   compiled CSS offsets/headers/textures and portable reproduction remain pending.
+  First174 portrait stage140040-743712 now passes83.5s (23.68stage/59.37controls,
+  actualsix tests58.917s). All six actual-stage image/provenance/physical/config/
+  routine-dispatch controls pass without skips; canonical171 remains unchanged.
+  Three additions/manifest-only overlay preserve170 priorRAW,56BIN/59Actions.
+  Contract30770 checks embedded qualified171 RAW directly as well as logical
+  identities. Atomic install/canonical-only174 repeat and fresh compiled175
+  expected distinct checks remain pending; do not count expectations as passes.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -195,6 +202,14 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Original
   554c fixture/capture/all250 inputs remain frozen; resource/heap/boot gates and
   qualification remain pending. No live acceptance or production fault claimed.
+  Distinct-live-root fixture2c349 retry now completes564.554s:7native cases pass,
+  only AIR_JUMP_B world exit join fails (1.032375 vs retained-root neutral0+.03).
+  All22loads/247bodyticks, otherthree jump joins, RunTurn,12light/23heavy GAME
+  landing samples and late callbacks pass. No resource/heap/boot audit ran.
+  Failed delta matches accepted77de audit's separately recorded native terminal
+  root residual1.032375141245206 exactly. Worker2 prepares an independent
+  cold/reentry CPU before/after trace to check the oracle boundary; no character
+  source/physics or tolerance changes are authorized from this inference.
   Count final
   native IDs carefully: runtime CLIs include three signature-data duplicates;
   expected unique55+62 is117, not the unfiltered CLI sum. Inputs stay frozen.

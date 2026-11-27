@@ -31,7 +31,7 @@ class ScorpionMenuSourceTests(unittest.TestCase):
 
     def test_complete171_preserves161_prior_raw52_bins55_actions(self):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);a=json.loads(proof['records']['authoring']['text'])
-        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(91,80,56));self.assertEqual((len(a['preserved_actions']),len(a['new_action_fingerprints'])),(55,4));self.assertEqual(len(set(a['canonical_package_sha256'])-OVERLAYS),161)
+        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(94,80,56)if m.get('own_source_portrait')else(91,80,56));self.assertEqual((len(a['preserved_actions']),len(a['new_action_fingerprints'])),(55,4));self.assertEqual(len(set(a['canonical_package_sha256'])-OVERLAYS),161)
         for n,h in a['canonical_package_sha256'].items():
             if n not in OVERLAYS:self.assertEqual(sha(self.package/n),h,n)
         for slot,row in prior['animations'].items():self.assertEqual(m['animations'][slot],row);self.assertEqual(sha(self.package/'animations'/f'{slot}.bin'),row['sha256'])

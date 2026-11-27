@@ -79,7 +79,7 @@ class ScorpionSpecialAirContinuityTests(unittest.TestCase):
             with self.subTest(slot=slot):
                 try:
                     damaged=bytearray(before);damaged[-1]^=1;path.write_bytes(damaged);self.rehash(name)
-                    with self.assertRaisesRegex(ValueError,'current continuity native|Taunt layer changed protected qualified input|Menu changed protected qualified input'):historical_raw_reader(self.package)
+                    with self.assertRaisesRegex(ValueError,'current continuity native|Taunt layer changed protected qualified input|Menu changed protected qualified input|Portrait changed protected qualified input'):historical_raw_reader(self.package)
                     path.unlink()
                     with self.assertRaises((ValueError,FileNotFoundError)):verify(self.package)
                 finally:path.write_bytes(before);(self.package/'source-manifest.json').write_bytes(ledger)

@@ -40,6 +40,16 @@ stage/portable evidence, fresh compiled actual 0A05/CSS normal-and-flash
 binding, old kit resources, heap and boot checks remain pending. Live UI/GPU
 acceptance remains manual. No new face, model, rig or source pose is authored.
 
+First174 stage `exports/20261127-140040-743712/package` now passes23.68s.
+All six actual-stage controls pass58.917s, zero skips, in the83.5s capture:
+exact32px source/flash, rehashed pixel/alpha/missing-pair rejection, pinned
+review/historical subject, rehashed protected configuration/model/source/voice/
+runtime/README/clip rejection and pre-launch routine override rejection.
+All170 protected predecessor RAW files remain exact; canonical171 is unchanged.
+Contract30770 checks actual RAW hashes from the embedded qualified171 inventory
+alongside historical logical identities. Installation,174-file canonical-only
+repeat and fresh compiled portrait/resource/heap/boot checks remain pending.
+
 ## Menu acting - qualified offline
 
 The reviewed 171-file menu set is installed and qualified offline with

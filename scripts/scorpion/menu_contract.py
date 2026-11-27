@@ -99,8 +99,12 @@ def validate_proof(proof):
 
 def baseline_subject(package,manifest=None):
     """Validate all current bytes, then expose only the exact old taunt subject."""
-    package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
-    if manifest is not None and manifest!=current:raise ValueError('Supplied menu subject differs from actual manifest')
+    package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest is not None and manifest!=actual:raise ValueError('Supplied menu subject differs from actual manifest')
+    current=actual
+    if actual.get('own_source_portrait'):
+        from scripts.scorpion.portrait_contract import baseline_subject as portrait_subject
+        unused,current=portrait_subject(package,actual)
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,a=validate_proof(proof)
     if not current.get('own_menu_presentation')or current['schema']!=SCHEMA or current['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current menu source/schema differs')
     for n,h in a['canonical_package_sha256'].items():

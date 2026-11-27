@@ -52,6 +52,10 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     continuity=manifest.get('own_special_air_continuity',False)
     taunt=manifest.get('own_taunt',False)
     menus=manifest.get('own_menu_presentation',False)
+    portrait=manifest.get('own_source_portrait',False)
+    if portrait:
+        from scripts.scorpion.portrait_contract import baseline_subject as portrait_subject
+        portrait_subject(package,manifest)
     if taunt:
         from scripts.scorpion.taunt_contract import baseline_subject as taunt_subject
         taunt_subject(package,manifest)
@@ -61,7 +65,8 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     else:old_raw=lambda name:sha(package/name)
     validate_ledger(source,manifest)
     combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-menus-v13'if menus else 'scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    schema='scorpion-mk4-matched-portrait-v14'if portrait else 'scorpion-mk4-matched-menus-v13'if menus else 'scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if portrait and not menus:raise ValueError('Portrait requires the qualified171 menu subject')
     if menus and not taunt:raise ValueError('Menu presentation requires the qualified taunt subject')
     if taunt and not continuity:raise ValueError('Taunt requires qualified continuity baseline')
     if continuity and not air:raise ValueError('Special-air continuity requires qualified air motions')
@@ -86,6 +91,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if continuity:expected.add('continuity-source.json')
     if taunt:expected.update(('ScorpionTaunt.asm','taunt-source.json'))
     if menus:expected.update(('menus_data.asm','menu-source.json'))
+    if portrait:expected.update(('portrait.png','portrait_flash.png','portrait-source.json'))
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
