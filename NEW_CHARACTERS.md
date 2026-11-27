@@ -160,8 +160,13 @@ may proceed in parallel while heavy programs take turns.
   A bounded172-byte native fixture mapping closes heavy half-rate landing;
   seven earlier air passes plus the targeted landing pass are reconciled
   without repeating the full suite. New original quiet-taunt source study is
-  uninstalled; all53 old Actions/clips and84 files stay exact.
-  Further presentation and user-run gameplay follow.
+  uninstalled at that earlier checkpoint. It is now installed as87files/
+  54Actions/54clips, preserving all53 old clips and80 other predecessor files.
+  Canonical-only reproduction is RAW-exact; fresh225356 qualifies113 distinct
+  checks (40data/73native),57resources/59bindings,32tiles/Freeze,98-fighter
+  13648-byte heaps and CRCFF5C68E2/4007EE5A. All eight air and four new taunt
+  cases pass fresh; source/native quiet-challenge movies are reviewed.
+  Actual-head UI, menus and entrance passes continue; gameplay remains manual.
 
 ### Dr. Mundo
 

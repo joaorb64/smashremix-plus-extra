@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November27,23:36UTC: Sub113 fully qualifies offline. Standard52220 PASS2261.7s,
+capture225356-018341, ROM6874c45f/ID4D/CRCFF5C68E2-4007EE5A/symbols4659dbd0.
+Unit113245.523s/73skips; focus95302.058s; ground6192.190s; fresh air8
+1110.459s; taunt4279.785s;57resources/59bindings/32tiles/Freeze/98-fighter
+13648heaps/boot. Finalizerda0f5c7f ran ONCE/PASS2.3s, qualificationf073dfa5;
+do not rerun. All87five-wayRAW/80protected/53oldBIN/84backup/80helpers exact,
+122body/372pred/Size4/health2/reset3. RodmanV53712 immediately acquired next;
+headviews46594/b1ddc3ad wait under existing lease, logs/head helper archive in
+head-ui-source-attempt-v1. Both workers were immediately refilled on completion:
+worker1 finishes Rodman34-case/heap draft and Zangief actual-rig/tilt prep;
+worker2 builds Sub strict2689-quarter/29579-region menu audit/renderers outside80.
+Zangief inspectorV2a6c42112 supersedes unexecuted4a2e-only measurement; archive
+first-inspection-attempt-v2 is ready, direct jobs still unexecuted.
+
 November27,23:04UTC: Sub fresh113 standard52220 is soleheavyjob, capture
 225356-018341. Unit113 PASS245.523s/73 expected native skips; append/assembly
 complete, focused old callback/data groups running, then ground6/air8/newtaunt4/
@@ -1481,8 +1495,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
 and presentation in list order when slots free. Scorpion entrance and all
-earlier owned groups are qualified offline. Sub-Zero air is qualified; its
-separate taunt V2 matched stage and remaining presentation are active. Mundo's
+earlier owned groups are qualified offline. Sub-Zero air/taunt87 is qualified;
+its actual-head/menu/entrance presentation is active. Mundo's
 255-file HUD/taunt qualification is complete under root ownership; its earlier
 throws/dash/ground/air are qualified and menu/entrance passes remain. Worker1 owns Rodman's next kit pass,
 worker2 owns Sub-Zero's complete matched source/export set.

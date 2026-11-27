@@ -1,6 +1,27 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Quiet taunt — installed candidate, fresh qualification pending
+## Quiet taunt — qualified87,113 distinct offline checks
+
+Fresh `builds/20261127-225356-018341` qualifies113 distinct checks (40data/
+73native), retaining all104 predecessor intents. ROM
+`6874c45f14439c993f31564793461757fd21fa438ac8bbd758f4e33956026bf3`,
+symbols4659dbd0b027ecef226e4cb91a26a039a398920b5924ab20aedc8360ae5dd228,
+fighter0x4D, bootCRC **FF5C68E2 / 4007EE5A**. The complete standard build passes
+2261.7s: discovery113/245.523s with73 expected native skips, combined95/
+302.058s, ground6/192.190s, full air8/1110.459s and new taunt4/279.785s.
+All57 resources/59 bindings/32 selected tiles/Freeze, actual98-fighter13,648-byte
+motion/menu allocations and boot pass. No heterogeneous air recovery is needed
+for this capture: all eight cases pass fresh.
+
+Taunt proof requires122 actual body rows,372 constructor-health55 predicates,
+four optional-Size initial loads, two broken-shield negatives, real registered
+ICE cleanup, NULL/stale-owner safety and reentry. New File/BD/command selection
+comes from this capture; the unused private prototype stream is poisoned.
+Qualificationf073dfa5 reconciles all87 physical bytes across first stage,
+installed snapshot, current, canonical repeat and capture,80 protected files,
+all53 old clips/84 backup and80 frozen helpers. The write-once receipt finalizer
+passes2.3s; do not rerun it. Source54Actions/54clips and all104 old named intents
+remain exact. Live gameplay/GPU acceptance remains manual.
 
 Canonical now contains the first matched87-file/54-Action/54-clip quiet-taunt
 candidate, source5ea88e15. First-stage `exports/20261127-223441-439433/staged`
@@ -13,11 +34,15 @@ repeat pass97.1s overall (install29.482s/re-export64.124s). Receipt88f9eeec
 compares every managed byte across first stage, installed87 snapshot, current
 canonical and `exports/20261127-223832-059831/staged`: all87 exact, zero exceptions,
 all80 protected files/all53 old BINs and the complete84 backup exact. Current
-manifest8538f4f8 is installed at checkpoint764105e. Fresh113-case File/callback/
-resource/Freeze/98-fighter heap/boot qualification is pending. The104
-checks/966f ROM below belong to the retained84-file predecessor, not a fresh
-compiled taunt. Full V2 source/packed visuals and the explicitly bounded native
-prototype are accepted as recorded below; live gameplay remains manual.
+manifest8538f4f8 is installed at checkpoint764105e. Fresh113 qualification is
+recorded above. The104 checks/966f ROM below belong to the retained84-file
+predecessor. Full V2 source/packed visuals remain accepted; their prospective
+native evidence is separate from this fresh compiled binding qualification.
+
+Next: actual source-head portrait/stock/HUD readability, original menu acting
+and separate E0/E1 versus9/A entrance preflights. The first actual-head views
+are queued. New source studies preserve the qualified87 package until their
+own geometry, visual and compiled gates close.
 
 ## Air movement — qualified offline
 

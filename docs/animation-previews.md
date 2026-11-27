@@ -40,8 +40,10 @@ movies,61 poses/1020ms each. Root reviewed every RAW and actual decoded image
 plus11 packed front contacts: clear chest-forward closed fist, smooth recovery,
 connected original blue741 body and planted feet. Strict241-quarter geometry
 passes unchangedTOTAL2; source5ea88e retains53 old Actions/clips and84 inputs.
-V1's geometry pass/visual rejection is preserved. V2 remains uninstalled;
-compiled binding and live acceptance are separate pending gates.
+V1's geometry pass/visual rejection is preserved. V2 is installed/reproduces
+all87 RAW files exactly; fresh225356 qualifies113 distinct checks/57resources/
+native heap/boot, including122 body and372 predicate rows. Live acceptance
+remains manual.
 
 Scorpion's reviewed original quiet entrance has matching
 [source](../artifacts/scorpion/presentation-entrance-20261127/v4-native16/timed-preview-v1/scorpion-quiet-entry-source.gif)
