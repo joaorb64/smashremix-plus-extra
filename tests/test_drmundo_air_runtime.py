@@ -195,7 +195,7 @@ class MundoAirCompiledTests(unittest.TestCase):
         return {i:points@(top@root@body[i])[:3,:3].T+(top@root@body[i])[:3,3]for i,points in self.clouds.items()}
 
     def test_01_actual_eleven_bindings_commands_callbacks_and_new_resources(self):
-        self.assertEqual((len(self.manifest['animations']),len(self.manifest['generated_files'])+1),(54,253)if self.manifest.get('own_taunt')else(53,250))
+        self.assertEqual((len(self.manifest['animations']),len(self.manifest['generated_files'])+1),(54,255)if self.manifest.get('own_source_hud')else(54,253)if self.manifest.get('own_taunt')else(53,250))
         for slot in SLOTS:
             for action in self.air['motion_tuning'][slot]['native_actions']:
                 b=self.binding(slot,action);self.binding_rows.append({k:v for k,v in b.items()if k!='binary'})

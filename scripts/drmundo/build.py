@@ -65,6 +65,7 @@ def main():
     shutil.copytree(ROOT/'build/extra_characters/DrMundo',folder/'package')
     frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'));own_attacks=bool(frozen_manifest.get('own_attacks'));own_combat=bool(frozen_manifest.get('own_combat'));own_grabs=bool(frozen_manifest.get('own_grabs'));own_dash=bool(frozen_manifest.get('own_dash'));own_major_motions=bool(frozen_manifest.get('own_major_motions'));own_air_motions=bool(frozen_manifest.get('own_air_motions'))
     own_taunt=bool(frozen_manifest.get('own_taunt'))
+    own_source_hud=bool(frozen_manifest.get('own_source_hud'))
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
@@ -72,7 +73,7 @@ def main():
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='physical_recovery_compiled_callbacks_pending'if own_recovery else'signatures_compiled_callbacks_pending',
                 custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,own_dash=own_dash,own_major_motions=own_major_motions,own_air_motions=own_air_motions,own_taunt=own_taunt,
-                live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
+                own_source_hud=own_source_hud,live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
                 runtime_sources={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'extra_characters/DrMundo').rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
@@ -143,6 +144,13 @@ def main():
             if completed.returncode:raise RuntimeError(f'Captured classic {name} checks failed; see {folder}')
         result.update(complete_classic_route_and_constructor_checks='passed',actual_native_animation_heap_checks='passed',
             classic_runtime_proof=str(folder/'classic-runtime.json'),animation_heap_proof=str(folder/'animation-heap.json'))
+    if own_source_hud:
+        with (folder/'source-hud.stdout.log').open('w',encoding='utf-8') as out,(folder/'source-hud.stderr.log').open('w',encoding='utf-8') as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'scripts/drmundo/verify_hud_runtime.py'),'--capture',str(folder),'--output-dir',str(folder/'source-hud-native')],cwd=ROOT,stdout=out,stderr=err,timeout=180,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Actual compiled source HUD checks failed; preserve all prior gates in '+str(folder))
+        hud=__import__('json').loads((folder/'source-hud-native/hud-draw-probe.json').read_text(encoding='utf-8'))
+        if not hud['pass_all'] or not hud['actual_compiled_File_resource_verified'] or hud['prototype_only'] or len(hud['rows'])!=6:raise ValueError('Actual fresh compiled source HUD and six native draw/hide/NULL controls required')
+        result.update(source_hud_compiled_checks='passed',source_hud_proof=str(folder/'source-hud-native/hud-draw-probe.json'))
     from scripts.blitz.boot_check import audit
     boot=audit(Path(result['rom']),Path(result['symbols']));(folder/'boot-verification.json').write_text(json.dumps(boot,indent=2)+'\n')
     result['status']='classic_recovery_callbacks_resources_heap_boot_passed_gameplay_unverified'if own_recovery else'signatures_build_and_compiled_callbacks_passed_gameplay_unverified'
@@ -153,6 +161,7 @@ def main():
     if own_major_motions:result['status']='classic_major_ground_motions_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_air_motions:result['status']='classic_ground_air_motions_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_taunt:result['status']='classic_quiet_taunt_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
+    if own_source_hud:result['status']='classic_source_hud_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     result['finished_utc']=datetime.now(timezone.utc).isoformat()
     result['tests_sha256']={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'tests').glob('test_drmundo*.py')}

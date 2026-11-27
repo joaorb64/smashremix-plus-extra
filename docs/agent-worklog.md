@@ -16,6 +16,22 @@
 
 ## Active handoff
 
+November27,22:04UTC: Mundo255 atomic/canonical repeat60865 PASS206.0s,
+install9.236/re-export182.548, all255 RAW/noexceptions/all252protected/all81
+helpers exact. Receipt9860dec2, repeat214803-337314/package, complete253backup
+retained. New builder/nativeHUD verifier is prepared; expected133=65data68native
+plus six supplemental UI controls remains unexecuted, lastqualified253/3aa7.
+Rodman source576 strict637/7007regions/10joins passes, maxTOTAL1.246217/
+motion.631456/skin.00014832/links.125/floorboots0. All50 contacts accepted61092;
+full351 RAW2156 PASS117.7s, tenmovie encode61614 PASS11.7s. Root fullmovie
+review remains; delayedcombo will buffer9..17/11..21 and transitionEOF18/22,
+avoiding measured early185.563/206.330 jumps while preservingallsource/BINs.
+SubquietV3 passes61 body/naturalIdle/realICEcleanup/181 inputs; zero initialized
+shield_healthFP34 blocks guard, not an animation-clock issue. Target99174 is
+solelease, only five remaining intents +zero-healthnegative +NULL/reentry,
+actualconstructor55/opcode witnesses; old61/181 retained with explicit contexts.
+Worker1Rodman/worker2SubZero remain active. No emulator/live claim.
+
 November27,21:44UTC: Mundo actual255 sourceHUD stage63388 PASS442.6s,
 213253-892022/package; export178.105s/HUD4 63.117s/taunt6 198.892s. All255
 outputs/all81 helpers exact, canonical253 untouched. First47.1s failure stays:

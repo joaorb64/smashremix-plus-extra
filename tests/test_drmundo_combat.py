@@ -30,7 +30,7 @@ class MundoCombatDataTests(unittest.TestCase):
         if m.get('own_air_motions'):
             from scripts.drmundo.air_stage import outer_guard
             outer_guard(PACKAGE,m)
-        self.assertEqual(len(m['generated_files'])+1,253 if m.get('own_taunt')else 250 if m.get('own_air_motions')else 239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223);self.assertEqual(len(m['animations']),54 if m.get('own_taunt')else 53 if m.get('own_air_motions')else 43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31);guard(PACKAGE,m)
+        self.assertEqual(len(m['generated_files'])+1,255 if m.get('own_source_hud')else 253 if m.get('own_taunt')else 250 if m.get('own_air_motions')else 239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223);self.assertEqual(len(m['animations']),54 if m.get('own_taunt')else 53 if m.get('own_air_motions')else 43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31);guard(PACKAGE,m)
         self.assertEqual(len(m['combat_authoring']['original_native_clips']),16);self.assertEqual(len(m['combat_authoring']['original_pose_markers']),17)
 
     def test_unrelated_existing_A_runtime_cannot_rebase_the_combat_ledger(self):

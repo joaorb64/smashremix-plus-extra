@@ -53,7 +53,7 @@ class MundoAirDataTests(unittest.TestCase):
             report=validate(stage)
         if self.manifest.get('own_taunt'):
             from scripts.drmundo.taunt_contract import SOURCE_SHA as expected_source
-            expected_counts=(253,54)
+            expected_counts=(255,54) if self.manifest.get('own_source_hud') else (253,54)
         else:expected_source=SOURCE_SHA;expected_counts=(250,53)
         self.assertEqual((len(report['files']),len(self.manifest['animations'])),expected_counts);self.assertEqual(len(historical_inventory(PACKAGE,self.manifest)),239);self.assertEqual(sha(PACKAGE/'drmundo.blend'),expected_source)
         parameters=(PACKAGE/'air_motions_data.asm').read_text(encoding='utf-8');self.assertEqual(parameters.count('Character.edit_action_parameters('),11);self.assertNotIn('Character.edit_action(',parameters);self.assertEqual(len(evidence['authoring']['original_native_clips']),43);self.assertEqual(len(evidence['geometry']['new_saved_action_curves']),10)

@@ -1,6 +1,16 @@
 # Dr. Mundo validation
 
-## Source-derived HUD — actual255 stage passes, installation/build pending
+## Source-derived HUD — installed255 reproduces exactly, fresh build pending
+
+Atomic installation/canonical-only reproduction passes206.0s (9.236s install,
+182.548s actual canonical re-export). Receipt9860dec2 reconciles all255
+first/current/repeat RAW files with zero exceptions, every252 protected
+predecessor file and all81 helpers unchanged. Backup253 is retained beside the
+receipt. Repeat `exports/20261127-214803-337314/package` uses only the canonical
+scene/PNG and embedded proof. The new scoped compiled-HUD step is prepared,
+not executed: expected133 distinct unit intents (65data/68native), all existing
+native/resource/heap/boot gates plus six supplemental actual HUD draw/hide/NULL
+controls. The255 source is installed;253 remains the last qualified ROM.
 
 Actual source export stage `exports/20261127-213253-892022/package` passes
 442.6s:178.105s source/model/all54 export and complete guard, four new HUD
@@ -10,8 +20,8 @@ inputs. Only `hud.png`/`hud-source.json` are added; only the manifest is overlai
 protecting every252 other predecessor RAW file. The exact253 manifest is
 reconstructed and checked against qualification3aa762f9 before its physical
 taunt/source guards run. Names/portraits/stocks, model-source/rig/moves/54 clips
-remain exact. Installation/canonical-only255 repeat and fresh compiled pixels/
-native draw/heap/boot are pending; the qualified ROM remains253 below.
+remain exact. Successful installation/reproduction is recorded above; fresh
+compiled pixels/native draw/heap/boot are pending.
 
 The first47.1s staging failure is retained. Moving a binary-identical scene
 copy altered its resolved image-path fingerprint. The retry exports the actual

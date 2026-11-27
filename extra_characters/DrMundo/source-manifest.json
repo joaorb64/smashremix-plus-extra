@@ -1,5 +1,5 @@
 {
-  "schema": "drmundo-classic-quiet-taunt-source-v1",
+  "schema": "drmundo-classic-source-hud-v1",
   "source": "Riot League of Legends patch11.11 classic pre-rework SKN geometry and diffuse textures",
   "source_variant": "classic-11.11",
   "source_lock_sha256": "00e55681d6e0250b2e781b8d7d1e8c36a60fe994021a7459233ab6f257fa3801",
@@ -14328,7 +14328,9 @@
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
     "animations/TAUNT.bin": "fcc70fdf307b3c6e43d12b8f0fad2f8a3a86d4e707a0c6a21f97555f845baf2f",
     "taunt-source.json": "6a643ee8f661ab780278d7d8ba7ad0f0e9ea2a41478b42636015f7443961800d",
-    "taunt_data.asm": "1b4345942f7edf73e041bb987c1d71a020bd1ad01182a2e1d02747bebb25ca17"
+    "taunt_data.asm": "1b4345942f7edf73e041bb987c1d71a020bd1ad01182a2e1d02747bebb25ca17",
+    "hud-source.json": "d29cbc848032b4d7940bfffe49616750f9ebded178dfed61fd1a9718aac9efb7",
+    "hud.png": "e343b9752ceaba7a52b1eb3c72b76ad4a5b372aa4cd91d19d95073c140ef3b19"
   },
   "recovery_runtime_reference": {
     "schema": "drmundo-qualified-recovery-runtime-v1",
@@ -125218,5 +125220,8 @@
     "main.asm",
     "source-manifest.json"
   ],
-  "protected245_RAW_exact": true
+  "protected245_RAW_exact": true,
+  "own_source_hud": true,
+  "hud_source_sha256": "ff7b615d4aa9adb61245835ff0b8f7fa5cff72a645e393e696a91c751080005b",
+  "protected252_predecessor_RAW_exact": true
 }
