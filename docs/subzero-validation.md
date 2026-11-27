@@ -4,6 +4,73 @@ November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.
 
+## Physical smash/aerial/landing group — source study, native review pending
+
+This pass extends A checkpoint`6c6f5de`, protecting all39current files/sixteen
+editable Actions/markers/native clips, actual blue adapted MK4 body/UV/material/
+shader/pixel/unused-ID/rest/profile, ice/Freeze, lifecycle, Slide/recovery and A.
+No new ice/freeze, armor, model, profile joint, special input or private action
+is added. These fifteen new motions/timings are original Smash adaptations.
+The same pinned publisher manual supplies ninja punch/kick identity; no source-
+game animation is imported.
+
+Reversible defaults (60fps, exclusive window ends):
+
+| Group | Duration | Active | Damage/angle | Optional charge / landing |
+| --- | ---: | --- | --- | --- |
+| Forward-smash high/mid/low |42|13–18|16,50/40/30|Gather9|
+| Up-smash |40|10–16|13,90|Gather7|
+| Down-smash |48|12–17 front,24–29 back|12,35|Gather8|
+| Neutral air |34|5–11|9,50|Autocancel off3/on23; landing12|
+| Forward air |38|8–14|11,40|Off4/on27; landing14|
+| Back air |38|7–13|12,35|Off4/on27; landing15|
+| Up air |32|5–11|10,80|Off3/on23; landing12|
+| Down air |44|10–17|12,270|Off5/on32; landing18|
+
+Forward/up smashes use both actual fists in one native hit group. Down smash
+uses actual right-front then left-back boot contacts with a clear/new activation
+between windows. Aerials use actual boot geometry, including a physically rear
+back kick and visibly downward toe, not angle-only claims. All damage is physical
+element0/Punch0 or Kick1. Native optional charge freezes each gathered source
+pose; no unconditional charging rule is invented. Native finite autocancel/
+landing/jump-reset/common animation end and no donor down-air bounce are capture
+gates. Five separate finite landing motions return to the preserved rest pose.
+
+Ignored source `artifacts/subzero/combat/combat-v1.blend` has SHA-256
+`392b7e6ce173bd560f7149afe5ed6b1ed2b22e9f9895910fcb85469b72750efc`.
+Saved/reloaded full source, all39baseline hashes and16old curves/markers/BINs
+pass. Fifteen new Actions retain exact saved native bytes. Actual source support
+target error≤0.0000002561m; every rest endpoint matrix error is0. All32front/side
+source contact frames were reviewed. Existing rigid/angular MK4 part boundaries
+remain existing art; no body/texture substitution is made. All fifteen complete
+source GIFs, fifteen sheets covering every rendered source frame, and encoded-
+GIF identity/timing evidence were reviewed without a requested pose change.
+Raw manifests under `combat/combat-v1/` retain whole-actor framing/phase labels;
+they omit world travel, victim behavior and gameplay. This is source acceptance;
+actual packed visual/runtime acceptance remains separate.
+
+First stage `artifacts/subzero/exports/20261126-235100-639556/staged/` passed
+native geometry before a metadata-only failure. All7776source/native joint/pose/
+cloud rows differ≤1.054399native against the unchanged2limit. Maximum contact
+outside≤−2.672119native, support sole delta1.820000native and body-floor
+delta≥−1.330071native pass unchanged2bounds. Actual back-air/back-sweep centers
+are≤−278.092/−274.622native behind the pelvis; up-smash/up-air surfaces clear
+head origin by122.815/149.615native. Down toe drop73.044native and vertical
+span90.393native demonstrate the downward boot orientation. All741faces and
+existing body/profile remain exact.
+
+The metadata failure is exact Windows CRLF translation: pinned original binding
+JSON SHA`d5afc678f6da5fb5b7be1b343a4681d0b4e948ca33954dd30e06c7ed2c8680f1`
+matches raw bytes; universal `read_text` translated all67CRLF pairs and changed
+the hash. Reference capture now preserves exact decoded raw JSON bytes; original
+locators/text and hash remain intact. Only generated ASM line endings use the
+existing LF-normalized code-identity policy. Source, poses, BINs, data, bounds
+and JSON pin are unchanged. A fresh complete56file stage, packed/full-source
+visual acceptance, canonical-only repeat and captured native evidence precede
+installation. Pending tests execute real charge, parser/Size/facing, native
+landing HIT-preserve/active guard, jump BYTE, finite common ends/interruption
+and old callbacks. Manual acceptance remains separate.
+
 ## First original punch/kick A group — current captured checkpoint
 
 This pass starts from the nine-clip `592f3b4` checkpoint. All30 existing package

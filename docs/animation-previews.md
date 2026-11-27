@@ -67,6 +67,8 @@ manual; the GIFs do not simulate native transport or hiding.
 
 ## Sub-Zero Slide and recovery
 
+Sub-Zero's new source combat study has [double-punch smash](../artifacts/subzero/combat/combat-v1/subzero-fsmash-side.gif), [rising palms](../artifacts/subzero/combat/combat-v1/subzero-usmash-side.gif), [front/back sweep](../artifacts/subzero/combat/combat-v1/subzero-dsmash-side.gif), [back kick](../artifacts/subzero/combat/combat-v1/subzero-bair-side.gif), [rising kick](../artifacts/subzero/combat/combat-v1/subzero-uair-side.gif) and [downward kick](../artifacts/subzero/combat/combat-v1/subzero-dair-side.gif). All fifteen complete source sequences, their full frame sheets, fifteen encoded GIFs and thirty-two front/side contacts were reviewed. The old sixteen Actions/clips and all original art remain exact. Actual741-face contact/floor/source-parity checks pass; native packed views, matched installation and compiled gameplay checks remain pending. These original physical moves add no freeze effect.
+
 The installed first A group is shown in
 [two-punch chain](../artifacts/subzero/attacks/attacks-v1/subzero-jab-chain-three-quarter.gif),
 [high roundhouse](../artifacts/subzero/attacks/attacks-v1/subzero-ftilt-high-side.gif),

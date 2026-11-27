@@ -44,15 +44,16 @@ def geometry(profile,main,model,animations,evidence):
     return result
 
 
-def source_parity(profile,rig,animations,clips,evidence):
+def source_parity(profile,rig,animations,clips,evidence,rows=None):
     """Blender FK of all actual packed points, independently of clip decoding."""
     import bpy
     from mathutils import Matrix
     from scripts.blitz_humanoid.rig import runtime_world_matrices
-    conversion=Matrix(profile['authoring_to_runtime']).to_4x4();rest=runtime_world_matrices(profile);rows=[]
+    selected=ATTACKS if rows is None else rows
+    conversion=Matrix(profile['authoring_to_runtime']).to_4x4();rest=runtime_world_matrices(profile);records=[]
     clouds={int(i):np.asarray(sorted({p for tri in ts for p,c in tri}),float)for i,ts in evidence['actual_packed_triangles'].items()if ts}
     size=evidence['geometry']['default_actor_size'];scene=bpy.context.scene
-    for slot,row in ATTACKS.items():
+    for slot,row in selected.items():
         for tick in range(row['duration']+1):
             rig.animation_data.action=None
             for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
@@ -62,7 +63,7 @@ def source_parity(profile,rig,animations,clips,evidence):
             for i,points in clouds.items():
                 bone=rig.pose.bones[profile['joints'][i]['name']];matrix=conversion@rig.matrix_world@bone.matrix@bone.bone.matrix_local.inverted()@conversion.inverted()@rest[i]
                 source=np.asarray(matrix);native=np.asarray(encoded[i]);a=points@source[:3,:3].T+source[:3,3];b=points@native[:3,:3].T+native[:3,3]
-                rows.append(dict(slot=slot,tick=tick,joint=i,maximum_actual_packed_vertex_delta_native=float(np.linalg.norm(a-b,axis=1).max())*size,actual_points=len(points)))
-    evidence['direct_source_native_parity']=rows;maximum=max(r['maximum_actual_packed_vertex_delta_native']for r in rows);evidence['geometry']['maximum_direct_source_native_vertex_delta_native']=maximum
+                records.append(dict(slot=slot,tick=tick,joint=i,maximum_actual_packed_vertex_delta_native=float(np.linalg.norm(a-b,axis=1).max())*size,actual_points=len(points)))
+    evidence['direct_source_native_parity']=records;maximum=max(r['maximum_actual_packed_vertex_delta_native']for r in records);evidence['geometry']['maximum_direct_source_native_vertex_delta_native']=maximum
     if maximum>2:raise ValueError('Saved source FK differs from actual packed decoded A poses')
     return maximum
