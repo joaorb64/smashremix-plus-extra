@@ -90,6 +90,14 @@ predecessor inputs match with zero exceptions. Both source Actions are actually
 re-exported from canonical Blender source. Fresh scoped build and compiled
 resource/native/heap/boot qualification remain pending.
 
+The first fresh174927 build is stopped during units after two legacy clip-set
+assertions omit ENTRY_START/ENTRY_END. Its partial log and exact owned-process
+termination are preserved; no append/assembly or new ROM is claimed. The
+attack/combat sets now admit only the explicit installed entry pair; a static
+audit also updates the grab total56→58. Physical geometry, mutation tests and
+all source181 bytes stay unchanged. The build now stops at its first unit
+failure; readiness97630082 binds these four helper changes for a fresh retry.
+
 ## Stock/HUD - qualified offline
 
 The qualified177-file stock/HUD layer retains the qualified174-file portrait set below.

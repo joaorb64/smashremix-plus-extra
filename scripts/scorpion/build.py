@@ -46,7 +46,7 @@ def main():
         name=str(path.relative_to(package)).replace('\\','/');snapshot[name]=digest(path);target=folder/'inputs'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
     (folder/'source-inputs.json').write_text(json.dumps(snapshot,indent=2)+'\n')
     steps=[]
-    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_scorpion*.py']),
+    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-f','-s','tests','-p','test_scorpion*.py']),
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','Scorpion']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:

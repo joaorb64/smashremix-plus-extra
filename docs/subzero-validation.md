@@ -51,18 +51,55 @@ binds22 movies/44 sheets and620 decoded observations. Actual camera-axis dots
 measured from source/packed manifests are approximately1; camera scale,
 lighting and raster differ, so cross-render pixel equality is not claimed.
 
-The first prospective native load fixture retains six positive frame0 loads
-(RunTurn both facings and both normal/shield squat routes) before stopping at
-unmapped sound-device entry800269C0 for JumpF/action22/facing−1. Exact report
-`prospective-native-loads-v1.json` SHA
-`fb3d6def6f7096430d5fe36c440bce8c26c37df70086b7a3a2647320a2ada911`
-and `native-loads-attempt-v1` preserve the tightened text-only mappings and
-failure. A separate in-call ABI trace is prepared; no sound service or broader
-resident map is inferred from that failure. Prospective resources are supplied
-at a declared loader boundary on the own112639 ROM; this is not evidence of
-new compiled bindings. Complete native-body/world, matched export and fresh-ROM
-qualification remain pending. Canonical ground72 is unchanged; visual previews
-do not establish live gameplay.
+The prospective native-load attempts initially retained ten frame0 loads on the
+same own112639 ROM: the first six RunTurn/normal+shield Squat cases, then both
+JumpF and both JumpB facings. The original six-result failure is preserved in
+`prospective-native-loads-v1.json` (fb3d6def); the two later positives and next
+failure are in `prospective-native-loads-v2-remaining16.json` (0aa64e15).
+A separate8.7s in-call trace78ce7ba3 observes native opcode38/FGM5F at800269C0,
+RA8056D5E4. The accepted device-only service asserts that exact caller, raw
+FGM and unconditional native dispatch-end path; its returned0 is unused.
+The actual parser/hook/commands execute; audible playback or a voice handle
+is not claimed. Unsupported sound callers fail closed.
+
+Subsequent zero-new-load failures are retained under native-loads attempts
+v3/v5/v6. Actual MObj construction/Costumes/model-part paths execute; missing
+fixture data/code were identified from the pinned primary objman/objanim
+sources and own ROM. Additions are the56-byte native MObj AddAnim leaf,
+exact NULL/CHANGED constants and unchanged initialized native pools. A
+21-literal family audit (adb47e33) identifies the two final AObj-removal NULL
+constants atDD64/DD68. Neighbor/BSS rejection is explicit. The v5 no-result
+failure was an inaccurate negative check on two already-qualified inherited
+addresses; v6 corrects only that verification, preserving their mappings.
+All failed helpers/reports/logs remain intact. The immutable eight-byte fix
+permits both JumpB loads; the next AIR_JUMP_F call correctly fails the exact
+unsupported-caller guard. Its8.5s in-call trace5eed79cf observes RA800E810C,
+VOICE44000161/FGM161 through the actual shared Wario hook. Primary ftParam
+source and captured instructions distinguish its returned voice pointer from
+opcode38: native code stores it and clears pointer/ID on NULL. The exact device
+boundary executes that documented unavailable-voice NULL path; the completed
+remaining12 native retry proves both actual pointer/ID stores.
+No positive handle or audible claim is made. Production animation/algorithms/maps/geometry
+limits are unchanged by this separate device-boundary addition.
+
+Receipt-only reconciliation then passes2.6s with no native rerun:
+`native-load-union-v1.json` SHA
+`6584faeefe9bca80a7eedc00e3597683ac88f2786d8f1dce17721081de2c124c`
+seals the exact6+2+2+12=22 measured route/facing cases. The last twelve native
+loads pass66.17s, including four actual native VOICE NULL-pointer/ID clears.
+Their outer capture failed only an incorrectly bank-local material-positive
+postcondition. The original failed receipt is preserved; the full union keeps
+that requirement and attributes all four actual SetModelPart groups/eight
+MObj allocations to the completed JumpB−1/+1 rows. Their native material
+pointers match the selected own-model tables. The failed AirF trace stops on
+its first VOICE command and is not used as a material witness.
+
+Prospective resources are supplied at a declared loader boundary on the own
+ROM; this is not evidence of new compiled bindings. Independent full247 body
+clocks/hidden-root playback and actual nominal-world/ejection checks remain
+pending as separate executions after the accepted22-load union. Matched export/fresh-ROM qualification
+also remain pending. Canonical ground72 is unchanged; visual previews do not
+establish live gameplay.
 
 The first V3 attempt stopped before scene save at56.0s on historical retention
 metadata type (dict plus list). Its13df helper,604a capture, partial native/body

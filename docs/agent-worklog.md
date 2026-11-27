@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November27,17:58UTC: rolling pool refilled. Coordinator owns frozen Scorpion
+source/fresh qualification; `/root/gengar` now owns Dr. Mundo acting/taunt
+against qualified250/source4381; `/root/mundo` still owns Sub-Zero air. No
+descendants. Sole heavy job is Sub-Zero body247/session40746. Mundo's bounded
+taunt-reference preflight is ready; flight and Scorpion build retry follow.
+Scorpion174927 unit was safely stopped339.7s after two old clip-set failures;
+no append/assembly/ROM completed. Its source181/RAW reproduction is unchanged.
+Attack/combat sets now explicitly include ENTRY only when installed; static
+audit found/fixed grab total58 too. No geometry/mutation assertion changed.
+Build unit now fails fast. Partial markers/process provenance and all four
+helper changes are preserved in174927/inventory-failure-note-v1.json.
+New readiness-v2 SHA97630082 and capture_entrance_gates_v2.py SHAce60528c pin
+those exact corrections; original readiness/gates remain preserved. Expected
+177 unit cases/84data/93 native skips and196 final distinct remain prospective.
+Sub-Zero's accepted22-load union6584faee uses6+2+2+12, actual completed JumpB
+material witnesses and exact two sound boundaries; receipt-only finalizer
+passes2.6s without a native rerun. Full body/world/new bindings remain pending.
+
 November27,17:49UTC: Scorpion repeat-only v2 passes69.6s; every181 RAW file
 matches first stage/current/canonical repeat, all173 predecessor inputs exact,
 no exceptions. Exporter91e037 retains canonical manifest order; failed first
