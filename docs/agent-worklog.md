@@ -1355,10 +1355,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Scorpion entrance preflight
-and Sub-Zero air development are active; Scorpion ground/air/taunt/menus/icons,
-Sub-Zero ground and Mundo throws/dash/ground/air are qualified offline. Worker2
-now takes Sub-Zero air, using the preserved whole-character handoff.
+and presentation in list order when slots free. Scorpion entrance and all
+earlier owned groups are qualified offline. Sub-Zero air is qualified; its
+separate taunt V2 source study and remaining presentation are active. Mundo's
+253-file taunt qualification is running under root ownership; its earlier
+throws/dash/ground/air are qualified. Worker1 owns Rodman's next kit pass,
+worker2 owns Sub-Zero's complete matched source/export set.
 Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and
 visual passes remain actionable. Cú's hurley reflection and shield/spear groups remain requested
 directions. The appended giant fighters need source acquisition and matched
