@@ -35,23 +35,22 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   including actual7routes/physics/72walk-phase/26Turn and protectedIDLE.
   Actual ownRUN is75; short93.57+10native leg chain requires source-specific
   boundedplants/crouch/recovery rather than Scorpion's stride defaults.
-  Source v1 preserved all231 files/36clips/37Actions but failed the strict
-  boot/shin-box audit; keep that rejected study and its logs. The revised
-  reach-derived pelvis diagnostic fixes centered plants, but lifted right-boot
-  margins still fail in two sampled poses. Toe-out/rest-blend options and the
-  bounded fixed-boot knee-plane attempt remain rejected diagnostics; boot-fit-v4
-  has no solution at WALK_SLOW0R. Source v2 e484eb54 caps airborne lift and adds
-  bounded periodic local hip sway, preserving planted targets/root carry0.
-  The342-pose codec sweep finds only two right-hand cells; v3 source1b9be532
-  corrects those within.2degrees, preserving all43 candidate BINs and37 old
-  Actions. Audit reaches329integer/1298quarter poses with vertex1.92140,
-  support.41314/floor-1.49778 and all encountered hurtboxes passing. Brake's
-  source-rest ending differs.346547 native world-origin units because of
-  equivalent Euler charts; the.25 join gate stops it. Neutral-leadin source-v4
-  serialization reproduces that discrepancy and is rejected, with source v3
-  RAW preserved. Next: prove complete source/packed geometric seam and derived
-  codec bounds, including the Dash16..17 hold/Run0 handoff, without a global
-  tolerance increase. No contacts/install yet; canonical231 stays unchanged.
+  V3 source1b9be532 passes the complete342integer/1347quarter/3762hurt-row
+  audit, all7 geometric joins and derived per-vertex codec bounds with unchanged
+  strict local tolerances; maximum visible vertex1.92140, sole.41314 and floor
+  -1.49778. Brake's equivalent Euler charts meet geometric/derived bounds;
+  native28-case constructor/no-tween prototype passes with explicit prospective
+  resource/cache boundaries. All98 source/98 packed contacts and342 complete
+  source frames/seven actual decoded timed GIFs were reviewed. Checkpoints
+  00b0e44/d42ea8d preserve executed helpers and evidence. Run reads too restrained,
+  so installation and full packed movies wait for bounded Run/Dash/Brake acting
+  refinement; three walks/Turn and all37 old Actions remain protected. V5 source
+  fbc44b57 fails DASH1.25 heel floor; V6 fixes that floor but fails DASH5 shin21
+  box by9.56native. Neither advances. V7 joint lift/pitch fit stops before save
+  on an initialization error; worker is correcting it. Keep all failed evidence,
+  no loosened geometry/physics/box gates. Canonical231 remains unchanged. Next:
+  complete same full audit, review21-frame Run movie, then matched family movies
+  and portable/native qualification. Root schedules all renders/encoding.
   No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
@@ -132,11 +131,19 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` next owns Scorpion special-air transition continuity, refilled
-  after the qualified51-clip air checkpoint. First measure real NSP/DSP air
-  entry/completion body loading; refine only confirmed neutral windup/recovery
-  seams, preserving active poses/events/physics and all52 old Actions. Keep
-  UpB's separate helpless family distinct. The completed air pass follows.
+- `/root/mundo` owns Scorpion special-air transition continuity, refilled
+  after qualified c562c9b. Actual four-case native entry/completion/cleanup proof
+  passes65.5s, measuring357.303native neutral cuts. Saved b9144685 duplicates
+  two Actions, preserving52 originals/51 old reexports/all161 canonical inputs.
+  Complete149/113 active quarter samples remain exact; only neutral windup/final
+  recovery change. Strict106-pose/741-face proof passes maxvertex1.51155 and
+  allfour packed neutral joins exactly0. All60 contacts,106 source+106 packed
+  frames and four actual decoded GIF boards are reviewed and accepted. Source
+  checkpoint saves six executed helpers and validation. Next minimal162-file
+  layer: exactly five overlays/one proof,156 old RAW/49 other BIN exact; explicit
+  retained old subject validation plus independent new current checks. No stage,
+  install or new ROM yet. UpB helpless family remains separate. No descendants.
+  The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the
   current149files/41clips/42Actions and every native-root/physics contract;

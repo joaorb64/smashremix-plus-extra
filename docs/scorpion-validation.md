@@ -1,5 +1,60 @@
 # Scorpion actual MK4 source replacement validation
 
+## Special-air neutral continuity — reviewed, uninstalled source study
+
+Qualified c562c9b remains canonical:161 RAW files/51 native clips/52 Actions,
+source728736e1 and capture062252-741749. The next bounded pass changes no inputs,
+runtime, physics, weapon geometry/tuning, audio, source body or profile.
+
+Read-only `special-air-continuity-20261127/native-entry-exit-v1.json` passes
+all four actual captured controls in65.5s. Natural spear57 and flame49 clock
+rows confirm immediate357.303001017native worst-vertex changes at both entry
+and completion versus the owned Fall family. Actual native NEWstatus then
+registered cleanup/clear,25-body load/play, Fall/FallAerial selection and two
+Root2 interruptions execute. Weapon pools explicitly return exhaustedNULL after
+actual hand/mouth transforms; attempt clocks stay12 and12/18/24. This is not
+an arbitrary mid-backflip blending or live-rendering claim. Receipt SHA-256:
+`43122dd34d46832b799b90e7ae59d8b6ad09a984c12fe7a9891fcf78475490dd`.
+
+Saved/read-back candidate
+`artifacts/scorpion/special-air-continuity-20261127/source-v1/scorpion-special-air.blend`
+has SHA-256
+`b91446857ef0d7b307c73daefdf2d119d04acb6acdbbf1cb40b0b6ed36bb46a0`.
+It adds two duplicated continuity Actions while preserving all52 original Actions,
+all51 original-Action native reexports and all161 canonical inputs. Only the
+new NSP windup0–6/final return45–56 and DSP windup0–7/final return37–48 differ.
+Their complete active source matrices and packed channels remain exactly equal:
+149 spear and113 flame quarter-frame samples, zero error. Durations, original
+markers, cast12/retract28 and breath12/18/24 poses remain pinned. Complete neutral
+endpoint basis matrices meet unchanged NAIR0 within1.1921e-7. The USP helpless
+family is deliberately separate.
+
+The strict saved-source/native audit passes all106 poses and all741 attributed
+faces. Maximum actual source/native vertex error is1.511547988 native units
+under the unchanged per-vertex operator/translation/quantization bound; rigid
+source error is0.000135487 and fixed-link packing is0.125038147. All four neutral
+joins now have exactly0 native vertex difference (source0.000134753), replacing
+the measured357.303001017 cuts. All30 native hand/mouth attachment comparisons
+at cast/retract/emission clocks, both facings and optional Size are unchanged.
+No global vertex tolerance was added; airborne local minima are reported without
+a false stage-floor assertion. Receipt: `source-v1/audit-v1/source-native-special-air-audit.json`.
+
+The coordinator reviewed all15 fitted front/15 side source contacts and all30
+actual packed contacts. Fixed whole-family cameras retain40px margins; texture
+identity, silhouette, grip and neutral/active transitions pass. All106 source
+and106 packed full frames and all four actual decoded GIF boards are accepted.
+`source-v1/timed-review-v1/timed-preview-review.json` pins the raw manifests,
+images, native1x rate and one terminal GAME tick:57/49 ticks,950/820ms after
+centisecond quantization. `source-v1/decoded-review-v1` retains the actual decoded
+boards. Reviewed packed previews: [air spear](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-nsp_air-packed.gif)
+and [air flame](../artifacts/scorpion/special-air-continuity-20261127/source-v1/timed-review-v1/scorpion-dsp_air-packed.gif).
+
+Candidate b9144685 is accepted for this bounded source pass. Minimal matched
+integration is next: exactly five declared overlays plus one continuity proof,
+156 prior RAW files and49 other native clips preserved. Current canonical still
+contains qualified c562c9b; no continuity files are installed and no fresh
+continuity ROM is claimed. Live gameplay remains unverified.
+
 ## Current qualified air-motion candidate
 
 Canonical contains the matched161-file/51-clip/52-Action air group, installed
