@@ -57,27 +57,19 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` owns Scorpion's eight-motion pass: Idle, three Walks, Dash,
-  Run, Brake and Turn. Source23e998ed adds eightActions/42total; all34oldActions,
-  33oldclips/139files exact. All80front/side contacts inspected. Combined
-  audit/fullsource+packed review-v1 passed under one lease, step2timing.
-  All324 source+324 packedframes/16GIFs reviewed; maxsource/native1.470742,
-  support.516617/floor-.773988, carry0 and alloldinputs exact. Candidate stays
-  UNINSTALLED: firstRunstride too small; measured run/world-rate refinement
-  follows sourcecheckpoint `bd6d795`. Nativewalk/Turn preflight passes72phase/
-  26eventrows. Runworldv2 executes actual25nodeplayback/20tickloop/nativephysics/
-  positionstores: actualrun_speed75 (earlier65guesswrong),1500units/cycle and
-  ~645stancefootslip. All42nativecalls terminate in6710..21153instructions;
-  first12000instructionbudget was too small, preserved firsthelper/failure.
-  IsolatedRUNv2 will retain other7Actions/BINsexact. Actualoldnativeheap10784 <newIdlealigned
-  16304; finalmatchedcapture must provefreshcomputedallocation.
-  Initial wrongnativeIDs/reachphase/cameraupdate/Actionname/26versus25header
-  fixture failures and helpers retained. No motion installation yet.
-  Preserve33 native clips/34 source Actions, all139 qualified inputs, actual MK4
-  body/profile/voice, all mechanics and native clocks/physics. Source-only first;
-  compare real inherited endpoints and retain owned neutral joins. RunTurn's
-  TransN and backwards jumps' XRotN require separate later handling, not a blind
-  ordinary-tree replacement. Parent handles shared edits/heavy jobs/commits.
+- `/root/mundo` owns Scorpion's eight-motion pass. Reviewed RUNv3 source
+  e3d80a11 corrects the short v1 stride using measured native75/tick physics.
+  All618 source/native poses pass; source stance slip.00008644/packed.483553
+  native versus v1~645.36 contacts,42 raw frames and two330ms GIFs reviewed.
+  Other41 Actions/seven study clips and all139 installed inputs stay exact.
+  Failed world-fixed arm targets and raw knee-pole Euler winding are preserved;
+  the measured perpendicular knee plane closes the packed loop naturally and
+  passes81 quarter-tick samples. Source/packed world movement remains a bounded
+  offline reconstruction, not live gameplay. Current package stays at33 clips.
+  Next: bounded DASH-only join at actual native Run transition16..17, including
+  blend behavior; preserve RUN and other six study clips. Then strict matched
+  installation/capture must prove new Idle's16304-byte allocation (old10784).
+  RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34
   Actions, source215b722f, all32 prior clips/body/profile/voice exact. Original
   48-byte TransN6c0cc2f4 and40-tick carry remain exact; native mixed tree[1,4..28]

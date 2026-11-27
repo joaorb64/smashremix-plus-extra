@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Major ground motions — reviewed uninstalled v1; sprint refinement pending
+## Major ground motions — RUN v3 source/packed reviewed; uninstalled
 
 After dash checkpoint eb6b2c2, a separate source copy adds original Idle, three
 walks, Dash, Run, Brake and Turn. All33 native clips/34 old Actions/139 qualified
@@ -40,13 +40,83 @@ is added to judge rhythm. Source/packed correspond and the selected silhouette
 is intact. This does **not** accept v1 Run's movement quality: its guarded short
 steps read as a shuffle and need a measured sprint revision.
 
-Current RUN fore-aft excursions are about100native (.30m before default actor
-scale), versus the inherited65native/tick movement over20ticks (1300native per
-cycle before Size nuances). Actual native clock/rate/world-position execution
-and a stance-slip diagnostic are next before a v2 decision. Preserve v1, physics,
-clocks, codec/floor bounds and body; consider a wider swing, clear knees/arms
-and short stance/flight phases rather than certifying only pose validity.
-All source/native movies explicitly omit native world travel/Turn facing.
+`v1/native-walk-turn-v1.json` passes72 actual native walk phase cases and26
+Turn rows on the qualified dash ROM: native85/95/64-length division, multiplication
+and truncation preserve phase; the exact original16-byte Turn script flips
+facing/ground velocity once at tick4, including a repeat-callback control. Input
+providers and status/resource loading are declared boundaries. No new motion
+binding has been installed.
+
+`v1/native-run-world-v2.json` passes42 original Run parser/clock/physics/position
+rows, both facings. Actual source, captured processed main and ROM attributes all
+contain **75native/tick**, not the earlier65 assumption; there is no config
+run-speed override. Actual RunSetStatus selects rate1, the original25-node clip
+loops after20ticks, and native flat-plane position stores travel1500native per
+cycle. Each v1 ten-tick stance moves750native while its foot slides645.089/
+645.047native. This confirms the visual shuffle concern without changing physics.
+The first probe exhausted the inherited root-only12000-step budget; its frozen
+helper/log/receipt remain. The measured full25-node retry terminates all42 calls,
+6710–21153 ordinary instructions, under a finite120000-step cap with per-tick PC
+histograms/tails. Native16-bit parsing/playback and actual position integration
+execute; DObj/AObj construction, status/resource loading, cache refresh and terrain
+processing after the bounded position stores are explicit service boundaries.
+
+RUN-only v2 source construction is pending: two-tick contacts separated by lifted
+foot recovery, measured75-derived backstroke, stronger guarded arms/torso, exact
+neutral loop and all other41 Actions/seven reviewed motion BINs preserved. The
+first v2 author rejected9.683mm of R-arm target overreach at tick3 before saving;
+its helpers/logs are retained. A second world-fixed target attempt exceeded the
+explicit80mm correction cap before saving. The next desired hand path follows
+its actual torso/shoulder parent frame through compression/lean, with a reduced
+counter-pump and the same20mm reach reserve,80mm correction cap and5mm independent
+solve guard. Future cap errors include exact frame/side/requested target/shoulder/
+reach/correction. Actual source/native floor/codec and native-world contact proofs
+plus only the new RUN movies are still required. The shoulder-relative attempt
+passed reach/solve checks but native export rejected shin.R's packed loop before
+any candidate save; its partial v2 folder and source/logs remain. Read-only
+`v1/run-knee-winding-v1.json` identifies the raw IK pole's.46846/.47581m axial
+components: R's projected bend reverses (dot-.90567), ending in an alternate XYZ
+chart despite an equivalent endpoint matrix. Using only the measured baseline
+perpendicular bend keeps that sign positive (minimum.86924), closes every packed
+joint naturally, and reduces maximum quarter-tick leg rotation from.677136 to
+.157261rad (also the near-loop maximum). Fresh RUN-only v3 author is queued with
+that plane, the unchanged foot path, exact loop identity and an independent.5rad
+quarter-tick bound; no last-frame unwinding or codec relaxation. That fresh author
+passed in17.3s: `v3/scorpion-motions.blend` SHA-256
+`e3d80a11594629deda267b0cbcfa01337c7baf0019f0eef612025756ad0ba03e`.
+All other41 Action fingerprints/seven reviewed motion BINs, old33 clips, actual
+source art/rig/IDs and canonical139 files survive saved readback. Refined RUN is
+3476bytes/20ticks, exact packed loop; its minimum reach reserve12.69293mm, maximum
+explicit guarded-hand fit66.56731mm within80mm, and actual quarter/near-loop leg
+rotation.157261rad within.5rad. V1 source/evidence remain unchanged. New actual
+floor/parity/native-world contact audit also passes at
+`v3/audit-v1/source-native-motion-audit.json`: all618 integer poses, maximum actual
+source/native vertex error1.470742native, support.516617native, floor-1.004374native,
+body carry0 and fixed links.125native, with every prior codec/floor bound retained.
+Twelve contact rows overlay the actual native world trace: each new two-tick
+stance travels150native while evaluated source foot-cloud slip is at most
+.00008644native and packed slip.483553native, within its independently derived
+existing codec error bounds. The old ten-tick stance slipped about645native.
+
+Root reviewed all36 new source/packed front/side contact PNGs and all42 full RUN
+source/packed side PNGs, plus both actual encoded GIFs; source/packed correspond,
+stronger stride/recovery and stable knees are accepted for this source study.
+`v3/run-review-v1/source-run.gif` and `packed-run.gif` show20 visible ticks over
+330ms (the20-tick/60Hz loop rounded only to GIF10ms units); duplicate endpoint20
+is omitted, with all21 raw frames retained. `review.json` pins unchanged raw
+manifests/scene/eight BINs and bridges the other seven exact Action/native/art/rig
+identities to their14 already reviewed v1 GIFs. Read-only encoding launched no
+Blender. The fresh-directory reproducer remains separate from this reused-frame
+assembly; neither changes the source. Native world travel/Turn facing remain
+explicitly omitted from these actor-only previews.
+
+None of the8 motions is installed. A bounded DASH-only follow-up must inspect
+the actual native Dash-to-Run transition at attr+0x70=16, interval16..17, before
+matched integration. Current DASH16 and RUN0 raw same-position pose deltas are
+61.50/61.14native at the foot pivots and96.51native at the worst body point;
+these are **not** yet a live-snap claim because native status-path blend behavior
+must first be traced. RUN v3 and the other six study clips remain protected.
+The40-tick C0 attack/TransN and all canonical139 files stay separate and exact.
 
 `v1/native-inherited-heap.json` passes the actual98-fighter native scan/setup/
 allocation on the qualified dash ROM:10784bytes for flags2/1/3. New Idle is

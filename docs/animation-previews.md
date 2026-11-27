@@ -32,6 +32,12 @@ small for the intended running read and is being refined before installation.
 Native allocation must also be recaptured for the larger idle resource; the
 old10784-byte heap does not establish capacity for the16304-byte proposal.
 The installed dash candidate below remains current.
+The later reviewed RUN-only revision has a
+[new source loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/source-run.gif)
+and [new packed loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/packed-run.gif).
+All36 contacts/42 raw frames and both330ms GIFs are reviewed. Measured packed
+stance slip drops to.484native; the other seven study motions remain exact.
+This revision remains uninstalled while the real dash-to-run join is refined.
 
 The installed [dash forearm/palm source movie](../artifacts/scorpion/dash-20261127/v1/dash-attack-source-side.gif)
 preserves all32 prior native clips and the original40-tick TransN root script.

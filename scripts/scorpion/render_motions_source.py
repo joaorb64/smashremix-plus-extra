@@ -56,7 +56,7 @@ def main():
         args.output_dir.parent.mkdir(parents=True,exist_ok=True);args.output_dir.with_name(args.output_dir.name+'-projection-failed.json').write_text(json.dumps(projection_evidence,indent=2)+'\n');raise ValueError('Whole evaluated motion family/source frame cropped: '+str(projection_evidence))
     args.output_dir.mkdir(parents=True);(args.output_dir/'projection-evidence.json').write_text(json.dumps(projection_evidence,indent=2)+'\n');records=[]
     for slot in slots:
-        end=MOTIONS[slot]['duration'];ticks=sorted({0,end//4,end//2,end*3//4,end})if args.contacts else sorted(set(range(0,end+1,args.step))|{end,*markers(slot).values()})
+        end=MOTIONS[slot]['duration'];phase_ticks=report['animation_reports'][slot]['markers'].values();ticks=sorted({0,end//4,end//2,end*3//4,end,*phase_ticks})if args.contacts else sorted(set(range(0,end+1,args.step))|{end,*phase_ticks})
         for tick in ticks:
             pose(slot,tick);path=(args.output_dir/f'{slot.lower()}-{tick:03}.png').resolve();scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);records.append(dict(frame=tick,sequence_tick=tick,action=slot,slot=slot,source_frame=tick,image=str(path),sha256=sha(path)))
     if sha(source)!=source_hash:raise ValueError('Read-only preview changed source')
