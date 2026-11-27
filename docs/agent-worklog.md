@@ -9,25 +9,14 @@ the parent owns shared notes, review, heavy jobs and commits. Serialize heavy
 jobs with scripts/heavy_resource.py (two threads/below-normal); existing build
 wrappers own their lease and must never be nested. The user runs gameplay.
 
-- `/root/gengar` owns Scorpion grabs/throws. Source checkpoint d4f9df0 and
-  source ad1ec124 preserve all 29 prior Actions/28 clips/body/profile/voice.
-  All 40 source contacts, 46 packed frames/four GIFs and direct741-face proof
-  are reviewed. Native 55-output/80-reference/32-clip set is installed. Fresh
-  capture `20261127-000010-172984` ROM d14018ef passes all 52 prior native cases,
-  34 resources/32 bindings, voice/boot and 30 data checks. The 13 new grab cases
-  initially had fixture-only naming/owner omissions; after correction12 pass.
-  Last assertion incorrectly required hidden29 after native Idle unload. Current
-  fixture5b310956 derives residency from compiled flags and strengthens actual
-  create/eject/private-cache cleanup controls; retry is running. Earlier fixtures,
-  summaries and logs are preserved. Actual right16 supplies grip position;
-  genuine29 supplies upright orientation through a private1.5KB cache. Full60
-  prototype samples pass <=0.000063native error, up-axis1.0, with native Euler/
-  victim physics. Original29 matrix construction remains explicit boundary.
-  A8 sentinel3FE holds terminal Pull; no invented Wait clip. Canonical-only
-  grab export passes13.8sec; exact output comparison remains. Keep local
-  scripts/scorpion/runtime drafts untracked. Next clear inventory is saved at
-  artifacts/scorpion/next-pass-20261126: dash, major motion and presentation.
-- `/root/mundo` has completed Sub-Zero combat and is being refilled into grabs.
+- `/root/gengar` owns Skellington curled-hill feasibility refinement after
+  Scorpion checkpoint bbaff28. Preserve97canonical files/65originalActions and
+  the working fighter; fresh ignored study only. Fix measured steep-crest foot
+  residual/penetration, review60tick staging/native camera/saved facing and
+  separate prop residency. Source/native/render gates before any installation.
+  See current ENTRANCE_STUDY.md and v2 source572bc96e; canonical9da84acf exact.
+  Parent owns shared notes, heavy jobs, review and commits. No descendants.
+- `/root/mundo` owns Sub-Zero grabs/throws after combat checkpoint e77e9d5.
   Source checkpoint228d8ec, candidate392b7e6c preserves39 prior files/16Actions/
   16clips/body/profile/ice/Slide/recovery. All15 full GIFs/frame sheets/encoded
   GIFs,32 source and32 packed views are accepted. Native7776 source/cloud rows
@@ -36,10 +25,14 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   Fresh capture `20261127-000430-899401` passes54 unique checks (17data/37native),
   34resources/31clips/35bindings, Freeze/32diffuse/bodyHUD/boot. ROMa94c238e,
   fighter4D, CRC003634A0/46856538; root raw-input/runtime/fixture identity passes.
-  Canonical-only000742 repeats ALL56 RAW files exactly. Matched checkpoint now,
+  Canonical-only000742 repeats ALL56 RAW files exactly. Matched checkpoint e77e9d5 is saved,
   then immediately execute saved native-grab proposal; unbound grab_data was
   excluded from combat commit. Preserve all56 files/31Actions/31clips during
   that pass; apply genuine29/right16 orientation and owner-token lessons.
+  Grab sourcev1 stopped beforeSave on argparse/list shadowing; no canonical
+  writes. Narrow variable fix givesv2 f3fb2083, saved/reloaded35Actions with
+  all31oldActions/31BINs/56files exact. Root is rendering8front+8sidecontacts;
+  full4GIFs/native35clip matched stage and nativeownership/anchor gates follow.
 - DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
   56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
   remains queued. The separate Cú visual task returned ownership at a90c94b.
@@ -49,7 +42,16 @@ wrappers own their lease and must never be nested. The user runs gameplay.
 
 ## Latest stable checkpoints
 
-- **Sub-Zero combat (checkpoint now):** three forward-smash heights/up/down,
+- **Scorpion native grabs `bbaff28`:** four finite reach/pull/F+B throw motions,
+  32clips; prior28/body/profile/voice exact. All source/packed/full four GIFs
+  reviewed. Capture000010-172984 passes65native+30data=95unique,34resources/
+  32bindings/voice/boot; original29 upright cache uses actual right16 point.
+  ROM SHA d14018ef8101e01a7675f6ec1ab73ffe23059a296fa0e624308021fbc5d4a6b9,
+  fighter0x4D, CRCFF49106E/A34D22B2. Entire1.5KB cache lies inside actual bootDMA
+  below native heap. Canonical-only51nonmetadata+80references RAW exact; exact
+  semantic proof covers four JSON metadata differences, never installed over
+  qualified inputs. [Validation](scorpion-validation.md) records each fixture.
+- **Sub-Zero combat `e77e9d5`:** three forward-smash heights/up/down,
   five physical aerials/five finite landings,31clips; old16/body/rig/profile/
   runtime exact. All15 full GIFs/32source+32packed views accepted. Capture000430
   passes54 unique checks (17data/37native),34resources/35bindings, Freeze/32tiles/

@@ -39,7 +39,10 @@ may proceed in parallel while heavy programs take turns.
   five aerials and five landing motions are now installed with28 total clips.
   All52 captured callbacks,30 resources/28 bindings, native optional charge/
   landing, unchanged voice and boot/CRC pass. All13 new full GIFs reviewed;
-  grabs/throws, remaining motion/presentation and manual gameplay follow.
+  Native grab/pull/forward+back throws now bring the owned set to32 clips.
+  All65 compiled checks plus30data,34resources/32bindings, unchanged voice and
+  boot/CRC pass. Source/packed/full four GIFs and portable native-byte proof
+  pass; dash attack, major motion/presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.
