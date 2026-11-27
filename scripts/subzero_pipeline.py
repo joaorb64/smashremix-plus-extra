@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import ADDED
+        return tuple(sorted(set(report['taunt_authoring']['baseline84_files']) | ADDED))
     if report.get('own_air_motions'):
         from scripts.subzero.air_stage import ADDED
         return tuple(sorted(set(report['air_authoring']['baseline72_files']) | ADDED))
@@ -54,6 +57,9 @@ def validate(staged):
     for name,entry in report['files'].items():
         p=staged/name
         if not p.is_file()or len(p.read_bytes())!=entry['bytes']or digest(p)!=entry['sha256']:raise ValueError('Staged Sub-Zero hash mismatch: '+name)
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import outer_guard
+        outer_guard(staged, report)
     if report.get('own_air_motions'):
         from scripts.subzero.air_stage import outer_guard
         outer_guard(staged, report)
@@ -113,8 +119,36 @@ def install(staged,package):
     return report
 
 
+def taunt_preflight(args):
+    """Full current87 guard precedes any external authoring or Blender launch."""
+    manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
+    legacy = args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence
+    if manifest.get('own_taunt'):
+        from scripts.subzero.taunt_stage import outer_guard
+        outer_guard(PACKAGE)
+        if legacy or args.source_candidate or args.taunt_evidence:
+            raise ValueError('Installed taunt export is canonical-only; external authoring/source/evidence/runtime overrides are disabled')
+        return True
+    if args.taunt_evidence:
+        from scripts.subzero.taunt_stage import proof_guard, SOURCE, BASELINE_MANIFEST
+        if legacy or args.source_candidate is None:
+            raise ValueError('First taunt stage selects only reviewed source plus exact evidence')
+        proof = json.loads(args.taunt_evidence.read_text(encoding='utf-8'))
+        prior, author = proof_guard(proof)
+        if digest(args.source_candidate) != SOURCE or digest(PACKAGE / 'export-manifest.json') != BASELINE_MANIFEST or any(digest(PACKAGE / n) != h for n, h in author['baseline84_files'].items()):
+            raise ValueError('First taunt stage requires exact accepted source and all qualified84 RAW inputs')
+        return True
+    if args.source_candidate and args.source_candidate.is_file():
+        from scripts.subzero.taunt_data import SOURCE
+        if digest(args.source_candidate) == SOURCE:
+            raise ValueError('First reviewed taunt source requires its explicit accepted evidence')
+    return False
+
+
 def air_preflight(args):
     """Reject installed authoring overrides before donor extraction/Blender."""
+    if taunt_preflight(args):
+        return
     manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
     legacy = (args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit)
     if manifest.get('own_air_motions'):
@@ -149,6 +183,7 @@ def main():
     ap.add_argument('--grab-runtime',type=Path,help='Explicit reviewed draft for first native grab stage; routine default is canonical only')
     ap.add_argument('--motion-audit',type=Path,help='Exact reviewed saved-source audit for the first motion stage; routine repeat uses installed evidence')
     ap.add_argument('--air-evidence',type=Path,help='Complete reviewed air evidence for the first stage; installed repeat uses canonical embedded proof only')
+    ap.add_argument('--taunt-evidence',type=Path,help='Reviewed first taunt proof; routine repeat uses canonical embedded evidence only')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
@@ -157,7 +192,7 @@ def main():
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     air_preflight(args)
     if args.install_staged:
-        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence:raise ValueError('Choose stage export or install')
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
@@ -193,7 +228,8 @@ def main():
                    '--python',str(ROOT/'scripts/subzero/export_package.py'),'--','--donor-dir',str(donor),
                    '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else []),
                    *(['--motion-audit',str(args.motion_audit.resolve())]if args.motion_audit else []),
-                   *(['--air-evidence',str(args.air_evidence.resolve())]if args.air_evidence else [])])
+                   *(['--air-evidence',str(args.air_evidence.resolve())]if args.air_evidence else []),
+                   *(['--taunt-evidence',str(args.taunt_evidence.resolve())]if args.taunt_evidence else [])])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
     report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,

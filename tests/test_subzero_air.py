@@ -51,7 +51,12 @@ class SubZeroAirDataTests(unittest.TestCase):
 
     def test_complete84_current_source53_and_explicit_prior72_are_independently_valid(self):
         proof, previous = outer_guard(PACKAGE)
-        current = read(PACKAGE / 'export-manifest.json')
+        actual_current = read(PACKAGE / 'export-manifest.json')
+        current = actual_current
+        if actual_current.get('own_taunt'):
+            from scripts.subzero.taunt_stage import prior_subject as prior84_subject
+            current = prior84_subject(PACKAGE)
+            current['files'].pop('export-manifest.json')
         self.assertEqual((len(current['files']) + 1, len(current['animations'])), (84, 53))
         self.assertEqual((len(previous['files']) + 1, len(previous['animations'])), (72, 43))
         historical = prior_subject(PACKAGE)
@@ -64,10 +69,10 @@ class SubZeroAirDataTests(unittest.TestCase):
         # report in a temporary managed stage, then exercise the public validator.
         with tempfile.TemporaryDirectory() as folder:
             stage = self.clone(folder)
-            report = copy.deepcopy(current)
+            report = copy.deepcopy(actual_current)
             report['files']['export-manifest.json'] = dict(bytes=(stage / 'export-manifest.json').stat().st_size, sha256=sha(stage / 'export-manifest.json'))
             (stage / 'report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-            self.assertEqual(len(pipeline.validate(stage)['files']), 84)
+            self.assertEqual(len(pipeline.validate(stage)['files']), 87 if actual_current.get('own_taunt') else 84)
 
     def test_rehashed_ordinary_and_hidden_native_payload_changes_are_rejected(self):
         for slot in ('JUMP_F', 'AIR_JUMP_B'):
@@ -80,7 +85,7 @@ class SubZeroAirDataTests(unittest.TestCase):
                 data[offset] ^= 1
                 (stage / name).write_bytes(data)
                 self.rehash(stage, name)
-                with self.assertRaisesRegex(ValueError, 'current reviewed air channels'):
+                with self.assertRaisesRegex(ValueError, 'protected prior80 RAW' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'current reviewed air channels'):
                     outer_guard(stage)
 
     def test_rehashed_parameter_main_and_old_runtime_bytes_are_rejected(self):
@@ -125,7 +130,7 @@ class SubZeroAirDataTests(unittest.TestCase):
                 manifest = read(stage / 'export-manifest.json')
                 manifest['files'].pop(name)
                 (stage / 'export-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-                with self.assertRaisesRegex(ValueError, 'exact84-file air ledger'):
+                with self.assertRaisesRegex(ValueError, 'actual87/new source/taunt ledger' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'exact84-file air ledger'):
                     outer_guard(stage)
 
     def test_public_installed_cli_rejects_all_authoring_overrides_before_any_launch(self):

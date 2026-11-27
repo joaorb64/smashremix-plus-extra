@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Fifty-three owned clips; original physical ninja ground/air acting, measured native clocks/root spans/callbacks/events/physics retained; all original43 clips, blue MK4 body/Freeze/voice preserved; live gameplay acceptance pending.",
+  "_status": "Fifty-four owned clips; original quiet closed-fist challenge, native60 duration/cancel, no donor taunt voice/hand swaps; original53/blue MK4/Freeze/physics preserved; live gameplay acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -211,5 +211,43 @@
   "LANDING_HEAVY": {
     "action": "SUBZERO_AIR_MOTION_LANDING_HEAVY",
     "loop": false
+  },
+  "TAUNT": {
+    "action": "SUBZERO_TAUNT_COLD_CHALLENGE",
+    "loop": false,
+    "native_actions": [
+      189
+    ],
+    "native_flags": 1,
+    "native_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "native_duration": 60,
+    "original_quiet_acting": true,
+    "no_recording_or_new_ice_effect": true
   }
 }

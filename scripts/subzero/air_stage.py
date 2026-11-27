@@ -147,6 +147,14 @@ def outer_guard(package, report=None):
     """Validate current physical84 files before exposing any historical subject."""
     package = Path(package)
     manifest = json.loads((package / 'export-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_taunt'):
+        from scripts.subzero.taunt_stage import outer_guard as taunt_guard
+        taunt_guard(package, report)
+        # Current87 physical bytes are validated first. Only the exact protected
+        # embedded air proof supplies the historical72 metadata below.
+        proof = json.loads((package / 'air-source.json').read_text(encoding='utf-8'))
+        prior, author, reference = proof_guard(proof)
+        return proof, prior
     proof = json.loads((package / 'air-source.json').read_text(encoding='utf-8'))
     prior, author, reference = proof_guard(proof)
     baseline = author['baseline72_files']

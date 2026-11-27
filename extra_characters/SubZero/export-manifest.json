@@ -3,7 +3,7 @@
   "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
   "signature_ice_shot": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc",
+  "source_blend_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
   "model": {
     "triangles": 741,
     "joints_with_geometry": [
@@ -2229,6 +2229,52 @@
         [
           "IDLE_JOIN",
           11
+        ]
+      ]
+    },
+    "TAUNT": {
+      "action": "SUBZERO_TAUNT_COLD_CHALLENGE",
+      "report": {
+        "action": "SUBZERO_TAUNT_COLD_CHALLENGE",
+        "source_start": 0.0,
+        "source_end": 60.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 60,
+        "source_duration_ticks": 60.0,
+        "retimed": false,
+        "samples": 61,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1936,
+        "sha256": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "COLD_FOCUS",
+          12
+        ],
+        [
+          "CHALLENGE",
+          24
+        ],
+        [
+          "DRAW_BACK",
+          38
+        ],
+        [
+          "NEUTRAL",
+          54
+        ],
+        [
+          "NATIVE_FLAG",
+          60
         ]
       ]
     }
@@ -13151,7 +13197,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-full-original-air-motions-v1",
+  "schema": "subzero-original-quiet-taunt-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108131,8 +108177,8 @@
       "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
     },
     "animation_sources.json": {
-      "bytes": 4260,
-      "sha256": "aa816d8a4d786a6d3daf1e53bb524e1aabfaec98afddc63f9dc3d2c100a1a285"
+      "bytes": 4754,
+      "sha256": "4cec9de5a0ef25858408a777380a4e1cf9b7fa1fb197f6744d4789da6e6301cc"
     },
     "animations/AIR_JUMP_B.bin": {
       "bytes": 3724,
@@ -108302,6 +108348,10 @@
       "bytes": 4720,
       "sha256": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0"
     },
+    "animations/TAUNT.bin": {
+      "bytes": 1936,
+      "sha256": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4"
+    },
     "animations/THROW_B.bin": {
       "bytes": 4088,
       "sha256": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53"
@@ -108383,8 +108433,8 @@
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
     },
     "main.asm": {
-      "bytes": 1104,
-      "sha256": "837572f381103c006a0cd85ebdb419233bcca378b754a584aaa935854b4a57e4"
+      "bytes": 1131,
+      "sha256": "186107fa9230d8cf59b3d542c93a5619eb224d6a3c0983fd05e80dce72176c9f"
     },
     "main.bin": {
       "bytes": 2004,
@@ -108423,8 +108473,16 @@
       "sha256": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31"
     },
     "subzero.blend": {
-      "bytes": 9091451,
-      "sha256": "28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc"
+      "bytes": 11291178,
+      "sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd"
+    },
+    "taunt-source.json": {
+      "bytes": 6763322,
+      "sha256": "36453a1c9e91e518fe6a4bfff93a5d9db5b96ae9b7ecc78dbfd9484f7d59022a"
+    },
+    "taunt_data.asm": {
+      "bytes": 386,
+      "sha256": "79ac50b348a5d75c5b4ed31915ae7a41afc58002422f08f20d93f191a82281da"
     }
   },
   "own_air_motions": true,
@@ -130297,5 +130355,2228 @@
     "main.asm",
     "subzero.blend"
   ],
-  "original72_preserved_except_declared_source_and_bindings": true
+  "original72_preserved_except_declared_source_and_bindings": true,
+  "own_taunt": true,
+  "taunt_authoring": {
+    "baseline_source_sha256": "28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc",
+    "baseline84_files": {
+      "animations/LANDING_NAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "export-manifest.json": "c86a6704f1ee6843f7ae7f5a6f7686ea04571a20fc826cd9d70d7e62558d1fce",
+      "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/USMASH.bin": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "animations/LANDING_DAIR.bin": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "animations/WALK_SLOW.bin": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37",
+      "animations/DASH.bin": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+      "animations/UAIR.bin": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "combat_data.asm": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78",
+      "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "grabs_data.asm": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908",
+      "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+      "animations/JUMP_SQUAT.bin": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff",
+      "animations/BAIR.bin": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "animations/RUN_BRAKE.bin": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+      "main.asm": "837572f381103c006a0cd85ebdb419233bcca378b754a584aaa935854b4a57e4",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "animations/FAIR.bin": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "animations/GRAB.bin": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/WALK_FAST.bin": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556",
+      "animations/FSMASH_LOW.bin": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "SubZeroCombat.asm": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/RUN.bin": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8",
+      "animations/FALL.bin": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241",
+      "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "animations/DASH_ATTACK.bin": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+      "animations/LANDING_LIGHT.bin": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5",
+      "air-source.json": "6b95d09fe220c0d70dea1091148fc3053c0dfe6f0844e401ad28a0f532d62737",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "animations/AIR_JUMP_B.bin": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe",
+      "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "animations/WALK_MEDIUM.bin": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718",
+      "animations/JUMP_F.bin": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2",
+      "animations/LANDING_BAIR.bin": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "animations/JUMP_B.bin": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+      "falcon_runtime.asm": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6",
+      "animations/TURN.bin": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf",
+      "animations/GRAB_PULL.bin": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "subzero.blend": "28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc",
+      "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "animations/THROW_B.bin": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "air_data.asm": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5",
+      "animations/THROW_F.bin": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "animations/FSMASH.bin": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "animations/LANDING_HEAVY.bin": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7",
+      "animations/NAIR.bin": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "animations/FALL_AERIAL.bin": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21",
+      "animations/DAIR.bin": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "animation_sources.json": "aa816d8a4d786a6d3daf1e53bb524e1aabfaec98afddc63f9dc3d2c100a1a285",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/FSMASH_HIGH.bin": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "SubZeroGrabs.asm": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82",
+      "animations/RUN_TURN.bin": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507",
+      "animations/DSMASH.bin": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "animations/LANDING_UAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "motions_data.asm": "4901434207530ed82efc37abdfd82144673e32d06efc37090b3a537411ce6e0e",
+      "animations/LANDING_FAIR.bin": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "animations/AIR_JUMP_F.bin": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0",
+      "dash_data.asm": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b"
+    },
+    "native_reference_path": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\subzero\\presentation-next-20261127\\native-taunt-reference-v1.json",
+    "native_reference_sha256": "512d69d82e63b60575037440d84af7e44ac285663557a280d414248e933b6225",
+    "qualified_capture": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\subzero\\builds\\20261127-192143-893682",
+    "qualified_rom_sha256": "966fe5a6ca7ee19f29dd2925fac180d7361c2ce3abe2175edf694f21d80ec284",
+    "original_source_contract_sha256": "ceeb028140f3d17eb5d67381e78a84d5548e49122fd1f64106efba2b75a104e3",
+    "original53_pose_markers": {
+      "SUBZERO_AIR_MOTION_AIR_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          14
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_AIR_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          20
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          50
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_FALL": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "RESTRAINED_LAG",
+          4
+        ],
+        [
+          "END",
+          8
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_FALL_AERIAL": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "RESTRAINED_LAG",
+          4
+        ],
+        [
+          "LOOP",
+          8
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          16
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          40
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          14
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_SQUAT": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD",
+          3
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD_END",
+          4
+        ],
+        [
+          "UNUSED_RESOURCE_TAIL",
+          5
+        ],
+        [
+          "RESOURCE_END",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_LANDING_HEAVY": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_LANDING_LIGHT": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_RUN_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACE_FLAG",
+          19
+        ],
+        [
+          "RUN_HANDOFF",
+          28
+        ]
+      ],
+      "SUBZERO_BAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_DAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "SUBZERO_DASH": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_RUN_WINDOW",
+          16
+        ],
+        [
+          "END",
+          29
+        ]
+      ],
+      "SUBZERO_DASH_ATTACK": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "SHOULDER_CONTACT",
+          9
+        ],
+        [
+          "INHERITED_ROOT_END",
+          40
+        ]
+      ],
+      "SUBZERO_DSMASH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "HIT_2_ON",
+          24
+        ],
+        [
+          "HIT_2_OFF",
+          29
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ],
+      "SUBZERO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "KICK_CONTACT",
+          9
+        ]
+      ],
+      "SUBZERO_FAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "SUBZERO_FSMASH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_HIGH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_LOW": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_GRAB": [
+        [
+          "END",
+          24
+        ],
+        [
+          "SEARCH_ON",
+          7
+        ],
+        [
+          "SEARCH_OFF",
+          11
+        ]
+      ],
+      "SUBZERO_GRAB_PULL": [
+        [
+          "END",
+          14
+        ],
+        [
+          "HELD_TERMINAL_POSE",
+          14
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_AIR": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_GROUND": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_IDLE": [],
+      "SUBZERO_JAB_1": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          22
+        ],
+        [
+          "PUNCH_CONTACT",
+          4
+        ],
+        [
+          "COMBO_ON",
+          11
+        ]
+      ],
+      "SUBZERO_JAB_2": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "END",
+          28
+        ],
+        [
+          "PUNCH_CONTACT",
+          7
+        ]
+      ],
+      "SUBZERO_LANDING_BAIR": [
+        [
+          "END",
+          15
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          15
+        ]
+      ],
+      "SUBZERO_LANDING_DAIR": [
+        [
+          "END",
+          18
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          18
+        ]
+      ],
+      "SUBZERO_LANDING_FAIR": [
+        [
+          "END",
+          14
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          14
+        ]
+      ],
+      "SUBZERO_LANDING_NAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_LANDING_SPECIAL": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "SUBZERO_LANDING_UAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_NAIR": [
+        [
+          "END",
+          34
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_RUN": [
+        [
+          "LEFT_PLANT",
+          4
+        ],
+        [
+          "LEFT_TOE_OFF",
+          6
+        ],
+        [
+          "RIGHT_PLANT",
+          14
+        ],
+        [
+          "RIGHT_TOE_OFF",
+          16
+        ],
+        [
+          "LOOP",
+          20
+        ]
+      ],
+      "SUBZERO_RUN_BRAKE": [
+        [
+          "BRAKE",
+          0
+        ],
+        [
+          "SETTLE",
+          20
+        ],
+        [
+          "END",
+          30
+        ]
+      ],
+      "SUBZERO_SLIDE_AIR_WHIFF": [
+        [
+          "END",
+          20
+        ]
+      ],
+      "SUBZERO_SLIDE_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "BRAKE",
+          18
+        ]
+      ],
+      "SUBZERO_THROW_B": [
+        [
+          "END",
+          40
+        ],
+        [
+          "RELEASE",
+          18
+        ]
+      ],
+      "SUBZERO_THROW_F": [
+        [
+          "END",
+          36
+        ],
+        [
+          "RELEASE",
+          16
+        ]
+      ],
+      "SUBZERO_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACING_FLAG",
+          4
+        ],
+        [
+          "END",
+          12
+        ]
+      ],
+      "SUBZERO_UAIR": [
+        [
+          "END",
+          32
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_USMASH": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "CHARGE_READY",
+          7
+        ]
+      ],
+      "SUBZERO_USP_AIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_USP_GROUND": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "PUNCH_CONTACT",
+          11
+        ]
+      ],
+      "SUBZERO_WALK_FAST": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          16
+        ],
+        [
+          "LOOP",
+          64
+        ]
+      ],
+      "SUBZERO_WALK_MEDIUM": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          24
+        ],
+        [
+          "LOOP",
+          95
+        ]
+      ],
+      "SUBZERO_WALK_SLOW": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          21
+        ],
+        [
+          "LOOP",
+          85
+        ]
+      ]
+    },
+    "original53_native_clips": {
+      "IDLE": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "ICE_SHOT_GROUND": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "ICE_SHOT_AIR": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "SLIDE_GROUND": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "SLIDE_AIR_WHIFF": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "USP_GROUND": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "USP_AIR": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "FALL_SPECIAL": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "LANDING_SPECIAL": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "JAB_1": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "JAB_2": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "FTILT_HIGH": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "FTILT": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "FTILT_LOW": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "UTILT": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "DTILT": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "FSMASH_HIGH": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "FSMASH": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "FSMASH_LOW": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "USMASH": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "DSMASH": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "NAIR": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "FAIR": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "BAIR": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "UAIR": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "DAIR": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "LANDING_NAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_FAIR": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "LANDING_BAIR": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "LANDING_UAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_DAIR": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "GRAB": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "GRAB_PULL": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "THROW_F": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "THROW_B": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "DASH_ATTACK": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+      "WALK_SLOW": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37",
+      "WALK_MEDIUM": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718",
+      "WALK_FAST": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556",
+      "DASH": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+      "RUN": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8",
+      "RUN_BRAKE": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+      "TURN": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf",
+      "RUN_TURN": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507",
+      "JUMP_SQUAT": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff",
+      "JUMP_F": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2",
+      "JUMP_B": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d",
+      "AIR_JUMP_F": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0",
+      "AIR_JUMP_B": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe",
+      "FALL": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241",
+      "FALL_AERIAL": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21",
+      "LANDING_LIGHT": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5",
+      "LANDING_HEAVY": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7"
+    },
+    "retained_zero_user_ids": [],
+    "actions": {
+      "TAUNT": {
+        "action": "SUBZERO_TAUNT_COLD_CHALLENGE",
+        "report": {
+          "action": "SUBZERO_TAUNT_COLD_CHALLENGE",
+          "source_start": 0.0,
+          "source_end": 60.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 60,
+          "source_duration_ticks": 60.0,
+          "retimed": false,
+          "samples": 61,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 1936,
+          "sha256": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4",
+          "maximum_local_rotation_error_radians": 0.0013810679083690047,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "markers": {
+          "START": 0,
+          "COLD_FOCUS": 12,
+          "CHALLENGE": 24,
+          "DRAW_BACK": 38,
+          "NEUTRAL": 54,
+          "NATIVE_FLAG": 60
+        }
+      }
+    },
+    "acting_changes": [
+      "forearm.R",
+      "head",
+      "upper_arm.R"
+    ],
+    "source_pose_guards": [
+      {
+        "tick": 0,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 1,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.0193359375,
+        "forward_fold_weight": 0.023632812500000003,
+        "actual_hand_source_m": [
+          -0.41367894411087036,
+          0.04686544090509415,
+          0.9287427067756653
+        ],
+        "actual_hand_forward_of_chest_m": -0.006365440785884857,
+        "actual_hand_height_delta_chest_m": -0.5404433608055115,
+        "actual_reach_reserve_m": 0.00029510272979949015,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 2,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.0703125,
+        "forward_fold_weight": 0.0859375,
+        "actual_hand_source_m": [
+          -0.4110720455646515,
+          -0.015158519148826599,
+          0.9364238977432251
+        ],
+        "actual_hand_forward_of_chest_m": 0.05565851926803589,
+        "actual_hand_height_delta_chest_m": -0.5327621698379517,
+        "actual_reach_reserve_m": 0.0029134159679152782,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 3,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.1423828125,
+        "forward_fold_weight": 0.17402343750000002,
+        "actual_hand_source_m": [
+          -0.405135840177536,
+          -0.09738096594810486,
+          0.9600516557693481
+        ],
+        "actual_hand_forward_of_chest_m": 0.13788096606731415,
+        "actual_hand_height_delta_chest_m": -0.5091344118118286,
+        "actual_reach_reserve_m": 0.010792112059626158,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 4,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.225,
+        "forward_fold_weight": 0.275,
+        "actual_hand_source_m": [
+          -0.39578160643577576,
+          -0.1808663010597229,
+          1.002432107925415
+        ],
+        "actual_hand_forward_of_chest_m": 0.2213663011789322,
+        "actual_hand_height_delta_chest_m": -0.4667539596557617,
+        "actual_reach_reserve_m": 0.024946618283214206,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 5,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.3076171875,
+        "forward_fold_weight": 0.3759765625,
+        "actual_hand_source_m": [
+          -0.384566992521286,
+          -0.2505633533000946,
+          1.0570247173309326
+        ],
+        "actual_hand_forward_of_chest_m": 0.2910633683204651,
+        "actual_hand_height_delta_chest_m": -0.41216135025024414,
+        "actual_reach_reserve_m": 0.04350089299004256,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 6,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.37968750000000007,
+        "forward_fold_weight": 0.46406250000000004,
+        "actual_hand_source_m": [
+          -0.3739251494407654,
+          -0.2992607057094574,
+          1.1112736463546753
+        ],
+        "actual_hand_forward_of_chest_m": 0.3397607207298279,
+        "actual_hand_height_delta_chest_m": -0.35791242122650146,
+        "actual_reach_reserve_m": 0.062447731514646776,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 7,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.4306640625,
+        "forward_fold_weight": 0.5263671875,
+        "actual_hand_source_m": [
+          -0.3662002682685852,
+          -0.32688337564468384,
+          1.1518501043319702
+        ],
+        "actual_hand_forward_of_chest_m": 0.36738336086273193,
+        "actual_hand_height_delta_chest_m": -0.31733596324920654,
+        "actual_reach_reserve_m": 0.07702198584792863,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 8,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.45,
+        "forward_fold_weight": 0.55,
+        "actual_hand_source_m": [
+          -0.3632648289203644,
+          -0.33591923117637634,
+          1.1675108671188354
+        ],
+        "actual_hand_forward_of_chest_m": 0.3764192461967468,
+        "actual_hand_height_delta_chest_m": -0.3016752004623413,
+        "actual_reach_reserve_m": 0.08275056752135679,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 9,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.4736328125,
+        "forward_fold_weight": 0.5833333333333334,
+        "actual_hand_source_m": [
+          -0.3593147397041321,
+          -0.3464682102203369,
+          1.1891862154006958
+        ],
+        "actual_hand_forward_of_chest_m": 0.386968195438385,
+        "actual_hand_height_delta_chest_m": -0.27999985218048096,
+        "actual_reach_reserve_m": 0.09121803446859811,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 10,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.5359375,
+        "forward_fold_weight": 0.6666666666666667,
+        "actual_hand_source_m": [
+          -0.34945228695869446,
+          -0.36740151047706604,
+          1.243918776512146
+        ],
+        "actual_hand_forward_of_chest_m": 0.4079015254974365,
+        "actual_hand_height_delta_chest_m": -0.22526729106903076,
+        "actual_reach_reserve_m": 0.11294272058612498,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 11,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.6240234375,
+        "forward_fold_weight": 0.775,
+        "actual_hand_source_m": [
+          -0.33700719475746155,
+          -0.3839099407196045,
+          1.3142728805541992
+        ],
+        "actual_hand_forward_of_chest_m": 0.4244099259376526,
+        "actual_hand_height_delta_chest_m": -0.15491318702697754,
+        "actual_reach_reserve_m": 0.1414605149909416,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 12,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.7250000000000001,
+        "forward_fold_weight": 0.8833333333333333,
+        "actual_hand_source_m": [
+          -0.3252275586128235,
+          -0.3912016749382019,
+          1.3818979263305664
+        ],
+        "actual_hand_forward_of_chest_m": 0.43170166015625,
+        "actual_hand_height_delta_chest_m": -0.08728814125061035,
+        "actual_reach_reserve_m": 0.16834306693773493,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 13,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.8259765625,
+        "forward_fold_weight": 0.9666666666666667,
+        "actual_hand_source_m": [
+          -0.31632593274116516,
+          -0.39504924416542053,
+          1.4326229095458984
+        ],
+        "actual_hand_forward_of_chest_m": 0.435549259185791,
+        "actual_hand_height_delta_chest_m": -0.03656315803527832,
+        "actual_reach_reserve_m": 0.18471653502654395,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 14,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.9140625,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.31138479709625244,
+          -0.40480607748031616,
+          1.457726240158081
+        ],
+        "actual_hand_forward_of_chest_m": 0.44530606269836426,
+        "actual_hand_height_delta_chest_m": -0.011459827423095703,
+        "actual_reach_reserve_m": 0.18352645161606396,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 15,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.9763671875,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3091709315776825,
+          -0.4168625473976135,
+          1.4659438133239746
+        ],
+        "actual_hand_forward_of_chest_m": 0.4573625326156616,
+        "actual_hand_height_delta_chest_m": -0.0032422542572021484,
+        "actual_reach_reserve_m": 0.17429686804806033,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 16,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 17,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 18,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 19,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 20,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 21,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 22,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 23,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 24,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 25,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 26,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 27,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 28,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 29,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 30,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 1.0,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3083150386810303,
+          -0.4213452935218811,
+          1.4691860675811768
+        ],
+        "actual_hand_forward_of_chest_m": 0.4618452787399292,
+        "actual_hand_height_delta_chest_m": 0.0,
+        "actual_reach_reserve_m": 0.1708488102628939,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 31,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.9916,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3086202144622803,
+          -0.4197578430175781,
+          1.468025803565979
+        ],
+        "actual_hand_forward_of_chest_m": 0.4602578282356262,
+        "actual_hand_height_delta_chest_m": -0.001160264015197754,
+        "actual_reach_reserve_m": 0.17207104446555677,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 32,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.9688,
+        "forward_fold_weight": 1.0,
+        "actual_hand_source_m": [
+          -0.3094431161880493,
+          -0.4154165983200073,
+          1.4649200439453125
+        ],
+        "actual_hand_forward_of_chest_m": 0.4559165835380554,
+        "actual_hand_height_delta_chest_m": -0.004266023635864258,
+        "actual_reach_reserve_m": 0.17540709866326576,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 33,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.9352,
+        "forward_fold_weight": 0.99140625,
+        "actual_hand_source_m": [
+          -0.311090350151062,
+          -0.4109348654747009,
+          1.4569700956344604
+        ],
+        "actual_hand_forward_of_chest_m": 0.451434850692749,
+        "actual_hand_height_delta_chest_m": -0.012215971946716309,
+        "actual_reach_reserve_m": 0.17745061389402417,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 34,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.8944,
+        "forward_fold_weight": 0.96875,
+        "actual_hand_source_m": [
+          -0.31377822160720825,
+          -0.4081099033355713,
+          1.4421985149383545
+        ],
+        "actual_hand_forward_of_chest_m": 0.4486098885536194,
+        "actual_hand_height_delta_chest_m": -0.026987552642822266,
+        "actual_reach_reserve_m": 0.17561261989480415,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 35,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.85,
+        "forward_fold_weight": 0.93671875,
+        "actual_hand_source_m": [
+          -0.3172295391559601,
+          -0.40618979930877686,
+          1.4225467443466187
+        ],
+        "actual_hand_forward_of_chest_m": 0.44668978452682495,
+        "actual_hand_height_delta_chest_m": -0.046639323234558105,
+        "actual_reach_reserve_m": 0.17075616763226664,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 36,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.8056,
+        "forward_fold_weight": 0.9,
+        "actual_hand_source_m": [
+          -0.3211245536804199,
+          -0.40444570779800415,
+          1.400140404701233
+        ],
+        "actual_hand_forward_of_chest_m": 0.44494569301605225,
+        "actual_hand_height_delta_chest_m": -0.06904566287994385,
+        "actual_reach_reserve_m": 0.1639240567142557,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 37,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.7648,
+        "forward_fold_weight": 0.86328125,
+        "actual_hand_source_m": [
+          -0.325065016746521,
+          -0.4024311900138855,
+          1.3774603605270386
+        ],
+        "actual_hand_forward_of_chest_m": 0.4429311752319336,
+        "actual_hand_height_delta_chest_m": -0.09172570705413818,
+        "actual_reach_reserve_m": 0.15632042586855888,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 38,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.7312,
+        "forward_fold_weight": 0.83125,
+        "actual_hand_source_m": [
+          -0.32856664061546326,
+          -0.4001811146736145,
+          1.3573652505874634
+        ],
+        "actual_hand_forward_of_chest_m": 0.4406810998916626,
+        "actual_hand_height_delta_chest_m": -0.11182081699371338,
+        "actual_reach_reserve_m": 0.14925286813170324,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 39,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.7083999999999999,
+        "forward_fold_weight": 0.80859375,
+        "actual_hand_source_m": [
+          -0.3310810327529907,
+          -0.39824146032333374,
+          1.3429800271987915
+        ],
+        "actual_hand_forward_of_chest_m": 0.43874144554138184,
+        "actual_hand_height_delta_chest_m": -0.12620604038238525,
+        "actual_reach_reserve_m": 0.1440591933351505,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 40,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.7,
+        "forward_fold_weight": 0.8,
+        "actual_hand_source_m": [
+          -0.33204054832458496,
+          -0.39743244647979736,
+          1.3374959230422974
+        ],
+        "actual_hand_forward_of_chest_m": 0.43793243169784546,
+        "actual_hand_height_delta_chest_m": -0.1316901445388794,
+        "actual_reach_reserve_m": 0.14204742006706805,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 41,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.6897959183673469,
+        "forward_fold_weight": 0.7883381924198252,
+        "actual_hand_source_m": [
+          -0.3333067297935486,
+          -0.39646783471107483,
+          1.3301692008972168
+        ],
+        "actual_hand_forward_of_chest_m": 0.4369678497314453,
+        "actual_hand_height_delta_chest_m": -0.13901686668395996,
+        "actual_reach_reserve_m": 0.1391814687562689,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 42,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.6612244897959183,
+        "forward_fold_weight": 0.7556851311953353,
+        "actual_hand_source_m": [
+          -0.3369274139404297,
+          -0.3930653929710388,
+          1.3093653917312622
+        ],
+        "actual_hand_forward_of_chest_m": 0.4335653781890869,
+        "actual_hand_height_delta_chest_m": -0.15982067584991455,
+        "actual_reach_reserve_m": 0.13113059121753212,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 43,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.6173469387755102,
+        "forward_fold_weight": 0.7055393586005831,
+        "actual_hand_source_m": [
+          -0.34268930554389954,
+          -0.385690301656723,
+          1.2766900062561035
+        ],
+        "actual_hand_forward_of_chest_m": 0.4261903166770935,
+        "actual_hand_height_delta_chest_m": -0.19249606132507324,
+        "actual_reach_reserve_m": 0.11873485663932148,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 44,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.5612244897959183,
+        "forward_fold_weight": 0.6413994169096211,
+        "actual_hand_source_m": [
+          -0.35036712884902954,
+          -0.3720994293689728,
+          1.233944296836853
+        ],
+        "actual_hand_forward_of_chest_m": 0.41259944438934326,
+        "actual_hand_height_delta_chest_m": -0.23524177074432373,
+        "actual_reach_reserve_m": 0.1029489197377248,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 45,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.4959183673469387,
+        "forward_fold_weight": 0.5667638483965015,
+        "actual_hand_source_m": [
+          -0.3596224784851074,
+          -0.3497999310493469,
+          1.1835938692092896
+        ],
+        "actual_hand_forward_of_chest_m": 0.390299916267395,
+        "actual_hand_height_delta_chest_m": -0.2855921983718872,
+        "actual_reach_reserve_m": 0.08492317778239722,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 46,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.42448979591836733,
+        "forward_fold_weight": 0.48513119533527704,
+        "actual_hand_source_m": [
+          -0.3699285387992859,
+          -0.3166797459125519,
+          1.129062533378601
+        ],
+        "actual_hand_forward_of_chest_m": 0.35717976093292236,
+        "actual_hand_height_delta_chest_m": -0.3401235342025757,
+        "actual_reach_reserve_m": 0.06601542281494288,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 47,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.35,
+        "forward_fold_weight": 0.4,
+        "actual_hand_source_m": [
+          -0.38055145740509033,
+          -0.2717866897583008,
+          1.0746798515319824
+        ],
+        "actual_hand_forward_of_chest_m": 0.3122866749763489,
+        "actual_hand_height_delta_chest_m": -0.39450621604919434,
+        "actual_reach_reserve_m": 0.04770832829362903,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 48,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.2755102040816327,
+        "forward_fold_weight": 0.3148688046647231,
+        "actual_hand_source_m": [
+          -0.39062029123306274,
+          -0.21606409549713135,
+          1.0251604318618774
+        ],
+        "actual_hand_forward_of_chest_m": 0.25656408071517944,
+        "actual_hand_height_delta_chest_m": -0.4440256357192993,
+        "actual_reach_reserve_m": 0.03143486154022068,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 49,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.20408163265306117,
+        "forward_fold_weight": 0.23323615160349853,
+        "actual_hand_source_m": [
+          -0.39928919076919556,
+          -0.15273761749267578,
+          0.9846578240394592
+        ],
+        "actual_hand_forward_of_chest_m": 0.19323761761188507,
+        "actual_hand_height_delta_chest_m": -0.48452824354171753,
+        "actual_reach_reserve_m": 0.018339088435188056,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 50,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.13877551020408163,
+        "forward_fold_weight": 0.15860058309037894,
+        "actual_hand_source_m": [
+          -0.4059487283229828,
+          -0.08709574490785599,
+          0.9556859135627747
+        ],
+        "actual_hand_forward_of_chest_m": 0.12759575247764587,
+        "actual_hand_height_delta_chest_m": -0.5135001540184021,
+        "actual_reach_reserve_m": 0.009036753837023404,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 51,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.08265306122448979,
+        "forward_fold_weight": 0.09446064139941701,
+        "actual_hand_source_m": [
+          -0.41039901971817017,
+          -0.025660764425992966,
+          0.9383722543716431
+        ],
+        "actual_hand_forward_of_chest_m": 0.06616076827049255,
+        "actual_hand_height_delta_chest_m": -0.5308138132095337,
+        "actual_reach_reserve_m": 0.003459808207022186,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 52,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.038775510204081653,
+        "forward_fold_weight": 0.04431486880466473,
+        "actual_hand_source_m": [
+          -0.4128912091255188,
+          0.0249200277030468,
+          0.9304616451263428
+        ],
+        "actual_hand_forward_of_chest_m": 0.01557997241616249,
+        "actual_hand_height_delta_chest_m": -0.538724422454834,
+        "actual_reach_reserve_m": 0.0008705173459188087,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 53,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": false,
+        "upper_aim_weight": 0.010204081632652962,
+        "forward_fold_weight": 0.011661807580174988,
+        "actual_hand_source_m": [
+          -0.4139896333217621,
+          0.058747582137584686,
+          0.928209662437439
+        ],
+        "actual_hand_forward_of_chest_m": -0.018247582018375397,
+        "actual_hand_height_delta_chest_m": -0.5409764051437378,
+        "actual_reach_reserve_m": 9.96076100083787e-05,
+        "closed_hand_local_basis_unchanged": true,
+        "source_rest_or_Idle_pole_not_used": true
+      },
+      {
+        "tick": 54,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 55,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 56,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 57,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 58,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 59,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      },
+      {
+        "tick": 60,
+        "maximum_planted_foot_matrix_error": 0.0,
+        "neutral": true,
+        "upper_aim_weight": 0.0,
+        "forward_fold_weight": 0.0
+      }
+    ],
+    "source_and_packed_neutral_joins": [
+      {
+        "frame": 0.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 54.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 54.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 54.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 54.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 55.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 55.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 55.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 55.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 56.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 56.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 56.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 56.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 57.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 57.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 57.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 57.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 58.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 58.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 58.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 58.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 59.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 59.25,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 59.5,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 59.75,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      },
+      {
+        "frame": 60.0,
+        "maximum_source_basis_error": 0.0,
+        "packed_Idle_exact": true
+      }
+    ],
+    "acting_study_version": 2,
+    "measured_profile_forward_construction": {
+      "source_forward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "source_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "source_right": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "native_body_forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_TopN_yaw": 1.5707963267948966,
+      "native_world_forward_after_TopN": [
+        0.9999999403953552,
+        0.0,
+        7.549789415861596e-08
+      ],
+      "upper_length_m": 0.36661201364969204,
+      "lower_length_m": 0.3181860391419416,
+      "shoulder_source_m": [
+        -0.29700008034706116,
+        0.07484399527311325,
+        1.6026474237442017
+      ],
+      "chest_reference_source_m": [
+        0.0,
+        0.04050000011920929,
+        1.4691860675811768
+      ],
+      "neutral_hand_source_m": [
+        -0.4142749011516571,
+        0.07095569372177124,
+        0.9279863834381104
+      ],
+      "upper_direction_source": [
+        -0.10029631108045578,
+        -0.6017778515815735,
+        -0.7923408150672913
+      ],
+      "lower_direction_source": [
+        0.07999999821186066,
+        -0.8660667538642883,
+        0.4934859275817871
+      ],
+      "predicted_full_challenge_hand_source_m": [
+        -0.3083150386810303,
+        -0.4213453531265259,
+        1.4691860675811768
+      ],
+      "predicted_full_hand_forward_of_chest_m": 0.461845338344574,
+      "predicted_full_hand_height_delta_chest_m": 0.0,
+      "deliberate_positive_elbow_fold_radians": 1.4483434740244094,
+      "source_profile_conversion": [
+        [
+          333.3333435058594,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          333.3333435058594
+        ],
+        [
+          0.0,
+          -333.3333435058594,
+          0.0
+        ]
+      ],
+      "Idle_and_rest_elbow_plane_used": false,
+      "inverse_kinematics_used": false
+    },
+    "previous_local_V1_source_sha256": "5cf5fc7cc87b9065be8f59f86622fd0eb5711af6fabe5f2e4ce09fe54ccfed77",
+    "V1_contact_visuals_accepted": false,
+    "natural_duration": 60,
+    "neutral_by": 54,
+    "native_flag": 60,
+    "quiet_no_new_audio": true,
+    "hand_local_basis_and_all_lower_body_exact": true,
+    "original_scene_provenance_preserved": true,
+    "planned_owned_events_omit_donor_voice_and_hand_swaps": true,
+    "gameplay_event_ASM_still_pending": true,
+    "source_game_animation_and_finger_articulation_claimed": false,
+    "strict_quarter_evaluated_mesh_hurt_floor_geometry_visuals_and_native_binding_pending": true,
+    "candidate": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\subzero\\presentation-next-20261127\\source-v2\\subzero-taunt.blend",
+    "candidate_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
+    "saved_readback_passed": true,
+    "all53_original_source_actions_and_native_clips_and84_files_exact": true
+  },
+  "taunt_source_proof_sha256": "36453a1c9e91e518fe6a4bfff93a5d9db5b96ae9b7ecc78dbfd9484f7d59022a",
+  "declared_original84_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "original84_preserved_except_declared_source_and_bindings": true
 }

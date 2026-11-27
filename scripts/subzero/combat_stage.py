@@ -86,7 +86,13 @@ def guard(stage,report):
         from scripts.subzero.air_moves import expected_main as air_main, expected_bindings as air_bindings
         main = air_main(air_proof['previous_binding_reference'])
         sources = air_bindings(air_proof['previous_binding_reference'], report['air_authoring'])
-    if (stage/'main.asm').read_text()!=main or json.loads((stage/'animation_sources.json').read_text())!=sources:raise ValueError('Unexpected combat/grab source binding overlay')
+    actual_main = (stage / 'main.asm').read_text(encoding='utf-8')
+    actual_sources = json.loads((stage / 'animation_sources.json').read_text(encoding='utf-8'))
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import previous_bytes
+        actual_main = previous_bytes(stage, 'main.asm').decode('utf-8')
+        actual_sources = json.loads(previous_bytes(stage, 'animation_sources.json'))
+    if actual_main != main or actual_sources != sources:raise ValueError('Unexpected combat/grab source binding overlay')
     for name,data in [('SubZeroCombat.asm',bindings()),('combat_data.asm',move_data(report['animations'],report['combat_geometry']))]:
         if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,data):raise ValueError('Generated A bindings/contact data differ: '+name)
     for slot,row in author['actions'].items():
@@ -106,6 +112,9 @@ def guard(stage,report):
     if air_proof is not None:
         from scripts.subzero.air_stage import ADDED as AIR_ADDED
         names |= AIR_ADDED
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import ADDED as TAUNT_ADDED
+        names |= TAUNT_ADDED
     if set(report['files'])!=names:raise ValueError('Incomplete full combat/grab source ledger')
     manifest=json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')

@@ -28,6 +28,7 @@ def main():
     ap.add_argument('--grab-runtime',type=Path)
     ap.add_argument('--motion-audit',type=Path)
     ap.add_argument('--air-evidence',type=Path)
+    ap.add_argument('--taunt-evidence',type=Path)
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     package=ROOT/'extra_characters/SubZero'
     profile=load_profile(package/'profile.json')
@@ -37,6 +38,15 @@ def main():
     imported=json.loads(bpy.context.scene['subzero_mk4_fit_report'])
     if imported['missing_original_faces'] or not imported['native_rest_rig_preserved']:
         raise ValueError('Actual source-face coverage or preserved native rig contract is incomplete')
+    if 'subzero_taunt_authoring' in bpy.context.scene:
+        if args.grab_runtime or args.motion_audit or args.air_evidence:
+            raise ValueError('Taunt export cannot replace historical runtime/motion/air evidence')
+        from scripts.subzero.export_taunt import export
+        report = export(package, args.donor_dir, args.output_dir, profile, rig, args.taunt_evidence)
+        print(json.dumps(dict(character='Sub-Zero', matched_files=len(report['files']), owned_clips=len(report['animations']), source_sha256=report['source_blend_sha256'], status='taunt_stage_fresh_native_acceptance_pending')))
+        return
+    if args.taunt_evidence or json.loads((package/'export-manifest.json').read_text(encoding='utf-8')).get('own_taunt'):
+        raise ValueError('Installed taunt export requires its exact canonical saved scene')
     if 'subzero_air_authoring' in bpy.context.scene:
         if args.grab_runtime or args.motion_audit:
             raise ValueError('Air export cannot replace historical runtime or ground-motion evidence')

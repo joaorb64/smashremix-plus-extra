@@ -44,7 +44,7 @@ class SubZeroMotionDataTests(unittest.TestCase):
 
     def test_complete72files43clips_preserved36_and_exact_parameter_only_commands(self):
         report = self.current()
-        self.assertEqual((len(report['files']), len(report['animations'])), (84, 53) if report.get('own_air_motions') else (72, 43))
+        self.assertEqual((len(report['files']), len(report['animations'])), (87, 54) if report.get('own_taunt') else (84, 53) if report.get('own_air_motions') else (72, 43))
         if report.get('own_air_motions'):
             from scripts.subzero.air_stage import prior_subject
             prior72 = prior_subject(PACKAGE, report)
@@ -67,7 +67,7 @@ class SubZeroMotionDataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary) / 'package'; shutil.copytree(PACKAGE, stage)
             path = stage / 'SubZeroIce.asm'; path.write_bytes(path.read_bytes() + b'\n// unrelated runtime mutation\n')
-            with self.assertRaisesRegex(ValueError, 'Current physical matched air file differs: SubZeroIce.asm' if report.get('own_air_motions') else 'Protected original source/runtime'):
+            with self.assertRaisesRegex(ValueError, 'Current physical taunt-managed bytes differ: SubZeroIce.asm' if report.get('own_taunt') else 'Current physical matched air file differs: SubZeroIce.asm' if report.get('own_air_motions') else 'Protected original source/runtime'):
                 guard(stage, report)
 
     def test_new_motion_payload_mutation_is_rejected_without_rebasing_identity(self):
@@ -75,7 +75,7 @@ class SubZeroMotionDataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary) / 'package'; shutil.copytree(PACKAGE, stage)
             path = stage / 'animations/RUN.bin'; data = bytearray(path.read_bytes()); data[-4] ^= 1; path.write_bytes(data)
-            with self.assertRaisesRegex(ValueError, 'Current physical matched air file differs: animations/RUN.bin' if report.get('own_air_motions') else 'Reviewed motion bytes'):
+            with self.assertRaisesRegex(ValueError, 'Current physical taunt-managed bytes differ: animations/RUN.bin' if report.get('own_taunt') else 'Current physical matched air file differs: animations/RUN.bin' if report.get('own_air_motions') else 'Reviewed motion bytes'):
                 guard(stage, report)
 
     def test_floor_support_rootcarry_and_regional_exposure_cannot_be_relaxed(self):

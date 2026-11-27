@@ -38,6 +38,10 @@ class SubZeroBaselineTests(unittest.TestCase):
         if report.get('own_air_motions'):
             from scripts.subzero.air_stage import ADDED
             expected=(set(report['air_authoring']['baseline72_files'])|ADDED)-{'export-manifest.json'}
+        if report.get('own_taunt'):
+            from scripts.subzero.taunt_stage import outer_guard, ADDED
+            outer_guard(PACKAGE)
+            expected=(set(report['taunt_authoring']['baseline84_files'])|ADDED)-{'export-manifest.json'}
         self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()

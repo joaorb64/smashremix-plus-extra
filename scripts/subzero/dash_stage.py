@@ -66,7 +66,7 @@ def guard(stage, report):
         from scripts.subzero.air_stage import outer_guard
         air_proof, prior72 = outer_guard(stage, report)
     author = report['dash_authoring']; baseline = author['baseline62_content_sha256']
-    if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != (53 if air_proof is not None else 43 if report.get('own_motions') else 36):
+    if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != (54 if report.get('own_taunt') else 53 if air_proof is not None else 43 if report.get('own_motions') else 36):
         raise ValueError('Complete original62/35clip dash ledger differs')
     reference = report['dash_binding_reference']
     for name, expected in baseline.items():
@@ -83,7 +83,13 @@ def guard(stage, report):
         from scripts.subzero.air_moves import expected_main as air_main, expected_bindings as air_bindings
         main = air_main(air_proof['previous_binding_reference'])
         sources = air_bindings(air_proof['previous_binding_reference'], report['air_authoring'])
-    if (stage/'main.asm').read_text() != main or json.loads((stage/'animation_sources.json').read_text()) != sources:
+    actual_main = (stage / 'main.asm').read_text(encoding='utf-8')
+    actual_sources = json.loads((stage / 'animation_sources.json').read_text(encoding='utf-8'))
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import previous_bytes
+        actual_main = previous_bytes(stage, 'main.asm').decode('utf-8')
+        actual_sources = json.loads(previous_bytes(stage, 'animation_sources.json'))
+    if actual_main != main or actual_sources != sources:
         raise ValueError('Unexpected dash source binding overlay')
     for slot, expected in author['original_native_clips'].items():
         if digest(stage/'animations'/(slot+'.bin')) != expected:
@@ -108,6 +114,9 @@ def guard(stage, report):
     if air_proof is not None:
         from scripts.subzero.air_stage import ADDED as AIR_ADDED
         names |= AIR_ADDED
+    if report.get('own_taunt'):
+        from scripts.subzero.taunt_stage import ADDED as TAUNT_ADDED
+        names |= TAUNT_ADDED
     if set(report['files']) != names:
         raise ValueError('Incomplete64file dash ledger')
     manifest = json.loads((stage/'export-manifest.json').read_text())
