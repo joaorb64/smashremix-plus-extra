@@ -10,8 +10,12 @@ two threads and below-normal priority. Scorpion/Mundo wrappers own their lease;
 Skellington uses one external heavy_resource lease.
 The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` is finalizing Skellington's entrance checkpoint, then receives
-  Sub-Zero dash work immediately. Selected reversible v7 source b57a962d and
+- `/root/gengar` owns Sub-Zero's physical dash-attack pass after Skellington
+  checkpoint `ebf9c96`. Preserve qualified35clips/62inputs, actualblueMK4 art,
+  profile/Freeze, nativeTransN/physics and all oldActions. Source/native/full
+  previews before strictstage/install; no iceelement guessed. Untracked
+  `scripts/subzero/runtime/` drafts are unrelated and protected.
+- Skellington is frozen at `ebf9c96`. Selected reversible v7 source b57a962d and
   actor71b69/prop64d505 are installed from strict matched stage-v2. Capture
   `artifacts/skellington/builds/20261127-024946-026-Skellington/` passes106
   unique checks(59data/47native),68resources/64animations, exact542992-byte
@@ -25,8 +29,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` completed Scorpion's dash pass and is being refilled with an
-  eight-motion source group: own Idle, three Walks, Dash, Run, Brake and Turn.
+- `/root/mundo` owns Scorpion's eight-motion pass: Idle, three Walks, Dash,
+  Run, Brake and Turn. Source23e998ed adds eightActions/42total; all34oldActions,
+  33oldclips/139files exact. All80front/side contacts inspected. Combined
+  audit/fullsource+packed review-v1 is running under one lease, step2timing.
+  Initial wrongnativeIDs/reachphase/cameraupdate/Actionname/26versus25header
+  fixture failures and helpers retained. No motion installation yet.
   Preserve33 native clips/34 source Actions, all139 qualified inputs, actual MK4
   body/profile/voice, all mechanics and native clocks/physics. Source-only first;
   compare real inherited endpoints and retain owned neutral joins. RunTurn's
@@ -283,14 +291,16 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 ## Remaining work and gates
 
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
-and presentation in list order when slots free. Mundo runtime ledger/A group and
-Scorpion smashes/aerials/landings are active; then remaining Rodman/
-Zangief/Cú and other kit/presentation passes. Cú's hurley reflection and shield/
+and presentation in list order when slots free. Scorpion major ground motion
+and Sub-Zero dash are active. Next are remaining Mundo throws/dash/motion and
+Rodman/Zangief/Cú kit and presentation passes. Cú's hurley reflection and shield/
 spear groups remain requested directions. No baseline/build closes a character.
 
 Gengar Lick upward target, punch slots/element and Boris kick slots are unresolved
 choices. Their reviewed uninstalled studies do not authorize guessed gameplay
-changes. Skellington entrance is exploratory. Preserve the working fighters.
+changes. A fresh asynchronous Lick-target question is pending while independent
+work continues. Skellington entrance art/staging remains tentative and its live
+acceptance is pending. Preserve the working fighters.
 The optional modern Mundo costume is not a prerequisite to required classic work.
 
 The user operates the emulator. All current results are offline; selection,
