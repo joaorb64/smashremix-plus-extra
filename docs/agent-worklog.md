@@ -16,19 +16,15 @@
 
 ## Active handoff
 
-November27,15:58UTC: rolling pool remains active with two workers and no descendants.
-Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
-has qualified Scorpion portrait and immediately continues stock/HUD presentation. Mundo air is qualified;
-`/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
-The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
-qualification/presentation preflights. Do not duplicate an active lease/job.
+November27,16:01UTC: rolling pool has two workers and no descendants.
+`/root/gengar` owns Scorpion stock/HUD qualification and subsequent entrance
+preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns
+shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
 
 - Scorpion stock/HUD first stage `152803-684210` passes114.7s, including all
   six actual data controls in84.953s with zero skips. The177-file candidate adds
   actual-source8x10 CI4 stock and30x20 I4 HUD art plus embedded source proof;
-  all173 predecessor physical inputs remain RAW exact. Fourteen tested stage
-  helpers are frozen. Fresh standard build153812-557124 is now running;
-  compiled resource/draw, prior regression, heap and boot gates follow.
+  all173 predecessor physical inputs remain RAW exact.
   Atomic installation and canonical-only repeat now pass87.4s: first152803,
   repeat153641/current all177 RAW exact, zero exceptions and173 prior inputs
   preserved. Complete174 backup and inventory are retained under
@@ -37,12 +33,13 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Fresh standard build153812-557124 now passes992.8s, including165 discovered
   cases:78 successful data cases/87 expected native skips in853.057s. Append
   and assembly pass; ROM7c3782c3, symbolsa98c168e, fighter0x4D, original2fec
-  voice and canonical InputDelay are exact. Native gates remain pending;
-  next compiled icons/portrait, then all earlier native regression phases.
+  voice and canonical InputDelay are exact.
   Compiled icons now pass14.3s (three actual cases/zero skips): entire Main/model
   bytes, File/reqlist palette ordering, decoded pixels,72 stock combinations,
   four HUD ports and hide/NULL controls. Portrait's three actual cases pass13.6s.
-  Menus, prior kit/movement, fresh heap/resource and boot checks remain pending.
+  Menu regression is running; prior kit/movement, fresh heap/resource and boot
+  checks follow. All48 helpers remain frozen. Only after qualification: run
+  the ignored read-only native entrance probe, then author/review its next pass.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -50,10 +47,7 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   45 quarters/495 regions, no violations, motion/evaluated errors.837924/1.338989,
   source/native floor minima-1.231482/-1.194597 and sole bounds1.400040/1.661483.
   Only squat1/2 hip/fold keys change with exact original foot targets; all other
-  integer source poses and packed words remain exact. Nothing is saved/installed.
-  Next: coherent quarter-amplitude rapid arm gather/settle in five new source
-  Actions, preserving slow tuck/Fall and all43 old clips; unchanged full strict
-  audit and source/native animation review remain pending.
+  integer source poses and packed words remain exact in that read-only trial.
   V2 author now passes69.5s: sourcebceada9a/author59b10529 saved and reloaded,
   all43 old Actions/BINs, five protected new clips, first2c6a source and72
   canonical files remain exact. Both ground-jump starts match revised squat
@@ -64,6 +58,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   six floor/support violations (worst native/source floor-3.752355/-3.757655).
   All43 old Actions/clips and72 inputs remain exact. Worker2 is measuring
   targeted landing-fold and AIR_B chart/grid corrections; sourceV2 stays frozen.
+  Approved next private trial changes only landing1/2 pelvis/fold keys from
+  actual neutral-to-peak3 leg angles, retaining original targets/orientations
+  and0/3..11 poses;45 quarters/495 regions per landing. AIR_B4..7 remains
+  diagnosis only until the actual worst evaluated vertex/grid vectors and
+  native/source chart/word contributions are measured. No render/install yet.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
