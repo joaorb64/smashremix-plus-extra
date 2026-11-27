@@ -1,5 +1,69 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Seven ground motions - uninstalled first source study
+
+The qualified64-file/36-clip fighter below remains installed and unchanged.
+Own-ROM preflight passes4.0s (seven routes,12 speed traces,72 walk-phase cases,
+26 Turn samples). Saved-source inspection passes24.12s, re-exporting all36
+existing clips exactly and measuring36 original Actions; source17a72da7 and all64
+canonical files remain RAW exact. Full inherited playback passes61.94s: four
+complete25-node loops/actual741-face boot clouds establish1x rates and one
+inherited beat pair. The coordinator reviewed current saved IDLE0 front/side;
+its relaxed arms and exact bind pose are retained as the finite entry/exit join.
+
+The first original acting candidate saves in36.6s at
+`artifacts/subzero/motions-20261127/v1/subzero-ground-motions.blend`, SHA
+`6a1c1d68427fde060a2f97a56ba18a09ea288cc0416376e4d74f56816f935e8e`.
+It preserves all36 old Actions/36 BINs/64 files and adds three walks, Dash,
+Run, Brake and Turn, with clocks85/95/64/29/20/30/12 unchanged. Measured
+walk speeds3.2/12.8/22.4 at representative sticks10/40/70 and Run75 determine
+source backstroke; native physics/input/events are not tuned. Two normalized
+walk beat pairs and one Run pair are explicit original Smash acting, not an
+imported MK4 animation. Walking arms stay near the relaxed idle lane; Run's
+compact guard develops through finite Dash startup. Owned60-tick IDLE remains
+byte-exact. New clips range2468-13640bytes; fresh native heap proof is required
+before installation, because the previous largest owned clip was6140bytes.
+
+Strict source/native audit correctly stops after22.2s at WALK_MEDIUM5.5:
+actual shin.L cuff vertex[208,-11,8] produces whole-body floor delta-2.017467,
+beyond the unchanged-2native gate. Both boots remain above their baseline
+soles (+.370593/+20.011129); this is a calf extension/interpolation problem,
+not permission to relax floor/contact limits. No source contact images or
+new motion GIFs were rendered. The preceding92integer samples include the
+actual741 source-face/2223 evaluated-vertex mapping, maximum actual evaluated
+source/packed error1.518353native and rigid-skin error.0001551native; these are
+partial results, not full candidate acceptance.
+
+A complete read-only1347-quarter-pose native scan passes measurement in1.9s
+and records148 failed poses. The regional whole-body floor minima are:
+Slow-.7969 (0bad), Medium-2.26759 (25bad), Fast-2.55089 (52bad),
+Dash-4.59829 (26bad), Run/Brake-4.98929 (24/21bad), Turn-.71376 (0bad).
+Run also has planted-sole interpolation error-2.41963. The cuff vertex remains
+the repeated minimum. Source leg-plane/whole-sole coordination is the next
+bounded correction; all first helpers/candidates/failure receipts remain local.
+No source, rig, pixels, native physics, hurt descriptors or geometry limits have
+been changed to hide these failures.
+
+The eleven inherited hurt descriptors remain RAW exact. Their dimensions are
+halved into joint-local extents by native ftParamResetFighterDamageCollsAll at
+800E8B00; placement/grabbability are separate classifications. The selected MK4
+skin already extends beyond some boxes at IDLE and across the qualified seven
+inherited motions. The audit explicitly reports that regional exposure envelope
+and requires new source acting not to worsen it; native excess is bounded only
+by the independently derived source/packed local operator error. This is not a
+claim that all visible skin is covered or a damage simulation. See the primary
+[reset implementation](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/main/src/ft/ftparam.c)
+and [joint-local rectangle test](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/main/src/gm/gmcollision.c).
+
+Evidence: `motions-20261127/reference-v1/reference.json`,
+`source-inventory-v1/inventory.json`, `playback-v1/phase.json`,
+`v1/audit-v1/source-native-motion-audit-failed.json` and
+`floor-scan-v1/floor-scan.json`, all beneath ignored `artifacts/subzero/`.
+Full successful source/native geometry, source and packed motion review,
+world plants, matched72-file/43-clip export and fresh native qualification
+remain pending. No new canonical Actions or animations are installed.
+
+
 November 25, 2026. First custom Neutral B with a real freeze-status integration
 and original saved cast/recovery. Offline checks and corrected animation previews
 pass; no emulator gameplay has been observed.

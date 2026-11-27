@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Taunt source study — native reference passed, source unchanged
+## Taunt source study — reviewed source/packed, uninstalled
 
 Qualified e5e5f11/083205 remains canonical:162 RAW files,51 native clips and54
 editable Actions, selected741-face MK4 body and sourceb9144685. No taunt source,
@@ -30,9 +30,41 @@ the gesture.
 Executed helpers, unchanged after their first passing captures:
 `probe_taunt_cancel.py` SHA2bd85788af022a3739b13eb4f64c3c69e4ccf9164c0591ebf4a2f8252a8b05d3;
 `probe_taunt_clock.py` SHAac8f082de3a6e228a6ea31a30f85b916177f31d07f9aa4a69c68b66c0cd83c5a.
-Both reuse qualified69ed figure/GC fixture boundaries. Saved-source readback,
-all54 old fingerprints/51 original reexports, actual741-face geometry, full
-source/packed previews and a fresh matched native capture remain future gates.
+Both reuse qualified69ed figure/GC fixture boundaries.
+
+The first source attempt stopped before saving: frame4 arm reach reserve was
+17.19mm against the unchanged20mm guard. Idle already has only31.55mm reserve;
+forward-only extension was inappropriate. Rejected helpers/logs are retained.
+The revised shoulder-relative path brings the closed fist upward/inward before
+its two forward draws, preserving fixed link lengths and the same20mm guard.
+All61 pre-author reach samples pass. Saved/reloaded ignored candidate
+`presentation-next-20261127/source-v2/scorpion-taunt.blend` has SHA-256
+`88437455ac5707a35c3b1004040bd4b3d451e0227f9908fcb8fa0729558b5233`.
+It adds one original60-tick Action; all54 prior fingerprints,51 native source
+reexports,162 canonical inputs, source geometry/shaders/pixels/rest/profile and
+unused datablocks remain exact. All26 packed channels match owned Idle at0
+and throughout54..60; fingers and the hand local basis remain unchanged.
+
+Strict `source-v2/audit-v1/source-native-taunt-audit.json` passes all241 quarter
+poses against the actual741 attributed faces. Maximum source/native error is
+1.464720 native under the existing derived codec bound; fixed links0.125,
+sole change2.48e-6, floor delta0 and body carry0. Minimum actual source/native
+arm reach reserve is30.97mm. No global vertex tolerance was introduced. All22
+fitted source and22 actual packed front/side contacts are reviewed and accepted.
+All61 source frames and61 packed frames plus both actual decoded61-frame GIF
+boards are reviewed; each encoded movie totals1020ms, preserving native1x
+positions and one terminal GAME sample. Raw/geometry/native-clock hashes and
+actual duration streams are retained in `source-v2/timed-review-v1`;
+`source-v2/decoded-review-v1/receipt.json` explicitly makes no exact decoded-
+pixel/time equivalence claim. Reviewed previews: [source taunt](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-source.gif)
+and [packed taunt](../artifacts/scorpion/presentation-next-20261127/source-v2/timed-review-v1/scorpion-taunt-packed.gif).
+
+Candidate88437455 is accepted for the bounded original gesture source pass.
+No native Taunt binding, new command stream, positive voice-handle continuation
+proof or fresh matched Taunt ROM is claimed yet. Minimal165-file integration
+is proposed: preserve158 prior RAW files and all51 previous BINs, with four
+source/main/binding/manifest overlays and only a TAUNT BIN, combined parameter/
+event ASM and source proof added. Canonical e5e5f11 remains unchanged.
 
 ## Current qualified special-air neutral continuity
 

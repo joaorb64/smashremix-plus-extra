@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November 27, 2026, source-study checkpoint: both worker slots remain active.
+`/root/mundo` owns Scorpion presentation; `/root/gengar` owns Sub-Zero ground
+motions. No descendants or concurrent heavy jobs. Scorpion's uninstalled
+taunt source88437455 passes241 quarter poses,44 fitted contacts and all61
+source/61 packed frames plus both decoded movies. The60-tick original gesture
+returns to exact Idle by54; minimal165-file integration and positive voice-handle
+cleanup proof are next. Qualified e5e5f11 remains canonical. Reviewed movies are
+linked in animation-previews.md; audio/world gameplay are omitted.
+
+Sub-Zero's own native/source/playback preflights pass4.0/24.12/61.94s and retain
+all36 old Actions/clips and64 canonical files. Uninstalled source6a1c1d68 saves
+seven original motions, but strict audit stops22.2s at a calf-floor failure;
+the complete1347-quarter scan measures148 failures. No new motion contacts or
+movies are accepted. Checkpoint the executed V1 study/diagnostics before a
+bounded calf/whole-foot correction; retain failed evidence and unchanged limits.
+Gengar punch/element and Boris kick/timing choices remain pending user input;
+elapsed time is not approval. Independent queue work continues.
+
 November 26, 2026 (latest captures use November 27 UTC). The rolling queue is
 active. Keep two workers total, refill each after review and a stable checkpoint,
 and continue further character passes. The parent handles shared notes, review,
