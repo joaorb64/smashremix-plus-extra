@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,16:01UTC: rolling pool has two workers and no descendants.
+November27,16:05UTC: rolling pool has two workers and no descendants.
 `/root/gengar` owns Scorpion stock/HUD qualification and subsequent entrance
 preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns
 shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
@@ -37,7 +37,9 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   Compiled icons now pass14.3s (three actual cases/zero skips): entire Main/model
   bytes, File/reqlist palette ordering, decoded pixels,72 stock combinations,
   four HUD ports and hide/NULL controls. Portrait's three actual cases pass13.6s.
-  Menu regression is running; prior kit/movement, fresh heap/resource and boot
+  All six actual menu checks now pass370.6s (tests368.697s), including owned
+  Idle275, three finite120 gestures, Lose36 loops and controls. Prior kit,
+  taunt and continuity are running; movement, fresh heap/resource and boot
   checks follow. All48 helpers remain frozen. Only after qualification: run
   the ignored read-only native entrance probe, then author/review its next pass.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
