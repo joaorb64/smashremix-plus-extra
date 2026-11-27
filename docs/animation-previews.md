@@ -43,9 +43,12 @@ boards pass review. Heavy landing shows12 integer resource poses over23 GAME
 ticks; its fractional native poses remain a fresh-ROM gate. The separate
 prospective native probe passes22 loads,247 body clocks and328 nominal world
 samples. All250 installed/first-stage/canonical-only inputs reproduce RAW-exact.
-Fresh132951 assembly succeeds; new-air checks exposed a fixture root-allocation
-alias. Its correction and fresh native/resource/heap/boot qualification remain
-pending; this does not establish live gameplay acceptance.
+Fresh132951 qualification now passes117 distinct checks,216resources/
+212animations/214routes, actual98-fighter51,488-byte native heap and boot/CRC.
+All247 body ticks/106 hidden-root ticks/22loads and the23 fractional native
+heavy-landing GAME samples pass. Allocation/oracle fixture corrections preserve
+source/physics/tolerances and all movies. This is offline evidence; live gameplay
+acceptance remains manual.
 
 The same air candidate includes a reviewed
 [finite fall settle](../artifacts/drmundo/air-motions-20261127/source-v4/fall-timed-review-v2/drmundo-fall-packed.gif)

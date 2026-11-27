@@ -16,9 +16,10 @@
 
 ## Active handoff
 
-November27,14:04UTC: rolling pool remains active with two workers and no descendants.
+November27,14:21UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
-continues Scorpion portrait presentation. `/root/mundo` continues Mundo air.
+continues Scorpion portrait presentation. Mundo air is now qualified;
+`/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
 qualification/presentation preflights. Do not duplicate an active lease/job.
 
@@ -238,6 +239,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   unchanged. Target05's four jumps and remaining resource/heap/boot audits are
   next after Scorpion's fresh build; retain honest seven-old-plus-one-new case
   receipts on the same ROM rather than rerunning seven already passing cases.
+  Target05/remaining audits now pass183.5s: allfour jumps141.020s actualtest,
+  resources9.64s/heap27.89s/boot0.97s. Actual216resources/212animations/214routes,
+  98fighters,51,488-byte motion/menu heaps, CRC057982C0/2F039179 allpass.
+  Receipt-only finalizerb731 runs once in3.09s, reconciling117distinct55data/
+  62native and all250 first/repeat/current/capturedRAW exact, noexceptions.
+  ROM795404c4/symbols23618780/fighter4D/source4381/53clips/54Actions qualify
+  offline. Original failures/diagnostics and prequalification metadata remain.
+  Worker2 immediately refills into Sub-Zero air using c5679d75 handoff; Mundo
+  taunt/menu/audio/presentation remain later passes, live gameplay manual.
   Count final
   native IDs carefully: runtime CLIs include three signature-data duplicates;
   expected unique55+62 is117, not the unfiltered CLI sum. Inputs stay frozen.
@@ -860,9 +870,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 Continue new-character specials, coherent A/throw groups, motion/visual refinement
 and presentation in list order when slots free. Scorpion portrait presentation
 and Mundo air qualification are active; Scorpion ground/air/taunt/menus,
-Sub-Zero ground and Mundo throws/dash/ground are qualified offline. Worker2
-takes Sub-Zero air after Mundo qualifies, using the preserved whole-character
-handoff. Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and
+Sub-Zero ground and Mundo throws/dash/ground/air are qualified offline. Worker2
+now takes Sub-Zero air, using the preserved whole-character handoff.
+Remaining presentation and Rodman/Zangief/Cú/Achilles/Mises kit and
 visual passes remain actionable. Cú's hurley reflection and shield/spear groups remain requested
 directions. The appended giant fighters need source acquisition and matched
 baselines in their queue order. No baseline/build closes a character.

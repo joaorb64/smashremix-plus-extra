@@ -1,6 +1,27 @@
 # Dr. Mundo validation
 
-## Air-motion candidate — installed; native qualification pending
+## Air motions — qualified offline
+
+The matched250-file/53-clip/54-Action air package is qualified offline with
+117 distinct checks:55 data and62 native. Capture
+`artifacts/drmundo/builds/20261127-132951-337619` is fighter0x4D, ROM
+`795404c47a687e5e0ac89894e917ff8eab751fa897f745e51941a2fdb9fb671e`,
+symbols `23618780f1ee09844af053cd47b6ddd9dd2fd74093a2b5854fae7f30a30c2ab2`,
+CRC057982C0/2F039179. All216 resources,212 registered animations/214 routes,
+the98-fighter native scan and51,488-byte motion/menu allocations pass.
+All250 first-stage/repeat/installed/captured inputs are RAW-exact, zero exceptions.
+Source4381cd31 and all reviewed source/exported movies remain unchanged.
+
+The corrected four-jump target passes141.020s. Its183.5s capture also runs
+the remaining resource9.64s, heap27.89s and boot0.97s audits. Seven unchanged
+passing air cases are retained from the prior full batch; all other helper
+AST is exact. Receipt-only finalizerb731410f runs once in3.09s and records
+`air-qualification.json`, deduplicating three signature-data checks from the
+native CLI totals. Original failed fixtures/logs and before-qualification
+metadata remain preserved. No character source, physics or tolerance changed
+to fix either harness issue. Live gameplay/GPU/audio acceptance remains manual.
+
+## Air-motion staging and diagnostic history
 
 The reviewed250-file/53-clip/54-Action air candidate is now installed. First
 stage130110, canonical-only repeat131724 and current package reproduce all250

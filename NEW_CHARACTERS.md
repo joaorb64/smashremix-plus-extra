@@ -196,7 +196,15 @@ may proceed in parallel while heavy programs take turns.
   preserved. Fresh085217 capture passes103unique=49data+54native,206resources/
   202animations/214routes, actual51488-byte native heap and boot/CRC. Newmovement
   cases cover native clocks, phase transfer, plants/Size, Turn and28Dash gates.
-  Further motion/acting/presentation and manual gameplay follow.
+  Ten owned air motions now bring the matched set to250files/53clips/54Actions,
+  source4381cd31. All20 source/exported movies are reviewed; first130110 and
+  canonical-only131724 reproduce all250 RAW inputs exactly. Fresh132951
+  qualification passes117 unique checks=55data+62native,216resources/
+  212registered animations/214routes, actual98-fighter51,488-byte heap and
+  bootCRC057982C0/2F039179. Full247 body ticks,106 hidden-root ticks,22loads,
+  allfour jump completions and12light/23half-rate heavy landing samples pass.
+  Two harness issues are preserved and corrected without source/physics/limit
+  changes. Further acting/presentation and manual gameplay follow.
 
 ### Dennis Rodman — NBA Hangtime
 
