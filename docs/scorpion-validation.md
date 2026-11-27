@@ -72,6 +72,99 @@ interrupt/terrain behavior, optional Size settings and animation presentation.
 Further RunTurn TransN, back-jump XRotN, air/entrance/presentation work stays
 queued; this checkpoint completes only these eight major ground motions.
 
+## Uninstalled RunTurn and air group — source authored, review pending
+
+The installed e062dda candidate above remains unchanged. The next source-only
+study covers ten clips and eleven existing routes: RunTurn, shared normal/shield
+JumpSquat, forward/back ground and aerial jumps, Fall, FallAerial and the two
+normal landings. These are original Smash acting choices on the selected MK4
+body, with no source-game animation claim or physics/input change.
+
+`artifacts/scorpion/air-motions-20261127/reference-v2/probe.json` preserves all149
+current RAW files,42 Actions and41 clip reexports, and records actual native
+clocks/trees/callbacks and the three complete original hidden programs. The
+RunTurn TransN has34 executed bytes; JumpB XRotN46; AirJumpB XRotN58. Their full
+36/48/60-byte source spans, including original padding, remain separate evidence.
+JumpB has a small yaw rather than a somersault; AirJumpB has a full backward
+rotation around a nonzero moving pivot.
+
+`native-root-phase-v8.json` passes212 root samples and32 phase checks against
+the qualified044006 ROM. Native hidden construction/reuse/ejection, cubic
+parser/player, carrier physics, RunTurn flag19, native Run setter/facing store,
+jump-byte/neighbor preservation, private knee clock, Fall selector and landing
+initializers execute. GC/FTParts/XObj allocation, next-status resource loading,
+transform-cache refresh and noncontact particle graphics are explicit boundaries.
+The pivot witness uses every selected-model rest point with actual played root
+TRS; a future authored-body/source/native proof remains required.
+
+RunTurn retains its old TopN yaw when logical LR flips at19. Native carrier
+physics compensates for LR versus that yaw; a subsequent Run status resets yaw.
+The new body therefore needs a pi turn ending at RUN0 under the opposite next
+TopN. The terminal28 root sample is resource-only: old-root physics is not run
+after the actual Run request. JumpSquat's private counter launches after four
+updates; the proposed source takeoff is held across clocks3–4 without claiming
+the private counter alone proves the visible animation/update order. Fall and
+FallAerial are selected by jumps-used versus maximum, not an automatic chain.
+Native light landing requests rate1, heavy landing rate0.5.
+
+`accepted-air-endpoint-bridge-v1.json` measures all26 local/world joint transforms
+and actual741-face clouds. Existing aerial endpoints meet NAIR0 within0.273210
+native vertex units; the small discrepancies are native finite-Euler quantization
+aliases with zero translation difference. NAIR0, derived from the prior actual
+Fall1A reference, is the new air anchor. The historical spear-air family has a
+different accepted pose (357.303001 native vertex difference) and stays unchanged.
+The author independently verified all26 saved-source endpoint basis/local/world
+matrices and every evaluated source vertex before creating new Actions. The five
+source aerial endpoints differ from the selected anchor by at most0.00008218
+native vertex units; the historical source spear-air alternate differs357.643181.
+
+The first source author passes26.2s, saving
+`air-motions-20261127/source-v1/scorpion-air-motions.blend`, SHA-256
+`728736e10a95ce141c9377eaeb07487b903c3da4985c1d3889bf7ecedaf45f88`.
+All149 current files,42 old Actions,41 old clip reexports, materials/packed pixels,
+rig/profile and unused datablock identities survive saved readback. Ten new
+editable Actions and their strict body/native clip derivatives are ignored
+source-study outputs; canonical still has41 clips. Squat takeoff holds across
+source3–4; RunTurn body turns pi to meet RUN0 under the measured next opposite
+TopN yaw. AirJumpB includes only translation compensation for the original
+moving pivot; original root rotation is not baked into the body.
+
+All118 source and118 actual packed front/side contact views are reviewed.
+`source-v1/audit-v1/source-native-air-audit.json` passes all247 direct source
+poses and20 composed seams, with actual741 native face attribution: maximum
+source/native vertex error1.423293882, source rigid error0.000126680, ground
+support0.415333643, ground-floor change at least-0.846723948 and fixed-link
+packing0.125038147 native units. Existing local/accumulated codec limits remain;
+no arbitrary global vertex allowance was introduced. Squat3/4→JumpF/B0 packed
+point deltas are zero; its fractional3–4 source hold is exact. RunTurn's opposed
+Run seam differs0.000114135 source/0.271380171 packed native units. The original
+AirJumpB residual angle at-6.28125, rather than exact-2pi, produces0.784372267
+source/0.785436113 packed units, covered by its explicit0.784383916 source
+pivot/rotation bound plus the independently measured codec error.
+
+`source-v1/air-world-v1.json` passes328 actual native jump/physics/position rows
+for both facings. Ground jumps start actorY0 and use native jump byte1; aerial
+jumps start representative actorY600 and consume byte2. Minimum projected741
+point-world height is7.862846957 ground/502.216993017 aerial native units in
+these nominal traces. This executes the real common-air function and position
+stores; terrain, map, event scheduling and terminal next-Fall resource load are
+explicit omissions. These numbers establish no live collision-map acceptance.
+
+All ten full source and ten full packed movies are reviewed:247 raw frames per
+mode,20 actual decoded encoded-GIF comparisons and exact raw FallAerial8 loop
+duplicate endpoints. Receipts/boards are in `source-v1/decoded-review-v1`, with
+the separate `timed-review-source-v1` and `timed-review-packed-v1` manifests.
+No cropping, detached geometry or unintended jump was found. This is visual and
+timeline review, without an exact decoded-pixel-time equivalence claim. Native
+timing receipts bind phase-v8: heavy landing is11/0.5 plus one terminal GAME tick
+=23 ticks (380ms after GIF centisecond quantization); the squat movie labels
+unused source5–11. Root accepts source728736e1 for the minimal matched pass.
+No extra RunTurn transition movie is needed: opposed seam and the unchanged
+previously reviewed RUN are independently identified. Matched161-file staging,
+installation, portable repeat and fresh compiled qualification remain pending.
+Attempts1–7 retain exact helpers/failure logs; no runtime/canonical source was
+modified to satisfy those fixture corrections.
+
 ## Ground-motion source history — reviewed pre-install studies
 
 The source-study receipts below deliberately retain their historical uninstalled

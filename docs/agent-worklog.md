@@ -32,10 +32,14 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Brake and Turn with heavy classic acting/cleaver carry, preserving original
   movement scripts/callbacks/physics. Source/packed fullmovies and native/portable
   qualification precede installation. Bounded native reference-v1 passes4.2s,
-  including actual7routes/physics/108walk-phase/Turn and protectedIDLE.
+  including actual7routes/physics/72walk-phase/26Turn and protectedIDLE.
   Actual ownRUN is75; short93.57+10native leg chain requires source-specific
   boundedplants/crouch/recovery rather than Scorpion's stride defaults.
-  Next savedsource author from these measurements. No descendants.
+  Source v1 preserved all231 files/36clips/37Actions but failed the strict
+  boot/shin-box audit; keep that rejected study and its logs. The revised
+  reach-derived pelvis diagnostic passes the seven critical poses without
+  changing source meshes, hurtboxes or sole limits. Next: fresh v2 author and
+  the unchanged full geometry audit before rendering. No descendants.
   Completed dash evidence:
   it followed qualified grab/throw checkpoint `a88bedf`, preserving the
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Its
@@ -119,7 +123,16 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the
   current149files/41clips/42Actions and every native-root/physics contract;
   inspect actual TransN/XRotN flags/programs before authoring. Source/packed
-  full movies and native/portable proofs precede installation. No descendants.
+  full movies and native/portable proofs precede installation. Source728736e1
+  passes actual741-face/247-pose/20-join geometry,212native root/32phase and
+  328nominal native air-world rows. All118 source/118 packed contacts and
+  247 full source/247 full packed frames have been reviewed, including all
+  decoded frames of20 timed GIFs. Heavy landing is23 game ticks; squat tail
+  5..11 is explicitly unused. These are actor studies, not emulator footage.
+  Root accepted this source pass; worker now prepares the minimal161-file/
+  51-clip/52-Action matched layer, with145 oldRAW files protected. Installation,
+  own-ROM native/heap/boot and canonical-only portability remain pending.
+  No descendants.
   Fresh reference-v2 passes11routes/all149files/42Actions/41clips. Coherent
   next group is10clips: RunTurn/shared jump squat/four jumps/two falls/two
   landings. Native RunTurn28t has34executed/36span TransN; groundJumpB40t has
