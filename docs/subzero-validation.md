@@ -20,13 +20,39 @@ heavy landing0.25/0.5/0.75/1.5/1.75 also penetrates, worst source/native floor
 not accepted visuals. Audit SHA `4a890d49afb9a89eefd7bb4a3fc66a7b6ac5436da5aa687dccee524cccf56f6b`
 and `audit-attempt-v2` preserve the complete report and frozen helper41b49f87.
 
-One read-only landing construction is approved for keys1/2 only: measured
-neutral-to-unchanged-peak3 leg-fold redistribution with original foot targets
-and integer foot world orientations; endpoints/peak, torso and arms stay exact.
-AIR_B4..7 remains diagnosis-only to separate actual skin/grid vectors from
-source/runtime interpolation. No new derivative, render, threshold change or
-fresh-ROM qualification is claimed; canonical remains the qualified ground set.
-Earlier first-source, audit, sweep and passing Squat-trial histories stay below.
+The combined read-only trial completes19.8s without changing either saved scene,
+all53 saved Actions/markers, native originals or72 canonical files. Light landing
+passes45 quarters/495 regions: motion.973815/evaluated1.547315, source/native
+floor−.997465/−.967972 and support1.400046/1.617645. Measured hip keys1/2 are
+−.009225667m/−.035458325m. Heavy redistribution derives−.017571226m/−.067523323m;
+only2.5 remains outside the floor bound: source−1.943179/native−2.087479 at
+shin.L`[208,−11,8]`, with native signed soles−.098188/+.313731. All original
+foot targets/orientations, source keys0/3..11 and their packed words stay exact.
+
+AIR_B5.5 actual evaluated worst vertex1460 is hand.L, source-local
+`[39.437695,−13.628502,−14.261442]`, packed`[39,−14,−14]`. Skin error is
+negligible; grid and motion vectors align partly. Forearm.L local angular
+mismatch.011348rad dominates the upstream contribution; hand-local rotation
+matches. `landing-grid-v1.json` and its frozen d2851e73/e7edfdc9 capture archive
+retain all13 edit-free AIR_B4..7 quarters and both45/495 landing constructions.
+
+The following private alignment trial completes23.3s, preserving both saved
+scenes and all53/72. AIR_B passes all141 quarters/1551 regions after adding only
+forearm.L LINEAR rotation keys5.5 in memory: motion1.294230/evaluated1.794826,
+midpoint rotation-matrix error1.38e-7; every original integer key/handle and
+complete AIR_B body/native BIN byte stays exact. Heavy key2 next-cell Q−22.5→
+−22.25 does not pass: at2.5 source/native floor becomes−1.968133/−2.126819,
+so moving the hip upward was adverse for that shin surface. The source midpoint
+construction is retained for a future derivative only after heavy clearance
+passes its complete strict audit. No saved derivative or visual claim follows
+from either private trial.
+
+A bounded scalar heavy-key2 proposal now uses the measured floor response and
+original neutral-to-peak/reach interval, preserving key1/0/3..11 and original
+foot targets/orientations. It must verify the actual decoded shin clearance,
+then complete all45/495 under unchanged2-native floor/sole/mesh limits. Current
+canonical remains the qualified ground set; render/native-body/world and final
+matched qualification remain pending. Earlier first-source histories stay below.
 
 ### Source and native preflight history
 

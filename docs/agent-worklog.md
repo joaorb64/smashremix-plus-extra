@@ -49,6 +49,10 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   preserves the prior175 qualification and original hide-failure evidence.
   Worker1 immediately takes the ignored native entrance probe and next pass;
   keep177/source/helpers fixed until the measured entrance contract is reviewed.
+  First entrance preflight21402 stops20.9s at nativePC80115464, null+8 read
+  during E0 update30. Exact first report/exception preserves29 completed body
+  clocks and actual E0/E1 starts91/E2/E3 endings31. Worker1 owns a minimal
+  fixture-boundary diagnosis; qualified177/184 source/helpers remain exact.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -85,9 +89,11 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   TY correction still fails2.5 (nativefloor-2.126819); it is not accepted. Next
   derive a bounded target-preserving key2 fold solve from actual shin geometry
   and measured direction, preserving peak3/endpoints and strict2 limits.
-  Scorpion entrance preflight21402 separately stops20.9s at nativePC80115464,
-  null+8 read; exact first report/exception preserved. Worker1 owns minimal
-  fixture-boundary diagnosis; qualified177/184 source and helpers remain exact.
+  Approved next private heavy solve uses at most8 total scalar evaluations,
+  verified bad/good controls and measured secant/bisection on actual native
+  floor2.5+2. Only key2 changes, original targets/orientations and all other
+  keys remain fixed. Select the actually evaluated feasible largest hipZ,
+  then require complete45-quarter/495-region strict acceptance; no save yet.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
