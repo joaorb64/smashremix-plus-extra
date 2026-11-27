@@ -37,7 +37,9 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   sole±.388809/hurtmargin2/carry0.14sourcecontacts/63fullsource-packedframes/
   3timedGIFs reviewed. Native preflight2cases/246rows passes actual hidden
   selector/root playback/groundphysics, bothfacings/.5/1/2Size. Current229
-  canonical files remain untouched; next matched stage/newC0 parser capture.
+  strict stage045948-606248 passes231files/36clips, with exactly five declared
+  overlays/two additions and224oldRAW inputs exact. Matched install/fullbuild
+  is running; newC0 parser/contact/finite and canonical-only export remain.
   Failed next-greater-pointer reference helper is preserved (root was last).
   The completed free-left-hand grab/throw evidence follows.
   That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
@@ -97,6 +99,14 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   current149files/41clips/42Actions and every native-root/physics contract;
   inspect actual TransN/XRotN flags/programs before authoring. Source/packed
   full movies and native/portable proofs precede installation. No descendants.
+  Fresh reference-v2 passes11routes/all149files/42Actions/41clips. Coherent
+  next group is10clips: RunTurn/shared jump squat/four jumps/two falls/two
+  landings. Native RunTurn28t has34executed/36span TransN; groundJumpB40t has
+  46executed/48span XRotN with only.488rad yaw; airJumpB35t has58executed/
+  60span, fullXrotation and248.5..296 pivot. Preserve their actual semantics.
+  Native knee-bend4 launch/pivot/RunTurn phase CPU preflight precedes authoring.
+  First probe failed only incompatible venv NumPy import; ROOT-only correction
+  uses Blender's existing NumPy, no dependencies changed. Attempts preserved.
   The completed ground-motion evidence follows. Reviewed RUNv3 source
   e3d80a11 corrects the short v1 stride using measured native75/tick physics.
   All618 source/native poses pass; source stance slip.00008644/packed.483553
