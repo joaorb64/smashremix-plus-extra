@@ -1,5 +1,59 @@
 # Dr. Mundo validation
 
+## Physical cleaver/shoulder dash — reviewed study, matched integration pending
+
+Source `artifacts/drmundo/dash-20261127/v1/drmundo-dash.blend`, SHA
+`af09c714258da98f0cee0b8e17f5d2183af4a306916b948347277ad57957ad17`,
+adds one original reversible Smash Action while preserving all 36 original
+Actions/35 clips/229 matched files, classic 5,295-face body, calibrated profile,
+textures, 159-bank/214 routes, eleven hurtboxes and tested kit. No League
+animation/timing import, armor, healing or new magical effect is claimed.
+
+The actual current C0 has 40 ticks, callbacks
+`800D94C4/0/800D8C14/800DDF44`, hidden TransN flags `40000000`, and native mixed
+order `1,4..28`. New acting keeps those callbacks/root movement; owned flags
+`40000001` enable its authored body channels. The cubic root travels from
+0 to 1,136.75 native units at keys 0/6/19/26/40. Its executed program is
+48 bytes, SHA `6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c`.
+The calibrated bank stores it last, followed by 2,888 unexecuted original
+source-tail bytes. All 2,936 bytes are retained unchanged, SHA
+`a32e808d48bfe4c38d68d3858dc7471f57b592629137c0d9cbf84cfbee1e7270`.
+The first reference helper incorrectly required a later pointer; its failed
+attempt is retained, and the correction uses EOF for a final script. A bounded
+native-command walk independently proves End at byte 48.
+
+First defaults: cleaver-leading guard/shoulder, contact ticks 9–16/clear17,
+cleaver12 and shoulder8 in group0, angle50/kbg80/bkb30, finite recovery40.
+Actual 104-face held cleaver gives engine16 center `[-13,-150,-56]`, radius284;
+actual 285-face shoulder gives engine14 center `[83,12,28]`, radius142. Radii
+include actual default Size1.05 once; joint-local centers remain unscaled.
+The original 86-face thrown blade and its mechanics remain unchanged.
+
+Saved-source/native audit covers every integer pose/all 5,295 faces: maximum
+vertex difference at default Size `1.801909` native, sole/floor changes within
+`±.388809`, fixed-link error `.103333`, source/native hurt coverage passes with
+native margin2, forward body carry0 and exact endpoint joins. All fourteen
+front/side source contacts, all63 full PNGs and three encoded GIF timelines are
+reviewed. Fixed camera/framing, actual16 RGBA16 tiles, repeated native poses and
+decoded GIF pixels/time are checked. Movies omit world carry; 41 sampled ticks
+encode to680ms at60Hz/1x with one terminal tick and no editorial hold.
+
+| Reviewed actor study | Preview |
+| --- | --- |
+| Saved source, side | [GIF](../artifacts/drmundo/dash-20261127/v1/source-side-full.gif) |
+| Actual packed body, side | [GIF](../artifacts/drmundo/dash-20261127/v1/packed-side-full.gif) |
+| Actual packed body, front | [GIF](../artifacts/drmundo/dash-20261127/v1/packed-front-full.gif) |
+
+Preinstallation own-ROM native probe passes two cases/246 cubic-physics rows
+on the qualified grab ROM: actual hidden create/reuse/detach/eject/lock-clear,
+native cubic playback, both facings and Size .5/default/2, existing native
+scale compensation and once-only carrier velocity. Allocation/cache-refresh
+boundaries are explicit; world position integration is not simulated. This
+does not qualify the new C0 resource binding, contact parser or installed
+candidate. Strict matched export, fresh captured callbacks/resources/heap/boot
+and canonical-only portability remain the next gates. Canonical229 stays
+unchanged until the reviewed matched stage installs.
+
 ## Free-left-hand grab/shove/toss — current offline-qualified checkpoint
 
 The reviewed 229-file candidate is installed and offline-qualified:

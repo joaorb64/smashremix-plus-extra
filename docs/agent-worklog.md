@@ -33,7 +33,11 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   implied. Reference-v2 measures40ticks/the original four callbacks and48
   executed TransN bytes6c0cc2f4, with the conservative2936-byte original tail
   span retained. V1 dash sourceaf09c714/native7220B saves all36old Actions/
-  35clips/229files exactly; source/packed geometry and movie review follow.
+  35clips/229files exactly; strict5295face audit passes vertex1.801909default,
+  sole±.388809/hurtmargin2/carry0.14sourcecontacts/63fullsource-packedframes/
+  3timedGIFs reviewed. Native preflight2cases/246rows passes actual hidden
+  selector/root playback/groundphysics, bothfacings/.5/1/2Size. Current229
+  canonical files remain untouched; next matched stage/newC0 parser capture.
   Failed next-greater-pointer reference helper is preserved (root was last).
   The completed free-left-hand grab/throw evidence follows.
   That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
@@ -88,7 +92,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` owns Scorpion's eight-motion pass. Reviewed RUNv3 source
+- `/root/mundo` now owns Scorpion RunTurn and jump/air motion, refilled
+  immediately after qualified eight-motion checkpoint `e062dda`. Preserve the
+  current149files/41clips/42Actions and every native-root/physics contract;
+  inspect actual TransN/XRotN flags/programs before authoring. Source/packed
+  full movies and native/portable proofs precede installation. No descendants.
+  The completed ground-motion evidence follows. Reviewed RUNv3 source
   e3d80a11 corrects the short v1 stride using measured native75/tick physics.
   All618 source/native poses pass; source stance slip.00008644/packed.483553
   native versus v1~645.36 contacts,42 raw frames and two330ms GIFs reviewed.
@@ -96,7 +105,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Failed world-fixed arm targets and raw knee-pole Euler winding are preserved;
   the measured perpendicular knee plane closes the packed loop naturally and
   passes81 quarter-tick samples. Source/packed world movement remains a bounded
-  offline reconstruction, not live gameplay. Current package stays at33 clips.
+  offline reconstruction, not live gameplay. This study protected the33-clip
+  prior package; the qualified current set has41 clips as recorded below.
   Native Dash/Run probe14controls/6transitions proves no tween at16..17.
   DASH-only v4 source1c41debc exports exact16..17/fractional RUN0 joins,
   preserving other41 Actions/seven study clips/old33/139. All618-pose audit
@@ -113,9 +123,10 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   (43data/78native),43resources/41bindings. New proof has626clock/42world/
   72walk/26Turn/14transition rows, native boundaries explicit. Canonical-only
   044623-215959 reproduces all149RAW files exactly, zeroexceptions. Final
-  qualification metadata/installation checkpoint are being recorded; then
-  refill immediately with RunTurn/jump-air source passes. No new heavy checks
-  are required for this accepted set. Live acceptance remains manual.
+  qualification metadata/build/latest are saved in root-verification.json.
+  Installation checkpoint `e062dda` is saved and the slot is refilled with
+  RunTurn/jump-air source passes. No new heavy checks are required for the
+  accepted ground set. Live acceptance remains manual.
   RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34
   Actions, source215b722f, all32 prior clips/body/profile/voice exact. Original

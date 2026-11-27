@@ -21,6 +21,15 @@ and actual GPU/camera acceptance remains manual. See
 
 ## Classic Mundo free-hand grab and throws
 
+The subsequent physical dash study has reviewed
+[source side](../artifacts/drmundo/dash-20261127/v1/source-side-full.gif),
+[packed side](../artifacts/drmundo/dash-20261127/v1/packed-side-full.gif) and
+[packed front](../artifacts/drmundo/dash-20261127/v1/packed-front-full.gif) movies.
+All14 contacts/63 full frames/three680ms timelines were reviewed. The actor
+braces behind the cleaver and shoulder; these movies omit the original native
+world carrier. The native selector/root-physics preflight passes246rows, while
+new C0 binding/contact capture and matched installation remain pending.
+
 The reviewed source checkpoint `49dd3bc` has four complete packed movies:
 [left-hand grab](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-native.gif),
 [pull and hold](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-native.gif),
