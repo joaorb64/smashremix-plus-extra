@@ -217,6 +217,14 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   root residual1.032375141245206 exactly. Worker2 prepares an independent
   cold/reentry CPU before/after trace to check the oracle boundary; no character
   source/physics or tolerance changes are authorized from this inference.
+  Independent02868 diagnostic now passes70.9s: both actual initialization paths
+  produce1.0323751412451783, matching accepted terminal residual and independent
+  matrix prediction1.032375141245232 (error1.8007e-13), selectedDL/flags exact.
+  Only05's oracle boundary correction is authorized; same-root neutral join is
+  a distinct measurement. Keep .03CPU/2source limits and all other seven methods
+  unchanged. Target05's four jumps and remaining resource/heap/boot audits are
+  next after Scorpion's fresh build; retain honest seven-old-plus-one-new case
+  receipts on the same ROM rather than rerunning seven already passing cases.
   Count final
   native IDs carefully: runtime CLIs include three signature-data duplicates;
   expected unique55+62 is117, not the unfiltered CLI sum. Inputs stay frozen.

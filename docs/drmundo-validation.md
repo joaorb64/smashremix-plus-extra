@@ -26,6 +26,20 @@ The original554c fixture, failed logs and trace remain preserved. A bounded
 fixture allocation correction is being prepared; character data is unchanged.
 Actual newair8/resource/heap/boot qualification remains pending.
 
+The distinct-live-root fixture2c349 retry completes564.554s with seven passing
+cases and one failed AIR_JUMP_B world-exit comparison. All22 loads,247 body
+ticks, original hidden clocks, the other three jump completions, RunTurn,
+12 light/23 half-rate heavy landing GAME samples and late callbacks pass.
+The remaining1.0323751412451783 seam matches the accepted audit's separately
+recorded terminal-root residual1.032375141245206, rather than its same-root
+neutral comparison of approximately0. Diagnostic02868 passes70.9s: cold load
+and actual air-initializer reentry produce identical results, unchanged selected
+display lists/flags and independently predicted matrix error1.8007e-13 native.
+Only the comparison boundary will be corrected, retaining the existing0.03
+CPU arithmetic bound and2-native source seam bound. Character data, geometry
+and physics are unchanged. Targeted jump-completion retry and remaining native
+resource/heap/boot checks are still pending; no qualification is claimed.
+
 The first132323-308305 attempt stopped before append on one
 fixture error: the positive air data case expected unmanaged `report.json` in
 the installed package. Its other54 data checks passed; full traceback is kept
