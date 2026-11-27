@@ -1,12 +1,23 @@
 # Scorpion actual MK4 source replacement validation
 
-## Portrait - installed portable candidate; fresh compiled checks pending
+## Portrait - qualified offline
 
-The accepted source portrait is installed as a174-file matched candidate.
+The accepted source portrait is installed and qualified as a174-file matched set.
 All174 first-stage/installed/canonical-only inputs reproduce RAW-exact, with
 zero exceptions, preserving170 prior files. Source8cd46e0b,59 Actions and56
-native clips remain unchanged. Fresh compiled portrait/resource/heap/boot
-qualification and live UI/GPU acceptance remain pending.
+native clips remain unchanged. All175 distinct checks pass:72 data/103 native,
+58 resources,53 gameplay+6 menu rows, original voice,98-fighter native heap
+and bootCRCFF5EF4C0/CFFD1A74. Both motion/menu buffers are16,304 bytes.
+Capture142008-570468/ROMe480f9ee/fighter0x4D is the current candidate.
+Live UI/GPU/gameplay/audio-device acceptance remains manual.
+
+The final movement phase passes453.6s:ground7/56.084s,air8/367.698s and
+heap27.57s. Earlier fresh phases pass portrait3/9.899s,menus6/348.140s,
+old71/resources122.36s,taunt4/59.182s andcontinuity4/102.21s.
+Receipt-only finalizere7f3302a runs once in3.17s, checks all actual IDs and
+four-way174 RAW inputs, deduplicates the stage six controls and preserves
+prequalification metadata. `portrait-qualification.json` records the complete
+175-check result. Native texture/CSS/flash evidence is distinct from live UI.
 
 The first fresh build attempt, `builds/20261127-140602-282260`, stops before
 append/assembly after156 collected cases in607.446s. Its84 native wrappers

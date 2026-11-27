@@ -76,7 +76,14 @@ may proceed in parallel while heavy programs take turns.
   (66data/100native),58resources,53gameplay+6menu rows, actual16304-byte heap,
   preserved voice and boot/CRC. Native Idle275, finite120 gestures/held ends,
   Lose36 loop and quiet menu events pass; other nine menu rows remain exact.
-  Actual-source portrait work continues next; live UI/gameplay remain manual.
+  The actual-source portrait/flash now brings the set to174 files, preserving
+  all170 prior physical inputs and all59 Actions/56 clips. All174 RAW files
+  reproduce across first stage,canonical repeat,current and fresh142008 capture.
+  Fresh qualification passes175 distinct checks=72data+103native,58resources,
+  53gameplay+6menu rows, actual98-fighter16,304-byte heap, preserved voice and
+  bootCRCFF5EF4C0/CFFD1A74. Actual native32px texture/own CSS entry/four flash
+  paths pass; live UI/gameplay remain manual. Source-derived stock/HUD art is
+  reviewed but uninstalled; remaining presentation follows.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

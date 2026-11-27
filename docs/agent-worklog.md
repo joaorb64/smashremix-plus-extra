@@ -16,9 +16,9 @@
 
 ## Active handoff
 
-November27,14:58UTC: rolling pool remains active with two workers and no descendants.
+November27,15:04UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground and Scorpion menus are qualified; `/root/gengar` immediately
-continues Scorpion portrait presentation. Mundo air is now qualified;
+has qualified Scorpion portrait and immediately continues stock/HUD presentation. Mundo air is qualified;
 `/root/mundo` immediately takes the whole Sub-Zero air-motion pass.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
 qualification/presentation preflights. Do not duplicate an active lease/job.
@@ -144,6 +144,14 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   bootCRCFF5EF4C0/CFFD1A74 pass. Current88 native cases are green; fifteen
   movement cases/heap/final175 reconciliation remain. Movement-v2 runs as9928;
   ground7 already pass56.084s, fullair8 and fresh heap still pending.
+  Movement-v2 now passes453.6s:ground7/56.084s,air8/367.698s,heap27.57s.
+  Actual98-fighter16,304-byte motion/menu buffers pass. Receipt-only qualifier
+  e7f3302a runs once in3.17s, reconciles175 distinct72data/103native/all58
+  resources/53gameplay+6menu rows/voice/CRCFF5EF4C0/CFFD1A74 and all174
+  first/repeat/current/captured RAW exact. CandidateROMe480f9ee/symbolsa98c168e/
+  fighter4D/source8cd/59Actions/56clips now qualifies offline; no live claim.
+  Worker1 immediately refills into accepted source-derived stock/HUD layer177;
+  future icon drafts remain uninstalled until its own matched proofs pass.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
