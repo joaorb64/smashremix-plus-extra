@@ -59,9 +59,11 @@ may proceed in parallel while heavy programs take turns.
   continuity candidate is now installed as162files/51clips/54Actions: active
   spear/flame intervals and all52 old Actions remain exact, four packed neutral
   joins become0, and all106 source/106 packed frames/four GIFs pass review.
-  First stage081622 and repository-only081751 reproduce all162 RAW files;
-  fresh compiled/native/heap/boot qualification is pending. Taunt/presentation
-  and manual gameplay follow.
+  First stage081622 and repository-only081751 reproduce all162 RAW files.
+  Fresh083205 capture passes145unique=55data+90native,53resources/52bindings,
+  actual16304-byte native heap, authentic voice and boot/CRC. All four native
+  neutral joins are0, active channels remain exact and retract seek28 executes.
+  Taunt/presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

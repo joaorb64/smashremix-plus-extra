@@ -64,7 +64,8 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   all36old/43currentBINs; previous231canonical exact beforeinstall. Installed
   239files/43clips/44Actions. Canonical-only083952-364487 reproduces all239RAW
   bytes acrossfirst/repeat/current, zeroexceptions (install+repeat94.0s).
-  Fresh103total=49data+54native/resource/actualheap/boot qualification remains.
+  Assets checkpoint7a0bf58 is saved. Fresh SkipExport build085217-095166 is
+  running;103total=49data+54native/resource/actualheap/boot qualification remains.
   Root owns renders/encoding; no more preview jobs needed this pass.
   No descendants.
   Completed dash evidence:
@@ -146,8 +147,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` owns Scorpion special-air transition continuity, refilled
-  after qualified c562c9b. Actual four-case native entry/completion/cleanup proof
+- `/root/mundo` refills Scorpion taunt/presentation after the qualified145-check
+  continuity checkpoint. First execute the prepared native TauntBD flag/input
+  probe on083205, then author a bounded closed-fist whole-arm challenge study
+  with existing authentic callout, preserving native cancel behavior and all54
+  old Actions/162 files. Source/native full previews precede any matched install;
+  no new recording/finger rig or blanket-input-cancel claim. Current static
+  source finds explicit donor VOICE337/hand swaps/flag1 at60, so replace those
+  presentation events deliberately after measurement. The completed continuity
+  evidence follows. Actual four-case native entry/completion/cleanup proof
   passes65.5s, measuring357.303native neutral cuts. Saved b9144685 duplicates
   two Actions, preserving52 originals/51 old reexports/all161 canonical inputs.
   Complete149/113 active quarter samples remain exact; only neutral windup/final
@@ -170,8 +178,13 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Fresh SkipExport build083205-550192 passes264.9s: unit126=55data/71expected
   skips (142.354s), ROMeceaff5a/symbols3d1580a1/fighter4D. All162RAWcaptured
   inputs matchfirst/repeat/current. Old71native cases now pass78.85s on that
-  SAME ROM; newc96c continuity4 then ground7/air8/actualheap remain running.
-  Do not mark145qualified until all receipts pass. UpB helpless family separate.
+  SAME ROM. Newc96c four cases pass97.056s with four joins exactly0/106body
+  clocks/real forwardseek28. Ground7 passes56.119s; air8 passes357.702s; actual
+  98fighter/21757query motion/menu heap remains16304bytes. All145unique now pass:
+  55data+90native,53resources/52bindings, voice/InputDelay/bootCRCFF5EF088/
+  8884FEBE. Parentnativebatch617.5s; reviewed lightfinalizer8ba2 qualifies exact
+  receipts/build/latest in1.2s with no reruns or receipt rewrites. Current162 RAW
+  remain exact. User-run gameplay is pending; nextpassabove. UpB family separate.
   No descendants.
   The completed air pass follows.
   It owned Scorpion RunTurn and jump/air motion, refilled

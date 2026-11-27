@@ -1,6 +1,6 @@
 # Scorpion actual MK4 source replacement validation
 
-## Special-air neutral continuity — installed, fresh native capture pending
+## Current qualified special-air neutral continuity
 
 Canonical now contains the accepted162-file/51-clip/54-Action continuity set,
 sourceb9144685, installed from081622-623733 after source62112d5 and integration
@@ -67,9 +67,38 @@ review evidence, protected model/runtime/voice/other-clip changes and canonical-
 only export rejection. Thirty-six existing data/geometry/transaction controls
 pass137.453s against an ignored copy of the actual new162 set. Receipts/logs:
 `special-air-continuity-20261127/integration-data-v1/{focused-controls-v1.json,prior-data-v1.json,prior-data-v1.log}`.
-Fresh scoped ROM, complete prior native regressions, four new continuity/native
-seek controls, resources/heap/boot and captured-input qualification remain
-pending. No fresh ROM/CRC or live gameplay claim is made.
+Fresh scoped capture `artifacts/scorpion/builds/20261127-083205-550192`
+assembled successfully in264.9s. Mandatory unit126 passes55 data checks with71
+expected native skips. ROM SHA-256 is
+`eceaff5a3836e803d5ee9ac3cd5927bcfcdb6281ee3011eec3900ca362f1ac0d`;
+symbols remain `3d1580a1c2d9db7a1bdbb74602222b2e129aec73f0db76d94cadc90afcc82fab`,
+fighter0x4D. This matched candidate is now fully offline-qualified: **145 unique
+checks =55 data +90 native**. The five-step captured gate run passes617.5s;
+all71 prior native, seven ground-motion, eight air-motion and four continuity
+cases pass with no fixture correction or ROM rebuild. The air group passes
+357.702s. The first captured continuity run passes all four cases in97.056s,
+without a fixture correction or ROM rebuild. `special-air-native-v1.json`
+records all106 full25-body clocks, unchanged active channels and all four actual
+entry/completion joins at exactly0 native vertex delta. Opposite-facing Root2
+cleanup and genuine reciprocal weapon notification execute; the actual nonzero
+seek28 uses native800E0858 forward playback, retains its active handle and
+registered cleanup, and allocates no duplicate projectile. Helper SHA-256:
+`c96c21f4e48805f764d9f5da43ea221eb86fe907a5115e1ac90188e91724956f`.
+Weapon construction/cache/graphics services and exhausted projectile pools
+remain explicit boundaries; world travel and arbitrary backflip blending are
+not claimed. Preserved71 native checks also pass78.845s.
+
+Independent native audit passes53 resources/52 bindings, exact recorded voice,
+InputDelay and boot: CRC `FF5EF088 / 8884FEBE`. The actual native allocation
+scan covers98 fighters and produces16304 bytes for both complete motion/menu
+heaps. `root-verification.json` qualifies the actual captured ROM/symbol/File,
+all162 raw source inputs and archived fixture hashes from preserved receipts
+only; `root-raw-portable-review.json` independently proves all162 first-stage,
+canonical-only repeat, installed and captured inputs RAW exact, with zero
+exceptions. Final metadata was written only after all gates passed. The four
+source/packed decoded GIF reviews remain the visual evidence; live gameplay,
+audio audition and arbitrary-pose continuity remain unverified. The next bounded
+pass is taunt/presentation; its read-only scout/probe has not authored source.
 
 ## Previous qualified air-motion candidate (c562c9b baseline)
 
