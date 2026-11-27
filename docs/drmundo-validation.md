@@ -1,5 +1,77 @@
 # Dr. Mundo validation
 
+## Free-left-hand grab/shove/toss — reviewed source, native integration pending
+
+The next original reversible Smash group preserves the exact classic combat
+checkpoint`f714168`: source`69691e47`,32old source Actions/31native clips,
+223matched files,5295face no-back-syringe body, calibrated native26/profile,
+159transported assets/214routes, eleven hurtboxes,104UV-held/86original thrown
+cleaver faces and all voice/bonesaw/Dosage/recovery/combat behavior. Canonical
+files remain unchanged during this source study. No League animation/timing,
+new elemental effect, pre-release damage, healing or armor is claimed.
+
+The actual free hand is **LEFT descriptor6/engine10**, with261native faces.
+Its measured palm-local center is`[70,−16,−11]`, physical search radius99after
+default1.05size once. The right engine16 hand keeps its original held cleaver
+low/outboard. Native attachment will use the measured unscaled left-palm point
+through the real joint API, retaining genuine29's upright orientation. It will
+not assume another fighter's right-hand or zero-local-point convention.
+
+Source defaults at60fps: Grab26/search10–13(clear14); Pull18/terminal held pose;
+forward shove44/release20/proposed native damage9/angle50; back toss48/release22/
+damage10/angle45. A8 remains the native`0x3FE`motion sentinel and terminal Pull,
+not a new ordinary wait animation. Search→Pull and held→both throw source/native
+joins are exact within the unchanged`.004/.25`native limits. Actual native
+capture, victim attachment, facing on entry, once-only damage and cleanup remain
+separate compiled gates before installation.
+
+First source`grabs/grabs-v1.blend`SHA
+`86e5f35a8e95e624843e0475f853b08148b01cd49a2aa40eadef5e439cd2bfd2`
+preserves all32old Actions/31BINs/223files after save/reload. An earlier import
+attempt failed before a pose/save because the author prepended incompatible
+Python3.14venv NumPy to Blender3.13. The correction uses only repository ROOT,
+letting Blender resolve its compatible existing NumPy; no dependency changed.
+The first helper/logs remain under`grabs/first-author-import-failure/`.
+
+The first strict native audit passed contact/hurt/floor but found one of2100
+source/native cloud rows over2: THROW_B35/right12+cleaver at2.047283native.
+The read-only cell diagnostic finds the exact same nine native local words.
+Source v2 changes only that key's three wrist Euler values by`.0531865°`, under
+the existing`.2°`bound, with1.808414proved local cloud error. All35native clips
+(31old+4new), all other curves/markers/art remain byte/exact after saved reload.
+No codec, native payload, threshold, contact radius or hurtbox changes.
+
+Accepted derivative`artifacts/drmundo/grabs/grabs-v2.blend`SHA
+`f65238bb7f694eaa465872d164e25e55e3c176a2460f05a6c885fc02b857d32f`
+passes all2100direct source/native rows with maximum1.808444native, unchanged
+eleven-box interior margin≥1.418685, search margin≥2.115003, sole/floor deltas
+within±.419507 and actual palm forward reach≥208.0766native. All24front/side
+contacts, all72full source PNGs and four encoded source GIF timelines were
+reviewed. All 24 actual packed front/side contact images are also reviewed:
+5,295 native faces, original textures and held cleaver remain intact. Four full
+packed movies and captured native attachment/lifecycle review remain pending.
+
+| Actor-only source study | Preview |
+| --- | --- |
+| Left reach | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-source.gif) |
+| Pull and held pose | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-source.gif) |
+| Forward shove | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_f-source.gif) |
+| Back sweep/toss | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_b-source.gif) |
+
+These omit victim/world/native facing turns. GIFs use the actual sampled60Hz
+timeline at1x, one terminal tick and no editorial hold; decoded10ms pixels/time
+are checked against indexed source frames. Numeric model joins do not establish
+world continuity through native ThrowB entry; that remains an explicit own-ROM
+left-palm/facing/Size gate. The current capture's action-change hook is0; A6/A7/
+A9/AA use native hidden29 flags10000000, while new owned clips require10000001.
+No canonical binding/runtime/model/profile has been installed by this study.
+
+This source checkpoint includes the executed author, strict geometry/readback
+audit, bounded quantization correction, source and packed renderers, and verified
+GIF encoder. It excludes the unfinished native anchor prototype, runtime,
+installer and capture fixtures. The source-only result is qualified for further
+integration work; it is not a native grab or live gameplay acceptance claim.
+
 ## Physical cleaver smashes/aerials/landings — current captured checkpoint
 
 Current matched set:31owned native clips/32editable source Actions/223managed
