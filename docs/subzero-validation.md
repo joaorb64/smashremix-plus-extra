@@ -1,6 +1,17 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Air movement — read-only route/source reference
+## Air movement — uninstalled source candidate
+
+The first53-Action/53-clip candidate is retained only in ignored artifacts.
+All43 old Actions/clips and72 canonical inputs are preserved. Its first strict
+audit stops at JUMP_SQUAT.25; the interpolation diagnostic identifies forearm
+chart error between otherwise accurate integer poses. A read-only five-preset
+sweep finds .25/.125 arm amplitudes below the unchanged2-native mesh bound,
+but all presets retain two sole errors up to2.179997native. A squat-only change
+also breaks the old ground-jump handoffs. No derivative is saved or installed;
+coherent takeoff-group and minimal sole corrections remain under investigation.
+
+### Source and native preflight history
 
 The new air pass is uninstalled; the qualified ground candidate below remains
 canonical. The first own112639 reference passes46.04s without saving source:
@@ -50,6 +61,22 @@ terminal residual (about.811873native). This is an uninstalled source study:
 strict958-quarter/evaluated-skin/inherited-hurt checks, authored full native
 body/world playback, contacts and complete source/packed visual review remain
 pending. No visual or fresh-ROM qualification is claimed.
+
+The first strict air audit is retained as a failed attempt (17.9s):114
+quarters complete (all113 RunTurn samples plus squat0); squat0.25 exceeds the
+unchanged2-native source/native and evaluated-mesh guards. The read-only
+15-sample fractional diagnostic passes12.7s and identifies hand.R point
+`[42,3,-3]` error4.302367native, driven by forearm.R angular disagreement
+.032101rad. At1.5, forearm.L differs.134240rad and hand-cloud error20.10025.
+Measured integer poses remain below.75native with normal quantization errors.
+Source-basis Euler interpolation and runtime Euler interpolation follow different
+paths during the rapid arm gather; malformed encoding or a finite zero-weight
+snap was not demonstrated. The rest left elbow bend is only1.63micrometres,
+so its near-collinear plane is not a reliable corrective pole. Original
+candidate2c6a8b4a, failed audit/helper41b49f87 and successful probe9d07ab87,
+`fractional-v1.json` and their attempt logs remain preserved; no source, encoder,
+rig,72-file package or tolerance changed. Source contacts are held. A bounded
+five-preset read-only arm-amplitude sweep is the next separate diagnostic.
 
 ## Seven ground motions — current offline-qualified candidate
 
