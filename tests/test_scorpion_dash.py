@@ -44,12 +44,19 @@ class ScorpionDashSourceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(root).hexdigest(),ROOT_SHA);self.assertEqual(len(root),48);self.assertEqual(native_clip(body,root),native)
         tracks,actual_root=split_body(native,body);self.assertEqual(actual_root,root);self.assertEqual(len(tracks),26)
         with self.assertRaises(ValueError):split_body(body,body) # ordinary26 must never masquerade as TransN layout
+        if manifest.get('own_major_motions'):
+            from scripts.scorpion.motion_contract import baseline_subject
+            unused,manifest=baseline_subject(PACKAGE,manifest)
         self.assertEqual(len(manifest['animations']),33)
 
     def test_historical_135_file_bridge_has_only_four_declared_overlays(self):
         manifest,proof=self.installed();self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode()).hexdigest(),BASELINE_MANIFEST)
         self.assertEqual(len(proof['authoring']['preserved_actions']),33);self.assertEqual(len(proof['authoring']['old_native_clips_exact']),32)
-        self.assertTrue(verify_dash(PACKAGE,manifest));self.assertEqual(len(manifest['matched_outputs'])+1,59);self.assertEqual(len(manifest['reference_files']),80)
+        self.assertTrue(verify_dash(PACKAGE,manifest))
+        if manifest.get('own_major_motions'):
+            from scripts.scorpion.motion_contract import baseline_subject
+            unused,manifest=baseline_subject(PACKAGE,manifest)
+        self.assertEqual(len(manifest['matched_outputs'])+1,59);self.assertEqual(len(manifest['reference_files']),80)
 
     def test_self_consistent_manifest_cannot_launder_changed_prior_runtime_or_old_proof(self):
         manifest,proof=self.installed()
@@ -59,7 +66,7 @@ class ScorpionDashSourceTests(unittest.TestCase):
                 original=(folder/name).read_bytes();(folder/name).write_bytes(original+b' ')
                 forged=copy.deepcopy(manifest)
                 if name in forged['matched_outputs']:forged['matched_outputs'][name]['raw_stage_sha256']=sha(folder/name)
-                with self.assertRaisesRegex(ValueError,'protected prior file'):verify_dash(folder,forged)
+                with self.assertRaisesRegex(ValueError,r'protected (prior file|qualified input)'):verify_dash(folder,forged)
                 (folder/name).write_bytes(original)
 
 

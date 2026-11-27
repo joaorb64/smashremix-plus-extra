@@ -46,7 +46,12 @@ may proceed in parallel while heavy programs take turns.
   clips, preserving the native TransN root script and originalC0 physics.
   All106 unique checks,35 resources/33 bindings, exact voice and boot/CRC pass;
   source/packed movies and139-file raw portable reproduction are reviewed.
-  Major motion/presentation and manual gameplay follow.
+  Eight original ground motions now bring the set to41 owned clips/42 editable
+  Actions: Idle, three walks, Dash, Run, Brake and Turn. Full source/packed review
+  and121 unique checks (43data/78native),43resources/41bindings, native16304-byte
+  allocation, unchanged voice and boot/CRC pass. Capture044006-618537 and
+  canonical-only044623-215959 reproduce all149 raw files exactly. RunTurn,
+  jump/air motion, presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

@@ -42,7 +42,7 @@ class ScorpionGrabSourceTests(unittest.TestCase):
         self.assertEqual(runtime,logical_bytes(PACKAGE/'ScorpionGrabs.asm'));self.assertEqual(source['native_action_flags'],0x10000001)
         self.assertEqual(runtime.count(b'Character.edit_action_parameters(SCORPION,'),4);self.assertNotIn(b'Character.edit_action_parameters(SCORPION,Action.GrabWait',runtime)
         self.assertIn(b'lw t1,0x928(v0)',runtime);self.assertNotIn(b'lw t1,0x910(v0)',runtime)
-        self.assertEqual(len(manifest['animations']),33 if manifest.get('own_native_dash')else 32);self.assertEqual(len(source['preserved_actions']),29)
+        self.assertEqual(len(manifest['animations']),41 if manifest.get('own_major_motions')else 33 if manifest.get('own_native_dash')else 32);self.assertEqual(len(source['preserved_actions']),29)
         self.assertEqual(len(manifest['protected_full_animation_bytes']),28)
         for slot,value in manifest['protected_full_animation_bytes'].items():self.assertEqual(sha(PACKAGE/'animations'/f'{slot}.bin'),value)
         self.assertEqual(source['source_native_audit']['old_source_actions_readback'],29);self.assertEqual(source['source_native_audit']['native_triangles_verified'],741)

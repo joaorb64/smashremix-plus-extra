@@ -14,6 +14,7 @@ from scripts.scorpion.verify_specials import verify
 from scripts.scorpion.specials_data import ALL_SLOTS
 from scripts.scorpion.combat_data import COMBAT
 from scripts.scorpion.grab_data import GRABS
+from scripts.scorpion.motion_data import MOTIONS
 
 
 class ScorpionAttackSourceTests(unittest.TestCase):
@@ -42,7 +43,7 @@ class ScorpionAttackSourceTests(unittest.TestCase):
         manifest=verify(PACKAGE)
         if not manifest.get('own_mk_normals'):self.skipTest('Reviewed original A group not installed yet')
         source=json.loads((PACKAGE/'attack-source.json').read_text());boxes=source['packed_attack_audit']['physical_bounds'];actual=self.geometry()['physical_bounds']
-        expected=(*ALL_SLOTS,*ATTACKS,*(COMBAT if manifest.get('own_mk_power_and_air')else ()),*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()))
+        expected=(*ALL_SLOTS,*ATTACKS,*(COMBAT if manifest.get('own_mk_power_and_air')else ()),*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()),*(MOTIONS if manifest.get('own_major_motions')else ()))
         self.assertEqual(set(manifest['animations']),set(expected))
         for name,box in actual.items():
             for field in box:self.assertEqual(box[field],boxes[name][field],(name,field))

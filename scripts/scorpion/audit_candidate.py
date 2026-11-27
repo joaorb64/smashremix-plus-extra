@@ -48,6 +48,11 @@ def audit(capture_path,output=None):
     if manifest.get('own_mk_power_and_air'):actions+=((0xCC,'FSMASH'),(0xCF,'USMASH'),(0xD0,'DSMASH'),*zip(range(0xD1,0xD6),AERIALS),*zip(range(0xD6,0xDB),('LANDING_'+s for s in AERIALS)))
     if manifest.get('own_native_grabs'):actions+=((0xA6,'GRAB'),(0xA7,'GRAB_PULL'),(0xA9,'THROW_F'),(0xAA,'THROW_B'))
     if manifest.get('own_native_dash'):actions+=((0xC0,'DASH_ATTACK'),)
+    if manifest.get('own_major_motions'):
+        from scripts.scorpion.motion_data import MOTIONS
+        from scripts.scorpion.motion_contract import json_record
+        motion_proof=json.loads((package/'motion-source.json').read_text(encoding='utf-8'));motion_author=json_record(motion_proof,'authoring');motion_offsets=dict(zip(MOTIONS,(0x6C,0x74,0x7C,0x84,0x8C,0xA4,0xE4,0x104)))
+        actions+=tuple((r['action'],s)for s,r in MOTIONS.items())
     for action,slot in actions:
         record=rom.block(labels['Character.SCORPION_action_array']+(action-0xDC)*20,20) if action>=0xDC else rom.data[0xA45D8+action*20:0xA45D8+(action+1)*20]
         parameter=struct.unpack_from('>H',record)[0]>>6
@@ -67,6 +72,11 @@ def audit(capture_path,output=None):
             if len(expected_files)!=1 or actual_file!=int(expected_files[0],16)or actual_file!=file_id:raise ValueError('Actual C0 does not select captured own dash resource')
             if len(expected_moves)!=1 or moveset!=expected_moves[0]or flags!=0x40000001:raise ValueError('Actual C0 dash moveset/TransN/own flags differ')
             if native_record[1:]!=(0x800D94C4,0,0x800D8C14,0x800DDF44):raise ValueError('Dash replaced preserved native callbacks/physics/map')
+            bindings[slot].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]])
+        if manifest.get('own_major_motions')and slot in MOTIONS:
+            native_record=struct.unpack('>5I',rom.block(0x80128DD8+action*20,20));address=rom.word(own+0x64)+(native_record[0]>>22)*12;actual_file,moveset,flags=struct.unpack('>3I',rom.block(address,12));expected=re.findall(r'constant\s+SCORPION_ANIM_'+slot+r'\((?:0x)?([0-9A-Fa-f]+)\)',(folder/'File.asm').read_text())
+            if len(expected)!=1 or actual_file!=int(expected[0],16)or actual_file!=file_id or flags!=1 or moveset!=motion_offsets[slot]:raise ValueError('Actual movement resource/ordinary flags/original event offset differs: '+slot)
+            if list(native_record[1:])!=motion_author['captured_native_baseline']['entries'][slot]['callbacks']:raise ValueError('Movement replaced native callbacks/physics/map: '+slot)
             bindings[slot].update(parameter_index=native_record[0]>>22,moveset_pointer=hex(moveset),native_flags=hex(flags),preserved_native_callbacks=[hex(v)for v in native_record[1:]])
     if captured_inputs and set(bindings)!=set(slots_for_manifest(manifest)):raise ValueError('Compiled binding audit does not cover every owned clip')
     exact_resources={}

@@ -30,7 +30,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   229-file/35-clip/36-Action matched set and classic body/rig/cleavers. Inspect
   actual native C0 tree/TransN/callbacks first; source, packed movies and native
   root/contact/floor/physics proofs precede installation. No armor or magic is
-  implied. The completed free-left-hand grab/throw evidence follows.
+  implied. Reference-v2 measures40ticks/the original four callbacks and48
+  executed TransN bytes6c0cc2f4, with the conservative2936-byte original tail
+  span retained. V1 dash sourceaf09c714/native7220B saves all36old Actions/
+  35clips/229files exactly; source/packed geometry and movie review follow.
+  Failed next-greater-pointer reference helper is preserved (root was last).
+  The completed free-left-hand grab/throw evidence follows.
   That pass was refilled after Sub-Zero checkpoint `f498c9a`. It preserved
   classic source69691e47/body5295tri/no back syringe, calibrated native26,
   31 clips/32 Actions/223 files,159 inherited bank/214 routes and11 hurtboxes.
@@ -99,8 +104,18 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   clean16tick handoff/source-packed match accepted; source checkpoint0be0d7a.
   Strict stage043436-413964 passes69managed/80references/41clips; root confirms
   all135 protected old files RAW-exact with precisely four declared overlays.
-  Canonical source remains the33-clip candidate pending matched installation.
-  Next capture must prove new Idle's16304-byte allocation (old10784).
+  Canonical149/41 is now installed as a candidate. Firstbuild043840 stopped
+  beforeappend at two legacy clip-inventory expectations; original fixtures
+  retained, only conditional8-slot unions corrected. Fresh044006-618537 build
+  passes43data/71native skips; ROMf58a614a, symbols3d1580a1, fighter4D.
+  Actual98fighter heap scan passes16304motion/menu (old10784). Old71 native/
+  resource/voice/boot and all7 new movement checks pass:121unique total
+  (43data/78native),43resources/41bindings. New proof has626clock/42world/
+  72walk/26Turn/14transition rows, native boundaries explicit. Canonical-only
+  044623-215959 reproduces all149RAW files exactly, zeroexceptions. Final
+  qualification metadata/installation checkpoint are being recorded; then
+  refill immediately with RunTurn/jump-air source passes. No new heavy checks
+  are required for this accepted set. Live acceptance remains manual.
   RunTurn TransN/back-jump XRotN remain distinct later passes. No descendants.
 - Scorpion dash capture022912-330328 is fully qualified offline:33 clips/34
   Actions, source215b722f, all32 prior clips/body/profile/voice exact. Original

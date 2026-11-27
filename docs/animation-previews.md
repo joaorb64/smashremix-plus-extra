@@ -37,6 +37,11 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
+The current41-clip ground-motion candidate passes121unique source/native checks,
+43resources/41bindings, actual16304-byte native heap and149RAW portable identity.
+The accepted RUNv3 and DASHv4 movies below are the installed animation bytes.
+Live movement/feel acceptance remains manual; earlier v1 movies are historical.
+
 The separate **uninstalled** ground-motion study has
 [source run](../artifacts/scorpion/motions-20261127/v1/review-v1/source-run.gif),
 [packed run](../artifacts/scorpion/motions-20261127/v1/review-v1/packed-run.gif)
@@ -47,7 +52,7 @@ audit passes, preserving all139 qualified inputs. The first run stride is too
 small for the intended running read and is being refined before installation.
 Native allocation must also be recaptured for the larger idle resource; the
 old10784-byte heap does not establish capacity for the16304-byte proposal.
-The installed dash candidate below remains current.
+The dash-attack candidate below is preserved in the current41-clip set.
 The later reviewed RUN-only revision has a
 [new source loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/source-run.gif)
 and [new packed loop](../artifacts/scorpion/motions-20261127/v3/run-review-v1/packed-run.gif).

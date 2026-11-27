@@ -12,6 +12,7 @@ from scripts.scorpion.specials_data import ALL_SLOTS
 from scripts.scorpion.attack_data import ATTACKS
 from scripts.scorpion.combat_data import COMBAT,markers
 from scripts.scorpion.grab_data import GRABS
+from scripts.scorpion.motion_data import MOTIONS
 from scripts.scorpion.combat_moves import move_data,integration_source
 from scripts.scorpion.verify_specials import verify,PROTECTED_NORMAL_FILES
 
@@ -50,7 +51,7 @@ class ScorpionCombatSourceTests(unittest.TestCase):
     def test_installed_full_group_protects_every_prior_clip_runtime_and_real_sphere(self):
         manifest=verify(PACKAGE)
         if not manifest.get('own_mk_power_and_air'):self.skipTest('Reviewed power/air group not installed yet')
-        expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()))
+        expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()),*(MOTIONS if manifest.get('own_major_motions')else ()))
         self.assertEqual(set(manifest['animations']),set(expected))
         for slot in (*ALL_SLOTS,*ATTACKS):self.assertEqual(sha(PACKAGE/'animations'/f'{slot}.bin'),manifest['protected_prior_animation_bytes'][slot])
         for name in PROTECTED_NORMAL_FILES:self.assertEqual(content_sha(PACKAGE/name),manifest['protected_normal_files'][name])

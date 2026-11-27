@@ -1,6 +1,82 @@
 # Scorpion actual MK4 source replacement validation
 
-## Major ground motions — RUN v3 source/packed reviewed; uninstalled
+## Current installed ground motions — native/resource/portable qualification passed
+
+The current installed candidate is the reviewed eight-motion group: Idle, three
+walks, Dash, Run, Brake and Turn. Canonical package149 files (69 managed plus80
+references),41 native clips and42 editable Actions; actual MK4 body741faces,
+rig/profile/materials/unused IDs/authentic voice, old33 clips and every old
+mechanic remain preserved. Only the declared scene/main/bindings/manifest overlays
+supersede their139-file prior subject; the other135 prior files are RAW exact.
+The portable source bridge embeds the actual review, source/native, world,
+transition and walk/Turn receipts, so canonical-only routine export needs no
+ignored artifact paths. Eight ordinary low1 bindings retain native callbacks,
+physics and movement scripts via command=-1. C0's40-tick mixed TransN attack and
+its48-byte original carrier script remain separate and exact.
+
+Accepted source is `extra_characters/Scorpion/scorpion.blend`, SHA-256
+`1c41debcc7bc2e0aa93a9abbb43b05c6f5931420143626f0a83f197d7e2b27a2`.
+Source checkpoints bd6d795/1c6660d/e6516c5/0be0d7a and integration8282f4c retain
+the staged review history. First complete stage043436-413964 passes; canonical-only
+repeat044623-215959 reproduces **all149 RAW files exactly**, with zero exceptions
+against first stage/current canonical/captured inputs. Receipts:
+`exports/20261127-044623-215959/root-portable-proof.json` and
+`builds/20261127-044006-618537/root-raw-portable-review.json`, under
+`artifacts/scorpion/`.
+
+Fresh capture `artifacts/scorpion/builds/20261127-044006-618537/` qualifies
+**121 unique checks =43 data +78 captured native**, all pass. Mandatory unit
+inventory114 has43 data passes/71 native skips; those71 native checks execute
+separately through the preserved special/spear/lifecycle/A/combat/grab/dash
+fixtures, followed by seven new compiled movement cases. `captured-checks-motions-old.json`
+and `movement-native-v1.json` preserve the actual groups and helper hashes.
+The new seven pass53.702s: eight actual file/flag/callback/event-offset bindings,
+all25-node initial load/play per clip,626 actual root-script clock witnesses,
+42 complete RUN clock/physics/world rows,72 walk-phase cases,26 real Turn rows
+and14 actual Dash-to-Run threshold controls. Root-only clock witnesses are
+explicitly separate from all25-body loads/full RUN. Native GC clear/load,
+16-bit parse/play, real NEWstatus store, native world position stores and the
+original tick4 Turn flag execute; construction/status-resource/cache/terrain
+service boundaries are recorded. Actual RUN foot-cloud slip is at most
+.483556native during the new two-tick contacts, both facings/default1.05 size.
+No graphics-cache or live emulator execution is implied by the independent FK
+cloud measurement.
+
+`native-audit.json` passes all43 exact processed resources/41 bindings, unchanged
+16kHz22496-sample voice, native boot/CRC and InputDelay. `animation-heap.json`
+executes the real98-fighter scan/setup/malloc path (21757 size requests): motion
+and menu animation heaps are both **16304bytes**, growing from10784 without a
+manual allocation change. The first build043840-282683 stopped at its unit gate
+before append/ROM because two legacy A/combat expected sets omitted eight new
+slots; original logs/helpers remain. The only fixture correction adds the
+own_major_motions conditional expected slots. No runtime/resource change was
+needed. The corrected fresh build completed138.5s. All seven new native checks
+passed on their first captured execution; no extra ROM build followed.
+
+Qualified fighter ID4D; CRC **FF43EF40 / 3DC00072**. ROM SHA-256
+`f58a614a8d7ec31c2a18c9338c6e9c1854a9c2f1ae89f0c487066d1f60c60ea2`;
+symbol SHA-256
+`3d1580a1c2d9db7a1bdbb74602222b2e129aec73f0db76d94cadc90afcc82fab`.
+`root-verification.json`, qualified `build.json` and `latest-build.json` are
+updated only from those preserved passing receipts and actual file hashes.
+
+Reviewed previews remain at `motions-20261127/v1/review-v1/` (six unchanged
+motions), `v3/run-review-v1/packed-run.gif` and
+`v4/transition-review-v1/packed-transition-dash_to_run.gif`, with source versions,
+all raw PNGs and explicit acting/native identity bridges alongside them. The
+actual16-tick handoff is clean; all134 v4 raw frames/four encoded GIFs plus36
+contacts were reviewed. Current motions are original Smash acting on native
+clocks, not recovered MK4 motion. Previews omit native world travel/Turn facing.
+Manual emulator acceptance remains separate, including sustained movement,
+interrupt/terrain behavior, optional Size settings and animation presentation.
+Further RunTurn TransN, back-jump XRotN, air/entrance/presentation work stays
+queued; this checkpoint completes only these eight major ground motions.
+
+## Ground-motion source history — reviewed pre-install studies
+
+The source-study receipts below deliberately retain their historical uninstalled
+status; the current installed qualification is recorded above.
+
 
 After dash checkpoint eb6b2c2, a separate source copy adds original Idle, three
 walks, Dash, Run, Brake and Turn. All33 native clips/34 old Actions/139 qualified
