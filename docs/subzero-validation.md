@@ -80,9 +80,26 @@ TOTAL evaluated mesh1.130837, skin0.000126902 and fixed0.125 preserve the existi
 bounds; carry/support/floor remain0. New22 source contacts pass44.1s and root
 accepts every front/side view for full previews: the side shows a chest-level
 forward fist and the front shows coherent foreshortening, connected arms,
-planted feet and exact recovery. Full61 source/61 packed timed movies plus
-packed-front contacts are prepared, not yet executed or visually accepted.
-No canonical taunt installation or new compiled binding qualification is claimed.
+planted feet and exact recovery. Full previews then pass123.3s:61 source RAW/
+61 packed RAW,11 packed-front contacts and both actual61-frame decoded movies,
+1020ms each. Root reviews every RAW/decoded pose and accepts the chest-forward
+challenge, connected arm, planted feet and Idle54..60 recovery in bfad4adc.
+Palette quantization is explicit; no lossless RAW-to-GIF or source-to-packed
+pixel-equivalence claim. All84 inputs/V1 evidence stay exact. The prospective
+quiet-native/reset proof and minimal87 export remain pending; no canonical taunt
+installation or fresh compiled binding qualification is claimed.
+
+Own966f menu preflight508403eb passes477.8s without source changes. All15 rows,
+selected4 and the complete3/4 File/event/flags alias are verified. Five unique
+resources receive complete real screen-player traces; selected4 receives its
+actual initializer/three updates with an exact first-four body-word bridge to3.
+Observed clocks are Idle275 loop, Win1/2/3 finite120 with terminal0 held under
+NULL proc_update, and Lose36 loop. The optional-callback branch has one actual
+positive control. Donor FGM353@84 /354@2+345@54 /354@2+353@54 are observed;
+selected4's54 event is explicitly outside its short bridge, not falsely missing
+from the aliased full subject. No automatic gameplay Idle, new menu source or
+visual/audio-device acceptance is claimed. Hidden menu9/A (FigureDropped/Stand)
+and gameplay E0/E1 remain separate later measured-root work.
 
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.
