@@ -56,7 +56,7 @@ class MundoGrabDataTests(unittest.TestCase):
         if manifest.get('own_air_motions'):
             from scripts.drmundo.air_stage import outer_guard
             outer_guard(PACKAGE,manifest)
-        self.assertEqual(len(manifest['generated_files'])+1, 253 if manifest.get('own_taunt')else 250 if manifest.get('own_air_motions')else 239 if manifest.get('own_major_motions')else 231 if manifest.get('own_dash')else 229)
+        self.assertEqual(len(manifest['generated_files'])+1, 255 if manifest.get('own_source_hud')else 253 if manifest.get('own_taunt')else 250 if manifest.get('own_air_motions')else 239 if manifest.get('own_major_motions')else 231 if manifest.get('own_dash')else 229)
         self.assertEqual(len(manifest['animations']), 54 if manifest.get('own_taunt')else 53 if manifest.get('own_air_motions')else 43 if manifest.get('own_major_motions')else 36 if manifest.get('own_dash')else 35)
         author = manifest['grab_authoring']
         self.assertEqual((len(author['original_native_clips']), len(author['original_pose_markers'])), (31, 32))

@@ -46,11 +46,13 @@ class MundoTauntSourceTests(unittest.TestCase):
 
     def test_actual253_positive_and_pinned250_subject(self):
         proof=outer_guard(PACKAGE,self.manifest);old=qualified250_view(PACKAGE,self.manifest)
-        self.assertEqual(len(self.manifest['generated_files'])+1,253);self.assertEqual(len(self.manifest['animations']),54)
+        expected=255 if self.manifest.get('own_source_hud') else 253
+        self.assertEqual(len(self.manifest['generated_files'])+1,expected);self.assertEqual(len(self.manifest['animations']),54)
         self.assertEqual(len(old['raw']),250);self.assertEqual(len(set(old['raw'])-OVERLAYS),245)
-        self.assertEqual(set(self.manifest['generated_files'])|{'source-manifest.json'},set(old['raw'])|ADDITIONS)
+        hud={'hud.png','hud-source.json'} if self.manifest.get('own_source_hud') else set()
+        self.assertEqual(set(self.manifest['generated_files'])|{'source-manifest.json'},set(old['raw'])|ADDITIONS|hud)
         self.assertEqual(len(old['manifest']['animations']),53);self.assertTrue(proof_guard(proof))
-        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),253)
+        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),expected)
 
     def test_rehashed_protected_model_profile_runtime_old_bin_and_source_fail_closed(self):
         for name in ('character.bin','profile.json','DrMundoSpecials.asm','DrMundoGrabs.asm','animations/FALL.bin','drmundo.blend'):
@@ -88,7 +90,7 @@ class MundoTauntSourceTests(unittest.TestCase):
         for name in ('main.asm','animation_sources.json'):
             with self.subTest(name=name),duplicate() as stage:
                 path=stage/name;path.write_bytes(path.read_bytes()+b'\n');manifest=rehash(stage)
-                with self.assertRaisesRegex(ValueError,'generated bindings'):outer_guard(stage,manifest)
+                with self.assertRaisesRegex(ValueError,'generated bindings|protected qualified input'):outer_guard(stage,manifest)
         with duplicate() as stage:
             path=stage/'source-manifest.json';manifest=json.loads(path.read_text(encoding='utf-8'));manifest['animations']['TAUNT']['report']['duration_ticks']=59
             path.write_bytes(json_bytes(manifest))
@@ -96,7 +98,7 @@ class MundoTauntSourceTests(unittest.TestCase):
         with duplicate() as stage:
             path=stage/'source-manifest.json';manifest=json.loads(path.read_text(encoding='utf-8'));manifest['generated_files']['unapproved.bin']='0'*64
             path.write_bytes(json_bytes(manifest))
-            with self.assertRaisesRegex(ValueError,'253'):outer_guard(stage,manifest)
+            with self.assertRaisesRegex(ValueError,'253|255'):outer_guard(stage,manifest)
 
     def test_canonical_only_selection_never_opens_ignored_paths_or_accepts_overrides(self):
         baseline=dict(create=False,source_blend=None,author_signatures=False,refine_bonesaw=False,runtime_reference=None,grab_runtime=None,motion_audit=None,air_evidence=None,taunt_evidence=None)
@@ -112,7 +114,7 @@ class MundoTauntSourceTests(unittest.TestCase):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--package',type=Path,required=True);p.add_argument('--output',type=Path);a,rest=p.parse_known_args();PACKAGE=a.package.resolve()
     manifest=json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))
-    if not manifest.get('own_taunt') or len(manifest['generated_files'])!=252:raise ValueError('Direct six controls require the actual253 taunt stage; no baseline skip')
+    if not manifest.get('own_taunt') or len(manifest['generated_files'])!=(254 if manifest.get('own_source_hud') else 252):raise ValueError('Direct six controls require the actual253/255 taunt stage; no baseline skip')
     if a.output and a.output.exists():raise FileExistsError('Preserve previous controls')
     result=unittest.main(argv=[sys.argv[0],*rest],exit=False).result;passed=result.wasSuccessful() and result.testsRun==6 and not result.skipped
     receipt=dict(pass_all=passed,checks=result.testsRun,failures=len(result.failures),errors=len(result.errors),skips=len(result.skipped),package=str(PACKAGE),manifest_sha256=sha(PACKAGE/'source-manifest.json'),fixture_sha256=sha(__file__))

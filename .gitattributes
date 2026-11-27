@@ -70,3 +70,4 @@ extra_characters/SubZero/main_reqlist.txt text eol=lf
 extra_characters/SubZero/motions_data.asm text eol=lf
 extra_characters/SubZero/moves_data.asm text eol=lf
 extra_characters/SubZero/special_data.asm text eol=lf
+extra_characters/DrMundo/hud-source.json text eol=lf

@@ -16,6 +16,22 @@
 
 ## Active handoff
 
+November27,21:44UTC: Mundo actual255 sourceHUD stage63388 PASS442.6s,
+213253-892022/package; export178.105s/HUD4 63.117s/taunt6 198.892s. All255
+outputs/all81 helpers exact, canonical253 untouched. First47.1s failure stays:
+historical scene-copy location changes resolved-image fingerprints. Retry
+retains canonical scene authority and every image/path guard. Next: backup253,
+atomic255 install/canonical-only repeat, then fresh133 source/native/UI build.
+New compiled-HUD verifier is a prepared/unexecuted draft; no255 ROM claim.
+Rodman anatomical hinge source52731 PASS12.4s, source57644d54/author74bddd76;
+old8/7/54 and15288 non-left decoded rows exact. Strict637/contacts42517 is
+solelease. Native reference retains51 oldzero-timer rows+2 realtimer controls;
+three reset cases await V6 complete40B actualCommand hook state, no replay.
+Sub-Zero menu8266 PASS477.8s, proof508403eb, five fullbanks/15rows/selected4
+alias/NULL+positive dispatcher. Nativequiet55826 fails12.9s before body on
+missing equ-symbolGlobal.match_info; worker2 prepares exact-addressV2 with
+V1/39pins preserved. Worker1Rodman and worker2SubZero remain active.
+
 November27,21:19UTC: Mundo253 qualifies129=61data68native, all117 prior IDs,
 217resources/213animations/214routes/98-fighter51488heaps/boot. Capture203859,
 ROM62c5f26c/ID4D/CRC057A0020-BA581E38/symbolsd4fe1ee4; qualification3aa762f9.

@@ -1,5 +1,28 @@
 # Dr. Mundo validation
 
+## Source-derived HUD — actual255 stage passes, installation/build pending
+
+Actual source export stage `exports/20261127-213253-892022/package` passes
+442.6s:178.105s source/model/all54 export and complete guard, four new HUD
+controls63.117s and six existing taunt controls198.892s. Receipt20b0d89e binds
+all255 first RAW outputs, all81 frozen helpers and the unchanged253 canonical
+inputs. Only `hud.png`/`hud-source.json` are added; only the manifest is overlaid,
+protecting every252 other predecessor RAW file. The exact253 manifest is
+reconstructed and checked against qualification3aa762f9 before its physical
+taunt/source guards run. Names/portraits/stocks, model-source/rig/moves/54 clips
+remain exact. Installation/canonical-only255 repeat and fresh compiled pixels/
+native draw/heap/boot are pending; the qualified ROM remains253 below.
+
+The first47.1s staging failure is retained. Moving a binary-identical scene
+copy altered its resolved image-path fingerprint. The retry exports the actual
+canonicalc06f scene, with its complete persistent image contract intact; the
+historical253 copy supplies only the fully validated manifest/resource view.
+No path/pixel guard was removed. Source-HUD input e343b975 is the reviewed
+classic face/tongue crop. The2.2s temporary prototype proves four native draws,
+hide/NULL and an exact320-byte texture scope; source-derived expected old/new
+model hashes047ccd5a/2903589f agree. It remains separate from fresh compiled
+HUD/GPU acceptance. All renders/proofs and original attempts stay ignored.
+
 ## Original taunt — qualified253,129 distinct offline checks
 
 Fresh `artifacts/drmundo/builds/20261127-203859-879896/` now qualifies129

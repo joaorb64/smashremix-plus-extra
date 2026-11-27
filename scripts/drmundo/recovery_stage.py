@@ -73,7 +73,7 @@ def validate(stage):
     report=json.loads((stage/'report.json').read_text());manifest=json.loads((stage/'source-manifest.json').read_text())
     if not manifest.get('own_recovery'):raise ValueError('Reviewed recovery stage required')
     if set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:raise ValueError('Incomplete recovery matched set')
-    if len(report['files'])!=(253 if manifest.get('own_taunt')else 250 if manifest.get('own_air_motions')else 239 if manifest.get('own_major_motions')else 231 if manifest.get('own_dash')else 229 if manifest.get('own_grabs')else 223 if manifest.get('own_combat')else 206 if manifest.get('own_attacks')else 197) or RUNTIME not in report['files']:raise ValueError('Expected complete197/206/223/229/231/239/250/253 matched ledger')
+    if len(report['files'])!=(255 if manifest.get('own_source_hud')else 253 if manifest.get('own_taunt')else 250 if manifest.get('own_air_motions')else 239 if manifest.get('own_major_motions')else 231 if manifest.get('own_dash')else 229 if manifest.get('own_grabs')else 223 if manifest.get('own_combat')else 206 if manifest.get('own_attacks')else 197) or RUNTIME not in report['files']:raise ValueError('Expected complete197/206/223/229/231/239/250/253/255 matched ledger')
     if manifest.get('own_taunt'):
         from scripts.drmundo.export_taunt import validate_stage
         validate_stage(stage)

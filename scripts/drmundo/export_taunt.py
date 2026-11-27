@@ -41,7 +41,11 @@ def prepare_proof(package,study):
 
 
 def validate_stage(stage):
-    stage=Path(stage);proof=outer_guard(stage);manifest=json.loads((stage/'source-manifest.json').read_text(encoding='utf-8'));report=json.loads((stage/'report.json').read_text(encoding='utf-8'))
+    stage=Path(stage);manifest=json.loads((stage/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_source_hud'):
+        from scripts.drmundo.hud_contract import validate_stage as validate_hud
+        return validate_hud(stage)
+    proof=outer_guard(stage,manifest);report=json.loads((stage/'report.json').read_text(encoding='utf-8'))
     if set(report)!=set(manifest)|{'files'} or any(report[k]!=v for k,v in manifest.items()) or set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:
         raise ValueError('Exact253 report/manifest identity required')
     for name,row in report['files'].items():
@@ -49,13 +53,14 @@ def validate_stage(stage):
     return report
 
 
-def run(args,package=PACKAGE):
+def run(args,package=PACKAGE,source_authority=None):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use the existing coordinator outer resource lease')
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'));installed=bool(current.get('own_taunt'))
     if installed:
-        canonical_request(package,args,current);proof=outer_guard(package,current);source=package/'drmundo.blend'
+        canonical_request(package,args,current);proof=outer_guard(package,current);source=Path(source_authority) if source_authority is not None else package/'drmundo.blend'
         current_record=json.loads((package/'classic-integration.json').read_text(encoding='utf-8'));old_record=previous_record(current_record,proof)
     else:
+        if source_authority is not None:raise ValueError('Internal canonical source authority is only valid after installed253 validation')
         blocked=('create','author_signatures','refine_bonesaw','runtime_reference','grab_runtime','motion_audit','air_evidence')
         if any(getattr(args,n,None) for n in blocked):raise ValueError('First taunt stage only accepts the reviewed source/evidence')
         if not getattr(args,'source_blend',None) or not getattr(args,'taunt_evidence',None):raise ValueError('First taunt stage requires --source-blend and --taunt-evidence')

@@ -34,6 +34,9 @@ def canonical_air_request(package,args,current_manifest=None):
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
     current_manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    if current_manifest.get('own_source_hud') or getattr(args,'hud_evidence',None) or getattr(args,'hud_input',None):
+        from scripts.drmundo.export_hud import run as hud_run
+        return hud_run(args,PACKAGE)
     if current_manifest.get('own_taunt') or getattr(args,'taunt_evidence',None):
         from scripts.drmundo.export_taunt import run as taunt_run
         return taunt_run(args,PACKAGE)

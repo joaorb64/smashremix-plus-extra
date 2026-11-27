@@ -114,6 +114,9 @@ def expected_manifest(proof,current_record_sha):
 
 def outer_guard(package,manifest=None):
     package=Path(package);manifest=manifest if manifest is not None else json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_source_hud'):
+        from scripts.drmundo.hud_contract import guard
+        return guard(package,manifest)['taunt_proof']
     proof=proof_guard(json.loads((package/'taunt-source.json').read_text(encoding='utf-8')));author=subject(proof,'authoring');raw=author['baseline250_RAW']
     if (package/'taunt-source.json').read_bytes()!=json_bytes(proof):raise ValueError('Exact deterministic reviewed taunt proof serialization required')
     if not manifest.get('own_taunt') or len(manifest['generated_files'])!=252 or set(manifest['generated_files'])|{'source-manifest.json'}!=set(raw)|ADDITIONS:
@@ -145,7 +148,7 @@ def qualified250_view(package,manifest):
 def canonical_request(package,args,current):
     if not current.get('own_taunt'):return False
     outer_guard(package,current)
-    names=('create','source_blend','author_signatures','refine_bonesaw','runtime_reference','grab_runtime','motion_audit','air_evidence','taunt_evidence')
+    names=('create','source_blend','author_signatures','refine_bonesaw','runtime_reference','grab_runtime','motion_audit','air_evidence','taunt_evidence','hud_evidence','hud_input')
     supplied=[n for n in names if getattr(args,n,None)]
     if supplied:raise ValueError('Installed taunt export is canonical-only; reject external overrides: '+', '.join(supplied))
     return True

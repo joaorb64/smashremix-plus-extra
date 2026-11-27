@@ -76,7 +76,7 @@ class MundoTauntCompiledTests(unittest.TestCase):
 
     def test_01_actual_File_BD_binding_quiet_words_and_native_callbacks(self):
         row=self.binding('TAUNT');words=tuple(self.rom.word(row['command']+i*4) for i in range(3));self.assertEqual(words,EVENT_WORDS)
-        self.assertEqual((len(self.manifest['animations']),len(self.manifest['generated_files'])+1),(54,253));self.assertEqual(len(self.files),213)
+        self.assertEqual((len(self.manifest['animations']),len(self.manifest['generated_files'])+1),(54,255 if self.manifest.get('own_source_hud') else 253));self.assertEqual(len(self.files),213)
         actual=[self.rom.word(self.record(0xBD)+i*4) for i in range(5)]
         # edit_action_parameters changes no ordinary action callback word.
         self.assertEqual(actual[1:],list(CALLBACKS));self.assertEqual(self.manifest['taunt_authoring']['source_export']['duration_ticks'],60)
