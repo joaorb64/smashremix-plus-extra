@@ -29,8 +29,10 @@ The reviewed source checkpoint `49dd3bc` has four complete packed movies:
 All72 packed frames and four encoded timelines were reviewed against the
 source study. The original classic body, textures and right-hand cleaver are
 preserved. These actor-only movies omit victim/world movement and native facing
-turns. The separate left-palm attachment prototype passes both facings and scale
-cases; installation and own-ROM lifecycle checks remain active. See
+turns. The left-palm attachment prototype and installed own-ROM lifecycle checks
+pass both facings/scale cases. Capture043110-621871 passes82unique checks and
+198resource/native heap/boot checks; all229 canonical files reproduce RAW-exact.
+Live gameplay remains manual. See
 [validation](drmundo-validation.md).
 
 ## Scorpion punch and kick group

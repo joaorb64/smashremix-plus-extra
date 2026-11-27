@@ -45,9 +45,15 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Original29 matrix construction remains an explicit boundary; installed
   lifecycle is not yet qualified. Import-path, first over2native wrist and
   missing captor-attribute fixture failures are preserved. Proceed matched
-  229-file/35-clip integration with authored44/48 fallback clocks, then own-ROM
-  capture/takeover/release/cleanup proofs and canonical-only raw reproduction.
-  Canonical223 files stay untouched; no assumed right16 orientation/defaults.
+  229-file/35-clip integration is now installed with authored44/48 fallback
+  clocks. Capture043110-621871 passes82unique(39data/43native),198resources/
+  194registered animations/214routes, actual98fighter native51488-byte heap and
+  bootCRC055E8BF0/72942348. ROMa6c7c14f/symbols8290ef1b, fighter4D. All13 new
+  own-ROM lifecycle checks pass; no runtime or fixture corrections were needed.
+  Canonical-only043504-205499 reproduces all229RAW files exactly; finalizer
+  0f7d3d98 saves qualification/build/latest. No assumed right16 orientation.
+  Save the installation checkpoint and immediately continue Mundo's physical
+  dash, then major motion and presentation passes. Live acceptance stays manual.
 - Sub-Zero is frozen at `f498c9a`: physical shoulder/forearm dash,36 clips,
   prior35 source Actions/clips and body/profile/Freeze preserved.14 contacts,
   63 movie frames/3 GIFs reviewed. Capture033745-939943 passes78 unique checks

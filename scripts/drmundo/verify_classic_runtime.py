@@ -19,6 +19,8 @@ from smashremix_extra.character import hud_icons
 from scripts.drmundo.recovery_data import RECOVERY
 from scripts.drmundo.attack_data import ATTACKS
 from scripts.drmundo.combat_data import COMBAT,AERIALS
+from scripts.drmundo.grab_data import GRABS
+from scripts.drmundo.grabs_moves import ACTIONS as GRAB_ACTIONS
 
 
 def expected_body_with_identity(package):
@@ -120,7 +122,8 @@ def verify(rom_path,symbol_path,package):
     recovery=bool(manifest.get('own_recovery'))
     attacks=bool(manifest.get('own_attacks'))
     combat=bool(manifest.get('own_combat'))
-    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())|(set(COMBAT)if combat else set())
+    grabs=bool(manifest.get('own_grabs'))
+    expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())|(set(COMBAT)if combat else set())|(set(GRABS)if grabs else set())
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -147,6 +150,7 @@ def verify(rom_path,symbol_path,package):
     if recovery:owned_actions.extend(((0xEB,'USP_GROUND'),(0xEE,'USP_AIR'),(0x3A,'FALL_SPECIAL'),(0x3B,'LANDING_SPECIAL')))
     if attacks:owned_actions.extend(((0xBE,'JAB_1'),(0xBF,'JAB_2'),(0xC1,'FTILT_HIGH'),(0xC2,'FTILT_HIGH'),(0xC3,'FTILT'),(0xC4,'FTILT_LOW'),(0xC5,'FTILT_LOW'),(0xC7,'UTILT'),(0xC9,'DTILT')))
     if combat:owned_actions.extend(((0xCA,'FSMASH_HIGH'),(0xCB,'FSMASH_HIGH'),(0xCC,'FSMASH'),(0xCD,'FSMASH_LOW'),(0xCE,'FSMASH_LOW'),(0xCF,'USMASH'),(0xD0,'DSMASH'),*zip(range(0xD1,0xD6),AERIALS),*zip(range(0xD6,0xDB),('LANDING_'+s for s in AERIALS))))
+    if grabs:owned_actions.extend(GRAB_ACTIONS.items())
     for action,name in owned_actions:
         offset=0xa45d8+action*20 if action<0xdc else old.offset(captain_action)+(action-0xdc)*20
         parameter=struct.unpack_from('>H',original,offset)[0]>>6;own[parameter]=name
@@ -160,7 +164,7 @@ def verify(rom_path,symbol_path,package):
         if resource not in compiled_files:compiled_files[resource]=bytes(table[resource].extract('data'))
         if compiled_files[resource]!=expected.read_bytes():raise ValueError('Actual compiled animation route differs: '+str(route))
         if name:
-            expected_flags=1;expected_command=(labels['DrMundoCombatData.'+name.lower()]if name in COMBAT else labels['DrMundoAttacksData.'+name.lower()]if name in ATTACKS else labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'else labels['DrMundoSpecials.empty_moveset'])
+            expected_flags=0x10000001 if name in GRABS else 1;expected_command=(labels['DrMundoGrabsData.'+name.lower()]if name in GRABS else labels['DrMundoCombatData.'+name.lower()]if name in COMBAT else labels['DrMundoAttacksData.'+name.lower()]if name in ATTACKS else labels['DrMundoRecoveryData.'+name.lower()]if name in RECOVERY else route['command']if name=='IDLE'else labels['DrMundoSpecials.empty_moveset'])
         else:expected_flags=route['flags'];expected_command=route['command']
         if (command,flags)!=(expected_command,expected_flags):raise ValueError('Native animation commands/format/hidden flags changed: '+str(route))
         routes.append(dict(kind=route['kind'],index=route['index'],compiled_resource=resource,source_resource=route['resource'],owned_override=name,flags=flags))
@@ -223,6 +227,7 @@ def verify(rom_path,symbol_path,package):
         own_recovery=recovery,processed_owned_resources=processed,deliberate_recovery_motion_overrides=list(RECOVERY)if recovery else [],
         own_attacks=attacks,deliberate_attack_motion_overrides=list(ATTACKS)if attacks else [],
         own_combat=combat,deliberate_combat_motion_overrides=list(COMBAT)if combat else [],
+        own_grabs=grabs,deliberate_grab_motion_overrides=list(GRABS)if grabs else [],
         complete_actual_native_wp_constructor=constructors,
         callback_has_no_extra_weapon_scale=True,native_mechanics_preserved=True,live_gameplay_verified=False)
 

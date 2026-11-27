@@ -141,7 +141,12 @@ may proceed in parallel while heavy programs take turns.
   fifteen encoded GIFs and32 source+32 actual packed contact views are reviewed.
   Capture013326-685563 passes65 unique checks,194 resources/214 routes, native
   heap and boot/CRC. The223-file canonical-only export reproduces raw-exact.
-  Throws, dash/major motion, acting/presentation and manual gameplay remain.
+  Free-left-hand grab/pull/forward shove/back toss now bring the set to35 owned
+  clips/36 source Actions, retaining the held right cleaver. Capture043110-621871
+  passes82 unique checks (39data/43native),198resources/194registered animations,
+  214routes, actual51488-byte heap and boot/CRC. Full source/packed movies are
+  reviewed; all229 canonical files reproduce raw-exact. Dash/major motion,
+  acting/presentation and manual gameplay remain.
 
 ### Dennis Rodman — NBA Hangtime
 

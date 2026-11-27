@@ -98,11 +98,12 @@ if __name__=='__main__':
     p.add_argument('--stage-only',action='store_true',help='Export/strictly validate a candidate without installation')
     p.add_argument('--install-staged',type=Path,help='Install an explicitly reviewed matched recovery stage')
     p.add_argument('--runtime-reference',type=Path,help='Explicitly qualify recovery runtime using a frozen successful capture')
+    p.add_argument('--grab-runtime',type=Path,help='Explicit new grab runtime for the first reviewed matched stage; canonical runtime on repeat')
     args=p.parse_args()
     if args.install_staged:
         import os
         if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared heavy lease')
-        if args.source_blend or args.create or args.stage_only or args.author_signatures or args.refine_bonesaw or args.runtime_reference:raise ValueError('Choose export or reviewed install')
+        if args.source_blend or args.create or args.stage_only or args.author_signatures or args.refine_bonesaw or args.runtime_reference or args.grab_runtime:raise ValueError('Choose export or reviewed install')
         from scripts.drmundo.recovery_stage import validate
         report=validate(args.install_staged);install_outputs(args.install_staged,PACKAGE,tuple(report['files']))
         print(json.dumps(dict(stage=str(args.install_staged),installed=True,files=len(report['files']))))

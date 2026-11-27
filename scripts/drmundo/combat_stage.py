@@ -44,7 +44,10 @@ def guard(stage,manifest):
         if name not in CHANGED_BASELINE and artifact_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Combat changed protected206 baseline: '+name)
     for name,text in ref.items():
         if artifact_digest(name,text.encode())!=baseline[name]:raise ValueError('Combat original binding reference changed: '+name)
-    if (stage/'main.asm').read_text()!=expected_main(ref)or json.loads((stage/'animation_sources.json').read_text())!=expected_bindings(ref):raise ValueError('Combat source bindings differ')
+    # A subsequent explicit grab overlay preserves these accepted223 bindings
+    # as its hashed input; its own guard checks the final stage byte-for-byte.
+    actual=manifest['grab_binding_reference']if manifest.get('own_grabs')else{n:(stage/n).read_text()for n in ('main.asm','animation_sources.json')}
+    if actual['main.asm'].replace('\r\n','\n')!=expected_main(ref)or json.loads(actual['animation_sources.json'])!=expected_bindings(ref):raise ValueError('Combat source bindings differ')
     if geometry['actual_native_faces']!=5295 or geometry['held_uv_weapon_faces']!=104 or geometry['original_thrown_weapon_faces']!=86:raise ValueError('Combat actual body/weapon identity differs')
     if geometry['maximum_contact_outside_native']>0 or geometry['maximum_body_hurtbox_outside_native']>0 or geometry['maximum_sole_height_delta_native']>2 or geometry['minimum_body_floor_delta_native']< -2 or geometry['maximum_direct_source_native_vertex_delta_native']>2:raise ValueError('Combat actual contact/hurt/floor/parity proof failed')
     for slot in COMBAT:

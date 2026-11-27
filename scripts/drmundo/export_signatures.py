@@ -19,12 +19,15 @@ from scripts.drmundo.signature_data import SLOTS,move_data,projectile_bytes,arti
 from scripts.drmundo.recovery_data import RECOVERY,BASELINE_MODEL,BASELINE_PROFILE,move_data as recovery_moves
 from scripts.drmundo.attack_data import ATTACKS,move_data as attack_moves,bindings as attack_bindings
 from scripts.drmundo.combat_data import COMBAT,move_data as combat_moves,bindings as combat_bindings
+from scripts.drmundo.grab_data import GRABS
+from scripts.drmundo.grabs_moves import move_data as grab_moves
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--donor',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--profile',type=Path,default=ROOT/'extra_characters/DrMundo/profile.json')
     p.add_argument('--runtime-reference',type=Path)
+    p.add_argument('--grab-runtime',type=Path,help='Explicit new grab runtime for an uninstalled reviewed source; canonical runtime otherwise')
     args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);package=ROOT/'extra_characters/DrMundo'
     source=Path(bpy.data.filepath);before=hashlib.sha256(source.read_bytes()).hexdigest()
     if args.profile.resolve()!=(package/'profile.json').resolve() and not args.output.resolve().is_relative_to((ROOT/'artifacts/drmundo').resolve()):
@@ -35,6 +38,16 @@ def main():
     recovery=json.loads(bpy.context.scene['mundo_recovery_authoring'])if 'mundo_recovery_authoring'in bpy.context.scene else None
     attacks=json.loads(bpy.context.scene['mundo_attacks_authoring'])if 'mundo_attacks_authoring'in bpy.context.scene else None
     combat=json.loads(bpy.context.scene['mundo_combat_authoring'])if 'mundo_combat_authoring'in bpy.context.scene else None
+    grabs=json.loads(bpy.context.scene['mundo_grabs_authoring'])if 'mundo_grabs_authoring'in bpy.context.scene else None
+    if grabs:
+        from scripts.drmundo.source_contract import snapshot,compare
+        original=json.loads(bpy.context.scene['mundo_grabs_original_source_contract'])
+        if not combat or hashlib.sha256(json.dumps(original,sort_keys=True).encode()).hexdigest()!=grabs['original_source_contract_sha256']:raise ValueError('Grab original32Action/source contract differs')
+        differences=compare(original,snapshot())
+        if differences:raise ValueError('Grabs changed original classic art/rig/32Actions: '+json.dumps(differences))
+        for name,expected in grabs['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:raise ValueError('Grabs changed original32Action markers: '+name)
+    elif args.grab_runtime:raise ValueError('Grab runtime requires matched reviewed grab source Actions')
     if combat:
         from scripts.drmundo.source_contract import snapshot,compare
         original=json.loads(bpy.context.scene['mundo_combat_original_source_contract'])
@@ -63,18 +76,21 @@ def main():
     actor_size=struct.unpack_from('>f',main,profile['engine']['attribute_offset'])[0] if classic else 1.0
     if not math.isfinite(actor_size) or not .25<=actor_size<=4:raise ValueError('Invalid actual fighter-size factor')
     animations={};clips={}
-    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ())):
+    for slot in ('IDLE',*SLOTS,*(RECOVERY if recovery else ()),*(ATTACKS if attacks else ()),*(COMBAT if combat else ()),*(GRABS if grabs else ())):
         action=bpy.data.actions['DRMUNDO_'+slot]
         payload,detail=export_action(profile,rig,action,loop=slot=='IDLE'or bool(RECOVERY.get(slot,{}).get('loop',False)))
         animations['animations/'+slot+'.bin']=payload
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
-        if combat:
+        if grabs:
+            expected=grabs['original_native_clips'][slot]if slot in grabs['original_native_clips']else grabs['actions'][slot]['sha256']
+            if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Grab preserved/new native clip differs: '+slot)
+        if combat and slot not in GRABS:
             expected=combat['original_native_clips'][slot]if slot in combat['original_native_clips']else combat['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Combat preserved/new native clip differs: '+slot)
-        if attacks and slot not in COMBAT:
+        if attacks and slot not in COMBAT and slot not in GRABS:
             expected=attacks['original_native_clips'][slot]if slot in attacks['original_native_clips']else attacks['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('A preserved/new native clip differs: '+slot)
-        if recovery and slot not in ATTACKS and slot not in COMBAT:
+        if recovery and slot not in ATTACKS and slot not in COMBAT and slot not in GRABS:
             expected=recovery['original_native_clips'][slot]if slot in recovery['original_native_clips']else recovery['actions'][slot]['sha256']
             if hashlib.sha256(payload).hexdigest()!=expected:raise ValueError('Preserved/new recovery native clip differs: '+slot)
     projectile=bpy.data.objects['DrMundoBonesawSource'];mesh=projectile.data
@@ -106,6 +122,8 @@ def main():
     runtime_reference=None
     attack_geometry=None
     combat_geometry=None
+    grab_geometry=None
+    grab_runtime_identity=None
     if recovery:
         from scripts.drmundo.runtime_ledger import select,RUNTIME
         files[RUNTIME],runtime_reference=select(package,args.runtime_reference)
@@ -142,6 +160,19 @@ def main():
             finally:(args.output/'native-combat-evidence.json').write_text(json.dumps(combat_proof,indent=2)+'\n')
             files['combat_data.asm']=combat_moves(clips,combat_geometry)
             files['DrMundoCombat.asm']=combat_bindings()
+        if grabs:
+            from scripts.drmundo.native_grabs import geometry as audit_grabs,source_parity as grab_parity
+            grab_proof={}
+            try:
+                grab_geometry=audit_grabs(profile,native_main,{s:animations['animations/'+s+'.bin']for s in clips},proof,grab_proof)
+                grab_parity(profile,rig,{s:animations['animations/'+s+'.bin']for s in clips},clips,proof,grab_proof)
+            finally:(args.output/'native-grabs-evidence.json').write_text(json.dumps(grab_proof,indent=2)+'\n')
+            files['grabs_data.asm']=grab_moves(clips,grab_geometry)
+            runtime=args.grab_runtime.resolve()if args.grab_runtime else package/'DrMundoGrabs.asm'
+            if not runtime.is_file():raise FileNotFoundError('Use explicit --grab-runtime for the first uninstalled matched stage: '+str(runtime))
+            files['DrMundoGrabs.asm']=runtime.read_bytes()
+            grab_runtime_identity=dict(path='DrMundoGrabs.asm',artifact_sha256=artifact_digest('DrMundoGrabs.asm',files['DrMundoGrabs.asm']),
+                role='New character-owned left-palm native grab/throw module; compiled qualification is captured separately')
     if len(model)>256000:raise ValueError('Mundo actual-source model exceeds working budget')
     lock=ROOT/'scripts/drmundo'/('classic-source-lock.json' if classic else 'source-lock.json')
     manifest=dict(schema='drmundo-source-export-v2',source='Riot League of Legends patch'+('11.11 classic pre-rework' if classic else '15.8')+' SKN geometry and diffuse textures',
@@ -157,6 +188,7 @@ def main():
         own_recovery=bool(recovery),recovery_authoring=recovery,recovery_geometry=recovery_geometry,
         own_attacks=bool(attacks),attack_authoring=attacks,attack_geometry=attack_geometry,
         own_combat=bool(combat),combat_authoring=combat,combat_geometry=combat_geometry,
+        own_grabs=bool(grabs),grab_authoring=grabs,grab_geometry=grab_geometry,grab_runtime_identity=grab_runtime_identity,
         generated_text_hash_mode='lf_normalized',
         generated_files={name:artifact_digest(name,data) for name,data in files.items()})
     if runtime_reference:manifest['recovery_runtime_reference']=runtime_reference

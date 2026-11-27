@@ -120,6 +120,9 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_combat'):
             from scripts.drmundo.combat_data import COMBAT
             expected|={'combat_data.asm','DrMundoCombat.asm',*('animations/'+s+'.bin'for s in COMBAT)}
+        if manifest.get('own_grabs'):
+            from scripts.drmundo.grab_data import GRABS
+            expected|={'grabs_data.asm','DrMundoGrabs.asm',*('animations/'+s+'.bin'for s in GRABS)}
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

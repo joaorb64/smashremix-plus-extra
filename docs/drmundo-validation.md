@@ -1,13 +1,49 @@
 # Dr. Mundo validation
 
-## Free-left-hand grab/shove/toss — reviewed source, native integration pending
+## Free-left-hand grab/shove/toss — current offline-qualified checkpoint
+
+The reviewed 229-file candidate is installed and offline-qualified:
+35 native clips/36 editable Actions, original right-held cleaver/body/profile
+preserved. All 82 unique checks pass (39 data + 43 native), including all 13
+new native grab cases. Canonical-only repeat `20261127-043504-205499/package`
+reproduces all 229 captured/canonical managed files RAW exact, with zero
+exceptions and no ignored study/runtime override. The immutable capture's
+`grab-qualification.json` binds the native, data, boot and portable evidence;
+`build.json`/`latest-build.json` record the qualified set.
+Strict stage `20261127-042913-499417/package` passes all protected-ledger and
+geometry gates; only the five declared source/binding/provenance files differ
+from the 223-file baseline, with four BINs and two grab ASM files added.
+
+Fresh capture `artifacts/drmundo/builds/20261127-043110-621871/` passes all
+198 processed resources/194 registered animations/214 routes, actual 51,488-byte
+motion/menu allocation, native constructor and boot/CRC checks. ROM SHA
+`a6c7c14f03235a73d576ae9856cf3885ca0d5287482cea896332fcc46d6a0ebc`;
+symbols SHA `8290ef1b67973df9d1e098c09b4695e13e6dc2ebe0a09d305fe547318aa41324`;
+fighter ID `0x4D`, CRC `055E8BF0/72942348`. All new native cases pass on their
+first candidate-ROM run, without fixture, source or runtime correction.
+The 13-case signature command repeats three already-counted data checks;
+they are excluded from the 82 unique total.
+
+Captured native instructions prove real search 10–13, left10 palm/default
+Size once, actual capture/Pull/A8 hold, native F/B input and unchanged facing
+through ThrowB entry, upright victim attachment, both one-time damage releases,
+valid first0/terminal0 and exact 44/48 fallback ends, interruption/KO/takeover,
+all four private cache slots, busy controls, and post-service original-FP
+replacement. All 30 prior native mechanics checks also pass. Resource loading,
+genuine29 source-matrix construction, terrain query, final victim damage-state
+initialization/knockback magnitude and AV/stat storage remain explicit CPU
+boundaries. Live multiplayer/GPU/gameplay observation remains manual: check
+missed-grab recovery, both-facing left-palm hold, right-cleaver continuity,
+front/back release and interruption/KO/respawn with human-controlled victims.
+The ASM's historical `UNINSTALLED` source-study header is retained with the
+qualified bytes; capture/qualification receipts describe its installed status.
 
 The next original reversible Smash group preserves the exact classic combat
 checkpoint`f714168`: source`69691e47`,32old source Actions/31native clips,
 223matched files,5295face no-back-syringe body, calibrated native26/profile,
 159transported assets/214routes, eleven hurtboxes,104UV-held/86original thrown
 cleaver faces and all voice/bonesaw/Dosage/recovery/combat behavior. Canonical
-files remain unchanged during this source study. No League animation/timing,
+files remained unchanged during the source-only study. No League animation/timing,
 new elemental effect, pre-release damage, healing or armor is claimed.
 
 The actual free hand is **LEFT descriptor6/engine10**, with261native faces.
@@ -22,8 +58,8 @@ forward shove44/release20/proposed native damage9/angle50; back toss48/release22
 damage10/angle45. A8 remains the native`0x3FE`motion sentinel and terminal Pull,
 not a new ordinary wait animation. Search→Pull and held→both throw source/native
 joins are exact within the unchanged`.004/.25`native limits. Actual native
-capture, victim attachment, facing on entry, once-only damage and cleanup remain
-separate compiled gates before installation.
+capture, victim attachment, facing on entry, once-only damage and cleanup are
+qualified separately by the fresh capture above.
 
 First source`grabs/grabs-v1.blend`SHA
 `86e5f35a8e95e624843e0475f853b08148b01cd49a2aa40eadef5e439cd2bfd2`
@@ -47,24 +83,28 @@ passes all2100direct source/native rows with maximum1.808444native, unchanged
 eleven-box interior margin≥1.418685, search margin≥2.115003, sole/floor deltas
 within±.419507 and actual palm forward reach≥208.0766native. All24front/side
 contacts, all72full source PNGs and four encoded source GIF timelines were
-reviewed. All 24 actual packed front/side contact images are also reviewed:
-5,295 native faces, original textures and held cleaver remain intact. Four full
-packed movies and captured native attachment/lifecycle review remain pending.
+reviewed. All 24 actual packed front/side contact images, 72 complete packed
+frames and four encoded native GIF timelines are also reviewed: 5,295 native
+faces, original textures and held cleaver remain intact. Source checkpoint
+`49dd3bc` saves the tested author/audit/render/encoding helpers. Captured native
+attachment/lifecycle evidence is recorded above.
 
-| Actor-only source study | Preview |
-| --- | --- |
-| Left reach | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-source.gif) |
-| Pull and held pose | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-source.gif) |
-| Forward shove | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_f-source.gif) |
-| Back sweep/toss | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_b-source.gif) |
+| Actor-only study | Source | Actual packed geometry |
+| --- | --- | --- |
+| Left reach | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-source.gif) | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab-native.gif) |
+| Pull and held pose | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-source.gif) | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-grab_pull-native.gif) |
+| Forward shove | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_f-source.gif) | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_f-native.gif) |
+| Back sweep/toss | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_b-source.gif) | [GIF](../artifacts/drmundo/grabs/grabs-v2/mundo-throw_b-native.gif) |
 
 These omit victim/world/native facing turns. GIFs use the actual sampled60Hz
 timeline at1x, one terminal tick and no editorial hold; decoded10ms pixels/time
 are checked against indexed source frames. Numeric model joins do not establish
-world continuity through native ThrowB entry; that remains an explicit own-ROM
-left-palm/facing/Size gate. The current capture's action-change hook is0; A6/A7/
+world continuity through native ThrowB entry; the separate own-ROM
+left-palm/facing/Size gate above proves it. The baseline capture's action-change hook is0; A6/A7/
 A9/AA use native hidden29 flags10000000, while new owned clips require10000001.
-No canonical binding/runtime/model/profile has been installed by this study.
+The source-only previews do not establish a captured native grab. The subsequent
+matched candidate uses the reviewed left-palm module and four explicit
+`0x10000001` bindings; the working classic model/profile are unchanged.
 
 This source checkpoint includes the executed author, strict geometry/readback
 audit, bounded quantization correction, source and packed renderers, and verified
@@ -72,7 +112,28 @@ GIF encoder. It excludes the unfinished native anchor prototype, runtime,
 installer and capture fixtures. The source-only result is qualified for further
 integration work; it is not a native grab or live gameplay acceptance claim.
 
-## Physical cleaver smashes/aerials/landings — current captured checkpoint
+Separate assembled anchor feasibility on immutable classic ROM `1906dea2` passes
+all 60 facing/actor-Size/victim-scale cases: maximum palm error
+`.0001088123` native, upright axis `1.0`. Actual left10 local-point transformation,
+private auxiliary matrix/Euler, victim position and owner/cache restoration run;
+genuine29 construction from the exact source pose remains an explicit boundary.
+The first failed fixture omitted the captor's real attribute pointer: native
+`8014A61C` loads captor FP+`9C8`, then reads attrs+`334` to select genuine29.
+The correction maps the captured Mundo attributes at FTData+`60` offset `488`,
+840 bytes, with grip joint29. No low-memory mapping or runtime fix hides the
+fault; `anchor-v1` remains, followed by passing quick `anchor-v2` and full
+`anchor-v3` receipts.
+
+The uninstalled runtime prototype `56fd281e` was then corrected only at its two
+unused-by-anchor throw-clock constants, from another actor's 36/40 to authored
+44/48. Scoped proof and both versions remain under `grabs/runtime/timer-correction/`;
+corrected runtime SHA `8c0787e83f25605ad488c0f49e0a05fb45cfb2a605df67a11360272c85960f3c`.
+The captured fixture proves active duration−1, exact finite end,
+valid initial0 and terminal0, real left-palm attachment, native ThrowB facing,
+once-only damage, interruption/takeover and post-service ownership. Prototype
+passes do not qualify installed bindings or a new candidate ROM.
+
+## Physical cleaver smashes/aerials/landings — preceding captured checkpoint
 
 Current matched set:31owned native clips/32editable source Actions/223managed
 files. Capture `artifacts/drmundo/builds/20261127-013326-685563/` passes all65

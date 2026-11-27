@@ -49,7 +49,8 @@ def run(args):
     before=hashlib.sha256(source.read_bytes()).hexdigest();stage=folder/'package'
     step('export',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/drmundo/export_signatures.py'),'--','--donor',str(donor),'--output',str(stage),
-                   *(['--runtime-reference',str(args.runtime_reference.resolve())]if getattr(args,'runtime_reference',None)else [])])
+                   *(['--runtime-reference',str(args.runtime_reference.resolve())]if getattr(args,'runtime_reference',None)else []),
+                   *(['--grab-runtime',str(args.grab_runtime.resolve())]if getattr(args,'grab_runtime',None)else [])])
     if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise ValueError('Routine export changed source')
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
               'drmundo.blend','moves_data.asm','bonesaw.bin',*('animations/'+s+'.bin' for s in ('IDLE',*SLOTS)))

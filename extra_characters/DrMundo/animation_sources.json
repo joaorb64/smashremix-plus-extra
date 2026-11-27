@@ -1,14 +1,15 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Sixteen prior owned clips/159 calibrated bank preserved; fifteen original combat clips extend classic source; live acceptance pending.",
+    "mode": "Thirty-one prior owned clips/159 calibrated bank preserved; four original free-left-hand grab/throw clips extend classic source; live acceptance pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
       "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
       "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
       "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim",
       "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
-      "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim"
+      "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
+      "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim"
     },
     "source_game_animations_imported": false
   },
@@ -147,6 +148,22 @@
     },
     "LANDING_DAIR": {
       "action": "DRMUNDO_LANDING_DAIR",
+      "loop": false
+    },
+    "GRAB": {
+      "action": "DRMUNDO_GRAB",
+      "loop": false
+    },
+    "GRAB_PULL": {
+      "action": "DRMUNDO_GRAB_PULL",
+      "loop": false
+    },
+    "THROW_F": {
+      "action": "DRMUNDO_THROW_F",
+      "loop": false
+    },
+    "THROW_B": {
+      "action": "DRMUNDO_THROW_B",
       "loop": false
     }
   },
