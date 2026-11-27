@@ -1,5 +1,31 @@
 # Dr. Mundo validation
 
+## Air-motion reference — read-only, source unchanged
+
+Own085217 reference `air-motions-20261127/reference-v1/reference.json` passes
+56.3s with helper `probe_air_source.py` SHAd8705c98. All239 protected RAW files,
+all44 editable Action/material/pixel/unused-ID snapshots and43 source/native
+reexports are exact; the selected classic5295-face mesh/profile/cleavers and
+existing kit remain unchanged. Reference SHA-256 is
+`7ef3ee563907f42f8522fb3a7cec66c3577dd664e6feb0b2b5e99f545de94ae4`.
+
+Eleven actual routes support a tentative ten-clip scope: RunTurn28, shared
+normal/shield squat11, ground forward/back jumps35/40, aerial forward/back
+jumps50/35, Fall/FallAerial8, light/heavy landings11. FallAerial loops; the
+other scoped resources are finite. RunTurn retains flags40000000/TransN;
+backward jumps retain80000000/Root2. The copied hidden spans are2632/3416/2824
+bytes but their actual bounded programs are34/46/58 bytes, respectively.
+Copied opaque tails are retained evidence, not described as executed code.
+
+This is resource/source inspection, not native clock/phase/world qualification.
+Complete body-only endpoint comparisons explicitly omit hidden prefix/world
+carry; their large raw differences are not claimed as live seams. Actual
+native hidden load/ejection, facing/pivot composition, squat launch order,
+jump byte, Fall selection and light/heavy landing rates are the next bounded
+preflight. No source Action, gameplay input/physics, bank resource or binding
+has been authored or changed for this study. The qualified239/43 checkpoint
+below remains current.
+
 ## Seven ground motions - current offline-qualified239/43 checkpoint
 
 Fresh capture `artifacts/drmundo/builds/20261127-085217-095166/` passes all103
