@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,12:04UTC: rolling pool remains active with two workers and no descendants.
+November27,12:13UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -41,9 +41,16 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Actual-source32x32 portrait follows separately; no menu/image change installed.
   First menu audit3b17 stops31.0s at Selected.25/upper_arm.L localcodec.018243
   against unchanged.01201. Read-only5b718 probe passes4.8s and measures zero-
-  weight arm-roll switches L.661612rad/R.269712rad. New Victory2-R and Selected
-  L/R source construction will preserve actual Idle roll continuously, keeping
-  exact targets/links/closed hands, other2 new Actions and all55/52 originals.
+  weight arm-roll switches L.661612rad/R.269712rad. Victory2-R and Selected
+  L/R source correction fd8c now saves8cd46e0b in25.9s, preserving actual Idle
+  roll continuously, exact targets/links/closed hands, other2 new Actions and
+  all55/52 originals. The unchanged3b17 audit passes46.51s: all1588quarter poses,
+  360 joins,741 actual faces, max1.240981 native; no shared limit changes.
+  All25front+25side source contacts are reviewed/accepted. The single live job
+  started12:06UTC, task scorpion-v2-full-source-packed-menu-animation-previews,
+  captures25packedfront +400source/400packedside through the existing lease.
+  Do not duplicate it. Full timed review, matched menus and native qualification
+  follow; portrait remains the next separate presentation pass.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -90,14 +97,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Two-Fall source-v4 now saves4381cd31 in56.1s; unchanged d75 audit passes81.1s,
   all958/10538/22 joins, max1.988751. Only two new Fall Actions change; allother
   52 source Actions/51 native clips and239 inputs exact. Short finite/8-cycle
-  source+packed review is next before any full247 rendering or installation.
+  source+packed review is complete before full247 work.
   Short18source+18packed renders pass; first encoder field mismatch is retained.
   Encoding-only0c2d retry passes10.7s, all36 raw files exact. Root reviews all6
   movies/12RAW+actualdecoded sheets/162samples, including8true loop cycles;
   restrained lag/near-hold accepted with no visible pose flashes/seam/pumping.
   Full247/front/native-world/body/portable/fresh-ROM gates remain pending.
-  Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
-  composition still requires independent proof. Preserve the selected
+  Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
+  Authored25-body/root/world composition still requires independent proof.
+  Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
   helpers are not authoritative dependencies.
 
