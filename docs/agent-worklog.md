@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November 27, 09:53 UTC: Scorpion first taunt stage095103-480897 passes export
+41.15s and five focused data controls26.90s (68.8s total). Root independently
+checks all165 RAW report identities, exact four overlays/three additions,
+158 protected prior files and all51 old BINs. Source88437455 remains the reviewed
+candidate; canonical162 is still untouched at this checkpoint. Next install the
+accepted matched set, reproduce all165 from canonical inputs alone, then fresh
+ROM/native/voice/resource/heap/boot qualification. Positive-handle preflight is
+saved at3c44091; manual audio/gameplay remains unobserved.
+
+Sub-Zero V2/V3 construction fails before scene save (26.7/26.4s); no contacts
+or new animation movies are accepted. Read-only exact calf intervals (1.6s,
+1914 rows) rule out bounded axial-only repair at15 individual quarter poses.
+Whole-leg knee-plane proxy (6.0s,957 quarters) preserves endpoints/links but
+also cannot clear those poses within existing bounds. The worker investigates
+actual source/native interpolation coordination before another source attempt;
+all failed helpers/calibration banks/receipts remain local. Qualified64/36 is
+unchanged. No floor/sole/geometry/angle limit is widened.
+
 November 27, 2026, source-study checkpoint: both worker slots remain active.
 `/root/mundo` owns Scorpion presentation; `/root/gengar` owns Sub-Zero ground
 motions. No descendants or concurrent heavy jobs. Scorpion's uninstalled

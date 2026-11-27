@@ -42,7 +42,7 @@ class ScorpionGrabSourceTests(unittest.TestCase):
         self.assertEqual(runtime,logical_bytes(PACKAGE/'ScorpionGrabs.asm'));self.assertEqual(source['native_action_flags'],0x10000001)
         self.assertEqual(runtime.count(b'Character.edit_action_parameters(SCORPION,'),4);self.assertNotIn(b'Character.edit_action_parameters(SCORPION,Action.GrabWait',runtime)
         self.assertIn(b'lw t1,0x928(v0)',runtime);self.assertNotIn(b'lw t1,0x910(v0)',runtime)
-        self.assertEqual(len(manifest['animations']),51 if manifest.get('own_air_motions')else 41 if manifest.get('own_major_motions')else 33 if manifest.get('own_native_dash')else 32);self.assertEqual(len(source['preserved_actions']),29)
+        self.assertEqual(len(manifest['animations']),52 if manifest.get('own_taunt')else 51 if manifest.get('own_air_motions')else 41 if manifest.get('own_major_motions')else 33 if manifest.get('own_native_dash')else 32);self.assertEqual(len(source['preserved_actions']),29)
         self.assertEqual(len(manifest['protected_full_animation_bytes']),28)
         from scripts.scorpion.special_air_contract import historical_raw_reader
         old_raw=historical_raw_reader(PACKAGE)

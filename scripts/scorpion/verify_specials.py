@@ -25,6 +25,7 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_taunt'):return(*slots_for_manifest(dict(manifest,own_taunt=False)),'TAUNT')
     if manifest.get('own_air_motions'):
         from scripts.scorpion.motion_data import MOTIONS
         from scripts.scorpion.air_data import AIR_MOTIONS
@@ -46,13 +47,18 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     if dash and updates:raise ValueError('Dash stage does not rebase protected old runtimes')
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     continuity=manifest.get('own_special_air_continuity',False)
+    taunt=manifest.get('own_taunt',False)
+    if taunt:
+        from scripts.scorpion.taunt_contract import baseline_subject as taunt_subject
+        taunt_subject(package,manifest)
     if continuity:
         from scripts.scorpion.special_air_contract import baseline_subject,historical_raw_reader
         baseline_subject(package,manifest);old_raw=historical_raw_reader(package)
     else:old_raw=lambda name:sha(package/name)
     validate_ledger(source,manifest)
     combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);motions=manifest.get('own_major_motions',False);air=manifest.get('own_air_motions',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    schema='scorpion-mk4-matched-taunt-v12'if taunt else 'scorpion-mk4-matched-special-air-continuity-v11'if continuity else 'scorpion-mk4-matched-air-motions-v10'if air else 'scorpion-mk4-matched-ground-motions-v9'if motions else 'scorpion-mk4-matched-dash-v8'if dash else 'scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    if taunt and not continuity:raise ValueError('Taunt requires qualified continuity baseline')
     if continuity and not air:raise ValueError('Special-air continuity requires qualified air motions')
     if air and not motions:raise ValueError('Air motions require qualified major ground motions')
     if motions and not dash:raise ValueError('Major motions require the qualified native dash baseline')
@@ -73,6 +79,7 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         from scripts.scorpion.air_contract import ADDITIONS as AIR_ADDITIONS
         expected.update(AIR_ADDITIONS)
     if continuity:expected.add('continuity-source.json')
+    if taunt:expected.update(('ScorpionTaunt.asm','taunt-source.json'))
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name

@@ -31,7 +31,7 @@ class ScorpionAirSourceTests(unittest.TestCase):
     def test_full161_inventory_keeps145_old_RAW_and_qualified41_subject(self):
         manifest,proof,prior,author=self.installed()
         old51=continuity_subject(PACKAGE,manifest)[1]if manifest.get('own_special_air_continuity')else manifest
-        expected_inventory=(82,80,51)if manifest.get('own_special_air_continuity')else(81,80,51)
+        expected_inventory=(85,80,52)if manifest.get('own_taunt')else(82,80,51)if manifest.get('own_special_air_continuity')else(81,80,51)
         self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),expected_inventory)
         self.assertEqual(old51['blend_sha256'],REVIEWED_BLEND);self.assertEqual(len(prior['animations']),41);self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode()).hexdigest(),BASELINE_MANIFEST)
         self.assertEqual(len(author['preserved_actions']),42);self.assertEqual(len(author['new_action_fingerprints']),10)

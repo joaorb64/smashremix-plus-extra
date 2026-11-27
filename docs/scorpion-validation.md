@@ -1,5 +1,24 @@
 # Scorpion actual MK4 source replacement validation
 
+## Taunt matched stage — accepted, not installed
+
+First strict stage `exports/20261127-095103-480897/package` passes41.15s;
+all five focused corruption controls pass26.90s. Coordinator review in
+`presentation-next-20261127/root-first-stage-review-v1.json` independently
+verifies all165 reported RAW identities, exactly four overlays and three
+additions, all158 protected prior files and all51 old native BINs exact.
+The current162-file canonical package remains unchanged. Stage source88437455
+contains52 clips/55 editable Actions. Only the new TauntBD parameter/event
+stream is added; native callbacks/input predicates/physics remain unchanged.
+
+The controls reject self-consistently rehashed new BIN/scene/ASM/main and old
+BIN/model/runtime/voice mutations, missing TAUNT, altered retained historical
+subjects/native proofs and external routine-export overrides. Historical main
+and bindings are exposed only after complete current v12 validation; current
+scene, animation and events remain independently pinned physical inputs.
+Matched installation, no-context canonical-only repeat and fresh captured
+native body/input/positive-voice/resource/heap/boot qualification are pending.
+
 ## Taunt source study — reviewed source/packed, uninstalled
 
 Qualified e5e5f11/083205 remains canonical:162 RAW files,51 native clips and54

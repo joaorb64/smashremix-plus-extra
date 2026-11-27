@@ -55,11 +55,20 @@ class ScorpionSpecialAirContinuityTests(unittest.TestCase):
 
     def test_complete162_new_bytes_and_qualified_old_subject_are_independent(self):
         manifest=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,manifest);old=historical_raw_reader(self.package)
-        self.assertEqual((len(manifest['matched_outputs'])+1,len(manifest['reference_files']),len(manifest['animations'])),(82,80,51))
+        subject=manifest
+        if manifest.get('own_taunt'):
+            from scripts.scorpion.taunt_contract import baseline_subject as taunt_subject
+            unused,subject=taunt_subject(self.package,manifest)
+        self.assertEqual((len(subject['matched_outputs'])+1,len(subject['reference_files']),len(subject['animations'])),(82,80,51))
         inventory=json.loads(proof['records']['authoring']['text'])['canonical_package_sha256']
         self.assertEqual(len(set(inventory)-OVERLAYS),156)
         for name,h in inventory.items():
-            if name not in OVERLAYS:self.assertEqual(sha(self.package/name),h,name)
+            if name not in OVERLAYS:
+                if manifest.get('own_taunt')and name=='main.asm':
+                    from scripts.scorpion.taunt_contract import previous_bytes
+                    actual=hashlib.sha256(previous_bytes(self.package,name)).hexdigest()
+                else:actual=sha(self.package/name)
+                self.assertEqual(actual,h,name)
         for slot in SPECIAL_AIR:
             self.assertEqual(sha(self.package/'animations'/f'{slot}.bin'),NATIVE_SHA[slot]);self.assertEqual(old(f'animations/{slot}.bin'),prior['animations'][slot]['sha256']);self.assertNotEqual(NATIVE_SHA[slot],prior['animations'][slot]['sha256'])
         self.assertEqual(len(json.loads(proof['records']['authoring']['text'])['preserved_actions']),52)
@@ -70,7 +79,7 @@ class ScorpionSpecialAirContinuityTests(unittest.TestCase):
             with self.subTest(slot=slot):
                 try:
                     damaged=bytearray(before);damaged[-1]^=1;path.write_bytes(damaged);self.rehash(name)
-                    with self.assertRaisesRegex(ValueError,'current continuity native'):historical_raw_reader(self.package)
+                    with self.assertRaisesRegex(ValueError,'current continuity native|Taunt layer changed protected qualified input'):historical_raw_reader(self.package)
                     path.unlink()
                     with self.assertRaises((ValueError,FileNotFoundError)):verify(self.package)
                 finally:path.write_bytes(before);(self.package/'source-manifest.json').write_bytes(ledger)

@@ -91,13 +91,21 @@ def baseline_subject(package,manifest=None):
     """Validate every current byte before exposing the explicit old-v10 view."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
     if manifest is not None and manifest!=current:raise ValueError('Supplied continuity subject differs from actual current manifest')
-    manifest=current;proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,author=validate_proof(proof)
-    if not manifest.get('own_special_air_continuity')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or sha(package/'scorpion.blend')!=REVIEWED_BLEND:raise ValueError('Current continuity source/schema differs')
+    outer=None;manifest=current
+    if current.get('own_taunt'):
+        from scripts.scorpion.taunt_contract import baseline_subject as taunt_subject
+        outer,manifest=taunt_subject(package,current)
+    def subject_bytes(name):
+        fields={'main.asm':'prior_main_text','animation_sources.json':'prior_bindings_text'}
+        return outer[fields[name]].encode('utf-8')if outer is not None and name in fields else(package/name).read_bytes()
+    proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,author=validate_proof(proof)
+    subject_blend=manifest['blend_sha256']if outer is not None else sha(package/'scorpion.blend')
+    if not manifest.get('own_special_air_continuity')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current continuity source/schema differs')
     for name,h in author['canonical_package_sha256'].items():
-        if name not in OVERLAYS and sha(package/name)!=h:raise ValueError('Continuity layer changed protected qualified input: '+name)
+        if name not in OVERLAYS and hashlib.sha256(subject_bytes(name)).hexdigest()!=h:raise ValueError('Continuity layer changed protected qualified input: '+name)
     expected=json.loads(proof['prior_bindings_text'])
     for slot,row in SPECIAL_AIR.items():expected['bindings'][slot]['action']=row['action']
-    if json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))!=expected or sha(package/'animation_sources.json')!=manifest['bindings_sha256']:raise ValueError('Continuity binding overlay changed an unrelated entry')
+    if json.loads(subject_bytes('animation_sources.json').decode('utf-8'))!=expected or hashlib.sha256(subject_bytes('animation_sources.json')).hexdigest()!=manifest['bindings_sha256']:raise ValueError('Continuity binding overlay changed an unrelated entry')
     if set(manifest['matched_outputs'])!=set(prior['matched_outputs'])|ADDITIONS or manifest['reference_files']!=prior['reference_files']or manifest['runtime_sources']!=prior['runtime_sources']:raise ValueError('Incomplete162 inventory or changed runtime references')
     if any(manifest['matched_outputs'][n]!=r for n,r in prior['matched_outputs'].items()if n not in OVERLAYS):raise ValueError('Continuity rewrote protected historical output metadata')
     allowed={'schema','blend_sha256','bindings_sha256','animations','matched_outputs','own_special_air_continuity'}
@@ -108,8 +116,15 @@ def baseline_subject(package,manifest=None):
             if manifest['animations'][slot]!=want or sha(package/'animations'/f'{slot}.bin')!=NATIVE_SHA[slot]:raise ValueError('Reviewed current continuity native differs: '+slot)
         elif manifest['animations'][slot]!=row or sha(package/'animations'/f'{slot}.bin')!=row['sha256']:raise ValueError('Continuity changed an unrelated49 native clip: '+slot)
     for name,row in manifest['matched_outputs'].items():
-        if content_sha(package/name)!=row['sha256']or len((package/name).read_bytes().replace(b'\r\n',b'\n')if(package/name).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else(package/name).read_bytes())!=row['bytes']:raise ValueError('Continuity managed byte identity differs: '+name)
-        if sha(package/name)!=row['raw_stage_sha256']:raise ValueError('Continuity managed RAW identity differs: '+name)
+        if outer is not None and name=='scorpion.blend':
+            # Explicit qualified-v11 scene subject, not today's physical
+            # scene. The fully validated outer layer pins8843 and proves all
+            # old54 curves/51 reexports/assets preserved. No old JSON changes.
+            if row['sha256']!=REVIEWED_BLEND or row['raw_stage_sha256']!=REVIEWED_BLEND:raise ValueError('Qualified v11 scene subject differs')
+        else:
+            data=subject_bytes(name);logical=data.replace(b'\r\n',b'\n')if(package/name).suffix.lower()in{'.asm','.json','.txt','.yaml','.yml','.md'}else data
+            if hashlib.sha256(logical).hexdigest()!=row['sha256']or len(logical)!=row['bytes']:raise ValueError('Continuity managed byte identity differs: '+name)
+            if hashlib.sha256(data).hexdigest()!=row['raw_stage_sha256']:raise ValueError('Continuity managed RAW identity differs: '+name)
     return proof,prior
 
 

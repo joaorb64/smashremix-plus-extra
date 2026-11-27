@@ -120,7 +120,8 @@ def baseline_subject(package,manifest):
     if not manifest.get('own_air_motions')or manifest['schema']!=SCHEMA or manifest['blend_sha256']!=REVIEWED_BLEND or subject_blend!=REVIEWED_BLEND:raise ValueError('Current air source/schema differs')
     for name,value in author['canonical_package_sha256'].items():
         if name not in OVERLAYS and old_raw(name)!=value:raise ValueError('Air layer changed protected qualified input: '+name)
-    if(package/'main.asm').read_bytes()!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'ScorpionAirMotions.asm').read_bytes()!=integration():raise ValueError('Air native parameter-only derivation differs')
+    from scripts.scorpion.taunt_contract import previous_bytes
+    if previous_bytes(package,'main.asm')!=main_overlay(proof['prior_main_text'].encode('utf-8'))or(package/'ScorpionAirMotions.asm').read_bytes()!=integration():raise ValueError('Air native parameter-only derivation differs')
     expected=json.loads(proof['prior_bindings_text']);expected['bindings'].update(binding_rows())
     subject_bindings=json.loads(continuity['prior_bindings_text'])if continuity else json.loads((package/'animation_sources.json').read_text(encoding='utf-8'))
     if subject_bindings!=expected:raise ValueError('Air binding overlay changed an unrelated source entry')

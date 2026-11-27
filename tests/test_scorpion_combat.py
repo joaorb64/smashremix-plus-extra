@@ -52,7 +52,7 @@ class ScorpionCombatSourceTests(unittest.TestCase):
     def test_installed_full_group_protects_every_prior_clip_runtime_and_real_sphere(self):
         manifest=verify(PACKAGE)
         if not manifest.get('own_mk_power_and_air'):self.skipTest('Reviewed power/air group not installed yet')
-        expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()),*(MOTIONS if manifest.get('own_major_motions')else ()),*(AIR_MOTIONS if manifest.get('own_air_motions')else ()))
+        expected=(*ALL_SLOTS,*ATTACKS,*COMBAT,*(GRABS if manifest.get('own_native_grabs')else ()),*(('DASH_ATTACK',)if manifest.get('own_native_dash')else ()),*(MOTIONS if manifest.get('own_major_motions')else ()),*(AIR_MOTIONS if manifest.get('own_air_motions')else ()),*(('TAUNT',)if manifest.get('own_taunt')else ()))
         self.assertEqual(set(manifest['animations']),set(expected))
         from scripts.scorpion.special_air_contract import historical_raw_reader
         old_raw=historical_raw_reader(PACKAGE)
