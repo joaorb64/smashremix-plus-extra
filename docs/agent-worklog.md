@@ -16,6 +16,27 @@
 
 ## Active handoff
 
+November27,23:58UTC: Rodman prospectiveV5 closed PASS673.7s, proof20688d51:
+2 actualJab1 constructors/326body/16queue/24input/6neutral/12jump/20ownership/
+49display rows. Runtimee539/movesc6dd/fixturec600/probe74d exact; historical
+failed versions retained. Root accepted prospective proof only; pinned contract
+0f3571bc and prepared source-authoritative62 stage/corruption controls follow
+next, readinessbe3f8926/capturera947. Canonical54 and reviewed576source exact;
+new compiled File/contact/physics/Size/heap/boot remain pending.
+Sub actual-head source render PASS42.7s/bbcdb88f, four-helper after certificate
+a7520256. Root viewed both actualMK4 source images; three-quarter is readable,
+labelledfront reflects the source-pose side angle. UI pixels remain uninstalled.
+Sub worker immediately continues deterministic UI derivation; sealed33 menu
+source/audit/contact drafts remain ready. Old/new own entrance five-word rows
+are identical (certificatef2bc); older shared-table callback lookup was invalid.
+Root Mundo822 full source/native menu previews38887 is sole heavy job; all89
+helpers stay frozen. New261 contract/host are prepared outside89, still fail
+closed on missing full movie/native acceptance. Zangief actual inspection proves
+9Actions/all9exports unchanged, but native CrouchWait source conversion fails
+51.117native/-28.7floor. Scalar DTilt preflight also fails buffered-input
+expectation; worker1 diagnoses both exact receipts before any retry. No bounds
+relaxed, no canonical33 changes, no source/body/native completion claim.
+
 November27,23:36UTC: Sub113 fully qualifies offline. Standard52220 PASS2261.7s,
 capture225356-018341, ROM6874c45f/ID4D/CRCFF5C68E2-4007EE5A/symbols4659dbd0.
 Unit113245.523s/73skips; focus95302.058s; ground6192.190s; fresh air8

@@ -1,5 +1,17 @@
 # Rodman validation
 
+November27 prospective physical-kit checkpoint: source57644d54 and its ten
+reviewed source/packed movies preserve the complete54-file predecessor.
+The complete stateful nativeV5 gate now passes (proof20688d51): two actual
+Jab1 constructors,326 body samples,16 queue boundaries,24 input patterns,
+six neutral transitions,12 jump controls,20 owner controls and49 display
+checks. Fresh A queues only within9..17/11..21 and transitions at18/22;
+held input and old pass/dunk behavior remain covered. This is prospective
+native evidence on the previous qualified engine, with explicit resource and
+graphics service boundaries. Matched62 source staging and fresh compiled
+File/contact/physics/Size/heap/boot qualification remain pending. The canonical
+54-file fighter is unchanged. Full failed attempts remain local evidence.
+
 ## Next original kit study — source and full previews accepted, native integration pending
 
 SourceV3 `artifacts/rodman/kit-20261127/source-v3/rodman-kit.blend`, SHA

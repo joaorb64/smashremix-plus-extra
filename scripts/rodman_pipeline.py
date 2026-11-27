@@ -21,6 +21,10 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    if (getattr(args,'kit_study',None)is not None or getattr(args,'kit_native_proof',None)is not None or getattr(args,'stage_only',False)
+            or (PACKAGE/'kit-source.json').is_file()):
+        from scripts.rodman.kit_pipeline import run as kit_run
+        return kit_run(args)
     if not args.create:
         from scripts.rodman.signature_pipeline import run as signature_run
         return signature_run(args)
@@ -83,4 +87,7 @@ if __name__=='__main__':
     p.add_argument('--blender',type=Path,default=Path('C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'))
     p.add_argument('--create',action='store_true')
     p.add_argument('--author-signatures',action='store_true',help='Add owned pass/dunk Actions and ball in a fresh candidate')
+    p.add_argument('--kit-study',type=Path,help='Explicit reviewed first kit study; requires --kit-native-proof and --stage-only')
+    p.add_argument('--kit-native-proof',type=Path,help='Exact completed/reviewed prospective native proof for first kit stage only')
+    p.add_argument('--stage-only',action='store_true',help='Export the reviewed kit into a fresh ignored stage without installation')
     run(p.parse_args())
