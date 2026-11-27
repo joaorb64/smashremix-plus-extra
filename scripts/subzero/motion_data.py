@@ -56,6 +56,8 @@ def configuration(reference, playback, profile):
 
 def markers(slot, row):
     end = row['duration_ticks']
+    if slot == 'RUN' and row.get('source_sprint_path_version') == 1:
+        return dict(LEFT_PLANT=4,LEFT_TOE_OFF=6,RIGHT_PLANT=14,RIGHT_TOE_OFF=16,LOOP=end)
     if row['loop']:
         return dict(LEFT_PLANT=round(row['plant_phase']), RIGHT_PLANT=round(row['plant_phase'] + row['period'] / 2), LOOP=end)
     if slot == 'DASH':

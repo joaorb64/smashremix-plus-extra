@@ -39,10 +39,70 @@ and records148 failed poses. The regional whole-body floor minima are:
 Slow-.7969 (0bad), Medium-2.26759 (25bad), Fast-2.55089 (52bad),
 Dash-4.59829 (26bad), Run/Brake-4.98929 (24/21bad), Turn-.71376 (0bad).
 Run also has planted-sole interpolation error-2.41963. The cuff vertex remains
-the repeated minimum. Source leg-plane/whole-sole coordination is the next
-bounded correction; all first helpers/candidates/failure receipts remain local.
-No source, rig, pixels, native physics, hurt descriptors or geometry limits have
-been changed to hide these failures.
+the repeated minimum. All first helpers/candidates/failure receipts remain local. No source, rig,
+pixels, native physics, hurt descriptors or geometry limits have been changed
+to hide these failures.
+
+V2 raises the five affected source foot clearances by .002m and tests bounded
+calf-axis orientation. It fails before save in 26.7s: the best 15-degree-bounded
+constant cannot clear the cuff (Dash2.5 floor -3.287139). V3 derives compression
+from both actual weighted ankle targets, preserving Slow/Turn, but fails before
+save in 26.4s: best constant -5.25 degrees gives Run5.5 floor -2.885244. Neither
+attempted scene is installed or claimed saved. Provisional banks, exact helpers
+and cloud receipts remain. Exact interval measurement passes 1.6s/1914 calf rows:
+15 quarters remain individually infeasible at strict -2 (L9/R6), so phasewise
+axial rotation alone cannot repair that path. A bounded whole-leg knee-plane
+proxy passes 6.0s with endpoint/length errors below 6e-14, but supplies no strict
+constant pair. Its original planted-sole maximum is 1.917494 native. This proxy
+holds the measured foot matrices; it does not establish a new source bake.
+
+A one-cell certificate passes .5s and rules out fixed-flat-foot pelvis-only
+compensation: source clearance 1.225 leaves at most .792500 native with the
+conservative endpoint numeric bound (.787500 on the translation grid). Exact
+calf-angle intervals stay empty at Run5.5 even with that maximal lift, for both
+strict -2 and the separate -1.5 construction target. No limit is increased.
+
+V4 changes the original sprint path to own front-to-center two-interval
+contacts L4..6/R14..16 at the measured 75-native speed. Free recovery reaches
+.46m, near this own inherited body's .47m lift, with phase-specific compression
+and unchanged actual reach/.20m maximum drop. Dash0 remains Idle, Dash16..17
+holds Run0 and Brake0/30 join Run0/Idle; native commands/input/physics stay exact.
+V4 stops before save in 26.0s only because its best bounded L angle predicts
+-1.876588, clearing strict -2 but missing the self-imposed .5-native reserve.
+The failed V4 and its calibration remain unchanged.
+
+V5 explicitly distinguishes that reserve from the unchanged strict floor:
+it permits a maximal-margin bounded prediction only when strict -2 passes,
+records the .5 reserve as UNMET, and still requires the full saved-source audit.
+The saved/reloaded scene passes authoring in 49.8s, SHA
+`ff55ca619037078f20aaee285458c53b9a5ca99926a8aa1811333a06f6f5694b`.
+All 36 old Actions/clips/64 canonical files and V1 Slow/Turn curves/markers/BINs
+remain exact. L -.5 degrees predicts margin .123412 with reserve UNMET;
+R -2 degrees predicts -1.49909 and meets the reserve. This is construction
+provenance, not overall acceptance.
+
+The unchanged strict audit stops in 42.3s at DASH7 right-calf/boot exposure:
+inherited regional maximum 44.482116, new source 46.485026/native 46.590938,
+while source/native local error .162324 is below its derived .206681 bound.
+The actual toe vertex is foot.R[74,11,3], extending along shin.R's local X.
+The actual calf skin itself stays at exposure 25.0. No boxes, envelope or bound
+change. All three walks complete their source/native/quarter/hurt checks, but
+the overall study is partial: 254 integer/1008 quarter/2803 regional rows.
+Partial maximum actual evaluated source/native error is 1.518353, floor
+-1.607109, boot -1.343194, support 1.723389 and fixed-link error .125 native.
+No new motion contacts, GIFs, install or matched stage are claimed.
+
+A complete native-only exposure/pitch measurement passes 3.5s: the original
+V5 bank's 1347 body quarters have minimum floor -1.872551 and exactly four
+integer exposure offenders (DASH7/8, RUN11/12), all right calf/boot. An original
+bounded free-ankle proxy selects L0/R-3.25-degree amplitude, zero on actual
+contacts and smoothly faded by free height, finite acting and joins. It predicts
+worst regional exposure 44.014499 (headroom .467616) and quarter-foot floor
+-.673362. Native geometry here is a read-only proposal; it is not a saved source
+correction or source/native acceptance. The next distinct saved-copy refiner
+may change only R-ankle rotation in three run-family Actions while preserving
+the other 40 Actions/BINs/markers, all old 36 and canonical 64 inputs. Full source
+parity/quarter floor/sole/hurt/joins and visual review still gate that attempt.
 
 The eleven inherited hurt descriptors remain RAW exact. Their dimensions are
 halved into joint-local extents by native ftParamResetFighterDamageCollsAll at

@@ -27,14 +27,31 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use coordinator existing heavy lease')
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--reference-dir',type=Path,required=True);p.add_argument('--playback-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--inventory-dir',type=Path,required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--reference-dir',type=Path,required=True);p.add_argument('--playback-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);p.add_argument('--inventory-dir',type=Path,required=True);p.add_argument('--cuff-fit-reference',type=Path);p.add_argument('--floor-scan',type=Path)
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);folder=a.output_dir.resolve()
     if folder.exists():raise FileExistsError('Preserve previous source candidates')
+    correction=None
+    if bool(a.cuff_fit_reference)!=bool(a.floor_scan):raise ValueError('Use both explicit correction reference and complete floor scan')
+    if a.cuff_fit_reference:
+        original_source=Path(bpy.data.filepath).resolve();prior=json.loads((a.cuff_fit_reference/'authoring.json').read_text(encoding='utf-8'));scan=json.loads(a.floor_scan.read_text(encoding='utf-8'))
+        if sha(Path(prior['candidate']))!=prior['candidate_sha256'] or not scan['pass_all'] or scan['source_sha256']!=prior['candidate_sha256'] or scan['actual_quarter_poses']!=1347:raise ValueError('Keep complete frozen V1 source/quarter-floor reference')
+        bpy.ops.wm.open_mainfile(filepath=prior['candidate'],load_ui=False);old_study=snapshot()
+        correction=dict(first_candidate_sha256=prior['candidate_sha256'],floor_scan_sha256=sha(a.floor_scan),baseline_floor=scan['baseline_whole_body_floor_native'],prior=prior,
+            preserved_actions={s:old_study['actions']['SUBZERO_'+s] for s in ('WALK_SLOW','TURN')},
+            preserved_markers={s:[[m.name,m.frame]for m in bpy.data.actions['SUBZERO_'+s].pose_markers]for s in ('WALK_SLOW','TURN')})
+        bpy.ops.wm.open_mainfile(filepath=str(original_source),load_ui=False)
     reference=json.loads((a.reference_dir/'reference.json').read_text(encoding='utf-8'));phase=json.loads((a.playback_dir/'phase.json').read_text(encoding='utf-8'))
     if not phase['pass_all']or phase['reference_sha256']!=sha(a.reference_dir/'reference.json'):raise ValueError('Actual playback/rate/sole measurement required before cadence')
     inventory=json.loads((a.inventory_dir/'inventory.json').read_text(encoding='utf-8'))
     profile=load_profile(PACKAGE/'profile.json')
     specs=configuration(reference,phase,profile)
+    if correction:
+        for s in ('WALK_MEDIUM','WALK_FAST','DASH','RUN','RUN_BRAKE'):
+            specs[s]['source_heel_clearance_m']+=.002
+            specs[s]['actual_target_reach_coordination']=True
+        for s in ('DASH','RUN','RUN_BRAKE'):
+            specs[s].update(source_sprint_path_version=1,stance=2.,plant_phase=5.,lift=.46,
+                plant_policy='Original front-to-center whole-foot contacts4..6/14..16 at measured native speed; free airborne recovery, no SetAir')
     source=Path(bpy.data.filepath).resolve();manifest=json.loads((PACKAGE/'export-manifest.json').read_text(encoding='utf-8'))
     names=set(manifest['files'])|{'export-manifest.json'};baseline={name:sha(PACKAGE/name)for name in names}
     if len(baseline)!=64 or baseline!=reference['canonical64_files']or len(manifest['animations'])!=36 or sha(source)!=reference['source_sha256']:raise ValueError('Use the current blue64file/36clip matched source')
@@ -90,6 +107,20 @@ def main():
         for label,tick in markers(slot,row).items():action.pose_markers.new(label).frame=tick
         data,detail=export_action(profile,rig,action,loop=row['loop']);payloads[slot]=data
         reports[slot]=dict(report=detail,sha256=hashlib.sha256(data).hexdigest(),markers=list(markers(slot,row).items()))
+    cuff=None
+    if correction:
+        from scripts.subzero.motion_cuff_fit import fit
+        folder.mkdir(parents=True);calibration=folder/'calibration-before-cuff';calibration.mkdir()
+        for s,data in payloads.items():(calibration/(s+'.bin')).write_bytes(data)
+        cuff=fit(rig,profile,PACKAGE,specs,saved_poses,payloads,reports,guides,correction['baseline_floor'],folder/'calf-fit-construction.json')
+        fresh=snapshot();bridge={}
+        for s in ('WALK_SLOW','TURN'):
+            curve_equal=fresh['actions']['SUBZERO_'+s]==correction['preserved_actions'][s]
+            marker_equal=[[m.name,m.frame]for m in bpy.data.actions['SUBZERO_'+s].pose_markers]==correction['preserved_markers'][s]
+            bin_equal=hashlib.sha256(payloads[s]).hexdigest()==correction['prior']['actions'][s]['sha256']
+            if not(curve_equal and marker_equal and bin_equal):raise ValueError('Correction changed protected first-candidate Slow/Turn source/native: '+s)
+            bridge[s]=dict(action_curves_exact=True,markers_exact=True,native_sha256=hashlib.sha256(payloads[s]).hexdigest())
+        cuff.update(first_candidate_sha256=correction['first_candidate_sha256'],floor_scan_sha256=correction['floor_scan_sha256'],protected_slow_turn=bridge)
     join=[]
     for first,tick,last,other in [('DASH',specs['DASH']['run_transition_tick'],'RUN',0),('RUN',0,'RUN_BRAKE',0)]:
         left=saved_poses[first][int(tick)];right=saved_poses[last][other]
@@ -109,11 +140,12 @@ def main():
         actions=reports,motion_tuning=specs,source_support_guides=guides,loop_endpoints=loop_endpoints,native_status_pose_joins=join,
         adaptation='Original guarded ninja in-place acting on the selected MK4 Sub-Zero source; measured native physics/input/clocks/events retained, no game-animation import or extra ice effects',
         native_world_travel_omitted=True,body_world_carry_baked=False,owned_idle_byte_exact=True,uninstalled=True)
+    if cuff:report['cuff_coordination']=cuff
     scene['subzero_motion_authoring']=json.dumps(report);scene['subzero_motion_original_source_contract']=json.dumps(before)
     rig.animation_data.action=None
     for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
     scene.frame_start=0;scene.frame_end=max(r['duration_ticks']for r in specs.values());scene.render.fps=60;scene.frame_set(0)
-    bpy.context.view_layer.update();bpy.context.preferences.filepaths.save_version=0;folder.mkdir(parents=True);(folder/'animations').mkdir()
+    bpy.context.view_layer.update();bpy.context.preferences.filepaths.save_version=0;folder.mkdir(parents=True,exist_ok=True);(folder/'animations').mkdir()
     for slot,data in payloads.items():(folder/'animations'/f'{slot}.bin').write_bytes(data)
     target=folder/'subzero-ground-motions.blend';bpy.ops.wm.save_as_mainfile(filepath=str(target));bpy.ops.wm.open_mainfile(filepath=str(target),load_ui=False)
     rig=bpy.data.objects['HumanoidRig'];differences=compare(before,snapshot())

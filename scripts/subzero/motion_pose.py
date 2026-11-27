@@ -26,28 +26,48 @@ def pose(rig, slot, tick, row):
     paths = {}
     if slot != 'TURN':
         phase = math.tau * (phase_tick - row['plant_phase']) / row['period']
-        for side, offset in (('L', row['plant_phase']), ('R', row['plant_phase'] + row['period'] / 2)):
-            paths[side] = foot_path(phase_tick, period=row['period'], stance=row['stance'],
-                                   backstroke_per_tick=row['backstroke_per_tick'], offset=offset,
-                                   lift=row['lift'], tangent_ticks=row['source_tangent_ticks'])
-        # This is a fixed native long-leg rig, not the classic Mundo cuff.
-        # The largest complete source path determines a conservative constant
-        # crouch so planted ankles are reachable without stretching/clipping.
-        amplitude = row['backstroke_per_tick'] * (row['stance'] + row['source_tangent_ticks']) / 2
-        required = 0.
-        for side in 'LR':
-            upper, lower, foot = (rig.data.bones[n + '.' + side] for n in ('thigh', 'shin', 'foot'))
-            length = (lower.head_local - upper.head_local).length + (foot.head_local - lower.head_local).length
-            horizontal = (foot.head_local.x - upper.head_local.x)**2 + (abs(foot.head_local.y - upper.head_local.y) + amplitude)**2
-            if horizontal >= (length - .002)**2:
-                raise ValueError('The actual ninja stride exceeds fixed native reach')
-            required = max(required, upper.head_local.z - foot.head_local.z - math.sqrt((length - .002)**2 - horizontal))
-        dip = (max(.025, required + .008) + .008 * math.sin(phase)**2) * weight
-        if dip > row['source_maximum_dip_m']:
+        sprint = 'source_sprint_path_version' in row
+        if sprint:
+            from scripts.subzero.motion_sprint import configuration
+            paths, desired_compression, desired_lean = configuration(slot, tick, phase_tick, row)
+        else:
+            for side, offset in (('L', row['plant_phase']), ('R', row['plant_phase'] + row['period'] / 2)):
+                paths[side] = foot_path(phase_tick, period=row['period'], stance=row['stance'],
+                                       backstroke_per_tick=row['backstroke_per_tick'], offset=offset,
+                                       lift=row['lift'], tangent_ticks=row['source_tangent_ticks'])
+        if row.get('actual_target_reach_coordination'):
+            # Derive only the drop needed by the two CURRENT weighted targets.
+            # Applying a full-stride crouch under a centered plant unnecessarily
+            # leans the original cuff below its flat foot, especially in Dash.
+            required = -math.inf if sprint else 0.
+            for side in 'LR':
+                upper, lower, foot = (rig.data.bones[n + '.' + side] for n in ('thigh', 'shin', 'foot'))
+                length = (lower.head_local - upper.head_local).length + (foot.head_local - lower.head_local).length
+                target = foot.head_local.copy()
+                target.y += paths[side]['backstroke'] * weight
+                target.z += (paths[side]['lift'] + row['source_heel_clearance_m']) * weight
+                horizontal = (target.x - upper.head_local.x)**2 + (target.y - upper.head_local.y)**2
+                if horizontal >= (length * .9998)**2:
+                    raise ValueError('The current weighted ankle target exceeds actual native reach')
+                required = max(required, upper.head_local.z - target.z - math.sqrt((length * .9998)**2 - horizontal))
+            dip = max(desired_compression * weight, required + .006 * weight) if sprint else max(.035 * weight, required + .006 * weight) + .005 * weight * math.sin(phase)**2
+        else:
+            # First-study Slow/Turn source intent remains exact and recoverable.
+            amplitude = row['backstroke_per_tick'] * (row['stance'] + row['source_tangent_ticks']) / 2
+            required = 0.
+            for side in 'LR':
+                upper, lower, foot = (rig.data.bones[n + '.' + side] for n in ('thigh', 'shin', 'foot'))
+                length = (lower.head_local - upper.head_local).length + (foot.head_local - lower.head_local).length
+                horizontal = (foot.head_local.x - upper.head_local.x)**2 + (abs(foot.head_local.y - upper.head_local.y) + amplitude)**2
+                if horizontal >= (length - .002)**2:
+                    raise ValueError('The actual ninja stride exceeds fixed native reach')
+                required = max(required, upper.head_local.z - foot.head_local.z - math.sqrt((length - .002)**2 - horizontal))
+            dip = (max(.025, required + .008) + .008 * math.sin(phase)**2) * weight
+        if dip > row['source_maximum_dip_m'] or dip < -.025:
             raise ValueError('The measured stride needs more than the declared acting crouch')
         yaw = .04 * math.sin(phase) * weight
         roll = .018 * math.sin(phase) * weight
-        lean = row['forward_lean_radians'] * weight
+        lean = (desired_lean if sprint else row['forward_lean_radians']) * weight
     else:
         phase = math.tau * tick / end
         dip, yaw, roll, lean = .035 * weight, .13 * math.sin(phase), 0., .025 * weight
