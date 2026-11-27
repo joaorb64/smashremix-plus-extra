@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_motions'):
+        from scripts.subzero.motion_stage import ADDED
+        return tuple(sorted(set(report['motion_authoring']['baseline64_files'])|ADDED))
     if report.get('own_dash'):
         from scripts.subzero.dash_stage import ADDED
         return tuple(sorted(set(report['dash_authoring']['baseline62_files'])|ADDED))
@@ -66,6 +69,9 @@ def validate(staged):
         guard(staged,report)
     if report.get('own_dash'):
         from scripts.subzero.dash_stage import guard
+        guard(staged,report)
+    if report.get('own_motions'):
+        from scripts.subzero.motion_stage import guard
         guard(staged,report)
     return report
 
@@ -112,6 +118,7 @@ def main():
     ap.add_argument('--stage-only',action='store_true',help='Export/validate for visual review without installation')
     ap.add_argument('--install-staged',type=Path,help='Install an already reviewed complete matched stage')
     ap.add_argument('--grab-runtime',type=Path,help='Explicit reviewed draft for first native grab stage; routine default is canonical only')
+    ap.add_argument('--motion-audit',type=Path,help='Exact reviewed saved-source audit for the first motion stage; routine repeat uses installed evidence')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
@@ -119,7 +126,7 @@ def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     if args.install_staged:
-        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime:raise ValueError('Choose stage export or install')
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
@@ -153,7 +160,8 @@ def main():
     staged=run/'staged'
     step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/subzero/export_package.py'),'--','--donor-dir',str(donor),
-                   '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else [])])
+                   '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else []),
+                   *(['--motion-audit',str(args.motion_audit.resolve())]if args.motion_audit else [])])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
     report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,

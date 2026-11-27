@@ -155,6 +155,21 @@ def main():
         if sha(payload)!=manifest['files']['animations/DASH_ATTACK.bin']['sha256']or commands!=labels['SubZeroDashData.dash_attack']or flags!=0x40000001:raise ValueError('Compiled own dash source/commands/hiddenTransN differ')
         if [rom.word(action+i*4)for i in range(1,5)]!=manifest['dash_authoring']['native_reference']['callbacks']:raise ValueError('Dash changed native C0 callbacks')
         routes['DASH_ATTACK']=dict(action='0xc0',slot='DASH_ATTACK',file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
+    if manifest.get('own_motions'):
+        mainmotion=bytes(table[rom.word(labels['Character.SUBZERO_character_struct']+4)].extract('data'))
+        for slot,tuning in manifest['motion_authoring']['motion_tuning'].items():
+            action=0x80128DD8+tuning['action']*20
+            params=labels['Character.SUBZERO_param_array']+(rom.word(action)>>22)*12
+            file_id,commands,flags=[rom.word(params+i*4)for i in range(3)]
+            payload=bytes(table[file_id].extract('data'))
+            if file_id!=ids['SUBZERO_ANIM_'+slot]or sha(payload)!=manifest['files']['animations/'+slot+'.bin']['sha256']or commands!=tuning['command']or flags!=1:
+                raise ValueError('Compiled own ground motion resource/retained commands/ordinary flags differ: '+slot)
+            if [rom.word(action+i*4)for i in range(1,5)]!=tuning['callbacks']:
+                raise ValueError('Ground motion changed native callback/physics/input routes: '+slot)
+            preview=bytes.fromhex(tuning['command_preview_hex'])
+            if mainmotion[commands:commands+len(preview)]!=preview:
+                raise ValueError('Retained native movement/footstep/Turn command bytes differ: '+slot)
+            routes['GROUND_'+slot]=dict(action=hex(tuning['action']),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags))
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

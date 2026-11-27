@@ -16,6 +16,16 @@ ROOT=Path(__file__).resolve().parents[2]
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def executed_cases(path):
+    """Count only complete named successes from this captured verbose run."""
+    text=path.read_text(encoding='utf-8-sig',errors='replace')
+    summary=re.search(r'^Ran (\d+) tests in ',text,re.M)
+    cases=re.findall(r'^test_\w+ \(([^)]+)\) \.\.\. ok\s*$',text,re.M)
+    if not summary or len(cases)!=int(summary[1])or len(set(cases))!=len(cases)or not re.search(r'^OK\s*$',text,re.M)or 'skipped='in text:
+        raise ValueError('Captured named-case run is incomplete/failed/skipped: '+str(path))
+    return cases
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--skip-export',action='store_true');args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing scripts/heavy_resource.py lease, never nest wrappers')
@@ -56,14 +66,32 @@ def main():
     if owned_combat:focused.extend(('tests.test_subzero_combat','tests.test_subzero_combat_runtime'))
     if owned_grabs:focused.extend(('tests.test_subzero_grabs','tests.test_subzero_grabs_runtime'))
     if frozen.get('own_dash'):focused.extend(('tests.test_subzero_dash','tests.test_subzero_dash_runtime'))
-    step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],180)
+    if frozen.get('own_motions'):focused.append('tests.test_subzero_motions')
+    step('focused-tests',[sys.executable,'-m','unittest',*focused,'-v'],360)
+    if frozen.get('own_motions'):
+        step('motions-runtime',[sys.executable,'tests/test_subzero_motions_runtime.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motions-runtime.json'),'-v'],360)
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
+    if frozen.get('own_motions'):
+        step('motion-heap',[sys.executable,'scripts/subzero/verify_motion_heap.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motion-heap.json')],120)
     result.update(status=('physical_specials_build_callbacks_and_resources_passed_gameplay_unverified'if owned_specials else'lifecycle_build_callbacks_and_resources_passed_gameplay_unverified'),compiled_callback_checks='passed',finished_utc=datetime.now(timezone.utc).isoformat(),
         tests_sha256={p.relative_to(ROOT).as_posix():sha(p)for p in (ROOT/'tests').glob('test_subzero*.py')})
     if owned_attacks:result.update(status='physical_A_specials_callbacks_and_resources_passed_gameplay_unverified',first_A_group_compiled_checks='passed')
     if owned_combat:result.update(status='physical_combat_A_specials_callbacks_and_resources_passed_gameplay_unverified',combat_group_compiled_checks='passed')
     if owned_grabs:result.update(status='native_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_grab_group_compiled_checks='passed')
     if frozen.get('own_dash'):result.update(status='physical_dash_grabs_combat_A_specials_callbacks_resources_passed_gameplay_unverified',native_dash_group_compiled_checks='passed',own_dash=True)
+    if frozen.get('own_motions'):
+        old_and_data=executed_cases(folder/'focused-tests.stderr.log');new=executed_cases(folder/'motions-runtime.stderr.log')
+        case_ids={'.'.join(name.split('.')[-2:])for name in old_and_data+new}
+        if len(case_ids)!=len(old_and_data)+len(new):raise ValueError('Unexpected repeated captured motion cases')
+        native_classes={'IceCompiledTests','SubZeroLifecycleTests','SubZeroSpecialCompiledTests','SubZeroAttackCompiledTests',
+            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests'}
+        native_ids=sorted(n for n in case_ids if n.split('.')[0]in native_classes);data_ids=sorted(case_ids-set(native_ids))
+        if (len(case_ids),len(data_ids),len(native_ids),len(new))!=(90,29,61,6):
+            raise ValueError('Actual captured case inventory differs from the declared old/new scope')
+        result.update(status='ground_motions_dash_grabs_kit_callbacks_resources_heap_passed_gameplay_unverified',own_motions=True,
+            native_ground_motions_compiled_checks='passed',native_ground_motion_heap='passed',unique_checks=len(case_ids),data_checks=len(data_ids),native_checks=len(native_ids),
+            executed_native_case_ids=native_ids,executed_data_case_ids=data_ids,
+            captured_case_logs_sha256={name:sha(folder/name)for name in('focused-tests.stderr.log','motions-runtime.stderr.log')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

@@ -26,6 +26,7 @@ def main():
     ap.add_argument('--donor-dir',type=Path,required=True)
     ap.add_argument('--output-dir',type=Path,required=True)
     ap.add_argument('--grab-runtime',type=Path)
+    ap.add_argument('--motion-audit',type=Path)
     args=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     package=ROOT/'extra_characters/SubZero'
     profile=load_profile(package/'profile.json')
@@ -40,6 +41,16 @@ def main():
     combat=json.loads(bpy.context.scene['subzero_combat_authoring'])if 'subzero_combat_authoring'in bpy.context.scene else None
     grabs=json.loads(bpy.context.scene['subzero_grab_authoring'])if 'subzero_grab_authoring'in bpy.context.scene else None
     dash=json.loads(bpy.context.scene['subzero_dash_authoring'])if 'subzero_dash_authoring'in bpy.context.scene else None
+    motions=json.loads(bpy.context.scene['subzero_motion_authoring'])if 'subzero_motion_authoring'in bpy.context.scene else None
+    if motions:
+        contract=json.loads(bpy.context.scene['subzero_motion_original_source_contract'])
+        if not dash or len(contract['actions'])!=36 or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=motions['original_source_contract_sha256']:
+            raise ValueError('Motion original36-Action source contract differs')
+        differences=compare_source(contract,source_snapshot())
+        if differences:raise ValueError('Motion changed original36Actions/body/pixels/rig: '+json.dumps(differences))
+        for name,expected in motions['original_pose_markers'].items():
+            if [[m.name,m.frame]for m in bpy.data.actions[name].pose_markers]!=expected:
+                raise ValueError('Motion changed an original source marker: '+name)
     if dash:
         contract=json.loads(bpy.context.scene['subzero_dash_original_source_contract'])
         if not grabs or hashlib.sha256(json.dumps(contract,sort_keys=True).encode()).hexdigest()!=dash['original_source_contract_sha256']:raise ValueError('Dash original full source contract differs')
@@ -193,6 +204,26 @@ def main():
                         source_parity(profile,rig,{'DASH_ATTACK':body},{'DASH_ATTACK':clip},proof,rows={'DASH_ATTACK':DASH})
                     finally:(args.output_dir/'native-dash-evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
                     finalize_dash(args.output_dir,package,dash,body,native,clip,g)
+                    if motions:
+                        from scripts.subzero.motion_stage import finalize as finalize_motions
+                        from scripts.subzero.motion_data import SLOTS as MOTIONS
+                        current=json.loads((package/'export-manifest.json').read_text(encoding='utf-8'))
+                        if args.motion_audit:
+                            proof=json.loads(args.motion_audit.read_text(encoding='utf-8'))
+                            audit_raw_sha256=hashlib.sha256(args.motion_audit.read_bytes()).hexdigest()
+                        elif current.get('own_motions'):
+                            proof=current['motion_geometry'];audit_raw_sha256=current['motion_audit_raw_sha256']
+                        else:raise ValueError('First motion export requires the exact reviewed full saved-source audit')
+                        motions['candidate_sha256']=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
+                        new_clips={}
+                        for slot in MOTIONS:
+                            row=motions['motion_tuning'][slot];action=bpy.data.actions[row['action_name']]
+                            data,detail=export_action(profile,rig,action,loop=row['loop'])
+                            if hashlib.sha256(data).hexdigest()!=motions['actions'][slot]['sha256']:
+                                raise ValueError('Saved source/new motion bytes changed: '+slot)
+                            (args.output_dir/'animations'/(slot+'.bin')).write_bytes(data)
+                            new_clips[slot]=dict(action=action.name,report=detail,markers=[[m.name,m.frame]for m in action.pose_markers])
+                        finalize_motions(args.output_dir,package,motions,new_clips,proof,audit_raw_sha256)
     print(json.dumps(dict(character='Sub-Zero',model_bytes=len(model_data),
                          triangles=model['triangles'],idle_bytes=len(animations['animations/IDLE.bin']))))
 

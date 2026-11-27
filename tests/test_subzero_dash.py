@@ -38,7 +38,7 @@ class SubZeroDashDataTests(unittest.TestCase):
             self.skipTest('Reviewed native dash not installed')
         report = dict(manifest, files=dict(manifest['files'], **{'export-manifest.json':
                       dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size, sha256=digest(PACKAGE/'export-manifest.json'))}))
-        self.assertEqual(len(report['files']), 64); self.assertEqual(len(report['animations']), 36)
+        self.assertEqual(len(report['files']), 72 if report.get('own_motions') else 64); self.assertEqual(len(report['animations']), 43 if report.get('own_motions') else 36)
         self.assertEqual(len(report['dash_authoring']['original_native_clips']), 35); guard(PACKAGE, report)
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary)/'package'; shutil.copytree(PACKAGE, stage)

@@ -1,6 +1,6 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Seven ground motions - uninstalled first source study
+## Seven ground motions — installed candidate, native qualification running
 
 Current V10 saves/reloads in37.8s at
 `artifacts/subzero/motions-20261127/v10/subzero-ground-motions.blend`, SHA
@@ -40,13 +40,22 @@ endpoints and keeps one finite terminal tick without editorial holds.
 Native world motion and Turn facing flip remain explicitly omitted; source and
 packed side cameras face opposite horizontal directions.
 
-The reviewed72-file stage/six data controls are now running. Matched installation,
-six new own-ROM motion cases, actual native heap/resource/boot checks and raw
-portable repeat remain pending. All64 currently installed files/36 old clips/Actions
-remain untouched. The evidence below preserves the rejected construction
-attempts; a successful geometry audit alone does not establish gait quality.
+First stage112232-130324 passes in73.3s and all six real-stage data/corruption/
+rollback cases pass in7.03s with no skips. Atomic installation takes1.0s; the
+repository-only112413-455232 repeat takes75.6s. All72 files are RAW exact across
+first/repeat/current inputs, with zero metadata exceptions or study arguments.
+The matched candidate has43 clips/43 editable Actions;60 prior files and all36
+old clips remain RAW exact. Four declared source/binding/metadata overlays and
+eight additions are explicit. The64-file predecessor is backed up locally.
 
-The qualified64-file/36-clip fighter below remains installed and unchanged.
+Fresh112639-090707 scoped build is running. Its29 data checks pass5.82s;61 native
+cases are expected skips before the fresh ROM exists, not executed successes.
+Fresh six motion cases, preserved native kit, actual heap/resources and boot/CRC
+remain required. Manual gameplay remains unobserved.
+
+### Earlier source-study checkpoints
+
+The qualified64-file/36-clip predecessor remains recoverable below.
 Own-ROM preflight passes4.0s (seven routes,12 speed traces,72 walk-phase cases,
 26 Turn samples). Saved-source inspection passes24.12s, re-exporting all36
 existing clips exactly and measuring36 original Actions; source17a72da7 and all64

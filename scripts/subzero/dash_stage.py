@@ -62,7 +62,7 @@ def finalize(stage, package, author, body, native, clip, geometry):
 
 def guard(stage, report):
     author = report['dash_authoring']; baseline = author['baseline62_content_sha256']
-    if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != 36:
+    if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != (43 if report.get('own_motions') else 36):
         raise ValueError('Complete original62/35clip dash ledger differs')
     reference = report['dash_binding_reference']
     for name, expected in baseline.items():
@@ -71,7 +71,11 @@ def guard(stage, report):
     for name, text in reference.items():
         if content_digest(name, text.encode()) != baseline[name]:
             raise ValueError('Original source binding reference changed')
-    if (stage/'main.asm').read_text() != expected_main(reference) or json.loads((stage/'animation_sources.json').read_text()) != expected_bindings(reference):
+    main,sources=expected_main(reference),expected_bindings(reference)
+    if report.get('own_motions'):
+        from scripts.subzero.motion_moves import expected_main as full_main,expected_bindings as full_bindings
+        main=full_main(report['motion_binding_reference']);sources=full_bindings(report['motion_binding_reference'],report['motion_authoring'])
+    if (stage/'main.asm').read_text() != main or json.loads((stage/'animation_sources.json').read_text()) != sources:
         raise ValueError('Unexpected dash source binding overlay')
     for slot, expected in author['original_native_clips'].items():
         if digest(stage/'animations'/(slot+'.bin')) != expected:
@@ -89,7 +93,11 @@ def guard(stage, report):
     expected = move_data(report['animations']['DASH_ATTACK'], geometry, author['native_reference'])
     if content_digest('dash_data.asm', (stage/'dash_data.asm').read_bytes()) != content_digest('dash_data.asm', expected):
         raise ValueError('Generated finite dash events/binding differs')
-    if set(report['files']) != set(baseline)|ADDED:
+    names=set(baseline)|ADDED
+    if report.get('own_motions'):
+        from scripts.subzero.motion_stage import ADDED as MOTION_ADDED
+        names|=MOTION_ADDED
+    if set(report['files']) != names:
         raise ValueError('Incomplete64file dash ledger')
     manifest = json.loads((stage/'export-manifest.json').read_text())
     if {k: v for k, v in report.items() if k not in ('model', 'files')} != {k: v for k, v in manifest.items() if k not in ('model', 'files')}:

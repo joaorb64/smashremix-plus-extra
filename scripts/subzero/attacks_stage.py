@@ -75,6 +75,9 @@ def guard(stage,report):
     if report.get('own_dash'):
         from scripts.subzero.dash_moves import expected_main as full_main,expected_bindings as full_bindings
         main=full_main(report['dash_binding_reference']);sources=full_bindings(report['dash_binding_reference'])
+    if report.get('own_motions'):
+        from scripts.subzero.motion_moves import expected_main as full_main,expected_bindings as full_bindings
+        main=full_main(report['motion_binding_reference']);sources=full_bindings(report['motion_binding_reference'],report['motion_authoring'])
     if (stage/'main.asm').read_text()!=main or json.loads((stage/'animation_sources.json').read_text())!=sources:raise ValueError('Unexpected A source binding overlay')
     for name,data in [('SubZeroAttacks.asm',bindings()),('attacks_data.asm',move_data(report['animations'],report['attack_geometry']))]:
         if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,data):raise ValueError('Generated A bindings/contact data differ: '+name)
@@ -92,6 +95,9 @@ def guard(stage,report):
     if report.get('own_dash'):
         from scripts.subzero.dash_stage import ADDED as DASH_ADDED
         names|=DASH_ADDED
+    if report.get('own_motions'):
+        from scripts.subzero.motion_stage import ADDED as MOTION_ADDED
+        names|=MOTION_ADDED
     if set(report['files'])!=names:raise ValueError('Incomplete full A/combat source ledger')
     manifest=json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')

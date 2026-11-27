@@ -119,7 +119,12 @@ may proceed in parallel while heavy programs take turns.
   four original callbacks. Capture033745-939943 passes78 unique checks
   (23data/55native),39 resources/40 bindings, Freeze/bodyHUD and boot/CRC.
   All three source/packed movies are reviewed;64 canonical files reproduce
-  raw-exact. Major motion/presentation and user-run gameplay follow.
+  raw-exact. The reviewed seven-motion candidate is now installed as72 files/
+  43 clips/43 Actions, sourcee59176bb. Strict1347-quarter geometry and all14
+  source/packed movie reviews pass; first112232/repository-only112413 reproduce
+  all72 RAW inputs with60 old files/36 clips preserved. Fresh112639 native/heap/
+  resource/boot qualification is running; no new live gameplay claim is made.
+  Air movement/presentation and user-run gameplay follow.
 
 ### Dr. Mundo
 

@@ -29,6 +29,9 @@ class SubZeroBaselineTests(unittest.TestCase):
         if report.get('own_dash'):
             from scripts.subzero.dash_stage import ADDED
             expected=(set(report['dash_authoring']['baseline62_files'])|ADDED)-{'export-manifest.json'}
+        if report.get('own_motions'):
+            from scripts.subzero.motion_stage import ADDED
+            expected=(set(report['motion_authoring']['baseline64_files'])|ADDED)-{'export-manifest.json'}
         self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()

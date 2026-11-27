@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Thirty-five prior clips/kit preserved; original physical shoulder/forearm dash; original native TransN/physics retained, live acceptance pending.",
+  "_status": "Forty-three owned clips; original guarded ninja ground acting, measured native clocks/speeds/callbacks/events retained; exact original idle/36 clips and blue MK4 body/Freeze/voice; live gameplay acceptance pending.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -142,6 +142,34 @@
   },
   "DASH_ATTACK": {
     "action": "SUBZERO_DASH_ATTACK",
+    "loop": false
+  },
+  "WALK_SLOW": {
+    "action": "SUBZERO_WALK_SLOW",
+    "loop": true
+  },
+  "WALK_MEDIUM": {
+    "action": "SUBZERO_WALK_MEDIUM",
+    "loop": true
+  },
+  "WALK_FAST": {
+    "action": "SUBZERO_WALK_FAST",
+    "loop": true
+  },
+  "DASH": {
+    "action": "SUBZERO_DASH",
+    "loop": false
+  },
+  "RUN": {
+    "action": "SUBZERO_RUN",
+    "loop": true
+  },
+  "RUN_BRAKE": {
+    "action": "SUBZERO_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "SUBZERO_TURN",
     "loop": false
   }
 }

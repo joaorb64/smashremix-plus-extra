@@ -34,18 +34,21 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   screen callbacks. Its sentinel positive control executes the optional branch.
   Source-menu acting and actual-source32x32 portrait remain future worker work;
   no menu/image changes are installed yet.
-- Sub-Zero canonical64/36 remains unchanged. V10e591/a97bd2fa matched Run/Brake
+- Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
   comparisons and seven joins. The measured hip.R TY half-cell alias is explicit;
-  other41 clips/Actions and all original64 files remain exact. Root reviewed all
+  other41 study clips/Actions remain exact. Root reviewed all
   49 front+49 side source contacts, accepting framing, intact source textures,
   connected limbs and distinct walk/sprint acting. Full358.7s render and34.8s
   encoding now pass:342 frames per mode,98 contacts per mode, all14 movies and
   all28 raw/decoded boards reviewed. Timed samples338 each; actual decoded
   source337/packed338, one identical source Dash pair coalesced with exact
-  expanded10ms pixels/timing. First72-file stage/six controls are running;
-  installation and fresh native/heap/portable qualification remain.
+  expanded10ms pixels/timing. First112232 stage/six controls pass; atomic install
+  and canonical-only112413 repeat reproduce all72 RAW files, zero exceptions,
+  preserving60 old files/36 BINs and the64-file local predecessor backup.
+  Fresh112639 scoped build is running;29 data checks pass,61 native cases are
+  expected pre-ROM skips. Native/heap/resource/boot qualification remains.
 - Mundo canonical239/43/44/source605e0fea remains qualified. Air reference d870
   passes56.3s/all239RAW+44Actions+43reexports and eleven ownroutes; checkpoint
   6b56e0a saves it. Distinct native phasea044 passes8.8s/212root+32phase rows;
