@@ -132,7 +132,12 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   corrected checks pass sameimmutableROM without runtime/resource changes.
   Live GPU/camera, scene memory competition and game-start acceptance remain
   manual. See [current evidence](skellington-entry-validation.md). No descendants.
-- `/root/mundo` now owns Scorpion RunTurn and jump/air motion, refilled
+- `/root/mundo` next owns Scorpion special-air transition continuity, refilled
+  after the qualified51-clip air checkpoint. First measure real NSP/DSP air
+  entry/completion body loading; refine only confirmed neutral windup/recovery
+  seams, preserving active poses/events/physics and all52 old Actions. Keep
+  UpB's separate helpless family distinct. The completed air pass follows.
+  It owned Scorpion RunTurn and jump/air motion, refilled
   immediately after qualified eight-motion checkpoint `e062dda`. Preserve the
   current149files/41clips/42Actions and every native-root/physics contract;
   inspect actual TransN/XRotN flags/programs before authoring. Source/packed
@@ -151,13 +156,14 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   ROMb802adc5, symbols3d1580a1, fighter4D, CRCFF59E768/3BBA368C. Actual98fighter
   heap remains16304bytes. Canonical-only063054-365561 reproduces all161RAW
   inputs exactly across firststage/repeat/current/capturedinputs, zeroexceptions.
-  New eight-case air execution qualification is pending: native branch-stop and
-  resident material-reset mapping fixture counterexamples are preserved. Four
-  new cases pass; the remaining four reach still-encoded FTAttributes+328 in
-  the fixture's raw main resource. Focused diagnostic v4 records actualevent/
-  PC/registers and three successful loads. Next: proper captured-resource
-  relocation, focused retry, then full eight-case qualification on SAME ROM.
-  Canonical candidate/assets remain unchanged during fixture diagnosis.
+  All eight new native air cases now pass348.870s:11bindings/247full25-body
+  clocks/106hidden-root samples/45phase rows/two opposed-turn seams. Total136
+  unique=50data+86native. Exact source69ed fixture and all prior branch-stop,
+  relocation, ovl0/GC/Costumes/pool counterexamples are preserved on SAME ROM.
+  Focusedv9 loads allten resources using actual material construction/GC pools;
+  no runtime/assets changed for fixture fixes. Root finalization2.2s binds all
+  receipts and saves qualified build/latest/root-verification without reruns.
+  Canonical161/assets remain RAW exact. Continue the next bounded pass above.
   No descendants.
   Fresh reference-v2 passes11routes/all149files/42Actions/41clips. Coherent
   next group is10clips: RunTurn/shared jump squat/four jumps/two falls/two

@@ -1,22 +1,53 @@
 # Scorpion actual MK4 source replacement validation
 
-## Current installed air candidate — final native execution checks pending
+## Current qualified air-motion candidate
 
-Canonical now contains the matched161-file/51-clip/52-Action air candidate,
-installed from061952-629078 after source checkpoint ecf4a1d and implementation
-checkpoint6901596. Original145 non-overlay RAW files and all41 prior clip bytes
-remain exact. Source/packed contacts,20 decoded timed movies,247-pose/741-face
-geometry/seams and328 nominal native-world rows pass as detailed below.
+Canonical contains the matched161-file/51-clip/52-Action air group, installed
+from061952-629078 after source checkpoint ecf4a1d, implementation6901596 and
+intermediate installed-assets checkpoint964006f. Original145 non-overlay RAW
+files and all41 prior clip bytes remain exact. All236 source/packed contacts,
+20 decoded timed movies,247-pose/741-face geometry/seams and328 nominal native
+world rows pass. The selected actual MK4 body, profile, textures, voice and all
+prior mechanics remain unchanged.
 
-Fresh capture `artifacts/scorpion/builds/20261127-062252-741749` assembles with
-all50 data checks passing;71 expected unit-discovery native skips are executed
-separately. The preserved71 native cases plus seven ground-motion cases pass.
-Independent native audit passes53 resources/52 bindings, original voice,
-InputDelay and native boot (fighter0x4D, CRC`FF59E768 / 3BBA368C`). Actual native
+Fresh capture `artifacts/scorpion/builds/20261127-062252-741749` passes
+**136 unique checks =50 data +86 captured native**, with zero failed native
+cases. Mandatory unit inventory121 has50 data passes/71 expected native skips;
+those71 cases execute separately, followed by seven ground-motion cases and
+eight new air cases. `air-native-v4.json` records the new eight passing348.870s:
+11 compiled native parameter bindings,247 full25-body clock rows,106 actual
+hidden-root TRS samples,45 real phase rows and two opposed RunTurn-to-Run seams.
+This includes actual four-update launch and jump-byte stores, Root2 ejection,
+light/heavy1/.5 landing playback and stale-special callback preservation.
+Fixture SHA-256 is
+`69edb876b8e7beb1b9fa4fb93410263ba634fc69ea7a4b54fa84cf55587cac16`;
+`air-native-attempt-v4` retains its exact source, stdout and stderr. The preserved
+native groups remain in `captured-checks-air-old.json` and
+`movement-native-air-v1.json`.
+
+Independent native audit passes53 resources/52 bindings, exact original voice,
+InputDelay and native boot: fighter0x4D, CRC`FF59E768 / 3BBA368C`. Actual native
 98-fighter/21,757-query heap scan passes16304 bytes for both motion/menu paths,
 as recorded in `animation-heap.json`; no allocation constant was guessed.
-ROM SHA-256 is
+ROM SHA-256:
 `b802adc54f79f57b6a62309cc3aa622b4781d372e0983657f328ff85f807e1c6`.
+Symbols SHA-256:
+`3d1580a1c2d9db7a1bdbb74602222b2e129aec73f0db76d94cadc90afcc82fab`.
+Source SHA-256:
+`728736e10a95ce141c9377eaeb07487b903c3da4985c1d3889bf7ecedaf45f88`.
+Canonical-only repeat063054-365561 passes19s; captured
+`root-raw-portable-review.json` proves all161 RAW files exact across first
+stage061952, repeat063054, canonical and captured inputs, with zero exceptions.
+
+Reviewed packed previews include [RunTurn](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-run_turn-packed.gif),
+[back aerial jump](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-air_jump_b-packed.gif)
+and [heavy landing](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-landing_heavy-packed.gif).
+These show authored actors with the measured hidden roots composed once;
+ordinary jump world travel/terrain are omitted. Source/packed full reviews and
+native timing are described below. Live gameplay remains unverified.
+
+### Preserved captured-fixture corrections
+
 The first new eight-case air execution attempt retains its exact aa1b8e3f
 helper and failure logs in `air-native-attempt-v1`: the binding case passed,
 while seven load-dependent cases reached the fixture's incorrect native-fragment
@@ -36,13 +67,18 @@ fixture. Focused `air-load-diagnostic-v4.json` proves RunTurn, squat and forward
 jump load, then retained JumpB event188 requests native modelpart joint10/id2;
 after real material clear it reads the unre-based FTAttributes+328 pointer
 01EE0053 plus joint-index24, faulting80599118/read01EE006B. Captured main
-relocation chain resolves that pointer to mainoffset14C. Correct captured resource
-relocation and focused-load rerun remain pending; no production/source/runtime
-change is indicated. This installed candidate is not yet natively qualified.
-Canonical-only export063054-365561 passes19s; independent
-`root-raw-portable-review.json` proves all161 RAW files exact across first
-stage061952, repeat063054, canonical and captured inputs, with zero exceptions.
-No gameplay acceptance is claimed.
+relocation chain resolves that pointer to mainoffset14C. Subsequent focused
+v5-v8 receipts retain the exact ovl0 mapping, actual fighter-kind3E8 constructor,
+Costumes four-byte bookkeeping and GC free-pool preconditions. Focused v9 passes
+all ten real body loads in22.4s with fixture69edb876: exact captured main/model
+relocations, real fist-variant/DL lookup, Costumes hooks, native MObj construction,
+material parse/play and native GC get/put operate against bounded initialized
+pools. No modelpart/parser/material function is trapped. Only GC pool construction
+is supplied by the fixture boundary. Full eight-case v4 subsequently passes on
+the same immutable first ROM with exact69edb876 helper. No production, source,
+package or executable-code changes were required by these fixture fixes. Failed
+v1-v3 suites and focusedv4-v8 diagnostics remain alongside the passingv9 focused
+andv4 complete receipts; no earlier evidence was overwritten.
 
 ## Prior qualified ground-motion checkpoint e062dda
 
@@ -220,7 +256,8 @@ an explicitly verified old-v9 subject to historical movement/dash checks; it
 does not rebase their proofs. Fifteen accepted receipt byte hashes are pinned.
 Host-only proof collection avoids the Blender/Pillow ABI mismatch; routine
 export uses canonical embedded data alone. Installation, portable161 repeat,
-fresh compiled52-binding/53-resource audit, native heap and boot remain pending.
+fresh compiled52-binding/53-resource audit, native heap and boot subsequently
+pass on062252-741749, as recorded in the current qualification above.
 Attempts1–7 retain exact helpers/failure logs; no runtime/canonical source was
 modified to satisfy those fixture corrections.
 

@@ -51,7 +51,12 @@ may proceed in parallel while heavy programs take turns.
   and121 unique checks (43data/78native),43resources/41bindings, native16304-byte
   allocation, unchanged voice and boot/CRC pass. Capture044006-618537 and
   canonical-only044623-215959 reproduce all149 raw files exactly. RunTurn,
-  jump/air motion, presentation and manual gameplay follow.
+  shared jump squat, four jumps, two falls and light/heavy landings now bring
+  the set to51clips/52Actions. Capture062252-741749 passes136 unique checks
+  (50data/86native),53resources/52bindings, native16304-byte heap, voice and
+  boot/CRC. Full source/packed20GIFs are reviewed; canonical-only063054-365561
+  reproduces all161 RAW files exactly. Special-air transition continuity,
+  taunt/presentation and manual gameplay follow.
 - The user supplied the exact selected ZIP after the site blocked automated
   downloads. Its selected OBJ/MTL/diffuse files and the packed authored scene are
   preserved in the character package; alternate/frozen models remain excluded.

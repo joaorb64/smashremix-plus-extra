@@ -48,7 +48,7 @@ Live gameplay remains manual. See
 
 ## Scorpion punch and kick group
 
-Source checkpoint `ecf4a1d` adds a reviewed, **uninstalled** ten-clip air group.
+Source checkpoint `ecf4a1d` adds the reviewed, installed ten-clip air group.
 Full packed movies include the
 [run turn](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-run_turn-packed.gif),
 [forward jump](../artifacts/scorpion/air-motions-20261127/source-v1/timed-review-packed-v1/scorpion-jump_f-packed.gif),
@@ -58,11 +58,12 @@ All247 raw frames per mode and all decoded frames of20 source/packed GIFs were
 reviewed. The original hidden carrier/pivot is composed once; jump-world travel,
 gravity and terrain are omitted from these actor movies. Native heavy landing
 uses half rate:23 game ticks including one terminal tick. Squat source5..11 is
-labeled as unused by its four-update native launch. Matched installation and
-fresh native/resource/portable qualification are next; see
+labeled as unused by its four-update native launch. Capture062252 qualifies
+136 data/native checks,53 resources/52 bindings and the16304-byte native heap;
+all161 canonical inputs reproduce RAW exact. Live acceptance is manual; see
 [source and native evidence](scorpion-validation.md).
 
-The current41-clip ground-motion candidate passes121unique source/native checks,
+The prior41-clip ground-motion checkpoint passes121unique source/native checks,
 43resources/41bindings, actual16304-byte native heap and149RAW portable identity.
 The accepted RUNv3 and DASHv4 movies below are the installed animation bytes.
 Live movement/feel acceptance remains manual; earlier v1 movies are historical.
