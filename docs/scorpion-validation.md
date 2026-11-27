@@ -1,8 +1,8 @@
 # Scorpion actual MK4 source replacement validation
 
-## Stock/HUD - installed matched candidate, fresh native qualification pending
+## Stock/HUD - qualified offline
 
-The next bounded layer retains the qualified174-file portrait set below.
+The qualified177-file stock/HUD layer retains the qualified174-file portrait set below.
 It adds only stock_icon_0.png, hud.png and stock-hud-source.json, with
 only the manifest overlaid:177 files and all173 old physical files RAW-exact.
 Source8cd/59 Actions/56 native clips, selected mesh/textures/profile, gameplay,
@@ -66,10 +66,22 @@ The old-kit phase passes300.0s: all71 prior special/spear/lifecycle/A/combat/
 grab/dash native cases and the complete resource audit, followed by taunt4
 in61.650s and continuity4 in102.208s. Audit independently confirms58 exact
 resources,53 gameplay+6 menu bindings, unchanged encoded voice2fec and
-bootCRCFF5F00EC/FEF4E79F. The installed candidate is not yet fully qualified:
-movement, actual allocation/heap and final receipt reconciliation remain pending.
-Native draw/GPU and full resource-loader boundaries stay explicit; live UI
-remains manual.
+bootCRCFF5F00EC/FEF4E79F. Final movement/allocation phase passes471.1s:
+ground7 in61.558s,air8 in380.101s and actual98-fighter allocation/heap checks.
+Motion/menu buffers are16,304 bytes;59 editable Actions and56 native clips
+remain unchanged.
+
+Receipt-only finalizera9b258f5 runs once, passing4.1s. Actual184 distinct
+checks reconcile as78 data+106 native, with the same six stage controls
+deduplicated against build discovery. All177 first-stage/repeat/current/
+captured inputs match RAW-exact with zero exceptions; all173 predecessor
+physical files and the qualified175-check portrait subject remain preserved.
+`icons-qualification.json` records the result and the original hide-expectation
+failure/diagnosis. Current qualified capture153812-557124 uses ROM
+`7c3782c3ebeed266bcaf1257ff92b83485c8feedf6aa4361305cd7e2ce681303`,
+fighter0x4D,symbolsa98c,CRCFF5F00EC/FEF4E79F.
+Native draw/GPU and full resource-loader boundaries stay explicit; live UI,
+gameplay and audio-device acceptance remain manual.
 
 ## Portrait - qualified offline
 

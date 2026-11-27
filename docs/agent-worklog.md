@@ -79,7 +79,15 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   vertex1460/hand.L shows forearm.L chart error.011348rad dominates; skin error
   is negligible. Next proposal: measured target-preserving heavy key2 grid-cell
   correction and source/runtime Euler midpoint alignment atAIR_B5.5. Neither
-  correction is yet executed/approved as a derivative; no render/install yet.
+  correction is saved as a derivative. The next private alignment trial now
+  completes23.3s: AIR_B passes all141 quarters/1551 regions, max evaluated1.794826,
+  exact original integer keys/handles and body/native BINs. Heavy key2's one-cell
+  TY correction still fails2.5 (nativefloor-2.126819); it is not accepted. Next
+  derive a bounded target-preserving key2 fold solve from actual shin geometry
+  and measured direction, preserving peak3/endpoints and strict2 limits.
+  Scorpion entrance preflight21402 separately stops20.9s at nativePC80115464,
+  null+8 read; exact first report/exception preserved. Worker1 owns minimal
+  fixture-boundary diagnosis; qualified177/184 source and helpers remain exact.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
