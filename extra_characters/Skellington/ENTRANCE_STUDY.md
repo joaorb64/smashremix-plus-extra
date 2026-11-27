@@ -120,6 +120,48 @@ with original logs and `direction-audit-static-cross-diagnostic.json`.
 The corrected audit's helper SHA is
 `c7e83667aec78f76988fef9209b47dd003545191cb9ac4ba74b7028e9f6d7814`.
 
+### Fuller v7 source and native contacts
+
+The larger original spiral is retained as a **tentative art option**, without
+adding a mound or changing the walking shoulder/body. Its editable copy is
+`v7-fuller-option/skellington-curled-hill-study.blend`, SHA-256
+`b57a962d721739022ca94a2e3b924a94159597458b1fbb6285a003be5cf89260`.
+All 29 source contacts, 65 complete source-movie frames and actual encoded frames
+of all three source GIFs were reviewed. The larger loop reads more clearly in
+the camera-facing and angled views; the two forward steps and downward/inward
+withdrawal remain matched. The actor stays exactly **10,304 bytes / 71b69f29…**,
+with all 65 old Actions and 97 protected canonical files unchanged.
+
+| Fuller source motion | Preview |
+| --- | --- |
+| Camera-facing reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front.gif) |
+| Profile reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-side.gif) |
+| Angled reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-three-quarter.gif) |
+
+All ten actual packed material rows rotate CCW **+1.9936 to +2.3588 rad**;
+template-fit error is **0.683621 native**, and the real packed boot/hill guard
+still passes at **−1.380747** with no unsupported vertices. Forward body travel
+and both forward steps remain the v5 values above. The source-backed standalone
+prop remains **68 vertices / 132 triangles / 71,512 bytes**, with the same
+4,104-byte Vtx/display payload. Its SHA-256 is
+`61438abe298ed2ea9e8a3d2a9eb0e832b4704ed7de6795af153f97e9dff9efe0`.
+
+V7 direct native/source audit passes all 3,502 body triangles/all 61 integer
+frames and saved-prop coordinate readback, with the same body errors as v6.
+All **27 decoded-native contact PNGs** were also reviewed: the actual native
+body and **132 real native prop triangles** drive the preview; source shape keys
+are removed in preview memory. Body matrix error is **1.014e-6**, actual body
+vertex error **0.0003996 native**, actual prop vertex error **0.00005286 native**,
+and repeated-order error is zero. This establishes matched native geometry
+contacts, not GPU/gameplay rendering. The complete decoded-native timed movies
+remain pending at this checkpoint.
+
+An independent package-owned runtime/resource implementation is being prepared
+using this qualified source option. It must keep the prop in its own explicitly
+loaded resource, preserve the existing body resource/profile/old animation and
+menu bindings, and use actual native transforms and cleanup. Nothing has been
+installed; user camera/gameplay acceptance is separate from this offline work.
+
 ## Refined v3 technical study
 
 The fresh editable copy is

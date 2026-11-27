@@ -433,4 +433,20 @@ humanoid Action.
 
 ## Skellington refined curled-hill study
 
-The uninstalled v3 [side](../artifacts/skellington/curled-hill-study-20261126/v3/curled-hill-side.gif) and [angled](../artifacts/skellington/curled-hill-study-20261126/v3/curled-hill-three-quarter.gif) movies preserve the working fighter and all65 original Actions. All52 source frames/two encoded GIFs were reviewed. Actual boot/surface contact,61-frame decoded-body parity and a separate assembled prop-buffer prototype pass. These are original-prop/source studies with preview floor/spawn guides; native resource/display/camera integration remains pending. Front projection foreshortens the curl, so a separate diagonal-staging option follows. The original v2 study remains preserved.
+The current uninstalled forward-roll studies combine Jack's two forward steps
+with the hill contracting downward and inward. The
+[fuller spiral front view](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front.gif),
+[side view](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-side.gif)
+and [angled view](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-three-quarter.gif)
+have all65 source frames and three encoded GIFs reviewed. The
+[compact direction study](../artifacts/skellington/curled-hill-study-20261126/v6-forward-roll/curled-hill-front.gif)
+remains available for comparison. Both preserve the same actor animation and
+all65 original Actions/97 protected package files. Actual material-point
+measurements distinguish forward rolling from merely moving the coil forward.
+
+The fuller option also passes the61-frame native body audit and27 actual packed
+body/prop contact views. All63 full packed frames and three native GIFs are also reviewed; see the
+[packed front movie](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front-native.gif).
+Native resource/display/camera integration remains pending. The prop uses a separate resource; it does not
+increase the working fighter's body budget. Preview floor and spawn markers
+are guides. Earlier v2/v3/v4/v5 studies and their counterexamples remain local.

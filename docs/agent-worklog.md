@@ -2,56 +2,53 @@
 
 ## Active handoff
 
-November 26, 2026 (latest captures use November 27 UTC). This rolling queue is
-active. Read both priority lists and docs/agent-coordination.md, check existing
-workers and the shared lease, and continue successive passes. Two workers total;
-the parent owns shared notes, review, heavy jobs and commits. Serialize heavy
-jobs with scripts/heavy_resource.py (two threads/below-normal); existing build
-wrappers own their lease and must never be nested. The user runs gameplay.
+November 26, 2026 (latest captures use November 27 UTC). The rolling queue is
+active. Keep two workers total, refill each after review and a stable checkpoint,
+and continue further character passes. The parent handles shared notes, review,
+heavy jobs and commits. Run one heavy job at a time through the existing lease,
+two threads and below-normal priority. Build wrappers already own their lease.
+The user runs the emulator; offline evidence does not establish live gameplay.
 
-- `/root/gengar` owns Skellington entrance work. Technical v3 checkpointfb36051
-  preserves65Actions/97protectedfiles; source/native/packedboot/fullGIF/prototype
-  proofs pass. V4 diagonal camera contacts are preserved, outward-motion work
-  superseded by USER forward-curl/down+inward request (1–2steps tentative).
-  V5-direction sourcef8eaeef2/body10304B71b69f29 has29contacts+65fullsource
-  frames/threeGIFs reviewed; actual actor advances.638948m withtwoforwardsteps.
-  Native3502tri/61frame bodyproof passes1.596633vertex/-0.915067boot. Initial
-  direction receipt proved onlytranslation/shape; stronger tracked material
-  phase audit correctly rejects v5 clockwise rotation. Both receipts preserved.
-  V6-forward-roll a307d9a4 changes PROP ONLY; exact samebodyBIN/65oldActions/97
-  protectedfiles. All10 actual material rows nowCCW+2.006..2.357rad; sameforward
-  center/down+inwithdraw, actualboot/hillmin-1.380746>=-2. All29sourcecontacts/65fullsourceframes/threeencodedGIFs reviewed; frontGIF
-  shown. Fresh nativeaudit passes; actualpacked prop/body views pending. V7fulleroptionb57a962d preservesexactbody, addsreadablelargerspiral. All29contacts+
-  65fullsourceframes/threeencodedGIFs reviewed/shown. Lightactualmaterialaudit
-  passesall10CCW+1.994..2.359rad, fit.684native; truecoilclockwisewinding
-  max-.00201044. Initialfailureincludedoppositeturningconnector; frozenfailed
-  helper/logs/rawcoordinatespreserved, connector+.007233 reportedseparately.
-  Samezero-sign/material/step/down-inward/bootlimitsretained. Actualpacked
-  preview+nativeauditnext. Earlierstudiespreserved; largeroptiontentative.
-  Working fighter remains uninstalled/unchanged. Native resource/allocation/
-  display/TopN/callerstate/fractionalclock/bothfacings remain explicitfuturegates.
-  Parent owns shared notes/heavy jobs/review/commits; no descendants.
-- `/root/mundo` owns classic DrMundo15combat pass after SubZero651c7ba. Preserve
- 5295tri body/profile/16oldBINs/17Actions/all206files/159bank/214routes/11hurtcaps/
-  shield/runtime. Sourcev1 ddc91ca8 and32contacts reviewed. Stage005748-411925
-  stops on left-fist vsforearm9 hurt escapes(max17.359native). V2 source390d8286
-  fits onlynewhand.L(128rows/max29.236deg), allothernewcurves/nativechannels,
-  fivefull landings andalloldsource exact. Stage010608-481672 passesallhurt
-  (margin1.427), contact2.115/floor.425/physicalrear+up+down intent, thenfails
-  source/native2limit ONLY FAIR22 hand12(2.182992) and FSMASH_LOW27(2.107883).
-  Other8203rows<=1.948685. Read-onlycell diagnostic passed4.5sec; worker is
-  preparing only2source wrist keys within SAME native cells, requiring ALL15
-  newBINs byte-exact to v2, caps/profile/sharedexporter/2bound unchanged. V3source69691e47 fixes onlysixscalar wrist keys atFAIR22/FSMASH_LOW27
-  by.059/.052degrees, saved32Actions/all31nativeBINexact tov2. Strictv3stage
-  011807-186907 passes44.9sec/223files/31clips,8205parityrowsmax1.948684635.
-  Completev3source/packed visual passes next. Full15movies/native65checks/194resources/
-  heap/portable proof remain. Oldcanonical package still16clips.
-- DrMundo is released/frozen at184294c (16clips/17Actions); capture225535 passes
-  56unique/179resources/214routes/nativeheap/boot. Its saved15clip combat proposal
-  remains queued. The separate Cú visual task returned ownership at a90c94b.
-- Gengar Lick target/punch-slot and Boris kick-slot choices remain unresolved;
-  manual gameplay does not stop independent work. Existing priority fixes and
-  further new-character kit/motion/presentation passes remain actionable.
+- `/root/gengar` owns Skellington's entrance source, exports and runtime work.
+  Checkpoint `b849b0b` adds forward steps and measured forward material rolling.
+  V5's actor moved forward but its coil material rotated backward; preserve its
+  failed receipt. V6 corrects the prop phase with the exact same10304-byte body
+  animation (SHA71b69f29). V7 is a separate, fuller spiral option: source
+  b57a962d721739022ca94a2e3b924a94159597458b1fbb6285a003be5cf89260,
+  same actor, all65 original Actions and97 protected files unchanged. All29
+  source contacts,65 full source frames,27 actual packed contacts,63 full packed
+  frames and six encoded GIFs are reviewed. Native body3502/prop132 triangles,
+  body vertex reconstruction error.000399591 and prop error.000052858 pass.
+  Actual boot/hill clearance is-1.380746 within the unchanged-2 limit; all ten
+  material tracks rotate forward CCW. A failed curvature audit mistakenly
+  included the connector; frozen helper/logs and raw coordinates are preserved.
+  The same zero-sign gate now measures the actual radial coil, reporting the
+  opposite-curving connector separately. No shape, body or threshold changed.
+  Previews are shown; the art option is tentative. Next: separate native prop
+  resource, actor buffers, display/TopN/state preservation, timing and cleanup.
+  Preserve the menu Entry binding and current working fighter. No descendants.
+- `/root/mundo` owns classic DrMundo's fifteen-clip combat pass after SubZero
+  checkpoint651c7ba. Source checkpoint `b685667` preserves the5295-triangle body,
+  profile, original16 clips/17 Actions/206 files,159-bank,214 routes,11 hurtboxes
+  and shield/runtime. V1 failed left-hand hurt coverage; V2 changes only new
+  left-hand rotations and passes that coverage. V2 failed the2-native parity
+  limit at only two post-hit right-wrist frames. V3 changes six source scalar
+  keys at FAIR22/FSMASH_LOW27 by.059/.052degrees while retaining all31 native
+  clip bytes exactly. Saved source69691e47c268a61debb74294b0f215ef7a771f6582c29257c8962a2959a47b71.
+  Strict stage `artifacts/drmundo/exports/20261127-011807-186907/package` passes:
+  223 files/31 clips,8205 parity rows max1.948684635, hurt margin1.4271095,
+  contact margin2.115003 and floor/sole delta.425064. All32 source and32 actual
+  packed contact views plus all ten complete smash/aerial source movies are
+  reviewed. Five full landing movies are rendering in root session74570;
+  then review, install the complete matched set, direct scoped build,65 unique
+  checks(35data/30native),194-resource/heap/boot proof and canonical portable
+  reproduction. Canonical package remains qualified16 clips at184294c until
+  installation. The worker prepares character-only acceptance/integration.
+- Gengar's upward Lick target/punch slot and Boris's kick slot remain ambiguous.
+  Their missing choices and manual gameplay do not block independent work.
+  Scorpion/SubZero dash attacks, major motion and presentation remain actionable;
+  other new fighters also need further kit, motion and presentation passes.
+  Refill free slots without asking the user to start another round.
 
 ## Latest stable checkpoints
 
