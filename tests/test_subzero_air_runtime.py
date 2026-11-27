@@ -63,7 +63,10 @@ class SubZeroAirCompiledTests(fixture.AirNativeFixture, unittest.TestCase):
         return row
 
     def test_01_actual_eleven_bindings_commands_callbacks_files_and_original43(self):
-        self.assertEqual((len(self.manifest['files']) + 1, len(self.manifest['animations'])), (84, 53))
+        if self.manifest.get('own_taunt'):
+            from scripts.subzero.taunt_stage import outer_guard
+            outer_guard(self.package)
+        self.assertEqual((len(self.manifest['files']) + 1, len(self.manifest['animations'])), (87, 54) if self.manifest.get('own_taunt') else (84, 53))
         start = len(self.explicit_binding_rows)
         for slot in SLOTS:
             for action in self.air['motion_tuning'][slot]['native_actions']:

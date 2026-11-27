@@ -323,10 +323,15 @@ def configure_air(cls,capture):
     ice.ROM,ice.SYMBOLS=str(rom),str(symbols)
     dash.SubZeroDashCompiledTests.setUpClass.__func__(cls)
     cls.rom=FullAirRom(rom);cls.struct=cls.labels['Character.SUBZERO_character_struct']
-    if not cls.manifest.get('own_air_motions')or len(cls.manifest['animations'])!=53:raise ValueError('Requires fresh compiled53-clip air source inputs, never an old ROM substitute')
+    expected_clips=53
+    if cls.manifest.get('own_taunt'):
+        from scripts.subzero.taunt_stage import outer_guard as taunt_guard
+        taunt_guard(cls.package)
+        expected_clips=54
+    if not cls.manifest.get('own_air_motions')or len(cls.manifest['animations'])!=expected_clips:raise ValueError('Requires fresh compiled air source inputs with an explicitly validated inventory, never an old ROM substitute')
     cls.proof,cls.prior72=outer_guard(cls.package)
     cls.air=record_json(cls.proof,'authoring');cls.ref=record_json(cls.proof,'reference');cls.phase=record_json(cls.proof,'native_phase');cls.audit=record_json(cls.proof,'audit')
-    if not cls.manifest.get('own_air_motions')or len(cls.manifest['animations'])!=53 or cls.own_id!=int(build['fighter_id'],16):raise ValueError('Fresh own53-clip air capture required')
+    if not cls.manifest.get('own_air_motions')or len(cls.manifest['animations'])!=expected_clips or cls.own_id!=int(build['fighter_id'],16):raise ValueError('Fresh own air capture and validated current inventory required')
     cls.files={n:int(v,16)for n,v in re.findall(r'constant SUBZERO_ANIM_([A-Z0-9_]+)\(0x([0-9A-Fa-f]+)\)',(capture/'File.asm').read_text(encoding='utf-8'))}
     cls.table=SSBtbl.fromROM(N64(cls.rom.data));cls.motion=bytes(cls.table[cls.rom.word(cls.struct+4)].extract('data'));cls.model=(cls.package/'character.bin').read_bytes();cls.root_oracle={(r['slot'],r['tick'],r['initial_facing']):r for r in cls.phase['root_rows']}
     cls.data={}

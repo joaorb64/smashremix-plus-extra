@@ -203,8 +203,23 @@ def main():
                 split_body(slot,payload,bytes.fromhex(proof['strict_body_hex'][slot]),reference)
                 routes['AIR_'+hex(action_id)]=dict(action=hex(action_id),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags),original_native_callbacks_and_commands_verified=True,opaque_root_span_and_mixed_tree_verified=True)
                 added+=1
-        if added!=11 or len(routes)!=58 or len(processed)!=56:
+        if added!=11 or len(routes)!=58 or len(processed)!=(57 if manifest.get('own_taunt')else 56):
             raise ValueError('Actual complete air/old resource-binding inventory differs')
+    if manifest.get('own_taunt'):
+        from scripts.subzero.taunt_stage import outer_guard as taunt_guard
+        from scripts.subzero.taunt_data import WORDS,NATIVE
+        taunt_guard(package)
+        action=0x80128DD8+0xBD*20;index=rom.word(action)>>22
+        params=labels['Character.SUBZERO_param_array']+index*12
+        file_id,commands,flags=[rom.word(params+i*4)for i in range(3)]
+        payload=bytes(table[file_id].extract('data'))
+        if (index,file_id,commands,flags)!=(0xA4,ids['SUBZERO_ANIM_TAUNT'],labels['SubZeroTauntData.taunt'],1)or sha(payload)!=NATIVE or payload!=(package/'animations/TAUNT.bin').read_bytes():
+            raise ValueError('Actual compiled quiet TAUNT File/commands/flags/source differs')
+        if [rom.word(action+i*4)for i in range(1,5)]!=[0x800D94C4,0x8014E6A0,0x800D8BB4,0x800DDEE8]or[rom.word(commands+i*4)for i in range(4)]!=list(WORDS):
+            raise ValueError('Quiet TAUNT changed native callbacks or retained donor voice/model-part events')
+        routes['TAUNT']=dict(action='0xbd',slot='TAUNT',file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags),quiet_four_words_verified=True,original_native_callbacks_verified=True)
+        if len(routes)!=59 or len(processed)!=57:
+            raise ValueError('Actual complete quiet-taunt/old binding-resource inventory differs')
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

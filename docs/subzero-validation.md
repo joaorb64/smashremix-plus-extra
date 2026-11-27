@@ -1,8 +1,27 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Quiet taunt — installed candidate, fresh qualification pending
+
+Canonical now contains the first matched87-file/54-Action/54-clip quiet-taunt
+candidate, source5ea88e15. First-stage `exports/20261127-223441-439433/staged`
+passes144.6s overall: actual export74.381s and five preservation/corruption/
+no-launch controls66.309s, zero skips/errors/failures. All80 protected prior RAW
+files and all53 actually re-exported old clips are exact; only four declared
+source/main/binding/manifest overlays and three taunt additions are introduced.
+Receipt34a6846f preserves the stage. Reversible install and canonical-only
+repeat pass97.1s overall (install29.482s/re-export64.124s). Receipt88f9eeec
+compares every managed byte across first stage, installed87 snapshot, current
+canonical and `exports/20261127-223832-059831/staged`: all87 exact, zero exceptions,
+all80 protected files/all53 old BINs and the complete84 backup exact. Current
+manifest8538f4f8 is installed at checkpoint764105e. Fresh113-case File/callback/
+resource/Freeze/98-fighter heap/boot qualification is pending. The104
+checks/966f ROM below belong to the retained84-file predecessor, not a fresh
+compiled taunt. Full V2 source/packed visuals and the explicitly bounded native
+prototype are accepted as recorded below; live gameplay remains manual.
+
 ## Air movement — qualified offline
 
-Capture `builds/20261127-192143-893682` now qualifies104 distinct checks:
+The preceding84 capture `builds/20261127-192143-893682` qualifies104 distinct checks:
 35 data/69 native,56 resources/58 bindings,32 selected blue tiles/Freeze,
 98-fighter scan,13,648-byte motion/menu heaps and bootCRCFF599BA8/C353E012.
 ROM966fe5a6ca7ee19f29dd2925fac180d7361c2ce3abe2175edf694f21d80ec284,
@@ -24,8 +43,8 @@ union; no successful full8 rerun is claimed. Live gameplay remains manual.
 Reversible installation and canonical-only repeat pass77.4s. All84
 first-stage/installed/repeated physical files match RAW with zero exceptions;
 the complete qualified72 backup and68 protected predecessor inputs remain
-exact. Repeat stage is `exports/20261127-191708-450068/staged`. The installed
-source has53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
+exact. Repeat stage is `exports/20261127-191708-450068/staged`. That84 installation
+source had53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
 qualification is recorded above;112639/72 below is the retained predecessor.
 
 The first fresh84 build at `builds/20261127-192143-893682` is preserved after
@@ -86,8 +105,18 @@ planted feet and exact recovery. Full previews then pass123.3s:61 source RAW/
 challenge, connected arm, planted feet and Idle54..60 recovery in bfad4adc.
 Palette quantization is explicit; no lossless RAW-to-GIF or source-to-packed
 pixel-equivalence claim. All84 inputs/V1 evidence stay exact. The prospective
-quiet-native/reset proof and minimal87 export remain pending; no canonical taunt
-installation or fresh compiled binding qualification is claimed.
+quiet-native proof now passes as ab79c703: retained61 actual741 body clocks,
+natural Idle60 and real registered ICE cleanup;181 preserved input observations
+plus five targeted remaining intents, and the pending NULL/reentry controls.
+The targeted constructor55 requests pass, with a separate zero-health/no-guard
+negative at native update60. Each real parser call advances AFTER60; no animation
+clock jump or homogeneous186-input/body rerun is claimed. The original equ/name
+collision attempts and V3 zero-shield fixture failure remain preserved. Captured
+constructor/Stamina/predicate words establish the omitted shield field; no new
+map, source, native algorithm or limit changed. This is a private resource/parameter
+prototype on own966f, with no installed new File, audible-device or live-scheduler
+acceptance. The first87 export/controls and subsequent installation are recorded above;
+fresh compiled binding qualification remains pending.
 
 Own966f menu preflight508403eb passes477.8s without source changes. All15 rows,
 selected4 and the complete3/4 File/event/flags alias are verified. Five unique
