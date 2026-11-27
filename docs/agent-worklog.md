@@ -67,6 +67,12 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   LR/anchor/floor, removed TransN and ground Idle. Own entrance source acting
   follows after verifying codec flags/root/effect behavior; no authored entrance
   is installed or visually accepted by this contract study.
+  Worker1 now authors a bounded original ninja pose study: shared90-start/
+  30-end, grounded feet/root and exact ownedIdle terminal. Planned explicit
+  neutral32-bit TransN/owned16-bit body flags40000001, quiet events and own
+  saved-LR/B24 script must receive prospective native ABI/anchor proof; no
+  donor-car path, guessed yaw cancellation or teleport-FX claim. Front/side
+  source and full121-frame source/packed review precede matched installation.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
   bound, but two unchanged leg-floor failures and old jump handoffs prohibit
@@ -117,6 +123,12 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   Keep all43 old and seven other new source Actions/BINs exact; preserve AIR_B
   native BIN, original targets,22 joins and both older scenes after save/reload.
   Full unchanged41b49 audit precedes any source/packed preview or installation.
+  First V3 author90993 stops56.0s before scene save: historical metadata field
+  retained_zero_user_ids is a dict, so appending a fresh list raises TypeError.
+  All accepted pose/BIN/protection checks before that point pass; partial
+  source-v3 exports and original13df helper are preserved, V1/V2/72 unchanged.
+  Worker2 prepares a separate minimal retry: retain the historical field, store
+  new ID bookkeeping separately and update the existing scene report property.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
