@@ -16,6 +16,17 @@
 
 ## Active handoff
 
+November27,17:21UTC: Scorpion codec-only derivation now passes0.9s into
+v4-native16. Its first retry failure was validator naming (TransN versus
+joint_00), not another encoding fault; isolated diagnosticea4f3e85 preserves
+the partial attempt. Corrected validator1c3c leaves native encoder1dd intact:
+all122 parser rows have exact identity root and zero body channel error.
+Actual native own-begin then passes140.2s/242 body rows/five controls, both
+facings, exact90/120 transitions and restored spawn/floor/Idle cleanup.
+All177 installed inputs stay RAW-exact. Full source/packed preview capture
+72dce is running as sole heavy job (session52923); worker1 prepares timed
+encoding and later matched staging, gated by actual visual review.
+
 November27,17:19UTC: both existing workers remain active, with no descendants.
 Scorpion entrance source/body is reviewed but uninstalled:482 strict quarter
 poses and28 source contacts pass; the five begin ownership controls pass.
