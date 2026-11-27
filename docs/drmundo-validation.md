@@ -2,7 +2,39 @@
 
 ## Air-motion source study — uninstalled
 
-Current corrected study is
+Current two-Fall derivative is
+`artifacts/drmundo/air-motions-20261127/source-v4/drmundo-air-motions.blend`,
+SHA `4381cd310a0ef2ae29ab565e85a21ef369aa750597c17545520f9f9f9373be0a`.
+Source save/readback and the unchanged full audit pass in138.2 seconds:
+all958 quarter poses,10,538 hurtbox rows and22 actual mesh joins,
+maximum codec error1.988751 with zero violations. Audit SHA is
+`77de4f1ce62a4824a72f8a48780e538f9dcbc7e2f6e4491c3545847935243b64`.
+
+Only the two new Fall/FallAerial Actions change, using restrained shoulder,
+head and cleaver-wrist lag. All other52 Actions/51 native clips, all239
+canonical files, original44/43, full hidden spans, profile/pixels/5295 mesh,
+physics and inputs stay exact. Eight-tick durations, finite/loop semantics,
+full neutral endpoints, legs/pelvis and unused LINEAR handles are preserved.
+This replaces the source placeholders. All18 source and18 actual packed side
+frames now pass and are root-reviewed, followed by six finite/loop/eight-cycle
+movies and all12 labeled RAW/actual-decoded sheets (162 timed/decoded samples).
+Finite resources encode150ms, eight-tick loops130ms, eight true cycles1070ms
+at centisecond resolution. The review accepts restrained near-hold/finite lag:
+no visible pose flashes, cycle seam or pumping in reviewed frames; no slow-
+breathing claim. Actual root/size flags are recorded per frame; the packed
+RAW family footer is generic, not a claim that ordinary Fall has a hidden root.
+
+Accepted movies/receipts: `source-v4/fall-timed-review-v2/`.
+The first encoder attempt's source travel/motion omission-field mismatch is
+preserved. Encoding-only retry0c2d2ca9 passes10.7s without rerendering or changing
+any of the36 RAW PNGs/manifests; decoded indexed-palette10ms timelines are exact.
+RAW PNG colors are palette-quantized for GIF, not claimed pixel-identical.
+
+Full247 source/packed side motion, current front contacts, nominal native world
+and actual body execution, matched/portable export and fresh ROM qualification
+remain pending. Nothing from this study is installed or fresh-ROM-qualified.
+
+The reviewed pre-Fall corrected study is
 `artifacts/drmundo/air-motions-20261127/source-v3/drmundo-air-motions.blend`,
 SHA `11921509fbb944ecd517ecbdb5f9ae6d0e36d89317a2e11da4e25ef736f46277`.
 It is uninstalled. All44 fitted source-front and44 source-side contacts pass

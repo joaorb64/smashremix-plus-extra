@@ -34,6 +34,13 @@ and actual GPU/camera acceptance remains manual. See
 
 ## Classic Mundo free-hand grab and throws
 
+The uninstalled air study now includes a reviewed
+[finite fall settle](../artifacts/drmundo/air-motions-20261127/source-v4/fall-timed-review-v2/drmundo-fall-packed.gif)
+and [eight-cycle aerial hold](../artifacts/drmundo/air-motions-20261127/source-v4/fall-timed-review-v2/drmundo-fall_aerial-packed-cycles8.gif).
+All18 source/18 packed poses, six movies and all12 raw/actual-decoded sheets
+were reviewed. These are restrained original acting at the existing clocks;
+world physics and fresh-ROM body playback remain separate pending gates.
+
 The reviewed seven-motion ground candidate now includes the refined
 [Run](../artifacts/drmundo/motions-20261127/v8-run-joint-clearance/source-run-side.gif),
 [Dash startup](../artifacts/drmundo/motions-20261127/v9-source-cell/source-dash-side.gif)

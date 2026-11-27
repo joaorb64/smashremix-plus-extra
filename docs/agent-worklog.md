@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,11:34UTC: rolling pool remains active with two workers and no descendants.
+November27,12:04UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -91,6 +91,11 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   all958/10538/22 joins, max1.988751. Only two new Fall Actions change; allother
   52 source Actions/51 native clips and239 inputs exact. Short finite/8-cycle
   source+packed review is next before any full247 rendering or installation.
+  Short18source+18packed renders pass; first encoder field mismatch is retained.
+  Encoding-only0c2d retry passes10.7s, all36 raw files exact. Root reviews all6
+  movies/12RAW+actualdecoded sheets/162samples, including8true loop cycles;
+  restrained lag/near-hold accepted with no visible pose flashes/seam/pumping.
+  Full247/front/native-world/body/portable/fresh-ROM gates remain pending.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion
