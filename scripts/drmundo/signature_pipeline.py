@@ -16,9 +16,22 @@ from scripts.drmundo.signature_data import SLOTS,artifact_digest
 PACKAGE=ROOT/'extra_characters/DrMundo'
 
 
+def canonical_air_request(package,args,current_manifest=None):
+    """Installed air exports use only their validated, embedded source contract."""
+    current=current_manifest if current_manifest is not None else json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if not current.get('own_air_motions'):return
+    from scripts.drmundo.air_stage import outer_guard
+    outer_guard(package,current)
+    overrides=('create','source_blend','author_signatures','refine_bonesaw','runtime_reference','grab_runtime','motion_audit','air_evidence')
+    supplied=[name for name in overrides if getattr(args,name,None)]
+    if supplied:raise ValueError('Installed air export is canonical-only; external authoring/qualification overrides are prohibited: '+', '.join(supplied))
+
+
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
-    if json.loads((PACKAGE/'source-manifest.json').read_text()).get('own_recovery'):
+    current_manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    canonical_air_request(PACKAGE,args,current_manifest) # Reject mutation/overrides before donor extraction or Blender.
+    if current_manifest.get('own_recovery'):
         from scripts.drmundo.runtime_ledger import select
         select(PACKAGE,getattr(args,'runtime_reference',None)) # fail before Blender on unreviewed code mutation
     resources,main,model=read_donor(args.rom)
@@ -42,15 +55,16 @@ def run(args):
     if args.author_signatures or refine:
         candidate=folder/'drmundo-signatures.blend'
         author='refine_bonesaw.py' if refine else 'author_signatures.py'
-        step('author',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
+        step('author',[str(args.blender),'--background','--threads','2','--disable-autoexec',str(source),'--python-exit-code','1',
                        '--python',str(ROOT/'scripts/drmundo'/author),'--','--output',str(candidate),
                        '--evidence-dir',str(folder/'authoring')])
         source=candidate
     before=hashlib.sha256(source.read_bytes()).hexdigest();stage=folder/'package'
-    step('export',[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
+    step('export',[str(args.blender),'--background','--threads','2','--disable-autoexec',str(source),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/drmundo/export_signatures.py'),'--','--donor',str(donor),'--output',str(stage),
                    *(['--runtime-reference',str(args.runtime_reference.resolve())]if getattr(args,'runtime_reference',None)else []),
                    *(['--grab-runtime',str(args.grab_runtime.resolve())]if getattr(args,'grab_runtime',None)else []),
+                   *(['--air-evidence',str(args.air_evidence.resolve())]if getattr(args,'air_evidence',None)else []),
                    *(['--motion-audit',str(args.motion_audit.resolve())]if getattr(args,'motion_audit',None)else [])])
     if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise ValueError('Routine export changed source')
     expected=('main.bin','character.bin','main_reqlist.txt','character_reqlist.txt','source-manifest.json',
@@ -70,6 +84,10 @@ def run(args):
         from scripts.drmundo.motion_stage import check_fresh_raw
         raw_proof=check_fresh_raw(stage,PACKAGE,report)
         (folder/'motion-fresh-raw-proof.json').write_text(json.dumps(raw_proof,indent=2)+'\n',encoding='utf-8')
+    if report.get('own_air_motions'):
+        from scripts.drmundo.air_stage import check_fresh_raw
+        raw_proof=check_fresh_raw(stage,PACKAGE,report)
+        (folder/'air-fresh-raw-proof.json').write_text(json.dumps(raw_proof,indent=2)+'\n',encoding='utf-8')
     if refine:
         for name in expected:
             if name in ('drmundo.blend','source-manifest.json','animations/BONESAW_GROUND.bin','animations/BONESAW_AIR.bin'):continue

@@ -1,5 +1,30 @@
 # Dr. Mundo validation
 
+## Air-motion matched stage — uninstalled
+
+The first strict250-file/53-clip air stage passes at
+`artifacts/drmundo/exports/20261127-130110-583124/package`.
+The coordinator's single-lease capture takes375.6 seconds: actual visual-proof
+collection5.78s, saved-source export152.73s, then six data/corruption controls
+215.41s. All six controls execute with zero skips, errors or failures. The
+capturer independently proves234 prior files RAW-exact and canonical239
+unchanged. The only five prior overlays are the saved scene, main include,
+bindings and two provenance ledgers; ten new native clips plus parameter-only
+`air_motions_data.asm` are the eleven additions. Original43 clips/44 Actions,
+selected5295-face classic model/profile/cleavers,159-resource bank,214 routes,
+shield and eleven calibrated hurt volumes remain protected.
+
+Receipt: `artifacts/drmundo/air-motions-20261127/integration-stage-attempt-v1/receipt.json`;
+six actual controls: `physical-controls-v1.json` in the same folder. Controls
+reject rehashed mutations of every new BIN, parameter ASM/main, selected
+scene/model/profile, old runtime/clip, missing Fall resource and embedded proof.
+Installed-air public dispatch also rejects eight external authoring/qualification
+options, including `--create`, before donor extraction or Blender can launch.
+First reviewed239-source staging remains explicit. Routine250 export must use
+its validated canonical source and embedded evidence. No installation, portable
+repeat or fresh53-clip ROM qualification is claimed yet; those remain the next
+gates. The older qualified085217 ROM below is historical for this candidate.
+
 ## Air-motion source study — uninstalled
 
 Current two-Fall derivative is

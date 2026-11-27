@@ -107,7 +107,12 @@ def guard(stage,manifest):
         if name not in CHANGED_BASELINE and content_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Protected231 movement baseline differs: '+name)
     for name,text in ref.items():
         if content_digest(name,text.encode('utf-8'))!=baseline[name]:raise ValueError('Original movement binding identity differs: '+name)
-    if(stage/'main.asm').read_text(encoding='utf-8')!=expected_main(ref)or json.loads((stage/'animation_sources.json').read_text(encoding='utf-8'))!=expected_bindings(ref,author):
+    if manifest.get('own_air_motions'):
+        from scripts.drmundo.air_stage import historical_bindings
+        previous=historical_bindings(stage,manifest) # Current physical outer guard executes first.
+        actual_main=previous['main.asm'];actual_bindings=json.loads(previous['animation_sources.json'])
+    else:actual_main=(stage/'main.asm').read_text(encoding='utf-8');actual_bindings=json.loads((stage/'animation_sources.json').read_text(encoding='utf-8'))
+    if actual_main!=expected_main(ref)or actual_bindings!=expected_bindings(ref,author):
         raise ValueError('Final seven-motion dispatch differs')
     if stable_sha(selected['source_native_geometry'])!=manifest['motion_geometry_sha256']or stable_sha(selected['source_action_fingerprints'])!=manifest['motion_action_fingerprints_sha256']or stable_sha(ref)!=manifest['motion_binding_reference_sha256']:
         raise ValueError('Motion manifest/embedded geometry identity differs')

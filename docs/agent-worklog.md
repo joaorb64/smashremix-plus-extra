@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,13:03UTC: rolling pool remains active with two workers and no descendants.
+November27,13:11UTC: rolling pool remains active with two workers and no descendants.
 Sub-Zero ground motions are qualified; `/root/gengar` now owns Scorpion menu
 presentation. `/root/mundo` continues Mundo air movement.
 The coordinator owns shared notes, all heavy turns/commits and frozen Scorpion
@@ -73,6 +73,9 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   taunt4/61.8s and continuity4/102.0s. Current85 native cases pass;58resources,
   53gameplay+6menu rows, voice and bootCRCFF5C13A0/0B2B85E2 pass. Remaining:
   ground7/air8/actual98fighterheap and final166 reconciliation. No live claim.
+  Remaining movement/heap phase started13:08UTC, task
+  scorpion-ground-air-native-playback-and-complete-heap; ground7 passes60.10s,
+  complete air playback and heap are still running. Do not duplicate this lease.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -141,9 +144,15 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   fractional native playback remains a fresh-ROM gate. Matched250-file overlay,
   physical/provenance controls, installation/repeat/build/native qualification
   follow; canonical239 still unchanged. New air_moves/air_stage remain drafts.
-  First matched-stage job started13:00UTC, task
-  drmundo-reviewed-air-matched-stage-and-controls. Corrected capturer1b5e458d
-  pins18 dependencies; collector passes5.78s, stage then six controls run next.
+  First matched-stage job passes375.6s. Corrected capturer1b5e458d pins18
+  dependencies:collect5.78s/export152.73s/six-controls215.9s (actual tests215.41).
+  Actual130110-583124/package has250 files/53 clips/54 source Actions; all six
+  cases pass without skips,234 protected RAW files exact, canonical239 unchanged.
+  Installation/canonical-only250 RAW proof and fresh117 expected unique checks
+  (55data/62native, to be reconciled from execution) remain pending. Fresh native
+  fixture must relocate the actual own model-part event tables for retained
+  JumpB commands; do not stub their display/material effects. No production
+  model-part defect has yet been established.
   Unexecuted b7d3 draft is preserved; its repository-root error was fixed before
   launch. Canonical239 and pinned native dash/recovery fixtures stay untouched.
   Fall/FallAerial remain restrained eight-tick acting, not slow breathing.
