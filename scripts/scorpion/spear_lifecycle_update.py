@@ -12,7 +12,7 @@ from pathlib import Path
 from scripts.scorpion.source_contract import content_sha
 
 SPEAR='ScorpionSpear.asm'
-RUNTIME_UPDATES=('ScorpionSpecial.asm','ScorpionFlame.asm',SPEAR)
+RUNTIME_UPDATES=('ScorpionSpecial.asm','ScorpionFlame.asm',SPEAR,'ScorpionGrabs.asm')
 
 
 def update_reference(preservation,package,updates,evidence=None):

@@ -1,8 +1,8 @@
 # Scorpion actual MK4 source replacement validation
 
-## Native grab/throw group — source reviewed, runtime pending
+## Native grab/throw group — captured verification passed
 
-The next ignored editable study adds four original actor motions: 24-tick
+The matched source adds four original actor motions: 24-tick
 right-hand reach (search 7–10), 14-tick pull to a held pose, 36-tick knee/front
 toss (release 16), and 40-tick rear toss (release 18). Printed page 15 of the
 pinned publisher manual supplies close knee/throw identity only; these Smash
@@ -26,20 +26,87 @@ Four full side packed GIFs and sheets are under `grabs-20261126/v1/`, with
 hashes. They cover 46 frames, bone error `7.15e−7`, actual vertex error `.00031087`
 native, repeat-order error zero and camera margin at least `26.52px`. These are
 actor-only studies: no native victim, attachment or thrown trajectory is shown.
-Full-sequence review and native integration remain separate gates.
+All forty source frames, 46 packed frames and four encoded GIFs were reviewed.
+Source-only checkpoint `d4f9df0` saved that accepted actor work before native
+installation; its visual proof remains separate from the captured checks below.
 
 The actual native A8 hold has sentinel motion `0x3FE` and retains terminal Pull;
 it has no ordinary animation descriptor to overwrite. Four real bindings use
 the existing hidden29 flag `0x10000001`, preserving the profile/rig. The grasp
 anchor is the actual right hand (engine16), distinct from left10 and genuine29.
 Its held native up-axis is approximately `(-.0563, -.91165, -.4071)`, so copying
-the whole wrist basis would invert the victim. Pending character-owned native
+the whole wrist basis would invert the victim. Character-owned native
 support preserves genuine29's orientation basis and substitutes only its world
 translation with the real right16 point, through a private unrendered cache.
-Actual native matrix/RotateScale, default/optional Size, both facings, BThrow
-entry world continuity, reciprocal ownership, takeover, release-once damage,
-interruption and original-FP guards are required before claiming this works.
-No new scene, bindings or runtime from this study are installed yet.
+The four-port cache costs 1536 resident bytes and adds no rendered geometry or
+rig node. A separately assembled feasibility probe passes 60 held/release
+samples across both facings, actor Size `.5/1/2` and victim scale `.7/1.3`:
+maximum native grip-point error `.0000622833`, minimum upright axis `1.0`.
+Genuine29 matrix construction is an explicit decoded-source boundary; actual
+right16 point, auxiliary native matrix/Euler and victim RotateScale execute.
+
+Strict `grabs-stage-v1` installed 55 managed outputs, 80 references and 32 total
+clips, keeping all 28 prior BINs and 17 protected body/profile/runtime/data/audio
+files exact. Current native capture is
+`artifacts/scorpion/builds/20261127-000010-172984/`: assembly, 30 source checks,
+**all 65 captured checks**, 34 complete resources / 32 bindings, unchanged
+authentic voice and boot/CRC pass: 95 unique checks overall. The prior 52 callback
+fixtures remain exact;
+the new 13 pass in 15.358 seconds. Their final fixture SHA is
+`5b31095673605889de951b0871e53c407395abb1adc9783050931198c5a310b1`.
+
+The captured cases execute hidden29 create/eject selection, real event search
+windows and actual right-fist coverage with native default/optional Size,
+catch/pull/hold, native forward/back input, unchanged BThrow entry LR and world
+hand point, full upright victim point/Euler, reciprocal live ownership,
+takeover/KO, damage exactly once, missing-event/terminal separation, four-port
+busy ownership and post-service replacement guards. Genuine29 is restored
+before actor damage/status services; terminal Idle then removes the hidden node
+according to its real descriptor flags. Shared native throw/matrix/Euler text
+is unchanged. Native collision-target selection, original29 matrix construction,
+status/animation loading, terrain and AV/stat services are stated boundaries.
+Pulled Y keeps the native floor constraint; thrown physics uses the full3D point.
+
+Retained failed probe/capture evidence records fixture corrections, with no
+runtime/source change: a missing resident ArcTan mapping, zeroed native Euler
+`±pi/2` constants, a superclass Path shadowing a helper method, genuine29's
+missing cached owner data, and an incorrect expectation that Idle retains the
+grab-only hidden node. Exact native constants were restored, real node data and
+create/eject controls were added, and current descriptor residency was checked;
+no gameplay assertion was hidden or weakened. Initial failed fixtures/logs and
+each corrected receipt remain under their attempt/capture folders.
+Probe v1 assembled successfully but lost its console exception; v2 durable
+trace pinned the actual ArcTan2→ArcTan call at `0x80018514`. V3/V4 exposed the
+`30.5941` point discrepancy caused by a zero-filled fixture work region
+overwriting the real `±pi/2` words at `0x80130240/244`. Restoring exact captured
+words `3FC90FDB/BFC90FDB` resolved the Euler result; no anchor compensation was
+made. V5 quick and V6 full probes pass unchanged runtime
+`7f53e2a80a8e5ca3ba9a29933579c327520e2641794acf27ea8a150f6f6b9653`.
+First captured fixture `129553a9…` had three passes, nine method-shadowing
+errors and one genuine29-fixture-owner fault; `f60b3cdd…` passed 12 of 13 and
+exposed only the incorrect post-Idle helper expectation. Final `5b310956…`
+passes all 13 on the same immutable ROM, with actual create/eject controls and
+all private busy/owner fields cleared. Every failed version is retained.
+
+Exact candidate (scoped fighter `0x4D`):
+
+- ROM SHA-256: `d14018ef8101e01a7675f6ec1ab73ffe23059a296fa0e624308021fbc5d4a6b9`.
+- Symbols SHA-256: `7cbb66708da54d3c1cc1c3f6daf68f5aee902116f1bf9fc2fbe90dff0cad0c8b`.
+- N64 CRC: `FF49106E / A34D22B2`.
+- Editable source SHA: `ad1ec124a40ec526c51427a2f2ce000fc61e6a6e78b1f16fd538c58a97c028cc`.
+
+Canonical-only repeat `exports/20261127-000841-579999/package` passed in 13.8
+seconds with no ignored study, blend or runtime override. All 51 nonmetadata
+managed outputs and all 80 references are raw exact; every first-stage managed
+file remains equal to canonical input. The four JSON differences are fully
+accounted in `root-portable-semantic-proof.json`: signature/attack JSON are
+deeply identical, special-source merely duplicates the already-reviewed packed
+grab audit/runtime hash, and manifest differences are their dependent metadata
+hashes/byte counts. That repeat was not installed over the captured inputs.
+Live gameplay remains untested: catch/miss/shield, target sizes/positions,
+floor/ledge loss, forward/back release, third-party interruption, KO/respawn and
+complete-match balance remain manual. Dash attack, locomotion, taunt/menu/entry
+and presentation are subsequent character passes.
 
 ## Smashes, aerials and landings — captured verification passed
 

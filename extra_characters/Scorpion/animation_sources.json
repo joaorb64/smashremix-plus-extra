@@ -8,9 +8,11 @@
       "Up B ground/air": "Finite directional stage-colliding teleport punch recovery; owned helpless/landing",
       "Down B ground/air": "Finite original flame-breath acting with actual saved/rendered native flame puffs",
       "Jabs / forward / up / down tilts": "Original finite two-punch chain, three roundhouse angles, uppercut and low footsweep",
-      "Smashes / aerials / landings": "Original power roundhouse, rising punch, sequential front/rear sweeps; five flying strikes and finite native landings"
+      "Smashes / aerials / landings": "Original power roundhouse, rising punch, sequential front/rear sweeps; five flying strikes and finite native landings",
+      "Grab / pull / forward and back throws": "Original finite right-hand reach/pull, knee-front and rear toss with native reciprocal capture/release"
     },
-    "note": "Selected native26 body/profile, fifteen prior moves, spear/callout and tested runtime exact; throws, movement and presentation remain later passes."
+    "note": "Selected body/profile and28 prior clips/runtime/callout exact; movement/presentation and manual gameplay balance remain later passes.",
+    "grab_wait": "Native sentinel3FE holds terminal Pull; four actual animation bindings, no wait BIN"
   },
   "authored_source_actions": {
     "SCORPION_ARTICULATION_CHECK": {
@@ -137,6 +139,22 @@
     },
     "LANDING_DAIR": {
       "action": "SCORPION_LANDING_DAIR",
+      "loop": false
+    },
+    "GRAB": {
+      "action": "SCORPION_GRAB",
+      "loop": false
+    },
+    "GRAB_PULL": {
+      "action": "SCORPION_GRAB_PULL",
+      "loop": false
+    },
+    "THROW_F": {
+      "action": "SCORPION_THROW_F",
+      "loop": false
+    },
+    "THROW_B": {
+      "action": "SCORPION_THROW_B",
       "loop": false
     }
   }

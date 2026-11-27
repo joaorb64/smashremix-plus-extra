@@ -1,6 +1,6 @@
 {
   "candidate": "scorpion.blend",
-  "candidate_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",
+  "candidate_sha256": "ad1ec124a40ec526c51427a2f2ce000fc61e6a6e78b1f16fd538c58a97c028cc",
   "baseline_scene_sha256": "e84d8e71d622b829a3cc732b38426d82238f787c9cf6dcf1e49e501884456e68",
   "canonical_package_sha256": {
     ".gitattributes": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0",
@@ -14963,5 +14963,26 @@
       "body_travel_and_invisibility_not_simulated": true,
       "flame_kinematics_study_not_compiled_weapon_footage": true
     }
+  },
+  "carried_review": {
+    "accepted_candidate_sha256": "e063f9b72ff8e284600513ad9720237517ded5ec0f00ec1c39cb6c259a6f2e26",
+    "current_candidate_sha256": "ad1ec124a40ec526c51427a2f2ce000fc61e6a6e78b1f16fd538c58a97c028cc",
+    "preserved_action_fingerprints": {
+      "SCORPION_FSMASH": "f37a8c2bd0d4eedb0815b8704fb6ca9e391a9beb957ad1926207a040913b4300",
+      "SCORPION_USMASH": "8171d821c49aa9fa5442bca1aaf67142bda649a2c7fc72ccd579ec1f4f42710e",
+      "SCORPION_DSMASH": "e48c75a863169c1a5c82677e8a7f956ba6dd48844681fbfd91204d1c99ecd311",
+      "SCORPION_NAIR": "52beee1f148d70879e4ac973089926276e0b076515ec86200b96852df8e9e2e6",
+      "SCORPION_FAIR": "5bf22108836a7f81e44bf0df7ea2791d50f9e63e48fe66e0031a299abb82ca90",
+      "SCORPION_BAIR": "1c37ef56fa3421e0ee177d5f92e02914b24ed48aff9b2fc98a1fbb2e909dc77e",
+      "SCORPION_UAIR": "e85335ca9f70c1a49a61d31bd8f99b2c96315b2f1f9c3ddb8f89c57ff2b898df",
+      "SCORPION_DAIR": "96d3a0b127543b0f66e927b7edc7841b7c77137bccb85ba00c368c33bb0a0a04",
+      "SCORPION_LANDING_NAIR": "46cecdb291afc9663ac93e18fedefcdfd6e978e6e9405b7bb5a47367a23f0dbd",
+      "SCORPION_LANDING_FAIR": "0e96066f05a58aa94e804cc0b4bafa55b5c5aadd247401b407a375d2cf613031",
+      "SCORPION_LANDING_BAIR": "0e96066f05a58aa94e804cc0b4bafa55b5c5aadd247401b407a375d2cf613031",
+      "SCORPION_LANDING_UAIR": "46cecdb291afc9663ac93e18fedefcdfd6e978e6e9405b7bb5a47367a23f0dbd",
+      "SCORPION_LANDING_DAIR": "a5ff8ff7e01e441d9672a3285d987445d68a7f1b330085d1a85d9fce24d66015"
+    },
+    "all_twenty_eight_prior_native_bytes_exact": true,
+    "current_source_readback_audit": "grab-source.json:source_native_audit"
   }
 }

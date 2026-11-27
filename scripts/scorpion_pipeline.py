@@ -58,6 +58,7 @@ def run(args):
         study=(args.special_study or PACKAGE).resolve();run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');run_dir.mkdir(parents=True)
         stage=run_dir/'package';command=[str(args.blender),'--threads','2','--background','--disable-autoexec','--python-exit-code','1','--python',str(ROOT/'scripts/scorpion/export_specials.py'),'--','--output-dir',str(stage),'--study-dir',str(study),'--rom',str(args.rom)]
         if args.blend:command+=['--blend',str(args.blend.resolve())]
+        if args.grab_runtime:command+=['--grab-runtime',str(args.grab_runtime.resolve())]
         for name in args.runtime_update:command+=['--runtime-update',name]
         if args.runtime_update_evidence:command+=['--runtime-update-evidence',str(args.runtime_update_evidence.resolve())]
         with (run_dir/'blender.stdout.log').open('w') as out,(run_dir/'blender.stderr.log').open('w') as err:
@@ -144,6 +145,7 @@ if __name__=='__main__':
     p.add_argument('--source-assets',type=Path,help='Explicit staged selected-source and native texture assets')
     p.add_argument('--install-source',action='store_true')
     p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
+    p.add_argument('--grab-runtime',type=Path,help='Explicit reviewed first-stage grab draft; default routine export reads canonical runtime')
     p.add_argument('--stage-only',action='store_true')
     p.add_argument('--install-stage',type=Path,help='Validate and atomically install a complete pre-reviewed special stage')
     p.add_argument('--runtime-update',action='append',choices=RUNTIME_UPDATES,default=[])

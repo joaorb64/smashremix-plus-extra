@@ -440,7 +440,6 @@
     "method": "Actual head front bound, lower35percent; visual calibration candidate"
   },
   "pending": [
-    "grabs_throws",
     "taunt_presentation",
     "manual_gameplay_balance"
   ],
@@ -539,20 +538,6 @@
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.172173062589383
       },
-      "hand.R": {
-        "joint_index": 12,
-        "engine_joint": 16,
-        "center_local_native": [
-          18.0,
-          -4.0,
-          4.0
-        ],
-        "radius_native": 34,
-        "actual_native_vertices": 28,
-        "default_actor_size_baked_into_radius_once": true,
-        "center_is_unscaled_hand_or_boot_local": true,
-        "minimum_native_margin": 4.245883989085613
-      },
       "foot.R": {
         "joint_index": 24,
         "engine_joint": 28,
@@ -566,6 +551,20 @@
         "default_actor_size_baked_into_radius_once": true,
         "center_is_unscaled_hand_or_boot_local": true,
         "minimum_native_margin": 4.5344199608654066
+      },
+      "hand.R": {
+        "joint_index": 12,
+        "engine_joint": 16,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          4.0
+        ],
+        "radius_native": 34,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "center_is_unscaled_hand_or_boot_local": true,
+        "minimum_native_margin": 4.245883989085613
       }
     },
     "manual": {
@@ -839,6 +838,64 @@
     },
     "charge": "Existing optional native charge: readyF10/U8/D8, maximum60 hold ticks; native damage factor once",
     "landing": "Existing native aerial flag1: early/late autocancel, finite owned five landing motions; no new physics/status callbacks",
+    "live_gameplay_verified": false
+  },
+  "grabs": {
+    "original_smash_acting": true,
+    "grab_tuning": {
+      "GRAB": {
+        "duration": 24,
+        "on": 7,
+        "off": 10
+      },
+      "GRAB_PULL": {
+        "duration": 14
+      },
+      "THROW_F": {
+        "duration": 36,
+        "release": 16,
+        "damage": 8,
+        "angle": 45,
+        "kbg": 85,
+        "bkb": 45,
+        "direction": 1
+      },
+      "THROW_B": {
+        "duration": 40,
+        "release": 18,
+        "damage": 9,
+        "angle": 45,
+        "kbg": 90,
+        "bkb": 45,
+        "direction": 2
+      }
+    },
+    "physical_bound": {
+      "joint_index": 12,
+      "engine_joint": 16,
+      "center_local_native": [
+        18.0,
+        -4.0,
+        4.0
+      ],
+      "radius_native": 34,
+      "actual_native_vertices": 28,
+      "default_actor_size_baked_into_radius_once": true,
+      "minimum_native_margin": 4.245883989085613
+    },
+    "manual": {
+      "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+      "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+      "printed_pages": [
+        15
+      ],
+      "pdf_pages": [
+        9
+      ]
+    },
+    "native_flags": 268435457,
+    "attachment": "Synchronous native victim physics follows actual right-hand16; original hidden29 restored for release/status/services; live reciprocal ownership and original FP tokens required",
+    "wait": "Native A8 sentinel3FE holds terminal Pull; no extra wait animation binding",
     "live_gameplay_verified": false
   }
 }

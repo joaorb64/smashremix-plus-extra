@@ -10,11 +10,13 @@ from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.specials_data import ALL_SLOTS
 from scripts.scorpion.attack_data import ATTACKS
 from scripts.scorpion.combat_data import COMBAT
+from scripts.scorpion.grab_data import GRABS
 from scripts.scorpion.spear_lifecycle_update import RUNTIME_UPDATES,validate_ledger
 
 PROTECTED_SIGNATURE_FILES=('main.bin','character.bin','profile.json','config.yaml','ScorpionSpear.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
     'moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','audio_sources.json','sounds/get_over_here.wav')
 PROTECTED_NORMAL_FILES=(*PROTECTED_SIGNATURE_FILES,'ScorpionAttacks.asm','attacks_data.asm')
+PROTECTED_POWER_FILES=(*PROTECTED_NORMAL_FILES,'ScorpionCombat.asm','combat_data.asm')
 
 
 def logical_bytes(path):
@@ -23,6 +25,7 @@ def logical_bytes(path):
 
 
 def slots_for_manifest(manifest):
+    if manifest.get('own_native_grabs'):return (*ALL_SLOTS,*ATTACKS,*COMBAT,*GRABS)
     if manifest.get('own_mk_power_and_air'):return (*ALL_SLOTS,*ATTACKS,*COMBAT)
     return (*ALL_SLOTS,*ATTACKS) if manifest.get('own_mk_normals') else ALL_SLOTS
 
@@ -32,15 +35,17 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
     updates=set(allow_runtime_updates)
     if updates-set(RUNTIME_UPDATES) or stage and updates:raise ValueError('Only explicit canonical runtime refresh is allowed before export; stages remain strict')
     validate_ledger(source,manifest)
-    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);slots=slots_for_manifest(manifest)
-    schema='scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
+    combat=manifest.get('own_mk_normals',False);power=manifest.get('own_mk_power_and_air',False);grabs=manifest.get('own_native_grabs',False);slots=slots_for_manifest(manifest)
+    schema='scorpion-mk4-matched-grabs-v7'if grabs else 'scorpion-mk4-matched-power-air-v6' if power else 'scorpion-mk4-matched-combat-v5' if combat else 'scorpion-mk4-matched-specials-v4'
     if power and not combat:raise ValueError('Power/air group requires the accepted finite normals')
+    if grabs and not power:raise ValueError('Grab group requires accepted power/air moves')
     if manifest['schema']!=schema or set(manifest['animations'])!=set(slots):raise ValueError('Incomplete Scorpion matched set')
     if not manifest['original_body_spears_callout_exact'] or manifest['triangles']!=741:raise ValueError('Selected source contract changed')
     expected={'main.bin','character.bin','scorpion.blend','main.asm','moves_data.asm','projectile_data.asm','specials_data.asm','flame_data.asm','ScorpionSpecial.asm','ScorpionFlame.asm',
         'animation_sources.json','signature-contract.json','special-source.json',*(f'animations/{n}.bin' for n in slots)}
     if combat:expected.update(('ScorpionAttacks.asm','attacks_data.asm','attack-source.json'))
     if power:expected.update(('ScorpionCombat.asm','combat_data.asm','combat-source.json'))
+    if grabs:expected.update(('ScorpionGrabs.asm','grabs_data.asm','grab-source.json'))
     if set(manifest['matched_outputs'])!=expected:raise ValueError('Partial/unexpected matched output inventory')
     for name,row in manifest['matched_outputs'].items():
         path=package/name
@@ -89,12 +94,26 @@ def verify(package,*,stage=False,allow_runtime_updates=()):
         for name,value in manifest['protected_normal_files'].items():
             if content_sha(package/name)!=value:raise ValueError('Power/air changed existing body/runtime/data: '+name)
         study=json.loads((package/'combat-source.json').read_text());proof=study['source_native_audit']
-        if study['candidate_sha256']!=manifest['blend_sha256'] or proof['candidate_sha256']!=manifest['blend_sha256'] or not proof['pass_all'] or not study['packed_combat_audit']['pass_all']:raise ValueError('Incomplete power/air source/native proof')
+        if study['candidate_sha256']!=manifest['blend_sha256'] or not proof['pass_all'] or not study['packed_combat_audit']['pass_all']:raise ValueError('Incomplete power/air source/native proof')
+        if not grabs and proof['candidate_sha256']!=manifest['blend_sha256']:raise ValueError('Power/air direct proof source differs')
         receipt=study['reviewed_previews']['packed-combat-side']
-        if receipt['candidate_sha256']!=manifest['blend_sha256'] or len(receipt['outputs'])!=len(COMBAT):raise ValueError('Incomplete power/air preview proof')
+        if receipt['candidate_sha256']!=proof['candidate_sha256'] or len(receipt['outputs'])!=len(COMBAT):raise ValueError('Incomplete power/air preview proof')
+        latest=json.loads((package/'grab-source.json').read_text())if grabs else study
         carried=attack['carried_review'];names={'SCORPION_'+n for n in ATTACKS}
-        if carried['current_candidate_sha256']!=manifest['blend_sha256'] or set(carried['preserved_action_fingerprints'])!=names or any(study['preserved_actions'][n]!=h for n,h in carried['preserved_action_fingerprints'].items()):raise ValueError('Original A acting continuity differs')
-        if carried['accepted_candidate_sha256']!=attack['source_native_audit']['candidate_sha256'] or proof['old_source_actions_readback']!=16:raise ValueError('Original A review continuity missing')
+        if carried['current_candidate_sha256']!=manifest['blend_sha256'] or set(carried['preserved_action_fingerprints'])!=names or any(latest['preserved_actions'][n]!=h for n,h in carried['preserved_action_fingerprints'].items()):raise ValueError('Original A acting continuity differs')
+        if carried['accepted_candidate_sha256']!=attack['source_native_audit']['candidate_sha256'] or latest['source_native_audit']['old_source_actions_readback']!=(29 if grabs else 16):raise ValueError('Original A review continuity missing')
+        if grabs:
+            carried=study['carried_review'];names={'SCORPION_'+n for n in COMBAT}
+            if carried['accepted_candidate_sha256']!=proof['candidate_sha256']or carried['current_candidate_sha256']!=manifest['blend_sha256']or set(carried['preserved_action_fingerprints'])!=names or any(latest['preserved_actions'][n]!=h for n,h in carried['preserved_action_fingerprints'].items()):raise ValueError('Original power/air acting continuity differs')
+    if grabs:
+        for key,names in (('protected_full_animation_bytes',(*ALL_SLOTS,*ATTACKS,*COMBAT)),('protected_power_files',PROTECTED_POWER_FILES)):
+            if set(manifest[key])!=set(names):raise ValueError('Incomplete28-clip/body/runtime preservation: '+key)
+            for name,value in manifest[key].items():
+                path=package/'animations'/f'{name}.bin'if key.endswith('animation_bytes')else package/name
+                if (sha(path)if key.endswith('animation_bytes')else content_sha(path))!=value:raise ValueError('Grab group changed accepted source/runtime: '+name)
+        study=json.loads((package/'grab-source.json').read_text());proof=study['source_native_audit'];receipt=study['reviewed_previews']['packed-grab-side']
+        if study['candidate_sha256']!=manifest['blend_sha256']or proof['candidate_sha256']!=manifest['blend_sha256']or not proof['pass_all']or not study['packed_grab_audit']['pass_all']:raise ValueError('Incomplete grab source/native proof')
+        if receipt['candidate_sha256']!=manifest['blend_sha256']or len(receipt['outputs'])!=len(GRABS)or study['native_action_flags']!=0x10000001:raise ValueError('Incomplete native hidden29 grab source/review contract')
     return manifest
 
 
