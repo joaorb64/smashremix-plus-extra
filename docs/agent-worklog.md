@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,16:05UTC: rolling pool has two workers and no descendants.
+November27,16:10UTC: rolling pool has two workers and no descendants.
 `/root/gengar` owns Scorpion stock/HUD qualification and subsequent entrance
 preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns
 shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
@@ -38,9 +38,10 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   bytes, File/reqlist palette ordering, decoded pixels,72 stock combinations,
   four HUD ports and hide/NULL controls. Portrait's three actual cases pass13.6s.
   All six actual menu checks now pass370.6s (tests368.697s), including owned
-  Idle275, three finite120 gestures, Lose36 loops and controls. Prior kit,
-  taunt and continuity are running; movement, fresh heap/resource and boot
-  checks follow. All48 helpers remain frozen. Only after qualification: run
+  Idle275, three finite120 gestures, Lose36 loops and controls. Prior kit71,
+  taunt4 and continuity4 now pass300.0s;58 resources/53 gameplay+6 menu rows,
+  original voice and bootCRCFF5F00EC/FEF4E79F pass. Movement15 and fresh heap
+  checks remain. All48 helpers remain frozen. Only after qualification: run
   the ignored read-only native entrance probe, then author/review its next pass.
 - Sub-Zero's private five-amplitude squat arm diagnostic preserves all53 saved
   Actions and72 canonical files. Quarter/.125 arm motion passes the strict mesh
@@ -64,7 +65,8 @@ shared notes, commits and every heavy turn. Do not duplicate a live lease/job.
   actual neutral-to-peak3 leg angles, retaining original targets/orientations
   and0/3..11 poses;45 quarters/495 regions per landing. AIR_B4..7 remains
   diagnosis only until the actual worst evaluated vertex/grid vectors and
-  native/source chart/word contributions are measured. No render/install yet.
+  native/source chart/word contributions are measured. The frozen combined
+  diagnostic is now running; no saved derivative or render/install yet.
 
 - Scorpion taunt is fully qualified offline:095802-579310 passes154 unique
   checks=60data+94native,54resources/53bindings, actual98-fighter16304-byte heap,
