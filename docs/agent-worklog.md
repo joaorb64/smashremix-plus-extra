@@ -33,8 +33,10 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   Read-only menu0..5 probe9293 passes252.1s: actual15 rows/config4/alias3&4,
   Menu0 loop275, finite1..4 clocks120, Lose5 loop36, actual donor voices andNULL
   screen callbacks. Its sentinel positive control executes the optional branch.
-  Source-menu acting and actual-source32x32 portrait remain future worker work;
-  no menu/image changes are installed yet.
+  Worker1 now prepares four original menu Actions (1/2/shared3&4/Lose5), reusing
+  the actual275-tick owned Idle for0 and measured120/36 clocks. Quiet owned
+  events replace donor voices; all55 old Actions/52 clips remain protected.
+  Actual-source32x32 portrait follows separately; no menu/image change installed.
 - Sub-Zero V10e591/a97bd2fa matched Run/Brake
   two-key pelvis correction follows V6 ankle refinementaa6ea287. The unchanged
   strict9200 audit passes54.5s:342 integer/1347 quarter poses,3762 regional-hurt
@@ -67,7 +69,12 @@ qualification/presentation preflights. Do not duplicate an active lease/job.
   all958 quarters/10538 hurt rows/22 actual source+packed mesh joins, rejecting
   only RunTurn25 held-cleaver codec2.045049 against unchanged2. Other geometry,
   actual skin/rigid FK, support and all joins pass. A bounded one-key source
-  correction is being diagnosed; no canonical source change or limit widening.
+  correction fitdab054 now passes26.1s: one hand.R source key changes.079129°,
+  only joint12/tick25 packedRX5→4, full113 RunTurn quarters max1.927201. First
+  same-cell preference fails19.8s; first ordinary fit halts9.5s on stale RNA
+  Keyframe handles. Retry reacquires keys/restores unused LINEAR handles and
+  asserts actual evaluation. Source-v3/full unchanged audit/contact review next;
+  no canonical source change or limit widening.
   Fall/FallAerial neutral holds remain explicit acting placeholders. Authored25-body/root/world
   composition still requires independent proof. Preserve the selected
   classic5295 body, profile/cleavers and calibrated bank; failed untracked motion

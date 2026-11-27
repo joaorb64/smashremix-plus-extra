@@ -47,6 +47,23 @@ native support .790132, model-root carry0. RunTurn's packed terminal seam is
 bounded correction of only this new RunTurn source key, preserving the other
 nine new clips, all44 originals and the strict audit limits.
 
+The first same-new-native-cell wrist diagnostic fails19.8s:27 candidates,
+only one complete byte match, best neighborhood2.144703. Exact preservation of
+the newly authored RunTurn BIN was an optional preference, not a requirement.
+A separate ordinary-export fit initially stops9.5s at its actual-evaluation
+assertion: retaining RNA Keyframe wrappers across FCurve.update left a stale
+key handle. That attempt is not evidence against pose feasibility.
+
+The evaluation-only retry `audit_air_key_fit.py` (dab054ef) passes26.1s. It
+reacquires live keys after each update, restores unused LINEAR handles and
+asserts actual evaluated Euler values before export/after playback. Selected
+hand.R key25 Euler is `[0,-.0014,0]`, a .07912937-degree change. Its ordinary
+export changes only joint12/tick25 packed RX5 to4, with the full inherited
+TransN span exact. All5295 points score at most1.809170 in adjacent quarters;
+the complete113-quarter RunTurn sweep peaks at1.927201, below unchanged2.
+This is still a read-only proposal. Saved source-v3, unchanged full audit and
+first contact review follow; canonical239 remains unchanged.
+
 ## Air-motion reference — read-only, source unchanged
 
 Own085217 reference `air-motions-20261127/reference-v1/reference.json` passes
