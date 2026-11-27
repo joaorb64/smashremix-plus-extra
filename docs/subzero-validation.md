@@ -75,8 +75,28 @@ snap was not demonstrated. The rest left elbow bend is only1.63micrometres,
 so its near-collinear plane is not a reliable corrective pole. Original
 candidate2c6a8b4a, failed audit/helper41b49f87 and successful probe9d07ab87,
 `fractional-v1.json` and their attempt logs remain preserved; no source, encoder,
-rig,72-file package or tolerance changed. Source contacts are held. A bounded
-five-preset read-only arm-amplitude sweep is the next separate diagnostic.
+rig,72-file package or tolerance changed. Source contacts are held. The five-preset read-only arm sweep completes: amplitudes.25/.125 satisfy the
+strict mesh bounds, but retain two early shin-floor/sole failures. At0.5 native
+shin.L point`(209,-7,-2)` is−2.664484native with signed soles L−2.179997 /
+R−1.855142; at0.75 the same shin point is−2.260240, soles−1.525566/−1.178750.
+The larger.25 arm candidate is retained for a coherent source group; changing
+Squat alone would break its old ground-jump handoffs by99.011838native.
+
+The ONE target-preserving fold trial now passes24.8s, all45 quarters/495 regional
+comparisons, zero violations. It derives only Squat keys1/2 hip shifts
+−.011603157m/−.044588386m from measured neutral-to-squat3 knee angles and original
+foot targets. Source/native minimum body-floor deltas are−1.231482/−1.194597;
+maximum absolute planted-sole deltas1.400040/1.661483. Motion error.837924 and
+actual evaluated-mesh error1.338989 stay below the unchanged2-native guards.
+Original foot targets,0/3/4/later source poses and packed words, all53 saved
+Actions and72 RAW inputs remain exact. Provisional coherent.25 jump-start
+source joins differ by only.00009333native. `takeoff-fit-v1.json` SHA
+`c06cf7795a00f3c1baaa4d144db1d646a103e716698e2a9539341bc69b8ef04c` and its capture archive preserve the trial. No derivative was saved
+and no visual acceptance is claimed. A fresh uninstalled V2 may now refine only
+the five new rapid-contact Actions (Squat, groundJumpF/B, light/heavy landings),
+retaining slow tuck/Fall acting, the other five new clips and all43 old clips.
+The unchanged full958-quarter audit and complete source/packed/native/world
+review remain required before matched installation.
 
 ## Seven ground motions — current offline-qualified candidate
 
