@@ -102,18 +102,27 @@ def finalize(stage, package, author, clips, proof, audit_raw_sha256):
 
 
 def guard(stage, report):
+    air_proof = None
+    if report.get('own_air_motions'):
+        from scripts.subzero.air_stage import outer_guard
+        air_proof, prior72 = outer_guard(stage, report)
     author = report['motion_authoring']
     baseline = author['baseline64_content_sha256']
-    if len(baseline) != 64 or len(author['original_native_clips']) != 36 or len(report['animations']) != 43:
+    if len(baseline) != 64 or len(author['original_native_clips']) != 36 or len(report['animations']) != (53 if air_proof is not None else 43):
         raise ValueError('Complete original64/36 and matched43-clip ledger required')
-    if set(report['files']) != set(baseline) | ADDED or len(report['files']) != 72:
+    expected_inventory = set(baseline) | ADDED
+    if air_proof is not None:
+        from scripts.subzero.air_stage import ADDED as AIR_ADDED
+        expected_inventory |= AIR_ADDED
+    if set(report['files']) != expected_inventory or len(report['files']) != (84 if air_proof is not None else 72):
         raise ValueError('Exactly eight additions; no undeclared output/removal')
     if set(report['declared_original64_changes']) != CHANGED:
         raise ValueError('Only the four declared source/binding/metadata overlays are allowed')
     for name, expected in baseline.items():
         if name not in CHANGED and content_digest(name, (stage / name).read_bytes()) != expected:
             raise ValueError('Protected original source/runtime changed: ' + name)
-    if digest(stage / 'subzero.blend') != author['candidate_sha256'] or digest(stage / 'character.bin') != author['model_sha256']:
+    current_source = report['air_authoring']['candidate_sha256'] if air_proof is not None else author['candidate_sha256']
+    if digest(stage / 'subzero.blend') != current_source or digest(stage / 'character.bin') != author['model_sha256']:
         raise ValueError('Matched actual saved source/model differs')
     original = report['motion_binding_reference']
     if set(original) != {'main.asm', 'animation_sources.json'}:
@@ -121,7 +130,12 @@ def guard(stage, report):
     for name, text in original.items():
         if content_digest(name, text.encode('utf-8')) != baseline[name]:
             raise ValueError('Original64 binding reference changed: ' + name)
-    if (stage / 'main.asm').read_text(encoding='utf-8') != expected_main(original) or json.loads((stage / 'animation_sources.json').read_text(encoding='utf-8')) != expected_bindings(original, author):
+    main, sources = expected_main(original), expected_bindings(original, author)
+    if air_proof is not None:
+        from scripts.subzero.air_moves import expected_main as air_main, expected_bindings as air_bindings
+        main = air_main(air_proof['previous_binding_reference'])
+        sources = air_bindings(air_proof['previous_binding_reference'], report['air_authoring'])
+    if (stage / 'main.asm').read_text(encoding='utf-8') != main or json.loads((stage / 'animation_sources.json').read_text(encoding='utf-8')) != sources:
         raise ValueError('Unexpected seven-motion native source-binding overlay')
     for slot, expected in author['original_native_clips'].items():
         if digest(stage / 'animations' / (slot + '.bin')) != expected:

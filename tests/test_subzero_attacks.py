@@ -23,17 +23,20 @@ class SubZeroAttackDataTests(unittest.TestCase):
     def installed(self):
         m=json.loads((PACKAGE/'export-manifest.json').read_text())
         if not m.get('own_attacks'):self.skipTest('Reviewed A matched source not installed')
+        if m.get('own_air_motions'):
+            from scripts.subzero.air_stage import outer_guard
+            outer_guard(PACKAGE)
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))});return r
 
     def test_installed_full39ledger_preserves_nine_clips_and_actual_source_geometry(self):
-        r=self.installed();self.assertEqual(len(r['files']),72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56 if r.get('own_combat')else 39);self.assertEqual(len(r['animations']),43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31 if r.get('own_combat')else 16);guard(PACKAGE,r)
+        r=self.installed();self.assertEqual(len(r['files']),84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56 if r.get('own_combat')else 39);self.assertEqual(len(r['animations']),53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31 if r.get('own_combat')else 16);guard(PACKAGE,r)
         self.assertEqual(len(r['attack_authoring']['original_native_clips']),9);self.assertEqual(len(r['attack_authoring']['original_pose_markers']),9)
 
     def test_replaced_ice_runtime_is_rejected_by_A_source_ledger(self):
         r=self.installed()
         with tempfile.TemporaryDirectory()as temporary:
             stage=Path(temporary)/'package';shutil.copytree(PACKAGE,stage);path=stage/'SubZeroIce.asm';path.write_bytes(path.read_bytes()+b'\n// unrelated mutation\n')
-            with self.assertRaisesRegex(ValueError,'Protected original source/runtime'):guard(stage,r)
+            with self.assertRaisesRegex(ValueError, 'Current physical matched air file differs: SubZeroIce.asm' if r.get('own_air_motions') else 'Protected original source/runtime'):guard(stage,r)
 
 
 if __name__=='__main__':unittest.main()

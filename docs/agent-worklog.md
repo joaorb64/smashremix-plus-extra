@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November27,19:14UTC: Sub-Zero first matched84 stage passes126.2s, export52.548s
+plus all six data controls72.466s/zero skips. Actual stage
+`exports/20261127-191120-894995/staged` has53clips/68 protected old RAW exact,
+all43 actual old reexports exact; canonical72/source28695 unchanged. V1's
+metadata representation failure remains archived. One JSON normalization of
+the complete model report after three RAW checks resolves both persisted-key
+comparisons without changing data/guards. V3 capturer64c90b65 is frozen.
+Reviewed reversible install/repeat helper f31533b4 is next after Scorpion
+entry6, sole heavy job/session25608. Fresh Sub-Zero104 remains unexecuted.
+Worker2 prepares its next bounded native taunt-reference scout; worker1 drafts
+Mundo253. Both slots remain active, no descendants. Mundo timed/audit helpers
+and full visual evidence are checkpointed95dfb35; Scorpion repair bdbf244.
+
 November27,19:13UTC: Mundo full131 previews pass185.5s; encoding passes7.6s.
 Root reviewed all61 RAW poses per mode,49 source/61 packed actual decoded
 frames and9 packed front contacts. Full timed acceptance af7eec5c records the

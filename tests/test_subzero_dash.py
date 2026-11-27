@@ -36,14 +36,17 @@ class SubZeroDashDataTests(unittest.TestCase):
         manifest = json.loads((PACKAGE/'export-manifest.json').read_text())
         if not manifest.get('own_dash'):
             self.skipTest('Reviewed native dash not installed')
+        if manifest.get('own_air_motions'):
+            from scripts.subzero.air_stage import outer_guard
+            outer_guard(PACKAGE)
         report = dict(manifest, files=dict(manifest['files'], **{'export-manifest.json':
                       dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size, sha256=digest(PACKAGE/'export-manifest.json'))}))
-        self.assertEqual(len(report['files']), 72 if report.get('own_motions') else 64); self.assertEqual(len(report['animations']), 43 if report.get('own_motions') else 36)
+        self.assertEqual(len(report['files']), 84 if report.get('own_air_motions') else 72 if report.get('own_motions') else 64); self.assertEqual(len(report['animations']), 53 if report.get('own_air_motions') else 43 if report.get('own_motions') else 36)
         self.assertEqual(len(report['dash_authoring']['original_native_clips']), 35); guard(PACKAGE, report)
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary)/'package'; shutil.copytree(PACKAGE, stage)
             path = stage/'SubZeroIce.asm'; path.write_bytes(path.read_bytes()+b'\n// unrelated native mutation\n')
-            with self.assertRaisesRegex(ValueError, 'Protected original source/runtime'):
+            with self.assertRaisesRegex(ValueError, 'Current physical matched air file differs: SubZeroIce.asm' if report.get('own_air_motions') else 'Protected original source/runtime'):
                 guard(stage, report)
 
 

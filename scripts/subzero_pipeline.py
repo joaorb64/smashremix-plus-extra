@@ -27,6 +27,9 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_air_motions'):
+        from scripts.subzero.air_stage import ADDED
+        return tuple(sorted(set(report['air_authoring']['baseline72_files']) | ADDED))
     if report.get('own_motions'):
         from scripts.subzero.motion_stage import ADDED
         return tuple(sorted(set(report['motion_authoring']['baseline64_files'])|ADDED))
@@ -51,6 +54,9 @@ def validate(staged):
     for name,entry in report['files'].items():
         p=staged/name
         if not p.is_file()or len(p.read_bytes())!=entry['bytes']or digest(p)!=entry['sha256']:raise ValueError('Staged Sub-Zero hash mismatch: '+name)
+    if report.get('own_air_motions'):
+        from scripts.subzero.air_stage import outer_guard
+        outer_guard(staged, report)
     if report.get('own_specials'):
         if digest(PACKAGE/'profile.json')!=report['profile_sha256']or digest(staged/'character.bin')!=BASELINE_MODEL:raise ValueError('Reviewed native profile/actual body changed')
         if report['source_blend_sha256']!=digest(staged/'subzero.blend'):raise ValueError('Staged source differs')
@@ -107,6 +113,29 @@ def install(staged,package):
     return report
 
 
+def air_preflight(args):
+    """Reject installed authoring overrides before donor extraction/Blender."""
+    manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
+    legacy = (args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit)
+    if manifest.get('own_air_motions'):
+        from scripts.subzero.air_stage import outer_guard
+        outer_guard(PACKAGE)
+        if legacy or args.source_candidate or args.air_evidence:
+            raise ValueError('Installed air export is canonical-only; external source/evidence/runtime/authoring overrides are disabled')
+    elif args.air_evidence:
+        from scripts.subzero.air_stage import proof_guard, SOURCE, BASELINE_MANIFEST
+        if legacy or args.source_candidate is None:
+            raise ValueError('First air stage selects only reviewed source plus air evidence')
+        proof = json.loads(args.air_evidence.read_text(encoding='utf-8'))
+        prior, author, reference = proof_guard(proof)
+        if digest(args.source_candidate) != SOURCE or digest(PACKAGE / 'export-manifest.json') != BASELINE_MANIFEST or any(digest(PACKAGE / name) != pin for name, pin in author['baseline72_files'].items()):
+            raise ValueError('First air stage requires exact source and all qualified72 RAW inputs')
+    elif args.source_candidate and args.source_candidate.is_file():
+        from scripts.subzero.air_stage import SOURCE
+        if digest(args.source_candidate) == SOURCE:
+            raise ValueError('First reviewed air source requires its explicit accepted evidence')
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
@@ -119,14 +148,16 @@ def main():
     ap.add_argument('--install-staged',type=Path,help='Install an already reviewed complete matched stage')
     ap.add_argument('--grab-runtime',type=Path,help='Explicit reviewed draft for first native grab stage; routine default is canonical only')
     ap.add_argument('--motion-audit',type=Path,help='Exact reviewed saved-source audit for the first motion stage; routine repeat uses installed evidence')
+    ap.add_argument('--air-evidence',type=Path,help='Complete reviewed air evidence for the first stage; installed repeat uses canonical embedded proof only')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
         raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    air_preflight(args)
     if args.install_staged:
-        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit:raise ValueError('Choose stage export or install')
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
@@ -158,10 +189,11 @@ def main():
         blend=candidate
     source_hash=digest(blend)
     staged=run/'staged'
-    step('export',[str(args.blender),'--background','--threads','2',str(blend),'--python-exit-code','1',
+    step('export',[str(args.blender),'--background','--threads','2','--disable-autoexec',str(blend),'--python-exit-code','1',
                    '--python',str(ROOT/'scripts/subzero/export_package.py'),'--','--donor-dir',str(donor),
                    '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else []),
-                   *(['--motion-audit',str(args.motion_audit.resolve())]if args.motion_audit else [])])
+                   *(['--motion-audit',str(args.motion_audit.resolve())]if args.motion_audit else []),
+                   *(['--air-evidence',str(args.air_evidence.resolve())]if args.air_evidence else [])])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
     report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,

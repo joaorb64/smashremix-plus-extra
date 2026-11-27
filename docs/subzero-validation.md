@@ -2,6 +2,20 @@
 
 ## Air movement — uninstalled source candidate
 
+First matched84 stage V3 now passes126.2s: actual source export52.548s and
+six preservation/corruption controls72.466s, zero skips/errors/failures.
+Stage `exports/20261127-191120-894995/staged` has53 clips, ten new BINs plus
+air_data.asm/air-source.json, four declared overlays and68 protected old RAW
+files exact. All43 old clips are actually re-exported and match. Canonical72
+and reviewed source28695 remain unchanged. First-stage evidence eedfd953 is
+reused without recollection. The preserved V1 failure occurred after actual
+main/model/reqlist bytes passed: Python integer display-offset keys differed
+from persisted JSON string keys. Exporter040e0395 normalizes the complete
+model report once after those RAW checks, preserving every metadata value,
+packed triangle and guard. V3 capturer64c90b65 changes only that dependency.
+Atomic installation with72 backup, canonical-only all84 RAW repeat and fresh
+104-case/resource/heap/boot qualification remain pending;72 stays qualified.
+
 Current saved V3b source is
 `artifacts/subzero/air-next-20261127/source-v3b/subzero-air-motions.blend`, SHA
 `28695a28097e0a8d02bbe5be484aa363102e3799e36f2fe947542566f68d8efc`;

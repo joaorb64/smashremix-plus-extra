@@ -115,7 +115,10 @@ class SubZeroMotionsCompiledTests(unittest.TestCase):
         return dict(index=index,file=file,command=command,flags=flags,binary=binary)
 
     def test_01_actual_seven_files_native_commands_callbacks_and_old_owned_idle(self):
-        self.assertEqual((len(self.manifest['animations']),len(self.motion_author['original_native_clips']),len(self.motion_author['original_pose_markers'])),(43,36,36))
+        if self.manifest.get('own_air_motions'):
+            from scripts.subzero.air_stage import outer_guard
+            outer_guard(self.package)
+        self.assertEqual((len(self.manifest['animations']),len(self.motion_author['original_native_clips']),len(self.motion_author['original_pose_markers'])),(53 if self.manifest.get('own_air_motions') else 43,36,36))
         original_commands=bytes(self.table[self.rom.word(self.struct+4)].extract('data'))
         for slot in SLOTS:
             binding=self.binding(slot);self.binding_rows.append(dict(slot=slot,**{k:v for k,v in binding.items()if k!='binary'}))

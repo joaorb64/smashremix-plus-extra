@@ -62,6 +62,10 @@ def finalize(stage,package):
 
 
 def guard(stage,report):
+    air_proof = None
+    if report.get('own_air_motions'):
+        from scripts.subzero.air_stage import outer_guard
+        air_proof, prior72 = outer_guard(stage, report)
     author=report['combat_authoring'];baseline=author['baseline39_files'];reference=report['combat_binding_reference']
     if len(baseline)!=39 or len(author['original_native_clips'])!=16 or len(author['original_pose_markers'])!=16:raise ValueError('Original complete39file/nineAction/nineclip baseline differs')
     for name,expected in baseline.items():
@@ -78,6 +82,10 @@ def guard(stage,report):
     if report.get('own_motions'):
         from scripts.subzero.motion_moves import expected_main as full_main,expected_bindings as full_bindings
         main=full_main(report['motion_binding_reference']);sources=full_bindings(report['motion_binding_reference'],report['motion_authoring'])
+    if air_proof is not None:
+        from scripts.subzero.air_moves import expected_main as air_main, expected_bindings as air_bindings
+        main = air_main(air_proof['previous_binding_reference'])
+        sources = air_bindings(air_proof['previous_binding_reference'], report['air_authoring'])
     if (stage/'main.asm').read_text()!=main or json.loads((stage/'animation_sources.json').read_text())!=sources:raise ValueError('Unexpected combat/grab source binding overlay')
     for name,data in [('SubZeroCombat.asm',bindings()),('combat_data.asm',move_data(report['animations'],report['combat_geometry']))]:
         if artifact_digest(name,(stage/name).read_bytes())!=artifact_digest(name,data):raise ValueError('Generated A bindings/contact data differ: '+name)
@@ -95,6 +103,9 @@ def guard(stage,report):
     if report.get('own_motions'):
         from scripts.subzero.motion_stage import ADDED as MOTION_ADDED
         names|=MOTION_ADDED
+    if air_proof is not None:
+        from scripts.subzero.air_stage import ADDED as AIR_ADDED
+        names |= AIR_ADDED
     if set(report['files'])!=names:raise ValueError('Incomplete full combat/grab source ledger')
     manifest=json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')

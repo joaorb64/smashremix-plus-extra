@@ -33,8 +33,11 @@ class SubZeroGrabDataTests(unittest.TestCase):
     def test_installed_full62set_preserves31clips_and_explicit_runtime(self):
         m=json.loads((PACKAGE/'export-manifest.json').read_text())
         if not m.get('own_grabs'):self.skipTest('Reviewed native grab set not installed')
+        if m.get('own_air_motions'):
+            from scripts.subzero.air_stage import outer_guard
+            outer_guard(PACKAGE)
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))})
-        self.assertEqual(len(r['files']),72 if r.get('own_motions')else 64 if r.get('own_dash')else 62);self.assertEqual(len(r['animations']),43 if r.get('own_motions')else 36 if r.get('own_dash')else 35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
+        self.assertEqual(len(r['files']),84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62);self.assertEqual(len(r['animations']),53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
 
 
 if __name__=='__main__':unittest.main()
