@@ -36,7 +36,12 @@ RESIDENT_TEXT=(
  (0x80007E04,0x80007F84,'832180c48c899ff1798ab0072b290ba60517788298968f3e66dbb9c3718d7018'),
  (0x80008E78,0x80009010,'998696be5bf1af4df1fdb764d3a0fe1dabed17bf62ce50efaed50fd0f3122d1e'),
  (0x800090DC,0x8000926C,'cca5fee7ed59c382a812bd56b406dd384b55a473042de13b0420371356c9f0a7'),
- (0x8000BD54,0x8000BD8C,'507b72829124956eeadf630ce79363507f9b93a5d71813708d359a56009c745b'))
+ (0x8000BD54,0x8000BD8C,'507b72829124956eeadf630ce79363507f9b93a5d71813708d359a56009c745b'),
+ # Exact gcGetTreeDObjNext + gcSetAnimSpeed text. The actual status loader
+ # calls this only when requested speed differs from the current TopN speed.
+ # Primary: https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/main/src/sys/objanim.c
+ # Source SHAeddedabd7aaffb4090e01fe0edcfac77f4262f42b91a3fe8faeddae2e3356dde.
+ (0x8000BAA0,0x8000BB4C,'47f1d798902c317cbc8106b930711b6100397ce74679084c92e9d2a80b29deea'))
 
 class FullAirRom(AirRom):
  @staticmethod
@@ -65,7 +70,13 @@ def verify_new_resident_text(case):
  # The preceding body AddAnim function/constant are inherited exact mappings.
  for address,word in((0x8000BD50,0xE4840074),(0x8003DDD0,0xFEFFFFFF)):
   case.assertEqual(FullAirRom.offset(address),AirRom.offset(address));case.assertEqual(case.rom.word(address),word)
- for address in (0x8003DD60,0x8000BD8C,0x8003DDD8,0x8003DD6C,0x8003DD74,0x80000400,0x80004980,0x80023624,0x80046A20,0x80046A24,0x80046A28,0x80046A2C,0x80046F88,0x8004FFFC):
+ for address,word in((0x8000BAA0,0x8C820010),(0x8000BACC,0x8C820014),(0x8000BB04,0x27BDFFD8),(0x8000BB14,0x8C900074),(0x8000BB18,0x4485A000),(0x8000BB24,0xE6140078),(0x8000BB28,0x0C002EA8),(0x8000BB44,0x03E00008),(0x8000BB48,0x27BD0028),
+                     (0x800E77DC,0x8FA80090),(0x800E77E0,0xC7B0009C),(0x800E77E8,0xC5320078),(0x800E77EC,0x46128032),(0x800E77F4,0x45030005),(0x800E77FC,0x44058000),(0x800E7800,0x0C002EC1),(0x800E7804,0x01002025)):
+  case.assertEqual(case.rom.word(address),word)
+ speed_words=[case.rom.word(a)for a in range(0x8000BAA0,0x8000BB4C,4)]
+ case.assertEqual([w for w in speed_words if w>>26==3],[0x0C002EA8])
+ case.assertFalse(any(w>>26==15 for w in speed_words),'Exact speed/tree closure has no global literal loads')
+ for address in (0x8000BA9C,0x8000BB4C,0x8003DD60,0x8000BD8C,0x8003DDD8,0x8003DD6C,0x8003DD74,0x80000400,0x80004980,0x80023624,0x80046A20,0x80046A24,0x80046A28,0x80046A2C,0x80046F88,0x8004FFFC):
   with case.assertRaises(ValueError):FullAirRom.offset(address)
 
 

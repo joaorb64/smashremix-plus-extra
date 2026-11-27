@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November27,20:15UTC: Sub-Zero target20761 PASS97.0s, originalunchanged07
+62.980s/actual37body+35landing rows, resourceFreezeBoot4.899s/heap27.259s.
+Exact172RO-map44ed is the sole fixture change; seven earlier air passes are
+retained. RootV2 finalizer passes4.9s, actual104=35data69native/56resources/
+58bindings/32tiles/98fighters13648heaps/CRCFF599BA8-C353E012, all84 RAWexact.
+Qualificationbd95ef9b archives oldbuild/latest, preserves failed04e7/log and
+claims no full8 rerun. Nextsource author c20 passes54.5s: new5cf5fc7c study/
+54Actions, old53/native/84exact afterreload. Worker2 prepares strict241-quarter
+audit/contacts; no newtaunt install. Scorpion old-kit/resource/taunt/continuity
+phase20307 is solelease; sixmenus passed360.3s. Mundo253 is checkpointed
+81a8b31. Fresh129 readinessfea42241/78pins is prepared, still unexecuted.
+Root scopedLF attributes preserve sixnewMundo textoutputs without changing
+any253 bytes; filteredHEAD matchescurrentRAW. Worker1 audits other managed
+text paths read-only and prepares sourceHUD/menu work while78pins stayheld.
+
 November27,20:03UTC: Mundo253 installation/canonical-only repeat PASS192.9s,
 all253 RAWexact/noexceptions/245protected; complete250backup retained.
 Repeat195917-776541/package, installedsourcec06f/55Actions54clips. Last

@@ -150,10 +150,13 @@ may proceed in parallel while heavy programs take turns.
   heap, retained32 tiles/Freeze and boot/CRC. All72 captured/first/repeat/current
   RAW inputs are exact; live gameplay remains unobserved.
   The matched84-file/53-Action/53-clip air candidate is now installed and
-  canonical-only RAW reproduction passes. Fresh192143 source104/focused90/
-  ground6 and seven of eight air cases pass; heavy half-rate landing reaches
-  one unmapped native speed-helper path in the fixture. Exact bounded recovery
-  and remaining resource/heap/boot checks are active;72 stays last qualified.
+  canonical-only RAW reproduction passes. Fresh192143 now qualifies104 distinct
+  checks (35data/69native),56resources/58bindings,32tiles/Freeze,98-fighter
+  scan/13648-byte heaps and bootCRCFF599BA8/C353E012. All84 RAW inputs match.
+  A bounded172-byte native fixture mapping closes heavy half-rate landing;
+  seven earlier air passes plus the targeted landing pass are reconciled
+  without repeating the full suite. New original quiet-taunt source study is
+  uninstalled; all53 old Actions/clips and84 files stay exact.
   Further presentation and user-run gameplay follow.
 
 ### Dr. Mundo
@@ -230,8 +233,8 @@ may proceed in parallel while heavy programs take turns.
   253files/54clips/55Actions, sourcec06f. Full source/packed visuals,241-quarter
   geometry, prospective native122body/372input rows and six source controls
   pass. All253 first/current/canonical-repeat RAW files reproduce exactly,
- 245 predecessor inputs preserved. Fresh129 qualification remains pending;
- 250/132951 is last qualified. Further acting/presentation and manual follow.
+  245 predecessor inputs preserved. Fresh129 qualification remains pending;
+  250/132951 is last qualified. Further acting/presentation and manual follow.
 
 ### Dennis Rodman — NBA Hangtime
 

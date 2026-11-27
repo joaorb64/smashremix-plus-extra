@@ -1,13 +1,32 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Air movement — installed matched candidate, fresh qualification pending
+## Air movement — qualified offline
+
+Capture `builds/20261127-192143-893682` now qualifies104 distinct checks:
+35 data/69 native,56 resources/58 bindings,32 selected blue tiles/Freeze,
+98-fighter scan,13,648-byte motion/menu heaps and bootCRCFF599BA8/C353E012.
+ROM966fe5a6ca7ee19f29dd2925fac180d7361c2ce3abe2175edf694f21d80ec284,
+symbols99f60c3a5bd72e6d10c3c06079b0ecb0629f362c5f186223ed029c653db45066,
+fighter0x4D. All84 first/current/repeat/captured RAW inputs and68 protected
+predecessor files match with zero exceptions. Qualificationbd95ef9b retains
+all90 predecessor IDs and reconciles focused90+ground6+air7+landing1.
+
+The landing-only recovery passes97.0s: actual original case07 executes62.980s,
+resource/Freeze/boot4.899s and actual98-fighter allocation27.259s. The unchanged
+landing method verifies12 light/23 half-rate heavy ticks and two Idle loads.
+Only the exact172-byte native speed/tree traversal span BAA0..BB4C is newly
+mapped in the fixture, with full-byte/opcode/JAL/no-global-load and negative
+boundary witnesses; all native algorithms/test methods/source/ROM/limits stay
+unchanged. The original failed full8 log/receipt remain intact. Receipt-only
+V2 finalizer passes4.9s, archives metadata and records the honest seven+one
+union; no successful full8 rerun is claimed. Live gameplay remains manual.
 
 Reversible installation and canonical-only repeat pass77.4s. All84
 first-stage/installed/repeated physical files match RAW with zero exceptions;
 the complete qualified72 backup and68 protected predecessor inputs remain
 exact. Repeat stage is `exports/20261127-191708-450068/staged`. The installed
 source has53 Actions/53 owned clips. Fresh104-case/resource/Freeze/heap/boot
-qualification remains pending;112639/72 below is the last qualified ROM.
+qualification is recorded above;112639/72 below is the retained predecessor.
 
 The first fresh84 build at `builds/20261127-192143-893682` is preserved after
 a native-fixture failure1779.2s. Source discovery104 passes163.731s with69
@@ -23,12 +42,22 @@ targeted landing retry; seven passing banks will be retained, not rerun.
 Frozen32-helper
 readiness e89bf5df includes the four prepared compiled-air fixture/test/audit/
 builder files6371232d/70d676ef/0317876b/408114ba. Expected104=35data+69native
-remains incomplete; resource/heap/boot follow the recovered landing case.
+is subsequently completed by the targeted recovery and finalizer above.
 The next read-only taunt reference passes33.1s against qualified112639/72:
 61 actual body clocks end at60 and186 input rows verify the native flag/cancel
 gate. Receipt512d69d8/helperdd97b8f7 retain original630/F64/flags0, exact
 VOICE151 NULL handling and model-part requests20/50 as explicit service
 boundaries. No new taunt source, authentic audio or visual claim follows.
+
+The subsequent source-only quiet-taunt author passes54.5s. Ignored
+`presentation-next-20261127/source-v1/subzero-taunt.blend` has sourceSHA
+5cf5fc7cc87b9065be8f59f86622fd0eb5711af6fabe5f2e4ce09fe54ccfed77,
+54 Actions/one new60-tick study. All53 old source Actions/native reexports,
+markers/art/rig/unused IDs and84 canonical inputs survive save/reload exactly.
+Direct rigid right-arm folding uses its own measured Idle elbow plane and
+retains closed hands/lower body,61 integer poses and26 exact Idle joins.
+Strict241-quarter/2651-region audit, source contacts/full timed review and
+new native binding qualification remain pending; the installed84 stays intact.
 
 First matched84 stage V3 now passes126.2s: actual source export52.548s and
 six preservation/corruption controls72.466s, zero skips/errors/failures.
