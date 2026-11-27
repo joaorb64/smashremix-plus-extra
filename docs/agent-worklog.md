@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November27,17:19UTC: both existing workers remain active, with no descendants.
+Scorpion entrance source/body is reviewed but uninstalled:482 strict quarter
+poses and28 source contacts pass; the five begin ownership controls pass.
+Actual native loading rejects the new32-bit neutral root under flags40000001.
+The codec-only16-bit derivation's first attempt exits1 after preserving its
+scene/first pair in v3-native16; diagnose exactly before a fresh output attempt.
+No canonical177 files or source poses changed. Worker1 owns this correction.
+
+Sub-Zero air source/packed visual review is complete:22 movies,44 RAW/decoded
+sheets and620 decoded observations, accepted receipt9c86a22b. Encoder75a3 and
+packed renderer5610 have executed successfully. First prospective native loads
+retain six positives, then fail at sound800269C0. A targeted8.7s diagnostic
+records actual caller8056D5E4,FGM005F at JUMP_F22/clock0, without implementing
+or claiming sound/body/world success. Worker2 owns the narrow device-boundary
+follow-up. All72 qualified inputs and53-Action source28695 remain exact.
+Heavy lease is free after that diagnostic; coordinator owns each next job.
+Manual emulator acceptance remains independent; continue the rolling queue.
+
 November27,16:28UTC: rolling pool has two workers and no descendants.
 `/root/gengar` has qualified Scorpion stock/HUD and immediately owns entrance
 preflight; `/root/mundo` owns Sub-Zero air refinement. The coordinator owns

@@ -1,5 +1,57 @@
 # Scorpion actual MK4 source replacement validation
 
+## Entrance - uninstalled original source study
+
+Qualified177/59 Actions/56 clips remains the installed stock/HUD subject below.
+The measured inherited entry is two stages: E0/E1 to E2/E3 at update90,
+then native Wait/owned Idle at120. Parser counts91/31 include endpoints.
+Both saved facings, spawn coordinates and floor line restore at completion;
+the legacy car path, left rotation and donor sounds are identified explicitly.
+Union bf5dfdbb preserves the completed RIGHT120 bank from failed-overall V3
+and the targeted LEFT V4 pass without rerunning RIGHT. Rumble-device IO,
+NULL-array setup and the two actual LEFT GO_TO relocations are recorded as
+fixture boundaries; qualified fighter source/runtime was never changed.
+
+First source author stops before scene open because Blender lacks Pillow.
+Its helpers/logs remain preserved. The host-verified retry uses the locked
+host Pillow and Blender's own NumPy, with exact manifest/177 RAW inventory
+and host-proof SHA passed into Blender. It succeeds42.9s:10.17s host and
+32.31s Blender. Saved source6265a1ba adds only ENTRY_START90/ENTRY_END30,
+for prospective61 Actions/58 clips. Every old59 Action/56 native reexport,
+mesh/material/texture/rig/profile and all177 installed files stays exact.
+This is original quiet grounded gather/guard/head acting, with no imported
+game motion, teleport effect, car or new audio claim.
+
+The saved-source audit passes482 quarters/all741 actual faces in19.3s.
+At actual default Size1.05, maximum source/native vertex error is1.213431
+native units against the unchanged2 bound; fixed-link error.125, arm reach
+reserve31.548mm, sole difference2.48e-6 and body-floor delta/carry zero.
+Lower body and closed-hand source/native channels are unchanged. START90
+and END0 match exactly; END30 matches owned Idle0 exactly in packed geometry.
+The new mixed26 headers use owned16-bit body scripts and an explicit48-byte
+neutral32-bit TransN program, replacing the donor car trajectory in the study.
+Both saved-source front/side contact sets complete14 poses each, with whole-
+family margins39.9998px and repeated-order error zero. Their labeled boards
+and exact renderer31720/host/audit evidence are preserved under v2. These
+actor-only previews do not establish native root/runtime acceptance. Full
+timed source/packed121-sample reviews remain pending.
+
+The first standalone native begin probe fails at assembly because its header
+lacks register aliases; no native row executes. The header-only retry passes
+all five direct write-ownership controls, then fails during native resource
+initialization. The unchanged-instruction observer records the actual cause:
+flags40000001 dispatches16-bit parsing for hidden and body joints; the new
+32-bit neutral header17FB8000 is misread as16-bit LINEAR/flags3FD/duration32768,
+activating a NULL translation-interpolation path. This is a new asset-format
+defect, not an IO boundary or a defect in the qualified177 fighter. Both
+failed probes, zero/assembled binaries, pre-restoration state and all48
+qualified helper identities remain archived. The passed482-quarter result
+remains exact source/body geometry evidence; its32-bit root claim is rejected.
+A fresh derived study will keep source6265 and both strict bodies RAW-exact,
+replace only the two new neutral roots using the existing16-bit identity
+encoder, and revalidate actual native begin/facing/anchor/cleanup. No entrance
+source, binding, code or native resource is installed yet.
+
 ## Stock/HUD - qualified offline
 
 The qualified177-file stock/HUD layer retains the qualified174-file portrait set below.

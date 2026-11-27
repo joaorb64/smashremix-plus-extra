@@ -11,9 +11,58 @@ Actions/eight new native clips (including complete AIR_B bytes), original
 art/rig/shaders/pixels/unused IDs/markers, both earlier scenes and72 canonical
 files. Accepted light/heavy bodies reproduce85d9fc9d/f2b51d11; all22 source FK
 joins pass. This is an uninstalled53-Action/53-clip source study. The unchanged
-41b49f87 full958-quarter audit is running separately; source/packed visual,
-authored native-body/world, matched export and fresh-ROM qualification remain
-pending. No visual or gameplay acceptance is claimed.
+41b49f87 audit now passes70.6s: all958 quarters/10538 regional comparisons/
+22 actual evaluated-mesh joins, zero violations; motion1.487326, actual mesh
+1.977691, rigid-skin error.000173895 and minimum native ground floor−1.973968.
+Audit SHA `d0d550b3cbaa49f4720ef93ba1ca0477f926cc2a09c0e2c3e811fad4df85021d`.
+
+All88 front/side source contacts pass100.4s and root visually reviewed every
+pose on four boards. Receipt `source-contacts-review-v1/root-visual-review-v1.json`
+SHA `f1067f10ef2b1a2eb807cd5c4df09a7acef524ccc1567c5961deb2d8522daaaa`
+accepts the blue741 body, connected tuck/somersault silhouette, whole-family
+framing and explicit actor-only/unused-tail/pre-callback labels for full movie
+review. The unchanged1e1c1833 full-side render passes168.7s: all247 RAW poses,
+40.999969px minimum margin and actual prefix-once error.000159033native.
+`full-source-direct-v1/receipt.json` records the exact direct Blender command,
+coordinator session96278 and its transcript-only stdout/stderr provenance;
+there are no invented durable log paths.
+
+Source-only encoding passes20.2s with all247 RAW hashes unchanged: ten resource
+movies/246 decoded integer pose observations plus the64-observation eight-cycle
+FallAerial study. All11 RAW sheets,11 actual-decoded sheets and11 GIFs were
+root reviewed and accepted as source previews. `root-source-timed-review-v1.json`
+SHA `e38032d09ade0be5cbd4cf5882659ce56bd7fa0aed5d53bce02aef15137b9ee8`
+binds every reviewed artifact; the source timing receipt is8043ce9c. Heavy
+landing has12 integer images over23 GAME ticks (380ms GIF after centisecond
+quantization); fractional images were not rendered. Loop endpoints are separate
+proof samples, Squat5..11 is unused resource tail, and RunTurn uses pre-callback
+terminal orientation. Indexed-palette timeline preservation is checked after
+GIF decoding; raw-PNG/GIF pixel equivalence is not claimed.
+
+Packed review also completes247.2s:44 front contacts,247 side RAW poses,
+actual741 native faces/32 diffuse tiles,45.227723px minimum margin, repeat-order
+cloud identity and full-raster first-frame control. Its11 movies preserve246
+resource plus64 repeated-loop decoded observations, the same5340ms combined
+encoded time and explicit native-rate/tail limits. All packed contacts and all
+11 RAW/11 actual-decoded sheets are root reviewed. Combined visual receipt
+`root-air-visual-review-v1.json` SHA
+`9c86a22b8a07aa6fd83c7c4a8fc13c3e1ef7ceeeeffb79ae43bece9e3c654a54`
+binds22 movies/44 sheets and620 decoded observations. Actual camera-axis dots
+measured from source/packed manifests are approximately1; camera scale,
+lighting and raster differ, so cross-render pixel equality is not claimed.
+
+The first prospective native load fixture retains six positive frame0 loads
+(RunTurn both facings and both normal/shield squat routes) before stopping at
+unmapped sound-device entry800269C0 for JumpF/action22/facing−1. Exact report
+`prospective-native-loads-v1.json` SHA
+`fb3d6def6f7096430d5fe36c440bce8c26c37df70086b7a3a2647320a2ada911`
+and `native-loads-attempt-v1` preserve the tightened text-only mappings and
+failure. A separate in-call ABI trace is prepared; no sound service or broader
+resident map is inferred from that failure. Prospective resources are supplied
+at a declared loader boundary on the own112639 ROM; this is not evidence of
+new compiled bindings. Complete native-body/world, matched export and fresh-ROM
+qualification remain pending. Canonical ground72 is unchanged; visual previews
+do not establish live gameplay.
 
 The first V3 attempt stopped before scene save at56.0s on historical retention
 metadata type (dict plus list). Its13df helper,604a capture, partial native/body
@@ -70,12 +119,16 @@ construction is retained for a future derivative only after heavy clearance
 passes its complete strict audit. No saved derivative or visual claim follows
 from either private trial.
 
-A bounded scalar heavy-key2 proposal now uses the measured floor response and
-original neutral-to-peak/reach interval, preserving key1/0/3..11 and original
-foot targets/orientations. It must verify the actual decoded shin clearance,
-then complete all45/495 under unchanged2-native floor/sole/mesh limits. Current
-canonical remains the qualified ground set; render/native-body/world and final
-matched qualification remain pending. Earlier first-source histories stay below.
+The bounded heavy-key2 scalar solve then passes19.4s with exactly8 evaluations
+including bad/good controls. It selects the largest actually evaluated feasible
+hip shift−.06918930365177783m and native TY word−92. The single selected45-quarter/
+495-region audit has zero violations: source/native floor−1.890988/−1.973968,
+motion.807692/evaluated1.222396 and sole maxima1.400054/1.638836. Closed body SHA
+`f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7` and
+`heavy-scalar-v1.json` preserve every scalar value/decoded-word/floor observation.
+Original feet/orientations, key1/0/3..11, both saved scenes and all53/72 stay exact.
+These three reviewed private constructions are the V3b source above; no search
+is rerun by its author. Canonical remains the qualified ground set.
 
 ### Source and native preflight history
 
