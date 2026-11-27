@@ -126,8 +126,9 @@ class PackedEntry:
             no_canonical_mesh_changes=True)
 
 
-def audit(folder, *, configure_callback=None,unrotate_point=None):
+def audit(folder, *, configure_callback=None,unrotate_point=None,surface_height=None):
     from scripts.skellington.refine_entrance import configure,surface
+    surface_height=surface_height or surface
     (configure_callback or configure)();manifest=json.loads((folder/'study.json').read_text());author=json.loads((folder/'authoring.json').read_text());base.verify(manifest)
     source=Path(author['candidate'])
     if base.sha(source)!=author['candidate_sha256']:raise ValueError('Candidate source changed')
@@ -161,7 +162,7 @@ def audit(folder, *, configure_callback=None,unrotate_point=None):
                 if frame<48 and profile['joints'][joint]['name'] in ('foot.L','foot.R'):
                     point=ai@encoded
                     if unrotate_point:point=unrotate_point(point,frame)
-                    boot=min(boot,(point.z-surface(frame,point.y))*1000/3)
+                    boot=min(boot,(point.z-surface_height(frame,point.y))*1000/3)
             ev.to_mesh_clear()
         if rigid>.003:raise ValueError('Actual saved rigid skin differs from native bone ownership')
         if frame<48 and boot<-2:raise ValueError(f'Actual packed boot penetrates hill beyond2native: {frame}, {boot}')

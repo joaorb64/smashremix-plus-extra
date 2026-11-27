@@ -57,7 +57,16 @@ def height(point,triangle):
 
 def audit(folder):
     manifest=json.loads((folder/'study.json').read_text());base.verify(manifest)
-    if manifest.get('presentation_yaw_degrees'):
+    if manifest.get('refinement_revision')=='fuller-forward-material-roll-v7-option':
+        from scripts.skellington import fuller_roll_option as presentation
+        presentation.configure()
+    elif manifest.get('refinement_revision')=='forward-material-roll-v6':
+        from scripts.skellington import forward_roll_entrance as presentation
+        presentation.configure()
+    elif manifest.get('refinement_revision')=='forward-roll-down-inward-v5':
+        from scripts.skellington import forward_entrance as presentation
+        presentation.configure()
+    elif manifest.get('presentation_yaw_degrees'):
         from scripts.skellington import diagonal_entrance as presentation
         presentation.configure()
     else:refined.configure()

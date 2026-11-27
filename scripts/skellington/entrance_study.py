@@ -167,7 +167,7 @@ def prepare(a):
     print(json.dumps(dict(output=str(folder),native_prop_bytes=report['bytes'],source_unchanged=True,duration=DURATION)))
 
 
-def author(a, *, support_solver=None):
+def author(a, *, support_solver=None,walk_frame=None):
     import bpy
     from mathutils import Matrix,Vector
     from scripts.skellington.import_animation_return import action_fingerprint,asset_fingerprints
@@ -197,11 +197,11 @@ def author(a, *, support_solver=None):
                     foot_clouds[name[-1]].append(rig.data.bones[name].matrix_local.inverted()@obj.matrix_world@vertex.co)
     if any(not points for points in foot_clouds.values()):raise ValueError('No actual source boot vertices')
     action=bpy.data.actions.new(manifest['body_action']);action.use_fake_user=True;action['study_only']=True;action['native_topn_unchanged']=True
-    for name,frame in (('WALK_ON_HILL',0),('UNFURLED',30),('ARRIVE_NATIVE_SPAWN',ARRIVAL),('PROP_CLEANUP',HIDE)):
+    for name,frame in manifest.get('study_markers',(('WALK_ON_HILL',0),('UNFURLED',30),('ARRIVE_NATIVE_SPAWN',ARRIVAL),('PROP_CLEANUP',HIDE))):
         action.pose_markers.new(name).frame=frame
     samples=[];previous={};savedposes=[]
     for frame in range(DURATION+1):
-        walk=sample_pose('WALK',(frame*44/ARRIVAL)%44)
+        walk=sample_pose('WALK',walk_frame(frame) if walk_frame else (frame*44/ARRIVAL)%44)
         initial=blend_pose(idle,walk,smooth(frame/6));entry=sample_pose('ENTRY',frame)
         pose=blend_pose(initial,entry,smooth((frame-42)/12));rig.animation_data.action=None;apply_pose(rig,pose)
         # Original pelvis/body movement is retained inside the new copied pose;
@@ -383,10 +383,13 @@ def render(a, *, packed_prepare=None):
         if margin<2:raise ValueError(f'Actual study framing clips geometry at {label}/{view}/{frame}: {margin}px')
         path=output/f'{label}-{view}-{frame:03}.png';scene.render.filepath=str(path);bpy.ops.render.render(write_still=True)
         records.append(dict(clip=label,frame=frame,view=view,path=str(path),sha256=sha(path),minimum_framing_margin_px=margin))
-    rig.animation_data.action=bpy.data.actions['SKELLINGTON_IDLE'];rig.animation_data.action_slot=rig.animation_data.action.slots[0]
-    scene.frame_set(0);hill.hide_render=True;source_points=corners()
-    for view in ('front','side'):
-        save('source',0,view,framing(source_points,view))
+    # Source baselines are already reviewed separately. A reconstructed packed
+    # rig must not silently label its last study pose as the original Idle.
+    if not packed_pose:
+        rig.animation_data.action=bpy.data.actions['SKELLINGTON_IDLE'];rig.animation_data.action_slot=rig.animation_data.action.slots[0]
+        scene.frame_set(0);hill.hide_render=True;source_points=corners()
+        for view in ('front','side'):
+            save('source',0,view,framing(source_points,view))
     rig.animation_data.action=bpy.data.actions[manifest['body_action']];rig.animation_data.action_slot=rig.animation_data.action.slots[0]
     guide.hide_render=False
     points=[]
@@ -395,7 +398,7 @@ def render(a, *, packed_prepare=None):
         if packed_pose:packed_pose.set(frame)
         hill.hide_render=frame>=HIDE;points.extend(corners())
     for view in ('front','side','three-quarter'):
-        frames=getattr(a,'contact_frames',(0,30,60)) if a.contacts_only or view=='front' else range(0,DURATION+1,a.step)
+        frames=getattr(a,'contact_frames',(0,30,60)) if a.contacts_only or (view=='front' and not getattr(a,'full_front',False)) else range(0,DURATION+1,a.step)
         for frame in frames:
             save('hill-study',frame,view,framing(points,view))
     verify(manifest)
@@ -412,23 +415,28 @@ def assemble(a):
     folder=a.output_dir.resolve();preview=json.loads((folder/getattr(a,'review_name','review')/'preview.json').read_text())
     if preview['contacts_only']:raise ValueError('Full motion required')
     font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',18);results={}
-    for view in ('side','three-quarter'):
+    for view in getattr(a,'gif_views',('side','three-quarter')):
         rows=[r for r in preview['records'] if r['clip']=='hill-study' and r['view']==view];frames=[]
         for row in rows:
+            if row.get('sha256') and sha(row['path'])!=row['sha256']:raise ValueError('Preview image changed after native/source review')
             source=Image.open(row['path']).convert('RGB');image=Image.new('RGB',(480,515),(17,23,36));image.paste(source,(0,32));draw=ImageDraw.Draw(image)
-            draw.text((10,6),'Skellington | curled-hill entrance study',font=font,fill='white')
+            draw.text((10,6),getattr(a,'caption','Skellington | curled-hill entrance study'),font=font,fill='white')
             small=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
             draw.text((10,457),'UNINSTALLED | original prop | spawn cross = guide',font=small,fill=(180,198,220))
-            draw.text((10,485),'Preview floor/anchor guides | NOT game footage',font=small,fill=(180,198,220));frames.append(image)
+            footer='Decoded native body+prop | NOT game footage' if preview.get('native_pose_proof') else 'Preview floor/anchor guides | NOT game footage'
+            draw.text((10,485),footer,font=small,fill=(180,198,220));frames.append(image)
         palette=Image.new('RGB',(480*6,515))
         for i in range(6):palette.paste(frames[round(i*(len(frames)-1)/5)],(i*480,0))
         palette=palette.quantize(colors=224);frames=[f.quantize(palette=palette,dither=Image.Dither.NONE) for f in frames]
         times=[round(r['frame']*100/60)*10 for r in rows];durations=[b-a for a,b in zip(times,times[1:])]+[600]
-        path=folder/f'curled-hill-{view}.gif';frames[0].save(path,save_all=True,append_images=frames[1:],duration=durations,loop=0,disposal=2,optimize=False)
+        suffix=getattr(a,'gif_suffix','')
+        path=folder/f'curled-hill-{view}{suffix}.gif';frames[0].save(path,save_all=True,append_images=frames[1:],duration=durations,loop=0,disposal=2,optimize=False)
         sheet=Image.new('RGB',(480*4,515*2),(17,23,36))
         for i in range(8):sheet.paste(frames[round(i*(len(frames)-1)/7)].convert('RGB'),(i%4*480,i//4*515))
-        sheet.save(path.with_suffix('.sheet.png'));results[view]=dict(path=str(path),sha256=sha(path),frames=len(frames),source_fps=60,rest_pause_ms=600)
-    (folder/'gifs.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results))
+        sheet.save(path.with_suffix('.sheet.png'));results[view]=dict(path=str(path),sha256=sha(path),frames=len(frames),source_fps=60,rest_pause_ms=600,
+            mode=preview.get('mode','saved source'),manifest_sha256=sha(folder/getattr(a,'review_name','review')/'preview.json'),
+            source_images=[dict(path=r['path'],sha256=sha(r['path']),native_tick=r['frame'],duration_ms=d) for r,d in zip(rows,durations)])
+    (folder/('gifs'+getattr(a,'gif_suffix','')+'.json')).write_text(json.dumps(results,indent=2)+'\n');print(json.dumps(results))
 
 
 if __name__=='__main__':

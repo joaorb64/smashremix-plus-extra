@@ -160,8 +160,8 @@ def main():
             from scripts.skellington.entry_native_pose import audit
             audit(a.output_dir.resolve())
         elif a.mode=='render-packed':
-            from scripts.skellington.entry_native_pose import PackedEntry
-            base.render(a,packed_prepare=PackedEntry)
+            from scripts.skellington.entry_prop_pose import PackedActorAndHill
+            base.render(a,packed_prepare=PackedActorAndHill)
         else:getattr(base,a.mode)(a)
 
 

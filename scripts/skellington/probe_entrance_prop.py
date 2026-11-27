@@ -50,6 +50,31 @@ def relocated(data,report):
     return result
 
 
+def audit_existing_visibility(a):
+    """Cheap exact action-domain check using already reviewed assembled bytes."""
+    prototype=a.existing_visibility.resolve();receipt=json.loads((prototype/'prototype.json').read_text())
+    payload=(prototype/'prototype.bin').read_bytes()
+    if hashlib.sha256(payload).hexdigest()!=receipt['assembled_sha256'] or base.sha(ROOT/'scripts/skellington/entrance_prop_study.asm')!=receipt['prototype_asm_sha256']:
+        raise ValueError('Existing assembled visibility code/source does not match reviewed receipt')
+    begin,update=struct.unpack('>2I',payload[-8:]);study=a.study_dir.resolve();manifest=json.loads((study/'study.json').read_text());base.verify(manifest)
+    raw=(study/'hill-native-feasibility.bin').read_bytes();image=relocated(raw,manifest['native_prop']);rows=[]
+    for action in (*range(256),0xFFFFFFFF):
+        c=Mips(NoRom());c.map(CODE,payload);c.map(GOBJ,bytes(0x5000));c.map(RESOURCE,image);c.map(BUFFER,bytes(0x1100))
+        c.write(GOBJ+0x84,FP);c.write(FP+4,GOBJ);c.write(FP+8,KIND);c.write(FP+0x24,action);c.write(FP+0xB1C,1);c.float_at(GOBJ+0x78,3)
+        c.write(BUFFER+0x14,0xBADF00D);c.write(BUFFER+0x18,1)
+        c.r[5]=RESOURCE;c.r[6]=len(raw);c.r[7]=BUFFER;c.run(update,a0=GOBJ,limit=25000)
+        expected=action in (0xE0,0xE1)
+        if bool(c.r[2])!=expected or bool(c.read(BUFFER+0x18))!=expected:raise AssertionError(f'Actual assembled visibility action predicate failed at {action:#x}')
+        if not expected and RESOURCE in c.reads:raise AssertionError('Outside-state path read absent/unneeded resource')
+        rows.append(dict(action=action,visible=bool(c.r[2])))
+    result=dict(schema='skellington-actual-assembled-action-domain-v1',assembled_sha256=receipt['assembled_sha256'],prototype_asm_sha256=receipt['prototype_asm_sha256'],
+        actual_actions_checked=len(rows),actual_native_names={'Entry':5,'Revive1':7,'Revive2':8,'ReviveWait':9},
+        only_appear_E0_E1_visible=True,all_native_respawn_states_hidden=True,outside_states_hide_before_resource_reads=True,
+        helper_sha256=base.sha(Path(__file__)),installed=False,pass_all=True,samples=rows)
+    output=a.output_dir.resolve()/'visibility.json';output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in result.items() if k!='samples'}))
+
+
 def run(a):
     folder=a.output_dir.resolve()
     if folder.exists():raise FileExistsError('Use fresh prototype folder; preserve failed evidence')
@@ -139,7 +164,9 @@ def run(a):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study-dir',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True)
+    p.add_argument('--existing-visibility',type=Path,help='Light guard audit using an already assembled/hashed prototype, no BASS job');a=p.parse_args()
+    if a.existing_visibility:audit_existing_visibility(a);raise SystemExit(0)
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Coordinator must use existing shared lease')
     try:run(a)
     except BaseException:

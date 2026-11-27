@@ -21,9 +21,13 @@ wrappers own their lease and must never be nested. The user runs gameplay.
   V6-forward-roll a307d9a4 changes PROP ONLY; exact samebodyBIN/65oldActions/97
   protectedfiles. All10 actual material rows nowCCW+2.006..2.357rad; sameforward
   center/down+inwithdraw, actualboot/hillmin-1.380746>=-2. All29sourcecontacts/65fullsourceframes/threeencodedGIFs reviewed; frontGIF
-  shown. Fresh nativeaudit passes; actualpacked prop/body views pending. Earlier
-  studies stay preserved. Compact coil visualreadability remains underreview;
-  fullericonic coil is a separate tentative option, never silently changebody.
+  shown. Fresh nativeaudit passes; actualpacked prop/body views pending. V7fulleroptionb57a962d preservesexactbody, addsreadablelargerspiral. All29contacts+
+  65fullsourceframes/threeencodedGIFs reviewed/shown. Lightactualmaterialaudit
+  passesall10CCW+1.994..2.359rad, fit.684native; truecoilclockwisewinding
+  max-.00201044. Initialfailureincludedoppositeturningconnector; frozenfailed
+  helper/logs/rawcoordinatespreserved, connector+.007233 reportedseparately.
+  Samezero-sign/material/step/down-inward/bootlimitsretained. Actualpacked
+  preview+nativeauditnext. Earlierstudiespreserved; largeroptiontentative.
   Working fighter remains uninstalled/unchanged. Native resource/allocation/
   display/TopN/callerstate/fractionalclock/bothfacings remain explicitfuturegates.
   Parent owns shared notes/heavy jobs/review/commits; no descendants.

@@ -6,6 +6,120 @@ the actual saved Kingdom Hearts II body and his current native rig. The new hill
 is an original prop interpreting the user's curled-hill idea; it is not a movie
 rip or a claim to reproduce a particular film shot.
 
+**Latest direct feedback:** Jack is getting close, but the walk and curl read
+backward. The next study must show **forward steps while the hill curls forward
+under him, then disappears down and inward**. The step count remains tentative;
+v5 uses two reversible forward steps in the existing 60-tick window. The previous
+outward-unfurl/flatten direction in v2–v4 is preserved as technical evidence and
+is **not the intended final direction**. The fresh ignored `v5-direction` copy
+uses `scripts/skellington/forward_entrance.py`; final visual review is pending.
+The working canonical fighter remains unchanged.
+
+The first v5 copy is now authored, SHA-256
+`f8eaeef2e253b8b611f555a4779605df7fd834e91dc70317fe39b332c498231b`.
+All 65 old Actions and 97 canonical files remain exact. Its 10,304-byte body
+probe and 71,512-byte original prop remain separate. The actual packed-foot/hill
+audit passes the unchanged −2-native guard (minimum −1.380747); the independent
+direction audit measures forward body travel 0.638948 m, right step 0.591493 m,
+left step 0.648334 m, clockwise coil curvature, and downward/inward intake to
+crest Z=−0.18 m and XY extent zero at tick 54. These are model-space measurements,
+not gameplay movement. The complete three-view v5 source motion was reviewed:
+the actor's two forward steps and downward/inward withdrawal are readable.
+However, that translation/curve-winding check was insufficient to establish the
+prop's rolling direction. The stronger actual-material-point audit finds v5's
+ten persistent coil rows rotate **clockwise −0.837 to −3.001 rad** while traveling
+forward −Y. This is a retained negative counterexample, not an accepted final curl.
+The earlier receipt is preserved as `packed-direction-audit-translation-only.json`;
+the failed radial receipt/logs remain beside it.
+
+The **prop-only v6** correction uses increasing CCW material phase. Its source is
+`v6-forward-roll/skellington-curled-hill-study.blend`, SHA-256
+`a307d9a44f1f1525d06eb24ccb73d82fc8c974c0a94560d33c0f4d249c091adb`.
+The actor is **byte-for-byte the same 10,304-byte v5 motion**, SHA-256
+`71b69f295c5b4d9f8ec852b5757c30ddff72ad71143aed845b0fc9738b9b414a`.
+All ten actual quantized radial material tracks now rotate **CCW +2.006 to
++2.357 rad**, with center-fit residual 0.659 native units; the actual boot/hill
+minimum remains exactly −1.380747 native. Static spiral winding is deliberately
+distinguished from animated material rotation. V6 contacts and full timed source
+motion were reviewed; decoded body-plus-prop movie review remains pending. The compact initial
+coil is smaller than the earlier iconic spiral. A separate `v7-fuller-option`
+preparation explores a larger background coil without changing the accepted
+walking shoulder or body; its author and 29 source contacts pass, with full timed
+and native/packed review still pending. No version is
+installed or selected as the final staging.
+
+### Reviewed source checkpoint through v6
+
+All **29 source contacts**, **65 full-motion PNGs** and the actual encoded frames
+of all three v6 source GIFs were reviewed. The two forward steps, support,
+forward material roll, and downward/inward withdrawal read coherently. The
+compact prop still looks like a straight board with a small curl, so its
+**iconic hill silhouette is not accepted as final**. The separate fuller option
+is the next source visual review; no mound or body redesign is included here.
+
+| Combined v6 source motion | Preview |
+| --- | --- |
+| Camera-facing reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v6-forward-roll/curled-hill-front.gif) |
+| Profile reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v6-forward-roll/curled-hill-side.gif) |
+| Angled reference | [GIF](../../artifacts/skellington/curled-hill-study-20261126/v6-forward-roll/curled-hill-three-quarter.gif) |
+
+These are fixed-camera, full-speed one-second source studies with a 600-ms
+terminal hold. They show the actor and prop together, with explicitly labeled
+preview guides. The 60-tick/native-entry endpoint remains unchanged. No native
+prop draw, camera override, physical platform or gameplay binding is installed.
+
+`v5-prop-only-delta.json` compares v5/v6 actual bytes: the 10,304-byte actor is
+exact; all 4,168 initial prop/header/display bytes and all **4,636** cached walking
+shoulder/underside coordinate records across 61 poses are exact. Original 65
+Action fingerprints, materials/assets and every source boot-support sample are
+also exact. Only the tail's animated prop motion changed. The source IK residual
+stays **3.201e-7 m**, minimum support clearance **+0.00029986 m** and maximum
+bounded body coordination **0.091923 m** (unchanged 0.12-m guard).
+
+V6 direct saved-source/native audit passes all **3,502** actual body triangles
+at all **61** integer frames: maximum vertex difference **1.596634 native**,
+rigid-skin error **0.000246514**, reconstructed bone error **1.014e-6**, actual
+vertex reconstruction error **0.0003996 native**, repeated-order error zero.
+The analytic-top packing result is −0.915067 native; the stronger actual packed
+boot/actual packed hill result remains **−1.380747**, inside the unchanged −2
+guard. The saved source and packed prop readback are matched. **Full decoded
+body-plus-prop movie rendering remains pending** and can focus on the visually
+selected larger option. V6 GIFs above are source views, not a claimed native
+draw result. `source-native-audit.json`, `packed-boot-hill-audit.json`,
+`packed-direction-audit.json` and `v5-actor-exact.json` retain the hashes and data.
+
+The complete light source discovery ran **97 tests: 56 passed, 41 captured-ROM
+tests skipped** without a fresh Skellington ROM; logs are `source-units.*.log`.
+This includes five hill/resource/step-direction contracts. A separate light
+check executes the exact already assembled prototype over **257 action values**,
+including actual `Entry=5`, `Revive1=7`, `Revive2=8`, `ReviveWait=9`: only E0/E1
+draw, and outside states hide before reading the prop resource. Its receipt is
+under preserved `v4-diagonal/prop-visibility/visibility.json`.
+
+The [common-entry facing probe](../../artifacts/skellington/curled-hill-study-20261126/research/actual-common-entry-facing.json)
+also executes the actual native fragment and Remix Sonic-facing hook from an
+immutable existing ROM: both initial facings are retained at B1C while live 44
+becomes zero and B20 saves the floor. It is explicitly a common-ABI reference
+with fixture kind 0x4D, **not a new Skellington build or fighter-ID discovery**.
+The `entry_script` value `0x8013DD68` is an inner native continuation; any future
+entry-reset hook must preserve that initializer's stack/register context rather
+than call the continuation as an independent function. Actual resource loading,
+TopN/GPU placement and render-state/graphics-task lifetime still require a
+selected implementation and separate captured checks.
+
+The fuller option's first light direction check incorrectly included walking
+crest row 6 in the spiral-curvature test. Its new connector legitimately turns
+the other way (**+0.00723334**), while all actual radial-coil triples, rows 7–16,
+retain clockwise static winding (**maximum −0.00201044**). The corrected check
+reports the connector separately and keeps the same zero-sign bound on the
+radial coil, all ten positive material-phase tracks, fit/foot/travel/down/intake
+guards. It changes **no shape, body, runtime or numeric threshold**. The failed
+checker is retained in `v7-fuller-option/direction-audit-first-fixture.py`, SHA-256
+`e9dd5422e234e54f83720c730a6c0c69a6b8712c43d3e40ffd66e4b9713e5cb0`,
+with original logs and `direction-audit-static-cross-diagnostic.json`.
+The corrected audit's helper SHA is
+`c7e83667aec78f76988fef9209b47dd003545191cb9ac4ba74b7028e9f6d7814`.
+
 ## Refined v3 technical study
 
 The fresh editable copy is
