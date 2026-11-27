@@ -76,8 +76,12 @@ def collect_study(package,study,capture):
 
 def baseline_subject(package,manifest=None):
     """Verify174 current files; expose only the pinned historical171 manifest."""
-    package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
-    if manifest is not None and manifest!=current:raise ValueError('Supplied portrait subject differs from actual manifest')
+    package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest is not None and manifest!=actual:raise ValueError('Supplied portrait subject differs from actual manifest')
+    current=actual
+    if actual.get('own_stock_hud_icons'):
+        from scripts.scorpion.icon_contract import baseline_subject as icon_subject
+        unused,current=icon_subject(package,actual)
     proof=json.loads((package/PROOF_FILE).read_text(encoding='utf-8'));prior,records=validate_proof(proof)
     if current.get('own_source_portrait')is not True or current['schema']!=SCHEMA or not current.get('own_menu_presentation'):raise ValueError('Current portrait schema/required menu subject differs')
     expected=json.loads(proof['prior_manifest_text']);expected.update(schema=SCHEMA,own_source_portrait=True)

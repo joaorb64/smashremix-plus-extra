@@ -37,7 +37,7 @@ class ScorpionTauntSourceTests(unittest.TestCase):
 
     def test_full165_old158_raw51_clips54_curves_and_parameter_only_recipe(self):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);a=json.loads(proof['records']['authoring']['text'])
-        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(94,80,56)if m.get('own_source_portrait')else(91,80,56)if m.get('own_menu_presentation')else(85,80,52));self.assertEqual(len(a['preserved_actions']),54);self.assertEqual(len(set(a['canonical_package_sha256'])-OVERLAYS),158)
+        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(97,80,56)if m.get('own_stock_hud_icons')else(94,80,56)if m.get('own_source_portrait')else(91,80,56)if m.get('own_menu_presentation')else(85,80,52));self.assertEqual(len(a['preserved_actions']),54);self.assertEqual(len(set(a['canonical_package_sha256'])-OVERLAYS),158)
         for n,h in a['canonical_package_sha256'].items():
             if n not in OVERLAYS:self.assertEqual(sha(self.package/n),h,n)
         for slot,row in prior['animations'].items():self.assertEqual(m['animations'][slot],row);self.assertEqual(sha(self.package/'animations'/f'{slot}.bin'),row['sha256'])

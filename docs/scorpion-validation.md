@@ -1,5 +1,53 @@
 # Scorpion actual MK4 source replacement validation
 
+## Stock/HUD - reviewed first stage, installation pending
+
+The next bounded layer retains the qualified174-file portrait set below.
+It proposes only stock_icon_0.png, hud.png and stock-hud-source.json, with
+only the manifest overlaid:177 files and all173 old physical files RAW-exact.
+Source8cd/59 Actions/56 native clips, selected mesh/textures/profile, gameplay,
+configuration, README, portraits and audio remain unchanged. No icon is
+installed yet and configured voice mutes remain in place.
+
+The accepted actual-source head render supplies an8x10 CI4 stock icon with
+15 opaque colors and a30x20 player-tinted I4 head/mask HUD emblem. All six
+stock palettes deliberately retain the same original yellow; distinct body
+costumes and an official dragon logo are not claimed. Source/native and
+offline context boards are reviewed in receipt e01ac714 under
+`artifacts/scorpion/stock-hud-20261127/v1`. These are native file dimensions,
+not an assertion about final video/UI pixel size.
+
+The temporary bytearray prototype cc0c2a98 independently derives the exact
+Main/model/reqlist changes. Palette field932 moves internal to external after
+field928; the corresponding CHARACTER dependency is inserted at index52.
+Only seven Main bytes change and its precompiler length stays2000. Pixel
+buffers, exact LUT target/internal-tail edits and six palettes plus array
+produce198632 model bytes (+280), with all other original bytes exact.
+This is a local codec proof, not actual resource compilation or allocation.
+
+The first native draw prototype on qualified portrait ROMe480 passes all72
+stock port/costume/count rows and four ordinary HUD rows. It executes actual
+TagTeam normal branches and the DragonKingHUD hook; native SObj scale is1x.
+The preserved first helper01683e6a/proof f4116c66 rejects only the hide-position
+expectation. Actual compiled instructions cache width30 before the hide hook
+sets the SObj width to zero, retaining x43/y197. Diagnostic34720b57 proves
+that ordering; no production change is needed. Targeted controls3d4da5e9
+then pass hide and previously unexecuted NULL cases, retaining the original
+72+4 positive rows without rerunning them. Combined proof e3fbad7a verifies
+the single expected-X correction and actual logical1x stock8x10/HUD30x20
+dimensions. This remains a temporary-resource/native-draw proof, distinct
+from viewport filtering, actual GPU output and final video pixels.
+First stage152803-684210 passes114.7s, including all six actual177-file
+controls in84.953s with zero skips. It preserves the canonical174 inputs
+and every173 prior physical byte sequence, with97 managed files/80 references.
+Controls cover accepted PNG dimensions/colors/alpha, missing or undeclared
+costume files, rehashed original assets/configuration/runtime, pinned
+historical/review subjects and routine external overrides. Stage includes
+only the three additions and manifest overlay. Atomic installation/canonical
+repeat, actual processed Main/model/reqlist bindings, fresh native/resource/
+heap/boot checks and live UI remain pending. Native draw/GPU and full
+resource-loader boundaries stay explicit.
+
 ## Portrait - qualified offline
 
 The accepted source portrait is installed and qualified as a174-file matched set.

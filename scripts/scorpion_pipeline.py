@@ -54,6 +54,15 @@ def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     if args.install_stage:
         report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
+    if getattr(args,'icon_study',None)or getattr(args,'icon_capture',None)or(PACKAGE/'stock-hud-source.json').exists():
+        from scripts.scorpion.export_icons import export
+        from scripts.scorpion.verify_specials import verify
+        current=verify(PACKAGE);routine=current.get('own_stock_hud_icons',False);study=getattr(args,'icon_study',None);capture=getattr(args,'icon_capture',None)
+        legacy=[getattr(args,n,None)for n in('portrait_study','portrait_capture','menu_study','taunt_study','taunt_voice_proof','special_air_study','air_study','motion_study','dash_study','special_study','blend','grab_runtime','runtime_update_evidence')]
+        if any(legacy)or getattr(args,'runtime_update',[])or(routine and(study is not None or capture is not None)):raise ValueError('Stock/HUD routine export uses canonical source only: PNGs and embedded proof; no overrides')
+        run_dir=ROOT/'artifacts/scorpion/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f');stage=run_dir/'package';report=export(PACKAGE,stage,study=study,capture=capture)
+        if not args.stage_only:install_specials(stage)
+        print(json.dumps(dict(stage=str(stage),installed=not args.stage_only,source_sha256=report['source_sha256'],clips=56)));return
     if getattr(args,'portrait_study',None)or getattr(args,'portrait_capture',None)or(PACKAGE/'portrait-source.json').exists():
         from scripts.scorpion.export_portrait import export
         from scripts.scorpion.verify_specials import verify
@@ -247,6 +256,8 @@ if __name__=='__main__':
     p.add_argument('--menu-study',type=Path,help='Reviewed four-menu first stage; installed routine uses canonical56-clip source only')
     p.add_argument('--portrait-study',type=Path,help='Accepted source/native/CSS portrait study for the first174-file image-only stage')
     p.add_argument('--portrait-capture',type=Path,help='Qualified166-check menu capture for the first portrait stage only')
+    p.add_argument('--icon-study',type=Path,help='Accepted source/native stock/HUD art, exact temporary layout and draw prototype for first177 stage')
+    p.add_argument('--icon-capture',type=Path,help='Qualified175-check portrait capture for the first stock/HUD stage only')
     p.add_argument('--taunt-voice-proof',type=Path,help='Accepted positive voice-handle preflight for first taunt stage only')
     p.add_argument('--special-study',type=Path,help='Reviewed fresh source/motion metadata for complete special staging')
     p.add_argument('--grab-runtime',type=Path,help='Explicit reviewed first-stage grab draft; default routine export reads canonical runtime')

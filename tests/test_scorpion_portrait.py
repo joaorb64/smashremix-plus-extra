@@ -29,7 +29,11 @@ class ScorpionPortraitSourceTests(unittest.TestCase):
 
     def test_complete174_preserves170_raw56_clips59_source_actions(self):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);inputs=json.loads(proof['records']['qualified_inputs']['text'])
-        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(94,80,56));self.assertEqual(set(m['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS)
+        subject=m
+        if m.get('own_stock_hud_icons'):
+            from scripts.scorpion.icon_contract import baseline_subject as icon_subject
+            unused,subject=icon_subject(self.package,m)
+        self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(97,80,56)if m.get('own_stock_hud_icons')else(94,80,56));self.assertEqual(set(subject['matched_outputs'])-set(prior['matched_outputs']),ADDITIONS)
         self.assertEqual(hashlib.sha256(proof['prior_manifest_text'].encode('utf-8')).hexdigest(),BASELINE_MANIFEST)
         self.assertEqual(len(inputs)-1,170)
         for n,h in inputs.items():

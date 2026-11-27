@@ -24,7 +24,10 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
             dst=stage/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
         # A real valid source-only comment change exercises replacement,
         # including the manifest, without inventing fake model/animation data.
-        if manifest.get('own_source_portrait'):
+        if manifest.get('own_stock_hud_icons'):
+            note=json.loads((stage/'stock-hud-source.json').read_text(encoding='utf-8'));note['transaction_fixture_note']='Documentary-only valid stock/HUD transaction control; qualified174 historical subject stays exact'
+            (stage/'stock-hud-source.json').write_text(json.dumps(note,indent=2)+'\n',encoding='utf-8')
+        elif manifest.get('own_source_portrait'):
             note=json.loads((stage/'portrait-source.json').read_text(encoding='utf-8'));note['transaction_fixture_note']='Documentary-only valid portrait transaction replacement control; pinned historical171 remains exact'
             (stage/'portrait-source.json').write_text(json.dumps(note,indent=2)+'\n',encoding='utf-8')
         elif manifest.get('own_menu_presentation'):
