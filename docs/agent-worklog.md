@@ -9,23 +9,21 @@ the parent owns shared notes, review, heavy jobs and commits. Serialize heavy
 jobs with scripts/heavy_resource.py (two threads/below-normal); existing build
 wrappers own their lease and must never be nested. The user runs gameplay.
 
-- `/root/gengar` owns Skellington curled-hill feasibility refinement after
-  Scorpion checkpoint bbaff28. Preserve97canonical files/65originalActions and
-  the working fighter; fresh ignored study only. Fix measured steep-crest foot
-  residual/penetration, review60tick staging/native camera/saved facing and
-  separate prop residency. Source/native/render gates before any installation.
-  See current ENTRANCE_STUDY.md and v2 source572bc96e; canonical9da84acf exact.
-  Parent owns shared notes, heavy jobs, review and commits. No descendants.
-  V3 sourcee94c193c passes65oldActions/97protectedfiles; sourceboot residual
-  2.616e-7m/positive.29987mmclearance with no pelvis shift. All26contacts and
-  52fullsourcePNGs/two encodedGIFs reviewed. Native3502tri/61frame proof passes
-  vertex1.596633/floor-0.831751; actual quantized boot/toptri contact>=-0.901129
-  afterdefaultSize, zero unsupportedvertices. Prop prototype39744positions/
-  620Bcode/4136Bperactor passes, with residentbase/allocation/GPU/TopN/callerstate
-  explicitfutureboundaries. Source-only checkpoint now; working package intact.
-  Separate v4-diagonal author is ready (60degree matched actor+prop turn fading
-  42–54, exact ENTRY60), queued after SubZero native grabportable job. Release
-  optional packed-render hardening only after this v3 checkpoint is saved.
+- `/root/gengar` owns Skellington entrance work. V3 foot/contact/native-buffer
+  technical checkpoint fb36051 is saved (all65Actions/97protectedfiles intact,
+  source/native/packedboot proofs and full52frames/twoGIFs accepted). V4diagonal
+  source6b7f25f7/10408B body and26contacts are preserved; frontprojection shows
+  curl clearly, but its old outward-unfurl direction is superseded.
+  NEW USER STEERING from explicitly-authorized Fix Skellington Entrance Direction
+  task (sender inspected only; no edits/builds/workers): hill must curl FORWARD
+  and disappear DOWN+INWARD, Jack near the top taking1–2forward steps while it
+  curls beneath him (step count tentative). Fresh v5-direction study is now the
+  priority. Preserve v2–v4 and working fighter. Review combinedbody+hill forward
+  motion/disappearance in timedpreviews before installation, retain actualboot/
+  source/native guards and exact ENTRY join. No duplicate character ownership.
+  Native resource binding/allocation/GPU/TopN/callerstate/fractional-clock and
+  both-facing implementation remain explicit future gates; no runtime claim.
+  Parent owns shared notes/heavyjobs/review/commits. No descendants.
 - `/root/mundo` completed Sub-Zero grabs/throws at the checkpoint below and
   immediately continues DrMundo's saved15-clip combat proposal. Preserve the
   classic5295tri body/profile,16oldnative clips/17Actions, all206managed files,
@@ -43,7 +41,7 @@ wrappers own their lease and must never be nested. The user runs gameplay.
 
 ## Latest stable checkpoints
 
-- **Sub-Zero native grabs (checkpoint now):**35clips, prior31/source/body/rig/
+- **Sub-Zero native grabs `651c7ba`:**35clips, prior31/source/body/rig/
   profile/ice/kit exact. Source89a57c3 and all16source+16packed contacts/61source+
   61packed fullframes/eight encodedGIFs reviewed. Capture003155-541397 passes
   70focused checks (20data/50native),38resources/39bindings/Freeze/32tiles/bodyHUD/

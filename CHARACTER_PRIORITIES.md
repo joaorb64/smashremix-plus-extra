@@ -85,6 +85,12 @@ The user likes the character as he is. Preserve what is working.
   resource binding, display integration and camera staging remain subsequent
   gates. A diagonal option is being studied separately. See
   [entrance study and previews](extra_characters/Skellington/ENTRANCE_STUDY.md).
+  Latest user feedback (forwarded November26): the study is getting close,
+  but the hill curls backwards. Make it curl **forward** and disappear **down
+  and inward**. Tentative staging: Jack begins near the top and takes one or
+  two forward steps as the hill curls beneath him. Step count remains tentative.
+  Review forward walking, curl and disappearance together in timed previews
+  before any installation. Preserve the working fighter and all earlier studies.
 - [x] **Check the current voice source.** The recorded attack, hurt, and KO
   clips are from *Kingdom Hearts* on PS2. The "Jack Skellington!" name call is
   synthetic Windows speech using Microsoft Mark. These are the sources recorded
