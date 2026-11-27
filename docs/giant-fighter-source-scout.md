@@ -3,6 +3,15 @@
 November 26, 2026. Queue addition and initial online source research only.
 No archives have been acquired, imported, visually accepted or built in this pass.
 
+November 27 acquisition check: both Godzilla pages remain readable, but ordinary
+direct requests for their listed ZIP downloads return HTTP403. No archive bytes,
+source meshes or textures were acquired. The exact links, response errors and
+elapsed times are preserved in ignored
+`artifacts/giants/source-candidates-20261127/acquisition.json`. This is a source-
+acquisition blocker for these two candidates, with no substitute body implied.
+Normal browser acquisition or another traceable source remains to investigate
+when this entry reaches a worker. The earlier fighter passes continue meanwhile.
+
 ## User direction
 
 Append Godzilla, Gyarados, Dragonite and T. rex in that order. All four are
