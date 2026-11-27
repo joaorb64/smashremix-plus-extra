@@ -27,8 +27,14 @@ The user runs the emulator; offline evidence does not establish live gameplay.
   Previews are shown; the art option is tentative. Next: separate native prop
   resource, actor buffers, display/TopN/state preservation, timing and cleanup.
   Preserve the menu Entry binding and current working fighter. No descendants.
-- `/root/mundo` has finished classic DrMundo's fifteen-clip combat pass and is
-  ready for the Scorpion dash/major-motion slot after the parent's checkpoint.
+- `/root/mundo` now owns Scorpion's complete source/export set after Mundo
+  checkpointf714168. Next: bounded DashAttack C0 elbow/palm, preserving native
+  physics and decoding original659 TransN carry/joint order before authoring.
+  C0 and TurnRun use0x40000000 TransN; never merely OR that bit onto an ordinary
+ 26-pointer clip. Compare actual inherited/owned major-motion endpoints next,
+  then coherent motion/presentation passes. Keep authentic MK4 body/profile/
+  voice and all32 earlier clips/kit/grabs exact. No descendants or heavy launches.
+- DrMundo's combat set is released/frozen atf714168.
   Installed223 files/31 native clips/32 Actions preserve the5295-triangle body,
   profile, all16 original clips,159-bank,214 routes, shield and11 hurtboxes.
   Source69691e47 and strict stage011807-186907 pass; V1 hurt/V2 two-key parity
@@ -54,7 +60,7 @@ The user runs the emulator; offline evidence does not establish live gameplay.
 
 ## Latest stable checkpoints
 
-- **Mundo combat capture013326-685563:**31 owned clips/32 source Actions,
+- **Mundo combat `f714168`, capture013326-685563:**31 owned clips/32 source Actions,
   all original16/body/profile/runtime preserved. Full281-frame/fifteen-GIF and
   source/packed contact review pass. All65 unique checks,194 resources/214 routes,
   native51488-byte heap/boot/CRC pass on ROM1906dea2 (fighter4D,

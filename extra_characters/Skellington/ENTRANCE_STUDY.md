@@ -44,9 +44,9 @@ distinguished from animated material rotation. V6 contacts and full timed source
 motion were reviewed; decoded body-plus-prop movie review remains pending. The compact initial
 coil is smaller than the earlier iconic spiral. A separate `v7-fuller-option`
 preparation explores a larger background coil without changing the accepted
-walking shoulder or body; its author and 29 source contacts pass, with full timed
-and native/packed review still pending. No version is
-installed or selected as the final staging.
+walking shoulder or body. V7 now passes full source and decoded-native movie
+review as described below. It is the reversible first integration candidate,
+with art/gameplay acceptance still separate. No version is installed.
 
 ### Reviewed source checkpoint through v6
 
@@ -153,8 +153,17 @@ body and **132 real native prop triangles** drive the preview; source shape keys
 are removed in preview memory. Body matrix error is **1.014e-6**, actual body
 vertex error **0.0003996 native**, actual prop vertex error **0.00005286 native**,
 and repeated-order error is zero. This establishes matched native geometry
-contacts, not GPU/gameplay rendering. The complete decoded-native timed movies
-remain pending at this checkpoint.
+contacts, not GPU/gameplay rendering. All **63 complete decoded-native PNGs**
+and the actual encoded frames of all three native GIFs have now been reviewed;
+the combined forward steps, forward curl, downward/inward withdrawal and endpoint
+are clean. The contact manifest is preserved separately in `packed-contacts`;
+the complete movies use only `packed-review/preview.json` and its image hashes.
+
+| Actual packed body + prop study | Preview |
+| --- | --- |
+| Camera-facing reference | [Native GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front-native.gif) |
+| Profile reference | [Native GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-side-native.gif) |
+| Angled reference | [Native GIF](../../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-three-quarter-native.gif) |
 
 An independent package-owned runtime/resource implementation is being prepared
 using this qualified source option. It must keep the prop in its own explicitly
