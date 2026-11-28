@@ -9,6 +9,18 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Zangief's original five tilts now have fully reviewed packed movies for
+[high palm](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-f-high-native.gif),
+[forward palm](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-f-native.gif),
+[low palm](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-f-low-native.gif),
+[rising palms](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-u-native.gif)
+and [crouched strike](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-d-native.gif).
+Root and worker reviewed all21 complete boards:166 source/166 packed RAW poses,
+306 actual decoded frames and35 packed front poses. The ten source/native GIFs
+use ordinary terminal samples, without an added hold. Sourcee416613b retains
+old12 Actions/all5 new BINs and passes unchanged649-quarter geometry. These
+remain uninstalled pending matched source/export and compiled contact checks.
+
 Rodman's revised original-photo body has new
 [pass](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_pass_ground-three-quarter.gif)
 and [dunk](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_dunk_ground-three-quarter.gif)

@@ -1,5 +1,8 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/zangief/render_tilts_source.py text eol=lf
+scripts/zangief/render_tilts_packed.py text eol=lf
+scripts/zangief/assemble_tilts.py text eol=lf
 scripts/cu_chulainn/audit_hurley_source.py text eol=lf
 scripts/cu_chulainn/hurley_hurt.py text eol=lf
 scripts/cu_chulainn/measure_hurley_codec.py text eol=lf

@@ -1,5 +1,16 @@
 # Zangief signatures and acquired-mesh refinement
 
+The full V2 source/packed visual review is accepted for native ground-kit
+integration. Actual render stages pass45.8s/163.6s/42.7s and seal all367 RAW
+images in receiptb148f97d. Encoding passes10.9s, creating ten GIFs without extra
+terminal holds. Both reviewers inspected all21 complete boards:166 source+
+166 packed RAW frames,306 actual decoded frames and35 packed front contacts.
+Root acceptance is `tilt-source-v2/root-full-tilt-visual-review-v1.json`;
+independent worker review is `worker-full-tilt-review-v1.json`. Fixed boots,
+connected selected-source body, distinct palm paths and exact neutral/crouch
+joins pass this offline review. Current33 files stay untouched; matched native
+events/installation and fresh compiled contact/interrupt qualification follow.
+
 The V2 fractional-source correction now passes the unchanged strict649 audit
 (87.1s): all7,139 regions/ten joins, total1.286331/motion1.168688, floor-1.317439,
 all17 Actions and installed33 files exact. Source `e416613b`/author `8697777a`
