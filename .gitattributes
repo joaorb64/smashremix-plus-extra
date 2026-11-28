@@ -590,3 +590,25 @@ scripts/gyarados/preview_local_cache_lod.py text eol=lf
 scripts/gyarados/emit_periodic_face_passes.py text eol=lf
 scripts/gyarados/inspect_periodic_face_passes.py text eol=lf
 docs/gyarados-emitted-tile-study.md text eol=lf
+
+# Preserve guarded Zangief complete51 source/public preparation bytes.
+scripts/zangief/audit_punches_v2.py text eol=lf
+scripts/zangief/export_punch_kit.py text eol=lf
+scripts/zangief/inspect_punch_match_v4.py text eol=lf
+scripts/zangief/probe_jab_reference.py text eol=lf
+scripts/zangief/probe_punch_contacts.py text eol=lf
+scripts/zangief/probe_punch_playback.py text eol=lf
+scripts/zangief/probe_tilt_finish_v2.py text eol=lf
+scripts/zangief/punch_build.py text eol=lf
+scripts/zangief/punch_captured.py text eol=lf
+scripts/zangief/punch_contract.py text eol=lf
+scripts/zangief/punch_data_checks.py text eol=lf
+scripts/zangief/punch_moves.py text eol=lf
+scripts/zangief/punch_native_checks.py text eol=lf
+scripts/zangief/punch_native_loops.py text eol=lf
+scripts/zangief/punch_public_contract.py text eol=lf
+scripts/zangief/stage_punch_kit.py text eol=lf
+scripts/zangief/tilt_audit_support.py text eol=lf
+scripts/zangief/tilt_seed.py text eol=lf
+scripts/zangief/verify_punch_build.py text eol=lf
+scripts/zangief/verify_punch_heap.py text eol=lf

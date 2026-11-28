@@ -16,6 +16,17 @@
 
 ## Active handoff
 
+Zangief future51/public31 preparation checkpoint cd2a4b7e freezes199 helpers/
+58 inputs/current43; all7 MATCHED51 source/export/native helpers unchanged.
+Future31=9data22native retains all26 old IDs, full25 resources visible, actual
+23 clips/51 inputs, native98 heap/boot and actual parent-wrapper0 qualification.
+Only two old test bodies have proposed bounded cardinality/contract branches;
+other behavior/signatures remain exact. Three proposed entrypoint/context copies
+are ignored and UNAPPLIED; all five source/native/firstproof/install/repeat pins
+remain None. Proposed current43 data7 passes3.0s with zero skips. No new source
+export/native/build/install or full51 qualification is claimed. Worker2 is
+refilled on Cu V5 production candidate copies; live113 remains frozen.
+
 Gyarados material/neutral-fit preparation checkpoint preserves actual V1
 64-tile packet11af44ad and negative emitted-source seam963cef0a/outer witness
 3fe20841. Neighbor-source paired8+8 RGBV2 readiness573b1e29 remains unexecuted;
