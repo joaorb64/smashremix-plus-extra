@@ -16,6 +16,18 @@
 
 ## Active handoff
 
+November 28, 16:11 UTC: Sub129 retry remains ACTIVE in capture152546-497080.
+Actual closed success logs now contain95 focused,6 movement,8 air,4 taunt,
+4 UI-data,3 fresh UI-native and6 menu-data cases. Air passed1202.300s, taunt
+323.047s and fresh UI5.071s, including native72 stock constructors/NULL2.
+Menu-native3 is running: resource/parameter case1 passed, full695 body clocks
+case2 is active. Heap/Freeze/boot and actual wrapper exit remain pending.
+Do not call the assembled ROM qualified or launch another heavy job. Detached
+monitor26972/public wrapper26284/helper19968 still own the same sole lease;
+final read-only reviewer92c8a185/e397fac3 requires actual exit0/all129 closure.
+Both workers continue: worker1 Zangief51 matched punch integration after Gya
+packet readiness17e9e6ee; worker2 Godzilla visibility/Dragonite fit preparation.
+
 November 28, 16:00 UTC: Godzilla's read-only source600 cache plan ef20d80c
 is checkpointed with executed helperc3e019de. Root verifies all600 faces once,
 64 contexts,156 retained loads, cache32/retained23/scratch9 unchanged. This
