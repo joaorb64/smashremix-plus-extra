@@ -401,9 +401,11 @@ may proceed in parallel while heavy programs take turns.
   [Heisei Godzilla](https://models.spriters-resource.com/playstation_3/godzilla/asset/331412/)
   and [Mechagodzilla II](https://models.spriters-resource.com/playstation_3/godzilla/asset/331418/)
   from *Godzilla* on PS3. These are source leads, not a user-selected film era.
-- Current pass: supplied archive preserved, hashed and inspected; source-view
-  preparation is recorded in [source notes](docs/giant-fighter-source-scout.md).
-  Native donor, giant fit and matched functional first pass remain queued.
+- Current pass: supplied archive preserved, hashed and inspected. Corrected
+  Z-up front/side review and complete32-joint source-rig reconstruction now pass,
+  retaining all600 triangles/original UVs/normals/diffuse. Editable scene846b1624
+  and exact source hashes are recorded in [source notes](docs/giant-fighter-source-scout.md).
+  Native donor fitting, giant scale and matched functional first pass remain queued.
 
 ### Gyarados
 

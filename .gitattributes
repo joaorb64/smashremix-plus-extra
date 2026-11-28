@@ -1,5 +1,8 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/godzilla/import_source.py text eol=lf
+scripts/giants/inspect_static_sources.py text eol=lf
+scripts/giants/render_supplied_source.py text eol=lf
 tests/test_subzero_air.py text eol=lf
 tests/test_subzero_air_runtime.py text eol=lf
 tests/test_subzero_attacks.py text eol=lf

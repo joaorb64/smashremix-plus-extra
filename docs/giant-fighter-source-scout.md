@@ -2,6 +2,19 @@
 
 ## Supplied sources now available
 
+Godzilla's corrected Z-up source-rig import now passes (24.9s): all600 original
+triangles/1,094 source vertices, original diffuse/UVs/normals and32 source joints
+are retained. Scene `846b1624` is self-contained; the actual inverse-bind residual
+is .00001526 and evaluated rest-vertex error .000008741 source units. The original
+DAE/texture hashes remain exact. Root inspected corrected front/side views; the
+earlier accidental top view is preserved separately. Current evidence is
+`Godzilla/source-rig-v1/source-rig.json` with
+[front](../artifacts/giants/supplied-20261127/Godzilla/source-rig-v1/negative-Y.png)
+and [side](../artifacts/giants/supplied-20261127/Godzilla/source-rig-v1/positive-X.png).
+Native donor fitting, giant scale, inherited-animation compatibility and the
+functional fighter remain pending under worker2's ownership. No source Game
+motions were supplied or invented by this import.
+
 The user supplied four archives after the initial download scout. Their selected
 sources supersede the earlier unselected candidates below. Originals, extracted
 members, inventories and previews are preserved under
@@ -9,7 +22,7 @@ members, inventories and previews are preserved under
 
 | Fighter | Supplied source | Actual contents and next work |
 | --- | --- | --- |
-| Godzilla | *Godzilla Unleashed: Double Smash*, DS | 600 triangles, original 64px diffuse and 32-joint Collada skin; no motions. Correct the earlier preview's import axes, recover the complete source rig, then fit a native donor. Mechagodzilla needs a separate source and remains the same fighter's skin. |
+| Godzilla | *Godzilla Unleashed: Double Smash*, DS | 600 triangles, original 64px diffuse and 32-joint Collada skin; no motions. Corrected source views and recovered complete source rig now pass; native fitting is next. Mechagodzilla needs a separate source and remains the same fighter's skin. |
 | Gyarados | *Pokémon X/Y*, 3DS | Ordinary male/female each have 5,598 triangles and 40 deform joints; Mega is separate at 9,432/51. Normal/shiny textures and source files are preserved; no attack clips. Ordinary-male source views were inspected. Native serpentine rig/fit comes next. |
 | Dragonite | *Super Smash Bros. for Wii U*, stage model | 1,554 triangles, 24-joint skin and original 512px diffuse; OBJ/FBX/DAE/SMD and MS3D supplied, no motion clips. Source front/side views are prepared; retain the DAE scene/units caveat and inspect the native fit separately. |
 | T. rex | *Xbox 360 Avatar Marketplace*, Mech Alpha T-Rex Rideable Prop | Source body/UVs/textures and three guns retained. Reversible editable study adds two shoulder rotary cannons, for five mounts/2,526 triangles. Only the detached pickup star and two baked bullets are omitted from that copy. Native rig/giant fit and firing mechanics remain pending. |
