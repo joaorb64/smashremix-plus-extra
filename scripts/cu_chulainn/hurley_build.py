@@ -41,7 +41,7 @@ def run(args):
     env=dict(os.environ,PYTHONUNBUFFERED='1',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
     build=dict(character='CuChulainn',started_utc=started.isoformat(),snapshot_utc=datetime.now(timezone.utc).isoformat(),**record,
         source_manifest_sha256=C.sha(PACKAGE/'source-manifest.json'),package_source_hashes=record['source42_RAW'],
-        signature_spear_chariot='implemented_offline_gameplay_unverified',status='reviewed_hurley42_snapshot_checks_pending',live_gameplay_verified=False)
+        signature_spear_chariot='implemented_offline_gameplay_unverified',status='reviewed_hurley42_snapshot_checks_pending')
     def save():(folder/'build.json').write_bytes(C.encode(build))
     def step(name,command,timeout=900):
         B.assert_frozen(PACKAGE,folder,record);print('Cu matched42 '+name+' start '+datetime.now(timezone.utc).isoformat(),flush=True)

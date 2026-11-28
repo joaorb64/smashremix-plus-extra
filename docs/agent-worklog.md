@@ -17,8 +17,8 @@
 ## Active handoff
 
 November28,19:03UTC: Mises final879 actual codec playback PASSED580.6s,
-all879 rows/seven final clips, proof4598d6bb. Physical-guard aggregate remains
-false from the retained old-volume normal-fit predecessor; candidate body1267
+all879 rows/seven final clips, proof4598d6bb. The codec report deliberately leaves broader physical acceptance false;
+candidate body1267
 and DTilt145 are separate positive proofs, not relabeled original acceptance.
 No install/new File claim. Godzilla actual constructor V1 failed0.8s at native
 PC800092A8 reading unmapped8003DD74; all executed inputs/helpers preserved.
@@ -28,9 +28,12 @@ finishing Cu production42; worker2 finishes Achilles production adapters then
 owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
 
 Cu production readiness70934e15 was reviewed with all102 dependency hashes
-exact. Full42 transactional install, complete35 predecessor backup, actual
-installed canonical source27/native16 repeat and public35/File19/native98 heap/
-boot path are prepared, not yet executed. Original29 IDs/14 native methods and
+exact. Full42 transactional install passed1.5s with complete original35 backup;
+actual installed canonical source27/native16 repeat passed19.3s, outer receipt
+DEA03248. Public35 V1 exited1 at3.6s before unit due to duplicate false
+live_gameplay_verified keyword while constructing build metadata. Original
+helper/capture preserved; V2 removes only that redundant keyword. No native
+checks ran; fresh public35/File19/native98 heap/boot remains required. Original29 IDs/14 native methods and
 six new captured-native methods remain present; no actual compiled acceptance.
 
 R V5 source44f5/authorD946 passed36.2s; full524 proofFB30 passed27.3s with
