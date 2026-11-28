@@ -16,6 +16,18 @@
 
 ## Active handoff
 
+November28,06:12UTC critical Sub note: motions-runtime really PASSED6/OK, but
+its first test's Pillow warning interrupts the verbose header before standalone
+`ok`. The frozen build/finalizerV4 inline regex sees5/6. Air5 is currently active
+after1..4PASS. Do not mutate97 helpers/88 inputs or raw logs while it runs; let
+every native/UI/heap/boot step finish. Worker2 is preparing ARTIFACT-only ordered-
+success parser controls and receipt recovery for the expected final metadata
+failure. Preserve the nonzero public run, original build.json and all raw logs;
+never call it exit0 or replay the whole capture to repair log accounting. Actual
+gates still require120 distinct successes. If successful receipt recovery seals
+the unchanged97/88 capture, root will port the tested parser into the FUTURE
+build path separately. V4 must not be run blindly on this warning-interrupted log.
+
 November28,06:07UTC: Sub freshUI120 wrapper28356 is still the SOLE heavy job.
 All95 focused and6 native motion checks PASS; air case3/8 is executing. No
 qualification yet. Next use receipt-only finalizerV4 once after actual complete
