@@ -69,9 +69,17 @@ class RodmanCompiledTests(unittest.TestCase):
         if cls.native_initial!=cls.rom.word(cls.labels['Character.initial_script.table']+7*4):
             raise AssertionError('Rodman initial tail differs from the actual captured Captain initializer')
         snapshot=CONFIG.rom.parent/'source-inputs';cls.package=snapshot if snapshot.is_dir() else ROOT/'extra_characters/Rodman'
+        if capture.get('own_physical_kit')and not snapshot.is_dir():
+            raise AssertionError('Current kit capture requires actual source-inputs; no current-package fallback')
         cls.manifest=json.loads((cls.package/'source-manifest.json').read_text())
         if hashlib.sha256((cls.package/'source-manifest.json').read_bytes()).hexdigest()!=capture['source_manifest_sha256']:
             raise AssertionError('Captured Rodman source/export identity differs')
+        if cls.manifest.get('own_physical_kit'):
+            if not snapshot.is_dir():raise AssertionError('Current kit cannot present current files as a missing captured source set')
+            from scripts.rodman.kit_contract import guard
+            records,actual=guard(snapshot) # physical62 remains the tested subject
+            if actual!=cls.manifest:raise AssertionError('Captured current kit differs from its guarded62 inputs')
+            cls.qualified54_provenance=json.loads(records['old_manifest_RAW'])
         profile=json.loads((cls.package/'profile.json').read_text());main=(cls.package/'main.bin').read_bytes()
         cls.attributes=main[profile['engine']['attribute_offset']:profile['engine']['attribute_offset']+0x348]
         cls.max_jumps=struct.unpack_from('>I',cls.attributes,0x64)[0]

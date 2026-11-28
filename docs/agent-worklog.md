@@ -16,6 +16,25 @@
 
 ## Active handoff
 
+November28: fc6155a saves installedRodman62; checkout-filtered staged62 and
+three executednative helpers match physicalRAW exactly (fa281a68). Fresh34
+readinessa5832e2e seals43 helpers and actual15data/19native method inventory.
+Root reviewed/promoted support plus two current62-first setup adapters; all22
+old test method bodies are AST-identical, with mandatory captured source-inputs.
+Standard build-rodman.ps1 -SkipExport is next after Subsourcecontacts71667;
+wrapper already owns the lease, so do not nest it. Receipt-only finalizerbc2
+remains unexecuted until every fresh gate passes. Worker1 prepares Z715 audit.
+Sub strictmenu13089 PASS224.1s/19d6a0d6/audit70b4a766:2689q/29579regions/
+79joins, motion.632919/eval1.244296/skin.0001742/fixed.125/floorcarry0; all33/
+87/source07b/fivenative exact. Source front55+side55 contacts71667 is soleheavy
+job. UI rootselectedthree-quarter5510d80c is pinned; own SObj driver/prototype
+remains unexecuted, native_draw stays pending. Worker2 keeps both paths moving.
+Mundo all16 RAW/actualdecoded boards plus22 nativefront contacts are accepted
+9c81542e; encoder5083e759/fullrender077035c6, all800sideRAW+22front exact.
+Prepared native1032-body capturer39873c8f requires90 exact helpers; unexecuted.
+Actual screen/camera/world/GPU/audio/live remain subsequent gates. No menu261
+install or current compiledFile qualification claimed.
+
 November28: Rodman62 installed/reproduced: first337d98e0/export000838/six
 controls zero skips; installrepeat2439 PASS12.9s/steps6d3efd73/portable5fabf085,
 repeat001232. Allfirst/current/repeat62RAW/50protected/54backup/24helpers exact.

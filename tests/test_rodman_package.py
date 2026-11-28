@@ -19,6 +19,12 @@ class RodmanPackageTests(unittest.TestCase):
         cls.profile=json.loads((PACKAGE/'profile.json').read_text())
         cls.main=(PACKAGE/'main.bin').read_bytes()
         cls.model=(PACKAGE/'character.bin').read_bytes()
+        current=json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))
+        if current.get('own_physical_kit'):
+            from scripts.rodman.kit_contract import guard
+            records,actual=guard(PACKAGE) # validate real current62 before history
+            if actual!=current:raise AssertionError('Current kit manifest differs from its actual62 physical guard')
+            cls.qualified54_provenance=json.loads(records['old_manifest_RAW'])
 
     def test_relocations_and_external_dependency_counts_match_configured_pair(self):
         for name,data in (('main',self.main),('character',self.model)):

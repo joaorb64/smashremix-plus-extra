@@ -20,6 +20,9 @@ def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
+    if (ROOT/'extra_characters/Rodman/kit-source.json').is_file():
+        from scripts.rodman.kit_build import run as kit_build
+        return kit_build()
     parser=argparse.ArgumentParser();parser.add_argument('--skip-export',action='store_true')
     args=parser.parse_args()
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
