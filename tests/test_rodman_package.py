@@ -20,7 +20,13 @@ class RodmanPackageTests(unittest.TestCase):
         cls.main=(PACKAGE/'main.bin').read_bytes()
         cls.model=(PACKAGE/'character.bin').read_bytes()
         current=json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))
-        if current.get('own_photo_visual_layer'):
+        if current.get('own_regular_A_tilts'):
+            from scripts.rodman.tilt_public_adapters import guard
+            _,actual=guard(PACKAGE)
+            if actual!=current:raise AssertionError('Current tilt69 manifest differs from all actual physical inputs')
+            records=json.loads((PACKAGE/'kit-source.json').read_bytes())
+            cls.qualified54_provenance=json.loads(records['old_manifest_RAW'])
+        elif current.get('own_photo_visual_layer'):
             from scripts.rodman.visual_contract import guard
             visual,actual=guard(PACKAGE)
             if actual!=current:raise AssertionError('Current visual manifest differs from its actual63 physical guard')

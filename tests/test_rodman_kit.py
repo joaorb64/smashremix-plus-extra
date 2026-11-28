@@ -15,9 +15,18 @@ class RodmanKitDataTests(unittest.TestCase):
         if PACKAGE is None:raise AssertionError('First-stage package must be explicitly supplied; no skipped positive gate')
         current=json.loads((PACKAGE/'source-manifest.json').read_bytes())
         cls.visual=None
+        cls.tilts=None
         cls.active_guard=staticmethod(guard)
         cls.active_select=staticmethod(select_source)
-        if current.get('own_photo_visual_layer'):
+        if current.get('own_regular_A_tilts'):
+            from scripts.rodman import tilt_public_adapters as adapter
+            cls.tilts,cls.manifest=adapter.guard(PACKAGE)
+            cls.visual=json.loads((PACKAGE/'visual-source.json').read_bytes())
+            cls.records=json.loads((PACKAGE/'kit-source.json').read_bytes())
+            cls.active_records=cls.tilts
+            cls.active_guard=staticmethod(adapter.guard)
+            cls.active_select=staticmethod(adapter.select_source)
+        elif current.get('own_photo_visual_layer'):
             from scripts.rodman import visual_contract
             cls.visual,cls.manifest=visual_contract.guard(PACKAGE)
             cls.records=json.loads((PACKAGE/'kit-source.json').read_bytes())
@@ -31,7 +40,9 @@ class RodmanKitDataTests(unittest.TestCase):
     def mutate(self,callback,pattern):
         with tempfile.TemporaryDirectory(prefix='rodman-kit-corruption-')as folder:
             package=Path(folder)/'package';shutil.copytree(PACKAGE,package);callback(package)
-            if self.visual:
+            if self.tilts:
+                pattern='(protected59|source|Source|history|binding|manifest|proof|receipt|No such|Complete69|Actual|actual|Immutable)'
+            elif self.visual:
                 pattern='(protected predecessor RAW|Matched source/model/clip/ball|twenty-one-Action|immutable reviewed proof|protected qualified input|matched63|No such|source|binding|manifest|proof)'
             with self.assertRaisesRegex((ValueError,FileNotFoundError),pattern):self.active_guard(package)
 
@@ -42,7 +53,11 @@ class RodmanKitDataTests(unittest.TestCase):
 
     def test_complete62_preserves_exact54_history_all50_physical_inputs_and12_clips(self):
         actual=inventory(PACKAGE);self.assertEqual(len(ADDITIONS),8);self.assertEqual(len(OVERLAYS),4)
-        if self.visual:
+        if self.tilts:
+            from scripts.rodman.tilt_public_adapters import verify_complete69
+            verify_complete69(self,PACKAGE,self.tilts)
+            historical=self.visual['predecessor62_RAW']
+        elif self.visual:
             from scripts.rodman.visual_contract import OVERLAYS as visual_overlays
             self.assertEqual(len(actual),63)
             self.assertEqual(set(actual),set(self.visual['predecessor62_RAW'])|{'visual-source.json'})
@@ -57,7 +72,7 @@ class RodmanKitDataTests(unittest.TestCase):
             historical=actual
         for name,h in self.records['baseline54_RAW'].items():
             if name not in OVERLAYS:self.assertEqual(historical[name],h,name)
-        self.assertEqual(len(self.manifest['animations']),12)
+        self.assertEqual(len(self.manifest['animations']),16 if self.tilts else 12)
         proof={n:json.loads(raw)for n,raw in self.records['proofs'].items()}
         self.assertEqual(len(proof['author']['preserved_actions']),8);self.assertEqual(len(proof['author']['new_actions']),5)
         self.assertEqual(proof['audit']['quarter_rows'],637);self.assertEqual(proof['audit']['hurt_rows_count'],7007)

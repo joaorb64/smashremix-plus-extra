@@ -74,7 +74,14 @@ class RodmanCompiledTests(unittest.TestCase):
         cls.manifest=json.loads((cls.package/'source-manifest.json').read_text())
         if hashlib.sha256((cls.package/'source-manifest.json').read_bytes()).hexdigest()!=capture['source_manifest_sha256']:
             raise AssertionError('Captured Rodman source/export identity differs')
-        if cls.manifest.get('own_photo_visual_layer'):
+        if cls.manifest.get('own_regular_A_tilts'):
+            if not snapshot.is_dir():raise AssertionError('Current tilt capture requires every69 actual source input')
+            from scripts.rodman.tilt_public_adapters import guard
+            _,actual=guard(snapshot)
+            if actual!=cls.manifest:raise AssertionError('Captured actual69 manifest differs from guarded source25 inputs')
+            records=json.loads((snapshot/'kit-source.json').read_bytes())
+            cls.qualified54_provenance=json.loads(records['old_manifest_RAW'])
+        elif cls.manifest.get('own_photo_visual_layer'):
             if not snapshot.is_dir():raise AssertionError('Current visual capture requires its actual63 source inputs')
             from scripts.rodman.visual_contract import guard
             visual,actual=guard(snapshot)

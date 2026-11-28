@@ -20,6 +20,9 @@ def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
+    if (ROOT/'extra_characters/Rodman/tilt-source.json').is_file():
+        from scripts.rodman.tilt_build import run as tilt_build
+        return tilt_build()
     if (ROOT/'extra_characters/Rodman/kit-source.json').is_file():
         from scripts.rodman.kit_build import run as kit_build
         return kit_build()

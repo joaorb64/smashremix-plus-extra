@@ -97,3 +97,55 @@ packed phases, shoulder seating, feet and ordinary finite endpoints agree.
 The upright fixed-foot acting remains restrained and user likeness acceptance
 is pending. Actual native input/contact/resource, matched69 reproduction,
 fresh compiled File19/heap/boot and GPU/gameplay remain separate gates.
+
+The unexecuted matched69 preparation uses four new clips plus `tilt_data.asm`
+and `tilt-source.json`, with only source/bindings/main/source-manifest overlays;
+all59 other qualified63 inputs are protected. Its source25/native16 exporter
+uses the actual V5 scene and the saved branch convention, checks the old21
+Actions, all12 clips, photographed model, basketball and original moves RAW,
+and regenerates a complete69 package on a later canonical-only repeat. The
+first source export, complete native result and first69 proof pins remain
+unset until those actual runs are reviewed. The source-only preflight passed
+in1.97 seconds and rejected altered quarter contacts, old63 history, new clip
+identity and missing source/native receipts. It did not run Blender or MIPS.
+
+New contact commands use the actual96 hand-surface rows: right engine16 and
+left10, source windows10..14 for the three30-tick reaches and14..20 for the
+40-tick overhead take. Default Size1.05 is applied once to measured radii and
+center rounding, then four native units of padding are added. The proposed
+ordinary NONE/group0 defaults are7 forward damage with60/45/30-degree angles,
+base28/scaling70, and8 upward damage at85 degrees, base35/scaling70. These are
+reversible original tuning choices; inherited kick damage/timing are not reused.
+
+The new local prospective gates are drafts awaiting the coordinator's lane:
+12 actual constructors,48 fresh/held/wrong-mask native selector rows,392 full
+body/parser poses,36 finite recoveries,144 hand/Size/native-point rows and78
+real victim hit/miss/sweep/overlapping-pair controls. Original six shared action
+rows, callbacks, staling IDs, inputs and the existing Rodman hook are retained.
+Native selectors were read directly at8014F8C0/8014FB1C, calling constructors
+8014F760/8014FA50. Same-source resource/DObj construction, decoded world caches,
+stock-kind0 one-unit hurtbox, controlled collision positions, fresh stale input
+and verified original AV device calls are explicit fixture services. No actual
+new native, compiled69 resource, heap, boot, GPU or gameplay result is claimed.
+
+Production adapters are prepared separately and remain unexecuted. The actual69
+reader retains all19 Files and checks the twelve original plus six new state
+rows:16 unique native clips,18 parameter bindings because the two intermediate
+forward angles share the reviewed high/low takes. No63-file projection or old
+source guard is used for a69 subject. All34 existing case IDs remain; the13
+signature-native method bodies remain exact, and the old six-case kit player
+uses the actual19-resource context. Six additional captured methods require
+the real new Files/events, hand/Size/victim results, empty-hand draw delegation,
+existing hook guards and native ground physics/map/Fall transitions. Their
+expected row receipts are12/476/144/78/84/24, not six placeholder successes.
+
+The existing pipeline/public builder branches require the first actual69 proof,
+external first-stage report, full63 backup and a later installed-canonical69
+repeat. A public snapshot copies all69 scene/image/support inputs and freezes
+the actual helpers at launch. All40 unique cases (15 data/25 native), actual19
+resources, native98-fighter animation allocation and boot must pass before
+qualification/latest. The appender regenerates `src/Character.asm`, so the
+dependency archive freezes its canonical source template instead. No current
+Cu103 helper was changed. The production preflight is source-only; actual
+first export, native proof, staging/install/repetition and public qualification
+are pending, with all adoption pins unset.

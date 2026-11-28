@@ -21,6 +21,9 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    if getattr(args,'tilt_install_staged',None)is not None or(PACKAGE/'tilt-source.json').is_file():
+        from scripts.rodman.tilt_pipeline import run as tilt_run
+        return tilt_run(args)
     if (PACKAGE/'visual-source.json').is_file():
         from scripts.rodman.visual_pipeline import run as visual_run
         return visual_run(args)
@@ -93,4 +96,7 @@ if __name__=='__main__':
     p.add_argument('--kit-study',type=Path,help='Explicit reviewed first kit study; requires --kit-native-proof and --stage-only')
     p.add_argument('--kit-native-proof',type=Path,help='Exact completed/reviewed prospective native proof for first kit stage only')
     p.add_argument('--stage-only',action='store_true',help='Export the reviewed kit into a fresh ignored stage without installation')
+    p.add_argument('--tilt-install-staged',type=Path,help='Explicit actual reviewed complete69 first stage; fail closed until native/source pins exist')
+    p.add_argument('--tilt-backup63',type=Path,help='Complete original63 physical backup for matched69 transition/repeat')
+    p.add_argument('--result-output',type=Path,help='External owned pipeline receipt; never a canonical input')
     run(p.parse_args())

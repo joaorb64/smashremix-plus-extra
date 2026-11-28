@@ -36,7 +36,11 @@ class FreshCompiledKitTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if CONFIG is None:raise RuntimeError('Explicit actual new62 capture required; no skips/fallback')
-        cls.context=CapturedKit(CONFIG.capture);cls.player=FreshKitPlayer(cls.context);cls.labels=cls.context.labels
+        if (Path(CONFIG.capture)/'source-inputs/tilt-source.json').is_file():
+            from scripts.rodman.tilt_compiled import CapturedTilts
+            cls.context=CapturedTilts(CONFIG.capture)
+        else:cls.context=CapturedKit(CONFIG.capture)
+        cls.player=FreshKitPlayer(cls.context);cls.labels=cls.context.labels
         cls.proofs={k:json.loads(v)for k,v in cls.context.records['proofs'].items()}
         cls.events,cls.spheres=move_data(cls.proofs['author'],cls.proofs['audit'])
         cls.tracks={s:decode_tracks(r['binary'],26)for a,r in cls.context.binding_rows.items()for s in(r['slot'],)}
@@ -80,7 +84,7 @@ class FreshCompiledKitTests(unittest.TestCase):
 
     def test_01_actual_tables_defensive_rows_and_preserved_kit(self):
         c=self.context;labels=self.labels
-        self.assertEqual(len(c.resource_rows),15);self.assertEqual(len(c.binding_rows),12)
+        self.assertEqual(len(c.resource_rows),19 if c.source_input_count==69 else 15);self.assertEqual(len(c.binding_rows),12)
         # BASS constants are not symbols. These exact native disabled targets
         # come from primary Character.asm2083/2125, not a nonexistent label.
         for name,disabled in(('jab_3',0x8014F0B4),('rapid_jab',0x8014F65C)):

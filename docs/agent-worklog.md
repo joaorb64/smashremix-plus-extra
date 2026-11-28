@@ -16,6 +16,13 @@
 
 ## Active handoff
 
+Rodman source/native69 preparation checkpoint: actual source25/native16 export
+f7b43115 passed12.3s with all24 exported files verified and current63 unchanged.
+Native actual-source readiness3df88c0d retains119 exact dependencies; prospective
+12ctors/48selectors/392body/36ends/144hand/78victims is pending. Future40 public
+checks retain all34 predecessor IDs and prepare six real new native checks;
+four adoption pins remain None. No69 install/canonical repeat/qualification yet.
+
 Mises preparation checkpoint: future41 public adapters retain all23 old check
 IDs/12 native bodies and prepare29 distinct checks against actual full19 Files.
 All five approval pins remain None; current27 is unchanged. Source-only legacy
