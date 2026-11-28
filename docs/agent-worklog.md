@@ -16,6 +16,18 @@
 
 ## Active handoff
 
+Resumed coordinator: this chat checked the live agent tree and Windows process
+inventory before taking ownership; no former workers or heavy jobs remained.
+Two workers are active, without descendants: worker1 owns Rodman's complete
+source/export set for the requested Hangtime likeness correction; worker2 owns
+Sub-Zero's complete set for menu/head-UI/entrance qualification. Root owns shared
+files, commits, serialized heavy launches and Mundo's installed menu build.
+The prior assignments below are historical. Canonical InputDelay hashes match.
+Mundo's standard `scripts/build-drmundo.ps1 -SkipExport` is running as the sole
+heavy job (session96097); it uses its existing outer resource wrapper. Preserve
+the frozen helpers while it runs. Continue immediately into review/checkpoints
+and the next actionable character passes as worker slots become available.
+
 November28,02:26UTC: separate user-directed Rodman visual source scout only;
 existing coordinator/two workers/heavy job are preserved, no worker spawned.
 User rejects current Hangtime likeness and supplies green-haired/white-red
