@@ -267,6 +267,12 @@ may proceed in parallel while heavy programs take turns.
   taunt and eight air cases. Original menu acting/entrance passes remain active;
   gameplay and GPU acceptance remain manual.
 
+  The installed menu-acting set is now265 physical inputs, including four
+  preserved support files. Canonical-only261-owned-input replay is exact.
+  A complete focused six-taunt-case rerun passes227.012s after correcting three
+  stale assertions to the stronger current guards. Fresh142 public qualification
+  remains pending; earlier failed captures are preserved.
+
 ### Dennis Rodman — NBA Hangtime
 
 - Preserve **NBA Hangtime's Rodman** identity and exaggerated basketball feel.
@@ -309,6 +315,11 @@ may proceed in parallel while heavy programs take turns.
   gameplay review remains pending; the qualified62 ROM above is historical and
   does not contain this revised visual.
 
+  The four-tilt V5 source/524-quarter audit and all324 source/packed frames
+  pass, including both shoulder-seam guards. All18 boards are reviewed,
+  accepting matched69 native preparation only. Canonical63 remains unchanged;
+  source export, actual native combat and a fresh build are pending.
+
 ### Zangief
 
 - Prioritize his iconic wrestling/grappling identity, including the spinning
@@ -338,6 +349,11 @@ may proceed in parallel while heavy programs take turns.
   Manual gameplay, remaining heavyweight kit/balance and presentation remain
   pending; a mechanics build does not finish those passes.
 
+  The later punch V4 raises the chest guard and differentiates the third
+  strike after the first visual pass was rejected. All522 audit samples and
+  316 source/packed frames pass; all25 boards are reviewed. Matched51 source/
+  native preparation is ready, not installed. Current43/17 and SPD/lariat stay exact.
+
 ### Cú Chulainn
 
 - Mythological Irish hero; user spellings included "Cu Chulainn" and
@@ -361,6 +377,14 @@ may proceed in parallel while heavy programs take turns.
   CSS portrait verification pass. See [current evidence](docs/cu-chulainn-validation.md).
   Hurley/reflection, shield/spear A groups, other
   presentation and user-run gameplay remain pending.
+
+  Matched hurley/overhead-spear42 is now reversibly installed with27 editable
+  Actions/16 clips and a full original35 backup. Actual installed canonical
+  source reproduces every42 RAW byte. Full source/packed review and prospective
+  physical/reflection/victim/binding gates pass. Fresh public35 is running;
+  captured19-resource/constructor and initializer gates have passed, with
+  combat/heap/boot still pending. Two failed capture-reader attempts are saved.
+  Shield/further A groups, presentation and manual gameplay remain actionable.
 
 ### Achilles
 
@@ -395,6 +419,12 @@ may proceed in parallel while heavy programs take turns.
   records the archive and provenance. This is a modern mythological-warrior
   interpretation, not a SMITE or Troy game rip.
 
+  Subsequent quiet Idle120/Taunt60 source44, strict722-sample audit and full
+  728-source/packed-frame visual review pass. Actual source export preserves
+  the old41 clips/model; complete86 composition retains all79 protected files.
+  This set is uninstalled: prospective native identity, canonical reproduction
+  and fresh45-resource qualification remain pending.
+
 ### Ludwig von Mises
 
 - Build Ludwig von Mises, the economist. No move-specific notes were supplied.
@@ -413,6 +443,14 @@ may proceed in parallel while heavy programs take turns.
   runtime checks, nine exact resources and boot/CRC pass. Down B, A attacks,
   throws/taunts, likeness/presentation refinement and manual gameplay remain
   pending original design work; no historical fighting style is claimed.
+
+  Planted normals/owned crouch work saves25 editable Actions. The owned11-box
+  union passes1267 source/packed poses; the new crouch down tilt passes145
+  fractional samples and actual native endpoint transitions. Final-seven
+  native playback passes879 samples, including that down tilt; all900 normal
+  source/packed render frames are saved. Full40-movie review, matched41 source
+  export, native combat/input/Files/heap and build remain pending. Canonical27
+  is unchanged; the original fictional attacks imply no historical fighting style.
 
 ### Godzilla
 
@@ -477,6 +515,11 @@ may proceed in parallel while heavy programs take turns.
   [Native-plan notes](docs/dragonite-native-plan.md) retain the original source
   and remaining native fit/cache/full-motion gates. Functional first pass pending.
 
+  Actual native32 neutral fit passes with all24 weighted owners,1554 faces
+  and785 vertices. Four fitted views are reviewed; neutral error is1.91572e-6
+  source units. The separate candidate still needs motion, cache/material/File
+  budget, callback and functional checks.
+
 ### T. rex
 
 - **Giant fighter:** oversized like Giga Bowser; the user's concept is simply
@@ -497,6 +540,12 @@ may proceed in parallel while heavy programs take turns.
   [Source notes and previews](docs/giant-fighter-source-scout.md) record evidence.
   Native rig binding, giant fit, gun mechanics and functional first pass remain
   queued. Earlier Quaternius/Dinosaur King candidates remain preserved as leads.
+
+  Explicit33-frame feasibility completed139 source-pose probes, preserving
+  all43 editable bones and five guns. The rigid mapping fails the unchanged
+  2-native-unit bound: original35 dominant owners reach20.5043, with additional
+  merge delta up to8.14029. Every source weight and measured pose stays saved;
+  segmentation/skinning needs further work before native fitting can advance.
 
 ## How to work this list
 

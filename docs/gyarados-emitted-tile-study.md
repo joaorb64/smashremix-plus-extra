@@ -1,7 +1,7 @@
 # Gyarados emitted tile and filter study
 
 The selected original62-bone/40-deform/5598-face source, UVs, weights and paired
-normal/shiny pixels remain untouched. The reviewed256Ã—128 body atlas in
+normal/shiny pixels remain untouched. The reviewed256×128 body atlas in
 `tiled-textures-v4` is a source appearance reference. The rejected64-square
 candidate remains negative evidence. Neither source preview establishes native
 material, cache, File budget or GPU quality.
