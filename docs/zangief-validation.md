@@ -411,14 +411,23 @@ movie frames. The coordinator accepted the source/packed movies for native
 integration in `root-full-tilt-visual-review-v1.json`; native contact, damage,
 GPU output and gameplay remain separate gates.
 
-The prepared integration is a complete43-file stage:29 original physical
+The installed integration is a complete43-file stage:29 original physical
 inputs remain RAW exact, four metadata/source bindings receive explicit
 overlays, and eight clip BINs plus commands/source proof are added. It keeps
 the original model/Main/SPD/lariat data and all nine old clip BINs. Ordinary
 crouch/tilt callbacks, clocks, repeat/cancel behavior and physics remain
-native; only their body/event parameters are owned. The source exporter,
-stager and canonical-only routine branch must execute before installation.
+native; only their body/event parameters are owned. Actual17-Action source
+export passed in13.5 seconds; staging, seven data intents and eight physical/
+proof corruption controls passed. Installation retained a complete33-file
+backup. The canonical-only complete43 export passed in13.7 seconds at
+`artifacts/zangief/exports/20261128-080757-971566/package`; every staged,
+installed, repeated and committed RAW input matches. Source-only receipt
+`b6d902ca566884adcc13532221fba9c9e274040d4c30a8f9fd3484436779dec6`
+records that boundary, without implying a new ROM qualification.
 Focused captured checks cover19 real resources/bindings, the native body and
 event players, actual hand-point/Size behavior, shared Up hit bookkeeping,
-finite return to Idle/CrouchWait and fresh/held/turn routes. They are pending
-execution; no new native or gameplay acceptance follows from these drafts.
+finite return to Idle/CrouchWait and fresh/held/turn routes. The fresh public
+build is running at capture `20261128-091155-578304`; seven data intents and
+thirteen old native callbacks pass so far. The six new native checks and boot
+must finish before a fresh qualification is recorded. GPU and gameplay remain
+manual gates.
