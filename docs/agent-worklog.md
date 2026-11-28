@@ -16,6 +16,31 @@
 
 ## Active handoff
 
+November 28, 16:42 UTC: Godzilla normal600 emission V3 passed in0.9s:
+proof79217763, character2508292c/113796B, all600 exact faces/materials/owners,
+32frames/protected helpers/cache23+9 and actual cutout cleanup preserved.
+The native cap remains262140. V1 opaque-material failure and V2 overflow are
+archived; actual diagnostic278916B traced the growth to treating a paired
+pointer table as a4192B Gfx prologue. Correct native post-list header is64B.
+Native visibility V1 stopped at BASS harness syntax before execution; V2 is
+ready. No matched fighter/native/GPU acceptance follows from emission alone.
+
+Zangief V1 completed all316 RAW/12 movies and222 actual decoded frames;
+root92d77456 and worker68108054 each viewed all25 boards and require acting
+refinement. Low short reaches/repeated third hit/waist-level rapid guard are
+unaccepted despite clean geometry, feet and joins. All V1 assets stay exact;
+worker1 is preparing a fresh V2. No V1 stage/export/native job may advance.
+
+Rodman source25/four new clips passed22.9s, source2d1ae035/author02721e5a,
+old21/old12/current63 preserved. Strict524 actually failed9 pose controls in
+29.1s; TOTAL1.2249/sole delta0/shoulders0 pass, quarter-angle failures are being
+diagnosed without relaxing guards. Mises planted author941 failed12.4s at its
+nonleg guard; separate6.6s diagnostic isolates FTILT_HIGH17/forearm.L,
+1.1920929e-7 during matrix application, unchanged by the leg solver. Worker2
+prepares exact-curve V2 at the original1e-7 bound. Both workers remain active;
+next heavy jobs include native visibility retry, source-fit/texture jobs and
+the queued Mundo142 public qualification. Sub95 remains qualified2f9bd803.
+
 November 28, 16:26 UTC: Sub compact95 menus are QUALIFIED offline. Public
 wrapper26284 actual exit0 at16:22:32UTC/helper0 in3406.2s. Fresh129=50data+
 79native/old120 preserved,62resources/65bindings/59clips/32tiles, UI72/NULL2,

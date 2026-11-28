@@ -10,8 +10,18 @@ new clips. Strict audit`373c0b75` passes522 quarters/5742 regions/92 hand rows/
 204 joins under unchanged bounds. Retained dispatch`34df939d` is the actual
 6-constructor/144-main/64-interrupt discovery, with its explicit supplied-ready,
 non1P and body-resource service boundaries. It is not new punch playback proof.
-The full source135 render has passed; packed135/front46,12 movies and complete
-316-RAW/actual-decoded visual acceptance are still pending.
+All 135 source and 135 packed side frames plus 46 front contacts have now
+rendered. The twelve movies encode successfully with exact indexed-to-decoded
+timelines. Root and worker each viewed all 24 RAW/decoded boards and the front
+board: 316 RAW images and 222 actual decoded frames. Both require refinement.
+Root review `92d77456` and worker review `68108054` keep native acceptance false.
+The low short reaches, repeated third-jab silhouette and waist-level rapid
+guard do not read strongly enough as strikes. Feet, joins and source/packed
+consistency are clean. V1 remains preserved; a fresh V2 will raise the guard,
+measure forward reach and torso clearance, and distinguish the third strike
+while preserving native timing, the old 17 clips and unchanged strict bounds.
+The selected open-hand geometry is not described as a closed fist. No V1
+export, staging or prospective native integration should run.
 
 Read-only `inspect_punch_match.py` SHA`161329dc` passes1.13s on the actual
 qualified43 capture. Its result is

@@ -211,3 +211,23 @@ decode, procedural TRS, NULL-slot clock parity, part-hide/preload contexts,
 matched Main/forms and native constructor/display remain pending. In
 particular, hiding a preload-bearing source part can invalidate visible
 descendants; the initial alias-only display draft is unqualified for that case.
+
+Actual normal-model emission now passes in 0.9 seconds, using
+`emit_cache_context_study_v3.py` SHA513884d7. Its independent GBI decoder
+reconciles all 600 source faces, exact positions/normals/ST/material pixels and
+semantic owners, 32 descriptors, protected helpers and 23 retained/nine scratch
+slots. The file is 113,796 bytes, within the unchanged 262,140-byte cap; it
+retains the entire 64,064-byte donor prefix. Actual source cutout state is
+present at every triangle and cleaned at drawing-list returns. Proof79217763
+and character2508292c are preserved under `cache-context-emitted-v3`.
+
+The failed V1 opaque-material assumption and V2 relocation overflow remain
+archived. A bounded size diagnostic records the failed 278,916-byte proposal.
+The cause was reading a lowflag1 pre/post pointer table as Gfx: its apparent
+4,192-byte prologue was garbage data. V3 resolves the actual post-list first
+and validates its real 64-byte state header. No cache, file or relocation bound
+was relaxed, and no donor-container rewrite was needed. This is an uninstalled
+character-data study. Native visibility testing first stopped at a malformed
+BASS harness scope before native execution; its bounded harness retry is next.
+Matched Main/forms, full clock/procedural/visibility proofs, moving surfaces,
+lighting views, build/heap and gameplay remain pending.

@@ -351,3 +351,6 @@ scripts/zangief/render_punches_source.py text eol=lf
 scripts/rodman/inspect_crouch_source_contract.py text eol=lf
 scripts/godzilla/plan_native_reload_v2.py text eol=lf
 scripts/zangief/inspect_punch_match.py text eol=lf
+scripts/zangief/render_punches_packed.py text eol=lf
+scripts/zangief/assemble_punches.py text eol=lf
+scripts/godzilla/emit_cache_context_study_v3.py text eol=lf
