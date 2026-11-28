@@ -1,7 +1,7 @@
 # Gyarados emitted tile and filter study
 
 The selected original62-bone/40-deform/5598-face source, UVs, weights and paired
-normal/shiny pixels remain untouched. The reviewed256×128 body atlas in
+normal/shiny pixels remain untouched. The reviewed256Ã—128 body atlas in
 `tiled-textures-v4` is a source appearance reference. The rejected64-square
 candidate remains negative evidence. Neither source preview establishes native
 material, cache, File budget or GPU quality.
@@ -10,7 +10,8 @@ material, cache, File budget or GPU quality.
 records direct root-only commands and frozen helper identities for the RGB
 guard derivation,16 source views, independent localLOD study, packet emitter
 and emitted-byte inspection. RGB derivation and sixteen source views have now
-executed; localLOD, packet emission and emitted-byte inspection remain drafts.
+executed. Packet emission and emitted-byte inspection also passed their
+bounded numerical runs, as recorded below; localLOD remains a draft.
 Existing
 helpers remain `prepare_RGB_guard_tiles.py` SHA`9fc73e00`,
 `preview_RGB_guard_tiles.py` SHA`6360e355`, and
@@ -24,7 +25,7 @@ encoder returns zero for transparent RGBA5551 entries, which would discard
 these guard colors. The new character-local packet emitter preserves their
 RGB555 bits and alpha0 explicitly. Shared materials/importer code is unchanged.
 
-Draft `emit_native_tile_packets.py` SHA`bc1c3436` requires the actual passed
+Executed `emit_native_tile_packets.py` SHA`bc1c3436` requires the actual passed
 RGB guard receipt. It uses the existing indexed-image/material block writer,
 emitting64 paired CI4/TLUT/material packets and6328 whole-source-triangle ST
 records. Pointer operands are bank-relative relocation targets. They are not
@@ -33,7 +34,7 @@ texture-coordinate words with common whole-material source periods retained;
 it adds no half-texel compensation or per-corner wrapping. No fitted3D vertices,
 rigid-owner assignment,32-slot cache schedule or complete File is emitted.
 
-Draft `inspect_native_tile_seams.py` SHA`55b5eb48` requires the real guard and
+Executed `inspect_native_tile_seams.py` SHA`55b5eb48` requires the real guard and
 emitter receipt hashes and reads the emitted binary bytes. It independently
 decodes CI4 indices,16-entry RGB5551 palettes, image/TLUT addresses, tile
 dimensions/clamp/masks, filter, alpha and coverage words. It checks all5598
@@ -98,6 +99,44 @@ boards, review`2cd640e6`. Packet interiors retain readable cream segments and
 body borders. The CPU proxy reports zero full-coverage holes but23639 BodyA
 and19542 BodyB multiple-alpha survivors per costume, with sizeable first/last
 drawn RGB differences from the reference. Seams are not accepted. Actual
-source-face UV witness review and local refinement remain pending; this proxy
-does not establish a hardware RSP/blender/VI failure. The original source RGB
+source-face UV witness review is now recorded below; local refinement is
+unexecuted. This proxy does not establish a hardware RSP/blender/VI failure. The original source RGB
 visual acceptance remains separate, and all native cap/cache limits stay fixed.
+
+
+The worker personally viewed the same four boards and traced eight worst
+witnesses into actual original source UV triangles, confirming nonnegative
+barycentric coverage and actual emitted signed10.5 coordinates/CI4/TLUT
+contributors. Its receipt is `seams-v1/worker-source-face-witness-review-v1.json`,
+SHA`da9e41bee00c0d77cba55bd8a0ae61554dce6be9d103e616c10a9cd86913836d`.
+At BodyB face1023 the incoming tile survives the full-coverage CPU proxy with
+alpha8.5146 while mostly carrying cream transparent guard RGB over a blue
+source texel. The current transparent ring extends its own opaque edge; that
+color need not match the neighboring source ST texel. This is a concrete
+source/packet-proxy cause, not a GPU observation.
+
+The separate unexecuted neighbor-source V2 trains at most8 paired opaque
+colors and their alpha0 counterparts on each tile's interior plus its actual
+one-texel source ring. The ring samples neighboring source-global ST texels,
+including the original REPEAT periods at atlas edges. Source triangle UVs,
+geometry, weights and pixels stay exact; filter, alpha, coverage, CI4/TMEM and
+cache/File limits stay fixed. Palette RMS, all16 original/derived source views
+and fresh actual emitted-byte/filter diagnostics must be reviewed again.
+Periodic outer-boundary alpha coverage is still unproved.
+
+`NEIGHBOR_RGB_GUARD_READINESS_V2.json` SHA`573b1e29` records exact coordinator-only
+jobs for the new derivation,16 source views, packet emission and inspection.
+New helper `prepare_RGB_guard_tiles_v2.py` SHA`50767894` is unexecuted. Thin
+preview/emitter/inspection adapters preserve the existing algorithms and
+explicitly record both base and adapter helper hashes with the new derivation
+identity. All old RGB, packet, diagnostic and negative evidence remains intact.
+
+A separate used outer-period witness subset3fe20841 tests eight actual source
+faces ending at S256. Twenty-six of64 source-covered CPU-proxy samples become
+holes, while216 BodyA and208 BodyB faces reach within one texel of the outer
+period. Neighbor RGB V2 alone does not repair alpha coverage there. The light
+virtual-period/filter plan3551d149 preserves all5598 faces and6328 old passes,
+proposing327 periodic and288 neighbor-filter passes (6943 total), adding7380
+ST bytes with maximum signed10.5 word2327. These are source/UV planning
+measurements; no new packet, cache, complete File, hardware filter or GPU
+acceptance follows. Actual emission and repeated full diagnostics are pending.

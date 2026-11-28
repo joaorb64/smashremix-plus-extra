@@ -231,3 +231,37 @@ character-data study. Native visibility testing first stopped at a malformed
 BASS harness scope before native execution; its bounded harness retry is next.
 Matched Main/forms, full clock/procedural/visibility proofs, moving surfaces,
 lighting views, build/heap and gameplay remain pending.
+
+The native visibility diagnostic subsequently passed in1.2 seconds with the
+complete600-face normal control and three actual counterexamples: source-part
+NULL/NOTEXTURE each lose four visible faces; HIDDEN16 misowns twelve despite
+retaining the expected face count. Proof63ad0ba3 under
+`visibility-counterexample-v3` keeps `runtime_qualified=false`. The revised
+logical-visibility196 study remains unexecuted. It supplies all32 DObjs with
+static parents, and therefore cannot establish functional-fighter construction.
+
+Actual donor ABI inspection finds26 setup parts among28 original descriptors:
+helper5/gamejoint9 and helper27/gamejoint31 exist only when their respective
+hidden-part motion bits are enabled. TransN/XRotN/YRotN alter the root tree;
+native SetStatus also detaches TransN after loading its script. The preserved
+`native-gbowser-v1/manifest.json` and primary `ftmain.c` define those contracts.
+The current full32/static-parent display guard would fall back for absent
+helpers or dynamic root parents. Do not force node creation, alter motion flags,
+or substitute stock body parts to make that guard pass. Native all156 loading,
+original/NULL-alias clock parity and later display integration must use each
+actual flag-dependent tree. Foot IK, hurtbox/item/hidden-part behavior, matched
+Main/forms and full fractional surfaces remain independent pending gates.
+
+The static32 alias-bank expansion passed in2.0 seconds, proofa08bc0ca. All156
+files retain every original program, relative LOOP, parser order and File0
+route; each appends four true NULL slots and16 bytes. This is static parity,
+not native clock or constructor acceptance. The actual12-resource/628-sample
+loader smoke remains queued; full156/14942 samples require smoke review.
+
+Actual constructorV1 stopped at0.8s on nativePC800092A8 reading the unmapped
+resident AOBJ_ANIM_NULL literal8003DD74 (FF7FFFFF). Its failure and frozen
+helpers are preserved. SeparateV2 readinesse422c7df adds only that four-byte
+actual ROM mapping and counts semantic interpreter steps once for observation.
+The native constructor, trig/matrix, flags, setup masks, animlock and missing
+alias behavior stay intact. V2 is queued through the shared lease, not yet
+accepted; it will measure four28/32 hi/lo cases and132 hidden-part transitions.
