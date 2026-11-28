@@ -22,6 +22,10 @@ def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--skip-export',action='store_true')
     args=parser.parse_args()
+    from scripts.achilles.identity_build_contract import identity_branch
+    if identity_branch(ROOT/'extra_characters/Achilles'):
+        from scripts.achilles.identity_build import run as identity_build
+        return identity_build(args)
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run through scripts/heavy_resource.py so shared outputs are serialized')
     if digest(ROOT/'src/InputDelay.asm')!=digest(ROOT/'smashremix/src/InputDelay.asm'):
@@ -84,6 +88,11 @@ def main():
         if completed.returncode:raise RuntimeError('Achilles captured recovery/throw callbacks failed; see '+str(folder))
     from scripts.achilles.verify_build import verify
     verify(folder)
+    if json.loads((folder/'source-inputs/source-manifest.json').read_text()).get('own_quiet_identity'):
+        from scripts.achilles.verify_identity_build import verify as verify_identity
+        identity=verify_identity(folder)
+        result['quiet_identity_actual_compiled_bindings']='passed'
+        result['quiet_identity_resources']=len(identity['actual45_resources'])
     result['status']='charge_reflect_anger_build_and_captured_callbacks_passed_gameplay_unverified'
     if result['own_recovery_throws']:result['status']='physical_recovery_native_throws_and_prior_combat_build_callbacks_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'

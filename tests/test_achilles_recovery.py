@@ -19,6 +19,7 @@ import test_achilles_signatures as kit
 from scripts.achilles.recovery_data import RECOVERY,markers,move_data
 from scripts.achilles.native_audit import worlds,local,multiply,transform
 from scripts.achilles.signature_data import artifact_digest
+from scripts.achilles.identity_build_contract import identity_branch
 from scripts.blitz_humanoid.profile import target
 from blitz_mips import CompiledRom,float_word,word_float,STACK
 
@@ -41,8 +42,9 @@ class AchillesRecoveryDataTests(unittest.TestCase):
 
     def test_installed_group_preserves_all32_reviewed_native_clips_and_original_hidden_profile(self):
         package=ROOT/'extra_characters/Achilles';m=json.loads((package/'source-manifest.json').read_text())
+        identity=identity_branch(package,m)
         if not m.get('own_recovery_throws'):self.skipTest('Reviewed recovery/throws stage not installed')
-        self.assertEqual(len(m['animations']),41);self.assertEqual(len(m['original_combat_animation_bytes']),32)
+        self.assertEqual(len(m['animations']),43 if identity else 41);self.assertEqual(len(m['original_combat_animation_bytes']),32)
         for slot,digest in m['original_combat_animation_bytes'].items():self.assertEqual(hashlib.sha256((package/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),digest)
         for name,digest in m['generated_files'].items():self.assertEqual(artifact_digest(name,(package/name).read_bytes()),digest,name)
         profile=json.loads((package/'profile.json').read_text());self.assertEqual(profile['engine']['hidden_parts'][3],dict(root_engine_id=29,parent_engine_id=4,initialize_matrix=1,joint_kind=0))

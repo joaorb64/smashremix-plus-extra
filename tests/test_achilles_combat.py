@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 from scripts.achilles.combat_data import COMBAT,AERIALS,markers,move_data
 from scripts.achilles.signature_data import artifact_digest
+from scripts.achilles.identity_build_contract import identity_branch
 
 ROOT=Path(__file__).resolve().parents[1];PACKAGE=ROOT/'extra_characters/Achilles'
 
@@ -24,9 +25,10 @@ class AchillesCombatDataTests(unittest.TestCase):
 
     def test_installed_group_preserves_all17_reviewed_clips(self):
         manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+        identity=identity_branch(PACKAGE,manifest)
         if not manifest.get('own_spear_combat'):self.skipTest('Reviewed combat stage not installed')
         self.assertEqual(len(manifest['original_reviewed_animation_bytes']),17)
-        self.assertEqual(len(manifest['animations']),41 if manifest.get('own_recovery_throws') else 32)
+        self.assertEqual(len(manifest['animations']),43 if identity else 41 if manifest.get('own_recovery_throws') else 32)
         for slot,digest in manifest['original_reviewed_animation_bytes'].items():
             self.assertEqual(artifact_digest(slot+'.bin',(PACKAGE/'animations'/(slot+'.bin')).read_bytes()),digest)
 

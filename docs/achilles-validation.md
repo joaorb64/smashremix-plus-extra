@@ -440,3 +440,23 @@ complete83 backup and current canonical83 remain exact; no install occurred.
 Native Idle0xA→120-tick loop and Taunt0xBD→finite60, quiet event data, inherited
 callbacks, canonical-only repetition, native tests and a fresh build remain pending.
 The two new identity clips are not installed, and live acceptance stays manual.
+
+Production43/86 adapters are prepared under readiness79865c90, with105 frozen
+helpers (including all46 dynamic appender-package modules) and183 actual
+inputs. All39 original case IDs,11 data/28 native and old discovery skips
+remain unchanged. The identity branch captures every86 physical input,
+requires all45 actual resources/all43 bindings, fresh native Idle240/Taunt60/
+quiet controls, actual native allocation and boot before advancing latest.
+Both original/current InputDelay files are pinned to the canonicala7bf31d8,
+copied and checked before/after each step. Default production acceptance
+remains unset until actual native identity plus complete original83 backup,
+first86/installed86/canonical-only86 reproduction are reviewed.
+
+Actual read-only processing preflightfa639eb3 proves the qualified Main differs
+from raw source only at the eight configured02B7 audio halfwords. The entire
+165520-byte model/stock remainsf315b7b4. The new reader preserves all77 Main
+and4 model dependencies in exact order, including duplicates; six corruption
+controls reject changed bytes/audio/model/order/removal/wrong identity. These
+are structural/processing preparation checks; no new native suite, export,
+install, build, heap or identity ROM qualification has executed. Current83
+and all original41 clips remain exact.
