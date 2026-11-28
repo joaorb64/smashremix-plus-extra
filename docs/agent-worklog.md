@@ -1,5 +1,13 @@
 # Character work log
 
+Achilles prospective identity probe40fceca0 is checkpointed, not executed.
+Readiness5dd19ea5/complete86-native-ready-v1 retains all8 source helpers exact;
+actual source43 export857078e9 and full86 physical composition3e6bb340 pass.
+Native Idle240/finite Taunt60/quiet END/own Idle post-load remains pending
+before guarded full83-backup install, canonical-only86 repeat and fresh39 build.
+Declared resource/DObj/Wait services remain separate from real new compiled
+Files, native98 heap/boot and GPU/manual acceptance. No source/package edit.
+
 November28,23:18UTC next heavy handoff: Trex existing-helper PID38100 is
 WAITING behind this coordinator's Cu lease29708; job/root-sign-only-repair-v2,
 latest readiness4f2b686c/all14helpers25inputs verified. Only total helper

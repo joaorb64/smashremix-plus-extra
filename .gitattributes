@@ -648,3 +648,6 @@ docs/dragonite-parent-current-cache-study.md text eol=lf
 
 # Keep edited preview documentation in canonical LF form.
 docs/animation-previews.md text eol=lf
+
+# Preserve Achilles pending prospective identity probe.
+scripts/achilles/probe_identity_native.py text eol=lf
