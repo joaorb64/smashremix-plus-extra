@@ -16,6 +16,26 @@
 
 ## Active handoff
 
+November28,09:00UTC: Cu first bounded native probeV2 PASS65.5s,160phase/
+360collision/76display rows; V1 actualmissing syVectorMag3D mapping is preserved.
+Only verified64B resident ROM mapping added; oldB code/runtime bounds unchanged.
+Victim/nonstack/manager can_reflect/overload/fullFile/constructor/lifetime gates
+remain before42-file installation. Current35 unchanged, worker1 continues.
+GodzV5 full156 bank PASS129.2s/b6d504e1,1749 typedSTEP bodyprograms; allold
+rows/control/helper/File0 guards pass. Materialsource/shield/model and actual
+09DA/full156×600quarter surface gates precede any source bake/movie acceptance.
+Mises corrected measured-link crouchV3 PASS11.7s/sourcecab5/proof935971d0,
+all14references/27physical inputs/9registered resources exact;17Actions and
+five decoded joins0, maxfoot2.55e-7. Newattacks remain uninstalled: strict879V2
+actually FAIL15.9s (all1249 nativefaces match,723sourcevertices); integermax
+1.605119 but fractional16.185664, foot2.302245, oldIdlehurtgap41.102679. Worker2
+separates source FK/codec from old coordinate/joint/Size coverage, no waivedbound.
+Sub future129 refreshed f0295859 after logging fix: onlyheavy helper183f→710e,
+other110/current95 andalloldarchives exact; public150minwrapper stillheld.
+Soleheavy Dragonite256 labeled candidate PID31100/root-runtime256-plan-job-v1,
+notadopted; original512/27/1554 source untouched. Root then reviews candidate
+front/side, executes shortGodz pipeline and freshZ26; bothworkers stayactive.
+
 November28,08:43UTC: Rodman63 is OFFLINE QUALIFIED: publicwrapper exit0 observed
 08:36:22, fresh34=15data/19native, all6new native PASS1079.662s/overall1305.3s;
 resources15/bindings12,98fighter nativeheap10784, bootCRC001BB3B4/12135971.

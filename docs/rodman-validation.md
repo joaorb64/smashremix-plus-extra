@@ -1,5 +1,23 @@
 # Rodman validation
 
+November28 photographed63 qualification: current capture
+`artifacts/rodman/builds/20261128-081437-256159/` passes all34 fresh named
+checks (15data/19native), including the complete six-case native group in
+1,079.662s. All15 actual resources/12 bindings, independently processed
+Main/model/ball/reqlist,98-fighter10,784-byte native motion/menu heaps and boot
+pass. ROM `8a1d928733cfdf2f65691957f6561209593c2347dfff992bd138678feea1e6b4`,
+fighter0x4D, CRC **001BB3B4 / 12135971**. Separate write-once
+`visual-qualification.json` SHA
+`591fb47a13e12d0608ca34c6db33c5a6752c20627d8773a9e569d2c7e914fe75`
+reconciles all first/repeat/current/captured63 RAW files, complete62 backup,
+immutable old kit history, actual21-Action/12-clip source exports and the
+completed188+188-frame visual review. The builder froze actual test/helper
+hashes and case IDs at launch; no separate pre-launch readiness receipt existed.
+All six current native cases executed fresh; the historical62 failures below
+remain preserved and are not counted toward this capture. This is offline
+source/native/build evidence. User likeness, GPU output and gameplay acceptance
+remain pending. Checkpoint146797a preserves the qualification helper.
+
 November28 fresh62 qualification: capture002521-536271 passes34 distinct
 checks (15data/19native), all15 actual compiled resources/12 owned bindings,
 independently reconstructed processed Main/reqlist/footer,98-fighter native

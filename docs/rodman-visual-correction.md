@@ -16,8 +16,9 @@ declared V7 grounded leg correction. Fractional source hand/foot paths now align
 existing native interpolation; V7's zero upper-body world deviation claim applies
 to V7 only. All188 source and188 actual packed frames,374 actual decoded frames
 and16 boards have now passed independent/coordinator first-pass visual review.
-The complete63-file layer is installed; fresh compiled qualification and user
-likeness/gameplay acceptance remain pending.
+The complete63-file layer is installed and now qualifies offline in fresh
+capture081437-256159. User likeness, GPU output and gameplay acceptance remain
+pending.
 
 The prepared matched visual layer has63 physical files:10 declared overlays,
 one compact `visual-source.json` record and52 unchanged predecessor files. The
@@ -30,8 +31,13 @@ source reexport passes8.9s; canonical-only repeat passes10.1s at
 `artifacts/rodman/exports/20261128-074633-752087/package/`, reproducing all63 RAW
 inputs from the saved21-Action source/model/ball/moves/twelve clips. All six
 existing public kit data/negative controls pass20.3s. The existing scoped builder
-and captured resource reader have a separate63 path; fresh compiled/native
-qualification remains pending. Root review `f390bf84` and independent worker
+and captured resource reader have a separate63 path. Actual fresh qualification
+passes34 distinct named checks (15data/19native),15 resources/12 bindings,
+98-fighter10,784-byte motion/menu heaps and boot. ROM
+`8a1d928733cfdf2f65691957f6561209593c2347dfff992bd138678feea1e6b4`,
+fighter0x4D, CRC **001BB3B4 / 12135971**; separate write-once receipt
+`visual-qualification.json` SHA591fb47a13e12d0608ca34c6db33c5a6752c20627d8773a9e569d2c7e914fe75
+preserves the complete62 backup and historical failure evidence. Root review `f390bf84` and independent worker
 review `8affe762` retain their actual board hashes and first-pass/manual limits.
 
 ## Original assets acquired and inspected

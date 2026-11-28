@@ -11,8 +11,14 @@ along the shaft. Fresh unchanged524 passes80.1s (`f026ef5a`):5,764 body-region
 rows/eight joins, TOTAL1.979121, motion1.448480, rigid error0.00023194, whole boot
 absolute/relative0.952522 and floor−0.213273. All27 saved Actions,4 new/12 old
 BINs,35 canonical files,4,174 old actor faces and76 prop faces remain paired.
-Full movies remain pending; there is no native integration, reflector or
-gameplay acceptance.
+Both reviewers have now personally inspected all16 full side RAW/decoded boards
+(134 source/134 packed RAW,262 actual decoded frames) and all28 front contacts.
+The broad bronze head remains connected through the three height strikes,
+the spear returns at27, and planted feet/shield/body stay coherent. Source Up's
+six identical images merge with the correct duration; no terminal pause was
+added. Encoding075890a4, root reviewe1577a79 and independent reviewe1a6b097
+preserve exact viewed hashes. Acceptance permits preparation of native
+integration only; reflector, compiled display and gameplay remain unverified.
 Root static review `8cb2ad10` records all four personally viewed image hashes
 and accepts advancing only to strict524/full movies. The V6 `.blend`, appended
 model, four BINs and renders remain ignored, uninstalled evidence; canonical35
@@ -26,8 +32,20 @@ finding, with no installed change. The prepared V6 helper
 cap-center topology and rolls only the existing16 blade vertices90 degrees.
 It preserves all28 shaft/grip vertices,76 faces,27 Action records,4 new/12 old
 BINs and35 canonical files. The fresh saved source/model and fixed old/new
-front/side contact views and unchanged strict524 passed as recorded above; full
-source/packed review follows. V5 remains immutable negative evidence.
+front/side contact views, unchanged strict524 and full source/packed review
+passed as recorded above. V5 remains immutable negative evidence.
+
+Actual V6 source reexport now passes18.3s with all27 Actions/16 native clips,
+the exact247,440-byte appended model, actual four new BINs and all35 canonical
+inputs unchanged. The passed receipt82008040 under
+`hurley-source-v6/native-source-fit-v1/` also records actual native head/shaft
+clouds and all60 active source quarters in native hand-local coordinates.
+The new finite runtime remains a prospective draft. Its ordinary NONE1 head
+reflector, actual transformed collision, native reflection ownership/direction,
+pointer-owned cleanup and model/joint/draw guards require captured own-ROM
+execution before installation. Physical contact/nonstacking, nonreflectable
+dispatch, native overload status and fresh compiled resources remain separate
+gates; a local ellipsoid fit alone establishes none of them.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
