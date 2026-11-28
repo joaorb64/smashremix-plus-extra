@@ -16,6 +16,42 @@
 
 ## Active handoff
 
+November28,07:24UTC: RodmanV9 source21 PASS17.4s (d2a5df5f, all17refs/
+integer matrices/12V7BINs exact), native export PASS7.7s (fe19a414), full1780
+strict geometry PASS: TOTAL1.580400586/motion.996146500/rigid.000249492,
+sole1.505242/delta.458098/minfloor.482591, source/native shoulder gaps0.
+Geometry80fc20b8, no bound changes. Four source+packed take movies required:
+Idle97source PASS22.1s, Pass35source PASS11.1s; Dunk43source is soleheavy
+PID9784/root-source-dunk-v9-job-v1. Landing13 and all188packed remain next,
+then encoder8GIFs/16boards +rootfullreview before matched63. Source62 remains
+canonical/unmodified. Worker1 prepares63 source/guard/build support, no install.
+
+Sub menu95 source stage PASS51.6s,6data PASS108.1s+4UI PASS36.8s, reviewed
+matched install PASS5.6s, canonical-only repeat PASS57.1s. First070041-456503,
+repeat071332-343686, all95 RAW equal/current; protected84/old54/UI/model32tiles
+and complete88backup exact. Receipt4a6872c8, source07b89a52, manifest997df416.
+Fresh129 (50data/79native) is NOT run;150min publicwrapper readiness72bb46d3
+is held. Before Git checkpoint, worker2 is compacting expanded26.7MB canonical
+menu-source record (full per-frame/render diagnostics stay inignoredartifacts),
+preserving first95/110freeze/evidence; newcompact representation needs its own
+source/data/repeat proof. Do not commit expanded diagnostic payload blindly.
+
+ZdispatchV4 PASS1.0s/6constructors+144main+64input; proof34df939d, bounded
+real native globals only/non1P header explicit. Ground43 export/build still
+pending; canonical33. Future23 punch helpers/planV2 require actualqualified43.
+Godzilla correct-frame measurement PASS4.1s: helpernativeTRS errors0 under
+unchanged2e-5; old126 report is superseded frame-scale diagnostic, not real
+deformation. V3bank readiness475f6cc6 is ready, actual156 bank retry pending.
+
+Full Cú source/export ownership transferred to worker1. Root inspected8actual
+contact PNGs and rejected hurley blade visibility; root-contact-visual-review-v1
+is explicit, no fullmovieacceptance. V6 blade-only90deg/16headvertex roll helper
+9fff883f ready: all27Actions/4study+12canonicalBINs/body/current35 stay exact.
+Root only heavy/review/commits. Worker2 owns Sub/Godz/Achilles/Mises/Dragonite/
+Trex; Mechagodzilla matching-skin source scout is blocked HTTP403/browserdisabled,
+no asset selected/substituted. Two workers active, no descendants. Continue all
+ready short source jobs/refills and source/checkpoint/build passes.
+
 November28,06:53UTC: Sub UI88 is OFFLINE QUALIFIED, receipt a0e21be5,120unique
 44data/76native, ROMc4738b3d/fighter4D/CRCFF5BF8EA-736EF75F. V6 read-only
 review2.8s then once-only acceptance2.0s retains actual publicexit1/UI0 and

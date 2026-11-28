@@ -20,7 +20,7 @@ from scripts.blitz_humanoid.export_model import export_model
 from scripts.blitz_humanoid.export_animation import export_action
 from scripts.humanoid.neutral_special import append_bullet_dependency
 from scripts.rodman.signature_data import move_data
-from scripts.rodman.visual_takes import check_source, CHANGED
+from scripts.rodman.visual_takes import check_source, CHANGED, metadata
 
 ATTEMPT_OUTPUT = None
 
@@ -78,6 +78,7 @@ def main():
                     model_report=report, projectile_residency=residency,
                     files={n: dict(bytes=len(v), sha256=sha(output/n)) for n, v in files.items()},
                     source_game_3d_model=False, live_gameplay_verified=False)
+    evidence.update(metadata(proof, study))
     (output/'model-report.json').write_text(json.dumps(evidence, indent=2)+'\n')
     if inventory() != before or sha(source) != proof['candidate_sha256']:
         raise ValueError('Read-only visual export changed canonical62 or authored study')
