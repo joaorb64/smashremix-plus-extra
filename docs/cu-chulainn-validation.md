@@ -73,10 +73,27 @@ caller801494F4/return801494FC and original sound0F, recording exactly one call
 per overload and none at24. It makes no audio-output claim. All failed V1–V4
 results and executed helpers remain preserved, and canonical35 is unchanged.
 
-Full fighter victim collision/damage/knockback and fresh matched42 compiled
-File/constructor/resources/heap/boot remain gates for native qualification. New
-runtime/move helpers are bounded prospective evidence; there is no new
-compiled fighter, GPU or gameplay acceptance.
+Actual bounded fighter contact passed24 cases in112.8 seconds, proof`fd857737`:
+four motions × two facings × overlapping head/shaft, shaft-only and miss. Native
+collision, damage queues, group0 hit logs, player statistics and stale records
+execute. Queues remain12/12 for head priority,8/8 for shaft-only and0/0 for
+misses after two searches; one successful hit is recorded. Stock-kind0 unit
+victim construction, fresh unstaled input and original impact AV submission
+remain supplied services. Knockback and whole battle-frame behavior are pending.
+
+The separate own callback binding passed12 real native constructors and13
+guard controls in51.8 seconds, proof`4505dab7`. Existing shared callback stores
+and post-status hook execute, with zero25-body-TRS error at tick1. Only Cu's
+previously zero hook cell is overlaid; all other cells/shared rows/staling and
+foreign or unrelated callbacks remain protected. Source/model construction is
+supplied, so this is not a newly compiled File/constructor qualification.
+
+Root review`e0374675` accepts complete42 preparation. The actual copy-only
+stage passed.753 seconds, report`48cdf0d4`, source proof`ef2975ed`, under
+`artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/matched42-v1`.
+All42 physical files and29 protected predecessors pass; current canonical35
+remains unchanged. Actual source repetition, fresh matched42 compiled19-File
+resources/initializer/callbacks/heap/boot, GPU and gameplay remain pending.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and

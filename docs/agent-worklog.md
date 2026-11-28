@@ -16,12 +16,18 @@
 
 ## Active handoff
 
-November 28, 17:37 UTC: Mundo capture171040-479288 closed with actual public
+November 28, 17:41 UTC: Mundo V4 fresh142 public retry is ACTIVE, capture
+`artifacts/drmundo/builds/20261128-173801-112376`. Detached monitor38028,
+public wrapper28656/helper36212/child41904 owns the sole lease from17:38UTC.
+Readiness9af7569f/root prelaunch audit361f5803 verify all98 archived/current
+helpers and265 physical inputs. Keep them frozen; both workers own only their
+character-local next adapters. Source controls are progressing; no new ROM yet.
+
+Previous Mundo capture171040-479288 closed with actual public
 wrapper41888 exit1 at17:29:47UTC. Source134 completed1145s: one negative-control
 message mismatch,65 native cases properly await a ROM. The rehashed binding
 edit was rejected by the exact menu-overlay guard; the taunt test expected the
-older guard wording. The bounded assertion correction is unqualified until
-its targeted run. That exact existing test has now passed33.438s, helper exit0;
+older guard wording. That exact existing test has now passed33.438s, helper exit0;
 no case was skipped or removed. V4 readiness9af7569f archives all98 helpers,
 with only this assertion changed and all265 physical inputs exact. Original
 capture/logs/V3 readiness2884189e are preserved;
@@ -36,8 +42,14 @@ accepts matched42 preparation; canonical35 and allsource27/native16 payloads
 stay exact. Stock unit victim/source construction/AV services remain explicit;
 no new compiled File, heap, knockback or GPU/live claim. Worker1 may pin these
 actual results and prepare complete42 export; worker2 prepares Mises41/17.
-Next heavy job: fresh full Mundo public retry using V4, followed by the queued
-matched packages/source refinements. Keep the existing single shared lease.
+Cu's copy-only matched42 stage has now passed.753s, report48cdf0d4/source proof
+ef2975ed. All42 inputs/29 protected predecessors and current canonical35 are
+exact. Its actual source repeat/new compiled19 resources remain queued. Achilles
+copy-only complete86 also passed1.26s, proof3e6bb340: all86 expected RAW,
+original83 backup/current,79 protected inputs and41 old clips exact. Native
+identity/canonical repeat/install remain queued. These physical compositions
+launch no export/native/build job. After Mundo: matched packages and source
+refinements through the same sole lease; do not stop after this build.
 Gya corrected stride3 seam inventory e64d4f50/proof8bde8240 confirms68 full
 tail wedges/60 positions+normals; even native S8 normals need three23-slot
 batches. Zero-dominant A3 slots each retain24 positive-weight source vertices.

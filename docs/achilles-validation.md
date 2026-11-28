@@ -430,6 +430,13 @@ does not establish native lighting/GPU appearance. Model/material bytes remain
 exact. The first packed attempt stopped after91 frames with no exit and is
 preserved as interrupted; only `packed-v2` is counted as passed.
 
+The actual matched43-clip/56-generated-file export passed19.3 seconds, stage
+`artifacts/achilles/exports/20261128-144237-648267/staged`, report SHA`857078e9`.
+The copy-only complete86 composition then passed1.26 seconds, proof`3e6bb340`
+under `artifacts/achilles/identity-20261128/complete86-first-v1`. Every expected
+RAW file matches, including all79 protected inputs and all41 old clips. The
+complete83 backup and current canonical83 remain exact; no install occurred.
+
 Native Idle0xA→120-tick loop and Taunt0xBD→finite60, quiet event data, inherited
-callbacks, matched source/export, native tests and a fresh build remain pending.
+callbacks, canonical-only repetition, native tests and a fresh build remain pending.
 The two new identity clips are not installed, and live acceptance stays manual.

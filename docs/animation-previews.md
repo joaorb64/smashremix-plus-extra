@@ -16,7 +16,9 @@ packed movies, with [source side salute](../artifacts/achilles/identity-20261128
 Root reviewed all14 full boards:728 RAW labels and527 actual decoded frames,
 with all83 prior package files preserved. The722-quarter source/native geometry
 audit passes. The loop has no duplicate EOF; finite samples have no added pause.
-These motions are accepted for native integration, not yet installed. Packed
+The matched43-clip export and complete86-file composition now pass, preserving
+all79 protected inputs and41 old clips. These motions are accepted for native
+integration, not yet installed. Packed
 colors are unlit nearest-sample approximations; GPU lighting remains unverified.
 
 Cú Chulainn's revised bronze hurley now has complete reviewed packed
@@ -29,8 +31,10 @@ Root and worker reviewed all16 full source/packed RAW and decoded boards plus
 correction preserves all27 Actions and four new/twelve old BINs, and passes
 the unchanged524-quarter geometry gate. These are uninstalled studies accepted
 to prepare native integration. Bounded own-ROM transformed contacts, actual
-native hit-group bookkeeping and projectile reflection/ownership checks pass;
-full victim damage, installed callbacks, GPU and gameplay remain pending.
+native hit-group bookkeeping and projectile reflection/ownership checks pass.
+The24 bounded fighter damage cases and12 constructor/binding cases plus13
+guards now pass; the complete42 candidate is staged. Fresh compiled resources,
+installed callbacks, whole battle-frame behavior, GPU and gameplay remain pending.
 Finite native clips have ordinary endpoints; preview GIFs
 repeat for viewing without adding a terminal pause.
 
