@@ -1,5 +1,32 @@
 # CÃº Chulainn visual redesign and signature kit
 
+## Matched42 checkpoint; fresh35 qualification remains pending
+
+The actual27-Action/16-native-clip source is installed as a complete42-file
+matched package after full visual/native prospective review. Canonical-only
+repeat20261128-190300-515951 is RAW-exact for all42 inputs, receiptdea03248;
+original complete35 backup remains at `next-kit-scout-20261128/qualified35-backup-v1`.
+
+Fresh public capture20261128-191220-751914 passed all15 source cases, all14
+old native cases and five of six new native methods. The complete six-method
+run failed capability05 on missing inherited native support; this capture is
+unqualified. Its other five passes include actual19 Files/12 constructors,
+804 body frames/126 contacts,160 reflector phases/360 world crossings and
+24 victim controls. A fresh complete35-case public build is still required.
+
+The bounded native follow-ups preserve each failed proof: real resident
+vector/sine/cosine math passes25 controls; exact native NULL reset leaves
+60 inactive poison channels while clearing190 scripted channels, with all250
+inspected. Subsequent diagnostics retain the native status1000 stack argument,
+actual effect scratch, separate captured VOICE015F/constructor000F outputs and
+ordinary NULL skips. V4 exposed an on-disk FileEB GO_TO relocation word used as
+a pointer. V5 materializes only the recorded37 internal/23 ordered FileC9
+external pointers plus54 FileC9 internals, preserving raw bytes/opcodes.
+Readinessdf3566dd freezes113 helpers/191 inputs/current42;12 corruption controls
+pass. The actual overload4 smoke is queued, then unchanged case05 and a fresh
+full public35/native98-fighter heap/boot run are mandatory. No new live/GPU or
+compiled qualification is claimed by this source checkpoint.
+
 The V6 blade-only author now passes15.0s: source `d986d54b`/author `209c9a7b`,
 same247,440-byte native model budget and76 faces. Only16 existing head vertices
 roll90 degrees about the actual shaft cap-center axis; all28 shaft/grip vertices,

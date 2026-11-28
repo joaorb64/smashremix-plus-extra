@@ -22,6 +22,7 @@ from scripts.blitz_humanoid.animation import decode_tracks,unpack_pose
 from scripts.cu_chulainn.probe_hurley_physical import CuBodyRom,CuBodyMips
 from scripts.rodman.kit_native_fixture import O,FP,TOP,ATTR,NODES,actor_size,map_contact_reset_arrays,body_pose
 from scripts.cu_chulainn.hurley_player import load_actual_body
+from scripts.cu_chulainn.hurley_native_math import CuNativeMathMips
 
 SOURCE='d986d54b2b086a4ff002bfa98cd390f89a913fcc9a35367c2d7eaebde05f1e49'
 MODEL='f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0'
@@ -54,6 +55,12 @@ class CuConstructorRom(CuBodyRom):
         # Exact already-proved ShieldBreak post-status native DObj player and
         # referenced literals, preserved from the successful routeV5 mapping.
         if 0x8000CCBC<=address<0x8000CF6C or 0x8003DE38<=address<0x8003DE70:
+            return address-0x7FFFF400
+        # Actual resident syVectorRotate3D and libultra sinf/cosf with their
+        # bounded polynomial literals. No supplied vector/angle/math result.
+        if (0x800192D0<=address<0x8001940C or 0x800303F0<=address<0x800305B0 or
+                0x80035CD0<=address<0x80035E38 or 0x8003F168<=address<0x8003F1A4 or
+                0x8003F328<=address<0x8003F374 or 0x80040008<=address<0x80040028):
             return address-0x7FFFF400
         return CuBodyRom.offset(address)
 
@@ -169,7 +176,7 @@ class CapturedHurley:
         finally:state.r[:],state.f[:],state.hi,state.lo,state.condition=saved
 
     def fixture(self,action,facing=1,factor=1.):
-        c=CuBodyMips(self.rom);self.capture_cpu=c;c.map(O,bytes(0x10000));c.map(ATTR,self.attributes)
+        c=CuNativeMathMips(self.rom);self.capture_cpu=c;c.map(O,bytes(0x10000));c.map(ATTR,self.attributes)
         c.write(O+0x84,FP);c.write(O+0x74,TOP);c.write(FP+4,O);c.write(FP+8,self.own_id);c.write(FP+0x9C8,ATTR)
         c.write(FP+0x44,facing&0xFFFFFFFF);c.write(FP+0x1B4,0x8000,2);c.write(FP+0x8E8,TOP)
         c.write(TOP+4,O);c.write(TOP+0x14,1);c.write(TOP+0x84,0x8100E000);c.write(FP+0x78,TOP+0x1C)
@@ -180,13 +187,15 @@ class CapturedHurley:
         c.status_requests=[]
         def status(state):
             requested=state.r[5];row=self.idle if requested==0xA else self.rows.get(requested,self.native_end_rows.get(requested))
-            if state.r[4]!=O or row is None or (word_float(state.r[6]),word_float(state.r[7]),state.read(state.r[29]+0x10))!=(0.,1.,0):raise ValueError('Unprovided native status/loader ABI; no prospective fallback')
+            status_flags=0x1000 if requested==0x9E else 0
+            if requested==0x9E and (state.r[31]!=0x801494C8 or self.rom.word(0x801494AC)!=0x24181000 or self.rom.word(0x801494B0)!=0xAFB80010):raise ValueError('Actual ShieldBreak caller/flag1000 native instructions changed')
+            if state.r[4]!=O or row is None or (word_float(state.r[6]),word_float(state.r[7]),state.read(state.r[29]+0x10))!=(0.,1.,status_flags):raise ValueError('Unprovided exact native status/loader ABI; no prospective fallback')
             previous=state.read(FP+0x24);old=state.read(FP+0xA0C);state.write(FP+0x24,requested)
             if old:state.run(old,a0=O)
             state.write(FP+0xA0C,0)
-            load_actual_body(self,state,row,self.event_pointer(row,state),facing);self.install_model(state)
+            load_actual_body(self,state,row,self.event_pointer(row,state),facing,status_flags=status_flags);self.install_model(state)
             self.callbacks_after_status(state,row,previous)
-            c.status_requests.append(dict(action=requested,actual_File=row['file'],event=row['event'],flags=row['flags']))
+            c.status_requests.append(dict(action=requested,actual_File=row['file'],event=row['event'],flags=row['flags'],actual_status_preservation_flags=status_flags))
         c.traps[0x800E6F24]=status
         selected=self.idle if action==0xA else self.rows[action]
         load_actual_body(self,c,selected,self.event_pointer(selected,c),facing)

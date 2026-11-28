@@ -1,13 +1,13 @@
 {
-  "schema": "cu-signatures-source-export-v1",
-  "blend_sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3",
+  "schema": "cu-reviewed-hurley-source27-export16-v1",
+  "blend_sha256": "d986d54b2b086a4ff002bfa98cd390f89a913fcc9a35367c2d7eaebde05f1e49",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "original_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
   "original_idle_sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
   "original_actor_triangles": 1416,
-  "triangles": 6908,
-  "model_bytes": 246040,
-  "model_sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
+  "triangles": 6984,
+  "model_bytes": 247440,
+  "model_sha256": "f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0",
   "animations": {
     "IDLE": {
       "action": "CUCHULAINN_IDLE",
@@ -315,6 +315,174 @@
         "maximum_local_rotation_error_radians": 0.0011960399569943547,
         "maximum_local_translation_error_runtime_units": 0.124969482421875
       }
+    },
+    "HURLEY_HIGH": {
+      "action": "CUCHULAINN_HURLEY_HIGH",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_HIGH",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "ab0bf7d90f485f17d18bba1467eca1c3caecc46557d2c2d8ad8782b24241a000",
+        "maximum_local_rotation_error_radians": 0.0013812224017542007,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "HURLEY_MID": {
+      "action": "CUCHULAINN_HURLEY_MID",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_MID",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "a321abfc73ca60487a77b99d2b1e569e7cc46ceb1e7654d434d71a70a1dee438",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "HURLEY_LOW": {
+      "action": "CUCHULAINN_HURLEY_LOW",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_LOW",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "d2cafc386b953e46133bd8256557308c9627521fab868d7983d6361081970fcf",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "SPEAR_UP_TILT": {
+      "action": "CUCHULAINN_SPEAR_UP_TILT",
+      "report": {
+        "action": "CUCHULAINN_SPEAR_UP_TILT",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2088,
+        "sha256": "548b5d6ba47122e16c871a531d39dcd663c4b26b52f8922c8b0d9b1271d7527b",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ]
     }
   },
   "props": {
@@ -1840,5 +2008,65 @@
     "explicit_smooth_variants": [
       "hand_empty"
     ]
-  }
+  },
+  "source_Actions": {
+    "CU_PREVIEW_MOUNT": "b657cd467194689f123f086205ac3ec4df1b4a3c5cb0ebb772ee0bd3c1719ca0",
+    "CU_PROP_SOURCE_Death": "ec1da944383b977d873c5818cfe072bbdc87d838a3ce5d774844e9a63321af13",
+    "CU_PROP_SOURCE_Idle": "4684c0440246f3bf1049213b42257ba7b09822445ccb9a92d27cdcee00b25fe0",
+    "CU_PROP_SOURCE_Jump": "23664b36da5ebacd1d45ce5c198107d75e93208175431a10e6d04d462a5b998c",
+    "CU_PROP_SOURCE_Run": "e1a7d9bcbd6f4866e404c5ca380f1130839da34632bae3e5b419a0a561bfbc88",
+    "CU_PROP_SOURCE_Walk": "23628dd5da94bc01a3053202748737bc22712e6872fcc13e5399b27d324eb98e",
+    "CU_PROP_SOURCE_WalkSlow": "83c4d83c18652a4e9fd391cb06d789d7519945d6c85d7f2a17908a4ba27c88f8",
+    "CUCHULAINN_FALL_SPECIAL": "6f60e04c149d795353f2d8c8d54d539a621852482bf5292d40dc5770fe36db55",
+    "CUCHULAINN_IDLE": "1e131d635f3efdba519fdae3664f794db214a358865379ca1a3907ffec3c6484",
+    "CUCHULAINN_LANDING_SPECIAL": "df38a19019680eb49369a82f76aa02caaeb2360d29c0386fe578b341d80b5c52",
+    "CUCHULAINN_MOUNT_AIR_WHIFF": "106c9fa96c603661fd22ae214834d360cae7065e1c08b9e3a24302e5a900a5c7",
+    "CUCHULAINN_MOUNT_END": "18ccf70758e6994120691454b06edee315cf62c6b14b2af39c8146897f1213ac",
+    "CUCHULAINN_MOUNT_END_AIR": "07fc58154efffcf4986f1c694792b7acdb5809f9e13e7de82dfb83aa70d77891",
+    "CUCHULAINN_MOUNT_RUN": "4f5636dc884e438012194354731ae94d343646023279638654c51808b7dcdcc0",
+    "CUCHULAINN_MOUNT_START": "9d0fe8eb72cf0b02ecb44444dffd738716715baa500c909fbb369aaf16a9fcd1",
+    "CUCHULAINN_SPEAR_AIR": "3493dc7380c3ecff4354adce2e93e9ada2ce4f88a9527afb20de8d5fb0772526",
+    "CUCHULAINN_SPEAR_GROUND": "38b05c8d8611a951eb4a25ecb82c990ea8cb7c14c49968cc574e3d60036b431d",
+    "CUCHULAINN_SWORD_AIR": "d4da2b80a92a95d4440397f08345eb6fd5318531fe64509f6f01e7cac9c3aaac",
+    "CUCHULAINN_SWORD_GROUND": "33bf87cace4c185e9bef90b0b9ed4d5adedae49ccb964da7e24c949e34fdfe54",
+    "CUPROP_GALLOP": "649ea657aa3ef7a930ae82ff01cf5745dd43160283299e4f55daf7818892229f",
+    "CUPROP_GALLOP_STAGGER": "2a6af8a6636905e51247866f750b95a712278c3157142fa9cf2631ced28d84d6",
+    "CUPROP_WHEEL_ROLL_L": "d800b712a4a29120a0c256e432542cbcbdb3cb309677c48af1a740bff25ee29a",
+    "CUPROP_WHEEL_ROLL_R": "a629f9df8b3253a9b2285f68dcfa682202d84cdb6e937de55c84d04911fbb01e",
+    "CUCHULAINN_HURLEY_HIGH": "5a269f2a507c5b5636f7873b04ccfd4f4b59923ec9651e11bbcb450059dfca01",
+    "CUCHULAINN_HURLEY_MID": "3a9b860a43c9a870769615e5f7e893ae7f7b0e06ba84adc8a3ec2593b1e84a34",
+    "CUCHULAINN_HURLEY_LOW": "a522f005f99381f92b70eac0603b364eb102c5d3d71bd67c22d9ff4cf6e1b6f2",
+    "CUCHULAINN_SPEAR_UP_TILT": "7cc7a7385b0ae575d35ae243a36f1d29eef1b29b0463e6d4456daab0f822622e"
+  },
+  "hurley_prop": {
+    "display": 246744,
+    "triangles": 76,
+    "bounds": {
+      "min": [
+        -249,
+        -12,
+        -47
+      ],
+      "max": [
+        32,
+        58,
+        9
+      ]
+    },
+    "hand_hurley_display": 247416,
+    "reuses_actual_old_hand_empty_display": 149856,
+    "old_internal_pointer_destinations_exact": true,
+    "old_external_dependency_graph_exact": true,
+    "all_old_nonpointer_bytes_exact": true,
+    "original_model_bytes": 246040,
+    "bytes": 247440,
+    "appended_bytes": 1400,
+    "sha256": "f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0"
+  },
+  "predecessor35_history_sha256": "f1b237ef226e0f63f9c01aaff8292d200eae5a3fc8f857478063a594e571ae44",
+  "source_reexport_sha256": "820080409abaa85f32d59d8a18409fc2a3445b70956f9217d638d1dc4f241a05",
+  "physical_native_sha256": "ec9cf17aa979023b44e46ed9019806c5f654a6267bdb95a3771fa74c4cd24e10",
+  "reflection_routes_sha256": "7d71fa23e9b5d3c22723457c67e42ce36f5baeeafca4a6e6f0c0ba6f109e6eb0",
+  "victim_native_sha256": "fd857737086aa84bde45a4cebda1839e9d296f88e495829652479206c9ebc01c",
+  "new_compiled_qualification_pending": true
 }

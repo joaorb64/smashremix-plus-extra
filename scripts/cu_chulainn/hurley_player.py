@@ -10,7 +10,15 @@ import struct
 from scripts.rodman.kit_native_fixture import O,FP,TOP,ATTR,NODES,AOBJS,PARTS,SCRIPT,ARRAY,COMMON,DESC,TRS,remember_fault
 
 
-def load_actual_body(player,c,binding,events,facing):
+def descriptor_rest_TRS(descriptor,index):
+    # DObjDesc stores translate,rotate,scale. Diagnostic body_pose/TRS stores
+    # rotate,translate,scale; compare native fields rather than swapped axes.
+    values=struct.unpack_from('>9f',descriptor,index*44+8)
+    return values[3:6]+values[:3]+values[6:]
+
+
+def load_actual_body(player,c,binding,events,facing,*,status_flags=0):
+    if status_flags not in (0,0x1000) or (status_flags and binding['action']!=0x9E):raise ValueError('Only actual ShieldBreak status preservation flag1000 is supplied')
     binary=binding['binary'];flags=binding['flags'];profile=player.profile;entries=int.from_bytes(binary[:4],'big')&65535
     if flags not in(0,1)or int.from_bytes(binary[:4],'big')>>16!=1 or entries not in(25,26):raise ValueError('Actual Cu ordinary25/26 format required, no body fallback')
     c.map(NODES,bytes(25*0x100));c.map(AOBJS,bytes(25*10*0x24));c.map(PARTS,bytes(25*0x80));c.map(SCRIPT,binary);c.map(ARRAY,bytes(26*4));c.map(COMMON,bytes(32));c.map(DESC,player.descriptor[:25*44]+(0x12).to_bytes(4,'big')+bytes(40));c.map(0x80130100,player.rom.block(0x80130100,0x74));c.write(COMMON,DESC);c.write(ATTR+0x2D4,COMMON);c.write(FP+0xE,1,1)
@@ -27,19 +35,37 @@ def load_actual_body(player,c,binding,events,facing):
         # NULL animation slots retain the real DObj construction rest pose.
         # Poisoned999 transforms were valid only for fully populated scripts.
         # These nine floats come directly from this captured model descriptor.
-        for off,value in zip(TRS,struct.unpack_from('>9f',player.descriptor,i*44+8)):c.float_at(node+off,value)
+        for off,value in zip(TRS,descriptor_rest_TRS(player.descriptor,i)):c.float_at(node+off,value)
         for track in range(10):
             a=first+track*0x24;c.write(a,a+0x24 if track<9 else 0);c.write(a+4,track+1,1);c.write(a+5,2,1);c.float_at(a+0x10,9999.)
     saved=(c.r.copy(),c.f.copy(),c.hi,c.lo,c.condition)
     try:
-        c.r[29]-=0x100;c.r[17]=FP;c.write(c.r[29]+0x84,ATTR);c.write(c.r[29]+0x90,O);c.write(c.r[29]+0x98,0);c.float_at(c.r[29]+0x9C,1.)
+        # Exact native SetStatus frame: +98 is saved a2/frame_begin, +9C
+        # is saved a3/anim_speed, and +A0 is the caller's fifth argument
+        # at callerSP+10 after the real -90 prologue. Preservation1000 is
+        # DAMAGEPLAYER, not an animation start time or motion flag.
+        guards={0x800E6F24:0x27BDFF70,0x800E6F40:0xAFA60098,
+                0x800E6FB0:0x8FB000A0,0x800E77D0:0x8FA60098,
+                0x800E77E0:0xC7B0009C,0x800E76A8:0x8C790008,
+                0x800E76AC:0xAC59001C,0x800E76C0:0x8C680014,
+                0x800E76C4:0xAC480030}
+        if any(player.rom.word(pc)!=word for pc,word in guards.items()):raise ValueError('Actual native SetStatus frame/start/speed/preservation slots changed')
+        c.r[29]-=0x90;c.r[17]=FP;c.r[16]=status_flags
+        c.write(c.r[29]+0x84,ATTR);c.write(c.r[29]+0x90,O)
+        c.float_at(c.r[29]+0x98,0.);c.float_at(c.r[29]+0x9C,1.)
+        c.write(c.r[29]+0xA0,status_flags)
         if player.rom.word(0x800E6F9C)!=0xAE2B0024:raise ValueError('Actual captured native status store differs')
         c.r[11]=binding['action'];c.ordinary(0x800E6F9C);c.run(0x800E766C,stop_at=0x800E780C,limit=120000)
         if{c.read(AOBJS+(i*10+t)*0x24+5,1)for i in range(25)for t in range(10)}!={0}:raise ValueError('Actual Cu native descriptor/AObj reset left poisoned state')
         c.write(FP+0x86C,events);c.float_at(FP+0x868,1.);c.run(0x800E0830,a0=O,limit=120000)
         if c.read(FP+0x198)!=flags or any(c.read(ARRAY+i*4)for i in nulls):raise ValueError('Native load changed actual flags or NULL track slots')
+        c.actual_status_loader_ABI=dict(native_SetStatus_stack_bytes=0x90,
+            frame_begin_stack_offset=0x98,actual_frame_begin=c.float_at(c.r[29]+0x98),
+            anim_speed_stack_offset=0x9C,actual_anim_speed=c.float_at(c.r[29]+0x9C),
+            status_preservation_stack_offset=0xA0,actual_status_preservation_flags=c.read(c.r[29]+0xA0),
+            actual_motion_flags=flags,all250_poisoned_AObj_kinds_cleared=True)
         c.actual_null_rest_slots=list(nulls)
         c.actual_null_rest_TRS={i:[c.float_at(NODES+i*0x100+off)for off in TRS]for i in nulls}
-        if any(max(abs(a-b)for a,b in zip(c.actual_null_rest_TRS[i],struct.unpack_from('>9f',player.descriptor,i*44+8)))>1e-5 for i in nulls):raise ValueError('NULL joints differ from actual captured descriptor rest after native load')
+        if any(max(abs(a-b)for a,b in zip(c.actual_null_rest_TRS[i],descriptor_rest_TRS(player.descriptor,i)))>1e-5 for i in nulls):raise ValueError('NULL joints differ from actual captured descriptor rest after native load')
     except BaseException:remember_fault(c,'Cu actual compiled ordinary/NULL descriptor reset/load/player');raise
     finally:c.r[:],c.f[:],c.hi,c.lo,c.condition=saved

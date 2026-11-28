@@ -1,13 +1,13 @@
 {
-  "schema": "cu-signatures-source-export-v1",
-  "blend_sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3",
+  "schema": "cu-reviewed-hurley-complete42-v1",
+  "blend_sha256": "d986d54b2b086a4ff002bfa98cd390f89a913fcc9a35367c2d7eaebde05f1e49",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "original_model_sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a",
   "original_idle_sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
   "original_actor_triangles": 1416,
-  "triangles": 6908,
-  "model_bytes": 246040,
-  "model_sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958",
+  "triangles": 6984,
+  "model_bytes": 247440,
+  "model_sha256": "f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0",
   "animations": {
     "IDLE": {
       "action": "CUCHULAINN_IDLE",
@@ -315,6 +315,174 @@
         "maximum_local_rotation_error_radians": 0.0011960399569943547,
         "maximum_local_translation_error_runtime_units": 0.124969482421875
       }
+    },
+    "HURLEY_HIGH": {
+      "action": "CUCHULAINN_HURLEY_HIGH",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_HIGH",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "ab0bf7d90f485f17d18bba1467eca1c3caecc46557d2c2d8ad8782b24241a000",
+        "maximum_local_rotation_error_radians": 0.0013812224017542007,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "HURLEY_MID": {
+      "action": "CUCHULAINN_HURLEY_MID",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_MID",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "a321abfc73ca60487a77b99d2b1e569e7cc46ceb1e7654d434d71a70a1dee438",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "HURLEY_LOW": {
+      "action": "CUCHULAINN_HURLEY_LOW",
+      "report": {
+        "action": "CUCHULAINN_HURLEY_LOW",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1932,
+        "sha256": "d2cafc386b953e46133bd8256557308c9627521fab868d7983d6361081970fcf",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HURLEY_SHOW",
+          3
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "REFLECT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "REFLECT_OFF",
+          14
+        ],
+        [
+          "HURLEY_HIDE",
+          27
+        ]
+      ]
+    },
+    "SPEAR_UP_TILT": {
+      "action": "CUCHULAINN_SPEAR_UP_TILT",
+      "report": {
+        "action": "CUCHULAINN_SPEAR_UP_TILT",
+        "source_start": 0.0,
+        "source_end": 40.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 40,
+        "source_duration_ticks": 40.0,
+        "retimed": false,
+        "samples": 41,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2088,
+        "sha256": "548b5d6ba47122e16c871a531d39dcd663c4b26b52f8922c8b0d9b1271d7527b",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ]
     }
   },
   "props": {
@@ -1841,54 +2009,102 @@
       "hand_empty"
     ]
   },
+  "source_Actions": {
+    "CU_PREVIEW_MOUNT": "b657cd467194689f123f086205ac3ec4df1b4a3c5cb0ebb772ee0bd3c1719ca0",
+    "CU_PROP_SOURCE_Death": "ec1da944383b977d873c5818cfe072bbdc87d838a3ce5d774844e9a63321af13",
+    "CU_PROP_SOURCE_Idle": "4684c0440246f3bf1049213b42257ba7b09822445ccb9a92d27cdcee00b25fe0",
+    "CU_PROP_SOURCE_Jump": "23664b36da5ebacd1d45ce5c198107d75e93208175431a10e6d04d462a5b998c",
+    "CU_PROP_SOURCE_Run": "e1a7d9bcbd6f4866e404c5ca380f1130839da34632bae3e5b419a0a561bfbc88",
+    "CU_PROP_SOURCE_Walk": "23628dd5da94bc01a3053202748737bc22712e6872fcc13e5399b27d324eb98e",
+    "CU_PROP_SOURCE_WalkSlow": "83c4d83c18652a4e9fd391cb06d789d7519945d6c85d7f2a17908a4ba27c88f8",
+    "CUCHULAINN_FALL_SPECIAL": "6f60e04c149d795353f2d8c8d54d539a621852482bf5292d40dc5770fe36db55",
+    "CUCHULAINN_IDLE": "1e131d635f3efdba519fdae3664f794db214a358865379ca1a3907ffec3c6484",
+    "CUCHULAINN_LANDING_SPECIAL": "df38a19019680eb49369a82f76aa02caaeb2360d29c0386fe578b341d80b5c52",
+    "CUCHULAINN_MOUNT_AIR_WHIFF": "106c9fa96c603661fd22ae214834d360cae7065e1c08b9e3a24302e5a900a5c7",
+    "CUCHULAINN_MOUNT_END": "18ccf70758e6994120691454b06edee315cf62c6b14b2af39c8146897f1213ac",
+    "CUCHULAINN_MOUNT_END_AIR": "07fc58154efffcf4986f1c694792b7acdb5809f9e13e7de82dfb83aa70d77891",
+    "CUCHULAINN_MOUNT_RUN": "4f5636dc884e438012194354731ae94d343646023279638654c51808b7dcdcc0",
+    "CUCHULAINN_MOUNT_START": "9d0fe8eb72cf0b02ecb44444dffd738716715baa500c909fbb369aaf16a9fcd1",
+    "CUCHULAINN_SPEAR_AIR": "3493dc7380c3ecff4354adce2e93e9ada2ce4f88a9527afb20de8d5fb0772526",
+    "CUCHULAINN_SPEAR_GROUND": "38b05c8d8611a951eb4a25ecb82c990ea8cb7c14c49968cc574e3d60036b431d",
+    "CUCHULAINN_SWORD_AIR": "d4da2b80a92a95d4440397f08345eb6fd5318531fe64509f6f01e7cac9c3aaac",
+    "CUCHULAINN_SWORD_GROUND": "33bf87cace4c185e9bef90b0b9ed4d5adedae49ccb964da7e24c949e34fdfe54",
+    "CUPROP_GALLOP": "649ea657aa3ef7a930ae82ff01cf5745dd43160283299e4f55daf7818892229f",
+    "CUPROP_GALLOP_STAGGER": "2a6af8a6636905e51247866f750b95a712278c3157142fa9cf2631ced28d84d6",
+    "CUPROP_WHEEL_ROLL_L": "d800b712a4a29120a0c256e432542cbcbdb3cb309677c48af1a740bff25ee29a",
+    "CUPROP_WHEEL_ROLL_R": "a629f9df8b3253a9b2285f68dcfa682202d84cdb6e937de55c84d04911fbb01e",
+    "CUCHULAINN_HURLEY_HIGH": "5a269f2a507c5b5636f7873b04ccfd4f4b59923ec9651e11bbcb450059dfca01",
+    "CUCHULAINN_HURLEY_MID": "3a9b860a43c9a870769615e5f7e893ae7f7b0e06ba84adc8a3ec2593b1e84a34",
+    "CUCHULAINN_HURLEY_LOW": "a522f005f99381f92b70eac0603b364eb102c5d3d71bd67c22d9ff4cf6e1b6f2",
+    "CUCHULAINN_SPEAR_UP_TILT": "7cc7a7385b0ae575d35ae243a36f1d29eef1b29b0463e6d4456daab0f822622e"
+  },
+  "hurley_prop": {
+    "display": 246744,
+    "triangles": 76,
+    "bounds": {
+      "min": [
+        -249,
+        -12,
+        -47
+      ],
+      "max": [
+        32,
+        58,
+        9
+      ]
+    },
+    "hand_hurley_display": 247416,
+    "reuses_actual_old_hand_empty_display": 149856,
+    "old_internal_pointer_destinations_exact": true,
+    "old_external_dependency_graph_exact": true,
+    "all_old_nonpointer_bytes_exact": true,
+    "original_model_bytes": 246040,
+    "bytes": 247440,
+    "appended_bytes": 1400,
+    "sha256": "f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0"
+  },
+  "predecessor35_history_sha256": "f1b237ef226e0f63f9c01aaff8292d200eae5a3fc8f857478063a594e571ae44",
+  "source_reexport_sha256": "820080409abaa85f32d59d8a18409fc2a3445b70956f9217d638d1dc4f241a05",
+  "physical_native_sha256": "ec9cf17aa979023b44e46ed9019806c5f654a6267bdb95a3771fa74c4cd24e10",
+  "reflection_routes_sha256": "7d71fa23e9b5d3c22723457c67e42ce36f5baeeafca4a6e6f0c0ba6f109e6eb0",
+  "victim_native_sha256": "fd857737086aa84bde45a4cebda1839e9d296f88e495829652479206c9ebc01c",
+  "new_compiled_qualification_pending": true,
   "files": {
-    "main.bin": {
-      "bytes": 2004,
-      "sha256": "94ddc1dc14be72a732b46565e1895d5a6c85b8ad5ffd2c86d7512c4db67ac301"
+    "additions/falcon_runtime.yaml": {
+      "bytes": 1993,
+      "sha256": "ce4a6a81b757d7a4cb24cd29409216ba7e6a874fbf6e00b0b588fd68aa6d869f"
     },
-    "character.bin": {
-      "bytes": 246040,
-      "sha256": "08e9eda3cbc28861aacba95919cced7167feb6dd29d15301361fe31e990e0958"
+    "animation_sources.json": {
+      "bytes": 3625,
+      "sha256": "47ed6d803acea39d97dd683fa4112a9c3f66b63c233748e95ad39e7cbde1e05f"
     },
-    "spear.bin": {
-      "bytes": 1536,
-      "sha256": "5b8a6f1a2e3e263b9a2c8ff965eb7b41a8b2149ad5bc970cf086bbd34a1b1e3e"
+    "animations/FALL_SPECIAL.bin": {
+      "bytes": 3664,
+      "sha256": "d21a7185458a3f736a1236b9bda70e33db040cb4504c725111f2d8649ac03d66"
     },
-    "moves_data.asm": {
-      "bytes": 2410,
-      "sha256": "e36f88766f7bebb8ffa999739e31299b628cdebca5ee2859c9d4c7ff2be27ec7"
+    "animations/HURLEY_HIGH.bin": {
+      "bytes": 1932,
+      "sha256": "ab0bf7d90f485f17d18bba1467eca1c3caecc46557d2c2d8ad8782b24241a000"
     },
-    "main_reqlist.txt": {
-      "bytes": 1195,
-      "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    "animations/HURLEY_LOW.bin": {
+      "bytes": 1932,
+      "sha256": "d2cafc386b953e46133bd8256557308c9627521fab868d7983d6361081970fcf"
     },
-    "character_reqlist.txt": {
-      "bytes": 124,
-      "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
-    },
-    "cu_chulainn.blend": {
-      "bytes": 620171,
-      "sha256": "a218122e4730e38770f965576856f2ac0dac820b49c33cf6ec6b075662e397d3"
+    "animations/HURLEY_MID.bin": {
+      "bytes": 1932,
+      "sha256": "a321abfc73ca60487a77b99d2b1e569e7cc46ceb1e7654d434d71a70a1dee438"
     },
     "animations/IDLE.bin": {
       "bytes": 1028,
       "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
     },
-    "animations/SPEAR_GROUND.bin": {
-      "bytes": 2932,
-      "sha256": "6d18ea6d0c7ad9e8403a9f7c386796fdb11a91c2237b153c85602fe6fcd7f0d3"
+    "animations/LANDING_SPECIAL.bin": {
+      "bytes": 1564,
+      "sha256": "b7dea8c6132c4bbda4f4397ef6a52df860c4d5a12947d204a9cc76ccf7da9f06"
     },
-    "animations/SPEAR_AIR.bin": {
-      "bytes": 5048,
-      "sha256": "51423a24f1e35fa18d8e9c7f079d837128b16eedde65dd6987eae72a2ec9d303"
-    },
-    "animations/MOUNT_START.bin": {
-      "bytes": 1700,
-      "sha256": "8ddee366e03747fe4f3a180f964a450cd8cbd5047ba3616570420f79f68ecaad"
-    },
-    "animations/MOUNT_RUN.bin": {
-      "bytes": 832,
-      "sha256": "d635e3a1abbd4e9cca1684d802cc18090ad0c9862439ef3e6509e560c3f5ff94"
+    "animations/MOUNT_AIR_WHIFF.bin": {
+      "bytes": 3184,
+      "sha256": "a30b08dccbb7e39e9b57fe7139225f5d89375028bc20ed1d9d4f57632a659fc0"
     },
     "animations/MOUNT_END.bin": {
       "bytes": 3068,
@@ -1898,37 +2114,126 @@
       "bytes": 3068,
       "sha256": "8d065427f24b3b6fd4271320bd16b16c54e844c2174b1169fc1a1c9b93a8f9b1"
     },
-    "animations/MOUNT_AIR_WHIFF.bin": {
-      "bytes": 3184,
-      "sha256": "a30b08dccbb7e39e9b57fe7139225f5d89375028bc20ed1d9d4f57632a659fc0"
+    "animations/MOUNT_RUN.bin": {
+      "bytes": 832,
+      "sha256": "d635e3a1abbd4e9cca1684d802cc18090ad0c9862439ef3e6509e560c3f5ff94"
     },
-    "animations/SWORD_GROUND.bin": {
-      "bytes": 5064,
-      "sha256": "0903e919edfeef5278379161a7dcbe307c210ec7f44d8a7284ba69a3a3e8acc0"
+    "animations/MOUNT_START.bin": {
+      "bytes": 1700,
+      "sha256": "8ddee366e03747fe4f3a180f964a450cd8cbd5047ba3616570420f79f68ecaad"
+    },
+    "animations/SPEAR_AIR.bin": {
+      "bytes": 5048,
+      "sha256": "51423a24f1e35fa18d8e9c7f079d837128b16eedde65dd6987eae72a2ec9d303"
+    },
+    "animations/SPEAR_GROUND.bin": {
+      "bytes": 2932,
+      "sha256": "6d18ea6d0c7ad9e8403a9f7c386796fdb11a91c2237b153c85602fe6fcd7f0d3"
+    },
+    "animations/SPEAR_UP_TILT.bin": {
+      "bytes": 2088,
+      "sha256": "548b5d6ba47122e16c871a531d39dcd663c4b26b52f8922c8b0d9b1271d7527b"
     },
     "animations/SWORD_AIR.bin": {
       "bytes": 5192,
       "sha256": "b73b2c200bcbfe18f50d59eb0b6f62809cb8171ecc73a73c00efdb7a0ed8f1df"
     },
-    "animations/FALL_SPECIAL.bin": {
-      "bytes": 3664,
-      "sha256": "d21a7185458a3f736a1236b9bda70e33db040cb4504c725111f2d8649ac03d66"
+    "animations/SWORD_GROUND.bin": {
+      "bytes": 5064,
+      "sha256": "0903e919edfeef5278379161a7dcbe307c210ec7f44d8a7284ba69a3a3e8acc0"
     },
-    "animations/LANDING_SPECIAL.bin": {
-      "bytes": 1564,
-      "sha256": "b7dea8c6132c4bbda4f4397ef6a52df860c4d5a12947d204a9cc76ccf7da9f06"
+    "character.bin": {
+      "bytes": 247440,
+      "sha256": "f7e28aa3024741a22e8ec7baf186deb765ce467eb246ff9883f57732b0851ce0"
     },
-    "animation_sources.json": {
-      "bytes": 2129,
-      "sha256": "cf40ca91aa7988faeb7f0f60aef0d3eb95fd8b17e9b1ac5abff1e931ee5ad63e"
+    "character_reqlist.txt": {
+      "bytes": 124,
+      "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
+    },
+    "config.yaml": {
+      "bytes": 669,
+      "sha256": "0f4bc8d884a5ca47a4478348b74bcd536307c6adf8803662f48a772387ebaa99"
+    },
+    "cu_chulainn.blend": {
+      "bytes": 715938,
+      "sha256": "d986d54b2b086a4ff002bfa98cd390f89a913fcc9a35367c2d7eaebde05f1e49"
+    },
+    "CuHurley.asm": {
+      "bytes": 8996,
+      "sha256": "11121359fe83019015b9990b2c24be2cf1b666de1063173d9a00554e0d060176"
+    },
+    "CuSpear.asm": {
+      "bytes": 6303,
+      "sha256": "5527a61d6d23e5e3f5d980201122c7b52b8a106e7062db24dfc046d52348aab4"
+    },
+    "CuSpecials.asm": {
+      "bytes": 18321,
+      "sha256": "a4aa6131848faf7f5977bc801df4c287f7d1708dbd91640eecf4cb670c9fa043"
+    },
+    "CuVehicle.asm": {
+      "bytes": 7935,
+      "sha256": "6851bfc1506b70d6db9ca98ec1f7b74d80f40788bec69e9ea05647ebd2982bc9"
+    },
+    "falcon_runtime.asm": {
+      "bytes": 2295,
+      "sha256": "3a375396b4ac701c3bcc2bc11b583ebe553c2a5ebb000d33c152768c12d29763"
+    },
+    "hurley-source.json": {
+      "bytes": 466690,
+      "sha256": "ef2975edc8a29fa0a58fdb1ec408817c609730a2feafa3ba96cc12cf0268dafa"
+    },
+    "hurley_data.asm": {
+      "bytes": 2132,
+      "sha256": "f1dbd0a62669cb1898a3c1533f0ebbbaa3bdc56d13e9435ed88400e950716883"
+    },
+    "main.asm": {
+      "bytes": 5889,
+      "sha256": "4f6d86680f10f16bfbf62ea5218f1151eba32653a18b0ec3b04dfa5f4c18d691"
+    },
+    "main.bin": {
+      "bytes": 2004,
+      "sha256": "94ddc1dc14be72a732b46565e1895d5a6c85b8ad5ffd2c86d7512c4db67ac301"
+    },
+    "main_reqlist.txt": {
+      "bytes": 1195,
+      "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    },
+    "moves_data.asm": {
+      "bytes": 2410,
+      "sha256": "e36f88766f7bebb8ffa999739e31299b628cdebca5ee2859c9d4c7ff2be27ec7"
+    },
+    "portrait.png": {
+      "bytes": 2160,
+      "sha256": "545311172c72ca9323d3a1aad86967a75b3a50542c04dfefb4f3b0439dc3c236"
+    },
+    "profile.json": {
+      "bytes": 27244,
+      "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+    },
+    "README.md": {
+      "bytes": 3413,
+      "sha256": "7b1aa43e8216e0e812c6e8e80579289e65da944069e96ab1428397f2e15cee20"
+    },
+    "source-manifest.json": {
+      "bytes": 60086,
+      "sha256": "8158065257957f66ab96a14023ff878c9e735b173f4db8c61b1cd414bdbcba25"
     },
     "source-provenance.json": {
       "bytes": 6970,
       "sha256": "d8c425ce6998f81439d1f33f736adf144501c92de5d8a04ae59ee0e96e44d2da"
     },
-    "source-manifest.json": {
-      "bytes": 52365,
-      "sha256": "f1550f5b438bc8e257ebea3ebac268923ebabf176177f7c2e34f1bb816dd84e5"
+    "spear.bin": {
+      "bytes": 1536,
+      "sha256": "5b8a6f1a2e3e263b9a2c8ff965eb7b41a8b2149ad5bc970cf086bbd34a1b1e3e"
+    },
+    "stock_icon_0.png": {
+      "bytes": 302,
+      "sha256": "b1215d8b05df241e2c75e7cd2ba886f27563c4e232787bc50f2895481403deb4"
+    },
+    "visual-review.json": {
+      "bytes": 2866,
+      "sha256": "cfee3f5d27b6dc3353413c9e63739464345ad965b12b7a7d2b022e0b56ac6d08"
     }
-  }
+  },
+  "canonical_physical_inputs": 42
 }

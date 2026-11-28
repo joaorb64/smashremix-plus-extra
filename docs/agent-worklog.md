@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+Cu matched42/source27/native16 checkpoint is intentionally UNQUALIFIED:
+actual canonical-only repeatdea03248 passes all42 RAW; original35 backup stays
+complete. Fresh191220 public35 run passed15data/14oldnative and five new native
+methods, but capability05 failed; no union qualification. All113 helpers/191
+inputs/current42 stay exact for V5 queued28108/df3566dd. Native vector25 pass,
+NULL250/190clear/60inactive diagnosis and every V2/V3/V4 failure are preserved.
+V5 recorded EB37+23/C9-54 relocation adapter is prepared, bounded4/case05/full
+fresh35/resource19/native98heap/boot remain required. Source/diagnostics saved
+without overwriting any historical capture. Root still owns commits/heavy work.
+
 Mundo future routine reporting correction (after qualified capture sealed):
 only builder final menu status and ClassicBundle pixel iterator changed; actual
 pixel tuples for all3 identity PNGs are identical, targeted existing budget

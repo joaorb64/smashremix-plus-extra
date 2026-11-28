@@ -44,5 +44,74 @@ Character.table_patch_start(air_usp, Character.id.CUCHULAINN, 4)
 dw CuSpecials.sword_air_
 OS.patch_end()
 Character.table_patch_start(initial_script, Character.id.CUCHULAINN, 4)
-dw CuSpecials.initial_script_
+dw CuHurley.initial_script_
 OS.patch_end()
+
+// Original owned hurley heights and preserved-spear upward tilt.
+include "./hurley_data.asm"
+include "./CuHurley.asm"
+Character.edit_action_parameters(CUCHULAINN, 0xC1, File.CUCHULAINN_ANIM_HURLEY_HIGH, CuHurleyData.hurley_high, 0x0)
+Character.edit_action_parameters(CUCHULAINN, 0xC2, File.CUCHULAINN_ANIM_HURLEY_HIGH, CuHurleyData.hurley_high, 0x0)
+Character.edit_action_parameters(CUCHULAINN, 0xC3, File.CUCHULAINN_ANIM_HURLEY_MID, CuHurleyData.hurley_mid, 0x0)
+Character.edit_action_parameters(CUCHULAINN, 0xC4, File.CUCHULAINN_ANIM_HURLEY_LOW, CuHurleyData.hurley_low, 0x0)
+Character.edit_action_parameters(CUCHULAINN, 0xC5, File.CUCHULAINN_ANIM_HURLEY_LOW, CuHurleyData.hurley_low, 0x0)
+Character.edit_action_parameters(CUCHULAINN, 0xC7, File.CUCHULAINN_ANIM_SPEAR_UP_TILT, CuHurleyData.spear_up_tilt, 0x0)
+Character.table_patch_start(on_action_changed, Character.id.CUCHULAINN, 4)
+dw CuHurleyBinding.on_action_changed_
+OS.patch_end()
+
+// Native shared rows/staling remain untouched. The existing per-character
+// post-status hook runs AFTER native callback stores, before constructor tick1.
+scope CuHurleyBinding {
+    scope on_action_changed_: {
+        addiu sp,sp,-0x20
+        sw ra,0x1C(sp)
+        sw a0,0x18(sp)
+        lw t0,8(a0)
+        lli t1,Character.id.CUCHULAINN
+        bne t0,t1,_end
+        nop
+        lw t0,0x24(a0)
+        bne t0,a1,_end
+        nop
+        addiu t0,a1,-0xC1
+        sltiu t0,t0,5
+        beqz t0,_end
+        nop
+        lw t0,0x198(a0)
+        bnez t0,_end
+        nop
+        lw t0,0x9D4(a0)
+        li t1,0x800D94C4
+        bne t0,t1,_end
+        nop
+        lw t0,0x9DC(a0)
+        bnez t0,_end
+        nop
+        lw t0,0x9D8(a0)
+        bnez t0,_end
+        nop
+        lw t0,0x9E0(a0)
+        li t1,0x800D8CCC
+        bne t0,t1,_end
+        nop
+        lw t0,0x9E4(a0)
+        li t1,0x800DDF44
+        bne t0,t1,_end
+        nop
+        lw a0,4(a0)
+        beqz a0,_end
+        nop
+        jal CuHurley.model_
+        nop
+        lw t0,0x18(sp)
+        bne v0,t0,_end
+        nop
+        li t1,CuHurley.main_
+        sw t1,0x9D4(v0)
+        _end:
+        lw ra,0x1C(sp)
+        jr ra
+        addiu sp,sp,0x20
+    }
+}
