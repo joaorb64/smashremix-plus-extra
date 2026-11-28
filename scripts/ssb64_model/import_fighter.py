@@ -14,7 +14,8 @@ that isn't the model (skeleton, hurtboxes, attributes, other data); the model
 with every build) and main.bin's pointers into it are updated.
 
 Rules for the .blend: vertices belong to one joint bone each (joint_NN);
-a triangle may join two joints (knees, elbows, neck): it's drawn with the
+a triangle may join two joints (knees, elbows, neck), or explicitly opt into
+three with --max-triangle-joints 3: it's drawn with the
 earlier joint's cached vertices, like the game's own models. Textures are
 CI4 (16 colors per costume image; more get reduced), power-of-two sized.
 """
@@ -247,11 +248,16 @@ class Materials:
 
 # ---------------------------------------------------------------- model
 def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=None, mobj_order=None, slots=None,
-                 epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None):
+                 epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None,
+                 max_triangle_joints=2):
     """Display lists per joint; triangles joining two joints are drawn in the
     later joint with the earlier joint's cached vertices (reserved cache slots).
+    Three-owner source faces may opt into the same bounded cache mechanism;
+    the default keeps the established two-owner contract and byte ordering.
     mobj_order: {joint: [material names]}: the original MObj list order (kept: texture
     parts and code address MObjs by index); None = a slot with no material."""
+    if max_triangle_joints not in (2, 3):
+        raise ValueError('max_triangle_joints must be 2 or 3')
     Winv = [np.linalg.inv(W) for W in joints_W]
     per_joint, wedge, ordered = {}, {}, {}
     # keep_order (items / stages): materials drawn in the order they come in the meshes (the
@@ -296,6 +302,11 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             js = sorted({int(o['joint'][v]) for v in tri})
             if only_joint is not None:
                 js = [only_joint]
+            if max_triangle_joints == 3:
+                # An earlier owner may contribute only seam vertices, with no
+                # triangle of its own. It still needs its real matrix's VTX DL.
+                for owner in js:
+                    per_joint.setdefault(owner, {'own': {}, 'cross': {}})
             name = base_mat(mat)
             tex = textures.get(name)
             keys = []
@@ -315,14 +326,15 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                 per_joint.setdefault(js[0], {'own': {}, 'cross': {}})['own'].setdefault(name, []).append(keys)
                 if preserve_order:
                     ordered.setdefault(js[0], []).append((name, keys, False))
-            elif len(js) == 2:
-                per_joint.setdefault(js[1], {'own': {}, 'cross': {}})['cross'].setdefault(name, []).append(keys)
+            elif 2 <= len(js) <= max_triangle_joints:
+                per_joint.setdefault(js[-1], {'own': {}, 'cross': {}})['cross'].setdefault(name, []).append(keys)
                 if preserve_order:
-                    ordered.setdefault(js[1], []).append((name, keys, True))
-            if len(js) in (1, 2):
+                    ordered.setdefault(js[-1], []).append((name, keys, True))
+            if 1 <= len(js) <= max_triangle_joints:
                 note(js[-1], o, name)
             else:
-                raise SystemExit(f"{o['name']}: a triangle spans joints {js} (max two)")
+                maximum = 'two' if max_triangle_joints == 2 else 'three'
+                raise SystemExit(f"{o['name']}: a triangle spans joints {js} (max {maximum})")
     dls, mats = {}, {}
     exports, waiting = {}, set()
 
@@ -488,6 +500,8 @@ def main(argv=None):
     ap.add_argument('--main', help='base main.bin (default: CHAR_DIR/main.bin)')
     ap.add_argument('--char', help='base character.bin (default: CHAR_DIR/character.bin)')
     ap.add_argument('--costumes', type=int)
+    ap.add_argument('--max-triangle-joints', type=int, choices=(2, 3), default=2,
+                    help='explicitly allow three-owner seams using the unchanged 32-slot vertex cache')
     ap.add_argument('--manifest', help="the export's manifest.json (default: the one the .blend was built from)")
     ap.add_argument('--no-gc', action='store_true', help="don't remove unreachable data")
     ap.add_argument('--keep-render-modes', action='store_true',
@@ -731,7 +745,7 @@ def main(argv=None):
             objs = load_gltf(path)
             order = {int(j): v for j, v in (textures.manifest.get('mobj_order') or {}).get(detail, {}).items()}
             dls, mats = build_joints(objs, W_ext or [j.world for j in d['joints']], textures, blob, prologue,
-                                     store, mobj_order=order)
+                                     store, mobj_order=order, max_triangle_joints=a.max_triangle_joints)
             p_ms, p_an = lists_for(mats, len(d['joints']))
             body_mats[detail] = mats
             arr = bytearray(f.char[d['dobjdesc']:d['dobjdesc'] + MF.DOBJDESC_SIZE * len(d['joints']) + 4])

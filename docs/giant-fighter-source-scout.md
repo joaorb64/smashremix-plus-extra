@@ -2,6 +2,23 @@
 
 ## Supplied sources now available
 
+Godzilla's neutral Native28 fit `69762674` now passes (24.8s), with source/fitted
+front and side reviewed together. All600 faces/1,094 vertices, source pixels
+and untouched original32-joint reference remain intact. Source owners map to
+anatomical native28 slots; the provisional giant setting retains Giga Bowser's
+Size2.5 with a reversible four-unit/source conversion. These comparison views
+do not include runtime Size, and no raw Bowser absolute-TRS motion is paired
+with the changed binds. Full-bank retargeting and visible-form/LOD replacement
+remain required before a fighter build.
+
+Fourteen actual mapped faces retain three joint owners, including hip/tail/thigh
+1/15/18. The generic model importer now offers explicit
+`--max-triangle-joints 3`; default two-owner behavior and the existing32-slot
+cache/nine-free-slot limit are preserved. Four emitted-GBI decoder regressions
+pass, including earlier joints with no own face and a genuine cache-overflow
+rejection. Full600-face source-native/cache validation is still pending; no
+owner was collapsed or triangle dropped to bypass the prior limit.
+
 Godzilla's corrected Z-up source-rig import now passes (24.9s): all600 original
 triangles/1,094 source vertices, original diffuse/UVs/normals and32 source joints
 are retained. Scene `846b1624` is self-contained; the actual inverse-bind residual

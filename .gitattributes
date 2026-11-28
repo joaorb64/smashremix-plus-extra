@@ -1,5 +1,7 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/ssb64_model/import_fighter.py text eol=lf
+tests/test_ssb64_joint_cache.py text eol=lf
 scripts/rodman/prepare_visual_textures.py text eol=lf
 scripts/rodman/author_visual_study.py text eol=lf
 scripts/rodman/render_visual_study.py text eol=lf
