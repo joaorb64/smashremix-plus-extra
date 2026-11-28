@@ -16,6 +16,50 @@
 
 ## Active handoff
 
+November28,05:44UTC: standard Sub-Zero freshUI120 build is now the SOLE heavy
+job, local hidden public wrapperPID28356, root-fresh120-job-v1 logs. Immediately
+before launch all97 readinessff77bebe helpers/all88 physical inputs were exact;
+canonical InputDelay SHA still matches. Wrapper owns the existing resource
+lease (do not nest). Inspect actual newest capture/exit before any retry; use
+receipt-only finalizerV4 once after a successful complete120 capture. No menu95
+installation yet. Mundo142 still needs its fresh retry after this build.
+
+Rolling ownership: worker1 owns Rodman/Zangief/Gyarados; worker2 owns frozen
+Sub-Zero, Achilles/Mises/Godzilla and now Dragonite source/native preparation.
+Root owns Cú/Mundo, shared edits/commits/heavy launches. Exactly two workers,
+no descendants. Root independently accepted all21 Z tilt boards/367 RAW poses/
+306 actual decoded frames; worker agrees. Root visual receipt is in tilt-source-v2.
+Ten GIFs/source helpers saved812a159; matched43 native integration is active.
+
+Rodman V6 sole-only source/save/material retention passes7.0s, actual native
+export7.5s. V6 geometry still FAILS at Idle.5 absolute sole2.93660 (bounds stay2).
+Full1780-quarter/1059-grounded measurement proves every constant shoe offset
+infeasible, with source/native soles up to7.17. Original signature author accepts
+.025m foot drift;4 original grounded clips need a declared leg/foot correction.
+Worker1 is preparing that correction while preserving all original13 Actions
+as reference, upper acting/ball mechanics,8 unchanged clips/air phases/physics.
+Do not guess another static shift or rebase old kit pins. All canonical62 remain
+untouched. V4 source/native pass+dunk movies were reviewed/shown; all failures stay.
+
+Godzilla axis-correct Native28 V2 PASSES25.9s (neutral600/1094/source32 preserved,
+knee/ankle +x residual<=7.1e-15), root front/side accepted. Exact native texture
+V2 PASSES1.1s/94,453 sampled5551 comparisons, no reduction/new vertices. V1's
+JSON uint8 report failure remains. Six downstream helpers/readiness05dad534 are
+frozen; actual axis-bank→shield→material-source→model export remain unexecuted.
+File0 no-animation roles are established by actual native branches:12 gameplay
+rows/menu7, not a missing-resource bypass. Retarget all156 NONZERO resources.
+Shared opt-in max3 cache support1c4171d passes4 emitted-GBI tests;32-slot/MIN9
+and37-total/33-body engine limits are unchanged. Gyarados original5598/40skin
+is preserved; provisional33 rigid owners have real cache-pressure gates (up to68
+wedges) and need posed boundary/skin review. No rigid-fit acceptance yet.
+
+Cú V5 strict524 geometry/source checkpoint366fd35 passes unchanged bounds;
+source/packed movies and native reflector/contact integration remain pending.
+Achilles Idle/salute source and Mises seven-book-normal source passed; their
+strict/full movie/native integrations remain. Mises DTilt native binding is
+withheld until own crouch compatibility is established. All results are offline.
+Continue all actionable passes/refills; the user has not stopped the queue.
+
 November28,04:46UTC rolling checkpoint: two workers remain active, no descendants.
 Worker1 owns Rodman/Zangief; worker2 owns frozen Sub-Zero, Achilles, Mises and
 Godzilla native-fit preparation. Root retains Cú/Mundo, shared edits, commits
