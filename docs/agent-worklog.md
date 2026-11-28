@@ -16,6 +16,79 @@
 
 ## Active handoff
 
+November 28, 20:35 UTC CURRENT: Mundo fresh142 V5 PUBLIC IS RUNNING,
+monitor34020/public wrapper37040, started20:31:33/34. Sole lease task is
+`DrMundo export and scoped build`; both InputDelay hashes and all98 helpers/
+265 physical inputs were reverified at launch. Job is
+`artifacts/drmundo/presentation-next-20261127/root-public142-detached-job-v3`.
+No other heavy helper is active or waiting. Root must observe actual OS
+public-wrapper result and use artifact warning adapter8fd491c5 only after
+actual public0/all142/full resources/heap/UI/boot. No fresh Mundo qualification
+exists yet. Keep both workers active; no emulator interaction.
+
+Mises controlledV2 smoke CLOSED exit1 after171.4s: all9 inputs and all39 held
+DTilt/CrouchWait rows pass error0; release correctly requests native CrouchEnd,
+but root compared pose0 after a constructor that advances to1. Actual ROM
+801434EC JALSetStatus(frame0) then801434F4 JAL800E0830 establishes that clock
+boundary. New V3 probebd401d1c/readiness8a79babc (41 helpers/50 inputs) verifies
+exact native-loaded0 and post-constructor1, no rewind or flag override. READY,
+UNEXECUTED at `normal-input-smoke-ready-v4`; all old helpers/failed results
+preserved. Rerun same-helper9+40 smoke then full18/450/6/14; contact remains held.
+Mises complete41 composition9fdc31be remains uninstalled; all40 movies root
+review266378a8 accepted for prospective staging, native/codecs separate.
+
+Cu V3 bounded overload CLOSED exit1 after7.7s. Typed reset and exact4byte
+Accessibility scratch mapping now progress to a second actual event audio
+caller rejected by the strict device guard; worker2 prepares NEW V4 with
+verified caller/resource enumeration, no broad sink or canonical edits.
+Fresh full05/all6 public remain mandatory after actual bounded positive.
+Worker2's Trex motion drafts are preserved during this short source diagnosis.
+Worker1 now owns NEW Gyarados Idle96/slither64 source preparation; actual
+neutral33 fit/scaled2-unit adoption remains gated. Godzilla alias setup
+c955d24c was root-read and all23 helpers/345 inputs verified exact; native132
+execution remains queued after Mundo, no display/functional acceptance.
+Rodman actual-source native readiness3df88c0d and Achilles prospective identity
+40fceca0 are ready for serialized execution. Do not let generated build outputs
+invalidate old maps silently: verify again and record explicit new transitions.
+
+November 28, 20:31 UTC update: Mises full-inputV1 CLOSED exit1 after714.5s,
+all18 input/224 body/0 combo/6 finite rows. At DTilt36, neutral stick makes
+actual CrouchWait IASA request CrouchEnd immediately; no source/motion fault
+is accepted from that fixture mismatch. Original fe3/context12f3 unchanged.
+NEW input probeV2 f8ebea0f, readiness96e663a8 (40 helpers/49 inputs), actual
+9-input+held39/released1 endpoint smoke is RUNNING in
+`root-native-input9-crouch40-smoke-job-v2` launcher27504. Same native callbacks,
+flags and bounds; explicit stick input only, all450/6/14 checks retained for
+full followup after a same-helper smoke. The first syntactic draftac3d guessed
+off18; prelaunch review corrected to actual ATTACKS off17 before any run,
+archived at ready-v2; executed recipe is ready-v3. No contact/source export yet.
+
+Cu observer5a9a0136 actually finished5.8s/expected exit1: exactly60 poison2
+NULL channels at[3,9,15,18,20,23], all190 scripted cleared, bad mapped literal0
+versus capturedFF7FFFFF confirmed. Root reviewed it. Typed V2 overload failed
+7.5s past those reset guards at native effect Accessibility scratch8051EA48.
+Worker2 prepared NEW driverV3 f2ca4483 with exactly that captured4byte writable
+scratch and derived save/clear opcode guards; canonical player125/compiled7f79
+and typed-player1de remain frozen. V3 readinessbf421b26 pins109 helpers/177
+inputs/current42. Root checked every hash and launched
+`root-native-typedNULL-overload4-job-v3` launcher26972, waiting behind Mises
+smoke with900s including wait. No new qualified Cu42; full05 then fresh all6
+public are mandatory after a bounded positive. Worker2 returns to Trex source
+motion when short Cu preparation is frozen; root owns only Mises new helper.
+
+Mundo V5 all98 helpers/all265 inputs reverified exact20:24. Public monitorV3
+is prepared/not started at `presentation-next-20261127/root-public142-detached-job-v3`.
+It owns the public wrapper's existing heavy lease; no outer helper. Give fresh
+142 validation the NEXT LONG SLOT after this controlled smoke/Cu bounded gate
+and unchanged05 if positive, before new long full-input or Cu public jobs.
+Rodman native readinessV3 3df88c0d now pins actual first16 exportf7b43115;
+all119 build helpers/current63/all24 exported files verified exact, native
+playback and contact still unexecuted. Worker1 froze Godzilla own alias-setup
+readinessc955d24c (23 helpers/345 inputs): private setup byte127 XOR0F only,
+original animlocks unchanged; actual native132 gate remains unexecuted.
+Worker1 now prepares NEW Gyarados original Idle/slither source motion, no old
+source/fit/LOD/RGB/periodic helper edits. Both workers active.
+
 November 28, 20:20 UTC: continuing rolling two-worker pool, no replacement
 coordinator. Root owns the sole active Mises full18-input/450-body native job
 `root-native-input-full450-job-v1` (launcher31096, actual lease25080/child38236).

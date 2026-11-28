@@ -448,9 +448,15 @@ may proceed in parallel while heavy programs take turns.
   union passes1267 source/packed poses; the new crouch down tilt passes145
   fractional samples and actual native endpoint transitions. Final-seven
   native playback passes879 samples, including that down tilt; all900 normal
-  source/packed render frames are saved. Full40-movie review, matched41 source
-  export, native combat/input/Files/heap and build remain pending. Canonical27
-  is unchanged; the original fictional attacks imply no historical fighting style.
+  source/packed render frames are saved. Root review of all40 movies now passes
+  for prospective staging (1296 RAW/1268 decoded frames); the complete41-file
+  package composes with source25/native17/resources19 and a full original27
+  backup. Actual source regeneration, native combat/input/Files/heap and build
+  remain pending. The first full-input probe passed18 inputs/224 body samples
+  before its neutral-stick down-tilt endpoint assertion failed; a held/released
+  down-stick diagnostic reached both native crouch states; its constructor-clock
+  comparison followup is prepared. Canonical27 is unchanged; these original
+  fictional attacks imply no historical fighting style.
 
 ### Godzilla
 
@@ -472,10 +478,14 @@ may proceed in parallel while heavy programs take turns.
   and exact source hashes are recorded in [source notes](docs/giant-fighter-source-scout.md).
   Native axis fitting and all156 inherited resources now pass integer guards;
   V5 preserves native STEP semantics at a bounded fractional witness. Actual
-  material-source/shield export passes, while native model export hits a
-  measured shared-vertex cache limit. The original600-face source is intact;
-  [native-fit notes](docs/godzilla-native-fit.md) track the unresolved boundary.
-  Full moving surfaces and a matched functional first pass remain pending.
+  material-source/shield export passes. The later cache-context export retains
+  all600 original faces, source pixels and native ST data; the original cache
+  counterexamples remain recorded. A static156-resource bank adds four true
+  NULL render-alias tracks. Actual constructor study passes132 transitions,
+  but the original setup mask omits those four parts; the owned32-part setup
+  adaptation is prepared and unexecuted. The original source remains intact;
+  [native-fit notes](docs/godzilla-native-fit.md) track the remaining loader,
+  display, full moving-surface and matched functional first-pass gates.
 
 ### Gyarados
 
