@@ -1,5 +1,16 @@
 # Character work log
 
+Dragonite paired source32 checkpoint: actual read-only source export42b16324
+passes4.9s,785vertices/1554faces/27reference/24owners. Original indexed emitter
+failed joint1->2 retention, preserved. Independent static plan306d3bcf and
+reviewe9fa29ec preserve2343 whole passes/7029 corners, peak22/270episodes with
+parent-pre/current-post native flags1. New emitter1660d873/auditcb570315, ready
+7ba077f2 freezes46helpers162inputs; all original44/motion12 unchanged. Actual
+paired emission/cache and five-form decode have NOT run; source2/MIN9/cap
+remain unchanged. The old45 visual reader is held for a paired-route successor;
+no generated model/Main, visibility, native578 or gameplay acceptance claimed.
+Worker1 immediately continues real32 native/poisoned-cache controls preparation.
+
 ## Rolling checkpoint — November28,23:15UTC
 
 Cu fresh public35 is RUNNING: monitor24452, wrapper40840, existing lease29708
