@@ -15,9 +15,9 @@ import time
 import traceback
 import unittest
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from scripts.cu_chulainn.hurley_compiled import CapturedHurley
+from scripts.cu_chulainn.hurley_runtime_context_v7 import CapturedHurley
 from scripts.cu_chulainn import hurley_contract as C
-from scripts.cu_chulainn import hurley_capture_checks as H
+from scripts.cu_chulainn import hurley_captured_audio_v4 as H
 from scripts.rodman.kit_native_fixture import O,FP,fault_context
 
 CONFIG=None
@@ -83,6 +83,9 @@ def main():
     try:
         run=unittest.TextTestRunner(stream=sys.stderr,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(FreshCapturedHurleyTests));subject=getattr(FreshCapturedHurleyTests,'subject',None);rows=getattr(FreshCapturedHurleyTests,'rows',{})
         passed={n:r for n,r in rows.items()if r.get('pass_all')};complete=run.wasSuccessful()and run.testsRun==6 and not run.skipped and len(passed)==6
+        context=subject.runtime_context_report()if complete else None
+        if complete and not context['pass_all']:raise ValueError('Actual production native context must pass')
+        result['native_context_v7']=context
         result.update(pass_all=complete,complete_hurley_native_qualification=complete,actual_named_native_cases=sorted('hurley_capture_tests.FreshCapturedHurleyTests.'+n for n in passed),actual_attempted_native_cases=sorted(rows),tests_run=run.testsRun,errors=len(run.errors),failures=len(run.failures),skipped=len(run.skipped),rows=rows,helper_sha256=C.sha(__file__),seconds=time.monotonic()-start)
         if subject is not None:result.update(rom_sha256=subject.build['rom_sha256'],symbols_sha256=subject.build['symbols_sha256'],fighter_id=hex(subject.own_id),source42_RAW=subject.raw,source_sha256=C.SOURCE,actual_resources=19)
         if not complete and subject is not None:

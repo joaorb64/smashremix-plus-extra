@@ -612,3 +612,14 @@ scripts/zangief/tilt_audit_support.py text eol=lf
 scripts/zangief/tilt_seed.py text eol=lf
 scripts/zangief/verify_punch_build.py text eol=lf
 scripts/zangief/verify_punch_heap.py text eol=lf
+
+# Preserve executed Cu V7 startup services and adopted context bytes.
+scripts/cu_chulainn/hurley_build.py text eol=lf
+scripts/cu_chulainn/hurley_build_support.py text eol=lf
+scripts/cu_chulainn/hurley_capture_tests.py text eol=lf
+scripts/cu_chulainn/hurley_runtime_context_v7.py text eol=lf
+scripts/cu_chulainn/hurley_texture_parts_v6.py text eol=lf
+scripts/cu_chulainn/hurley_startup_services_v6.py text eol=lf
+scripts/cu_chulainn/hurley_native_lookup_v7.py text eol=lf
+scripts/cu_chulainn/probe_captured_overload_null_v6.py text eol=lf
+scripts/cu_chulainn/probe_captured_overload_null_v7.py text eol=lf

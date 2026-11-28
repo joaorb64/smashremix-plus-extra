@@ -16,6 +16,37 @@
 
 ## Active handoff
 
+November28,22:57UTC Cu actual V7 breakthrough: native9 LCG+26 exact
+lookup controls and both-facing24/25 overload4 PASSED22.9s/3a1e7060.
+UNCHANGED captured capability05 PASSED110.1s/c78a9c6f,1case/0errors0fail0skip;
+root6b2aa1d0 accepts explicit production adoption only. Native firstWAIT4,
+Main attr330 selected3-byte part0, true typed NULL250/190/60, native RNG and
+Sin/Cos/table, exact declared zero-capacity particle/effect allocators all pass.
+Old failed191220 public capture stays failed. Adopted exactly3 reviewed local
+adapters and only real proof literals in new context52197d92; Hf0dd/compiled7f79/
+player1250/current42/DEA/full35 backup unchanged. Six/nine methods and seven
+phases ASTs exact. Readiness7417eb3a freezes actual120 consumed dependencies
+(118 implementation+2 real receiptJSONs),119 implementation superset and371
+inputs. ROOT reviewed complete context/diffs; fresh full35/19Files/native98
+heap/boot/actual parent-wrapper0 is next, NOT YET RUN/qualified/latest changed.
+Worker2 owns Rsource29 integrity diagnosis; worker1 owns Trex sign repair.
+
+Additional actual results: Godz loader12 PASSED724.4s/038913f9,24paired cases/
+1256samples, old28 bit-exact, aliasesNULL; full156/default moving600/Main/heap/
+GPU pending. Mises independent contact smoke PASSED36.2s/4691ef57, all6 rows
+exactly equal cold16305685, full RAM/register/metadata independent; full168/126
+still pending. Trex author PASS15.9s/b7ed0bbb/source545e6e26 saved60/1;866 FAIL
+4321a6fd on rotary winding. Actual7.8s witnessda4b230e confirms six/four antipodal
+key jumps: integer6/-4, quarterwinding~0, sign-continuous counterfactual6/-4.
+All866 recorded physical residuals within bounds but no audit seal/acceptance.
+New repair preserves original2 Actions and all43-bone integer matrices.
+Dragonite source785/1554/32 read PASSED4.9s/42b16324; emit failed1.9s native
+joint1->2 cache retention. Exact packed-VTX identity helps but genuine62 retained
+vs23 budget remains; do NOT retry key-only or waive cache/MIN9. Source/data/
+44helpers unchanged; three read-only cache receipts retained. Rsource29 author
+FAILED6.2s at compound integrity guard124; preserve all43/sourceV5/current63,
+worker2 preparing exact no-save witness. Both workers stay active; keep rolling.
+
 November28,22:27UTC CURRENT: Mises V3 full input PASSED1915.7s,
 5c8dc51e:18inputs/450body/6combo/14finite, all body errors0, both facings,
 real buffered jab/no-jab3 and held-down DTilt ends. Root review saved. Corrected

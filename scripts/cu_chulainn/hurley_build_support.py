@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 from scripts.cu_chulainn import hurley_contract as C
+from scripts.cu_chulainn import hurley_runtime_context_v7 as R
 from scripts.rodman.kit_case_reconcile import suite
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -65,6 +66,7 @@ def dependency_files():
     # Appender plugins are dynamically imported; freeze the shared processor
     # package rather than pretending static AST discovery covers that boundary.
     seen.update(p.resolve()for p in(ROOT/'smashremix_extra').rglob('*.py'))
+    seen.update(R.production_dependency_files())
     seen.add(ROOT/'scripts/build-cu-chulainn.ps1');seen.add(ROOT/'patch_extra.bat');seen.add(ROOT/'src/InputDelay.asm');seen.add(ROOT/'smashremix/src/InputDelay.asm')
     return{p.relative_to(ROOT).as_posix():C.sha(p)for p in sorted(seen)}
 
@@ -96,6 +98,7 @@ def begin_snapshot(package,capture,repeat_path,repeat_sha256,backup35):
         path=capture/'helpers'/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,path)
         if C.sha(path)!=h:raise ValueError('Start-frozen helper copy differs')
     record=dict(source42_RAW=raw,physical_input_count=42,source_sha256=C.SOURCE,first_source_proof_sha256=C.FIRST_MATCHED_PROOF,canonical_repeat_sha256=repeat_sha256,baseline35_backup=str(Path(backup35).resolve()),predecessor35_RAW=proof['predecessor35_RAW'],tests_sha256={n:h for n,h in helpers.items()if n.startswith('tests/test_cu_chulainn')},frozen_helpers=helpers,case_inventory=cases,actual_source_Actions=27,actual_native_clips=16,expected_resources=19,canonical_inputdelay_sha256=CANONICAL_INPUT_DELAY,new_compiled_hurley_qualification_pending=True,live_gameplay_verified=False)
+    record['production_context_v7']=R.adoption_record()
     (capture/'case-inventory.json').write_bytes(C.encode(cases));(capture/'start-subject.json').write_bytes(C.encode(record));assert_frozen(package,capture,record);return record
 
 
@@ -112,6 +115,8 @@ def reconcile_complete_capture(package,capture,record):
     if set(unit['successful_ids'])!=set(expected['predecessor15_data_ids'])or set(unit['skipped_ids'])!=set(expected['predecessor14_native_ids']):raise ValueError('All15 original data successes/14 native discovery skips required')
     if set(old['successful_ids'])!=set(expected['legacy_captured17_ids'])or old['skipped_ids']or set(new['successful_ids'])!=set(expected['required_new_native_ids'])or new['skipped_ids']:raise ValueError('All14 old native and six new native cases must actually pass without skips')
     build=C.read(capture/'build.json');native=C.read(capture/'hurley-native/native-hurley-capture.json');boot=C.read(capture/'verify.json');heap=C.read(capture/'animation-heap.json')
+    context=native.get('native_context_v7')
+    if not isinstance(context,dict)or not context.get('pass_all')or context.get('schema')!='cu-production-native-context-v7'or len(context.get('actual_positive_overload_contexts',[]))!=2 or len(context.get('independent_actual_native_LCG_controls',[]))!=9 or len(context.get('independent_actual_native_lookup_controls',[]))!=26 or context.get('actual_particle_or_effect_objects_allocated')!=0 or not context.get('declared_zero_capacity_AV_allocators')or context.get('adopted_overload4_sha256')!=record['production_context_v7']['overload4_sha256']or context.get('adopted_case05_sha256')!=record['production_context_v7']['case05_sha256']or context.get('original_six_method_AST_sha256')!=record['production_context_v7']['original_six_method_AST_sha256']:raise ValueError('Fresh actual typed-NULL/Main-part0/native-startup context must match reviewed V7 pins')
     if not native['pass_all']or not native['complete_hurley_native_qualification']or native['tests_run']!=6 or native['actual_resources']!=19 or native['source42_RAW']!=record['source42_RAW']or native['rom_sha256']!=build['rom_sha256']:raise ValueError('Complete actual fresh File19/body/initializer/physical/reflection/victim gates required')
     if not heap.get('pass_all')or heap['rom_sha256']!=build['rom_sha256']or heap['native_fighters_scanned']!=98 or heap['fighter_id'].lower()!=build['fighter_id'].lower()or[ r['flags']for r in heap['allocations']]!=[2,1,3]or boot['rom_sha256']!=build['rom_sha256']or not boot['offline_boot_checks_passed']:raise ValueError('Same-ROM actual98-fighter native heap/allocation and boot required')
     return dict(unique_checks=35,data_checks=15,native_checks=20,all29_predecessor_case_ids_retained=True,unit=unit,old_captured=old,new_captured=new,source42_RAW=record['source42_RAW'],qualification_receipt_still_required=True)
