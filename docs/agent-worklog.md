@@ -16,6 +16,14 @@
 
 ## Active handoff
 
+Mises preparation checkpoint: future41 public adapters retain all23 old check
+IDs/12 native bodies and prepare29 distinct checks against actual full19 Files.
+All five approval pins remain None; current27 is unchanged. Source-only legacy
+11/12 discovery-skip preflight and exact processing/corruption controls passed;
+new captured/native/build/install behavior is unexecuted. Strict exporter JSON
+type fix2fadfba5 preserves the entire book contract; production-ready5275107f
+archives110 helpers after that single explicit transition from3b6fc422.
+
 November28,21:46UTC CURRENT: Mundo fresh public203135-063461 CLOSEDPASS,
 actual wrapper exit0 at21:18:33/2818.1s. Qualification29832745:142 unique=
 71data+71native,all133 predecessor intents,221 resources/217 animations/214

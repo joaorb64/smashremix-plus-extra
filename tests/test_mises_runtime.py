@@ -44,6 +44,8 @@ class MisesMips(Mips):
 class MisesRuntimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        from scripts.mises.normal41_public_adapters import install_runtime_context
+        if install_runtime_context(cls,CONFIG.capture):return
         cls.capture=CONFIG.capture.resolve();build=json.loads((cls.capture/'build.json').read_text(encoding='utf-8-sig'))
         cls.package=cls.capture/'inputs';cls.report=verify(cls.package);cls.profile=json.loads((cls.package/'profile.json').read_text());cls.contract=json.loads((cls.package/'signature-contract.json').read_text())
         cls.rom=CompiledRom(cls.capture/'ssb64asm_extra.z64');cls.labels=symbols(Path(build['symbols']))
@@ -224,4 +226,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--capture',type=Path,required=True);CONFIG=p.parse_args();MisesRuntimeTests.__unittest_skip__=False
     run=unittest.main(argv=[__file__],verbosity=2,exit=False);r=run.result
     summary=dict(tests_run=r.testsRun,failures=len(r.failures),errors=len(r.errors),skipped=len(r.skipped),successful=r.wasSuccessful())
+    from scripts.mises.normal41_public_adapters import runtime_summary
+    summary.update(runtime_summary(MisesRuntimeTests))
     (CONFIG.capture/'compiled-runtime-summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary));raise SystemExit(0 if r.wasSuccessful() and not r.skipped else 1)

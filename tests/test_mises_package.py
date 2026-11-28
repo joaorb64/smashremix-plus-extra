@@ -31,6 +31,10 @@ class MisesHeadTests(unittest.TestCase):
 @unittest.skipUnless((PACKAGE/'export-manifest.json').is_file(),'Requires Mises first export')
 class MisesExportTests(unittest.TestCase):
     def test_source_and_complete_native_export_set_are_matched(self):
+        if (PACKAGE/'normal-source.json').is_file():
+            from scripts.mises.normal41_public_adapters import assert_complete_source
+            assert_complete_source(self,PACKAGE)
+            return
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
@@ -50,6 +54,10 @@ class MisesExportTests(unittest.TestCase):
             self.assertTrue(all(0<=field<len(data)-3 for field in fields))
 
     def test_actual_export_has_original_book_on_intended_native_joint(self):
+        if (PACKAGE/'normal-source.json').is_file():
+            from scripts.mises.normal41_public_adapters import assert_actual_original_book
+            assert_actual_original_book(self,PACKAGE)
+            return
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         expected={'book':'hand.L'}
         self.assertEqual(set(report['visual_props']),set(expected))

@@ -18,6 +18,10 @@ def main():
     parser.add_argument('--capture',type=Path,required=True)
     args=parser.parse_args();capture=args.capture.resolve()
     build=json.loads((capture/'build.json').read_text(encoding='utf-8-sig'))
+    if 'source41_RAW' in build:
+        from scripts.mises.normal41_verify import verify as verify_complete41
+        print(json.dumps(verify_complete41(capture),indent=2))
+        return
     if build['character']!='Mises' or build['custom_moves']!=list(IMPLEMENTED):
         raise ValueError('Expected the complete original Mises signature group')
     if build.get('superseded') or build['status'] not in ('signature_build_passed_runtime_unverified','signature_build_and_captured_callbacks_passed_gameplay_unverified'):

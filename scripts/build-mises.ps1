@@ -1,5 +1,6 @@
 [CmdletBinding()]
-param([switch]$SkipExport, [int]$TimeoutMinutes = 20)
+param([switch]$SkipExport, [int]$TimeoutMinutes = 20,
+      [string]$Normal41Backup27, [string]$Normal41Repeat, [string]$Normal41RepeatSHA256)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -9,6 +10,9 @@ if ($env:BLITZ_HEAVY_LOCK_HELD -ne '1') {
     $currentPowerShell = (Get-Process -Id $PID).Path
     $forwarded = @('-TimeoutMinutes', [string]$TimeoutMinutes)
     if ($SkipExport) { $forwarded += '-SkipExport' }
+    if ($Normal41Backup27) { $forwarded += @('-Normal41Backup27', $Normal41Backup27) }
+    if ($Normal41Repeat) { $forwarded += @('-Normal41Repeat', $Normal41Repeat) }
+    if ($Normal41RepeatSHA256) { $forwarded += @('-Normal41RepeatSHA256', $Normal41RepeatSHA256) }
     & $python -u (Join-Path $repo 'scripts/heavy_resource.py') --task 'Mises original signature export and build' --timeout ($TimeoutMinutes * 60) -- $currentPowerShell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath @forwarded
     exit $LASTEXITCODE
 }
@@ -16,6 +20,21 @@ $activeInput = Join-Path $repo 'src/InputDelay.asm'
 $canonicalInput = Join-Path $repo 'smashremix/src/InputDelay.asm'
 if ((Get-FileHash -LiteralPath $activeInput).Hash -ne (Get-FileHash -LiteralPath $canonicalInput).Hash) {
     throw 'Restore canonical InputDelay before building.'
+}
+if (Test-Path -LiteralPath (Join-Path $repo 'extra_characters/Mises/normal-source.json')) {
+    if (-not $Normal41Backup27) { throw 'Matched41 requires the actual complete original27 backup.' }
+    $normalArgs = @('--backup27', $Normal41Backup27)
+    if ($SkipExport) { $normalArgs += '--skip-export' }
+    if ($Normal41Repeat) { $normalArgs += @('--repeat', $Normal41Repeat) }
+    if ($Normal41RepeatSHA256) { $normalArgs += @('--repeat-sha256', $Normal41RepeatSHA256) }
+    Push-Location $repo
+    try {
+        & $python -u (Join-Path $repo 'scripts/mises/normal41_build.py') @normalArgs
+        exit $LASTEXITCODE
+    } finally { Pop-Location }
+}
+if ($Normal41Backup27 -or $Normal41Repeat -or $Normal41RepeatSHA256) {
+    throw 'Matched41 options require the installed complete41 source package.'
 }
 $started = [DateTime]::UtcNow
 $capture = Join-Path $repo ('artifacts/mises/builds/' + $started.ToString('yyyyMMdd-HHmmss-fff'))

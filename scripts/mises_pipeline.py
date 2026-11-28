@@ -83,6 +83,10 @@ def main():
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if (PACKAGE/'normal-source.json').is_file():
+        from scripts.mises.normal41_pipeline import run as export_current41
+        export_current41(args)
+        return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)

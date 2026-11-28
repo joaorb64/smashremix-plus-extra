@@ -12,6 +12,11 @@ from scripts.mises_pipeline import OUTPUTS
 
 
 def verify(package):
+    package=Path(package)
+    if (package/'normal-source.json').is_file():
+        from scripts.mises.normal41_contract import guard,read
+        guard(package)
+        return read(package/'export-manifest.json')
     report=json.loads((package/'export-manifest.json').read_text())
     if set(report['files'])!=set(OUTPUTS) or report['custom_moves']!=list(IMPLEMENTED):raise ValueError('Incomplete Mises signature group')
     for name,entry in report['files'].items():
@@ -29,4 +34,7 @@ def verify(package):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--package',type=Path,default=ROOT/'extra_characters/Mises');a=p.parse_args();r=verify(a.package.resolve())
-    print(json.dumps(dict(character='Mises',matched_files=len(r['files']),clips=len(r['animation_reports']),body_idle_exact=True,custom_moves=r['custom_moves'])))
+    if r.get('schema')=='mises-prospective-complete41-matched17-stage-v1':
+        print(json.dumps(dict(character='Mises',matched_physical_files=41,clips=17,resources=19,source_Actions=25,original7_exact=True)))
+    else:
+        print(json.dumps(dict(character='Mises',matched_files=len(r['files']),clips=len(r['animation_reports']),body_idle_exact=True,custom_moves=r['custom_moves'])))
