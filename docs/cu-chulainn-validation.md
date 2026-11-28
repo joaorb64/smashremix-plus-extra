@@ -1,5 +1,17 @@
 # Cú Chulainn visual redesign and signature kit
 
+November28 first hurley author attempt creates four original finite Actions
+and a76-face bronze prop but fails source save/reload preservation. Read-only
+by-name diagnosis972e7622 proves Blender omitted44 originally unused materials;
+all38 retained materials and all23 old Actions remain exact. The proposed
+correction preserves every original material flag/node and adds a declared
+hidden zero-geometry holder referencing the82 original materials.
+AuthorV2 attempt also stops before authoring, at the diagnosis representation
+comparison. Both failed studies/logs are retained; no material or source
+baseline is rebased. All35 canonical inputs remain unchanged. A narrow
+representation correction must pass actual save/reload, old12 reexports and
+exact first-attempt four BINs/prop model before strict geometry and visual review.
+
 November28 read-only next-pass inspection97ea8b28 measures all23 saved Actions,
 including props, and reexports all12 actor bindings exactly. All4174 default
 actor+spear+shield faces pair exactly with the current native model; every

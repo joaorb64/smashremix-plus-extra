@@ -1,5 +1,25 @@
 # Zangief signatures and acquired-mesh refinement
 
+November28 revised owned-crouch source3aac51be passes the unchanged strict
+auditf2895ea5:715 quarter poses,7865 regional checks and six exact source/native
+joins. Evaluated total1.568 and rounded motion1.198 remain within2; worst
+relative floor is-1.334, boot motion1.708 and planted-foot residual.807.
+The measured4cm/.7-outward construction preserves all nine old Actions/clips,
+adds Down8/Wait160/Up10 and retains the selected4093-face actor/profile.
+
+Full preview job10450 passes267.4s, receipt4ef33023:181 source and181 packed
+RAW frames plus15 packed front poses; accepted30 source contacts were reused.
+Root reviewed all12 RAW/actual-decoded boards and all15 packed front poses
+(d44b4249): connected limbs, planted broad stance, restrained dip/breathing,
+continuous return and loop seam. Six GIFs contain360 decoded observations;
+Down150ms/Wait2670ms/Up180ms per representation. Wait's duplicate endpoint is
+untimed; finite endpoints receive no additional hold. Indexed/decoded timelines
+match exactly; RAW palette conversion is lossy. Previews are in
+`artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/`.
+This accepts the owned source endpoint for the next five tilt studies only.
+Canonical33 is unchanged; installed native playback/GPU/gameplay is pending.
+The earlier8cm failures below remain preserved evidence, not current results.
+
 November28 owned-crouch support remains an uninstalled study. Source78a27238
 preserves all nine old Actions/clips and adds Down8/Wait160/Up10. Exact owner
 measurementbc3af998 proves canonical float32 identity matches all4093 faces;

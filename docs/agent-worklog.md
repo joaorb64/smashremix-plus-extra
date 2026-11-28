@@ -16,6 +16,34 @@
 
 ## Active handoff
 
+November28,02:11UTC: rolling pool remains exactly two workers, no descendants.
+Z full10450 CLOSEDPASS267.4s/receipt4ef33023/encodingbe77f344:181source+
+181packed+15packedfront, accepted30source contacts reused. Root personally
+reviewed all12RAW/decoded boards and15front, acceptance d44b4249;360decoded
+observations,150/2670/180ms, untimed duplicatedWaitEOF/no extra finite hold.
+StrictV3f2895ea5 passes715quarters/7865regions/6exactjoins, total1.568/
+motion1.198/relativefloor-1.334/boots1.708. Source3aac51be and canonical33
+unchanged. Worker1 can use this owned endpoint for all five tilt studies.
+Cu V2author CLOSEDFAIL6.0s before new authoring at original-material-record
+representation comparison; preserve both failed attempts. Name diagnosis
+972e7622 shows44 zero-user originals purged,38 retained exact; hidden empty
+holder policy unchanged. Worker1 diagnoses narrow record shape and preparesV3,
+then strict source/packed audit, without rebasing82 original materials.
+Sub full visualc326e803 accepted1352RAW labels/55front/12movies/team68boards.
+OwnedV2 CLOSEDFAIL258.5s at WAIT275 nativeclock signedzero vs expected275;
+no serialized body bank accepted. V3 uses measured modulo/finiteEOF0 clock,
+retains source endpoint pose semantics and persists rows before assertions.
+Heavy98779 is sole running job: capture_menu_owned_v3.py 756cc533,
+catalog9f9b2b94/readiness96072e3d/current87+98helpers exact. EntranceV3b7593c98/
+027cada9 is next short reference; UI13/entrance86 remain held. Worker2 reviews
+fresh129/50data79native drafts (all120 IDs retained) and concrete UI88 install/
+repeat handoff outside holds. No support/canonical Sub promotion yet.
+Mundo source261 committedd675cb9; corrected actual repeat12b6cc66 and all261
+Git checkout-filtered bytes exact. Standard142/71data71native fresh build is
+READY, not run: fresh142-readiness9364e343 with98helpers/current261 archived.
+Run scripts/build-drmundo.ps1 -SkipExport directly after immediate serialized
+jobs; it owns the resource wrapper. Do not edit its98 helpers while frozen.
+
 November28,01:29UTC: Mundo order-repeat71005 CLOSEDPASS101.0s/receipt12b6cc66.
 All corrected-first/current/actual-repeat261 RAW inputs match,250 protected
 predecessor inputs/full255 backup exact. Only original manifest key order

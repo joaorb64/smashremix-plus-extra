@@ -1,5 +1,31 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Presentation studies — source/packed review accepted, uninstalled
+
+November28 source07b89a52 adds five menu Actions while preserving54 old clips
+and all87 canonical inputs. Strict audit70b4a766 passes2689 quarter poses,
+29579 regional checks and79 joins; total1.244/motion.633 satisfy both unchanged2
+bounds. Source and packed full previews pass separately (58032952/a515251d):
+676 RAW labels each,55 packed front poses and12 timed movies. Team review of
+all68 RAW/actual-decoded boards is accepted in root reviewc326e803, with the
+review partition recorded explicitly. The two loop EOF labels are duplicates;
+there are674 timed samples per base sequence, not674 distinct geometric poses.
+
+Prospective nativeV2 fails its clock oracle at WAIT update275: actual native
+clock is signed zero while the oracle expects275. No completed bank/body rows
+were serialized, so none are claimed as retained native proof. Actual loop
+opcode13 resets the clock; finite EOF also reports zero but holds the final
+body pose. SealedV3 changes only this measured clock oracle and persists each
+row before assertion; its actual695-row playback is now running. No source,
+BIN, event, timing or parameter change is made for this correction.
+
+Actual-head UI88 first stage and its source/native-SObj prototype pass, but
+canonical87 remains installed. Ignored UI120/menu129 support drafts preserve
+all prior named checks and await the real native/menu/UI stage gates. Own
+E0..E3 gameplay entrance reference remains separate from menu9/A; itsV3 uses
+the measured character-struct slot7 pointers rather than a missing equ-symbol.
+Fresh compiled File/CSS/menu qualification and manual gameplay remain pending.
+
 ## Quiet taunt — qualified87,113 distinct offline checks
 
 Fresh `builds/20261127-225356-018341` qualifies113 distinct checks (40data/
