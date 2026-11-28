@@ -1,5 +1,17 @@
 # Character work log
 
+Godz default-draw successor reviewed: actual loader-aware V2 probe3a7f9b1d
+corrects a constructor-only is_have_anim==0 observation that cannot hold for
+scripted originals after playback. Original V1 probe48e6/runtime2d41/readiness
+71f0 remain exact. V2 retains36 aliasTRS stores/nativeEB648, full original bytes,
+1e-4 world bound and72 draws; all1256 samples now guard graph/AObjs/NULL clocks/
+original mode3 locks. Geometry comparison includes all600 RGBA corner fields;
+alpha-only tamper rejects. Prepared f6ef34e4 freezes32 stable helpers359 inputs
+but EXCLUDES transient generated Costumes. Root must freeze final context after
+Cu closes and use actual setup-review filename root-setup-v2-review-v1.json.
+No native draw/BASS/full156/source/Main/heap/GPU acceptance. Worker2 immediately
+continues full156 loader/player preparation without changing old30/32 helpers.
+
 Achilles prospective identity probe40fceca0 is checkpointed, not executed.
 Readiness5dd19ea5/complete86-native-ready-v1 retains all8 source helpers exact;
 actual source43 export857078e9 and full86 physical composition3e6bb340 pass.

@@ -651,3 +651,9 @@ docs/animation-previews.md text eol=lf
 
 # Preserve Achilles pending prospective identity probe.
 scripts/achilles/probe_identity_native.py text eol=lf
+
+# Preserve Godzilla default draw preparation and its V1 counterexample.
+scripts/godzilla/render_alias_refresh_v1.py text eol=lf
+scripts/godzilla/probe_alias_refresh_draw_v1.py text eol=lf
+scripts/godzilla/probe_alias_refresh_draw_v2.py text eol=lf
+docs/godzilla-alias-refresh-draw-study.md text eol=lf
