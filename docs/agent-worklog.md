@@ -16,6 +16,15 @@
 
 ## Active handoff
 
+Dragonite motion readiness9309c875 is source preparation only after actual
+neutral32 fit31e2ece6/root6870176e: original Idle/Walk, ordinary30-entry tree,
+strict578 and complete8 movies still unexecuted. Gyarados distinct female source
+readiness2989802a independently derives own62 rig/40 owners/5598 faces/3969UVs
+from actual femaleDAE a73e9216, preserving all original normal/shiny pixels and
+female differences; source recovery8 views/neutral33 fit4 views are unexecuted.
+All12 Dragonite and43 female/31 preserved male helpers/71 inputs stay exact;
+positive author/audit/source/fit/visual pins remain None. No native adoption.
+
 Rodman source/native69 preparation checkpoint: actual source25/native16 export
 f7b43115 passed12.3s with all24 exported files verified and current63 unchanged.
 Native actual-source readiness3df88c0d retains119 exact dependencies; prospective

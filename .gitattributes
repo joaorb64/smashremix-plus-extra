@@ -515,3 +515,15 @@ tests/test_rodman_kit.py text eol=lf
 tests/test_rodman_kit_runtime.py text eol=lf
 tests/test_rodman_package.py -text whitespace=cr-at-eol
 tests/test_rodman_signatures.py text eol=lf
+
+# Preserve Dragonite motion and distinct female Gyarados source preparations.
+scripts/dragonite/audit_motion.py text eol=lf
+scripts/dragonite/author_motion.py text eol=lf
+scripts/dragonite/motion_data.py text eol=lf
+scripts/dragonite/motion_support.py text eol=lf
+scripts/dragonite/render_motion.py text eol=lf
+scripts/gyarados/female_source_data.py text eol=lf
+scripts/gyarados/recover_female_source.py text eol=lf
+scripts/gyarados/render_female_source.py text eol=lf
+scripts/gyarados/prepare_female_fit.py text eol=lf
+docs/dragonite-native-plan.md text eol=lf

@@ -85,3 +85,38 @@ rendered views were reviewed by the coordinator. This accepts bounded motion
 and cache studies only; the separate candidate is uninstalled and has no
 exported/native fighter, animation bank, full-file budget or GPU acceptance.
 Evidence: `artifacts/dragonite/native32-fit-v1`.
+
+The next unexecuted source pass is an original96-tick Idle and48-tick grounded
+Walk. It relaxes the supplied outstretched arms, keeps the source's open finger
+geometry and adds restrained breathing, wing/antenna/tail motion. The Walk uses
+the actual own hip/knee/ankle pivots and measured rigid two-link lengths, with
+24-native-unit stride and8-unit swing lift. A proposed1-native-unit-per-tick
+world travel is used only to measure support-foot planting; no game physics or
+walk callback has been installed. All27 original reference joints,24 separate
+weighted owners,785 vertices,1554 faces, UVs, original512 image and separately
+reviewed256 candidate remain protected.
+
+The32-frame descriptor and its ordinary animation array are different counts.
+The actual unchanged setup/hidden masks give30 ordinary flags0 entries. Carrier
+helpers5/runtime8 and27/runtime31 are absent from that ordinary traversal;
+helper14/runtime15 is an exact-rest NULL slot. All three authoritative local
+contracts remain unchanged. No Bowser absolute animation or callback is used.
+
+Light target preparation covers578 quarter poses with exact model-local loop
+closure and no unreachable leg target. A source-position measurement gives a
+1.9597426-native maximum for the int16 position grid alone at default Size2.5;
+pose/codec/sole/plant error is still unproved. The planned linear clips are8908
+and7836 bytes. Their original native first-linear-block loops match two complete
+periods in the existing FigaTree simulator. The earlier strict-decoder mismatch
+is preserved under `motion-ready-v1`; the stored native BIN control flow is not
+rewritten. A control-only analysis copy represents the equivalent initial-STEP
+loop after proving identical original scalar timelines.
+
+New character-local author, full578 audit and front/side full-loop renderer are
+prepared. The audit independently compares the saved skinned source to decoded
+ordinary30 animation and an int16 fitted-position study: TOTAL/motion/grounded
+sole/plant/loop bounds remain2 native at Size2.5, with float rigid skin error
+limited to.003. Every failed row is retained. Native-position reconstruction is
+not an emitted display/cache/material/File or CPU/GPU fighter pass. Source and
+decoded full previews retain every integer pose and loop endpoint; the existing
+60Hz encoder omits only the duplicate loop endpoint with no extra pause.
