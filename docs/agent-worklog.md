@@ -22,6 +22,15 @@ public wrapper28656/helper36212/child41904 owns the sole lease from17:38UTC.
 Readiness9af7569f/root prelaunch audit361f5803 verify all98 archived/current
 helpers and265 physical inputs. Keep them frozen; both workers own only their
 character-local next adapters. Source controls are progressing; no new ROM yet.
+One actual successful ClassicBundle test has a Pillow deprecation warning
+between its method label and `ok`; the original strict receipt parser would
+miss that method. The raw log and all98 helpers remain untouched. Prepared
+artifact-only reviewer `fresh142-receipt-review-adapter-v1/review_capture.py`
+SHA8fd491c5 (readiness a12644e8) accepts exactly that observed three-line record
+in memory, preserving all142 inventory/resource/native/heap/UI/boot guards.
+It is UNEXECUTED until complete logs/public exit0. Original finalizer f4c72bac
+is archived and stays frozen. Portable261 receipt12b6cc66 is the actual
+`menu-order-repeat-attempt-v2/receipt.json` under the presentation-next folder.
 
 Previous Mundo capture171040-479288 closed with actual public
 wrapper41888 exit1 at17:29:47UTC. Source134 completed1145s: one negative-control
