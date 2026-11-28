@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/historicalsource/nba-hangtime",
+  "revision": "7748fbae7bd695bc2316f48f08a3e2b848842850",
+  "asset_type": "Original archived arcade 2D player sprites and named palettes; not the N64 port",
+  "exact_shipping_revision": "not established",
+  "files": [
+    {
+      "path": "IMG/BBPAL.LOD",
+      "local": "IMG_BBPAL.LOD",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/BBPAL.LOD",
+      "bytes": 2293,
+      "sha256": "5f1b87c9c25f28b5bc46be8a01e1c8b15d122c390732c95afc3cc2f8d26124a8",
+      "git_blob_sha1": "2878958a2547c52c39dff3f82e79cecca3740593"
+    },
+    {
+      "path": "IMG/NBA_STN1.IMG",
+      "local": "IMG_NBA_STN1.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/NBA_STN1.IMG",
+      "bytes": 1226274,
+      "sha256": "346c7407c20526e3353fb1650eaf6639e892a4f535246e76af5077a9b1dc9aa0",
+      "git_blob_sha1": "7cb1c20e6c81960e5a87d51822e227fe1db42584"
+    },
+    {
+      "path": "IMG/NBA_RUN2.IMG",
+      "local": "IMG_NBA_RUN2.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/NBA_RUN2.IMG",
+      "bytes": 437318,
+      "sha256": "24925f899d1e6196febde225adc17f4037c7fbeff6a2ee79a9438e486f94b3cd",
+      "git_blob_sha1": "75c8202be0e7dbdf052e8eed4e81927ebb22d353"
+    },
+    {
+      "path": "IMG/ANEWP.IMG",
+      "local": "IMG_ANEWP.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/ANEWP.IMG",
+      "bytes": 40242,
+      "sha256": "68d24e63023589e6391fcf84baaa008515a86b8105884892fe29c6a150c7f0c0",
+      "git_blob_sha1": "e18fbc6ad503a113f499b7e879049e8815832380"
+    },
+    {
+      "path": "SRC/PLYR.ASM",
+      "local": "SRC_PLYR.ASM",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/PLYR.ASM",
+      "bytes": 236705,
+      "sha256": "084bfac93450f323c2ab687b944d4bc36e22549876b8e4d95f2b69ebb7950b62",
+      "git_blob_sha1": "84fa788e1595696cf81d1d6c378307b2ecd80456"
+    },
+    {
+      "path": "IMG/HDS9.IMG",
+      "local": "IMG_HDS9.IMG",
+      "url": "https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/HDS9.IMG",
+      "bytes": 177064,
+      "sha256": "394ab4687dd717e0bf8f21c0d96dd19c48bc8d1ab6611d402d50f5b5ff069875"
+    }
+  ]
+}

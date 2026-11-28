@@ -4,6 +4,19 @@ User notes from November 25–26, 2026. These are grouped by character, not a ne
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
 
+## Dennis Rodman — NBA Hangtime
+
+- [ ] **Correct the Hangtime likeness.** November 27 user feedback rejects
+  the current look; use the attached green-haired Rodman screenshot, including
+  its white uniform with broad red panels, athletic proportions and original
+  photographed shading. [The source follow-up](docs/rodman-visual-correction.md)
+  now has 238 original arcade body frames decoded in both Chicago palettes
+  (476 PNGs), with original Rodman heads/flesh and white shoe colors. The local
+  USA N64 ROM was located and identified read-only; its sprites were not decoded.
+  The current 62-file fighter set remains exact. Fit/review a revised 3D source
+  candidate and preserve its rig, basketball moves and all Actions before a
+  matched export; no visual fix or gameplay acceptance is claimed yet.
+
 ## Gengar
 
 - [ ] **Clean up Down B Lick.** The main tongue is a good starting point, but

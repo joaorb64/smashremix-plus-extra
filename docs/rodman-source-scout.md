@@ -1,5 +1,11 @@
 # NBA Hangtime — Dennis Rodman source scout
 
+November 27 follow-up: the user rejected the current body's Hangtime likeness.
+[Original body frames and exact Chicago palettes are now decoded and reviewed](rodman-visual-correction.md),
+and the user's N64 ROM was found and identified read-only. The new exports are
+from the archived arcade source, not a ROM extraction or 3D model. The earlier
+source scout below is historical; the fighter's visual correction is pending.
+
 Inspected 2026-11-25. This is source research for a later fighter pass; it does
 not add a Rodman package or establish final move inputs.
 

@@ -16,6 +16,18 @@
 
 ## Active handoff
 
+November28,02:26UTC: separate user-directed Rodman visual source scout only;
+existing coordinator/two workers/heavy job are preserved, no worker spawned.
+User rejects current Hangtime likeness and supplies green-haired/white-red
+uniform photo. Located original USA N64 ROM read-only (6e1304d5, NXGE,12MiB);
+no ROM sprite decode claimed. Pinned original arcade body/Chicago palettes now
+yield238source records/twokits/476unique PNGs; all476 savedRGBA hashes checked,
+front/side/stance/dribble reference sheet reviewed, all62 packageRAW unchanged.
+New extract_visual_reference.py/visual-source-lock.json and
+docs/rodman-visual-correction.md preserve evidence/next action. Visual rejection
+is in CHARACTER_PRIORITIES; revised fitted3D/body/head/uniform pass remains
+pending under normal whole-character ownership, preserving12clips/13Actions.
+
 November28,02:26UTC: source/helper checkpoint saves16 accepted Sub source/menu/
 headUI helpers, physical/index checkout-filtered SHA exact (a4e083e9 closure).
 14LF files use explicitLF; two originalCRLF renderers use scoped -text, with
