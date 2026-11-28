@@ -1,5 +1,16 @@
 # Character work log
 
+November28,23:18UTC next heavy handoff: Trex existing-helper PID38100 is
+WAITING behind this coordinator's Cu lease29708; job/root-sign-only-repair-v2,
+latest readiness4f2b686c/all14helpers25inputs verified. Only total helper
+wait+execution timeout900->5400 changed to cover the lease wait. It adds no
+outer/nested wrapper or scheduler and cannot run Blender concurrently. Fresh
+source-motion-v2 is absent before launch; repair/audit/visual not accepted.
+Mises full-contact readiness66079d99 freezes112helpers58inputs and real
+4691ef57/cold16305685/root-review receipts; expected42 real startups/480 body/
+168surfaces126victims. No generated-context rebase was needed: all112 current
+helpers and original56 inputs remain exact during Cu build. Full run unexecuted.
+
 Dragonite paired source32 checkpoint: actual read-only source export42b16324
 passes4.9s,785vertices/1554faces/27reference/24owners. Original indexed emitter
 failed joint1->2 retention, preserved. Independent static plan306d3bcf and

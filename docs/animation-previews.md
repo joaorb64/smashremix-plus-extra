@@ -9,6 +9,19 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Mises's planted book normals have forty reviewed source/packed movies, including
+[second jab](../artifacts/mises/attacks-20261128/normal-refinement-review-v1/timed-source-packed-v1/mises-jab_2-packed-side.gif),
+[high forward tilt](../artifacts/mises/attacks-20261128/normal-refinement-review-v1/timed-source-packed-v1/mises-ftilt_high-packed-side.gif)
+and [up tilt](../artifacts/mises/attacks-20261128/normal-refinement-review-v1/timed-source-packed-v1/mises-utilt-packed-front.gif).
+The complete review covers1296 RAW/1268 decoded frames across38 boards and
+supplemental final-frame rows. Source25/native17 export reproduces all41 staged
+files and passes1267 source/packed quarters. Full buffered input18/body450/
+combo6/finite14 passes; the independently copied contact smoke exactly matches
+all six cold-start physical rows. Full168 surfaces/126 intact-victim controls,
+installation, canonical repeat and the fresh public build remain pending.
+The original suit/face/book remain; restrained torso acting is still a polish
+item, and these previews do not establish GPU appearance or live gameplay.
+
 Rodman's four new tilts now have complete reviewed packed previews:
 [high](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_ftilt_high-packed-side.gif),
 [middle](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_ftilt-packed-side.gif),
@@ -48,12 +61,15 @@ swings, plus [spear up tilt](../artifacts/cu_chulainn/next-kit-scout-20261128/hu
 Root and worker reviewed all16 full source/packed RAW and decoded boards plus
 28 front contacts:296 RAW images and262 decoded frames. The visible blade
 correction preserves all27 Actions and four new/twelve old BINs, and passes
-the unchanged524-quarter geometry gate. These are uninstalled studies accepted
-to prepare native integration. Bounded own-ROM transformed contacts, actual
+the unchanged524-quarter geometry gate. The matched42 source candidate is now
+installed with its complete qualified35 predecessor backup and an exact
+canonical-only repeat. Its fresh full35 public build is running; it is not yet
+qualified. Bounded own-ROM transformed contacts, actual
 native hit-group bookkeeping and projectile reflection/ownership checks pass.
 The24 bounded fighter damage cases and12 constructor/binding cases plus13
-guards now pass; the complete42 candidate is staged. Fresh compiled resources,
-installed callbacks, whole battle-frame behavior, GPU and gameplay remain pending.
+guards now pass. The earlier failed public capture remains failed; its results
+are not combined with later diagnostics as a fresh qualification. Whole
+battle-frame behavior, GPU and gameplay remain pending separately.
 Finite native clips have ordinary endpoints; preview GIFs
 repeat for viewing without adding a terminal pause.
 

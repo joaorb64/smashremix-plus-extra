@@ -645,3 +645,6 @@ scripts/dragonite/audit_prepost_model_v2.py text eol=lf
 docs/dragonite-indexed-native-model-study.md text eol=lf
 docs/dragonite-emitted-neutral-visual-study.md text eol=lf
 docs/dragonite-parent-current-cache-study.md text eol=lf
+
+# Keep edited preview documentation in canonical LF form.
+docs/animation-previews.md text eol=lf
