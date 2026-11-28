@@ -11,6 +11,8 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
+from scripts.unittest_success_log import read_successful_cases
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -18,12 +20,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def executed_cases(path):
     """Count only complete named successes from this captured verbose run."""
-    text=path.read_text(encoding='utf-8-sig',errors='replace')
-    summary=re.search(r'^Ran (\d+) tests in ',text,re.M)
-    cases=re.findall(r'^test_\w+ \(([^)]+)\) \.\.\. ok\s*$',text,re.M)
-    if not summary or len(cases)!=int(summary[1])or len(set(cases))!=len(cases)or not re.search(r'^OK\s*$',text,re.M)or 'skipped='in text:
-        raise ValueError('Captured named-case run is incomplete/failed/skipped: '+str(path))
-    return cases
+    return read_successful_cases(path)
 
 
 def main():

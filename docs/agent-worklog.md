@@ -16,6 +16,28 @@
 
 ## Active handoff
 
+November28,06:53UTC: Sub UI88 is OFFLINE QUALIFIED, receipt a0e21be5,120unique
+44data/76native, ROMc4738b3d/fighter4D/CRCFF5BF8EA-736EF75F. V6 read-only
+review2.8s then once-only acceptance2.0s retains actual publicexit1/UI0 and
+targetedUI3/firstboot/heap separately. Five-way88 and original97 executed
+helpers were exact at sealing. Root ported File6 resolution and ordered log
+parser into FUTURE normal checker paths;7tests/26bad-log controls +actual120
+logs pass, UI classAST exactly matches successfulretry. Original97 snapshots
+stay immutable. Worker2 may now pin95 to actual qualified88/updatedhelpers,
+reusing the already-completed695 native-menu proof20609e0c; no bank replay.
+
+Cú full source134 PASS40.8s and actual packed134 PASS115.5s. Front-source28
+is sole heavy PID38736; nativefront28/encoding8GIFs/fullvisualreview next.
+RodmanV8 measured612 then correctly refused an upper-arm-only assumption;
+V9 helper05a4a370 is ready, reuses measured actualforearms/hands/UpperR and
+airtoe-off shinL7.25..7.75 only, retaining17refs/integers/12V7BINs. No sourceV8
+was authored. ZdispatchV3 still FAILS (PC800EA7E0 reading instruction-like
+AFA90010); never map that bad address, worker1 is fixing fixtureABI. Godzilla
+V3 exact-native-helper repair PASS24.9s/body600/source32 preserved; its126
+Blender-helper diagnostic is a frame-units error, not Float32 drift. Worker2
+is preparing a corrected read-only native-frame measurement before bankretry.
+Exactly two workers remain active; root handles shared edits/commits/heavy.
+
 November28,06:38UTC: sole heavy job is Rodman V7 full1780 geometryV2 PID15012,
 root-geometry-v7-job-v2 (d2a2bca audit). V7 author9bc PASSED22.9s: sourcef09eecac,
 17Actions, whole-native grounded sole max1.505242/min.482591, nonlegWORLD0 and

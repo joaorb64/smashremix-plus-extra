@@ -1,20 +1,41 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
-## Source-head portrait/stock candidate installed; fresh build pending
+## Source-head portrait/stock pass qualified offline
 
 The UI-only V4 installation and canonical-only repeat pass71.1s. Actual receipt
 `f7d8835a` reconciles all88 first/installed/current/repeated physical inputs,
 all84 protected predecessors and a complete qualified87 backup. All54 old
 native clips, body/source and move code remain exact. The four UI controls and
-original695 native-menu proof remain preserved; fresh File/CSS/pixel-draw,
-Freeze, allocation and boot qualification are pending in the standard120 build.
-Readiness `ff77bebe` freezes the installed88 and97 support helpers.
+original695 native-menu proof remain preserved. Capture `20261128-054123-055594`
+now qualifies120 distinct checks (44data/76native),57 resources/59 bindings,
+32 body tiles, native stock construction/display72 and both NULL controls,
+Freeze/boot and98-fighter13648-byte motion/menu heap. All88 inputs match the
+five-way RAW reproduction;84 predecessors and complete87 backup remain exact.
+Qualification `a0e21be5` records fighter`0x4D`, ROM`c4738b3d`, CRC
+`FF5BF8EA/736EF75F`. GPU and user-run gameplay remain unverified.
+
+The original public wrapper failed at UI setup0/error1 because its checker
+constructed the nonexistent `SUBZERO_FILE_FILE_6`. Its observed exit1, raw
+logs and initial metadata remain archived. A bounded artifact retry resolved
+the actual FTData slot to the genuine ICE_SHOT File and compared its entire
+payload; all three unchanged native test methods passed. Resource/boot and
+heap then ran for the first time against the same immutable ROM. No previously
+passed suite, source export or build was replayed. Receipt V6 keeps this
+targeted completion separate from public-wrapper success.
+
+Readiness `ff77bebe` preserves all97 executed support helpers. Future normal
+builds now use the tested File6 resolution and ordered warning-aware log parser.
+Seven focused parser tests cover26 damaged-log controls and the actual120 saved
+successes; suite/setup warnings retain explicit ownership. The canonical native
+UI test class has the same AST as the passed artifact retry.
 
 The inherited original entrance remains **unqualified and unchanged**. V8's
 counterexample `dbb74df9` reaches the original sound event and then fails its
 first-body comparison. It is retained explicitly as a separate pending study;
 it does not become a success prerequisite for the unrelated UI artwork overlay.
-The new menu95 candidate is still uninstalled until freshUI120 qualifies.
+The new menu95 candidate remains uninstalled. Next pin this actual qualified88
+record and current future-checker hashes, reusing the completed695 menu proof,
+then prepare its matched source/export/install/repeat and fresh129 capture.
 
 ## Presentation studies — source/packed review accepted, uninstalled
 

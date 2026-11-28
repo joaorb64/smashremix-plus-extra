@@ -166,7 +166,13 @@ may proceed in parallel while heavy programs take turns.
   checks (40data/73native),57resources/59bindings,32tiles/Freeze,98-fighter
   13648-byte heaps and CRCFF5C68E2/4007EE5A. All eight air and four new taunt
   cases pass fresh; source/native quiet-challenge movies are reviewed.
-  Actual-head UI, menus and entrance passes continue; gameplay remains manual.
+  Actual-head UI is now qualified as88 files after120 distinct checks
+  (44data/76native),57resources/59bindings,32tiles/Freeze,72 native stock cases,
+  both NULL controls,98-fighter13648-byte heaps and boot. Capture054123 has
+  ROMc4738b3d/fighter4D/CRCFF5BF8EA-736EF75F; qualificationa0e21be5 preserves
+  the original failed UI setup/publicexit1 and the bounded same-ROM native3
+  retry separately. All five-way88 RAW inputs match; all54 clips remain exact.
+  Menus and entrance passes continue; gameplay remains manual.
 
 ### Dr. Mundo
 
