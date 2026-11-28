@@ -396,3 +396,25 @@ performed.
 Next refine the remaining movement/attack placeholders, source joint seams,
 transitions and presentation. Live recovery/capture/release, spear attacks and
 charge/reflection/anger checks remain manual.
+
+## Quiet identity source study, 2026-11-28
+
+The original quiet armed Idle/acknowledgment study passed source authoring in
+20.0 seconds. `artifacts/achilles/identity-20261128/source-v1/achilles-identity.blend`
+has SHA256 `ac8b66db2a749dcc018a038fb29b869d4456e95d49602a503f05e82c266aae9c`.
+It adds two editable references while preserving the old41 native clips,
+42 Actions, body, props, textures, rig and the complete83-file canonical set.
+This is original fictional presentation; no source-game animation was supplied.
+
+The actual full evaluated-source/packed audit passed722 quarter poses in
+31.3 seconds, covering all6695 source vertices. Maximum native error is
+1.5702439051 within the unchanged2-unit bound; source and packed foot drift
+and minimum floor delta are all zero. The audit SHA256 is
+`ab6dc6bc180639be9b7c2b7ffaf06a70d065fd3ad980aa1e73feea059c954902`.
+The proven helpers are `identity_data.py`, `author_identity.py` and
+`audit_identity.py` under `scripts/achilles`.
+
+Full fixed-camera source front/side sequences and packed four-movie review
+remain pending, with exact commands pinned in the local
+`identity-20261128/preview-ready-v1/readiness.json`. The new identity clips are
+not installed or qualified by a scoped ROM, and live acceptance remains manual.

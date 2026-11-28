@@ -152,3 +152,26 @@ scale error2.954080091654987e-9. The direct stderr is preserved in
 `native-axis-bank-v3` output is not an accepted bank. The frozen executed
 retarget helper remains unchanged while its actual encoding/loop behavior
 is diagnosed. No rotation tolerance has been widened.
+
+The concrete09DA failure was an Euler loop-entry mismatch. The original
+native16 script loops to its initial STEP; the generic linear writer loops
+past that STEP. A transported full turn ended on the equivalent -2pi branch,
+then interpolated into the next cycle's first key incorrectly. The separate
+`retarget_axis_bank_v4.py` resets only closed full-turn loops whose actual
+original entry replays its initial STEP. It requires first/final physical
+TRS agreement within1e-6 and retains all original two-cycle guards. The shared
+writer, executed V3 helper and partial42-file attempt remain unchanged.
+
+The actual V4 bank passed all156 nonzero resources in120.5 seconds. The saved
+bank SHA256 is `bbd89be34ce99e2b5cd3bf2c4ab957016b8580f6389d6f6f3a24f60f025c4cfd`.
+Maximum two-cycle errors are0.0020600340 rotation-matrix,0.125 translation and
+0.0001175492 scale, within the unchanged0.0021/0.131/0.00014 bounds. Independent
+read-only review verified all156 output hashes, every normalized original
+program blob,114 original helper/control script pointers, all208 parameter,
+234 action and15 menu rows and the unchanged File0 descriptor.
+
+`artifacts/godzilla/post-bank-v4-ready-v1/readiness.json` pins the actual bank
+and the next unchanged shield, material-source and model jobs. This accepts
+the integer inherited-motion bank only. Exact fractional command sampling,
+all600-face surface errors, editable inherited Actions, timed source/packed
+previews, native callbacks, package/build and manual gameplay remain pending.

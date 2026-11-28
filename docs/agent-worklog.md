@@ -16,6 +16,26 @@
 
 ## Active handoff
 
+November28,08:18UTC: Rodman public fresh34 build RUNNING PID23512/monitor
+tool session2366, capture081437-256159. All15 data cases PASS63.58s;
+19 native discovery skips are intentional until fresh captured native stages.
+Wrapper owns the only heavy lease, at2threads/below-normal; do not nest/restart.
+Actual exit handle will write root-fresh34-job-v1/wrapper-result-v1.json.
+No new Rodman ROM qualification/ID claimed yet. Both workers active on owned
+native integration/source prep; shared111 frozen.
+Dragonite V2 exact512 material plan PASS6.6s,53e6a426/152tiles/177751cells/
+239232B/3339trianglepasses. Dedupe239104B+atleast18032VTX+13360TRI2 =270496B
+before setup/descriptor bytes, so this measured route exceeds262140 by8356B.
+Budget2d51d95e; original512/27/1554 intact. Worker2 prepares authorized labeled
+256 runtime candidate with quantified5551/alpha error + source/fitted views.
+Achilles source722 audit PASS31.3s/ab6dc6bc:6695verts/max1.570244/zero boot
+drift/floor; original83/42Actions/41BINs preserved. Full movies pending7ecbd649.
+Mises INTEGER packed boot/book audit PASS.8s (bootmax.827143/bookmargin1.167703),
+not an evaluated source-quarter/fullbody acceptance. Owncrouch source author
+FAIL6.5s, helper1f921 archived; directlogged6da379 freshV2 queued, no relaxedguard.
+Cu full root/worker reviews e1577a79/e1a6b097 accept preparation only; worker1
+now implements first minimal nativehurley/spear layer, current35 unchanged.
+
 November28,08:11UTC: Z43 matchedinstall PASS3.1s after all7 original data
 intents PASS1.727s, including8 rehashed source/physical corruption variants;
 complete33 backup exact. First canonical subset-export PASS13.4s; then complete

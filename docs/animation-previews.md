@@ -9,6 +9,19 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Cú Chulainn's revised bronze hurley now has complete reviewed packed
+[high](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-high-native.gif),
+[middle](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-mid-native.gif)
+and [low](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-low-native.gif)
+swings, plus [spear up tilt](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-spear-up-tilt-native.gif).
+Root and worker reviewed all16 full source/packed RAW and decoded boards plus
+28 front contacts:296 RAW images and262 decoded frames. The visible blade
+correction preserves all27 Actions and four new/twelve old BINs, and passes
+the unchanged524-quarter geometry gate. These are uninstalled studies accepted
+to prepare native integration; reflection, physical contacts, GPU and gameplay
+remain unverified. Finite native clips have ordinary endpoints; preview GIFs
+repeat for viewing without adding a terminal pause.
+
 Zangief's original five tilts now have fully reviewed packed movies for
 [high palm](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-f-high-native.gif),
 [forward palm](../artifacts/zangief/tilts-20261127/tilt-source-v2/encoded-v1/zangief-tilt-f-native.gif),
@@ -19,7 +32,10 @@ Root and worker reviewed all21 complete boards:166 source/166 packed RAW poses,
 306 actual decoded frames and35 packed front poses. The ten source/native GIFs
 use ordinary terminal samples, without an added hold. Sourcee416613b retains
 old12 Actions/all5 new BINs and passes unchanged649-quarter geometry. These
-remain uninstalled pending matched source/export and compiled contact checks.
+are installed as a matched43-file candidate, with all17 clips and the complete
+43-input package reproduced by canonical-only export. Source checkpoint57c21b0
+preserves the acquired body and original SPD/lariat; fresh compiled contact
+checks and gameplay acceptance remain pending.
 
 Rodman's installed photographic V9 body has reviewed packed movies for
 [idle](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_idle-native-three-quarter.gif),

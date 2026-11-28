@@ -31,3 +31,25 @@ cap,32-slot vertex cache and full-motion wing/tail surface checks remain
 requirements. If the measured exact route cannot fit, a separate explicitly
 labeled lower-resolution native candidate is authorized for visual review,
 with changed pixels quantified and the original source untouched.
+
+The first actual exact-texture plan failed because neighboring repeat islands
+plus its positive tile bias exceeded signed16 ST. V2 preserves each complete
+triangle's original UVs and1/32-texel quantization, subtracting one common
+integer512 period from that triangle. All1554 triangles retain their exact
+ST deltas and fit the measured[4,508] normalized island; vertices are never
+wrapped independently. The original failed helper and evidence are preserved.
+
+Actual `plan_native_textures_v2.py` passed in6.6 seconds:177751 exact original
+native5551 cell comparisons,152 tiles (79 CI4/73 CI8),239232 texture/palette
+bytes and3339 complete-triangle passes. Plan SHA256:
+`53e6a4261bda49c41fe1cc9b21f525bc92e952e09d5adc59ce50c6d06fbd6804`.
+This is material/TMEM evidence; the complete model does not fit this route.
+Even deduplicating identical payloads leaves239104 bytes. Its1127 distinct
+quantized global-ST pairs require at least18032 vertex bytes, and3339 passes
+need at least13360 triangle-command bytes. The resulting lower bound270496
+exceeds262140 by8356 bytes before load/setup/descriptor/carrier costs.
+
+That bound applies to this measured masked/global-ST route. A separate
+source-derived lower-resolution runtime texture study is next; its altered
+native pixels require quantified error and front/side/full-motion review.
+The original512 texture, source UVs and editable27-joint reference stay intact.
