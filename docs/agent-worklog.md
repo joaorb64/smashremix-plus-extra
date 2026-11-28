@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November28,05:56UTC: Sub fresh120 sole wrapper28356 remains active. Unit phase
+passed113 (73 expected native skips); ROM assembled as fighter0x4D, but focused
+compiled checks are still running. Do not qualify or restart it early. Saved
+capture054123-055594 and all local logs remain intact. Both existing workers
+are running. Rodman V7 author is ready: four separate leg-only takes retain13
+references, upper/hand/ball channels and8 clips; a declared Dunk7..8 leg toe-off
+blend is permitted while launch/physics and all separate air clips stay exact.
+Source/native strict2 and full movie gates still apply before installation.
+
+Godzilla native-fit/texture/bank helpers and explicit pending downstream drafts
+are checkpointed with LF bytes pinned. Frozen axis-v2 readiness05dad534 still
+matches all six helpers. Dragonite's exact27-joint/24-owner/1554-face importer
+is prepared, not run. Root Cú full source/packed preview helpers are being
+prepared; no native weapon integration or visual acceptance is claimed yet.
+
 November28,05:44UTC: standard Sub-Zero freshUI120 build is now the SOLE heavy
 job, local hidden public wrapperPID28356, root-fresh120-job-v1 logs. Immediately
 before launch all97 readinessff77bebe helpers/all88 physical inputs were exact;

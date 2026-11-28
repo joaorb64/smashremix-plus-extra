@@ -1,5 +1,15 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/godzilla/prepare_native_fit.py text eol=lf
+scripts/godzilla/prepare_axis_fit.py text eol=lf
+scripts/godzilla/prepare_textures.py text eol=lf
+scripts/godzilla/inventory_native_bank.py text eol=lf
+scripts/godzilla/retarget_native_bank.py text eol=lf
+scripts/godzilla/retarget_shield_pose.py text eol=lf
+scripts/godzilla/retarget_axis_bank.py text eol=lf
+scripts/godzilla/retarget_axis_shield.py text eol=lf
+scripts/godzilla/export_native_source.py text eol=lf
+scripts/godzilla/build_native_model.py text eol=lf
 scripts/zangief/render_tilts_source.py text eol=lf
 scripts/zangief/render_tilts_packed.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/assemble_tilts.py text eol=lf
