@@ -340,3 +340,22 @@ the unchanged old hurtbox gap of 41.2631 and related exposure. Proofe04dcc44
 keeps those failures explicit. The owned 11-box/full1267 union, separate owned
 crouch-to-crouch down tilt, previews and native compiled acceptance remain
 queued. No new attack, box or source is installed.
+
+The later owned-volume union passes all1267 source/packed poses, using11
+source-fitted boxes and changing only159 bytes within the264 allowed size/
+offset bytes. Proof55d9e050 retains original joints, placement, grabbability,
+Size and all other Main bytes. The separate saved25-Action sourceb66a0414
+adds a crouch-to-crouch down tilt; its145-quarter fitb94c975d passes geometry,
+foot/floor, actual owned volume and book margin. Original active12..17 source
+vertices remain exact. Native endpoint proofd98da1be passes four constructor/
+transition cases and442 rows with native25 channel error0.
+
+Actual final-seven native playback then passes879 samples in580.6 seconds,
+including the new crouch down tilt as145 rows of the same execution. Report
+4598d6bb and independent root review bind the exact source25, planted-normal
+fit, owned Main, packet/observed archives and frozen30 helpers/34 inputs/
+current27. All integer channels and finite END holds remain exact. The codec
+report deliberately leaves broader physical acceptance false: owned-volume
+and fit proofs are separate, and actual attack/contact/input callbacks, new
+File bindings, heap and gameplay remain pending. No source or move is installed.
+Full40-movie/1296-RAW review and actual matched41 source regeneration are next.

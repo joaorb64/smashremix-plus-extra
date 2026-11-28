@@ -72,3 +72,16 @@ permits preparing native fit/cache studies only. The candidate is not adopted;
 full native file size, moving surfaces, UV edges, lighting and GPU/gameplay
 review remain pending. Evidence is in `artifacts/dragonite/runtime-texture256-v1`
 and `runtime-texture256-preview-v1`.
+
+The actual native32 neutral fit passed in25.2 seconds, keeping all24 weighted
+source owners,785 vertices and1554 faces. Only the two unweighted clavicle
+carriers are removed from the separate runtime mapping; the full27-joint
+authoring reference stays intact. Saved neutral vertex error is1.91572e-6
+source units. Native helpers5/14/27 retain their authoritative local contract;
+Blender Float32 readback is reported separately. The actual selected body
+height supplies a reversible default Size2.5, without adopting Bowser limb
+callbacks or historical absolute motion. Proof31e2ece6 and all four newly
+rendered views were reviewed by the coordinator. This accepts bounded motion
+and cache studies only; the separate candidate is uninstalled and has no
+exported/native fighter, animation bank, full-file budget or GPU acceptance.
+Evidence: `artifacts/dragonite/native32-fit-v1`.

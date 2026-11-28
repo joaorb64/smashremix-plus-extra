@@ -22,8 +22,11 @@ candidate body1267
 and DTilt145 are separate positive proofs, not relabeled original acceptance.
 No install/new File claim. Godzilla actual constructor V1 failed0.8s at native
 PC800092A8 reading unmapped8003DD74; all executed inputs/helpers preserved.
-Dragonite original-selected-source native32 fit now owns the sole heavy lease,
-launcher41004. Worker1 refilled to Rodman matched69 native preparation after
+Dragonite native32 fit passed25.2s/proof31e2ece6; all four views reviewed.
+Trex first139-pose feasibility stopped at4.3s on polygon/triangle inventory;
+V2 uses the original author triangle-count convention, not a face-count waiver.
+Cu public35 V2 is now the sole lease, monitor27676, capture190455-869889;
+unit passed7.6s, appender running at19:06. Worker1 refilled to Rodman matched69 native preparation after
 finishing Cu production42; worker2 finishes Achilles production adapters then
 owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
 

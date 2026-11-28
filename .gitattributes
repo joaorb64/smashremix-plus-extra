@@ -401,3 +401,5 @@ scripts/cu_chulainn/hurley_compiled.py text eol=lf
 scripts/cu_chulainn/hurley_player.py text eol=lf
 scripts/cu_chulainn/probe_hurley_binding.py text eol=lf
 scripts/cu_chulainn/probe_hurley_victim.py text eol=lf
+scripts/dragonite/prepare_native_fit.py text eol=lf
+scripts/mises/probe_final_normals.py text eol=lf
