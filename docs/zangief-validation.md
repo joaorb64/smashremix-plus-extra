@@ -1,5 +1,16 @@
 # Zangief signatures and acquired-mesh refinement
 
+The V2 fractional-source correction now passes the unchanged strict649 audit
+(87.1s): all7,139 regions/ten joins, total1.286331/motion1.168688, floor-1.317439,
+all17 Actions and installed33 files exact. Source `e416613b`/author `8697777a`
+adds quarter keys only to the measured affected upper arms. Every original
+integer pose is exactly unchanged, as are all five new native BINs and the
+twelve predecessor Actions. Native-local Euler interpolation and authored
+bone-basis interpolation differ through the rotated rest frame; the refined
+source now follows the actual native interpolation without loosening a bound.
+Full source/packed movies and matched native tilt installation remain pending.
+The original V1 source, first failure and full649 diagnostic remain preserved.
+
 The original five-tilt source checkpoint is saved but uninstalled. Its seventeen
 Actions preserve all twelve predecessor Actions and native reexports, adding
 three forward heights, rising palms and a low hand strike. Source `7fc6f19a`,

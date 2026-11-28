@@ -1,5 +1,8 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/zangief/audit_tilts.py text eol=lf
+scripts/zangief/measure_tilt_codec.py text eol=lf
+scripts/zangief/refine_tilt_interpolation.py text eol=lf
 scripts/godzilla/import_source.py text eol=lf
 scripts/giants/inspect_static_sources.py text eol=lf
 scripts/giants/render_supplied_source.py text eol=lf
