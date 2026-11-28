@@ -9,6 +9,32 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Zangief's revised owned crouch has reviewed packed movies for
+[down](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-down-native.gif),
+[wait](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-wait-native.gif)
+and [up](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-up-native.gif).
+All181 source/181 packed RAW labels and15 packed front poses are reviewed;
+all12 RAW/actual-decoded boards cover360 decoded observations (d44b4249).
+The restrained4cm crouch keeps connected limbs and planted boots, with a clean
+return. Down150ms/Wait2670ms/Up180ms; Wait's duplicate EOF is untimed and the
+finite endpoints receive no extra hold. Strict715-quarter geometry passes
+both unchanged2 bounds. The source endpoint is accepted for the next five
+tilts; canonical33 and native gameplay remain unchanged/unverified.
+
+Sub-Zero's original menu acting has reviewed packed movies for
+[wait](../artifacts/subzero/presentation-next-20261127/menu-source-v1/timed-menu-packed-v1/menu_wait-packed-full-resource.gif),
+[victory1](../artifacts/subzero/presentation-next-20261127/menu-source-v1/timed-menu-packed-v1/menu_win1-packed-full-resource.gif),
+[victory2](../artifacts/subzero/presentation-next-20261127/menu-source-v1/timed-menu-packed-v1/menu_win2-packed-full-resource.gif),
+[selected](../artifacts/subzero/presentation-next-20261127/menu-source-v1/timed-menu-packed-v1/menu_win3-packed-full-resource.gif)
+and [loss](../artifacts/subzero/presentation-next-20261127/menu-source-v1/timed-menu-packed-v1/menu_lose-packed-full-resource.gif).
+Team reviewc326e803 covers676 source/676 packed RAW labels,55 packed front
+poses and all68 RAW/decoded boards, with explicit review ownership. The
+loss loop also has an eight-cycle study. Two loop EOF labels duplicate their
+initial poses;674 timed samples is not a count of distinct geometry. The
+connected blue741 body has distinct closed-fist gestures and planted boots.
+These remain uninstalled studies pending actual native playback and fresh
+compiled File/menu qualification; the qualified87 fighter remains unchanged.
+
 Classic Mundo's original quiet menu acting has reviewed packed previews for
 [victory1](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-1-native.gif),
 [victory2](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-2-native.gif),
@@ -19,8 +45,10 @@ front contacts passed review9c81542e. Finite movies last2020ms; the loss loop
 lasts600ms. Finite playback holds its final body with a native NULL callback;
 it does not automatically select Idle. These use fixed comparison staging,
 separate from actual menu screen/camera/GPU/audio behavior. Prospective native
-proofe24c08bc passes12 initializers/1032body observations; matched261 export
-and fresh compiled File/parameter qualification remain pending.
+proofe24c08bc passes12 initializers/1032body observations. The matched261 package
+is installed and canonical-only export reproduces every RAW input exactly;
+the standard fresh142 build is running. Compiled File/parameter qualification
+and live screen output remain pending.
 
 Rodman's original five-clip study now has reviewed packed movies for
 [ground box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-ground-native.gif),
@@ -738,7 +766,7 @@ humanoid Action.
 
 ## Skellington refined curled-hill study
 
-The current uninstalled forward-roll studies combine Jack's two forward steps
+The reviewed forward-roll studies combine Jack's two forward steps
 with the hill contracting downward and inward. The
 [fuller spiral front view](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front.gif),
 [side view](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-side.gif)
@@ -752,6 +780,9 @@ measurements distinguish forward rolling from merely moving the coil forward.
 The fuller option also passes the61-frame native body audit and27 actual packed
 body/prop contact views. All63 full packed frames and three native GIFs are also reviewed; see the
 [packed front movie](../artifacts/skellington/curled-hill-study-20261126/v7-fuller-option/curled-hill-front-native.gif).
-Native resource/display/camera integration remains pending. The prop uses a separate resource; it does not
-increase the working fighter's body budget. Preview floor and spawn markers
-are guides. Earlier v2/v3/v4/v5 studies and their counterexamples remain local.
+The fuller option is installed as a matched104-input candidate; capture
+20261127-024946-026-Skellington qualifies106 offline checks/68resources/64
+animations and canonical-only RAW reproduction. Native display/resource
+integration passes; live GPU/camera staging remains manual. The prop uses a
+separate resource and does not increase the fighter body's budget. Preview
+floor and spawn markers are guides. Earlier v2/v3/v4/v5 counterexamples remain.

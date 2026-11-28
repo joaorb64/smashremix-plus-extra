@@ -46,6 +46,14 @@ requested imposing dinosaur direction.
 
 ## Acquired T. rex candidate and preferred Stadium blockers — November27
 
+November28: all five acquired T. rex members are now extracted and hash-verified
+under `trex-source-scout-20261127/original-Trex-members-v1/` (2,259,708 bytes).
+The source-scene inventory/three source-axis view helper is prepared at
+`scripts/trex/inspect_source.py`, readiness9d0f73bd, awaiting the shared lease.
+It will read the original2.79 scene without saving and record actual bones,
+weights, Actions/NLA, geometry and material colors before source appearance
+review. Native donor, giant fit and motion compatibility remain open.
+
 The creator's [Quaternius Animated Dinosaur Pack](https://quaternius.com/packs/animateddinosaurs.html)
 and [own itch upload](https://quaternius.itch.io/animated-lowpoly-dinosaurs)
 supplied the ordinary free December2018 ZIP,10,849,959 bytes, SHA

@@ -2,6 +2,16 @@
 
 ## Original menu acting — source and prospective playback accepted
 
+First standard142 attempt021316-910206 stops before append/assembly after
+220.733s of discovery: two data cases pass and the third correctly rejects an
+external source override, but its error text lacks the established
+"canonical-only" phrase. Preserve the failed log and captured261 inputs.
+Only that rejection message changes in export_menus.py; the same guard still
+rejects before donor/Blender. Fresh readinessV2,0e5a8352, records this single
+helper transition and verifies all other97 helpers/current261 RAW exact.
+The original98 archive remains intact. A complete fresh142 run is still pending;
+no ROM, native checks or fresh142 qualification resulted from this attempt.
+
 The matched261 source set is now installed and reproduced. Actual first export
 010120-864541 reexports the5295-body model/all58 clips and passes six integrity
 controls with zero skips (274.5s total). The first canonical repetition catches

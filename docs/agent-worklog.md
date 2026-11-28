@@ -16,6 +16,38 @@
 
 ## Active handoff
 
+November28,02:21UTC: checkpointc241816 saves Z full crouch acceptance/strict
+V3 and Cú preservation diagnostics. Root/worker independentZ full reviews
+d44b4249/37fc0d44 accept181+181RAW/15packedfront; worker1 prepares five own
+tilts against actual3aac source/ownedCrouchWait endpoint. Cú authorV3
+56537 CLOSEDPASS20.6s, receipt87e6a8ec/author000b9690/source60130f65:
+all82 original materials/flags,23Actions/12oldreexports exact, four new clips/
+76-facehurley/firstV1BIN+model exact; all25/14/current35 unchanged. Narrow
+fix uses existing inspector canonicaldigest for tuple/JSON-list records only.
+Strict524-quarter geometry and contact/full movies are next, still uninstalled.
+Mundo firstfresh14244176 CLOSEDFAIL222.7s before append/assembly: two data
+cases pass, third external-override guard rejects correctly but error message
+lacks required canonical-only phrase. Correct only export_menus.py message;
+V2readiness0e5a8352/full98 archive preserves sole transition/allother97 and
+current261 exact. Original9364/98archive/failed021316-910206 retained. Need
+targeted override check then complete fresh142 standardbuild; no ROM resulted.
+Sub V3owned98779 CLOSEDFAIL17.7s atupdate0 undefinedc; no passedrows.
+V4corrects cpu.read + aliasjournal variable only; staticunknown-global/6bank
+controls pass f34adec5. Heavy88276 is now solejob695V4: capture940d10b0,
+catalogb8acec3d/readiness2a39455c,98helpers18evidence/current87 held.
+EntranceV391775 CLOSEDFAIL14.6s because ordinary() never sees branchPC;
+V445141 observes actualdelay slots/returnlineage correctly, then FAIL17.5s
+at native80470C54 reading06400635 in entry event playback. Livefaultsnapshot
+is preserved before loader restores registers. Worker2 diagnoses exacthook/
+eventdata contract; no broad map/branch skip authorized. 86helpers/current87
+remainheld; UI88promotion/install cannot proceed until actual proofs close.
+Worker2 prepared UIinstallV2bb108aca: historical13 separate from20 promoted
+helpers,18 UI120mirrors/97futurefreeze, noMENU95; still unlaunched. Its next
+independent slot is Achilles source/equipment/native endpoint inventory.
+Root preserves/verifies five acquiredT.rex members2,259,708B and prepares
+actual-source Blenderinventory/3axisviews15dd8393/readiness9d0f73bd; NOT RUN.
+Two workers continue with disjoint matched-set ownership, no descendants.
+
 November28,02:11UTC: rolling pool remains exactly two workers, no descendants.
 Z full10450 CLOSEDPASS267.4s/receipt4ef33023/encodingbe77f344:181source+
 181packed+15packedfront, accepted30source contacts reused. Root personally

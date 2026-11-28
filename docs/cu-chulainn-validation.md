@@ -1,5 +1,16 @@
 # Cú Chulainn visual redesign and signature kit
 
+Corrected source authorV3 now passes20.6s, receipt87e6a8ec/author000b9690:
+saved source60130f65 preserves all82 original material records/flags,23 old
+Actions and12 actual old native reexports, adding four finite Actions and an
+original76-face bronze hurley. All four new BINs/appended prop model remain
+RAW-exact to the first attempt. The explicit hidden material holder has zero
+vertices/edges/faces. All25 helpers/14 evidence inputs/current35 stay exact.
+The V2 rejection compared in-memory tuple links against persisted JSON lists;
+V3 uses the inspector's existing canonical digest for those two complete-record
+comparisons. It changes no material/source/pose baseline. Strict source/packed
+geometry and full animation review remain pending; no canonical installation.
+
 November28 first hurley author attempt creates four original finite Actions
 and a76-face bronze prop but fails source save/reload preservation. Read-only
 by-name diagnosis972e7622 proves Blender omitted44 originally unused materials;

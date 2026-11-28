@@ -50,7 +50,7 @@ def run(args, package=PACKAGE):
     blocked = ('create', 'source_blend', 'author_signatures', 'refine_bonesaw', 'runtime_reference',
         'grab_runtime', 'motion_audit', 'air_evidence', 'taunt_evidence', 'hud_evidence', 'hud_input')
     if any(getattr(args, name, None) for name in blocked):
-        raise ValueError('Menu export rejects unrelated source/runtime/HUD overrides before donor or Blender')
+        raise ValueError('Menu export is canonical-only; reject unrelated source/runtime/HUD overrides before donor or Blender')
     study, native = getattr(args, 'menu_study', None), getattr(args, 'menu_native_proof', None)
     if installed:
         if study is not None or native is not None:
