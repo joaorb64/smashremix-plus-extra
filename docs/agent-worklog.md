@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November 28, 15:44 UTC: Zangief's next six-punch source movie rendered all135
+saved poses in38.1s, actual helper exit0. Root verified135 image hashes and
+source proof8eaa44ea; executed renderer9fa7fa9b
+is checkpointed with RAW bytes preserved. Packed135/front46 and complete
+source/packed movie review remain queued behind Sub129; this is no new
+animation acceptance or package change. Mises full879 independent root review
+1cfd9684 accepts only codec playback, retaining all physical failures.
+
+Local app diagnostics show23 earlier thread-catalog MCP `thread/list` timeouts
+between02:46 and03:21UTC, but no exact workspace-routing-discovery error.
+Commands and both recovered workers are currently responding. Root cause is
+unestablished; no app restart/configuration change was made. Detached heavy
+jobs retain PID/argv/logs and actual exit evidence across tool-session loss.
+
 November 28, 15:38 UTC: Sub129 retry is ACTIVE, capture
 `artifacts/subzero/builds/20261128-152546-497080`. Detached monitor26972
 retains public wrapper26284's process handle; wrapper owns the sole heavy
