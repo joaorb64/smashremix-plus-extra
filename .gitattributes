@@ -292,3 +292,6 @@ scripts/godzilla/repair_native_helpers.py text eol=lf
 scripts/godzilla/measure_native_frames.py text eol=lf
 scripts/dragonite/import_source.py text eol=lf
 scripts/trex/rig_armed_source.py text eol=lf
+scripts/gyarados/inspect_supplied.py text eol=lf
+scripts/gyarados/plan_native_contract.py text eol=lf
+scripts/gyarados/recover_source_rig.py text eol=lf

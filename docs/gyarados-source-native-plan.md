@@ -7,6 +7,23 @@ and weights. The supplied Mega form remains separate and unrequested.
 Existing source front/side views are under
 `artifacts/giants/supplied-20261127/Gyarados/source-views-v1/`.
 
+The actual recovered V4 scene now passes4.3s (`92dc295b`, receipt `8dc4baf8`),
+retaining original62 bones/40 skin owners/2,940 vertices/5,598 faces and original
+normal/shiny PNGs alongside the separate33-joint rigid study. Rest source-world
+surface error is0.00001128. Original-source body, jaw and whisker pose studies
+measure rigid-versus-soft maximum/RMS errors of0.017295/0.002709,
+0.120193/0.014723 and0.007642/0.000541 source units. Native scale is not applied;
+these are measured approximation errors, with no compatibility acceptance.
+Actual full-mesh source/rigid front/side comparisons are prepared next.
+`scripts/gyarados/render_rig_comparison.py` is an unexecuted draft until its
+coordinator job passes; its planned16 views do not yet establish visual quality.
+
+The three failed first attempts remain intact: V1 lost early child stderr;
+V2 exposed an incidental Pillow import through the inventory helper; V3 exposed
+comparison of string bone names against Bone objects. V4 uses local SHA and
+explicit collection keys. No dependency installation, selected33 reduction,
+source/weight guard or error-bound relaxation was used to make recovery pass.
+
 Primary native headers allow37 total fighter DObjs, four reserved roots and
 thus33 body joints. A separate33-joint rigid-owner study can aggregate actual
 source weights and fold eight secondary owners while retaining the original
@@ -32,6 +49,46 @@ requires actual posed error measurements, native traversal/TRS evidence and
 an emitted-cache round trip. It does not solve the large jaw/tail seams by
 itself and is not an accepted native rig.
 
+Native anatomy attributes need their own33-joint fit. The acquired primary
+`mpCommonUpdateFighterSlopeContour` dereferences the two configured foot IDs
+whenever the corresponding motion flags are set; it does not guard a negative
+sentinel. A serpent baseline must prevent inherited foot-IK flags from bending
+tail/whisker bones, rather than setting invalid foot IDs. The separate full-body
+slope flag is independent. Item/effect/shield/hurt attachments and all common
+motion track counts likewise need actual source-anatomy bindings before claiming
+a functional fighter. No such native configuration has been selected or changed.
+
 Actual source resolution also exceeds the one-resource texture budget before
 geometry. No texture reduction, native carrier/scale, model export, runtime
 animation, installed fighter or gameplay acceptance is established yet.
+
+The selected normal/shiny atlases are BodyA/B512×256, Eye256×256 and Iris64×64.
+They occupy663,552 bytes as RGBA16. Actual normal body textures contain440/367
+RGBA5551 colors, and shiny bodies474/365; lossless CI8 is insufficient for the
+bodies and full-resolution CI8 still exceeds the resource budget. Existing
+generic fighter import supports CI4 with explicit palette reduction. Full-size
+CI4 or half-size RGBA16 each needs165,888 texture bytes before palettes and
+commands. Together with the88,832-byte original geometry lower bound this
+leaves only7,420 bytes for the remaining resource data, so neither is a proven
+fit. Original PNG bytes remain the editable reference.
+
+There is also a stricter per-material gate: the existing generic
+`scripts/ssb64_model/materials.py` rejects textures above2,048 bytes for CI or
+4,096 bytes for RGBA. Thus full-size CI4 and half-size RGBA16 cannot be submitted
+as four ordinary unsplit materials even if the resource total fit. A derived
+runtime candidate must use reviewed smaller atlases or explicit source-UV tile
+partitioning; do not remove the texture-memory guard. CI4 can retain up to4,096
+texels per material, such as128×32 or64×64. The importer already preserves
+explicit paletted PNG indices across costume palettes, so normal/shiny variants
+can share actual source-derived index texels when their measured color error
+and fitted views are acceptable. No candidate pixels are authored yet.
+
+If the full-face reload/ownership study cannot fit, a separately labeled
+source-derived runtime reduction is authorized. Start only after the actual
+33-joint posed recovery. Keep the original62-bone/40-weight/5,598-face source
+untouched; retain a separate soft-skinned reduced copy to measure surface/UV
+reduction independently from rigid-owner error. Protect jaw, eyes and long
+whiskers as actual source regions, retain the segmented silhouette, and measure
+all affected surfaces in body/jaw/whisker poses. Actual cache serialization,
+resource size, original-versus-fit front/side and full motion review remain
+acceptance gates. Do not adopt the failed627 low-weight owner reassignment.
