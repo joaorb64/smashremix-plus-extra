@@ -16,6 +16,15 @@
 
 ## Active handoff
 
+November 28, 16:00 UTC: Godzilla's read-only source600 cache plan ef20d80c
+is checkpointed with executed helperc3e019de. Root verifies all600 faces once,
+64 contexts,156 retained loads, cache32/retained23/scratch9 unchanged. This
+does not qualify emitted geometry or the hypothetical alias runtime. Part-hide
+preload loss is an explicit unresolved context; worker2 continues that proof.
+Normal600 emitted-model studycb306ea2 remains queued behind Sub129. Sub air
+jump/recovery case5 is still active; both workers and detached monitor remain
+live, and no second heavy job is running.
+
 November 28, 15:52 UTC: Rodman decoded crouch inspection passed1.85s, proof
 13e05797/helper4e4bebfe. Root rechecked all63 current RAW files, all181 native
 integer rows and correct model-descriptor rest mapping for the six actual

@@ -198,3 +198,16 @@ scratch minimum. Duplicate elimination alone cannot fix it. The original
 reference remains intact while a supported reload or separately labeled local
 source-derived seam candidate is investigated. Shared cache limits and the
 three protected helper programs remain unchanged.
+
+The separate read-only reload plan now passes all600 source faces exactly once
+over64 parent/current contexts, using156 retained vertex loads and at most23
+retained slots beside the unchanged nine scratch slots. Root independently
+reconciled actual source geometry and every face multiplicity with the saved
+plan `cache-reload-plan-v2/cache-plan.json` SHAef20d80c; executed helper
+`plan_native_reload_v2.py` SHAc3e019de is preserved. Four hypothetical aliases
+retain the original frame indices rather than reducing the selected mesh.
+This accepts a cache schedule only. Actual model emission/independent GBI
+decode, procedural TRS, NULL-slot clock parity, part-hide/preload contexts,
+matched Main/forms and native constructor/display remain pending. In
+particular, hiding a preload-bearing source part can invalidate visible
+descendants; the initial alias-only display draft is unqualified for that case.
