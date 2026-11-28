@@ -34,8 +34,10 @@ use ordinary terminal samples, without an added hold. Sourcee416613b retains
 old12 Actions/all5 new BINs and passes unchanged649-quarter geometry. These
 are installed as a matched43-file candidate, with all17 clips and the complete
 43-input package reproduced by canonical-only export. Source checkpoint57c21b0
-preserves the acquired body and original SPD/lariat; fresh compiled contact
-checks and gameplay acceptance remain pending.
+preserves the acquired body and original SPD/lariat. Fresh091155 now passes
+all26 distinct data/native checks,19 actual resources and boot/CRC. Physical
+point/Size, native group bookkeeping and recovery/repeat routes are checked;
+GPU, actual victim collision/damage and gameplay acceptance remain pending.
 
 Rodman's installed photographic V9 body has reviewed packed movies for
 [idle](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_idle-native-three-quarter.gif),

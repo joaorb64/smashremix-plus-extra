@@ -323,6 +323,11 @@ may proceed in parallel while heavy programs take turns.
   fresh refined-ROM14 compiled/data checks,11 resource matches and native
   boot/CRC verification pass. See
   [current evidence and pending gates](docs/zangief-validation.md).
+  Owned crouch and five tilts now bring the matched set to43 physical inputs/
+  17 clips. Full649-quarter geometry and complete source/packed movies pass;
+  canonical-only export reproduces every RAW input. Fresh091155 passes all26
+  distinct checks,19 resources and boot/CRC, retaining the acquired body and
+  original SPD/lariat. The next original punch-source pass is underway.
   Manual gameplay, remaining heavyweight kit/balance and presentation remain
   pending; a mechanics build does not finish those passes.
 

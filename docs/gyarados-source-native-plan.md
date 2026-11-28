@@ -87,7 +87,22 @@ partitioning; do not remove the texture-memory guard. CI4 can retain up to4,096
 texels per material, such as128×32 or64×64. The importer already preserves
 explicit paletted PNG indices across costume palettes, so normal/shiny variants
 can share actual source-derived index texels when their measured color error
-and fitted views are acceptable. No candidate pixels are authored yet.
+and fitted views are acceptable. The first measured candidate is recorded below.
+
+The first separate64-square CI4 normal/shiny candidate actually passed its
+conversion in1.0 second:8192 image bytes and256 palette bytes, same indices
+between costumes and no alpha-coverage disagreement. Original source PNGs,
+UVs and the full62/40/5598 source remain intact. All16 original/derived images
+rendered in19.6 seconds: both costumes, rest/open-jaw, front/side.
+
+The coordinator personally reviewed every image and withheld visual adoption.
+In both side views, cream teardrop markings lose their crisp edges and dark
+segment outlines become blurred bands. Face/silhouette remain recognizable,
+but a numerical conversion pass does not accept this loss of detail. Negative
+review`7cc0fab9ae9c6078b99d23f071add2cb21c4c7c2ef3020359299ef396d8b05c8`
+is saved under `textures-v1/source-comparison-v1`. The next study must measure
+the actual filter and a higher-fidelity bounded body texture route. Native
+cache/geometry studies can proceed independently, without adopting these pixels.
 
 If the full-face reload/ownership study cannot fit, a separately labeled
 source-derived runtime reduction is authorized. Start only after the actual

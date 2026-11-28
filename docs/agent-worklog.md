@@ -16,6 +16,30 @@
 
 ## Active handoff
 
+November 28, 09:29 UTC: Zangief43 is focused OFFLINE QUALIFIED. Public wrapper
+exit0 observed09:21:10, capture091155-578304;26 distinct checks=7data+13oldnative+
+6newnative, new suite321.898s,19 resources/10newbindings, bootCRC00224DB8/
+48DA2295, fighter4D, ROM7ede0ad2. Root review1cc323d8 verifies all43 current/
+captured/canonical-repeat RAW inputs and unchanged prelaunch committed helpers.
+GPU/victim collision/fullheap/UI/live remain separate. Worker1 may continue
+the prepared six-punch source pass, preserving qualified43 as its baseline.
+
+Cu physicalV1/V2 and routesV1/V2 failures are preserved with executed RAW
+helpers. Missing actual TopN/node pointers and native Size damage expectations
+are being fixed narrowly in fixtures, without runtime/bound changes. First
+route attempt completed48 dispatch/12 actual manager rows before overload
+point-fixture failure; no whole PASS. Current35 remains unchanged. Worker1 has
+physicalV3 a77c9d7f and routesV3 044e8569 ready for fresh paths.
+Gyarados64 conversion PASS1.0s and all16 views PASS19.6s; root negative review
+7cc0fab9 holds adoption because side markings/segment borders blur. Original
+source intact; higher-fidelity texture and local source-derived cache studies
+continue. Mises387 source-crouch audit actually FAIL10.7s: parity1.5451 and
+foot0.11974 pass, inherited body coverage41.2513 exceeds baseline41.1027.
+Worker2 continues bounded CUBIC attack diagnosis and separate coverage work.
+Soleheavy Achilles full source taunt-front render PID33092/session60634; both
+full Idle front/side movies passed. Source taunt-side, native movies and encode
+follow. Both workers remain active; Sub129/Mundo142 still queued, not completed.
+
 November 28, 09:14 UTC: the coordinator and both existing workers are active.
 Zangief's fresh public scoped build owns the sole heavy lease: PID 26640,
 capture `20261128-091155-578304`, monitor session 81615, logs and actual exit

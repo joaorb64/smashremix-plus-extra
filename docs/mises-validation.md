@@ -255,7 +255,11 @@ Separately, owned crouch sourceV3 passed in11.7 seconds with17 Actions,
 all14 prior references exact and five decoded transition joins at zero.
 Its measured-vector leg solver handles the actual off-axis shin/ankle link;
 maximum source foot error2.55e-7 meets the unchanged2e-5 bound. This source
-result still needs the387-quarter geometry audit and full source/native movies.
+result then passed the387-quarter source/native parity and support bounds
+(maximum1.5451, foot drift0.11974, floor delta-0.11861), but the complete audit
+actually failed because body coverage41.2513 exceeds the old Idle41.1027 gap.
+No bound is relaxed; separate owned hurtbox refinement remains necessary.
+Full source/native movies are still pending.
 DownTilt's Idle→CrouchWait recovery mismatch remains withheld. Evidence lives
 under `artifacts/mises/attacks-20261128` and `crouch-20261128`; the canonical
 nine registered resources and27 physical files remain unchanged.

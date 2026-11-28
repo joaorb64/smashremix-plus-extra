@@ -426,8 +426,18 @@ installed, repeated and committed RAW input matches. Source-only receipt
 records that boundary, without implying a new ROM qualification.
 Focused captured checks cover19 real resources/bindings, the native body and
 event players, actual hand-point/Size behavior, shared Up hit bookkeeping,
-finite return to Idle/CrouchWait and fresh/held/turn routes. The fresh public
-build is running at capture `20261128-091155-578304`; seven data intents and
-thirteen old native callbacks pass so far. The six new native checks and boot
-must finish before a fresh qualification is recorded. GPU and gameplay remain
-manual gates.
+finite return to Idle/CrouchWait and fresh/held/turn routes. Fresh public build
+`20261128-091155-578304` completed with actual wrapper exit0 at09:21:10 UTC.
+All26 distinct checks pass: seven data, thirteen original native callbacks,
+and six new native checks (321.898 seconds). All19 actual resources and ten
+new action bindings match; original callbacks/model/Main remain exact.
+Boot/CRC passes, fighter ID`0x4D`, ROM SHA256
+`7ede0ad276c9c1401ccbb47e9a80d709a2d3d73c05396b7c93ab38a003c11083`,
+CRC`00224DB8 / 48DA2295`. Root review
+`1cc323d8e73412a9b92a55edcd2e9e7c5a61326bea354dc6df301546e58b3458`
+reconciles actual logs, all43 current/captured/repeated RAW inputs and unchanged
+prelaunch committed helpers. The actual wrapper finish is authoritative;
+`build.json`'s finish field records assembly time before the native checks.
+This is focused offline qualification. GPU, victim collision/damage, full
+native heap/UI allocation and live gameplay remain separate gates. The next
+original punch-source pass can proceed independently of manual acceptance.
