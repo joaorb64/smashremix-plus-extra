@@ -16,6 +16,20 @@
 
 ## Active handoff
 
+November28,07:56UTC: Sub compact95 canonical repeat PASS48.8s, exports
+075128-483944/staged; first074701/current/repeat all95 RAW exact. Receipt
+50f2afcb pins actual6+4 controls, complete expanded95/qualified88 backups,
+all93 other inputs/protected84/old54/model/UI and all111 current/archive files.
+Current compact proof637593ca726581B, manifest21f8a50d4549500B; no new frame
+diagnostic dumps committed. Source59/62Files/65bindings remains source-only;
+fresh129 is next after short source jobs. Original qualifiedUI88/c473ROM and
+120 acceptance remain separate; original entrance remains unqualified.
+GodzV3 bank FAIL30.1s after42 binaries on actual two-cycle body1/frame17
+rotation error.866383 (translations4.58e-5/scale2.95e-9); failed output/helper
+preserved. Worker2 investigates encoder rotation transport, no relaxed bound.
+Soleheavy CuV6 strict524 PID37900. Source39-helper/95-input Sub checkpoint is
+being pinned to physical RAW bytes; no native129/build acceptance claimed.
+
 November28,07:52UTC: Rodman matched63 checkpoint48ed5a9 plus0509f0b pins all63
 Git index blobs to the actual first/current/repeat RAW bytes (six inherited
 CRLF text files required exact-byte follow-up). Public fresh34 remains next.

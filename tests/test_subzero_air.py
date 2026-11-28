@@ -72,7 +72,7 @@ class SubZeroAirDataTests(unittest.TestCase):
             report = copy.deepcopy(actual_current)
             report['files']['export-manifest.json'] = dict(bytes=(stage / 'export-manifest.json').stat().st_size, sha256=sha(stage / 'export-manifest.json'))
             (stage / 'report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-            self.assertEqual(len(pipeline.validate(stage)['files']), 88 if actual_current.get('own_source_head_UI') else 87 if actual_current.get('own_taunt') else 84)
+            self.assertEqual(len(pipeline.validate(stage)['files']), 95 if actual_current.get('own_original_menus') else 88 if actual_current.get('own_source_head_UI') else 87 if actual_current.get('own_taunt') else 84)
 
     def test_rehashed_ordinary_and_hidden_native_payload_changes_are_rejected(self):
         for slot in ('JUMP_F', 'AIR_JUMP_B'):
@@ -85,7 +85,7 @@ class SubZeroAirDataTests(unittest.TestCase):
                 data[offset] ^= 1
                 (stage / name).write_bytes(data)
                 self.rehash(stage, name)
-                with self.assertRaisesRegex(ValueError, 'Protected84 physical predecessor file changed' if read(PACKAGE / 'export-manifest.json').get('own_source_head_UI') else 'protected prior80 RAW' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'current reviewed air channels'):
+                with self.assertRaisesRegex(ValueError, 'Protected84 actual UI88/source/kit file changed' if read(PACKAGE / 'export-manifest.json').get('own_original_menus') else 'Protected84 physical predecessor file changed' if read(PACKAGE / 'export-manifest.json').get('own_source_head_UI') else 'protected prior80 RAW' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'current reviewed air channels'):
                     outer_guard(stage)
 
     def test_rehashed_parameter_main_and_old_runtime_bytes_are_rejected(self):
@@ -130,7 +130,7 @@ class SubZeroAirDataTests(unittest.TestCase):
                 manifest = read(stage / 'export-manifest.json')
                 manifest['files'].pop(name)
                 (stage / 'export-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-                with self.assertRaisesRegex(ValueError, 'Complete88 physical inventory' if read(PACKAGE / 'export-manifest.json').get('own_source_head_UI') else 'actual87/new source/taunt ledger' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'exact84-file air ledger'):
+                with self.assertRaisesRegex(ValueError, 'Complete current95 physical inventory' if read(PACKAGE / 'export-manifest.json').get('own_original_menus') else 'Complete88 physical inventory' if read(PACKAGE / 'export-manifest.json').get('own_source_head_UI') else 'actual87/new source/taunt ledger' if read(PACKAGE / 'export-manifest.json').get('own_taunt') else 'exact84-file air ledger'):
                     outer_guard(stage)
 
     def test_public_installed_cli_rejects_all_authoring_overrides_before_any_launch(self):

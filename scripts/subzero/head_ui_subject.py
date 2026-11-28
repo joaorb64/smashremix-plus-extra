@@ -6,6 +6,7 @@ the current selected PNG pixels and full88 inventory pass their own guard first.
 This projection does not support a later95/new-source menu composition.
 """
 import copy
+import json
 from pathlib import Path
 from scripts.subzero.head_ui_contract import outer_guard, BASELINE_MANIFEST
 
@@ -13,6 +14,10 @@ HISTORICAL_UI_RECORDS = frozenset(('portrait.png', 'stock_icon_0.png', 'export-m
 
 
 def historical87_view(package, report=None):
+    current = json.loads((Path(package) / 'export-manifest.json').read_text(encoding='utf-8'))
+    if current.get('own_original_menus'):
+        from scripts.subzero.menu_subject import historical87_view as menu_history
+        return menu_history(package, report)
     view = outer_guard(Path(package), report)
     manifest = copy.deepcopy(view['historical87_manifest'])
     historical_report = copy.deepcopy(manifest)

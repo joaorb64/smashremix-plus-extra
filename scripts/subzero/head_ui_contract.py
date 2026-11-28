@@ -32,7 +32,7 @@ RECORD_SHA256 = {
     'selected_native_UI_review': '5510d80cd64876a925d9bff9a48d7f9e0df646166a02a81dbaa8187f19547c15',
     'native_draw_prototype': '7a39afc6f67f6960aeefd13cc9c27e95282cc52e7165ad6fed14bd2f420c95ce',
 }
-QUALIFIED88_FOR_MENU_COMPOSITION = None
+QUALIFIED88_FOR_MENU_COMPOSITION = 'a0e21be5d0f1b4cea3e8f5e5eb47b977f39cade1e00a3d56b897297f155d912b'
 
 
 def sha(path):
@@ -127,6 +127,19 @@ def outer_guard(package, report=None):
     """Current88 physical validation FIRST; no historical reader substitutions."""
     package = Path(package)
     manifest = read(package / 'export-manifest.json')
+    if manifest.get('own_original_menus'):
+        from scripts.subzero.menu_contract import outer_guard as menu_guard
+        current = menu_guard(package, report)
+        # Exact UI proof/PNG bytes stay physical in95. The source5ea is
+        # historical88 metadata; actual07b was checked by menu_guard first.
+        proof = read(package / PROOF_FILE)
+        previous, records, selected = proof_guard(proof)
+        for name in PNG_SHA256:
+            image_pixels(name, (package / name).read_bytes())
+        return dict(current_manifest=current['current95_manifest'],
+            historical88_manifest=current['historical88_manifest'],
+            historical87_manifest=previous, proof=proof, records=records, selected=selected,
+            current95_already_validated=True, historical_UI_source_is_not_current_physical=True)
     if manifest.get('schema') != SCHEMA or manifest.get('own_source_head_UI') is not True:
         raise ValueError('Current physical UI88 subject required')
     names = set(manifest['files']) | {'export-manifest.json'}

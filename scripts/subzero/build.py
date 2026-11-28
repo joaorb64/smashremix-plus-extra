@@ -39,6 +39,13 @@ def main():
     step('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_subzero*.py'],1800)
     ui_source=json.loads((folder/'source-inputs/export-manifest.json').read_text(encoding='utf-8'))
     owned_ui=bool(ui_source.get('own_source_head_UI'))
+    owned_menu=bool(ui_source.get('own_original_menus'))
+    if owned_menu:
+        from scripts.subzero.menu_contract import outer_guard as menu_guard
+        menu_guard(folder/'source-inputs')
+        step('menu-data',[sys.executable,'scripts/subzero/check_menu_layer.py','--stage',str(folder/'source-inputs'),'--output',str(folder/'menu-data.json')],900)
+        checked=json.loads((folder/'menu-data.json').read_text(encoding='utf-8'))
+        if not checked['pass_all']or(checked['checks'],checked['skips'],checked['failures'],checked['errors'])!=(6,0,0,0):raise ValueError('Actual six menu95 physical-data cases required, no skips')
     if owned_ui:
         step('head-UI-data',[sys.executable,'scripts/subzero/check_head_ui_layer.py','--stage',str(folder/'source-inputs'),'--output',str(folder/'head-UI-data.json')],600)
         checked=json.loads((folder/'head-UI-data.json').read_text(encoding='utf-8'))
@@ -87,6 +94,10 @@ def main():
         step('head-UI-runtime',[sys.executable,'scripts/subzero/verify_head_ui_capture.py','--capture',str(folder),'--output',str(folder/'head-UI-runtime.json')],900)
         ui_result=json.loads((folder/'head-UI-runtime.json').read_text(encoding='utf-8'))
         if not ui_result['pass_all']or(ui_result['checks'],ui_result['skips'],ui_result['failures'],ui_result['errors'])!=(3,0,0,0):raise ValueError('Fresh actual three UI File/pixel/native draw cases required, no skips')
+    if owned_menu:
+        step('menu-runtime',[sys.executable,'scripts/subzero/verify_menu_capture.py','--capture',str(folder),'--output',str(folder/'menu-runtime.json')],1800)
+        menu_result=json.loads((folder/'menu-runtime.json').read_text(encoding='utf-8'))
+        if not menu_result['pass_all']or(menu_result['checks'],menu_result['skips'],menu_result['failures'],menu_result['errors'])!=(3,0,0,0):raise ValueError('Actual three fresh menu95 native cases required, no skips')
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
     if frozen.get('own_motions'):
         step('motion-heap',[sys.executable,'scripts/subzero/verify_motion_heap.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motion-heap.json')],120)
@@ -102,17 +113,26 @@ def main():
         taunt_cases=executed_cases(folder/'taunt-runtime.stderr.log')if owned_taunt else []
         ui_data_cases=executed_cases(folder/'head-UI-data.stderr.log')if owned_ui else []
         ui_native_cases=executed_cases(folder/'head-UI-runtime.stderr.log')if owned_ui else []
-        all_cases=old_and_data+new+air_cases+taunt_cases+ui_data_cases+ui_native_cases
+        menu_data_cases=executed_cases(folder/'menu-data.stderr.log')if owned_menu else []
+        menu_native_cases=executed_cases(folder/'menu-runtime.stderr.log')if owned_menu else []
+        all_cases=old_and_data+new+air_cases+taunt_cases+ui_data_cases+ui_native_cases+menu_data_cases+menu_native_cases
         case_ids={'.'.join(name.split('.')[-2:])for name in all_cases}
         if len(case_ids)!=len(all_cases):raise ValueError('Unexpected repeated captured motion/UI cases')
         native_classes={'IceCompiledTests','SubZeroLifecycleTests','SubZeroSpecialCompiledTests','SubZeroAttackCompiledTests',
-            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests','SubZeroAirCompiledTests','SubZeroTauntCompiledTests','HeadUICompiledChecks'}
+            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests','SubZeroAirCompiledTests','SubZeroTauntCompiledTests','HeadUICompiledChecks','SubZeroMenuCompiledTests'}
         native_ids=sorted(n for n in case_ids if n.split('.')[0]in native_classes);data_ids=sorted(case_ids-set(native_ids))
-        expected=(120,44,76,6,8,4)if owned_ui else(113,40,73,6,8,4)if owned_taunt else(104,35,69,6,8,0)if owned_air else(90,29,61,6,0,0)
+        expected=(129,50,79,6,8,4)if owned_menu else(120,44,76,6,8,4)if owned_ui else(113,40,73,6,8,4)if owned_taunt else(104,35,69,6,8,0)if owned_air else(90,29,61,6,0,0)
         if (len(case_ids),len(data_ids),len(native_ids),len(new),len(air_cases),len(taunt_cases))!=expected:
             raise ValueError('Actual captured case inventory differs from the declared old/new scope')
         if owned_ui and (len(ui_data_cases),len(ui_native_cases))!=(4,3):raise ValueError('Exactly four new data and three new native IDs required')
-        if owned_ui:
+        if owned_menu:
+            from scripts.subzero.menu_contract import outer_guard as actual95_guard
+            prior=actual95_guard(folder/'source-inputs')['records']['qualified88']
+            new_data={'.'.join(name.split('.')[-2:])for name in menu_data_cases}
+            new_native={'.'.join(name.split('.')[-2:])for name in menu_native_cases}
+            if (len(new_data),len(new_native))!=(6,3)or set(prior['data_case_ids'])!=set(data_ids)-new_data or set(prior['native_case_ids'])!=set(native_ids)-new_native:
+                raise ValueError('Every actual120 predecessor ID plus exact6data/3native menu IDs required')
+        elif owned_ui:
             from scripts.subzero.head_ui_contract import outer_guard as actual88_guard
             prior=actual88_guard(folder/'source-inputs')['records']['qualified87']
             if set(prior['data_case_ids']) != set(data_ids)-{'.'.join(name.split('.')[-2:])for name in ui_data_cases}or set(prior['native_case_ids']) != set(native_ids)-{'.'.join(name.split('.')[-2:])for name in ui_native_cases}:
@@ -121,6 +141,7 @@ def main():
         if owned_air:case_logs.append('air-runtime.stderr.log')
         if owned_taunt:case_logs.append('taunt-runtime.stderr.log')
         if owned_ui:case_logs.extend(('head-UI-data.stderr.log','head-UI-runtime.stderr.log'))
+        if owned_menu:case_logs.extend(('menu-data.stderr.log','menu-runtime.stderr.log'))
         result.update(status='ground_motions_dash_grabs_kit_callbacks_resources_heap_passed_gameplay_unverified',own_motions=True,
             native_ground_motions_compiled_checks='passed',native_ground_motion_heap='passed',unique_checks=len(case_ids),data_checks=len(data_ids),native_checks=len(native_ids),
             executed_native_case_ids=native_ids,executed_data_case_ids=data_ids,
@@ -138,6 +159,12 @@ def main():
                 head_UI_data_checks='passed',head_UI_native_checks='passed',head_UI_original113_named_checks='passed',
                 head_UI_data_result_sha256=sha(folder/'head-UI-data.json'),head_UI_native_result_sha256=sha(folder/'head-UI-runtime.json'),
                 source_head_UI_proof_sha256=sha(folder/'source-inputs/head-ui-source.json'))
+    if owned_menu:
+        result.update(status='original_menus_actual_head_UI_quiet_taunt_air_ground_kit_callbacks_resources_heap_passed_gameplay_unverified',own_original_menus=True,
+            menu_data_checks='passed',native_original_menu_checks='passed',menu_original120_named_checks='passed',
+            menu_data_result_sha256=sha(folder/'menu-data.json'),native_menu_result_sha256=sha(folder/'menu-runtime.json'),
+            source_menu_proof_sha256=sha(folder/'source-inputs/menu-source.json'),
+            same_fresh_capture_UI_pixel_draw_Freeze_heap_boot_required_and_executed=True)
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

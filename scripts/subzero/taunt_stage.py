@@ -164,9 +164,14 @@ def outer_guard(package, report=None):
     names = set(baseline) | ADDED
     if len(names) != 87 or not manifest.get('own_taunt') or manifest['schema'] != SCHEMA or manifest['source_blend_sha256'] != SOURCE or set(manifest['files']) != names - {'export-manifest.json'}:
         raise ValueError('Complete actual87/new source/taunt ledger required')
+    menu_history = ui_history if ui_history is not None and ui_history.get('current95_already_validated') else None
     for name, row in manifest['files'].items():
         path = package / name
-        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+        if menu_history is not None and name in ('subzero.blend', 'main.asm', 'animation_sources.json'):
+            from scripts.subzero.menu_subject import historical_record
+            if historical_record(menu_history, name) != row:
+                raise ValueError('Explicit historical87 source/binding ledger differs: ' + name)
+        elif ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
             from scripts.subzero.head_ui_subject import historical_UI_record
             if historical_UI_record(ui_history, name) != row:
                 raise ValueError('Exact historical87 UI ledger differs: ' + name)
@@ -186,9 +191,19 @@ def outer_guard(package, report=None):
     changed = {'schema', 'source_blend_sha256', 'animations', 'files'}
     if any(manifest[key] != value for key, value in prior.items() if key not in changed):
         raise ValueError('Taunt rebased historical metadata')
-    if digest(package / 'subzero.blend') != SOURCE or (package / 'main.asm').read_bytes() != main_overlay(proof['previous84_binding_reference']['main.asm'].encode('utf-8')) or (package / 'taunt_data.asm').read_bytes() != move_data():
+    if menu_history is not None:
+        from scripts.subzero.menu_subject import require_actual_current_source, historical_record, previous_binding_bytes
+        require_actual_current_source(menu_history, package)
+        historical_scene = historical_record(menu_history, 'subzero.blend')['sha256']
+        previous_main = previous_binding_bytes(menu_history, 'main.asm')
+        previous_bindings = json.loads(previous_binding_bytes(menu_history, 'animation_sources.json'))
+    else:
+        historical_scene = digest(package / 'subzero.blend')
+        previous_main = (package / 'main.asm').read_bytes()
+        previous_bindings = json.loads((package / 'animation_sources.json').read_text(encoding='utf-8'))
+    if historical_scene != SOURCE or previous_main != main_overlay(proof['previous84_binding_reference']['main.asm'].encode('utf-8')) or (package / 'taunt_data.asm').read_bytes() != move_data():
         raise ValueError('Actual new scene/main/event source differs')
-    if json.loads((package / 'animation_sources.json').read_text(encoding='utf-8')) != expected_bindings(proof):
+    if previous_bindings != expected_bindings(proof):
         raise ValueError('Actual new binding/unrelated metadata differs')
     if set(manifest['animations']) != set(prior['animations']) | {'TAUNT'}:
         raise ValueError('Exactly53 old plus one new native clip required')
@@ -206,7 +221,11 @@ def outer_guard(package, report=None):
         if {k: v for k, v in report['model'].items() if k != 'packed_triangles'} != manifest['model']:
             raise ValueError('Actual full selected model metadata differs')
         for name, row in report['files'].items():
-            if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png', 'export-manifest.json'):
+            if menu_history is not None and name in ('subzero.blend', 'main.asm', 'animation_sources.json'):
+                from scripts.subzero.menu_subject import historical_record
+                if row != historical_record(menu_history, name):
+                    raise ValueError('Explicit historical87 stage source/binding ledger differs: ' + name)
+            elif ui_history is not None and name in ('portrait.png', 'stock_icon_0.png', 'export-manifest.json'):
                 from scripts.subzero.head_ui_subject import historical_UI_record
                 if row != historical_UI_record(ui_history, name):
                     raise ValueError('Exact historical87 stage ledger differs: ' + name)

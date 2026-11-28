@@ -135,7 +135,13 @@ def guard(stage, report):
         elif name not in CHANGED and content_digest(name, (stage / name).read_bytes()) != expected:
             raise ValueError('Protected original source/runtime changed: ' + name)
     current_source = report['taunt_authoring']['candidate_sha256'] if report.get('own_taunt') else report['air_authoring']['candidate_sha256'] if air_proof is not None else author['candidate_sha256']
-    if digest(stage / 'subzero.blend') != current_source or digest(stage / 'character.bin') != author['model_sha256']:
+    if ui_history is not None and ui_history.get('current95_already_validated'):
+        from scripts.subzero.menu_subject import require_actual_current_source, historical_record
+        require_actual_current_source(ui_history, stage)
+        previous_source = historical_record(ui_history, 'subzero.blend')['sha256']
+    else:
+        previous_source = digest(stage / 'subzero.blend')
+    if previous_source != current_source or digest(stage / 'character.bin') != author['model_sha256']:
         raise ValueError('Matched actual saved source/model differs')
     original = report['motion_binding_reference']
     if set(original) != {'main.asm', 'animation_sources.json'}:

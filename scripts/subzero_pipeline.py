@@ -27,6 +27,8 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_original_menus'):
+        return tuple(sorted(set(report['files']) | {'export-manifest.json'}))
     if report.get('own_source_head_UI'):
         from scripts.subzero.taunt_stage import ADDED as TAUNT_ADDED
         from scripts.subzero.head_ui_contract import ADDED as UI_ADDED
@@ -57,6 +59,10 @@ def outputs(report):
 
 def validate(staged):
     report=json.loads((staged/'report.json').read_text());expected=outputs(report)
+    if report.get('own_original_menus'):
+        from scripts.subzero.menu_contract import outer_guard
+        outer_guard(staged, report)
+        return report
     if set(report['files'])!=set(expected):raise ValueError('Incomplete Sub-Zero matched export set')
     for name,entry in report['files'].items():
         p=staged/name
@@ -126,6 +132,11 @@ def install(staged,package):
     return report
 
 
+def menu_preflight(args):
+    from scripts.subzero.menu_contract import preflight
+    return preflight(PACKAGE, args)
+
+
 def taunt_preflight(args):
     """Full current87 guard precedes any external authoring or Blender launch."""
     manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
@@ -160,6 +171,8 @@ def taunt_preflight(args):
 
 def air_preflight(args):
     """Reject installed authoring overrides before donor extraction/Blender."""
+    if menu_preflight(args) is not None:
+        return
     if taunt_preflight(args):
         return
     manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
@@ -197,6 +210,7 @@ def main():
     ap.add_argument('--motion-audit',type=Path,help='Exact reviewed saved-source audit for the first motion stage; routine repeat uses installed evidence')
     ap.add_argument('--air-evidence',type=Path,help='Complete reviewed air evidence for the first stage; installed repeat uses canonical embedded proof only')
     ap.add_argument('--taunt-evidence',type=Path,help='Reviewed first taunt proof; routine repeat uses canonical embedded evidence only')
+    ap.add_argument('--menu-evidence',type=Path,help='First qualified88 to reviewed07b menu proof; installed95 uses canonical embedded evidence only')
     ap.add_argument('--timeout',type=int,default=600)
     args=ap.parse_args()
     if args.create_if_missing:
@@ -205,9 +219,10 @@ def main():
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     air_preflight(args)
     if args.install_staged:
-        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence:raise ValueError('Choose stage export or install')
+        if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence or args.menu_evidence:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
-    if json.loads((PACKAGE/'export-manifest.json').read_text(encoding='utf-8')).get('own_source_head_UI'):
+    current = json.loads((PACKAGE/'export-manifest.json').read_text(encoding='utf-8'))
+    if current.get('own_source_head_UI') and not current.get('own_original_menus') and not args.menu_evidence:
         from types import SimpleNamespace
         from scripts.subzero.export_head_ui import stage as UI_stage
         run=ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
@@ -253,7 +268,8 @@ def main():
                    '--output-dir',str(staged),*(['--grab-runtime',str(args.grab_runtime.resolve())]if args.grab_runtime else []),
                    *(['--motion-audit',str(args.motion_audit.resolve())]if args.motion_audit else []),
                    *(['--air-evidence',str(args.air_evidence.resolve())]if args.air_evidence else []),
-                   *(['--taunt-evidence',str(args.taunt_evidence.resolve())]if args.taunt_evidence else [])])
+                   *(['--taunt-evidence',str(args.taunt_evidence.resolve())]if args.taunt_evidence else []),
+                   *(['--menu-evidence',str(args.menu_evidence.resolve())]if args.menu_evidence else [])])
     if digest(blend)!=source_hash:raise ValueError('Routine export changed authored source')
     report=validate(staged)if args.stage_only else install(staged,PACKAGE)
     print(json.dumps(dict(character='Sub-Zero',source_blend_sha256=source_hash,

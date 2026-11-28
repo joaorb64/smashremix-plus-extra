@@ -292,6 +292,13 @@ may proceed in parallel while heavy programs take turns.
   failed two cases and all passed cases remain explicit in the four-plus-two
   result union. Further A groups/throws/motion/presentation
   remain actionable. Full source/packed movies are linked in the preview index.
+  November28 photographic likeness correction is installed as63 inputs/21
+  Actions, preserving all17 references and twelve V7 clips. Four grounded clips
+  intentionally differ from62; complete1780 geometry, all8 source/packed movies
+  and16 boards pass review. Canonical-only export reproduces every63 RAW byte;
+  checkpoints48ed5a9/0509f0b preserve the exact package. A fresh scoped build and
+  user likeness/gameplay review remain pending; the qualified62 ROM above is
+  historical and does not contain this revised visual.
 
 ### Zangief
 

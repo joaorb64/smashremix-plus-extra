@@ -67,6 +67,9 @@ def main():
     rom=CompiledRom(rom_path);labels=symbols(symbols_path);table=SSBtbl.fromROM(N64(rom.data))
     files=[rom.word(labels['Character.SUBZERO_character_struct']+i*4) for i in range(9)]
     manifest=json.loads((package/'export-manifest.json').read_text())
+    if manifest.get('own_original_menus'):
+        from scripts.subzero.menu_contract import outer_guard as menu_guard
+        menu_guard(package)
     processed=[]
     if (capture/'package').is_dir():
         definitions=capture/'File.asm'
@@ -203,7 +206,7 @@ def main():
                 split_body(slot,payload,bytes.fromhex(proof['strict_body_hex'][slot]),reference)
                 routes['AIR_'+hex(action_id)]=dict(action=hex(action_id),slot=slot,file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags),original_native_callbacks_and_commands_verified=True,opaque_root_span_and_mixed_tree_verified=True)
                 added+=1
-        if added!=11 or len(routes)!=58 or len(processed)!=(57 if manifest.get('own_taunt')else 56):
+        if added!=11 or len(routes)!=58 or len(processed)!=(62 if manifest.get('own_original_menus')else 57 if manifest.get('own_taunt')else 56):
             raise ValueError('Actual complete air/old resource-binding inventory differs')
     if manifest.get('own_taunt'):
         from scripts.subzero.taunt_stage import outer_guard as taunt_guard
@@ -218,8 +221,17 @@ def main():
         if [rom.word(action+i*4)for i in range(1,5)]!=[0x800D94C4,0x8014E6A0,0x800D8BB4,0x800DDEE8]or[rom.word(commands+i*4)for i in range(4)]!=list(WORDS):
             raise ValueError('Quiet TAUNT changed native callbacks or retained donor voice/model-part events')
         routes['TAUNT']=dict(action='0xbd',slot='TAUNT',file_id=hex(file_id),sha256=sha(payload),command_pointer=hex(commands),flags=hex(flags),quiet_four_words_verified=True,original_native_callbacks_verified=True)
-        if len(routes)!=59 or len(processed)!=57:
+        if len(routes)!=59 or len(processed)!=(62 if manifest.get('own_original_menus')else 57):
             raise ValueError('Actual complete quiet-taunt/old binding-resource inventory differs')
+    if manifest.get('own_original_menus'):
+        from scripts.subzero.menu_file_contract import verify_current_menu_files
+        menus=verify_current_menu_files(capture,rom,labels,table)
+        for row in menus['actual_menu_rows'][:6]:
+            key='MENU_'+str(row['slot'])
+            payload=bytes(table[row['file']].extract('data'))
+            routes[key]=dict(menu_slot=row['slot'],file_id=hex(row['file']),command_pointer=hex(row['event']),flags=hex(row['flags']),sha256=sha(payload),actual_fresh_menu_parameter=True)
+        if len(routes)!=65 or len(processed)!=62:raise ValueError('Actual59 preserved gameplay bindings plus6 menu rows/62 resources required')
+        report['actual_original_menu_parameters']=menus
     for address,name in ((0x800D79F0,'init_fighter_'),(0x80141560,'damage_status_start_'),(0x800E642C,'damage_processed_')):
         if rom.word(address)!=0x08000000|((labels['Freeze.'+name]>>2)&0x3FFFFFF):raise ValueError('Missing real Freeze hook')
     loads=[rom.word(labels['Freeze.load_files_']+offset) for offset in range(0,48,4)]

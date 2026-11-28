@@ -91,6 +91,13 @@ def configure(cls, capture):
     build = json.loads((capture / 'build.json').read_text(encoding='utf-8-sig'))
     package = capture / 'source-inputs'
     manifest = json.loads((package / 'export-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_original_menus'):
+        from scripts.subzero.menu_subject import historical87_view, require_actual_current_source
+        view = historical87_view(package)
+        require_actual_current_source(view, package)
+        # Only the explicit old taunt subject is54/5ea. Actual source07b and
+        # current File resources were independently checked by the95 outer.
+        manifest = view['manifest']
     if not manifest.get('own_taunt') or len(manifest['animations']) != 54 or manifest['source_blend_sha256'] != SOURCE:
         raise ValueError('Fresh actual compiled87/54 quiet-taunt capture required')
     outer_guard(package)

@@ -3,7 +3,7 @@
   "status": "ice_shot_offline_export_runtime_unverified",
   "model_source_kind": "MK4 N64 ninja mesh adapted to SubZero using supplied MKX Klassic visual guide",
   "signature_ice_shot": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
+  "source_blend_sha256": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e",
   "model": {
     "triangles": 741,
     "joints_with_geometry": [
@@ -2275,6 +2275,156 @@
         [
           "NATIVE_FLAG",
           60
+        ]
+      ]
+    },
+    "MENU_WAIT": {
+      "action": "SUBZERO_MENU_WAIT",
+      "report": {
+        "action": "SUBZERO_MENU_WAIT",
+        "source_start": 0.0,
+        "source_end": 275.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 275,
+        "source_duration_ticks": 275.0,
+        "retimed": false,
+        "samples": 276,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 1564,
+        "sha256": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_LOOP",
+          275
+        ]
+      ]
+    },
+    "MENU_WIN1": {
+      "action": "SUBZERO_MENU_WIN1",
+      "report": {
+        "action": "SUBZERO_MENU_WIN1",
+        "source_start": 0.0,
+        "source_end": 120.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 120,
+        "source_duration_ticks": 120.0,
+        "retimed": false,
+        "samples": 121,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2560,
+        "sha256": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_HELD_TERMINAL",
+          120
+        ]
+      ]
+    },
+    "MENU_WIN2": {
+      "action": "SUBZERO_MENU_WIN2",
+      "report": {
+        "action": "SUBZERO_MENU_WIN2",
+        "source_start": 0.0,
+        "source_end": 120.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 120,
+        "source_duration_ticks": 120.0,
+        "retimed": false,
+        "samples": 121,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2568,
+        "sha256": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_HELD_TERMINAL",
+          120
+        ]
+      ]
+    },
+    "MENU_WIN3": {
+      "action": "SUBZERO_MENU_WIN3",
+      "report": {
+        "action": "SUBZERO_MENU_WIN3",
+        "source_start": 0.0,
+        "source_end": 120.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 120,
+        "source_duration_ticks": 120.0,
+        "retimed": false,
+        "samples": 121,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2508,
+        "sha256": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_HELD_TERMINAL",
+          120
+        ]
+      ]
+    },
+    "MENU_LOSE": {
+      "action": "SUBZERO_MENU_LOSE",
+      "report": {
+        "action": "SUBZERO_MENU_LOSE",
+        "source_start": 0.0,
+        "source_end": 36.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 36,
+        "source_duration_ticks": 36.0,
+        "retimed": false,
+        "samples": 37,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 884,
+        "sha256": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f",
+        "maximum_local_rotation_error_radians": 0.0011960399569943547,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_LOOP",
+          36
         ]
       ]
     }
@@ -13197,7 +13347,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-actual-MK4-head-UI-v1",
+  "schema": "subzero-five-original-menu-resources-compact-v2",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108177,8 +108327,8 @@
       "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
     },
     "animation_sources.json": {
-      "bytes": 4754,
-      "sha256": "4cec9de5a0ef25858408a777380a4e1cf9b7fa1fb197f6744d4789da6e6301cc"
+      "bytes": 7107,
+      "sha256": "fbe776735e9ec1c67f98876c3cbade8496391479b40e6a45909f585ad739a67e"
     },
     "animations/AIR_JUMP_B.bin": {
       "bytes": 3724,
@@ -108324,6 +108474,26 @@
       "bytes": 2336,
       "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50"
     },
+    "animations/MENU_LOSE.bin": {
+      "bytes": 884,
+      "sha256": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f"
+    },
+    "animations/MENU_WAIT.bin": {
+      "bytes": 1564,
+      "sha256": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c"
+    },
+    "animations/MENU_WIN1.bin": {
+      "bytes": 2560,
+      "sha256": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87"
+    },
+    "animations/MENU_WIN2.bin": {
+      "bytes": 2568,
+      "sha256": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f"
+    },
+    "animations/MENU_WIN3.bin": {
+      "bytes": 2508,
+      "sha256": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784"
+    },
     "animations/NAIR.bin": {
       "bytes": 4564,
       "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053"
@@ -108437,8 +108607,8 @@
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
     },
     "main.asm": {
-      "bytes": 1131,
-      "sha256": "186107fa9230d8cf59b3d542c93a5619eb224d6a3c0983fd05e80dce72176c9f"
+      "bytes": 1158,
+      "sha256": "d8ebb41ffe15c7c7efe70f0381303bb550cde493032fe6643ae1b13087dfa4a3"
     },
     "main.bin": {
       "bytes": 2004,
@@ -108447,6 +108617,14 @@
     "main_reqlist.txt": {
       "bytes": 1195,
       "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+    },
+    "menu-source.json": {
+      "bytes": 726581,
+      "sha256": "637593ca33af9010c1c2fc633d8ea07ba0d048d0a8ce858ad7da7a2923518c16"
+    },
+    "menus_data.asm": {
+      "bytes": 906,
+      "sha256": "3ca9567305698d946c0046d3e2e66fe4af6ee577f5e2c0e411bc123fd303ec26"
     },
     "motions_data.asm": {
       "bytes": 827,
@@ -108477,8 +108655,8 @@
       "sha256": "6fc345402de8754f6b9f6f6fb011676daacf9786a197f5eb91963c363182169e"
     },
     "subzero.blend": {
-      "bytes": 11291178,
-      "sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd"
+      "bytes": 13625538,
+      "sha256": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e"
     },
     "taunt-source.json": {
       "bytes": 6763322,
@@ -132592,5 +132770,1383 @@
     "portrait.png",
     "stock_icon_0.png"
   ],
-  "six_authored_body_colorways_claimed": false
+  "six_authored_body_colorways_claimed": false,
+  "own_original_menus": true,
+  "menu_authoring": {
+    "baseline_source_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
+    "baseline87_files": {
+      "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+      "animations/FALL_AERIAL.bin": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "combat_data.asm": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78",
+      "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+      "animations/DASH.bin": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+      "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "animations/NAIR.bin": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "export-manifest.json": "8538f4f89376f588170879cd26d474fcba315e37abbf5a60495f0b67fd4b4c8d",
+      "animations/FALL.bin": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241",
+      "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "main.asm": "186107fa9230d8cf59b3d542c93a5619eb224d6a3c0983fd05e80dce72176c9f",
+      "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+      "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "subzero.blend": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
+      "animations/USMASH.bin": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+      "taunt-source.json": "36453a1c9e91e518fe6a4bfff93a5d9db5b96ae9b7ecc78dbfd9484f7d59022a",
+      "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/DAIR.bin": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "animations/RUN.bin": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8",
+      "animations/DSMASH.bin": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "animations/LANDING_BAIR.bin": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "animations/AIR_JUMP_F.bin": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0",
+      "animations/WALK_FAST.bin": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556",
+      "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+      "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+      "animations/LANDING_DAIR.bin": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "air_data.asm": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5",
+      "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+      "animations/FSMASH.bin": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "dash_data.asm": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b",
+      "animations/LANDING_LIGHT.bin": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5",
+      "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+      "animations/TAUNT.bin": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4",
+      "animations/LANDING_UAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/GRAB_PULL.bin": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "air-source.json": "6b95d09fe220c0d70dea1091148fc3053c0dfe6f0844e401ad28a0f532d62737",
+      "animations/FSMASH_LOW.bin": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+      "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "animations/WALK_MEDIUM.bin": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718",
+      "animations/LANDING_HEAVY.bin": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7",
+      "animations/FAIR.bin": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "taunt_data.asm": "79ac50b348a5d75c5b4ed31915ae7a41afc58002422f08f20d93f191a82281da",
+      "animations/THROW_B.bin": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "animations/BAIR.bin": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "animations/LANDING_NAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "animations/RUN_TURN.bin": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507",
+      "animation_sources.json": "4cec9de5a0ef25858408a777380a4e1cf9b7fa1fb197f6744d4789da6e6301cc",
+      "animations/DASH_ATTACK.bin": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+      "SubZeroCombat.asm": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d",
+      "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+      "falcon_runtime.asm": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6",
+      "animations/JUMP_SQUAT.bin": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff",
+      "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "animations/LANDING_FAIR.bin": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "grabs_data.asm": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908",
+      "animations/WALK_SLOW.bin": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37",
+      "animations/GRAB.bin": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "animations/UAIR.bin": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "animations/AIR_JUMP_B.bin": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe",
+      "animations/FSMASH_HIGH.bin": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "animations/JUMP_F.bin": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2",
+      "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "SubZeroGrabs.asm": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82",
+      "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+      "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+      "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "animations/THROW_F.bin": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "animations/RUN_BRAKE.bin": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+      "stock_icon_0.png": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31",
+      "animations/JUMP_B.bin": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d",
+      "animations/TURN.bin": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf",
+      "motions_data.asm": "4901434207530ed82efc37abdfd82144673e32d06efc37090b3a537411ce6e0e",
+      "portrait.png": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a",
+      "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915"
+    },
+    "original54_source_contract_sha256": "674b16651e2ac63cc9e3cf36e49dfa818aac9296e4f7983e14f7ada4975b386a",
+    "original54_pose_markers": {
+      "SUBZERO_AIR_MOTION_AIR_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          14
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_AIR_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          20
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          50
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_FALL": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "RESTRAINED_LAG",
+          4
+        ],
+        [
+          "END",
+          8
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_FALL_AERIAL": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "RESTRAINED_LAG",
+          4
+        ],
+        [
+          "LOOP",
+          8
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          16
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          40
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          14
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_JUMP_SQUAT": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD",
+          3
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD_END",
+          4
+        ],
+        [
+          "UNUSED_RESOURCE_TAIL",
+          5
+        ],
+        [
+          "RESOURCE_END",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_LANDING_HEAVY": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_LANDING_LIGHT": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "SUBZERO_AIR_MOTION_RUN_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACE_FLAG",
+          19
+        ],
+        [
+          "RUN_HANDOFF",
+          28
+        ]
+      ],
+      "SUBZERO_BAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_DAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "SUBZERO_DASH": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_RUN_WINDOW",
+          16
+        ],
+        [
+          "END",
+          29
+        ]
+      ],
+      "SUBZERO_DASH_ATTACK": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "SHOULDER_CONTACT",
+          9
+        ],
+        [
+          "INHERITED_ROOT_END",
+          40
+        ]
+      ],
+      "SUBZERO_DSMASH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          12
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "HIT_2_ON",
+          24
+        ],
+        [
+          "HIT_2_OFF",
+          29
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ],
+      "SUBZERO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "KICK_CONTACT",
+          9
+        ]
+      ],
+      "SUBZERO_FAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "SUBZERO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "SUBZERO_FSMASH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_HIGH": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FSMASH_LOW": [
+        [
+          "END",
+          42
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "CHARGE_READY",
+          9
+        ]
+      ],
+      "SUBZERO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "KICK_CONTACT",
+          10
+        ]
+      ],
+      "SUBZERO_GRAB": [
+        [
+          "END",
+          24
+        ],
+        [
+          "SEARCH_ON",
+          7
+        ],
+        [
+          "SEARCH_OFF",
+          11
+        ]
+      ],
+      "SUBZERO_GRAB_PULL": [
+        [
+          "END",
+          14
+        ],
+        [
+          "HELD_TERMINAL_POSE",
+          14
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_AIR": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_ICE_SHOT_GROUND": [
+        [
+          "CAST_READY",
+          8
+        ],
+        [
+          "ICE_RELEASE",
+          16
+        ],
+        [
+          "RECOVERY",
+          28
+        ]
+      ],
+      "SUBZERO_IDLE": [],
+      "SUBZERO_JAB_1": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          22
+        ],
+        [
+          "PUNCH_CONTACT",
+          4
+        ],
+        [
+          "COMBO_ON",
+          11
+        ]
+      ],
+      "SUBZERO_JAB_2": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "END",
+          28
+        ],
+        [
+          "PUNCH_CONTACT",
+          7
+        ]
+      ],
+      "SUBZERO_LANDING_BAIR": [
+        [
+          "END",
+          15
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          15
+        ]
+      ],
+      "SUBZERO_LANDING_DAIR": [
+        [
+          "END",
+          18
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          18
+        ]
+      ],
+      "SUBZERO_LANDING_FAIR": [
+        [
+          "END",
+          14
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          14
+        ]
+      ],
+      "SUBZERO_LANDING_NAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_LANDING_SPECIAL": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "SUBZERO_LANDING_UAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "SUBZERO_NAIR": [
+        [
+          "END",
+          34
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_RUN": [
+        [
+          "LEFT_PLANT",
+          4
+        ],
+        [
+          "LEFT_TOE_OFF",
+          6
+        ],
+        [
+          "RIGHT_PLANT",
+          14
+        ],
+        [
+          "RIGHT_TOE_OFF",
+          16
+        ],
+        [
+          "LOOP",
+          20
+        ]
+      ],
+      "SUBZERO_RUN_BRAKE": [
+        [
+          "BRAKE",
+          0
+        ],
+        [
+          "SETTLE",
+          20
+        ],
+        [
+          "END",
+          30
+        ]
+      ],
+      "SUBZERO_SLIDE_AIR_WHIFF": [
+        [
+          "END",
+          20
+        ]
+      ],
+      "SUBZERO_SLIDE_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          18
+        ],
+        [
+          "BRAKE",
+          18
+        ]
+      ],
+      "SUBZERO_TAUNT_COLD_CHALLENGE": [
+        [
+          "START",
+          0
+        ],
+        [
+          "COLD_FOCUS",
+          12
+        ],
+        [
+          "CHALLENGE",
+          24
+        ],
+        [
+          "DRAW_BACK",
+          38
+        ],
+        [
+          "NEUTRAL",
+          54
+        ],
+        [
+          "NATIVE_FLAG",
+          60
+        ]
+      ],
+      "SUBZERO_THROW_B": [
+        [
+          "END",
+          40
+        ],
+        [
+          "RELEASE",
+          18
+        ]
+      ],
+      "SUBZERO_THROW_F": [
+        [
+          "END",
+          36
+        ],
+        [
+          "RELEASE",
+          16
+        ]
+      ],
+      "SUBZERO_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACING_FLAG",
+          4
+        ],
+        [
+          "END",
+          12
+        ]
+      ],
+      "SUBZERO_UAIR": [
+        [
+          "END",
+          32
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          3
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          23
+        ]
+      ],
+      "SUBZERO_USMASH": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "CHARGE_READY",
+          7
+        ]
+      ],
+      "SUBZERO_USP_AIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_USP_GROUND": [
+        [
+          "END",
+          38
+        ],
+        [
+          "LAUNCH",
+          6
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ],
+      "SUBZERO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "PUNCH_CONTACT",
+          11
+        ]
+      ],
+      "SUBZERO_WALK_FAST": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          16
+        ],
+        [
+          "LOOP",
+          64
+        ]
+      ],
+      "SUBZERO_WALK_MEDIUM": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          24
+        ],
+        [
+          "LOOP",
+          95
+        ]
+      ],
+      "SUBZERO_WALK_SLOW": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          21
+        ],
+        [
+          "LOOP",
+          85
+        ]
+      ]
+    },
+    "original54_native_clips": {
+      "IDLE": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+      "ICE_SHOT_GROUND": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+      "ICE_SHOT_AIR": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+      "SLIDE_GROUND": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+      "SLIDE_AIR_WHIFF": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+      "USP_GROUND": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "USP_AIR": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+      "FALL_SPECIAL": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+      "LANDING_SPECIAL": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+      "JAB_1": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+      "JAB_2": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+      "FTILT_HIGH": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+      "FTILT": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+      "FTILT_LOW": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+      "UTILT": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+      "DTILT": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+      "FSMASH_HIGH": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+      "FSMASH": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+      "FSMASH_LOW": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+      "USMASH": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+      "DSMASH": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+      "NAIR": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+      "FAIR": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+      "BAIR": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+      "UAIR": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+      "DAIR": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+      "LANDING_NAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_FAIR": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+      "LANDING_BAIR": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+      "LANDING_UAIR": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+      "LANDING_DAIR": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+      "GRAB": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+      "GRAB_PULL": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+      "THROW_F": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+      "THROW_B": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+      "DASH_ATTACK": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+      "WALK_SLOW": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37",
+      "WALK_MEDIUM": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718",
+      "WALK_FAST": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556",
+      "DASH": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+      "RUN": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8",
+      "RUN_BRAKE": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+      "TURN": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf",
+      "RUN_TURN": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507",
+      "JUMP_SQUAT": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff",
+      "JUMP_F": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2",
+      "JUMP_B": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d",
+      "AIR_JUMP_F": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0",
+      "AIR_JUMP_B": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe",
+      "FALL": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241",
+      "FALL_AERIAL": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21",
+      "LANDING_LIGHT": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5",
+      "LANDING_HEAVY": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7",
+      "TAUNT": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4"
+    },
+    "retained_zero_user_ids": [],
+    "actions": {
+      "MENU_WAIT": {
+        "action": "SUBZERO_MENU_WAIT",
+        "report": {
+          "action": "SUBZERO_MENU_WAIT",
+          "source_start": 0.0,
+          "source_end": 275.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 275,
+          "source_duration_ticks": 275.0,
+          "retimed": false,
+          "samples": 276,
+          "loop": true,
+          "pointer_count": 26,
+          "bytes": 1564,
+          "sha256": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "sha256": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c",
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_LOOP",
+            275
+          ]
+        ],
+        "measured_native_role": {
+          "slots": [
+            0
+          ],
+          "original_file": 1512,
+          "duration": 275,
+          "loop": true,
+          "terminal": "native loop275 ->1,2,3; packed/source endpoint exact"
+        }
+      },
+      "MENU_WIN1": {
+        "action": "SUBZERO_MENU_WIN1",
+        "report": {
+          "action": "SUBZERO_MENU_WIN1",
+          "source_start": 0.0,
+          "source_end": 120.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 120,
+          "source_duration_ticks": 120.0,
+          "retimed": false,
+          "samples": 121,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2560,
+          "sha256": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "sha256": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87",
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_HELD_TERMINAL",
+            120
+          ]
+        ],
+        "measured_native_role": {
+          "slots": [
+            1
+          ],
+          "original_file": 429,
+          "duration": 120,
+          "loop": false,
+          "terminal": "NULL proc_update holds final body after clock becomes0"
+        }
+      },
+      "MENU_WIN2": {
+        "action": "SUBZERO_MENU_WIN2",
+        "report": {
+          "action": "SUBZERO_MENU_WIN2",
+          "source_start": 0.0,
+          "source_end": 120.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 120,
+          "source_duration_ticks": 120.0,
+          "retimed": false,
+          "samples": 121,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2568,
+          "sha256": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "sha256": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f",
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_HELD_TERMINAL",
+            120
+          ]
+        ],
+        "measured_native_role": {
+          "slots": [
+            2
+          ],
+          "original_file": 430,
+          "duration": 120,
+          "loop": false,
+          "terminal": "NULL proc_update holds final body after clock becomes0"
+        }
+      },
+      "MENU_WIN3": {
+        "action": "SUBZERO_MENU_WIN3",
+        "report": {
+          "action": "SUBZERO_MENU_WIN3",
+          "source_start": 0.0,
+          "source_end": 120.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 120,
+          "source_duration_ticks": 120.0,
+          "retimed": false,
+          "samples": 121,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2508,
+          "sha256": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784",
+          "maximum_local_rotation_error_radians": 0.0013810679083690047,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "sha256": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784",
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_HELD_TERMINAL",
+            120
+          ]
+        ],
+        "measured_native_role": {
+          "slots": [
+            3,
+            4
+          ],
+          "original_file": 431,
+          "duration": 120,
+          "loop": false,
+          "terminal": "same resource/events/flags; selected4 alias of3, no new callback"
+        }
+      },
+      "MENU_LOSE": {
+        "action": "SUBZERO_MENU_LOSE",
+        "report": {
+          "action": "SUBZERO_MENU_LOSE",
+          "source_start": 0.0,
+          "source_end": 36.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 36,
+          "source_duration_ticks": 36.0,
+          "retimed": false,
+          "samples": 37,
+          "loop": true,
+          "pointer_count": 26,
+          "bytes": 884,
+          "sha256": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f",
+          "maximum_local_rotation_error_radians": 0.0011960399569943547,
+          "maximum_local_translation_error_runtime_units": 0.124969482421875
+        },
+        "sha256": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f",
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_LOOP",
+            36
+          ]
+        ],
+        "measured_native_role": {
+          "slots": [
+            5
+          ],
+          "original_file": 432,
+          "duration": 36,
+          "loop": true,
+          "terminal": "native loop36 ->1,2,3; restrained near-hold, no slow-breath claim"
+        }
+      }
+    },
+    "source_construction": {
+      "source_forward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "source_up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "source_right": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "native_body_forward": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_TopN_yaw": 1.5707963267948966,
+      "native_world_forward_after_TopN": [
+        0.9999999403953552,
+        0.0,
+        7.549789415861596e-08
+      ],
+      "upper_length_m": 0.36661201364969204,
+      "lower_length_m": 0.3181860391419416,
+      "shoulder_source_m": [
+        -0.29700008034706116,
+        0.07484399527311325,
+        1.6026474237442017
+      ],
+      "chest_reference_source_m": [
+        0.0,
+        0.04050000011920929,
+        1.4691860675811768
+      ],
+      "neutral_hand_source_m": [
+        -0.4142749011516571,
+        0.07095569372177124,
+        0.9279863834381104
+      ],
+      "upper_direction_source": [
+        -0.10029631108045578,
+        -0.6017778515815735,
+        -0.7923408150672913
+      ],
+      "lower_direction_source": [
+        0.07999999821186066,
+        -0.8660667538642883,
+        0.4934859275817871
+      ],
+      "predicted_full_challenge_hand_source_m": [
+        -0.3083150386810303,
+        -0.4213453531265259,
+        1.4691860675811768
+      ],
+      "predicted_full_hand_forward_of_chest_m": 0.461845338344574,
+      "predicted_full_hand_height_delta_chest_m": 0.0,
+      "deliberate_positive_elbow_fold_radians": 1.4483434740244094,
+      "source_profile_conversion": [
+        [
+          333.3333435058594,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          333.3333435058594
+        ],
+        [
+          0.0,
+          -333.3333435058594,
+          0.0
+        ]
+      ],
+      "Idle_and_rest_elbow_plane_used": false,
+      "inverse_kinematics_used": false,
+      "salute_upper_direction": [
+        -0.10013025254011154,
+        -0.3504558503627777,
+        -0.9312112927436829
+      ],
+      "salute_lower_direction": [
+        0.7482240796089172,
+        -0.2532212734222412,
+        0.613220751285553
+      ],
+      "left_lengths": [
+        0.3666086282754835,
+        0.3181872978122953
+      ],
+      "crossed_arm_directions": {
+        "R": [
+          [
+            0.35059651732444763,
+            -0.5008521676063538,
+            -0.7913464307785034
+          ],
+          [
+            0.6645299196243286,
+            -0.20000000298023224,
+            0.7200000286102295
+          ]
+        ],
+        "L": [
+          [
+            -0.4009232223033905,
+            -0.5512694120407104,
+            -0.7316848635673523
+          ],
+          [
+            -0.9473647475242615,
+            -0.20000000298023224,
+            0.25
+          ]
+        ]
+      },
+      "note": "Private unexecuted acting targets; actual strict quarter/hurt/mesh/contact review required before source acceptance"
+    },
+    "qualification_sha256": "f073dfa57d010442a9f9d431220f70d19a1c40272ff202aa78c043d24256ff00",
+    "native_menu_reference_sha256": "508403eb0a0a4cb0318a0001a188e331828e9cd608efdda909ede255c2356c2c",
+    "acting_changes": [
+      "forearm.L",
+      "forearm.R",
+      "head",
+      "upper_arm.L",
+      "upper_arm.R"
+    ],
+    "menu_resource_count": 5,
+    "source_integer_poses": 676,
+    "source_Actions": 59,
+    "hand_lower_feet_and_root_channels_unchanged": true,
+    "original15_table_and_NULL_lifecycle_planned": true,
+    "no_new_voice_ice_or_gameplay_mechanics": true,
+    "canonical_menu_parameters_and_events_unchanged": true,
+    "native_owned_menu_body_clocks_and_callbacks_pending": true,
+    "strict_quarter_evaluated_mesh_hurt_floor_source_packed_visual_review_pending": true,
+    "candidate_sha256": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e",
+    "saved_readback_passed": true,
+    "all54_old_source_Actions_native_reexports_and87_RAW_exact": true,
+    "complete_saved_scene_authoring_contract_sha256": "22e9eeae16213186f4ae933f8cd9855b2f43e04f1fe8204943981bb1cfb44922",
+    "source_pose_guards_count": 676,
+    "source_pose_guards_sha256": "f7d5151e1fbee7bd12592c7fd25628d91884f4848776915db708593e362ccf7a",
+    "exact_source_and_packed_loop_or_terminal_joins_count": 77,
+    "exact_source_and_packed_loop_or_terminal_joins_sha256": "b1591f5d5ba965b4fe0f70bae45a164941c28fb9287adad394fde3820cc67194"
+  },
+  "menu_source_proof_sha256": "637593ca33af9010c1c2fc633d8ea07ba0d048d0a8ce858ad7da7a2923518c16",
+  "declared_original88_changes": [
+    "animation_sources.json",
+    "export-manifest.json",
+    "main.asm",
+    "subzero.blend"
+  ],
+  "original88_preserved_except_declared_source_and_bindings": true,
+  "historical87_author_input_source_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
+  "actual_physical_UI88_preserved": true
 }

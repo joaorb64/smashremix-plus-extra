@@ -74,8 +74,10 @@ class HeadUICompiledChecks(unittest.TestCase):
         cls.package = cls.capture / 'source-inputs'
         cls.view = outer_guard(cls.package)
         cls.source = cls.view['current_manifest']
-        if len(cls.source['files']) + 1 != 88 or sha(cls.package / 'export-manifest.json') != cls.build['source_manifest_sha256']:
-            raise ValueError('Actual captured UI88 source manifest required')
+        has_menus = cls.source.get('own_original_menus') is True
+        expected_inventory, expected_clips, expected_resources = (95, 59, 62) if has_menus else (88, 54, 57)
+        if len(cls.source['files']) + 1 != expected_inventory or len(cls.source['animations']) != expected_clips or sha(cls.package / 'export-manifest.json') != cls.build['source_manifest_sha256']:
+            raise ValueError('Actual complete captured current UI88/menu95 source manifest required')
         if sha(cls.build['captured_rom']) != cls.build['rom_sha256'] or sha(cls.build['symbols']) != cls.build['symbols_sha256'] or sha(cls.capture / 'File.asm') != cls.build['file_definitions_sha256']:
             raise ValueError('Exact fresh captured ROM/symbol/File identities required')
         cls.profile = read(cls.package / 'profile.json')
@@ -86,12 +88,25 @@ class HeadUICompiledChecks(unittest.TestCase):
             raise ValueError('Actual fresh native fighter ID differs')
         ids = {name.upper(): int(value, 16) for name, value in re.findall(r'constant\s+(SUBZERO_[A-Za-z0-9_]+)\(0x([0-9A-Fa-f]+)\)', (cls.capture / 'File.asm').read_text(encoding='utf-8'))}
         expected = {'SUBZERO_MAIN', 'SUBZERO_CHARACTER', 'SUBZERO_FILE_ICE_SHOT'} | {'SUBZERO_ANIM_' + slot for slot in cls.source['animations']}
-        if set(ids) != expected or len(set(ids.values())) != 57:
-            raise ValueError('Actual current54-clip/57-resource File identities required')
+        if set(ids) != expected or len(set(ids.values())) != expected_resources:
+            raise ValueError('Actual complete current54/59-clip and57/62-resource File identities required')
         cls.main_id, cls.model_id = cls.rom.word(cls.own), cls.rom.word(cls.own + 0xC)
         if (cls.main_id, cls.model_id) != (ids['SUBZERO_MAIN'], ids['SUBZERO_CHARACTER']):
             raise ValueError('Actual native own Main/model File binding differs')
         table = SSBtbl.fromROM(N64(cls.rom.data))
+        cls.actual_clip_files = []
+        for slot in sorted(cls.source['animations']):
+            file_id = ids['SUBZERO_ANIM_' + slot]
+            actual = bytes(table[file_id].extract('data'))
+            if actual != (cls.package / 'animations' / (slot + '.bin')).read_bytes():
+                raise ValueError('Actual complete current animation File payload differs: ' + slot)
+            cls.actual_clip_files.append(dict(slot=slot, actual_File=file_id,
+                bytes=len(actual), sha256=hashlib.sha256(actual).hexdigest()))
+        cls.actual_current_inventory = dict(package_files=expected_inventory,
+            actual_animation_Files=len(cls.actual_clip_files), actual_owned_Files=len(ids),
+            current95_before_historical_metadata=has_menus,
+            all_actual_current_animation_File_payloads_exact=True,
+            actual_animation_resources=cls.actual_clip_files)
         cls.main_entry, cls.model_entry = table[cls.main_id], table[cls.model_id]
         cls.actual_main, cls.actual_model = bytes(cls.main_entry.extract('data')), bytes(cls.model_entry.extract('data'))
         expected_main, expected_model, req, cls.layout = expected_processed_resources(cls.package)
@@ -167,6 +182,7 @@ def main():
         results=getattr(HeadUICompiledChecks, 'results', {}),
         prototype_parameter_or_resource_substitution=False, actual_UI_GPU_verified=False,
         source_FILE_6_resolution=getattr(HeadUICompiledChecks, 'file_6_resolution', dict(resolved=False)),
+        actual_current_inventory=getattr(HeadUICompiledChecks, 'actual_current_inventory', {}),
         core113_Freeze_heap_boot_and_fullbody_gates_separately_required=True)
     CONFIG.output.parent.mkdir(parents=True, exist_ok=True)
     CONFIG.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')

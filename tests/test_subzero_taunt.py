@@ -56,9 +56,15 @@ class SubZeroTauntDataTests(unittest.TestCase):
     def test_complete87_source54_and_validated_prior84_subject_are_independently_exact(self):
         proof, previous = outer_guard(PACKAGE)
         current = read(PACKAGE / 'export-manifest.json')
-        self.assertEqual((len(current['files']) + 1, len(current['animations'])), (88, 54) if current.get('own_source_head_UI') else (87, 54))
+        self.assertEqual((len(current['files']) + 1, len(current['animations'])), (95, 59) if current.get('own_original_menus') else (88, 54) if current.get('own_source_head_UI') else (87, 54))
         self.assertEqual((len(previous['files']) + 1, len(previous['animations'])), (84, 53))
-        self.assertEqual(sha(PACKAGE / 'subzero.blend'), SOURCE)
+        if current.get('own_original_menus'):
+            from scripts.subzero.menu_subject import historical87_view, require_actual_current_source
+            view = historical87_view(PACKAGE)
+            self.assertTrue(require_actual_current_source(view, PACKAGE))
+            self.assertEqual(view['manifest']['source_blend_sha256'], SOURCE)
+        else:
+            self.assertEqual(sha(PACKAGE / 'subzero.blend'), SOURCE)
         self.assertEqual(sha(PACKAGE / 'animations/TAUNT.bin'), NATIVE)
         self.assertEqual(len(ADDED), 3)
         protected = set(current['taunt_authoring']['baseline84_files']) - OVERLAYS
@@ -87,7 +93,7 @@ class SubZeroTauntDataTests(unittest.TestCase):
             report['files']['export-manifest.json'] = dict(bytes=(stage / 'export-manifest.json').stat().st_size, sha256=sha(stage / 'export-manifest.json'))
             write(stage / 'report.json', report)
             with patch.object(pipeline, 'PACKAGE', PACKAGE):
-                self.assertEqual(len(pipeline.validate(stage)['files']), 88 if current.get('own_source_head_UI') else 87)
+                self.assertEqual(len(pipeline.validate(stage)['files']), 95 if current.get('own_original_menus') else 88 if current.get('own_source_head_UI') else 87)
 
     def test_rehashed_current_native_ASM_main_source_and_protected_bytes_cannot_launder_identity(self):
         names = ('animations/TAUNT.bin', 'taunt_data.asm', 'main.asm', 'subzero.blend',

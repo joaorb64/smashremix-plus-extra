@@ -10,6 +10,7 @@ include "./dash_data.asm"
 include "./motions_data.asm"
 include "./air_data.asm"
 include "./taunt_data.asm"
+include "./menus_data.asm"
 Character.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)
 Character.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)
 Character.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)

@@ -324,7 +324,11 @@ def configure_air(cls,capture):
     dash.SubZeroDashCompiledTests.setUpClass.__func__(cls)
     cls.rom=FullAirRom(rom);cls.struct=cls.labels['Character.SUBZERO_character_struct']
     expected_clips=53
-    if cls.manifest.get('own_taunt'):
+    if cls.manifest.get('own_original_menus'):
+        from scripts.subzero.menu_contract import outer_guard as menu_guard
+        menu_guard(cls.package)
+        expected_clips=59
+    elif cls.manifest.get('own_taunt'):
         from scripts.subzero.taunt_stage import outer_guard as taunt_guard
         taunt_guard(cls.package)
         expected_clips=54

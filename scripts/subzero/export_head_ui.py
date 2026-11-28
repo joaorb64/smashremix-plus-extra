@@ -51,6 +51,10 @@ def stage(args, package=PACKAGE):
     if not output.is_relative_to(allowed) or output.exists():
         raise ValueError('One fresh ignored Sub-Zero stage; no canonical overwrite')
     current = read(package / 'export-manifest.json')
+    if current.get('own_original_menus'):
+        from scripts.subzero.menu_contract import outer_guard as menu_guard
+        menu_guard(package)
+        raise ValueError('UI-only export cannot discard current95 source/menu overlay; use canonical menu pipeline')
     installed = current.get('own_source_head_UI') is True
     if installed:
         view = outer_guard(package)

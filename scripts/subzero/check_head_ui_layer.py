@@ -55,13 +55,22 @@ class UIPhysicalControls(unittest.TestCase):
 
     def test_01_complete_physical88_and_typed_historical87_protection(self):
         view = outer_guard(self.package)
-        self.assertEqual(len(self.names), 88)
+        menu = view.get('current95_already_validated') is True
+        self.assertEqual(len(self.names), 95 if menu else 88)
         old = prior87_subject(self.package)
         self.assertEqual(old, view['historical87_manifest'])
         self.assertEqual((len(old['files']) + 1, len(old['animations'])), (87, 54))
-        protected = set(old['files']) - {'portrait.png', 'stock_icon_0.png'}
+        if menu:
+            from scripts.subzero.menu_subject import historical88_view
+            menu_history = historical88_view(self.package)
+            expected_physical = menu_history['manifest']
+            protected = set(expected_physical['files']) - {'subzero.blend', 'main.asm', 'animation_sources.json'}
+            self.assertNotEqual(sha(self.package / 'subzero.blend'), old['source_blend_sha256'])
+        else:
+            expected_physical = old
+            protected = set(old['files']) - {'portrait.png', 'stock_icon_0.png'}
         self.assertEqual(len(protected), 84)
-        self.assertTrue(all(sha(self.package / name) == old['files'][name]['sha256'] for name in protected))
+        self.assertTrue(all(sha(self.package / name) == expected_physical['files'][name]['sha256'] for name in protected))
         self.assertNotEqual(sha(self.package / 'portrait.png'), old['files']['portrait.png']['sha256'])
         self.assertNotEqual(sha(self.package / 'stock_icon_0.png'), old['files']['stock_icon_0.png']['sha256'])
 
@@ -103,10 +112,20 @@ class UIPhysicalControls(unittest.TestCase):
     def test_04_no_context_canonical_repeat_and_prelaunch_override_rejection(self):
         with self.copy_subject() as (copied, root):
             out = root / 'repeat'
-            receipt = stage(SimpleNamespace(output_dir=out, evidence=None, ui_dir=None), copied)
-            self.assertTrue(receipt['canonical_only_repeat'])
-            self.assertTrue(receipt['all88_RAW_exact_on_repeat'])
-            self.assertTrue(all((out / name).read_bytes() == (copied / name).read_bytes() for name in self.names))
+            if self.view.get('current95_already_validated'):
+                from scripts.subzero.menu_contract import preflight as menu_preflight
+                self.assertEqual(menu_preflight(copied, SimpleNamespace())['current95_manifest']['source_blend_sha256'], sha(copied / 'subzero.blend'))
+                # UI-only repeat cannot discard the later source/menu overlay.
+                # Actual full95 canonical source reexport is a separate real
+                # install/repeat gate; do not pretend an88 RAW repeat ran.
+                with self.assertRaises(ValueError):
+                    stage(SimpleNamespace(output_dir=out, evidence=None, ui_dir=None), copied)
+                self.assertFalse(out.exists())
+            else:
+                receipt = stage(SimpleNamespace(output_dir=out, evidence=None, ui_dir=None), copied)
+                self.assertTrue(receipt['canonical_only_repeat'])
+                self.assertTrue(receipt['all88_RAW_exact_on_repeat'])
+                self.assertTrue(all((out / name).read_bytes() == (copied / name).read_bytes() for name in self.names))
             for field in ('evidence', 'ui_dir', 'create', 'source_blend', 'author_taunt', 'author_motions'):
                 blocked = root / ('blocked-' + field)
                 values = dict(output_dir=blocked, evidence=None, ui_dir=None)

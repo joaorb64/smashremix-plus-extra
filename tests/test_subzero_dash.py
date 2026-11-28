@@ -41,12 +41,12 @@ class SubZeroDashDataTests(unittest.TestCase):
             outer_guard(PACKAGE)
         report = dict(manifest, files=dict(manifest['files'], **{'export-manifest.json':
                       dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size, sha256=digest(PACKAGE/'export-manifest.json'))}))
-        self.assertEqual(len(report['files']), 88 if report.get('own_source_head_UI') else 87 if report.get('own_taunt') else 84 if report.get('own_air_motions') else 72 if report.get('own_motions') else 64); self.assertEqual(len(report['animations']), 54 if report.get('own_taunt') else 53 if report.get('own_air_motions') else 43 if report.get('own_motions') else 36)
+        self.assertEqual(len(report['files']), 95 if report.get('own_original_menus') else 88 if report.get('own_source_head_UI') else 87 if report.get('own_taunt') else 84 if report.get('own_air_motions') else 72 if report.get('own_motions') else 64); self.assertEqual(len(report['animations']), 59 if report.get('own_original_menus') else 54 if report.get('own_taunt') else 53 if report.get('own_air_motions') else 43 if report.get('own_motions') else 36)
         self.assertEqual(len(report['dash_authoring']['original_native_clips']), 35); guard(PACKAGE, report)
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary)/'package'; shutil.copytree(PACKAGE, stage)
             path = stage/'SubZeroIce.asm'; path.write_bytes(path.read_bytes()+b'\n// unrelated native mutation\n')
-            with self.assertRaisesRegex(ValueError, 'Current physical88 file changed: SubZeroIce.asm' if report.get('own_source_head_UI') else 'Current physical taunt-managed bytes differ: SubZeroIce.asm' if report.get('own_taunt') else 'Current physical matched air file differs: SubZeroIce.asm' if report.get('own_air_motions') else 'Protected original source/runtime'):
+            with self.assertRaisesRegex(ValueError, 'Actual current95 physical file differs: SubZeroIce.asm' if report.get('own_original_menus') else 'Current physical88 file changed: SubZeroIce.asm' if report.get('own_source_head_UI') else 'Current physical taunt-managed bytes differ: SubZeroIce.asm' if report.get('own_taunt') else 'Current physical matched air file differs: SubZeroIce.asm' if report.get('own_air_motions') else 'Protected original source/runtime'):
                 guard(stage, report)
 
 

@@ -46,6 +46,10 @@ class SubZeroBaselineTests(unittest.TestCase):
             from scripts.subzero.head_ui_contract import outer_guard as UI_guard, ADDED as UI_ADDED
             UI_guard(PACKAGE)
             expected |= UI_ADDED
+        if report.get('own_original_menus'):
+            from scripts.subzero.menu_contract import outer_guard as menu_guard, ADDED as MENU_ADDED
+            menu_guard(PACKAGE)
+            expected |= MENU_ADDED
         self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
