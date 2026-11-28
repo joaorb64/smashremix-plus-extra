@@ -1,5 +1,20 @@
 # Zangief signatures and acquired-mesh refinement
 
+The original five-tilt source checkpoint is saved but uninstalled. Its seventeen
+Actions preserve all twelve predecessor Actions and native reexports, adding
+three forward heights, rising palms and a low hand strike. Source `7fc6f19a`,
+authoring proof `25f6aa60` and successful author receipt `5f1f0559` remain under
+`artifacts/zangief/tilts-20261127/`. The four executed author/pose/data/seed
+helpers have explicit LF rules; the installed33 files stay exact.
+
+The first strict audit fails at forward-high tick4.25 on a raw rotation trace
+comparison (.00608498 versus .00401). Actual evaluated source/native geometry
+at that counterexample remains within unchanged bounds (total1.67213,
+motion1.22395). A full649-quarter codec measurement has finished separately;
+its numeric diagnosis is under review. This checkpoint claims no strict
+acceptance, full visual review, installed tilt events or gameplay. Preserve
+the first failed audit before any correction.
+
 November28 revised owned-crouch source3aac51be passes the unchanged strict
 auditf2895ea5:715 quarter poses,7865 regional checks and six exact source/native
 joins. Evaluated total1.568 and rounded motion1.198 remain within2; worst

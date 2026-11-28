@@ -1,5 +1,9 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/zangief/author_tilts.py text eol=lf
+scripts/zangief/tilt_pose.py text eol=lf
+scripts/zangief/tilt_owned_seed.py text eol=lf
+scripts/zangief/tilt_data.py text eol=lf
 extra_characters/DrMundo/main.asm text eol=lf
 extra_characters/DrMundo/animation_sources.json text eol=lf
 extra_characters/DrMundo/taunt_data.asm text eol=lf
