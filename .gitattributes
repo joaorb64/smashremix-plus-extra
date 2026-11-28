@@ -1,5 +1,9 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/rodman/refine_visual_soles.py text eol=lf
+scripts/rodman/measure_visual_soles.py text eol=lf
+scripts/rodman/author_grounded_visual.py text eol=lf
+scripts/rodman/visual_takes.py text eol=lf
 scripts/cu_chulainn/render_hurley_source.py text eol=lf
 scripts/cu_chulainn/preview_native_visuals.py text eol=lf
 scripts/cu_chulainn/preview_hurley_native.py text eol=lf

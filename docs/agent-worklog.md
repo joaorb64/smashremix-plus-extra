@@ -16,6 +16,34 @@
 
 ## Active handoff
 
+November28,06:38UTC: sole heavy job is Rodman V7 full1780 geometryV2 PID15012,
+root-geometry-v7-job-v2 (d2a2bca audit). V7 author9bc PASSED22.9s: sourcef09eecac,
+17Actions, whole-native grounded sole max1.505242/min.482591, nonlegWORLD0 and
+Dunk8plus0; native export8469 PASSED8.0s with fourdeclared changed clips/eight
+old clips retained. All canonical62 remain untouched. GeometryV1 stopped after
+406poses on Float32 BVH ray non-advancement, not a passed full audit; executed
+095c helper/failure retained. V2 uses measuredULP advancement, unchanged bounds.
+
+Sub standard wrapper28356 CLOSEDexit1 at new UI setupKeyError FILE_FILE_6,
+before boot/heap (not final log accounting). Exact wrapper-result-v1 observed
+native handle. All old113 +newdata4 really PASS. Bounded artifact UI retry248d
+resolves actual FTData+14 File1551/ICE_SHOT with complete payload checks; all
+original3 methods unchanged, actual3PASS4.7s. OriginalUI0 remains failed. First
+remaining ice-audit PASS8.8s and native heap PASS28.4s/98fighters/13648 bytes.
+All original97 helpers/current88 RAW stay frozen. Worker2 is preparing V6
+same-capture acceptance for120unique with explicit failedwrapper/targetedretry;
+DO NOT run oldV4/V5 finalizers or replay the full build. Logs95/6/4 need the
+measured ordered warning-success parser; air8/taunt4/retryUI3 stay ordinary.
+
+Z jab dispatchV1/2 fail at separately proved native counters80130D94/96;
+boundedV3 helper1c2f4332 is ready, unexecuted. Matched43 export/native build
+still pending; canonical33 remains. Worker1 is preparing future six-punch
+source helpers (23Actions) gated on actualdispatch+qualified43. Godzilla axis
+bank failed protectedhelper2e-5 guard; V1/V2 local fields drift around3e-5
+through parent/world round-trips. Worker2 is preparing fresh exact-native-local
+helper precision fitV3, preserving V2/source32/body600 and the unchanged guard.
+Root owns Cú/Mundo/shared/commits/heavy launches; exactly two workers remain.
+
 November28,06:12UTC critical Sub note: motions-runtime really PASSED6/OK, but
 its first test's Pillow warning interrupts the verbose header before standalone
 `ok`. The frozen build/finalizerV4 inline regex sees5/6. Air5 is currently active
