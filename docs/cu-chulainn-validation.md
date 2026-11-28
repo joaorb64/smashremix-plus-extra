@@ -1,5 +1,19 @@
 # Cú Chulainn visual redesign and signature kit
 
+The original four-Action hurley/spear source study now passes the unchanged
+strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
+motion1.448480. Source `b52d1008`/author `561488f1` retains the original23 Actions,
+12 native clips,35 installed files and all selected actor/prop assets. The new
+bronze hurley adds76 source-native faces in an unchanged appended model.
+
+Source-only subframe refinement fixes measured native-coordinate interpolation
+error while preserving every integer pose and all four new BINs exactly. V3's
+first failure/full524 diagnostic and V4's source-context save failure remain
+preserved; V5 restores the actual original frame/Action before checking assets.
+The existing exact native prop is carried forward byte for byte. Full source/
+packed motion review, reflector/contact/cleanup code, matched installation and
+fresh compiled qualification remain pending. This is geometry evidence only.
+
 Corrected source authorV3 now passes20.6s, receipt87e6a8ec/author000b9690:
 saved source60130f65 preserves all82 original material records/flags,23 old
 Actions and12 actual old native reexports, adding four finite Actions and an
