@@ -1,5 +1,16 @@
 # Cú Chulainn visual redesign and signature kit
 
+November28 read-only next-pass inspection97ea8b28 measures all23 saved Actions,
+including props, and reexports all12 actor bindings exactly. All4174 default
+actor+spear+shield faces pair exactly with the current native model; every
+persistent source asset/Action and all35 physical inputs remain unchanged.
+The actual inherited CrouchWait is incompatible:51.107 native source fit,
+source body below-17 and right-boot delta12.2. New down-tilt needs owned crouch
+support; no inherited pose is accepted as its endpoint. Root reviewed existing
+currenta218 source side/three-quarter and packed front/side (16a2d277).
+An original hurley/forward and spear/up source study is prepared separately,
+preserving all23 Actions/12 actor clips; no new prop/move is installed yet.
+
 ## Current anatomy/costume refinement, November 26
 
 The user's follow-up rejected the nutcracker-like appearance, odd arms, stiff

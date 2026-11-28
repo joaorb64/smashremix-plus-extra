@@ -122,7 +122,7 @@ def expected_manifest(proof, package):
         original255_preserved_except_declared_source_and_bindings=True,
         classic_integration_sha256=sha(Path(package) / 'classic-integration.json'))
     result['animations'].update({slot: expected_clip(records['authoring'], slot) for slot in MENU})
-    for name in (ADDED | OVERLAYS) - {'source-manifest.json'}:
+    for name in sorted((ADDED | OVERLAYS) - {'source-manifest.json'}):
         result['generated_files'][name] = artifact_digest(name, (Path(package) / name).read_bytes())
     return result
 

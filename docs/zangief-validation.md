@@ -1,5 +1,21 @@
 # Zangief signatures and acquired-mesh refinement
 
+November28 owned-crouch support remains an uninstalled study. Source78a27238
+preserves all nine old Actions/clips and adds Down8/Wait160/Up10. Exact owner
+measurementbc3af998 proves canonical float32 identity matches all4093 faces;
+six head/neck half-cell ties explain the first independent-rounding failure.
+The corrected strict audit keeps independent float64 source geometry and both
+unchanged2 bounds, and finds a real source shin-floor violation atDown4.25.
+It stops after17quarters/187 regional checks without rendering contacts.
+
+Full read-only715-quarter floor measurement58f857b4 records677 source/675
+native floor violations, with zero whole-boot or foot-plant violations. The
+fullpose source reaches-4.89419 absolute/-5.04303 relative to Idle; worst source
+vertex10228 is owned by shin.L. A measured source construction correction is
+pending. Bounds, selected CadNav model, source weights/profile, all old
+Actions/clips and canonical33 remain unchanged. No source/visual acceptance
+or native gameplay qualification is claimed for this crouch study.
+
 2026-11-26: grounded Neutral B now uses real native catch, held-victim and
 landed-throw functions. Up B uses owned ground/air Double Lariat Actions and
 rising recovery physics. Live gameplay is unverified. The fresh signature ROM

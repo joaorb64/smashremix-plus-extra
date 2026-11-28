@@ -16,6 +16,37 @@
 
 ## Active handoff
 
+November28,01:18UTC: Sub fullsource5600 is soleheavyjob, badbe65c/d34b807d,
+canonical87/frozen35 exact:676side poses then six movies. Packed676+55front
+and native695 follow before UI installation. Worker2 prepares fresh120 mirrors
+(44data/76native, all113 preserved) and own E0/E1 reference outside13/35/98.
+Mundo first26125792 PASS274.5s/f91f5d12: actual5295/all58 exports59.4s and
+sixcontrols202.6s, zero skips/all95/current255 exact. Install-repeat22689
+installed exactly261 but FAIL108.3s: all260 other files match; manifest JSON
+is equal semantically but unordered keys differ between processes. Preserve
+failed attempt/full255 backup; current canonical261 is UNQUALIFIED. Only
+expected_manifest's set iterator changes to sorted. New order-only correction
+and actual source repeat is prepared at capture_menu_order_repeat_v2.py,
+readiness38bcbaac; do not modify its95 helpers. It must record the sole helper/
+manifest-order transition explicitly, retain all artifacts and prove corrected-
+first/current/repeat261 RAW equality before build/package commit. Public build
+is still old; normal142 build/finalizer remain ignored drafts.
+Z strictv2 fails13.3s after17quarters/187regions on real shin.L source floor
+atDown4.25 (-2.06656 absolute/-2.21540 relative), no contacts. Fullfloor97658
+completes84.5s/result58f857b4/receiptd4c02b92:715quarters,677 source/675 native
+floor violations, zero boot/plant failures, fullpose source-4.89419/-5.04303.
+All21/source78a/12Actions/native3/current33 remain exact. Worker1 prepares an
+approved finite20-candidate construction grid using actual links/Idle feet/
+roll/root, strict2 unchanged and a separate1-native margin target. No saved
+revised source until actual metrics and pose review; no threshold relaxation.
+Cu inspection97ea8b28/receiptf7aedb41 proves23 saved Actions/12 actor native
+reexports/4174 actor+held-prop faces/all13/35 exact. Inherited crouch fails
+51.107 fit/body below-17/rightboot delta12.2; never seed new DTilt from it.
+Root viewed existing currenta218 source side/three-quarter and packed front/
+side (16a2d277); no redundant Idle render. Worker1 prepares original right-arm
+hurley forward/up spear study preserving all23/12; shieldDTilt waits for own
+crouch. Both workers remain active, no descendants.
+
 November28,01:02UTC: Rodman targeted remainder23788 CLOSEDPASS887.4s:
 02/03 PASS857.1s, resource2.1s, actual98-fighter10784-byte motion/menu heaps.
 Receipt-only finalizera35 ran ONCE/PASS1.8s, qualificatione616d672:34 distinct
