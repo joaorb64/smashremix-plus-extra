@@ -28,8 +28,10 @@ Root and worker reviewed all16 full source/packed RAW and decoded boards plus
 28 front contacts:296 RAW images and262 decoded frames. The visible blade
 correction preserves all27 Actions and four new/twelve old BINs, and passes
 the unchanged524-quarter geometry gate. These are uninstalled studies accepted
-to prepare native integration; reflection, physical contacts, GPU and gameplay
-remain unverified. Finite native clips have ordinary endpoints; preview GIFs
+to prepare native integration. Bounded own-ROM transformed contacts, actual
+native hit-group bookkeeping and projectile reflection/ownership checks pass;
+full victim damage, installed callbacks, GPU and gameplay remain pending.
+Finite native clips have ordinary endpoints; preview GIFs
 repeat for viewing without adding a terminal pause.
 
 Zangief's original five tilts now have fully reviewed packed movies for
