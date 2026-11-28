@@ -657,3 +657,7 @@ scripts/godzilla/render_alias_refresh_v1.py text eol=lf
 scripts/godzilla/probe_alias_refresh_draw_v1.py text eol=lf
 scripts/godzilla/probe_alias_refresh_draw_v2.py text eol=lf
 docs/godzilla-alias-refresh-draw-study.md text eol=lf
+
+# Preserve Dragonite real-Main native control preparation.
+scripts/dragonite/probe_prepost_constructor_v1.py text eol=lf
+docs/dragonite-native-prepost-controls.md text eol=lf

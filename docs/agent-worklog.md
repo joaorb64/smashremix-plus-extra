@@ -1,5 +1,22 @@
 # Character work log
 
+November28,23:34UTC serialization correction: Trex waiting helper38100/41580
+was closed BEFORE any Blender/source2 work (output absent), with own PID/argv
+verified. Cu remains sole lease29708/native28108. Per-phase subprocess timeout
+kills only a Windows venv launcher, so ROOT now controls handoff after actual
+wrapper exit AND descendant closure; no queued heavy work may overlap a surviving
+native child. Latest repair4f/C7 and original900s argv remain ready; relaunch
+to a fresh job directory after Cu closes. This does not stop either worker.
+
+Dragonite real-Main native controls959ba725 prepared, ready4164d5d8 freezes
+51helpers167inputs; all old44/45/46/motion12 exact. No synthetic COMMON/material
+arrays, forced DObjs or modes: actual32 Main/char relocation, native constructor/
+FTParts/locks, actual FP+A88 electric selector and point/cache matrices. Planned
+38 constructors/76 poisoned-cache default/electric/hide/NULL controls; suppression
+corruption remains a counterexample, never compatibility. Paired emission/cache
+pinsNone; no native/source/File/GPU acceptance. Worker1 immediately prepares
+paired-route eight-view visual successor; worker2 full156 loader preparation.
+
 Godz default-draw successor reviewed: actual loader-aware V2 probe3a7f9b1d
 corrects a constructor-only is_have_anim==0 observation that cannot hold for
 scripted originals after playback. Original V1 probe48e6/runtime2d41/readiness
