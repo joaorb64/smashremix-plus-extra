@@ -16,6 +16,42 @@
 
 ## Active handoff
 
+November28,04:46UTC rolling checkpoint: two workers remain active, no descendants.
+Worker1 owns Rodman/Zangief; worker2 owns frozen Sub-Zero, Achilles, Mises and
+Godzilla native-fit preparation. Root retains Cú/Mundo, shared edits, commits
+and sole heavy launches. Routing has stayed responsive since recovery; short
+explicit-workdir calls and local hidden heavy-helper launches are in use.
+
+- Sub UI88 install/repeatV4 PASSED71.1s; all88 four-way RAW,84 protected/87backup
+  and54 clips/body/source/move code exact. Checkpoint2ace4bc saves18 adapters
+  with exact Git checkout-filtered bytes. Readinessff77bebe freezes97 helpers;
+  standardbuild120 and receipt-only finalizerV4 remain next. Original entrance
+  V8 remains a separate failed counterexample, explicitly unqualified.
+- Rodman original-photo V4 source PASSED7.7s, all13 Actions/12 clips and current62
+  exact. Root reviewed connected shoulders/shorter neck, actual green head and
+  white-red photographed uniform; approved for pass/dunk+packed/sole review,
+  not installation/gameplay. V1/V2 path failures and V3 views remain preserved.
+- Z fractional-sourceV2 PASSED10.2s, integer-pose error0, all5 new native clips/
+  old12 Actions exact. Native-coordinate subframe interpolation fixes the
+  source-frame discrepancy without changing native bytes. Unchanged strict649
+  audit is now sole jobPID8752; full source/packed movies follow if it passes.
+- Cú's existing full524 measurement was found on disk: all old23/12/current35
+  exact, but genuine fractional arm/weapon error reaches265.10native at9.5.
+  Source-only refinementV4 preserves native4 BINs/integer poses but stops on
+  source-context asset comparison; original frame/action restoration is fixed
+  in the helper, with a fresh V5 still pending. Do not relax geometry bounds.
+- Achilles original Idle120/quiet salute60 source PASSED20.0s, with old41clips/
+  42Actions/body/props/rig exact. Strict722 and full source/packed views pending.
+  Mises seven original book-hand A Actions are prepared, unexecuted.
+- Godzilla complete32-joint source import PASSED24.9s,600faces/original diffuse/
+  UVs/normals exact; corrected source front/side accepted. Source846b1624 and
+  helper/provenance checkpointffc8e05 saved. Native donor/giant fit is next.
+
+Continue serialized jobs and refill workers through subsequent character passes.
+Mundo's interrupted030126 discovery still needs a fresh standard menu build.
+No live emulator results are claimed. Gengar Lick-target clarification is pending
+asynchronously while independent work proceeds.
+
 November28,04:32UTC: workspace routing discovery timed out on both workers and
 the former tool sessions disappeared. App logs show thread/list timeouts and
 workspace connection errors; no Windows reboot or memory pressure was found.
