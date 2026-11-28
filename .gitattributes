@@ -348,3 +348,4 @@ scripts/mises/fit_attack_cubic.py text eol=lf
 scripts/mises/probe_attack_cubic.py text eol=lf
 scripts/rodman/inspect_regular_A_contract.py text eol=lf
 scripts/zangief/render_punches_source.py text eol=lf
+scripts/rodman/inspect_crouch_source_contract.py text eol=lf

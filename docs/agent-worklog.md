@@ -16,6 +16,17 @@
 
 ## Active handoff
 
+November 28, 15:52 UTC: Rodman decoded crouch inspection passed1.85s, proof
+13e05797/helper4e4bebfe. Root rechecked all63 current RAW files, all181 native
+integer rows and correct model-descriptor rest mapping for the six actual
+NULL scripts. Quality remains unaccepted: corrected Idle entry/exit jumps
+299.648/298.969, inherited Wait right sole23.55 and floor-10.41. Executed
+inspector and study notes are checkpointed; owned defensive source feasibility
+is queued. Four-tilt source/strict524/full movies are prepared but unexecuted.
+Worker1 moved directly to Cu/Gyarados gate review. Worker2's actual Godzilla
+32-slot model-emission/context study is ready (cb306ea2/ad97d58a), unexecuted;
+Sub129 air playback still owns the sole heavy lease.
+
 November 28, 15:44 UTC: Zangief's next six-punch source movie rendered all135
 saved poses in38.1s, actual helper exit0. Root verified135 image hashes and
 source proof8eaa44ea; executed renderer9fa7fa9b
