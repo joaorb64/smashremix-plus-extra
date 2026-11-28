@@ -16,6 +16,55 @@
 
 ## Active handoff
 
+November 28, 20:20 UTC: continuing rolling two-worker pool, no replacement
+coordinator. Root owns the sole active Mises full18-input/450-body native job
+`root-native-input-full450-job-v1` (launcher31096, actual lease25080/child38236).
+All18 inputs have been reached; body/combo/finite phases are still running,
+not accepted. Cu observer-only job `root-native-NULL-observer-job-v2`
+(launcher41076) waits through the same existing helper, timeout3000 including
+wait; it has not executed. The600s waiting-only predecessor was stopped after
+checking both Python launcher/worker argv and absence of a native child; no
+other job was interrupted. Workspace routing/catalog troubleshooting does not
+block explicit-workdir commands or detached checkpointed jobs; no permanent
+platform fix is claimed.
+
+Root personally reviewed all38 Mises source/packed RAW+actual decoded boards,
+including supplemental last-frame crops. Full40 visual receipt266378a8 accepts
+only prospective matched staging:1296 RAW/1268 decoded, exact whole-pixel10ms
+QA be3254b0. Feet/book/joints remain stable, distinct book heights and up/down
+arcs read clearly. Restrained torso follow-through and dark unlit suit contrast
+remain polish limits; no GPU/compiled/contact acceptance. Two packed GIFs were
+shown in chat. Source/current27 and all frozen input helpers remain unchanged.
+
+Cu actual c046 overload smoke failed5.1s on the same all250 reset assertion.
+Worker2 traced native NULL branches preserving old AObj kinds, plus a wrong
+ovl0 literal offset (actual800D5E80 is ROM51860=FF7FFFFF, not51680=0).
+Readonly observer readiness2c809228 pins106 helpers/165 inputs/current42;
+root independently checked all hashes. Proposed typed-NULL V2 readiness33b6ef5c
+is held pending the actual observer: all250 inspected,190 scripted resets,
+60 exact stale NULL poison channels plus native sentinel/inactive/rest/player
+skip guards. No forced clears or existing guard edits. New literal/typed
+helpers remain drafts, no new qualified Cu42. Worker2 owns new Cu prep before
+resuming Trex43 original Idle/five-gun firing/fit study; root does not edit Cu.
+
+Godzilla actual constructorV3 proof1882b88e passed7.3s/4 cases132 transitions.
+All21 helpers/30 actual inputs remain exact; root bounded review saved. Four
+aliases are still absent under original setup, so full32 setup/lock/display
+and functional fighter remain pending. Rodman actual source export proof
+f7b43115 passed12.3s/source25/native16; old21 Actions/12 BINs/
+model/ball/moves are exact. NativeV2f3786625/production69be2a6f21 remain ready,
+unexecuted. No canonical69 install. Root saved both actual-result reviews.
+
+Worker1 finishes Gyarados periodic readiness:6943 passes preserve5598 faces
+and old6328 prefix, planned used-witness52 holes to0 is a CPU planning result
+only (ab804748), not emitted RGBV2/GPU acceptance. Actual RGBV2/all16 root
+review still gates new emission. Next owned pass is new Godzilla32 setup/lock
+preparation; all existing helpers/source remain frozen. Dragonite Idle/Walk
+9309c875 and Gya neutral33 f67cea76 remain prepared/unexecuted. Mundo V5 full142
+public2ee55e7f is still ready/not started; it must run after short Cu gates.
+
+Earlier 20:04 snapshot (superseded by the actual states above):
+
 November28,20:04UTC: no heavy child currently (Mises full40 QA completed).
 Cu full publicV3 capture191220-751914 actually exited1 after1477.1s; new
 six-case suite finished1335.793s with five PASS, only capability05 failed on
