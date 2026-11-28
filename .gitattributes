@@ -344,3 +344,6 @@ scripts/zangief/audit_punches.py -text whitespace=cr-at-eol
 scripts/gyarados/prepare_tiled_runtime_textures.py -text whitespace=cr-at-eol
 scripts/gyarados/preview_tiled_runtime_textures.py -text whitespace=cr-at-eol
 tests/test_subzero_specials.py -text whitespace=cr-at-eol
+scripts/mises/fit_attack_cubic.py text eol=lf
+scripts/mises/probe_attack_cubic.py text eol=lf
+scripts/rodman/inspect_regular_A_contract.py text eol=lf

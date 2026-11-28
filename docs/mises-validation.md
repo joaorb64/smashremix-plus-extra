@@ -280,3 +280,20 @@ surface acceptance. No installed BIN, rig, source pose, shared codec or bound
 changes. The next separate helper must fit all seven new clips and remeasure
 all879 quarters before foot planting, owned hurtboxes, full movies and native
 integration. The one-interval proof does not qualify the whole attack group.
+
+The separate full-seven fit then completed all879 quarters in17.5 seconds.
+Codec geometry passes: maximum complete error1.6260088 and codec error1.1540556,
+with every original packed integer pose retained. Its process exits1 because
+the unchanged physical guards still fail (foot2.30225, body gap41.2631 and
+same-vertex gap increase15.627). That exit is preserved and does not invalidate
+or conceal the separately reported codec result.
+
+Actual ordinary native25 playback then passed all879 poses/all723 vertices in
+597.7 seconds, maximum complete source error1.6260088, exact integer channels
+and finite-END holding. Quiet events isolate this encoding check from proposed
+attack callbacks. The canonical27 files/old7 native resources remain unchanged;
+no new attack is installed. `fit_attack_cubic.py` and `probe_attack_cubic.py`
+are frozen as the reproducible unoptimized reference. A separate measured-foot
+source and owned-body-volume study is next. Constant-channel optimization is
+also prepared separately: original225 initial channels remain; no allocation,
+heap or N64 performance claim follows from interpreter timings.
