@@ -296,9 +296,11 @@ may proceed in parallel while heavy programs take turns.
   Actions, preserving all17 references and twelve V7 clips. Four grounded clips
   intentionally differ from62; complete1780 geometry, all8 source/packed movies
   and16 boards pass review. Canonical-only export reproduces every63 RAW byte;
-  checkpoints48ed5a9/0509f0b preserve the exact package. A fresh scoped build and
-  user likeness/gameplay review remain pending; the qualified62 ROM above is
-  historical and does not contain this revised visual.
+  checkpoints48ed5a9/0509f0b preserve the exact package. Fresh081437 qualifies
+  34distinct checks/15resources/12bindings,98-fighter10784-byte native heap and
+  CRC001BB3B4/12135971; ROM8a1d9287/fighter4D/receipt591fb47a. User likeness/
+  gameplay review remains pending; the qualified62 ROM above is historical and
+  does not contain this revised visual.
 
 ### Zangief
 

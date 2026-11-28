@@ -17,8 +17,9 @@ turning every suggestion into a fixed specification.
   movies passed offline review. The matched63-file candidate is installed with
   a complete62 backup; canonical-only export reproduces every byte. It preserves
   the rig, basketball moves and seventeen source references. Full1780 geometry
-  and grounded sole checks pass without relaxed bounds. Scoped build and user
-  likeness/gameplay acceptance remain pending.
+  and grounded sole checks pass without relaxed bounds. Fresh081437 now passes
+  all34 distinct checks,15resources/12bindings, native10784-byte heap and boot.
+  User likeness/gameplay acceptance remains pending.
 
 ## Gengar
 

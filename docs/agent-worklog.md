@@ -16,6 +16,34 @@
 
 ## Active handoff
 
+November28,08:43UTC: Rodman63 is OFFLINE QUALIFIED: publicwrapper exit0 observed
+08:36:22, fresh34=15data/19native, all6new native PASS1079.662s/overall1305.3s;
+resources15/bindings12,98fighter nativeheap10784, bootCRC001BB3B4/12135971.
+Capture081437-256159 ROM8a1d9287, fighter4D, visual-qualification591fb47a.
+Receipt-only finalizer580990de PASS2.5s, all4full63 RAW inventories/complete62
+backup/52protected/oldhistory/actual21/12 first+repeat exports/rootreview exact.
+Actual start-frozen builder metadata is authority; no separate prelaunch
+readiness existed. Old62 failures/results remain unchanged and are not counted
+as fresh63 rows. GPU/user likeness/gameplay acceptance remain manual.
+
+Concrete hidden-child logging fix is verified: original heavy_resource183f45fe
+lost both tiny stdout/stderr markers; only explicit Popen stdout=sys.stdout,
+stderr=sys.stderr changed, new710e3611 captures both. Actual unchanged Mises
+Blender retry now exposes foot error.0064546599 vs unchanged.00002 bound; exit1
+and trace saved root-source-job-v2. Shared lease/priority/2threads/timeout behavior
+unchanged; original helper and old111 snapshots preserved. Future Sub129
+readiness must refresh that one helper after this checkpoint; no native replay.
+Cu native-source-fit PASS18.3s/82008040: actual27Actions/16clips/247440B appended
+model exact,60active sourcehead-quarter clouds; worker1 prepares actual native
+collision/display prospective proof, current35 unchanged. Mises own native
+off-axis shin/ankle link explains.0064546 error; measured-vector V3 author ready.
+Soleheavy GodzV5 all156 typedSTEP bank PID1228/root-axis-bank-v5-job-v1. V4
+integer pass remains history; actual.75-quarter STEP→LINEAR error.2902 forbids
+calling it fractional accepted. TypedSTEP witness141quarters passes unchanged
+bounds; full bank+full600 surfaces still pending before source bakes/movies.
+Both workers active; next queued strictMises879, sourceV3, Dragonite256+views,
+Godz shield/material/model/quarters, Z26 build, Achillesmovies, Sub129/Mundo142.
+
 November28,08:18UTC: Rodman public fresh34 build RUNNING PID23512/monitor
 tool session2366, capture081437-256159. All15 data cases PASS63.58s;
 19 native discovery skips are intentional until fresh captured native stages.

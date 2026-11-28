@@ -63,7 +63,7 @@ def main():
         flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS if os.name == 'nt' else 0
         print(f'Acquired heavy-resource lease: {args.task}', flush=True)
         started = time.monotonic()
-        process = subprocess.Popen(command, env=environment, creationflags=flags)
+        process = subprocess.Popen(command, env=environment, creationflags=flags, stdout=sys.stdout, stderr=sys.stderr)
         if os.name == 'nt':
             import ctypes
             # Limit only our child; descendants inherit this affinity.

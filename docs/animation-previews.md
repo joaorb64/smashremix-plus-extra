@@ -49,8 +49,9 @@ correction. The unchanged1780-quarter gate passes; all63 installed files
 reproduce from the saved21-Action scene. Release12/pass and20/dunk visibility
 remain exact. Engine world movement/projectile flight is not drawn. Finite
 clips have an ordinary terminal sample, without an added pause; the duplicate
-idle loop endpoint is omitted from timed playback. Fresh compiled qualification
-and user likeness/gameplay review remain pending.
+idle loop endpoint is omitted from timed playback. Fresh34 distinct checks,
+15resources/12bindings, native10784-byte heap and boot pass. User likeness/
+gameplay review remains pending.
 
 Zangief's revised owned crouch has reviewed packed movies for
 [down](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-down-native.gif),

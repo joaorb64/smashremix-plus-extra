@@ -309,3 +309,6 @@ scripts/dragonite/plan_native_textures_v2.py text eol=lf
 scripts/achilles/identity_data.py text eol=lf whitespace=-blank-at-eof
 scripts/achilles/author_identity.py text eol=lf
 scripts/achilles/audit_identity.py text eol=lf
+scripts/heavy_resource.py -text whitespace=cr-at-eol
+scripts/rodman/finalize_visual_capture.py text eol=lf
+scripts/gyarados/render_rig_comparison.py text eol=lf

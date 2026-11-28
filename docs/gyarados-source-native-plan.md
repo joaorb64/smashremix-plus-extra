@@ -14,9 +14,15 @@ surface error is0.00001128. Original-source body, jaw and whisker pose studies
 measure rigid-versus-soft maximum/RMS errors of0.017295/0.002709,
 0.120193/0.014723 and0.007642/0.000541 source units. Native scale is not applied;
 these are measured approximation errors, with no compatibility acceptance.
-Actual full-mesh source/rigid front/side comparisons are prepared next.
-`scripts/gyarados/render_rig_comparison.py` is an unexecuted draft until its
-coordinator job passes; its planned16 views do not yet establish visual quality.
+Actual full-mesh source/rigid front/side comparisons pass20.1s:16 views of rest,
+body sway, jaw and whisker poses, with both actual full5,598-face subjects under
+the same cameras. Coordinator review `9eb172e6` and independent worker review
+`3079366c` personally inspect all16 image hashes. The original appearance and
+provisional rig study are accepted for continued offline fitting only. The jaw
+has the largest measured approximation; cache/resource/texture/native scale,
+reduced geometry, packed motion and gameplay acceptance remain pending.
+Executed renderer `scripts/gyarados/render_rig_comparison.py` is SHA `e74897b6`;
+its source scene was not saved or replaced by bounds/proxy geometry.
 
 The three failed first attempts remain intact: V1 lost early child stderr;
 V2 exposed an incidental Pillow import through the inventory helper; V3 exposed
