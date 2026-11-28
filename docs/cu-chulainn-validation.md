@@ -1,5 +1,34 @@
 # Cú Chulainn visual redesign and signature kit
 
+The V6 blade-only author now passes15.0s: source `d986d54b`/author `209c9a7b`,
+same247,440-byte native model budget and76 faces. Only16 existing head vertices
+roll90 degrees about the actual shaft cap-center axis; all28 shaft/grip vertices,
+27 Actions,4 new/12 old BINs and35 canonical inputs remain exact. Independent
+and coordinator review viewed all four fixed old/new front/side contact PNGs.
+The side blade is now a connected broad spade/curved form (projected area
+0.005401→0.035811 source units squared); the front is naturally foreshortened
+along the shaft. Fresh unchanged524 passes80.1s (`f026ef5a`):5,764 body-region
+rows/eight joins, TOTAL1.979121, motion1.448480, rigid error0.00023194, whole boot
+absolute/relative0.952522 and floor−0.213273. All27 saved Actions,4 new/12 old
+BINs,35 canonical files,4,174 old actor faces and76 prop faces remain paired.
+Full movies remain pending; there is no native integration, reflector or
+gameplay acceptance.
+Root static review `8cb2ad10` records all four personally viewed image hashes
+and accepts advancing only to strict524/full movies. The V6 `.blend`, appended
+model, four BINs and renders remain ignored, uninstalled evidence; canonical35
+is unchanged. Source helper `roll_hurley_head.py` remains executed SHA `9fff883f`.
+
+The V5 full previews have now rendered:134 source side frames,134 actual packed
+side frames and28 source front contact frames. Coordinator review found the
+bronze blade nearly edge-on at contact in both views. This is a prop orientation
+finding, with no installed change. The prepared V6 helper
+`scripts/cu_chulainn/roll_hurley_head.py` derives the actual shaft axis from its
+cap-center topology and rolls only the existing16 blade vertices90 degrees.
+It preserves all28 shaft/grip vertices,76 faces,27 Action records,4 new/12 old
+BINs and35 canonical files. The fresh saved source/model and fixed old/new
+front/side contact views and unchanged strict524 passed as recorded above; full
+source/packed review follows. V5 remains immutable negative evidence.
+
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
 motion1.448480. Source `b52d1008`/author `561488f1` retains the original23 Actions,

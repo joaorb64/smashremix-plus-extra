@@ -287,3 +287,4 @@ tests/test_subzero_motions.py -text whitespace=cr-at-eol
 tests/test_subzero_motions_runtime.py -text whitespace=cr-at-eol
 tests/test_subzero_package.py -text whitespace=cr-at-eol
 tests/test_subzero_taunt.py -text whitespace=cr-at-eol
+scripts/cu_chulainn/roll_hurley_head.py text eol=lf
