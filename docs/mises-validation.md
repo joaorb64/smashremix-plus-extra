@@ -306,3 +306,20 @@ channels and finite holds match. Both actual helper exits are retained: source
 fit1 for the physical failures, native codec0. This review accepts the codec
 result only; planted feet, body coverage and the owned crouch recovery remain
 required before installation.
+
+The separate planted-source V2 now saves and reproduces 24 Actions: the old
+17 references and seven new planted takes. Source SHA855398aa and author4394ee9f
+retain the original body/book/rig and all canonical 27 files. All untouched
+curves and 879 quarter-frame nonleg bases are exact; maximum nonleg change is
+zero, and measured integer source-foot error is 2.56e-7. V1's failed 1e-7 guard
+is preserved. Its diagnostic isolates a 1.1920929e-7 forearm matrix roundtrip
+change before leg solving. V2 copies curves and restores RNA directly instead
+of relaxing that guard.
+
+The actual new-source 879-quarter CUBIC fit completes in 17.6 seconds. Geometry
+remains within 1.62601, foot drift is now 0.40090, floor delta -0.39774 and active
+book margin 2.2603, within their existing bounds. The process still exits 1 for
+the unchanged old hurtbox gap of 41.2631 and related exposure. Proofe04dcc44
+keeps those failures explicit. The owned 11-box/full1267 union, separate owned
+crouch-to-crouch down tilt, previews and native compiled acceptance remain
+queued. No new attack, box or source is installed.

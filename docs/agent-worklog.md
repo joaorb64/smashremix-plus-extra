@@ -16,6 +16,35 @@
 
 ## Active handoff
 
+November 28, 17:20 UTC: Mundo fresh142 public retry is ACTIVE, capture
+`artifacts/drmundo/builds/20261128-171040-479288`. Detached monitor38992/public
+wrapper41888/helper28036/child14096; helper owns the only heavy lease from
+17:10:40UTC, public timeout5400s. Readiness2884189e and root audit6052bc55
+verify all98 current/archive helpers, all261 owned inputs plus explicit4
+support files = full265, old133 names and expected71data/71native. Source
+controls are progressing without a reported failure; no assembly/ROM claim.
+Keep98/265 frozen. Both workers continue character-local light fixes and
+contracts. No other Blender/export/native/expensive job may launch meanwhile.
+
+Stable offline checkpoints: Mises source24 V2 passed17.1s, source855398aa/
+author4394ee9f, nonleg change0 and source-foot2.56e-7. Actual new879 CUBIC fit
+completed17.6s: geometry1.62601, foot0.40090/floor-.39774/book margin2.2603
+pass; old hurtbox gap41.2631 keeps physical exit1 (proofe04dcc44). Owned11-box/
+1267 and source25/DTilt145 remain queued. Gya RGB derivation9ce0f4e5 and all16
+views passed1.9/19.9s; root0366676b and worker4af3dbaa accept palette appearance
+for packet study only. Emitted words/filter/cache/fullFile/GPU remain pending.
+
+Rodman V2 source87b95ca6 passed23.8s with Mid/Low exact. Strict524 failed113
+UP shoulder rows in28.9s, despite fixing the nine rotation failures. V3
+2344e11b now retimes V1's shoulder-safe path; ready, unexecuted. Z V3 failed
+12.9s on missing-key REPLACE returning None; V47b1b8be8 is a bounded insertion
+fix, ready/unexecuted. Original source/native timings and all old43/63 inputs
+stay exact. Godzilla actual native visibility diagnostic V3 passed1.2s:
+normal600 plus three reproduced failure contexts (proof63ad0ba3), not runtime
+acceptance. Separate call-private policy196 remains unexecuted. Next after
+Mundo: queued source corrections, packet/LOD/fit jobs, Cu victim/binding42 and
+Achilles complete86/native integration. Sub95 stays qualified2f9bd803.
+
 November 28, 16:42 UTC: Godzilla normal600 emission V3 passed in0.9s:
 proof79217763, character2508292c/113796B, all600 exact faces/materials/owners,
 32frames/protected helpers/cache23+9 and actual cutout cleanup preserved.
