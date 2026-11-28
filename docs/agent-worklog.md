@@ -16,52 +16,42 @@
 
 ## Active handoff
 
-November28,19:29UTC: Mises final879 actual codec playback PASSED580.6s,
-all879 rows/seven final clips, proof4598d6bb. The codec report deliberately leaves broader physical acceptance false;
-candidate body1267
-and DTilt145 are separate positive proofs, not relabeled original acceptance.
-No install/new File claim. Godzilla actual constructor V1 failed0.8s at native
-PC800092A8 reading unmapped8003DD74; all executed inputs/helpers preserved.
-Dragonite native32 fit passed25.2s/proof31e2ece6; all four views reviewed.
-Trex first139-pose feasibility stopped at4.3s on polygon/triangle inventory;
-V2 uses the original author triangle-count convention, not a face-count waiver.
-Cu publicV2 exited1 after actual assembly/old14 callbacks; new suite ran0
-methods because its reader omitted existing Main HUD palette/audio processing.
-Focused corrected preflight9008c1be passes3.8s/all19 resources/12 bindings and
-strict corruptions. V3 readiness1c055bae freezes103 dependencies for fresh public
-retry. Canonical42/backup35/outer source repeatDEA03248 remain exact.
-TrexV2 completes139 poses11.0s; original rigid error20.5043 and merge delta
-8.14029 reject33 proposal under unchanged2 bound. No source/native adoption.
-Mises full source450 passed93.4s and packed450 passed100.8s; all900 RAW
-frames sealed, encoding/full40 visual acceptance pending. Cu fresh publicV3
-now sole lease/capture191220-751914, monitor15660, all103 helpers frozen.
-Godzilla constructorV2e422c7df is the one pending existing helper38512; it
-waits for this recorded own Cu lease. Preserve all source/capture failures.
-Cu actual new tests01/02/03 have passed; native reflection04 is running,
-with routes05/victim06/native heap/boot/final wrapper exit still pending.
-Fresh42 source/capture and all103 helpers remain exact at19:26.
-Godzilla constructorV2e422c7df remains the sole pending helper38512, waiting
-for Cu. Mundo98 helpers/all265 current inputs reverified exact19:20 for next
-fresh142 public run; no menu qualification yet.
-Worker1 finished Rodman source-export6da611d2 and native readiness1ebe295a
-(replaces unexecuted842f0ef4 after fixture review), now prepares production69
-adapters without touching frozen legacy kit_* helpers. Worker2's Achilles V3
-79865c90/105 helpers/183 inputs was reviewed and checkpointedfa61d4a with
-actual processing fa639eb3; no identity build/native/install ran. Worker2 now
-owns NEW Mises seven-attack input/constructor/contact helpers, leaving all
-frozen30/source25/body/native879 unchanged. Generic jab_3/rapid_jab predicate
-tables DO exist; no binding compile failure is established. Both workers active. Worker1 refilled to Rodman matched69 native preparation after
-finishing Cu production42; worker2 finishes Achilles production adapters then
-owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
+November28,20:04UTC: no heavy child currently (Mises full40 QA completed).
+Cu full publicV3 capture191220-751914 actually exited1 after1477.1s; new
+six-case suite finished1335.793s with five PASS, only capability05 failed on
+unmapped resident vector800192D0. All source42/current/captured and103 original
+helpers were exact through that run. Runtime/source payload is unchanged.
+Root's scoped private FR0 math/ROM mapping now passes all25 actual resident
+sinf/cosf/vector controls (including nonzero rotations) and48 dispatch/12 manager
+rows. TargetV4 fails only overload25 loader reset: worker2 proved synthetic
+SP+98 is frame_begin, while true1000 DAMAGEPLAYER flag belongs +A0/s0; actual
+SetStatus frame size90. NULL descriptor T,R,S vs helper R,T,S ordering is also
+corrected without changing bytes,250 reset checks, six NULLs or1e-5 bound.
+Bounded overload4 readinessc0461d9f is READY/unexecuted; fresh full public6
+must follow actual overload4/full05 positives. Worker2 owns those three Cu
+helpers/new diagnostics; root must not edit them concurrently.
 
-Cu production readiness70934e15 was reviewed with all102 dependency hashes
-exact. Full42 transactional install passed1.5s with complete original35 backup;
-actual installed canonical source27/native16 repeat passed19.3s, outer receipt
-DEA03248. Public35 V1 exited1 at3.6s before unit due to duplicate false
-live_gameplay_verified keyword while constructing build metadata. Original
-helper/capture preserved; V2 removes only that redundant keyword. No native
-checks ran; fresh public35/File19/native98 heap/boot remains required. Original29 IDs/14 native methods and
-six new captured-native methods remain present; no actual compiled acceptance.
+Godzilla constructorV3ee181d87 actually PASSED7.3s/all4 cases/132 transitions,
+aliases absent under original masks, functional fighter still false. V1/V2
+failures are retained. Loader12/full156 and actual display compatibility remain.
+Rodman source25/full16 actual exporter PASSED12.3s; canonical63 and old12
+BINs/model/ball/moves remain exact. NativeV2f3786625 and production69be2a6f21
+are frozen and unexecuted; sourceV2d8db3cfb is the executed recipe.
+Mises first9 smoke actually PASSED68.7s/proof3258a8c8: correct9 statuses,
+all actual constructor clocks1/native25 errors0; full18/450/6combo/14finite
+ready23488dc0 remains unexecuted. All original30/27 source contracts stay frozen.
+All40 movie encodes pass (28normal15.2s +12crouch4.9s),1296 RAW frames.
+Full40 QA V2 passes30.9s/1268 actual decoded frames with exact whole-pixel10ms
+timelines after rebuilding original caption palettes. ProofBE3254B0 has38
+paged source/packed RAW+actual-decoded boards, NOT YET VISUALLY ACCEPTED.
+The failed body-crop-only QA helper is archived; no original images changed.
+
+Worker1 completed Dragonite Idle/Walk preparation9309c875 (actual fit31e2ece6,
+source geometry preserved), no author/strict/movie run. Worker2 completed Gya
+neutral33 fit preparationf67cea76/c4f1271f, no execution/adoption. Refill slots
+with independent next character passes while root runs exact queued recipes.
+Mundo V5 all98 helpers/all265 inputs reverified exact19:20; actual taunt6 pass
+remains separate. Fresh142 public remains READY, NOT STARTED; do not lose it.
 
 R V5 source44f5/authorD946 passed36.2s; full524 proofFB30 passed27.3s with
 5764 regions/4192 shoulders/12 joins, source/native shoulder gaps0, original
