@@ -1,5 +1,17 @@
 # Character work log
 
+Godz full156 loader preparationc1a8e5a0/ready0ee4246e freezes33helpers367
+stable inputs, excluding transient generated Costumes. Actual byte inventory
+73e3d57c:156 distinct Files/all11 flags/312 high-low pairs/624 constructors/
+29884 paired samples, A84/A85 wide arrays and File0 sentinel preserved. Native
+per-resource loop AST matches actual loader12; existing1e-4 bound unchanged.
+Actual0389/c547/setup7ec/144b and all24 old trace archives required. No full156
+run or positive pin; final generated-context freeze required before launch.
+Six-hour existing-helper budget is an estimate from actual12-file724s; run
+after shorter pending character gates, not ahead of the immediate Trex/R/Dnite
+passes. Worker2 immediately prepares actual matched Main/model routing and real
+Main constructor evidence; worker1 prepares paired neutral visual successor.
+
 November28,23:34UTC serialization correction: Trex waiting helper38100/41580
 was closed BEFORE any Blender/source2 work (output absent), with own PID/argv
 verified. Cu remains sole lease29708/native28108. Per-phase subprocess timeout

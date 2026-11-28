@@ -661,3 +661,7 @@ docs/godzilla-alias-refresh-draw-study.md text eol=lf
 # Preserve Dragonite real-Main native control preparation.
 scripts/dragonite/probe_prepost_constructor_v1.py text eol=lf
 docs/dragonite-native-prepost-controls.md text eol=lf
+
+# Preserve full156 native loader preparation.
+scripts/godzilla/probe_constructor_loader156_v1.py text eol=lf
+docs/godzilla-constructor-loader156.md text eol=lf
