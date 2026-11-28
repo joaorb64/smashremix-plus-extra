@@ -623,3 +623,13 @@ scripts/cu_chulainn/hurley_startup_services_v6.py text eol=lf
 scripts/cu_chulainn/hurley_native_lookup_v7.py text eol=lf
 scripts/cu_chulainn/probe_captured_overload_null_v6.py text eol=lf
 scripts/cu_chulainn/probe_captured_overload_null_v7.py text eol=lf
+
+# Preserve reviewed Mises/Trex/Rodman actual-witness successors.
+scripts/mises/probe_normals_contacts_v3.py text eol=lf
+scripts/trex/diagnose_rotary_quaternions_v1.py text eol=lf
+scripts/trex/rotary_motion_v2.py text eol=lf
+scripts/trex/repair_rotary_source_v2.py text eol=lf
+scripts/trex/audit_rotary_motion_v2.py text eol=lf
+scripts/trex/render_rotary_motion_v2.py text eol=lf
+scripts/rodman/diagnose_crouch_source29_guard_v1.py text eol=lf
+scripts/rodman/author_crouch_motion_v2.py text eol=lf

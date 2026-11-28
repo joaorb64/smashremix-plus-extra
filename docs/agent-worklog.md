@@ -1,5 +1,45 @@
 # Character work log
 
+## Rolling checkpoint — November28,23:15UTC
+
+Cu fresh public35 is RUNNING: monitor24452, wrapper40840, existing lease29708
+started23:05:41UTC; readiness7417eb3a freezes120 consumed dependencies/371
+inputs/current42. Unit, append, assemble and callbacks pass; full native35,
+resource19, native98 heap, boot and actual wrapper exit remain pending. Preserve
+the old failed capture; do not union five old passes plus separate05 as fresh
+qualification. The direct public wrapper owns its sole heavy helper.
+
+Mises independent contact smoke4691ef57 passed36.2s; all6 physical rows exactly
+equal cold serial16305685. Root review accepts full168 surface/126 intact-victim
+preparation only. Source41a5f27c08 and full input5c8dc51e remain exact; compiled
+Files/install/repeat/public still pending. All42 startups and physical checks
+remain required; each control receives independent full native CPU state.
+
+Trex saved60/1 authorb7ed0bbb/source545e6e26 and actual quaternion witness
+da4b230e are preserved; first866 winding failure4321a6fd stays failed. Latest
+repair readiness4f2b686c/c7ad3116 appends one finite Action with rotor key/handle
+sign changes only and exact97x43 integer matrix readback. Unchanged866 physical
+and winding limits plus436RAW/four movies remain required; repair is unrun.
+
+Rodman witness636c771a proves all25 Actions/assets exact; the sole failure was
+wrong28 count against actual26. NEW author73fc959f requires exact ordered26
+pose/rest/profile names. Ready6592b59d freezes44helpers22inputs/current63,
+preserving original43/a00/failedcb397/sourceV5. Fresh source29/strict840/full16
+movies remain pending; all math, bounds, assets and normalization are unchanged.
+
+Godz loader12 actual038913f9 passed724.4s/24pairs/1256samples. Rootc547b090
+verifies all24 NPZ traces, exact old/new original TRS, all30 frozen helpers and
+353 inputs. Reader error.0000399501 is below unchanged.0001; aliases remain
+NULL. Current generated Costumes changed during live Cu build; preserve old
+map and explicitly freeze the next generated context after Cu closes. Default
+moving600 refresh/draw, full156/Main/heap/GPU remain pending.
+
+Exactly2 workers stay active: worker1 Dragonite parent-pre/current-post emitter
+and audit (independent static plan2343 passes/peak22); worker2 Godz moving draw
+probe review. Root owns shared edits, heavy jobs and commits. Refill slots
+immediately and continue after this build. Direct repository tools work; no
+platform-level routing timeout diagnosis or permanent fix is claimed.
+
 ## Giant roster additions — November 26, 2026
 
 - Appended Godzilla, Gyarados, Dragonite and T. rex to `NEW_CHARACTERS.md` in

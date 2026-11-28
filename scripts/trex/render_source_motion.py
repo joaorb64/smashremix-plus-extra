@@ -22,7 +22,7 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    result = dict(schema='trex-full-two-source-motion-view-v1', pass_all=False, source_fps=60,
+    result = dict(schema='trex-full-two-source-motion-view-v1', pass_all=False, source_fps=None,
         view=args.view, game_footage=False, native_or_projectile_acceptance=False, records=[])
     try:
         import bpy
@@ -37,12 +37,19 @@ def main():
              audit['source_author_sha256'] == args.author_sha256,
              'Actual saved43/two takes and independent quarter866 physical source pass required')
         bpy.ops.wm.open_mainfile(filepath=author['candidate'], load_ui=False)
+        scene = bpy.context.scene
+        need((scene.render.fps, scene.render.fps_base) == (60, 1.) and
+             author['saved_scene_clock'] == dict(fps=60, fps_base=1.),
+             'Actual saved source must already be 60/1; preview must not retime or repair it')
         source = SourceScene(proof, bench, ledger)
         need(digest(assets()) == digest(author['preserved_assets']), 'Actual source assets changed')
-        scene = bpy.context.scene
+        result.update(source_fps=scene.render.fps, saved_scene_clock=dict(fps=scene.render.fps, fps_base=scene.render.fps_base))
         actions = {slot: bpy.data.actions[spec['action']] for slot, spec in SPECS.items()}
         need(all(action_fingerprint(action) == author['source43_actions'][slot]['sha256'] for slot, action in actions.items()),
              'Actual full source Actions changed')
+        need(all(tuple(action.frame_range) == (0., float(SPECS[slot]['duration'])) and
+                 author['saved_action_tick_ranges'][slot]['game_intervals'] == SPECS[slot]['duration']
+                 for slot, action in actions.items()), 'Actual saved complete120/96 source tick ranges required')
         def pose(slot, tick):
             action = actions[slot]
             source.rig.animation_data.action = action
