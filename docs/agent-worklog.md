@@ -1,5 +1,37 @@
 # Character work log
 
+CURRENT November28,23:48UTC: Cu fresh230543 public EXIT1/23:37:52.963Z,
+actual native phase1800s expired during04; only01-03 completed. All120 helpers/
+371 inputs/source42 after exact; no surviving child/lease observed. Preserved
+failed capture, never qualify by union. Artifact99df7923 cleanup+3600 candidate
+fc591c7a is reviewed but UNAPPLIED/untested; root process regression then fresh
+complete35 required. Worker1 returns to Dnite actual electric-header diagnosis;
+worker2 owns Godz actual matched Main/real dependency constructor preparation.
+
+Trex firstrepair source2 FAILED6.4s/3b8c7958 before save; actual read-only
+witness011d618e passes5.8s,4558 tuple-to-JSON-list differences ONLY, zero scalar/
+asset/Action change. New helper236e19f3, readyEA8af6be freezes16helpers27inputs,
+all other repair AST/math/866 limits exact. ACTUAL source3 author PASSED20.8s/
+21abae94, candidatee730a72d, all97x43 integer matrices exact and original2
+Actions retained. Actual866 PASSED53.4s/8c2c17f5: physical and selected35/31
+rigid flags true; old139 stays negative. Full218 front rendering is current
+sole heavy job34224. Side218/four movies14boards/native33 remain pending.
+
+Rodman actual corrected author PASSED33.4s/2f272cc2, source29 candidate20620a52.
+Strict840 PASSED38.9s/f328b968:9240regions/6720shoulders/9joins allzero, TOTAL
+1.426455/motion.916292/rigid.00014256/sole1.453498/delta.381388/shoulder0/floor
++.316649. Source/current63/old25 references+12old/4tilt packets exact. Full213
+source-front PASSED55.8s; other3 full views,16movies/allboards/native remain.
+
+Dragonite paired V2 emitter FAILED0.8s/f982543c before model writes: donor
+actually has ONLY electricID1, not3. Worker corrected its overstated static
+claim. Raw witness0e9dadee proves three-word header ends immediately before
+defaultSize2.5; slot3 in-place would corrupt Size. NewV3 must allocate actual
+four-word header+three owned32 tables and real128B auxiliary arrays, preserving
+source32/MIN9/cap. All old46/51/53 and failed1660/cb57 preserved. Paired visual
+bed6c809/fa27a468 is prepared only and held for newV3 provenance; all8 cameras/
+materials and2comparison loops unchanged. No emitted/native/visual acceptance.
+
 Godz full156 loader preparationc1a8e5a0/ready0ee4246e freezes33helpers367
 stable inputs, excluding transient generated Costumes. Actual byte inventory
 73e3d57c:156 distinct Files/all11 flags/312 high-low pairs/624 constructors/

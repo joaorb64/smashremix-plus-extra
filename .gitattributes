@@ -665,3 +665,10 @@ docs/dragonite-native-prepost-controls.md text eol=lf
 # Preserve full156 native loader preparation.
 scripts/godzilla/probe_constructor_loader156_v1.py text eol=lf
 docs/godzilla-constructor-loader156.md text eol=lf
+
+# Preserve actual Trex source3 and paired Dragonite visual successor.
+scripts/trex/diagnose_repair_source_guard_v1.py text eol=lf
+scripts/trex/repair_rotary_source_v3.py text eol=lf
+docs/trex-source3-validation.md text eol=lf
+scripts/dragonite/preview_prepost_model_v2.py text eol=lf
+docs/dragonite-paired-neutral-visual-study.md text eol=lf
