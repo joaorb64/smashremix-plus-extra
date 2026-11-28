@@ -1,5 +1,35 @@
 # Giant fighter source scout
 
+## Supplied sources now available
+
+The user supplied four archives after the initial download scout. Their selected
+sources supersede the earlier unselected candidates below. Originals, extracted
+members, inventories and previews are preserved under
+`artifacts/giants/supplied-20261127/`. No giant fighter package is installed yet.
+
+| Fighter | Supplied source | Actual contents and next work |
+| --- | --- | --- |
+| Godzilla | *Godzilla Unleashed: Double Smash*, DS | 600 triangles, original 64px diffuse and 32-joint Collada skin; no motions. Correct the earlier preview's import axes, recover the complete source rig, then fit a native donor. Mechagodzilla needs a separate source and remains the same fighter's skin. |
+| Gyarados | *Pokémon X/Y*, 3DS | Ordinary male/female each have 5,598 triangles and 40 deform joints; Mega is separate at 9,432/51. Normal/shiny textures and source files are preserved; no attack clips. Ordinary-male source views were inspected. Native serpentine rig/fit comes next. |
+| Dragonite | *Super Smash Bros. for Wii U*, stage model | 1,554 triangles, 24-joint skin and original 512px diffuse; OBJ/FBX/DAE/SMD and MS3D supplied, no motion clips. Source front/side views are prepared; retain the DAE scene/units caveat and inspect the native fit separately. |
+| T. rex | *Xbox 360 Avatar Marketplace*, Mech Alpha T-Rex Rideable Prop | Source body/UVs/textures and three guns retained. Reversible editable study adds two shoulder rotary cannons, for five mounts/2,526 triangles. Only the detached pickup star and two baked bullets are omitted from that copy. Native rig/giant fit and firing mechanics remain pending. |
+
+Archive SHA-256 values are Godzilla `b259e96b73a5914ad68727a457f611b811f88551aed4948e897b9ef53a65c843`,
+Gyarados `25145c9a36a5b41a4d6e9ee4dc1d5fe36e7a67ac78e770a80dfb347258c301d6`,
+Dragonite `e5d6aa06036ed69b67c77817a851bbd9aba6c1e50fb2fe4b19483be766706542`,
+and T. rex `10d7bf384f0b74380a8e145e5671cc07a7d861ed15112a40cfbbd374af44d8db`.
+The Gyarados tag credits Random Talking Bush, with thanks to Ploaj. The other
+archives contain no credit/readme; no ripper is inferred from tool metadata.
+
+[T. rex five-gun layout](../artifacts/giants/supplied-20261127/Trex/five-gun-study-v1/three-quarter.png),
+[Dragonite source front](../artifacts/giants/supplied-20261127/Dragonite/source-views-v3/negative-Y.png)
+and [Gyarados source side](../artifacts/giants/supplied-20261127/Gyarados/source-views-v1/positive-X.png)
+are source evidence. They do not establish giant scale, native animation or
+gameplay. Missing preferred Stadium sources do not block the supplied Pokémon
+source work; the older research remains preserved below.
+
+## Initial scout
+
 November 26, 2026. Queue addition and initial online source research only.
 No archives have been acquired, imported, visually accepted or built in this pass.
 
@@ -85,6 +115,15 @@ tab opening for URL verification remain preserved; neither was retried or
 bypassed. Missing preferred assets have not been replaced with procedural bodies.
 
 ## Stadium preference and next steps
+
+November28 adds a separate Stadium2 tool lead: the author's
+[Stadium2 importer](https://github.com/Deftones565/gen1recomp-mod-stadium2-importer)
+and [format notes](https://github.com/Deftones565/gen1recomp-mod-stadium2-importer/blob/main/DECOMP_NOTES.md)
+describe a decoder for models and motions from an owned US input with MD5
+`1561c75d11cedf356a8ddb1a4a5f9d5d`. Its documented species-index audit is
+specific to Stadium2. This is an untested tool lead for this checkout; no code,
+ROM or model is imported/installed and no species mapping is transferred to
+Stadium1. The missing local source input remains a blocker.
 
 The checked [Pokémon Stadium](https://models.spriters-resource.com/nintendo_64/pokemonstadium/),
 [Stadium 2](https://models.spriters-resource.com/nintendo_64/pokemonstadium2/) and

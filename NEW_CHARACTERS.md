@@ -393,13 +393,17 @@ may proceed in parallel while heavy programs take turns.
   scale for this fighter; exact dimensions and gameplay tuning remain open.
 - **Mecha Godzilla (Mechagodzilla) is a skin of Godzilla**, sharing the fighter
   slot and moveset. Include it in the same character's source/costume work.
-- Find recognizable online source meshes and textures. Initial candidates are
+- **Supplied guidance (November 27):** use the user's *Godzilla Unleashed:
+  Double Smash* DS model and texture as the current source guide. The preserved
+  DAE has 600 triangles, a 32-joint skin and no motion channels. Mechagodzilla
+  still needs its own source; the T. rex's mechanical model is not that skin.
+- Earlier online candidates are
   [Heisei Godzilla](https://models.spriters-resource.com/playstation_3/godzilla/asset/331412/)
   and [Mechagodzilla II](https://models.spriters-resource.com/playstation_3/godzilla/asset/331418/)
   from *Godzilla* on PS3. These are source leads, not a user-selected film era.
-- Current pass: queued; initial [source research](docs/giant-fighter-source-scout.md)
-  recorded. Next acquire/review sources, assess native model/rig budgets and
-  giant-scale support, then establish the matched functional first pass.
+- Current pass: supplied archive preserved, hashed and inspected; source-view
+  preparation is recorded in [source notes](docs/giant-fighter-source-scout.md).
+  Native donor, giant fit and matched functional first pass remain queued.
 
 ### Gyarados
 
@@ -409,10 +413,15 @@ may proceed in parallel while heavy programs take turns.
   Continue targeted source research or extraction; the checked archive indexes
   did not list Gyarados. A [Pokédex 3D Pro source candidate](https://models.spriters-resource.com/3ds/pokedex3dpro/asset/337715/)
   is recorded separately, with its actual game provenance.
-- Current pass: queued; [source leads](docs/giant-fighter-source-scout.md) recorded,
-  no asset acquired or imported. Next resolve the preferred source, inspect its
-  geometry/textures and rig needs, and establish a giant functional first pass.
-  Exact scale, moves and inputs remain development choices.
+- **Supplied guidance (November 27):** use the user's *Pokémon X/Y* 3DS assets
+  as the current guide; missing Stadium assets do not block this source work.
+  Ordinary male/female models each have 5,598 triangles/40 deform joints; Mega
+  is separate at 9,432 triangles/51 joints. Normal/shiny textures are preserved;
+  no Mega transformation mechanic was requested. No attack animations supplied.
+- Current pass: archive/credits/hash inventory and ordinary-male source
+  front/side previews reviewed. [Source notes](docs/giant-fighter-source-scout.md)
+  record the exact files. Native serpentine rig/fit, giant scale and functional
+  first pass remain queued; scale, moves and inputs remain development choices.
 
 ### Dragonite
 
@@ -421,25 +430,34 @@ may proceed in parallel while heavy programs take turns.
   Continue targeted source research or extraction; the checked archive indexes
   did not list Dragonite. An [N64 Pokémon Snap source candidate](https://models.spriters-resource.com/nintendo_64/pokemonsnap/asset/287730/)
   is recorded separately, with its actual game provenance.
-- Current pass: queued; [source leads](docs/giant-fighter-source-scout.md) recorded,
-  no asset acquired or imported. Next resolve the preferred source, inspect its
-  geometry/textures and rig needs, and establish a giant functional first pass.
-  Exact scale, moves and inputs remain development choices.
+- **Supplied guidance (November 27):** use the user's *Super Smash Bros. for
+  Wii U* stage Dragonite assets as the current guide. The model has 1,554
+  triangles, a 24-joint skin and its original 512px diffuse. No motion clips
+  supplied. Retain the original OBJ/FBX/DAE/SMD set and source texture.
+- Current pass: archive/hash/rig inventory and source previews prepared;
+  [source notes](docs/giant-fighter-source-scout.md) record the DAE scene/units
+  caveat. Native rig/fit, giant scale and functional first pass remain queued.
 
 ### T. rex
 
 - **Giant fighter:** oversized like Giga Bowser; the user's concept is simply
   **"just a badass T rex"**, without a specified franchise or named dinosaur.
-- Find a strong online Tyrannosaurus source mesh and textures. Initial candidate:
+- **Multiple guns are required.** The user's supplied *Xbox 360 Avatar
+  Marketplace — Mech Alpha T-Rex Rideable Prop* is the current model guide.
+  It already has two flank guns and a forehead gun. A reversible source study
+  adds two shoulder rotary cannons: **five gun mounts total**. Exact placement
+  is a first-pass choice; firing inputs/timing/projectiles remain to be authored.
+- Earlier online candidate:
   [Tyrannosaurus from Dinosaur King (DS)](https://models.spriters-resource.com/ds_dsi/dinoking/asset/329814/).
   Review its appearance before selecting it; the source game's character identity
   is not an additional requirement.
-- Current pass: queued; initial [source research](docs/giant-fighter-source-scout.md)
-  now includes an acquired original CC0 Quaternius T. rex candidate:1820 fan
-  triangles, five authored colors, Blender/FBX present; creator poster reviewed.
-  It remains unselected/unimported. Next inspect its actual rig/materials and
-  fitted front/side appearance, then assess jaw/tail/legs and giant-scale support
-  before establishing the matched first pass. Exact scale/moves remain choices.
+- Current pass: supplied model/textures preserved and source front/side checked;
+  the editable five-gun layout and four previews are saved in ignored artifacts.
+  It has 2,526 triangles and retains the source body/UVs/textures; only the
+  detached pickup star and two baked bullet props are omitted from the study.
+  [Source notes and previews](docs/giant-fighter-source-scout.md) record evidence.
+  Native rig binding, giant fit, gun mechanics and functional first pass remain
+  queued. Earlier Quaternius/Dinosaur King candidates remain preserved as leads.
 
 ## How to work this list
 
