@@ -48,10 +48,13 @@ exact. The actual first-proof pin passes root physical review13d64330; contract
 4e971bee/stager eb7b1f33 are checked source checkpoints. BASE35 serialization
 uses the immutable ordered author map after current equality; the actual failed
 unordered-map attempt and executed helpers are preserved. Its actual source
-repeat/new compiled19 resources remain queued. Achilles
+repeat/new compiled19 resources remain queued.
 Cu's in-memory stock/HUD processing preflight e6679add passed.93s:247440 raw
 becomes247720 processed bytes (SHAa163a785),14420 below unchanged File cap.
 All42/current35 remain exact; actual newly compiled File comparison is pending.
+Two prospective public data-case adapters now pass3.43s source-only, actual
+exit0, proof1c69b7bf/run1ae40cdd. All8 rehashed corruptions reject and the old35
+visual review stays separate from V6; no existing case IDs/native tests edited.
 Achilles
 copy-only complete86 also passed1.26s, proof3e6bb340: all86 expected RAW,
 original83 backup/current,79 protected inputs and41 old clips exact. Native

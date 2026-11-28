@@ -104,6 +104,12 @@ leaving14420 bytes under the unchanged262140-byte File cap. All42 staged and35
 canonical RAW inputs remain exact. Raw source and processed File bytes differ
 as expected; a future captured comparison reproduces the existing processing
 and masks only verified external relocation words. No new File was built here.
+Both prospective public data-case adapters passed a bounded3.43-second
+source-only run against the staged42, proof`1c69b7bf`, observed exit0. All eight
+self-consistently rehashed corruptions reject, and the historical35 visual
+review plus actual V6 review remain distinct. Current35 and staged42 stay exact.
+Existing public case IDs and all14 native methods have not been edited; wiring
+the new bodies still waits for actual canonical source repetition.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
