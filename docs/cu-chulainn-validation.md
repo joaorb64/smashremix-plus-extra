@@ -499,3 +499,22 @@ are prepared production gates, not new compiled or gameplay evidence.
 Exact serialized transition/canonical-repeat/public commands and helper hashes
 are in ignored `hurley-source-v6/PRODUCTION42_READINESS_V1.json`. Actual
 installed-canonical repeat and new35-check qualification pins remain unset.
+
+Actual production transition: full42 installed in1.5s with complete original35
+backup; the actual installed canonical scene reproduced all42 RAW files in
+19.3s (outerDEA03248). PublicV1 stopped before testing on a duplicate metadata
+keyword, fixed by removing only that duplicate. FreshV2 passed15 data checks,
+all14 original native callbacks, appending and assembly. It stopped before any
+new native case because the original capture reader compared raw Main against
+processed Main without reproducing existing HUD palette and audio operations.
+Both failed public captures and actual wrapper exit1 receipts are preserved.
+
+The separate `hurley_processing_v2.py` reproduces the existing HUD palette
+internal-to-external pointer move, its matching dependency insertion and all
+eight literal configured audio fields. The original19700 model processor and
+strict external-word comparator are unchanged. A focused actual-V2-capture
+preflight9008c1be passed3.8s: exact processed Main bytes, all19 actual resources/
+12 constructor bindings, and sound/internal-chain byte corruptions rejected.
+No full native test or ROM qualification follows from that diagnostic. V3
+readiness1c055bae freezes103 dependencies and requires a fresh complete public
+capture, all35 distinct checks, native allocation and boot.

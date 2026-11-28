@@ -75,3 +75,19 @@ Next measure an own native rig, the exact material/cache/file budget,
 and full-motion blended-versus-native geometry before installing a matched set.
 Firing input/timing/projectile choices remain original first-pass design work;
 the required five-gun identity remains explicit.
+
+The first explicit33-frame feasibility job stopped at4.3s because its inventory
+counted polygons rather than the source author's triangulated faces. The
+separate V2 retains that original counting convention and records1950 actual
+polygons/2526 triangles across37 visible meshes. It completed all139 finite
+source pose probes in11.0s, preserving the entire43-bone source and five guns.
+The approximation is rejected under the existing2-native-unit bound: maximum
+rigid error20.5043 already occurs with the original35 dominant owners, while
+the proposed four merges add up to8.14029 displacement in other probes. The
+independent full blended analytic reference differs by at most0.0000957 native
+units. Worst original-skin error is an eight-vertex tail/body blend region
+(vertex379 under Bone_8 Z12 degrees), not missing gun geometry. Full source
+weights, all139 rows and the explicit merge-region ledger are preserved in
+`artifacts/trex/native33-feasibility-v2`. No source save, native export, donor
+callback adoption or installation occurred. A source-derived segmentation or
+bounded native skinning strategy is needed before this mapping can advance.

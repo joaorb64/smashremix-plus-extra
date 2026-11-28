@@ -16,7 +16,7 @@ from SSB import N64,SSBtbl
 from tests.blitz_mips import symbols,word_float
 from scripts.blitz_humanoid.profile import chain,target
 from scripts.cu_chulainn import hurley_contract as contract
-from scripts.cu_chulainn import hurley_processing
+from scripts.cu_chulainn import hurley_processing_v2 as hurley_processing
 from scripts.cu_chulainn.hurley_data import STUDY
 from scripts.blitz_humanoid.animation import decode_tracks,unpack_pose
 from scripts.cu_chulainn.probe_hurley_physical import CuBodyRom,CuBodyMips
@@ -108,7 +108,7 @@ class CapturedHurley:
         self.motion=bytes(self.table[self.rom.word(self.struct+4)].extract('data'))
         if self.motion!=bytes(old_table[self.old_rom.word(old_struct+4)].extract('data')):raise ValueError('Original motion/event File changed')
         for kind in('main','character'):
-            tokens=[line.split()[0]for line in(self.package/(kind+'_reqlist.txt')).read_text().splitlines()if line.strip()and line.strip()!='END OF REQ LIST']
+            tokens=hurley_processing.expected_reqlist(self.package,kind)
             mapping={'${CHARACTER}':self.files['CUCHULAINN_CHARACTER'],'${FILE_6}':self.files['CUCHULAINN_FILE_SPEAR']}
             wanted=[mapping[t]if t in mapping else int(t,16)for t in tokens]
             entry=self.table[self.files['CUCHULAINN_'+kind.upper()]]

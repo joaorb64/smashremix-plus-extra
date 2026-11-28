@@ -25,8 +25,16 @@ PC800092A8 reading unmapped8003DD74; all executed inputs/helpers preserved.
 Dragonite native32 fit passed25.2s/proof31e2ece6; all four views reviewed.
 Trex first139-pose feasibility stopped at4.3s on polygon/triangle inventory;
 V2 uses the original author triangle-count convention, not a face-count waiver.
-Cu public35 V2 is now the sole lease, monitor27676, capture190455-869889;
-unit passed7.6s, appender running at19:06. Worker1 refilled to Rodman matched69 native preparation after
+Cu publicV2 exited1 after actual assembly/old14 callbacks; new suite ran0
+methods because its reader omitted existing Main HUD palette/audio processing.
+Focused corrected preflight9008c1be passes3.8s/all19 resources/12 bindings and
+strict corruptions. V3 readiness1c055bae freezes103 dependencies for fresh public
+retry. Canonical42/backup35/outer source repeatDEA03248 remain exact.
+TrexV2 completes139 poses11.0s; original rigid error20.5043 and merge delta
+8.14029 reject33 proposal under unchanged2 bound. No source/native adoption.
+Mises full source450 passed93.4s; packed450 now sole heavy, launcher40616.
+Worker1 prepares Rodman69; worker2 completed Achilles production adapters3530e909
+and now prepares separate Godzilla constructorV2. Both remain active. Worker1 refilled to Rodman matched69 native preparation after
 finishing Cu production42; worker2 finishes Achilles production adapters then
 owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
 
