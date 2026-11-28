@@ -270,8 +270,13 @@ may proceed in parallel while heavy programs take turns.
   The installed menu-acting set is now265 physical inputs, including four
   preserved support files. Canonical-only261-owned-input replay is exact.
   A complete focused six-taunt-case rerun passes227.012s after correcting three
-  stale assertions to the stronger current guards. Fresh142 public qualification
-  remains pending; earlier failed captures are preserved.
+  stale assertions to the stronger current guards. Fresh203135-063461 now
+  qualifies142 distinct checks (71data/71native), all133 predecessor intents,
+  221resources/217animations/214routes and both98-fighter51,488-byte heaps.
+  All12 menu initializers/1032 body observations, air8/taunt6, HUD6 and boot pass;
+  ROMbb2e7493, fighter4D, CRC056DEBBC/A1561A47. Actual public exit0 and complete
+  265 RAW inputs/98 helpers are sealed. Earlier failed captures stay preserved;
+  gameplay and GPU review remain manual.
 
 ### Dennis Rodman — NBA Hangtime
 

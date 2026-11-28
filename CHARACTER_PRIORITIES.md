@@ -141,6 +141,10 @@ The user likes the character as he is. Preserve what is working.
   214-route and actual native allocation verification pass; live visual/gameplay
   acceptance remains pending. See
   [classic source review](extra_characters/DrMundo/CLASSIC_SOURCE.md).
+  November28 fresh203135-063461 qualifies142 distinct offline checks,
+  complete265 physical inputs,221 resources and both98-fighter51,488-byte heaps.
+  All12 menu initializers/1032 body observations, air8, taunt6, HUD6 and boot
+  pass. ROMbb2e7493/ID4D/CRC056DEBBC-A1561A47; live/GPU review is still pending.
 - [ ] **Optional modern alternate costume.** Keep the current modern look as an
   alternate only if straightforward. Classic Mundo is the required main look;
   the alternate is a convenience, not a prerequisite.

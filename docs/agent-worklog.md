@@ -16,6 +16,28 @@
 
 ## Active handoff
 
+November28,21:46UTC CURRENT: Mundo fresh public203135-063461 CLOSEDPASS,
+actual wrapper exit0 at21:18:33/2818.1s. Qualification29832745:142 unique=
+71data+71native,all133 predecessor intents,221 resources/217 animations/214
+routes,12 menu initializers/1032 body observations,air8/taunt6/HUD6,98-fighter
+51,488B motion/menu heaps,bootCRC056DEBBC/A1561A47. ROMbb2e7493,ID4D.
+All98 helpers/all265 physical inputs RAW-exact;16 Git text blobs differed only
+by line endings and are now preserved as the actual qualified bytes. Receipt
+adapter1c49506e only handles the single exact Pillow record in memory and final
+menu status after all real guards; seal3a347f13 pins actual OS exit/original
+metadata. Originals/logs/failed attempts preserved. GPU/gameplay remain manual.
+
+Mises V3 smoke9+40 actual PASS164.5s/bca57f1f. Full18/450/6/14 is the sole
+active heavy job11800/ad94cb1a; next Cu V5 overload4 waits under the existing
+lease28108/df3566dd (no nested helper). Mises first source41 failed only strict
+Python tuple/list equality after byte-exact model/Main regeneration; exporter
+2fadfba5 normalizes JSON types with no field/numeric waiver, old1e preserved.
+New flow995a678a/export-ready5f5cfd71/production110-ready5275107f explicitly
+freeze that single transition; five production approval pins remain None.
+Worker1 owns NEW Godz loader successor preparation (setupV2 actual run pending,
+readinessa0eb9d7f); worker2 owns Zangief future51 build adapters. Both active,
+no descendants. Root owns shared edits/heavy jobs/commits. Keep rolling.
+
 November 28, 21:01 UTC: Mundo public V5 capture203135-063461 PASSED all71 source
 checks (142 discovered,71 native discovery skips,1209.417s). Source receipt
 10dfbde0 seals RAW logs and exact142 IDs/all98 helpers/all265 inputs. ROM

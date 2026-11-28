@@ -1,5 +1,31 @@
 # Dr. Mundo validation
 
+## Original menu acting — qualified261, 142 distinct offline checks
+
+Fresh public capture `artifacts/drmundo/builds/20261128-203135-063461/`
+completed with actual wrapper exit0 at21:18:33 UTC (2818.1s). All142 distinct
+checks pass:71 data and71 native, preserving all133 predecessor intents and
+excluding the three duplicated signature-data cases. Qualification29832745
+records all221 processed resources,217 registered animations,214 routes,
+59 authored Actions and58 native clips. Both98-fighter heaps use51,488 bytes.
+The complete265 physical inputs (261 owned plus four preserved support files)
+and all98 executed helpers remain RAW-exact against the sealed readiness.
+
+All12 actual menu initializers and1032 body observations pass, including the
+3/4 victory alias and trueNULL guards. The fresh run also passes all eight air
+and six taunt cases, plus six supplemental native HUD controls. ROM
+`bb2e749309055727af377b0acacd36e6fb7293c8908c0c43bb666d7153d2404c`,
+fighter0x4D, CRC **056DEBBC / A1561A47**, CIC6103 and offline boot pass.
+GPU output and live gameplay acceptance remain manual.
+
+The artifact-only receipt adapter1c49506e preserves the original builder,
+qualifier, all98 helpers, logs, inputs and ROM. It recognizes one exact Pillow
+warning in memory and, only after every142/menu/resource/heap/boot guard passes,
+corrects the final descriptive HUD-only status to include the accepted menus.
+Original build/latest metadata are archived under `pre-menu-qualification/`;
+public-success-seal3a347f13 includes the actual OS exit and original RAW hashes.
+The earlier pending/failed notes below describe their historical attempts.
+
 ## Original menu acting — source and prospective playback accepted
 
 First standard142 attempt021316-910206 stops before append/assembly after

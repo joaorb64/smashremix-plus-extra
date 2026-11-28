@@ -440,3 +440,21 @@ scripts/rodman/audit_crouch_motion.py text eol=lf
 scripts/rodman/author_crouch_motion.py text eol=lf
 scripts/rodman/crouch_motion_data.py text eol=lf
 scripts/rodman/render_crouch_motion.py text eol=lf
+
+# Preserve RAW bytes of the qualified Mundo capture.
+extra_characters/DrMundo/body-coverage.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/config.yaml -text whitespace=cr-at-eol
+extra_characters/DrMundo/DrMundoGrabs.asm -text whitespace=cr-at-eol
+extra_characters/DrMundo/DrMundoSpecials.asm -text whitespace=cr-at-eol
+extra_characters/DrMundo/falcon_runtime.asm -text whitespace=cr-at-eol
+extra_characters/DrMundo/identity-source.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/inherited_bank.asm -text whitespace=cr-at-eol
+extra_characters/DrMundo/main_reqlist.txt -text whitespace=cr-at-eol
+extra_characters/DrMundo/model_sources.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/native-bank-report.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/native-original-profile.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/profile.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/README.md -text whitespace=cr-at-eol
+extra_characters/DrMundo/rest-calibration.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/shield-retarget.json -text whitespace=cr-at-eol
+extra_characters/DrMundo/additions/falcon_runtime.yaml -text whitespace=cr-at-eol
