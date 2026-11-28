@@ -110,6 +110,13 @@ self-consistently rehashed corruptions reject, and the historical35 visual
 review plus actual V6 review remain distinct. Current35 and staged42 stay exact.
 Existing public case IDs and all14 native methods have not been edited; wiring
 the new bodies still waits for actual canonical source repetition.
+The actual staged-source re-export now passed18.0 seconds, receipt`37c27978`
+under `matched42-source-repeat-v1`. It regenerates the retained actor/props,
+original12 and new4 clips, source-derived76-face append, Main and projectile,
+then reproduces all42 physical files exactly. Source27 and the canonical35
+remain untouched. This is a pre-install repeat against the staged package;
+the later installed canonical-only repeat and fresh compiled35-case build
+(all29 prior cases plus six new native methods) remain required.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and

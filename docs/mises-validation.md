@@ -1,5 +1,22 @@
 # Ludwig von Mises validation
 
+## Uninstalled grounded normals and crouch source — 2026-11-28
+
+The source-derived eleven-box check passed1267 poses in14.4 seconds,
+proof`55d9e050`:691 body vertices,32 held-book vertices excluded, zero remaining
+body gap. Only159 of the permitted264 offset/size bytes change in Main`011c5b72`;
+all original joint/placement/grabbable words, Size and every other byte stay
+exact. Each original local box is contained by its new envelope. This is an
+uninstalled volume study, separate from the retained old879 physical failure.
+
+The actual source25 crouched down-tilt author then passed14.1 seconds,
+source`b66a0414`/receipt`10024032`. All24 prior Actions/assets/native references
+stay exact, active12..17 changes none of the723 evaluated vertices, foot error
+is2.46236e-7m, and all26 joint-source joins match owned CrouchWait at0/32/36.
+The linear packet is a reference only. Actual145 fitting/native playback,
+final879, full source/packed movies and matched17-clip/41-file reproduction/build
+remain pending. The installed27-file package is unchanged.
+
 ## Current original Neutral B / Up B pass — 2026-11-26
 
 The first original signature group is installed as a matched editable source,

@@ -87,3 +87,17 @@ Original-versus-LOD source views, posed soft/rigid error, the actual33-joint
 fitted model, emitted32-slot cache/MIN9 traversal, complete0x3FFFC File budget,
 common native motions and actual GPU/gameplay review remain pending. No source
 or package adoption follows automatically from these experiments.
+
+The actual64 CI4/TLUT/Gfx packet emitter passed1.3 seconds, proof`11af44ad`;
+all6328 ST passes preserve the5598 original faces. Independent actual-byte
+readback and CPU three-point seam inspection passed8.0 seconds, proof`963cef0a`.
+These establish packet/material/ST decoding, not a fitted File or cache.
+
+Root personally inspected all four actual normal/shiny BodyA/BodyB diagnostic
+boards, review`2cd640e6`. Packet interiors retain readable cream segments and
+body borders. The CPU proxy reports zero full-coverage holes but23639 BodyA
+and19542 BodyB multiple-alpha survivors per costume, with sizeable first/last
+drawn RGB differences from the reference. Seams are not accepted. Actual
+source-face UV witness review and local refinement remain pending; this proxy
+does not establish a hardware RSP/blender/VI failure. The original source RGB
+visual acceptance remains separate, and all native cap/cache limits stay fixed.
