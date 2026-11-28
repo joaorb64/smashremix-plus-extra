@@ -263,3 +263,20 @@ Full source/native movies are still pending.
 DownTilt's Idle→CrouchWait recovery mismatch remains withheld. Evidence lives
 under `artifacts/mises/attacks-20261128` and `crouch-20261128`; the canonical
 nine registered resources and27 physical files remain unchanged.
+
+The bounded UpTilt7→8 CUBIC witness now passes. It fits actual fractional source
+poses while retaining every original packed integer endpoint. Five poses cover
+all723 vertices; maximum complete source/native error is1.0887763, with zero
+disagreement between its bounded reader and the independent existing sampler.
+The ordinary native25 body player then passed the same five poses at animation
+speed0.25, exact integer endpoints and finite-END holding, also max1.0887763.
+Both actual jobs finished in4.3 seconds. The previous16.1857 error is preserved
+as the rejected linear witness, not reinterpreted as a passing source study.
+
+The executed helpers are `cubic_interval.py`, `witness_cubic_interval.py` and
+`probe_cubic_interval.py`; the frozen fractional `godzilla/motion_samples.py`
+is exercised here as an independent reader, without claiming full Godzilla
+surface acceptance. No installed BIN, rig, source pose, shared codec or bound
+changes. The next separate helper must fit all seven new clips and remeasure
+all879 quarters before foot planting, owned hurtboxes, full movies and native
+integration. The one-interval proof does not qualify the whole attack group.
