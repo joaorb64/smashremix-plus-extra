@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November 28, 15:38 UTC: Sub129 retry is ACTIVE, capture
+`artifacts/subzero/builds/20261128-152546-497080`. Detached monitor26972
+retains public wrapper26284's process handle; wrapper owns the sole heavy
+lease (helper19968), without nesting. Launch readinessV5f95ad528 pins the
+corrected compact95 map and all111 current helpers, including bounded
+Specials test60159083. Base40 data checks passed (113 discovered,73 native
+skips reserved for later execution), menu6 passed78.475s and UI4 passed25.717s.
+Assembly completed15:34:47UTC; focused native checks are now running. This
+is not a fresh129 qualification or a wrapper-exit claim. Keep95/111 frozen
+until actual completion. Both workers are live: worker1 Rodman/Cu/Gyarados
+light preparation; worker2 Mises/Godzilla/Achilles and Sub final-review
+readiness. All other heavy jobs remain queued behind this public build.
+
 November 28, 15:24 UTC: first fresh Sub129 public run CLOSED exit1, observed
 15:14:28 by detached monitor; capture150932-730783 stopped source discovery
 before append/assembly/ROM. Its legacy specials test still expected54 clips

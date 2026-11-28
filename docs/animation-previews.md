@@ -88,8 +88,12 @@ poses and all68 RAW/decoded boards, with explicit review ownership. The
 loss loop also has an eight-cycle study. Two loop EOF labels duplicate their
 initial poses;674 timed samples is not a count of distinct geometry. The
 connected blue741 body has distinct closed-fist gestures and planted boots.
-These remain uninstalled studies pending actual native playback and fresh
-compiled File/menu qualification; the qualified87 fighter remains unchanged.
+These motions are installed in the matched compact95-input candidate, with
+all59 clips and the complete95 payload reproduced by canonical-only export.
+The earlier88-input fighter has120 offline checks; the new menu candidate's
+full129 public retry is running. The prospective native menu study passes,
+but fresh compiled File/menu qualification, GPU and gameplay acceptance
+remain pending.
 
 Classic Mundo's original quiet menu acting has reviewed packed previews for
 [victory1](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-1-native.gif),
