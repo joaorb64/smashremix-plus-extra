@@ -92,10 +92,10 @@ initial poses;674 timed samples is not a count of distinct geometry. The
 connected blue741 body has distinct closed-fist gestures and planted boots.
 These motions are installed in the matched compact95-input candidate, with
 all59 clips and the complete95 payload reproduced by canonical-only export.
-The earlier88-input fighter has120 offline checks; the new menu candidate's
-full129 public retry is running. The prospective native menu study passes,
-but fresh compiled File/menu qualification, GPU and gameplay acceptance
-remain pending.
+Fresh152546 now passes all129 distinct checks (50data/79native),62 resources/
+65 bindings, all695 menu body clocks, native UI72/NULL2,98-fighter13648-byte
+heaps and Freeze/boot. Public wrapper exit0 is observed; qualification2f9bd803
+reconciles the complete95/111 frozen inputs. GPU and gameplay remain pending.
 
 Classic Mundo's original quiet menu acting has reviewed packed previews for
 [victory1](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-1-native.gif),

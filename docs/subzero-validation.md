@@ -1,5 +1,33 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Original menus qualified offline — November 28
+
+Capture `artifacts/subzero/builds/20261128-152546-497080` completes the standard
+public build with129 distinct checks:50 data and79 native, preserving every
+predecessor120 named case. The observed wrapper26284 exit is0 at16:22:32UTC;
+the single heavy job completes3406.2s. All62 resources/65 bindings,59 native
+clips,32 original body tiles, fresh native stock72/NULL2 and695 complete menu
+body-clock observations pass. The98-fighter native scan and real allocation
+requests yield13648 bytes for both motion and menu heaps. Freeze and boot pass.
+Fighter `0x4D`, ROM SHA256
+`aa8d14faf262738df3715603cf3c84d2204a9534171b8195ba2add76ccea2aec`,
+CIC-6103 CRC `FF5B64B8/DE84F83F`.
+
+Independent read-only qualification `menu95-qualification.json` SHA2f9bd803
+reconciles all111 current/archived helpers, the compact95 first/current/repeat/
+capture payloads, all54 old clips and original/expanded backups. A separate
+Git batch review1750f8a9 confirms all95 tracked RAW blobs match too. The first
+public source-discovery failure and its logs remain archived; the bounded
+Specials count adapter retained all original guards and the retry reused no
+partial case results. The first independent reviewer assumed a capture path
+where taunt stores a six-field identity dictionary. V2 verifies that complete
+dictionary exactly; neither the build nor its logs/source/helpers were changed
+or replayed. The original V1 reviewer remains preserved.
+
+All reviewed menu movies and source59 remain editable. Actual GPU, menu-screen
+presentation, entrance and user-run gameplay remain unverified; the earlier
+qualified88 UI pass below is retained as history.
+
 ## Source-head portrait/stock pass qualified offline
 
 The UI-only V4 installation and canonical-only repeat pass71.1s. Actual receipt

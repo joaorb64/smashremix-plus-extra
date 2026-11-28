@@ -172,7 +172,14 @@ may proceed in parallel while heavy programs take turns.
   ROMc4738b3d/fighter4D/CRCFF5BF8EA-736EF75F; qualificationa0e21be5 preserves
   the original failed UI setup/publicexit1 and the bounded same-ROM native3
   retry separately. All five-way88 RAW inputs match; all54 clips remain exact.
-  Menus and entrance passes continue; gameplay remains manual.
+  The five original menu clips are now installed as a compact95-input matched
+  set/source59/native59. Canonical-only first/repeat/current/capture/Git RAW
+  reproduction passes. Fresh152546 completes all129 distinct checks
+  (50data/79native),62resources/65bindings,32tiles, native UI72/NULL2,
+  all695 menu body clocks,98-fighter13648-byte heaps and Freeze/boot. Public
+  wrapper exit0 is observed; ROMaa8d14fa/fighter4D/CRCFF5B64B8-DE84F83F,
+  qualification2f9bd803. The first source-discovery failure is preserved;
+  no partial cases are reused. Entrance and manual gameplay remain pending.
 
 ### Dr. Mundo
 

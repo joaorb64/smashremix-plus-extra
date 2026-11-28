@@ -16,6 +16,27 @@
 
 ## Active handoff
 
+November 28, 16:26 UTC: Sub compact95 menus are QUALIFIED offline. Public
+wrapper26284 actual exit0 at16:22:32UTC/helper0 in3406.2s. Fresh129=50data+
+79native/old120 preserved,62resources/65bindings/59clips/32tiles, UI72/NULL2,
+full695menu clocks,98-fighter13648-byte heaps and Freeze/boot pass. ROMaa8d14fa,
+fighter4D, CRCFF5B64B8-DE84F83F. Read-only qualification2f9bd803 and independent
+Git95 review1750f8a9 reconcile all95 current/first/repeat/capture/Git RAW and
+all111 helpers. V1 reviewer's Path(dict) metadata error is preserved; V2
+4572a458 verifies taunt's exact six-field identity dictionary. No build/test
+replay or executed-source/log change. Entrance/GPU/gameplay remain pending.
+
+Heavy lane immediately continued: Godzilla normal600 emitterad97 failed1.0s
+on its inline-opaque material assumption, output `cache-context-emitted-v1`.
+Executed helper and failure are archived under `root-emitted600-job-v1`;
+worker2 is diagnosing actual material state for a separate V2. Zangief packed
+full135 side render is ACTIVE in `root-punch-packed-side-job-v1`, PID31736,
+using frozen69c12844/source23d949/audit373c0b75 and all43 current files exact.
+Both workers remain active; no other heavy job runs. Next: Z front46/encoder/
+full movie review, queued Mises/Rodman/Cu/Achilles/Gya/Dnite actual jobs and
+Mundo fresh142 public retry. T. rex finite33 source feasibilityd4fd348b is ready
+but unexecuted, retaining the original43 rig/all five guns and explicit merges.
+
 November 28, 16:14 UTC: Zangief's read-only fresh43 punch integration inspection
 passed1.13s, proofca0bf8f0/helper161329dc. Root checked all43 current payloads,
 all six new source BINs, six actual native rows/eight selectors and the genuine
