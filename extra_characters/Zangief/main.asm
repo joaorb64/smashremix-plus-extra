@@ -30,3 +30,15 @@ OS.patch_end()
 Character.table_patch_start(air_usp, Character.id.ZANGIEF, 4)
 dw ZangiefLariat.air_
 OS.patch_end()
+// Owned original crouch and five wrestling tilts.
+include "./tilt_data.asm"
+Character.edit_action_parameters(ZANGIEF, 0x1C, File.ZANGIEF_ANIM_CROUCH_DOWN, -1, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0x1D, File.ZANGIEF_ANIM_CROUCH_WAIT, -1, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0x1E, File.ZANGIEF_ANIM_CROUCH_UP, -1, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC1, File.ZANGIEF_ANIM_TILT_F_HIGH, ZangiefGroundKitData.tilt_f_high, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC2, File.ZANGIEF_ANIM_TILT_F_HIGH, ZangiefGroundKitData.tilt_f_high, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC3, File.ZANGIEF_ANIM_TILT_F, ZangiefGroundKitData.tilt_f, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC4, File.ZANGIEF_ANIM_TILT_F_LOW, ZangiefGroundKitData.tilt_f_low, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC5, File.ZANGIEF_ANIM_TILT_F_LOW, ZangiefGroundKitData.tilt_f_low, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC7, File.ZANGIEF_ANIM_TILT_U, ZangiefGroundKitData.tilt_u, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xC9, File.ZANGIEF_ANIM_TILT_D, ZangiefGroundKitData.tilt_d, 0x1)

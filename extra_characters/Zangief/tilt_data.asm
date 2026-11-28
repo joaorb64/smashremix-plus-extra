@@ -1,0 +1,40 @@
+// Generated original wrestling tilts; preserved native callbacks.
+// Reversible first-pass damage/KB; original source hand surfaces.
+scope ZangiefGroundKitData {
+    tilt_f_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(9)
+    Moveset.HITBOX(16,0,0,22,-2,-7,46,1,1,10,0,0,1,35,0,75,65,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    tilt_f:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(9)
+    Moveset.HITBOX(16,0,0,22,-2,-7,46,1,1,10,0,0,1,35,0,75,45,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    tilt_f_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(9)
+    Moveset.HITBOX(16,0,0,22,-2,-7,46,1,1,10,0,0,1,35,0,75,30,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    tilt_u:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(12)
+    Moveset.HITBOX(10,0,0,22,-3,5,46,1,1,12,0,0,1,40,0,80,85,0,1)
+    Moveset.HITBOX(16,1,0,22,-2,-7,46,1,1,12,0,0,1,40,0,80,85,0,1)
+    Moveset.WAIT(6)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    tilt_d:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(9)
+    Moveset.HITBOX(16,0,0,22,-2,-7,46,1,1,9,0,0,1,30,0,75,35,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}

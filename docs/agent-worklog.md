@@ -16,6 +16,25 @@
 
 ## Active handoff
 
+November28,08:11UTC: Z43 matchedinstall PASS3.1s after all7 original data
+intents PASS1.727s, including8 rehashed source/physical corruption variants;
+complete33 backup exact. First canonical subset-export PASS13.4s; then complete
+canonical43 repeat PASS13.7s, exports080757-971566/package equals first/current
+all43 RAW. Source-only receiptb6d902ca; fresh compiled native6+old13 pending.
+Cú source134 PASS38.8s/packed134 PASS122.5s/front28 PASS14.8s/encoder8 PASS8.6s.
+Root personally viewed all16 full RAW+decoded boards (268RAW/262decoded) plus
+all28frontcontacts, accepted to prepare nativeintegration; reviewe1577a79.
+No compiled prop/reflector/contact or live acceptance. Worker1 owns integration.
+Gyarados full16originalsoft/derivedrigid5598-face views PASS20.1s; root personally
+viewed all16, review9eb172e6 permits bounded source-derived runtime work, not
+native fit. Original62/40/skin/pixels intact; provisional33/texture/cache pending.
+GodzV4 entire156 bank PASS120.5s, bbd89be3; all original control/helper/File0
+and two-cycle guards pass; quarter surfaces/Actions/material/model still pending.
+Dragonite textureplanner FAIL2.0s actual globalST signed16 bound, retaineda191
+helper/output; worker2 diagnoses original UV/bias before narrowing next attempt.
+Soleheavy Achilles722 source audit PID29324/root-audit722-job-v1. Both workers
+active; short Mises/source jobs and scoped Rodman34/Z26 builds remain next.
+
 November28,08:02UTC: Sub compact95 checkpointcba38fd preserves all95 and39
 scoped helper Git blobs RAW; all111 local/archive inputs stay exact. Fresh129
 compact readiness43f749e7 pins checkpoint/current95/receipt50f2; held, public

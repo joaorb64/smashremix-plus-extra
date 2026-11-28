@@ -27,6 +27,8 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def install(staged,package):
+    if (package/'ground-kit-source.json').exists():
+        raise ValueError('Owned ground-kit layer requires its canonical seventeen-Action routine export; never install an old nine-clip subset')
     report=json.loads((staged/'report.json').read_text())
     if set(report['files'])!=set(OUTPUTS):raise ValueError('Incomplete Zangief export set')
     for name,record in report['files'].items():
@@ -59,6 +61,57 @@ def install(staged,package):
     return report
 
 
+def export_current_ground_kit(args):
+    """Read-only canonical reexport before any predecessor profile/req writes."""
+    from scripts.zangief.ground_kit_contract import guard,inventory,record,encode,source_bindings,main_source,commands,manifest
+    if args.author_signatures or args.source_candidate or args.geometry_evidence or args.create_if_missing:
+        raise ValueError('Current owned ground-kit routine export uses only its canonical reviewed saved source')
+    proof,_=guard(PACKAGE);before=inventory(PACKAGE)
+    source=PACKAGE/'zangief.blend';source_hash=digest(source)
+    _,native_main,native_model=read_donor(args.rom)
+    run=ROOT/'artifacts/zangief/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
+    donor=run/'donor';donor.mkdir(parents=True)
+    (donor/'main.bin').write_bytes(native_main);(donor/'character.bin').write_bytes(native_model)
+    staged=run/'staged'
+    command=[str(args.blender),'--background','--threads','2',str(source),'--python-exit-code','1',
+             '--python',str(ROOT/'scripts/zangief/export_ground_kit.py'),'--','--donor-dir',str(donor),
+             '--output',str(staged)]
+    flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
+    with (run/'export.stdout.log').open('w') as out,(run/'export.stderr.log').open('w') as err:
+        subprocess.run(command,cwd=ROOT,check=True,timeout=args.timeout,stdout=out,stderr=err,creationflags=flags)
+    report=json.loads((staged/'report.json').read_bytes())
+    if not report['pass_all'] or report['source_sha256']!=proof['source_sha256'] or report['native_clips']!=17:
+        raise ValueError('Complete seventeen-clip current layer reexport required')
+    for name,expected in report['files'].items():
+        if record(name,(staged/name).read_bytes())!=expected or digest(staged/name)!=before[name]:
+            raise ValueError('Current saved-source routine export changed matched native input: '+name)
+    if digest(source)!=source_hash or inventory(PACKAGE)!=before:
+        raise ValueError('Canonical routine export changed authored source or physical43')
+    guard(PACKAGE)
+    complete=run/'package';shutil.copytree(PACKAGE,complete)
+    for name in report['files']:
+        target=complete/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(staged/name,target)
+    # Recreate the whole matched layer from canonical embedded provenance and
+    # actual source outputs, rather than presenting the export subset as43.
+    (complete/'ground-kit-source.json').write_bytes(encode(proof))
+    (complete/'animation_sources.json').write_bytes(source_bindings(proof))
+    (complete/'main.asm').write_bytes(main_source(proof))
+    (complete/'tilt_data.asm').write_bytes(commands(proof))
+    (complete/'export-manifest.json').write_bytes(encode(manifest(complete,proof)))
+    guard(complete);matched=inventory(complete)
+    if matched!=before or inventory(PACKAGE)!=before:
+        raise ValueError('Complete canonical43 stage must reproduce every physical RAW input')
+    stage_report=dict(pass_all=True,installed=False,routine_canonical_only=True,stage=str(complete),source_export=str(staged),
+        source_sha256=source_hash,source_actions=17,native_clips=17,physical_inputs=43,
+        all43_RAW_exact=True,source_reexport_report_sha256=digest(staged/'report.json'),
+        source_proof_RAW_sha256=digest(complete/'ground-kit-source.json'),
+        files={n:dict(sha256=h,bytes=(complete/n).stat().st_size)for n,h in matched.items()},live_gameplay_verified=False)
+    (run/'complete-stage-report.json').write_bytes(encode(stage_report))
+    print(json.dumps(dict(character='Zangief',source_blend_sha256=source_hash,logs=str(run),staged=str(complete),source_export=str(staged),
+        canonical_inputs=43,source_actions=17,native_clips=17,all43_RAW_unchanged=True,
+        installed=False,status='owned_ground_kit_canonical_reexport_exact_gameplay_unverified')))
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
@@ -73,6 +126,9 @@ def main():
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
+    if (PACKAGE/'ground-kit-source.json').exists():
+        export_current_ground_kit(args)
+        return
     if args.geometry_evidence and not args.source_candidate:raise ValueError('Geometry evidence requires an explicit source candidate')
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)

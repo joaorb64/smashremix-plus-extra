@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -49,7 +50,15 @@ class ZangiefExportTests(unittest.TestCase):
 
     def test_authored_source_and_complete_output_set_match_manifest(self):
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
-        self.assertEqual(set(report['files']),set(OUTPUTS))
+        expected=set(OUTPUTS)
+        if (PACKAGE/'ground-kit-source.json').is_file():
+            from scripts.zangief.ground_kit_contract import guard,ADDITIONS
+            proof,matched=guard(PACKAGE)
+            self.assertEqual(report,matched)
+            self.assertEqual(len(proof['all17_Actions']),17)
+            self.assertEqual(len(proof['animations']),17)
+            expected|={'main.asm','animation_sources.json'}|ADDITIONS
+        self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()
             if name.endswith('.asm'):data=data.replace(b'\r\n',b'\n')
@@ -58,6 +67,30 @@ class ZangiefExportTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((PACKAGE/'zangief.blend').read_bytes()).hexdigest(),report['source_blend_sha256'])
         self.assertEqual(report['signature_spd_lariat'],'implemented_offline_runtime_unverified')
         self.assertEqual(report['model_source_kind'],'acquired CadNav mesh, reduced and fitted')
+        if (PACKAGE/'ground-kit-source.json').is_file():
+            from scripts.zangief.ground_kit_contract import encode,record
+            for name in ('character.bin','profile.json','animations/TILT_F.bin','main.asm','animation_sources.json'):
+                with self.subTest(rehashed_physical_input=name),tempfile.TemporaryDirectory() as temporary:
+                    copied=Path(temporary)/'package';shutil.copytree(PACKAGE,copied)
+                    path=copied/name
+                    self.assertTrue(path.is_file(),name)
+                    path.write_bytes(path.read_bytes()+b' ')
+                    forged=json.loads((copied/'export-manifest.json').read_bytes())
+                    forged['files'][name]=record(name,path.read_bytes())
+                    (copied/'export-manifest.json').write_bytes(encode(forged))
+                    with self.assertRaises(ValueError):guard(copied)
+            for field in ('all17_Actions','predecessor_export_manifest_RAW','accepted_full_tilt_review_RAW'):
+                with self.subTest(rehashed_source_proof=field),tempfile.TemporaryDirectory() as temporary:
+                    copied=Path(temporary)/'package';shutil.copytree(PACKAGE,copied)
+                    forged=json.loads((copied/'ground-kit-source.json').read_bytes())
+                    if field=='all17_Actions':
+                        key=next(iter(forged[field]));forged[field][key]='0'*64
+                    else:forged[field]+=' '
+                    (copied/'ground-kit-source.json').write_bytes(encode(forged))
+                    current=json.loads((copied/'export-manifest.json').read_bytes())
+                    current['files']['ground-kit-source.json']=record('ground-kit-source.json',(copied/'ground-kit-source.json').read_bytes())
+                    (copied/'export-manifest.json').write_bytes(encode(current))
+                    with self.assertRaises(ValueError):guard(copied)
 
     def test_native_contract_and_internal_chains_are_valid(self):
         profile=load_profile(PACKAGE/'profile.json')

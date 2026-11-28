@@ -1,5 +1,18 @@
 # Zangief signatures and acquired-mesh refinement
 
+Actual matched17-Action source export now passes13.5s and complete43-file
+staging passes0.7s. The executed compact source proof is pinned RAW as
+`b5e8a5b7` in `ground_kit_contract.guard`; rehashing its Action, review, predecessor
+or contact records cannot establish new authority. The original33-file history,
+selected acquired body/skins/profile and SPD/lariat remain explicit. Complete43
+installation passes3.1s with all seven original public data cases and eight
+rehashed negative variants passing. The first canonical repeat passes13.4s but
+emits an export subset; the corrected repeat passes13.7s and reproduces all43
+physical inputs at `artifacts/zangief/exports/20261128-080757-971566/package/`.
+Source-only receipt `b6d902ca` verifies that complete RAW equality. Fresh compiled
+qualification remains pending; the six punch source takes still wait for that
+actual qualified native ground43 baseline.
+
 The full V2 source/packed visual review is accepted for native ground-kit
 integration. Actual render stages pass45.8s/163.6s/42.7s and seal all367 RAW
 images in receiptb148f97d. Encoding passes10.9s, creating ten GIFs without extra
@@ -8,8 +21,9 @@ terminal holds. Both reviewers inspected all21 complete boards:166 source+
 Root acceptance is `tilt-source-v2/root-full-tilt-visual-review-v1.json`;
 independent worker review is `worker-full-tilt-review-v1.json`. Fixed boots,
 connected selected-source body, distinct palm paths and exact neutral/crouch
-joins pass this offline review. Current33 files stay untouched; matched native
-events/installation and fresh compiled contact/interrupt qualification follow.
+joins pass this offline review. The original33-file history stays immutable
+inside the installed43 layer; fresh compiled contact/interrupt qualification
+follows the source-only checkpoint above.
 
 The V2 fractional-source correction now passes the unchanged strict649 audit
 (87.1s): all7,139 regions/ten joins, total1.286331/motion1.168688, floor-1.317439,

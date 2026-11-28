@@ -3,14 +3,71 @@
     "action": "ZANGIEF_IDLE",
     "loop": true
   },
-  "SPD_START": {"action": "ZANGIEF_SPD_START", "loop": false},
-  "SPD_AIR_WHIFF": {"action": "ZANGIEF_SPD_AIR_WHIFF", "loop": false},
-  "SPD_HOLD": {"action": "ZANGIEF_SPD_HOLD", "loop": false},
-  "SPD_RECOVERY": {"action": "ZANGIEF_SPD_RECOVERY", "loop": false},
-  "LARIAT_GROUND": {"action": "ZANGIEF_LARIAT_GROUND", "loop": false},
-  "LARIAT_AIR": {"action": "ZANGIEF_LARIAT_AIR", "loop": false},
-  "FALL_SPECIAL": {"action": "ZANGIEF_FALL_SPECIAL", "loop": true},
-  "LANDING_SPECIAL": {"action": "ZANGIEF_LANDING_SPECIAL", "loop": false},
+  "SPD_START": {
+    "action": "ZANGIEF_SPD_START",
+    "loop": false
+  },
+  "SPD_AIR_WHIFF": {
+    "action": "ZANGIEF_SPD_AIR_WHIFF",
+    "loop": false
+  },
+  "SPD_HOLD": {
+    "action": "ZANGIEF_SPD_HOLD",
+    "loop": false
+  },
+  "SPD_RECOVERY": {
+    "action": "ZANGIEF_SPD_RECOVERY",
+    "loop": false
+  },
+  "LARIAT_GROUND": {
+    "action": "ZANGIEF_LARIAT_GROUND",
+    "loop": false
+  },
+  "LARIAT_AIR": {
+    "action": "ZANGIEF_LARIAT_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "ZANGIEF_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "ZANGIEF_LANDING_SPECIAL",
+    "loop": false
+  },
   "_status": "Original source idle preserved. Owned grounded native-capture SPD and rising lariat Smash adaptation are implemented offline; manual gameplay acceptance pending. Other combat remains inherited.",
-  "_source": "Acquired CadNav mesh/skins preserved; exact original game and ripper unverified. All signature curves are newly authored; no source-game motion imported."
+  "_source": "Acquired CadNav mesh/skins preserved; exact original game and ripper unverified. All signature curves are newly authored; no source-game motion imported.",
+  "CROUCH_DOWN": {
+    "action": "ZANGIEF_CROUCH_DOWN",
+    "loop": false
+  },
+  "CROUCH_WAIT": {
+    "action": "ZANGIEF_CROUCH_WAIT",
+    "loop": true
+  },
+  "CROUCH_UP": {
+    "action": "ZANGIEF_CROUCH_UP",
+    "loop": false
+  },
+  "TILT_F_HIGH": {
+    "action": "ZANGIEF_TILT_F_HIGH",
+    "loop": false
+  },
+  "TILT_F": {
+    "action": "ZANGIEF_TILT_F",
+    "loop": false
+  },
+  "TILT_F_LOW": {
+    "action": "ZANGIEF_TILT_F_LOW",
+    "loop": false
+  },
+  "TILT_U": {
+    "action": "ZANGIEF_TILT_U",
+    "loop": false
+  },
+  "TILT_D": {
+    "action": "ZANGIEF_TILT_D",
+    "loop": false
+  },
+  "_ground_kit_status": "Original owned crouch/five wrestling tilts; compiled qualification and manual gameplay acceptance tracked separately."
 }

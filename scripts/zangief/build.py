@@ -28,9 +28,18 @@ def main():
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,creationflags=flags,timeout=timeout)
         if result.returncode:raise RuntimeError(f'Zangief {name} failed; see {folder}')
     if not args.skip_export:step('export',[sys.executable,str(ROOT/'scripts/zangief_pipeline.py')])
+    package=ROOT/'extra_characters/Zangief';ground_kit=(package/'ground-kit-source.json').is_file()
+    if ground_kit:
+        from scripts.zangief.ground_kit_contract import guard,inventory
+        guard(package);source_inputs=inventory(package)
+        shutil.copytree(package,folder/'source-inputs')
     step('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_zangief*.py'])
     step('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','Zangief'])
     step('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])
+    if ground_kit:
+        if inventory(package)!=source_inputs:raise ValueError('Owned matched43 changed during scoped build')
+        shutil.copyfile(ROOT/'src/File.asm',folder/'File.asm')
+        shutil.copytree(ROOT/'build/extra_characters/Zangief',folder/'package')
     for source,name in ((ROOT/'ssb64asm_extra.z64','Zangief-spd-lariat.z64'),(ROOT/'output.log','output.log'),(ROOT/'logfile.log','symbols.log')):
         if datetime.fromtimestamp(source.stat().st_mtime,timezone.utc)<started:raise RuntimeError('Stale Zangief output: '+str(source))
         shutil.copyfile(source,folder/name)
@@ -41,8 +50,16 @@ def main():
         finished_utc=datetime.now(timezone.utc).isoformat(),status='spd_lariat_compiled_callbacks_pending',
         signature_spd_lariat='implemented_offline_runtime_unverified',live_gameplay_verified=False,
         source_manifest_sha256=digest(ROOT/'extra_characters/Zangief/export-manifest.json'))
+    if ground_kit:
+        result.update(ground_kit_source_sha256=digest(package/'ground-kit-source.json'),
+            file_definitions_sha256=digest(folder/'File.asm'),matched43_RAW=source_inputs,
+            owned_ground_kit='compiled_focused_native_qualification_pending')
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     step('callbacks',[sys.executable,str(ROOT/'tests/test_zangief_signatures.py'),'--rom',result['rom'],'--symbols',result['symbols']],180)
+    if ground_kit:
+        step('ground-kit-native',[sys.executable,str(ROOT/'scripts/zangief/ground_kit_native_checks.py'),
+            '--capture',str(folder),'--output',str(folder/'ground-kit-native')],600)
+        result['owned_ground_kit']='focused_native6_passed_manual_gameplay_unverified'
     step('boot',[sys.executable,str(ROOT/'scripts/zangief/check_build.py'),'--capture',str(folder)],180)
     result['status']='spd_lariat_build_and_compiled_callbacks_passed_gameplay_unverified';result['compiled_callback_checks']='passed'
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n')

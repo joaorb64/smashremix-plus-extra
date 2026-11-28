@@ -1,9 +1,9 @@
 {
   "character": "Zangief",
-  "status": "native_spd_lariat_offline_export_gameplay_unverified",
+  "status": "owned_ground_kit_offline_export_gameplay_unverified",
   "model_source_kind": "acquired CadNav mesh, reduced and fitted",
   "signature_spd_lariat": "implemented_offline_runtime_unverified",
-  "source_blend_sha256": "764fe856e1a5d1fd595a97570c2bc615b049162cbcfcbb1dca54bd72e1d88b5c",
+  "source_blend_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
   "model": {
     "triangles": 4093,
     "joints_with_geometry": [
@@ -359,6 +359,62 @@
         "maximum_local_translation_error_runtime_units": 0.125
       },
       "markers": []
+    },
+    "CROUCH_DOWN": {
+      "action": "ZANGIEF_CROUCH_DOWN",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "2f951f471bcbbca8977cb87f411d0cff54b243f25715a28240b1d8d3d2debf56",
+      "loop": false,
+      "duration_ticks": 8
+    },
+    "CROUCH_WAIT": {
+      "action": "ZANGIEF_CROUCH_WAIT",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "33c5b8c654b7fa1c1e123eeef0d5437dd2592ed39cba3b111e84823d4542c396",
+      "loop": true,
+      "duration_ticks": 160
+    },
+    "CROUCH_UP": {
+      "action": "ZANGIEF_CROUCH_UP",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "5c51271a7db350482fd82caad5d049e7ff033ed4c48750a5ae587ac486d524a7",
+      "loop": false,
+      "duration_ticks": 10
+    },
+    "TILT_F_HIGH": {
+      "action": "ZANGIEF_TILT_F_HIGH",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "2d7dee1bca1ca2daea67784405736eb3f6404f132fdb9134887183ed73a5bc05",
+      "loop": false,
+      "duration_ticks": 30
+    },
+    "TILT_F": {
+      "action": "ZANGIEF_TILT_F",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "799b264be87081a14030ea88afd53e7602207321b97f27dc5de22cbe8dfb9aee",
+      "loop": false,
+      "duration_ticks": 30
+    },
+    "TILT_F_LOW": {
+      "action": "ZANGIEF_TILT_F_LOW",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "7f1ec3e531dda77c71afc71e53c6210dc0aa3d0ef095ac721fb01b1d9718a25c",
+      "loop": false,
+      "duration_ticks": 30
+    },
+    "TILT_U": {
+      "action": "ZANGIEF_TILT_U",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "44fd06a538e497c80feeb6c14f7c4d8e58c9040f20bd527c5b1124001c768f19",
+      "loop": false,
+      "duration_ticks": 40
+    },
+    "TILT_D": {
+      "action": "ZANGIEF_TILT_D",
+      "source_sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e",
+      "native_sha256": "65a6ca3e838e2f0791f9d301e8e3d6ed8282e228c63ce5307efdb2b82744b785",
+      "loop": false,
+      "duration_ticks": 31
     }
   },
   "pose_coverage": {
@@ -3643,8 +3699,65 @@
       "sha256": "3604e44afa41364e11af789fcb899ac7fd906586fba5d89ebcfdeadcdb721829"
     },
     "zangief.blend": {
-      "bytes": 473485,
-      "sha256": "764fe856e1a5d1fd595a97570c2bc615b049162cbcfcbb1dca54bd72e1d88b5c"
+      "bytes": 582880,
+      "sha256": "e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e"
+    },
+    "animation_sources.json": {
+      "bytes": 1826,
+      "sha256": "32ece15d83c9eb632fe7c3d885fc507bed796377364294f8f3f9a574db1a63e0"
+    },
+    "animations/CROUCH_DOWN.bin": {
+      "bytes": 1440,
+      "sha256": "2f951f471bcbbca8977cb87f411d0cff54b243f25715a28240b1d8d3d2debf56"
+    },
+    "animations/CROUCH_UP.bin": {
+      "bytes": 1556,
+      "sha256": "5c51271a7db350482fd82caad5d049e7ff033ed4c48750a5ae587ac486d524a7"
+    },
+    "animations/CROUCH_WAIT.bin": {
+      "bytes": 1028,
+      "sha256": "33c5b8c654b7fa1c1e123eeef0d5437dd2592ed39cba3b111e84823d4542c396"
+    },
+    "animations/TILT_D.bin": {
+      "bytes": 1348,
+      "sha256": "65a6ca3e838e2f0791f9d301e8e3d6ed8282e228c63ce5307efdb2b82744b785"
+    },
+    "animations/TILT_F.bin": {
+      "bytes": 1356,
+      "sha256": "799b264be87081a14030ea88afd53e7602207321b97f27dc5de22cbe8dfb9aee"
+    },
+    "animations/TILT_F_HIGH.bin": {
+      "bytes": 1356,
+      "sha256": "2d7dee1bca1ca2daea67784405736eb3f6404f132fdb9134887183ed73a5bc05"
+    },
+    "animations/TILT_F_LOW.bin": {
+      "bytes": 1356,
+      "sha256": "7f1ec3e531dda77c71afc71e53c6210dc0aa3d0ef095ac721fb01b1d9718a25c"
+    },
+    "animations/TILT_U.bin": {
+      "bytes": 2104,
+      "sha256": "44fd06a538e497c80feeb6c14f7c4d8e58c9040f20bd527c5b1124001c768f19"
+    },
+    "ground-kit-source.json": {
+      "bytes": 272295,
+      "sha256": "b5e8a5b7acfba22210308462bcd4ac35bd12f8b8d7ed3643db6a3bcf772442e3"
+    },
+    "main.asm": {
+      "bytes": 3552,
+      "sha256": "fe781413803d866cd9a14eb209945fa990a8f05e79d35c4e6dbd34569c392956"
+    },
+    "tilt_data.asm": {
+      "bytes": 1195,
+      "sha256": "453ad49d4548c291ce933ae2ac19f8cf44a53d876e1647e6e299896f9f84b7e0"
     }
+  },
+  "ground_kit": {
+    "source": "ground-kit-source.json",
+    "source_actions": 17,
+    "owned_bindings": 19,
+    "strict_tilt_audit_sha256": "a5cf0140bffdd8f999d035eb4fb9c984119b9f272f50c67e473a2d7b43a9eb54",
+    "strict_crouch_audit_sha256": "f2895ea51b969becabfa091fadbf57bb9d16aaa43b2431133216060585cdbcbf",
+    "native_qualification_tracked_separately": true,
+    "live_gameplay_verified": false
   }
 }
