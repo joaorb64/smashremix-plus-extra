@@ -47,16 +47,36 @@ All360 animated hand/facing/Size matrices test11,520 actual source/packed head
 points,7,560 measured behind-head shaft misses and360 native swept crossings.
 Six actual native reflector-stat/NONE-direction records include ordinary12/24
 damage and overload25. This proves the reflected-hit record/direction and its
-survival through action cleanup; projectile-manager owner transfer/lifetime is
-still pending. The first failed V1 and exact executed helper remain preserved;
+survival through action cleanup; the later manager/overload proof below now
+extends this bounded evidence. The first failed V1 and exact executed helper remain preserved;
 V2 only maps the witnessed64-byte resident syVectorMag3D routine, with native
 sqrtf and no collision/vector trap or bound change.
 
-Physical playback/parser/world-point/Size/shared victim bookkeeping,
-nonreflectable dispatch, native overload status and fresh compiled resources
-remain separate gates before installation. New runtime/move helpers remain
-bounded prospective evidence; there is no new compiled fighter, GPU or
-gameplay acceptance.
+Actual physical V3 now passes315.3s, receipt`ec9cf17a` and independent review
+`9b7e622c`:804 body frames,126 world contact records,96 parsed hitbox records,
+24 shared-group bookkeeping records and24 finite ends. Native25-body TRS error
+is0. Actual head/shaft spheres cover the measured world points; maximum shaft
+outside is−2.410891. All hitboxes use group0/joint16/ordinary element0 and the
+real owned hand pointer. Native Size coefficients0.69921875/1.296875 produce
+source12/8→8/6 at Size0.5,12/8 at1 and16/10 at2. The first two fixture failures
+remain preserved; source tuning, native code and contact bounds are unchanged.
+
+Actual reflection routes V5 now passes2.3s, receipt`7d71fa23`:48 native
+broad-phase/can-reflect phase controls,12 native manager transfers and four
+native frame-parameter overload controls. Real manager transfer clears the
+transient reflector, copies owner roles, applies native reflected damage22,
+sets NONE direction to25×facing and preserves finite lifetime17→16 through
+action cleanup. Damage24 has no recoil;25 executes real ShieldBreak status158,
+native point transform/SetAir/body path and owned cleanup in both facings.
+Only original AV devices are supplied: the audio submission verifies actual
+caller801494F4/return801494FC and original sound0F, recording exactly one call
+per overload and none at24. It makes no audio-output claim. All failed V1–V4
+results and executed helpers remain preserved, and canonical35 is unchanged.
+
+Full fighter victim collision/damage/knockback and fresh matched42 compiled
+File/constructor/resources/heap/boot remain gates for native qualification. New
+runtime/move helpers are bounded prospective evidence; there is no new
+compiled fighter, GPU or gameplay acceptance.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and

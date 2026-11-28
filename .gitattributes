@@ -336,3 +336,5 @@ scripts/mises/cubic_interval.py text eol=lf
 scripts/mises/witness_cubic_interval.py text eol=lf
 scripts/mises/probe_cubic_interval.py text eol=lf
 scripts/godzilla/motion_samples.py -text whitespace=cr-at-eol
+scripts/cu_chulainn/probe_hurley_physical.py -text whitespace=cr-at-eol
+scripts/cu_chulainn/probe_hurley_reflection_routes.py -text whitespace=cr-at-eol
