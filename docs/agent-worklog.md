@@ -16,6 +16,19 @@
 
 ## Active handoff
 
+November28,07:52UTC: Rodman matched63 checkpoint48ed5a9 plus0509f0b pins all63
+Git index blobs to the actual first/current/repeat RAW bytes (six inherited
+CRLF text files required exact-byte follow-up). Public fresh34 remains next.
+Sub compact95 actualstage PASS46.8s,6physical controls PASS81.456s and4UI
+PASS29.012s, reviewed matchedinstall PASS5.2s. Canonical now compact95;
+canonical-only repeat soleheavy PID39900/root-compact95-repeat-job-v1.
+GyaradosV4 actualsource recovery PASS4.3s: original62bones/40weighted/
+2940verts/5598faces preserved, separate33-joint study92dc295b. Native compatibility
+is unaccepted; source/fitted front/side previews and cache/texture planning next.
+Cú static acceptance root8cb2ad10 is only permission to run524/fullmovies;
+no full-motion/native integration acceptance. GodzV3bank and other ready jobs
+continue after this short repeat; both workers remain active.
+
 November28,07:48UTC: Rodman V9 full8 movies/16 RAW+decoded boards personally
 reviewed by root; source188/packed188 and actualdecoded374 observations pass.
 Root reviewf390bf84 accepts this photographic first pass, no live/user final

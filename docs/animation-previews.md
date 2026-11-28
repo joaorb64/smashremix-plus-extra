@@ -21,17 +21,20 @@ use ordinary terminal samples, without an added hold. Sourcee416613b retains
 old12 Actions/all5 new BINs and passes unchanged649-quarter geometry. These
 remain uninstalled pending matched source/export and compiled contact checks.
 
-Rodman's revised original-photo body has new
-[pass](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_pass_ground-three-quarter.gif)
-and [dunk](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_dunk_ground-three-quarter.gif)
-source movies. Root reviewed all35+43 RAW frames and their actual decoded frames
-across four boards. The shoulder/neck correction, original green-haired head,
-white/red uniform and source skin shading are ready for actual packed review.
-Held-ball visibility follows the existing release12/pass and20/dunk markers;
-engine-owned movement and flying projectiles are not drawn. Both movies use the
-60Hz timeline with one ordinary terminal sample and no artificial pause. All13
-Actions/12 clips/current62 inputs remain exact. The actual native model export
-also passes; geometry/sole/contact checks and packed movies precede installation.
+Rodman's installed photographic V9 body has reviewed packed movies for
+[idle](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_idle-native-three-quarter.gif),
+[pass](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_pass_ground-native-three-quarter.gif),
+[dunk](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_dunk_ground-native-three-quarter.gif)
+and [landing](../artifacts/rodman/visual-correction-20261128/source-v9/encoded-full-v1/rodman_landing_special-native-three-quarter.gif).
+Root and worker reviewed all16 source/packed RAW and actual decoded boards:
+188+188 RAW labels and374 decoded frames. These retain original green hair,
+white/red photographic uniform, connected shoulders and the grounded sole
+correction. The unchanged1780-quarter gate passes; all63 installed files
+reproduce from the saved21-Action scene. Release12/pass and20/dunk visibility
+remain exact. Engine world movement/projectile flight is not drawn. Finite
+clips have an ordinary terminal sample, without an added pause; the duplicate
+idle loop endpoint is omitted from timed playback. Fresh compiled qualification
+and user likeness/gameplay review remain pending.
 
 Zangief's revised owned crouch has reviewed packed movies for
 [down](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-down-native.gif),

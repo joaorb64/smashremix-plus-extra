@@ -36,12 +36,12 @@ review `8affe762` retain their actual board hashes and first-pass/manual limits.
 
 ## Original assets acquired and inspected
 
-The current package's head images originate in Hangtime, but the body is newly
+Before correction, the package's head images originated in Hangtime, but its body was newly
 authored geometry with flat materials and newly drawn red jersey lettering.
 The inspected `artifacts/rodman/preview/first-pass.png` shows disconnected
 shoulders, straight narrow limbs, a boxy torso, prominent flat jersey panels
 and a stretched head projection. A genuine head image alone does not make the
-body match the photographed reference. The current visual is not accepted.
+body match the photographed reference. That earlier visual was rejected.
 
 The pinned [original arcade source archive](https://github.com/historicalsource/nba-hangtime/tree/7748fbae7bd695bc2316f48f08a3e2b848842850)
 provides usable original body art, without first reverse engineering the N64
