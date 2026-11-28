@@ -423,3 +423,5 @@ scripts/mises/review_full40_movies.py text eol=lf
 scripts/godzilla/constructor_fixture_v3.py -text whitespace=cr-at-eol
 scripts/godzilla/probe_native_constructor_v3.py -text whitespace=cr-at-eol
 scripts/godzilla/native_bank_fixture.py text eol=lf
+scripts/mises/normal_layer.py text eol=lf
+scripts/mises/normal_package_v2.py text eol=lf
