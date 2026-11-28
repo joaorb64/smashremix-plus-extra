@@ -228,3 +228,34 @@ establish successful selection, spawn or combat.
 - Assess portrait/stock readability and record likeness/posture refinements.
 - Choose original custom attacks, taunts and acting before implementing their
   mechanics; the current kit remains a compatibility placeholder.
+
+## Uninstalled normal-attack and crouch studies, November 28
+
+Seven original book-based normal studies were authored in a separate source
+copy, preserving all seven installed Actions/BINs and all27 physical package
+files. The new14-Action source passed save/reload and an integer packed
+boot/book audit. That result did not establish fractional source agreement.
+The strict879-quarter check actually failed: integer geometry error peaks at
+1.605 native units, while fractional error reaches16.186. No attack is installed.
+
+A seven-pose diagnostic verifies the actual1249-face rigid mapping and native
+attribute/joint/axis/Size contract. At UpTilt7.5, source FK error is0.000183,
+codec interpolation error15.8054 and vertex rounding0.8004; the complete error
+is16.1857. Forearm/hand rotation interpolation is the dominant cause. The old
+Idle also has a real head hurtbox gap41.1027 after Size1.05, while individual
+new poses introduce additional per-vertex gaps. These are separate findings;
+an unchanged global maximum cannot conceal newly uncovered vertices.
+
+The next bounded study fits character-local native CUBIC tracks against the
+actual fractional source, beginning with UpTilt7→8. Shared codec, old linear
+exports and all frozen references remain unchanged. Foot planting and owned
+source-derived hurtboxes require their own reviewed refinement afterward.
+
+Separately, owned crouch sourceV3 passed in11.7 seconds with17 Actions,
+all14 prior references exact and five decoded transition joins at zero.
+Its measured-vector leg solver handles the actual off-axis shin/ankle link;
+maximum source foot error2.55e-7 meets the unchanged2e-5 bound. This source
+result still needs the387-quarter geometry audit and full source/native movies.
+DownTilt's Idle→CrouchWait recovery mismatch remains withheld. Evidence lives
+under `artifacts/mises/attacks-20261128` and `crouch-20261128`; the canonical
+nine registered resources and27 physical files remain unchanged.

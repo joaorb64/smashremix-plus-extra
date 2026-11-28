@@ -50,12 +50,12 @@ def audit(folder):
     baseline={s:float(transform(points[s],idle[j])[:,1].min()*default) for s,j in feet.items()};ground={};book={};radius=report['actual_book']['hitbox_radius']
     for slot,entry in report['animation_reports'].items():
         path=folder/'animations'/f'{slot}.bin';tracks=decode_tracks(path.read_bytes(),26);rows=[];coverage=[]
-        if slot in ('NSP_GROUND','NSP_AIR','LANDING_SPECIAL','USP_GROUND'):
+        if slot in ('NSP_GROUND','NSP_AIR','LANDING_SPECIAL','USP_GROUND') or entry.get('grounded'):
             for frame in range(entry['duration_ticks']+1 if slot!='USP_GROUND' else entry['markers']['LAUNCH']):
                 pose=worlds(tracks,frame,profile);values={s:float(transform(points[s],pose[j])[:,1].min()*default) for s,j in feet.items()}
                 rows.append(dict(frame=frame,sole_y=values,difference_from_installed_idle={s:values[s]-baseline[s] for s in feet}))
             ground[slot]=dict(records=rows,maximum_absolute_native_difference=max(abs(v) for row in rows for v in row['difference_from_installed_idle'].values()))
-        if slot.startswith('NSP_'):
+        if slot.startswith('NSP_') or entry.get('physical_surface') == 'original left-hand book':
             actual=np.array(report['actual_book']['local_vertices'],float);center=np.array(report['actual_book']['hitbox_center'],float)
             for frame in range(entry['markers']['HIT_1_ON'],entry['markers']['HIT_1_OFF']):
                 pose=worlds(tracks,frame,profile);hand=pose[report['actual_book']['joint_index']]
