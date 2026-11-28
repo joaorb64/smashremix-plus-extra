@@ -54,6 +54,9 @@ original83 backup/current,79 protected inputs and41 old clips exact. Native
 identity/canonical repeat/install remain queued. These physical compositions
 launch no export/native/build job. After Mundo: matched packages and source
 refinements through the same sole lease; do not stop after this build.
+The actual Achilles43/56 exporter and complete86 composition helpers are saved
+as source checkpoints, using their unchanged integration-readiness hashes.
+Native probes and future build/test branches remain unexecuted drafts.
 Gya corrected stride3 seam inventory e64d4f50/proof8bde8240 confirms68 full
 tail wedges/60 positions+normals; even native S8 normals need three23-slot
 batches. Zero-dominant A3 slots each retain24 positive-weight source vertices.

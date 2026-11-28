@@ -364,3 +364,7 @@ scripts/rodman/audit_tilts.py text eol=lf
 scripts/gyarados/inspect_cache_seams_v2.py text eol=lf
 scripts/cu_chulainn/hurley_contract.py text eol=lf
 scripts/cu_chulainn/stage_hurley_kit.py text eol=lf
+scripts/achilles/export_identity.py text eol=lf
+scripts/achilles/identity_layer.py text eol=lf
+scripts/achilles/identity_package.py text eol=lf
+scripts/achilles/signature_pipeline.py text eol=lf
