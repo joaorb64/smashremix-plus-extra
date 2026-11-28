@@ -52,7 +52,7 @@ def subject(proof, name):
 def proof_guard(proof):
     if any(value is None for value in RECORD_SHA.values()):
         raise ValueError('Full menu movies/native review are not yet accepted')
-    if proof['schema'] != 'drmundo-reviewed-original-menus-v1' or set(proof['subjects']) != set(RECORD_SHA):
+    if set(proof) != {'schema', 'subjects', 'previous255_manifest_text', 'previous255_sources'} or proof['schema'] != 'drmundo-reviewed-original-menus-v1' or set(proof['subjects']) != set(RECORD_SHA):
         raise ValueError('Exact complete reviewed menu proof required')
     records = {name: subject(proof, name) for name in RECORD_SHA}
     author, audit, qualified = (records[name] for name in ('authoring', 'geometry', 'qualified133'))
@@ -123,21 +123,25 @@ def expected_manifest(proof, package):
     return result
 
 
-def outer_guard(package):
+def outer_guard(package, supplied_manifest=None):
     package = Path(package)
     manifest = json.loads((package / 'source-manifest.json').read_text(encoding='utf-8'))
+    if supplied_manifest is not None and supplied_manifest != manifest:
+        raise ValueError('Menus changed protected qualified input supplied metadata')
     proof = json.loads((package / PROOF).read_text(encoding='utf-8'))
     records, prior = proof_guard(proof)
     author = records['authoring']
     baseline = author['baseline255_RAW']
     names = set(baseline) | ADDED
+    if set(inventory(package)) != names or (package / PROOF).read_bytes() != encode(proof):
+        raise ValueError('Exact physical261 inventory and deterministic reviewed menu proof required')
     if len(names) != 261 or not manifest.get('own_menu_acting') or manifest['schema'] != SCHEMA or manifest['blend_sha256'] != SOURCE or set(manifest['generated_files']) != names - {'source-manifest.json'}:
-        raise ValueError('Complete actual261/58 source ledger required')
+        raise ValueError('Complete actual261/58 source ledger with qualified255 predecessor required')
     for name, expected in manifest['generated_files'].items():
         if artifact_digest(name, (package / name).read_bytes()) != expected:
             raise ValueError('A current physical menu input changed: ' + name)
     if any(sha(package / name) != value for name, value in baseline.items() if name not in OVERLAYS):
-        raise ValueError('A protected prior250 physical input changed')
+        raise ValueError('Menus changed protected qualified input prior250 physical RAW')
     added_keys = {'own_menu_acting', 'menu_acting_authoring', 'menu_source_sha256', 'declared_original255_changes', 'original255_preserved_except_declared_source_and_bindings'}
     if set(manifest) != set(prior) | added_keys or manifest['menu_acting_authoring'] != author or manifest['menu_source_sha256'] != sha(package / PROOF) or manifest['declared_original255_changes'] != sorted(OVERLAYS) or manifest['original255_preserved_except_declared_source_and_bindings'] is not True:
         raise ValueError('Only declared menu metadata may overlay the predecessor')
@@ -145,8 +149,8 @@ def outer_guard(package):
     if any(manifest[key] != value for key, value in prior.items() if key not in changed):
         raise ValueError('Menus rebased unrelated predecessor metadata')
     if sha(package / 'drmundo.blend') != SOURCE or (package / 'main.asm').read_bytes() != main_overlay(proof['previous255_sources']['main.asm'].encode('utf-8')) or (package / 'menus_data.asm').read_bytes() != move_data():
-        raise ValueError('Actual scene/main/menu event source differs')
-    if json.loads((package / 'animation_sources.json').read_text(encoding='utf-8')) != expected_bindings(proof) or json.loads((package / 'classic-integration.json').read_text(encoding='utf-8')) != expected_integration(proof, sha(package / PROOF)):
+        raise ValueError('Menus changed protected qualified input scene/main/menu event source')
+    if (package / 'animation_sources.json').read_bytes() != encode(expected_bindings(proof)) or (package / 'classic-integration.json').read_bytes() != encode(expected_integration(proof, sha(package / PROOF))):
         raise ValueError('Actual bindings/integration differ from the exact declared overlay')
     if set(manifest['animations']) != set(prior['animations']) | set(MENU):
         raise ValueError('Exactly54 preserved and four new native clips required')
@@ -157,7 +161,7 @@ def outer_guard(package):
         expected = expected_clip(author, slot)
         if manifest['animations'][slot] != expected or sha(package / 'animations' / (slot + '.bin')) != expected['report']['sha256']:
             raise ValueError('A reviewed new menu resource/report changed')
-    if manifest != expected_manifest(proof, package):
+    if manifest != expected_manifest(proof, package) or (package / 'source-manifest.json').read_bytes() != encode(manifest):
         raise ValueError('Exact deterministic261 menu manifest required')
     return records, prior
 
@@ -215,4 +219,3 @@ def canonical_request(package, args):
     if any(getattr(args, name, None) for name in names):
         raise ValueError('Installed menu source is canonical-only; external overrides are prohibited')
     return True
-

@@ -156,6 +156,10 @@ def main():
             raise ValueError('Read-only prospective menu probe changed inputs')
         result.update(pass_all=True, source_sha256=SOURCE, audit_sha256=AUDIT, full_visual_sha256=FULL_VISUAL_SHA256,
             rom_sha256=sha(rom), symbols_sha256=sha(symbols), qualification_sha256=QUALIFIED,
+            readonly_screen_code_and_descriptors=[dict(start=lo, end=hi,
+                hex_bytes=case.rom.block(lo, hi - lo).hex(), sha256=expected)
+                for lo, hi, expected in B.CODE_DATA],
+            actual_Sonic_hook=case.labels['Sonic.handle_select_anim_'],
             original15_rows=old, protected9_rows=old[6:], actual12_initializers=True,
             actual_compiled_new_File_or_menu_array_claimed=False, original_GPU_camera_world_and_audio_output_verified=False,
             boundaries=['Prospective new resource/parameter/DObj allocation are supplied; actual ordinary25 reset/load/player runs',

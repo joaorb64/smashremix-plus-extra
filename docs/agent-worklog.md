@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November27,23:58UTC: Rodman prospectiveV5 closed PASS673.7s, proof20688d51:
+November27,23:54UTC: Rodman prospectiveV5 closed PASS673.7s, proof20688d51:
 2 actualJab1 constructors/326body/16queue/24input/6neutral/12jump/20ownership/
 49display rows. Runtimee539/movesc6dd/fixturec600/probe74d exact; historical
 failed versions retained. Root accepted prospective proof only; pinned contract
