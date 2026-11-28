@@ -16,6 +16,23 @@
 
 ## Active handoff
 
+November28,04:32UTC: workspace routing discovery timed out on both workers and
+the former tool sessions disappeared. App logs show thread/list timeouts and
+workspace connection errors; no Windows reboot or memory pressure was found.
+Both existing workers resumed with unchanged ownership, no additional agents.
+Mundo030126 discovery was interrupted during its fourth source test, before
+append/assembly; preserve its captured inputs/logs and do not claim a build.
+Root now launches heavy jobs with direct hidden Start-Process calls to the
+existing heavy_resource helper and saved PID/stdout/stderr, retaining one lease
+and two threads; no launcher/service was added. Rodman author-v1 is running,
+PID28072, evidence visual-correction-20261128/author-attempt-v1. Sub entranceV7
+closed expectedFAIL17.7s with the sound witness; worker2 investigates the measured
+ABI. Z's earlier17-Action tilt source already PASSED, but its audit failed at
+quarter4.25 on the raw rotation trace while geometry remained within bounds;
+worker1 owns the diagnostic correction, not a threshold relaxation. Root owns
+Cú's pending strict hurley audit and Godzilla source32-joint import preparation.
+Keep refilling actionable passes and showing the reviewed animation previews.
+
 Resumed coordinator: this chat checked the live agent tree and Windows process
 inventory before taking ownership; no former workers or heavy jobs remained.
 Two workers are active, without descendants: worker1 owns Rodman's complete
