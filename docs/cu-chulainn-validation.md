@@ -7,6 +7,24 @@ matched package after full visual/native prospective review. Canonical-only
 repeat20261128-190300-515951 is RAW-exact for all42 inputs, receiptdea03248;
 original complete35 backup remains at `next-kit-scout-20261128/qualified35-backup-v1`.
 
+The latest fresh public capture20261128-230543-150918 ended with actual wrapper
+exit1 at23:37:52UTC: its1800-second native-phase limit expired during reflector
+case04. New cases01–03, all15 data cases and14 original native cases passed;
+complete six-method, heap and boot qualification did not finish. All120 consumed
+dependencies,371 inputs and42 package files stayed exact. No surviving native
+child or lease was observed after exit. This capture remains unqualified.
+
+The reviewed V7 native context separately passes both-facing24/25 overload4
+(`3a1e7060`) and unchanged capability05 (`c78a9c6f`). These do not replace a
+fresh complete35 run. Its exact native RNG/lookup/NULL/event support remains
+unchanged. Builder `fc591c7a` now retains the owned phase process handle for
+bounded Windows tree cleanup and gives this native phase3600 seconds; all
+seven commands, checks, native methods and other timeouts remain unchanged.
+Six isolated lifecycle regression cases pass1.7s, including real owned children,
+an unaffected separate process, exit races and cleanup/report failures. They
+earn no native/build credit. Readiness `75c590c3` shares immutable archives for
+the unchanged119 dependencies and371 inputs; the next public run is pending.
+
 Fresh public capture20261128-191220-751914 passed all15 source cases, all14
 old native cases and five of six new native methods. The complete six-method
 run failed capability05 on missing inherited native support; this capture is

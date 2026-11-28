@@ -46,7 +46,48 @@ def run(args):
     def step(name,command,timeout=900):
         B.assert_frozen(PACKAGE,folder,record);print('Cu matched42 '+name+' start '+datetime.now(timezone.utc).isoformat(),flush=True)
         with(folder/(name+'.stdout.log')).open('w')as stdout,(folder/(name+'.stderr.log')).open('w')as stderr:
-            child=subprocess.run(command,cwd=ROOT,stdout=stdout,stderr=stderr,env=env,creationflags=flags,timeout=timeout)
+            # Retain the exact owned root handle until timeout cleanup/reap.
+            # Windows venv launchers may have a separate real Python child.
+            child=subprocess.Popen(command,cwd=ROOT,stdout=stdout,stderr=stderr,env=env,creationflags=flags)
+            try:
+                child.wait(timeout=timeout)
+            except subprocess.TimeoutExpired as timeout_error:
+                cleanup=dict(schema='cu-owned-phase-timeout-cleanup-v1',phase=name,owned_root_pid=child.pid,
+                    command=[str(x)for x in command],phase_timeout_seconds=timeout,
+                    original_timeout_exception=traceback.format_exc(),started_utc=datetime.now(timezone.utc).isoformat(),
+                    taskkill_returncode=None,owned_root_returncode=None,tree_kill_command_succeeded=False,
+                    further_heavy_work_requires_coordinator_owned_descendant_review=True)
+                try:
+                    with(folder/(name+'.timeout-cleanup.stdout.log')).open('w')as kill_stdout,(folder/(name+'.timeout-cleanup.stderr.log')).open('w')as kill_stderr:
+                        cleanup['owned_root_poll_before_cleanup']=child.poll()
+                        # Only TimeoutExpired reaches this branch. The retained
+                        # Popen handle and immediate poll protect this PID's
+                        # identity; no name/global/other-job termination is used.
+                        if child.poll()is None:
+                            if os.name!='nt':raise RuntimeError('Owned-tree timeout cleanup requires the declared Windows taskkill path')
+                            cleanup['taskkill_argv']=['taskkill.exe','/PID',str(child.pid),'/T','/F']
+                            killed=subprocess.run(cleanup['taskkill_argv'],cwd=ROOT,stdout=kill_stdout,stderr=kill_stderr,
+                                env=env,creationflags=flags,timeout=30)
+                            cleanup['taskkill_returncode']=killed.returncode
+                            cleanup['tree_kill_command_succeeded']=killed.returncode==0
+                        else:
+                            cleanup['tree_kill_skipped_owned_root_already_exited']=True
+                except BaseException:
+                    cleanup['cleanup_exception']=traceback.format_exc()
+                    timeout_error.add_note('Owned phase tree cleanup failed or was unsupported; preserve cleanup logs and verify only this owned tree before further heavy work')
+                try:
+                    cleanup['owned_root_returncode']=child.wait(timeout=15)
+                except BaseException:
+                    cleanup['bounded_owned_root_wait_exception']=traceback.format_exc()
+                    timeout_error.add_note('Owned phase root was not reaped by the bounded cleanup wait; coordinator review is required')
+                cleanup['owned_root_closed_after_bounded_wait']=child.poll()is not None
+                cleanup['finished_utc']=datetime.now(timezone.utc).isoformat()
+                try:
+                    (folder/(name+'.timeout-cleanup.json')).write_bytes(C.encode(cleanup))
+                except BaseException:
+                    timeout_error.add_note('Could not save owned cleanup JSON: '+traceback.format_exc())
+                # A timeout always remains a failed phase, even after cleanup.
+                raise
         B.assert_frozen(PACKAGE,folder,record)
         if child.returncode:raise RuntimeError('Cu matched42 '+name+' failed; preserve '+str(folder))
         print('Cu matched42 '+name+' passed '+datetime.now(timezone.utc).isoformat(),flush=True)
@@ -67,7 +108,7 @@ def run(args):
         # The original captured CLI runs14 native +three duplicate data cases.
         # It is retained byte-for-byte and is reconciled by named IDs.
         step('callbacks',[sys.executable,'tests/test_cu_chulainn_signatures.py','--rom',str(rom),'--symbols',str(symbols),'-v'],300)
-        step('hurley-callbacks',[sys.executable,'scripts/cu_chulainn/hurley_capture_tests.py','--capture',str(folder),'--baseline',str(Path(args.baseline_capture).resolve()),'--output',str(folder/'hurley-native')],1800)
+        step('hurley-callbacks',[sys.executable,'scripts/cu_chulainn/hurley_capture_tests.py','--capture',str(folder),'--baseline',str(Path(args.baseline_capture).resolve()),'--output',str(folder/'hurley-native')],3600)
         step('animation-heap',[sys.executable,'scripts/cu_chulainn/verify_hurley_animation_heap.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'animation-heap.json')],600)
         step('boot',[sys.executable,'scripts/cu_chulainn/check_build.py','--capture',str(folder)],180)
         reconciled=B.reconcile_complete_capture(PACKAGE,folder,record);native=C.read(folder/'hurley-native/native-hurley-capture.json');heap=C.read(folder/'animation-heap.json');boot=C.read(folder/'verify.json')

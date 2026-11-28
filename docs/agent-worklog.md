@@ -1,5 +1,16 @@
 # Character work log
 
+Cu lifecycle fix ADOPTED after actual isolated regression PASSED1.7s: real
+owned Windows venv/native grandchildren all closed, unrelated owned sentinel
+survived and exited normally, success/nonzero/race/cleanup/report failure
+paths preserve fail status. HarnessV1 typo failed before anychild; V2 preserved
+separately and all6 pass, zero native/build case credit. Builderfc591c7a uses
+retained Popen handle and bounded own-tree cleanup, only nativephase1800->3600
+changed; all methods/7commands/other timeouts unchanged. New75c590c3 readiness
+freezes120 actualdeps/371 inputs/source42, sharing oldimmutable119+371 archives
+and saving newbuilder separately. Prior230543 still failed. Commit then fresh
+full35 after current short movies; no source/ROM/latest changes or union pass.
+
 CURRENT November28,23:48UTC: Cu fresh230543 public EXIT1/23:37:52.963Z,
 actual native phase1800s expired during04; only01-03 completed. All120 helpers/
 371 inputs/source42 after exact; no surviving child/lease observed. Preserved
