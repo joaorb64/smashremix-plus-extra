@@ -59,7 +59,8 @@ class MundoTauntSourceTests(unittest.TestCase):
         for name in ('character.bin','profile.json','DrMundoSpecials.asm','DrMundoGrabs.asm','animations/FALL.bin','drmundo.blend'):
             with self.subTest(name=name),duplicate() as stage:
                 path=stage/name;path.write_bytes(path.read_bytes()+b'\x00');manifest=rehash(stage)
-                with self.assertRaisesRegex(ValueError,'protected qualified input|accepted source/native'):outer_guard(stage,manifest)
+                expected='Complete actual261/58 source ledger with qualified255 predecessor required' if name=='drmundo.blend' and manifest.get('own_menu_acting') else 'protected qualified input|accepted source/native'
+                with self.assertRaisesRegex(ValueError,expected):outer_guard(stage,manifest)
 
     def test_missing_or_tampered_new_body_and_quiet_events_fail_closed(self):
         for name,missing in (('animations/TAUNT.bin',True),('animations/TAUNT.bin',False),('taunt_data.asm',False)):
@@ -85,7 +86,8 @@ class MundoTauntSourceTests(unittest.TestCase):
         with duplicate() as stage:
             record=json.loads((stage/'classic-integration.json').read_text(encoding='utf-8'));record['profile_sha256']='0'*64
             (stage/'classic-integration.json').write_bytes(json_bytes(record));manifest=rehash(stage)
-            with self.assertRaisesRegex(ValueError,'protected qualified input'):outer_guard(stage,manifest)
+            expected='Actual bindings/integration differ from the exact declared overlay' if manifest.get('own_menu_acting') else 'protected qualified input'
+            with self.assertRaisesRegex(ValueError,expected):outer_guard(stage,manifest)
 
     def test_rehashed_binding_flags_timing_and_inventory_are_exact(self):
         for name in ('main.asm','animation_sources.json'):

@@ -16,16 +16,29 @@
 
 ## Active handoff
 
-November 28, 18:04 UTC: sole heavy job is the complete6 Mundo taunt source
-class, detached23816 from18:03:23UTC, job `root-full6-taunt-ledger-fix-job-v1`.
+November 28, 18:20 UTC: Z V4 full135 packed-side render25076 is taking the
+sole lease after source135 render37684 (`root-source135-v4-render-job-v1` and
+`root-packed135-v4-render-job-v1`). Same source/author/strict da2a/ed6d/9418,
+full-movie readiness5e83a79b. Next front46, seal all316, timed encode and full
+visual review; no native/staging acceptance yet. Both workers remain active.
+
+Mundo complete6 source class now PASSED227.012s, helper exit0, no skips, job
+`root-full6-taunt-all-menu-guards-job-v2`. Test363227d3 changes only the three
+exact own-menu guard messages for changed binding/source/integration subjects.
+V5 readiness2ee55e7f archives all98 current helpers/all265 physical inputs;
+all97 other helpers and all owned261+preserved4 inputs stay exact. Full fresh
+142 public retry is ready after queued short gates, not yet launched.
+The first full6 attempt221.1s correctly rejected the altered integration but
+had one stale regex after five passing methods; diagnosis289ab244 and its
+executed eb16 helper remain preserved. All three assertions now pass together.
 Mundo V4 public capture173801-112376 closed with actual wrapper28656 exit1
 at17:57:45UTC. Its135 cases/1180.212s stopped on a second stale assertion:
 altered drmundo.blend was correctly rejected by the newer261 source-ledger
 guard. Only that exact own-menu source assertion changed after closure,
 current testeb16e63e; all97 other helpers and265 physical inputs remain exact.
 Preserved diagnosis cba8c204 records the actual failure. No assembly/ROM exists.
-Run all6 controls before V5 freeze/retry; do not rerun the public build yet.
-Worker1 diagnoses Rodman's active native sample; worker2 drafts Godz156.
+Worker1 finishes Cu captured checks and Rodman's coherent branch path;
+worker2 prepares Mises145/final879 and the Godzilla156 fixture.
 
 Z V4 source passed30.4s (sourceda2a412e/authored6d5fc7), strict522 passed74s
 (proof9418bdd0). All5742 regions/92 hand samples/204 joins, TOTAL1.28633,
@@ -35,6 +48,11 @@ V1 rejection remains, no new visual/native/staging acceptance. Rodman V3
 source author failed29.1s on exact FTILT_HIGH forearm.R at10.0 after base save.
 Its source-v3/proof and job `root-source-v3-job-v1` are preserved; no strict
 or movies run. Preserve exact active/Idle poses and source.05/native2 shoulders.
+R V4 branch author failed16.3s at forearm.R tick8 on the unchanged180-degree
+per-tick exporter guard. Preserve `root-source-v4-job-v1`; no source acceptance.
+Measured V3 issue was an equivalent XYZ branch (.001512 quantized matrix delta)
+and Up end -4π winding, not intended contact movement. A coherent whole-path
+source-backed branch fix is being prepared without native-value overrides.
 One actual successful ClassicBundle test has a Pillow deprecation warning
 between its method label and `ok`; the original strict receipt parser would
 miss that method. The raw log and all98 helpers remain untouched. Prepared
