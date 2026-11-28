@@ -28,6 +28,13 @@ actual request/error and primary-page inventory are preserved in ignored
 successful source import is claimed. The prior PS3 direct-download blocker
 remains preserved separately.
 
+The November28 follow-up also tried the ordinary public ZIP for Wii
+Mechagodzilla asset361427, after rechecking its primary page and Ploaj credit.
+That separate download returned HTTP403 as well. Its exact URL and response
+are saved in `mechagodzilla-wii-acquisition-v1/download-result.json` under the
+same ignored scout directory. No archive bytes, source geometry or skin
+selection resulted; the selected DS Godzilla remains unchanged.
+
 A traceable source archive is still required. Preserve game/platform/variant,
 ripper credits and original bytes, inspect front/side and actual skin/material
 contents, then adapt the accepted skin to Godzilla's own native rig and moves.
