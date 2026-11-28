@@ -16,6 +16,44 @@
 
 ## Active handoff
 
+November28,18:52UTC: sole lease is Mises final879, helper36860/child29744,
+launcher38304, started18:45:58 after real endpoint4 PASS196.0s. Endpoint proof
+d98da1be has442 rows/native25 error0; declared resource/DObj/Wait services
+remain explicit. Final879 has476 rows/no error at18:52, not yet qualified.
+Frozen30 helpers/34 actual inputs/current27 must remain unchanged. No Cu files
+are in this freeze. Worker1 owns Cu existing production wiring, R/Z/Gya frozen
+source work; worker2 drafts actual Godzilla constructor/animlock probe in new
+files only. No worker heavy jobs. Root owns reviews, launches and commits.
+
+R V5 source44f5/authorD946 passed36.2s; full524 proofFB30 passed27.3s with
+5764 regions/4192 shoulders/12 joins, source/native shoulder gaps0, original
+old21/current12/current63 exact. All134source+134packed+28sourcefront+28packedfront
+and8 timed movies passed. Both root4f5d77e2/worker9a73e951 personally reviewed
+18 boards,324 RAW/241 decoded, accepting only bounded native69 preparation.
+Current source/export branch hints are self-contained source properties, not
+native-value overrides; original180-degree and .05/2 contact limits hold.
+Z V4 all316 RAW/222 decoded/25 boards passed root e1e8b053+worker a0959ca7.
+Actual-positive51 readinesseac652f8 is ready; source export/native/stage pins
+remain unset until actual gates. Old canonical43/17/SPD/lariat stay exact.
+
+Mises145 b94c975d passed7.7s (geometry1.543203/codec.801451/foot.104288/
+floor-.094911/bodygap0/bookmargin2.444001), based actualsource25b66a/author1002,
+body1267proof55d9/Main011c. Native endpoints/final879 readiness94f93aa7 and
+full40-movie/1296RAW readiness6eaffb27 remain exact. Godzilla static32 bank
+proofa08bc0ca passed2.0s/all156+fourNULL each; smoke12 readiness6a037507 is
+UNEXECUTED, full156 held. It does not accept real constructor/initial matrix
+locks or the old full32/static-parent visibility fixture. Gya actual packets
+11af44ad/CPU seams963cef0a are measured, not accepted; inside-face guard color
+and outer-period alpha witnesses are preserved. Neighbor RGBV2 readiness573b1e29
+and localLOD aa0 remain queued. Dnite32/Trex33 first native studies also queued.
+
+Mundo V5 full142 public retry is READY, NOT RUN: readiness2ee55e7f archives98
+helpers and265 inputs; complete6 taunt controls passed227.012s, test363227d3
+committed4ebf0b8. Preserve all97 other helpers/all265 inputs. Artifact warning
+reviewer8fd491c5 handles exactly one observed Pillow record; no logs or frozen
+finalizer are edited. No new Mundo ROM yet. Resume queued short native/visual
+gates and fresh public captures; do not stop after these source passes.
+
 November 28, 18:20 UTC: Z V4 full135 packed-side render25076 is taking the
 sole lease after source135 render37684 (`root-source135-v4-render-job-v1` and
 `root-packed135-v4-render-job-v1`). Same source/author/strict da2a/ed6d/9418,

@@ -49,7 +49,7 @@ author`ed6d5fc7`. The unchanged full522 audit then passed74.0 seconds,
 proof`9418bdd0`:5742 regions,92 active-hand samples and204 joins, maximum
 TOTAL1.28633/motion1.144016/rigid.00015253/sole1.44677 and zero foot delta.
 All17 original source/native clips and the canonical43-file package remain
-exact. This establishes geometry; the new full316-frame visual review is pending.
+exact. This establishes geometry; the separate complete movie review follows below.
 V1 native/staging pins remain unset. Actual native
 body/input/Size/contact/sweep/victim/group, matched51 export and fresh compiled
 qualification follow visual acceptance; live GPU/gameplay remain separate.
@@ -59,6 +59,27 @@ Direct fresh V4 author, audit and full-preview commands are in ignored
 source, six BINs, numerical proofs and negative movies are immutable evidence.
 The actual-pinned new full-render commands are in
 `source-v4/FULL_MOVIE_READINESS_V1.json`, SHA`5e83a79b`, using the same source,
-packed and timed-encoding helpers. No V4 movie or positive visual review is
-claimed yet; the V2/V3 implementations remain frozen dependencies of the
-executed insertion-only V4 adapter, with their original failures preserved.
+packed and timed-encoding helpers. The V2/V3 implementations remain frozen
+dependencies of the executed insertion-only V4 adapter, with their original
+failures preserved.
+
+Actual V4 full movies now passed:135 source frames in38.2 seconds,135 packed
+side frames in131.6 seconds and46 packed front poses in54.9 seconds. Encoding
+twelve movies passed in9.2 seconds. The actual316 RAW seal is499de1d9. The
+worker personally viewed all24 RAW/actual-decoded boards and the front46 board,
+representing316 RAW and222 decoded frames. Its independent receipt is
+`source-v4/worker-full-punch-visual-review-v1.json`, SHA
+`a0959ca7cc7b088239eb14d4b5d7ce56b1ed9453b1be2db3149556e979cfe4e1`.
+It accepts preparation of bounded native checks: the first two open-hand
+strikes now reach forward at chest height, the third extends further and the
+rapid guard sits in front of the lower chest. Feet and guard joins look stable.
+The upright stance and restrained torso action remain first-pass limitations.
+The coordinator independently accepted all25 boards, receipt
+`e1e8b05317bb52a4222d4d0069018ee126e588b1ad892285507e11a0ef8c34b8`.
+A fresh read-only V4 operand inspector passed in.825 seconds, proof324afb33,
+retaining qualified43/ground649/old17/current SPD/lariat history. Its positive
+source/author/strict/full-review pins authorize source reexport preparation;
+SOURCE_EXPORT/NATIVE/FIRST_MATCHED pins remain unset. Actual supplied-resource
+body/input/loop and hand/Size/sweep/victim/group proofs must pass before any
+complete51 stage. GPU/manual acceptance remains separate, and the V1 negative
+review remains unchanged.

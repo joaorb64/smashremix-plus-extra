@@ -9,6 +9,25 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Rodman's four new tilts now have complete reviewed packed previews:
+[high](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_ftilt_high-packed-side.gif),
+[middle](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_ftilt-packed-side.gif),
+[low](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_ftilt_low-packed-side.gif)
+and [overhead contest](../artifacts/rodman/tilts-20261128/source-v5/encoded-v1/rodman_up_tilt-packed-side.gif).
+Both reviewers inspected all18 source/packed RAW/decoded/front boards:
+324 RAW/241 decoded frames. Full524 geometry and4192 shoulder/contact checks
+pass unchanged. These are uninstalled native69 preparation studies; actual
+compiled behavior, user likeness and gameplay acceptance remain pending.
+
+Zangief's revised [jab1](../artifacts/zangief/jabs-20261128/source-v4/encoded-v1/zangief-jab-1-native.gif),
+[jab2](../artifacts/zangief/jabs-20261128/source-v4/encoded-v1/zangief-jab-2-native.gif),
+[third reach](../artifacts/zangief/jabs-20261128/source-v4/encoded-v1/zangief-jab-3-native.gif)
+and [rapid-palm loop](../artifacts/zangief/jabs-20261128/source-v4/encoded-v1/zangief-rapid-loop-native.gif)
+now have independent complete25-board review (316 RAW/222 decoded frames).
+Chest-height reaches and the raised rapid guard are accepted for bounded
+native51 preparation, preserving the selected open hands. Original V1 negative
+movies remain historical; new compiled Files, GPU and gameplay are unverified.
+
 Achilles's original quiet armed guard and acknowledgment now have complete
 reviewed [idle](../artifacts/achilles/identity-20261128/packed-v2/achilles-idle-native-front.gif)
 and [salute](../artifacts/achilles/identity-20261128/packed-v2/achilles-taunt-native-front.gif)

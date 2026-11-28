@@ -14,12 +14,12 @@ The actual strict524-quarter audit completed with nine pose failures. Maximum
 TOTAL1.224875, motion.634011, rigid.000194, absolute sole1.302534, sole delta0
 and source/native shoulder gaps0 pass. Every failure is a real rotation-step
 failure against the unchanged.5-radian quarter-step bound: one FTILT_HIGH6.25
-and eight UP_TILT rows at7.25–8 and29.25–30. This source is not approved for
+and eight UP_TILT rows at7.25Ã¢â‚¬â€œ8 and29.25Ã¢â‚¬â€œ30. This source is not approved for
 movie/native advancement.
 
-Read-only native playback diagnosis reproduces the failures. HIGH6→7 has a
-right forearm quarter-step.541816. UP7→8 has a right upper-arm interval3.022159
-radians; UP29→30 has a right forearm/hand interval2.926726 radians. Mid and Low
+Read-only native playback diagnosis reproduces the failures. HIGH6Ã¢â€ â€™7 has a
+right forearm quarter-step.541816. UP7Ã¢â€ â€™8 has a right upper-arm interval3.022159
+radians; UP29Ã¢â€ â€™30 has a right forearm/hand interval2.926726 radians. Mid and Low
 maximum quarter steps are.11838 and.09115. Actual right links measure.36675
 and.318 source metres. The original UP linear target passes only.13110m from
 the shoulder, below.23864m for a140-degree elbow flex. The failure is a genuine
@@ -44,14 +44,56 @@ maximum source gap13.013587 and native12.862703 exceed the unchanged.05/2 limits
 The changed upper orientation/roll loses the original closed socket. V2 is
 preserved and rejected for advancement; there is no mesh change or waiver.
 
-The fresh V3 draft redistributes V1's own right Euler orientation path over
+The V3 attempt redistributed V1's own right Euler orientation path over
 startup/recovery instead of choosing another aiming frame. At1/64-tick native
 sampling, HIGH startup/recovery angular arcs are5.3737/5.3795 radians and UP
 7.4782/8.5301. Quintic phase redistribution with.10-radian/tick phase bias
 estimates quarter steps below.327; this is planning evidence, not acceptance.
 Active intervals, Idle joins, UpLeft and all unrelated tracks must remain exact.
 V3 then requires the same complete524 geometry/sole/source.05/native2 shoulder
-audit. Its direct commands are in ignored `PATH_V3_READINESS_V1.json`; it has
-not run. After a passing audit,134 source plus134 packed frames/eight timed
-GIFs require full review. Native integration and live GPU/gameplay remain
-separate gates.
+audit. Its source save completed, but its post-export exact-active guard rejected
+FTILT_HIGH forearm.R at10. The diagnosed alternate XYZ branch changes packed
+[1736,-1269,-1197] to[128,-340,412], a quantized local-matrix difference
+.0015116343484156136. UP also ends with a -6434-unit (about -4*pi) winding
+difference. Mid/Low and all unrelated tracks remain exact. The failed source
+75c65dfa and exact-domain diagnosis0a351b2b are preserved.
+
+V4 saved equivalent-XYZ compatibility references in the new Action properties,
+using evaluated matrices for every native channel. Its actual author failed
+in16.3 seconds: forearm.R at8 exceeds the unchanged180-degree per-tick Euler
+guard. No source was accepted and no guard was weakened. The entire attempt
+and executed helpers are preserved separately.
+
+Further diagnosis found a concrete source-path cause: V3 samples the old
+source-basis Euler curves at arbitrary non-quarter times between keys that
+used independently anchored basis-Euler representations. HIGH7 maps to old
+7.146897: its native-local guide is[2.85894,-1.05105,-1.85703], while the
+actual V3 integer export is[1.33789,-.22266,-1.00195], a materially different
+free orientation. These are not equivalent branch representations.
+
+Fresh V5 instead interpolates the original evaluated integer native-local
+unquantized XYZ path, the same convention used by V1 quarter refinement,
+then converts that path back into the editable rig. Original source-basis
+keys remain at active/Idle anchors; whole-interval branch references must be
+continuous and the original180-degree export guard remains. All old21/current12/
+canonical63, active/Idle integer channels and independent524 geometry/contact
+limits remain required. Actual V5 authoring passed in36.2 seconds, source
+`44f5d18c26fd5f190da9428ea5e95136e30888b894e14909c6b6ce2753d0b39b`,
+author receipt
+`d946dfad5dd31ce9b9b280385e0e8e5013fe5506355e5232ca9e8b2ef957a7e7`.
+The unchanged full524 audit passed in27.3 seconds, proof
+`fb30f8bb66bbc61b0f03310af475db6ded619ad5b565615cd482e13cee65f77c`.
+Maximum TOTAL1.224875/motion.640547/rigid.000194/sole1.302534, foot delta0,
+source/native shoulder gaps0 and floor+.608775 meet the original bounds. All
+old21/twelve current clips/canonical63 remain exact.
+
+Actual-pinned134 source and134 packed side frames plus28 packed and28 source
+front poses all passed. The eight timed GIFs/actual decodes passed7.1 seconds,
+encoding`8982c98c`. Both reviewers personally inspected all18 complete boards:
+324 RAW frames and241 actual decoded frames. Worker review`9a73e951` and
+coordinator review`4f5d77e2` accept bounded native69 preparation. Reach heights
+are distinct and the overhead two-hand rebound/contest is readable; source/
+packed phases, shoulder seating, feet and ordinary finite endpoints agree.
+The upright fixed-foot acting remains restrained and user likeness acceptance
+is pending. Actual native input/contact/resource, matched69 reproduction,
+fresh compiled File19/heap/boot and GPU/gameplay remain separate gates.
