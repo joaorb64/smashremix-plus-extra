@@ -16,6 +16,28 @@
 
 ## Active handoff
 
+November28,02:26UTC: source/helper checkpoint saves16 accepted Sub source/menu/
+headUI helpers, physical/index checkout-filtered SHA exact (a4e083e9 closure).
+14LF files use explicitLF; two originalCRLF renderers use scoped -text, with
+executed trailing/blank whitespace preserved. No active98/86/UI13 helper byte
+changes. Sub695V4 now completes WAIT279 including native modulo boundary;
+remaining banks continue in soleheavy88276. Worker2's FileEB certificate
+465d6ae3 identifies the entrancefault: raw internal pointer18F0=06400635 needs
+actualconstructor relocation to812618D4, with1900→812618F4. Root authorizes
+entrance-only V5 all37 actualinternal fields/unchangedotherbytes+23external
+cells, native GO_TO/Command hook retained; unsupportedlaterresources still
+failclosed. No new mapping/source/event/native algorithm change permitted.
+Z first five-tilt author51b1416c/readinessbc23a153 is ready (10helpers30proofs),
+not run: exact3aac12Actions/9old+3crouch reexports/current33 preserved, actual
+own arm-axis witnesses; save/readback17Actions expected. Worker1 prepares strict
+649quarters/7139regions/10joins and timedsource/packed helpers. Cú strict/contact
+19ca056c/readiness72181724 ready with actual6013/000b,29helpers22proofs/35held;
+524quarter/5764regions/8joins precede56contacts. No job launched for either.
+Root prepared own-qualifiedMundo255 staticentrybinding inventory f82df437 /
+readiness3c95d6de, unexecuted; no source/native lifecycle claim. StandardMundo
+142 retry uses sealed0e5a8352; its full discovery will verify the corrected
+override error directly, avoiding a redundant separate successful replay.
+
 November28,02:21UTC: checkpointc241816 saves Z full crouch acceptance/strict
 V3 and Cú preservation diagnostics. Root/worker independentZ full reviews
 d44b4249/37fc0d44 accept181+181RAW/15packedfront; worker1 prepares five own

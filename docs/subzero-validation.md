@@ -16,15 +16,28 @@ clock is signed zero while the oracle expects275. No completed bank/body rows
 were serialized, so none are claimed as retained native proof. Actual loop
 opcode13 resets the clock; finite EOF also reports zero but holds the final
 body pose. SealedV3 changes only this measured clock oracle and persists each
-row before assertion; its actual695-row playback is now running. No source,
-BIN, event, timing or parameter change is made for this correction.
+row before assertion. V3 stops at update0 on an undefined diagnostic reader;
+V4 fixes that reader and a journal alias variable, with native algorithms
+unchanged. V4 has completed WAIT's279 observations, including its actual loop
+boundary; the remaining full695 proof is running. No source, BIN, event,
+timing or parameter change is made for these corrections.
 
 Actual-head UI88 first stage and its source/native-SObj prototype pass, but
 canonical87 remains installed. Ignored UI120/menu129 support drafts preserve
 all prior named checks and await the real native/menu/UI stage gates. Own
 E0..E3 gameplay entrance reference remains separate from menu9/A; itsV3 uses
 the measured character-struct slot7 pointers rather than a missing equ-symbol.
+V4 correctly observes the native effect-NULL branch/delay slots, then exposes
+an unrelocated internal GO_TO field in the fixture's FileEB. The proposed
+entrance-only constructor correction is separately measured; no invalid-address
+map, native branch skip or completed entrance-chain claim is accepted.
 Fresh compiled File/CSS/menu qualification and manual gameplay remain pending.
+
+Checkpoint source helpers preserve their actual executed bytes:14 LF files and
+two original CRLF renderers. The latter use file-scoped -text attributes so
+Git checkout matches their accepted SHA256 without normalization. All16 index
+checkout-filtered byte hashes are independently verified; harmless original
+trailing/blank whitespace remains during active frozen jobs.
 
 ## Quiet taunt — qualified87,113 distinct offline checks
 
