@@ -326,3 +326,5 @@ scripts/mises/author_crouch_v3.py -text whitespace=cr-at-eol
 scripts/mises/crouch_pose.py -text whitespace=cr-at-eol
 scripts/mises/audit_attack_source_v2.py -text whitespace=cr-at-eol
 scripts/mises/diagnose_attack_error.py -text whitespace=cr-at-eol
+scripts/gyarados/prepare_runtime_textures.py text eol=lf
+scripts/gyarados/preview_runtime_textures.py text eol=lf
