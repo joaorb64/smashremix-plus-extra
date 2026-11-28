@@ -407,3 +407,4 @@ scripts/cu_chulainn/hurley_processing_v2.py text eol=lf
 scripts/trex/study_native33_feasibility.py text eol=lf
 scripts/trex/study_native33_feasibility_v2.py text eol=lf
 scripts/godzilla/expand_render_alias_bank.py text eol=lf
+scripts/mises/render_normal_refinement.py text eol=lf

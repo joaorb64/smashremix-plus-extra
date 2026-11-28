@@ -32,7 +32,11 @@ strict corruptions. V3 readiness1c055bae freezes103 dependencies for fresh publi
 retry. Canonical42/backup35/outer source repeatDEA03248 remain exact.
 TrexV2 completes139 poses11.0s; original rigid error20.5043 and merge delta
 8.14029 reject33 proposal under unchanged2 bound. No source/native adoption.
-Mises full source450 passed93.4s; packed450 now sole heavy, launcher40616.
+Mises full source450 passed93.4s and packed450 passed100.8s; all900 RAW
+frames sealed, encoding/full40 visual acceptance pending. Cu fresh publicV3
+now sole lease/capture191220-751914, monitor15660, all103 helpers frozen.
+Godzilla constructorV2e422c7df is the one pending existing helper38512; it
+waits for this recorded own Cu lease. Preserve all source/capture failures.
 Worker1 prepares Rodman69; worker2 completed Achilles production adapters3530e909
 and now prepares separate Godzilla constructorV2. Both remain active. Worker1 refilled to Rodman matched69 native preparation after
 finishing Cu production42; worker2 finishes Achilles production adapters then
