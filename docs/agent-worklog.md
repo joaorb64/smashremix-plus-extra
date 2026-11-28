@@ -16,7 +16,7 @@
 
 ## Active handoff
 
-November28,19:03UTC: Mises final879 actual codec playback PASSED580.6s,
+November28,19:29UTC: Mises final879 actual codec playback PASSED580.6s,
 all879 rows/seven final clips, proof4598d6bb. The codec report deliberately leaves broader physical acceptance false;
 candidate body1267
 and DTilt145 are separate positive proofs, not relabeled original acceptance.
@@ -37,8 +37,20 @@ frames sealed, encoding/full40 visual acceptance pending. Cu fresh publicV3
 now sole lease/capture191220-751914, monitor15660, all103 helpers frozen.
 Godzilla constructorV2e422c7df is the one pending existing helper38512; it
 waits for this recorded own Cu lease. Preserve all source/capture failures.
-Worker1 prepares Rodman69; worker2 completed Achilles production adapters3530e909
-and now prepares separate Godzilla constructorV2. Both remain active. Worker1 refilled to Rodman matched69 native preparation after
+Cu actual new tests01/02/03 have passed; native reflection04 is running,
+with routes05/victim06/native heap/boot/final wrapper exit still pending.
+Fresh42 source/capture and all103 helpers remain exact at19:26.
+Godzilla constructorV2e422c7df remains the sole pending helper38512, waiting
+for Cu. Mundo98 helpers/all265 current inputs reverified exact19:20 for next
+fresh142 public run; no menu qualification yet.
+Worker1 finished Rodman source-export6da611d2 and native readiness1ebe295a
+(replaces unexecuted842f0ef4 after fixture review), now prepares production69
+adapters without touching frozen legacy kit_* helpers. Worker2's Achilles V3
+79865c90/105 helpers/183 inputs was reviewed and checkpointedfa61d4a with
+actual processing fa639eb3; no identity build/native/install ran. Worker2 now
+owns NEW Mises seven-attack input/constructor/contact helpers, leaving all
+frozen30/source25/body/native879 unchanged. Generic jab_3/rapid_jab predicate
+tables DO exist; no binding compile failure is established. Both workers active. Worker1 refilled to Rodman matched69 native preparation after
 finishing Cu production42; worker2 finishes Achilles production adapters then
 owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
 
