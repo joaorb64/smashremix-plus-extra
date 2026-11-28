@@ -313,3 +313,6 @@ scripts/heavy_resource.py -text whitespace=cr-at-eol
 scripts/rodman/finalize_visual_capture.py text eol=lf
 scripts/gyarados/render_rig_comparison.py text eol=lf
 scripts/cu_chulainn/export_hurley_kit.py text eol=lf
+scripts/cu_chulainn/hurley_runtime.py -text whitespace=cr-at-eol
+scripts/cu_chulainn/hurley_moves.py -text whitespace=cr-at-eol
+scripts/cu_chulainn/probe_hurley_runtime.py -text whitespace=cr-at-eol

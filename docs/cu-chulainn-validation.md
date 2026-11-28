@@ -40,12 +40,23 @@ the exact247,440-byte appended model, actual four new BINs and all35 canonical
 inputs unchanged. The passed receipt82008040 under
 `hurley-source-v6/native-source-fit-v1/` also records actual native head/shaft
 clouds and all60 active source quarters in native hand-local coordinates.
-The new finite runtime remains a prospective draft. Its ordinary NONE1 head
-reflector, actual transformed collision, native reflection ownership/direction,
-pointer-owned cleanup and model/joint/draw guards require captured own-ROM
-execution before installation. Physical contact/nonstacking, nonreflectable
-dispatch, native overload status and fresh compiled resources remain separate
-gates; a local ellipsoid fit alone establishes none of them.
+The bounded prospective own-ROM V2 gate now passes65.5s, receipt720b15be and
+worker scope reviewc83b19d0. Actual160 phase/10 cleanup/76 display records cover
+ordinary NONE1, pointer-owned cleanup and before/after model/joint/draw guards.
+All360 animated hand/facing/Size matrices test11,520 actual source/packed head
+points,7,560 measured behind-head shaft misses and360 native swept crossings.
+Six actual native reflector-stat/NONE-direction records include ordinary12/24
+damage and overload25. This proves the reflected-hit record/direction and its
+survival through action cleanup; projectile-manager owner transfer/lifetime is
+still pending. The first failed V1 and exact executed helper remain preserved;
+V2 only maps the witnessed64-byte resident syVectorMag3D routine, with native
+sqrtf and no collision/vector trap or bound change.
+
+Physical playback/parser/world-point/Size/shared victim bookkeeping,
+nonreflectable dispatch, native overload status and fresh compiled resources
+remain separate gates before installation. New runtime/move helpers remain
+bounded prospective evidence; there is no new compiled fighter, GPU or
+gameplay acceptance.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
