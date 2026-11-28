@@ -2,6 +2,20 @@
 
 ## Original menu acting — source and prospective playback accepted
 
+The matched261 source set is now installed and reproduced. Actual first export
+010120-864541 reexports the5295-body model/all58 clips and passes six integrity
+controls with zero skips (274.5s total). The first canonical repetition catches
+only nondeterministic manifest key ordering: all260 other files are RAW-exact
+and the two manifests are equal as JSON. Those failed artifacts remain.
+Sorting the single generation iterator corrects metadata order without changing
+any model/clip/source/event bytes. The corrected-first metadata stage, canonical
+package and actual canonical reexport012454-351872 now match all261 physical
+inputs, with250 predecessor files/full255 backup exact, receipt12b6cc66.
+The sole helper/order transition is explicit; original other94 and current95
+phase helpers remain exact. This does not claim the original95 all stayed
+unchanged across the correction. Fresh142-case compiled qualification remains
+pending; no actual new File/menu-table, GPU or gameplay acceptance yet.
+
 Saved sourcecff05821 retains all55 previous Actions/all54 actual native
 reexports and adds four original upper-body menu clips. All255 current/captured
 inputs stayed exact. Strict1588-quarter/17468-region source auditf28e87f2
@@ -21,9 +35,9 @@ source and current/captured255 physical inputs unchanged.
 
 Checkpointf869496 pins both accepted reviews, prepares the normal source261
 export path and validates the complete current261 before typed historical HUD,
-taunt and air subjects. First stage/six integrity controls are still pending;
-there is no new menu install or actual new File/parameter qualification yet.
-The existing qualified255 below remains the current installed candidate.
+taunt and air subjects. The first-stage controls and reproduced installation
+above now pass; actual new File/parameter qualification remains pending.
+The qualified255 below remains the complete preceding compiled candidate.
 
 ## Source-derived HUD — qualified255,133 distinct offline checks
 

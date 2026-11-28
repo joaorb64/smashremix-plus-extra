@@ -33,7 +33,7 @@ def main():
     flags=getattr(subprocess,'CREATE_NO_WINDOW',0)
     steps=[]
     if not args.skip_export: steps.append(('export',[sys.executable,str(ROOT/'scripts/drmundo_pipeline.py')]))
-    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_drmundo*.py']),
+    steps.extend((('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_drmundo*.py','-v']),
                   ('append',[sys.executable,str(ROOT/'character_appender.py'),'--single_character','DrMundo']),
                   ('assemble',['cmd.exe','/d','/c',str(ROOT/'patch_extra.bat')])))
     for name,command in steps:
@@ -46,6 +46,10 @@ def main():
             # failure preserve its first traceback and stop before assembly.
             timeout=1800
             command=[*command,'-f']
+            if json.loads((folder/'source-inputs/source-manifest.json').read_text(encoding='utf-8')).get('own_menu_acting'):
+                # First261 six controls measured202s; the full old65 source
+                # bank also traverses the larger immutable menu history.
+                timeout=3600
         with (folder/f'{name}.stdout.log').open('w') as out,(folder/f'{name}.stderr.log').open('w') as err:
             result=subprocess.run(command,cwd=ROOT,stdout=out,stderr=err,env=env,
                                   timeout=timeout,creationflags=flags)
@@ -66,6 +70,7 @@ def main():
     frozen_manifest=json.loads((folder/'source-inputs/source-manifest.json').read_text());own_recovery=bool(frozen_manifest.get('own_recovery'));own_attacks=bool(frozen_manifest.get('own_attacks'));own_combat=bool(frozen_manifest.get('own_combat'));own_grabs=bool(frozen_manifest.get('own_grabs'));own_dash=bool(frozen_manifest.get('own_dash'));own_major_motions=bool(frozen_manifest.get('own_major_motions'));own_air_motions=bool(frozen_manifest.get('own_air_motions'))
     own_taunt=bool(frozen_manifest.get('own_taunt'))
     own_source_hud=bool(frozen_manifest.get('own_source_hud'))
+    own_menu_acting=bool(frozen_manifest.get('own_menu_acting'))
     result=dict(character='DrMundo',fighter_id=match[1],rom=str(folder/'DrMundo-bonesaw-dosage.z64'),
                 rom_sha256=digest(rom),symbols=str(folder/'symbols.log'),
                 symbols_sha256=digest(symbols),started_utc=started.isoformat(),
@@ -73,12 +78,12 @@ def main():
                 finished_utc=datetime.now(timezone.utc).isoformat(),
                 status='physical_recovery_compiled_callbacks_pending'if own_recovery else'signatures_compiled_callbacks_pending',
                 custom_cleaver_implemented=True,custom_regeneration_implemented=True,own_recovery=own_recovery,own_attacks=own_attacks,own_combat=own_combat,own_grabs=own_grabs,own_dash=own_dash,own_major_motions=own_major_motions,own_air_motions=own_air_motions,own_taunt=own_taunt,
-                own_source_hud=own_source_hud,live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
+                own_source_hud=own_source_hud,own_menu_acting=own_menu_acting,live_gameplay_verified=False,source_manifest_sha256=digest(folder/'source-inputs/source-manifest.json'),
                 runtime_sources={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'extra_characters/DrMundo').rglob('*.asm')})
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n')
     with (folder/'callbacks.stdout.log').open('w') as out,(folder/'callbacks.stderr.log').open('w') as err:
         completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_signatures.py'),
-            '--rom',result['rom'],'--symbols',result['symbols']],cwd=ROOT,stdout=out,stderr=err,
+            '--rom',result['rom'],'--symbols',result['symbols'],'-v'],cwd=ROOT,stdout=out,stderr=err,
             timeout=180,creationflags=flags)
     if completed.returncode:raise RuntimeError(f'Compiled Mundo callback checks failed; see {folder}')
     if own_recovery:
@@ -131,6 +136,13 @@ def main():
         taunt_native=json.loads((folder/'taunt-runtime.json').read_text(encoding='utf-8'))
         if not taunt_native['pass_all']or taunt_native['checks']!=6 or taunt_native['skips']or len(set(taunt_native['case_ids']))!=6:raise ValueError('Six actual named quiet-taunt cases required')
         result['quiet_taunt_compiled_checks']='passed';result['quiet_taunt_actual_case_ids']=taunt_native['case_ids']
+    if own_menu_acting:
+        with(folder/'menus-callbacks.stdout.log').open('w',encoding='utf-8')as out,(folder/'menus-callbacks.stderr.log').open('w',encoding='utf-8')as err:
+            completed=subprocess.run([sys.executable,str(ROOT/'tests/test_drmundo_menus_runtime.py'),'--capture',str(folder),'--output',str(folder/'menus-runtime.json')],cwd=ROOT,stdout=out,stderr=err,timeout=1200,creationflags=flags)
+        if completed.returncode:raise RuntimeError('Actual compiled menu File/player/NULL checks failed; see '+str(folder))
+        menus=json.loads((folder/'menus-runtime.json').read_text(encoding='utf-8'))
+        if not menus['pass_all']or menus['checks']!=3 or menus['skips']or len(set(menus['successful_ids']))!=3 or menus['prototype_only']or menus['private_prospective_stream_fallback']:raise ValueError('Exactly three actual captured menu methods/no skips/private stream required')
+        result.update(original_menu_acting_compiled_checks='passed',original_menu_proof=str(folder/'menus-runtime.json'))
     if (ROOT/'extra_characters/DrMundo/classic-integration.json').exists():
         result['status']='classic_runtime_and_animation_heap_pending'
         # Helpers verify this exact captured identity before reading resources.

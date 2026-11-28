@@ -245,6 +245,167 @@
     "TAUNT": {
       "action": "DRMUNDO_TAUNT_BOAST",
       "loop": false
+    },
+    "MENU_VICTORY_1": {
+      "action": "DRMUNDO_MENU_VICTORY_1",
+      "loop": false,
+      "menu_slots": [
+        1
+      ],
+      "native_flags": 1,
+      "native_roles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "duration_ticks": 120,
+      "screen_proc_update_is_NULL": true,
+      "original_quiet_acting": true,
+      "source_game_animation_claimed": false
+    },
+    "MENU_VICTORY_2": {
+      "action": "DRMUNDO_MENU_VICTORY_2",
+      "loop": false,
+      "menu_slots": [
+        2
+      ],
+      "native_flags": 1,
+      "native_roles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "duration_ticks": 120,
+      "screen_proc_update_is_NULL": true,
+      "original_quiet_acting": true,
+      "source_game_animation_claimed": false
+    },
+    "MENU_SELECTED": {
+      "action": "DRMUNDO_MENU_SELECTED",
+      "loop": false,
+      "menu_slots": [
+        3,
+        4
+      ],
+      "native_flags": 1,
+      "native_roles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "duration_ticks": 120,
+      "screen_proc_update_is_NULL": true,
+      "original_quiet_acting": true,
+      "source_game_animation_claimed": false
+    },
+    "MENU_LOSE": {
+      "action": "DRMUNDO_MENU_LOSE",
+      "loop": true,
+      "menu_slots": [
+        5
+      ],
+      "native_flags": 1,
+      "native_roles": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "duration_ticks": 36,
+      "screen_proc_update_is_NULL": true,
+      "original_quiet_acting": true,
+      "source_game_animation_claimed": false
     }
   },
   "inherited_retarget": {
@@ -253,5 +414,29 @@
     "menu_only_resources": 7,
     "report": "native-bank-report.json",
     "hidden_control_blobs_preserved": true
+  },
+  "menu_presentation": {
+    "original_quiet_acting": true,
+    "slots": {
+      "0": "IDLE",
+      "1": "MENU_VICTORY_1",
+      "2": "MENU_VICTORY_2",
+      "3": "MENU_SELECTED",
+      "4": "MENU_SELECTED",
+      "5": "MENU_LOSE"
+    },
+    "protected_slots": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "native_NULL_callbacks_preserved": true,
+    "live_acceptance_pending": true
   }
 }

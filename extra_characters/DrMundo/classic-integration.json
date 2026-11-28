@@ -631,11 +631,11 @@
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
-    "main.asm": "9b1d767a3c788c1bcff62a0baa22d419fde246d72bf9404af6e1813c002e0a88",
+    "main.asm": "36fa7029d559f166e16ee29437a643e4574dfa5faf1bad90ca2fd09c0fb879f0",
     "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
-    "animation_sources.json": "0c08917103329cf3aa38f8da950becea91a67a7bc7c85d526028ed99c178736a"
+    "animation_sources.json": "79c75e154c5bbec0623877ab92912344dae63bd0e9413ecb29affd90d5c226ff"
   },
   "geometry_default_size_policy": "Bake existingFTAttributes.size once into WP geometry/bounds; local hand muzzle remains unscaled; native WP scale1",
   "native_ids_hierarchy_setup_attachments_preserved": true,
@@ -3186332,5 +3186332,38 @@
     "old54_Actions53_native_clips_exact": true,
     "original_callbacks_and_physics": true,
     "quiet_owned_events": true
+  },
+  "menu_acting_overlay": {
+    "schema": "drmundo-classic-original-menus-v1",
+    "source_sha256": "cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf",
+    "reviewed_proof_sha256": "ab316b1d738e584e3b40faa38f38c7cfe68811aa073a643df09c86b1998c619a",
+    "new_native_slots": [
+      "MENU_VICTORY_1",
+      "MENU_VICTORY_2",
+      "MENU_SELECTED",
+      "MENU_LOSE"
+    ],
+    "menu0_reuses_owned_Idle": true,
+    "declared_menu_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "protected_menu_rows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "flags": 1,
+    "callbacks_changed": false
   }
 }

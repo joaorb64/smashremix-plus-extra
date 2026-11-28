@@ -16,6 +16,32 @@
 
 ## Active handoff
 
+November28,01:29UTC: Mundo order-repeat71005 CLOSEDPASS101.0s/receipt12b6cc66.
+All corrected-first/current/actual-repeat261 RAW inputs match,250 protected
+predecessor inputs/full255 backup exact. Only original manifest key order
+changed; original first/control/failed-repeat artifacts are retained. Original
+other94 helpers stay exact; all95 current helpers remain exact within this
+correction/repeat phase. Actual canonical source/model/all58 clips reexported.
+Corrected manifest2c508eec, repeat012454-351872; original failed manifests3793/
+a0b2 remain. Root may release95 for normal fresh142 support. Public builder and
+receipt-only qualifier are now promoted but UNEXECUTED; expected142=71data+
+71native retains all133 old intents, plus supplemental actualHUD6. Fresh File/
+six menu rows/12initializers/1032body/resources/heap/boot qualification pending.
+Sub source5600 CLOSEDPASS558.0s/receipt58032952/timed0ef98855:676 RAW/sixmovies/
+all35/current87 exact. Worker2 independently reviewed ALL34 RAW/decoded boards,
+676 source PNG identities/962 decoded observations (2881a344). Root sampled
+Win1 RAW1/decoded2 and earlier all110 source contacts; source-only acceptance.
+Packed11775 is now soleheavyjob:55front+676side+sixmovies. Keep35/98/86/UI13
+and canonical87 unchanged until their pending jobs close.
+Z grid21387 completes20x75 source constructions with181 original-integer
+controls (max8.43e-5), resultdcc681f8/receiptb3d99cd5, all22/33 unchanged.
+Eight choices satisfy sourcefloor2; only.03m/{.5,.7} meet optional1 margin;
+.04m/.7 has relativefloor-1.317. No source/native acceptance or SaveAs yet.
+Worker1 prepares eight source views of Idle/rejectedold/two feasible choices,
+capturerba490bfc/readinesse1a1c9c9; review before a measured savedV2/strict715.
+Source Cú weapon study and Sub95 export/controls remain active light work;
+both workers immediately refilled, no descendants or emulator control.
+
 November28,01:18UTC: Sub fullsource5600 is soleheavyjob, badbe65c/d34b807d,
 canonical87/frozen35 exact:676side poses then six movies. Packed676+55front
 and native695 follow before UI installation. Worker2 prepares fresh120 mirrors
