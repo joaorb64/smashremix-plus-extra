@@ -16,6 +16,39 @@
 
 ## Active handoff
 
+November28,22:27UTC CURRENT: Mises V3 full input PASSED1915.7s,
+5c8dc51e:18inputs/450body/6combo/14finite, all body errors0, both facings,
+real buffered jab/no-jab3 and held-down DTilt ends. Root review saved. Corrected
+source25/native17 export221038-243892 PASSED27.2s/a5f27c08:all1267 quarters,
+all41 RAW equal composed template, geometry1.626009/codec1.154056/packedsole
+.917999/floor-.397743/bookmargin2.26030, original7/model exact. Cold physical
+smoke PASSED101.3s/16305685:3book+3intact own11 victim hit/miss/sweep controls.
+Full168/126 pending. New V3 startup-copy triald1a6d6d2 is statically reviewed
+by root+worker1; ready3d4f9f3c freezes112helpers56inputs, queued24452 behind
+Godz loader. It must exactly reproduce all six cold rows and prove full RAM/
+register/FPU/metadata copy independence; no counts/physical guards reduced.
+
+Godz actual setupV2 PASSED17.7s/7ec14c59,4cases/66pairs/132transitions;
+root144b8907 revalidates all268 graphs and confirms genuine5->32->31 siblings
+at10000000 in both details. Loader successor activation changes only two real
+setup/root-review literal pins:helper734353fe,readydfb4a9db,30helpers353inputs.
+Actual loader12/24paired/1256samples job32580 is sole heavy job;21/24 pairs
+pass so far. Old prepared15ae/None state is archived; display/full156/Main/
+GPU/functional acceptance remains pending. Exactly2 workers:worker1 reviews
+Rsource29/Trexsource2 launch readiness;worker2 prepares held Cu V6 adoption.
+
+Cu V5 bounded4 FAILED7.1s/c38947e0 after correct native GO_TO progress;
+PC800E9654 reads packed Main attr330 pointer01F0006D. New V6 readiness82219011
+freezes116helpers200inputs/current42 (old113/191 exact):actual recorded3-byte
+texture part0, native LCG text/seed/pointer with9 controls, and exact declared
+zero-capacity AV allocator services while native ctors/parser run to WAIT4.
+Root static reviewdcb0658b accepts bounded trial only; no actual V6 native run
+yet, overload4/case05 and freshcomplete35 remain required. No forged raw pointer
+mapping/result trap, source/ROM edit, particle/GPU or qualification claim.
+Dragonite next indexed model readyef2d2c78 freezes44helpers153inputs, all12motion
+helpers unchanged:actual11CI4+33CI8 tiles/83168B, full785/1554/32 source emission/
+audit remain unexecuted. Keep rolling; no manual acceptance blocks these jobs.
+
 Zangief future51/public31 preparation checkpoint cd2a4b7e freezes199 helpers/
 58 inputs/current43; all7 MATCHED51 source/export/native helpers unchanged.
 Future31=9data22native retains all26 old IDs, full25 resources visible, actual
