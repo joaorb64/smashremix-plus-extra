@@ -1,0 +1,45 @@
+"""Cu ordinary actual-File loader with genuine NULL/rest joint slots.
+
+The existing generic construction service assumes all tracks are present.
+Inherited native ShieldBreak has six NULLs. Preserve those pointers and let
+the same real native descriptor reset/load/player handle rest transforms.
+No rest pose, source motion, memory bound or native instruction is replaced.
+"""
+import math
+import struct
+from scripts.rodman.kit_native_fixture import O,FP,TOP,ATTR,NODES,AOBJS,PARTS,SCRIPT,ARRAY,COMMON,DESC,TRS,remember_fault
+
+
+def load_actual_body(player,c,binding,events,facing):
+    binary=binding['binary'];flags=binding['flags'];profile=player.profile;entries=int.from_bytes(binary[:4],'big')&65535
+    if flags not in(0,1)or int.from_bytes(binary[:4],'big')>>16!=1 or entries not in(25,26):raise ValueError('Actual Cu ordinary25/26 format required, no body fallback')
+    c.map(NODES,bytes(25*0x100));c.map(AOBJS,bytes(25*10*0x24));c.map(PARTS,bytes(25*0x80));c.map(SCRIPT,binary);c.map(ARRAY,bytes(26*4));c.map(COMMON,bytes(32));c.map(DESC,player.descriptor[:25*44]+(0x12).to_bytes(4,'big')+bytes(40));c.map(0x80130100,player.rom.block(0x80130100,0x74));c.write(COMMON,DESC);c.write(ATTR+0x2D4,COMMON);c.write(FP+0xE,1,1)
+    for i in range(30):c.write(FP+0x8E8+i*4,0)
+    c.write(FP+0x8E8,TOP);c.write(TOP+4,O);c.write(TOP+0x14,1);c.write(TOP+0x10,NODES);c.write(TOP+0x6C,0);c.write(TOP+0x74,0xFF7FFFFF);c.float_at(TOP+0x78,1.);c.float_at(TOP+0x34,facing*math.pi/2);c.write(FP+0x28,binding['index']);c.write(FP+0x198,flags);c.write(FP+0x9CC,ARRAY);c.float_at(FP+0xF8,0.);c.float_at(FP+0xFC,1.);children={}
+    for joint in profile['joints'][:25]:children.setdefault(joint['parent'],[]).append(joint['index'])
+    nulls=[]
+    for i,joint in enumerate(profile['joints'][:25]):
+        node=NODES+i*0x100;first=AOBJS+i*10*0x24;cache=PARTS+i*0x80;parent=joint['parent'];siblings=children[parent];at=siblings.index(i);c.write(FP+0x8E8+(i+4)*4,node);c.write(node+4,O);c.write(node+0x6C,first);c.float_at(node+0x78,1.);c.write(node+0x84,cache);c.write(cache+0xD,i+4,1);c.write(node+0x14,TOP if parent is None else NODES+parent*0x100);c.write(node+0xC,NODES+siblings[at-1]*0x100 if at else 0);c.write(node+8,NODES+siblings[at+1]*0x100 if at+1<len(siblings)else 0);c.write(node+0x10,NODES+children[i][0]*0x100 if children.get(i)else 0)
+        pointer=int.from_bytes(binary[i*4:i*4+4],'big');offset=(pointer&65535)*4
+        if pointer and not entries*4<=offset<len(binary):raise ValueError('Actual File script pointer outside bounded animation data')
+        c.write(ARRAY+i*4,SCRIPT+offset if pointer else 0)
+        if not pointer:nulls.append(i)
+        # NULL animation slots retain the real DObj construction rest pose.
+        # Poisoned999 transforms were valid only for fully populated scripts.
+        # These nine floats come directly from this captured model descriptor.
+        for off,value in zip(TRS,struct.unpack_from('>9f',player.descriptor,i*44+8)):c.float_at(node+off,value)
+        for track in range(10):
+            a=first+track*0x24;c.write(a,a+0x24 if track<9 else 0);c.write(a+4,track+1,1);c.write(a+5,2,1);c.float_at(a+0x10,9999.)
+    saved=(c.r.copy(),c.f.copy(),c.hi,c.lo,c.condition)
+    try:
+        c.r[29]-=0x100;c.r[17]=FP;c.write(c.r[29]+0x84,ATTR);c.write(c.r[29]+0x90,O);c.write(c.r[29]+0x98,0);c.float_at(c.r[29]+0x9C,1.)
+        if player.rom.word(0x800E6F9C)!=0xAE2B0024:raise ValueError('Actual captured native status store differs')
+        c.r[11]=binding['action'];c.ordinary(0x800E6F9C);c.run(0x800E766C,stop_at=0x800E780C,limit=120000)
+        if{c.read(AOBJS+(i*10+t)*0x24+5,1)for i in range(25)for t in range(10)}!={0}:raise ValueError('Actual Cu native descriptor/AObj reset left poisoned state')
+        c.write(FP+0x86C,events);c.float_at(FP+0x868,1.);c.run(0x800E0830,a0=O,limit=120000)
+        if c.read(FP+0x198)!=flags or any(c.read(ARRAY+i*4)for i in nulls):raise ValueError('Native load changed actual flags or NULL track slots')
+        c.actual_null_rest_slots=list(nulls)
+        c.actual_null_rest_TRS={i:[c.float_at(NODES+i*0x100+off)for off in TRS]for i in nulls}
+        if any(max(abs(a-b)for a,b in zip(c.actual_null_rest_TRS[i],struct.unpack_from('>9f',player.descriptor,i*44+8)))>1e-5 for i in nulls):raise ValueError('NULL joints differ from actual captured descriptor rest after native load')
+    except BaseException:remember_fault(c,'Cu actual compiled ordinary/NULL descriptor reset/load/player');raise
+    finally:c.r[:],c.f[:],c.hi,c.lo,c.condition=saved

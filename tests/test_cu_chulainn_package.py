@@ -20,6 +20,9 @@ PACKAGE=ROOT/'extra_characters/CuChulainn'
 @unittest.skipUnless((PACKAGE/'source-manifest.json').is_file(),'Requires reviewed matched signature install')
 class CuChulainnExportTests(unittest.TestCase):
     def test_source_and_complete_native_export_set_are_matched(self):
+        if (PACKAGE/'hurley-source.json').is_file():
+            from scripts.cu_chulainn.hurley_public_adapters import assert_complete_matched_source
+            return assert_complete_matched_source(self,PACKAGE)
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         self.assertEqual(set(report['files']),set(OUTPUTS))
         for name,entry in report['files'].items():
@@ -77,6 +80,9 @@ class CuChulainnExportTests(unittest.TestCase):
             self.assertLessEqual(len(colors),15);self.assertGreater(len(colors),1)
 
     def test_reviewed_visual_identity_matches_the_installed_source(self):
+        if (PACKAGE/'hurley-source.json').is_file():
+            from scripts.cu_chulainn.hurley_public_adapters import assert_reviewed_visual_identity
+            return assert_reviewed_visual_identity(self,PACKAGE)
         report=json.loads((PACKAGE/'export-manifest.json').read_text())
         if 'visual_revision' not in report:self.skipTest('Historical signature baseline predates the visual redesign')
         review=json.loads((PACKAGE/'visual-review.json').read_text())

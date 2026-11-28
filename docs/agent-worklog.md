@@ -16,14 +16,22 @@
 
 ## Active handoff
 
-November28,18:52UTC: sole lease is Mises final879, helper36860/child29744,
-launcher38304, started18:45:58 after real endpoint4 PASS196.0s. Endpoint proof
-d98da1be has442 rows/native25 error0; declared resource/DObj/Wait services
-remain explicit. Final879 has476 rows/no error at18:52, not yet qualified.
-Frozen30 helpers/34 actual inputs/current27 must remain unchanged. No Cu files
-are in this freeze. Worker1 owns Cu existing production wiring, R/Z/Gya frozen
-source work; worker2 drafts actual Godzilla constructor/animlock probe in new
-files only. No worker heavy jobs. Root owns reviews, launches and commits.
+November28,19:03UTC: Mises final879 actual codec playback PASSED580.6s,
+all879 rows/seven final clips, proof4598d6bb. Physical-guard aggregate remains
+false from the retained old-volume normal-fit predecessor; candidate body1267
+and DTilt145 are separate positive proofs, not relabeled original acceptance.
+No install/new File claim. Godzilla actual constructor V1 failed0.8s at native
+PC800092A8 reading unmapped8003DD74; all executed inputs/helpers preserved.
+Dragonite original-selected-source native32 fit now owns the sole heavy lease,
+launcher41004. Worker1 refilled to Rodman matched69 native preparation after
+finishing Cu production42; worker2 finishes Achilles production adapters then
+owns a separate Godzilla constructor V2 correction. No worker heavy jobs.
+
+Cu production readiness70934e15 was reviewed with all102 dependency hashes
+exact. Full42 transactional install, complete35 predecessor backup, actual
+installed canonical source27/native16 repeat and public35/File19/native98 heap/
+boot path are prepared, not yet executed. Original29 IDs/14 native methods and
+six new captured-native methods remain present; no actual compiled acceptance.
 
 R V5 source44f5/authorD946 passed36.2s; full524 proofFB30 passed27.3s with
 5764 regions/4192 shoulders/12 joins, source/native shoulder gaps0, original

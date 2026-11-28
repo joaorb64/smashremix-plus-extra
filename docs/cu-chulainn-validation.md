@@ -1,4 +1,4 @@
-# Cú Chulainn visual redesign and signature kit
+# CÃº Chulainn visual redesign and signature kit
 
 The V6 blade-only author now passes15.0s: source `d986d54b`/author `209c9a7b`,
 same247,440-byte native model budget and76 faces. Only16 existing head vertices
@@ -6,10 +6,10 @@ roll90 degrees about the actual shaft cap-center axis; all28 shaft/grip vertices
 27 Actions,4 new/12 old BINs and35 canonical inputs remain exact. Independent
 and coordinator review viewed all four fixed old/new front/side contact PNGs.
 The side blade is now a connected broad spade/curved form (projected area
-0.005401→0.035811 source units squared); the front is naturally foreshortened
+0.005401â†’0.035811 source units squared); the front is naturally foreshortened
 along the shaft. Fresh unchanged524 passes80.1s (`f026ef5a`):5,764 body-region
 rows/eight joins, TOTAL1.979121, motion1.448480, rigid error0.00023194, whole boot
-absolute/relative0.952522 and floor−0.213273. All27 saved Actions,4 new/12 old
+absolute/relative0.952522 and floorâˆ’0.213273. All27 saved Actions,4 new/12 old
 BINs,35 canonical files,4,174 old actor faces and76 prop faces remain paired.
 Both reviewers have now personally inspected all16 full side RAW/decoded boards
 (134 source/134 packed RAW,262 actual decoded frames) and all28 front contacts.
@@ -56,25 +56,25 @@ Actual physical V3 now passes315.3s, receipt`ec9cf17a` and independent review
 `9b7e622c`:804 body frames,126 world contact records,96 parsed hitbox records,
 24 shared-group bookkeeping records and24 finite ends. Native25-body TRS error
 is0. Actual head/shaft spheres cover the measured world points; maximum shaft
-outside is−2.410891. All hitboxes use group0/joint16/ordinary element0 and the
+outside isâˆ’2.410891. All hitboxes use group0/joint16/ordinary element0 and the
 real owned hand pointer. Native Size coefficients0.69921875/1.296875 produce
-source12/8→8/6 at Size0.5,12/8 at1 and16/10 at2. The first two fixture failures
+source12/8â†’8/6 at Size0.5,12/8 at1 and16/10 at2. The first two fixture failures
 remain preserved; source tuning, native code and contact bounds are unchanged.
 
 Actual reflection routes V5 now passes2.3s, receipt`7d71fa23`:48 native
 broad-phase/can-reflect phase controls,12 native manager transfers and four
 native frame-parameter overload controls. Real manager transfer clears the
 transient reflector, copies owner roles, applies native reflected damage22,
-sets NONE direction to25×facing and preserves finite lifetime17→16 through
+sets NONE direction to25Ã—facing and preserves finite lifetime17â†’16 through
 action cleanup. Damage24 has no recoil;25 executes real ShieldBreak status158,
 native point transform/SetAir/body path and owned cleanup in both facings.
 Only original AV devices are supplied: the audio submission verifies actual
 caller801494F4/return801494FC and original sound0F, recording exactly one call
-per overload and none at24. It makes no audio-output claim. All failed V1–V4
+per overload and none at24. It makes no audio-output claim. All failed V1â€“V4
 results and executed helpers remain preserved, and canonical35 is unchanged.
 
 Actual bounded fighter contact passed24 cases in112.8 seconds, proof`fd857737`:
-four motions × two facings × overlapping head/shaft, shaft-only and miss. Native
+four motions Ã— two facings Ã— overlapping head/shaft, shaft-only and miss. Native
 collision, damage queues, group0 hit logs, player statistics and stale records
 execute. Queues remain12/12 for head priority,8/8 for shaft-only and0/0 for
 misses after two searches; one successful hit is recorded. Stock-kind0 unit
@@ -256,8 +256,8 @@ interruption and respawn. No emulator or live gameplay was operated here.
 ## Previous original-body signature checkpoint
 
 November26,2026. Source/ABI implementation is frozen for the first coherent
-weapon group: physical Gáe Bulg NeutralB, required two-horse/two-wheel mounted
-DownB, and rising Crúadín UpB. The coordinator reviewed the actual acquired
+weapon group: physical GÃ¡e Bulg NeutralB, required two-horse/two-wheel mounted
+DownB, and rising CrÃºadÃ­n UpB. The coordinator reviewed the actual acquired
 sources, fitted front/side views and five saved signature-motion previews.
 The corrected matched kit, scoped ROM and captured callbacks now pass. Current
 mechanics checkpoint retains the original body; the separately reviewed visual
@@ -304,7 +304,7 @@ The actual external props are Quaternius's CC0 Horse/Run and selected Lotnik
 CC0 wagon wheel/axle/board surfaces adapted into an open two-wheel chariot.
 Original wood image files are unavailable; cart wood/bronze flat finishes are
 explicit original work. Horse colors come from the same acquired Horse.mtl.
-The original spear/shield, charge-only longer spear derivative and Crúadín
+The original spear/shield, charge-only longer spear derivative and CrÃºadÃ­n
 sword are original interpretations. See [source credits and acquisition proof](cu-chulainn-prop-sources.md)
 and [the pinned source records](../scripts/cu_chulainn/prop-source-lock.json).
 
@@ -322,7 +322,7 @@ uses three evaluated source phases0/4/8 on a12tick cycle; it adds no fighter joi
 | NeutralB, ground/air |38ticks; actual spear release12; speed58;48tick native WP lifetime; physical12damage/35degree launch; shield/reflect enabled, absorption disabled |
 | DownB, ground |20tick gather; vehicle appears6 after clearance;36tick charge at facing-relative speed52; lowered actual lance head16damage and weaker vehicle coverage8damage, one shared interaction group;24tick vulnerable dismount, props disappear8 |
 | DownB, air/floor loss |20tick unmounted air whiff; a mounted floor loss changes to finite air dismount and removes horses immediately; landing preserves the dismount/whiff clock |
-| UpB, ground/air |44tick sword cut; one launch at5 with velocity15forward/80up; actual sword coverage active7–20 for13damage; commits jumps after native SetAir; ends in native helpless fall,14tick landing animation at.7speed |
+| UpB, ground/air |44tick sword cut; one launch at5 with velocity15forward/80up; actual sword coverage active7â€“20 for13damage; commits jumps after native SetAir; ends in native helpless fall,14tick landing animation at.7speed |
 
 These are reversible Smash adaptations of the user's ranked weapon concept.
 Hurley reflection/sweetspot, shield sweep, spear A attacks and other tentative
@@ -356,7 +356,7 @@ flying spear motion, world travel, stage collision or emulator footage.
 - Ordinary native rider collision remains authoritative. Non-mutating native
   ProjectFloor and both wall-segment queries test the actual scaled footprint.
   ProjectFloor returns floorY-probeY. A +40scale probe and absolute gap<=80scale
-  admit floor delta±40scale; the captured suite exercises actual native floors
+  admit floor deltaÂ±40scale; the captured suite exercises actual native floors
   at the boundary and outside it, including moving-floor coordinates.
 - Initial frame0, terminal0 after playback, negative EOF, repeated/skipped
   events, allocation failure, landing/floor loss, interrupted/hurt/KO states,
@@ -367,8 +367,8 @@ flying spear motion, world travel, stage collision or emulator footage.
 
 The packed geometry is4082triangles/173624bytes, model SHA256
 `8d709359c47ddb08cbd40a1b464e5e532c5fa522ac44eb0fcfaa4f2ac032da3c`.
-Native floor minimum is−0.25units.60decoded mounted boot/deck samples have
-maximum error0.93061units. Eight actual full-cloud held→thrown comparisons cover
+Native floor minimum isâˆ’0.25units.60decoded mounted boot/deck samples have
+maximum error0.93061units. Eight actual full-cloud heldâ†’thrown comparisons cover
 both source clips, both facings and nonuniform scale, maximum error0.89419units.
 Exact final spear attributes and stronger-head/body fit are recorded in the
 final matched source manifest after the corrected iron-head/map-diamond export.
@@ -377,10 +377,10 @@ is0x3FFFC.
 
 ## Frozen source and visual-owner handoff
 
-The visual task may take the entire Cú source/export set only after the
+The visual task may take the entire CÃº source/export set only after the
 coordinator's reviewed checkpoint/release. Until then it owns only its separate
 refine_visuals.py and ignored visual-redesign folder. The signature worker
-will move to Achilles and make no further Cú edits after handoff.
+will move to Achilles and make no further CÃº edits after handoff.
 
 Use the exact frozen source candidate:
 
@@ -388,10 +388,10 @@ Use the exact frozen source candidate:
 - Scene SHA256 `5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b`.
 - Native profile `extra_characters/CuChulainn/profile.json`,26joints; recorded
   current-host SHA256 `7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5`.
-- All12native Action binaries are exact across the reach-only v1→v2 revision;
+- All12native Action binaries are exact across the reach-only v1â†’v2 revision;
   hashes are in `signatures-v2/lance-refinement.json` and the matched canonical
-  source-manifest. Only the charge-only lance axial factor changed1.25→1.30.
-- Source37frame mounted proof: boot soles about3–4mm above the deck, tip at
+  source-manifest. Only the charge-only lance axial factor changed1.25â†’1.30.
+- Source37frame mounted proof: boot soles about3â€“4mm above the deck, tip at
   least0.346879m ahead of the actual deformed horse surfaces. Original spear
   geometry and every other mesh/rig remain exact.
 - Horse source reference collection, both actual horse rigs/meshes, editable
@@ -468,3 +468,34 @@ The November25baseline ROM at
 (SHA `27784dbcdf4d6b7efbb68b878082889ed41aea722aa4725882ad04b293dac650`,
 ID0x4D, CRC0002B304/CF604FBF) is historical baseline evidence and contains no
 owned signature kit. It is not the current kit acceptance candidate.
+
+
+The matched42 production branch is prepared through the existing
+`cu_chulainn_pipeline.py` and public `build-cu-chulainn.ps1`/`build.py` entry
+points. It has not installed or built the new fighter yet. Legacy `OUTPUTS`
+and the old installer AST remain exact; all29 original case IDs and14 old
+native methods remain. Only the two existing matched-source/visual data bodies
+select the previously checked42 adapters. Three existing temporary-fixture
+installer tests pass, with current35 unchanged. An actual staged-source repeat
+is explicitly rejected as installed-canonical authority.
+
+First transition requires the actual external42 stage report and a complete
+35-file backup. The immutable first stage is never modified. The transactional
+installer's `report.json` is added only to a separate ignored copy and is not
+one of the42 canonical outputs. Routine export extracts the locked donor and
+executes the existing canonical source27/native16 exporter on the actual
+installed scene. Its outer invocation receipt, full repeated42 and all PNGs
+are required before the public capture snapshot.
+
+The snapshot helper creates the fresh capture, freezes all42 RAW inputs and
+102 transitive helpers, and retains original15 data plus14 native checks.
+The six new actual captured methods,19 distinct Files, native98-fighter size
+scan/own FTData allocation and boot must all pass before qualification/latest.
+The Cu heap helper adapts the unchanged common algorithm from the frozen
+Mundo helper SHA`a647094f`; only Cu FTData identity, schema/provenance and the
+required98 count differ. No Mundo/shared importer/MIPS file is edited. These
+are prepared production gates, not new compiled or gameplay evidence.
+
+Exact serialized transition/canonical-repeat/public commands and helper hashes
+are in ignored `hurley-source-v6/PRODUCTION42_READINESS_V1.json`. Actual
+installed-canonical repeat and new35-check qualification pins remain unset.

@@ -18,8 +18,14 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--skip-export',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--skip-export',action='store_true')
+    ap.add_argument('--hurley-backup35',type=Path);ap.add_argument('--hurley-repeat',type=Path);ap.add_argument('--hurley-repeat-sha256')
+    ap.add_argument('--baseline-capture',type=Path,default=ROOT/'artifacts/cu_chulainn/builds/20261126-201617-509605');args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use scripts/heavy_resource.py')
+    if (PACKAGE/'hurley-source.json').is_file():
+        from scripts.cu_chulainn.hurley_build import run
+        return run(args)
+    if args.hurley_backup35 or args.hurley_repeat or args.hurley_repeat_sha256:raise ValueError('Matched42 build arguments require installed reviewed layer')
     if digest(ROOT/'src/InputDelay.asm')!=digest(ROOT/'smashremix/src/InputDelay.asm'):raise ValueError('Canonical InputDelay required')
     started=datetime.now(timezone.utc);folder=ROOT/'artifacts/cu_chulainn/builds'/started.strftime('%Y%m%d-%H%M%S-%f');folder.mkdir(parents=True)
     flags=getattr(subprocess,'CREATE_NO_WINDOW',0)|getattr(subprocess,'BELOW_NORMAL_PRIORITY_CLASS',0)

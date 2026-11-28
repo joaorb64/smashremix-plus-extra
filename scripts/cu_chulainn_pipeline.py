@@ -71,9 +71,15 @@ def main():
     ap.add_argument('--stage-only',action='store_true',help='Audit ignored candidate without installing anything')
     ap.add_argument('--install-staged',type=Path,help='Install an already inspected complete ignored stage without re-export')
     ap.add_argument('--timeout',type=int,default=600)
+    ap.add_argument('--hurley-backup35',type=Path,help='Exact full original35 backup for reviewed matched42')
+    ap.add_argument('--result-output',type=Path,help='Optional external matched42 routine receipt')
     args=ap.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if (PACKAGE/'hurley-source.json').is_file()or(args.install_staged and(args.install_staged/'hurley-source.json').is_file()):
+        from scripts.cu_chulainn.hurley_pipeline import run
+        return run(args)
+    if args.hurley_backup35 or args.result_output:raise ValueError('Matched42 arguments require the reviewed hurley layer')
     if args.install_staged:
         stage=args.install_staged.resolve();allowed=(ROOT/'artifacts/cu_chulainn/exports').resolve()
         if not stage.is_relative_to(allowed) or stage.name!='staged' or args.stage_only:
