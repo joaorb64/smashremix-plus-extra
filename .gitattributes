@@ -368,3 +368,4 @@ scripts/achilles/export_identity.py text eol=lf
 scripts/achilles/identity_layer.py text eol=lf
 scripts/achilles/identity_package.py text eol=lf
 scripts/achilles/signature_pipeline.py text eol=lf
+scripts/cu_chulainn/hurley_processing.py text eol=lf

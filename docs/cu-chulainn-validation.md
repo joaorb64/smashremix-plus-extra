@@ -98,6 +98,12 @@ The actual first-proof pin now passes the coordinator's complete42 guard,
 review`13d64330`. The stage contract preserves the immutable BASE35 ordering
 after exact current-map equality; the earlier serialization-order failure and
 both executed helper revisions are archived. No physical history was rebased.
+The read-only stock/HUD processing preflight passed.93 seconds, proof`e6679add`.
+It converts the actual247440-byte source model to247720 bytes, SHA`a163a785`,
+leaving14420 bytes under the unchanged262140-byte File cap. All42 staged and35
+canonical RAW inputs remain exact. Raw source and processed File bytes differ
+as expected; a future captured comparison reproduces the existing processing
+and masks only verified external relocation words. No new File was built here.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and

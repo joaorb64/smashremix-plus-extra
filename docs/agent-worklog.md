@@ -49,6 +49,10 @@ exact. The actual first-proof pin passes root physical review13d64330; contract
 uses the immutable ordered author map after current equality; the actual failed
 unordered-map attempt and executed helpers are preserved. Its actual source
 repeat/new compiled19 resources remain queued. Achilles
+Cu's in-memory stock/HUD processing preflight e6679add passed.93s:247440 raw
+becomes247720 processed bytes (SHAa163a785),14420 below unchanged File cap.
+All42/current35 remain exact; actual newly compiled File comparison is pending.
+Achilles
 copy-only complete86 also passed1.26s, proof3e6bb340: all86 expected RAW,
 original83 backup/current,79 protected inputs and41 old clips exact. Native
 identity/canonical repeat/install remain queued. These physical compositions
