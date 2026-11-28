@@ -404,3 +404,5 @@ scripts/cu_chulainn/probe_hurley_victim.py text eol=lf
 scripts/dragonite/prepare_native_fit.py text eol=lf
 scripts/mises/probe_final_normals.py text eol=lf
 scripts/cu_chulainn/hurley_processing_v2.py text eol=lf
+scripts/trex/study_native33_feasibility.py text eol=lf
+scripts/trex/study_native33_feasibility_v2.py text eol=lf
