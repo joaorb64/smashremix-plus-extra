@@ -107,11 +107,13 @@ if __name__=='__main__':
     p.add_argument('--taunt-evidence',type=Path,help='Exact reviewed quiet-taunt source/geometry/timed proof for first253 stage; canonical embedded proof on repeat')
     p.add_argument('--hud-evidence',type=Path,help='Exact qualified253/source-fit/native320B proof for first source HUD stage')
     p.add_argument('--hud-input',type=Path,help='Exact reviewed source-derived face PNG; canonical hud.png on repeat')
+    p.add_argument('--menu-study',type=Path,help='Exact reviewed saved menu source study for first stage only')
+    p.add_argument('--menu-native-proof',type=Path,help='Accepted prospective twelve-initializer menu player proof for first stage only')
     args=p.parse_args()
     if args.install_staged:
         import os
         if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Use existing shared heavy lease')
-        if args.source_blend or args.create or args.stage_only or args.author_signatures or args.refine_bonesaw or args.runtime_reference or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence or args.hud_evidence or args.hud_input:raise ValueError('Choose export or reviewed install')
+        if args.source_blend or args.create or args.stage_only or args.author_signatures or args.refine_bonesaw or args.runtime_reference or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence or args.hud_evidence or args.hud_input or args.menu_study or args.menu_native_proof:raise ValueError('Choose export or reviewed install')
         from scripts.drmundo.recovery_stage import validate
         report=validate(args.install_staged);install_outputs(args.install_staged,PACKAGE,tuple(report['files']))
         print(json.dumps(dict(stage=str(args.install_staged),installed=True,files=len(report['files']))))

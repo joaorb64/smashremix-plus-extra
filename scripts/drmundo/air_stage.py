@@ -64,7 +64,10 @@ def select_proof(package,source,scene_author,snapshot,markers,explicit=None):
         baseline=selected['baseline239_content_sha256']
         if set(current['generated_files'])|{'source-manifest.json'}!=set(baseline)or any(content_digest(n,(package/n).read_bytes())!=h for n,h in baseline.items()):raise ValueError('First air export may not rebase an unreviewed canonical239 mutation')
     expected_source=SOURCE_SHA
-    if current.get('own_taunt'):
+    if current.get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import SOURCE as MENU_SOURCE_SHA
+        expected_source=MENU_SOURCE_SHA
+    elif current.get('own_taunt'):
         # outer_guard above already validates the complete actual253 source
         # and its exact original54 Action records before this old air subject.
         from scripts.drmundo.taunt_contract import SOURCE_SHA as TAUNT_SOURCE_SHA

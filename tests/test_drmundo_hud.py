@@ -39,11 +39,12 @@ class MundoSourceHUDTests(unittest.TestCase):
 
     def test_actual255_and_all252_predecessor_RAW_positive(self):
         view=guard(PACKAGE,self.manifest)
-        self.assertEqual(len(self.manifest['generated_files'])+1,255)
+        self.assertEqual(len(self.manifest['generated_files'])+1,261 if self.manifest.get('own_menu_acting') else 255)
         self.assertEqual(len(view['raw']),253);self.assertEqual(len(view['manifest']['generated_files'])+1,253)
         self.assertEqual(sha(PACKAGE/'hud.png'),PNG_SHA)
-        self.assertEqual(set(self.manifest['generated_files'])-set(view['manifest']['generated_files']),ADDITIONS)
-        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),255)
+        from scripts.drmundo.menu_contract import ADDED as MENU_ADDED
+        self.assertEqual(set(self.manifest['generated_files'])-set(view['manifest']['generated_files']),ADDITIONS | (MENU_ADDED if self.manifest.get('own_menu_acting') else set()))
+        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),261 if self.manifest.get('own_menu_acting') else 255)
 
     def test_rehashed_old_body_profile_motion_runtime_and_art_fail_closed(self):
         for name in ('character.bin','profile.json','drmundo.blend','animations/TAUNT.bin','DrMundoSpecials.asm','portrait.png','stock_icon_0.png'):
@@ -67,7 +68,7 @@ class MundoSourceHUDTests(unittest.TestCase):
                 with self.assertRaises(ValueError):guard(stage,m)
         with duplicate() as stage:
             m=read(stage/'source-manifest.json');m['generated_files']['unapproved.bin']='0'*64
-            with self.assertRaisesRegex(ValueError,'255'):guard(stage,m)
+            with self.assertRaisesRegex(ValueError,'255|supplied metadata'):guard(stage,m)
 
     def test_canonical_only_request_rejects_external_HUD_overrides(self):
         ordinary=dict(create=False,source_blend=None,author_signatures=False,refine_bonesaw=False,runtime_reference=None,grab_runtime=None,motion_audit=None,air_evidence=None,taunt_evidence=None,hud_evidence=None,hud_input=None)

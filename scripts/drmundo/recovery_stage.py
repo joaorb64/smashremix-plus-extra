@@ -70,6 +70,9 @@ def finalize(stage):
 
 
 def validate(stage):
+    if json.loads((stage/'source-manifest.json').read_text(encoding='utf-8')).get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import validate_stage
+        return validate_stage(stage)
     report=json.loads((stage/'report.json').read_text());manifest=json.loads((stage/'source-manifest.json').read_text())
     if not manifest.get('own_recovery'):raise ValueError('Reviewed recovery stage required')
     if set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:raise ValueError('Incomplete recovery matched set')

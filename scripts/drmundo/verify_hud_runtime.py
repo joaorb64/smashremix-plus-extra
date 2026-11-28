@@ -44,7 +44,7 @@ def main():
         build=read(capture/'build.json');source=capture/'source-inputs';view=guard(source)
         q=subject(view['proof'],'qualified253');fit=subject(view['proof'],'source_fit');prototype=subject(view['proof'],'native_prototype')
         manifest=read(source/'source-manifest.json');before={n:sha(source/n) for n in [*manifest['generated_files'],'source-manifest.json']}
-        if len(before)!=255:raise ValueError('Actual captured255 source-HUD inputs required')
+        if len(before)!=(261 if manifest.get('own_menu_acting') else 255):raise ValueError('Actual captured255 source-HUD inputs required')
         rom_path=capture/'DrMundo-bonesaw-dosage.z64';symbols_path=capture/'symbols.log';PNG=source/'hud.png'
         if sha(rom_path)!=build['rom_sha256'] or sha(symbols_path)!=build['symbols_sha256'] or sha(PNG)!=PNG_SHA:raise ValueError('Actual captured ROM/symbols/HUD identities differ')
         rom=CompiledRom(rom_path);labels=symbols(symbols_path);table=SSBtbl.fromROM(N64(rom.data));own=labels['Character.DRMUNDO_character_struct'];kind=rom.fighter_id(own);main_id,model_id=rom.word(own),rom.word(own+0xC);attr=rom.word(own+0x60)

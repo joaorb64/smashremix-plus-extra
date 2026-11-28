@@ -129,11 +129,19 @@ def verify(rom_path,symbol_path,package):
     major_motions=bool(manifest.get('own_major_motions'))
     air_motions=bool(manifest.get('own_air_motions'))
     taunt=bool(manifest.get('own_taunt'))
+    menus=bool(manifest.get('own_menu_acting'))
+    owned_menus={}
+    if menus:
+        from scripts.drmundo.menu_contract import outer_guard as menu_guard
+        from scripts.drmundo.menu_data import MENU
+        menu_guard(package,manifest)
+        owned_menus={0:'IDLE',**{index:name for name,spec in MENU.items() for index in spec['slots']}}
     if air_motions:
         from scripts.drmundo.air_stage import outer_guard
         outer_guard(package,manifest)
     expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())|(set(COMBAT)if combat else set())|(set(GRABS)if grabs else set())|({'DASH_ATTACK'}if dash else set())|(set(GROUND_MOTIONS)if major_motions else set())|(set(AIR_MOTIONS)if air_motions else set())
     if taunt:expected_names.add('TAUNT')
+    if menus:expected_names.update(MENU)
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -173,7 +181,7 @@ def verify(rom_path,symbol_path,package):
         if not route['valid_animation']:continue
         array=rom.word(main_struct+(0x64 if route['kind']=='motion' else 0x68));address=array+route['index']*12
         resource,command,flags=(rom.word(address+i) for i in (0,4,8))
-        name=own.get(route['index']) if route['kind']=='motion' else None
+        name=own.get(route['index']) if route['kind']=='motion' else owned_menus.get(route['index'])
         expected=package/'animations'/((name if name else f'NATIVE_{route["resource"]:04X}')+'.bin')
         if resource not in compiled_files:compiled_files[resource]=bytes(table[resource].extract('data'))
         if compiled_files[resource]!=expected.read_bytes():raise ValueError('Actual compiled animation route differs: '+str(route))
@@ -183,6 +191,9 @@ def verify(rom_path,symbol_path,package):
                 expected_flags=manifest['air_authoring']['motion_tuning'][name]['native_flags'];expected_command=route['command']
             if name=='TAUNT':expected_command=labels['DrMundoTaunt.taunt']
         else:expected_flags=route['flags'];expected_command=route['command']
+        if route['kind']=='menu' and route['index'] in owned_menus:
+            expected_flags=1;expected_command=labels['DrMundoMenuData.quiet']
+            if rom.word(expected_command)!=0:raise ValueError('Owned menu event stream is not quiet END')
         if (command,flags)!=(expected_command,expected_flags):raise ValueError('Native animation commands/format/hidden flags changed: '+str(route))
         if name=='TAUNT':
             from scripts.drmundo.taunt_moves import EVENT_WORDS,CALLBACKS

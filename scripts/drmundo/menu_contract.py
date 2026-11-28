@@ -16,11 +16,15 @@ SCHEMA = 'drmundo-classic-original-menus-v1'
 PROOF = 'menus-source.json'
 ADDED = {*(f'animations/{slot}.bin' for slot in MENU), 'menus_data.asm', PROOF}
 OVERLAYS = {'drmundo.blend', 'main.asm', 'animation_sources.json', 'classic-integration.json', 'source-manifest.json'}
+# Authored package notes and the pre-existing appender extension are outside
+# the qualified255 managed resource set. Unexpected other files still fail.
+UNMANAGED = {'README.md', 'CLASSIC_SOURCE.md', 'falcon_runtime.asm', 'additions/falcon_runtime.yaml', 'report.json'}
 RECORD_SHA = dict(authoring='b38cbfe210268ae1a703e0a2f8d8e4374779dc4a6c31bb900f9d6182af1ffb66',
     geometry='f28e87f2f90fdfb89be4c5d02bf076965dba5c77cb9791a6dd46570be405a40a',
     contact_review='6c77b3035a0bbb761179d533493e692dc94f6f9042f4ccd94552dcd345710fab',
     qualified133='1929c691381379967a61b9232fc324aa20ee9fd713eaf1c0e052447f1b8470e5',
-    full_movie_review=None, native_menu=None)
+    full_movie_review='9c81542e91289e542287d473adae9394110d435f3b6853622410f276c42aca0e',
+    native_menu='e24c08bc25e27fca165ab01e453c533f9574714bcfa013b0ed09011ed8056f7a')
 
 
 def sha(path):
@@ -33,7 +37,7 @@ def encode(value):
 
 def inventory(package):
     return {p.relative_to(package).as_posix(): sha(p) for p in sorted(Path(package).rglob('*'))
-        if p.is_file() and p.relative_to(package).as_posix() != 'report.json'}
+        if p.is_file() and p.relative_to(package).as_posix() not in UNMANAGED}
 
 
 def expected_clip(author, slot):

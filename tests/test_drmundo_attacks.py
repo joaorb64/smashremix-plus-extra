@@ -25,7 +25,7 @@ class MundoAttackDataTests(unittest.TestCase):
         if m.get('own_air_motions'):
             from scripts.drmundo.air_stage import outer_guard
             outer_guard(package,m)
-        self.assertEqual(len(m['generated_files'])+1,255 if m.get('own_source_hud')else 253 if m.get('own_taunt')else 250 if m.get('own_air_motions')else 239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223 if m.get('own_combat')else 206);self.assertEqual(len(m['animations']),54 if m.get('own_taunt')else 53 if m.get('own_air_motions')else 43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16);guard(package,m)
+        self.assertEqual(len(m['generated_files'])+1,261 if m.get('own_menu_acting')else 255 if m.get('own_source_hud')else 253 if m.get('own_taunt')else 250 if m.get('own_air_motions')else 239 if m.get('own_major_motions')else 231 if m.get('own_dash')else 229 if m.get('own_grabs')else 223 if m.get('own_combat')else 206);self.assertEqual(len(m['animations']),58 if m.get('own_menu_acting')else 54 if m.get('own_taunt')else 53 if m.get('own_air_motions')else 43 if m.get('own_major_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16);guard(package,m)
         self.assertEqual(len(m['attack_authoring']['original_pose_markers']),10);self.assertTrue(m['attack_authoring']['original_ten_actions_and_art_exact'])
 
     def test_enabling_inherited_third_jab_rejects_the_matched_A_stage(self):

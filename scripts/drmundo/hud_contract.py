@@ -61,6 +61,10 @@ def expected_manifest(old,proof,package):
 
 def guard(package,manifest=None):
     package=Path(package);manifest=read(package/'source-manifest.json') if manifest is None else manifest
+    if read(package/'source-manifest.json').get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import outer_guard,hud_view
+        outer_guard(package,manifest)
+        return hud_view(package)
     if not manifest.get('own_source_hud') or manifest.get('schema')!=SCHEMA or len(manifest['generated_files'])!=254:raise ValueError('Exact255 source-HUD inventory required')
     proof=proof_guard(read(package/'hud-source.json'));q=subject(proof,'qualified253');raw=q['raw_captured_input_hashes'];old=base_manifest(manifest)
     if digest(json_bytes(old))!=raw['source-manifest.json'] or set(manifest['generated_files'])|{'source-manifest.json'}!=set(raw)|ADDITIONS:raise ValueError('HUD changed protected qualified input253 manifest/history or255 inventory')
@@ -74,6 +78,9 @@ def guard(package,manifest=None):
 
 
 def validate_stage(stage):
+    if read(Path(stage)/'source-manifest.json').get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import validate_stage as validate_menus
+        return validate_menus(stage)
     stage=Path(stage);view=guard(stage);manifest=read(stage/'source-manifest.json');report=read(stage/'report.json')
     if set(report)!=set(manifest)|{'files'} or any(report[k]!=v for k,v in manifest.items()) or set(report['files'])!=set(manifest['generated_files'])|{'source-manifest.json'}:raise ValueError('Exact255 HUD report/manifest required')
     for name,row in report['files'].items():

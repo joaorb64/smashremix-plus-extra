@@ -26,7 +26,7 @@ import model_files as MF
 SOURCE = 'cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf'
 AUDIT = 'f28e87f2f90fdfb89be4c5d02bf076965dba5c77cb9791a6dd46570be405a40a'
 QUALIFIED = '1929c691381379967a61b9232fc324aa20ee9fd713eaf1c0e052447f1b8470e5'
-FULL_VISUAL_SHA256 = None  # Must be the actual completed RAW/decoded review.
+FULL_VISUAL_SHA256 = '9c81542e91289e542287d473adae9394110d435f3b6853622410f276c42aca0e'  # Must be the actual completed RAW/decoded review.
 QUIET = 0x81750000
 
 

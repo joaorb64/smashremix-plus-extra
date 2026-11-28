@@ -51,7 +51,10 @@ class MundoAirDataTests(unittest.TestCase):
             report=dict(self.manifest,files={n:dict(bytes=(stage/n).stat().st_size,sha256=sha(stage/n))for n in names})
             (stage/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
             report=validate(stage)
-        if self.manifest.get('own_taunt'):
+        if self.manifest.get('own_menu_acting'):
+            from scripts.drmundo.menu_contract import SOURCE as expected_source
+            expected_counts=(261,58)
+        elif self.manifest.get('own_taunt'):
             from scripts.drmundo.taunt_contract import SOURCE_SHA as expected_source
             expected_counts=(255,54) if self.manifest.get('own_source_hud') else (253,54)
         else:expected_source=SOURCE_SHA;expected_counts=(250,53)

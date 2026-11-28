@@ -42,6 +42,9 @@ def prepare_proof(package,study):
 
 def validate_stage(stage):
     stage=Path(stage);manifest=json.loads((stage/'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import validate_stage as validate_menus
+        return validate_menus(stage)
     if manifest.get('own_source_hud'):
         from scripts.drmundo.hud_contract import validate_stage as validate_hud
         return validate_hud(stage)

@@ -135,6 +135,9 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_taunt'):
             from scripts.drmundo.taunt_contract import ADDITIONS,outer_guard
             outer_guard(PACKAGE,manifest);expected|=ADDITIONS
+        if manifest.get('own_menu_acting'):
+            from scripts.drmundo.menu_contract import ADDED,outer_guard
+            outer_guard(PACKAGE,manifest);expected|=ADDED
         if manifest.get('own_source_hud'):
             from scripts.drmundo.hud_contract import ADDITIONS,guard
             guard(PACKAGE,manifest);expected|=ADDITIONS

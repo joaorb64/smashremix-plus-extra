@@ -16,6 +16,33 @@
 
 ## Active handoff
 
+November28,00:54UTC: both workers remain active: worker1 owns Rodman/Zangief
+and prepares the next Cu pass; worker2 owns Sub-Zero presentation. Rodman
+fresh002521 stopped after native01/04/05/06 passed and02/03 failed. The exact
+first failure6eeb07f9/log65b65280 and all prior15data/13native remain preserved.
+Root reviewed only the02 endpoint oracle (actual Idle->new Jab1 at EOF) and03
+announcer-toggle AV service; contact bookkeeping still executes natively.
+Targeted remainder23788 is soleheavyjob, capture5317356e/readinessd115c62f,
+retaining73 completed02 observations, then only pending resource/heap gates.
+Receipt-only partial finalizera35afc23 is prepared/unexecuted; no qualification
+yet. Shared Character differs only by the exact ordinary appender-selected row;
+the other41 original helpers and all45 retry helpers remain exact.
+Z ownedcrouch author passed; first715 audit failed before pose sampling on exact
+model owner pairing. Read-only float32/float64 observer2720e5dd/readiness65ce443b
+is next; do not change source, native model, exporter or bounds speculatively.
+Sub actual own-SObj UI7a39afc6 passes144 draws plus2NULL controls, explicitly
+bounded allocation/display services. UI88 stage/four-controls capturerd7144cfd
+is ready; keep canonical87. Root reviewed all110 menu contacts/fourboards and
+fullframe034, acceptedbb096174. Fullsource/packed capturerbadbe65c/readiness
+d34b807d seals35/current87; both phases remain unexecuted. No menu screen/GPU
+acceptance claimed. Mundo native47976 closed PASS423.2s/e24c08bc/receiptcd42df8d:
+12initializers/1032body rows, all90/source/canonical and captured255 exact.
+Menu stage support now pins accepted fullvisual9c81542e and nativee24c08bc;
+normal CLI and current261-first historical adapters are prepared. Source261
+stage/sixcontrols capturer30de687a/readiness302aefbd seals95, still unexecuted;
+do not edit those95 before closure. Native3/normal build extension are prepared
+outside95. No new menu package install or freshFile qualification claimed.
+
 November28: fc6155a saves installedRodman62; checkout-filtered staged62 and
 three executednative helpers match physicalRAW exactly (fa281a68). Fresh34
 readinessa5832e2e seals43 helpers and actual15data/19native method inventory.

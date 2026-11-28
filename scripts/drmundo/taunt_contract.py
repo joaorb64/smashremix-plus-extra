@@ -114,6 +114,10 @@ def expected_manifest(proof,current_record_sha):
 
 def outer_guard(package,manifest=None):
     package=Path(package);manifest=manifest if manifest is not None else json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if json.loads((package/'source-manifest.json').read_text(encoding='utf-8')).get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import outer_guard as menu_guard,hud_view
+        menu_guard(package,manifest)
+        return hud_view(package)['taunt_proof']
     if manifest.get('own_source_hud'):
         from scripts.drmundo.hud_contract import guard
         return guard(package,manifest)['taunt_proof']
@@ -141,11 +145,19 @@ def outer_guard(package,manifest=None):
 def qualified250_view(package,manifest):
     """Typed adapter after full outer validation; only these five overlays differ."""
     proof=outer_guard(package,manifest)
-    record=previous_record(json.loads((Path(package)/'classic-integration.json').read_text(encoding='utf-8')),proof)
+    current=json.loads((Path(package)/'source-manifest.json').read_text(encoding='utf-8'))
+    if current.get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import previous_bytes
+        record=previous_record(json.loads(previous_bytes(package,'classic-integration.json')),proof)
+    else:
+        record=previous_record(json.loads((Path(package)/'classic-integration.json').read_text(encoding='utf-8')),proof)
     return dict(manifest=proof['qualified250_manifest'],record=record,bindings=proof['qualified250_bindings'],raw=subject(proof,'authoring')['baseline250_RAW'])
 
 
 def canonical_request(package,args,current):
+    if current.get('own_menu_acting'):
+        from scripts.drmundo.menu_contract import canonical_request as menu_request
+        return menu_request(package,args)
     if not current.get('own_taunt'):return False
     outer_guard(package,current)
     names=('create','source_blend','author_signatures','refine_bonesaw','runtime_reference','grab_runtime','motion_audit','air_evidence','taunt_evidence','hud_evidence','hud_input')
