@@ -18,15 +18,16 @@ from scripts.blitz_humanoid.profile import chain,target
 from scripts.cu_chulainn.native_audit import display_triangles,worlds,transform,local,multiply
 
 
-def projection(triangles,path,axes,label):
+def projection(triangles,path,axes,label,*,bounds=None,size=(900,600)):
     """Orthographic barycentric Z buffer; layered cloth needs per-pixel depth.
 
     Sorting faces by average depth misrepresents overlapping armor, trim and
     body planes. Use decoded native positions and interpolated native colors.
     """
     horizontal,vertical,depth=axes;cloud=np.array([p for t in triangles for p,c in t],dtype=float)
-    low=cloud.min(axis=0);high=cloud.max(axis=0);width,height=900,600
-    scale=min(820/max(high[horizontal]-low[horizontal],1),500/max(high[vertical]-low[vertical],1))
+    low,high=(cloud.min(axis=0),cloud.max(axis=0)) if bounds is None else (np.asarray(bounds[0]),np.asarray(bounds[1]))
+    width,height=size
+    scale=min((width-80)/max(high[horizontal]-low[horizontal],1),(height-100)/max(high[vertical]-low[vertical],1))
     center=(low+high)/2;pixels=np.empty((height,width,3),dtype=np.uint8);pixels[:]=(29,36,47)
     zbuffer=np.full((height,width),-np.inf)
     for triangle in triangles:

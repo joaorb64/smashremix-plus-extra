@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November28,06:07UTC: Sub freshUI120 wrapper28356 is still the SOLE heavy job.
+All95 focused and6 native motion checks PASS; air case3/8 is executing. No
+qualification yet. Next use receipt-only finalizerV4 once after actual complete
+success, then Rodman V7 author9bc05ced (ankle-world domain corrected, source-v7).
+Exactly two existing workers remain active. Worker2 also owns Trex now and is
+studying the supplied five-gun MechAlpha carrier while frozen jobs wait.
+
+Root Cú full-preview readiness23aff418 saves five sequential original helper
+jobs (source134/28front, packed134/28front, eight GIFs), all unexecuted. New
+fixed-camera helper preserves the old renderer default. Z native43 helpers
+and public manifest case are prepared; old33 is still canonical. Gyarados
+660-threshold study is explicitly failed evidence, not a fit; its two zero-
+dominant-owner A3 slots may support reload helpers after actual33 posed study.
+Worker character docs retain the measured limits and pending gates.
+
 November28,05:56UTC: Sub fresh120 sole wrapper28356 remains active. Unit phase
 passed113 (73 expected native skips); ROM assembled as fighter0x4D, but focused
 compiled checks are still running. Do not qualify or restart it early. Saved

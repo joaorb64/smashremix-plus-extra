@@ -374,3 +374,37 @@ announcer generic. Offline compilation is separate from manual acceptance.
 
 Current installed export-manifest SHA-256:
 `c4fd903063f3916dca2b82428c5d008086fadbc6498c41c8b1a4a7fe947ddb60`.
+
+## Owned crouch and five-tilt source pass, 2026-11-28
+
+The accepted source study is
+`artifacts/zangief/tilts-20261127/tilt-source-v2/zangief-tilts.blend`, SHA-256
+`e416613b126f9e7c707051c03ea9ee12d721fd166be5d3307273a9a11d862d1e`.
+It retains the original nine Actions, three reviewed original crouch Actions,
+selected acquired geometry/skins and native rest rig, and adds five wrestling
+tilts. The three forward palm checks use distinct heights; Up uses two rising
+palms; Down begins and ends in the owned CrouchWait pose. These are authored
+Smash adaptations, with tentative first-pass tuning and no extracted-motion
+claim.
+
+The unchanged strict audit passes all649 quarter samples,7,139 regional
+measurements and10 endpoint joins. Maximum source/native error is1.28634,
+motion error1.16869 and minimum whole-body floor-1.31744 native units. The
+first failed source and its fractional interpolation diagnosis remain intact;
+the refinement preserves every integer pose and all five exported clip BINs.
+Root and worker reviewed all367 RAW side/front poses and306 actual decoded
+movie frames. The coordinator accepted the source/packed movies for native
+integration in `root-full-tilt-visual-review-v1.json`; native contact, damage,
+GPU output and gameplay remain separate gates.
+
+The prepared integration is a complete43-file stage:29 original physical
+inputs remain RAW exact, four metadata/source bindings receive explicit
+overlays, and eight clip BINs plus commands/source proof are added. It keeps
+the original model/Main/SPD/lariat data and all nine old clip BINs. Ordinary
+crouch/tilt callbacks, clocks, repeat/cancel behavior and physics remain
+native; only their body/event parameters are owned. The source exporter,
+stager and canonical-only routine branch must execute before installation.
+Focused captured checks cover19 real resources/bindings, the native body and
+event players, actual hand-point/Size behavior, shared Up hit bookkeeping,
+finite return to Idle/CrouchWait and fresh/held/turn routes. They are pending
+execution; no new native or gameplay acceptance follows from these drafts.

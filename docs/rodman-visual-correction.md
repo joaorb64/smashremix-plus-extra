@@ -103,3 +103,33 @@ reviewed from front/side and in the existing Actions before a matched export.
 The source scout has not installed that correction or made a gameplay claim.
 An existing coordinator and two workers were already active; their character
 ownership and heavy job were preserved, with no third worker or build started.
+
+Detailed study evidence: the source [chest pass](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_pass_ground-three-quarter.gif)
+and [rising dunk](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_dunk_ground-three-quarter.gif)
+contain 35 and 43 ordinary samples, with no added terminal pause. The worker
+independently reviewed every RAW and actual decoded frame; its receipt is
+`source-v4/worker-full-source-review-v1.json` (`af75aa8a`).
+The actual exported model has 1,992 body/224 held-ball triangles and 148,128
+bytes, SHA-256 `cf55d1e221b0ed123460552a9a888c8a1ffc5c8292d1df5948eceed61045241b`.
+Its receipt is `source-v4/native-export-v1/model-report.json`, SHA-256
+`9a88d467147d69079d87fbb6217b34ff2232bd5a150e074262313d4ae00cb9dc`.
+The complete later visual layer is planned as 63 files, preserving 57 physical
+predecessor inputs and all kit behavior. Source photographs and an export do
+not establish native GPU appearance or live acceptance.
+
+The later actual packed V4 pass/dunk movies also received all78 RAW and78
+decoded-frame reviews. The remaining measured problem is ground contact:
+V6 keeps the improved source-photo body and lowers only the shoes, but the
+complete12-clip envelope proves that another constant shoe shift cannot meet
+the unchanged two-unit floor bound. Across1,059 genuinely grounded quarter
+samples the original foot motion spans roughly0.61..7.17 native units; every
+tested constant offset fails. The original general leg solver allowed up to
+0.025metres of foot-head drift. Box-out and the three jabs stay planted.
+
+The declared next V7 study retains all13 original editable Actions and adds
+four leg-only grounded takes for Idle, ground pass, ground dunk and special
+landing. Upper-body/hand/ball channels, physics, markers and the other eight
+native clips remain protected. Dunk launch stays at7; its first air-leg pose
+may blend back to the exact original air take by8, with that changed domain
+reported explicitly. No new grounded take, expanded matched layer or floor
+acceptance is claimed before actual source/native measurement and preview.
