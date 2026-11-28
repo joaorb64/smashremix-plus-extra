@@ -414,7 +414,22 @@ and minimum floor delta are all zero. The audit SHA256 is
 The proven helpers are `identity_data.py`, `author_identity.py` and
 `audit_identity.py` under `scripts/achilles`.
 
-Full fixed-camera source front/side sequences and packed four-movie review
-remain pending, with exact commands pinned in the local
-`identity-20261128/preview-ready-v1/readiness.json`. The new identity clips are
-not installed or qualified by a scoped ROM, and live acceptance remains manual.
+All four complete source front/side sequences passed, followed by the fresh
+four-movie packed retry in270.7 seconds and source timing encode in3.3 seconds.
+Root personally reviewed all14 complete RAW/decoded boards:364 source and364
+packed labels,527 actual decoded GIF frames. The120-tick loop omits its duplicate
+EOF; the finite60-tick salute uses ordinary samples with no encoder-added hold.
+Source Taunt's61 RAW labels decode to45 GIF frames because identical poses
+merge; its1020ms timeline remains exact. All83 canonical inputs remain unchanged.
+
+Root review`23e21d956e2b5c17ae130fb63717285c5bdc9b7ebe52413359bf375ef489f57f`
+accepts prospective matched native integration. The steady guard and restrained
+spear/shield acknowledgment stay connected with planted feet. Packed previews
+use raw unlit vertex colors and nearest RGBA16, so the darker shield rendering
+does not establish native lighting/GPU appearance. Model/material bytes remain
+exact. The first packed attempt stopped after91 frames with no exit and is
+preserved as interrupted; only `packed-v2` is counted as passed.
+
+Native Idle0xA→120-tick loop and Taunt0xBD→finite60, quiet event data, inherited
+callbacks, matched source/export, native tests and a fresh build remain pending.
+The two new identity clips are not installed, and live acceptance stays manual.

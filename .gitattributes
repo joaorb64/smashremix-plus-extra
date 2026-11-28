@@ -328,3 +328,7 @@ scripts/mises/audit_attack_source_v2.py -text whitespace=cr-at-eol
 scripts/mises/diagnose_attack_error.py -text whitespace=cr-at-eol
 scripts/gyarados/prepare_runtime_textures.py text eol=lf
 scripts/gyarados/preview_runtime_textures.py text eol=lf
+scripts/achilles/render_signatures.py text eol=lf
+scripts/achilles/preview_native_recovery.py text eol=lf
+scripts/achilles/preview_identity_native.py text eol=lf
+scripts/achilles/encode_identity_source.py text eol=lf

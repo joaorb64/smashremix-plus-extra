@@ -9,6 +9,16 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Achilles's original quiet armed guard and acknowledgment now have complete
+reviewed [idle](../artifacts/achilles/identity-20261128/packed-v2/achilles-idle-native-front.gif)
+and [salute](../artifacts/achilles/identity-20261128/packed-v2/achilles-taunt-native-front.gif)
+packed movies, with [source side salute](../artifacts/achilles/identity-20261128/source-v1/source-timed-v1/achilles-taunt-source-side.gif).
+Root reviewed all14 full boards:728 RAW labels and527 actual decoded frames,
+with all83 prior package files preserved. The722-quarter source/native geometry
+audit passes. The loop has no duplicate EOF; finite samples have no added pause.
+These motions are accepted for native integration, not yet installed. Packed
+colors are unlit nearest-sample approximations; GPU lighting remains unverified.
+
 Cú Chulainn's revised bronze hurley now has complete reviewed packed
 [high](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-high-native.gif),
 [middle](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-mid-native.gif)

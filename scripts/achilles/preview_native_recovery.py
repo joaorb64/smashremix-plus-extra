@@ -24,8 +24,8 @@ SAMPLES=(('USP_GROUND',10),('USP_AIR',10),('FALL_SPECIAL',0),('LANDING_SPECIAL',
     ('GRAB',6),('GRAB_PULL',6),('GRAB_WAIT',0),('THROW_F',16),('THROW_B',18))
 
 
-def render(rows,path,axes,label,size=560):
-    horizontal,vertical,depth=axes;cloud=np.array([p for points,unused,unused2,unused3 in rows for p in points]);low=cloud.min(0);high=cloud.max(0);center=(low+high)/2
+def render(rows,path,axes,label,size=560,bounds=None):
+    horizontal,vertical,depth=axes;cloud=np.array([p for points,unused,unused2,unused3 in rows for p in points]);low,high=(cloud.min(0),cloud.max(0)) if bounds is None else bounds;center=(low+high)/2
     pixels=np.zeros((size,size,3),np.uint8);pixels[:]=(29,36,47);zbuffer=np.full((size,size),-np.inf)
     scale=min((size-80)/max(high[horizontal]-low[horizontal],1),(size-110)/max(high[vertical]-low[vertical],1))
     for points,colors,uv,image in rows:

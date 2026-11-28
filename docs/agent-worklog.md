@@ -16,6 +16,27 @@
 
 ## Active handoff
 
+November 28, 14:31 UTC: Achilles complete identity motion review PASS23e21d95:
+14 full boards/728 RAW/527 decoded frames/six timed GIFs, all83 prior inputs
+exact. Detached packed-v2 PASS270.7s, encoder PASS3.3s; interrupted packed-v1
+is excluded. Worker2 now prepares matched Idle-loop120/Taunt-finite60 native
+bindings/quiet events and source/export stage. Cu physicalV3 a77 PASS315.3s:
+804 body/126 contact/24 bookkeeping/24 finite-end rows; source/runtime unchanged.
+Soleheavy routesV4 18db detached PID24096, bounded resident DObj text/literals
+added after V3's actual unmapped-PC8000CCBC failure. No broader mapping/trap.
+Z six-punch author, Mises true-source+CUBIC/native witness and Gyarados improved
+256×128 tiled body textures/localLOD are ready behind it. Both workers replied
+live after existing errored usage-limit sessions were refreshed in place;
+no extra workers or character jobs were created.
+
+Mundo142 future readiness refreshed2884189e: only shared logging helper183f→710e
+changes from V2; other97 helpers and all261 owned layer inputs are exact. Full
+physical tree is265: the existing261 inventory excludes README, CLASSIC_SOURCE
+and two Falcon compatibility support files. New readiness explicitly freezes
+all265 plus all98 current helpers; no file is hidden or deleted. Old archives
+and142 case IDs remain exact. No tests/build were replayed by that receipt.
+Sub129 f0295859 and Mundo1422884189e still require fresh public builds.
+
 November 28, 14:18 UTC: resumed after an external gap. Actual process inventory
 is empty for the old Achilles packed job; its final image timestamp is09:32:22,
 with91 partial Idle-front frames and no actual exit. Preserve `packed-v1` and

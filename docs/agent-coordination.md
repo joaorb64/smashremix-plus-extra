@@ -44,6 +44,17 @@ work meanwhile.
    do not mark it done or invent new polish tasks just to keep the pool occupied.
    Ask about the particular blocked item while continuing independent work.
 
+For bounded Windows jobs that must survive loss of a tool session, start the
+existing resource helper or public build wrapper with hidden
+`CREATE_BREAKAWAY_FROM_JOB` process creation, per-job stdout/stderr files and
+recorded PID/UTC/argv. The coordinator verified this on the Achilles packed
+retry after an interrupted tool-owned process tree. This changes how the same
+job is launched; it adds no scheduler or service and does not bypass the shared
+lease. Check the actual lease owner and process tree before resuming. A lost
+monitor handle or missing exit receipt is an interrupted/unknown result until
+the saved evidence establishes otherwise; preserve partial output and use a
+fresh output directory for a retry.
+
 When context gets large, a new chat reads AGENTS.md, NEW_CHARACTERS.md,
 CHARACTER_PRIORITIES.md, and agent-worklog.md, checks Git status, and continues
 from the saved next step.

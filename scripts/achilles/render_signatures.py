@@ -15,14 +15,18 @@ from scripts.achilles.signature_data import ANGER_COLORS
 from scripts.achilles.attack_data import ATTACKS
 from scripts.achilles.combat_data import COMBAT
 from scripts.achilles.recovery_data import RECOVERY
+from scripts.achilles.identity_data import IDENTITY
 
 SEQUENCES=('spear-ground','spear-air','shield-ground','shield-air','jab-chain','attack-contacts',
     *('attack-'+slot.lower().replace('_','-') for slot in ATTACKS),'combat-contacts','landing-contacts',
     *('combat-'+slot.lower().replace('_','-') for slot in COMBAT),'recovery-contacts','grab-chain',
-    *('recovery-'+slot.lower().replace('_','-') for slot in RECOVERY))
+    *('recovery-'+slot.lower().replace('_','-') for slot in RECOVERY),
+    *('identity-'+slot.lower().replace('_','-') for slot in IDENTITY))
 
 
 def timeline(sequence):
+    if sequence.startswith('identity-'):
+        slot=sequence[9:].replace('-','_').upper();return [(slot,f) for f in range(IDENTITY[slot]['duration']+1)]
     if sequence=='grab-chain':return [('GRAB',f) for f in range(6)]+[('GRAB_PULL',f) for f in range(12)]+[('GRAB_WAIT',f) for f in range(24)]+[('THROW_F',f) for f in range(35)]
     if sequence=='recovery-contacts':return [('USP_GROUND',10),('USP_AIR',10),('FALL_SPECIAL',0),('LANDING_SPECIAL',3),('GRAB',6),('GRAB_PULL',6),('GRAB_WAIT',0),('THROW_F',16),('THROW_B',18)]
     if sequence.startswith('recovery-'):
@@ -107,6 +111,7 @@ def main():
         gameplay_or_projectile_composite=False,
         victim_and_native_world_motion_omitted=True,
         timing=('Saved wind12 +60hold ticks +release32' if args.sequence.startswith('spear') else
+            'Original quiet armed guard/salute study, saved source only; native binding pending' if args.sequence.startswith('identity-') else
             'Saved jab1 through combo12 then jab2 from matching rest' if args.sequence=='jab-chain' else
             'Seven independent actual active contact poses; no interpolated motion sequence' if args.sequence=='attack-contacts' else
             'Saved finite owned spear normal' if args.sequence.startswith('attack-') else
