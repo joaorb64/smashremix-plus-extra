@@ -44,7 +44,11 @@ no new compiled File, heap, knockback or GPU/live claim. Worker1 may pin these
 actual results and prepare complete42 export; worker2 prepares Mises41/17.
 Cu's copy-only matched42 stage has now passed.753s, report48cdf0d4/source proof
 ef2975ed. All42 inputs/29 protected predecessors and current canonical35 are
-exact. Its actual source repeat/new compiled19 resources remain queued. Achilles
+exact. The actual first-proof pin passes root physical review13d64330; contract
+4e971bee/stager eb7b1f33 are checked source checkpoints. BASE35 serialization
+uses the immutable ordered author map after current equality; the actual failed
+unordered-map attempt and executed helpers are preserved. Its actual source
+repeat/new compiled19 resources remain queued. Achilles
 copy-only complete86 also passed1.26s, proof3e6bb340: all86 expected RAW,
 original83 backup/current,79 protected inputs and41 old clips exact. Native
 identity/canonical repeat/install remain queued. These physical compositions

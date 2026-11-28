@@ -94,6 +94,10 @@ stage passed.753 seconds, report`48cdf0d4`, source proof`ef2975ed`, under
 All42 physical files and29 protected predecessors pass; current canonical35
 remains unchanged. Actual source repetition, fresh matched42 compiled19-File
 resources/initializer/callbacks/heap/boot, GPU and gameplay remain pending.
+The actual first-proof pin now passes the coordinator's complete42 guard,
+review`13d64330`. The stage contract preserves the immutable BASE35 ordering
+after exact current-map equality; the earlier serialization-order failure and
+both executed helper revisions are archived. No physical history was rebased.
 
 The original four-Action hurley/spear source study now passes the unchanged
 strict524 audit (90.4s): all5,764 regions/eight joins, total1.979121 and
