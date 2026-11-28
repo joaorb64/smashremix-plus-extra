@@ -6,7 +6,9 @@
       "Neutral B ground/air": "RODMAN_PASS_GROUND / RODMAN_PASS_AIR; show2, release12, recovery34",
       "Up B ground/air": "RODMAN_DUNK_GROUND / RODMAN_DUNK_AIR; show2, launch7, downward ball release20, helpless42",
       "Idle": "RODMAN_IDLE;96tick original breathing loop",
-      "Helpless / special landing": "RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL12frames at0.6speed"
+      "Helpless / special landing": "RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL12frames at0.6speed",
+      "Down B ground/air": "Original finite44-tick low box-out; ordinary physics, no armor/projectile/jump refund",
+      "Three jabs": "Original18/22/30 physical checks/shove; fresh A queues9..17/11..21, exact neutral18/22 transition"
     },
     "source_game_animations_imported": false
   },
@@ -22,15 +24,57 @@
     "rebounds": "required iconic identity; pending",
     "on_fire_style": "pending",
     "taunt_and_audio": "pending",
-    "source_sequences": "archived Hangtime PLYRDSEQ/PLYRDSQ2/ARC DUNKS; reference only"
+    "source_sequences": "archived Hangtime PLYRDSEQ/PLYRDSQ2/ARC DUNKS; reference only",
+    "down_special": "Original physical box-out; no Hangtime skeletal motion/authentic new audio claim"
   },
   "bindings": {
-    "IDLE": {"action": "RODMAN_IDLE", "loop": true},
-    "PASS_GROUND": {"action": "RODMAN_PASS_GROUND", "loop": false},
-    "PASS_AIR": {"action": "RODMAN_PASS_AIR", "loop": false},
-    "DUNK_GROUND": {"action": "RODMAN_DUNK_GROUND", "loop": false},
-    "DUNK_AIR": {"action": "RODMAN_DUNK_AIR", "loop": false},
-    "FALL_SPECIAL": {"action": "RODMAN_FALL_SPECIAL", "loop": true},
-    "LANDING_SPECIAL": {"action": "RODMAN_LANDING_SPECIAL", "loop": false}
+    "IDLE": {
+      "action": "RODMAN_IDLE",
+      "loop": true
+    },
+    "PASS_GROUND": {
+      "action": "RODMAN_PASS_GROUND",
+      "loop": false
+    },
+    "PASS_AIR": {
+      "action": "RODMAN_PASS_AIR",
+      "loop": false
+    },
+    "DUNK_GROUND": {
+      "action": "RODMAN_DUNK_GROUND",
+      "loop": false
+    },
+    "DUNK_AIR": {
+      "action": "RODMAN_DUNK_AIR",
+      "loop": false
+    },
+    "FALL_SPECIAL": {
+      "action": "RODMAN_FALL_SPECIAL",
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "action": "RODMAN_LANDING_SPECIAL",
+      "loop": false
+    },
+    "BOXOUT_GROUND": {
+      "action": "RODMAN_BOXOUT_GROUND",
+      "loop": false
+    },
+    "BOXOUT_AIR": {
+      "action": "RODMAN_BOXOUT_AIR",
+      "loop": false
+    },
+    "JAB_1": {
+      "action": "RODMAN_JAB_1",
+      "loop": false
+    },
+    "JAB_2": {
+      "action": "RODMAN_JAB_2",
+      "loop": false
+    },
+    "JAB_3": {
+      "action": "RODMAN_JAB_3",
+      "loop": false
+    }
   }
 }

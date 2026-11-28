@@ -16,6 +16,29 @@
 
 ## Active handoff
 
+November28: Rodman62 installed/reproduced: first337d98e0/export000838/six
+controls zero skips; installrepeat2439 PASS12.9s/steps6d3efd73/portable5fabf085,
+repeat001232. Allfirst/current/repeat62RAW/50protected/54backup/24helpers exact.
+Worker1 may release24 for explicit legacy22 compatibility and fresh34 build
+integration; no fresh compiled qualification claimed yet. Root saves the matched
+source checkpoint and exactLF rules without normalizing protected bytes.
+Mundo full822 render38887 PASS1119.7s/077035c6; all89/255/source exact. Encoder
+65316 PASS42.2s/5083e759 makes eight movies, ordinaryfinite2020ms/loop600ms.
+Root reviewed all16 RAW/actual-decoded boards (sequence1892ae56); packed front22
+review remains before full acceptance/native playback. New menu contract/host/
+compiled support are prepared at88f11f7/ebf9568, still gated on final proofs.
+Sub menuauthor49075 PASS84.1s/receipt0de0dd12/source07b89a52/authord2d727e3:
+59Actions/five new/676 poses/allold54/87RAW/33helpers exact. Strict2689-quarter
+audit13089 is soleheavy job. UIderive79120 PASS3.3s/d99ee5dd/fb7ab7d2; root
+viewed both native-size boards and selects three-quarter (review5510d80c,
+portrait452272ce/stock6fc34540). Native draw/prototype/88 stage/freshFile gates
+remain; worker2 immediately refilled on audit/native UI preparation.
+Zangief targeted39 PASS.6s/union58909a69 retains exact7 V1 mains; actual own
+bit26 enables repeat, clear-bit controls disable it; no native attrs changed.
+Owned crouch author68815 PASS12.8s/source78a27238/author1d287956 proves actual
+9old+3new12Actions/all9+3 sourceexports/33RAW. Strict715-quarter/floor/hurt/full
+visual gates remain before tilts consume that endpoint. Both workers stay active.
+
 November27,23:54UTC: Rodman prospectiveV5 closed PASS673.7s, proof20688d51:
 2 actualJab1 constructors/326body/16queue/24input/6neutral/12jump/20ownership/
 49display rows. Runtimee539/movesc6dd/fixturec600/probe74d exact; historical

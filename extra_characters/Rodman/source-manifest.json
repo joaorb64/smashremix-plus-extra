@@ -2,7 +2,7 @@
   "schema": "rodman-source-export-v2",
   "source": "genuine Hangtime head textures with original preserved athlete and owned basketball",
   "source_lock_sha256": "c604b13fa1d805c645cf4ae452f4d105c7ede4c101d18dafe4b8bd1a7d28a70d",
-  "blend_sha256": "51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55",
+  "blend_sha256": "57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
   "character_sha256": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
@@ -204,6 +204,188 @@
         "maximum_local_translation_error_runtime_units": 0.125
       },
       "markers": []
+    },
+    "BOXOUT_GROUND": {
+      "action": "RODMAN_BOXOUT_GROUND",
+      "report": {
+        "action": "RODMAN_BOXOUT_GROUND",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "BALL_HIDE",
+          30
+        ]
+      ]
+    },
+    "BOXOUT_AIR": {
+      "action": "RODMAN_BOXOUT_AIR",
+      "report": {
+        "action": "RODMAN_BOXOUT_AIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "BALL_HIDE",
+          30
+        ]
+      ]
+    },
+    "JAB_1": {
+      "action": "RODMAN_JAB_1",
+      "report": {
+        "action": "RODMAN_JAB_1",
+        "source_start": 0.0,
+        "source_end": 18.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 18,
+        "source_duration_ticks": 18.0,
+        "retimed": false,
+        "samples": 19,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1648,
+        "sha256": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "CHAIN_OPEN",
+          9
+        ],
+        [
+          "CHAIN_CLOSE",
+          17
+        ]
+      ]
+    },
+    "JAB_2": {
+      "action": "RODMAN_JAB_2",
+      "report": {
+        "action": "RODMAN_JAB_2",
+        "source_start": 0.0,
+        "source_end": 22.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 22,
+        "source_duration_ticks": 22.0,
+        "retimed": false,
+        "samples": 23,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1844,
+        "sha256": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "CHAIN_OPEN",
+          11
+        ],
+        [
+          "CHAIN_CLOSE",
+          21
+        ]
+      ]
+    },
+    "JAB_3": {
+      "action": "RODMAN_JAB_3",
+      "report": {
+        "action": "RODMAN_JAB_3",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2192,
+        "sha256": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ]
     }
   },
   "projectile_residency": {
@@ -248,6 +430,18 @@
     "moves_data.asm": "d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f",
     "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "rodman.blend": "51b0456865d039ae18f7e8780d838feac47f6aa24d0d6b4ed6c2fa318ab58e55"
-  }
+    "rodman.blend": "57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981",
+    "RodmanKit.asm": "51602e6ddcd756bb9b96159cb1955339f7ef048b32d6320ad3c521e9bfab9fc7",
+    "kit_data.asm": "7a1f70240d274261261baba7d7af012702ebab56d779ec58499569d427523b16",
+    "kit-source.json": "24c6e0a5ab4f3f638372b5f8669aa30ba9323e6648a19b1b14a495be69e19133",
+    "main.asm": "450b654ec58e21736925aaa69428a6c03ed558ae27e09291132dc61920548ba9",
+    "animation_sources.json": "d99ceee69e6ed290d363d6df33137887b8e1d7e1f5d0de9b72325b828f5d9f38",
+    "animations/BOXOUT_GROUND.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+    "animations/BOXOUT_AIR.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+    "animations/JAB_1.bin": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
+    "animations/JAB_2.bin": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
+    "animations/JAB_3.bin": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75"
+  },
+  "own_physical_kit": true,
+  "physical_kit_source": "kit-source.json"
 }

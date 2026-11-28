@@ -275,6 +275,15 @@ may proceed in parallel while heavy programs take turns.
   actual SetAir at launch/floor loss. All15 captured checks, ten resources and
   boot/CRC pass; source/model/ball motions and tuning are unchanged. The old
   GA-only fixture missed the native byte reset; its two counterexamples remain.
+  The original physical box-out and three-jab candidate is now installed as a
+  matched62-file/13Action/12clip set, source57644d54. All50 predecessor physical
+  inputs remain exact; six integrity controls pass with zero skips, and a
+  canonical-only actual model/ball/all12-clip export reproduces every62 RAW
+  file. Complete prospective nativeV5 passes326body/16queue/24input/6neutral/
+  12jump/20ownership/49display checks. Fresh compiled34-case resource/contact/
+  physics/heap/boot qualification remains pending; earlier15-check ROM applies
+  only to the preceding package. Further A groups/throws/motion/presentation
+  remain actionable. Full source/packed movies are linked in the preview index.
 
 ### Zangief
 

@@ -1,5 +1,14 @@
 # Rodman validation
 
+November28 matched62 checkpoint: source57644d54 is installed with five new
+clips and the reviewed physical-kit runtime. Actual first export000838 passes
+all13 Actions/12 native clips, model/ball and allseven prior reexports. Six
+integrity controls execute successfully with zero skips. Atomic install and
+canonical-only repeat001232 reproduce all62 physical RAW inputs exactly;
+all50 protected predecessor files, the full54 backup and24 before/after
+helpers remain exact. Portable proof5fabf085/steps6d3efd73. Fresh compiled
+34-case contact/physics/resources/heap/boot qualification remains pending.
+
 November27 prospective physical-kit checkpoint: source57644d54 and its ten
 reviewed source/packed movies preserve the complete54-file predecessor.
 The complete stateful nativeV5 gate now passes (proof20688d51): two actual
@@ -10,7 +19,8 @@ held input and old pass/dunk behavior remain covered. This is prospective
 native evidence on the previous qualified engine, with explicit resource and
 graphics service boundaries. Matched62 source staging and fresh compiled
 File/contact/physics/Size/heap/boot qualification remain pending. The canonical
-54-file fighter is unchanged. Full failed attempts remain local evidence.
+54-file predecessor was unchanged during that prospective gate. Full failed
+attempts remain local evidence; the installed source candidate is recorded above.
 
 ## Next original kit study — source and full previews accepted, native integration pending
 

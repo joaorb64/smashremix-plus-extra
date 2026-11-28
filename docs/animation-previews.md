@@ -18,8 +18,10 @@ and [two-hand shove](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodma
 All163 RAW/actual decoded poses per mode and25 packed front contacts passed
 review40e2852d; ten source/native movies cover750/750/320/380/520ms.
 Strict637-quarter geometry passes unchangedTOTAL2, maximum1.246217. These
-standalone animations are uninstalled; delayed jab composition, compiled
-mechanics and world/gameplay acceptance remain pending.
+animations now form an installed matched62-file candidate with canonical-only
+RAW reproduction. Delayed native jab composition passes the prospectiveV5
+bank, including six neutral joins. Fresh compiled mechanics and world/gameplay
+acceptance remain pending.
 
 Classic Mundo's original quiet boast now has reviewed
 [source](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-source.gif)
