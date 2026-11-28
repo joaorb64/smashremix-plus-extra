@@ -1,5 +1,18 @@
 # Zangief signatures and acquired-mesh refinement
 
+The next six-punch source-only pass now saves/reloads23 Actions and six new
+clips (20.8s, source`d94919bc`, author`6576e996`), preserving all17 references,
+old17 BINs, acquired mesh/skins/profile and qualified43 package. Fresh strict
+V3 passes71.8s (`373c0b75`):522 quarters/5,742 hurt regions/92 active hand
+records/204 status-ready joins. TOTAL1.286331, motion1.072366, rigid0.00021546,
+absolute grounded sole1.446774 and foot-plant delta0 satisfy unchanged bounds.
+The original nine-clip hurt envelope is unchanged. Failed audit V1 (missing
+import) and V2 (Float32 profile conversion reused for independent Float64
+exposure math) remain preserved. V3 restores the accepted649 calculation and
+all11 unchanged old Idle controls pass; no source/tolerance was adjusted.
+Full source/packed jab/start/rapid/end movies and native integration remain
+pending. This source-only pass does not change the qualified ground43 fighter.
+
 Actual matched17-Action source export now passes13.5s and complete43-file
 staging passes0.7s. The executed compact source proof is pinned RAW as
 `b5e8a5b7` in `ground_kit_contract.guard`; rehashing its Action, review, predecessor
@@ -9,9 +22,17 @@ installation passes3.1s with all seven original public data cases and eight
 rehashed negative variants passing. The first canonical repeat passes13.4s but
 emits an export subset; the corrected repeat passes13.7s and reproduces all43
 physical inputs at `artifacts/zangief/exports/20261128-080757-971566/package/`.
-Source-only receipt `b6d902ca` verifies that complete RAW equality. Fresh compiled
-qualification remains pending; the six punch source takes still wait for that
-actual qualified native ground43 baseline.
+Source-only receipt `b6d902ca` verifies that complete RAW equality. Fresh capture
+`artifacts/zangief/builds/20261128-091155-578304/` now passes26 distinct checks:
+seven data, thirteen prior native and six new native cases (321.898s), with19
+actual resources and boot/CRC **00224DB8 / 48DA2295**. ROM
+`7ede0ad276c9c1401ccbb47e9a80d709a2d3d73c05396b7c93ab38a003c11083`,
+fighter0x4D; actual native receipt74ce7502 and independent worker review6896cb6c.
+All43 current/captured/repeat RAW inputs agree. Checkpointefbd6f5 seals this
+focused offline qualification; full heap, UI, GPU and gameplay remain separate.
+The six original punch source takes may now advance from this qualified43
+baseline, preserving all17 reference Actions and source assets. No new punch
+source, bindings or gameplay are accepted yet.
 
 The full V2 source/packed visual review is accepted for native ground-kit
 integration. Actual render stages pass45.8s/163.6s/42.7s and seal all367 RAW

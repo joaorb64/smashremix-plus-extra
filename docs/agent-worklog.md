@@ -16,6 +16,39 @@
 
 ## Active handoff
 
+November 28, 14:57 UTC: both existing workers are live; all heavy launches now
+use the existing lease in hidden detached Windows processes, with per-job
+PID/UTC/argv/helper snapshots and saved stdout/stderr. No scheduler/service.
+Soleheavy Mises actual native879 CUBIC playback: root-cubic-native879-job-v1,
+launcher24068/lease19804/child32704. Full fit completed17.5s with codec geometry
+PASS(max1.62601) but physical guards still FAIL(foot2.30225/head41.2631/
+same-vertex gap15.627). Worker2 prepares separately appended planted Actions
+and source-derived boxes; original17 refs/old7 native stay exact, then a separate
+DTilt take must join owned CrouchWait. Five-pose source/native witness is
+checkpointed df1cec5; whole879 CPU result is still pending.
+
+Z six-punch source PASS20.8s/23Actions/6newBINs; strictV3 PASS71.8s/522quarters/
+5742regions/92hand/204joins, TOTAL1.28633 and planted delta0. V1 missing import
+and V2 Float32/Float64 source-world arithmetic failures are preserved. V3 uses
+the unchanged accepted649 Float64 calculation; all11 oldIdle controls pass.
+Source23/native movies are ready, not run; current qualified43 remains exact.
+Gyarados tiledV4 actual plan PASS2.5s, all16 views PASS20.4s. Root1f5823ce and
+workerac25ad36 accept preparing native fit: cream side markings/borders remain
+crisp. Bodies256×128/eyes64,32tiles/65536 index bytes/2048 palettes, estimated
+225320 before actual emitted/cache/carrier proof. Old64 negative and V2/V3
+accessor/material-period setup failures remain intact. All16794 original UV
+corners match recovered source within1.1742e-7 after common material periods;
+original62/40/5598 reference is unchanged. Local cache LOD is ready/unexecuted.
+
+Cu physical/routes bounded proofs are checkpointed db97730/rootreviewb2ca8209;
+804body/126contact/96fields/24groups/24ends plus48dispatch/12manager/4overload
+pass. Real fighter victim search/damage helper and complete42 staging remain
+pending. Achilles actual43clip/56generated stage PASS19.3s at144237-648267,
+report857078e9; complete86 composition and native Idle/Taunt proof are ready.
+Next heavy: finish short ready source/native/render gates, then launch public
+Sub129150min and Mundo14290min wrappers with detached ownership. Sub f0295859/
+Mundo2884189e frozen maps stay current; no fresh long-build claims yet.
+
 November 28, 14:31 UTC: Achilles complete identity motion review PASS23e21d95:
 14 full boards/728 RAW/527 decoded frames/six timed GIFs, all83 prior inputs
 exact. Detached packed-v2 PASS270.7s, encoder PASS3.3s; interrupted packed-v1

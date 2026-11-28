@@ -7,6 +7,29 @@ and weights. The supplied Mega form remains separate and unrequested.
 Existing source front/side views are under
 `artifacts/giants/supplied-20261127/Gyarados/source-views-v1/`.
 
+The later tiled V4 texture study passes2.5s and16 full source views pass20.4s
+(`tiled-textures-v4/`, receipt`f86b7599`, preview`4ad1470e`). Both reviewers
+personally viewed all16 original/derived normal/shiny rest/open-jaw front/side
+images. Cream teardrop markings and dark segment outlines are now crisp and
+distinct, resolving the rejected64-square study's visual finding. Original
+62/40/5,598 geometry, skin, UVs and PNGs remain unchanged. The candidate uses
+256×128 body atlases and64×64 eyes/iris, reconstructed from32 actual bounded
+CI4 tiles with paired palettes. The estimated225,320-byte resource includes
+65,536 index bytes,2,048 bytes for both palettes and6,328 conservative triangle
+passes; it is an estimate, not emitted File/cache proof. Independent review
+`ac25ad36` records all viewed hashes. Native tile masking/filter seams, cache
+serialization, actual resource cap, fitted motion and GPU/gameplay remain gates.
+
+Failed tiled attempts remain preserved: V2 assumed two TEXCOORD components
+instead of the actual accessor stride3/S,T,P; V3 then exposed the original
+BodyB/Eye/Iris whole-material T periods+1/+2/+3. V4 selects explicit S/T columns
+and translates each whole material by its common integer period for tile
+selection, retaining every original UV delta. All16,794 recovered FBX corners
+agree with original DAE S/T within0.000000118 under actual REPEAT filtering.
+No corner was individually clamped or wrapped. Legacy metric text saying
+64-square is explicitly corrected in the review metadata; executed helpers
+`a607aa0a`/`517d89d3` and original reports remain frozen.
+
 The actual recovered V4 scene now passes4.3s (`92dc295b`, receipt `8dc4baf8`),
 retaining original62 bones/40 skin owners/2,940 vertices/5,598 faces and original
 normal/shiny PNGs alongside the separate33-joint rigid study. Rest source-world
@@ -64,9 +87,10 @@ slope flag is independent. Item/effect/shield/hurt attachments and all common
 motion track counts likewise need actual source-anatomy bindings before claiming
 a functional fighter. No such native configuration has been selected or changed.
 
-Actual source resolution also exceeds the one-resource texture budget before
-geometry. No texture reduction, native carrier/scale, model export, runtime
-animation, installed fighter or gameplay acceptance is established yet.
+Original full source resolution exceeds the one-resource texture budget before
+geometry. The source-derived candidates below and the later V4 study above
+do not yet establish native carrier/scale, model export, runtime animation,
+installed fighter or gameplay acceptance.
 
 The selected normal/shiny atlases are BodyA/B512×256, Eye256×256 and Iris64×64.
 They occupy663,552 bytes as RGBA16. Actual normal body textures contain440/367
