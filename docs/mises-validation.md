@@ -297,3 +297,12 @@ are frozen as the reproducible unoptimized reference. A separate measured-foot
 source and owned-body-volume study is next. Constant-channel optimization is
 also prepared separately: original225 initial channels remain; no allocation,
 heap or N64 performance claim follows from interpreter timings.
+
+Coordinator review `root-full879-codec-review-v1.json` (SHA1cfd9684) independently
+reconciles all879 source/native row identities and errors, all seven packet,
+surface and observed-native archives, nineteen frozen helpers, six source
+inputs and the unchanged27 package files. Native TRS error is zero; all integer
+channels and finite holds match. Both actual helper exits are retained: source
+fit1 for the physical failures, native codec0. This review accepts the codec
+result only; planted feet, body coverage and the owned crouch recovery remain
+required before installation.
