@@ -228,3 +228,21 @@ scripts/subzero/export_head_ui.py text eol=lf
 scripts/subzero/head_ui_resources.py text eol=lf
 scripts/subzero/check_head_ui_layer.py text eol=lf
 scripts/subzero/probe_head_ui_sobj.py text eol=lf
+
+# Matched photographic Rodman input bytes and executed helpers.
+extra_characters/Rodman/** -text whitespace=cr-at-eol
+scripts/rodman/visual_contract.py text eol=lf
+scripts/rodman/stage_visual_layer.py text eol=lf
+scripts/rodman/export_visual_source.py text eol=lf
+scripts/rodman/visual_pipeline.py text eol=lf
+scripts/rodman/render_visual_packed.py text eol=lf
+scripts/rodman/render_visual_study.py text eol=lf
+scripts/rodman/encode_visual_previews.py text eol=lf
+scripts/rodman/kit_build.py text eol=lf
+scripts/rodman/kit_compiled_resources.py text eol=lf
+scripts/rodman/audit_kit_capture.py text eol=lf
+scripts/rodman_pipeline.py text eol=lf
+tests/test_rodman_kit.py text eol=lf
+tests/test_rodman_package.py text eol=lf
+tests/test_rodman_signatures.py text eol=lf
+tests/test_rodman_kit_runtime.py text eol=lf

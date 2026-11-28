@@ -8,7 +8,7 @@ scope RodmanMovesData {
     constant BALL_SHOW(2)
     constant LIFETIME(75)
     constant HAND_STRUCT_OFFSET(2344)
-    constant HELD_BALL_DISPLAY(121312)
+    constant HELD_BALL_DISPLAY(147944)
     pass_velocity:
     float32 55.0,10.0
     dunk_velocity:

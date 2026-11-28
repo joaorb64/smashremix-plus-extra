@@ -3,10 +3,10 @@
   "gameplay": {
     "mode": "owned idle, chest pass, rising dunk, helpless and landing Actions on unchanged native26 skeleton; other actions remain native CAPTAIN",
     "custom_action_overrides": {
-      "Neutral B ground/air": "RODMAN_PASS_GROUND / RODMAN_PASS_AIR; show2, release12, recovery34",
-      "Up B ground/air": "RODMAN_DUNK_GROUND / RODMAN_DUNK_AIR; show2, launch7, downward ball release20, helpless42",
-      "Idle": "RODMAN_IDLE;96tick original breathing loop",
-      "Helpless / special landing": "RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL12frames at0.6speed",
+      "Neutral B ground/air": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1 / RODMAN_PASS_AIR_NATIVE_COORD_V1; show2, release12, recovery34",
+      "Up B ground/air": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1 / RODMAN_DUNK_AIR_NATIVE_COORD_V1; show2, launch7, downward ball release20, helpless42",
+      "Idle": "RODMAN_IDLE_GROUNDED_V1;96tick original breathing loop",
+      "Helpless / special landing": "RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL_GROUNDED_V112frames at0.6speed",
       "Down B ground/air": "Original finite44-tick low box-out; ordinary physics, no armor/projectile/jump refund",
       "Three jabs": "Original18/22/30 physical checks/shove; fresh A queues9..17/11..21, exact neutral18/22 transition"
     },
@@ -29,23 +29,23 @@
   },
   "bindings": {
     "IDLE": {
-      "action": "RODMAN_IDLE",
+      "action": "RODMAN_IDLE_GROUNDED_V1",
       "loop": true
     },
     "PASS_GROUND": {
-      "action": "RODMAN_PASS_GROUND",
+      "action": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
       "loop": false
     },
     "PASS_AIR": {
-      "action": "RODMAN_PASS_AIR",
+      "action": "RODMAN_PASS_AIR_NATIVE_COORD_V1",
       "loop": false
     },
     "DUNK_GROUND": {
-      "action": "RODMAN_DUNK_GROUND",
+      "action": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
       "loop": false
     },
     "DUNK_AIR": {
-      "action": "RODMAN_DUNK_AIR",
+      "action": "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
       "loop": false
     },
     "FALL_SPECIAL": {
@@ -53,7 +53,7 @@
       "loop": true
     },
     "LANDING_SPECIAL": {
-      "action": "RODMAN_LANDING_SPECIAL",
+      "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
       "loop": false
     },
     "BOXOUT_GROUND": {
@@ -76,5 +76,18 @@
       "action": "RODMAN_JAB_3",
       "loop": false
     }
+  },
+  "visual_source_refinement": {
+    "source_actions": 21,
+    "original13_Actions_preserved": true,
+    "V7_seventeen_reference_Actions_preserved": true,
+    "changed_native_clips": [
+      "DUNK_GROUND",
+      "IDLE",
+      "LANDING_SPECIAL",
+      "PASS_GROUND"
+    ],
+    "all12_V7_native_BINs_exact": true,
+    "fractional_source_world_paths_changed": true
   }
 }

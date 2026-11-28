@@ -13,9 +13,12 @@ turning every suggestion into a fixed specification.
   now has 238 original arcade body frames decoded in both Chicago palettes
   (476 PNGs), with original Rodman heads/flesh and white shoe colors. The local
   USA N64 ROM was located and identified read-only; its sprites were not decoded.
-  The current 62-file fighter set remains exact. Fit/review a revised 3D source
-  candidate and preserve its rig, basketball moves and all Actions before a
-  matched export; no visual fix or gameplay acceptance is claimed yet.
+  November28: the revised photographic source and all eight source/packed
+  movies passed offline review. The matched63-file candidate is installed with
+  a complete62 backup; canonical-only export reproduces every byte. It preserves
+  the rig, basketball moves and seventeen source references. Full1780 geometry
+  and grounded sole checks pass without relaxed bounds. Scoped build and user
+  likeness/gameplay acceptance remain pending.
 
 ## Gengar
 

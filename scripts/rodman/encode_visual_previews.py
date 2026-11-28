@@ -33,8 +33,12 @@ def main():
         for i, im in enumerate(images):
             strip.paste(im, (0, i*height))
         palette = strip.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-        indexed = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
-        starts = [round(i*1000/60/10)*10 for i in range(len(images)+1)]
+        indexed_raw = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
+        looping = proof.get('loop', False)
+        indexed = indexed_raw[:-1] if looping else indexed_raw
+        # Native preview headers contain the actual tick number. Loop pose
+        # joins are source/native gates, not whole-bitmap equality of headers.
+        starts = [round(i*1000/60/10)*10 for i in range(len(indexed)+1)]
         durations = [right-left for left, right in zip(starts, starts[1:])]
         name = rows[0]['action'].lower()+'-'+rows[0]['view']; output = a.output/(name+'.gif')
         indexed[0].save(output, save_all=True, append_images=indexed[1:], loop=0,
@@ -62,9 +66,10 @@ def main():
         movies.append(dict(GIF=str(output.resolve()), source_manifest=str(manifest.resolve()),
                            samples=len(images), actual_decoded_frames=len(decoded), duration_ms=starts[-1],
                            source_sha256=proof['source_sha256'], indexed_to_decoded_timeline_exact=True,
+                           encoded_samples=len(indexed), loop_duplicate_EOF_omitted=looping,
                            terminal_pause_added=False, GIF_sha256=hashlib.sha256(output.read_bytes()).hexdigest()))
     (a.output/'encoding.json').write_text(json.dumps(dict(pass_all=True, movies=movies,
-        gameplay_evidence=False, endpoint_policy='One ordinary60Hz terminal sample; no extra hold'), indent=2)+'\n')
+        gameplay_evidence=False, endpoint_policy='One ordinary60Hz finite terminal sample; loop duplicateEOF omitted; no extra hold'), indent=2)+'\n')
     print(json.dumps(dict(pass_all=True, movies=len(movies), output=str(a.output))))
 
 

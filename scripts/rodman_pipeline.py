@@ -21,6 +21,9 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    if (PACKAGE/'visual-source.json').is_file():
+        from scripts.rodman.visual_pipeline import run as visual_run
+        return visual_run(args)
     if (getattr(args,'kit_study',None)is not None or getattr(args,'kit_native_proof',None)is not None or getattr(args,'stage_only',False)
             or (PACKAGE/'kit-source.json').is_file()):
         from scripts.rodman.kit_pipeline import run as kit_run

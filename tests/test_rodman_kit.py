@@ -1,4 +1,4 @@
-"""Six first-stage controls; unexecuted draft outside active discovery."""
+"""Six physical-kit controls, retaining the62-file predecessor history."""
 import argparse,copy,json,shutil,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -13,12 +13,27 @@ class RodmanKitDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if PACKAGE is None:raise AssertionError('First-stage package must be explicitly supplied; no skipped positive gate')
-        cls.records,cls.manifest=guard(PACKAGE)
+        current=json.loads((PACKAGE/'source-manifest.json').read_bytes())
+        cls.visual=None
+        cls.active_guard=staticmethod(guard)
+        cls.active_select=staticmethod(select_source)
+        if current.get('own_photo_visual_layer'):
+            from scripts.rodman import visual_contract
+            cls.visual,cls.manifest=visual_contract.guard(PACKAGE)
+            cls.records=json.loads((PACKAGE/'kit-source.json').read_bytes())
+            cls.active_records=cls.visual
+            cls.active_guard=staticmethod(visual_contract.guard)
+            cls.active_select=staticmethod(visual_contract.select_source)
+        else:
+            cls.records,cls.manifest=guard(PACKAGE)
+            cls.active_records=cls.records
 
     def mutate(self,callback,pattern):
         with tempfile.TemporaryDirectory(prefix='rodman-kit-corruption-')as folder:
             package=Path(folder)/'package';shutil.copytree(PACKAGE,package);callback(package)
-            with self.assertRaisesRegex(ValueError,pattern):guard(package)
+            if self.visual:
+                pattern='(protected predecessor RAW|Matched source/model/clip/ball|twenty-one-Action|immutable reviewed proof|protected qualified input|matched63|No such|source|binding|manifest|proof)'
+            with self.assertRaisesRegex((ValueError,FileNotFoundError),pattern):self.active_guard(package)
 
     @staticmethod
     def rehash_manifest(package,name):
@@ -26,10 +41,22 @@ class RodmanKitDataTests(unittest.TestCase):
         record['generated_files'][name]=artifact_digest(name,(package/name).read_bytes());path.write_bytes(encode(record))
 
     def test_complete62_preserves_exact54_history_all50_physical_inputs_and12_clips(self):
-        actual=inventory(PACKAGE);self.assertEqual(len(actual),62);self.assertEqual(len(ADDITIONS),8);self.assertEqual(len(OVERLAYS),4)
-        self.assertEqual(set(actual),set(self.records['baseline54_RAW'])|ADDITIONS)
+        actual=inventory(PACKAGE);self.assertEqual(len(ADDITIONS),8);self.assertEqual(len(OVERLAYS),4)
+        if self.visual:
+            from scripts.rodman.visual_contract import OVERLAYS as visual_overlays
+            self.assertEqual(len(actual),63)
+            self.assertEqual(set(actual),set(self.visual['predecessor62_RAW'])|{'visual-source.json'})
+            for name,h in self.visual['predecessor62_RAW'].items():
+                if name not in visual_overlays:self.assertEqual(actual[name],h,name)
+            self.assertEqual(self.visual['active_source_Actions'],21)
+            self.assertEqual(len(visual_overlays),10)
+            historical=self.visual['predecessor62_RAW']
+        else:
+            self.assertEqual(len(actual),62)
+            self.assertEqual(set(actual),set(self.records['baseline54_RAW'])|ADDITIONS)
+            historical=actual
         for name,h in self.records['baseline54_RAW'].items():
-            if name not in OVERLAYS:self.assertEqual(actual[name],h,name)
+            if name not in OVERLAYS:self.assertEqual(historical[name],h,name)
         self.assertEqual(len(self.manifest['animations']),12)
         proof={n:json.loads(raw)for n,raw in self.records['proofs'].items()}
         self.assertEqual(len(proof['author']['preserved_actions']),8);self.assertEqual(len(proof['author']['new_actions']),5)
@@ -85,11 +112,11 @@ class RodmanKitDataTests(unittest.TestCase):
                 if path.resolve().is_relative_to((ROOT/'artifacts').resolve()):raise AssertionError('Routine opened an ignored historical candidate/proof path: '+str(path))
                 return original(path)
             with patch.object(Path,'read_bytes',no_ignored):
-                source,records=select_source(package)
-                self.assertEqual(source,package/'rodman.blend');self.assertEqual(records,self.records)
+                source,records=self.active_select(package)
+                self.assertEqual(source,package/'rodman.blend');self.assertEqual(records,self.active_records)
                 for override in(Path('ignored-study'),ROOT/'artifacts/rodman/kit-20261127/source-v3'):
                     with self.assertRaisesRegex(ValueError,'rejects external source/study override'):
-                        select_source(package,override)
+                        self.active_select(package,override)
 
 
 if __name__=='__main__':

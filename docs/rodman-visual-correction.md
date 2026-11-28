@@ -6,6 +6,34 @@ hair, a lean photographed athlete, white Chicago uniform with broad red side
 panels/trim, and white basketball shoes. This is a visual fix request; preserve
 the current basketball moves, native rig and all authored Actions.
 
+The V9 candidate `d2a5df5f` now passes the complete unchanged1,780-quarter
+source/native geometry audit: TOTAL1.580401, motion0.996147, rigid error0.0002495,
+grounded absolute sole1.505242 and sole delta0.458098, with zero measured source
+or native shoulder gap. It retains all17 V7 reference Actions, adds four active
+source interpolation takes (21 total), and preserves all12 V7 native BINs. Four
+of those native clips differ from the installed62-file fighter because of the
+declared V7 grounded leg correction. Fractional source hand/foot paths now align
+existing native interpolation; V7's zero upper-body world deviation claim applies
+to V7 only. All188 source and188 actual packed frames,374 actual decoded frames
+and16 boards have now passed independent/coordinator first-pass visual review.
+The complete63-file layer is installed; fresh compiled qualification and user
+likeness/gameplay acceptance remain pending.
+
+The prepared matched visual layer has63 physical files:10 declared overlays,
+one compact `visual-source.json` record and52 unchanged predecessor files. The
+overlays include four grounded BINs and active source bindings; all12 V7 BINs
+and the complete original62-file kit history retain their own identities.
+Detailed export/1,780-quarter diagnostics remain ignored; the contract pins a
+9,752-byte summary of those actual receipts. First staging requires accepted
+full source/packed movies and the actual eight-GIF encoding. Actual first-stage
+source reexport passes8.9s; canonical-only repeat passes10.1s at
+`artifacts/rodman/exports/20261128-074633-752087/package/`, reproducing all63 RAW
+inputs from the saved21-Action source/model/ball/moves/twelve clips. All six
+existing public kit data/negative controls pass20.3s. The existing scoped builder
+and captured resource reader have a separate63 path; fresh compiled/native
+qualification remains pending. Root review `f390bf84` and independent worker
+review `8affe762` retain their actual board hashes and first-pass/manual limits.
+
 ## Original assets acquired and inspected
 
 The current package's head images originate in Hangtime, but the body is newly
@@ -133,3 +161,14 @@ native clips remain protected. Dunk launch stays at7; its first air-leg pose
 may blend back to the exact original air take by8, with that changed domain
 reported explicitly. No new grounded take, expanded matched layer or floor
 acceptance is claimed before actual source/native measurement and preview.
+
+V7 subsequently passed source authoring/readback and native export with17
+Actions. Its whole grounded sole envelope is0.48259..1.50525 native units,
+and source shoulders stay connected. The complete1,780-quarter audit found
+116 fractional pose discrepancies in ground/air pass and dunk, while every
+integer pose in those four clips remains below two units. Grounding passes;
+the next V8 study derives four active upper-arm interpolation takes while
+retaining all17 V7 references, all integer matrices and all12 V7 BINs exactly.
+V7's zero upper-body/hand world deviation is scoped to V7. V8 will report
+its fractional source hand/world changes as alignment with existing native
+playback, and requires another full audit and full-motion review.

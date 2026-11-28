@@ -16,6 +16,32 @@
 
 ## Active handoff
 
+November28,07:48UTC: Rodman V9 full8 movies/16 RAW+decoded boards personally
+reviewed by root; source188/packed188 and actualdecoded374 observations pass.
+Root reviewf390bf84 accepts this photographic first pass, no live/user final
+likeness claim. Matched63 stage PASS2.0s, actualsource21/12/model/ball/moves
+reexport PASS8.9s, six existing kit controls PASS20.3s. Complete62 backup then
+matched63 install PASS6.2s; canonical-only repeat PASS10.1s, actual export
+20261128-074633-752087/package reproduces every63 RAW byte. Current source
+d2a5df5f, model148128B/2216faces, original17 references/oldkit proof untouched.
+Current package is63; scoped fresh34-check build remains pending. Root adapted
+existing public kit/package/captured cases to actual63 while preserving all IDs.
+
+Sub compact95 adapters21481e2d reviewed/applied exactly7; new111-helper freeze
+1b80174e, expanded95/first4a6872 proof preserved. Actual compactsource stage is
+soleheavy PID13968/root-compact95-stage-job-v1; 6+4 controls/install/repeat next.
+Compact proof637593ca is726581B versus26.7MB; old88 manifest losslessly retained,
+full native/render diagnostics remain ignored. Fresh129 held until checkpoint.
+
+Cú V6 blade-only roll PASS15.0s, source d986d54b/author209c9a7b. Root reviewed
+all4 old/new front/side contact PNGs: broad connected blade visible in side,
+front naturally foreshortened; accepted only to advance strict524/fullmovies.
+No native integration acceptance. Gya first failure was unused PIL import in
+Blender, removed without install; V3 actualnames guard then exposed Bone/string
+comparison. Logged failures retained, corrected6f864fb8 freshV4 is ready.
+Two workers active, no descendants. GodzV3bank/Zground43/other source jobs remain
+actionable; never finish this run after this pair. InputDelay both hashes exact.
+
 November28,07:24UTC: RodmanV9 source21 PASS17.4s (d2a5df5f, all17refs/
 integer matrices/12V7BINs exact), native export PASS7.7s (fe19a414), full1780
 strict geometry PASS: TOTAL1.580400586/motion.996146500/rigid.000249492,

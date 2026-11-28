@@ -1,4 +1,4 @@
-"""UNEXECUTED fresh62 draft, kept outside discovery until matched review.
+"""Fresh captured physical-kit checks for the62/63-file source layers.
 
 Requires actual captured Files/events/runtime. No prospective kernel, ROW,
 event buffer, Wait/Fall constructor trap or ignored study path is provided.
@@ -43,11 +43,13 @@ class FreshCompiledKitTests(unittest.TestCase):
         p=cls.context.profile
         fighter=MF.load(cls.context.package/'main.bin',cls.context.package/'character.bin',main_int_head=p['donor']['main']['table_head'],main_ext_head=p['donor']['main']['resource_head'],char_int_head=p['donor']['character']['table_head'])
         hi=fighter.details['hi'];body,_=MF.decode_model(fighter,hi['joints'],hi['mobjs'],[(j.index,j.dl)for j in hi['joints']])
-        if len(body.tris)!=1744:raise AssertionError('Actual selected1744 actor faces required')
+        expected_faces=(json.loads(cls.context.visual_records['author_RAW'])['body_triangles']
+            if cls.context.visual_records is not None else 1744)
+        if len(body.tris)!=expected_faces:raise AssertionError('Actual selected source actor face count differs')
         cls.clouds={}
         for t in body.tris:cls.clouds.setdefault(t.corners[0][0],set()).update(tuple(c[1])for c in t.corners)
         cls.clouds={j:np.asarray(sorted(q),float)for j,q in cls.clouds.items()}
-        RESULT.update(capture=str(cls.context.capture),rom_sha256=cls.context.build['rom_sha256'],symbols_sha256=cls.context.build['symbols_sha256'],fighter_id=hex(cls.context.own_id),actual_resource_rows=cls.context.resource_rows,source_sha256=cls.proofs['author']['candidate_sha256'],rows={},boundaries=[
+        RESULT.update(capture=str(cls.context.capture),rom_sha256=cls.context.build['rom_sha256'],symbols_sha256=cls.context.build['symbols_sha256'],fighter_id=hex(cls.context.own_id),actual_resource_rows=cls.context.resource_rows,source_sha256=cls.context.manifest['blend_sha256'],historical_kit_source_sha256=cls.proofs['author']['candidate_sha256'],actual_source_actor_faces=expected_faces,rows={},boundaries=[
             'Actual compiled File/parameter/event/runtime identities are mandatory; no prospective buffer or constructor fallback',
             'SetStatus resource selection and DObj/AObj construction are supplied services; native25 reset/load/player/parser/callback dispatch execute',
             'World matrix cache construction is supplied from actual decoded body+native Size; actual nonzero native point API executes',

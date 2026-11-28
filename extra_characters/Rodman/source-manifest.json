@@ -1,23 +1,23 @@
 {
   "schema": "rodman-source-export-v2",
-  "source": "genuine Hangtime head textures with original preserved athlete and owned basketball",
+  "source": "Original Hangtime body/head photographs on a newly authored fitted athlete and preserved basketball",
   "source_lock_sha256": "c604b13fa1d805c645cf4ae452f4d105c7ede4c101d18dafe4b8bd1a7d28a70d",
-  "blend_sha256": "57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981",
+  "blend_sha256": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "main_sha256": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
-  "character_sha256": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
+  "main_sha256": "4a4229bdb7747cd9dffb0acbddf856a67a047d82361b17d94bd3da19c769d2c1",
+  "character_sha256": "f90e9e242de81950ce2ee867afc17089326b4a0a53e596c25fc7111600f4e44e",
   "original_body_head_model_sha256": "dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170",
   "original_body_head_triangles": 1744,
-  "triangles": 1968,
-  "model_bytes": 121496,
+  "triangles": 2216,
+  "model_bytes": 148128,
   "custom_basketball_moves_implemented": true,
   "live_gameplay_verified": false,
   "source_game_motion_imported": false,
   "animations": {
     "IDLE": {
-      "action": "RODMAN_IDLE",
+      "action": "RODMAN_IDLE_GROUNDED_V1",
       "report": {
-        "action": "RODMAN_IDLE",
+        "action": "RODMAN_IDLE_GROUNDED_V1",
         "source_start": 0.0,
         "source_end": 96.0,
         "source_fps": 60.0,
@@ -28,17 +28,17 @@
         "samples": 97,
         "loop": true,
         "pointer_count": 26,
-        "bytes": 3044,
-        "sha256": "4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93",
+        "bytes": 6868,
+        "sha256": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3",
         "maximum_local_rotation_error_radians": 0.0015440809074789286,
         "maximum_local_translation_error_runtime_units": 0.125
       },
       "markers": []
     },
     "PASS_GROUND": {
-      "action": "RODMAN_PASS_GROUND",
+      "action": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
       "report": {
-        "action": "RODMAN_PASS_GROUND",
+        "action": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
         "source_start": 0.0,
         "source_end": 34.0,
         "source_fps": 60.0,
@@ -49,8 +49,8 @@
         "samples": 35,
         "loop": false,
         "pointer_count": 26,
-        "bytes": 4604,
-        "sha256": "8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde",
+        "bytes": 5072,
+        "sha256": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005",
         "maximum_local_rotation_error_radians": 0.0018269811989739537,
         "maximum_local_translation_error_runtime_units": 0.125
       },
@@ -66,9 +66,9 @@
       ]
     },
     "PASS_AIR": {
-      "action": "RODMAN_PASS_AIR",
+      "action": "RODMAN_PASS_AIR_NATIVE_COORD_V1",
       "report": {
-        "action": "RODMAN_PASS_AIR",
+        "action": "RODMAN_PASS_AIR_NATIVE_COORD_V1",
         "source_start": 0.0,
         "source_end": 34.0,
         "source_fps": 60.0,
@@ -96,9 +96,9 @@
       ]
     },
     "DUNK_GROUND": {
-      "action": "RODMAN_DUNK_GROUND",
+      "action": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
       "report": {
-        "action": "RODMAN_DUNK_GROUND",
+        "action": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
         "source_start": 0.0,
         "source_end": 42.0,
         "source_fps": 60.0,
@@ -109,8 +109,8 @@
         "samples": 43,
         "loop": false,
         "pointer_count": 26,
-        "bytes": 5952,
-        "sha256": "16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2",
+        "bytes": 6148,
+        "sha256": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1",
         "maximum_local_rotation_error_radians": 0.0018269811989739537,
         "maximum_local_translation_error_runtime_units": 0.125
       },
@@ -130,9 +130,9 @@
       ]
     },
     "DUNK_AIR": {
-      "action": "RODMAN_DUNK_AIR",
+      "action": "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
       "report": {
-        "action": "RODMAN_DUNK_AIR",
+        "action": "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
         "source_start": 0.0,
         "source_end": 42.0,
         "source_fps": 60.0,
@@ -185,9 +185,9 @@
       "markers": []
     },
     "LANDING_SPECIAL": {
-      "action": "RODMAN_LANDING_SPECIAL",
+      "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
       "report": {
-        "action": "RODMAN_LANDING_SPECIAL",
+        "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
         "source_start": 0.0,
         "source_end": 12.0,
         "source_fps": 60.0,
@@ -198,8 +198,8 @@
         "samples": 13,
         "loop": false,
         "pointer_count": 26,
-        "bytes": 2220,
-        "sha256": "35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774",
+        "bytes": 2308,
+        "sha256": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe",
         "maximum_local_rotation_error_radians": 0.001691455952823162,
         "maximum_local_translation_error_runtime_units": 0.125
       },
@@ -409,7 +409,7 @@
       -35,
       -11
     ],
-    "held_display": 121312,
+    "held_display": 147944,
     "native_attribute_offsets": {
       "pass_ball": 0,
       "dunk_ball": 64
@@ -417,31 +417,38 @@
   },
   "generated_text_hash_mode": "lf_normalized",
   "generated_files": {
-    "main.bin": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
-    "character.bin": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
-    "animations/IDLE.bin": "4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93",
-    "animations/PASS_GROUND.bin": "8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde",
+    "main.bin": "4a4229bdb7747cd9dffb0acbddf856a67a047d82361b17d94bd3da19c769d2c1",
+    "character.bin": "f90e9e242de81950ce2ee867afc17089326b4a0a53e596c25fc7111600f4e44e",
+    "animations/IDLE.bin": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3",
+    "animations/PASS_GROUND.bin": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005",
     "animations/PASS_AIR.bin": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc",
-    "animations/DUNK_GROUND.bin": "16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2",
+    "animations/DUNK_GROUND.bin": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1",
     "animations/DUNK_AIR.bin": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2",
     "animations/FALL_SPECIAL.bin": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
-    "animations/LANDING_SPECIAL.bin": "35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774",
+    "animations/LANDING_SPECIAL.bin": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe",
     "basketball.bin": "c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0",
-    "moves_data.asm": "d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f",
+    "moves_data.asm": "6230e968f826bc4a19b05e99cdb3e6b5ca0126160e3fe225307c2c6b1ff05279",
     "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "rodman.blend": "57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981",
+    "rodman.blend": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
     "RodmanKit.asm": "51602e6ddcd756bb9b96159cb1955339f7ef048b32d6320ad3c521e9bfab9fc7",
     "kit_data.asm": "7a1f70240d274261261baba7d7af012702ebab56d779ec58499569d427523b16",
     "kit-source.json": "24c6e0a5ab4f3f638372b5f8669aa30ba9323e6648a19b1b14a495be69e19133",
     "main.asm": "450b654ec58e21736925aaa69428a6c03ed558ae27e09291132dc61920548ba9",
-    "animation_sources.json": "d99ceee69e6ed290d363d6df33137887b8e1d7e1f5d0de9b72325b828f5d9f38",
+    "animation_sources.json": "d3eea62ff6be220510fccc2fa522df6aaee25c2cbfa567cbf4d9393eb950f227",
     "animations/BOXOUT_GROUND.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
     "animations/BOXOUT_AIR.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
     "animations/JAB_1.bin": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
     "animations/JAB_2.bin": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
-    "animations/JAB_3.bin": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75"
+    "animations/JAB_3.bin": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75",
+    "visual-source.json": "b8358e19c3b0bbcd839afe230bb0be61f8468a2600f50e5858dfffe9c91440ce"
   },
   "own_physical_kit": true,
-  "physical_kit_source": "kit-source.json"
+  "physical_kit_source": "kit-source.json",
+  "own_photo_visual_layer": true,
+  "visual_source": "visual-source.json",
+  "visual_source_lock_sha256": "33d57728896fdbe35ec1d5683365e7c2c6746bc2ab3fe63de140312d49026899",
+  "photo_texture_preparation_sha256": "e642df7680d86a70080b5ed8a56295f8f917abd123ae85ed9d7bde9009c8cf3d",
+  "visual_origin": "Original archived Hangtime body/head photographs mapped to newly authored fitted3D volume; no source-game3D mesh",
+  "editable_source_Action_count": 21
 }

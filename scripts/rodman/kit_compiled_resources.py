@@ -28,7 +28,14 @@ class CapturedKit:
         if not self.package.is_dir()or not self.processed.is_dir():raise ValueError('Actual captured source-inputs AND processed package are mandatory')
         for path,key in((self.rom_path,'rom_sha256'),(self.symbol_path,'symbols_sha256'),(self.capture/'File.asm','file_definitions_sha256'),(self.package/'source-manifest.json','source_manifest_sha256')):
             if sha(path)!=self.build[key]:raise ValueError('Captured kit immutable input changed: '+str(path))
-        self.records,self.manifest=guard(self.package);self.profile=read(self.package/'profile.json');self.labels=symbols(self.symbol_path);self.rom=KitRom(self.rom_path)
+        self.visual_records=None
+        if (self.package/'visual-source.json').is_file():
+            from scripts.rodman.visual_contract import guard as visual_guard,inventory
+            self.visual_records,self.manifest=visual_guard(self.package);self.records=read(self.package/'kit-source.json')
+            if self.build.get('source63_RAW')!=inventory(self.package):raise ValueError('Actual complete63 source capture differs from fresh build metadata')
+        else:self.records,self.manifest=guard(self.package)
+        self.source_input_count=63 if self.visual_records is not None else 62
+        self.profile=read(self.package/'profile.json');self.labels=symbols(self.symbol_path);self.rom=KitRom(self.rom_path)
         self.struct=self.labels['Character.RODMAN_character_struct'];self.own_id=self.rom.fighter_id(self.struct)
         printed=re.findall(r'^RODMAN ID:\s*(0x[0-9A-Fa-f]+)',(self.capture/'output.log').read_text(encoding='utf-8',errors='strict'),re.M)
         if len(printed)!=1 or int(printed[0],16)!=self.own_id or int(self.build['fighter_id'],16)!=self.own_id:raise ValueError('Actual primary printed/captured/native Rodman ID disagree')

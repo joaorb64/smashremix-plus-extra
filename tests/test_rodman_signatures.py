@@ -74,7 +74,14 @@ class RodmanCompiledTests(unittest.TestCase):
         cls.manifest=json.loads((cls.package/'source-manifest.json').read_text())
         if hashlib.sha256((cls.package/'source-manifest.json').read_bytes()).hexdigest()!=capture['source_manifest_sha256']:
             raise AssertionError('Captured Rodman source/export identity differs')
-        if cls.manifest.get('own_physical_kit'):
+        if cls.manifest.get('own_photo_visual_layer'):
+            if not snapshot.is_dir():raise AssertionError('Current visual capture requires its actual63 source inputs')
+            from scripts.rodman.visual_contract import guard
+            visual,actual=guard(snapshot)
+            if actual!=cls.manifest:raise AssertionError('Captured visual layer differs from its guarded63 inputs')
+            records=json.loads((snapshot/'kit-source.json').read_bytes())
+            cls.qualified54_provenance=json.loads(records['old_manifest_RAW'])
+        elif cls.manifest.get('own_physical_kit'):
             if not snapshot.is_dir():raise AssertionError('Current kit cannot present current files as a missing captured source set')
             from scripts.rodman.kit_contract import guard
             records,actual=guard(snapshot) # physical62 remains the tested subject

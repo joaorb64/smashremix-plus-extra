@@ -1,0 +1,373 @@
+{
+  "schema": "rodman-photo-grounded-codec-visual-layer-v1",
+  "source_sha256": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
+  "predecessor62_RAW": {
+    "additions/falcon_runtime.yaml": "328e5d109cd320e12f4916eafe4405a9b0f8f8710c5912afeb456d892239b4f5",
+    "animation_sources.json": "d99ceee69e6ed290d363d6df33137887b8e1d7e1f5d0de9b72325b828f5d9f38",
+    "animations/BOXOUT_AIR.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+    "animations/BOXOUT_GROUND.bin": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+    "animations/DUNK_AIR.bin": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2",
+    "animations/DUNK_GROUND.bin": "16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2",
+    "animations/FALL_SPECIAL.bin": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
+    "animations/IDLE.bin": "4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93",
+    "animations/JAB_1.bin": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
+    "animations/JAB_2.bin": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
+    "animations/JAB_3.bin": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75",
+    "animations/LANDING_SPECIAL.bin": "35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774",
+    "animations/PASS_AIR.bin": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc",
+    "animations/PASS_GROUND.bin": "8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde",
+    "basketball.bin": "c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0",
+    "character.bin": "3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "config.yaml": "07a27309aba5a11219a8c6ecee32f385a8f99408066ed7ea9157b8a9fde955eb",
+    "falcon_runtime.asm": "a213be979efa054c11f6dbcb18758d1332adf1770bc192b372116aa55d8fbfbb",
+    "kit-source.json": "24c6e0a5ab4f3f638372b5f8669aa30ba9323e6648a19b1b14a495be69e19133",
+    "kit_data.asm": "7a1f70240d274261261baba7d7af012702ebab56d779ec58499569d427523b16",
+    "main.asm": "450b654ec58e21736925aaa69428a6c03ed558ae27e09291132dc61920548ba9",
+    "main.bin": "ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "moves_data.asm": "d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f",
+    "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "README.md": "b340fed311e4598dc9209778dadba419b8898cdd1843c17332a02c2c73752746",
+    "rodman.blend": "57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981",
+    "RodmanBasketball.asm": "618d92d29baa6ec04088413b5a965586de93616ebbe975d376e18297443c9a2b",
+    "RodmanKit.asm": "51602e6ddcd756bb9b96159cb1955339f7ef048b32d6320ad3c521e9bfab9fc7",
+    "source-manifest.json": "3094f5e799018f909c7d288e72f8234a52a2a627cb4bb905a6617b415fa5a673",
+    "textures/head-source.json": "4946ec5a8ac78ddc30d1832e3ac668df5d1ed1f9b38b6052d127e615a732b6da",
+    "textures/head_back.png": "51ac9bba3446a144f966a12767bd2aa808c1f48c30d30171ea24808bbf06934f",
+    "textures/head_front.png": "1b00734eebe7992dd5eedc5280f08ccf821a365dc99d2aad364457b823abfafc",
+    "textures/head_reference/RODCLR1.png": "cc2762cbc829a48c442808ae31f06ce1a97c699497e91d3175bb4bdcce38ffe6",
+    "textures/head_reference/RODCLR2.png": "dee379429f708f5b4f4478b6e42a226b89a384fbd0061a0e5cb2a18f9d80c6d5",
+    "textures/head_reference/RODCLR3.png": "3dab22ca519f8266fe1b22ca4e9e214ca7f9a6da887c95409195bcd82df63b42",
+    "textures/head_reference/RODCLR4.png": "d93fb82d2fa0e4fb7e53292af2a59b6d38540142c67125ad65f4d34eabe32e27",
+    "textures/head_reference/RODCLR5.png": "db5b2d9da8080bf8a2d40a02767c9f58e64940f8f41e8783d94cdd01b6007337",
+    "textures/head_reference/RODCLR6.png": "318532d1a1109d89ba25f258bf565937e940b6b201dbbfd71589a7c1b972dfd4",
+    "textures/head_reference/RODCLR7.png": "728c4481b4b703a359cc6b344a12e1ebf747966e2e0b08377ad06ecde6ae0f4a",
+    "textures/head_reference/RODCLR8.png": "ccad5ad19c81d73ea6f3a99b3a4e6605e55a6d44ca2e9c84493a11b52cfb2c4f",
+    "textures/head_reference/RODMAN0.png": "450c657494fc459a32d8a988e164a230858c33e6be268bb4f882afa39f0bcf97",
+    "textures/head_reference/RODMAN1.png": "577755f220e63f32576f6efb06688e905ec30b9b314d4aa65876cdc7d2478302",
+    "textures/head_reference/RODMAN10.png": "a3cd97922bdf86957abbb5e6ddd0e862bfa43209904a57e4c1ca27c51645dc1f",
+    "textures/head_reference/RODMAN11.png": "63ab5d917a4692fc4d80922c1024d4c266ed62bfa2be3b840d66e898c96a542f",
+    "textures/head_reference/RODMAN12.png": "38a9dd881c03ae7eba57530f937c00cde65b47f5bd421f5712247020f84805ce",
+    "textures/head_reference/RODMAN13.png": "c8689724bf1920374e1f784f7f722272f77f13692f565e7b801789098bbbbe7e",
+    "textures/head_reference/RODMAN14.png": "d742170ae516599abf8eff6de2bf477ec8f04b2911a00d9493cc41f4fd892085",
+    "textures/head_reference/RODMAN15.png": "7c38ca63823c6c4f9cf9bf8a683504b201d48a1ed09f942c1458ad48552445a8",
+    "textures/head_reference/RODMAN16.png": "a35ed7c67249883d331735be53bedf034a1d9665b11bb3d8f06ead253d959eb2",
+    "textures/head_reference/RODMAN2.png": "18929c3117ce207a37427d9ecb9925ce5c1f489a47300b038d3c9099ed800168",
+    "textures/head_reference/RODMAN3.png": "07101a73f1387c220db2c9cc342d5b39f7d3626452f066ee1aee4f8839e563bc",
+    "textures/head_reference/RODMAN4.png": "39028020dd390e75fc7dcc3b9f80168a085e8d24094b996642a77d795f0ae71c",
+    "textures/head_reference/RODMAN5.png": "dee379429f708f5b4f4478b6e42a226b89a384fbd0061a0e5cb2a18f9d80c6d5",
+    "textures/head_reference/RODMAN6.png": "7d620761f81ad99411992045b10d9a59f66e98ef1f5502d9a567f941fb427ebc",
+    "textures/head_reference/RODMAN7.png": "1c5b6942132504077b80ac9eaefb4a8651a507ae000166ba43aec4b20e7e411e",
+    "textures/head_reference/RODMAN8.png": "f764bdbf95b4f10ccb13f9d0cd5a404f500919594a0dbff2696f33c93b2a6839",
+    "textures/head_reference/RODMAN9.png": "ee4e3b066d90397091e143c00b161a33732020d7a5b117639a53303810fbc001",
+    "textures/head_side.png": "3897b3d3dac91e04c2e144009285706df3e1473008efcd36f8007e8f62c6b650",
+    "textures/jersey_back.png": "7b8999857e0a164fbcf0901d274ba75fa3985807d0eb8f21345c832d27ebdc6c",
+    "textures/jersey_front.png": "370aac6c559c26b76deb5d5e1eedac5dec98ba877979bd2cfec2c6034a800699"
+  },
+  "predecessor_manifest_RAW": "{\n  \"schema\": \"rodman-source-export-v2\",\n  \"source\": \"genuine Hangtime head textures with original preserved athlete and owned basketball\",\n  \"source_lock_sha256\": \"c604b13fa1d805c645cf4ae452f4d105c7ede4c101d18dafe4b8bd1a7d28a70d\",\n  \"blend_sha256\": \"57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981\",\n  \"profile_sha256\": \"7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5\",\n  \"main_sha256\": \"ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342\",\n  \"character_sha256\": \"3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894\",\n  \"original_body_head_model_sha256\": \"dd0337151fe0ad71a6ef95aeb0c6aa4896726a568d3b2d710bf97ebfc4297170\",\n  \"original_body_head_triangles\": 1744,\n  \"triangles\": 1968,\n  \"model_bytes\": 121496,\n  \"custom_basketball_moves_implemented\": true,\n  \"live_gameplay_verified\": false,\n  \"source_game_motion_imported\": false,\n  \"animations\": {\n    \"IDLE\": {\n      \"action\": \"RODMAN_IDLE\",\n      \"report\": {\n        \"action\": \"RODMAN_IDLE\",\n        \"source_start\": 0.0,\n        \"source_end\": 96.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 96,\n        \"source_duration_ticks\": 96.0,\n        \"retimed\": false,\n        \"samples\": 97,\n        \"loop\": true,\n        \"pointer_count\": 26,\n        \"bytes\": 3044,\n        \"sha256\": \"4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93\",\n        \"maximum_local_rotation_error_radians\": 0.0015440809074789286,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": []\n    },\n    \"PASS_GROUND\": {\n      \"action\": \"RODMAN_PASS_GROUND\",\n      \"report\": {\n        \"action\": \"RODMAN_PASS_GROUND\",\n        \"source_start\": 0.0,\n        \"source_end\": 34.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 34,\n        \"source_duration_ticks\": 34.0,\n        \"retimed\": false,\n        \"samples\": 35,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 4604,\n        \"sha256\": \"8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde\",\n        \"maximum_local_rotation_error_radians\": 0.0018269811989739537,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"BALL_RELEASE\",\n          12\n        ]\n      ]\n    },\n    \"PASS_AIR\": {\n      \"action\": \"RODMAN_PASS_AIR\",\n      \"report\": {\n        \"action\": \"RODMAN_PASS_AIR\",\n        \"source_start\": 0.0,\n        \"source_end\": 34.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 34,\n        \"source_duration_ticks\": 34.0,\n        \"retimed\": false,\n        \"samples\": 35,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 5196,\n        \"sha256\": \"4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc\",\n        \"maximum_local_rotation_error_radians\": 0.0018269811989739537,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"BALL_RELEASE\",\n          12\n        ]\n      ]\n    },\n    \"DUNK_GROUND\": {\n      \"action\": \"RODMAN_DUNK_GROUND\",\n      \"report\": {\n        \"action\": \"RODMAN_DUNK_GROUND\",\n        \"source_start\": 0.0,\n        \"source_end\": 42.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 42,\n        \"source_duration_ticks\": 42.0,\n        \"retimed\": false,\n        \"samples\": 43,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 5952,\n        \"sha256\": \"16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2\",\n        \"maximum_local_rotation_error_radians\": 0.0018269811989739537,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"LAUNCH\",\n          7\n        ],\n        [\n          \"BALL_RELEASE\",\n          20\n        ]\n      ]\n    },\n    \"DUNK_AIR\": {\n      \"action\": \"RODMAN_DUNK_AIR\",\n      \"report\": {\n        \"action\": \"RODMAN_DUNK_AIR\",\n        \"source_start\": 0.0,\n        \"source_end\": 42.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 42,\n        \"source_duration_ticks\": 42.0,\n        \"retimed\": false,\n        \"samples\": 43,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 6156,\n        \"sha256\": \"b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2\",\n        \"maximum_local_rotation_error_radians\": 0.0018269811989739537,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"LAUNCH\",\n          7\n        ],\n        [\n          \"BALL_RELEASE\",\n          20\n        ]\n      ]\n    },\n    \"FALL_SPECIAL\": {\n      \"action\": \"RODMAN_FALL_SPECIAL\",\n      \"report\": {\n        \"action\": \"RODMAN_FALL_SPECIAL\",\n        \"source_start\": 0.0,\n        \"source_end\": 24.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 24,\n        \"source_duration_ticks\": 24.0,\n        \"retimed\": false,\n        \"samples\": 25,\n        \"loop\": true,\n        \"pointer_count\": 26,\n        \"bytes\": 3636,\n        \"sha256\": \"ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf\",\n        \"maximum_local_rotation_error_radians\": 0.001691455952823162,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": []\n    },\n    \"LANDING_SPECIAL\": {\n      \"action\": \"RODMAN_LANDING_SPECIAL\",\n      \"report\": {\n        \"action\": \"RODMAN_LANDING_SPECIAL\",\n        \"source_start\": 0.0,\n        \"source_end\": 12.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 12,\n        \"source_duration_ticks\": 12.0,\n        \"retimed\": false,\n        \"samples\": 13,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 2220,\n        \"sha256\": \"35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774\",\n        \"maximum_local_rotation_error_radians\": 0.001691455952823162,\n        \"maximum_local_translation_error_runtime_units\": 0.125\n      },\n      \"markers\": []\n    },\n    \"BOXOUT_GROUND\": {\n      \"action\": \"RODMAN_BOXOUT_GROUND\",\n      \"report\": {\n        \"action\": \"RODMAN_BOXOUT_GROUND\",\n        \"source_start\": 0.0,\n        \"source_end\": 44.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 44,\n        \"source_duration_ticks\": 44.0,\n        \"retimed\": false,\n        \"samples\": 45,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 2780,\n        \"sha256\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\n        \"maximum_local_rotation_error_radians\": 0.001691455952823162,\n        \"maximum_local_translation_error_runtime_units\": 0.124969482421875\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"HIT_ON\",\n          11\n        ],\n        [\n          \"HIT_OFF\",\n          16\n        ],\n        [\n          \"BALL_HIDE\",\n          30\n        ]\n      ]\n    },\n    \"BOXOUT_AIR\": {\n      \"action\": \"RODMAN_BOXOUT_AIR\",\n      \"report\": {\n        \"action\": \"RODMAN_BOXOUT_AIR\",\n        \"source_start\": 0.0,\n        \"source_end\": 44.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 44,\n        \"source_duration_ticks\": 44.0,\n        \"retimed\": false,\n        \"samples\": 45,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 2780,\n        \"sha256\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\n        \"maximum_local_rotation_error_radians\": 0.001691455952823162,\n        \"maximum_local_translation_error_runtime_units\": 0.124969482421875\n      },\n      \"markers\": [\n        [\n          \"BALL_SHOW\",\n          2\n        ],\n        [\n          \"HIT_ON\",\n          11\n        ],\n        [\n          \"HIT_OFF\",\n          16\n        ],\n        [\n          \"BALL_HIDE\",\n          30\n        ]\n      ]\n    },\n    \"JAB_1\": {\n      \"action\": \"RODMAN_JAB_1\",\n      \"report\": {\n        \"action\": \"RODMAN_JAB_1\",\n        \"source_start\": 0.0,\n        \"source_end\": 18.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 18,\n        \"source_duration_ticks\": 18.0,\n        \"retimed\": false,\n        \"samples\": 19,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 1648,\n        \"sha256\": \"510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38\",\n        \"maximum_local_rotation_error_radians\": 0.0013810679083690047,\n        \"maximum_local_translation_error_runtime_units\": 0.124969482421875\n      },\n      \"markers\": [\n        [\n          \"HIT_ON\",\n          6\n        ],\n        [\n          \"HIT_OFF\",\n          9\n        ],\n        [\n          \"CHAIN_OPEN\",\n          9\n        ],\n        [\n          \"CHAIN_CLOSE\",\n          17\n        ]\n      ]\n    },\n    \"JAB_2\": {\n      \"action\": \"RODMAN_JAB_2\",\n      \"report\": {\n        \"action\": \"RODMAN_JAB_2\",\n        \"source_start\": 0.0,\n        \"source_end\": 22.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 22,\n        \"source_duration_ticks\": 22.0,\n        \"retimed\": false,\n        \"samples\": 23,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 1844,\n        \"sha256\": \"c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f\",\n        \"maximum_local_rotation_error_radians\": 0.0015440809074789286,\n        \"maximum_local_translation_error_runtime_units\": 0.124969482421875\n      },\n      \"markers\": [\n        [\n          \"HIT_ON\",\n          7\n        ],\n        [\n          \"HIT_OFF\",\n          11\n        ],\n        [\n          \"CHAIN_OPEN\",\n          11\n        ],\n        [\n          \"CHAIN_CLOSE\",\n          21\n        ]\n      ]\n    },\n    \"JAB_3\": {\n      \"action\": \"RODMAN_JAB_3\",\n      \"report\": {\n        \"action\": \"RODMAN_JAB_3\",\n        \"source_start\": 0.0,\n        \"source_end\": 30.0,\n        \"source_fps\": 60.0,\n        \"game_fps\": 60,\n        \"duration_ticks\": 30,\n        \"source_duration_ticks\": 30.0,\n        \"retimed\": false,\n        \"samples\": 31,\n        \"loop\": false,\n        \"pointer_count\": 26,\n        \"bytes\": 2192,\n        \"sha256\": \"3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75\",\n        \"maximum_local_rotation_error_radians\": 0.0015440809074789286,\n        \"maximum_local_translation_error_runtime_units\": 0.124969482421875\n      },\n      \"markers\": [\n        [\n          \"HIT_ON\",\n          10\n        ],\n        [\n          \"HIT_OFF\",\n          14\n        ]\n      ]\n    }\n  },\n  \"projectile_residency\": {\n    \"field\": 2000,\n    \"token\": \"${FILE_6}\",\n    \"target_offset\": 0,\n    \"dependency_index\": 77,\n    \"dependency_count\": 78\n  },\n  \"basketball\": {\n    \"source_mesh\": \"Rodman_basketball\",\n    \"source_triangles\": 224,\n    \"texture_sha256\": \"8edc20d3380b736f13f0f8507e164e2197626ab89cc0ed600a2227d0a0f3813b\",\n    \"world_center_before_subtraction\": [\n      -138.09164428710938,\n      314.32879638671875,\n      13.014764785766602\n    ],\n    \"hand_grip_native\": [\n      -5,\n      -35,\n      -11\n    ],\n    \"held_display\": 121312,\n    \"native_attribute_offsets\": {\n      \"pass_ball\": 0,\n      \"dunk_ball\": 64\n    }\n  },\n  \"generated_text_hash_mode\": \"lf_normalized\",\n  \"generated_files\": {\n    \"main.bin\": \"ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342\",\n    \"character.bin\": \"3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894\",\n    \"animations/IDLE.bin\": \"4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93\",\n    \"animations/PASS_GROUND.bin\": \"8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde\",\n    \"animations/PASS_AIR.bin\": \"4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc\",\n    \"animations/DUNK_GROUND.bin\": \"16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2\",\n    \"animations/DUNK_AIR.bin\": \"b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2\",\n    \"animations/FALL_SPECIAL.bin\": \"ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf\",\n    \"animations/LANDING_SPECIAL.bin\": \"35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774\",\n    \"basketball.bin\": \"c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0\",\n    \"moves_data.asm\": \"d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f\",\n    \"main_reqlist.txt\": \"9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1\",\n    \"character_reqlist.txt\": \"786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7\",\n    \"rodman.blend\": \"57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981\",\n    \"RodmanKit.asm\": \"51602e6ddcd756bb9b96159cb1955339f7ef048b32d6320ad3c521e9bfab9fc7\",\n    \"kit_data.asm\": \"7a1f70240d274261261baba7d7af012702ebab56d779ec58499569d427523b16\",\n    \"kit-source.json\": \"24c6e0a5ab4f3f638372b5f8669aa30ba9323e6648a19b1b14a495be69e19133\",\n    \"main.asm\": \"450b654ec58e21736925aaa69428a6c03ed558ae27e09291132dc61920548ba9\",\n    \"animation_sources.json\": \"d99ceee69e6ed290d363d6df33137887b8e1d7e1f5d0de9b72325b828f5d9f38\",\n    \"animations/BOXOUT_GROUND.bin\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\n    \"animations/BOXOUT_AIR.bin\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\n    \"animations/JAB_1.bin\": \"510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38\",\n    \"animations/JAB_2.bin\": \"c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f\",\n    \"animations/JAB_3.bin\": \"3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75\"\n  },\n  \"own_physical_kit\": true,\n  \"physical_kit_source\": \"kit-source.json\"\n}\n",
+  "predecessor_bindings_RAW": "{\n  \"schema\": \"rodman-animation-sources-v1\",\n  \"gameplay\": {\n    \"mode\": \"owned idle, chest pass, rising dunk, helpless and landing Actions on unchanged native26 skeleton; other actions remain native CAPTAIN\",\n    \"custom_action_overrides\": {\n      \"Neutral B ground/air\": \"RODMAN_PASS_GROUND / RODMAN_PASS_AIR; show2, release12, recovery34\",\n      \"Up B ground/air\": \"RODMAN_DUNK_GROUND / RODMAN_DUNK_AIR; show2, launch7, downward ball release20, helpless42\",\n      \"Idle\": \"RODMAN_IDLE;96tick original breathing loop\",\n      \"Helpless / special landing\": \"RODMAN_FALL_SPECIAL24tick loop / RODMAN_LANDING_SPECIAL12frames at0.6speed\",\n      \"Down B ground/air\": \"Original finite44-tick low box-out; ordinary physics, no armor/projectile/jump refund\",\n      \"Three jabs\": \"Original18/22/30 physical checks/shove; fresh A queues9..17/11..21, exact neutral18/22 transition\"\n    },\n    \"source_game_animations_imported\": false\n  },\n  \"authored_source_actions\": {\n    \"RODMAN_ARTICULATION_CHECK\": {\n      \"purpose\": \"offline native rig diagnostic only\",\n      \"installed_as_gameplay_animation\": false\n    }\n  },\n  \"signature_identity_targets\": {\n    \"basketball_handling\": \"owned chest-pass native basketball and marker-bounded held variant implemented offline; manual acceptance pending\",\n    \"exaggerated_dunk\": \"owned rising dunk with real downward native ball release and helpless/special landing implemented offline; manual acceptance pending\",\n    \"rebounds\": \"required iconic identity; pending\",\n    \"on_fire_style\": \"pending\",\n    \"taunt_and_audio\": \"pending\",\n    \"source_sequences\": \"archived Hangtime PLYRDSEQ/PLYRDSQ2/ARC DUNKS; reference only\",\n    \"down_special\": \"Original physical box-out; no Hangtime skeletal motion/authentic new audio claim\"\n  },\n  \"bindings\": {\n    \"IDLE\": {\n      \"action\": \"RODMAN_IDLE\",\n      \"loop\": true\n    },\n    \"PASS_GROUND\": {\n      \"action\": \"RODMAN_PASS_GROUND\",\n      \"loop\": false\n    },\n    \"PASS_AIR\": {\n      \"action\": \"RODMAN_PASS_AIR\",\n      \"loop\": false\n    },\n    \"DUNK_GROUND\": {\n      \"action\": \"RODMAN_DUNK_GROUND\",\n      \"loop\": false\n    },\n    \"DUNK_AIR\": {\n      \"action\": \"RODMAN_DUNK_AIR\",\n      \"loop\": false\n    },\n    \"FALL_SPECIAL\": {\n      \"action\": \"RODMAN_FALL_SPECIAL\",\n      \"loop\": true\n    },\n    \"LANDING_SPECIAL\": {\n      \"action\": \"RODMAN_LANDING_SPECIAL\",\n      \"loop\": false\n    },\n    \"BOXOUT_GROUND\": {\n      \"action\": \"RODMAN_BOXOUT_GROUND\",\n      \"loop\": false\n    },\n    \"BOXOUT_AIR\": {\n      \"action\": \"RODMAN_BOXOUT_AIR\",\n      \"loop\": false\n    },\n    \"JAB_1\": {\n      \"action\": \"RODMAN_JAB_1\",\n      \"loop\": false\n    },\n    \"JAB_2\": {\n      \"action\": \"RODMAN_JAB_2\",\n      \"loop\": false\n    },\n    \"JAB_3\": {\n      \"action\": \"RODMAN_JAB_3\",\n      \"loop\": false\n    }\n  }\n}\n",
+  "author_RAW": "{\r\n  \"pass_all\": true,\r\n  \"installed\": false,\r\n  \"candidate\": \"C:\\\\Users\\\\jack\\\\smashremix-plus-extra\\\\artifacts\\\\rodman\\\\visual-correction-20261128\\\\source-v9\\\\rodman-photo-codec-study.blend\",\r\n  \"candidate_sha256\": \"d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443\",\r\n  \"canonical62_RAW\": {\r\n    \"animation_sources.json\": \"d99ceee69e6ed290d363d6df33137887b8e1d7e1f5d0de9b72325b828f5d9f38\",\r\n    \"basketball.bin\": \"c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0\",\r\n    \"character.bin\": \"3214d43753ceb15dde3444c40a700a4ecc5e1f3bf6b58ea1caf1f310240ac894\",\r\n    \"character_reqlist.txt\": \"786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7\",\r\n    \"config.yaml\": \"07a27309aba5a11219a8c6ecee32f385a8f99408066ed7ea9157b8a9fde955eb\",\r\n    \"falcon_runtime.asm\": \"a213be979efa054c11f6dbcb18758d1332adf1770bc192b372116aa55d8fbfbb\",\r\n    \"kit-source.json\": \"24c6e0a5ab4f3f638372b5f8669aa30ba9323e6648a19b1b14a495be69e19133\",\r\n    \"kit_data.asm\": \"7a1f70240d274261261baba7d7af012702ebab56d779ec58499569d427523b16\",\r\n    \"main.asm\": \"450b654ec58e21736925aaa69428a6c03ed558ae27e09291132dc61920548ba9\",\r\n    \"main.bin\": \"ed6a11d03e0758f6faed786e963053cf0cb6179c9fc4834f9059e480ff2eb342\",\r\n    \"main_reqlist.txt\": \"9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1\",\r\n    \"moves_data.asm\": \"d79ffab1ccfc6029ab56191a13092d58b9be2880686f167a8ad672ca74d2ec4f\",\r\n    \"profile.json\": \"7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5\",\r\n    \"README.md\": \"b340fed311e4598dc9209778dadba419b8898cdd1843c17332a02c2c73752746\",\r\n    \"rodman.blend\": \"57644d540770baeef2e344279303fab8d02614cd3e2918ed11531d992677c981\",\r\n    \"RodmanBasketball.asm\": \"618d92d29baa6ec04088413b5a965586de93616ebbe975d376e18297443c9a2b\",\r\n    \"RodmanKit.asm\": \"51602e6ddcd756bb9b96159cb1955339f7ef048b32d6320ad3c521e9bfab9fc7\",\r\n    \"source-manifest.json\": \"3094f5e799018f909c7d288e72f8234a52a2a627cb4bb905a6617b415fa5a673\",\r\n    \"additions/falcon_runtime.yaml\": \"328e5d109cd320e12f4916eafe4405a9b0f8f8710c5912afeb456d892239b4f5\",\r\n    \"animations/BOXOUT_AIR.bin\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\r\n    \"animations/BOXOUT_GROUND.bin\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\r\n    \"animations/DUNK_AIR.bin\": \"b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2\",\r\n    \"animations/DUNK_GROUND.bin\": \"16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2\",\r\n    \"animations/FALL_SPECIAL.bin\": \"ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf\",\r\n    \"animations/IDLE.bin\": \"4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93\",\r\n    \"animations/JAB_1.bin\": \"510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38\",\r\n    \"animations/JAB_2.bin\": \"c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f\",\r\n    \"animations/JAB_3.bin\": \"3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75\",\r\n    \"animations/LANDING_SPECIAL.bin\": \"35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774\",\r\n    \"animations/PASS_AIR.bin\": \"4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc\",\r\n    \"animations/PASS_GROUND.bin\": \"8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde\",\r\n    \"textures/head-source.json\": \"4946ec5a8ac78ddc30d1832e3ac668df5d1ed1f9b38b6052d127e615a732b6da\",\r\n    \"textures/head_back.png\": \"51ac9bba3446a144f966a12767bd2aa808c1f48c30d30171ea24808bbf06934f\",\r\n    \"textures/head_front.png\": \"1b00734eebe7992dd5eedc5280f08ccf821a365dc99d2aad364457b823abfafc\",\r\n    \"textures/head_side.png\": \"3897b3d3dac91e04c2e144009285706df3e1473008efcd36f8007e8f62c6b650\",\r\n    \"textures/jersey_back.png\": \"7b8999857e0a164fbcf0901d274ba75fa3985807d0eb8f21345c832d27ebdc6c\",\r\n    \"textures/jersey_front.png\": \"370aac6c559c26b76deb5d5e1eedac5dec98ba877979bd2cfec2c6034a800699\",\r\n    \"textures/head_reference/RODCLR1.png\": \"cc2762cbc829a48c442808ae31f06ce1a97c699497e91d3175bb4bdcce38ffe6\",\r\n    \"textures/head_reference/RODCLR2.png\": \"dee379429f708f5b4f4478b6e42a226b89a384fbd0061a0e5cb2a18f9d80c6d5\",\r\n    \"textures/head_reference/RODCLR3.png\": \"3dab22ca519f8266fe1b22ca4e9e214ca7f9a6da887c95409195bcd82df63b42\",\r\n    \"textures/head_reference/RODCLR4.png\": \"d93fb82d2fa0e4fb7e53292af2a59b6d38540142c67125ad65f4d34eabe32e27\",\r\n    \"textures/head_reference/RODCLR5.png\": \"db5b2d9da8080bf8a2d40a02767c9f58e64940f8f41e8783d94cdd01b6007337\",\r\n    \"textures/head_reference/RODCLR6.png\": \"318532d1a1109d89ba25f258bf565937e940b6b201dbbfd71589a7c1b972dfd4\",\r\n    \"textures/head_reference/RODCLR7.png\": \"728c4481b4b703a359cc6b344a12e1ebf747966e2e0b08377ad06ecde6ae0f4a\",\r\n    \"textures/head_reference/RODCLR8.png\": \"ccad5ad19c81d73ea6f3a99b3a4e6605e55a6d44ca2e9c84493a11b52cfb2c4f\",\r\n    \"textures/head_reference/RODMAN0.png\": \"450c657494fc459a32d8a988e164a230858c33e6be268bb4f882afa39f0bcf97\",\r\n    \"textures/head_reference/RODMAN1.png\": \"577755f220e63f32576f6efb06688e905ec30b9b314d4aa65876cdc7d2478302\",\r\n    \"textures/head_reference/RODMAN10.png\": \"a3cd97922bdf86957abbb5e6ddd0e862bfa43209904a57e4c1ca27c51645dc1f\",\r\n    \"textures/head_reference/RODMAN11.png\": \"63ab5d917a4692fc4d80922c1024d4c266ed62bfa2be3b840d66e898c96a542f\",\r\n    \"textures/head_reference/RODMAN12.png\": \"38a9dd881c03ae7eba57530f937c00cde65b47f5bd421f5712247020f84805ce\",\r\n    \"textures/head_reference/RODMAN13.png\": \"c8689724bf1920374e1f784f7f722272f77f13692f565e7b801789098bbbbe7e\",\r\n    \"textures/head_reference/RODMAN14.png\": \"d742170ae516599abf8eff6de2bf477ec8f04b2911a00d9493cc41f4fd892085\",\r\n    \"textures/head_reference/RODMAN15.png\": \"7c38ca63823c6c4f9cf9bf8a683504b201d48a1ed09f942c1458ad48552445a8\",\r\n    \"textures/head_reference/RODMAN16.png\": \"a35ed7c67249883d331735be53bedf034a1d9665b11bb3d8f06ead253d959eb2\",\r\n    \"textures/head_reference/RODMAN2.png\": \"18929c3117ce207a37427d9ecb9925ce5c1f489a47300b038d3c9099ed800168\",\r\n    \"textures/head_reference/RODMAN3.png\": \"07101a73f1387c220db2c9cc342d5b39f7d3626452f066ee1aee4f8839e563bc\",\r\n    \"textures/head_reference/RODMAN4.png\": \"39028020dd390e75fc7dcc3b9f80168a085e8d24094b996642a77d795f0ae71c\",\r\n    \"textures/head_reference/RODMAN5.png\": \"dee379429f708f5b4f4478b6e42a226b89a384fbd0061a0e5cb2a18f9d80c6d5\",\r\n    \"textures/head_reference/RODMAN6.png\": \"7d620761f81ad99411992045b10d9a59f66e98ef1f5502d9a567f941fb427ebc\",\r\n    \"textures/head_reference/RODMAN7.png\": \"1c5b6942132504077b80ac9eaefb4a8651a507ae000166ba43aec4b20e7e411e\",\r\n    \"textures/head_reference/RODMAN8.png\": \"f764bdbf95b4f10ccb13f9d0cd5a404f500919594a0dbff2696f33c93b2a6839\",\r\n    \"textures/head_reference/RODMAN9.png\": \"ee4e3b066d90397091e143c00b161a33732020d7a5b117639a53303810fbc001\"\r\n  },\r\n  \"all13_Actions\": {\r\n    \"RODMAN_ARTICULATION_CHECK\": \"2d7b759b007341e0b4c130659bed1d3d87e6ef1505d10a6e1e3aa8719d937672\",\r\n    \"RODMAN_BOXOUT_AIR\": \"b1b67e4ad742e12e4773bfbab74d5c527114dda452f5488ef00fab5e796c88a4\",\r\n    \"RODMAN_BOXOUT_GROUND\": \"b4d52e627636e0539af28577c3257ea9a60e5199702adc10026b7bce497bed2e\",\r\n    \"RODMAN_DUNK_AIR\": \"5fd23b7909ba601af7cbe37e12cb03f7feb61e2eb06bc15608b5d97524433337\",\r\n    \"RODMAN_DUNK_GROUND\": \"d21413d7129ec43f500af8c58db31a244fa8679f21e21840c08ef4b6029e71e2\",\r\n    \"RODMAN_FALL_SPECIAL\": \"38132f95143828772fadbf325a0dad08def4bcf2466e5d86f2608feae69c41dc\",\r\n    \"RODMAN_IDLE\": \"43f5a896d67e0c997ebf62a20fcc0228d4f72f876b39573363ad88c7a88db283\",\r\n    \"RODMAN_JAB_1\": \"2a3a974d07e64fad6bbe0f042b4484fff06bbbb489ba79c2759944300e3aebaf\",\r\n    \"RODMAN_JAB_2\": \"41a354ed54f384595d53e99ace1934f49e809b4cbfd7353012bc570d75fb6aa7\",\r\n    \"RODMAN_JAB_3\": \"489c61f4a7af5f3f3255443c829221503cca749f57bc8b5811b51bd6c8d48578\",\r\n    \"RODMAN_LANDING_SPECIAL\": \"2d2a9d8fe18575a819c30359d943635c554e77b6dd5b4cfe339e899634ef84bd\",\r\n    \"RODMAN_PASS_AIR\": \"bf2c56f7b6faf2af52564952391f7c1ceb05eb19ccef08c31629ca88ee3ace07\",\r\n    \"RODMAN_PASS_GROUND\": \"ce9eaddada9da8e7a6fc1f70b762501edc585281cfef175da16892c735f901cd\"\r\n  },\r\n  \"original_rig_sha256\": \"9f51b0cdbbe8ac3beb6323b6ca8da50966025ea66c92ec4cf680366ebd3285cc\",\r\n  \"all12_clip_reexports_RAW_exact\": {\r\n    \"IDLE\": \"4b1757d461423bd6510818ba1883c43b9a3820c8b867c4d93533201d3b9e4b93\",\r\n    \"PASS_GROUND\": \"8f259aff9ab42d5a8c204683f943c33421a8a41c5f0e0747b6786165936addde\",\r\n    \"PASS_AIR\": \"4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc\",\r\n    \"DUNK_GROUND\": \"16eef75dbd40ab7dfb64e8d185ca1fd2e2e46917b19773c58f38cf81a2cf75a2\",\r\n    \"DUNK_AIR\": \"b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2\",\r\n    \"FALL_SPECIAL\": \"ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf\",\r\n    \"LANDING_SPECIAL\": \"35dd3bfd1008aca7f2d57920f2d8469a57be2bf8a5cc896f7c7f6411fc132774\",\r\n    \"BOXOUT_GROUND\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\r\n    \"BOXOUT_AIR\": \"b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2\",\r\n    \"JAB_1\": \"510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38\",\r\n    \"JAB_2\": \"c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f\",\r\n    \"JAB_3\": \"3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75\"\r\n  },\r\n  \"original_ball_mesh_exact\": true,\r\n  \"original_source_sprites_sha256\": \"e642df7680d86a70080b5ed8a56295f8f917abd123ae85ed9d7bde9009c8cf3d\",\r\n  \"authored_3d_adaptation\": true,\r\n  \"source_game_3d_model\": false,\r\n  \"source_game_motion_imported\": false,\r\n  \"total_triangles\": 2216,\r\n  \"body_triangles\": 1992,\r\n  \"live_gameplay_verified\": false,\r\n  \"previews\": [\r\n    {\r\n      \"action\": \"RODMAN_IDLE\",\r\n      \"tick\": 0,\r\n      \"view\": \"front\",\r\n      \"image\": \"rodman_idle-front-000.png\",\r\n      \"sha256\": \"80bf454996d3ddaa585a2978288a475937a7fa68881dfc14ab4f32fd93621ec4\"\r\n    },\r\n    {\r\n      \"action\": \"RODMAN_IDLE\",\r\n      \"tick\": 0,\r\n      \"view\": \"side\",\r\n      \"image\": \"rodman_idle-side-000.png\",\r\n      \"sha256\": \"d78eb7e3a72ed01d2c789378b30a8944b2e6001cf3808337e5496fa8f6811e9d\"\r\n    },\r\n    {\r\n      \"action\": \"RODMAN_IDLE\",\r\n      \"tick\": 0,\r\n      \"view\": \"three-quarter\",\r\n      \"image\": \"rodman_idle-three-quarter-000.png\",\r\n      \"sha256\": \"f25b90f01e221daa0b8091ceac9f9f776679f8a3b5fdd684a150723e2d3b81f1\"\r\n    }\r\n  ],\r\n  \"sole_refinement\": {\r\n    \"prior_source_sha256\": \"7d61970b3e634d1a1288eeabbbf3681ecbde4502b97b605bd4e45d5c9265384f\",\r\n    \"prior_author_sha256\": \"45273ed561bd9e108446c581d85afc4b48e4b3fdae0e2b81c93c44cbe194eb2b\",\r\n    \"failed_geometry_sha256\": \"33387a5bc2c3cbaa5aee8cc7514771a5677a63e7715bedbf45400f91d7a99dbe\",\r\n    \"helper_sha256\": \"8187d9fab29fe73a7b2f8d10f262e89a3ba4cc3ebd33a508bed82fdfd5f2a4fa\",\r\n    \"changed_meshes\": [\r\n      \"Rodman_photo_shoe_L\",\r\n      \"Rodman_photo_shoe_R\"\r\n    ],\r\n    \"material_name_diagnosis_sha256\": \"600306a73177875b71bd2444b7f5460ea00992e5aadc6d62743630721637d306\",\r\n    \"material_retention\": {\r\n      \"mesh_data\": \"Rodman_SoleStudy_OriginalMaterialRetention\",\r\n      \"original_material_names\": [\r\n        \"Rodman_Bulls_red\",\r\n        \"Rodman_Hangtime_back\",\r\n        \"Rodman_Hangtime_front\",\r\n        \"Rodman_Hangtime_green_hair_geometry\",\r\n        \"Rodman_Hangtime_side\",\r\n        \"Rodman_original_BULLS91_lettering\",\r\n        \"Rodman_original_RODMAN91_lettering\",\r\n        \"Rodman_original_basketball\",\r\n        \"Rodman_original_body_skin\",\r\n        \"Rodman_original_photo_calf\",\r\n        \"Rodman_original_photo_forearm\",\r\n        \"Rodman_original_photo_head_back\",\r\n        \"Rodman_original_photo_head_front\",\r\n        \"Rodman_original_photo_head_side\",\r\n        \"Rodman_original_photo_neck\",\r\n        \"Rodman_original_photo_shoe_front\",\r\n        \"Rodman_original_photo_shoe_side\",\r\n        \"Rodman_original_photo_shorts_back\",\r\n        \"Rodman_original_photo_shorts_front\",\r\n        \"Rodman_original_photo_shorts_side\",\r\n        \"Rodman_original_photo_shoulder\",\r\n        \"Rodman_original_photo_thigh\",\r\n        \"Rodman_original_photo_torso_back\",\r\n        \"Rodman_original_photo_torso_front\",\r\n        \"Rodman_original_photo_torso_side\",\r\n        \"Rodman_original_photo_upper_arm\",\r\n        \"Rodman_shoes_and_socks\",\r\n        \"Rodman_uniform_black_trim\"\r\n      ],\r\n      \"has_scene_object\": false,\r\n      \"geometry_vertices\": 0,\r\n      \"geometry_faces\": 0\r\n    },\r\n    \"all_original_material_records_and_flags_exact\": true,\r\n    \"changed_vertices\": 100,\r\n    \"source_Z_translation\": -0.004,\r\n    \"expected_native_default_translation\": -1.3999999364217122,\r\n    \"all_other_source_assets_exact\": true,\r\n    \"all13_Actions_and12_BINS_exact\": true,\r\n    \"new_geometry_native_preview_and_gameplay_acceptance_pending\": true\r\n  },\r\n  \"active_bindings\": {\r\n    \"IDLE\": {\r\n      \"action\": \"RODMAN_IDLE_GROUNDED_V1\",\r\n      \"loop\": true\r\n    },\r\n    \"PASS_GROUND\": {\r\n      \"action\": \"RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1\",\r\n      \"loop\": false\r\n    },\r\n    \"PASS_AIR\": {\r\n      \"action\": \"RODMAN_PASS_AIR_NATIVE_COORD_V1\",\r\n      \"loop\": false\r\n    },\r\n    \"DUNK_GROUND\": {\r\n      \"action\": \"RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1\",\r\n      \"loop\": false\r\n    },\r\n    \"DUNK_AIR\": {\r\n      \"action\": \"RODMAN_DUNK_AIR_NATIVE_COORD_V1\",\r\n      \"loop\": false\r\n    },\r\n    \"FALL_SPECIAL\": {\r\n      \"action\": \"RODMAN_FALL_SPECIAL\",\r\n      \"loop\": true\r\n    },\r\n    \"LANDING_SPECIAL\": {\r\n      \"action\": \"RODMAN_LANDING_SPECIAL_GROUNDED_V1\",\r\n      \"loop\": false\r\n    },\r\n    \"BOXOUT_GROUND\": {\r\n      \"action\": \"RODMAN_BOXOUT_GROUND\",\r\n      \"loop\": false\r\n    },\r\n    \"BOXOUT_AIR\": {\r\n      \"action\": \"RODMAN_BOXOUT_AIR\",\r\n      \"loop\": false\r\n    },\r\n    \"JAB_1\": {\r\n      \"action\": \"RODMAN_JAB_1\",\r\n      \"loop\": false\r\n    },\r\n    \"JAB_2\": {\r\n      \"action\": \"RODMAN_JAB_2\",\r\n      \"loop\": false\r\n    },\r\n    \"JAB_3\": {\r\n      \"action\": \"RODMAN_JAB_3\",\r\n      \"loop\": false\r\n    }\r\n  },\r\n  \"all_source_Actions\": {\r\n    \"RODMAN_ARTICULATION_CHECK\": \"2d7b759b007341e0b4c130659bed1d3d87e6ef1505d10a6e1e3aa8719d937672\",\r\n    \"RODMAN_BOXOUT_AIR\": \"b1b67e4ad742e12e4773bfbab74d5c527114dda452f5488ef00fab5e796c88a4\",\r\n    \"RODMAN_BOXOUT_GROUND\": \"b4d52e627636e0539af28577c3257ea9a60e5199702adc10026b7bce497bed2e\",\r\n    \"RODMAN_DUNK_AIR\": \"5fd23b7909ba601af7cbe37e12cb03f7feb61e2eb06bc15608b5d97524433337\",\r\n    \"RODMAN_DUNK_AIR_NATIVE_COORD_V1\": \"ad75cd5625769be79b65c4d2ce370ced4aaa8900a1e312de10372cd72c0bbecf\",\r\n    \"RODMAN_DUNK_GROUND\": \"d21413d7129ec43f500af8c58db31a244fa8679f21e21840c08ef4b6029e71e2\",\r\n    \"RODMAN_DUNK_GROUND_GROUNDED_V1\": \"c47621288d3be6121120a468d35bbd3aefb4ce152c555e4174ae79ce5c591a63\",\r\n    \"RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1\": \"453701f2cadf48a273c40aad6f1ea6eced39e93677dae2621b5e81d52387f574\",\r\n    \"RODMAN_FALL_SPECIAL\": \"38132f95143828772fadbf325a0dad08def4bcf2466e5d86f2608feae69c41dc\",\r\n    \"RODMAN_IDLE\": \"43f5a896d67e0c997ebf62a20fcc0228d4f72f876b39573363ad88c7a88db283\",\r\n    \"RODMAN_IDLE_GROUNDED_V1\": \"92f0dd470218c0b4ac8912ff69ecf82d97cc0c03bd379dcbb7fdbdc128c56757\",\r\n    \"RODMAN_JAB_1\": \"2a3a974d07e64fad6bbe0f042b4484fff06bbbb489ba79c2759944300e3aebaf\",\r\n    \"RODMAN_JAB_2\": \"41a354ed54f384595d53e99ace1934f49e809b4cbfd7353012bc570d75fb6aa7\",\r\n    \"RODMAN_JAB_3\": \"489c61f4a7af5f3f3255443c829221503cca749f57bc8b5811b51bd6c8d48578\",\r\n    \"RODMAN_LANDING_SPECIAL\": \"2d2a9d8fe18575a819c30359d943635c554e77b6dd5b4cfe339e899634ef84bd\",\r\n    \"RODMAN_LANDING_SPECIAL_GROUNDED_V1\": \"11a3198b66173d8fb0ea687fb3083d5c3396549d315aa56fa58a32508261b1f3\",\r\n    \"RODMAN_PASS_AIR\": \"bf2c56f7b6faf2af52564952391f7c1ceb05eb19ccef08c31629ca88ee3ace07\",\r\n    \"RODMAN_PASS_AIR_NATIVE_COORD_V1\": \"64ea5fb133bc15315e917adba42e4711ea5bacd927adcdf60d133562172e42b2\",\r\n    \"RODMAN_PASS_GROUND\": \"ce9eaddada9da8e7a6fc1f70b762501edc585281cfef175da16892c735f901cd\",\r\n    \"RODMAN_PASS_GROUND_GROUNDED_V1\": \"5e935ec524d29d7f1873474ee204bcd0849f800730d40c7ba3b42f47dfb50be2\",\r\n    \"RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1\": \"b895b888c38f0adfce4f60f89c589dd04a8b8f3623073155d15534b4d0d39ec9\"\r\n  },\r\n  \"grounded_leg_refinement\": {\r\n    \"original13_Actions\": {\r\n      \"RODMAN_ARTICULATION_CHECK\": \"2d7b759b007341e0b4c130659bed1d3d87e6ef1505d10a6e1e3aa8719d937672\",\r\n      \"RODMAN_BOXOUT_AIR\": \"b1b67e4ad742e12e4773bfbab74d5c527114dda452f5488ef00fab5e796c88a4\",\r\n      \"RODMAN_BOXOUT_GROUND\": \"b4d52e627636e0539af28577c3257ea9a60e5199702adc10026b7bce497bed2e\",\r\n      \"RODMAN_DUNK_AIR\": \"5fd23b7909ba601af7cbe37e12cb03f7feb61e2eb06bc15608b5d97524433337\",\r\n      \"RODMAN_DUNK_GROUND\": \"d21413d7129ec43f500af8c58db31a244fa8679f21e21840c08ef4b6029e71e2\",\r\n      \"RODMAN_FALL_SPECIAL\": \"38132f95143828772fadbf325a0dad08def4bcf2466e5d86f2608feae69c41dc\",\r\n      \"RODMAN_IDLE\": \"43f5a896d67e0c997ebf62a20fcc0228d4f72f876b39573363ad88c7a88db283\",\r\n      \"RODMAN_JAB_1\": \"2a3a974d07e64fad6bbe0f042b4484fff06bbbb489ba79c2759944300e3aebaf\",\r\n      \"RODMAN_JAB_2\": \"41a354ed54f384595d53e99ace1934f49e809b4cbfd7353012bc570d75fb6aa7\",\r\n      \"RODMAN_JAB_3\": \"489c61f4a7af5f3f3255443c829221503cca749f57bc8b5811b51bd6c8d48578\",\r\n      \"RODMAN_LANDING_SPECIAL\": \"2d2a9d8fe18575a819c30359d943635c554e77b6dd5b4cfe339e899634ef84bd\",\r\n      \"RODMAN_PASS_AIR\": \"bf2c56f7b6faf2af52564952391f7c1ceb05eb19ccef08c31629ca88ee3ace07\",\r\n      \"RODMAN_PASS_GROUND\": \"ce9eaddada9da8e7a6fc1f70b762501edc585281cfef175da16892c735f901cd\"\r\n    },\r\n    \"changed_native_slots\": [\r\n      \"IDLE\",\r\n      \"PASS_GROUND\",\r\n      \"DUNK_GROUND\",\r\n      \"LANDING_SPECIAL\"\r\n    ],\r\n    \"preserved8_native_slots\": [\r\n      \"BOXOUT_AIR\",\r\n      \"BOXOUT_GROUND\",\r\n      \"DUNK_AIR\",\r\n      \"FALL_SPECIAL\",\r\n      \"JAB_1\",\r\n      \"JAB_2\",\r\n      \"JAB_3\",\r\n      \"PASS_AIR\"\r\n    ],\r\n    \"prior_source_sha256\": \"f1d663d9781f0e6c0422218362d32f3f4e3b138423ba1f186fd8882032a97518\",\r\n    \"measurement_sha256\": \"a7845a508143429144c267de5390ece127b61667aa125f5101eade439e6da5ae\",\r\n    \"upper_and_hand_world_channels_exact\": true,\r\n    \"old_Dunk8plus_air_source_poses_exact\": true,\r\n    \"declared_Dunk_air_leg_blend_domain\": [\r\n      7,\r\n      8\r\n    ],\r\n    \"original_Dunk7_leg_pose_preserved\": false,\r\n    \"new_strict_geometry_and_visual_acceptance_pending\": true\r\n  },\r\n  \"codec_refinement\": {\r\n    \"prior_source_sha256\": \"f09eecac94bd5b9320e92904c424479b19fef7df2cd5d663059b0935f6a3b3b0\",\r\n    \"prior_author_sha256\": \"99bcce0a55964276397e8feacf9d45713bee8df025f2be5fa2c75541a0dd67ed\",\r\n    \"preserved17_reference_Actions\": {\r\n      \"RODMAN_ARTICULATION_CHECK\": \"2d7b759b007341e0b4c130659bed1d3d87e6ef1505d10a6e1e3aa8719d937672\",\r\n      \"RODMAN_BOXOUT_AIR\": \"b1b67e4ad742e12e4773bfbab74d5c527114dda452f5488ef00fab5e796c88a4\",\r\n      \"RODMAN_BOXOUT_GROUND\": \"b4d52e627636e0539af28577c3257ea9a60e5199702adc10026b7bce497bed2e\",\r\n      \"RODMAN_DUNK_AIR\": \"5fd23b7909ba601af7cbe37e12cb03f7feb61e2eb06bc15608b5d97524433337\",\r\n      \"RODMAN_DUNK_GROUND\": \"d21413d7129ec43f500af8c58db31a244fa8679f21e21840c08ef4b6029e71e2\",\r\n      \"RODMAN_DUNK_GROUND_GROUNDED_V1\": \"c47621288d3be6121120a468d35bbd3aefb4ce152c555e4174ae79ce5c591a63\",\r\n      \"RODMAN_FALL_SPECIAL\": \"38132f95143828772fadbf325a0dad08def4bcf2466e5d86f2608feae69c41dc\",\r\n      \"RODMAN_IDLE\": \"43f5a896d67e0c997ebf62a20fcc0228d4f72f876b39573363ad88c7a88db283\",\r\n      \"RODMAN_IDLE_GROUNDED_V1\": \"92f0dd470218c0b4ac8912ff69ecf82d97cc0c03bd379dcbb7fdbdc128c56757\",\r\n      \"RODMAN_JAB_1\": \"2a3a974d07e64fad6bbe0f042b4484fff06bbbb489ba79c2759944300e3aebaf\",\r\n      \"RODMAN_JAB_2\": \"41a354ed54f384595d53e99ace1934f49e809b4cbfd7353012bc570d75fb6aa7\",\r\n      \"RODMAN_JAB_3\": \"489c61f4a7af5f3f3255443c829221503cca749f57bc8b5811b51bd6c8d48578\",\r\n      \"RODMAN_LANDING_SPECIAL\": \"2d2a9d8fe18575a819c30359d943635c554e77b6dd5b4cfe339e899634ef84bd\",\r\n      \"RODMAN_LANDING_SPECIAL_GROUNDED_V1\": \"11a3198b66173d8fb0ea687fb3083d5c3396549d315aa56fa58a32508261b1f3\",\r\n      \"RODMAN_PASS_AIR\": \"bf2c56f7b6faf2af52564952391f7c1ceb05eb19ccef08c31629ca88ee3ace07\",\r\n      \"RODMAN_PASS_GROUND\": \"ce9eaddada9da8e7a6fc1f70b762501edc585281cfef175da16892c735f901cd\",\r\n      \"RODMAN_PASS_GROUND_GROUNDED_V1\": \"5e935ec524d29d7f1873474ee204bcd0849f800730d40c7ba3b42f47dfb50be2\"\r\n    },\r\n    \"new4_active_Actions\": {\r\n      \"DUNK_AIR\": \"RODMAN_DUNK_AIR_NATIVE_COORD_V1\",\r\n      \"DUNK_GROUND\": \"RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1\",\r\n      \"PASS_AIR\": \"RODMAN_PASS_AIR_NATIVE_COORD_V1\",\r\n      \"PASS_GROUND\": \"RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1\"\r\n    },\r\n    \"all12_V7_native_BINs_exact\": true,\r\n    \"original_integer_matrices_exact\": true,\r\n    \"fractional_source_upper_hand_world_paths_changed_to_match_native\": true,\r\n    \"measured_arm_chain_and_first_air_shin_domain\": {\r\n      \"DUNK_AIR\": [\r\n        \"forearm.L\",\r\n        \"forearm.R\",\r\n        \"hand.L\",\r\n        \"hand.R\",\r\n        \"upper_arm.R\"\r\n      ],\r\n      \"PASS_GROUND\": [\r\n        \"forearm.L\",\r\n        \"forearm.R\",\r\n        \"hand.L\",\r\n        \"hand.R\"\r\n      ],\r\n      \"PASS_AIR\": [\r\n        \"forearm.L\",\r\n        \"forearm.R\",\r\n        \"hand.L\",\r\n        \"hand.R\"\r\n      ],\r\n      \"DUNK_GROUND\": [\r\n        \"forearm.L\",\r\n        \"forearm.R\",\r\n        \"hand.L\",\r\n        \"hand.R\",\r\n        \"shin.L\",\r\n        \"upper_arm.R\"\r\n      ]\r\n    },\r\n    \"shin_L_refined_only_DUNK_GROUND_fractional7_to8\": true,\r\n    \"V7_upper_world_zero_claim_applies_only_to_V7\": true,\r\n    \"new_full1780_geometry_and_movies_pending\": true\r\n  }\r\n}\r\n",
+  "photo_reference_lock_RAW": "{\r\n  \"source\": \"https://github.com/historicalsource/nba-hangtime\",\r\n  \"revision\": \"7748fbae7bd695bc2316f48f08a3e2b848842850\",\r\n  \"asset_type\": \"Original archived arcade 2D player sprites and named palettes; not the N64 port\",\r\n  \"exact_shipping_revision\": \"not established\",\r\n  \"files\": [\r\n    {\r\n      \"path\": \"IMG/BBPAL.LOD\",\r\n      \"local\": \"IMG_BBPAL.LOD\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/BBPAL.LOD\",\r\n      \"bytes\": 2293,\r\n      \"sha256\": \"5f1b87c9c25f28b5bc46be8a01e1c8b15d122c390732c95afc3cc2f8d26124a8\",\r\n      \"git_blob_sha1\": \"2878958a2547c52c39dff3f82e79cecca3740593\"\r\n    },\r\n    {\r\n      \"path\": \"IMG/NBA_STN1.IMG\",\r\n      \"local\": \"IMG_NBA_STN1.IMG\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/NBA_STN1.IMG\",\r\n      \"bytes\": 1226274,\r\n      \"sha256\": \"346c7407c20526e3353fb1650eaf6639e892a4f535246e76af5077a9b1dc9aa0\",\r\n      \"git_blob_sha1\": \"7cb1c20e6c81960e5a87d51822e227fe1db42584\"\r\n    },\r\n    {\r\n      \"path\": \"IMG/NBA_RUN2.IMG\",\r\n      \"local\": \"IMG_NBA_RUN2.IMG\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/NBA_RUN2.IMG\",\r\n      \"bytes\": 437318,\r\n      \"sha256\": \"24925f899d1e6196febde225adc17f4037c7fbeff6a2ee79a9438e486f94b3cd\",\r\n      \"git_blob_sha1\": \"75c8202be0e7dbdf052e8eed4e81927ebb22d353\"\r\n    },\r\n    {\r\n      \"path\": \"IMG/ANEWP.IMG\",\r\n      \"local\": \"IMG_ANEWP.IMG\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/ANEWP.IMG\",\r\n      \"bytes\": 40242,\r\n      \"sha256\": \"68d24e63023589e6391fcf84baaa008515a86b8105884892fe29c6a150c7f0c0\",\r\n      \"git_blob_sha1\": \"e18fbc6ad503a113f499b7e879049e8815832380\"\r\n    },\r\n    {\r\n      \"path\": \"SRC/PLYR.ASM\",\r\n      \"local\": \"SRC_PLYR.ASM\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/SRC/PLYR.ASM\",\r\n      \"bytes\": 236705,\r\n      \"sha256\": \"084bfac93450f323c2ab687b944d4bc36e22549876b8e4d95f2b69ebb7950b62\",\r\n      \"git_blob_sha1\": \"84fa788e1595696cf81d1d6c378307b2ecd80456\"\r\n    },\r\n    {\r\n      \"path\": \"IMG/HDS9.IMG\",\r\n      \"local\": \"IMG_HDS9.IMG\",\r\n      \"url\": \"https://raw.githubusercontent.com/historicalsource/nba-hangtime/7748fbae7bd695bc2316f48f08a3e2b848842850/IMG/HDS9.IMG\",\r\n      \"bytes\": 177064,\r\n      \"sha256\": \"394ab4687dd717e0bf8f21c0d96dd19c48bc8d1ab6611d402d50f5b5ff069875\"\r\n    }\r\n  ]\r\n}\r\n",
+  "evidence": {
+    "source_export_sha256": "fe19a41470a40ccd55302cd4111ec0806452f44139ebf36e5083166545c5e752",
+    "geometry_sha256": "80fc20b8240ca00351e8644d99c407c84e0f1ee68995f496c4c6d058a03e96b1",
+    "grounding_author_sha256": "351b8903694554388013a54e0793bf67db62acd769817a89a514848d8c763bbb",
+    "codec_author_sha256": "5ab4b89d4baabd3782ffc14a649308eb8d72df84ede9aad348794d95c4638a1e",
+    "source_asset_sha256": "aab300828a02abcb9cab7f5685e7a8db41f6ca7e12bfbd315472bab3042f1512",
+    "all12_V7_native_BIN_sha256": {
+      "IDLE": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3",
+      "PASS_GROUND": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005",
+      "PASS_AIR": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc",
+      "DUNK_GROUND": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1",
+      "DUNK_AIR": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2",
+      "FALL_SPECIAL": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
+      "LANDING_SPECIAL": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe",
+      "BOXOUT_GROUND": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+      "BOXOUT_AIR": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+      "JAB_1": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
+      "JAB_2": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
+      "JAB_3": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75"
+    },
+    "maximum_integer_matrix_error": 0.0,
+    "grounded4": {
+      "IDLE": {
+        "action": "RODMAN_IDLE_GROUNDED_V1",
+        "sha256": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3",
+        "report": {
+          "action": "RODMAN_IDLE_GROUNDED_V1",
+          "source_start": 0.0,
+          "source_end": 96.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 96,
+          "source_duration_ticks": 96.0,
+          "retimed": false,
+          "samples": 97,
+          "loop": true,
+          "pointer_count": 26,
+          "bytes": 6868,
+          "sha256": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.125
+        }
+      },
+      "PASS_GROUND": {
+        "action": "RODMAN_PASS_GROUND_GROUNDED_V1",
+        "sha256": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005",
+        "report": {
+          "action": "RODMAN_PASS_GROUND_GROUNDED_V1",
+          "source_start": 0.0,
+          "source_end": 34.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 34,
+          "source_duration_ticks": 34.0,
+          "retimed": false,
+          "samples": 35,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5072,
+          "sha256": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        }
+      },
+      "DUNK_GROUND": {
+        "action": "RODMAN_DUNK_GROUND_GROUNDED_V1",
+        "sha256": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1",
+        "report": {
+          "action": "RODMAN_DUNK_GROUND_GROUNDED_V1",
+          "source_start": 0.0,
+          "source_end": 42.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 42,
+          "source_duration_ticks": 42.0,
+          "retimed": false,
+          "samples": 43,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 6148,
+          "sha256": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1",
+          "maximum_local_rotation_error_radians": 0.0018269811989739537,
+          "maximum_local_translation_error_runtime_units": 0.125
+        }
+      },
+      "LANDING_SPECIAL": {
+        "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+        "sha256": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe",
+        "report": {
+          "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+          "source_start": 0.0,
+          "source_end": 12.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 12,
+          "source_duration_ticks": 12.0,
+          "retimed": false,
+          "samples": 13,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2308,
+          "sha256": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        }
+      }
+    },
+    "source_export_files": {
+      "main.bin": {
+        "bytes": 2004,
+        "sha256": "4a4229bdb7747cd9dffb0acbddf856a67a047d82361b17d94bd3da19c769d2c1"
+      },
+      "character.bin": {
+        "bytes": 148128,
+        "sha256": "f90e9e242de81950ce2ee867afc17089326b4a0a53e596c25fc7111600f4e44e"
+      },
+      "main_reqlist.txt": {
+        "bytes": 1195,
+        "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+      },
+      "animations/IDLE.bin": {
+        "bytes": 6868,
+        "sha256": "6e36f402c66ae6341aa685d657608da95f5cfe3cff5c721747dabab5568282c3"
+      },
+      "animations/PASS_GROUND.bin": {
+        "bytes": 5072,
+        "sha256": "1783a09c03a2f286ea00ec5dd0de5b41a7d45473685630f8d006b984e6dec005"
+      },
+      "animations/PASS_AIR.bin": {
+        "bytes": 5196,
+        "sha256": "4b5be6befd7aee556f055604f3f5e2d0704c7f6221fe3f7349a6f5db0842a3fc"
+      },
+      "animations/DUNK_GROUND.bin": {
+        "bytes": 6148,
+        "sha256": "19cca3de7d81bea2b97a6bca514e3051632bb0c7ba8ef1dfb92658a366256ba1"
+      },
+      "animations/DUNK_AIR.bin": {
+        "bytes": 6156,
+        "sha256": "b361f61401c3e7425f031b62da3c7abc9decfbb5b914751c92e38605543743b2"
+      },
+      "animations/FALL_SPECIAL.bin": {
+        "bytes": 3636,
+        "sha256": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf"
+      },
+      "animations/LANDING_SPECIAL.bin": {
+        "bytes": 2308,
+        "sha256": "503ff57a258e20290da0f0d8959c815ec645fe2ff1a609a2a365f50c8b00c4fe"
+      },
+      "animations/BOXOUT_GROUND.bin": {
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2"
+      },
+      "animations/BOXOUT_AIR.bin": {
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2"
+      },
+      "animations/JAB_1.bin": {
+        "bytes": 1648,
+        "sha256": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38"
+      },
+      "animations/JAB_2.bin": {
+        "bytes": 1844,
+        "sha256": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f"
+      },
+      "animations/JAB_3.bin": {
+        "bytes": 2192,
+        "sha256": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75"
+      },
+      "basketball.bin": {
+        "bytes": 16704,
+        "sha256": "c926bc10434fb5953eb13608db1a8c7ef6ae48e5648c6b4bf30a57798b8a28f0"
+      },
+      "character_reqlist.txt": {
+        "bytes": 124,
+        "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
+      },
+      "moves_data.asm": {
+        "bytes": 678,
+        "sha256": "6230e968f826bc4a19b05e99cdb3e6b5ca0126160e3fe225307c2c6b1ff05279"
+      }
+    },
+    "source_export": {
+      "pass_all": true,
+      "candidate_sha256": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
+      "actual_source_Action_count": 21,
+      "active_bindings": {
+        "IDLE": {
+          "action": "RODMAN_IDLE_GROUNDED_V1",
+          "loop": true
+        },
+        "PASS_GROUND": {
+          "action": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+          "loop": false
+        },
+        "PASS_AIR": {
+          "action": "RODMAN_PASS_AIR_NATIVE_COORD_V1",
+          "loop": false
+        },
+        "DUNK_GROUND": {
+          "action": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+          "loop": false
+        },
+        "DUNK_AIR": {
+          "action": "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
+          "loop": false
+        },
+        "FALL_SPECIAL": {
+          "action": "RODMAN_FALL_SPECIAL",
+          "loop": true
+        },
+        "LANDING_SPECIAL": {
+          "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+          "loop": false
+        },
+        "BOXOUT_GROUND": {
+          "action": "RODMAN_BOXOUT_GROUND",
+          "loop": false
+        },
+        "BOXOUT_AIR": {
+          "action": "RODMAN_BOXOUT_AIR",
+          "loop": false
+        },
+        "JAB_1": {
+          "action": "RODMAN_JAB_1",
+          "loop": false
+        },
+        "JAB_2": {
+          "action": "RODMAN_JAB_2",
+          "loop": false
+        },
+        "JAB_3": {
+          "action": "RODMAN_JAB_3",
+          "loop": false
+        }
+      },
+      "all12_V7_native_BINs_exact": true,
+      "original17_reference_Actions_exact": true
+    },
+    "model": {
+      "triangles": 2216,
+      "bytes": 148128,
+      "held_display": 147944,
+      "hand_grip_native": [
+        -5,
+        -35,
+        -11
+      ]
+    },
+    "geometry": {
+      "pass_all": true,
+      "source_sha256": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
+      "export_sha256": "fe19a41470a40ccd55302cd4111ec0806452f44139ebf36e5083166545c5e752",
+      "quarter_rows": 1780,
+      "clip_count": 12,
+      "actual_source_Action_count": 21,
+      "all_actual_source_native_faces_exact": true,
+      "actual_source_native_faces": 2216,
+      "maximum_TOTAL": 1.5804005861282349,
+      "maximum_motion": 0.9961465001106262,
+      "maximum_rigid_skin": 0.0002494915679562837,
+      "maximum_grounded_sole_delta": 0.45809823274612427,
+      "maximum_grounded_absolute_sole": 1.505242109298706,
+      "minimum_grounded_body_floor": 0.4825911223888397,
+      "maximum_source_shoulder_gap": 0.0,
+      "maximum_native_shoulder_gap": 0.0
+    },
+    "geometry_pose_violations": 0,
+    "geometry_contact_violations": 0,
+    "original13_and_seventeen_reference_Actions_preserved": true
+  },
+  "accepted_review_RAW": "{\n  \"accepted_for_matched_visual_layer\": true,\n  \"first_pass_only\": true,\n  \"source_sha256\": \"d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443\",\n  \"export_sha256\": \"fe19a41470a40ccd55302cd4111ec0806452f44139ebf36e5083166545c5e752\",\n  \"geometry_sha256\": \"80fc20b8240ca00351e8644d99c407c84e0f1ee68995f496c4c6d058a03e96b1\",\n  \"encoding_sha256\": \"f85713d769dccdd2305e69c1a6ff732447343243557fc7c3ad363dfb09d14574\",\n  \"codec_author_sha256\": \"5ab4b89d4baabd3782ffc14a649308eb8d72df84ede9aad348794d95c4638a1e\",\n  \"reviewed_full_slots\": [\n    \"IDLE\",\n    \"PASS_GROUND\",\n    \"DUNK_GROUND\",\n    \"LANDING_SPECIAL\"\n  ],\n  \"source_raw_frames\": 188,\n  \"packed_raw_frames\": 188,\n  \"actual_decoded_frames\": 374,\n  \"all16_RAW_and_actual_decoded_boards_personally_viewed\": true,\n  \"reviewed_boards\": {\n    \"rodman_dunk_ground-native-three-quarter-ACTUAL-decoded.png\": \"765e906941f8a567cfd9e35a37b88aaf9f9a66f9acd88d8e65ba3318105fc7cd\",\n    \"rodman_dunk_ground-native-three-quarter-RAW.png\": \"f3a3af42ac0636e9b710f1294dd489a570c0b10e889c3cd1307d101a58b3fd73\",\n    \"rodman_dunk_ground_grounded_v1_native_coord_v1-three-quarter-ACTUAL-decoded.png\": \"5de56a66f93e08d676ff36d4d9f658dad2e8a9ed35be68ee2acfc6988792646a\",\n    \"rodman_dunk_ground_grounded_v1_native_coord_v1-three-quarter-RAW.png\": \"9255b4e97e366dcf6d753f8c574dc55b91f42f7632edc7e6ff2ea47339a9a708\",\n    \"rodman_idle-native-three-quarter-ACTUAL-decoded.png\": \"f229e50fc32e333928695caf906b7684c3ba9c55ba7e3101438d6fcb0331bced\",\n    \"rodman_idle-native-three-quarter-RAW.png\": \"8861215645944c3e57de38452f2d109c6d5adc8868ffe820d90ed93fd592a99c\",\n    \"rodman_idle_grounded_v1-three-quarter-ACTUAL-decoded.png\": \"9dde09ae5ab0bc6b8083f121d5af819e4ee6c6b65b01a9478377dab65c97d484\",\n    \"rodman_idle_grounded_v1-three-quarter-RAW.png\": \"0567040ba25cb1412e363de196144275350b919ffd08dee0e2e12c212a622716\",\n    \"rodman_landing_special-native-three-quarter-ACTUAL-decoded.png\": \"4043ed7a3bb51e8d0438384cc9aa62bd20ced9bb650ba228d46392d264085e15\",\n    \"rodman_landing_special-native-three-quarter-RAW.png\": \"5e1169249bc1f098d110e50ad4c0c3099dd85fa857bfb6809c7ec84575ea9b40\",\n    \"rodman_landing_special_grounded_v1-three-quarter-ACTUAL-decoded.png\": \"3ee3f9cdeca369d656e51ba478d3bb4222384cc2c44786d83a2de693340a91e9\",\n    \"rodman_landing_special_grounded_v1-three-quarter-RAW.png\": \"19066cbf4ce8eeafa5a2f30f26e2e04d391e97a0fa3ade50f63f4b9aaded7233\",\n    \"rodman_pass_ground-native-three-quarter-ACTUAL-decoded.png\": \"1b7b068acc0b1bf8dfdd2376adef48a7983ccb6af35ac7b4744792556c5720c6\",\n    \"rodman_pass_ground-native-three-quarter-RAW.png\": \"bdb0ebc13b42aced1bddb53705f9689340fddd6450911fb2714381f8f314f09e\",\n    \"rodman_pass_ground_grounded_v1_native_coord_v1-three-quarter-ACTUAL-decoded.png\": \"5bd444435ec17244b6465b8f254c36d5511705d546ec1ce5d4509356ae3f1066\",\n    \"rodman_pass_ground_grounded_v1_native_coord_v1-three-quarter-RAW.png\": \"f263f58e1c955e62d69e8c7d96efce4652d50073df8d0fafb078df5527e037e8\"\n  },\n  \"observations\": [\n    \"Original photographic green hair and white-red uniform retained; lean athletic silhouette, shorter neck and connected shoulder volumes remain coherent throughout all four clips.\",\n    \"Grounded source/native feet remain stable; the declared Dunk7..8 toe-off interval and original air8plus recovery are explicit; whole1780 strict proof remains independent.\",\n    \"Pass held ball is visible only before release12; Dunk held ball is visible only before release20; no world projectile or jump trajectory is simulated in these actor-local movies.\",\n    \"Native and source phases recover to the same neutral stance; 96-sample1600ms Idle loops omit duplicate EOF while retaining all97 RAW; finite EOF gets one normal sample.\",\n    \"Low-poly surface/photographic texture banding remains visible; no detached shoulder, source/native phase mismatch, new colorway, added terminal pause or hidden source model substitution observed.\"\n  ],\n  \"bounds\": {\n    \"maximum_TOTAL\": 1.5804005861282349,\n    \"maximum_motion\": 0.9961465001106262,\n    \"maximum_rigid_skin\": 0.0002494915679562837,\n    \"maximum_grounded_absolute_sole\": 1.505242109298706,\n    \"maximum_source_shoulder_gap\": 0.0,\n    \"maximum_native_shoulder_gap\": 0.0\n  },\n  \"user_likeness_acceptance\": false,\n  \"actual_UI_GPU_verified\": false,\n  \"live_gameplay_verified\": false,\n  \"compiled_native_and_matched_source_repeat_still_required\": true\n}\n",
+  "encoding_sha256": "f85713d769dccdd2305e69c1a6ff732447343243557fc7c3ad363dfb09d14574",
+  "overlays": [
+    "animation_sources.json",
+    "animations/DUNK_GROUND.bin",
+    "animations/IDLE.bin",
+    "animations/LANDING_SPECIAL.bin",
+    "animations/PASS_GROUND.bin",
+    "character.bin",
+    "main.bin",
+    "moves_data.asm",
+    "rodman.blend",
+    "source-manifest.json"
+  ],
+  "additions": [
+    "visual-source.json"
+  ],
+  "original13_and_V7_17_reference_Actions_exact": true,
+  "active_source_Actions": 21,
+  "changed_native_clips": [
+    "DUNK_GROUND",
+    "IDLE",
+    "LANDING_SPECIAL",
+    "PASS_GROUND"
+  ],
+  "retained_native_clips": 8,
+  "all12_V7_native_BINs_exact": true,
+  "fractional_source_world_paths_changed": true,
+  "old_kit_proof_pins_unchanged": true,
+  "compiled_native_qualification_pending": true,
+  "live_gameplay_verified": false
+}
