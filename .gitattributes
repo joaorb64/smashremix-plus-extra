@@ -545,3 +545,4 @@ scripts/godzilla/probe_constructor_loader_v2.py text eol=lf
 docs/godzilla-alias-setup-study.md text eol=lf
 docs/godzilla-alias-setup-reader-v2.md text eol=lf
 docs/godzilla-constructor-loader-v2.md text eol=lf
+tests/test_drmundo_classic_bundle.py text eol=lf

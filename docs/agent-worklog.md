@@ -16,6 +16,14 @@
 
 ## Active handoff
 
+Mundo future routine reporting correction (after qualified capture sealed):
+only builder final menu status and ClassicBundle pixel iterator changed; actual
+pixel tuples for all3 identity PNGs are identical, targeted existing budget
+case passes0.105s without warning, all1024 old/menu status scenarios pass and
+all old status ASTs/other96 helpers remain exact. New future98 readiness59782186
+archives this two-helper transition; current265 inputs and completed capture/
+logs/ROM/qualification29832745 stay untouched. No new142 run is claimed.
+
 Godzilla graph successor checkpoint: setup132 V1 failed2.1s after original28
 paired projection passed; the old reader required every alias.next=None.
 NEW reader12961358 validates every parent/child/next/prev against actual setup

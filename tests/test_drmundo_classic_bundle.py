@@ -62,7 +62,7 @@ class ClassicBundleTests(unittest.TestCase):
         for name,size in (('portrait.png',(32,32)),('portrait_flash.png',(32,32)),('stock_icon_0.png',(8,10))):
             with Image.open(PACKAGE/name) as im:
                 self.assertEqual(im.size,size)
-                if name.startswith('stock'):self.assertLessEqual(len({p[:3] for p in im.convert('RGBA').getdata() if p[3]}),15)
+                if name.startswith('stock'):self.assertLessEqual(len({p[:3] for p in im.convert('RGBA').get_flattened_data() if p[3]}),15)
 
 
 if __name__=='__main__':unittest.main()

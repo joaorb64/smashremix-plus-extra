@@ -174,6 +174,7 @@ def main():
     if own_air_motions:result['status']='classic_ground_air_motions_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_taunt:result['status']='classic_quiet_taunt_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     if own_source_hud:result['status']='classic_source_hud_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
+    if own_menu_acting:result['status']='classic_original_menus_and_full_kit_callbacks_resources_heap_boot_passed_gameplay_unverified'
     result['compiled_callback_checks']='passed'
     result['finished_utc']=datetime.now(timezone.utc).isoformat()
     result['tests_sha256']={p.relative_to(ROOT).as_posix():digest(p)for p in (ROOT/'tests').glob('test_drmundo*.py')}
