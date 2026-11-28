@@ -16,6 +16,21 @@
 
 ## Active handoff
 
+November 28, 14:18 UTC: resumed after an external gap. Actual process inventory
+is empty for the old Achilles packed job; its final image timestamp is09:32:22,
+with91 partial Idle-front frames and no actual exit. Preserve `packed-v1` and
+`root-packed-movies-job-v1` as interrupted, not passed. The four earlier source
+sequences remain complete and verified. Fresh native retry uses `packed-v2`,
+same79498481 helper and83 protected inputs, detached existing resource helper
+PID27032/lease PID40668/native child33140. `root-packed-movies-job-v2/job.json`
+records Windows BREAKAWAY_FROM_JOB plus hidden launch; the real process and
+lease were verified alive after the launching tool exited. No new scheduler,
+launcher service, helper mutation or nested lease. Current helper710e is intact.
+Both existing workers were notified to resume; no replacement/descendant jobs.
+Next: finish Achilles movies/encode/full review, Cu physicalV3 and routesV3,
+Zangief six-punch author, Gyarados local cache/texture refinement, Sub129 and
+Mundo142 public builds. Check actual owner/process state before any retry.
+
 November 28, 09:29 UTC: Zangief43 is focused OFFLINE QUALIFIED. Public wrapper
 exit0 observed09:21:10, capture091155-578304;26 distinct checks=7data+13oldnative+
 6newnative, new suite321.898s,19 resources/10newbindings, bootCRC00224DB8/
