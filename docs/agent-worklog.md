@@ -16,6 +16,24 @@
 
 ## Active handoff
 
+November28,08:02UTC: Sub compact95 checkpointcba38fd preserves all95 and39
+scoped helper Git blobs RAW; all111 local/archive inputs stay exact. Fresh129
+compact readiness43f749e7 pins checkpoint/current95/receipt50f2; held, public
+150min wrapper only. Rodman63 fresh34 remains ready, no new ROM claim.
+Cú V6 strict524 PASS80.1s/auditf026ef5a, TOTAL1.979121104/motion1.448480175,
+all35/27Actions/4+12 clips protected. Source134movie PASS38.8s; actualpacked134
+is soleheavy PID13536/root-v6-packed134-job-v1. Front28/encoder8/full16review
+remain next; roll/sourcegeometry checkpointe1879f0, no integration acceptance.
+Dragonite actualsource27/24/1554 import PASS24.0s; root viewed all4 original
+views, rootreview7151515f permits nativefit/texture/cache only. T. rex source43
+PASS21.2s, d429d315, original39/fullskin reference +5guns/2526visiblefaces;
+root reviewed all4/source-onlyabfe8f28. Both native fits remain unexecuted.
+Zangief actual17source export PASS13.5s,43stage PASS.7s. Groundproofb5e8a5b7
+now pinned completeRAW in guard5927ae31; original33 still canonical. Root's
+existing seven data intents/negative controls then matchedinstall/backup/repeat
+are next, followed by scoped native qualification. Future23punch author stays
+gated on actualqualified43; no guessed unqualified kit continuation.
+
 November28,07:56UTC: Sub compact95 canonical repeat PASS48.8s, exports
 075128-483944/staged; first074701/current/repeat all95 RAW exact. Receipt
 50f2afcb pins actual6+4 controls, complete expanded95/qualified88 backups,

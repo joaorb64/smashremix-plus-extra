@@ -288,3 +288,7 @@ tests/test_subzero_motions_runtime.py -text whitespace=cr-at-eol
 tests/test_subzero_package.py -text whitespace=cr-at-eol
 tests/test_subzero_taunt.py -text whitespace=cr-at-eol
 scripts/cu_chulainn/roll_hurley_head.py text eol=lf
+scripts/godzilla/repair_native_helpers.py text eol=lf
+scripts/godzilla/measure_native_frames.py text eol=lf
+scripts/dragonite/import_source.py text eol=lf
+scripts/trex/rig_armed_source.py text eol=lf

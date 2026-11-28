@@ -3,7 +3,9 @@
 The selected body is the supplied *Godzilla Unleashed: Double Smash* DS
 model. The original editable source preserves all 32 source joints, 1,094
 vertices, 600 faces, rigid source weights, UVs and the original 64×64 diffuse.
-It is not yet an installed fighter. Mecha Godzilla still needs its own source.
+It is not yet an installed fighter. Mechagodzilla still needs its own source;
+[the separate skin scout](godzilla-mechagodzilla-source.md) records the checked
+DS listing and current acquisition blocker.
 
 The original DAE SHA256 is
 `8e42dd6db213df294277944054cf264b0f4e0fd68b8418a31831793fff46ae8a`;
@@ -27,7 +29,9 @@ used with the corrected fit.
 
 `prepare_axis_fit.py` changes only the world axes of joints17/18/19 and
 22/23/24. It preserves all neutral joint pivots, the complete source surface,
-original32 reference and hidden/item helper local contracts. Actual V2 proof
+original32 reference and the previous fit's helper transforms. The later
+native-donor comparison exposed a helper precision error, described below.
+Actual V2 proof
 in `artifacts/godzilla/native-axis-fit-v2/native-fit-study.json` reports:
 
 - 600 faces/1,094 source vertices preserved; neutral vertex error1.54e-5 source units.
@@ -40,6 +44,52 @@ in `artifacts/godzilla/native-axis-fit-v2/native-fit-study.json` reports:
 The coordinator inspected the corrected front and side. This accepts the
 neutral fit for motion retargeting; native animation, source Action and
 gameplay acceptance remain pending.
+
+## Native helper precision revision
+
+The first axis-bank attempt stopped before writing output: helpers 5 and 14
+had inherited local translation errors of about 0.0000303 and 0.0000237 native
+units. The original 0.00002 guard remained unchanged. These were already small
+world/inverse-world roundtrip losses in the first fit, not a missing resource.
+
+`repair_native_helpers.py` produced a separate V3 scene/profile. It copies
+the original native 36 stored TRS bytes for helpers 5, 14 and 27 directly,
+recomputing only their own world frames beneath their preserved parents.
+These helpers have no children or source-owned surfaces. All other 25 native
+profile rows and Blender bones, the source32 reference, all600 faces/1,094
+vertices, UVs, materials and weights remain exact against V2. Candidate SHA256
+is `339ebbd0af2425db057273ef821dfb6d4ce594b9b68e60d509433772abfc6f15`;
+profile SHA256 is
+`58cf86f343cdf0dd9c87217328e06b129997b198a32c1747f08ea0b8eb99b424`.
+The coordinator inspected V3 front/side and retained the selected DS silhouette.
+
+The executed repair helper's reported126 discrepancy was a **measurement-unit
+error**, not Float32 loss. Its measurement multiplied the whole Blender bone
+frame by the fourfold point conversion, leaving basis columns length4. A rigid
+native frame transforms origins by C and axes by C/4. The separate read-only
+`measure_native_frames.py` receipt reproduces the wrong measurement and checks
+all28 corrected frames and all25 unchanged nonhelpers. Correct helper scene
+differences are 0.00000854, 0.00003488 and 0.00000575 native units for 5/14/27.
+Helper14's Blender representation remains above the native guard and is
+explicitly reported. Its authoritative stored native TRS is exact, with guard
+error zero for all three helpers; native export must use those fields rather
+than rederive them from Blender world matrices.
+
+The original V3 scene/profile and invalid metric are preserved. The proper
+measurement receipt is `native-axis-fit-v3/native-frame-measurement-v1.json`,
+SHA256 `18e0ffaeef147514162bc18408e1689cc34393b93bbb174755b9356a9d6cd070`.
+The V3 bank retry readiness is `axis-v3-ready-v1/readiness.json`, SHA256
+`475f6cc6de227e1d611ac17bfcfdd3b49c6cb14f7f5835b4f081e2ff16a43775`.
+It pins the corrected receipt, original156 nonzero resources and unchanged
+bank guard/writer helpers. Motion retarget, shield and own-model execution
+remain pending; the old failed bank attempts remain intact.
+
+A read-only neutral size comparison gives native dimensions
+409.313 by408.563 by647.474 for the own DS body, versus
+375.879 by544.223 by681.586 for the donor's high-detail body. At the same
+provisional Size2.5, own standing height is approximately1,021.41 native world
+units, 75.07% of the donor's; length is94.995%. This is a scale reference,
+not gameplay, camera, hurtbox or animation acceptance.
 
 ## Exact source texture conversion
 
@@ -89,6 +139,16 @@ motions with the fitted giant skeleton are insufficient. Source Actions,
 fractional surface review, native special callbacks, sprite presentation,
 scoped build and manual gameplay still remain.
 
-The exact V2 helper snapshots, actual input hashes and sequential job argv are
-saved in `artifacts/godzilla/axis-v2-ready-v1/readiness.json`. Run each job
+The preserved V2 snapshots remain at `axis-v2-ready-v1`; current V3 inputs and
+sequential job argv are at `artifacts/godzilla/axis-v3-ready-v1/readiness.json`.
+Run each job
 through the coordinator's existing heavy-resource lease, never nested.
+
+The first actual V3 bank attempt failed after writing42 preserved animation
+binaries. The unchanged two-cycle guard rejected File09DA, body1, frame17:
+rotation-matrix error0.8663830619096174, translation error0.0000457763671875,
+scale error2.954080091654987e-9. The direct stderr is preserved in
+`artifacts/godzilla/root-axis-bank-v3-job-v1/child.stderr.log`; the partial
+`native-axis-bank-v3` output is not an accepted bank. The frozen executed
+retarget helper remains unchanged while its actual encoding/loop behavior
+is diagnosed. No rotation tolerance has been widened.
