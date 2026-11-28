@@ -42,6 +42,10 @@ class SubZeroBaselineTests(unittest.TestCase):
             from scripts.subzero.taunt_stage import outer_guard, ADDED
             outer_guard(PACKAGE)
             expected=(set(report['taunt_authoring']['baseline84_files'])|ADDED)-{'export-manifest.json'}
+        if report.get('own_source_head_UI'):
+            from scripts.subzero.head_ui_contract import outer_guard as UI_guard, ADDED as UI_ADDED
+            UI_guard(PACKAGE)
+            expected |= UI_ADDED
         self.assertEqual(set(report['files']),expected)
         for name,entry in report['files'].items():
             data=(PACKAGE/name).read_bytes()

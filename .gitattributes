@@ -1,5 +1,24 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+tests/test_subzero_air.py text eol=lf
+tests/test_subzero_air_runtime.py text eol=lf
+tests/test_subzero_attacks.py text eol=lf
+tests/test_subzero_combat.py text eol=lf
+tests/test_subzero_dash.py text eol=lf
+tests/test_subzero_grabs.py text eol=lf
+tests/test_subzero_motions.py text eol=lf
+tests/test_subzero_package.py text eol=lf
+tests/test_subzero_taunt.py text eol=lf
+scripts/subzero/attacks_stage.py text eol=lf
+scripts/subzero/build.py text eol=lf
+scripts/subzero/combat_stage.py text eol=lf
+scripts/subzero/dash_stage.py text eol=lf
+scripts/subzero/grabs_stage.py text eol=lf
+scripts/subzero/head_ui_subject.py text eol=lf
+scripts/subzero/motion_stage.py text eol=lf
+scripts/subzero/taunt_stage.py text eol=lf
+extra_characters/SubZero/head-ui-source.json text eol=lf
+scripts/subzero_pipeline.py -text whitespace=cr-at-eol
 scripts/zangief/author_tilts.py text eol=lf
 scripts/zangief/tilt_pose.py text eol=lf
 scripts/zangief/tilt_owned_seed.py text eol=lf

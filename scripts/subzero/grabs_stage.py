@@ -77,14 +77,23 @@ def finalize(stage,package):
 
 
 def guard(stage,report):
+    ui_history = None
+    if report.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_subject import historical87_view
+        ui_history = historical87_view(stage, report)
+        report = ui_history['report']
+
     air_proof = None
     if report.get('own_air_motions'):
         from scripts.subzero.air_stage import outer_guard
-        air_proof, prior72 = outer_guard(stage, report)
+        air_proof, prior72 = outer_guard(stage, None if ui_history is not None else report)
     author=report['grab_authoring'];baseline=author['baseline56_files'];reference=report['grab_binding_reference']
     if len(baseline)!=56 or len(author['original_native_clips'])!=31 or len(author['original_pose_markers'])!=31:raise ValueError('Original complete56file/nineAction/nineclip baseline differs')
     for name,expected in baseline.items():
-        if name not in CHANGED and artifact_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Protected original source/runtime differs: '+name)
+        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+            from scripts.subzero.head_ui_subject import historical_UI_record
+            if historical_UI_record(ui_history, name)['sha256'] != expected:raise ValueError('Exact historical87 UI baseline differs: '+name)
+        elif name not in CHANGED and artifact_digest(name,(stage/name).read_bytes())!=expected:raise ValueError('Protected original source/runtime differs: '+name)
     for name,text in reference.items():
         if artifact_digest(name,text.encode())!=baseline[name]:raise ValueError('Original source binding identity differs: '+name)
     main=expected_main(reference);sources=expected_bindings(reference)
@@ -126,7 +135,7 @@ def guard(stage,report):
         from scripts.subzero.taunt_stage import ADDED as TAUNT_ADDED
         names |= TAUNT_ADDED
     if set(report['files'])!=names:raise ValueError('Incomplete full grab/dash source ledger')
-    manifest=json.loads((stage/'export-manifest.json').read_text())
+    manifest= ui_history['manifest'] if ui_history is not None else json.loads((stage/'export-manifest.json').read_text())
     if {k:v for k,v in report.items()if k not in ('model','files')}!={k:v for k,v in manifest.items()if k not in ('model','files')}:raise ValueError('A report/installed metadata differ')
     if {n:r for n,r in report['files'].items()if n!='export-manifest.json'}!=manifest['files']:raise ValueError('A manifest/report file ledger differs')
     if {k:v for k,v in report['model'].items()if k!='packed_triangles'}!=manifest['model']:raise ValueError('A report/model identity differs')

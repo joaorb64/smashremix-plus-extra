@@ -40,6 +40,12 @@ def main():
     if not args.skip_export:step('export',[sys.executable,'scripts/subzero_pipeline.py'])
     package=ROOT/'extra_characters/SubZero';shutil.copytree(package,folder/'source-inputs')
     step('unit',[sys.executable,'-m','unittest','discover','-s','tests','-p','test_subzero*.py'],1800)
+    ui_source=json.loads((folder/'source-inputs/export-manifest.json').read_text(encoding='utf-8'))
+    owned_ui=bool(ui_source.get('own_source_head_UI'))
+    if owned_ui:
+        step('head-UI-data',[sys.executable,'scripts/subzero/check_head_ui_layer.py','--stage',str(folder/'source-inputs'),'--output',str(folder/'head-UI-data.json')],600)
+        checked=json.loads((folder/'head-UI-data.json').read_text(encoding='utf-8'))
+        if not checked['pass_all']or(checked['checks'],checked['skips'],checked['failures'],checked['errors'])!=(4,0,0,0):raise ValueError('Actual four UI88 physical-data cases required, no skips')
     step('append',[sys.executable,'character_appender.py','--single_character','SubZero'])
     step('assemble',['cmd.exe','/d','/c','patch_extra.bat'])
     log=(ROOT/'output.log').read_text(errors='replace')
@@ -80,6 +86,10 @@ def main():
         step('taunt-runtime',[sys.executable,'tests/test_subzero_taunt_runtime.py','--capture',str(folder),'--output',str(folder/'taunt-runtime.json'),'-v'],900)
         taunt_result=json.loads((folder/'taunt-runtime.json').read_text(encoding='utf-8'))
         if not taunt_result['pass_all']or(taunt_result['checks'],taunt_result['skips'],taunt_result['failures'],taunt_result['errors'])!=(4,0,0,0):raise ValueError('Fresh actual four quiet-taunt cases required, without skips')
+    if owned_ui:
+        step('head-UI-runtime',[sys.executable,'scripts/subzero/verify_head_ui_capture.py','--capture',str(folder),'--output',str(folder/'head-UI-runtime.json')],900)
+        ui_result=json.loads((folder/'head-UI-runtime.json').read_text(encoding='utf-8'))
+        if not ui_result['pass_all']or(ui_result['checks'],ui_result['skips'],ui_result['failures'],ui_result['errors'])!=(3,0,0,0):raise ValueError('Fresh actual three UI File/pixel/native draw cases required, no skips')
     step('ice-audit',[sys.executable,'scripts/subzero/check_ice_build.py','--capture',str(folder)],180)
     if frozen.get('own_motions'):
         step('motion-heap',[sys.executable,'scripts/subzero/verify_motion_heap.py','--rom',str(rom),'--symbols',str(symbols),'--output',str(folder/'motion-heap.json')],120)
@@ -93,17 +103,27 @@ def main():
         old_and_data=executed_cases(folder/'focused-tests.stderr.log');new=executed_cases(folder/'motions-runtime.stderr.log')
         air_cases=executed_cases(folder/'air-runtime.stderr.log')if owned_air else []
         taunt_cases=executed_cases(folder/'taunt-runtime.stderr.log')if owned_taunt else []
-        case_ids={'.'.join(name.split('.')[-2:])for name in old_and_data+new+air_cases+taunt_cases}
-        if len(case_ids)!=len(old_and_data)+len(new)+len(air_cases)+len(taunt_cases):raise ValueError('Unexpected repeated captured motion cases')
+        ui_data_cases=executed_cases(folder/'head-UI-data.stderr.log')if owned_ui else []
+        ui_native_cases=executed_cases(folder/'head-UI-runtime.stderr.log')if owned_ui else []
+        all_cases=old_and_data+new+air_cases+taunt_cases+ui_data_cases+ui_native_cases
+        case_ids={'.'.join(name.split('.')[-2:])for name in all_cases}
+        if len(case_ids)!=len(all_cases):raise ValueError('Unexpected repeated captured motion/UI cases')
         native_classes={'IceCompiledTests','SubZeroLifecycleTests','SubZeroSpecialCompiledTests','SubZeroAttackCompiledTests',
-            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests','SubZeroAirCompiledTests','SubZeroTauntCompiledTests'}
+            'SubZeroCombatCompiledTests','SubZeroGrabRuntimeTests','SubZeroDashCompiledTests','SubZeroMotionsCompiledTests','SubZeroAirCompiledTests','SubZeroTauntCompiledTests','HeadUICompiledChecks'}
         native_ids=sorted(n for n in case_ids if n.split('.')[0]in native_classes);data_ids=sorted(case_ids-set(native_ids))
-        expected=(113,40,73,6,8,4)if owned_taunt else(104,35,69,6,8,0)if owned_air else(90,29,61,6,0,0)
+        expected=(120,44,76,6,8,4)if owned_ui else(113,40,73,6,8,4)if owned_taunt else(104,35,69,6,8,0)if owned_air else(90,29,61,6,0,0)
         if (len(case_ids),len(data_ids),len(native_ids),len(new),len(air_cases),len(taunt_cases))!=expected:
             raise ValueError('Actual captured case inventory differs from the declared old/new scope')
+        if owned_ui and (len(ui_data_cases),len(ui_native_cases))!=(4,3):raise ValueError('Exactly four new data and three new native IDs required')
+        if owned_ui:
+            from scripts.subzero.head_ui_contract import outer_guard as actual88_guard
+            prior=actual88_guard(folder/'source-inputs')['records']['qualified87']
+            if set(prior['data_case_ids']) != set(data_ids)-{'.'.join(name.split('.')[-2:])for name in ui_data_cases}or set(prior['native_case_ids']) != set(native_ids)-{'.'.join(name.split('.')[-2:])for name in ui_native_cases}:
+                raise ValueError('Every actual113 predecessor named check must remain, without replacement')
         case_logs=['focused-tests.stderr.log','motions-runtime.stderr.log']
         if owned_air:case_logs.append('air-runtime.stderr.log')
         if owned_taunt:case_logs.append('taunt-runtime.stderr.log')
+        if owned_ui:case_logs.extend(('head-UI-data.stderr.log','head-UI-runtime.stderr.log'))
         result.update(status='ground_motions_dash_grabs_kit_callbacks_resources_heap_passed_gameplay_unverified',own_motions=True,
             native_ground_motions_compiled_checks='passed',native_ground_motion_heap='passed',unique_checks=len(case_ids),data_checks=len(data_ids),native_checks=len(native_ids),
             executed_native_case_ids=native_ids,executed_data_case_ids=data_ids,
@@ -116,6 +136,11 @@ def main():
             result.update(status='quiet_taunt_air_ground_kit_callbacks_resources_heap_passed_gameplay_unverified',own_taunt=True,
                 native_quiet_taunt_compiled_checks='passed',native_quiet_taunt_result_sha256=sha(folder/'taunt-runtime.json'),
                 source_taunt_proof_sha256=sha(folder/'source-inputs/taunt-source.json'))
+        if owned_ui:
+            result.update(status='actual_head_UI_quiet_taunt_air_ground_kit_callbacks_resources_heap_passed_gameplay_unverified',own_source_head_UI=True,
+                head_UI_data_checks='passed',head_UI_native_checks='passed',head_UI_original113_named_checks='passed',
+                head_UI_data_result_sha256=sha(folder/'head-UI-data.json'),head_UI_native_result_sha256=sha(folder/'head-UI-runtime.json'),
+                source_head_UI_proof_sha256=sha(folder/'source-inputs/head-ui-source.json'))
     (folder/'build.json').write_text(json.dumps(result,indent=2)+'\n');(folder.parent/'latest-build.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 

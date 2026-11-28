@@ -29,14 +29,14 @@ class SubZeroCombatDataTests(unittest.TestCase):
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))});return r
 
     def test_installed_full56ledger_preserves_all_sixteen_clips_actual_body_and_runtime(self):
-        r=self.installed();self.assertEqual(len(r['files']),87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31);guard(PACKAGE,r)
+        r=self.installed();self.assertEqual(len(r['files']),88 if r.get('own_source_head_UI') else 87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31);guard(PACKAGE,r)
         self.assertEqual(len(r['combat_authoring']['original_native_clips']),16);self.assertEqual(len(r['combat_authoring']['original_pose_markers']),16)
 
     def test_unrelated_A_runtime_mutation_cannot_rebase_combat_source(self):
         r=self.installed()
         with tempfile.TemporaryDirectory()as temporary:
             stage=Path(temporary)/'candidate';shutil.copytree(PACKAGE,stage);path=stage/'SubZeroAttacks.asm';path.write_bytes(path.read_bytes()+b'\n// unrelated A mutation\n')
-            with self.assertRaisesRegex(ValueError, 'Current physical taunt-managed bytes differ: SubZeroAttacks.asm' if r.get('own_taunt') else 'Current physical matched air file differs: SubZeroAttacks.asm' if r.get('own_air_motions') else 'Protected original source/runtime'):guard(stage,r)
+            with self.assertRaisesRegex(ValueError, 'Current physical88 file changed: SubZeroAttacks.asm' if r.get('own_source_head_UI') else 'Current physical taunt-managed bytes differ: SubZeroAttacks.asm' if r.get('own_taunt') else 'Current physical matched air file differs: SubZeroAttacks.asm' if r.get('own_air_motions') else 'Protected original source/runtime'):guard(stage,r)
 
 
 if __name__=='__main__':unittest.main()

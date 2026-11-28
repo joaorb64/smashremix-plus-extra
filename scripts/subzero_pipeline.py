@@ -27,6 +27,10 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def outputs(report):
+    if report.get('own_source_head_UI'):
+        from scripts.subzero.taunt_stage import ADDED as TAUNT_ADDED
+        from scripts.subzero.head_ui_contract import ADDED as UI_ADDED
+        return tuple(sorted(set(report['taunt_authoring']['baseline84_files']) | TAUNT_ADDED | UI_ADDED))
     if report.get('own_taunt'):
         from scripts.subzero.taunt_stage import ADDED
         return tuple(sorted(set(report['taunt_authoring']['baseline84_files']) | ADDED))
@@ -57,6 +61,9 @@ def validate(staged):
     for name,entry in report['files'].items():
         p=staged/name
         if not p.is_file()or len(p.read_bytes())!=entry['bytes']or digest(p)!=entry['sha256']:raise ValueError('Staged Sub-Zero hash mismatch: '+name)
+    if report.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_contract import outer_guard as UI_guard
+        UI_guard(staged, report)
     if report.get('own_taunt'):
         from scripts.subzero.taunt_stage import outer_guard
         outer_guard(staged, report)
@@ -123,6 +130,12 @@ def taunt_preflight(args):
     """Full current87 guard precedes any external authoring or Blender launch."""
     manifest = json.loads((PACKAGE / 'export-manifest.json').read_text(encoding='utf-8'))
     legacy = args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence
+    if manifest.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_contract import outer_guard as UI_guard
+        UI_guard(PACKAGE)
+        if legacy or args.source_candidate or args.taunt_evidence:
+            raise ValueError('Installed UI88 export is canonical-only; no source/evidence/runtime/authoring overrides')
+        return True
     if manifest.get('own_taunt'):
         from scripts.subzero.taunt_stage import outer_guard
         outer_guard(PACKAGE)
@@ -194,6 +207,17 @@ def main():
     if args.install_staged:
         if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence:raise ValueError('Choose stage export or install')
         staged=args.install_staged.resolve();report=install(staged,PACKAGE);print(json.dumps(dict(status='matched_specials_installed_manual_pending',stage=str(staged),source_sha256=report['source_blend_sha256'])));return
+    if json.loads((PACKAGE/'export-manifest.json').read_text(encoding='utf-8')).get('own_source_head_UI'):
+        from types import SimpleNamespace
+        from scripts.subzero.export_head_ui import stage as UI_stage
+        run=ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
+        staged=run/'staged'
+        UI_stage(SimpleNamespace(output_dir=staged, evidence=None, ui_dir=None), package=PACKAGE)
+        report=validate(staged)if args.stage_only else install(staged,PACKAGE)
+        print(json.dumps(dict(character='Sub-Zero',stage=str(staged),source_blend_sha256=report['source_blend_sha256'],
+            status='UI88_matched_stage_review_pending'if args.stage_only else'UI88_exact_RAW_installed_gameplay_unverified',
+            no_Blender_or_native_replay=True)))
+        return
     if not args.blender.is_file():raise FileNotFoundError(args.blender)
     resources,native_main,native_model=read_donor(args.rom)
     profile=derive_profile(resources,native_main,native_model)

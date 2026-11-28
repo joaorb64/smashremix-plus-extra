@@ -61,16 +61,26 @@ def finalize(stage, package, author, body, native, clip, geometry):
 
 
 def guard(stage, report):
+    ui_history = None
+    if report.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_subject import historical87_view
+        ui_history = historical87_view(stage, report)
+        report = ui_history['report']
+
     air_proof = None
     if report.get('own_air_motions'):
         from scripts.subzero.air_stage import outer_guard
-        air_proof, prior72 = outer_guard(stage, report)
+        air_proof, prior72 = outer_guard(stage, None if ui_history is not None else report)
     author = report['dash_authoring']; baseline = author['baseline62_content_sha256']
     if len(baseline) != 62 or len(author['original_native_clips']) != 35 or len(report['animations']) != (54 if report.get('own_taunt') else 53 if air_proof is not None else 43 if report.get('own_motions') else 36):
         raise ValueError('Complete original62/35clip dash ledger differs')
     reference = report['dash_binding_reference']
     for name, expected in baseline.items():
-        if name not in CHANGED and content_digest(name, (stage/name).read_bytes()) != expected:
+        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+            from scripts.subzero.head_ui_subject import historical_UI_record
+            if historical_UI_record(ui_history, name)['sha256'] != expected:
+                raise ValueError('Exact historical87 UI baseline differs: ' + name)
+        elif name not in CHANGED and content_digest(name, (stage/name).read_bytes()) != expected:
             raise ValueError('Protected original source/runtime differs: '+name)
     for name, text in reference.items():
         if content_digest(name, text.encode()) != baseline[name]:
@@ -119,7 +129,7 @@ def guard(stage, report):
         names |= TAUNT_ADDED
     if set(report['files']) != names:
         raise ValueError('Incomplete64file dash ledger')
-    manifest = json.loads((stage/'export-manifest.json').read_text())
+    manifest = ui_history['manifest'] if ui_history is not None else json.loads((stage/'export-manifest.json').read_text())
     if {k: v for k, v in report.items() if k not in ('model', 'files')} != {k: v for k, v in manifest.items() if k not in ('model', 'files')}:
         raise ValueError('Dash installed metadata/report differ')
     if {n: r for n, r in report['files'].items() if n != 'export-manifest.json'} != manifest['files']:

@@ -29,14 +29,14 @@ class SubZeroAttackDataTests(unittest.TestCase):
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))});return r
 
     def test_installed_full39ledger_preserves_nine_clips_and_actual_source_geometry(self):
-        r=self.installed();self.assertEqual(len(r['files']),87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56 if r.get('own_combat')else 39);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31 if r.get('own_combat')else 16);guard(PACKAGE,r)
+        r=self.installed();self.assertEqual(len(r['files']),88 if r.get('own_source_head_UI') else 87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62 if r.get('own_grabs')else 56 if r.get('own_combat')else 39);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35 if r.get('own_grabs')else 31 if r.get('own_combat')else 16);guard(PACKAGE,r)
         self.assertEqual(len(r['attack_authoring']['original_native_clips']),9);self.assertEqual(len(r['attack_authoring']['original_pose_markers']),9)
 
     def test_replaced_ice_runtime_is_rejected_by_A_source_ledger(self):
         r=self.installed()
         with tempfile.TemporaryDirectory()as temporary:
             stage=Path(temporary)/'package';shutil.copytree(PACKAGE,stage);path=stage/'SubZeroIce.asm';path.write_bytes(path.read_bytes()+b'\n// unrelated mutation\n')
-            with self.assertRaisesRegex(ValueError, 'Current physical taunt-managed bytes differ: SubZeroIce.asm' if r.get('own_taunt') else 'Current physical matched air file differs: SubZeroIce.asm' if r.get('own_air_motions') else 'Protected original source/runtime'):guard(stage,r)
+            with self.assertRaisesRegex(ValueError, 'Current physical88 file changed: SubZeroIce.asm' if r.get('own_source_head_UI') else 'Current physical taunt-managed bytes differ: SubZeroIce.asm' if r.get('own_taunt') else 'Current physical matched air file differs: SubZeroIce.asm' if r.get('own_air_motions') else 'Protected original source/runtime'):guard(stage,r)
 
 
 if __name__=='__main__':unittest.main()

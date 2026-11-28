@@ -56,7 +56,7 @@ class SubZeroTauntDataTests(unittest.TestCase):
     def test_complete87_source54_and_validated_prior84_subject_are_independently_exact(self):
         proof, previous = outer_guard(PACKAGE)
         current = read(PACKAGE / 'export-manifest.json')
-        self.assertEqual((len(current['files']) + 1, len(current['animations'])), (87, 54))
+        self.assertEqual((len(current['files']) + 1, len(current['animations'])), (88, 54) if current.get('own_source_head_UI') else (87, 54))
         self.assertEqual((len(previous['files']) + 1, len(previous['animations'])), (84, 53))
         self.assertEqual(sha(PACKAGE / 'subzero.blend'), SOURCE)
         self.assertEqual(sha(PACKAGE / 'animations/TAUNT.bin'), NATIVE)
@@ -64,7 +64,14 @@ class SubZeroTauntDataTests(unittest.TestCase):
         protected = set(current['taunt_authoring']['baseline84_files']) - OVERLAYS
         self.assertEqual(len(protected), 80)
         for name in protected:
-            self.assertEqual(sha(PACKAGE / name), current['taunt_authoring']['baseline84_files'][name])
+            if current.get('own_source_head_UI') and name in ('portrait.png', 'stock_icon_0.png'):
+                from scripts.subzero.head_ui_subject import historical87_view, historical_UI_record
+                # These old image identities are historical metadata. The
+                # actual selected PNGs already passed the complete88 guard.
+                view = historical87_view(PACKAGE)
+                self.assertEqual(historical_UI_record(view, name)['sha256'], current['taunt_authoring']['baseline84_files'][name])
+            else:
+                self.assertEqual(sha(PACKAGE / name), current['taunt_authoring']['baseline84_files'][name])
         historical = prior_subject(PACKAGE)
         self.assertEqual((len(historical['files']), len(historical['animations'])), (84, 53))
         self.assertEqual(historical['files']['export-manifest.json']['sha256'], BASELINE_MANIFEST)
@@ -80,7 +87,7 @@ class SubZeroTauntDataTests(unittest.TestCase):
             report['files']['export-manifest.json'] = dict(bytes=(stage / 'export-manifest.json').stat().st_size, sha256=sha(stage / 'export-manifest.json'))
             write(stage / 'report.json', report)
             with patch.object(pipeline, 'PACKAGE', PACKAGE):
-                self.assertEqual(len(pipeline.validate(stage)['files']), 87)
+                self.assertEqual(len(pipeline.validate(stage)['files']), 88 if current.get('own_source_head_UI') else 87)
 
     def test_rehashed_current_native_ASM_main_source_and_protected_bytes_cannot_launder_identity(self):
         names = ('animations/TAUNT.bin', 'taunt_data.asm', 'main.asm', 'subzero.blend',

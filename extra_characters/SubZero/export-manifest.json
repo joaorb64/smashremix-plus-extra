@@ -13197,7 +13197,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-original-quiet-taunt-v1",
+  "schema": "subzero-actual-MK4-head-UI-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108428,6 +108428,10 @@
       "bytes": 1119,
       "sha256": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908"
     },
+    "head-ui-source.json": {
+      "bytes": 5067829,
+      "sha256": "2ff74aaee1fd4968f15b5d5ca086a236beb9259cd1a84b66b44bab2d90577654"
+    },
     "ice_shot.bin": {
       "bytes": 288,
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
@@ -108453,8 +108457,8 @@
       "sha256": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0"
     },
     "portrait.png": {
-      "bytes": 201,
-      "sha256": "abd2480f75568264dda76766916075d38f3917d0d349034fde61522a9bfcc56a"
+      "bytes": 1273,
+      "sha256": "452272ceb478aca65dd24ee131cab03b8270af6bdeeeef10a0c2de90dd923650"
     },
     "profile.json": {
       "bytes": 27244,
@@ -108469,8 +108473,8 @@
       "sha256": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4"
     },
     "stock_icon_0.png": {
-      "bytes": 164,
-      "sha256": "420fa92e04d5eb160f3faf716855e57c607832fc512469d131915826d3f99f31"
+      "bytes": 254,
+      "sha256": "6fc345402de8754f6b9f6f6fb011676daacf9786a197f5eb91963c363182169e"
     },
     "subzero.blend": {
       "bytes": 11291178,
@@ -132578,5 +132582,15 @@
     "main.asm",
     "subzero.blend"
   ],
-  "original84_preserved_except_declared_source_and_bindings": true
+  "original84_preserved_except_declared_source_and_bindings": true,
+  "own_source_head_UI": true,
+  "head_UI_source_proof_sha256": "2ff74aaee1fd4968f15b5d5ca086a236beb9259cd1a84b66b44bab2d90577654",
+  "selected_head_view": "three-quarter",
+  "original87_preserved_except_declared_UI_images": true,
+  "declared_UI_overlays": [
+    "export-manifest.json",
+    "portrait.png",
+    "stock_icon_0.png"
+  ],
+  "six_authored_body_colorways_claimed": false
 }

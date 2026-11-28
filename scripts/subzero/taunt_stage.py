@@ -151,6 +151,13 @@ def outer_guard(package, report=None):
     """Validate all current87 physical inputs before exposing historical84."""
     package = Path(package)
     manifest = json.loads((package / 'export-manifest.json').read_text(encoding='utf-8'))
+    ui_history = None
+    if manifest.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_subject import historical87_view
+        ui_history = historical87_view(package, report)
+        manifest = ui_history['manifest']
+        if report is not None:
+            report = ui_history['report']
     proof = json.loads((package / PROOF_FILE).read_text(encoding='utf-8'))
     prior, author = proof_guard(proof)
     baseline = author['baseline84_files']
@@ -159,10 +166,18 @@ def outer_guard(package, report=None):
         raise ValueError('Complete actual87/new source/taunt ledger required')
     for name, row in manifest['files'].items():
         path = package / name
-        if not path.is_file() or path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
+        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+            from scripts.subzero.head_ui_subject import historical_UI_record
+            if historical_UI_record(ui_history, name) != row:
+                raise ValueError('Exact historical87 UI ledger differs: ' + name)
+        elif not path.is_file() or path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
             raise ValueError('Current physical taunt-managed bytes differ: ' + name)
     for name, expected in baseline.items():
-        if name not in OVERLAYS and digest(package / name) != expected:
+        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+            from scripts.subzero.head_ui_subject import historical_UI_record
+            if historical_UI_record(ui_history, name)['sha256'] != expected:
+                raise ValueError('Exact historical87 image baseline differs: ' + name)
+        elif name not in OVERLAYS and digest(package / name) != expected:
             raise ValueError('A protected prior80 RAW input changed: ' + name)
     extras = {'own_taunt', 'taunt_authoring', 'taunt_source_proof_sha256',
         'declared_original84_changes', 'original84_preserved_except_declared_source_and_bindings'}
@@ -191,7 +206,11 @@ def outer_guard(package, report=None):
         if {k: v for k, v in report['model'].items() if k != 'packed_triangles'} != manifest['model']:
             raise ValueError('Actual full selected model metadata differs')
         for name, row in report['files'].items():
-            if row['sha256'] != digest(package / name) or row['bytes'] != (package / name).stat().st_size:
+            if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png', 'export-manifest.json'):
+                from scripts.subzero.head_ui_subject import historical_UI_record
+                if row != historical_UI_record(ui_history, name):
+                    raise ValueError('Exact historical87 stage ledger differs: ' + name)
+            elif row['sha256'] != digest(package / name) or row['bytes'] != (package / name).stat().st_size:
                 raise ValueError('Actual stage87 RAW receipt differs: ' + name)
     return proof, prior
 

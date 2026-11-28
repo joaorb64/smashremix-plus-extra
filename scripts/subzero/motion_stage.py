@@ -102,10 +102,16 @@ def finalize(stage, package, author, clips, proof, audit_raw_sha256):
 
 
 def guard(stage, report):
+    ui_history = None
+    if report.get('own_source_head_UI'):
+        from scripts.subzero.head_ui_subject import historical87_view
+        ui_history = historical87_view(stage, report)
+        report = ui_history['report']
+
     air_proof = None
     if report.get('own_air_motions'):
         from scripts.subzero.air_stage import outer_guard
-        air_proof, prior72 = outer_guard(stage, report)
+        air_proof, prior72 = outer_guard(stage, None if ui_history is not None else report)
     author = report['motion_authoring']
     baseline = author['baseline64_content_sha256']
     if len(baseline) != 64 or len(author['original_native_clips']) != 36 or len(report['animations']) != (54 if report.get('own_taunt') else 53 if air_proof is not None else 43):
@@ -122,7 +128,11 @@ def guard(stage, report):
     if set(report['declared_original64_changes']) != CHANGED:
         raise ValueError('Only the four declared source/binding/metadata overlays are allowed')
     for name, expected in baseline.items():
-        if name not in CHANGED and content_digest(name, (stage / name).read_bytes()) != expected:
+        if ui_history is not None and name in ('portrait.png', 'stock_icon_0.png'):
+            from scripts.subzero.head_ui_subject import historical_UI_record
+            if historical_UI_record(ui_history, name)['sha256'] != expected:
+                raise ValueError('Exact historical87 UI baseline differs: ' + name)
+        elif name not in CHANGED and content_digest(name, (stage / name).read_bytes()) != expected:
             raise ValueError('Protected original source/runtime changed: ' + name)
     current_source = report['taunt_authoring']['candidate_sha256'] if report.get('own_taunt') else report['air_authoring']['candidate_sha256'] if air_proof is not None else author['candidate_sha256']
     if digest(stage / 'subzero.blend') != current_source or digest(stage / 'character.bin') != author['model_sha256']:
@@ -156,7 +166,7 @@ def guard(stage, report):
     if (stage / 'motions_data.asm').read_bytes() != move_data(clips, author):
         raise ValueError('Exact parameter-only flags/commands/bindings differ')
     proof_guard(author, report['motion_geometry'])
-    installed = json.loads((stage / 'export-manifest.json').read_text(encoding='utf-8'))
+    installed = ui_history['manifest'] if ui_history is not None else json.loads((stage / 'export-manifest.json').read_text(encoding='utf-8'))
     if {k: v for k, v in report.items() if k not in ('model', 'files')} != {k: v for k, v in installed.items() if k not in ('model', 'files')}:
         raise ValueError('Installed motion metadata/report differ')
     if {n: r for n, r in report['files'].items() if n != 'export-manifest.json'} != installed['files']:

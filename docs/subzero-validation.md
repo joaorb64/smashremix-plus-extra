@@ -1,5 +1,21 @@
 # Sub-Zero actual MK4 body and ice-shot validation
 
+## Source-head portrait/stock candidate installed; fresh build pending
+
+The UI-only V4 installation and canonical-only repeat pass71.1s. Actual receipt
+`f7d8835a` reconciles all88 first/installed/current/repeated physical inputs,
+all84 protected predecessors and a complete qualified87 backup. All54 old
+native clips, body/source and move code remain exact. The four UI controls and
+original695 native-menu proof remain preserved; fresh File/CSS/pixel-draw,
+Freeze, allocation and boot qualification are pending in the standard120 build.
+Readiness `ff77bebe` freezes the installed88 and97 support helpers.
+
+The inherited original entrance remains **unqualified and unchanged**. V8's
+counterexample `dbb74df9` reaches the original sound event and then fails its
+first-body comparison. It is retained explicitly as a separate pending study;
+it does not become a success prerequisite for the unrelated UI artwork overlay.
+The new menu95 candidate is still uninstalled until freshUI120 qualifies.
+
 ## Presentation studies — source/packed review accepted, uninstalled
 
 November28 source07b89a52 adds five menu Actions while preserving54 old clips

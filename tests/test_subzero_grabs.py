@@ -37,7 +37,7 @@ class SubZeroGrabDataTests(unittest.TestCase):
             from scripts.subzero.air_stage import outer_guard
             outer_guard(PACKAGE)
         r=dict(m);r['files']=dict(m['files'],**{'export-manifest.json':dict(bytes=(PACKAGE/'export-manifest.json').stat().st_size,sha256=digest(PACKAGE/'export-manifest.json'))})
-        self.assertEqual(len(r['files']),87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
+        self.assertEqual(len(r['files']),88 if r.get('own_source_head_UI') else 87 if r.get('own_taunt') else 84 if r.get('own_air_motions')else 72 if r.get('own_motions')else 64 if r.get('own_dash')else 62);self.assertEqual(len(r['animations']),54 if r.get('own_taunt') else 53 if r.get('own_air_motions')else 43 if r.get('own_motions')else 36 if r.get('own_dash')else 35);self.assertEqual(len(r['grab_authoring']['original_native_clips']),31);guard(PACKAGE,r)
 
 
 if __name__=='__main__':unittest.main()
