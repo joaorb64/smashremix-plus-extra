@@ -426,3 +426,17 @@ scripts/godzilla/native_bank_fixture.py text eol=lf
 scripts/mises/normal_layer.py text eol=lf
 scripts/mises/normal_package_v2.py text eol=lf
 scripts/cu_chulainn/hurley_native_math.py text eol=lf
+scripts/trex/source_motion.py text eol=lf
+scripts/trex/author_source_motion.py text eol=lf
+scripts/trex/audit_source_motion.py text eol=lf
+scripts/trex/render_source_motion.py text eol=lf
+scripts/trex/encode_source_motion.py text eol=lf
+scripts/gyarados/source_motion.py text eol=lf whitespace=-blank-at-eof
+scripts/gyarados/source_motion_fit.py text eol=lf
+scripts/gyarados/author_source_motion.py text eol=lf
+scripts/gyarados/audit_source_motion.py text eol=lf
+scripts/gyarados/render_source_motion.py text eol=lf
+scripts/rodman/audit_crouch_motion.py text eol=lf
+scripts/rodman/author_crouch_motion.py text eol=lf
+scripts/rodman/crouch_motion_data.py text eol=lf
+scripts/rodman/render_crouch_motion.py text eol=lf

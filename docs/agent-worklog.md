@@ -16,6 +16,43 @@
 
 ## Active handoff
 
+November 28, 21:01 UTC: Mundo public V5 capture203135-063461 PASSED all71 source
+checks (142 discovered,71 native discovery skips,1209.417s). Source receipt
+10dfbde0 seals RAW logs and exact142 IDs/all98 helpers/all265 inputs. ROM
+assembly passed; attack/combat/grab/recovery/dash/motion native groups pass,
+air group is running. Public wrapper37040/monitor34020 still active; complete
+native71/resources/native heap/boot/actualOSexit and final142 review remain.
+No second heavy helper is waiting. Both workers remain active.
+
+Stable source-preparation checkpoint ONLY, no new Blender/author/audit/movie
+execution: Trex readiness520ed637 preserves43 bones/35 full weights/2526 faces
+and5 measured guns, appending planned original Idle120/firing96;866-quarter
+fullskin/original35/proposed31 errors must be measured, original139 negative
+20.5043/8.14029 remains failed. Gya readiness2cc180f7 prepares original source62
+Idle96/slither64 with642 quarters and distinct rigid33 study; actual neutral33
+fit/scaled2-unit review pins remain None. Female own UV/binding remains explicit
+pending. Rodman source29 readinessa00ef7b6 appends8/160/10 crouch +31 hand down
+sweep to actualV5 source25; all25 Actions/current63/old12+new4tilt packets stay
+frozen, strict840 and exact9 joins/constant641 Wait rows are planned, not passed.
+Root verified all9/19 Trex,8+24/69 Gya,43/10/current63 R hashes. Fourteen new
+motion support files are syntax-checked and checkpointed as preparation; all
+positive source/audit/visual/adoption pins remain unset. No gameplay bindings.
+
+Worker1 owns Mises production41 integration. Root cleared six scoped Mises
+entrypoints after verifying no overlap with active Mundo98/Cu111/R119/Achi105.
+All existing source/export/layer/context/native helpers and canonical27 remain
+frozen; new complete19 reader retains old7 subset for original12 checks, no
+9-File projection. Historical Mises capture had25 inputs, missing README and
+additions YAML, never a full27 snapshot; actual full predecessor27 now exists.
+Generated src/Character.asm is the only old-input-readiness mismatch from
+Mundo build; create an explicit new readiness after closure, preserve old map.
+Worker2 completed Rodman29 prep and now owns NEW Godzilla constructor-based
+loader12 successor: actual allocated graph/locks/NULLs, no declared full32/mode0
+fixture. Setup132c955 pin stays None until root's actual setup pass; old loader
+6a037507 cannot qualify that new policy. Cu V4bc8c744e/111helpers183inputs and
+root audio-only AST review7da2a968 remain frozen/held until Mundo closes; actual
+bounded4 then full05 and fresh public35/all6 still required.
+
 November 28, 20:35 UTC CURRENT: Mundo fresh142 V5 PUBLIC IS RUNNING,
 monitor34020/public wrapper37040, started20:31:33/34. Sole lease task is
 `DrMundo export and scoped build`; both InputDelay hashes and all98 helpers/
