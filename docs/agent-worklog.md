@@ -16,6 +16,15 @@
 
 ## Active handoff
 
+November 28, 16:14 UTC: Zangief's read-only fresh43 punch integration inspection
+passed1.13s, proofca0bf8f0/helper161329dc. Root checked all43 current payloads,
+all six new source BINs, six actual native rows/eight selectors and the genuine
+rapid Pause37/Goto4348->4260 continuation. Proposed complete51 adds8/overlays4/
+protects39, with23 source/native clips and25 resources; it is not staged or
+installed. Native callbacks/input/staling/recovery remain unchanged. The v1/v2
+reader failures and helpers remain preserved. Full316 RAW/movie review and
+actual body/event/input/loop proof are required before export/adoption.
+
 November 28, 16:11 UTC: Sub129 retry remains ACTIVE in capture152546-497080.
 Actual closed success logs now contain95 focused,6 movement,8 air,4 taunt,
 4 UI-data,3 fresh UI-native and6 menu-data cases. Air passed1202.300s, taunt
