@@ -78,6 +78,25 @@ requires actual posed error measurements, native traversal/TRS evidence and
 an emitted-cache round trip. It does not solve the large jaw/tail seams by
 itself and is not an accepted native rig.
 
+The later read-only accessor-correct inventory actually completed in.75 seconds:
+`scripts/gyarados/inspect_cache_seams_v2.py` SHA`e64d4f50`, proof
+`artifacts/gyarados/native-plan-20261128/cache-seams-accessor-v2.json`
+SHA`8bde8240`. It reads the actual stride3 S/T/P accessor rather than the older
+inspector's stride2 UV-value interpretation; attribute-ID wedge counts were
+unaffected. Tail8→Tail9 remains68 complete wedges at60 distinct position/normal
+pairs, including after native signed8-bit normal quantization. Even an explicit
+MODIFYVTX ST program would need at least three23-slot batches there. Head→jaw
+has40 wedges/37 geometry pairs; the smaller Upper→LowerBeak29/23 and Neck→Head
+24/20 seams might benefit from actual ST mutation, with every corner/material
+preserved. No such program has been emitted or accepted.
+
+Each zero-dominant A3 slot still has24 source vertices with positive weight.
+Zero dominant geometry is not permission to delete those weights or their
+motion contribution. The zero-geometry Waist is the retained root, not another
+spare helper. All original62/40/5598 positions, UVs, weights and pixels stayed
+exact during this measurement. Local reduction and actual traversal/cache
+roundtrip remain necessary studies; neither numerical count accepts a fit.
+
 Native anatomy attributes need their own33-joint fit. The acquired primary
 `mpCommonUpdateFighterSlopeContour` dereferences the two configured foot IDs
 whenever the corresponding motion flags are set; it does not guard a negative

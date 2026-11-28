@@ -16,15 +16,24 @@
 
 ## Active handoff
 
-November 28, 17:20 UTC: Mundo fresh142 public retry is ACTIVE, capture
-`artifacts/drmundo/builds/20261128-171040-479288`. Detached monitor38992/public
-wrapper41888/helper28036/child14096; helper owns the only heavy lease from
-17:10:40UTC, public timeout5400s. Readiness2884189e and root audit6052bc55
-verify all98 current/archive helpers, all261 owned inputs plus explicit4
-support files = full265, old133 names and expected71data/71native. Source
-controls are progressing without a reported failure; no assembly/ROM claim.
-Keep98/265 frozen. Both workers continue character-local light fixes and
-contracts. No other Blender/export/native/expensive job may launch meanwhile.
+November 28, 17:33 UTC: Mundo capture171040-479288 closed with actual public
+wrapper41888 exit1 at17:29:47UTC. Source134 completed1145s: one negative-control
+message mismatch,65 native cases properly await a ROM. The rehashed binding
+edit was rejected by the exact menu-overlay guard; the taunt test expected the
+older guard wording. The bounded assertion correction is unqualified until
+its targeted run. Original capture/logs/V3 readiness2884189e are preserved;
+all98 archived helpers and265 physical inputs were rechecked, with only that
+test edited after job closure. No assembly/ROM was produced.
+
+The sole heavy lease now belongs to Cu real-victim24, detached40896 from
+17:32:44UTC, job `root-hurley-victim-job-v1` under its next-kit scout. Both
+workers continue character-local matched-package adapter drafts; no install
+or new proof pin is allowed before actual gates. Next: Cu victim/binding,
+Mundo targeted assertion check/new98-helper freeze and fresh full public retry.
+Gya corrected stride3 seam inventory e64d4f50/proof8bde8240 confirms68 full
+tail wedges/60 positions+normals; even native S8 normals need three23-slot
+batches. Zero-dominant A3 slots each retain24 positive-weight source vertices.
+This is source measurement, not an emitted cache or native rig qualification.
 
 Stable offline checkpoints: Mises source24 V2 passed17.1s, source855398aa/
 author4394ee9f, nonleg change0 and source-foot2.56e-7. Actual new879 CUBIC fit
