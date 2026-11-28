@@ -1,5 +1,30 @@
 # Dr. Mundo validation
 
+## Original menu acting — source and prospective playback accepted
+
+Saved sourcecff05821 retains all55 previous Actions/all54 actual native
+reexports and adds four original upper-body menu clips. All255 current/captured
+inputs stayed exact. Strict1588-quarter/17468-region source auditf28e87f2
+preserves Mundo's motion2 plus independently bounded grid/skin policy; maximum
+motion1.898230/evaluated2.180152/grid.861980/skin.00024634, fixed.103333,
+floor carry0. This is not the ninjas' stricter evaluatedTOTAL2 policy.
+
+Full visual review9c81542e covers400 source+400 packed side PNGs, all actual
+decoded frames across eight movies and22 packed front contacts. The free-left
+gestures, fixed boots, connected classic5295 body and low held cleaver are
+accepted in comparison staging. Native prospective proofe24c08bc passes all12
+initializers and1032 body observations, both facings, ownedIdle96, three120-tick
+roles/3&4 alias,36-tick loss loop, finite held terminals and the NULL/positive
+callback dispatcher. Resource/DObj construction, graphics cache and GPU output
+remain explicit boundaries. Receiptcd42df8d closes423.2s with all90 helpers,
+source and current/captured255 physical inputs unchanged.
+
+Checkpointf869496 pins both accepted reviews, prepares the normal source261
+export path and validates the complete current261 before typed historical HUD,
+taunt and air subjects. First stage/six integrity controls are still pending;
+there is no new menu install or actual new File/parameter qualification yet.
+The existing qualified255 below remains the current installed candidate.
+
 ## Source-derived HUD — qualified255,133 distinct offline checks
 
 Fresh capture `artifacts/drmundo/builds/20261127-220717-011058/` passes all

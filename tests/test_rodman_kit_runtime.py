@@ -107,26 +107,40 @@ class FreshCompiledKitTests(unittest.TestCase):
             self.rows.append(dict(actual_Jab1_constructor='0x8014EA44',facing=facing,actual25_body_after_extra_native_player=error,actual_native_clock=1.,post_hook_callbacks_and_flags_survive_constructor_tail=True))
 
     def test_02_actual_player_parser_queue_and_neutral_composition(self):
+        retained=getattr(CONFIG,'retained_prefix_proof',None)
+        if retained is not None:
+            from scripts.rodman.kit_retry_reconcile import retained_prefix
+            RESULT['retained_case02_prefix']=retained_prefix(retained,self.context.build['rom_sha256'],self.context.build['symbols_sha256'])
         for facing in(-1,1):
-            c=self.fixture(facing=facing);seen=[];body=1
-            for update in range(70):
-                old=c.current_binding['slot'];next_tick=c.float_at(O+0x78)+1
-                tap=0x8000 if(old=='JAB_1'and next_tick==9)or(old=='JAB_2'and next_tick==11)else 0
-                row=self.advance(c,tap);body+=1
-                if row['new']!=old:
-                    request=c.status_requests[-1];seam=float(np.abs(np.asarray(request['source_pose_before'])-np.asarray(body_pose(c))).max())
-                    self.assertLessEqual(seam,1e-5);seen.append((old,row['new'],row['tick']));body+=row['new']!='IDLE'
-                self.rows.append(dict(facing=facing,**row))
-                if row['new']=='IDLE':break
-            self.assertEqual(seen,[('JAB_1','JAB_2',18),('JAB_2','JAB_3',22),('JAB_3','IDLE',30)])
-            self.assertEqual(body,73)
+            if retained is None or facing!=-1:
+                c=self.fixture(facing=facing);seen=[];body=1
+                for update in range(70):
+                    old=c.current_binding['slot'];next_tick=c.float_at(O+0x78)+1
+                    tap=0x8000 if(old=='JAB_1'and next_tick==9)or(old=='JAB_2'and next_tick==11)else 0
+                    row=self.advance(c,tap);body+=1
+                    if row['new']!=old:
+                        request=c.status_requests[-1];seam=float(np.abs(np.asarray(request['source_pose_before'])-np.asarray(body_pose(c))).max())
+                        self.assertLessEqual(seam,1e-5);seen.append((old,row['new'],row['tick']));body+=row['new']!='IDLE'
+                    self.rows.append(dict(facing=facing,**row))
+                    if row['new']=='IDLE':break
+                self.assertEqual(seen,[('JAB_1','JAB_2',18),('JAB_2','JAB_3',22),('JAB_3','IDLE',30)])
+                self.assertEqual(body,73)
             for action,edges in((0xBE,(8,9,17,18)),(0xBF,(10,11,21,22))):
                 slot=OWN_ACTIONS[action];duration=KIT[slot]['duration'];start,end=(9,17)if action==0xBE else(11,21)
                 for press in edges:
+                    if retained is not None and facing==-1 and action==0xBE and press in(8,9,17):continue
                     c=self.fixture(action,facing)
                     for tick in range(1,duration+1):self.advance(c,0x8000 if tick==press else 0)
                     wanted=(0xBF if action==0xBE else 0xDC)if start<=press<=end else 0xA
-                    self.assertEqual(c.status_requests[-1]['action'],wanted);self.rows.append(dict(facing=facing,action=action,press=press,next_action=wanted))
+                    if press==duration:
+                        # Main finishes first, then the real wrapper reloads
+                        # NEW Idle9DC. Fresh endpoint A is ordinary new Jab1,
+                        # never an out-of-window queued Jab2/Jab3 transition.
+                        self.assertEqual([r['action']for r in c.status_requests],[0xA,0xBE])
+                        self.assertEqual([r['previous']for r in c.status_requests],[action,0xA])
+                        self.assertEqual(c.float_at(O+0x78),1.)
+                        wanted=0xBE
+                    self.assertEqual(c.status_requests[-1]['action'],wanted);self.rows.append(dict(facing=facing,action=action,press=press,next_action=wanted,status_sequence=[r['action']for r in c.status_requests],endpoint_press_uses_real_new_Idle_interrupt=press==duration))
                 for pattern in('held_only','released','mash','outside','speed2','remapped_A'):
                     c=self.fixture(action,facing);button=0x4000 if pattern=='remapped_A'else 0x8000;c.write(FP+0x1B4,button,2)
                     speed=2 if pattern=='speed2'else 1
@@ -157,6 +171,9 @@ class FreshCompiledKitTests(unittest.TestCase):
         # Exact shared native four-entry DamageDetect/AttackDetect arrays.
         # Primary ftmain.c1939..2007 and actual own compiled stores agree.
         self.assertEqual([self.context.rom.word(p)for p in(0x800E283C,0x800E2840,0x800E284C,0x800E2854)],[0x3C018013,0x3C018013,0xAC2011A0,0xAC2011B0])
+        clang=self.labels['PokemonAnnouncer.clang_announcement_'];toggle=self.labels['PokemonAnnouncer.toggle_announcer_']
+        self.assertEqual(self.context.rom.word(0x800E26D8),0x08000000|((clang>>2)&0x03FFFFFF))
+        self.assertEqual([self.context.rom.word(clang+i)for i in(0,4,8,12)],[0x27BDFFD0,0xAFBF0004,0x0C000000|((toggle>>2)&0x03FFFFFF),0])
         for facing in(-1,1):
             for factor in(.5,1.,2.):
                 for action,slot in OWN_ACTIONS.items():
@@ -179,15 +196,25 @@ class FreshCompiledKitTests(unittest.TestCase):
                             center=np.asarray([c.float_at(hit+0x44+i*4)for i in range(3)]);cloud=self.clouds[j]@matrix[:3,:3].T+matrix[:3,3]
                             self.assertLessEqual(float(np.linalg.norm(cloud-center,axis=1).max()),c.float_at(hit+0x24)+1e-4)
                         if tick==on:
-                            victim=0x8100E800
+                            victim=0x8100E800;announcer_calls=[]
+                            def announcer_off(s):
+                                # Exact AV toggle service, no match-state RAM
+                                # fabrication. Actual clang wrapper, contact
+                                # bookkeeping and its four arrays still run.
+                                self.assertEqual(s.r[31],clang+0x10)
+                                self.assertEqual(s.r[4:8],[FP,0,victim,0])
+                                announcer_calls.append(dict(caller=s.r[31]-8,args=s.r[4:8].copy(),supplied_toggle_result=1))
+                                s.r[2]=1
+                            c.traps[toggle]=announcer_off
                             for repeat in range(2):
                                 c.r[4:8]=[FP,0,victim,0];c.write(c.r[29]+0x10,0);c.write(c.r[29]+0x14,0);c.run(0x800E26BC,limit=160000)
+                            self.assertEqual(len(announcer_calls),2)
                             count=len(self.spheres[slot])
                             for index in range(count):
                                 record=FP+0x294+index*0xC4+0x5C
                                 self.assertEqual([c.read(record+i*8)for i in range(4)],[victim,0,0,0]);self.assertTrue(c.read(record+4)&0x80000000)
                             self.assertEqual([c.read(0x801311A0+i*4)for i in range(8)],[0]*count+[0xA1000000+i for i in range(count,8)])
-                            self.rows.append(dict(action=action,facing=facing,Size_factor=factor,actual_nonzero_native_point_API=True,contact_count=count,actual_default_Size_once=self.player.size,actual_shared_group0_victim_record_once_after_two_calls=True,explicit_bookkeeping_API_only_not_live_collision_or_damage=True))
+                            self.rows.append(dict(action=action,facing=facing,Size_factor=factor,actual_nonzero_native_point_API=True,contact_count=count,actual_default_Size_once=self.player.size,actual_shared_group0_victim_record_once_after_two_calls=True,announcer_AV_toggle_boundary=announcer_calls,explicit_bookkeeping_API_only_not_live_collision_or_damage=True))
                     self.assertTrue(all(c.read(FP+0x294+i*0xC4)==0 for i in range(4)))
 
     def test_04_real_constructor_physics_map_and_consumed_jumps(self):

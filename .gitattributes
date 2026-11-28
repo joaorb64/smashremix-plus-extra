@@ -110,3 +110,5 @@ tests/test_drmundo_menus.py text eol=lf
 tests/test_rodman_kit_runtime.py text eol=lf
 tests/test_drmundo_air.py text eol=lf
 tests/test_drmundo_package.py text eol=lf
+scripts/rodman/kit_retry_reconcile.py text eol=lf
+scripts/rodman/finalize_kit_capture_v2.py text eol=lf

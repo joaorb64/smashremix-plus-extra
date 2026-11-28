@@ -1,5 +1,34 @@
 # Rodman validation
 
+November28 fresh62 qualification: capture002521-536271 passes34 distinct
+checks (15data/19native), all15 actual compiled resources/12 owned bindings,
+independently reconstructed processed Main/reqlist/footer,98-fighter native
+10,784-byte motion/menu heaps and boot. ROM
+`d454ae3303866bb9ef74bf5888938e5d5f6f4875d55128ce4b8ec2aec4c64c8e`,
+symbols20b43c8904cfa0e688953ef544cbc9b0971f61b75f093f87821ff243fa69b5ba,
+fighter0x4D, CRC **00060E0C / BC2C1031**. Write-once receipt-only qualification
+e616d672 ran once/PASS1.8s; do not rerun.
+
+The original six-case attempt retains its two counterexamples and four passed
+cases. Only the two remaining cases ran again (PASS857.1s), retaining73 already
+completed first-facing jab observations without resuming CPU memory. At a fresh
+end-frame A press, the actual main returns to Idle and the wrapper reloads
+Idle's interrupt, legitimately starting a new Jab1; the corrected assertion
+proves that full transition rather than incorrectly expecting Idle to persist.
+Contact bookkeeping still runs natively twice; only the precisely witnessed
+announcer-toggle availability query is serviced explicitly. Resource audit
+then passes2.1s and the native heap gate closes the887.4s remainder. No passed
+old bank, four completed new cases, assembly or source export was replayed.
+
+The34 named union preserves all22 predecessor intents, deduplicating only two
+signature data methods. All first/repeat/current/captured62 physical inputs,
+all50 protected predecessor files, full54 backup and45 retry helpers remain
+exact. The original43-helper freeze records two explicit changes: only the
+corrected two test methods, and the ordinary appender-generated SUBZERO->RODMAN
+selection row in Character.asm; all other41 remain RAW exact. No all43-unchanged
+claim or hidden resealing is made. This is offline native/build evidence;
+graphics, collision outcomes, balance and complete gameplay remain manual.
+
 November28 matched62 checkpoint: source57644d54 is installed with five new
 clips and the reviewed physical-kit runtime. Actual first export000838 passes
 all13 Actions/12 native clips, model/ball and allseven prior reexports. Six

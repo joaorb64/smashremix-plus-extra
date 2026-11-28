@@ -9,6 +9,19 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Classic Mundo's original quiet menu acting has reviewed packed previews for
+[victory1](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-1-native.gif),
+[victory2](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-victory-2-native.gif),
+[selected flex](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-selected-native.gif)
+and [loss breath](../artifacts/drmundo/menus-20261127/source-v1/encoded-v1/mundo-menu-lose-native.gif).
+All400 source and400 packed side PNGs, every actual decoded image and22 packed
+front contacts passed review9c81542e. Finite movies last2020ms; the loss loop
+lasts600ms. Finite playback holds its final body with a native NULL callback;
+it does not automatically select Idle. These use fixed comparison staging,
+separate from actual menu screen/camera/GPU/audio behavior. Prospective native
+proofe24c08bc passes12 initializers/1032body observations; matched261 export
+and fresh compiled File/parameter qualification remain pending.
+
 Rodman's original five-clip study now has reviewed packed movies for
 [ground box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-ground-native.gif),
 [air box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-air-native.gif),
@@ -20,8 +33,10 @@ review40e2852d; ten source/native movies cover750/750/320/380/520ms.
 Strict637-quarter geometry passes unchangedTOTAL2, maximum1.246217. These
 animations now form an installed matched62-file candidate with canonical-only
 RAW reproduction. Delayed native jab composition passes the prospectiveV5
-bank, including six neutral joins. Fresh compiled mechanics and world/gameplay
-acceptance remain pending.
+bank, including six neutral joins. Fresh002521 now qualifies34 distinct offline
+checks/15resources/12bindings,10784-byte native heaps and boot (e616d672).
+The four original successful native cases and two corrected remaining cases
+are reconciled explicitly; world/gameplay acceptance remains manual.
 
 Classic Mundo's original quiet boast now has reviewed
 [source](../artifacts/drmundo/taunt-20261127/source-v1/encoded-review-v2/quiet-boast-source.gif)

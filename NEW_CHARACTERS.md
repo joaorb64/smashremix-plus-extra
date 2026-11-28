@@ -280,9 +280,11 @@ may proceed in parallel while heavy programs take turns.
   inputs remain exact; six integrity controls pass with zero skips, and a
   canonical-only actual model/ball/all12-clip export reproduces every62 RAW
   file. Complete prospective nativeV5 passes326body/16queue/24input/6neutral/
-  12jump/20ownership/49display checks. Fresh compiled34-case resource/contact/
-  physics/heap/boot qualification remains pending; earlier15-check ROM applies
-  only to the preceding package. Further A groups/throws/motion/presentation
+  12jump/20ownership/49display checks. Fresh002521 now qualifies34 distinct
+  checks (15data/19native),15resources/12bindings, native10784-byte heap/boot;
+  ROMd454ae33/fighter4D/CRC00060E0C-BC2C1031, receipt e616d672. The original
+  failed two cases and all passed cases remain explicit in the four-plus-two
+  result union. Further A groups/throws/motion/presentation
   remain actionable. Full source/packed movies are linked in the preview index.
 
 ### Zangief

@@ -16,6 +16,26 @@
 
 ## Active handoff
 
+November28,01:02UTC: Rodman targeted remainder23788 CLOSEDPASS887.4s:
+02/03 PASS857.1s, resource2.1s, actual98-fighter10784-byte motion/menu heaps.
+Receipt-only finalizera35 ran ONCE/PASS1.8s, qualificatione616d672:34 distinct
+15data/19native,15resources12bindings, ROMd454ae33/sym20b43c89/fighter4D/
+CRC00060E0C-BC2C1031. All62 four-wayRAW/50protected/54backup/45helpers exact.
+Preserve failed6eeb and explicit four-plus-two union; do not rerun finalizer.
+Worker1 immediately continues Z ownedcrouch and next Cu source/reflection pass.
+Z observer direct CLOSEDPASS6.7s, resultbc3af998/receipt83727b44, all20/archive/
+7proofs/33RAW exact. Canonical float32 identity matches ALL4093 faces; exactly
+six head/neck half-cell ties make q64 round to the adjacent integer. Root
+authorizes only exact canonical identity arithmetic; independent q64 source
+motion/evaluated/grid/skin/floor/hurt/join checks and BOTH2 bounds stay strict.
+Worker1 prepares corrected715 audit freshv2. No source/model/exporter changes.
+Sub UI88 stage63844 CLOSEDPASS34.9s, stage010034-078130, receipt16c7c4ce/
+fourcontrols4a02c2de zero skips;84protected/all54/current87/13helpers exact.
+Canonical87 remains while full35/native98 jobs wait; worker2 prepares fresh120
+support outside freezes. Root Mundo first261 stage25792 is soleheavyjob,
+capture30de687a/readiness302aefbd/frozen95, still no install. Sub fullsource
+badbe/d34b is next; all676source then676packed+55front and native695 remain.
+
 November28,00:54UTC: both workers remain active: worker1 owns Rodman/Zangief
 and prepares the next Cu pass; worker2 owns Sub-Zero presentation. Rodman
 fresh002521 stopped after native01/04/05/06 passed and02/03 failed. The exact
