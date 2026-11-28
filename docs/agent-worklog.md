@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+Godzilla graph successor checkpoint: setup132 V1 failed2.1s after original28
+paired projection passed; the old reader required every alias.next=None.
+NEW reader12961358 validates every parent/child/next/prev against actual setup
+depths and five hidden records, preserving the native policy/source/bank and
+all old guards; coherent reordered graph negative fails. SetupV2 readiness
+a0eb9d7f is unexecuted. NEW loader12 successor15ae5947 freezes30 helpers/351
+physical inputs,12 arrays/24 pairs/1256 samples; actual setup/root-review pins
+both None. Old recipes/failed evidence unchanged, no native loader/display or
+functional acceptance. Worker1 now owns bounded actual alias-copy/display prep.
+
 Dragonite motion readiness9309c875 is source preparation only after actual
 neutral32 fit31e2ece6/root6870176e: original Idle/Walk, ordinary30-entry tree,
 strict578 and complete8 movies still unexecuted. Gyarados distinct female source

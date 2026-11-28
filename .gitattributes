@@ -527,3 +527,21 @@ scripts/gyarados/recover_female_source.py text eol=lf
 scripts/gyarados/render_female_source.py text eol=lf
 scripts/gyarados/prepare_female_fit.py text eol=lf
 docs/dragonite-native-plan.md text eol=lf
+
+# Preserve actual Godzilla constructor history and guarded graph successors.
+scripts/godzilla/probe_alias_bank_native.py text eol=lf
+scripts/godzilla/constructor_fixture.py text eol=lf
+scripts/godzilla/probe_native_constructor.py text eol=lf
+scripts/godzilla/constructor_fixture_v2.py -text whitespace=cr-at-eol
+scripts/godzilla/probe_native_constructor_v2.py -text whitespace=cr-at-eol
+scripts/godzilla/alias_setup.py text eol=lf
+scripts/godzilla/probe_alias_setup.py text eol=lf
+scripts/godzilla/constructor_loader_fixture.py text eol=lf
+scripts/godzilla/probe_constructor_loader.py text eol=lf
+scripts/godzilla/alias_setup_v2.py text eol=lf
+scripts/godzilla/probe_alias_setup_v2.py text eol=lf
+scripts/godzilla/constructor_loader_fixture_v2.py text eol=lf
+scripts/godzilla/probe_constructor_loader_v2.py text eol=lf
+docs/godzilla-alias-setup-study.md text eol=lf
+docs/godzilla-alias-setup-reader-v2.md text eol=lf
+docs/godzilla-constructor-loader-v2.md text eol=lf
