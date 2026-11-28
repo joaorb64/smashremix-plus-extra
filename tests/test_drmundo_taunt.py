@@ -91,7 +91,8 @@ class MundoTauntSourceTests(unittest.TestCase):
         for name in ('main.asm','animation_sources.json'):
             with self.subTest(name=name),duplicate() as stage:
                 path=stage/name;path.write_bytes(path.read_bytes()+b'\n');manifest=rehash(stage)
-                with self.assertRaisesRegex(ValueError,'generated bindings|protected qualified input'):outer_guard(stage,manifest)
+                expected='Actual bindings/integration differ from the exact declared overlay' if name=='animation_sources.json' and manifest.get('own_menu_acting') else 'generated bindings|protected qualified input'
+                with self.assertRaisesRegex(ValueError,expected):outer_guard(stage,manifest)
         with duplicate() as stage:
             path=stage/'source-manifest.json';manifest=json.loads(path.read_text(encoding='utf-8'));manifest['animations']['TAUNT']['report']['duration_ticks']=59
             path.write_bytes(json_bytes(manifest))

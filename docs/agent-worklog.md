@@ -16,20 +16,28 @@
 
 ## Active handoff
 
-November 28, 17:33 UTC: Mundo capture171040-479288 closed with actual public
+November 28, 17:37 UTC: Mundo capture171040-479288 closed with actual public
 wrapper41888 exit1 at17:29:47UTC. Source134 completed1145s: one negative-control
 message mismatch,65 native cases properly await a ROM. The rehashed binding
 edit was rejected by the exact menu-overlay guard; the taunt test expected the
 older guard wording. The bounded assertion correction is unqualified until
-its targeted run. Original capture/logs/V3 readiness2884189e are preserved;
+its targeted run. That exact existing test has now passed33.438s, helper exit0;
+no case was skipped or removed. V4 readiness9af7569f archives all98 helpers,
+with only this assertion changed and all265 physical inputs exact. Original
+capture/logs/V3 readiness2884189e are preserved;
 all98 archived helpers and265 physical inputs were rechecked, with only that
 test edited after job closure. No assembly/ROM was produced.
 
-The sole heavy lease now belongs to Cu real-victim24, detached40896 from
-17:32:44UTC, job `root-hurley-victim-job-v1` under its next-kit scout. Both
-workers continue character-local matched-package adapter drafts; no install
-or new proof pin is allowed before actual gates. Next: Cu victim/binding,
-Mundo targeted assertion check/new98-helper freeze and fresh full public retry.
+Cu real-victim24 passed112.8s and own callback binding12/guards13 passed51.8s,
+both actual helper exit0. Proofs fd857737/4505dab7 verify12/8/0 hit priority,
+once-only native damage queues/logs/stats/stale records, real constructors and
+shared post-status hooks, and zero25-body-TRS error. Root review e0374675
+accepts matched42 preparation; canonical35 and allsource27/native16 payloads
+stay exact. Stock unit victim/source construction/AV services remain explicit;
+no new compiled File, heap, knockback or GPU/live claim. Worker1 may pin these
+actual results and prepare complete42 export; worker2 prepares Mises41/17.
+Next heavy job: fresh full Mundo public retry using V4, followed by the queued
+matched packages/source refinements. Keep the existing single shared lease.
 Gya corrected stride3 seam inventory e64d4f50/proof8bde8240 confirms68 full
 tail wedges/60 positions+normals; even native S8 normals need three23-slot
 batches. Zero-dominant A3 slots each retain24 positive-weight source vertices.
