@@ -44,10 +44,21 @@ failure, not a geometry result. Failed V3 source/proof and helper SHA`d896fe2b`
 are preserved. A separate V4 adapter explicitly updates existing keys or inserts
 missing keys without `REPLACE`, validates the returned key/time and records
 operation counts. It changes no guard target, native clock, join or geometry
-bound and remains unexecuted. V1 native/staging pins remain unset. Actual native
+bound. V4 source authoring now passed30.4 seconds, source`da2a412e` and
+author`ed6d5fc7`. The unchanged full522 audit then passed74.0 seconds,
+proof`9418bdd0`:5742 regions,92 active-hand samples and204 joins, maximum
+TOTAL1.28633/motion1.144016/rigid.00015253/sole1.44677 and zero foot delta.
+All17 original source/native clips and the canonical43-file package remain
+exact. This establishes geometry; the new full316-frame visual review is pending.
+V1 native/staging pins remain unset. Actual native
 body/input/Size/contact/sweep/victim/group, matched51 export and fresh compiled
 qualification follow visual acceptance; live GPU/gameplay remain separate.
 
 Direct fresh V4 author, audit and full-preview commands are in ignored
 `artifacts/zangief/jabs-20261128/VISUAL_V4_READINESS_V1.json`. The original V1
 source, six BINs, numerical proofs and negative movies are immutable evidence.
+The actual-pinned new full-render commands are in
+`source-v4/FULL_MOVIE_READINESS_V1.json`, SHA`5e83a79b`, using the same source,
+packed and timed-encoding helpers. No V4 movie or positive visual review is
+claimed yet; the V2/V3 implementations remain frozen dependencies of the
+executed insertion-only V4 adapter, with their original failures preserved.
