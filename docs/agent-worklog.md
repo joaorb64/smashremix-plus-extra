@@ -16,6 +16,16 @@
 
 ## Active handoff
 
+Gyarados material/neutral-fit preparation checkpoint preserves actual V1
+64-tile packet11af44ad and negative emitted-source seam963cef0a/outer witness
+3fe20841. Neighbor-source paired8+8 RGBV2 readiness573b1e29 remains unexecuted;
+full16 appearance and actual emitted face/ST review must precede any adoption.
+Periodic successor7d02dc0d keeps FULL16_REVIEW=None;327 periodic+288 neighbor
+programs are planned only, not a claimed native seam pass. Neutral33 readiness
+f67cea76 and bounded same-owner localLOD aa0bac59 remain unexecuted; all original
+source5598 faces/62 rig/40 weights/normal-shiny pixels are preserved. No cache,
+constructor, source fit, GPU or functional fighter acceptance is added.
+
 Cu matched42/source27/native16 checkpoint is intentionally UNQUALIFIED:
 actual canonical-only repeatdea03248 passes all42 RAW; original35 backup stays
 complete. Fresh191220 public35 run passed15data/14oldnative and five new native

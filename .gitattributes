@@ -576,3 +576,17 @@ scripts/cu_chulainn/probe_captured_overload_null_v3.py -text whitespace=cr-at-eo
 scripts/cu_chulainn/probe_captured_overload_null_v4.py -text whitespace=cr-at-eol
 scripts/cu_chulainn/probe_captured_overload_null_v5.py text eol=lf
 scripts/cu_chulainn/hurley_captured_audio_v4.py -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve frozen Gyarados material/fit preparation and negative witnesses.
+scripts/gyarados/author_local_cache_lod.py text eol=lf
+scripts/gyarados/prepare_RGB_guard_tiles_v2.py text eol=lf
+scripts/gyarados/preview_RGB_guard_tiles_v2.py text eol=lf
+scripts/gyarados/emit_native_tile_packets_v2.py text eol=lf
+scripts/gyarados/inspect_native_tile_seams_v2.py text eol=lf
+scripts/gyarados/prepare_native_fit.py text eol=lf
+scripts/gyarados/study_boundary_partitions.py text eol=lf
+scripts/gyarados/probe_owner_boundaries.py text eol=lf
+scripts/gyarados/preview_local_cache_lod.py text eol=lf
+scripts/gyarados/emit_periodic_face_passes.py text eol=lf
+scripts/gyarados/inspect_periodic_face_passes.py text eol=lf
+docs/gyarados-emitted-tile-study.md text eol=lf

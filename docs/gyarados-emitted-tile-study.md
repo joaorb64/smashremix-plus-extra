@@ -140,3 +140,30 @@ proposing327 periodic and288 neighbor-filter passes (6943 total), adding7380
 ST bytes with maximum signed10.5 word2327. These are source/UV planning
 measurements; no new packet, cache, complete File, hardware filter or GPU
 acceptance follows. Actual emission and repeated full diagnostics are pending.
+
+New periodic source-face support remains gated on the actual neighbor-source
+RGBV2 outputs, emitted64 packets and a pinned root review of all16 source
+images. It preserves the6328 existing ST records as a byte-exact prefix and
+reuses all CI4/TLUT/filter/alpha/coverage bytes. Whole-triangle integer periods
+plus the measured filter support add327 periodic and288 neighboring passes:
+6943 total,7380 extra ST bytes, maximum signed10.5 word2327. No corner is
+wrapped separately and no position, face, owner or barycentric vertex is added.
+
+The first new numerical draft counted7273 passes by extending both sides of
+the existing tile rectangle; its helper and failure are preserved. Independent
+readback of all30 actual Body packet masks confirms opaque centers x..x+w-1,
+y..y+h-1. Three-point support reaches x-1..x+w,y-1..y+h, so the old upper bound
+already contains that side's one-texel support. Correcting this convention
+reproduces the immutable3551d149 plan without changing any native word or cap.
+The corrected read-only plan passed in.49 seconds. Actual mask readback is
+`d11ca326`; the prior actual outer witness remains `3fe20841`.
+
+An in-memory check using the actual V1 emitted pixels and the proposed periods
+revisits every64 used outer source point in both palettes. Prior full-coverage
+CPU-proxy holes52/128 become0/128; receipt`ab804748`. This is planning against
+V1 alpha masks, not actual RGBV2 emission or hardware acceptance. The new
+inspector also includes actual outer S/T source edges, periodic stitched
+references and first/last draw-order RGB diagnostics. Its actual packet and
+ST work cannot run until the real RGBV2/root-review prerequisites are pinned.
+The frozen neutral33 fit, localLOD draft, source62/40/5598, all earlier RGB and
+negative evidence, cache32/MIN9/engine37 and complete-file cap remain intact.
