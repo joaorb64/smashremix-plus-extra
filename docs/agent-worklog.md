@@ -16,6 +16,33 @@
 
 ## Active handoff
 
+November 28, 09:14 UTC: the coordinator and both existing workers are active.
+Zangief's fresh public scoped build owns the sole heavy lease: PID 26640,
+capture `20261128-091155-578304`, monitor session 81615, logs and actual exit
+receipt under `tilt-source-v2/root-fresh26-job-v1`. The 43-file source and its
+helpers are frozen. Seven data checks passed; thirteen discovery skips await
+captured callbacks, followed by six new native checks. No fresh ROM claim yet.
+Worker 1 owns Rodman/Zangief/Gyarados/Cu; worker 2 owns SubZero/Godzilla/
+Dragonite/Trex/Achilles/Mises. No descendant workers or other heavy job.
+
+Dragonite's labeled 256 texture plan passed in 2.7 seconds and its four-view
+source preview passed in 24.5 seconds. Root reviewed all four images, receipt
+`84f1a240`; original 512 texture, 27-joint rig and 1554 faces remain untouched.
+The candidate has 44 tiles/83168 material bytes; 23571 of 177751 reachable
+original native pixels change, with no alpha changes. Native fit/cache/full
+motion and the complete file cap remain pending; candidate is not adopted.
+Godzilla V5 material-source and shield jobs passed, but actual model export
+failed at joint 1→2's shared-vertex cache. Read-only measurement finds 30 unique
+native wedges against 23 retained slots. The original 600-face source remains
+intact; worker 2 is investigating a supported reload path before any lossy LOD.
+
+Cu's physical and projectile-manager followups are ready, unexecuted, with
+actual source-fit payload guards (72697893 and b646522f). Mises's seven-pose
+source/codec diagnostic passed in 4.6 seconds; worker 2 is inspecting its actual
+results before revising the failed attack study. Next heavy jobs: Cu gates,
+Gyarados texture candidate/views, Achilles movies, Mises crouch audit/views,
+then the ready long SubZero129 and Mundo142 builds. Keep the pool rolling.
+
 November28,09:00UTC: Cu first bounded native probeV2 PASS65.5s,160phase/
 360collision/76display rows; V1 actualmissing syVectorMag3D mapping is preserved.
 Only verified64B resident ROM mapping added; oldB code/runtime bounds unchanged.

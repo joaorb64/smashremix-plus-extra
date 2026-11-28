@@ -420,7 +420,12 @@ may proceed in parallel while heavy programs take turns.
   Z-up front/side review and complete32-joint source-rig reconstruction now pass,
   retaining all600 triangles/original UVs/normals/diffuse. Editable scene846b1624
   and exact source hashes are recorded in [source notes](docs/giant-fighter-source-scout.md).
-  Native donor fitting, giant scale and matched functional first pass remain queued.
+  Native axis fitting and all156 inherited resources now pass integer guards;
+  V5 preserves native STEP semantics at a bounded fractional witness. Actual
+  material-source/shield export passes, while native model export hits a
+  measured shared-vertex cache limit. The original600-face source is intact;
+  [native-fit notes](docs/godzilla-native-fit.md) track the unresolved boundary.
+  Full moving surfaces and a matched functional first pass remain pending.
 
 ### Gyarados
 
@@ -437,8 +442,10 @@ may proceed in parallel while heavy programs take turns.
   no Mega transformation mechanic was requested. No attack animations supplied.
 - Current pass: archive/credits/hash inventory and ordinary-male source
   front/side previews reviewed. [Source notes](docs/giant-fighter-source-scout.md)
-  record the exact files. Native serpentine rig/fit, giant scale and functional
-  first pass remain queued; scale, moves and inputs remain development choices.
+  record the exact files. Original62-joint/40-owner source recovery and all16
+  source/provisional33-body views pass review, retaining all5598 faces. A
+  separate runtime texture/cache candidate is next; native compatibility,
+  giant scale and the functional first pass remain pending.
 
 ### Dragonite
 
@@ -451,9 +458,12 @@ may proceed in parallel while heavy programs take turns.
   Wii U* stage Dragonite assets as the current guide. The model has 1,554
   triangles, a 24-joint skin and its original 512px diffuse. No motion clips
   supplied. Retain the original OBJ/FBX/DAE/SMD set and source texture.
-- Current pass: archive/hash/rig inventory and source previews prepared;
-  [source notes](docs/giant-fighter-source-scout.md) record the DAE scene/units
-  caveat. Native rig/fit, giant scale and functional first pass remain queued.
+- Current pass: all27 source joints,24 weighted owners and1554 faces are
+  recovered and source-reviewed. The measured exact512 material route exceeds
+  the native file cap; a separate labeled256 candidate passes material and
+  four-view source review with pixel changes recorded. It is not adopted.
+  [Native-plan notes](docs/dragonite-native-plan.md) retain the original source
+  and remaining native fit/cache/full-motion gates. Functional first pass pending.
 
 ### T. rex
 

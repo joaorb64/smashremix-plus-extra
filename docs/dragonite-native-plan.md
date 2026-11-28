@@ -53,3 +53,22 @@ That bound applies to this measured masked/global-ST route. A separate
 source-derived lower-resolution runtime texture study is next; its altered
 native pixels require quantified error and front/side/full-motion review.
 The original512 texture, source UVs and editable27-joint reference stay intact.
+
+The separate `plan_runtime_texture256.py` candidate passed in 2.7 seconds.
+It applies a deterministic 2×2 BOX average, then native5551 conversion. Its
+44 tiles (33 CI8, 11 CI4) use 83168 texture/palette bytes and 2343 complete
+triangle passes. The original geometry, UVs and rigid source skin are exact.
+Against 177751 reachable original512 texel centers, 23571 native pixels change
+(13.26%); alpha never changes. Mean RGB5 errors are 0.166/0.174/0.166 and
+maximum errors are 14/14/14. These are explicit source-resolution changes,
+not a claim of exact original pixels.
+
+`preview_runtime_texture256.py` passed in 24.5 seconds and saved a separate
+candidate scene retaining the packed original512 reference. The coordinator
+personally inspected front, side and both quarter images; face, wings,
+antennae, claws and tail remain readable. Color banding on the body and leg
+gradient is recorded. Review receipt `84f1a2400066ac024b3a94d0f2b9a4027bd86fc1967b6d87cc32c8bcc37940f2`
+permits preparing native fit/cache studies only. The candidate is not adopted;
+full native file size, moving surfaces, UV edges, lighting and GPU/gameplay
+review remain pending. Evidence is in `artifacts/dragonite/runtime-texture256-v1`
+and `runtime-texture256-preview-v1`.

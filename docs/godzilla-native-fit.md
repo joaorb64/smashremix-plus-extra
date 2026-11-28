@@ -175,3 +175,26 @@ and the next unchanged shield, material-source and model jobs. This accepts
 the integer inherited-motion bank only. Exact fractional command sampling,
 all600-face surface errors, editable inherited Actions, timed source/packed
 previews, native callbacks, package/build and manual gameplay remain pending.
+
+The fractional09DA witness then exposed a genuine STEP→LINEAR mismatch at
+frame0.75 (rotation error0.2902). Character-local `retarget_step_bank_v5.py`
+preserves finite native16 STEP-only programs, plus closed loops that actually
+reset their initial STEP. Truly interpolated and native32 programs retain
+their existing paths. The witness passed141 quarter samples without changing
+bounds; the full156 bank passed in129.2 seconds, receipt
+`b6d504e1a56f3af3aa3dc1829f51b6de0f355dfd5a85f67c138693253c74da53`.
+All original parameter/action/menu rows, helper programs and File0 remain exact.
+This accepts the bank's integer guards and the bounded fractional witness,
+not full moving surfaces.
+
+Actual V5 material-source export passed in25.3 seconds, preserving the original
+1094 vertices/600 faces,32-joint reference, original UVs and weights. The own
+shield job passed in5.1 seconds over81450 observations. Actual native model
+export then failed at joint1→2: too many shared vertices. No completed model
+or full600-face quarter acceptance is claimed. Read-only cache inventory finds
+36 raw corner keys,30 distinct native wedges and17 positions at that boundary;
+30 still exceeds the23 retained slots available beside the existing9-slot
+scratch minimum. Duplicate elimination alone cannot fix it. The original
+reference remains intact while a supported reload or separately labeled local
+source-derived seam candidate is investigated. Shared cache limits and the
+three protected helper programs remain unchanged.
