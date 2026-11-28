@@ -1,5 +1,10 @@
 # Matched text is validated as exact bytes. Pin only proven LF inputs.
 # Existing CRLF and binary inputs keep their current rules and bytes.
+scripts/rodman/prepare_visual_textures.py text eol=lf
+scripts/rodman/author_visual_study.py text eol=lf
+scripts/rodman/render_visual_study.py text eol=lf
+scripts/rodman/encode_visual_previews.py text eol=lf
+scripts/rodman/export_visual_study.py text eol=lf
 scripts/zangief/audit_tilts.py text eol=lf
 scripts/zangief/measure_tilt_codec.py text eol=lf
 scripts/zangief/refine_tilt_interpolation.py text eol=lf

@@ -9,6 +9,18 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+Rodman's revised original-photo body has new
+[pass](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_pass_ground-three-quarter.gif)
+and [dunk](../artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/rodman_dunk_ground-three-quarter.gif)
+source movies. Root reviewed all35+43 RAW frames and their actual decoded frames
+across four boards. The shoulder/neck correction, original green-haired head,
+white/red uniform and source skin shading are ready for actual packed review.
+Held-ball visibility follows the existing release12/pass and20/dunk markers;
+engine-owned movement and flying projectiles are not drawn. Both movies use the
+60Hz timeline with one ordinary terminal sample and no artificial pause. All13
+Actions/12 clips/current62 inputs remain exact. The actual native model export
+also passes; geometry/sole/contact checks and packed movies precede installation.
+
 Zangief's revised owned crouch has reviewed packed movies for
 [down](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-down-native.gif),
 [wait](../artifacts/zangief/tilts-20261127/crouch-source-v2/encoded-v1/zangief-crouch-wait-native.gif)
@@ -47,8 +59,8 @@ it does not automatically select Idle. These use fixed comparison staging,
 separate from actual menu screen/camera/GPU/audio behavior. Prospective native
 proofe24c08bc passes12 initializers/1032body observations. The matched261 package
 is installed and canonical-only export reproduces every RAW input exactly;
-the standard fresh142 build is running. Compiled File/parameter qualification
-and live screen output remain pending.
+fresh142 compiled File/parameter qualification and live screen output remain
+pending.
 
 Rodman's original five-clip study now has reviewed packed movies for
 [ground box-out](../artifacts/rodman/kit-20261127/source-v3/encoded-v1/rodman-boxout-ground-native.gif),

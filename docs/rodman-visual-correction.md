@@ -76,6 +76,21 @@ archived arcade assets and the shipping N64 version is not established.
 
 ## Next visual pass
 
+The reversible V4 study now passes source authoring/save/readback and actual
+native model export. All13 original Actions/12 clip BINs,26-joint rig, basketball
+and current62 package inputs remain exact. Seventeen texture derivatives retain
+original photographed colors; the skin crops use the original Rodman flesh
+palette to exclude uniform texels. Torso depth, shoulder bridges, head/neck
+seating and shoe volume were corrected after V3 front/side inspection.
+
+Root reviewed all78 pass/dunk source poses and all78 actual decoded GIF frames
+in `artifacts/rodman/visual-correction-20261128/source-v4/encoded-three-quarter-v1/`.
+The source scene is `7d61970b`, author proof `45273ed5`. These are actor/held-ball
+previews; actual physics/projectiles are not rendered. The candidate is still
+uninstalled. Full actual packed movies, all12-clip source/native geometry,
+whole-sole floor and moving shoulder-contact checks are next before any matched
+visual overlay. Earlier failed path attempts and V3 views remain preserved.
+
 Use the inspected white/red body sprites and green-haired Rodman views as the
 reference set for a revised editable 3D candidate. Correct the shoulder joins,
 torso silhouette, limb anatomy, skin shading, head proportions/UV projection,
