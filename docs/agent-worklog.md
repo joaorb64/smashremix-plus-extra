@@ -16,6 +16,35 @@
 
 ## Active handoff
 
+November 28, 15:24 UTC: first fresh Sub129 public run CLOSED exit1, observed
+15:14:28 by detached monitor; capture150932-730783 stopped source discovery
+before append/assembly/ROM. Its legacy specials test still expected54 clips
+despite the five reviewed menu additions. Ran113/skipped73/one failure in
+294.703s; preserve all logs/source95 and old111 snapshots. Worker2 changed only
+that existing test: guarded compact95 branch,59=old54+MENU, all54 native hashes,
+original3/model/source-contact guards retained; same method IDs. Test60159083,
+targeted case PASS6.950s/helper7.2s, readinessb7d8562c archives all111 with only
+this one change. Other110/current95 remain exact. Full fresh public retry is
+next; no partial result reuse or ROM claim.
+
+Sub launch readinessV4fb699cef corrected a stale metadata alias in f029:
+`current95_RAW` had retained expanded-menu/export metadata hashes while
+`actual95_RAW_sha256` was correct. Both historical maps remain saved. Actual
+current/first/repeat payload95 match; each ignored source stage additionally
+contains its separate `report.json` diagnostic. No source/helper/case change
+was made by that metadata correction. The next launch freeze must include
+test60159083 and retain the corrected95 map.
+
+Mises actual native879 CUBIC playback PASS597.7s/all723 vertices, max1.62601;
+physical foot/head guards remain failed separately. New planted24-source and
+constant-channel optimization jobs are ready/unexecuted. Z135 complete source
+frames PASS38.1s; packed135/contact46/encode/full review remain pending. Cu
+victim and existing per-character action-hook probes are ready, not run;
+shared actions cannot use edit_action belowDC, so only the own existing hook
+table route is proposed. Gyarados RGB-correct transparent guard candidate is
+ready; current reviewed256 atlas remains unchanged/unadopted for GPU use.
+Both workers continue light work while the shared lane is serialized.
+
 November 28, 14:57 UTC: both existing workers are live; all heavy launches now
 use the existing lease in hidden detached Windows processes, with per-job
 PID/UTC/argv/helper snapshots and saved stdout/stderr. No scheduler/service.

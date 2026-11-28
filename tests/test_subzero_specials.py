@@ -25,7 +25,19 @@ class SubZeroSpecialDataTests(unittest.TestCase):
         if m.get('own_air_motions'):
             from scripts.subzero.air_stage import outer_guard
             outer_guard(PACKAGE)
-        self.assertEqual(len(m['animations']),54 if m.get('own_taunt') else 53 if m.get('own_air_motions')else 43 if m.get('own_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16 if m.get('own_attacks')else 9);self.assertEqual(hashlib.sha256((PACKAGE/'character.bin').read_bytes()).hexdigest(),BASELINE_MODEL)
+        if m.get('own_original_menus'):
+            from scripts.subzero.menu_contract import outer_guard as menu_guard, MENU
+            view=menu_guard(PACKAGE)
+            previous=view['historical88_manifest']
+            self.assertEqual(m,view['current95_manifest'])
+            self.assertEqual((len(m['files'])+1,len(m['animations']),len(previous['animations'])),(95,59,54))
+            self.assertEqual(set(m['animations']),set(previous['animations'])|set(MENU))
+            self.assertEqual(len(m['special_authoring']['original_native_bytes']),3)
+            for slot in previous['animations']:
+                self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),previous['files']['animations/'+slot+'.bin']['sha256'])
+        else:
+            self.assertEqual(len(m['animations']),54 if m.get('own_taunt') else 53 if m.get('own_air_motions')else 43 if m.get('own_motions')else 36 if m.get('own_dash')else 35 if m.get('own_grabs')else 31 if m.get('own_combat')else 16 if m.get('own_attacks')else 9)
+        self.assertEqual(hashlib.sha256((PACKAGE/'character.bin').read_bytes()).hexdigest(),BASELINE_MODEL)
         for slot,digest in m['special_authoring']['original_native_bytes'].items():self.assertEqual(hashlib.sha256((PACKAGE/'animations'/(slot+'.bin')).read_bytes()).hexdigest(),digest)
         self.assertEqual(m['special_authoring']['retained_zero_user_ids'],[['materials',n]for n in ('IceEye','LinKueiBlue','NinjaBlack','Skin')])
         g=m['special_geometry'];self.assertLessEqual(g['maximum_contact_outside_native'],0);self.assertLessEqual(g['maximum_sole_height_delta_native'],2);self.assertGreaterEqual(g['minimum_body_floor_delta_native'],-2)

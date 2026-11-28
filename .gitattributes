@@ -343,3 +343,4 @@ scripts/zangief/punch_data.py -text whitespace=cr-at-eol
 scripts/zangief/audit_punches.py -text whitespace=cr-at-eol
 scripts/gyarados/prepare_tiled_runtime_textures.py -text whitespace=cr-at-eol
 scripts/gyarados/preview_tiled_runtime_textures.py -text whitespace=cr-at-eol
+tests/test_subzero_specials.py -text whitespace=cr-at-eol
