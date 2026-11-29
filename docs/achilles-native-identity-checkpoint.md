@@ -54,3 +54,24 @@ an explicitly external CSS change; this is held for a final reviewed transition,
 not silently added to old qualification. The new installer remains unexecuted
 while the CSS chat owns shared outputs and package-install timing. Current83,
 canonical repeat86, process6 and fresh public39 acceptance remain pending.
+
+The actual transport install now passes2.2 seconds. Current86, reviewed first86
+and a new canonical-only export/composition reproduce every RAW byte; the
+original83 backup remains exact. Only the four declared old paths change and
+the three identity files are added. The report stays outside the package.
+Canonical export took20.7 seconds and composition.9 seconds. Root repeat review
+is `f235930f`; install review is `a63ba2f6`.
+
+The first process regression failed because its subprocess proxy omitted PIPE;
+that original failure and cleanup evidence are retained. Its recorded test tree
+was closed after checking the unique event fingerprint. Corrected harness V2
+passes all six cases. The final builder V3 also passes six fresh cases in1.7
+seconds; its functions, including step, match V2 exactly, and its only support
+change freezes the newly consumed CSS assembly template. V3 remains distinct
+from the frozen V2. Actual process receipt is `ebe979f3`.
+
+Actual adoption V2 `39857d4b` pins native302, full86 install/repeat and process6.
+The public branch now selects V3. Fresh execution readiness `833ec5ec` freezes
+110 consumed helpers, both new CSS inputs and all39 original case IDs. The
+fresh39/45-resource/43-clip/native98heap/boot result and actual public parent
+exit remain pending. Live gameplay is unverified.

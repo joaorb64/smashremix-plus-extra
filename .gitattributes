@@ -968,3 +968,17 @@ scripts/rodman/crouch75_player_av_v5.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v7.py text eol=lf
 scripts/rodman/probe_crouch_native75_v7.py text eol=lf
 docs/rodman-native-effect-context-v7.md text eol=lf
+
+# Preserve exact matched Achilles86 production checkpoint bytes.
+extra_characters/Achilles/achilles.blend -text
+extra_characters/Achilles/animation_sources.json text eol=lf
+extra_characters/Achilles/main.asm -text whitespace=cr-at-eol
+extra_characters/Achilles/source-manifest.json text eol=lf
+extra_characters/Achilles/AchillesIdentity.asm text eol=lf
+extra_characters/Achilles/animations/IDLE.bin -text
+extra_characters/Achilles/animations/TAUNT.bin -text
+scripts/achilles/identity_build_contract.py text eol=lf
+scripts/achilles/build.py text eol=lf
+scripts/achilles/identity_build_v3.py text eol=lf
+docs/achilles-native-identity-checkpoint.md text eol=lf
+docs/agent-worklog.md text eol=lf

@@ -661,11 +661,24 @@
           ]
         ],
         "duration_ticks": 36
+      },
+      "IDLE": {
+        "action": "ACHILLES_IDLE",
+        "loop": true,
+        "markers": [],
+        "duration_ticks": 120
+      },
+      "TAUNT": {
+        "action": "ACHILLES_TAUNT",
+        "loop": false,
+        "markers": [],
+        "duration_ticks": 60
       }
     },
     "source_game_animations_imported": false,
     "grab_wait": "Native GrabWait has no animation descriptor; holds exact terminal GRAB_PULL, matching the saved GRAB_WAIT study loop",
-    "recovery_and_throw_preview": "Actor-only FK; native victim attachment and world trajectory checked separately, no source game motion supplied"
+    "recovery_and_throw_preview": "Actor-only FK; native victim attachment and world trajectory checked separately, no source game motion supplied",
+    "quiet_identity": "Original120-tick looping guard and finite60-tick salute; inherited ordinary callbacks/flags0, own END events; no game-source animation supplied"
   },
   "authored_source_actions": {
     "ACHILLES_ARTICULATION_CHECK": {
