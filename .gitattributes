@@ -917,3 +917,9 @@ scripts/rodman/crouch75_player_av_v4.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v6.py text eol=lf
 scripts/rodman/probe_crouch_native75_v6.py text eol=lf
 docs/rodman-native-av-remix-route.md text eol=lf
+
+# Preserve reviewed preparation RAW bytes.
+scripts/dragonite/motion_codec_units_v1.py text eol=lf
+scripts/dragonite/diagnose_transported_codec_units_v1.py text eol=lf
+scripts/dragonite/export_source_bind_motion_float32_v1.py text eol=lf
+docs/dragonite-typed-codec-export-preparation.md text eol=lf
