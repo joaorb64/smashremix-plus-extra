@@ -84,8 +84,10 @@ Root and worker reviewed all16 full source/packed RAW and decoded boards plus
 correction preserves all27 Actions and four new/twelve old BINs, and passes
 the unchanged524-quarter geometry gate. The matched42 source candidate is now
 installed with its complete qualified35 predecessor backup and an exact
-canonical-only repeat. Its fresh full35 public build is running; it is not yet
-qualified. Bounded own-ROM transformed contacts, actual
+canonical-only repeat. Fresh20261129-003400-159781 now qualifies all35 distinct
+checks/19resources/16clips, native98 allocation/10784-byte heap and boot with
+actual wrapper exit0. The [current ROM](../artifacts/cu_chulainn/builds/20261129-003400-159781/CuChulainn-signatures.z64)
+uses fighter4D; GPU and gameplay remain manual. Bounded own-ROM transformed contacts, actual
 native hit-group bookkeeping and projectile reflection/ownership checks pass.
 The24 bounded fighter damage cases and12 constructor/binding cases plus13
 guards now pass. The earlier failed public capture remains failed; its results

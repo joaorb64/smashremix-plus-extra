@@ -1,29 +1,36 @@
-# CÃº Chulainn visual redesign and signature kit
+# Cú Chulainn visual redesign and signature kit
 
-## Matched42 checkpoint; fresh35 qualification remains pending
+## Matched42 and fresh35 qualified offline — November29
 
-The actual27-Action/16-native-clip source is installed as a complete42-file
-matched package after full visual/native prospective review. Canonical-only
-repeat20261128-190300-515951 is RAW-exact for all42 inputs, receiptdea03248;
-original complete35 backup remains at `next-kit-scout-20261128/qualified35-backup-v1`.
+Capture20261129-003400-159781 completed all35 distinct checks:15 data and20
+native, retaining every29 predecessor case ID. All six new native methods
+passed in the same fresh run (2640.888s), covering actual19 Files/16 bindings,
+initialization, body/contact, reflector world/owner behavior, projectile
+capabilities/overload and actual victim priority/group/miss behavior. The public
+wrapper's retained handle observed actual exit0 at01:20:46.8496111UTC.
 
-The latest fresh public capture20261128-230543-150918 ended with actual wrapper
-exit1 at23:37:52UTC: its1800-second native-phase limit expired during reflector
-case04. New cases01–03, all15 data cases and14 original native cases passed;
-complete six-method, heap and boot qualification did not finish. All120 consumed
-dependencies,371 inputs and42 package files stayed exact. No surviving native
-child or lease was observed after exit. This capture remains unqualified.
+[Current CuChulainn-signatures.z64](../artifacts/cu_chulainn/builds/20261129-003400-159781/CuChulainn-signatures.z64)
+uses fighter **0x4D**, SHA256
+`911d341493acee1e754dea0b8f9daba4cb1199c537f8eb94f80c24152e9459a2`.
+The65,536,000-byte ROM passes offline boot/CRC0020D010/B5332060 (CIC6103,
+entry80100400). Native allocation scans98 fighters; motion/menu heap10784 bytes.
+Qualification `2d53e06a…` and root review `599702ae…` are saved in the capture.
 
-The reviewed V7 native context separately passes both-facing24/25 overload4
-(`3a1e7060`) and unchanged capability05 (`c78a9c6f`). These do not replace a
-fresh complete35 run. Its exact native RNG/lookup/NULL/event support remains
-unchanged. Builder `fc591c7a` now retains the owned phase process handle for
-bounded Windows tree cleanup and gives this native phase3600 seconds; all
-seven commands, checks, native methods and other timeouts remain unchanged.
-Six isolated lifecycle regression cases pass1.7s, including real owned children,
-an unaffected separate process, exit races and cleanup/report failures. They
-earn no native/build credit. Readiness `75c590c3` shares immutable archives for
-the unchanged119 dependencies and371 inputs; the next public run is pending.
+All120 current/archive/capture helper hashes,371 current/archive consumed inputs,
+and42 current/captured/Git-index package inputs match. The27 editable Actions,
+16 native clips and complete42 package retain canonical-only repeat `dea03248…`
+and the full original35 backup. No emulator was operated. GPU rendering,
+particle rendering and user gameplay remain manual; native receipts explicitly
+bound DObj/status, world/cache and AV services, including zero-capacity particle
+allocators. Shield/further A groups and presentation remain actionable.
+
+The previous230543 attempt remains a failed1800-second phase timeout;191220
+remains a failed capability-context attempt. Neither supplies partial credit to
+this successful fresh run. Builder `fc591c7a…` uses retained owned phase handles,
+bounded Windows tree cleanup and native phase3600s. Its separate six-case
+process regression passed; that regression contributes no native/build cases.
+
+## Earlier unqualified captures and retained diagnosis
 
 Fresh public capture20261128-191220-751914 passed all15 source cases, all14
 old native cases and five of six new native methods. The complete six-method

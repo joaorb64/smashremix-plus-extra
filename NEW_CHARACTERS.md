@@ -380,15 +380,15 @@ may proceed in parallel while heavy programs take turns.
   anatomy/shading refinement is committed at a90c94b:6908tri/246040bytes,
   15 installed checks,17 captured checks,15 resources and exact model/HUD/
   CSS portrait verification pass. See [current evidence](docs/cu-chulainn-validation.md).
-  Hurley/reflection, shield/spear A groups, other
-  presentation and user-run gameplay remain pending.
+  Shield/further A groups, other presentation and user-run gameplay remain pending.
 
   Matched hurley/overhead-spear42 is now reversibly installed with27 editable
   Actions/16 clips and a full original35 backup. Actual installed canonical
   source reproduces every42 RAW byte. Full source/packed review and prospective
-  physical/reflection/victim/binding gates pass. Fresh public35 is running;
-  captured19-resource/constructor and initializer gates have passed, with
-  combat/heap/boot still pending. Two failed capture-reader attempts are saved.
+  physical/reflection/victim/binding gates pass. Fresh capture20261129-003400-159781
+  now qualifies all35 distinct checks (15data/20native), all19 resources/16clips,
+  native98-fighter allocation/10784-byte heap and boot. Actual public exit0;
+  fighter4D, ROM911d3414, CRC0020D010/B5332060. Prior failed attempts remain saved.
   Shield/further A groups, presentation and manual gameplay remain actionable.
 
 ### Achilles
