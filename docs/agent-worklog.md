@@ -1,5 +1,33 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 08:58 UTC
+
+Rodman fullV15 remains the sole heavy job, started07:40:05 UTC. Five completed
+groups total770 actual rows (60+12+476+144+78); crouch482 is running. Runtime
+42080 is CPU-active with no stderr. Do not duplicate the lease or infer1690
+qualification from partial rows. Qualified63 and user Project64 stay untouched.
+
+Both workers refilled: worker1 preferred Stadium source-contract review after
+acquisition/original-view preparation; worker2 Mises presentation-branch merge
+preparation after finishing menu/entry source helpers. No worker heavy jobs.
+
+- Mises selected-ready972ceff9 (34helpers112inputs), four-menu-ready47a9b664
+  (40/114), entry-ready3068b790 (45/116) independently rechecked by root:
+  every current/archive helper and input exact, new16 Python ASTs parse and
+  three docs match. Root review is at
+  `artifacts/mises/root-presentation-source-checkpoint-review-v1/review.json`.
+  These19 new inert files are a source-helper checkpoint, not authored motions
+  or native acceptance. Existing source25/native17/prospective41/current27,
+  tauntd225 and audio originals remain unchanged. Author all source branches
+  before normal41 installation; full strict and visual review remains required.
+- Preferred Stadium/Stadium2 Gyarados/Dragonite four GLBs acquired, original
+  source bytes preserved. Ready0b0eaf23 (3helpers24inputs) holds one root-only
+  original-import/save-readback/16-view job, UNRUN behind Rodman. Static data:
+  701/679 triangles; Gyarados50 joints46 weighted, Dragonite41/30. Conversion
+  loses some original material/texture/additive behavior; low polygon count is
+  not proof of native compatibility. Separate DSM originals retain distinct
+  version provenance. No XY/WiiU source switch or model/native acceptance.
+
 ## Active rolling checkpoint - 2026-11-29 08:26 UTC
 
 Rodman fullV15 is still the sole heavy job (07:40:05 UTC). Completed groups
