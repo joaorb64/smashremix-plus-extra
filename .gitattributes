@@ -871,3 +871,8 @@ scripts/zangief/punch_native_loops_v2.py text eol=lf
 scripts/zangief/punch_native_checks_v2.py text eol=lf
 scripts/zangief/probe_punch_stale_lifecycle_v2.py text eol=lf
 docs/zangief-punch-native-lifecycle.md text eol=lf
+
+# Frozen transported source-to-native ordinary motion bridge.
+scripts/dragonite/motion_bind_native_contract_v1.py text eol=lf
+scripts/dragonite/probe_source_bind_motion_native_v1.py text eol=lf
+docs/dragonite-transported-native-motion-preparation.md text eol=lf
