@@ -923,3 +923,6 @@ scripts/dragonite/motion_codec_units_v1.py text eol=lf
 scripts/dragonite/diagnose_transported_codec_units_v1.py text eol=lf
 scripts/dragonite/export_source_bind_motion_float32_v1.py text eol=lf
 docs/dragonite-typed-codec-export-preparation.md text eol=lf
+
+# Preserve reviewed preparation RAW bytes.
+scripts/achilles/install_identity_v2.py text eol=lf

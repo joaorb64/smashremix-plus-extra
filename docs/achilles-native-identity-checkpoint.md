@@ -40,3 +40,17 @@ paths. It earns only process-lifecycle evidence. Candidate SHA256
 regression helper `c2a87d8c2d3576ae27481464270707243c0d9fbc985590189b74637ad3764f0b`.
 Require an actual pass before selecting this builder in the public branch and
 refreshing the full production freeze.
+
+The first complete86 install attempt failed before any package mutation because
+the shared transactional installer requires an exporter report. The clean86
+package correctly excludes that report. `install_identity_v2.py` prepares a
+separate87-file transport with an exact86 selected file list, validates the
+actual native302/root review, and uses the existing rollback-safe installer.
+The report stays outside the canonical package and the first86/backup83 remain
+immutable. The helper rejects overlapping protected/transport/receipt paths.
+
+The V2 install readiness preserves the old105 archive. Its shared appender has
+an explicitly external CSS change; this is held for a final reviewed transition,
+not silently added to old qualification. The new installer remains unexecuted
+while the CSS chat owns shared outputs and package-install timing. Current83,
+canonical repeat86, process6 and fresh public39 acceptance remain pending.
