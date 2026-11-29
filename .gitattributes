@@ -1361,3 +1361,11 @@ scripts/zangief/probe_ground_boot_plane_v1.py text eol=lf whitespace=-blank-at-e
 scripts/zangief/probe_ground_boot_lower_plane_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/probe_ground_boot_raise_plane_v3.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/probe_ground_boot_raise_plane_v4.py text eol=lf whitespace=-blank-at-eof
+
+# Frozen two-joint static numerical method.
+scripts/mises/menu_group_static_scene_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_scene_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_data_v4.py text eol=lf whitespace=-blank-at-eof
