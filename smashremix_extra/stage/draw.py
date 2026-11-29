@@ -10,10 +10,16 @@ item spawns, ...). Pure inspection; reads stage.bin + header.bin, writes a PNG.
 from __future__ import annotations
 
 import math
+from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFont
 
+from smashremix_extra import cache
 from smashremix_extra.stage import collision, ground
+
+# Cached renders are only reusable while the drawing/decoding code is unchanged.
+_PREVIEW_FINGERPRINT = cache.fingerprint(
+    __file__, collision.__file__, ground.__file__)
 
 # one distinct colour per yakumono group id (1..)
 _GROUP_COLORS = [
@@ -281,12 +287,36 @@ def render(stage_bytes, header_bytes, *, chain_head=None, groupdata_off=0x14,
     return img
 
 
+def _render_png(stage_bytes, header_bytes, **kwargs):
+    """PNG bytes for `render(...)`, served from the build cache when possible."""
+    cacheable = cache.enabled()
+    key = None
+    if cacheable:
+        key = cache.digest(
+            "stage-preview", _PREVIEW_FINGERPRINT, stage_bytes, header_bytes,
+            kwargs.get("chain_head"), kwargs.get("groupdata_off"),
+            kwargs.get("only_group"), kwargs.get("width", 2000),
+            kwargs.get("margin", 90))
+        data = cache.get("stage-preview", key)
+        if data is not None:
+            return data
+
+    buf = BytesIO()
+    render(stage_bytes, header_bytes, **kwargs).save(buf, format="PNG")
+    data = buf.getvalue()
+    if key is not None:
+        cache.put("stage-preview", key, data)
+    return data
+
+
 def render_files(stage_path, header_path, out_path, *,
                  chain_head=None, groupdata_off=0x14, only_group=None):
-    img = render(open(stage_path, "rb").read(), open(header_path, "rb").read(),
-                 chain_head=chain_head, groupdata_off=groupdata_off,
-                 only_group=only_group)
-    img.save(out_path)
+    data = _render_png(open(stage_path, "rb").read(),
+                       open(header_path, "rb").read(),
+                       chain_head=chain_head, groupdata_off=groupdata_off,
+                       only_group=only_group)
+    with open(out_path, "wb") as f:
+        f.write(data)
     return out_path
 
 
@@ -300,13 +330,15 @@ def render_group_set(stage_path, header_path, out_path, *,
     hb = open(header_path, "rb").read()
     kw = dict(chain_head=chain_head, groupdata_off=groupdata_off)
 
-    render(sb, hb, **kw).save(out_path)
+    with open(out_path, "wb") as f:
+        f.write(_render_png(sb, hb, **kw))
     written = [out_path]
 
     stem, ext = os.path.splitext(out_path)
     geo = collision.decode(sb, chain_head)
     for yid in sorted({y for y, *_ in geo.groups}):
         p = f"{stem}_group{yid}{ext}"
-        render(sb, hb, only_group=yid, **kw).save(p)
+        with open(p, "wb") as f:
+            f.write(_render_png(sb, hb, only_group=yid, **kw))
         written.append(p)
     return written

@@ -1,9 +1,32 @@
 import os
+from concurrent.futures import ProcessPoolExecutor
 from typing import Callable, Optional
 
 from SSB import N64, NALE, NALEnum, ReplaceData, SSBtbl, FinishROM, fetch, process
+from smashremix_extra import cache
+from . import vpk0 as _vpk0
 from .vpk0 import compress as vpk0_compress
 from .file_appender import pad_rom_file
+
+# Cached VPK0 output is only reusable while the encoder is unchanged.
+_VPK0_FINGERPRINT = cache.fingerprint(_vpk0.__file__)
+_MAX_COMPRESS_WORKERS = 8
+
+
+def _compress_worker(payload):
+    key, raw = payload
+    return key, vpk0_compress(raw)
+
+
+def _compress_jobs(count: int) -> int:
+    """Number of worker processes to use for a batch of `count` files."""
+    override = os.environ.get("SMASHREMIX_JOBS")
+    if override:
+        try:
+            return max(1, min(count, int(override)))
+        except ValueError:
+            pass
+    return max(1, min(count, os.cpu_count() or 1, _MAX_COMPRESS_WORKERS))
 
 
 # ---------------------------------------------------------------------------
@@ -66,6 +89,7 @@ class ROMInjector:
         self._output_rom = output_rom
         self._modified = 0
         self._added = 0
+        self._pending_compression = []
 
     # ------------------------------------------------------------------
     # Public API
@@ -83,14 +107,17 @@ class ROMInjector:
         """Replace an existing ROM file, optionally VPK0-compressing it first."""
         with open(file_path, "rb") as f:
             raw = f.read()
-        data = vpk0_compress(raw) if compression_level > 0 else raw
         idx = _parse_reqlist(reqlist_path)
 
         entry = self.entries[file_id]
-        entry.data = data
+        entry.data = raw
         entry.idx = idx
         entry.tbl = tbl_offset if tbl_offset != 0x3FFFC else None
         entry.res = res_offset if res_offset != 0x3FFFC else None
+        if compression_level > 0:
+            # Compression is deferred to save() so it can be done in parallel
+            # and served from the build cache.
+            self._pending_compression.append((entry, raw))
         self._modified += 1
 
     def add(
@@ -104,12 +131,13 @@ class ROMInjector:
         """Append a new file to the ROM, optionally VPK0-compressing it first."""
         with open(file_path, "rb") as f:
             raw = f.read()
-        data = vpk0_compress(raw) if compression_level > 0 else raw
         idx = _parse_reqlist(reqlist_path)
 
         tbl = tbl_offset if tbl_offset != 0x3FFFC else None
         res = res_offset if res_offset != 0x3FFFC else None
-        self.entries.append(data, idx, tbl, res)
+        self.entries.append(raw, idx, tbl, res)
+        if compression_level > 0:
+            self._pending_compression.append((self.entries[-1], raw))
         self._added += 1
 
     def _calculate_min_rom_size(self) -> int:
@@ -135,8 +163,64 @@ class ROMInjector:
 
         return min_size
 
+    def _compress_pending(self) -> None:
+        """VPK0-compress every pending file, using the content cache and, for
+        cache misses, a process pool (the pure-Python encoder is CPU-bound)."""
+        if not self._pending_compression:
+            return
+
+        use_cache = cache.enabled()
+        groups = {}  # key -> [raw, entries]
+        unkeyed = []
+        for entry, raw in self._pending_compression:
+            if use_cache:
+                key = cache.digest("vpk0", _VPK0_FINGERPRINT, raw)
+                groups.setdefault(key, [raw, []])[1].append(entry)
+            else:
+                unkeyed.append((entry, raw))
+
+        results = {}
+        misses = []
+        for key, (raw, _entries) in groups.items():
+            cached = cache.get("vpk0", key)
+            if cached is None:
+                misses.append((key, raw))
+            else:
+                results[key] = cached
+
+        if misses:
+            if len(misses) > 1 and _compress_jobs(len(misses)) > 1:
+                try:
+                    with ProcessPoolExecutor(
+                            max_workers=_compress_jobs(len(misses))) as pool:
+                        for key, out in pool.map(_compress_worker, misses):
+                            results[key] = out
+                except Exception:
+                    # A broken/blocked process pool must never break the build.
+                    for key, raw in misses:
+                        if key not in results:
+                            results[key] = vpk0_compress(raw)
+            else:
+                for key, raw in misses:
+                    results[key] = vpk0_compress(raw)
+
+            if use_cache:
+                for key, _raw in misses:
+                    cache.put("vpk0", key, results[key])
+
+        for key, (_raw, entries) in groups.items():
+            data = results[key]
+            for entry in entries:
+                entry.data = data
+        for entry, raw in unkeyed:
+            entry.data = vpk0_compress(raw)
+
+        self._pending_compression.clear()
+
     def save(self, on_progress: Optional[Callable[[str], None]] = None) -> None:
         """Rebuild the file table, recalculate the CRC, and write the ROM."""
+        self._compress_pending()
+
         if on_progress:
             on_progress(
                 f"Injecting {self._modified} modified + {self._added} new files …"

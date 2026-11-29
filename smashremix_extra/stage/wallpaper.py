@@ -15,7 +15,11 @@ import struct
 
 from PIL import Image
 
+from smashremix_extra import cache
+
 WALLPAPER_FIELD = 0x48            # MPGroundData.wallpaper
+
+_WALLPAPER_FINGERPRINT = cache.fingerprint(__file__)
 
 
 def _u16(d, o):
@@ -67,6 +71,15 @@ def _swap_words(row):
 
 def read(header, background, ground_offset):
     """The stage's wallpaper as a PIL RGBA image, or None (none, or not RGBA16)."""
+    key = None
+    if cache.enabled():
+        key = cache.digest("wallpaper", _WALLPAPER_FINGERPRINT,
+                           header, background, ground_offset)
+        cached = cache.get("wallpaper", key)
+        if cached is not None:
+            w, h = struct.unpack_from('>HH', cached, 0)
+            return Image.frombytes('RGBA', (w, h), cached[4:])
+
     lay = _layout(header, background, ground_offset)
     if lay is None:
         return None
@@ -85,6 +98,9 @@ def read(header, background, ground_offset):
                 c = struct.unpack_from('>H', row, 2 * x)[0]
                 r, g, b = (c >> 11) & 31, (c >> 6) & 31, (c >> 1) & 31
                 px[x, yy] = (r << 3 | r >> 2, g << 3 | g >> 2, b << 3 | b >> 2, 255 if c & 1 else 0)
+    if key is not None:
+        cache.put("wallpaper", key,
+                  struct.pack('>HH', w, h) + img.tobytes())
     return img
 
 

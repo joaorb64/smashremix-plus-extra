@@ -22,13 +22,19 @@ Public API:
 
 from __future__ import annotations
 
+import io
 import struct
 import wave
+
+from smashremix_extra import cache
 
 __all__ = [
     "read_wav", "write_wav", "tabledesign", "encode", "wav_to_aifc",
     "decode_aifc", "aifc_to_wav", "convert_dir", "AudioError",
 ]
+
+# Cached .aifc output is only reusable while the encoder is unchanged.
+_ENCODER_FINGERPRINT = cache.fingerprint(__file__)
 
 
 def convert_dir(sounds_dir, rate_for=None):
@@ -77,19 +83,24 @@ class AudioError(Exception):
 # --------------------------------------------------------------------------- #
 def read_wav(path):
     """Read a 16-bit PCM mono WAV. Returns (samples[int], sample_rate)."""
-    with wave.open(str(path), "rb") as w:
+    with open(path, "rb") as stream:
+        return _read_wav(stream, str(path))
+
+
+def _read_wav(stream, label):
+    with wave.open(stream, "rb") as w:
         ch, width, rate, nframes = (
             w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes())
         raw = w.readframes(nframes)
     if width != 2:
         raise AudioError(
-            f"{path}: {width * 8}-bit samples; only 16-bit PCM WAV supported")
+            f"{label}: {width * 8}-bit samples; only 16-bit PCM WAV supported")
     samples = list(struct.unpack(f"<{len(raw) // 2}h", raw))
     if ch == 2:                                   # downmix to mono
         samples = [(samples[i] + samples[i + 1]) // 2
                    for i in range(0, len(samples), 2)]
     elif ch != 1:
-        raise AudioError(f"{path}: {ch} channels; only mono/stereo supported")
+        raise AudioError(f"{label}: {ch} channels; only mono/stereo supported")
     return samples, rate
 
 
@@ -680,13 +691,29 @@ def wav_to_aifc(wav_path, aifc_path, sample_rate=None):
     """Convert a 16-bit PCM WAV to <aifc_path>. If `sample_rate` is given the
     samples are nearest-neighbour resampled to it (and it is written into the
     COMM chunk); otherwise the WAV's own rate is used. Returns the rate used."""
-    samples, wav_rate = read_wav(wav_path)
-    rate = sample_rate or wav_rate
-    if sample_rate and sample_rate != wav_rate:
-        out_n = round(len(samples) * sample_rate / wav_rate)
-        samples = [samples[min(len(samples) - 1, i * wav_rate // sample_rate)]
-                   for i in range(out_n)]
-    data = encode(samples, rate)
+    with open(wav_path, "rb") as f:
+        wav_bytes = f.read()
+
+    key = None
+    data = None
+    if cache.enabled():
+        key = cache.digest("vadpcm", _ENCODER_FINGERPRINT, wav_bytes, sample_rate)
+        cached = cache.get("vadpcm", key)
+        if cached is not None:
+            rate = int.from_bytes(cached[:4], "big")
+            data = cached[4:]
+
+    if data is None:
+        samples, wav_rate = _read_wav(io.BytesIO(wav_bytes), str(wav_path))
+        rate = sample_rate or wav_rate
+        if sample_rate and sample_rate != wav_rate:
+            out_n = round(len(samples) * sample_rate / wav_rate)
+            samples = [samples[min(len(samples) - 1, i * wav_rate // sample_rate)]
+                       for i in range(out_n)]
+        data = encode(samples, rate)
+        if key is not None:
+            cache.put("vadpcm", key, rate.to_bytes(4, "big") + data)
+
     with open(aifc_path, "wb") as f:
         f.write(data)
     return rate

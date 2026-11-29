@@ -36,6 +36,9 @@ The build consists of two parts:
 - Running `character_appender.py` which does all the magic and generates a `smashremix/roms/original_extra.z64`. This is an extension of the `/roms/original.z64` file with extra content. It also prepares the `src/` and `build/` directories
 - Running `patch_extra.bat` which builds the final ROM just like Remix.
 
+### Faster rebuilds
+The appender caches its expensive, deterministic steps (VPK0 compression, VADPCM sound encoding and stage preview renders) in a per-user cache, keyed by the input content. Rebuilds that only touch part of the content reuse those results and are much faster. Run with `SMASHREMIX_NO_CACHE=1` to disable it, or set `SMASHREMIX_CACHE_DIR` to move the cache (default: `~/.cache/smashremix-extra` on Linux, `%LOCALAPPDATA%\smashremix-extra` on Windows). On a cold cache, VPK0 compression runs in parallel; set `SMASHREMIX_JOBS` to limit the worker count.
+
 ## Modding Resources
 - [Modding Wiki](https://joaorb64.github.io/smash64-modding-wiki/)
 - [Moveset Editor](https://github.com/joaorb64/ssb64-moveset-file-editor)
