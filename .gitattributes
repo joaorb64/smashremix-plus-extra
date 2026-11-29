@@ -852,3 +852,11 @@ scripts/rodman/crouch75_player_av_v3.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v5.py text eol=lf
 scripts/rodman/probe_crouch_native75_v5.py text eol=lf
 docs/rodman-native-av-entry.md text eol=lf
+
+# Frozen measured source-bind transport and source-only previews.
+scripts/dragonite/source_bind_transport_x2_v1.py text eol=lf
+scripts/dragonite/sample_source_motion_x2_v4.py text eol=lf
+scripts/dragonite/export_source_bind_motion_x2_v1.py text eol=lf
+scripts/dragonite/render_source_bind_motion_x2_v1.py text eol=lf
+scripts/dragonite/encode_source_bind_motion_x2_v1.py text eol=lf
+docs/dragonite-source-bind-transport-preparation.md text eol=lf
