@@ -672,3 +672,10 @@ scripts/trex/repair_rotary_source_v3.py text eol=lf
 docs/trex-source3-validation.md text eol=lf
 scripts/dragonite/preview_prepost_model_v2.py text eol=lf
 docs/dragonite-paired-neutral-visual-study.md text eol=lf
+
+# Preserve reviewed actual Godzilla Main and current source-preview notes.
+scripts/godzilla/emit_alias_main_v1.py text eol=lf
+scripts/godzilla/probe_actual_main_constructor_v1.py text eol=lf
+docs/godzilla-actual-main-study.md text eol=lf
+docs/godzilla-actual-main-validation.md text eol=lf
+NEW_CHARACTERS.md text eol=lf

@@ -487,8 +487,11 @@ may proceed in parallel while heavy programs take turns.
   all600 original faces, source pixels and native ST data; the original cache
   counterexamples remain recorded. A static156-resource bank adds four true
   NULL render-alias tracks. Actual constructor study passes132 transitions,
-  but the original setup mask omits those four parts; the owned32-part setup
-  adaptation is prepared and unexecuted. The original source remains intact;
+  and the reviewed owned32 setup now passes132 transitions. Native loader12
+  passes24 high/low pairs/1256 samples with original joints bit-exact and aliases
+  NULL. The real emitted Main now passes two constructors/66 hidden transitions
+  without synthetic COMMON/descriptor arrays. Full156 loading, moving drawing,
+  old28 shield compatibility and functional acceptance remain pending. The original source remains intact;
   [native-fit notes](docs/godzilla-native-fit.md) track the remaining loader,
   display, full moving-surface and matched functional first-pass gates.
 
@@ -543,7 +546,8 @@ may proceed in parallel while heavy programs take turns.
   Marketplace — Mech Alpha T-Rex Rideable Prop* is the current model guide.
   It already has two flank guns and a forehead gun. A reversible source study
   adds two shoulder rotary cannons: **five gun mounts total**. Exact placement
-  is a first-pass choice; firing inputs/timing/projectiles remain to be authored.
+  is a first-pass choice; the Idle/finite firing take and shot markers are now
+  authored, while firing inputs/projectiles remain pending.
 - Earlier online candidate:
   [Tyrannosaurus from Dinosaur King (DS)](https://models.spriters-resource.com/ds_dsi/dinoking/asset/329814/).
   Review its appearance before selecting it; the source game's character identity
@@ -561,6 +565,13 @@ may proceed in parallel while heavy programs take turns.
   2-native-unit bound: original35 dominant owners reach20.5043, with additional
   merge delta up to8.14029. Every source weight and measured pose stays saved;
   segmentation/skinning needs further work before native fitting can advance.
+
+  The selected120-tick Idle/96-tick five-gun take now passes866 source quarters,
+  with both original Actions retained and an exact-integer-matrix sign-repaired
+  finite copy. All436 RAW/four movies/fourteen boards are reviewed. This source
+  pass does not close native33 fit: guideSize2.5 makes proposed31 world error
+  exceed2 before quantization. Own fit/scale alternatives remain explicit and
+  uninstalled; [validation and previews](docs/trex-source3-validation.md).
 
 ## How to work this list
 

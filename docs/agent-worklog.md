@@ -1,5 +1,33 @@
 # Character work log
 
+LATEST Nov29,00:14UTC: Godz actualMain emission PASSED2.3s/7bcf2fcc: Main2408/
+char114052/90requests, all113796 source bytes exact+256genuine zeroarrays;
+58oldrequests exactprefix. Pinned only real emission in constructor4418ab9a;
+ready266f0b25 freezes36helpers388inputs (old35/None archived). ActualMain2
+constructors/66hidden transitions PASSED9.4s/b10d0169, no COMMON/DESC/aux fixture
+override. Root13d9483d compares BOTH initial+132pre/post fullsnapshots EXACTLY
+to source setup132 (134graphs). Motion/draw/shield/legacy9/full156/heap/GPU
+still pending; real old six dependencies are mapped, no missing-file masking.
+
+Trex fullfront183.5s/side97.4s and encoder27.6s PASSED:436RAW/434decoded/4GIF/
+14boards. Root0037e9f4 personally viewed all14, verified allhashes/positive
+durations (Idle2000ms, finite1620ms). Source animation accepted for nativefit
+preparation only; yellowmarkers are notprojectiles. Actual guideSize2.5 makes
+proposed31 worlderror2.183261 beforequantization, so source866 doesNOT close
+native33 worldfit. Worker2 prepares explicit ownfit/scale alternatives, no
+source/default edits or2-unit waiver. Original139 staysnegative.
+
+Rodman all213sourcefront+213sourceside pass55.8s/53.2s; packedfront213 passed
+127.2s. Finalpackedside job39160 is currentheavy; then16movies/fullboards.
+Dragonite ledgers preserve allfailures: shared44 alone456496 fails; actual
+typed-pair reader findsreal64-byte stateheader where4192bytesofpointer/data
+were mistakenly copied. V2 ledger3.2s/eaa2dd7a proves shared72header+44states
+259920/headroom2220 (inline64 remains340over). No model/cache/native acceptance
+yet. Worker1 prepares strictly audited V4, old60/184 preserved; rootrunsactual
+export/audit aftercurrentRside. Cu nextfresh35 uses committeda62a8b9/ready
+75c590c3 (120/371), nativebudget3600; no new35qualification yet. Keep2workers
+rolling and1heavy lease; do notstopafterthis pair.
+
 Cu lifecycle fix ADOPTED after actual isolated regression PASSED1.7s: real
 owned Windows venv/native grandchildren all closed, unrelated owned sentinel
 survived and exited normally, success/nonzero/race/cleanup/report failure

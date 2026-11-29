@@ -9,6 +9,17 @@ These GIFs show saved character animation, not emulator footage. Collision,
 projectile behavior, movement physics and live gameplay acceptance are separate
 checks. Renders and GIFs stay in ignored `artifacts` directories.
 
+T. rex now has reviewed [Idle](../artifacts/trex/source-motion-movies-v2/idle-side.gif)
+and [five-gun take](../artifacts/trex/source-motion-movies-v2/five_gun-side.gif),
+with [front firing view](../artifacts/trex/source-motion-movies-v2/five_gun-front.gif).
+All436 RAW frames/four movies/fourteen boards are complete; root inspected
+every board and checked434 decoded frames/timing. The actual866-quarter source
+audit passes, preserving both original Actions,43 bones,35 skin roles and all
+five guns. The new finite copy repairs quaternion signs without changing any
+integer matrix. Markers show authored shot timing only. Native33 world-scale,
+model/animation export, projectiles, GPU and gameplay remain pending; see
+[selected-source validation](trex-source3-validation.md).
+
 Mises's planted book normals have forty reviewed source/packed movies, including
 [second jab](../artifacts/mises/attacks-20261128/normal-refinement-review-v1/timed-source-packed-v1/mises-jab_2-packed-side.gif),
 [high forward tilt](../artifacts/mises/attacks-20261128/normal-refinement-review-v1/timed-source-packed-v1/mises-ftilt_high-packed-side.gif)
