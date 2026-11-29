@@ -47,14 +47,21 @@ Check the real process tree before the next heavy job; never kill other chats.
 
 1. Finish/review Cu fresh35. Preserve actual timeout/descendant evidence if it
    fails; no qualification by partial results. Show current animation previews.
-2. Mises full independent contact is ready112helpers58inputs/66079d99:
+2. **Mises old full contact is HELD**, despite ready112helpers58inputs/66079d99:
    `artifacts/mises/attacks-20261128/normal-contact-independent-full-ready-v1`.
    Source41 exporta5f27c08, full input5c8dc51e and independent smoke4691ef57
-   actually pass. Full42 startups/480 samples/168 surfaces/126 own11 victims is
-   unrun. New V3 receipt validator e1a447ca and review doc are checkpointable;
+   actually pass their recorded fixture scope. New audit e27b24ba confirms
+   pending proc_status isA0C, while both frozen source/captured player services
+   wrongly read/call/clear9D0 animation heap. Source41/27 and allold110/112 stay
+   unchanged. See `docs/mises-native-status-lifecycle-audit.md`. After Rodman
+   service handoff, worker1 must prepare separate corrected Mises successors,
+   fresh input/clock/cold+independent smoke then full contacts, before adoption.
+   Full42 startups/480 samples/168 surfaces/126 own11 victims is unrun. Old
+   V3 receipt validator e1a447ca/review doc remain historical preparation;
    ready36d0143d preserves114/174. Three proposed contract/installer/support
-   copies remain ignored/unapplied, all5pinsNone. Run full112 unchanged, review
-   then adopt explicit transition/pin actual preinstall contact only; guarded41
+   copies remain ignored/unapplied, all5pinsNone. Do not run old112 or adopt
+   old V3 proofs as corrected-lifecycle authority. After actual fresh corrected
+   input/contact review, adopt explicit transition/pin preinstall contact; guarded41
    install/full27 backup, direct canonical-only repeat, actual5pins and fresh
    public29/all19Files17clips/native98 heap/boot/actual parent0. See
    `docs/mises-production41-v3-review.md`; no fabricated full receipt.

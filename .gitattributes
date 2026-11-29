@@ -730,3 +730,4 @@ scripts/godzilla/probe_actual_main_loader156_v1.py text eol=lf
 docs/godzilla-actual-main-loader156-preparation.md text eol=lf
 scripts/dragonite/diagnose_native_bind_v1.py text eol=lf
 docs/dragonite-native-bind-discrepancy.md text eol=lf
+docs/mises-native-status-lifecycle-audit.md text eol=lf
