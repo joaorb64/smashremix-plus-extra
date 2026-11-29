@@ -1208,3 +1208,7 @@ scripts/drmundo/probe_entrance_binding_v2.py text eol=lf
 scripts/giants/inspect_preferred_stadium_glbs_v1.py text eol=lf
 docs/stadium-preferred-source-acquisition-20261129.md text eol=lf
 docs/stadium-preferred-source-contract-20261129.md text eol=lf
+
+# Source-acquisition and Mises entry feasibility research, no runtime adoption.
+docs/mechagodzilla-source-acquisition-v2.md text eol=lf
+docs/mises-entry-native-transport-feasibility-v1.md text eol=lf

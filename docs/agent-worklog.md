@@ -1,5 +1,42 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 09:20 UTC
+
+Rodman fullV15 remains the sole heavy job.770 completed rows, crouch482 still
+running/no stderr/CPU-active. Its existing7200s helper deadline is09:40:05 UTC.
+Root saved a separate immutable770 snapshot; reviewdda5770d is at
+`artifacts/rodman/root-full1690-v15-job-v1/root-completed770-partial-review.json`.
+All137 helpers381 inputs remain exact. Full qualification is false. Await the
+actual helper exit/closed lease, inspect complete counts or preserve failure;
+never promote partial rows or stop the helper just to release its lease.
+
+Exactly worker1 T five-gun native candidate preparation and worker2 Godzilla
+first atomic-breath source preparation are active. Worker2 immediately refilled
+after Mises transport and bounded new Mechagodzilla acquisition. Source/model
+fit acceptance is distinct from either mechanics/source study.
+
+- Mises static entry handoffcb549531/reviewc7dec0f8 preserves current27/41/48
+  and prior45/116. Flags40000001 is only a proposed typed16/TransN transport:
+  neutralTransN then exact25body, reconstruct all26 original source programs.
+  Existing ordinary loader deliberately rejects hidden flags and is unchanged.
+  No executable native fixture/positive exists; entry author3068 then strict482
+  and full16-board review are the next actual steps before a bounded successor.
+  Source-only byte proposalde3b3bdb stays ignored/unexecuted; research doc copied.
+- New Mecha research5e91af31 preserves the old3 blocked routes. Two distinct
+  new Wii361428/PS3Kiryu331419 ZIPs return403; public SketchfabKiryu metadata
+  exists but normal download401 needs credentials. Another cached lead is404.
+  Converter tree51715813 contains no model assets. No archive/skin selection,
+  bypass, ROM download or model substitution. Exact receiptsfd139067/b1ee6e81
+  remain under incoming-v2; provenance doc copied for resumption.
+- Stadium Idle parityb50a7d7e is held on two actual original-view/root literals.
+  Run original-view0b0eaf23 first when a heavy window is available. The two
+  workers' rolling-queue docs remain outside frozen execution subjects.
+
+After the current lease closes, keep short source-author/view jobs moving
+across characters. A/Cu refinements, Mises's four source authors and Stadium's
+original views remain independently actionable even if Rodman needs more work.
+No normal41 install before Mises authors; no75 install without full1690.
+
 ## Active rolling checkpoint - 2026-11-29 09:04 UTC
 
 Rodman fullV15 remains the only heavy job;770 rows completed and crouch482
