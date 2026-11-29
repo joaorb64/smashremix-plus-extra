@@ -1305,3 +1305,13 @@ scripts/zangief/ground_reach_data_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/ground_reach_scene_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/render_ground_reach_packed_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/render_ground_reach_source_v2.py text eol=lf whitespace=-blank-at-eof
+
+# Actual-binding and verified menu hold successors.
+scripts/mises/entry_hold_data_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/entry_hold_scene_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_entry_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_entry_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_entry_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/entrance_study_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/author_entrance_study_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/audit_entrance_study_v2.py text eol=lf whitespace=-blank-at-eof

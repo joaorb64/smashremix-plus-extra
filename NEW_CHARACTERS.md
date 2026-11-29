@@ -278,7 +278,7 @@ may proceed in parallel while heavy programs take turns.
   265 RAW inputs/98 helpers are sealed. Earlier failed captures stay preserved;
   gameplay and GPU review remain manual.
 
-### Dennis Rodman — NBA Hangtime
+### Dennis Rodman â€” NBA Hangtime
 
 - Preserve **NBA Hangtime's Rodman** identity and exaggerated basketball feel.
   Research recognizable dunks, basketball attacks, animation, audio, and taunts.
@@ -380,20 +380,20 @@ may proceed in parallel while heavy programs take turns.
   tested builder already owns its export process; no extra export wrapper is
   required. Current43/17 is still installed.
 
-### Cú Chulainn
+### CÃº Chulainn
 
 - Mythological Irish hero; user spellings included "Cu Chulainn" and
   "Cu Chailainn." Preserve the weapon-rich concept rather than assuming an
   unrelated same-name character.
 - User supplied a ranked 17-option weapon/move table and a **Down B mounted
   chariot charge** concept. Full notes and scores are preserved in
-  [Cú Chulainn's concept notes](docs/cu-chulainn-concept.md).
-- Strongest ranked directions: Gáe Bulg spear launch, bronze hurley swing with
-  sweet spot/reflection, razor shield sweep, and rising Crúadín sword cut.
+  [CÃº Chulainn's concept notes](docs/cu-chulainn-concept.md).
+- Strongest ranked directions: GÃ¡e Bulg spear launch, bronze hurley swing with
+  sweet spot/reflection, razor shield sweep, and rising CrÃºadÃ­n sword cut.
   These rankings do not assign every option to a fixed input.
 - Current pass: original Irish-warrior actor with actual CC0 horse/Run and
-  adapted carriage-part props. Physical NeutralB Gáe Bulg, required mounted DownB
-  and rising Crúadín UpB are installed with12 matched animations. The source/
+  adapted carriage-part props. Physical NeutralB GÃ¡e Bulg, required mounted DownB
+  and rising CrÃºadÃ­n UpB are installed with12 matched animations. The source/
   packed reviews, ten installed checks,14 captured runtime checks,15 resource
   matches and native constructor/boot/CRC checks pass. The separate user-requested
   two-pass blond-warrior redesign is now installed with refreshed portrait/stock;
@@ -519,9 +519,15 @@ may proceed in parallel while heavy programs take turns.
   smoke passes against the final CSS context. Full constructed/contact proof,
   normal41 install/direct repeat and fresh build remain pending; physical27
   stays installed. The separate taunt90 source26 author and full361 geometry
-  audit now pass, preserving all25 old Actions/17 packets; full movies and
-  visual review are pending. Selected120, Wait/Win1/Win2/Lose and entrance90/30
-  source studies remain prepared/unrun. Eight distinct additions
+  audit now pass, preserving all25 old Actions/17 packets. All364 RAW frames,
+  303 decoded frames, four GIFs/eight boards pass root visual reviewe97ac35a.
+  Native arena V3 is partial/failed; actual metadata smoke0e73193e passes
+  two controlled Damage/reset cases plus four corrupt-metadata rejections.
+  Fresh complete native quiet replay remains pending. Selected120's named
+  exact-hold author0ee787ad/source950cafbd and full481 audit721bb699 pass,
+  including both joins and25 held quarters; complete movies remain pending.
+  Wait/Win1/Win2/Lose and guarded entrance90/30 hold successor are prepared.
+  Eight distinct additions
   would give source33/25 packets only after individual strict/full visual proofs
   and an explicit Action-only merge. Quiet native taunt/menu/entry transport
   remains a separate gate; inherited audio is not accepted as Mises speech.
@@ -562,11 +568,11 @@ may proceed in parallel while heavy programs take turns.
 
 - **Giant fighter:** oversized like Giga Bowser. Preserve the recognizable long,
   serpentine body when fitting and animating it.
-- Prefer **Pokémon Stadium / Stadium 2 meshes and textures** if obtainable.
+- Prefer **PokÃ©mon Stadium / Stadium 2 meshes and textures** if obtainable.
   Continue targeted source research or extraction; the checked archive indexes
-  did not list Gyarados. A [Pokédex 3D Pro source candidate](https://models.spriters-resource.com/3ds/pokedex3dpro/asset/337715/)
+  did not list Gyarados. A [PokÃ©dex 3D Pro source candidate](https://models.spriters-resource.com/3ds/pokedex3dpro/asset/337715/)
   is recorded separately, with its actual game provenance.
-- **Supplied guidance (November 27):** use the user's *Pokémon X/Y* 3DS assets
+- **Supplied guidance (November 27):** use the user's *PokÃ©mon X/Y* 3DS assets
   as the current guide; missing Stadium assets do not block this source work.
   Ordinary male/female models each have 5,598 triangles/40 deform joints; Mega
   is separate at 9,432 triangles/51 joints. Normal/shiny textures are preserved;
@@ -587,14 +593,19 @@ may proceed in parallel while heavy programs take turns.
   original views are reviewed. The145-frame two-species DSM-versus-GLB Idle
   measurement reports close skeletal residuals and omitted GLB eye changes;
   native mapping/texture playback/source selection remain open. No source switch.
+  Actual seven-motion683-frame source replay44231262 now retains eye changes
+  and all46 owners/50 refs. Full2070 directed owner-pair measurement6d177683
+  finds37 exact draw-owner classes: nine literal reductions, at least four
+  further nonliteral reductions needed for33. This source-space measurement
+  does not establish native fitting, reference removability or texture playback.
   See [source contracts](docs/stadium-preferred-source-contract-20261129.md).
 
 ### Dragonite
 
 - **Giant fighter:** oversized like Giga Bowser.
-- Prefer **Pokémon Stadium / Stadium 2 meshes and textures** if obtainable.
+- Prefer **PokÃ©mon Stadium / Stadium 2 meshes and textures** if obtainable.
   Continue targeted source research or extraction; the checked archive indexes
-  did not list Dragonite. An [N64 Pokémon Snap source candidate](https://models.spriters-resource.com/nintendo_64/pokemonsnap/asset/287730/)
+  did not list Dragonite. An [N64 PokÃ©mon Snap source candidate](https://models.spriters-resource.com/nintendo_64/pokemonsnap/asset/287730/)
   is recorded separately, with its actual game provenance.
 - **Supplied guidance (November 27):** use the user's *Super Smash Bros. for
   Wii U* stage Dragonite assets as the current guide. The model has 1,554
@@ -628,7 +639,12 @@ may proceed in parallel while heavy programs take turns.
   TOTAL1.525224/motion1.002269; it is one pose, not source Idle or full motion.
   A fresh full578 two-leaf translation forecast passes, but its actual integer
   LINEAR packet trial fails41 fractional samples (maximum2.576276); all integer
-  samples pass. Native promotion remains blocked by that encoding counterexample.
+  samples pass. A distinct clock4 packetffd4c730 passes all578 numerical
+  rows at maxTOTAL1.974465. Its encoded root RAW clock is4*t; the original
+  source60Hz clock remains unchanged. All four nine-row native high/low
+  quarter-speed1 and ordinary-update-speed4 prefixes pass, but complete578,
+  Walk loops, actual outer gameplay rate and functional binding remain unproved.
+  The original integer LINEAR counterexample remains preserved.
   Preferred
   Stadium/Stadium2 candidates are acquired (679 triangles,41 joints/30 weighted)
   with all16 original views reviewed and the145-frame two-species DSM carrier
@@ -642,7 +658,7 @@ may proceed in parallel while heavy programs take turns.
 - **Giant fighter:** oversized like Giga Bowser; the user's concept is simply
   **"just a badass T rex"**, without a specified franchise or named dinosaur.
 - **Multiple guns are required.** The user's supplied *Xbox 360 Avatar
-  Marketplace — Mech Alpha T-Rex Rideable Prop* is the current model guide.
+  Marketplace â€” Mech Alpha T-Rex Rideable Prop* is the current model guide.
   It already has two flank guns and a forehead gun. A reversible source study
   adds two shoulder rotary cannons: **five gun mounts total**. Exact placement
   is a first-pass choice; the Idle/finite firing take and shot markers are now
