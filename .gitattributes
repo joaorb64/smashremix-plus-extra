@@ -1049,3 +1049,8 @@ scripts/zangief/punch_build_v2.py text eol=lf
 scripts/zangief/verify_punch_build_v2.py text eol=lf
 docs/zangief-final-css-lifecycle-production.md text eol=lf
 scripts/unittest_case_inventory.py text eol=lf
+
+# Frozen Achilles complete discovery and metadata-only replay.
+scripts/achilles/identity_build_v6.py text eol=lf
+scripts/achilles/reconcile_identity_metadata_v1.py text eol=lf
+docs/achilles-complete46-metadata.md text eol=lf
