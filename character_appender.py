@@ -17,6 +17,7 @@ from smashremix_extra.smashremix.charenvcolor import (
 )
 from smashremix_extra.smashremix.pokemonannouncer import restore_native_throw_damage
 from smashremix_extra.smashremix.characterselect import patch_preview_file
+from smashremix_extra.smashremix.sram import write_sram_layout
 from smashremix_extra.smashremix.preview_resources import align_sandbag_model_definition
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
@@ -1732,6 +1733,8 @@ def main(args):
     write_bio_overflow_asm(ca.char_proc.bio_overflow_names)
     ca.inject_files_in_rom()
     ca.edit_src_files()
+    write_sram_layout(Path("src"), ca.char_folders, getattr(args, "sram_profile", "legacy32"),
+                      Path("build") / "sram-layout.json")
 
 
 if __name__ == "__main__":
@@ -1748,5 +1751,7 @@ if __name__ == "__main__":
         nargs="?",
         help="Build with only a single stage (and its variants) added, no characters. Intended for faster stage development."
     )
+    parser.add_argument("--sram-profile", choices=("legacy32", "banked96"), default="legacy32",
+                        help="Explicit save ABI; banked96 creates a separate SRAM96 candidate namespace.")
     args = parser.parse_args()
     main(args)

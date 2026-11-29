@@ -174,6 +174,10 @@ class Mips:
             elif fn == 39: r[rd] = ~(r[rs] | r[rt])
             elif fn == 42: r[rd] = int(signed(r[rs]) < signed(r[rt]))
             elif fn == 43: r[rd] = int(r[rs] < r[rt])
+            # Menu.export_ uses DADDU rd,zero,rs as a register move. Its
+            # low word is exact in this 32-bit fixture; general 64-bit DADDU
+            # remains unsupported rather than discarding an addition carry.
+            elif fn == 45 and (rs == 0 or rt == 0): r[rd] = r[rs] | r[rt]
             else: raise AssertionError(f"Unsupported SPECIAL {ins:#010x} at {pc:#x}")
         elif op in (8, 9): r[rt] = r[rs] + signed(imm, 16)
         elif op == 10: r[rt] = int(signed(r[rs]) < signed(imm, 16))

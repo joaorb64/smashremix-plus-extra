@@ -39,6 +39,41 @@ ROM DMA, the VPK decoder, particle registration and graphics construction are
 explicit fixture boundaries. These checks do not establish rendered gameplay
 or emulator/hardware acceptance.
 
-The all-28 save layout also exceeds the old 32 KiB SRAM capacity. That finding
-and its banked-save integration are coordinated separately; a CSS-only legacy
-save candidate is not the final deliverable. Existing user saves are preserved.
+The all-28 save layout ends at `0xA020`, beyond the old 32 KiB capacity. The final
+candidate uses the coordinated banked96 implementation from `3c4b31e`, selected
+with `character_appender.py --sram-profile banked96`. It retains every record,
+splits transfers at each 32 KiB boundary, initializes Bonus3, identifies the
+roster/layout and refuses writes to incompatible nonblank storage. Old saves
+are not migrated or reset. Legacy32 remains the explicit default for compatible
+scoped work; the all-28 delivery must select banked96.
+
+The exact final ROM is preserved in
+`artifacts/full-roster-stability-20261129-r2/EXTRA28-SRAM96.z64`, SHA256
+`d602190fa083daf571817bfcdc41db0c802358ce48ed2a07d9a943c04e5bba85`.
+All 59 combined controls pass with zero skips: 33 CSS/generation controls,
+14 TagTeam controls, four save-generation controls and eight compiled save
+controls. The cold story sweep covers all 123 concrete fighter IDs, checking
+every declared primary/submotion and model root. The preview sweep includes
+all 124 renderable IDs. Native variants with no primary motion use their
+declared submotion. The test CPU supports the low word of DADDU register moves
+used by Menu.export_; general 64-bit additions still fail closed.
+
+Compiling legacy32 after integration gives byte-exact parity with the preceding
+CSS candidate (`cc7bba0d...`). All 5,160 tracked character/stage inputs remain
+unchanged during the clean build, and InputDelay is canonical. The first failed
+fixture logs and the corrected 59-pass log are retained separately.
+
+Live backend checks found that installed Project64 3.0.1 routes SRAM writes only
+through physical `0x08010000`; its bank mapper alone does not establish 96 KiB
+support. An isolated official portable Project64 Dev4.0.0-6807-777fbdf routes all
+three banks. It created a separate save through logical `0xA014` (40,980 bytes),
+with the correct version/layout header and nonzero second-bank data, and reloaded
+it. The original install and older user saves are preserved. Interpreter mode
+has displayed the title and attract demo. Recompiler compatibility is recorded
+separately in local evidence; no gameplay acceptance is inferred from booting.
+
+On EverDrive-64 PRO, select the 96 KiB SRAM profile and Start Game/STD. The
+manufacturer documents the profile and warns that IGM occupies the Expansion
+Pak required by this ROM. Automatic Pro parsing of the legacy ED40 header and
+an actual Pro save roundtrip have not been verified. The user's story and
+simultaneous-controller gameplay trials remain pending.

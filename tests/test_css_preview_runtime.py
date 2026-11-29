@@ -514,8 +514,8 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                     self.assertEqual(q.r[13],0x80280000)
 
     def test_21_compiled_model_dependency_closures_fit_actual_malloc_budgets(self):
-        from SSB import N64,SSBtbl
-        table=SSBtbl.fromROM(N64(self.rom.data))
+        from tests.css_native_files import compiled_file_table
+        table=compiled_file_table(self.rom)
         for fighter in range(125):
             if fighter==28:continue
             with self.subTest(fighter=fighter):
@@ -625,12 +625,19 @@ class CssPreviewRuntimeTests(unittest.TestCase):
 
     def test_27_native_story_fallback_publishes_complete_moveset_and_model_roots(self):
         from tests.css_native_files import NativePreviewFiles
-        for char in(2,79,104):
+        for char in range(125):
+            if char in(27,28):continue # Random resolves before a match; NONE has no actor.
             with self.subTest(char=char):
                 f=NativePreviewFiles(self.rom,self.labels,0x34);q=f.cpu
                 self.assertNotEqual(f.load(char,0),0)
                 data=q.read(0x80116E10+char*4)
-                for field in(0x2C,0x34):self.assertNotEqual(q.read(q.read(data+field)),0)
+                # Native metal/polygon variants can declare no primary motion
+                # file. Require every declared main/submotion and model root.
+                for file_field,cell_field in((4,0x2C),(8,0x30),(12,0x34)):
+                    if q.read(data+file_field):
+                        cell=q.read(data+cell_field)
+                        self.assertNotEqual(cell,0)
+                        self.assertNotEqual(q.read(cell),0)
                 self.assertEqual(q.read(self.address('alt_req_list')),0)
                 self.assertEqual(q.read(self.address('alt_malloc_size')),0)
                 self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0)

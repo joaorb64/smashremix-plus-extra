@@ -137,9 +137,13 @@ class Sram96RuntimeTests(unittest.TestCase):
         self.call(c,0x80002DA4,0,BUFFER+0x1000,0x5EC)
         self.assertEqual(self.bytes(c,BUFFER+0x1000,0x5EC),native)
         self.assertEqual(self.call(c,'SRAM.check_compatible_'),1)
-        # A separate cold initialization is interrupted after one REAL block.
+        # Interrupt after the first nonzero REAL payload, before identity.
+        # Initial score blocks are zero; writing only those leaves genuinely
+        # blank storage, which is intentionally safe to initialize again.
+        first_nonblank=next(i+1 for i,write in enumerate(writes[:-1])
+                            if any(b.data[write[2]:write[2]+write[4]]))
         interrupted,device=self.fixture();self.authorize(interrupted,device);device.calls.clear()
-        device.interrupt_after_writes=1
+        device.interrupt_after_writes=first_nonblank
         with self.assertRaises(InterruptedInitialization):self.call(interrupted,'SRAM.initialize_')
         partial=bytes(device.data);self.assertEqual(partial[0x5F0:0x600],bytes(16))
         self.assertTrue(any(partial))

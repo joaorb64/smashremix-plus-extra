@@ -8,6 +8,26 @@ from SSB import N64,SSBtbl,VPK,fetch,NALE,NALEnum
 from tests.blitz_mips import Mips
 
 
+def compiled_file_table(rom):
+    """Use the matching compiled native table metadata for the opt-in ED40 ROM.
+
+    SSB's normal revision autodetection remains unchanged. Only this explicit
+    full-roster test inventory accepts the separately identified SRAM96 image.
+    """
+    image = N64(rom.data)
+    if rom.data[0x3F] == 0:
+        return SSBtbl.fromROM(image)
+    if not (rom.data[:4] == bytes.fromhex('80371240') and
+            rom.data[0x20:0x34].rstrip(b' ') == b'REMIX EXTRA SRAM96' and
+            rom.data[0x3C:0x40] == b'EDE\x40'):
+        raise ValueError('Unknown File inventory ROM identity')
+    start = fetch(image, NALE[0][1][0])
+    count = image.getASMvalue(*NALEnum[0])
+    if not (0 < count < 0x10000 and 0 < start < len(rom.data) - (count + 1) * 12):
+        raise ValueError('Invalid compiled File table extent')
+    return SSBtbl.fromROM(image, pos=start, num=count)
+
+
 class NativePreviewFiles:
     def __init__(self,rom,labels,screen=0x10):
         self.rom,self.labels=rom,labels
@@ -28,7 +48,7 @@ class NativePreviewFiles:
                 cell=q.read(data+field)
                 if cell:q.write(cell,0)
         for off,value in[(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
-        image=N64(rom.data);self.table=SSBtbl.fromROM(image)
+        image=N64(rom.data);self.table=compiled_file_table(rom)
         self.table_start=fetch(image,NALE[0][1][0])
         self.table_count=image.getASMvalue(*NALEnum[0])
         self.data_start=self.table_start+(self.table_count+1)*12
