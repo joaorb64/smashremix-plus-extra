@@ -991,3 +991,11 @@ docs/mises-final-css-production41.md text eol=lf
 # Preserve reviewed rolling character successor RAW bytes.
 scripts/trex/balance_native_static_grid_v1.py text eol=lf
 docs/trex-native33-balanced-grid-study.md text eol=lf
+
+# Preserve reviewed rolling character successor RAW bytes.
+scripts/rodman/crouch_av_service_v8.py text eol=lf
+scripts/rodman/crouch_native_player_av_v8.py text eol=lf
+scripts/rodman/crouch75_player_av_v6.py text eol=lf whitespace=-blank-at-eof
+scripts/rodman/probe_crouch_entry20_v8.py text eol=lf
+scripts/rodman/probe_crouch_native75_v8.py text eol=lf
+docs/rodman-native-effect-four-word-context-v8.md text eol=lf
