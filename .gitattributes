@@ -717,3 +717,10 @@ docs/godzilla-actual-main-loader12-preparation.md text eol=lf
 scripts/trex/native33_selected.py text eol=lf
 scripts/trex/prepare_selected_native33.py text eol=lf
 docs/trex-selected-native33-preparation.md text eol=lf
+
+# Preserve frozen source29 Rodman matched75 preparation bytes.
+scripts/rodman/crouch_contract.py text eol=lf
+scripts/rodman/crouch_moves.py text eol=lf
+scripts/rodman/export_crouch_kit.py text eol=lf
+scripts/rodman/stage_crouch_kit.py text eol=lf
+docs/rodman-source29-matched75.md text eol=lf
