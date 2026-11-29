@@ -1,6 +1,6 @@
 # Character work log
 
-## Active rolling handoff — November29,00:40UTC
+## Active rolling handoff — November29,00:46UTC
 
 Keep this run going through successive passes. Exactly two workers; root owns
 shared edits, commits and the single heavy lease. Refill immediately. No new
@@ -24,14 +24,17 @@ Check the real process tree before the next heavy job; never kill other chats.
   All852RAW/16GIF/518decoded/32complete boards root-reviewed4716f031; native
   playback/contact/compiled gates pending. Current63 stays unchanged; source25/
   native16/export and old69 readiness remain immutable. No worker heavy/install.
-- **Worker2 owns T. rex selected native33 fit preparation**, source3e730a72d/
+- **Worker2 now owns Dragonite native surface discrepancy diagnosis.** T. rex
+  selected native33 preparation is frozen9292e5fc,25helpers39inputs, new3 paths
+  read-only reviewed by root. Preferred1200s WORLD100_SIZE025 job is ready after
+  higher-priority heavy jobs; two explicit alternatives remain distinct.
+  Source3e730a72d/
   author21abae94/strict866 audit8c2c17f5. All436RAW/434decoded/4GIF/14boards root
   review0037e9f4 passes source animation only. Original31 merge at guideSize2.5
   gives2.183261 world error before quantization; not native acceptance. Prepare
   own WORLD100/Size.25 preferred plus alternatives; retain animated mounts/spins,
   merge terminal toe/finger pairs, run full866+Float32/int16/codec/world2 later.
-  Original139/31 and all source Actions/pixels stay intact. After handoff, refill
-  worker2 with Dragonite's actual native surface discrepancy diagnosis.
+  Original139/31 and all source Actions/pixels stay intact. No fit job ran.
 
 ## Next heavy jobs and concrete gates
 
@@ -77,7 +80,12 @@ Check the real process tree before the next heavy job; never kill other chats.
    b10d0169 PASS; root13d9483d compares all134wholegraphs exactly to setup132.
    Six real dependencies/90reqs/char114052+Main2408, genuine COMMON/electric
    tables. Source setup7ec14c59 and loader12 038913f9/1256 paired samples pass.
-   ActualMain loader/player/movingdraw bridge still pending. Old frozen drawV2
+   ActualMain loader12 bridge is now preparedf6c13047/43helpers369inputs; its
+   original native install tail and complete1256-tick loop remain AST-exact.
+   Actual90request/sixresource context/graph checks pass read-only. It needs
+   final shared generated-context snapshot after Cu closes, then fresh native
+   execution; actualMain player acceptance remainsNone. See
+   `docs/godzilla-actual-main-loader12-preparation.md`. Old frozen drawV2
    3a7f9b1d and full156 c1a8e5a0 ready0ee4246e (624ctors/29884samples, ~5h) are
    unrun and require final context freeze, not synthetic proof of actualMain.
    Then matched functional package/shield/98heap/boot. No GPU/manual acceptance.

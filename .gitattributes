@@ -709,3 +709,11 @@ docs/dragonite-actual-v4-validation.md text eol=lf
 docs/agent-worklog.md text eol=lf
 docs/agent-worklog-history.md text eol=lf whitespace=-blank-at-eof
 CHARACTER_PRIORITIES.md text eol=lf
+
+# Preserve selected T. rex fit and real Main loader preparation bytes.
+scripts/godzilla/actual_main_loader_fixture_v1.py text eol=lf
+scripts/godzilla/probe_actual_main_loader12_v1.py text eol=lf
+docs/godzilla-actual-main-loader12-preparation.md text eol=lf
+scripts/trex/native33_selected.py text eol=lf
+scripts/trex/prepare_selected_native33.py text eol=lf
+docs/trex-selected-native33-preparation.md text eol=lf
