@@ -822,3 +822,20 @@ scripts/rodman/probe_crouch_native75_v4.py text eol=lf
 
 scripts/dragonite/motion_x2_support_v3.py text eol=lf
 scripts/dragonite/sample_source_motion_x2_v3.py text eol=lf
+
+# Frozen complete75 production and actual-Main moving successors.
+scripts/rodman/crouch75_contract.py text eol=lf
+scripts/rodman/crouch75_compiled.py text eol=lf
+scripts/rodman/crouch75_checks.py text eol=lf
+scripts/rodman/crouch75_pipeline.py text eol=lf
+scripts/rodman/install_crouch75.py text eol=lf
+scripts/rodman/crouch75_build.py text eol=lf
+scripts/rodman/crouch75_build_support.py text eol=lf
+scripts/rodman/crouch75_public_adapters.py text eol=lf
+scripts/rodman/crouch75_heap.py text eol=lf
+scripts/rodman/crouch75_tests_v2.py text eol=lf
+scripts/rodman/crouch75_smoke_v2.py text eol=lf
+docs/rodman-crouch75-production.md text eol=lf
+scripts/godzilla/probe_actual_main_moving_draw_v1.py text eol=lf
+docs/godzilla-actual-main-moving-draw-preparation.md text eol=lf
+scripts/dragonite/diagnose_source_bind_v1.py text eol=lf
