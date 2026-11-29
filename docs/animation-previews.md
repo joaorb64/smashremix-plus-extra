@@ -1,5 +1,28 @@
 # Animation previews
 
+Achilles's ground-motion study has full reviewed
+[walk, side](../artifacts/achilles/ground-study-source-v1/encoded-v1/packed-ground_walk_middle-side.gif)
+and [run, front](../artifacts/achilles/ground-study-source-v1/encoded-v1/packed-ground_run-front.gif)
+movies. Strict geometry passes, but all96 boards reveal weak stride, overlapping
+feet and upright run/dash acting. This pass is rejected for promotion. A fresh
+supported-stride/body-pelvis refinement is prepared, not yet authored.
+
+Cú Chulainn's unbound shield studies have complete
+[compact](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-compact-timing2-study-native.gif)
+and [wide](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-wide-timing2-study-native.gif)
+packed movies. All648 RAW frames/eight movies/16 boards are reviewed. Source/
+packed continuity and equipment pass; body anticipation and weight transfer
+need refinement before binding. The72/88-tick timings remain study proposals.
+
+Dragonite's corrected source-only motion is available as
+[Idle front](../artifacts/dragonite/motion-x2-source-only-movies-v1/idle-source-front.gif),
+[Idle side](../artifacts/dragonite/motion-x2-source-only-movies-v1/idle-source-side.gif),
+[Walk front](../artifacts/dragonite/motion-x2-source-only-movies-v1/walk-source-front.gif)
+and [Walk side](../artifacts/dragonite/motion-x2-source-only-movies-v1/walk-source-side.gif).
+All12 full boards are reviewed. These show the preserved WiiU-source actor;
+native motion transport still fails world2. A separate constant Idle0 native
+diagnostic passes one pose only and is not the source Idle movie.
+
 Rodman's source29 crouch and low-hand down tilt have all852 raw frames and32
 complete source/packed front/side boards reviewed. The
 [packed side down tilt](../artifacts/rodman/crouch-motion-20261128/source29-v2/encoded-v1/rodman_down_tilt_crouch_own_v1-packed-side.gif)
@@ -70,8 +93,9 @@ Root reviewed all14 full boards:728 RAW labels and527 actual decoded frames,
 with all83 prior package files preserved. The722-quarter source/native geometry
 audit passes. The loop has no duplicate EOF; finite samples have no added pause.
 The matched43-clip export and complete86-file composition now pass, preserving
-all79 protected inputs and41 old clips. These motions are accepted for native
-integration, not yet installed. Packed
+all79 protected inputs and41 old clips. They are installed and reproduced by
+canonical export; fresh20261129-051922-939092 qualifies46 distinct checks and
+native98-fighter animation allocation/boot with observed public exit0. Packed
 colors are unlit nearest-sample approximations; GPU lighting remains unverified.
 
 Cú Chulainn's revised bronze hurley now has complete reviewed packed

@@ -32,6 +32,8 @@ Root cause/fix remains unconfirmed; no app/account/config/service changes.
 Main priority/new-character queue prose is reconciled to the actual positive,
 negative, prepared and pending results; rolling queue docs are excluded from
 the workers' frozen execution subjects. No source/runtime gate is changed.
+Preview index now links full Achilles ground/Cu shield/Dragonite source movies
+with their actual review limits and corrects Achilles86's installed status.
 
 ## Active rolling checkpoint - 2026-11-29 08:54 UTC
 
