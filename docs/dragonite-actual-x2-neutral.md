@@ -48,3 +48,17 @@ Float64 sampling is ready at `motion-x2-source578-ready-v3/readiness.json`,
 91helpers250inputs, SHA256
 `d7b9e199af4c0c33b0e638f9ce281dbdf87a672ac2f5dd5ca3cd53f934727750`.
 No source578 or native moving-pose positive is inferred from authoring.
+
+The actual source578 samplerV3 failed36.6s with full data retained, receipt
+`motion-x2-source578-v2/source578.json` SHA256
+`9518d697e48635e69f73bbd097ebbdac182b8aff0cb4301ae2223044ef51070e`.
+All578 rigid comparisons fail338.378, while sole/plant/floor and both loops
+pass. This is not accepted source motion. A subsequent read-only16s scene
+witness `source-bind-witness-v1/source-bind-witness.json`, SHA256
+`caa36b9b196b5dae78d2c993730f7747d50243ab0b2ae65df88ee430f21c11de`,
+proves all785 one-hot owners and seven freshly opened samples match exactly.
+Using the actual Blender rest bind gives all578 rigidity maximum0.000328452,
+below the original0.003. The source and engine bind frames are distinct.
+A separate same-scene matched export and source observer must make that
+conversion explicit; old BINs and the failed sampler remain held. No source
+scene, Action, image, rig, model or bound was changed by the witness.

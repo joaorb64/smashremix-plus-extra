@@ -11,9 +11,9 @@ native33 compatibility nor a native rotary return.
 The separate read-only search uses the captured primary lookup and the actual
 FIVE_GUN program. Right spin starts at Float32 `40490FDB`. Its old returned
 angle `C1AFEDDF` selects different sine/cosine words. The nearest matching word
-is `C1AFEDE0`, one Float32 step more negative (−0.0000019073486328125 radians).
+is `C1AFEDE0`, one Float32 step more negative (âˆ’0.0000019073486328125 radians).
 It produces the same `80000000`/`BF800000` sine/cosine words as the start.
-The semantic command parser identifies 17 Right-rx VALUE fields at ticks 80–96.
+The semantic command parser identifies 17 Right-rx VALUE fields at ticks 80â€“96.
 The proposed candidate changes only those words; all rates, controls, clocks,
 relocations, other channels, Idle and source Actions stay exact. Six left turns
 and four right turns remain required. No tangent adjustment is included.
@@ -37,3 +37,11 @@ source43/35 weights/three Actions, old packets and all frozen fit records remain
 The root-owned command is stored in
 `artifacts/trex/periodic-endpoint-ready-v1/readiness.json`. No native33, constructor,
 cache, physical fighter, install or GPU result is inferred from this study.
+
+The actual coordinator study completed16.0s with exit1 and retained all866
+rows in `artifacts/trex/periodic-endpoint-candidate-v1/endpoint-candidate.json`,
+SHA256 `5e4b56c799932775f02b10e5e78b8c7fd62ae7576fbffbd20e47831ffcc0d42c`.
+The narrow endpoint and continuous-world scopes pass: one-word perturbation
+1.9073486328125e-6, local source basis3.8128348477349527e-6, continuous world
+1.806901822178644. Primary-LUT full body remains negative2.9333888759561177,
+exactly equal to the unchanged old packet's maximum. No packet is adopted.

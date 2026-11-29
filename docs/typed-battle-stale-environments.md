@@ -23,7 +23,7 @@ fighter callback, ready/buffer state, pose or postclock is assigned.
 Native get/enqueue/damage functions must be untrapped. Rodman's successor
 removes its previously declared return-fresh damage service. The short controls
 exercise empty-queue fresh, native enqueue, different-motion staling, the
-same-motion exemption and native8â†’6 damage. Separate fresh actors then execute
+same-motion exemption and native8Ã¢â€ â€™6 damage. Separate fresh actors then execute
 Mises's three first-combo/finite paths or Rodman's true low-hand constructor and
 first own11 hit. These are bounded component proofs, not full input/contact or
 compiled qualification.
@@ -45,7 +45,7 @@ export, install or build job was run.
 ## Actual Mises short witness
 
 The new128-helper witness completed206.0s with exit0. Four actual stale controls
-pass: empty queue1, queued different-motion0.75, same-motion1, damage8→6. Three
+pass: empty queue1, queued different-motion0.75, same-motion1, damage8â†’6. Three
 fresh actors also pass first-jab no-tap23 updates, tap13 thirteen updates and
 finite active-tap/release Jab2. Receipt
 `artifacts/mises/attacks-20261128/stale-combo-witness-v1/native-stale-combo-witness.json`
@@ -54,3 +54,12 @@ All128 current/archive helpers and202 inputs remain exact after execution.
 The separate root review accepts only these bounded controls. Fresh9/full450,
 physical contacts, captured42 and production qualification still require new
 same-helper complete runs. Rodman short witness is running separately.
+
+Rodman typed243 smoke subsequently passed359.2s/exit0. Receipt864bd23d
+contains236 crouch constructor/input/body/end/Wait and7 hand/Size/own11 rows;
+all86helpers307inputs remain exact. The fresh full1690 then failed210.7s
+while parsing an original clip's entry event: unmapped audio device800269C0.
+This is a separate bounded AV service gap, not a stale-state pass or native
+full qualification. Preserve the full failure and fix source/captured AV
+service with actual caller/resource guards, followed by a short20clip entry
+witness before a fresh complete replay.
