@@ -724,3 +724,9 @@ scripts/rodman/crouch_moves.py text eol=lf
 scripts/rodman/export_crouch_kit.py text eol=lf
 scripts/rodman/stage_crouch_kit.py text eol=lf
 docs/rodman-source29-matched75.md text eol=lf
+
+# Preserve native LUT diagnosis and actual Main full-bank preparation.
+scripts/godzilla/probe_actual_main_loader156_v1.py text eol=lf
+docs/godzilla-actual-main-loader156-preparation.md text eol=lf
+scripts/dragonite/diagnose_native_bind_v1.py text eol=lf
+docs/dragonite-native-bind-discrepancy.md text eol=lf

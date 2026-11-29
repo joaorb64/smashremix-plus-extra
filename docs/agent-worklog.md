@@ -11,7 +11,8 @@ Check the real process tree before the next heavy job; never kill other chats.
 
 - **Current heavy: Cu fresh public35 V5**, monitor28368, started00:34UTC,
   `artifacts/cu_chulainn/next-kit-scout-20261128/root-public35-detached-job-v5`.
-  Readiness75c590c3 verified120 current/archive helpers,371 current/archive
+  Capture20261129-003400-159781 passed native01-03; native04 reflector world/
+  owner lifetime is currently running. Readiness75c590c3 verified120 current/archive helpers,371 current/archive
   inputs, current42 and backup35. Public PS owns the helper; no outer wrapper.
   Committed builderfc591c7a retains subprocess handles and bounded own-tree
   cleanup; actual6-case regression1cc2d885 passed. Native phase3600s, wrapper150m.
@@ -19,7 +20,13 @@ Check the real process tree before the next heavy job; never kill other chats.
   studies. Require fresh35 unique/15data20native, all19Files16clips,98-fighter
   heap, boot, real dynamic ID/ROM and actual public exit0. V7 actual4+05 prior
   proofs remain distinct. Do not change these120 helpers/371 inputs mid-run.
-- **Worker1 owns Rodman source29/native20/matched75 preparation.** Actual
+- **Worker1 owns Rodman combined75 native gate preparation.** Export75 is
+  frozen c622e52f/52helpers126inputs; root c54f36aa rechecks all maps and direct
+  source/base JSON roundtrip. Source export is ready under sole lease; stage
+  remains held. New4helpers/doc committed467a804. Actual pending DTilt callback
+  is FP+A0C (AF0F0A0C), not9D0 (anim_heap); only the new player will execute
+  the real primary callback lifecycle. Frozen Mises/oldR helpers stay unchanged.
+  Actual
   author2f272cc2/candidate20620a52 and strict840 auditf328b968 pass,9 exact joins.
   All852RAW/16GIF/518decoded/32complete boards root-reviewed4716f031; native
   playback/contact/compiled gates pending. Current63 stays unchanged; source25/
@@ -60,6 +67,13 @@ Check the real process tree before the next heavy job; never kill other chats.
    functional acceptance. Diagnose actual matrices/packing, retain2-unit bound,
    repeat native controls then full source578/packed movies and matched package.
    `docs/dragonite-actual-v4-validation.md` records actual versus drafts.
+   Saved-only lookup witness28e11099 proves all31 cached local12 matrices
+   bit-exact to native4096-angle/1024-table Float32 math including locked ankles.
+   Continuous Float32 alone does not reproduce failure. Native-bind inverse
+   regrid at oldSize2.5 still fails2.012541. New witnessreadycf4dfa8b/68helpers
+   206inputs/root392ea03c is ready for one actual ctor/24-owner direct points;
+   no native execution yet. Worker2 prepares separate x2units/Size1.25 neutral
+   candidate preserving worlddimensions/source/pixels/cache; all578 stillpending.
 4. Rodman worker75 prep -> actual source/export20/native crouch clocks0/1,
    contacts and complete matched preservation -> install/repeat/fresh production.
    Old69 tests unrun and cannot substitute source29 acceptance.
@@ -85,7 +99,12 @@ Check the real process tree before the next heavy job; never kill other chats.
    Actual90request/sixresource context/graph checks pass read-only. It needs
    final shared generated-context snapshot after Cu closes, then fresh native
    execution; actualMain player acceptance remainsNone. See
-   `docs/godzilla-actual-main-loader12-preparation.md`. Old frozen drawV2
+   `docs/godzilla-actual-main-loader12-preparation.md`. The eventual full bank
+   should use new actual-Main full156ready2feb5db0/44helpers369inputs instead of
+   first spending~5h on the old synthetic-COMMON route. New full156 is held
+   behind future real-Main12/root-review pinsNone and final explicit freeze;
+   all312pairs/29884sample arithmetic checked, tick loop AST-exact, no native
+   run. Shares43 archives, no duplicated ROM/source. Old frozen drawV2
    3a7f9b1d and full156 c1a8e5a0 ready0ee4246e (624ctors/29884samples, ~5h) are
    unrun and require final context freeze, not synthetic proof of actualMain.
    Then matched functional package/shield/98heap/boot. No GPU/manual acceptance.
