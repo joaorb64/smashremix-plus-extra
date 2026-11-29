@@ -1395,3 +1395,12 @@ smashremix_overwrite/TagTeam.asm -text whitespace=cr-at-eol
 tests/test_tagteam_match_pool.py text eol=lf whitespace=-blank-at-eof
 tests/test_tagteam_match_pool_runtime.py text eol=lf whitespace=-blank-at-eof
 tests/tagteam_match_dependency_ledger.py text eol=lf whitespace=-blank-at-eof
+
+# Freeze measured controls and prepared character-local resource probes.
+scripts/achilles/ground_native_resource_context_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/probe_ground_native_resource_prefix_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/trex/native_scalar_value_f32_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/trex/probe_original_scalar_float32_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/ground_clearance_restore_v6.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/ground_clearance_rule_v6.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_clearance_restore_v6.py text eol=lf whitespace=-blank-at-eof

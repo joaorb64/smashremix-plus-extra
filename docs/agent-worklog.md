@@ -30,7 +30,8 @@ open. No character appender/build is running. The user controls the emulator.
   stopped after one frame; a named absolute-path argv successor preserves
   helper/math and uses fresh output. Existing28 mapping still unqualified.
 - Zangief: actual exact channel restore control747b6c74 passes. Full1347
-  paired source/packed study awaits named actual-control/root transition.
+  paired source/packed study is ready at ground-clearance-full-ready-v7,
+  readinessa48c3f17/root77aa18cb;57 unchanged helpers167 inputs. Still UNRUN.
 - Other actionable queue remains in prior entries and both priority lists;
   keep Mises menu/entry movies, ground pass, native prefixes, SubZero/Mundo
   movies and Cu/Dragonite/Rodman full native passes moving after current jobs.
@@ -1545,3 +1546,22 @@ build receipt. The22 offline checks remain separate evidence. Four-player and
 TagTeam live acceptance remain unset. No rebuild, package edits or emulator
 restart was needed; the other coordinator was notified to preserve the session
 and continue its separate TagTeam work.
+
+## Prepared probes and actual control checkpoint - November 29
+
+Achilles native resource60-row prefix is ready at4dd4b5e2, current own46 capture,
+103helpers/3758 unique inputs; native UNRUN. T original-peer arithmetic witness
+3f2d3dfc/rootc576a151 passes2461 native arithmetic steps with zero word drift,
+STEP/CUBIC only; private independent byte-reader/native LINEAR correction next.
+Z exact channel restore control747b6c74/root77aa18cb passes original solver and
+all26 baseline/chosen channel/basis/world words. The fresh full1347 in-memory
+matched study is ready at a48c3f17, existing3600s job, no helper changes or
+source35 save/adoption. Godzilla source578e5103879/roota0b5253b passes; one
+complete73-frame front movie is encoded and side render is active. All four
+movies and complete artifact/visual review precede retarget measurement.
+
+Stable helpers/docs for these stages are checkpointed. Historical T prefix
+negative and V1 skipped TT compiled tests stay preserved and unqualified.
+Shared CSS coordinator owns new story/simultaneous crash work and next build.
+Gengar90 source commit1952afa and TagTeam defensive commitc154e68 need a fresh
+stable compiled candidate; no live claims or emulator actions.
