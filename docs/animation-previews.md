@@ -1,5 +1,15 @@
 # Animation previews
 
+Rodman's source29 crouch and low-hand down tilt have all852 raw frames and32
+complete source/packed front/side boards reviewed. The
+[packed side down tilt](../artifacts/rodman/crouch-motion-20261128/source29-v2/encoded-v1/rodman_down_tilt_crouch_own_v1-packed-side.gif)
+shows the low forward hand and planted recovery. Sixteen GIFs preserve exact
+indexed timelines,518 decoded frames and positive durations without an extra
+terminal hold. The constant Wait loop omits its duplicate end sample. Native
+move binding/contact checks and live gameplay remain pending; current63 is
+unchanged. Review receipt: `source29-v2/encoded-v1/root-full-visual-review-v1.json`
+(`4716f031…`).
+
 The user rejected the earlier Scorpion and Sub-Zero procedural bodies. The
 current previews use the actual supplied MK4 N64 mesh: original Scorpion
 textures and a clean blue Sub-Zero adaptation guided by the supplied mobile

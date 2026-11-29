@@ -20,6 +20,10 @@ turning every suggestion into a fixed specification.
   and grounded sole checks pass without relaxed bounds. Fresh081437 now passes
   all34 distinct checks,15resources/12bindings, native10784-byte heap and boot.
   User likeness/gameplay acceptance remains pending.
+  The source29 crouch Down/Wait/Up and low-hand DTilt now pass840 source/packed
+  quarters with nine exact joins. All852 raw frames,16 GIFs and32 complete
+  source/packed front/side boards are reviewed. Source29 native20/matched75
+  wiring is the next pass; the qualified63 package remains installed.
 
 ## Gengar
 

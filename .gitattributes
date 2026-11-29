@@ -679,3 +679,33 @@ scripts/godzilla/probe_actual_main_constructor_v1.py text eol=lf
 docs/godzilla-actual-main-study.md text eol=lf
 docs/godzilla-actual-main-validation.md text eol=lf
 NEW_CHARACTERS.md text eol=lf
+
+# Preserve rolling Dragonite/Mises evidence and current handoff bytes.
+scripts/dragonite/audit_prepost_model_v3.py text eol=lf
+scripts/dragonite/audit_prepost_model_v4.py text eol=lf
+scripts/dragonite/audit_prepost_model_v5.py text eol=lf
+scripts/dragonite/donor_prologue_v1.py text eol=lf
+scripts/dragonite/emit_prepost_model_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/dragonite/emit_prepost_model_v4.py text eol=lf whitespace=-blank-at-eof
+scripts/dragonite/measure_prepost_capacity_v1.py text eol=lf
+scripts/dragonite/measure_prepost_capacity_v2.py text eol=lf
+scripts/dragonite/preview_prepost_model_v3.py text eol=lf
+scripts/dragonite/preview_prepost_model_v4.py text eol=lf
+scripts/dragonite/preview_prepost_model_v5.py text eol=lf
+scripts/dragonite/probe_prepost_constructor_v2.py text eol=lf
+scripts/dragonite/probe_prepost_constructor_v3.py text eol=lf
+scripts/dragonite/probe_prepost_constructor_v4.py text eol=lf
+scripts/mises/normal41_receipts_v3.py text eol=lf
+docs/mises-production41-v3-review.md text eol=lf
+docs/dragonite-native-foot-encoding-audit-v5.md text eol=lf
+docs/dragonite-parent-current-main-v3.md text eol=lf
+docs/dragonite-prepost-capacity-ledger.md text eol=lf
+docs/dragonite-shared-state-v4-draft.md text eol=lf
+docs/dragonite-typed-prologue-capacity.md text eol=lf
+docs/dragonite-v3-emitted-consumers.md text eol=lf
+docs/dragonite-v4-emitted-consumers.md text eol=lf
+docs/dragonite-v5-audit-consumers.md text eol=lf
+docs/dragonite-actual-v4-validation.md text eol=lf
+docs/agent-worklog.md text eol=lf
+docs/agent-worklog-history.md text eol=lf whitespace=-blank-at-eof
+CHARACTER_PRIORITIES.md text eol=lf

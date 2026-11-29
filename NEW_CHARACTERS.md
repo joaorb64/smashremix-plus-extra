@@ -537,6 +537,11 @@ may proceed in parallel while heavy programs take turns.
   and785 vertices. Four fitted views are reviewed; neutral error is1.91572e-6
   source units. The separate candidate still needs motion, cache/material/File
   budget, callback and functional checks.
+  Actual259920-byte V4 emission and the complete five-route byte/cache audit
+  pass; eight neutral CPU views are reviewed. The real native draw still fails
+  the unchanged2-unit source bound (3.847493 atSize2.5). See the
+  [actual validation and counterexample](docs/dragonite-actual-v4-validation.md).
+  Native repair/full motion/functional packaging remain actionable.
 
 ### T. rex
 
