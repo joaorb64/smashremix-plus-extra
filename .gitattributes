@@ -1120,3 +1120,8 @@ scripts/mises/normal_pipeline_v2.py text eol=lf
 scripts/dragonite/witness_motion_animlocks_v1.py text eol=lf
 docs/dragonite-motion-animlock-descriptor-witness-v1.md text eol=lf
 docs/mises-owned-export-process-review.md text eol=lf
+
+# Bounded transport diagnosis and actual Gyarados neutral checkpoint.
+scripts/dragonite/diagnose_lut_bound_transport_v1.py text eol=lf
+docs/dragonite-native-aware-transport-diagnosis-v1.md text eol=lf
+docs/gyarados-actual-neutral-fit-20261129.md text eol=lf

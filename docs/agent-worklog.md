@@ -1,6 +1,41 @@
 # Character work log
 
-## Active rolling checkpoint - 2026-11-29 07:12 UTC
+## Active rolling checkpoint - 2026-11-29 07:15 UTC
+
+Exactly worker1 Dragonite schema repair and worker2 Rodman held production V15
+remain active. Root owns the single heavy lane/commits. Actual Rodman fresh243
+started07:11:56 UTC, owned PID40800, root-smoke243-v15-job-v1; all137helpers/
+377inputs and unchanged entry helper are verified. No second heavy job queued.
+
+- Rodman actual V15 entry PASS68.0s:39e45329/root657bc249, all40 entry samples,
+  stale4/AV3/effect5 complete. Fresh243 ready2fab037c is now executing. New
+  full1690/compiled75/install/repeat/public results remain unset.
+- Achilles packed670/14GIF PASS533.6s, receiptbf414bd1. Source front335 PASS96.8s.
+  Rootbaa9a18b verifies actual frame/movie hashes, inspects provisional run-front
+  and walk-side sheets, and leaves full1340/28GIF review false. Source side and
+  final actual-decoded encoder remain next. Looping walk/run previews shared;
+  provisional finite presentation GIF policy is not final gameplay policy.
+- Gyarados full5598/33-role neutral fit PASS22.0s:6a8c7d14/candidate38677a0e,
+  signed16 model error.843698, native ratio72.773347876 and Size2.5 separate.
+  Original front/side +all four fitted views inspected. RGBV2 derive PASS2.0s;
+  actual16 source views/CI4/TLUT/ST/periodic seam/cache/File remain unrun.
+  Actual-pinned next readinessc584d0ca. No native-model/functional/GPU adoption.
+- Dragonite fullhigh9 negative322c983b and paired8/9 witnessc1b6f651 independently
+  reviewed rootbf0c11e3. Selected9 removes catastrophic locks but remains4.585106
+  TOTAL/4.596420 motion against2. V1 bounded diagnosis FAILED7.5s before math:
+  actual LUT-bind list contains two omitted hidden leaves asNone. Worker prepares
+  explicit actual30-node mapping, retaining32 profile/trueNULL roles and all
+  bounds. No native/export/source writes; failed receipt preserved.
+- Mises held process-only authority V3 ready704ccf8a/root3d3fec6d: actual12
+  process controls pinned by exactly three assignments, all functions exact;
+  current154/229 explicitly adds only3 inert modules to old151. Fullcontact
+  a6cdf31f remains unrun; timing/production/install/repeat/public pins unset.
+- Cu root movies ready77d05355 (44helpers65inputs) freezes actual source31,
+  author30caaa80/audita2b02f30; full eight movies/visual review remain actionable.
+  T bounded52/97 diagnostic5c2f794e, Godzilla actualMain12/moving and Gya own
+  source-motion/female recovery also remain actionable. One job at a time.
+
+## Rolling checkpoint - 2026-11-29 07:06 UTC
 
 Exactly worker1 Gyarados existing functional-chain/source boundary review and
 worker2 Rodman endpoint V15 remain active. Root owns commits and the single heavy

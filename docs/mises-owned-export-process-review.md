@@ -22,3 +22,12 @@ This checkpoint does not qualify source export, native contacts, package
 installation, canonical repeat, timing budget, public parent completion, or
 gameplay. The fresh full constructed/contact run is still required. Current27,
 source25 and native17 remain unchanged. No dependencies were installed.
+
+The named artifact authority successor is now prepared at
+`owned-export-authority-preparation-v3/readiness.json` (`704ccf8a`), independently
+reviewed by root `3d3fec6d`. Exactly three assignments change: the actual builder
+receipt pin, actual export-v3 receipt pin and its new path. Every authority
+function AST stays exact. The current closure explicitly grows151 to154 for
+the three inert tracked modules; old151/221/133 archives remain unchanged.
+Timing and all five production pins remain unset. This held authority is not
+installed into the public builder.
