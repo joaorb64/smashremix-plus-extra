@@ -1,5 +1,57 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 06:02 UTC
+
+Continue without final/stop after a pair. Exactly two existing workers active:
+worker1 T Rex whole-cycle/trig diagnosis; worker2 Mises held completion support,
+then Cu actual codec refinement. Root serializes all heavy work and commits.
+Shared CSS release356546b remains honored; preserve Project64 PID41272/full28
+ROM32cd39ac. No routing service/config changes; timeout cause remains unconfirmed.
+
+- ACTIVE sole heavy job: Rodman V11 full1690 PID41572 since05:58:22,
+  artifacts/rodman/root-full1690-v11-job-v1. Readiness22e3f861:121helpers356inputs,
+  actualentrye2ad0545 and fresh2431d696e4f/root29cbb940. No historical smoke
+  substituted. Current63/source29/native20 remain unchanged. Held75 production
+  V3 ready857f73ad stays unadopted. New ground7 draft c7b68a23/127helpers357inputs
+  is entirely under artifacts/rodman/ground-study-preparation-v1; no live R
+  helper addition until full closes. Planned36Actions27packets/767quarters,
+  all29 oldActions20packets/63protected; all actual ground pinsNone.
+- Dragonite full source front168.8s/side164.4s/encode30.1s PASSED. FourGIFs
+  atmotion-x2-source-only-movies-v1;292RAW288actualdecoded,12completeboards
+  personally viewed, actualGIFtiming1600msIdle/800msWalk. Encoding55d53dfa,
+  root6f46bd47. NamedV3 literal/import-only transition readycbb06aab now adopted
+  root2ffb9c16:117current/archive helpers1194pathrecords/1181uniqueinputs exact.
+  Native9hi/lo/pairedbudget/full578/full8/functional/GPU all UNRUN/None.
+- Achilles public46 still offlinequalified c9198048/138bada; no repeat build.
+  Ground7 actualauthor PASSED236.5s:51Actions (44protected),50study packets
+  (43protected), current86 exact. Auth64317386/candidated8332ee4/root9ed0733e.
+  Strict1319 readydb3b02ad atground-study-strict1319-ready-v1:30helpers146inputs,
+  UNRUN. No slot/physics/native binding or geometry/visual acceptance inferred.
+- Zangief held51 metadata ready5d2cba27 preserves31 actualcases9data22native,
+  all phase argv/caps unchanged. V3 harness lacked failure guardian; trackedV4
+  adds retained-Popen guardian only. ACTUAL sixprocesscontrols PASSED1.7s,
+  receipt0d0a564e/root180ea179, ownedprocessesclosed/sentinelnormal. New inert
+  supportf516b3c6 pinsactual6/helper3706e374, no public dispatcher/build adoption.
+  Timing/actualfull304playback/138surface48ONEBOXcontact/install51/repeat/public
+  still held. Proposed51outer225min=12300phasecaps+1200overhead; legacy20 unchanged.
+- Cu shield actualquarterdiagnostic PASSED9.5s, receipt471ffa79/rootda2f9cf7:
+  68poses1768jointrows/all27oldActions16packets/current42/study29and2 exact.
+  Compact9.5 raw .004777758 and independentSO3 .004770417 closely agree,
+  upper_arm.L joint4. Unchanged .00401 gate fails; strict322/visual/native remain
+  unaccepted. Worker2 investigates actual source/native channels/export sampling
+  after Mises handoff. All failedsource/audit attempts remain immutable.
+- T Rex balancedconstantgrid actual866 fit FAILED141.7s:receipt7d1648fc,
+  candidate429daebb/root67e7737c. Worldmax2.477650>2; floor.122925/support0 pass,
+  no infeasiblefinitecandidate. Earlier sixpose compensation omitted opposite
+  Idle90 tail extreme. Worker1 traces primarytrig binning; no native/model/source
+  mutation or global impossibility claim. New bounded witness is pending.
+- Mises actualsourcea5f/fullinput1c35/freshconstructedshortd887/root145057c5
+  remain their separate scopes; full148/221c5597200s UNRUN. Worker2 found
+  premature childlatest/qualification and outer180min below13800s caps+export;
+  preparing held process/parent/budget successor without changing cases/guards.
+  Gengar Lick upward-target clarification is pending via async question; no
+  gameplay assumption. Independent work continues.
+
 ## Active rolling checkpoint - 2026-11-29 05:31 UTC
 
 Update05:42 UTC: Rodman freshV11 smoke243 PASSED439.4s, receipt1d696e4f,
