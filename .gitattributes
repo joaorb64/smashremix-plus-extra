@@ -844,3 +844,11 @@ docs/achilles-native-identity-checkpoint.md text eol=lf
 scripts/trex/probe_selected_native33_v2.py text eol=lf
 docs/trex-native33-zero-lock-observer-v2.md text eol=lf
 scripts/dragonite/diagnose_source_bind_v1.py text eol=lf
+
+# Frozen bounded native landing audio submission successors.
+scripts/rodman/crouch_av_service_v5.py text eol=lf
+scripts/rodman/crouch_native_player_av_v5.py text eol=lf
+scripts/rodman/crouch75_player_av_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/rodman/probe_crouch_entry20_v5.py text eol=lf
+scripts/rodman/probe_crouch_native75_v5.py text eol=lf
+docs/rodman-native-av-entry.md text eol=lf
