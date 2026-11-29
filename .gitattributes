@@ -1273,3 +1273,17 @@ scripts/achilles/render_ground_drive_source_v3.py text eol=lf
 scripts/achilles/preview_ground_drive_packed_v3.py text eol=lf
 scripts/achilles/encode_ground_drive_v3.py text eol=lf
 docs/achilles-ground-body-drive-study-v3.md text eol=lf
+docs/dragonite-two-leaf-integer-translation-trial-v4.md text eol=lf
+
+# Measured Achilles reach repair and held native/source transport studies.
+scripts/achilles/audit_ground_reach_v4.py text eol=lf
+scripts/achilles/author_ground_reach_v4.py text eol=lf
+scripts/achilles/encode_ground_reach_v4.py text eol=lf
+scripts/achilles/ground_reach_data_v4.py text eol=lf
+scripts/achilles/ground_reach_scene_v4.py text eol=lf
+scripts/achilles/preview_ground_reach_packed_v4.py text eol=lf
+scripts/achilles/probe_ground_drive_sole_v1.py text eol=lf
+scripts/achilles/render_ground_reach_source_v4.py text eol=lf
+docs/achilles-ground-drive-sole-diagnosis-v1.md text eol=lf
+docs/achilles-ground-reach-source-v4.md text eol=lf
+docs/mises-quiet-taunt-native-transport-v1.md text eol=lf

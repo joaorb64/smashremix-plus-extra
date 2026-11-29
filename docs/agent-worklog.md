@@ -1,5 +1,72 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 11:43 UTC
+
+Exactly worker1 preferred Stadium1 Gyarados all7 motion/eye replay preparation
+and worker2 Mises TransN-aware entry resource preparation are active after
+rolling refills. D native clock prefixes and Cu native refresh V3 are handed
+off; root owns their heavy execution/provenance transitions. Worker2 selected
+hold witness is ready. No descendant/third worker or queue service exists.
+
+Sole heavy is Mises quiet native private-arena V3, launched11:39:54 UTC,
+PID31096/lease42288/child26184, root-quiet-taunt-private-arena-native-job-v3.
+Readyf333c947 freezes43 helpers477 inputs; exact root-native-argv.json,
+1200s cap, no actual result yet. Full source reviewe97ac35a passes364RAW/
+303decoded/4GIF/8boards. Original V2 native625259e7 failed tick6/PC800ECC58
+after six body rows: SCRIPT81200000+141128 bytes overlaps ARRAY/COMMON/DESC/
+ROW. V3 changes only M-private SCRIPT to81280000 plus range/byte observers;
+all native caps/controls retained. Root negative25194daa preserves V2.
+
+- A V3 source53 author passes320.6s (d08f2c6c/d374b7d2), but strictd51daa34
+  fails stance2.440971 at dash7.75 after1010 rows/sixjoins. Positive floor
+  +2.073503 is allowed, not penetration; root8ecfeb31. Actual witness089b66c9
+  passes56.4s and attributes the rise to source IK reach clamp, not foot-axis
+  rotation. V4-ready85f38cb4 (54/3336) adds bounded geometry-derived pelvis
+  lowering/reserve without deleting drive. Actual source55 author8d9224b4/
+  source0a17f0d2 passes352.0s, retains old53 Actions/52 unique exports/five
+  active packets; max lowering.01009253m/reserve.001054714m. Root full1319
+  strict and all1340RAW/28movies/96boards are NEXT, not positive. Use V4
+  held_audit_argv with actual author hash; current86/source44/43 unchanged.
+- D full two-leaf forecast9fad2e5a passes578; actual integer-LINEAR V4 fails
+  41 fractional rows/max2.576276 (6c52b15f/root7a71fb0a). Clock4 source-
+  preserving encodingffd4c730 passes578/0failures in18.9s: max1.974465,
+  Idle245280B/Walk123560B under262140, old angular/scale words exact at4*t,
+  two logical periods exact, explicit root RAW clock change. Root1de4df3e
+  accepts only next native-prefix preparation. Ready7860118e (135/1256)
+  has four1800s jobs: hi/lo speed1 quarter0..2 then hi/lo speed4 update0..8,
+  each9 rows/7065+7065 points/216 bases/14994 entries. All UNRUN; no full
+  native/budget/heap/functional acceptance. Script arena81200000+40000 is
+  separate from COMMON81240000 and fits the new actual packets.
+- Cu full16 reviewf8963d8d/rootc6cc9ef9 supports restrained body-study native
+  resource preparation only. Actual source surface1e66352c passes69.6s,
+  all642/11760 source vertices/4174 faces/own11; root25e61367. Shield owner
+  is forearm.L5/game9 (530 vertices), spear hand.R12/game16 (48), actor11182.
+  Native V1 fails missing BB04 code. V2 loads real BAA0..BB4C then fails
+  inherited refusal at EB648/RAE0820, zero body/load rows (88d25d76/root
+  e87a24f9). EB648 is real fighter-part cache invalidation, not gameplay
+  status. V3-ready4587ce2d (117/1626) removes ONLY that refusal after exact
+  primary/ROM/caller guards and passively observes real cache writes; UNRUN.
+  Source/current42/old16 and all113/115 evidence remain exact. Full642
+  resource pass still needs actual smoke/root literal transition.
+- M selected120 author fails19.1s at exact25-quarter final-six-tick native
+  Idle0 hold (9b05bfc3/root6eca5af2), no source save. Witness-ready5c8cff99
+  (35/119) reconstructs unchanged author in memory and records first differing
+  q/joint/channel/rates;300s root-witness-argv.json, UNRUN. Menu group/entry
+  authors also remain unrun. All require old source25/staged41/current27.
+- Z seven-ground author fails13.4s on original exact source reach guard,
+  no source30 saved (ae49243c). Root original37/87 and current43 unchanged.
+  Read-only first-failure observer-ready42c0e908 (38/90) is queued: original
+  solver is called unchanged, records distance/length/target/first slot/tick;
+  no source save/export or clamp. root_only_heavy_argv,300s, fresh witness-v1.
+
+After the current job closes, refill heavy slots with A strict, short selected/Z
+witnesses, Cu V3 smoke, D native prefixes interleaved with short source jobs,
+remaining M source authors, Godzilla atomic author and other queued source
+passes. R retry68282034 stays queued14400s/fresh1690/no partial union, all
+137/381 exact; V7 budgets None until actual complete full replay. Preserve
+canonical InputDelay a7bf31d8 and user emulator PID41272. Platform routing
+cause remains unconfirmed; explicit cwd/detached jobs/checkpoints continue.
+
 ## Active rolling checkpoint - 2026-11-29 11:04 UTC
 
 Rolling pool remains exactly two workers: worker1 finishes the D full578

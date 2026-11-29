@@ -418,7 +418,8 @@ may proceed in parallel while heavy programs take turns.
   supported-body refinement now passes authoring and the full642/7062/four-join
   audit409c9c24, with a reproducible adjacent-code source-rounding policy and
   unchanged bounds. All648 RAW frames/eight GIFs/16 boards are generated;
-  full visual review is pending. Historical failed audit/preview metadata is
+  full visual reviewf8963d8d/rootc6cc9ef9 supports unbound native resource
+  preparation only. Historical failed audit/preview metadata is
   preserved. Proposed72/88 timings remain studies; current42 stays exact.
 
 ### Achilles
@@ -475,7 +476,10 @@ may proceed in parallel while heavy programs take turns.
   separation improve, but run/dash still need body drive before group promotion.
   The separate V3 source53 preparation appends only two new run/dash takes,
   retaining all51 V2 Actions/50 packets and the other five active motions.
-  V3 actual author/audit/movies remain pending. Qualified86 stays exact.
+  V3 author passes320.6s, retaining all prior takes/packets. Its strict audit
+  stops at dash7.75 on planted stance height2.440971>2;1010 rows/six joins
+  complete. Positive floor_delta is allowed, not penetration. A whole-foot
+  source/native witness is next; no V3 full-audit/movie pass. Qualified86 stays exact.
 
 ### Ludwig von Mises
 
@@ -580,7 +584,9 @@ may proceed in parallel while heavy programs take turns.
   saving; a precise copy-delta witness is prepared, not a replacement body.
   Preferred Stadium/Stadium2 candidates are now acquired (701 triangles,
   50 source joints/46 weighted) with original pixels/clips retained. Their16
-  original views and DSM-versus-GLB Idle audit remain unrun; no source switch.
+  original views are reviewed. The145-frame two-species DSM-versus-GLB Idle
+  measurement reports close skeletal residuals and omitted GLB eye changes;
+  native mapping/texture playback/source selection remain open. No source switch.
   See [source contracts](docs/stadium-preferred-source-contract-20261129.md).
 
 ### Dragonite
@@ -620,9 +626,14 @@ may proceed in parallel while heavy programs take turns.
   native descriptor8/9 motion tests still fail world2. A separately encoded
   constant Idle0 diagnostic passes all785 packed+785 float-local native points,
   TOTAL1.525224/motion1.002269; it is one pose, not source Idle or full motion.
-  Numerical full578 translation forecasting is prepared, unrun. Preferred
+  A fresh full578 two-leaf translation forecast passes, but its actual integer
+  LINEAR packet trial fails41 fractional samples (maximum2.576276); all integer
+  samples pass. Native promotion remains blocked by that encoding counterexample.
+  Preferred
   Stadium/Stadium2 candidates are acquired (679 triangles,41 joints/30 weighted)
-  and await original-view/DSM carrier review. Existing WiiU work stays exact;
+  with all16 original views reviewed and the145-frame two-species DSM carrier
+  measurement complete. Native mapping, eye playback and selection remain open.
+  Existing WiiU work stays exact;
   [source contracts](docs/stadium-preferred-source-contract-20261129.md) record
   ancestry, scale and blink limitations before any selection.
 

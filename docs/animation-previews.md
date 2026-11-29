@@ -17,7 +17,10 @@ packed movies, with matching
 [compact side](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-side-v2/cu-shield-compact-body-study-native.gif)
 and [wide side](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-side-v2/cu-shield-wide-body-study-native.gif).
 Encoders9fb8314b/e182d7e3 cover648 RAW frames/eight GIFs/16 boards after the
-corrected full642 audit409c9c24. Complete visual review is pending. These
+corrected full642 audit409c9c24. All16 boards/eight timelines are reviewed
+(workerf8963d8d, rootc6cc9ef9); restrained body anticipation improves and wide
+follow-through is clearer. Accepted for unbound native resource preparation.
+These
 use the source-derived rounding policy and match the actual afbd/6c packets;
 native binding, reflection and gameplay remain unaccepted.
 

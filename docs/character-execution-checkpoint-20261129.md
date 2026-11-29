@@ -15,7 +15,9 @@ reports and the rejected preview attempt remain preserved. V2 preview-ready
 a845af00 pins the actual audit/root and freezes68 helpers/780 input records.
 Full source/packed front/side rendering and both encoders now pass:648 RAW
 frames/eight GIFs/16 complete boards. Front encoder9fb8314b and sidee182d7e3
-retain all finite samples. Full visual review and native binding are pending.
+retain all finite samples. Full reviewf8963d8d and rootc6cc9ef9 accept the
+restrained improved source acting for unbound native resource preparation only.
+No input, final timing, reflector binding or gameplay integration is selected.
 
 Achilles' revised ground source4f202d27 and strict570cdf94 pass1319 quarters and
 14 joins. Encoder5dc0656f contains1340 RAW frames,1324 actual decoded frames,
@@ -23,14 +25,25 @@ Achilles' revised ground source4f202d27 and strict570cdf94 pass1319 quarters and
 and improved walks, but run/dash torso drive still prevents group promotion.
 The separate source53 V3 preparation1674958a retains all51 V2 Actions/50 packets
 and appends two body-drive takes; the five other active clips remain exact.
-Actual V3 author/audit/movies are pending. Current86/source44/
+V3 authord08f2c6c/sourced374b7d2 passes320.6s. Its strict auditd51daa34 fails
+at dash7.75 after1010 samples/six joins: planted stance height2.440971>2.
+Positive floor_delta+2.073503 is allowed; this is not penetration. Geometry,
+codec and hurt errors pass at that pose. Root8ecfeb31 retains the negative and
+requires a whole-foot source/native witness before repair. Witness089b66c9
+confirms reach-clamped raised foot origins, with very small orientation change.
+The named V4 source55 author8d9224b4 passes352.0s and retains all old53 Actions/
+52 unique packet exports. Its bounded extra pelvis lowering peaks at.010093m;
+full strict and movies are pending. Current86/source44/
 native43 remain unchanged. Numeric success does not settle this visual question.
 
 Mises' new unbound90-interval lapel gesture saved source26 (2e4257f6), preserving
 all25 old Actions,17 native packets, staged41 and canonical27. Author a38dd05b
 passes82.1s and full strict361 passes73.0s with two exact joins, maximum
 source/packed1.303104 and rigid-skin0.00025624. Full movies and visual review
-remain pending; no taunt binding or audio change is installed.
+now pass full reviewe97ac35a (364 RAW/303 decoded/four GIFs/eight boards).
+The quiet native V2 stops at tick6 because private buffers shadow its141128-byte
+packet. A separate M-only arena successor is running with original controls and
+caps; no taunt binding or audio change is installed.
 
 T-Rex's unchanged five-gun scheduler payload3ad73c8c passes23 controls in4.8s
 (a8224341; root9353bbbe). The fixture now supplies the ordinary type0 collision
@@ -54,9 +67,11 @@ Dragonite's centroid-translation forecast7c803053 has59 failing rows out of578,
 maximum2.224421. The bounded one-leaf midpoint witness still fails the complete
 785-vertex row. A distinct two-sibling-leaf witness04f3a616 then passes that
 one complete row at1.974465 (root3d67e0af), preserving all other owners and
-original words. No packet, source, model or grid was changed. A new complete578
-forecast is required before encoding; neither single-row result proves native
-playback or full motion.
+original words. Full578 forecast9fad2e5a then passes all rows. The separate
+actual integer-LINEAR trial6c52b15f completes all578 but fails41 fractional
+samples, maximum2.576276; every integer sample passes. Root7a71fb0a preserves
+the new packets and blocks native promotion. Original source/model/grid/packets
+remain exact. See [the encoding counterexample](dragonite-two-leaf-integer-translation-trial-v4.md).
 
 Rodman's full1690 replay reached its7200s limit after1252 passing rows;438 rows
 remain unproved. The process tree and lease closed. Preserve the partial result
