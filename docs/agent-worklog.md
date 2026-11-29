@@ -2,9 +2,19 @@
 
 ## Active rolling checkpoint - November 29, 2026
 
+Next shared heavy/build window is reserved for the CSS coordinator immediately
+after root's current Godzilla AIR-front source render. Root starts no further
+heavy job until that window releases. TagTeam override is TRACKED and READY
+for inclusion/first compiled verification: commitc154e68, RAW39fde489, all4
+source checks pass. Keep the override included; no exclusion/edit is needed.
+Compiled10 requires exact fresh ROM/symbol paths and ZERO skips. The build also
+includes source-only Gengar90 checkpoint1952afa. Concrete handoff:
+artifacts/character-queue-coordination-20261129/build-handoff.json.
+
 Root continues the rolling two-worker pool. Worker1 owns the TagTeam-only
 source/test handoff, then a read-only CSS story/simultaneous-player review.
-Worker2 owns the private T. rex independent Float32 byte reader. Neither
+Worker2 finished the private T. rex independent Float32 byte reader and
+now owns SubZero quiet27 full resource-gesture/END/hold preparation. Neither
 worker starts heavy jobs or edits shared CSS. Root owns commits and serialized
 character jobs. The separate stability coordinator owns shared CSS runtime,
 generator/tests and the next shared build window for new story/1P and
@@ -1565,3 +1575,16 @@ negative and V1 skipped TT compiled tests stay preserved and unqualified.
 Shared CSS coordinator owns new story/simultaneous crash work and next build.
 Gengar90 source commit1952afa and TagTeam defensive commitc154e68 need a fresh
 stable compiled candidate; no live claims or emulator actions.
+
+## T. rex byte-reference preparation checkpoint - November 29
+
+Readinessbb5b7562:69helpers/147inputs including actual arithmetic witness/root,
+all current/archive bytes rehashed by root. New private reader8c0d3f13 and
+probe3a4ce986 parse actual old/new bytes; shared readers/writers, packets,
+source, Main and flags8 remain exact. Static saved13-state proof and six
+malformed-input controls pass; native LINEAR is still unrun. Next existing
+900s scalar-prefix job measures28 selected/316 intermediate states after312
+ordinary updates, zero points. It waits until the CSS shared build window
+releases. Only its actual same-helper prefix/root can release fresh866 plus
+second Idle/finite-hold reference mode. No geometry/full-native budget, END
+lifecycle, source-return or install acceptance follows from preparation.

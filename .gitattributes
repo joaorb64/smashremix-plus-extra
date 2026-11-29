@@ -1404,3 +1404,7 @@ scripts/trex/probe_original_scalar_float32_v1.py text eol=lf whitespace=-blank-a
 scripts/zangief/ground_clearance_restore_v6.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/ground_clearance_rule_v6.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/probe_clearance_restore_v6.py text eol=lf whitespace=-blank-at-eof
+
+# T-private byte-driven Float32 reference, shared readers frozen.
+scripts/trex/byte_scalar_f32_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/trex/probe_byte_scalar_f32_v1.py text eol=lf whitespace=-blank-at-eof
