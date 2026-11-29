@@ -1025,3 +1025,11 @@ scripts/achilles/identity_build_v5.py text eol=lf
 scripts/achilles/identity_build_contract.py text eol=lf
 scripts/achilles/build.py text eol=lf
 docs/achilles-native-identity-checkpoint.md text eol=lf
+
+# Frozen Rodman exact native Sin/Cos dependency bridge.
+scripts/rodman/crouch_native_lookup_v10.py text eol=lf
+scripts/rodman/crouch_native_player_av_v10.py text eol=lf
+scripts/rodman/crouch75_player_av_v8.py text eol=lf whitespace=-blank-at-eof
+scripts/rodman/probe_crouch_entry20_v10.py text eol=lf
+scripts/rodman/probe_crouch_native75_v10.py text eol=lf
+docs/rodman-native-lookup-mapping-v10.md text eol=lf
