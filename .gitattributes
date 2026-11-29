@@ -900,3 +900,12 @@ scripts/gyarados/emit_native_model_v1.py text eol=lf
 scripts/gyarados/audit_native_model_v1.py text eol=lf
 scripts/gyarados/preview_native_model_v1.py text eol=lf
 docs/gyarados-native-model-emission-preparation.md text eol=lf
+
+# Frozen unbound Cu shield source study; preserve authored RAW bytes.
+scripts/cu_chulainn/shield_study_data_v1.py text eol=lf
+scripts/cu_chulainn/author_shield_study_v1.py text eol=lf
+scripts/cu_chulainn/audit_shield_study_v1.py text eol=lf
+scripts/cu_chulainn/render_shield_study_v1.py text eol=lf
+scripts/cu_chulainn/preview_shield_study_v1.py text eol=lf
+scripts/cu_chulainn/encode_shield_study_v1.py text eol=lf
+docs/cu-chulainn-shield-source-study.md text eol=lf
