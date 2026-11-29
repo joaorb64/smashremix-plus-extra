@@ -1332,3 +1332,32 @@ scripts/achilles/encode_ground_word_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/achilles/ground_word_policy_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/achilles/probe_ground_word_policy_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/probe_ground_whole_floor_v1.py text eol=lf whitespace=-blank-at-eof
+
+# Frozen measured source/serializer successors.
+scripts/achilles/probe_ground_word_run25_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/ground_word_policy_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/probe_ground_word_policy_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/ground_word_export_contract_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/export_ground_word_source_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/audit_ground_word_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/render_ground_word_source_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/preview_ground_word_packed_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/encode_ground_word_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/probe_menu_group_idle_hold_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_scene_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_data_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_menu_group_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_menu_group_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_menu_group_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_static_scene_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_scene_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/menu_group_hold_data_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_menu_group_hold_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_menu_group_hold_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_menu_group_hold_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/presentation_merge_contract_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/merge_presentation_source_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_ground_boot_plane_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_ground_boot_lower_plane_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_ground_boot_raise_plane_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_ground_boot_raise_plane_v4.py text eol=lf whitespace=-blank-at-eof

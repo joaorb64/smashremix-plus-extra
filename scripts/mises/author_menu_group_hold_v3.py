@@ -1,0 +1,158 @@
+"""Four remaining unbound scholar menu takes; source25 -> fresh source29."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import traceback
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / 'scripts/ssb64_model')]
+from scripts.mises.menu_group_hold_data_v3 import *
+from scripts.mises.menu_group_hold_scene_v3 import MenuScene, actions, assets, curves
+from scripts.mises.author_menu_study_v1 import apply, pose_copy, smooth
+from scripts.blitz_humanoid.animation import decode_tracks, unpack_pose
+
+
+def weight(tick, terminal):
+    knots = [(0, 0.), (12, 0.), (36, 1.), (64, 1.), (96, .5), (114, terminal), (120, terminal)]
+    for (a, x), (b, y) in zip(knots, knots[1:]):
+        if tick <= b:
+            return x + (y - x) * smooth((tick - a) / (b - a))
+    raise ValueError('Bounded finite resource time required')
+
+
+def main():
+    need(os.getenv('BLITZ_HEAVY_LOCK_HELD') == '1', 'Coordinator existing sole lease only')
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output-dir', type=Path, required=True)
+    a = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
+    out = a.output_dir.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    result = dict(schema='mises-source-only-four-menu-author-v1', pass_all=False,
+                  unbound_source_only=True, installed=False, clips={})
+    def save():
+        (out / 'authoring.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    try:
+        raw, current, record = baseline()
+        bpy.ops.wm.open_mainfile(filepath=str(TEMPLATE / 'mises.blend'), load_ui=False)
+        rig, scene = bpy.data.objects['HumanoidRig'], bpy.context.scene
+        before_assets, old = assets(), actions()
+        need(len(old) == 25 and set(old) == set(record['preserved24_actions']) | {'MISES_DTILT_CROUCH'}
+             and all(spec['action'] not in old for spec in STUDY.values()), 'Exact source25; never overwrite an Action')
+        need(before_assets['core'] == record['preserved_assets'] and
+             all(old[n]['curve_fingerprint'] == h for n, h in record['preserved24_actions'].items()), 'Actual reference25/assets changed')
+        need(scene.render.fps == 60 and scene.render.fps_base == 1., 'Actual60/1 clock required')
+        state = (rig.animation_data.action, rig.animation_data.action_slot, scene.frame_current,
+                 scene.frame_subframe, pose_copy(rig))
+        subject = MenuScene()
+        protected = subject.reexport17()
+        subject.select('MISES_IDLE'); scene.frame_set(0); bpy.context.view_layer.update()
+        idle = pose_copy(rig)
+        idle_tracks = decode_tracks((TEMPLATE / 'animations/IDLE.bin').read_bytes(), 26)
+        idle_values = np.array([unpack_pose(idle_tracks[j].sample(0)) for j in range(26)])
+        right = (rig.pose.bones['upper_arm.R'].head - rig.pose.bones['upper_arm.L'].head).normalized()
+        up = (subject.a.inverted().to_3x3() @ Vector((0, 1, 0))).normalized()
+        guide = dict(source_right=list(right), source_up=list(up),
+                     choice='Quiet study; Wait attentive near-neutral, Win1 acknowledgement, Win2 reflective free-arm explanation, Lose short dejected near-hold; not historical performance')
+        binaries = {}
+        for slot, spec in STUDY.items():
+            poses = []
+            duration = spec['duration']
+            for tick in range(duration + 1):
+                apply(rig, idle)
+                phase = 0. if tick in (0, duration) else math.sin(2 * math.pi * tick / duration)
+                if slot == 'MENU_WAIT_STUDY':
+                    angles = (.003 * phase, .010 * phase, .008 * phase, .004 * phase, .006 * phase)
+                elif slot == 'MENU_LOSE_STUDY':
+                    angles = (.012, .060 + .002 * phase, 0., .008, .008)
+                elif slot == 'MENU_WIN1_STUDY':
+                    w = weight(tick, 0.)
+                    angles = (.015*w, .035*w, -.020*w, -.065*w, -.090*w)
+                else:
+                    w = weight(tick, 0.)
+                    angles = (.008*w, .018*w, .065*w, -.035*w, -.125*w)
+                for name, axis, angle in zip(('neck', 'head', 'head', 'upper_arm.R', 'forearm.R'),
+                                             (right, right, up, right, up), angles):
+                    bone = rig.pose.bones[name]
+                    q = Quaternion(axis, angle) @ bone.matrix.to_quaternion()
+                    bone.matrix = Matrix.LocRotScale(bone.head, q, (1, 1, 1))
+                    bone.location = idle[name].to_translation(); bpy.context.view_layer.update()
+                if not spec['loop'] and (tick == 0 or tick >= duration - 6):
+                    apply(rig, idle)
+                pose = pose_copy(rig)
+                need(max(abs(pose[n][r][c] - idle[n][r][c]) for n in idle if n not in ALLOWED
+                         for r in range(4) for c in range(4)) <= 2e-5, 'Hands/book/lower/root basis changed')
+                poses.append(pose)
+            if spec['loop']:
+                need(max(abs(poses[0][n][r][c] - poses[-1][n][r][c]) for n in idle for r in range(4) for c in range(4)) <= 2e-5,
+                     'Exact source loop first/final seam required')
+            action = bpy.data.actions.new(spec['action']); action.use_fake_user = True
+            action['source_only_original_design'] = guide['choice']; action['gameplay_slot_assigned'] = False
+            rig.animation_data.action = action; previous = {}
+            for tick, pose in enumerate(poses):
+                scene.frame_set(tick)
+                for joint in subject.profile['joints']:
+                    bone = rig.pose.bones[joint['name']]; loc, q, scale = pose[bone.name].decompose()
+                    e = q.to_euler('XYZ', previous[bone.name]) if bone.name in previous else q.to_euler('XYZ')
+                    previous[bone.name] = e.copy(); bone.rotation_euler = e; bone.scale = scale
+                    if joint['index'] in subject.profile['authoring']['translation_joints']:
+                        bone.location = loc; bone.keyframe_insert('location', frame=tick, group=bone.name)
+                    bone.keyframe_insert('rotation_euler', frame=tick, group=bone.name)
+                    bone.keyframe_insert('scale', frame=tick, group=bone.name)
+            for curve in curves(action):
+                for key in curve.keyframe_points:
+                    key.interpolation = 'LINEAR'
+            action.pose_markers.new('STUDY_START').frame = 0
+            action.pose_markers.new('STUDY_LOOP' if spec['loop'] else 'STUDY_FINITE_HELD').frame = duration
+            if not spec['loop']:
+                action.pose_markers.new('STUDY_LAST6_HOLD').frame = duration - 6
+            action.update_tag()
+            for tick, pose in enumerate(poses):
+                subject.select(action.name); scene.frame_set(tick); bpy.context.view_layer.update()
+                need(max(abs(rig.pose.bones[n].matrix_basis[r][c] - m[r][c]) for n, m in pose.items()
+                         for r in range(4) for c in range(4)) <= 2e-5, 'Keyed/evaluated basis differs')
+            binary, report, values, _ = subject.study_packet(action.name, spec['loop'])
+            need(report['duration_ticks'] == duration and report['loop'] == spec['loop'], 'Explicit resource clocks required')
+            need(np.array_equal(values[0], values[-1]) if spec['loop'] else np.array_equal(values[0], idle_values),
+                 'Loop seam or finite first Idle0 channels must be exact')
+            if not spec['loop']:
+                need(all(np.array_equal(v, values[-1]) for v in values[-25:]), 'All25 held-terminal quarter channels exact')
+            binaries[slot] = binary
+            result['clips'][slot] = dict(spec=spec, report=report, packet_sha256=__import__('hashlib').sha256(binary).hexdigest(),
+                new_action=actions()[action.name], terminal_policy='exact first-pose loop' if spec['loop'] else 'finite held final; not automatic Idle')
+        apply(rig, state[4]); rig.animation_data.action = state[0]; rig.animation_data.action_slot = state[1]
+        scene.frame_set(state[2], subframe=state[3]); bpy.context.view_layer.update()
+        need(assets() == before_assets and all(actions()[n] == v for n, v in old.items()), 'Original25/assets changed')
+        (out / 'animations').mkdir()
+        for slot, packet in binaries.items():
+            (out / 'animations' / (slot + '.bin')).write_bytes(packet)
+        candidate = out / 'mises-menu-group.blend'
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=str(candidate), relative_remap=False)
+        bpy.ops.wm.open_mainfile(filepath=str(candidate), load_ui=False)
+        need(len(bpy.data.actions) == 29 and bpy.context.scene.render.fps == 60 and bpy.context.scene.render.fps_base == 1. and assets() == before_assets and all(actions()[n] == v for n, v in old.items()),
+             'Saved source29 must preserve source25/assets')
+        again = MenuScene(); need(again.reexport17() == protected, 'Saved all17 old packets must reproduce exactly')
+        for slot, spec in STUDY.items():
+            packet, _, _, _ = again.study_packet(spec['action'], spec['loop'])
+            need(packet == binaries[slot] and actions()[spec['action']] == result['clips'][slot]['new_action'],
+                 'Saved new Action/packet changed')
+        need(baseline()[0] == raw, 'Current27/prospective41 changed')
+        result.update(pass_all=True, candidate=str(candidate), candidate_sha256=sha(candidate),
+            original_Actions=25, total_Actions=29, preserved25_actions=old, preserved_assets=before_assets,
+            protected41_RAW=raw, canonical27_RAW=current, original17_native_SHA256=protected,
+            idle_basis={n: [list(r) for r in m] for n, m in idle.items()}, guide=guide,
+            baseline_source25_sha256=SOURCE_SHA, saved_readback_passed=True, helper_sha256=sha(__file__),
+            source_or_packed_visual_or_native_acceptance=False)
+        save(); print(json.dumps(dict(pass_all=True, Actions=29, unbound_resources=4)), flush=True)
+    except BaseException:
+        result['exception'] = traceback.format_exc(); save(); raise
+
+
+if __name__ == '__main__':
+    main()

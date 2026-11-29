@@ -1,5 +1,14 @@
 # Animation previews
 
+Mises' finite120 selection study now has complete reviewed
+[front](../artifacts/mises/menu-source-20261129/selected-held-v3/encoded-front-v2/mises-menu-selected-study-native.gif)
+and [side](../artifacts/mises/menu-source-20261129/selected-held-v3/encoded-side-v2/mises-menu-selected-study-native.gif)
+movies. Root reviewd16f720b covers all484 RAW frames,263 actual decoded frames,
+four complete GIF timelines and eight RAW/decoded boards. The restrained head
+turn and free-hand settle preserve the book and planted feet. Source26 and
+strict481 pass; this is unbound source/packed evidence. Native menu binding,
+File construction and live gameplay remain pending.
+
 Mises' unbound finite90 lapel gesture has complete source/packed
 [front](../artifacts/mises/taunt-source-20261129/source-v1/encoded-front-v1/mises-taunt-lapel-study-native.gif)
 and [side](../artifacts/mises/taunt-source-20261129/source-v1/encoded-side-v1/mises-taunt-lapel-study-native.gif)

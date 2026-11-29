@@ -1,5 +1,66 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 14:15 UTC
+
+Exactly worker1 Mises fractional-static-joint diagnosis (then literal-only
+T original-clock encoding release) and worker2 source33 presentation merge
+preparation (then Zangief full-domain measured repair study) are active.
+Root owns shared edits, commits and sole heavy execution. Last stable1fce353.
+Sole heavy: Achilles two-word full1319 retry2, PID35900; actual UTC/argv are
+root-ground-two-word-full1319-job-v3-retry2/job.json. Do not trust a bare PID.
+
+- Mises selected complete visual reviewd16f720b passes all484 RAW/263 decoded
+  frames/four GIFs/eight boards; selected481 strict721bb699 and source26
+  author0ee787ad stay unbound. Both front/side animation links are indexed.
+- Mises entry Start361 f76fd0f5 and End121 418ad3e4 pass unchanged numeric
+  predicates/four joins/50 held rows. Combined root1af7a2f5 releases complete
+  eight movies/16 boards only; 12 serial render/encode argv are materialized
+  in entry-source-20261129/source-hold-v2/root-full-visual-argvs-v2.json.
+- Mises group actual Idle26 witnessf066cb45/root7dafc04d identifies15
+  fractional held scalars. V2 fails integral-float shared-track API typing;
+  V3 exact type-only conversion fixes that API but fails24.3s before save at
+  source-invariant fractional variation. Both failures remain frozen; worker1
+  prepares measured attribution without weakening1e-4. No group29 positive.
+- Achilles actual Run25 witnessdc49bdc5/rootc60522e0 plus measured24-candidate
+  screen leads to separate two-word policy: retain Run8 pelvisRZ1->0 and use
+  Run25 pelvisRZ0->-1. Interval7734618c/rootd79ca17d passes ten rows, maximum
+  TOTAL1.773159; all source858x9 and other7720 integer words stay exact.
+  New full79helpers/3630inputs readiness e70f5209. Actual matched export
+  e28fe681 passes152.9s: source55/readback54 twice/108payload109total/current86
+  exact. Root0eab24c5 independently hashes all payload/current files.
+  First strict run stops33.9s before sampling because root mistakenly placed
+  two control records inside the exact109 export. Both records were moved
+  intact to root-control-v3, exact109 set revalidated, same-helper fresh audit
+  output full-audit-v3-retry2 started. Prior failure is preserved; no row union.
+- Zangief plane55/downward80/upward80 studies preserve actual foot poses and
+  original solver but retain Run floor failure. Next100 capped upward trials
+  fe1518c8/root77e69501 pass original solver; best floors Brake+.148834,
+  Dash+.016913, Run-1.309926, Fast+.397016, Middle+1.137556. Run has no tested
+  source-zero clearance; all five have some -2 candidates. This limited domain
+  is not a source35 rule or native/packed acceptance; full-domain study next.
+- T original-clock866 forecast774c7c57 and archive4fa0821a pass both oracle
+  and original-integer XYZ chord predictions:866 rows/0 violations, maximum
+  TOTAL1.926640/motion1.817742/floor+.057617/support drift0; actual native30
+  calibration primary0. Rootf88304a6 allows distinct encoded trial only.
+  Original120/96 clocks, per-clip17/16 domains, angular/scale programs,21shot
+  markers/loop/finite/root/hips/otherNULL/Main8 are protected. FIVE finite return
+  .1876966world/.00017194source fails comparison2e-5 and remains diagnostic.
+  Encoding63/128 f70e3a76 remains held for named actual-root literal transition;
+  no new native866/full budget/install/functionality credit.
+- Gyarados actual six-vertex target13 bound761ab924/archivea29757bd/rootce25d115
+  excludes this fixed-local target at prospective world2 for all six positions;
+  largest necessary error5.498429world/normal32.258688degrees. Conditional
+  target13 exclusion only, not global33 impossibility. Primary/ROMcapacity
+  witnesscfb54633 establishes33 common body descriptors, no supported37 body
+  contract. Original sources/pixels/normals/Size untouched; no source selection.
+
+Next heavy choices: SubZero actual current129 typed probe9541fb0b/900s;
+Mises entry eight movies; T literal-root encoded866; Mgroup causal diagnostic;
+Mquiet52/487 fullV6, Cu124/1639 full642, then long D/Rodman fresh full passes.
+Keep two workers rolling and commit stable checkpoints; no queue service or
+descendants. Manual emulator/GPU acceptance stays separate. InputDelay/heavy
+helper and unrelated scripts/mises/assemble_previews.py must remain untouched.
+
 ## Active rolling checkpoint - 2026-11-29 13:24 UTC
 
 Exactly worker1 preferred Stadium1 Gyarados33-owner feasibility and worker2
