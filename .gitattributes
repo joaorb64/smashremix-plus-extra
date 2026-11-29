@@ -982,3 +982,8 @@ scripts/achilles/build.py text eol=lf
 scripts/achilles/identity_build_v3.py text eol=lf
 docs/achilles-native-identity-checkpoint.md text eol=lf
 docs/agent-worklog.md text eol=lf
+
+# Preserve reviewed rolling character successor RAW bytes.
+scripts/mises/normal41_receipts_v8.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/install_normal_stage_v6.py text eol=lf
+docs/mises-final-css-production41.md text eol=lf
