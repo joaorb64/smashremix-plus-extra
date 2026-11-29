@@ -1158,3 +1158,14 @@ scripts/cu_chulainn/render_shield_body_v1.py text eol=lf
 scripts/cu_chulainn/preview_shield_body_v1.py text eol=lf
 scripts/cu_chulainn/encode_shield_body_v1.py text eol=lf
 docs/cu-shield-body-refinement-v1.md text eol=lf
+
+# Sub-Zero original quiet entrance source study; execution remains pending.
+scripts/subzero/entrance_data_v1.py text eol=lf
+scripts/subzero/entrance_pose_v1.py text eol=lf
+scripts/subzero/author_entrance_source_v1.py text eol=lf
+scripts/subzero/audit_entrance_source_v1.py text eol=lf
+scripts/subzero/render_entrance_source_v1.py text eol=lf
+scripts/subzero/render_entrance_packed_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/subzero/encode_entrance_previews_v1.py text eol=lf
+scripts/subzero/inspect_entrance_context_v1.py text eol=lf
+docs/subzero-entrance-source-study-v1.md text eol=lf

@@ -1,5 +1,47 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 08:26 UTC
+
+Rodman fullV15 is still the sole heavy job (07:40:05 UTC). Completed groups
+60 source resources +12 constructors +476 body/input/endpoints +144 hand/Size
+=692 actual rows. Original failure boundary is passed; victim78 and subsequent
+crouch/contact/display/physics remain running/pending. No error reported. Root
+partial476 review1d01ca32 preserves the actual snapshot,137/381/current63 exact;
+it does NOT qualify full1690. Do not duplicate/interrupt the active lease.
+
+Exactly worker1 Dr. Mundo arrival source preparation and worker2 Mises own
+menu/entry inventory/acting preparation are active. Refill immediately.
+
+- Sub entrance source ready95393b9f:92 helpers223 inputs/current95+captured95
+  exact, canonical59-based61, unbound ENTRY_START90/ENTRY_END30. All old59
+  Actions/BINs, Freeze, rig/model/pixels/menu roles stay exact. Strict482/5302/
+  50hold and488RAW/8GIF commands prepared; all actual positives None. Static
+  current129 context is separate first job, never historical6874/87/V8 body299
+  authority. Eight new inert source helpers/doc are a safe checkpoint only.
+- Mundo current265/142 entry inventory readyad0f054c (9helpers/541inputs) must
+  execute before authoring. Inherited E0..E3=NATIVE_0671/0670/0673/0672; no
+  owned entrance. Arrival90/settle30 source ready165f190f (34/542), proposed
+  only, preserves59Actions58BIN265RAW.482/5302/488RAW8GIF plan remains unrun;
+  real inherited0x40000008 versus ordinary25-node flag1 transport/lifecycle
+  unresolved, not waived or inferred from menus. Old255/untracked work exact.
+- Mises audio researchc3e0db6d archives two unmodified public-mirror recordings
+  (primary Institute metadata corroborates identity/date; primary byte equality
+  unavailable due403). Original MP3s/audition ASR cues remain ignored/unapproved,
+  no encoding/binding/package changes. Source27 RAW exact.
+- Existing Mises taunt d225 still28-helper exact and UNRUN. Reconciliation996d
+  requires author/source361/364RAW4GIF BEFORE normal41 install because current27
+  remains pinned. Static ownddf8 finds inherited BD60/flags0 and literal
+  VOICE151/modelpart16/flag60; config-muted does not prove audible quietness.
+  QUIET_SCOPE5b339923 preserves this distinction. New source90 will require a
+  separate declared quiet event stream and actual Appeal/Wait/interrupt/damage/
+  recycle proof later. No event/slot/audio changes made. Own menu/entry acting
+  is a separate explicit gap, now being inventoried.
+- T two-extrema translation diagnostic readyc7add4e0 (56/108) and D forecast578
+  ready55fe remain numerical-only UNRUN. Gya copy-delta witnessreadyedf7 remains
+  UNRUN. A authorc4ed and Cu author8437 remain UNRUN behind the same R lease.
+
+All heavy jobs stay root-owned/serialized. No scheduler/service/install/upgrade.
+
 ## Active rolling checkpoint - 2026-11-29 08:02 UTC
 
 Rodman full1690 remains the sole heavy job at root-full1690-v15-job-v1
