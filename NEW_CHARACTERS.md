@@ -325,6 +325,14 @@ may proceed in parallel while heavy programs take turns.
   accepting matched69 native preparation only. Canonical63 remains unchanged;
   source export, actual native combat and a fresh build are pending.
 
+  The subsequent source29 adds owned crouch Down/Wait/Up and low-hand down tilt.
+  All840 source/packed quarters, nine joins,852 RAW frames,16 movies and32
+  boards pass review. Actual source20 export leaves qualified63 unchanged.
+  Fresh V15 entry40/stale4/AV3/effect5 and native243 pass; full1690 is running
+  with770 completed rows. The prospective75 package remains uninstalled.
+  Matched source export/install/repeat, actual compiled23 Files/22 bindings,
+  all43 discovered cases, heap/boot and public qualification remain pending.
+
 ### Zangief
 
 - Prioritize his iconic wrestling/grappling identity, including the spinning
@@ -363,6 +371,12 @@ may proceed in parallel while heavy programs take turns.
   and stale-queue fixture correction before full combat qualification. Current43
   remains installed; source export alone does not authorize51.
 
+  The current short native51 proof now passes after the pending-callback and
+  stale-queue corrections. Full304 readiness is current and reconciled, but
+  full304 and subsequent physical stock-victim contacts remain unrun. The
+  tested builder already owns its export process; no extra export wrapper is
+  required. Current43/17 is still installed.
+
 ### Cú Chulainn
 
 - Mythological Irish hero; user spellings included "Cu Chulainn" and
@@ -394,6 +408,12 @@ may proceed in parallel while heavy programs take turns.
   native98-fighter allocation/10784-byte heap and boot. Actual public exit0;
   fighter4D, ROM911d3414, CRC0020D010/B5332060. Prior failed attempts remain saved.
   Shield/further A groups, presentation and manual gameplay remain actionable.
+
+  Two unbound shield sweeps now have strict642 timing2 proof and complete
+  648 RAW/8 movies/16-board source/packed review. The review requires more body
+  anticipation and weight transfer before binding. A fresh canonical27-based
+  supported-body refinement is prepared with unchanged bounds; its author,
+  strict audit and full movies remain unrun. Proposed72/88 timings are studies.
 
 ### Achilles
 
@@ -441,6 +461,13 @@ may proceed in parallel while heavy programs take turns.
   Live gameplay and GPU acceptance remain manual; see the
   [actual identity checkpoint](docs/achilles-native-identity-checkpoint.md).
 
+  Seven unbound ground motions pass the strict1319 geometry audit, but their
+  complete1340 RAW/28-movie/96-board review rejects the upright run/dash,
+  overlapping feet and weak stride/weight transfer. They are not promoted.
+  A fresh source44-based supported-stride/body-pelvis refinement is prepared;
+  actual authoring, strict audit and full visual review remain unrun. The
+  qualified86 package stays exact.
+
 ### Ludwig von Mises
 
 - Build Ludwig von Mises, the economist. No move-specific notes were supplied.
@@ -473,6 +500,16 @@ may proceed in parallel while heavy programs take turns.
   down-stick diagnostic reached both native crouch states; its constructor-clock
   comparison followup is prepared. Canonical27 is unchanged; these original
   fictional attacks imply no historical fighting style.
+
+  Later actual source regeneration and fresh full450 input/body proof pass;
+  the original failed comparison remains preserved. A fresh constructed-contact
+  smoke passes against the final CSS context. Full constructed/contact proof,
+  normal41 install/direct repeat and fresh build remain pending; physical27
+  stays installed. Separate taunt90, selected120, Wait/Win1/Win2/Lose and
+  entrance90/30 source studies are prepared, all unrun. Eight distinct additions
+  would give source33/25 packets only after individual strict/full visual proofs
+  and an explicit Action-only merge. Quiet native taunt/menu/entry transport
+  remains a separate gate; inherited audio is not accepted as Mises speech.
 
 ### Godzilla
 
@@ -526,6 +563,15 @@ may proceed in parallel while heavy programs take turns.
   separate runtime texture/cache candidate is next; native compatibility,
   giant scale and the functional first pass remain pending.
 
+  Full5598 neutral fit passes the unchanged model2 bound at.843698 model units;
+  Size2.5 yields prospective2.1092455 world units, so this does not pass world2.
+  The first original-motion author failed its copy-integrity guard before
+  saving; a precise copy-delta witness is prepared, not a replacement body.
+  Preferred Stadium/Stadium2 candidates are now acquired (701 triangles,
+  50 source joints/46 weighted) with original pixels/clips retained. Their16
+  original views and DSM-versus-GLB Idle audit remain unrun; no source switch.
+  See [source contracts](docs/stadium-preferred-source-contract-20261129.md).
+
 ### Dragonite
 
 - **Giant fighter:** oversized like Giga Bowser.
@@ -558,6 +604,16 @@ may proceed in parallel while heavy programs take turns.
   mismatch; matched export and source-motion review are being corrected.
   [The actual x2 checkpoint](docs/dragonite-actual-x2-neutral.md) retains both
   results. Full native motion, display/GPU and functional packaging remain open.
+
+  Corrected full578 source motion and all four source movies now pass. Original
+  native descriptor8/9 motion tests still fail world2. A separately encoded
+  constant Idle0 diagnostic passes all785 packed+785 float-local native points,
+  TOTAL1.525224/motion1.002269; it is one pose, not source Idle or full motion.
+  Numerical full578 translation forecasting is prepared, unrun. Preferred
+  Stadium/Stadium2 candidates are acquired (679 triangles,41 joints/30 weighted)
+  and await original-view/DSM carrier review. Existing WiiU work stays exact;
+  [source contracts](docs/stadium-preferred-source-contract-20261129.md) record
+  ancestry, scale and blink limitations before any selection.
 
 ### T. rex
 
@@ -593,6 +649,13 @@ may proceed in parallel while heavy programs take turns.
   pass does not close native33 fit: guideSize2.5 makes proposed31 world error
   exceed2 before quantization. Own fit/scale alternatives remain explicit and
   uninstalled; [validation and previews](docs/trex-source3-validation.md).
+
+  The selected fit now preserves all866 source quarters/31 weighted owners,
+  but actual native tail extremes fail world2 at2.477650/2.449060. Primary-LUT
+  reconstruction matches the actual native points; neither an invalid grid
+  nor a tolerance change is adopted. Two-extrema numerical translation work
+  and a five-gun96-tick/21-marker mechanics prototype are prepared, unrun.
+  Native gun ownership/projectiles and functional model acceptance remain open.
 
 ## How to work this list
 

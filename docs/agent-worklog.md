@@ -7,8 +7,9 @@ still running, runtime CPU-active/no stderr. Preserve current63 and the lease.
 Mises helper checkpointabb0116 and Mundo inert helper checkpointc359ab3 pass
 raw-byte and staged checks; neither earns actual source/native acceptance.
 
-Exactly worker1 Stadium fullIdle carrier parity preparation and worker2 Mises
-native-entry transport review are active after immediate refill. Original
+Exactly worker1 T. rex five-gun native preparation and worker2 Mises native-entry
+transport review are active after immediate refill. Stadium Idle readiness
+b50a7d7e is held until actual original16-view/root review literals exist. Original
 four-GLB view job0b0eaf23 remains first Stadium heavy step, root launcher at
 `artifacts/giants/root-stadium-original-view-job-v1/launch.py`, UNRUN.
 Read-only source-contract reportddfdbf67/handoff9fb27c2c records actual DSM
@@ -28,6 +29,9 @@ fighter set is inferred; native quiet taunt/menu/entry transport stays pending.
 Routing error reviewv2 reads only the last12000 local log IDs and finds zero
 exact timeout matches. Historical review retains the prior repeated error.
 Root cause/fix remains unconfirmed; no app/account/config/service changes.
+Main priority/new-character queue prose is reconciled to the actual positive,
+negative, prepared and pending results; rolling queue docs are excluded from
+the workers' frozen execution subjects. No source/runtime gate is changed.
 
 ## Active rolling checkpoint - 2026-11-29 08:54 UTC
 
