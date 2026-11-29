@@ -1,48 +1,58 @@
 # Character work log
 
-## Active rolling handoff - 2026-11-29 02:00 UTC
+## Active rolling handoff - 2026-11-29 02:17 UTC
 
-CONTINUE; do not end after a pair. Exactly two workers, immediate refills,
-root reviews/commits and one heavy lease. Explicit cwd/direct tools avoid app
-workspace/thread routing discovery; platform cause remains unknown. Detached
-owned jobs use existing heavy_resource/public wrappers, hidden/breakaway,
-PID/UTC/argv/logs/actual exits. Never nest wrappers or touch other chats' jobs.
-Check complete owned process closure before refilling. Keep InputDelay canonical.
+CONTINUE; do not end after a pair. Exactly two existing workers, immediate
+refills. Root handles shared edits, review, commits and one heavy lease. Use
+explicit cwd/direct tools, avoiding app workspace/thread discovery timeouts.
+Do not duplicate jobs, add a queue service, nest wrappers, or alter InputDelay.
+Detached owned jobs retain PID/UTC/argv/stdout/stderr; check actual tree closure.
 
-## Current ownership and heavy job
+## Current ownership and next heavy work
 
-- **Heavy: Rodman corrected heldY80 native75 smokeV2**, helper PID25732,
-  started01:56UTC, job `artifacts/rodman/crouch-motion-20261128/root-native75-heldY80-smoke-job-v2`.
-  Readiness21412072 freezes73helpers305inputs. New checks/driverV2 change only
-  seven intended held-crouch inputs-40→-80, Up-release0 preserved, no B20/status/
-  age/result/clock forced. Actual release threshold y>=-49; oldV1 smoke wrongly
-  expected held-40 tostayWait. SquatWait downsmash checks nativeB20 (already0 in
-  fresh controlledFP), not common standing tap-age269. Full243/1690 counts kept.
-  If smoke passes, root review then build fullV2 argv (old full template points
-  to V1: do not blindly run it), actualsamehelper smokeSHA, freshoutput,7200s.
-- **Worker1 now owns Mises stale-state repair.** New124/202 corrected A0C
-  lifecycle source9 actually passed160.0s/8a7833ff; rootf8fe0e0d, both BE/EA04
-  andC9/FCCC andseven NULL branches,40 held/end observations,9D0unchanged.
-  Actual fresh fullV4 FAILED709.0s, source18inputs/225body/7ends beforecombo:
-  PC8051FD5C stale_moves._original, Read81708090. `normal-A0C-input-full-v1`.
-  ControlledBATTLE+7C was20B: index4B +only4 of5 stale entries. Primary
-  sctypes.h331/ftparam init149/GetStale1575 establish24B. Fifth attack_id at90
-  is real dependency. Worker prepares narrow typed24/native-init successors,
-  source/captured/contact mappings, no fresh-result trap/padding. Preserve124,
-  old110/112, source41/canonical27 andactual709negative. Shortcombo witness then
-  freshsamehelper smoke/full chain; no union ofpartial225 with later450.
-- **Worker2 owns T.rex narrow rig/typed-observer repair.** Preferred WORLD100/
-  Size.25 actual fit FAILED94.6s/e030b798; source97x43 and3Actions exact, selected
-  body/Float32/int16/codec world2 pass1.806902, but savedscene error952.982843.
-  Actual readonlyscene witness passed13s, `selected-scene-diagnosis-v1`:
- 5freshtrials×7poses. Pose matches FK~.001465native, rest differs1.752577;
-  slots/parents/MPI resets change nothing. Suspect editbone matrix assigned
-  before length. Minimal length-before-matrix successor planned, no retuning.
-  Bad rawglobal native matrix guard also gives1ULP .000244>2e-5. Original
-  guard is LOCAL source-basis: typed source translation1.3978e-8/rotation-scale
- 1.28749e-6 passunchanged2e-5; evidencea6e6f5c3. Preserve raw failure, correct
-  observer units rather thanthreshold. Primary LUT right-4spin still differs
-  one bin/.001534 rotation: no actualnative33/closed-pose acceptance.
+- **Completed: Mises typed stale24 short witness**, PID33860, started02:12:50UTC.
+  Job `artifacts/mises/attacks-20261128/root-typed-stale-witness-job-v1`.
+  Readiness580171ac freezes128helpers202inputs, current/archive exact, committed
+  b171046. Actual four stale controls pass: fresh1, queued .75, same-motion1,
+  damage8â†’6. No-tap23/tap13 thirteen updates pass; Jab2 active/release is still
+  completed. PASS206.0s exit0/2bc818e7, all4stale+3combo; all128/202 after exact.
+  This is not the full450/42/contact/compiled gate. **Heavy now Rodman typed85
+  witness PID38664 start02:17:27**, root-typed-stale-witness-job-v3, committed2f46f46.
+- **Worker1 owns Mises and Rodman typed stale-state successors.** Preserve old
+  Mises124/202 and R73/305/R8 draft, canonical Mises27 and R63. Both full failures
+  were the missing fifth stale entry: Mises709s PC8051FD5C/read81708090;
+  R338s PC800EA6C8/read81706090 after236 prefix rows. New typed24 initialization
+  executes actual indexSW+tenSH; no fresh-result trap or arbitrary padding.
+  Mises short128 ready580171ac running. R separate85 readyba485b36 at
+  `artifacts/rodman/crouch-motion-20261128/typed-stale-witness-ready-v3/readiness.json`;
+  source/captured successors remove EA54C fresh-return service. Root must review,
+  commit, freeze-check and run900s jobs[0]. Then fresh same-helper smoke/full
+  chains, not a union of earlier partial prefixes. Worker prepares producers.
+- **Worker2 owns T.rex native rotary endpoint successor.** Actual full866 scene
+  repairV2 PASSED96.7s exit0. Output `artifacts/trex/native33-selected-world100_size025-v2`.
+  All31/57 current/archive exact; root personally reviewed front/side and accepted
+  neutral source fit only. Root receipt a719c1e4; savedscene1.8068394 world,
+  vsFK.00067517, unchanged bound2. Both BINs RAWsameV1, source97x43/3Actions exact.
+  Old94.6s bind failure and raw one-ULP global diagnostic remain recorded.
+  Worker found right-rx one-Float32-step candidate, preparing separate semantic
+  value-field-only packet/full866 source/basis/world study. Native positive and
+  full movies remain pending; no source art/Actions or old archives changed.
+
+## Dragonite actual neutral milestone and next source job
+
+Actual x2 emission d17da1eb finished3.6s; native785 high/low de2e9c42 PASS27.0s,
+maxworld1.008925177224906<2. Character259920B, Size1.25 once, actualMain/JAT
+matched. Native8viewsV3 PASS49.3s; both complete boards personally reviewed,
+8subjects/2boards rehashed, source4 RAWexact, high/low identical, reversedpass0.
+Root `native-bind-x2-native-views-v3/root-neutral-eight-views-review-v1.json`
+c5944d32 accepts neutral fit only. No moving578/visibility38/GPU/functional credit.
+DnativeV3/previewV3 and actual docs are checkpointed. New supportV2/authorV2 pin
+only four actual neutral receipts and change one import; original source96/48
+and all guards remain. `motion-x2-author-ready-v2/readiness.json` d62b576c,
+89helpers245inputs, actualauthor UNRUN. Its exact argv is ready after short
+Mises/R controls. Original frozen82/87 and1x scenes/helpers remain exact.
+After actual author: new sampler support pin -> actualsource578V2 -> native9
+actualtiming -> full578high/low ->8movies ->visibility38/functional. No fakepins.
 
 ## Qualified Cu checkpoint - do not rebuild automatically
 
@@ -55,7 +65,7 @@ ID4D. ROM `artifacts/cu_chulainn/builds/20261129-003400-159781/CuChulainn-signat
 Docs/newqueue/previews committed9b6ce8f. User shown ROM+high hurley GIF.
 Native surfaces/world/cache/AV services bounded; GPU/particles/gameplay manual.
 Priorfailed captures remainfailed, no union. Parent/helper/native treeclosed;
-subsequent heavyjobs Rexport→Dnative24→Tfit→Rsmoke1→Mise9→Misefull→Tdiag→Rsmoke2.
+subsequent heavyjobs RexportÃ¢â€ â€™Dnative24Ã¢â€ â€™TfitÃ¢â€ â€™Rsmoke1Ã¢â€ â€™Mise9Ã¢â€ â€™MisefullÃ¢â€ â€™TdiagÃ¢â€ â€™Rsmoke2.
 Canonical42/full35backup/repeatdea03248 unchanged. Further shield/A/presentation
 are actionable; ranked ideas do not assign unspecified inputs automatically.
 
@@ -78,8 +88,8 @@ sourcefilesuntracked; imports/staticonly, all5pinsNone. Future derived43cases=
 One oldkit method expects15/19 resource count and mustgain23 branch, preserve
 itsID/intents andother18native method AST. Existing69 notinstalled/qualified.
 Needs completed public adapters, snapshot/reconcile/heap/default entrypoints.
-Order actualfull1690→real75stage/source3pins→full63backup/install→direct
-export_crouch_kit --canonical all75 RAW→actualprod5 authority/freeze→fresh43,
+Order actualfull1690Ã¢â€ â€™real75stage/source3pinsÃ¢â€ â€™full63backup/installÃ¢â€ â€™direct
+export_crouch_kit --canonical all75 RAWÃ¢â€ â€™actualprod5 authority/freezeÃ¢â€ â€™fresh43,
 real98heap/boot/actualparent0. No source or baseline alone completes this.
 Code/source input correction committed6678286, initial75 prep467a804.
 
@@ -93,7 +103,7 @@ Original V4 model50964952 is259920B/headroom2220; full V5 byte/cache audit
 Actual **native24 witness V2 PASSED5.0s/e00ca15b71e49bb502e3fcc31eb78a1349f18161ba34d979b8431f7d1158e950**,
 root5b8aa0d9.31cached matrices bitexact native4096-bin/1024table Float32 LUT;
 24real points agreeprimary sequential, no angle/matrix result trap. V2 schema
-normalizere41bc547/75helpers227inputs corrects onlyint→JSONstring keys with
+normalizere41bc547/75helpers227inputs corrects onlyintÃ¢â€ â€™JSONstring keys with
 strictwords/nodes; old68/70/71/V1 paths held. Source/model unchanged.
 
 **Next emitter ready** native-bind-x2-emission-ready-v2/readinessb7e6fa48,
@@ -110,8 +120,8 @@ original4 sourcePNGs; actual8rootreview before sourceauthor. No continuous2.5
 renderer fallback. Full38 visibility/foot/item/physics/Files/heap/GPU stillheld.
 
 Source/motion prep79d18cdb82/231 andmovies08c81bdb87/238 committed17cb8a0:
-new matched source96Idle48Walk →actual578BpyFloat64clouds →native9Idleprefix
-→separatehi/lofull578 then8movies584RAW584guides24boards. AllpinsNone. Use
+new matched source96Idle48Walk Ã¢â€ â€™actual578BpyFloat64clouds Ã¢â€ â€™native9Idleprefix
+Ã¢â€ â€™separatehi/lofull578 then8movies584RAW584guides24boards. AllpinsNone. Use
 NEW samplerV2 foractualcorner normals/materiallinks andnativeprobeV2 foractual
 owner/local/row pointmapping; output-onlyAST exact. No syntheticCOMMON/32tree,
 forcedmodes/cacheflags orpredicted/inverse geometry. GObjclock maystay0; actual
@@ -132,8 +142,8 @@ Ignored A0C-production-review-v1/readinessaf84581f:4proposedcopies contract
 6newAST, full19/17reader. All5prod/preinstallpinsNone. Separate Cu-proven
 Popen/owned-tree cleanup proposed, NOTADOPTED. Its exact6case processregression
 helper23c474ee isUNRUN injobs0, earnsno nativecredit. Afteractualcorrectedinput/
-contact proof: actual41install/full27backup→direct oldnormal_pipeline canonical
-repeat(no5pin circularity)→actual5authority/pinnedcopies/finalfreeze→freshpublic29,
+contact proof: actual41install/full27backupÃ¢â€ â€™direct oldnormal_pipeline canonical
+repeat(no5pin circularity)Ã¢â€ â€™actual5authority/pinnedcopies/finalfreezeÃ¢â€ â€™freshpublic29,
 native98heap/boot/actualparent0. No oldfull112 job shouldbe launched.
 
 ## Other actual-ready queue - continue successive passes
@@ -146,7 +156,7 @@ native98heap/boot/actualparent0. No oldfull112 job shouldbe launched.
   3Actions/originalpixels andoriginal139negative stayintact.
 - Zangief current43qualified, matched51 source/native/contact eac652f8 ready;
   futurepublic31 cd2a4b7e/199helpers58inputs all5pinsNone/proposed3copiesunapplied.
-  Needactual51→install/repeat/pins→fresh31/25Files23clips/native98heap/boot.
+  Needactual51Ã¢â€ â€™install/repeat/pinsÃ¢â€ â€™fresh31/25Files23clips/native98heap/boot.
 - Achilles source44/722ab6/728RAW527decoded14boards reviewed23e21; export43
  857078e9/complete86 3e6bb340 pass. Nativeprobe40fceca0 ready5dd19ea5 unrun;
   then86install/repeat/pin/fresh39. Current83unchanged.
@@ -158,7 +168,7 @@ native98heap/boot/actualparent0. No oldfull112 job shouldbe launched.
   then actualMain full1562feb5db0/44 sharesarchives,312pairs29884samples. Only
   actualMain route needed, avoidredundant5h syntheticCOMMON run. Source132setup/
   oldloader12 038913f9 passed butnotnewMainplayer. Finalsharedcontextfreeze then
-  actual12→full156/movingdraw/shieldlegacy9/functionalpackage. No GPU/heap pass.
+  actual12Ã¢â€ â€™full156/movingdraw/shieldlegacy9/functionalpackage. No GPU/heap pass.
 
 ## Other qualified/manual scope and preservation
 
