@@ -1,5 +1,34 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 09:04 UTC
+
+Rodman fullV15 remains the only heavy job;770 rows completed and crouch482
+still running, runtime CPU-active/no stderr. Preserve current63 and the lease.
+Mises helper checkpointabb0116 and Mundo inert helper checkpointc359ab3 pass
+raw-byte and staged checks; neither earns actual source/native acceptance.
+
+Exactly worker1 Stadium fullIdle carrier parity preparation and worker2 Mises
+native-entry transport review are active after immediate refill. Original
+four-GLB view job0b0eaf23 remains first Stadium heavy step, root launcher at
+`artifacts/giants/root-stadium-original-view-job-v1/launch.py`, UNRUN.
+Read-only source-contract reportddfdbf67/handoff9fb27c2c records actual DSM
+through-EOF and limited GLB equality: pixels/parents/rigid owners/topology,
+not ROM revision or full motion parity. Both DSMs have no additive primitives;
+Gya has two blink maps/four auxiliary clips, Dragonite one/nine. Dragonite
+attack_3 bone40 Y scale reaches1.300003 and must not be flattened silently.
+Three exact inert helper/research aliases are checkpointed; no source switch.
+
+Mises integration plan5a605bfe confirms eight distinct additions/source33 with
+25 packets. Four existing authors must run individually; monolithic mains
+reopen source25. Later append only the eight proved Actions, reproduce all25
+packets with their exact frozen recipes, verify full source-array identity,
+and preserve original25/source assets/model/Main/own11. No speculative49-file
+fighter set is inferred; native quiet taunt/menu/entry transport stays pending.
+
+Routing error reviewv2 reads only the last12000 local log IDs and finds zero
+exact timeout matches. Historical review retains the prior repeated error.
+Root cause/fix remains unconfirmed; no app/account/config/service changes.
+
 ## Active rolling checkpoint - 2026-11-29 08:54 UTC
 
 Rodman fullV15 remains the sole heavy job, started07:40:05 UTC. Five completed
