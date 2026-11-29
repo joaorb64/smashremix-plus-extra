@@ -926,3 +926,8 @@ docs/dragonite-typed-codec-export-preparation.md text eol=lf
 
 # Preserve reviewed preparation RAW bytes.
 scripts/achilles/install_identity_v2.py text eol=lf
+
+# Frozen Trex native tree/speed closure and fault observation.
+scripts/trex/constructor_loader_fixture_v3.py text eol=lf
+scripts/trex/probe_selected_native33_v3.py text eol=lf
+docs/trex-native33-format32-loader-v3.md text eol=lf
