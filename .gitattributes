@@ -1231,3 +1231,15 @@ scripts/zangief/render_ground_motion_source_v1.py text eol=lf
 scripts/zangief/render_ground_motion_packed_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/encode_ground_motion_v1.py text eol=lf
 docs/zangief-ground-motion-study-v1.md text eol=lf
+
+# Frozen Zangief air study and measured character execution checkpoint.
+scripts/zangief/air_motion_data_v1.py text eol=lf
+scripts/zangief/air_motion_scene_v1.py text eol=lf
+scripts/zangief/audit_air_motion_v1.py text eol=lf
+scripts/zangief/author_air_motion_v1.py text eol=lf
+scripts/zangief/encode_air_motion_v1.py text eol=lf
+scripts/zangief/render_air_motion_packed_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/render_air_motion_source_v1.py text eol=lf
+docs/zangief-air-motion-study-v1.md text eol=lf
+scripts/dragonite/forecast_translation_residuals578_v1.py text eol=lf
+docs/character-execution-checkpoint-20261129.md text eol=lf

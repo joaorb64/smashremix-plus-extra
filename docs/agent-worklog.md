@@ -1,5 +1,38 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 10:51 UTC
+
+Exactly worker1 Cu V2 preview handoff then actual Dragonite worst-row diagnosis,
+and worker2 full Achilles96-board visual review are active. Root handles all
+heavy jobs/commits. Sole heavy: Cu full source-front V2, launched10:50:54 UTC,
+PID23660, root-shield-body-word-source-front-job-v2;68/780/archive exact.
+Follow preview-readya845af00 jobs serially, then source-side/packed/encoders.
+
+Cu corrected full642/7062/4/4174 audit409c9c24 passes105.9s, root109e5ea6.
+All numeric arrays exact versus historical d054; summary correctly afbd/6c.
+Old report/failure/source56f/author423/codec745/current42 preserved. Preview
+four named V2 helpers are literal-pinned; no visual/native/install positive.
+Mises actual source26 author a38dd05b/source2e4257f6 passes82.1s (root566e0bc0);
+full strict361/twojoins passes73.0s, maximum1.303104. Movies still pending.
+T actual native protocol23 a8224341 passes4.8s, root9353bbbe, unchanged payload
+3ad73c8c. Synthetic muzzle/allocator, true type0 reflector reads both facings;
+no real WP construction/owner transfer/fit/File/fighter acceptance.
+Stadium all16 original views rootd90f2a12; actual145-frame Idle measurement
+cd02897c passes7.6s, rootd1332d7e. Source residual maxima .00008808/.00001541;
+static GLB eyes omit170/172 Gya and55/59 D auxiliary changes. Measurement only.
+D full578 forecast7c803053 has59 failures/max2.224421; actual single worst-row
+witness exits0/7.3s but complete row still fails. Worker1 investigates exact
+whole-row versus selected-owner scope; no encoding/native positive inferred.
+A encoder5dc0656f has1340RAW/1324decoded/28GIF/96boards. Root saw run/dash
+four RAW side boards; larger stride, upright torso/weak drive still visible.
+Worker2 completes all96 before verdict; current86/source44/native43 unchanged.
+Z air-ready143ca83c,40/98 exact, seven new helpers/doc prepared only.
+
+Details: docs/character-execution-checkpoint-20261129.md. R timeout1252/1690
+remains as below; fresh full replay must use longer bounded timeout and output.
+No platform routing fix is claimed; explicit cwd, detached bounded jobs and
+checkpoints preserve work across session interruptions. User emulator untouched.
+
 ## Active rolling checkpoint - 2026-11-29 09:57 UTC
 
 R fullV15 hit its declared7200s limit during source_hand_Size_and_own11.

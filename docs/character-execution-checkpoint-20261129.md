@@ -1,0 +1,63 @@
+# November 29 execution checkpoint
+
+All results below are offline evidence. The user operates the emulator. Current
+qualified packages remain installed; study results do not imply live acceptance.
+
+Cu Chulainn's supported-body shield study now has a reproducible source-rounding
+policy: compact20 upper_arm.R RZ chooses adjacent signed16 code−19 instead of−18.
+Every other channel and the wide packet remain exact. The derived export7457ac34
+and fresh full audit409c9c24 pass642 quarters,7062 hurt rows, four joins and4174
+faces, with maximum source/packed error1.940053 under the original2-unit bound.
+The V1 numerical pass had an incorrect summary packet hash; the named V2 fixes
+only that report expression and reruns the entire audit. Root109e5ea6 confirms
+all numerical rows are identical and both packet hashes are correct. Historical
+reports and the rejected preview attempt remain preserved. V2 preview-ready
+a845af00 pins the actual audit/root and freezes68 helpers/780 input records.
+Full source/packed front/side movies are next; native binding is still pending.
+
+Achilles' revised ground source4f202d27 and strict570cdf94 pass1319 quarters and
+14 joins. Encoder5dc0656f contains1340 RAW frames,1324 actual decoded frames,
+28 GIFs and96 complete boards. Larger leg separation is visible; run/dash torso
+drive still needs the independent full visual verdict. Current86/source44/
+native43 remain unchanged. Numeric success does not settle this visual question.
+
+Mises' new unbound90-interval lapel gesture saved source26 (2e4257f6), preserving
+all25 old Actions,17 native packets, staged41 and canonical27. Author a38dd05b
+passes82.1s and full strict361 passes73.0s with two exact joins, maximum
+source/packed1.303104 and rigid-skin0.00025624. Full movies and visual review
+remain pending; no taunt binding or audio change is installed.
+
+T-Rex's unchanged five-gun scheduler payload3ad73c8c passes23 controls in4.8s
+(a8224341; root9353bbbe). The fixture now supplies the ordinary type0 collision
+header actually read by the shared reflector hook. Both facings execute that
+halfword read and preserve the header. Muzzle/allocation services are synthetic;
+real owner transfer, WP construction, model fit, gun visuals and fighter/File
+integration remain unproved. The earlier failed fixture is preserved.
+
+The Stadium original-view V2 disables only the importer's extra bone-display
+widget. All16 original views and four saved/read-back scenes preserve source
+geometry, pixels and motion. Rootd90f2a12 reviewed all16 views. The subsequent
+Idle measurementcd02897c completes86 Gyarados and59 Dragonite frames,115809
+surface samples per path and231 discrete eye samples. Maximum surface residuals
+are0.00008808 and0.00001541 in source units. Static GLB eyes differ from the DSM
+auxiliary streams in170/172 and55/59 samples respectively. Rootd1332d7e accepts
+the measurement only: these are acquired Lua/DSM versus GLTF semantics, without
+an invented tolerance or native Stadium hardware claim. Source selection, native
+mapping, texture playback and fitting remain pending.
+
+Dragonite's centroid-translation forecast7c803053 has59 failing rows out of578,
+maximum2.224421. The bounded worst-row midpoint witness runs successfully but
+does not pass the complete785-vertex row. No packet, source, model or grid was
+changed. A local affine radius below2 is not a whole-row or native acceptance.
+
+Rodman's full1690 replay reached its7200s limit after1252 passing rows;438 rows
+remain unproved. The process tree and lease closed. Preserve the partial result
+and use a fresh full replay with a longer bounded outer timeout after the short
+source/preview jobs. V7 production budgets remain unset until a completed full
+replay; partial-row union cannot qualify the prospective75-file package.
+
+Zangief's separate source23-based nine-motion air study is prepared only:
+40 helpers/98 inputs, prospective source32,861 audit samples,888 RAW frames,
+36 GIFs and72 boards. Current43 and the independent seven-motion ground study
+remain protected. Nominal half-rate heavy-landing timing is not observed native
+lifecycle evidence.
