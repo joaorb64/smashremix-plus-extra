@@ -58,3 +58,17 @@ audit and visual positives remain unset until those jobs and full reviews run.
 The CSS/full-roster chat owns shared outputs and the next build window; this
 worker performed only source-code preparation, byte reads and prior-view
 inspection. No Blender, export, render, native, install or process job ran.
+
+The root subsequently executed the author: PASS19.9 seconds, source29
+`0d9c1ce5`, author receipt `39a5db9b`, original27 Actions/all16 packets exact
+after save/reload, current42 unchanged. Root author review is `36eb6a13`.
+
+AuditV1 failed before quarter sampling because the actual existing binding
+schema stores `loop` directly, without a `report` object. Named auditV2 changes
+only that field access; its normalized AST and every numerical guard match V1.
+The original failure is preserved. V2 then failed16.9 seconds at compact tick9.5:
+local rotation error .004777758 exceeds the unchanged .00401 limit. Total
+source/native1.704779, motion1.239504 and rigid-skin .00010054 were within their
+limits at that row. Read-only per-joint diagnosis and source/export refinement
+are next. No strict322 or movie acceptance is claimed; source29 remains an
+ignored uninstalled candidate, with no gameplay binding.

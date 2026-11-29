@@ -2,6 +2,22 @@
 
 ## Active rolling checkpoint - 2026-11-29 05:31 UTC
 
+Update05:42 UTC: Rodman freshV11 smoke243 PASSED439.4s, receipt1d696e4f,
+root29cbb940; full1690ready22e3f861 has121helpers356inputs and remains UNRUN.
+Achilles ground7 preparation adopted with localserializer and AST review812145c3,
+committedba698e1; source51/native50 study author/audit/movies all UNRUN.
+Cu shieldauthor PASSED19.9s, source29 candidate0d9c1ce5/author39a5db9b/root36eb6a13,
+protected27Actions16packets/current42 exact. OriginalauditV1 schema failure6s
+preserved; namedV2 onlycorrects existingrow looplookup. ActualV2 failed16.9s
+atcompact9.5 localrotation.004777758>.00401; unchangedbounds, no acceptance.
+Worker2 afterRodmangroundhandoff ownsCu per-joint diagnosis/refinement.
+Dragonite source-only fullfront render ACTIVE PID38596 since05:41:11,
+root-source-front-job-v1 ready115/299f99716ef. Then side and4movieencode/review,
+beforefirstnative9/budget/full578. Worker1 ownsZ held31process/budget/parent
+successor: actualinventory31 complete; oldPopenmissingcleanup andlegacy20min
+outer insufficient for12300s phasecaps. Proposed51-only225min, allactualpinsNone.
+Mises realwildcard2files23cases=11data12native, plusnew6=29, no omittedfiles.
+
 Continue with the two existing workers; no stop after a pair. Shared CSS window
 remains released at356546b; preserve Project64 PID41272/full28 ROM32cd39ac.
 Routing discovery cause is unconfirmed. Explicit cwd and durable detached jobs
