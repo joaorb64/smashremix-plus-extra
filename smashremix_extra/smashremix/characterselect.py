@@ -1,6 +1,7 @@
 """Generate a bounded, on-demand character-select preview cache."""
 from pathlib import Path
 import re
+from .preview_resources import allocation_sizes, measure_preview_plan
 
 
 def scope_span(source: str, name: str) -> tuple[int, int]:
@@ -20,7 +21,7 @@ def scope_span(source: str, name: str) -> tuple[int, int]:
     raise ValueError('Unclosed CSS scope: ' + name)
 
 
-def patch_preview_allocator(source: str) -> str:
+def patch_preview_allocator(source: str, plan=None) -> str:
     """Retain native model sizes; use six slots and leave room for late CSS setup.
 
     All previews, including IDs 0..11, load on demand. Slots use malloc rather
@@ -28,20 +29,21 @@ def patch_preview_allocator(source: str) -> str:
     Selection is deferred before the old preview is destroyed if all slots are
     still protected by live models or the previous/current rendered frame.
     """
-    table = source.split('alt_malloc_table:', 1)[1].split('alt_req_list:', 1)[0]
-    sizes = []
-    for line in table.splitlines():
-        if not re.match(r'\s*dw\s+', line):
-            continue
-        expression = line.split('//', 1)[0].strip()[2:].strip()
-        if not re.fullmatch(r'(?:0x[0-9a-fA-F]+|[0-9]+)(?:\s*\+\s*(?:0x[0-9a-fA-F]+|[0-9]+))*', expression):
-            raise ValueError('Unsupported CSS allocation expression: ' + expression)
-        sizes.append(sum(int(value.strip(), 0) for value in expression.split('+')))
-    if len(sizes) < 13:
-        raise ValueError('Incomplete CSS allocation table')
+    sizes = allocation_sizes(source)
     largest = sorted(set(sizes), reverse=True)
     large_heap_size = (largest[0] + 0x1000 + 15) & ~15
     heap_size = (largest[min(1, len(largest)-1)] + 0x1000 + 15) & ~15
+    preload_steps = []
+    if plan is not None:
+        if len(plan['sizes']) != len(sizes):
+            raise ValueError('Measured CSS allocation table has the wrong extent')
+        start = source.index('alt_malloc_table:')
+        end = source.index('alt_req_list:', start)
+        values = iter(plan['sizes'])
+        source = source[:start] + re.sub(r'(?m)^(\s*dw\s+)[^\n]+',
+            lambda match: match[1] + hex(next(values)), source[start:end]) + source[end:]
+        heap_size, large_heap_size = plan['heap_size'], plan['large_heap_size']
+        preload_steps = plan['preload_steps']
     source, count = re.subn(r'constant HEAP_SIZE\([^\n]*\)',
                             f'constant HEAP_SIZE(0x{heap_size:08X})', source)
     if count != 1:
@@ -49,8 +51,14 @@ def patch_preview_allocator(source: str) -> str:
     source = re.sub(r'^\s*constant ACTIVE_HEAP_COUNT\([^\n]*\)\s*$', '', source, flags=re.M)
     source = source.replace(f'constant HEAP_SIZE(0x{heap_size:08X})',
                             f'constant HEAP_SIZE(0x{heap_size:08X})\n        constant LARGE_HEAP_SIZE(0x{large_heap_size:08X})\n        constant ACTIVE_HEAP_COUNT(6)')
-    source=source.replace('    scope dynamic_css {','''    scope dynamic_css {
+    source=source.replace('    scope dynamic_css {',f'''    scope dynamic_css {{
+        constant PRELOAD_COUNT({len(preload_steps)})
+        preload_steps:; dw {', '.join(str(v) for step in preload_steps for v in step) or '0, 0'}
         cache_ready:; dw 0
+        dispatching_preview:; dw 0
+        last_preview_frame:; dw -1
+        last_preview_sync_frame:; dw -1
+        next_preview_port:; dw 0
         pending_ids:; dw -1, -1, -1, -1
         pending_screens:; db -1, -1, -1, -1
 ''',1)
@@ -68,10 +76,33 @@ def patch_preview_allocator(source: str) -> str:
         OS.read_byte(Global.current_screen, t7)
         addiu   t7, t7, -0x0010
         sltiu   t7, t7, 0x0005
-        beqz    t7, _normal_load
+        beqz    t7, _full_files
         nop
 
 ''' + dynamic[finish:]
+    # Non-CSS construction must load the complete fighter graph and must not
+    # consume or clear TagTeam's alternate heap, File count or CSS ownership.
+    end_marker='        jr      ra\n        addu    s4, t5, t6                  // original line 2 (address of attribute data)'
+    if dynamic.count(end_marker)!=1:raise ValueError('Missing native fighter constructor return')
+    dynamic=dynamic.replace(end_marker,end_marker+'''
+        _full_files:
+        OS.save_registers()
+        jal     0x800D786C
+        lw      a0, 8(v0)
+        OS.restore_registers()
+        lw      t5, 0(t4)
+        jr      ra
+        addu    s4, t5, t6
+''')
+    # Already-loaded non-CSS actors must bypass ownership bookkeeping too.
+    marker='        // t5 = address of main character file, or 0 if not loaded yet\n'
+    if dynamic.count(marker)!=1:raise ValueError('Missing fighter load entry')
+    dynamic=dynamic.replace(marker,marker+'''        OS.read_byte(Global.current_screen, t7)
+        addiu   t7, t7, -0x10
+        sltiu   t7, t7, 5
+        beqz    t7, _full_files
+        nop
+''')
     begin = dynamic.index('        jal     get_free_heap_slot_')
     finish = dynamic.index('        lw      t0, 0x0000(v0)              // t0 = custom heap struct', begin)
     # The first matching lw is in a branch delay slot in the native source;
@@ -116,8 +147,12 @@ def patch_preview_allocator(source: str) -> str:
         OS.read_byte(Global.current_screen, t0)
         addiu   t0, t0, -0x0010
         sltiu   t0, t0, 5
-        beqz    t0, _preview_load_ready
+        bnez    t0, _preview_css
         nop
+        OS.restore_registers()
+        j       0x800D786C
+        nop
+        _preview_css:
         OS.read_word(dynamic_css.cache_ready, t0)
         bnez    t0, _preview_load_ready
         nop
@@ -181,12 +216,15 @@ def patch_preview_allocator(source: str) -> str:
         change = change.replace(label, label + guard)
     source = source[:start] + change + source[end:]
     # Included inside CharacterSelect so the native names/ABI remain unchanged.
-    insertion = source.index('    scope dynamic_css {')
-    source = source[:insertion] + '    include "ExtraCharacterSelect.asm"\n\n' + source[insertion:]
+    _, insertion = scope_span(source, 'dynamic_css')
+    source = source[:insertion] + '\n    include "ExtraCharacterSelect.asm"\n' + source[insertion:]
     return source
 
 
-def patch_preview_file(path: Path) -> None:
+def patch_preview_file(path: Path, *, rom_path=None, character_path=None, file_path=None) -> None:
     path = Path(path)
     source = path.read_text(encoding='utf-8')
-    path.write_text(patch_preview_allocator(source), encoding='utf-8')
+    plan = None
+    if rom_path is not None:
+        plan = measure_preview_plan(path, character_path, file_path, rom_path)
+    path.write_text(patch_preview_allocator(source, plan), encoding='utf-8')

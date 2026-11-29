@@ -1,6 +1,9 @@
 // Included in CharacterSelect. Model files and their real dependency lists are unchanged.
-// One large-model slot and five ordinary slots leave room for late CSS setup.
+// One shared permanent model family and five ordinary slots reserve late UI space.
 // Four current previews fit; concurrent changes retry without evicting live data.
+
+pending_preview_baselines:; dw -1, -1, -1, -1
+pending_preview_players:; dw 0, 1, 2, 3
 
 scope load_additional_characters_: {
     OS.patch_start(0x00139458, 0x8013B1D8)
@@ -80,6 +83,11 @@ scope find_safe_preview_slot_: {
     addiu   t0, t0, 0x1000
     li      t1, dynamic_css.HEAP_SIZE
     sltu    s6, t1, t0                  // 1 if the reserved large slot is required
+    if dynamic_css.PRELOAD_COUNT > 0 {
+        // Slot zero owns the permanent shared family, never a scratch buffer.
+        bnez    s6, _unavailable
+        nop
+    }
     li      s0, dynamic_css.heap_slot_0
     lli     s1, 0
     bnez    s6, _slot
@@ -178,8 +186,6 @@ scope defer_unavailable_preview_: {
     sw      a0, 0x0008(sp)
     lli     t0, Character.id.NONE
     beq     a0, t0, _return
-    lli     t0, Character.id.PLACEHOLDER
-    beq     a0, t0, _return
     nop
     OS.read_byte(Global.current_screen, t0)
     addiu   t1, t0, -0x0010
@@ -192,30 +198,34 @@ scope defer_unavailable_preview_: {
     nop
     lw      a1, 0x0014(sp)
     OS.read_byte(Global.current_screen, t0)
-    li      t1, CSS_PLAYER_STRUCT
-    lli     t2, 0x00BC
-    lli     t3, Global.screen.VS_CSS
-    beq     t0, t3, _port
+    lli     t1, 0x10
+    beq     t0, t1, _panel_port
+    lli     t1, 0x12
+    beq     t0, t1, _panel_port
     nop
-    li      t1, CSS_PLAYER_STRUCT_TRAINING
-    lli     t2, 0x00B8
-    lli     t3, Global.screen.TRAINING_CSS
-    beq     t0, t3, _port
+    lli     a1, 0
+    _panel_port:
+    jal     preview_panel_
+    or      a0, a1, r0
+    lli     t0, Character.id.NONE
+    beqz    v0, _old_id
     nop
-    li      t1, CSS_PLAYER_STRUCT_1P
-    lli     t3, 0x0011
-    beq     t0, t3, _old_id
-    nop
-    li      t1, CSS_PLAYER_STRUCT_BONUS
-    b       _old_id
-    nop
-    _port:
-    multu   a1, t2
-    mflo    t2
-    addu    t1, t1, t2
+    lw      t0, 0x48(v0)
     _old_id:
-    lw      t0, 0x0048(t1)
     sw      t0, 0x0008(sp)
+    // A blocked newer hover cancels any older queued target. It must not be
+    // applied after the token has moved somewhere else.
+    sltiu   t0, a1, 4
+    beqz    t0, _return
+    nop
+    li      t0, dynamic_css.pending_ids
+    sll     t1, a1, 2
+    addu    t0, t0, t1
+    lw      t1, 0(t0)
+    lw      t2, 0x10(sp)
+    beq     t1, t2, _return
+    addiu   t1, r0, -1
+    sw      t1, 0(t0)
     _return:
     OS.restore_registers()
     jr      ra
@@ -266,6 +276,61 @@ scope initialize_dynamic_css_: {
     addiu   t1, r0, -1
     sw      t1, 0x0000(t0)
     sw      t1, 0x0004(t0)
+    li      t0, dynamic_css.last_preview_frame
+    sw      t1, 0(t0)
+    li      t0, dynamic_css.last_preview_sync_frame
+    sw      t1, 0(t0)
+    li      t0, dynamic_css.dispatching_preview
+    sw      r0, 0(t0)
+    li      t0, dynamic_css.next_preview_port
+    sw      r0, 0(t0)
+    // The largest family shares its real dependencies (Kirby and J Kirby in
+    // the current roster). Keep File records visible through all family loads
+    // so the second Main allocates only its incremental closure.
+    if dynamic_css.PRELOAD_COUNT > 0 {
+        li      s0, dynamic_css.heap_slot_0
+        lw      t0, 0(s0)
+        li      t1, dynamic_css.alt_heap_pointer
+        sw      t0, 0(t1)
+        li      s1, dynamic_css.preload_steps
+        lli     s2, 0
+        li      t0, 0x800D62E0
+        lw      s3, 0x18(t0)
+        _preload:
+        lw      a0, 0(s1)
+        li      t0, alt_req_table
+        sll     t1, a0, 2
+        addu    t0, t0, t1
+        lw      t0, 0(t0)
+        li      t1, alt_req_list
+        sw      t0, 0(t1)
+        lw      t0, 4(s1)
+        li      t1, alt_malloc_size
+        sw      t0, 0(t1)
+        jal     0x800D786C
+        nop
+        lw      t0, 0(s1)
+        bnez    s2, _preload_alias
+        nop
+        b       _preload_next
+        sw      t0, 4(s0)
+        _preload_alias:
+        addu    t1, s0, s2
+        sb      t0, 7(t1)
+        _preload_next:
+        addiu   s2, s2, 1
+        sltiu   t0, s2, dynamic_css.PRELOAD_COUNT
+        bnez    t0, _preload
+        addiu   s1, s1, 8
+        li      t0, 0x800D62E0
+        sw      s3, 0x18(t0)
+        li      t0, dynamic_css.alt_heap_pointer
+        sw      r0, 0(t0)
+        li      t0, alt_req_list
+        sw      r0, 0(t0)
+        li      t0, alt_malloc_size
+        sw      r0, 0(t0)
+    }
     Render.register_routine(sync_slot_used_by_port, 0x001C, 0x8000)
     lli     t0, 1
     li      t1, dynamic_css.cache_ready
@@ -372,8 +437,6 @@ scope preview_can_load_: {
     beqz    t0, _return
     lli     t0, Character.id.NONE
     beq     a0, t0, _yes
-    lli     t0, Character.id.PLACEHOLDER
-    beq     a0, t0, _yes
     nop
     li      t0, 0x80116E10
     sll     t1, a0, 2
@@ -420,6 +483,22 @@ scope preview_setter_prepare_: {
     nop
     or      s0, v0, r0
     lw      s1, 0x48(s0)
+    // Cursor/costume callbacks publish requests. Only the frame dispatcher
+    // performs native destruction/reconstruction, one successful request per
+    // frame, so simultaneous input follows a defined sequential lifecycle.
+    OS.read_word(dynamic_css.dispatching_preview, t0)
+    beqz    t0, _queue
+    nop
+    lli     t0, Character.id.NONE
+    bne     s1, t0, _check_load
+    nop
+    lw      t0, 8(s0)
+    bnez    t0, _check_load
+    nop
+    // Native single-player setters dereference player even for NONE.
+    b       _clear_pending
+    nop
+    _check_load:
     jal     preview_can_load_
     or      a0, s1, r0
     li      t0, dynamic_css.pending_ids
@@ -436,6 +515,49 @@ scope preview_setter_prepare_: {
     li      t1, dynamic_css.pending_screens
     addu    t1, t1, s7
     sb      t0, 0(t1)
+    OS.read_word(dynamic_css.dispatching_preview, t0)
+    beqz    t0, _return
+    nop
+    li      t0, pending_preview_baselines
+    sll     t1, s7, 2
+    addu    t0, t0, t1
+    lw      t0, 0(t0)
+    sw      t0, 0x48(s0)
+    b       _return
+    nop
+    _queue:
+    li      t0, dynamic_css.pending_ids
+    sll     t1, s7, 2
+    addu    t0, t0, t1
+    // Single-player panel zero can belong to any physical controller.
+    li      t2, pending_preview_players
+    addu    t2, t2, t1
+    lw      t3, 0x10(sp)
+    sw      t3, 0(t2)
+    // Leave the published selection consistent with the live actor until the
+    // transaction can run. Costume/confirm callbacks must not see new ID with
+    // an old fighter's descriptor or model.
+    lli     t2, Character.id.NONE
+    lw      t3, 8(s0)
+    beqz    t3, _baseline
+    nop
+    lw      t3, 0x84(t3)
+    beqz    t3, _baseline
+    nop
+    lw      t2, 8(t3)
+    _baseline:
+    li      t3, pending_preview_baselines
+    addu    t3, t3, t1
+    sw      t2, 0(t3)
+    sw      t2, 0x48(s0)
+    b       _pending
+    nop
+    _clear_pending:
+    li      t0, dynamic_css.pending_ids
+    sll     t1, s7, 2
+    addu    t0, t0, t1
+    addiu   t1, r0, -1
+    sw      t1, 0(t0)
     _return:
     OS.restore_registers()
     jr      ra
@@ -473,6 +595,12 @@ scope preview_setter_guards_ {
 
 scope sync_slot_used_by_port: {
     OS.save_registers()
+    OS.read_word(Global.frame_counter, s4)
+    li      t0, dynamic_css.last_preview_sync_frame
+    lw      t1, 0(t0)
+    beq     s4, t1, _done
+    nop
+    sw      s4, 0(t0)
     li      s0, dynamic_css.slot_used_by_port
     lw      t0, 4(s0)
     sw      t0, 0(s0)
@@ -501,7 +629,12 @@ scope sync_slot_used_by_port: {
     bnez    t0, _owners
     nop
 
-    lli     s1, 0
+    OS.read_word(Global.frame_counter, s4)
+    OS.read_word(dynamic_css.last_preview_frame, t0)
+    beq     s4, t0, _done
+    nop
+    OS.read_word(dynamic_css.next_preview_port, s1)
+    lli     s5, 4
     _pending:
     li      s0, dynamic_css.pending_ids
     sll     t0, s1, 2
@@ -521,9 +654,20 @@ scope sync_slot_used_by_port: {
     beqz    v0, _cancel
     nop
     lw      t0, 0x48(v0)
-    bne     t0, s2, _cancel
+    li      t1, pending_preview_baselines
+    sll     t2, s1, 2
+    addu    t1, t1, t2
+    lw      t1, 0(t1)
+    bne     t0, t1, _cancel
     nop
-    or      a0, s1, r0
+    sw      s2, 0x48(v0)
+    li      t0, dynamic_css.dispatching_preview
+    lli     t1, 1
+    sw      t1, 0(t0)
+    li      t0, pending_preview_players
+    sll     t1, s1, 2
+    addu    t0, t0, t1
+    lw      a0, 0(t0)
     lli     t0, 0x10
     beq     s3, t0, _vs
     lli     t0, 0x12
@@ -533,31 +677,47 @@ scope sync_slot_used_by_port: {
     nop
     jal     0x8013476C
     nop
-    b       _next_pending
+    b       _after_dispatch
     nop
     _vs:
     jal     0x80136128
     nop
-    b       _next_pending
+    b       _after_dispatch
     nop
     _training:
     jal     0x80133E30
     nop
-    b       _next_pending
+    b       _after_dispatch
     nop
     _single:
     jal     0x80135804
     nop
-    b       _next_pending
+    b       _after_dispatch
     nop
+    _after_dispatch:
+    li      t0, dynamic_css.dispatching_preview
+    sw      r0, 0(t0)
+    lw      t0, 0(s0)
+    addiu   t1, r0, -1
+    bne     t0, t1, _next_pending
+    nop
+    li      t0, dynamic_css.last_preview_frame
+    sw      s4, 0(t0)
+    addiu   t1, s1, 1
+    andi    t1, t1, 3
+    li      t0, dynamic_css.next_preview_port
+    b       _done
+    sw      t1, 0(t0)
     _cancel:
     addiu   t0, r0, -1
     sw      t0, 0(s0)
     _next_pending:
     addiu   s1, s1, 1
-    sltiu   t0, s1, 4
-    bnez    t0, _pending
+    andi    s1, s1, 3
+    addiu   s5, s5, -1
+    bnez    s5, _pending
     nop
+    _done:
     OS.restore_registers()
     jr      ra
     nop
@@ -601,6 +761,15 @@ scope reset_preview_cache_: {
     addiu   s0, s0, 16
     li      t0, dynamic_css.cache_ready
     sw      r0, 0(t0)
+    li      t0, dynamic_css.dispatching_preview
+    sw      r0, 0(t0)
+    li      t0, dynamic_css.next_preview_port
+    sw      r0, 0(t0)
+    li      t0, dynamic_css.last_preview_frame
+    addiu   t1, r0, -1
+    sw      t1, 0(t0)
+    li      t0, dynamic_css.last_preview_sync_frame
+    sw      t1, 0(t0)
     li      t0, dynamic_css.alt_heap_pointer
     sw      r0, 0(t0)
     li      t0, alt_req_list
@@ -618,6 +787,11 @@ scope reset_preview_cache_: {
     sw      t1, 12(t0)
     li      t0, dynamic_css.pending_screens
     sw      t1, 0(t0)
+    li      t0, pending_preview_baselines
+    sw      t1, 0(t0)
+    sw      t1, 4(t0)
+    sw      t1, 8(t0)
+    sw      t1, 12(t0)
     OS.restore_registers()
     jr      ra
     nop

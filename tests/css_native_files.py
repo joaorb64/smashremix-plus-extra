@@ -1,0 +1,84 @@
+"""Native File relocation/cache/malloc; ROM I/O and VPK decoder are boundaries.
+
+No File lookup, recursive relocation, FTData publication or heap allocation is
+trapped. This fixture does not create graphics objects or run a GPU/emulator.
+"""
+import struct
+from SSB import N64,SSBtbl,VPK,fetch,NALE,NALEnum
+from tests.blitz_mips import Mips
+
+
+class NativePreviewFiles:
+    def __init__(self,rom,labels,screen=0x10):
+        self.rom,self.labels=rom,labels
+        q=self.cpu=Mips(rom)
+        q.map(0x80000000,bytes(0x800000))
+        q.map(0x80000400,rom.data[0x1000:0x81000])
+        begin,end=0x800CD620,0x800CE050
+        q.map(begin,rom.data[begin-0x80084620:end-0x80084620])
+        begin,end=0x800D6FE0,0x800D78B4
+        q.map(begin,rom.data[begin-0x80084800:end-0x80084800])
+        q.map(0x80116000,rom.block(0x80116000,0x20000))
+        q.map(0x80400000,rom.block(0x80400000,labels['custom_heap']-0x80400000))
+        q.write(0x800A4AD0,screen,1)
+        q.write(labels['VsRemixMenu.vs_mode_flag'],0)
+        for fighter in range(125):
+            data=q.read(0x80116E10+fighter*4)
+            for field in(0x28,0x2C,0x30,0x34,0x3C,0x40,0x44,0x48):
+                cell=q.read(data+field)
+                if cell:q.write(cell,0)
+        for off,value in[(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
+        image=N64(rom.data);self.table=SSBtbl.fromROM(image)
+        self.table_start=fetch(image,NALE[0][1][0])
+        self.table_count=image.getASMvalue(*NALEnum[0])
+        self.data_start=self.table_start+(self.table_count+1)*12
+        self.payloads={}
+        for i,entry in enumerate(self.table):
+            offset=struct.unpack_from('>I',rom.data,self.table_start+i*12)[0]&0x7FFFFFFF
+            self.payloads[self.data_start+offset]=entry.data
+        self.dma_reads=[];self.decompressions=[]
+        def store(address,data):
+            region=q.region(address,len(data))
+            if region is None:raise AssertionError(f'Native File DMA outside fixture: {address:#x}')
+            memory,offset=region;memory[offset:offset+len(data)]=data
+        def dma(cpu):
+            offset=cpu.r[4]&0x0FFFFFFF;length=cpu.r[6]
+            assert offset+length<=len(rom.data)
+            self.dma_reads.append((offset,cpu.r[5],length))
+            store(cpu.r[5],rom.data[offset:offset+length])
+        def compressed(cpu):
+            offset=cpu.r[4]&0x0FFFFFFF
+            payload=self.payloads[offset]
+            assert payload[:4]==b'vpk0'
+            data=VPK.dec_file(payload)
+            assert len(data)==int.from_bytes(payload[4:8],'big')
+            self.decompressions.append((offset,cpu.r[5],len(data)))
+            store(cpu.r[5],data)
+        q.traps[0x80002CA0]=dma
+        q.traps[0x80003690]=compressed
+        # Particle-bank registration is outside the File/model lifetime proof.
+        q.traps[0x801159F8]=lambda cpu:cpu.r.__setitem__(2,0)
+        q.traps[0x801159B0]=lambda cpu:cpu.r.__setitem__(2,0)
+        q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x803B8000)
+        setup=0x803A0000
+        for i,value in enumerate([self.table_start,self.table_count,0,0,0x803A1000,128,0x803A2000,128]):q.write(setup+i*4,value)
+        q.run(0x800CDF78,a0=setup,limit=20000)
+        assert q.read(0x800D62F8)==0
+
+    def initialize(self):
+        self.cpu.run(self.labels['CharacterSelect.initialize_dynamic_css_'],limit=1000000)
+
+    def main(self,fighter):
+        q=self.cpu;data=q.read(0x80116E10+fighter*4)
+        return q.read(q.read(data+0x28))
+
+    def load(self,fighter,port):
+        q=self.cpu
+        fp=0x803B0000+port*0x1000;desc=0x803C0000+port*0x100
+        q.write(fp+8,fighter);q.write(fp+0xD,port,1);q.write(desc,fighter)
+        data=q.read(0x80116E10+fighter*4)
+        q.r[2]=fp;q.r[12]=q.read(data+0x28);q.r[13]=q.read(q.r[12]);q.r[14]=q.read(data+0x60);q.r[22]=desc
+        q.run(self.labels['CharacterSelect.dynamically_load_character_'],limit=1000000)
+        obj=0x803C1000+port*0x100
+        q.write(obj+0x84,fp);q.write(0x8013BA88+port*0xBC+8,obj)
+        return self.main(fighter)

@@ -42,6 +42,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         q.map(0x81000000,bytes(0x30000))
         q.map(0x81100000,bytes(0x20000))
         q.map(0x800D62E0,bytes(0x40))
+        q.write(0x8003CB30,0)
         # Only the entry jumps are overlaid here. Native renderer/setter bodies
         # have their own explicit boundary or stop point in each caller test.
         for vram,offset in [(0x80136128,0x1343A8),(0x80135804,0x13DA04),(0x80133E30,0x143410),(0x8013476C,0x14A79C)]:
@@ -76,6 +77,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         q.write(obj+0x84,player);q.write(player+8,char);q.write(player+0xD,port,1)
         return player
     def execute(self,q,name,char=None):
+        if name=='sync_slot_used_by_port':q.write(0x8003CB30,q.read(0x8003CB30)+1)
         q.run(self.address(name),a0=char,limit=30000)
         return q.r[2]
     def protect(self,q,previous,current):
@@ -85,7 +87,20 @@ class CssPreviewRuntimeTests(unittest.TestCase):
     def initialize(self,q):
         for off,value in [(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
         q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+        self.preload_boundary(q)
         self.execute(q,'initialize_dynamic_css_')
+
+    def preload_boundary(self,q):
+        def load(cpu):
+            char=cpu.r[4];request=cpu.read(self.address('alt_malloc_size'))
+            saved=cpu.r.copy();saved_pc=cpu.pc
+            cpu.r[5]=16
+            cpu.run(0x80004980,a0=request,limit=30000)
+            pointer=cpu.r[2]
+            cpu.r[:]=saved;cpu.pc=saved_pc
+            cpu.write(0x81010000+char*4,pointer)
+            cpu.write(0x800D62F8,cpu.read(0x800D62F8)+1)
+        q.traps[0x800D786C]=load # File/DMA boundary; allocation runs real native malloc.
 
     def test_01_native_cache_plus_late_ui_allocations_fit_all_captured_baselines(self):
         # Actual first-native-model cursors in all three live captures. The
@@ -95,19 +110,23 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 q=self.fixture(screen);ceiling=0x803903E0
                 for off,value in [(0,0x10000),(4,floor),(8,ceiling),(12,initial)]:q.write(0x800465E8+off,value)
                 q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+                self.preload_boundary(q)
                 self.execute(q,'initialize_dynamic_css_')
                 allocations=[]
                 for i in range(6):
                     hp=q.read(self.slot(i));begin=q.read(hp+4);end=q.read(hp+8)
-                    self.assertEqual(begin,q.read(hp+12))
+                    if i:self.assertEqual(begin,q.read(hp+12))
+                    else:self.assertTrue(begin<q.read(hp+12)<=end)
                     self.assertTrue(initial<=begin<end<=ceiling or self.labels['custom_heap']<=begin<end<=0x80800000)
                     allocations.append((begin,end))
                 for i,(a,b) in enumerate(allocations):
                     for c,d in allocations[:i]:self.assertTrue(b<=c or d<=a)
                 table=self.address('alt_malloc_table');count=(self.address('alt_req_list')-table)//4
-                largest=sorted(set(q.read(table+i*4) for i in range(count)),reverse=True)
+                largest=sorted(set(q.read(table+i*4) for i in range(count)if i not in (8,48)),reverse=True)
                 align=lambda x:(x+0x1000+15)&~15
-                self.assertEqual([b-a for a,b in allocations],[align(largest[0])]+[align(largest[1])]*5)
+                steps=self.address('dynamic_css.preload_steps')
+                permanent=sum(q.read(steps+i*8+4)for i in range(2))
+                self.assertEqual([b-a for a,b in allocations],[permanent]+[align(largest[0])]*5)
                 # The first revision checked allocation only. Reserve 768 KiB
                 # AFTER the cache for controls, portraits and preview objects.
                 q.r[5]=16
@@ -178,7 +197,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         before=bytes(q.region(self.slot(0),128)[0])
         self.assertEqual(self.execute(q,'find_safe_preview_slot_',79),0)
         self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',79),0)
-        self.assertEqual(self.execute(q,'find_safe_preview_slot_',8),self.slot(0))
+        self.assertEqual(self.execute(q,'find_safe_preview_slot_',8),0)
         self.assertEqual(before,bytes(q.region(self.slot(0),128)[0]))
 
     def test_06_all_preview_change_callers_defer_before_committing_or_destroying(self):
@@ -199,15 +218,18 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         self.assertEqual(self.execute(q,'defer_unavailable_preview_',79),79)
         q=self.fixture();self.protect(q,[1,2,3,4],[4,5,6,7])
         self.assertEqual(self.execute(q,'defer_unavailable_preview_',NONE),NONE)
-        self.assertEqual(self.execute(q,'defer_unavailable_preview_',0x1B),0x1B)
+        # Random has a real question-mark fighter model in this repo. It must
+        # obey capacity too; NONE alone is a non-model request.
+        self.live(q,0,80)
+        self.assertEqual(self.execute(q,'defer_unavailable_preview_',0x1B),80)
 
     def test_08_every_fighter_uses_a_fitting_slot_and_loaded_models_are_shared(self):
         for char in range(125):
-            if char in (0x1B,NONE):continue
+            if char==NONE:continue
             with self.subTest(char=hex(char)):
                 q=self.fixture();self.initialize(q);player=self.live(q,0,char)
                 pointer=0x81010000+char*4
-                q.r[2]=player;q.r[12]=pointer;q.r[13]=0;q.r[14]=0x100
+                q.r[2]=player;q.r[12]=pointer;q.r[13]=q.read(pointer);q.r[14]=0x100
                 q.r[22]=0x81118000;q.write(q.r[22],char)
                 q.write(0x800D62F8,123)
                 loads=[]
@@ -223,14 +245,14 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                     loads.append(char)
                 q.traps[0x800D786C]=loader # Declared native file/DMA loader boundary.
                 self.execute(q,'dynamically_load_character_')
-                self.assertEqual(loads,[char])
+                self.assertEqual(loads,[]if char in(8,48)else[char])
                 self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0)
                 self.assertEqual(q.read(self.address('alt_malloc_size')),0)
                 self.assertEqual(q.read(0x800D62F8),123)
-                self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port'),1),0 if char==8 else 1)
+                self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port'),1),0 if char in(8,48)else 1)
                 q.r[13]=q.read(pointer)
                 self.execute(q,'dynamically_load_character_')
-                self.assertEqual(loads,[char])
+                self.assertEqual(loads,[]if char in(8,48)else[char])
 
     def test_09_ready_changes_keep_native_setter_arguments_and_commit_id(self):
         for mode,screen,port,setter in [('vs',0x10,3,0x80136128),('1p',0x11,0,0x80135804),('training',0x12,1,0x80133E30),('bonus',0x13,0,0x8013476C)]:
@@ -242,11 +264,23 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 else:q.r[2]=79;q.r[3]=panel+0x28;q.write(q.r[29]+0x18,port)
                 drawn=[]
                 q.traps[self.address('draw_variant_indicator_')]=lambda cpu:drawn.append((cpu.r[4],cpu.r[5]))
-                q.run(self.address('character_change_._'+mode),stop_at=setter+8,limit=30000)
-                self.assertEqual(q.pc,setter+8)
-                self.assertEqual(q.r[4],port)
-                self.assertEqual(q.read(panel+0x48),79)
+                # These UI updates follow the setter in the real VS wrapper.
+                q.write(self.address('render_control_object'),0x81119000)
+                q.write(0x81119044,0x81119100)
+                q.traps[self.address('update_variant_indicators_')]=lambda cpu:None
+                q.traps[self.address('update_stock_icon_and_count_indicators_')]=lambda cpu:None
+                calls=[]
+                def native_body(cpu):
+                    calls.append(cpu.r[4])
+                    if mode in('1p','bonus'):cpu.r[29]+=0x20
+                q.traps[setter+8]=native_body
+                q.run(self.address('character_change_._'+mode),limit=30000)
+                self.assertEqual(calls,[])
+                self.assertEqual(q.read(panel+0x48),80)
                 self.assertEqual(drawn,[(79,port)])
+                self.execute(q,'sync_slot_used_by_port')
+                self.assertEqual(calls,[port])
+                self.assertEqual(q.read(panel+0x48),79)
 
     def test_10_initial_native_preload_pass_is_sparse_but_live_and_non_css_loads_work(self):
         for screen in (0x10,0x11,0x12,0x13,0x14):
@@ -359,6 +393,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
             self.execute(q,'reset_preview_cache_')
             for off,value in [(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
             q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+            self.preload_boundary(q)
             self.execute(q,'load_additional_characters_')
             self.assertEqual(q.read(0x81010000+82*4),0)
             self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),1)
@@ -450,8 +485,188 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                     self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),0)
                     for off,value in [(0,0x10000),(4,0x80138CC0),(8,0x803903E0),(12,0x8023E8F0)]:q.write(0x800465E8+off,value)
                     q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+                    self.preload_boundary(q)
                     self.execute(q,'load_additional_characters_')
                     self.assertEqual(q.read(0x81010000+104*4),0)
                     self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),1)
+
+    def test_20_non_css_constructor_loads_complete_files_without_touching_preview_state(self):
+        for screen in (1,0x0E,0x15,0x16,0x17,0x1A,0x1E,0x30,0x34,0x35,0x36,0x77):
+            for char in (2,79,104):
+                with self.subTest(screen=screen,char=char):
+                    q=self.fixture(screen);player=self.live(q,0,char)
+                    pointer=0x81010000+char*4
+                    q.r[2]=player;q.r[12]=pointer;q.r[13]=0;q.r[14]=0x100
+                    q.write(self.address('dynamic_css.alt_heap_pointer'),0x81118000)
+                    before=q.read(self.address('dynamic_css.curr_slot_used_by_port'))
+                    calls=[]
+                    def full_files(cpu):
+                        calls.append(cpu.r[4])
+                        self.assertEqual(cpu.read(self.address('alt_req_list')),0)
+                        self.assertEqual(cpu.read(self.address('alt_malloc_size')),0)
+                        self.assertEqual(cpu.read(self.address('dynamic_css.alt_heap_pointer')),0x81118000)
+                        cpu.write(pointer,0x80280000)
+                    q.traps[0x800D786C]=full_files # Explicit full native File/DMA boundary.
+                    self.execute(q,'dynamically_load_character_')
+                    self.assertEqual(calls,[char])
+                    self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port')),before)
+                    self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0x81118000)
+                    self.assertEqual(q.r[13],0x80280000)
+
+    def test_21_compiled_model_dependency_closures_fit_actual_malloc_budgets(self):
+        from SSB import N64,SSBtbl
+        table=SSBtbl.fromROM(N64(self.rom.data))
+        for fighter in range(125):
+            if fighter==28:continue
+            with self.subTest(fighter=fighter):
+                data=self.rom.word(0x80116E10+fighter*4)
+                main=self.rom.word(data)
+                alternate=self.rom.word(self.address('alt_req_table')+fighter*4)
+                visited=set()
+                def size(file_id):
+                    if file_id in visited:return 0
+                    visited.add(file_id)
+                    entry=table[file_id];payload=entry.data
+                    n=struct.unpack_from('>I',payload,4)[0]if payload[:4]==b'vpk0'else len(payload)
+                    req=entry.idx
+                    if file_id==main and alternate:req=self.rom.data[alternate:alternate+len(req)]
+                    return ((n+15)&~15)+sum(size(i[0])for i in struct.iter_unpack('>H',req))
+                needed=size(main)
+                budget=self.rom.word(self.address('alt_malloc_table')+fighter*4)+0x1000
+                self.assertLessEqual(needed,budget)
+
+    def test_22_simultaneous_original_extra_requests_dispatch_once_per_frame_fairly(self):
+        for order in [(0,1),(1,0),(0,1,2,3),(3,2,1,0)]:
+            with self.subTest(order=order):
+                q=self.fixture()
+                for index,char in enumerate((2,104,79,102),1):self.assign(q,index,char)
+                calls=[]
+                def native_body(cpu):
+                    port=cpu.r[4]
+                    char=cpu.read(self.panel(0x10,port)+0x48)
+                    calls.append((cpu.read(0x8003CB30),port,char))
+                    self.live(cpu,port,char)
+                q.traps[0x80136130]=native_body # Full native graphics constructor is a boundary.
+                targets=(104,2,79,102)
+                for port in order:
+                    self.live(q,port,80+port)
+                    q.write(self.panel(0x10,port)+0x48,targets[port])
+                    q.run(0x80136128,a0=port,limit=30000)
+                self.assertEqual(calls,[])
+                for frame in range(len(order)):
+                    self.execute(q,'sync_slot_used_by_port')
+                    self.assertEqual(len(calls),frame+1)
+                    q.run(self.address('sync_slot_used_by_port'),limit=30000)
+                    self.assertEqual(len(calls),frame+1) # Duplicate update cannot age history/rebuild twice.
+                    self.assertEqual(q.read(self.address('dynamic_css.dispatching_preview')),0)
+                self.assertEqual({port for _,port,_ in calls},set(order))
+                self.assertEqual(len({frame for frame,_,_ in calls}),len(order))
+                for _,port,char in calls:self.assertEqual(char,targets[port])
+
+    def test_23_permanent_shared_family_is_loaded_once_and_never_recycled(self):
+        q=self.fixture();self.initialize(q)
+        self.assertEqual(self.execute(q,'get_heap_slot_for_char_id_',8),0)
+        self.assertEqual(self.execute(q,'get_heap_slot_for_char_id_',48),0)
+        hp=q.read(self.slot(0));floor=q.read(hp+4);ceiling=q.read(hp+8)
+        for char in(8,48):self.assertTrue(floor<=q.read(0x81010000+char*4)<ceiling)
+        self.assertEqual(self.execute(q,'preview_can_load_',8),1)
+        self.assertEqual(self.execute(q,'preview_can_load_',48),1)
+        self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',8),0)
+        self.assertNotEqual(self.execute(q,'clear_first_obsolete_heap_slot_',79),self.slot(0))
+
+    def test_24_unselected_single_player_without_actor_does_not_call_native_null_path(self):
+        for screen,entry in [(0x11,0x80135804),(0x13,0x8013476C)]:
+            with self.subTest(screen=screen):
+                q=self.fixture(screen);panel=self.panel(screen,0)
+                q.write(panel+8,0);q.write(panel+0x48,NONE)
+                calls=[];q.traps[entry+8]=lambda cpu:calls.append(True)
+                q.run(entry,a0=3,limit=30000)
+                self.execute(q,'sync_slot_used_by_port')
+                self.assertEqual(calls,[])
+                self.assertEqual(q.read(self.address('dynamic_css.pending_ids')),0xFFFFFFFF)
+
+    def test_25_single_panel_queue_preserves_the_actual_controller_argument(self):
+        for screen,entry in [(0x11,0x80135804),(0x13,0x8013476C)]:
+            for controller in range(4):
+                with self.subTest(screen=screen,controller=controller):
+                    q=self.fixture(screen);self.assign(q,1,79)
+                    player=self.live(q,0,80,screen);q.write(player+0xD,controller,1)
+                    panel=self.panel(screen,0);q.write(panel+0x48,79)
+                    calls=[]
+                    def native_body(cpu):
+                        calls.append(cpu.r[4]);cpu.r[29]+=0x20
+                    q.traps[entry+8]=native_body
+                    q.run(entry,a0=controller,limit=30000)
+                    self.assertEqual(q.read(panel+0x48),80)
+                    self.execute(q,'sync_slot_used_by_port')
+                    self.assertEqual(calls,[controller])
+                    self.assertEqual(q.read(panel+0x48),79)
+
+    def test_26_native_relocation_shares_permanent_models_and_preserves_both_player_orders(self):
+        from tests.css_native_files import NativePreviewFiles
+        for order in[(104,2,79,102),(2,104,102,79)]:
+            with self.subTest(order=order):
+                f=NativePreviewFiles(self.rom,self.labels);f.initialize();q=f.cpu
+                def roots(char):
+                    data=q.read(0x80116E10+char*4)
+                    return f.main(char),q.read(q.read(data+0x34))
+                self.assertNotEqual(f.main(8),f.main(48))
+                self.assertEqual(roots(8)[1],roots(48)[1])
+                retained={8:roots(8),48:roots(48)}
+                count=q.read(0x800D62F8)
+                for port,char in enumerate(order):
+                    self.assertNotEqual(f.load(char,port),0)
+                    retained[char]=roots(char)
+                    for owner,expected in retained.items():self.assertEqual(roots(owner),expected)
+                    self.assertEqual(q.read(0x800D62F8),count)
+                    self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0)
+                self.assertGreater(len(f.dma_reads),0)
+                self.assertGreater(len(f.decompressions),0)
+
+    def test_27_native_story_fallback_publishes_complete_moveset_and_model_roots(self):
+        from tests.css_native_files import NativePreviewFiles
+        for char in(2,79,104):
+            with self.subTest(char=char):
+                f=NativePreviewFiles(self.rom,self.labels,0x34);q=f.cpu
+                self.assertNotEqual(f.load(char,0),0)
+                data=q.read(0x80116E10+char*4)
+                for field in(0x2C,0x34):self.assertNotEqual(q.read(q.read(data+field)),0)
+                self.assertEqual(q.read(self.address('alt_req_list')),0)
+                self.assertEqual(q.read(self.address('alt_malloc_size')),0)
+                self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0)
+
+    def test_28_every_fighter_relocates_inside_its_actual_slot_with_dk_still_live(self):
+        from tests.css_native_files import NativePreviewFiles
+        f=NativePreviewFiles(self.rom,self.labels);f.initialize();q=f.cpu
+        dk=f.load(2,1)
+        data=q.read(0x80116E10+2*4);dk_model=q.read(q.read(data+0x34))
+        for char in range(125):
+            if char in(2,28):continue
+            with self.subTest(char=char):
+                q.write(0x8013BA88+8,0) # Graphics destruction is an explicit boundary.
+                main=f.load(char,0)
+                q.run(self.address('get_heap_slot_for_char_id_'),a0=char,limit=30000)
+                self.assertIn(q.r[2],range(6))
+                hp=q.read(self.slot(q.r[2]));floor=q.read(hp+4);ceiling=q.read(hp+8)
+                self.assertTrue(floor<=main<ceiling)
+                current=q.read(0x80116E10+char*4)
+                model=q.read(q.read(current+0x34))
+                self.assertTrue(floor<=model<ceiling)
+                self.assertLessEqual(q.read(hp+12),ceiling)
+                self.assertEqual(f.main(2),dk)
+                self.assertEqual(q.read(q.read(data+0x34)),dk_model)
+
+    def test_29_actual_single_player_setter_never_touches_null_actor_on_empty_selection(self):
+        q=self.fixture(0x11)
+        # Map the complete actual native setter, rather than stopping at its
+        # entry/prologue. With NONE + no actor, its unguarded native body writes
+        # through NULL before any rendering service can be called.
+        q.map(0x80135804,self.rom.data[0x13DA04:0x13DA04+0xB8])
+        panel=self.panel(0x11,0);q.write(panel+8,0);q.write(panel+0x48,NONE)
+        q.run(0x80135804,a0=0,limit=30000)
+        self.execute(q,'sync_slot_used_by_port')
+        self.assertEqual(q.read(panel+8),0)
+        self.assertEqual(q.read(panel+0x48),NONE)
+        self.assertEqual(q.read(self.address('dynamic_css.pending_ids')),0xFFFFFFFF)
 
 if __name__=='__main__':unittest.main()

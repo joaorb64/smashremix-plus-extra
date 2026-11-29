@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 import unittest
 from smashremix_extra.smashremix.characterselect import patch_preview_allocator
+from smashremix_extra.smashremix.preview_resources import align_sandbag_model_definition
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -34,5 +35,15 @@ class CssPreviewGenerationTests(unittest.TestCase):
             patch_preview_allocator(source.replace('alt_malloc_table:','alt_malloc_table:\n    dw UnknownSymbol'))
         with self.assertRaises(ValueError):
             patch_preview_allocator(source.replace('scope dynamically_load_character_','scope renamed_loader_'))
+
+    def test_sandbag_publishes_its_own_model_and_rejects_unknown_definition(self):
+        source=(ROOT/'smashremix/src/Character.asm').read_text(encoding='utf-8')
+        result=align_sandbag_model_definition(source)
+        expected=source.replace('File.SANDBAG_MAIN, 0x0EB, 0, 0x14C,',
+                                'File.SANDBAG_MAIN, 0x0EB, 0, File.SANDBAG_CHARACTER,')
+        self.assertEqual(result,expected)
+        self.assertEqual(align_sandbag_model_definition(result),result)
+        with self.assertRaises(ValueError):
+            align_sandbag_model_definition(source.replace('File.SANDBAG_MAIN,','File.UNKNOWN_MAIN,'))
 
 if __name__=='__main__':unittest.main()

@@ -17,6 +17,7 @@ from smashremix_extra.smashremix.charenvcolor import (
 )
 from smashremix_extra.smashremix.pokemonannouncer import restore_native_throw_damage
 from smashremix_extra.smashremix.characterselect import patch_preview_file
+from smashremix_extra.smashremix.preview_resources import align_sandbag_model_definition
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
@@ -543,10 +544,18 @@ class CharacterAppender:
             inserter=lineinfile.AfterFirst(r'\s*sw\s+r0, 0x0000\(at\)\s+// clear start address')
         )
 
+        # Sandbag's native declaration still names Captain's model, although
+        # its actual Main/preview dependencies contain Sandbag's own model.
+        character_path = Path('src/Character.asm')
+        character_path.write_text(align_sandbag_model_definition(
+            character_path.read_text(encoding='utf-8')), encoding='utf-8')
         # Preview slots are sized from the complete native allocation table.
         # The shared cache loads previews on demand instead of preloading every
         # large extra fighter, and defers changes before destroying a live model.
-        patch_preview_file(Path('src/CharacterSelect.asm'))
+        patch_preview_file(Path('src/CharacterSelect.asm'),
+                           rom_path=Path(smashremix_path)/'roms/original_extra.z64',
+                           character_path=Path('src/Character.asm'),
+                           file_path=Path('src/File.asm'))
 
         idStrings = []
         offsetStrings = []
