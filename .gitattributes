@@ -731,3 +731,8 @@ docs/godzilla-actual-main-loader156-preparation.md text eol=lf
 scripts/dragonite/diagnose_native_bind_v1.py text eol=lf
 docs/dragonite-native-bind-discrepancy.md text eol=lf
 docs/mises-native-status-lifecycle-audit.md text eol=lf
+
+# Preserve separate native-bind unit conversion preparation.
+scripts/dragonite/prepare_native_bind_x2_v1.py text eol=lf
+scripts/dragonite/probe_native_bind_x2_v1.py text eol=lf
+docs/dragonite-neutral-native-bind-x2.md text eol=lf
