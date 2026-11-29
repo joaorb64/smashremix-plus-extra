@@ -1033,3 +1033,19 @@ scripts/rodman/crouch75_player_av_v8.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v10.py text eol=lf
 scripts/rodman/probe_crouch_native75_v10.py text eol=lf
 docs/rodman-native-lookup-mapping-v10.md text eol=lf
+
+# Preserve Zangief lifecycle preparation and actual unittest discovery.
+scripts/zangief/punch_receipts_v2.py text eol=lf
+scripts/zangief/punch_contract_v2.py text eol=lf
+scripts/zangief/punch_public_contract_v2.py text eol=lf
+scripts/zangief/stage_punch_kit_v2.py text eol=lf
+scripts/zangief/install_punch_kit_v2.py text eol=lf
+scripts/zangief/export_punch_kit_v2.py text eol=lf
+scripts/zangief/punch_captured_v3.py text eol=lf
+scripts/zangief/punch_native_checks_v3.py text eol=lf
+scripts/zangief/punch_data_checks_v2.py text eol=lf
+scripts/zangief/verify_punch_heap_v2.py text eol=lf
+scripts/zangief/punch_build_v2.py text eol=lf
+scripts/zangief/verify_punch_build_v2.py text eol=lf
+docs/zangief-final-css-lifecycle-production.md text eol=lf
+scripts/unittest_case_inventory.py text eol=lf
