@@ -810,3 +810,12 @@ scripts/rodman/crouch_battle_stale_v3.py text eol=lf
 scripts/rodman/crouch_native_player_stale_v3.py text eol=lf
 scripts/rodman/crouch75_player_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_stale_witness.py text eol=lf
+
+# Freeze typed-state full producer successors.
+scripts/mises/probe_normals_input_v5.py text eol=lf
+scripts/mises/probe_normals_contacts_v6.py text eol=lf
+scripts/mises/probe_normals_contacts_v7.py text eol=lf
+scripts/mises/normal41_checks_v3.py text eol=lf
+scripts/mises/normal41_smoke_v3.py text eol=lf
+scripts/mises/normal41_tests_v3.py text eol=lf
+scripts/rodman/probe_crouch_native75_v4.py text eol=lf
