@@ -987,3 +987,7 @@ docs/agent-worklog.md text eol=lf
 scripts/mises/normal41_receipts_v8.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/install_normal_stage_v6.py text eol=lf
 docs/mises-final-css-production41.md text eol=lf
+
+# Preserve reviewed rolling character successor RAW bytes.
+scripts/trex/balance_native_static_grid_v1.py text eol=lf
+docs/trex-native33-balanced-grid-study.md text eol=lf
