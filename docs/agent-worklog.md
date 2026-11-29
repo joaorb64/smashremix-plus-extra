@@ -1,5 +1,46 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 09:34 UTC
+
+Rodman fullV15 is still sole heavy job, now1252 completed rows: the full482
+crouch group passes both facings, finite transitions,1024 continuous Wait
+updates and fresh scrambled checks. Hand/own11 contacts258 is running. No
+stderr; helper deadline09:40:05 UTC remains unchanged. Immutable partial review
+0c740c3f at root-full1690-v15-job-v1 records1252 and6144.27s wall lower bound,
+not full qualification. Keep actualpartial bytes and await helper closure.
+
+That observed lower bound already invalidates heldV6's9000 captured9 cap under
+its existing2x(full+smoke+legacy) rule. HeldV7 readyb4116b99 supplies a separate
+materializer/templates (no live changes):3file timeout/budget/PS-bound delta,
+all43IDs/1735queries/ownstep/cleanup/export714d/pipeline3aeb unchanged. Actual
+full/cap/process/install/repeat/public pins remainNone. It needs actual fresh
+completed1690+closed-helper/root review; timeout/partial cannot finalize it.
+V6 remains immutable. Do not run old V6 controls just to repeat them later;
+new whole-builder bytes require their own exact-candidate six controls.
+
+Exactly worker1 Zangief source23-based missing ground-motion preparation and
+worker2 Achilles source44-based missing air-motion preparation are active after
+immediate refill. Ground/air studies must preserve pending source branches.
+
+- T native firing-core ready66e38142 (7helpers25inputs) is artifact-only and
+  UNRUN; old source-protocol704c4e34/root literals must execute first. Actual
+  21marker/5selector provenance retained;40B explicit state ABI, no FP scratch,
+  no actor status/storage/muzzle/File invented. Future emissions cancel on
+  interruption; spawned finite bullets survive ordinary action end. Protocol
+  services do not qualify actual native muzzle/WP/collision/recycle or fit.
+- Godzilla atomic source readyfab4a8eb proposes two finite72 original32 takes,
+  measured Head-local mouth socket and fixed source roots/pelvis/feet. All61
+  helpers/156 inherited packets and current fit/Main/moving scopes exact.
+  Source578/4joins/50holds plus292RAW/4movies/8boards commands prepared only.
+  Source32-to-native28 transport/codec/aliases/File/muzzle/effect/native proof
+  remain separate; no inherited-Action materialization is bypassed.
+
+After the current lease closes, inspect final result/actual exit and run short
+A/Cu source refinements, Mises four authors (before41install) and Stadium16
+original views. Preserve source-native1690 as required even if a fresh longer
+replay is needed; interleave these ready author/preview jobs before another
+long replay. Keep exactly two workers and no emulator control.
+
 ## Active rolling checkpoint - 2026-11-29 09:20 UTC
 
 Rodman fullV15 remains the sole heavy job.770 completed rows, crouch482 still
