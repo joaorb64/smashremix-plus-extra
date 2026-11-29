@@ -1408,3 +1408,8 @@ scripts/zangief/probe_clearance_restore_v6.py text eol=lf whitespace=-blank-at-e
 # T-private byte-driven Float32 reference, shared readers frozen.
 scripts/trex/byte_scalar_f32_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/trex/probe_byte_scalar_f32_v1.py text eol=lf whitespace=-blank-at-eof
+
+# Source33 actual groupV4 transition; prior source33 closure remains frozen.
+scripts/mises/presentation_merge_contract_v3.py -text whitespace=cr-at-eol
+scripts/mises/merge_presentation_source_v3.py -text whitespace=cr-at-eol
+docs/mises-presentation-source33-group-v4-transition-v3.md -text whitespace=cr-at-eol

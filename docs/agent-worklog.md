@@ -2,15 +2,13 @@
 
 ## Active rolling checkpoint - November 29, 2026
 
-Shared CSS build window is READY NOW. Root's Godzilla AIR-front source render
-finished213.1s/exit0 with all73 RAW images; root holds no heavy job and starts
-no further heavy work until the CSS coordinator releases its all28 build/
-snapshot window. TagTeam override is TRACKED and READY for inclusion/first
-compiled verification: commitc154e68, RAW39fde489, all4 source checks pass.
-Keep it included; no WIP exclusion/edit is needed. Compiled10 needs exact fresh
-ROM/symbol paths and ZERO skips. The build also includes Gengar90 source
-checkpoint1952afa. Handoff:
-artifacts/character-queue-coordination-20261129/build-handoff.json.
+Shared CSS window released after immutableaf8f5330/CRC3571196A-E85FC748
+and42 matched tests (28CSS/source +14TagTeam, zero skipped TT controls).
+Candidate includes Gengar90 and is not promoted/launched while save fix is
+pending. Root resumed serialized offline work: T scalar prefix and full
+byte-reference now pass; Godzilla AIR-side source render is active.
+Worker1 owns banked96KiB SRAM/Boot/header implementation for identified
+EverDrive-64 PRO. Worker2 owns Mundo source61 resource prefix preparation.
 
 Root continues the rolling two-worker pool. Worker1 owns the TagTeam-only
 source/test handoff, then a read-only CSS story/simultaneous-player review.
@@ -1605,3 +1603,21 @@ and migration contract. Worker1 refilled immediately into Mises source33
 actual groupV4 schema transition; worker2 owns SubZero full-resource prep.
 Root waits for CSS snapshot/compiled controls to release the heavy window,
 then resumes T prefix, remaining Godzilla movies and Mises/Zangief passes.
+
+## Actual T reference / Mises merge transition checkpoint - November 29
+
+T scalar prefixd2c85eb8/root0b6b2804 passes61.1s,28selected/316intermediate/
+312updates, zero scalar/AObj/cursor/clock word error; actual native LINEAR
+MUL/ADD each7947, no points. Fresh referencea476ba83 passes7.5s with all866
+first samples per role,961Idle/two bit-exact periods and401finite/held samples;
+arrays e3388d0c, new root in private-byte-f32-reference-bank-v1. Shared readers/
+source/packets/Main/flags8 and120/96 clocks remain exact. New same-geometry
+nine-row native prefix preparation is next; no full-native budget or source
+return acceptance. FIVE source2e-5 return remains negative.
+
+Mises source33 actual groupV4 transitiond235aab4 is frozen73helpers/1048inputs,
+all current bytes verified. Contract0fb5215a/mergerb43f268f keep geometry/
+Action-only merge functions exact with actualV4 schema/import/proof changes.
+Nine missing strict/visual gates reject before output/source writes; original
+V2 remains untouched. Worker1 parked it to implement the new concrete SRAM
+fix. Source33/full3532/merged25packets/install remain unrun.
