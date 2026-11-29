@@ -1011,3 +1011,11 @@ scripts/dragonite/motion_float32_native_contract_v2.py text eol=lf
 scripts/dragonite/motion_float32_native_fixture_v2.py text eol=lf
 scripts/dragonite/probe_source_bind_motion_float32_native_v2.py text eol=lf
 docs/dragonite-native32-motion-transition-v2.md text eol=lf
+
+# Preserve actual reviewed successor code and provenance bytes.
+scripts/rodman/crouch_av_service_v9.py text eol=lf
+scripts/rodman/crouch_native_player_av_v9.py text eol=lf
+scripts/rodman/crouch75_player_av_v7.py text eol=lf whitespace=-blank-at-eof
+scripts/rodman/probe_crouch_entry20_v9.py text eol=lf
+scripts/rodman/probe_crouch_native75_v9.py text eol=lf
+docs/rodman-native-effect-status-store-v9.md text eol=lf
