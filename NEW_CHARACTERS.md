@@ -3,25 +3,28 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
-Latest rolling evidence (November29): Mises selection now has complete reviewed
-source/packed front/side movies; both entrance clips pass all482 source/packed
-quarters and await complete movies. Group menu authoring retains a fractional
-static-joint failure for diagnosis. Its source33 Action-only merge is prepared
-and held for group and entrance visual proofs. Achilles' separate two-word Run
-candidate has a matched108-payload export and passes the fresh full1319 audit;
-all28 source/packed movies and96 boards now pass complete artifact/visual
-review for unbound native preparation. Final cadence and stage foot
-synchronization remain pending.
-T. rex's original-clock866 XYZ forecast passes both numerical assessments;
-encoding and native replay remain separate gates, with the finite attack return
-comparison explicitly unresolved. Zangief's bounded100-trial boot study improves
-clearance but does not yet define an accepted full-domain source rule. Gyarados'
-fixed target13 owner reduction is excluded at the current provisional guide;
-this is not a proof that every33-owner mapping fails. See the latest
-[work log](docs/agent-worklog.md) for exact receipts and active ownership.
-SubZero's current129 typed entry diagnostic now passes both facings through the
-real first player and one update; quiet entrance resources/full lifecycle and
-complete entrance movies remain separate pending gates.
+Latest rolling evidence (November 29): Mises selection has complete reviewed
+source/packed front/side movies; both entrance clips pass all482 quarters and
+await full movies. Four menu Actions are authored; Wait passes1101 quarters,
+with three clips and complete group movies next. Source33 merge remains held
+for actual group and entrance visual proofs. Achilles' two-word Run candidate
+passes the full1319 audit and complete28-movie review; the bounded native
+resource prefix is ready. Final cadence and stage foot synchronization remain
+pending.
+
+T. rex's original-clock XYZ bytes pass all866 offline rows. The first native
+prefix stops on an original-peer Float32 reader mismatch, before candidate
+quarter-frame qualification. A measured original-only arithmetic witness now
+passes; the independent private byte-reader correction is in progress. The
+finite attack's source-return comparison remains unresolved. Zangief's exact
+channel restore control passes; the fresh full1347 matched in-memory clearance
+study is ready, without source35 adoption. Godzilla's full578 source breath
+audit passes and its complete movies are rendering before native28 retarget
+measurement. SubZero's quiet27 carrier and typed first-frame resource checks
+pass, while full entrance gesture/lifecycle and movies remain pending.
+Gyarados' fixed target13 reduction is excluded at the current provisional
+guide; this does not exclude every33-owner mapping. See the current
+[work log](docs/agent-worklog.md) for receipts, ownership and next commands.
 
 ## Characters to build
 

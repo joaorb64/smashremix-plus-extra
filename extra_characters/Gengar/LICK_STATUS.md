@@ -14,8 +14,8 @@ returns to his hover. The ground/air model poses match at every frame.
 | Property | Value |
 | --- | --- |
 | Total animation | 40 frames |
-| Tongue visible | Frames 6Ã¢â‚¬â€œ25 |
-| Active hitboxes | Frames 12Ã¢â‚¬â€œ19; clear at 20 |
+| Tongue visible | Frames 6-25 |
+| Active hitboxes | Frames 12-19; clear at 20 |
 | Damage | One 12% normal hit |
 | Launch | 90 degrees upward (opponent), base knockback 40, scaling 80 |
 | Coverage | Grounded and airborne opponents; four overlapping tongue spheres |
@@ -31,7 +31,7 @@ screen labels now identify Lick/LickAir. The package AI table uses frame 12 and
 the new forward reach, with the donor's Disable-specific facing/ground veto
 removed. Other attack choices retain their previous measurements.
 
-The existing tongue uses a positive local-Z scale of 0.125Ã¢â‚¬â€œ1.6. Torso and tongue
+The existing tongue uses a positive local-Z scale of 0.125-1.6. Torso and tongue
 counter-pitch keep the active strike almost horizontal. Runtime joint 19 owns
 all four spheres, so their centers follow that same transform. Native hitbox
 radii stay independent of joint scale; shared collision group zero prevents

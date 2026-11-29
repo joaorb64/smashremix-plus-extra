@@ -1389,3 +1389,9 @@ docs/agent-worklog.md text eol=lf
 
 # Pose receipt remains byte-matched with the existing CRLF package.
 extra_characters/Gengar/ghost-pose-book.json -text whitespace=cr-at-eol
+
+# TagTeam-only override preserves upstream CRLF bytes.
+smashremix_overwrite/TagTeam.asm -text whitespace=cr-at-eol
+tests/test_tagteam_match_pool.py text eol=lf whitespace=-blank-at-eof
+tests/test_tagteam_match_pool_runtime.py text eol=lf whitespace=-blank-at-eof
+tests/tagteam_match_dependency_ledger.py text eol=lf whitespace=-blank-at-eof
