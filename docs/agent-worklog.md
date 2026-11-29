@@ -2,57 +2,88 @@
 
 ## Active rolling checkpoint - November 29, 2026
 
-Keep the rolling two-worker pool active; do not stop after a pair. Worker1 owns
-Godzilla's actual Main/156-packet ABI and new breath codec preparation. Worker2
-owns T. rex's measured finite-return normalization preparation. Neither starts
-heavy work or edits another character. Root owns commits and the sole existing
-heavy lease. Mises ground7/source32 authoring is active; Godzilla coherent
-GROUND-front source movie is queued through the same helper. No new scheduler.
+Continue the rolling TWO-worker pool; do not stop after a pair. Worker1 owns
+Godzilla's bounded compensation/source review plus the disjoint Mises RUN
+local-codec diagnostic preparation. Worker2 owns T. rex's native review and
+bounded exact point-kernel study, plus Mundo's context/full-resource handoff.
+No descendants or worker heavy jobs. Root owns all heavy jobs and commits.
+Use the existing lease,2 threads, below-normal priority; queued timeouts include
+waiting. Keep explicit cwd; no new scheduler or dependency installation.
 
-Shared stability checkpoints a7c4fc9 and98b769e are committed. Immutable
-artifacts/full-roster-stability-20261129-r2/EXTRA28-SRAM96.z64 (d602190fa083)
-passes all59 matched CSS/native File/TagTeam/SRAM controls, including story
-resources for every concrete fighter. Legacy32 parity is exact; all5160 package
-inputs are preserved and Gengar's opponent-upward90 is included. Build/package
-outputs are released. Preserve isolated Project64 Dev6807 PID11308, Interpreter
-with32-bit CPU. Title/attract render and actual40980-byte separate save reload
-with F8/layout identity and bank1 data are verified. Its recompiler fault also
-reproduces on the prior ROM; installed Project643 cannot write upper SRAM banks.
-Manual story/simultaneous-player/TagTeam/gameplay and EverDrive PRO trials remain
-pending. Do not touch the open emulator or old saves.
+Latest package checkpoint d48fd46 fixes Blitz's nine Main shield requests.
+Fresh all28 banked96 ROM f85d6b1cd5b3 is fully qualified offline:
+artifacts/full-roster-blitz-shield-20261129/EXTRA28-BlitzShield-SRAM96.z64.
+All59 matching CSS/native File/TagTeam/SRAM controls pass, zero skips;
+all8143 Files and16 save blocks verify. Actual cold native Blitz now publishes
+custom shield File5503 at802749E0 (previous d602 was NULL); all declared roots
+publish and native allocation399840B matches its dependency closure. All5160
+tracked package/stage inputs and25 shared source inputs stayed exact throughout
+the build. Final inventory initially refused an output directory inside the
+captured sources; the unchanged ROM passed a sibling-output retry. Failed log
+is preserved; final receipt81fa21d1. No rebuild or source change was needed.
 
-- Gengar: exact96-byte Lick SHA5aa406e5, angle90;12 focused/all149 tests pass.
-  Included in the immutable fresh all28 capture; manual victim trajectory pending.
-- TagTeam: override39fde489 source4+compiled10 pass with matching fresh ROM,
-  zero skips. Four4C000 heap capacity remains unqualified. Actual full match
-  dependency ledgerV2 readiness05f051c7 is prepared, not yet executed.
-- Godzilla: append-only coherent source4 author01feb16a/scene7926bae3;
-  actual strict781aa999 passes578 rows,4 joins,50 holds, fixed feet/root.
-  Root97c71c09. Whole-owner transport2c834c5d/archivee4879e1b passes all578;
-  max world error.000331946, no failed rows/counterexamples, rootd7daa2e0.
-  Actual156 packets have11 real flag/order classes; no assumed32-entry header.
-  New packet/native/firing/GPU work is still separate. Source4 movies underway.
-- T. rex: private Float32 reader passes9 native rows/26100 real point queries
-  (ab19b03e/rootfd8ccf28). Source-return witnessc472c330 confirms all43 source
-  channels/all1388 evaluated vertices return bit-exactly. Actual finite native
-  END8a5b305a passes10 observations/770 updates/1360 queries and all80 native
-  Sin/Cos trace comparisons. Both peers retain.1876966-world right-rotor return
-  error from actual phase-bin quantization; no reader/source-curve fix indicated.
-  A separate cross-clip game32 local XYZ mismatch remains recorded. Source/old
-  packets are unchanged; bounded reproducible export normalization is next.
-- Mises: all4 groupV4 source/packed strict studies now pass2208 rows,8 joins,
-  50 holds (root9b33998c). Full2220-frame group movies readiness177d454e is
-  unrun. Actual animation allocation ledger e7011d69 identifies FTData+74/native
-  scan authority and187936-byte prospective menu maximum; real8MiB fit unknown.
-  Ground7/source32 is now authoring independently of presentation33 merge.
-- SubZero: actual quiet27 timing/directWait9a7937bd passes148 poses/3848 roles;
-  full1028 resource protocol is ready6c33e4f3 with measured2740s cap, unrun.
-- Zangief full1347, Mundo entrance prefix, Achilles native prefix, Gyarados
-  eight trajectory alternatives, Mises entry/group movies, and Cu/Dragonite/
-  Rodman complete native passes remain actionable. Continue serially.
+PRESERVE isolated Project64 Dev6807 PID11308 on previous immutable d602190fa083,
+32-bit Interpreter, under USER control. Existing title/attract and40980-byte
+banked-save reload remain evidence for that ROM only. New f85 candidate was NOT
+launched. Never touch old saves or restart the emulator. Installed Project643
+cannot write upper SRAM banks; portable JIT fault also reproduces on old ROMs.
+Manual story/multiplayer/TagTeam/feel and EverDrive PRO trials remain pending.
+Shared appender/build outputs are released; future all28 builds use banked96.
 
-Coordination snapshot: artifacts/character-queue-coordination-20261129/current.json.
-Preserve InputDelay SHAa7bf31d8, existing heavy helper, locked dependencies,
+- Gengar: opponent-upward90, exact Lick SHA5aa406e5;12 focused/all149 checks
+  pass. Included unchanged in both fresh all28 captures; manual launch feel open.
+- Godzilla: coherent source4 author01feb16a/scene7926bae3 passes578 rows,
+  4 joins/50 holds781aa999; whole-owner transport2c834c5d max.000331946.
+  All292 source RAWs,4 GIFs/172 decoded frames,8 complete boards reviewed;
+  root097aa6ab/worker ec08d83a, two GIFs shown. Source acting only accepted.
+  Actual two12984B packetsed16d567 fail full578 TOTAL2 (c4c636ed,max2.749857).
+  Actual corner0b84686d proves unchanged model grid alone2.070410 at Size2.5.
+  Float32 alone cannot fix this. Six full578 compensation controls23e4c31b
+  are negative; centroid source-F32 fits geometry1.984542 but violatesT.131
+  and own-initial neutral-word guards. Additional half-centroid/reference
+  diagnosis3c4e5d90 is queued; no packet/native/Size/model/156 changes allowed.
+  Current forecast closure94 newly archives five imported shared readers;
+  old89 preparation was cancelled while waiting, before any numeric execution.
+- T. rex: source43/all1388 returns exactc472c330. Native8a5b305a reproduced
+  phase quantization and crossclip NULL constraints. Original Blender NumPy234
+  regenerates both old packets exactly; venv differs only2 TX RATE one-ULPs.
+  Named producer bridge preserves the RAW guard. Actual common-NULL diagnosis
+  04ca1c80/root544a selects literal rest; no added program domains.
+  V3 normalized source-track98c34e61 passesALL866 and complete initial/quiet
+  joins, TOTAL1.926640/motion1.817742, rootfb90e2f5. New Idle185d4f7f46212B,
+  FIVEa6748ffa37004B. Native prefix853bdf68 now PASSES10 observations/770
+  ordinary updates/774 exact scalar states/15180 genuine point calls, including
+  five whole1388 packed+float rows and exact typed/whole-surface returns.
+  No full866 native/lifecycle/File/GPU/install credit. Naive point-loop work
+  projects8.7h; no full budget approved. Worker2 studies exact captured point
+  kernel replay before allowing it to monopolize the shared heavy lease.
+- Mises: ground7 source32 author/readback5a71ff49/source893b8c03 preserves
+  old25 Actions/17 packets/current27/staged41. WALK_SLOW341378ba4aa,
+  WALK_MIDDLE3819278b88d, WALK_FAST257 andDASH117 full strict pass (1096 rows).
+  RUN81 completes NEGATIVEb56b91bd: four fractional local-R failures0.5/9.5/
+  10.5/19.5, max.004978; TOTAL1.4301/support/floor/hurt all pass. Raw matrix
+  geodesic/orthogonality witness52/142 ready92c05428 is queued. BRAKE121 and
+  TURN49 remain. No source32 adoption. GroupV4 strict2208 passes/root9b33998c;
+  its2220-frame movies and entry488-frame movies remain actionable/unrun.
+  Presentation heap ledgere7011d69/root6f47007e predicts187936 menu maximum;
+  real all28 runtime reserve is unknown, so no Main heap edit/install approval.
+- Mundo: context successor2f7c1b7d preserves all51 helper bodies/old archives,
+  updates only proven MIPS zero-operand DADDU context. Actual first276 ordinary
+  resource poses99603754 pass272 updates/6900 typed roles, maxscalar0,112s.
+  Full gesture/END/Wait/world/entry ownership/visuals remain separate gates.
+- TagTeam: bounded four-slot preflight source4+compiled10 pass zero skips.
+  Actual match File ledger1198cb09 and descriptor-scanV3 complete. Boot-initial
+  segment zeros are not reserve; descriptor maximum65264/fourbound261056.
+  Gengar/Blitz families exceed4C000 after modeled queue preloads; no heap growth
+  or preload patch. Native cold3 validates Main closures/publication only,
+  not initial four-player allocation, retirement, compaction or full RAM reserve.
+- SubZero full1028 resource protocol, Zangief full1347, Achilles native prefix,
+  Gyarados eight alternative trajectories, remaining Mises movies, and Cu/
+  Dragonite/Rodman full native passes remain actionable. Keep advancing them;
+  missing manual acceptance does not stop independent offline work.
+
+Coordination: artifacts/character-queue-coordination-20261129/current.json.
+Preserve InputDelay SHAa7bf31d8, heavy helper710e3611, locked dependencies,
 unrelated scripts/mises/assemble_previews.py, experiments and backup checkouts.
 
 Worklog repair: exponential pre-existing mojibake inflated this file to

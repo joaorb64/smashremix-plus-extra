@@ -21,9 +21,17 @@ including Main/model/shield binaries, all animations, four uniforms, scene,
 rig and profile are byte-exact. Source generation reproduces both old and new
 lists from the same profile. No shared character processor change is needed.
 
-Fresh banked96 all28 assembly, native custom-shield publication and matched
-regressions are pending. The immutable previous ROM and user's open emulator
-remain unchanged. Manual shield movement/gameplay is a separate acceptance.
+Fresh banked96 all28 ROM `f85d6b1cd5b3` passes all59 matching controls,
+zero skips, native cold DK/Blitz/Gengar loads and the8143-File/16-block
+capture inventory. Blitz now publishes File5503 at802749E0; all its declared
+roots are nonzero, and native399840-byte allocation equals the Main closure.
+All5160 tracked package/stage inputs and25 shared source inputs stayed exact
+during qualification. The unchanged ROM passed the final inventory after a
+report-folder guard required a sibling output directory; both logs remain.
+
+The immutable previous ROM and user's open emulator remain unchanged. The new
+candidate was not launched. Manual shield movement/gameplay is separate;
+TagTeam slot capacity/lifecycle remains unqualified, with no heap growth.
 
 Local evidence is in `artifacts/blitz/custom-shield-dependency-20261129` and
 `artifacts/full-roster-followup-ledgers-20261129/native-cold-files-witness-v1`.

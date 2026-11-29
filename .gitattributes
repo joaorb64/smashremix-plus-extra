@@ -1445,3 +1445,14 @@ scripts/sram96/verify_capture_v1.py -text whitespace=cr-at-eol
 tests/test_sram96_capture_metadata.py -text whitespace=cr-at-eol
 docs/sram96-banked-capture-verification-v1.md -text whitespace=cr-at-eol
 docs/mises-menu-group-full-visual-transition-v5.md -text whitespace=cr-at-eol
+
+# Frozen native geometry and source-export diagnostics.
+docs/godzilla-source4-half-centroid-neutral-reference-v1.md -text whitespace=cr-at-eol
+docs/godzilla-source4-measured-export-compensation-v1.md -text whitespace=cr-at-eol
+docs/godzilla-source4-new-byte-audit-v2.md -text whitespace=cr-at-eol
+docs/godzilla-source4-packed-corner-attribution-v1.md -text whitespace=cr-at-eol
+docs/mises-RUN-local-rotation-diagnosis-v1.md -text whitespace=cr-at-eol
+scripts/godzilla/forecast_atomic_translation_compensation_v2.py -text whitespace=cr-at-eol
+
+# Preserve this recorded producer's CRCRLF bytes and its execution hashes.
+scripts/godzilla/forecast_atomic_translation_compensation_v2.py -text whitespace=-blank-at-eol,cr-at-eol

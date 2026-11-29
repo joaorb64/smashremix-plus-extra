@@ -12,19 +12,17 @@ passes the full1319 audit and complete28-movie review; the bounded native
 resource prefix is ready. Final cadence and stage foot synchronization remain
 pending.
 
-T. rex's original-clock XYZ bytes pass all866 offline rows. The first native
-prefix stops on an original-peer Float32 reader mismatch, before candidate
-quarter-frame qualification. A measured original-only arithmetic witness now
-passes; the independent private byte-reader correction is in progress. The
-finite attack's source-return comparison remains unresolved. Zangief's exact
-channel restore control passes; the fresh full1347 matched in-memory clearance
-study is ready, without source35 adoption. Godzilla's full578 source breath
-audit passes and its complete movies are rendering before native28 retarget
-measurement. SubZero's quiet27 carrier and typed first-frame resource checks
-pass, while full entrance gesture/lifecycle and movies remain pending.
-Gyarados' fixed target13 reduction is excluded at the current provisional
-guide; this does not exclude every33-owner mapping. See the current
-[work log](docs/agent-worklog.md) for receipts, ownership and next commands.
+T. rex's normalized source-track V3 now passes all866 offline rows and a
+15180-call native prefix with exact neutral/end joins; full native/lifecycle,
+File and GPU acceptance remain separate. Godzilla's coherent source4 and
+whole-owner578 transport pass, with all four source movies reviewed. Its first
+packed578 trial is negative; bounded quantization/compensation work continues
+under unchanged bounds. Mises ground7/source32 authoring passes; four complete
+locomotion clips pass1096 quarters, while Run has four local-codec failures
+under diagnosis. Mundo's first276 ordinary resource poses pass6900 typed roles.
+SubZero's full1028 protocol, Zangief's full1347 and remaining movies/native
+passes remain actionable. See the current [work log](docs/agent-worklog.md)
+for exact receipts, worker ownership and queued commands.
 
 ## Characters to build
 
