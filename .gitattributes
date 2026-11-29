@@ -951,3 +951,8 @@ scripts/mises/audit_taunt_study_v1.py text eol=lf
 scripts/mises/render_taunt_study_v1.py text eol=lf
 scripts/mises/encode_taunt_study_v1.py text eol=lf
 docs/mises-taunt-source-study.md text eol=lf
+
+# Frozen actual typed16 witness to distinct native32 export successor.
+scripts/dragonite/motion_codec_units_v2.py text eol=lf
+scripts/dragonite/export_source_bind_motion_float32_v2.py text eol=lf
+docs/dragonite-actual-typed16-to-native32-export.md text eol=lf
