@@ -2,13 +2,14 @@
 
 ## Active rolling checkpoint - November 29, 2026
 
-Next shared heavy/build window is reserved for the CSS coordinator immediately
-after root's current Godzilla AIR-front source render. Root starts no further
-heavy job until that window releases. TagTeam override is TRACKED and READY
-for inclusion/first compiled verification: commitc154e68, RAW39fde489, all4
-source checks pass. Keep the override included; no exclusion/edit is needed.
-Compiled10 requires exact fresh ROM/symbol paths and ZERO skips. The build also
-includes source-only Gengar90 checkpoint1952afa. Concrete handoff:
+Shared CSS build window is READY NOW. Root's Godzilla AIR-front source render
+finished213.1s/exit0 with all73 RAW images; root holds no heavy job and starts
+no further heavy work until the CSS coordinator releases its all28 build/
+snapshot window. TagTeam override is TRACKED and READY for inclusion/first
+compiled verification: commitc154e68, RAW39fde489, all4 source checks pass.
+Keep it included; no WIP exclusion/edit is needed. Compiled10 needs exact fresh
+ROM/symbol paths and ZERO skips. The build also includes Gengar90 source
+checkpoint1952afa. Handoff:
 artifacts/character-queue-coordination-20261129/build-handoff.json.
 
 Root continues the rolling two-worker pool. Worker1 owns the TagTeam-only
@@ -1588,3 +1589,19 @@ ordinary updates, zero points. It waits until the CSS shared build window
 releases. Only its actual same-helper prefix/root can release fresh866 plus
 second Idle/finite-hold reference mode. No geometry/full-native budget, END
 lifecycle, source-return or install acceptance follows from preparation.
+
+## Save-capacity handoff - November 29
+
+Root reviewed worker1's sealed v3 SRAM report e0fb0470 / compiledc38608d9
+and Bonus domainfee88382. All16 descriptors endA020,8224 beyond32KiB; native
+wrappers do not map/split banks. Project64 source demonstrates an offset
+alias, without testing the user's backend or attributing the reported crash.
+Four-byte Bonus records would fit7FF0 but cannot preserve two admitted18-bit
+time domains;5-byte and tight36-bit layouts still exceed32KiB. No codec,
+header, bounds, save data or fatal build guard changed. See
+docs/sram-roster-capacity.md and exact local artifact reports. CSS's current
+compile/control window continues; persistence still needs a complete target
+and migration contract. Worker1 refilled immediately into Mises source33
+actual groupV4 schema transition; worker2 owns SubZero full-resource prep.
+Root waits for CSS snapshot/compiled controls to release the heavy window,
+then resumes T prefix, remaining Godzilla movies and Mises/Zangief passes.
