@@ -328,8 +328,11 @@ may proceed in parallel while heavy programs take turns.
   The subsequent source29 adds owned crouch Down/Wait/Up and low-hand down tilt.
   All840 source/packed quarters, nine joins,852 RAW frames,16 movies and32
   boards pass review. Actual source20 export leaves qualified63 unchanged.
-  Fresh V15 entry40/stale4/AV3/effect5 and native243 pass; full1690 is running
-  with770 completed rows. The prospective75 package remains uninstalled.
+  Fresh V15 entry40/stale4/AV3/effect5 and native243 pass. Full1690 reached its
+  7200s limit after1252 passing rows;438 remain unproved. The closed-tree review
+  preserves that partial result. A fresh same-helper full replay is prepared
+  with a14400s outer bound and separate output; no partial-row union is allowed.
+  The prospective75 package remains uninstalled.
   Matched source export/install/repeat, actual compiled23 Files/22 bindings,
   all43 discovered cases, heap/boot and public qualification remain pending.
 
@@ -411,9 +414,12 @@ may proceed in parallel while heavy programs take turns.
 
   Two unbound shield sweeps now have strict642 timing2 proof and complete
   648 RAW/8 movies/16-board source/packed review. The review requires more body
-  anticipation and weight transfer before binding. A fresh canonical27-based
-  supported-body refinement is prepared with unchanged bounds; its author,
-  strict audit and full movies remain unrun. Proposed72/88 timings are studies.
+  anticipation and weight transfer before binding. The canonical27-based
+  supported-body refinement now passes authoring and the full642/7062/four-join
+  audit409c9c24, with a reproducible adjacent-code source-rounding policy and
+  unchanged bounds. All648 RAW frames/eight GIFs/16 boards are generated;
+  full visual review is pending. Historical failed audit/preview metadata is
+  preserved. Proposed72/88 timings remain studies; current42 stays exact.
 
 ### Achilles
 
@@ -464,9 +470,12 @@ may proceed in parallel while heavy programs take turns.
   Seven unbound ground motions pass the strict1319 geometry audit, but their
   complete1340 RAW/28-movie/96-board review rejects the upright run/dash,
   overlapping feet and weak stride/weight transfer. They are not promoted.
-  A fresh source44-based supported-stride/body-pelvis refinement is prepared;
-  actual authoring, strict audit and full visual review remain unrun. The
-  qualified86 package stays exact.
+  A source44-based supported-stride/body-pelvis refinement now passes authoring,
+  strict1319 and complete1340 RAW/28-movie/96-board review. Walks and leg
+  separation improve, but run/dash still need body drive before group promotion.
+  The separate V3 source53 preparation appends only two new run/dash takes,
+  retaining all51 V2 Actions/50 packets and the other five active motions.
+  V3 actual author/audit/movies remain pending. Qualified86 stays exact.
 
 ### Ludwig von Mises
 
@@ -505,8 +514,10 @@ may proceed in parallel while heavy programs take turns.
   the original failed comparison remains preserved. A fresh constructed-contact
   smoke passes against the final CSS context. Full constructed/contact proof,
   normal41 install/direct repeat and fresh build remain pending; physical27
-  stays installed. Separate taunt90, selected120, Wait/Win1/Win2/Lose and
-  entrance90/30 source studies are prepared, all unrun. Eight distinct additions
+  stays installed. The separate taunt90 source26 author and full361 geometry
+  audit now pass, preserving all25 old Actions/17 packets; full movies and
+  visual review are pending. Selected120, Wait/Win1/Win2/Lose and entrance90/30
+  source studies remain prepared/unrun. Eight distinct additions
   would give source33/25 packets only after individual strict/full visual proofs
   and an explicit Action-only merge. Quiet native taunt/menu/entry transport
   remains a separate gate; inherited audio is not accepted as Mises speech.

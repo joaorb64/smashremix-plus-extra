@@ -26,8 +26,11 @@ turning every suggestion into a fixed specification.
   wiring is in progress; the qualified63 package remains installed. Fresh V15
   entry40, stale4, AV3/effect5 controls and native243 smoke pass after the
   original landing-device boundary was isolated. The same-helper full1690
-  replay is active:770 rows complete, crouch482 running. Full completion,
-  matched75 install/repeat and fresh compiled/public qualification are pending.
+  replay reached its7200s limit after1252 passing rows;438 remain unproved.
+  The owned tree and lease closed. A fresh same-helper full replay has a
+  14400s bound and separate output prepared; no partial-row union is allowed.
+  Full completion, matched75 install/repeat and fresh compiled/public
+  qualification are pending.
   Neither smoke nor a partial replay qualifies75.
 
 ## Gengar

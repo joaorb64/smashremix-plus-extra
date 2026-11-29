@@ -1,13 +1,27 @@
 # Animation previews
 
-Achilles's ground-motion study has full reviewed
-[walk, side](../artifacts/achilles/ground-study-source-v1/encoded-v1/packed-ground_walk_middle-side.gif)
-and [run, front](../artifacts/achilles/ground-study-source-v1/encoded-v1/packed-ground_run-front.gif)
-movies. Strict geometry passes, but all96 boards reveal weak stride, overlapping
-feet and upright run/dash acting. This pass is rejected for promotion. A fresh
-supported-stride/body-pelvis refinement is prepared, not yet authored.
+Achilles's revised ground-motion study has full reviewed
+[walk, side](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_walk_middle-side.gif),
+[run, front](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_run-front.gif)
+and [run, side](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_run-side.gif)
+movies. All1340 RAW frames,1324 actual decoded frames,28 GIF timelines and96
+boards are reviewed (worker2023d9e6, root mixed reviewc3887b3a). Leg separation
+and cautious walks improve, but run/dash retain upright guarded stepping and
+weak body drive. The group is not promoted; a separate run/dash-only refinement
+is in progress. The earlier rejected source-v1 movies remain preserved.
 
-Cú Chulainn's unbound shield studies have complete
+Cú Chulainn's new supported-body shield study has complete front-view
+[compact](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-front-v2/cu-shield-compact-body-study-native.gif)
+and [wide](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-front-v2/cu-shield-wide-body-study-native.gif)
+packed movies, with matching
+[compact side](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-side-v2/cu-shield-compact-body-study-native.gif)
+and [wide side](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-side-v2/cu-shield-wide-body-study-native.gif).
+Encoders9fb8314b/e182d7e3 cover648 RAW frames/eight GIFs/16 boards after the
+corrected full642 audit409c9c24. Complete visual review is pending. These
+use the source-derived rounding policy and match the actual afbd/6c packets;
+native binding, reflection and gameplay remain unaccepted.
+
+Cú Chulainn's earlier unbound timing-only shield studies have complete
 [compact](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-compact-timing2-study-native.gif)
 and [wide](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-wide-timing2-study-native.gif)
 packed movies. All648 RAW frames/eight movies/16 boards are reviewed. Source/

@@ -1,5 +1,39 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 11:04 UTC
+
+Rolling pool remains exactly two workers: worker1 finishes the D full578
+two-leaf forecast successor then reviews all16 Cu body-word boards/eight GIFs;
+worker2 immediately refilled from A V3 with Mises quiet native Appeal transport
+preparation. Root sole heavy is Mises packed-front91 render, launched11:03:34
+UTC PID22596, root-taunt-packed-front-job-v1. Source-front91 passes138.1s.
+Use actual-author-strict-movie-ready-v1/66b1dfd7 exact jobs; root strict6cdba804
+pins actuala05b47fb/source2e4257f6/authora38dd05b. Side views/encoders pending.
+
+Cu all648 RAW/eight GIFs/16boards now generated; front9fb8314b/sidee182d7e3.
+Actual source-front53.2s/packed153.6s/source-side50.4s/packed150.5s and both
+encoders11.5/11.2s exit0. Root personally viewed two packed front RAW boards,
+compact20 source front and matching source/packed side poses. Full independent
+visual review pending; current42/source56f/author423/codec745 unchanged.
+A full96 review2023d9e6 is MIXED, rootc3887b3a: improved walks, run/dash still
+upright. V3-ready1674958a freezes46 helpers3229 physical inputs; seven new
+modules append two DRIVE_V3 Actions in a separate source53 ground branch,
+retaining all51 V2 Actions/50 packets and unchanged five active motions.
+Author next after short current job/D forecast; use root-source-author-argv.json,
+1200s, fresh ground-study-source-v3. All future audit/movie/native pinsNone.
+D one-leaf whole-row witness negative1b0a5217 is preserved. Actual two-leaf
+04f3a616 passes the complete one-row785+785 primary prediction, TOTAL1.974465,
+motion1.688388, all other owners/original words exact. Root3d67e0af permits
+read-only full578 forecast only; no encoded/native acceptance.
+R fresh full1690 retry-ready68282034 preserves same137 helpers381 inputs and
+actual entry/smoke. New14400s outer bound/fresh output only, not launched.
+Previous timeout1252/1690/root349754a8 remain historical; V7 caps stillNone.
+
+Recent stable source checkpoints127817f/7df231e preserve Z air/D forecast and
+Cu body-policy/report/preview helpers. Preview index and queue files now show
+actual results separately from unrun/new studies. Canonical InputDelay and
+the user's emulator remain untouched; routing timeout cause unconfirmed.
+
 ## Active rolling checkpoint - 2026-11-29 10:51 UTC
 
 Exactly worker1 Cu V2 preview handoff then actual Dragonite worst-row diagnosis,

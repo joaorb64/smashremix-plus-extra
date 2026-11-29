@@ -13,12 +13,17 @@ only that report expression and reruns the entire audit. Root109e5ea6 confirms
 all numerical rows are identical and both packet hashes are correct. Historical
 reports and the rejected preview attempt remain preserved. V2 preview-ready
 a845af00 pins the actual audit/root and freezes68 helpers/780 input records.
-Full source/packed front/side movies are next; native binding is still pending.
+Full source/packed front/side rendering and both encoders now pass:648 RAW
+frames/eight GIFs/16 complete boards. Front encoder9fb8314b and sidee182d7e3
+retain all finite samples. Full visual review and native binding are pending.
 
 Achilles' revised ground source4f202d27 and strict570cdf94 pass1319 quarters and
 14 joins. Encoder5dc0656f contains1340 RAW frames,1324 actual decoded frames,
-28 GIFs and96 complete boards. Larger leg separation is visible; run/dash torso
-drive still needs the independent full visual verdict. Current86/source44/
+28 GIFs and96 complete boards. Full review2023d9e6 finds larger leg separation
+and improved walks, but run/dash torso drive still prevents group promotion.
+The separate source53 V3 preparation1674958a retains all51 V2 Actions/50 packets
+and appends two body-drive takes; the five other active clips remain exact.
+Actual V3 author/audit/movies are pending. Current86/source44/
 native43 remain unchanged. Numeric success does not settle this visual question.
 
 Mises' new unbound90-interval lapel gesture saved source26 (2e4257f6), preserving
@@ -46,9 +51,12 @@ an invented tolerance or native Stadium hardware claim. Source selection, native
 mapping, texture playback and fitting remain pending.
 
 Dragonite's centroid-translation forecast7c803053 has59 failing rows out of578,
-maximum2.224421. The bounded worst-row midpoint witness runs successfully but
-does not pass the complete785-vertex row. No packet, source, model or grid was
-changed. A local affine radius below2 is not a whole-row or native acceptance.
+maximum2.224421. The bounded one-leaf midpoint witness still fails the complete
+785-vertex row. A distinct two-sibling-leaf witness04f3a616 then passes that
+one complete row at1.974465 (root3d67e0af), preserving all other owners and
+original words. No packet, source, model or grid was changed. A new complete578
+forecast is required before encoding; neither single-row result proves native
+playback or full motion.
 
 Rodman's full1690 replay reached its7200s limit after1252 passing rows;438 rows
 remain unproved. The process tree and lease closed. Preserve the partial result

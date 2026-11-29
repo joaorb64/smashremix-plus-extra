@@ -1263,3 +1263,13 @@ scripts/cu_chulainn/shield_body_word_codec_v1.py text eol=lf
 scripts/cu_chulainn/shield_body_words_preview_data_v1.py text eol=lf
 scripts/cu_chulainn/shield_body_words_preview_data_v2.py text eol=lf
 docs/cu-chulainn-shield-word-report-correction-v2.md text eol=lf
+
+# Separate Achilles run/dash-only drive study; all prior takes remain frozen.
+scripts/achilles/ground_drive_data_v3.py text eol=lf
+scripts/achilles/ground_drive_scene_v3.py text eol=lf
+scripts/achilles/author_ground_drive_v3.py text eol=lf
+scripts/achilles/audit_ground_drive_v3.py text eol=lf
+scripts/achilles/render_ground_drive_source_v3.py text eol=lf
+scripts/achilles/preview_ground_drive_packed_v3.py text eol=lf
+scripts/achilles/encode_ground_drive_v3.py text eol=lf
+docs/achilles-ground-body-drive-study-v3.md text eol=lf
