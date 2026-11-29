@@ -999,3 +999,9 @@ scripts/rodman/crouch75_player_av_v6.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v8.py text eol=lf
 scripts/rodman/probe_crouch_native75_v8.py text eol=lf
 docs/rodman-native-effect-four-word-context-v8.md text eol=lf
+
+# Preserve actual reviewed successor code and provenance bytes.
+scripts/achilles/verify_identity_build_v2.py text eol=lf
+scripts/achilles/verify_identity_runtime_v2.py text eol=lf
+scripts/achilles/identity_build_v4.py text eol=lf
+docs/achilles-descriptorless-grabwait-observer.md text eol=lf
