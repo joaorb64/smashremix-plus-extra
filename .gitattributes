@@ -1369,3 +1369,15 @@ scripts/mises/author_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/audit_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/render_menu_group_hold_v4.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/menu_group_hold_data_v4.py text eol=lf whitespace=-blank-at-eof
+
+# Frozen Mises ground preparation and Zangief matched clearance study.
+scripts/mises/ground_study_data_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/ground_study_pose_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/ground_study_scene_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_ground_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_ground_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_ground_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/encode_ground_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_ground_study_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/ground_clearance_rule_v5.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/probe_ground_clearance_matched_v5.py text eol=lf whitespace=-blank-at-eof

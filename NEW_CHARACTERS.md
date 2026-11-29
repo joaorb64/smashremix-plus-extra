@@ -9,7 +9,9 @@ quarters and await complete movies. Group menu authoring retains a fractional
 static-joint failure for diagnosis. Its source33 Action-only merge is prepared
 and held for group and entrance visual proofs. Achilles' separate two-word Run
 candidate has a matched108-payload export and passes the fresh full1319 audit;
-complete source/packed movies are in progress.
+all28 source/packed movies and96 boards now pass complete artifact/visual
+review for unbound native preparation. Final cadence and stage foot
+synchronization remain pending.
 T. rex's original-clock866 XYZ forecast passes both numerical assessments;
 encoding and native replay remain separate gates, with the finite attack return
 comparison explicitly unresolved. Zangief's bounded100-trial boot study improves

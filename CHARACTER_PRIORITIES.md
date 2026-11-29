@@ -1,6 +1,6 @@
 # Character priorities
 
-User notes from November 25–26, 2026. These are grouped by character, not a newly
+User notes from November 25–29, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
 
@@ -43,9 +43,13 @@ turning every suggestion into a fixed specification.
   All 145 checks and the scoped 165-resource build audit pass; the corrected
   packed-animation preview was inspected. User-run gameplay acceptance remains
   pending. See [Lick evidence](extra_characters/Gengar/LICK_STATUS.md).
-- [ ] **Explore upward movement from Lick.** The user would like the move to
-  "knock him up in the air." Clarify whether this means launching the opponent
-  upward or lifting Gengar himself before changing physics or knockback.
+- [ ] **Launch the opponent upward with Lick.** On November29 the user
+  clarified that the opponent should move upward. A scoped90-degree launch
+  patch is prepared, preserving Gengar's own momentum/jumps, damage12, base40,
+  growth80 and the existing hit window. Canonical55-degree files remain
+  coherent while the shared CSS stability build owns the next heavy window;
+  matched move generation, receipt refresh, tests/build and manual feel remain
+  pending. See the active work log for the held patch and exact next commands.
 - [ ] **Make movement more fluid.** The kite-like, ghost-like changes helped,
   but Gengar still feels solid, blocky, and stiff. Investigate jump posing and
   leg bend/movement, turning and swiveling, direction changes, and transitions
@@ -171,6 +175,33 @@ The user likes the character as he is. Preserve what is working.
   side/three-quarter previews, scoped build and captured move/resource checks
   pass; user-run feel/release review remains pending. See
   [the current candidate and evidence](docs/drmundo-validation.md).
+
+## Scorpion
+
+November 29 user playtest feedback:
+
+- [ ] **Restore the missing lower legs.** The lower legs do not appear in
+  character select or during gameplay. Treat this as a serious structural
+  defect and verify the correction in both contexts.
+- [ ] **Fix the head appearance.** The user reports that the head is messed
+  up. Diagnose the visible structural problem and review the corrected head
+  in character select and during gameplay.
+- [ ] **Fix Neutral B spear hit behavior.** The move plays its animation but
+  does not hit enemies or appear to do anything else. Diagnose the projectile
+  and hit behavior and restore the intended spear hit/rope pull. Prior offline
+  checks and builds do not resolve this reported gameplay failure; user-run
+  opponent contact and pull verification remain required.
+
+## Sub-Zero
+
+November 29 user playtest feedback:
+
+- [ ] **Restore the missing lower legs.** The lower legs do not appear in
+  character select or during gameplay. Treat this as a serious structural
+  defect and verify the correction in both contexts.
+- [ ] **Fix the head appearance.** The user reports that the head is messed
+  up. Diagnose the visible structural problem and review the corrected head
+  in character select and during gameplay.
 
 ## Working style
 

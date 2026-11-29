@@ -1,5 +1,15 @@
 # November 29 execution checkpoint
 
+The latest15:11 UTC rolling checkpoint in [agent-worklog.md](agent-worklog.md)
+supersedes the historical states below. Gengar's opponent-upward Lick patch is
+prepared and held with the canonical55-degree package intact while the
+separate all28 CSS stability coordinator owns the next heavy/build window.
+Both workers continue light work: a read-only Training/TagTeam lifetime review
+and Zangief's measured bit-exact pose restore. M group source29/Wait1101 and
+SubZero's initial quiet-carrier native trial now pass; T's nine-row prefix is
+negative at the original scalar reference's quarter-frame rounding. No partial
+native replay, source-only pass or prepared patch promotes a fighter.
+
 Latest checkpoint91a8606 supersedes the older12:40 status below. Achilles'
 fresh two-word source55 full1319 audit955ccb17 passes14joins/11hurtboxes with
 maximumTOTAL1.962184, motion1.378743, rigid.00030672, stance1.240170 and

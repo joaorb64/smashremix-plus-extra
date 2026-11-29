@@ -1,5 +1,96 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 15:11 UTC
+
+Exactly worker1 bounded READ-ONLY match-to-Training CSS/nativeFile lifetime
+review and worker2 Zangief bit-exact channel restore successor are active.
+Worker1 first completed/preserved Gengar's user-confirmed opponent-upward patch.
+Root owns shared notes/commits; the existing separate CSS stability coordinator
+has requested the NEXT shared heavy/build/package-install window for actual
+Training-match exit and unselect/Z-cycle crashes. Root's last heavy T prefix
+ended116.1s/exit1; root currently starts NO further heavy jobs or package installs
+until that reservation releases. Current user Project64PID38652/immutable all28
+CSS-v2 ROM is preserved; this supersedes old41272. Never act on a bare PID.
+Last stable5fc8d36; current preps/receipts below are local artifacts.
+
+- Gengar: user clarified opponent upward. Held patchd8960e8d at
+  artifacts/gengar-lick-vertical-20261129/preparation-v1/readiness.json.
+  Canonical generator/test/BIN remain55 and all511 physical package files
+  unchanged (505tracked+6 preserved .blend1). Proposed90 changes only four
+  angle halfwords at16/36/56/76,0DC5->1685/eight bytes, then only DSPG/DSPA
+  moveset_source_sha256 receipts. Damage12/base40/growth80/timing/group/radii/
+  poses/model/fluidlegs/kinetics untouched. Exact generation/reconcile/tests/
+  locked scoped appender-build commands are ready after CSS releases; no
+  legacy dependency-upgrading wrapper. No new build/live acceptance yet.
+- Read-only stability review output will be
+  artifacts/shared-css-training-lifetime-review-20261129/worker-review.md.
+  Other coordinator owns shared CSS generator/runtime/tests/outputs; no edits
+  or MIPS/build jobs by our reviewer. Their live capture is CSS10/frame346,
+  AObj24-byte mainheap exhaustion with SubZero/Terry and native12 preload
+  ~1MiB. These are incoming capture facts, not character-source conclusions.
+- A full source55/two-word1319 passes955ccb17/root4b17252d. Complete28 GIFs,
+  1340RAW/1324decoded/96boards encoder ae15f96d, independent exact pixel/time
+  review8b7508ca and root visual11184dc1 pass for unbound native preparation.
+  All96 boards viewed in12 atlases plus originalsize Run/Dashside boards.
+  Armed stride/brace cadence still needs polish/livefoot sync. Fresh native
+  prefix4dd4b5e2 (103helpers/3844 inputkeys=3758unique paths) prepares60rows/
+  248updates/276checks/900s only; static checks10.6s, native unrun.
+- M group V4 authorc6a4525b/source781df581 passes194.9s/root e3c649d8;
+  old25Actions/17exports/current27/staged41 exact and all8 numerical
+  eligibility records pass. Wait1101 strict passes162.7s/twojoins; remaining
+  Win1/Win2/Lose1107quarters and all16 group movies still unrun. Exact four
+  strict argv: menu-source-20261129/group-static-numeric-v4-control/
+  root-full2208-strict-argvs-v4.json. Source33 merge stays held for full group
+  and entrance visual proofs. Entry482 strict passes; eight movies pending.
+- M selected FIRST unbound battle-resource native prefix c985e1aa (84/1119)
+  ready900s; no prior native-selected35/119 exists (that was hold diagnosis).
+  Actual selected187928B fits262140 arena; no Damage metadata credit borrowed.
+  Prefix18body/twoWait then fresh full1012body/twoWait needs actual timing.
+  CSS/menuconstructor ownership/events remains separate/unaccepted.
+- M crouch already exists in source25/staged41 and is protected by all1267
+  export evidence; no duplicate author. Missing ground7 source32/native24
+  preparation e7d6227e (51/135) is ready1800s with native-reference reversible
+  durations85/95/64/29/20/30/12, actual book owner6/game10/48faces, fixed left
+  grip/root/physics. Full1347 then1368RAW/28GIF/56boards all held. Source32
+  remains separate from menu29/33 until explicit later merge.
+- Sub quiet27 transport5e1e82ba/root56948d3f passes19.5s, original26 program
+  suffixes exact plus leadingNULL TransN/head4/flags40000001/nonNULL unused
+  heavy. Literal98/245 readinessfc12f2e9 ran actual native fedbb7a4 in55.6s:
+  fourStart/End xfacings, eight INITIALpose observations/208roles, scalar0.
+  Root063882b6 releases lifecycle preparation only; source61 eight movies,
+  actual gesture/extrema/END/Wait/own no-car initializer/hidden carry/cleanup/
+  compiledFile/graphics/GPU all remain pending.
+- T original-clock encodingc9baa5ca/root299bd031 passes866 numerical rows,
+  exact old angles/scales/120/96clocks/loop+hold. Native prefix53a3f3ff
+  (64/137,1800s) fails116.1s at ORIGINAL unmodified scalar peer IDLE.25,
+  after three rows/8700 real point calls. Worstgame34 TX1794.4111328125
+  (44E04D28) vs reader1794.4112548828125(44E04D29), oneULP/.00012207 exceeds
+  unchanged1e-4. Receipt c2de301f/root acedd84f preserves it; this does not
+  establish candidate-quarter failure or justify source/packet/Main change.
+  Native Float32 arithmetic/reference diagnosis next; no partial-row union or
+  full866 budget/pass. FIVE return comparison remains explicitly unresolved.
+- Z full matched V5 fails70.6s at firstMID18 zero trial, before full1347.
+  Readonly witnessf1cf3519 passes36.6s/root3d1ecc6e: spine[0,0] changes one
+  ULP5.96e-8 immediately in originalS.apply, before pelvis/solvers. Both foot
+  errors1.97e-7/5.96e-8 pass2e-5. Worker2 prepares exact channel restoration;
+  original other==0/foot2e-5/solver/search/caps/full1347 remain unchanged.
+- Godzilla source author9483b1af/sceneb9e7b37b passes8.6s after conditional
+  NoAction slot API correction2c76509d. Raw source originally has0Actions;
+  new ground/air breath2 only, all32rig/assets/native156 preserved. Root969fc0a5
+  releases source578 audit only. V2 reader direct tuple/list comparison fails;
+  V3 canonical load reader40601969 then fails14.2s at SAME second serialized
+  equality in audit final guard (no full credit). V4 f3b1e7f2 (73/186) corrects
+  only that full-record canonical equality, all numeric loops/functions/poses
+  exact and same source scene retained. Fresh full578 argv prepared/unrun.
+
+After CSS releases: apply matched Gengar90/generate96B/reconcile2receipts/
+focused+allGengar/scopedlockedbuild first; then Godzilla fresh578, T arithmetic
+witness, M remaining strict+entrance/group movies, Z guarded restore control+
+full study, A and selected native prefixes/source32 first pass. M quietV6,
+Cu full642, D full578 high/low and Rodman full1690 remain ready/unrun as listed
+below. Keep two workers rolling and checkpoint source; no new scheduler/service,
+no concurrent heavy jobs, no InputDelay/dependency/backup checkout changes.
+
 ## Active rolling checkpoint - 2026-11-29 14:15 UTC
 
 Exactly worker1 Mises fractional-static-joint diagnosis (then literal-only
@@ -13,6 +104,10 @@ root-ground-two-word-full1319-job-v3-retry2/job.json. Do not trust a bare PID.
 - SubZero current129 typed diagnostic5370736c passes32.6s/root701df548, both facings/26roles/real initializer+loader+firstplayer+one update, maxdifference.000053244<.03. OldV8 observer negative remains; no quiet source16 or full entry/GPU acceptance.
 - T actual original-clock encoder c9baa5ca passes19.9s/root299bd031:866 rows0fail/TOTAL1.926640/motion1.817742/floor+.057617. Idle46212B7a5fd31b/FIVE37004B91e2bf3e, exact original angular+scale event words/times/clocks,965Idle+773finitehold quarters and secondIdlecycle. FIVE source-return comparison remains unaccepted. No new nativequery/fullbudget/File/functional credit. Mstatic diagnostic e14af16b is soleheavy, job root-menu-static-fractional-diagnosis-job-v1; old sources/packages untouched.
 - M actual firstWait fractional witness48be2140 passes75.7s/rootcc9ef086: hand.R12 tx variation.000190735@178 and item_light13 .000135422@61.75 fail1e-4 despiteexactconstantkeys/bases. Eligible Float64inverse variations1.53e-5/2.10e-5 passsamebound; chainreconstruction6.79e-8/1.34e-7. Root0chain is inapplicable (error1.334), so no globalsampler change. Named6helperV4 ready2a8fc3c7 (59/130) changes onlytwo static variationmethods with all-four-take runtimeeligibility/word/program/quarter equality guards. Source29/strict2208/fullvisual/nativepositive remainNone; freshauthor queued.
+- A complete source335/view and packed670 renders pass; encoder ae15f96d has28GIF/1340RAW/1324decoded/96boards. Independent8b7508ca checks all actualdecodedpixels+durations against every quantized RAW interval; root11184dc1 personallyviews96boards in12atlases plus originalsize Run/Dashside. Torso drive improved; restrainedarmedstride/brace cadence remainspolish. Accepted unboundnativepreparation only, noinstallation/livefootSync. Links updated.
+- Sub quiet27 transport5e1e82ba passes19.5s; both26programsuffixes independentlyRAWcompared plusNULLTransN/head4/flags40000001/unusedNONNULLheavy. Root56948d3f releases unboundtypedtrial only; named literal-only98/245 readinessfc12f2e9 ready900. Source/public/livevisual/lifecycle staysunaccepted.
+- Godzilla original atomic source author fails5.9s beforeSave because restoring oldActionNone then assigningaction_slot raises Blender API error. Root named successor2c76509d (67helpers/178inputs) conditionallysets slotonlywhenAction exists andrequires originalAction+slotexact; allotherfunctionASTs/sourceposemath/assets/markers/nativehelpers unchanged. Oldfailure preserved; newsource-v2 author queued.
+- Z full-domain in-memory matched studyV5 fails70.6s at original other-local/both-wholefoot guard before numericfull1347. Output ground-clearance-matched-study-v5/source-native-ground-audit.json+exception.txt retained. No source35/adoption; next causal witness must record actualjoint/foot values before anyrepair.
 - Mises selected complete visual reviewd16f720b passes all484 RAW/263 decoded
   frames/four GIFs/eight boards; selected481 strict721bb699 and source26
   author0ee787ad stay unbound. Both front/side animation links are indexed.

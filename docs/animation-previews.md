@@ -17,15 +17,22 @@ frames, four GIF timelines and eight complete boards, with exact pixel/duration
 checks. Source26/strict361 pass; quiet native full replay and compiled binding
 remain pending. These movies are offline source/packed animation evidence.
 
-Achilles's revised ground-motion study has full reviewed
-[walk, side](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_walk_middle-side.gif),
-[run, front](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_run-front.gif)
-and [run, side](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_run-side.gif)
-movies. All1340 RAW frames,1324 actual decoded frames,28 GIF timelines and96
-boards are reviewed (worker2023d9e6, root mixed reviewc3887b3a). Leg separation
-and cautious walks improve, but run/dash retain upright guarded stepping and
-weak body drive. The group is not promoted; a separate run/dash-only refinement
-is in progress. The earlier rejected source-v1 movies remain preserved.
+Achilles' source55 body-drive study now has complete reviewed
+[walk, side](../artifacts/achilles/ground-word-codec-v2/full-encoded-v3/packed-ground_walk_middle-side.gif),
+[run, front](../artifacts/achilles/ground-word-codec-v2/full-encoded-v3/packed-ground_run-front.gif),
+[run, side](../artifacts/achilles/ground-word-codec-v2/full-encoded-v3/packed-ground_run-side.gif)
+and [dash, side](../artifacts/achilles/ground-word-codec-v2/full-encoded-v3/packed-ground_dash-side.gif)
+movies. Fresh strict1319 audit955ccb17 passes the original bounds after two
+measured source-to-word choices; source Actions remain unchanged. Root visual
+review11184dc1 covers all1340 RAW frames,1324 decoded frames,28 GIF timelines
+and96 boards. Independent8b7508ca verifies every decoded pixel/duration against
+the quantized complete RAW timeline. All boards were viewed in12 atlases, with
+Run/Dash side boards also inspected at original resolution. Forward torso
+drive is clearer and exported acting follows source; the restrained armed
+stride and brace/settle cadence still need final movement polish. Accepted for
+unbound native resource preparation only; no installation, gameplay velocity,
+stage foot synchronization or GPU acceptance. Rejected V1 and mixed V2 movies
+remain preserved as separate comparisons.
 
 CÃº Chulainn's new supported-body shield study has complete front-view
 [compact](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-front-v2/cu-shield-compact-body-study-native.gif)
