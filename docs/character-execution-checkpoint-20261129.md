@@ -1,10 +1,25 @@
 # November 29 execution checkpoint
 
+Latest12:40 UTC status supersedes earlier pending notes below: Dragonite's
+clock4 high/low quarter and high ordinary-update nine-row prefixes pass; low
+ordinary-update and complete578 native replay remain pending. Mises complete
+four-movie taunt visual review passes; native arena V3 is partial/failed, then
+actual fast damage/reset metadata smoke0e73193e passes with root3d176314.
+The fresh whole V5 protocol is prepared with actual literal pins and3600s,
+not executed. Achilles source55 full strict fails RUN8 TOTAL2.130566 while
+stance passes; a real-producer codec witness V2 is queued. Zangief's original
+ground author fails reach before Save; bounded source repair V2 is prepared.
+Cu's native V3 cold Wide87 load reaches the unchanged240000 instruction cap;
+a same-cap passive progress witness is prepared. T. rex actual source resource
+and both outline views are reviewed only for bounded flags0 WP ABI controls;
+the emitted long axis is Y and visual/orientation adoption remains held.
+Full evidence and current two-worker ownership are in agent-worklog.md.
+
 All results below are offline evidence. The user operates the emulator. Current
 qualified packages remain installed; study results do not imply live acceptance.
 
 Cu Chulainn's supported-body shield study now has a reproducible source-rounding
-policy: compact20 upper_arm.R RZ chooses adjacent signed16 code−19 instead of−18.
+policy: compact20 upper_arm.R RZ chooses adjacent signed16 codeâˆ’19 instead ofâˆ’18.
 Every other channel and the wide packet remain exact. The derived export7457ac34
 and fresh full audit409c9c24 pass642 quarters,7062 hurt rows, four joins and4174
 faces, with maximum source/packed error1.940053 under the original2-unit bound.

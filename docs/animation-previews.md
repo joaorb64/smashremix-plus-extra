@@ -1,5 +1,13 @@
 # Animation previews
 
+Mises' unbound finite90 lapel gesture has complete source/packed
+[front](../artifacts/mises/taunt-source-20261129/source-v1/encoded-front-v1/mises-taunt-lapel-study-native.gif)
+and [side](../artifacts/mises/taunt-source-20261129/source-v1/encoded-side-v1/mises-taunt-lapel-study-native.gif)
+movies. Root visual reviewe97ac35a covers all364 RAW frames,303 actual decoded
+frames, four GIF timelines and eight complete boards, with exact pixel/duration
+checks. Source26/strict361 pass; quiet native full replay and compiled binding
+remain pending. These movies are offline source/packed animation evidence.
+
 Achilles's revised ground-motion study has full reviewed
 [walk, side](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_walk_middle-side.gif),
 [run, front](../artifacts/achilles/ground-study-source-v2/encoded-v2/packed-ground_run-front.gif)
@@ -10,7 +18,7 @@ and cautious walks improve, but run/dash retain upright guarded stepping and
 weak body drive. The group is not promoted; a separate run/dash-only refinement
 is in progress. The earlier rejected source-v1 movies remain preserved.
 
-Cú Chulainn's new supported-body shield study has complete front-view
+CÃº Chulainn's new supported-body shield study has complete front-view
 [compact](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-front-v2/cu-shield-compact-body-study-native.gif)
 and [wide](../artifacts/cu_chulainn/shield-study-20261129/body-word-codec-v1/encoding-front-v2/cu-shield-wide-body-study-native.gif)
 packed movies, with matching
@@ -24,7 +32,7 @@ These
 use the source-derived rounding policy and match the actual afbd/6c packets;
 native binding, reflection and gameplay remain unaccepted.
 
-Cú Chulainn's earlier unbound timing-only shield studies have complete
+CÃº Chulainn's earlier unbound timing-only shield studies have complete
 [compact](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-compact-timing2-study-native.gif)
 and [wide](../artifacts/cu_chulainn/shield-study-20261129/timing2-source-v1/encoding-front/cu-shield-wide-timing2-study-native.gif)
 packed movies. All648 RAW frames/eight movies/16 boards are reviewed. Source/
@@ -48,7 +56,7 @@ indexed timelines,518 decoded frames and positive durations without an extra
 terminal hold. The constant Wait loop omits its duplicate end sample. Native
 move binding/contact checks and live gameplay remain pending; current63 is
 unchanged. Review receipt: `source29-v2/encoded-v1/root-full-visual-review-v1.json`
-(`4716f031…`).
+(`4716f031â€¦`).
 
 The user rejected the earlier Scorpion and Sub-Zero procedural bodies. The
 current previews use the actual supplied MK4 N64 mesh: original Scorpion
@@ -115,7 +123,7 @@ canonical export; fresh20261129-051922-939092 qualifies46 distinct checks and
 native98-fighter animation allocation/boot with observed public exit0. Packed
 colors are unlit nearest-sample approximations; GPU lighting remains unverified.
 
-Cú Chulainn's revised bronze hurley now has complete reviewed packed
+CÃº Chulainn's revised bronze hurley now has complete reviewed packed
 [high](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-high-native.gif),
 [middle](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-mid-native.gif)
 and [low](../artifacts/cu_chulainn/next-kit-scout-20261128/hurley-source-v6/encoded-v1/cu-hurley-low-native.gif)
@@ -701,7 +709,7 @@ include a ground guide and the corrected original-donor boot trajectories.
 Transition, roll, entry and heavy-throw contacts plus eight shield sectors were
 also reviewed. None of these renders shows actual TopN game travel or live play.
 
-## Cú Chulainn signature source studies
+## CÃº Chulainn signature source studies
 
 `artifacts/cu_chulainn/authoring/signatures-v1/cu-{mount-start,mount-end,spear,sword}.gif`
 show prop-timed startup/dismount, spear release and rising sword. The current

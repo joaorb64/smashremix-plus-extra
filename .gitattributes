@@ -1287,3 +1287,21 @@ scripts/achilles/render_ground_reach_source_v4.py text eol=lf
 docs/achilles-ground-drive-sole-diagnosis-v1.md text eol=lf
 docs/achilles-ground-reach-source-v4.md text eol=lf
 docs/mises-quiet-taunt-native-transport-v1.md text eol=lf
+
+# Frozen menu hold, reach and observer successors; preserve reviewed bytes.
+scripts/mises/selected_hold_scene_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/selected_hold_data_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_selected_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/audit_selected_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/render_selected_hold_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/author_selected_hold_v3.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/probe_selected_hold_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/probe_ground_reach_codec_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/achilles/probe_ground_reach_codec_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/audit_ground_reach_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/author_ground_reach_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/encode_ground_reach_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/ground_reach_data_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/ground_reach_scene_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/render_ground_reach_packed_v2.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/render_ground_reach_source_v2.py text eol=lf whitespace=-blank-at-eof
