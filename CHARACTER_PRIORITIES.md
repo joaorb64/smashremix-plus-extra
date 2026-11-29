@@ -23,7 +23,10 @@ turning every suggestion into a fixed specification.
   The source29 crouch Down/Wait/Up and low-hand DTilt now pass840 source/packed
   quarters with nine exact joins. All852 raw frames,16 GIFs and32 complete
   source/packed front/side boards are reviewed. Source29 native20/matched75
-  wiring is the next pass; the qualified63 package remains installed.
+  wiring is in progress; the qualified63 package remains installed. A fresh
+  native243 smoke now passes. The full1690 check reached an original landing
+  audio-device boundary; a guarded all20-clip entry check is prepared before
+  another full replay. Neither smoke nor production preparation qualifies75.
 
 ## Gengar
 

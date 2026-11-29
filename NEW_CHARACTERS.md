@@ -358,6 +358,10 @@ may proceed in parallel while heavy programs take turns.
   strike after the first visual pass was rejected. All522 audit samples and
   316 source/packed frames pass; all25 boards are reviewed. Matched51 source/
   native preparation is ready, not installed. Current43/17 and SPD/lariat stay exact.
+  Actual saved-source23 export now passes, including all23 clips and unchanged
+  older17/model/Main. Native51 setup is receiving an explicit pending-callback
+  and stale-queue fixture correction before full combat qualification. Current43
+  remains installed; source export alone does not authorize51.
 
 ### Cú Chulainn
 
@@ -427,8 +431,11 @@ may proceed in parallel while heavy programs take turns.
   Subsequent quiet Idle120/Taunt60 source44, strict722-sample audit and full
   728-source/packed-frame visual review pass. Actual source export preserves
   the old41 clips/model; complete86 composition retains all79 protected files.
-  This set is uninstalled: prospective native identity, canonical reproduction
-  and fresh45-resource qualification remain pending.
+  This set is uninstalled. Prospective native identity now passes302 integer
+  frames, finite60 Taunt and four post-Taunt Idle updates; the Wait constructor
+  remains a declared service. Complete86 installation, canonical reproduction
+  and fresh45-resource qualification remain pending; see the
+  [actual identity checkpoint](docs/achilles-native-identity-checkpoint.md).
 
 ### Ludwig von Mises
 
@@ -538,10 +545,15 @@ may proceed in parallel while heavy programs take turns.
   source units. The separate candidate still needs motion, cache/material/File
   budget, callback and functional checks.
   Actual259920-byte V4 emission and the complete five-route byte/cache audit
-  pass; eight neutral CPU views are reviewed. The real native draw still fails
+  pass; eight neutral CPU views are reviewed. The first native point audit failed
   the unchanged2-unit source bound (3.847493 atSize2.5). See the
   [actual validation and counterexample](docs/dragonite-actual-v4-validation.md).
-  Native repair/full motion/functional packaging remain actionable.
+  A separate x2-model-unit/Size1.25 candidate now passes785 actual native point
+  queries in both details, maximum1.008926 world units. Eight new CPU views are
+  reviewed. Its source578 motion pass exposed a source/engine bind-frame
+  mismatch; matched export and source-motion review are being corrected.
+  [The actual x2 checkpoint](docs/dragonite-actual-x2-neutral.md) retains both
+  results. Full native motion, display/GPU and functional packaging remain open.
 
 ### T. rex
 
