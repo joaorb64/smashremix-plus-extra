@@ -1148,3 +1148,13 @@ docs/gyarados-actual-neutral-source-motion-transition-v2.md text eol=lf
 docs/trex-native-tail-opposite-extremes-v1.md text eol=lf
 docs/achilles-ground-refinement-v2.md text eol=lf
 docs/rolling-native-animation-checkpoint-20261129.md text eol=lf
+
+# Fresh supported-body Cu shield study; unbound and unexecuted.
+scripts/cu_chulainn/shield_body_data_v1.py text eol=lf
+scripts/cu_chulainn/shield_body_pose_v1.py text eol=lf
+scripts/cu_chulainn/author_shield_body_v1.py text eol=lf
+scripts/cu_chulainn/audit_shield_body_v1.py text eol=lf
+scripts/cu_chulainn/render_shield_body_v1.py text eol=lf
+scripts/cu_chulainn/preview_shield_body_v1.py text eol=lf
+scripts/cu_chulainn/encode_shield_body_v1.py text eol=lf
+docs/cu-shield-body-refinement-v1.md text eol=lf

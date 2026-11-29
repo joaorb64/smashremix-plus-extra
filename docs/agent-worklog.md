@@ -1,5 +1,45 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 08:02 UTC
+
+Rodman full1690 remains the sole heavy job at root-full1690-v15-job-v1
+(started07:40:05 UTC; launcher30944/helper42348/child39804/runtime42080 by
+creation-time/argv, not bare PID). Actual groups60 source resources and12 tilt
+constructors are complete; retained476 body/input/endpoints is still running.
+No error reported. Native source137/full381/current63 stay exact. Do not start
+another heavy job until the lease closes. Manual Project64 remains untouched.
+
+Exactly worker1 T two-extrema translation forecast, then Dr. Mundo entrance
+reconciliation, and worker2 Sub-Zero entrance reconciliation remain active.
+Both entrance tasks inspect existing artifacts/untracked helpers first; preserve
+qualified Mundo265/142 checks and Sub95/59clips/129 checks, no duplicate study.
+
+- Cu body refinement ready84377673:51 helpers750 path records, fresh canonical
+  source27-based29 in body-source-v1. Seven new helpers/doc only. Original42/
+  source27/native16, all old29/31 studies and693 reference files remain exact.
+  Same72/88 unbound timings/arm amplitude; explicit supported pelvis/torso/
+  shoulder counter-motion, own measured foot/knee solve. All642/7062/4joins,
+  4174 faces and numeric guards retained. Actual author/audit/movies/native None.
+  Root author launcher prepared at root-shield-body-author-job-v1, UNRUN.
+- A source refinement readyc4ed8482 and seven helpers committed2b29cd8; root
+  author launcher root-ground7-refinement-author-job-v2 prepared, UNRUN.
+- R held75 combined owned-export V6 readyea5490b5:27 files/249 prospective
+  helpers; exact guarded builder6/export6 recipes ready, UNRUN. Builder step/
+  all functions remain exact; named pipeline/export helper closes the confirmed
+  pre-capture900s Blender ownership gap. No live/public source changed. Work
+  18180 +495 cleanup +300 overhead =18975 within21600/360min. All process/full/
+  install/repeat/timing/public pins None. Sourcefull still executing old V15.
+- Z boundary review39ca3b44 confirms testedb338 already owns Blender directly
+  via retained Popen; exporter has no nested subprocess. No export6/wrapper
+  duplication needed. Budget12300+405cleanup+795overhead=13500/225min; legacy
+  43/20min unchanged. Keep actual live supportf516 at future adoption; do not
+  restore old prepared46d. Existing full304 readyf50 remains next native gate.
+- D numerical forecast578 ready55fe and Gya exact-copy witnessreadyedf71ceb
+  remain UNRUN behind R. D actual bounded nativec737/root415 and T two-extreme
+  native0149/root03d retain their prior scopes; neither qualifies full motion.
+
+Keep the rolling pool active. No new scheduler/service or dependency changes.
+
 ## Active rolling checkpoint - 2026-11-29 07:42 UTC
 
 Exactly worker1 Gyarados copy-integrity delta witness and worker2 Achilles
