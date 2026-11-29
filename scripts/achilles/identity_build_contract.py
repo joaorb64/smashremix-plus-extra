@@ -11,8 +11,8 @@ from scripts.achilles.identity_layer import SOURCE, CLIPS, BASELINE83, dictionar
 
 # Set only after coordinator review of the actual queued native gate and actual
 # first/install/canonical-only complete86 repeat. No prospective-positive pin.
-ACCEPTANCE_SHA256 = 'fc86a460264ac3091adc6e6e7b0270a03962930e0585979dad0496454a65e22c'
-ACCEPTANCE = ROOT / 'artifacts/achilles/identity-20261128/production-acceptance-v3.json'
+ACCEPTANCE_SHA256 = 'b659f9d084710c532936a76283d0f2fa4744167ef9123380f49f0b45467f3cb1'
+ACCEPTANCE = ROOT / 'artifacts/achilles/identity-20261128/production-acceptance-v4.json'
 SCHEMA = 'achilles-quiet-identity-source-export-v6'
 CANONICAL_INPUTDELAY_SHA256 = 'a7bf31d8878f167f6038b6847d9a2f455515e92d619d2f78a7e4752cfe4f80d6'
 

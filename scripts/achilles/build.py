@@ -24,7 +24,7 @@ def main():
     args=parser.parse_args()
     from scripts.achilles.identity_build_contract import identity_branch
     if identity_branch(ROOT/'extra_characters/Achilles'):
-        from scripts.achilles.identity_build_v5 import run as identity_build
+        from scripts.achilles.identity_build_v7 import run as identity_build
         return identity_build(args)
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run through scripts/heavy_resource.py so shared outputs are serialized')

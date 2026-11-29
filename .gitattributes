@@ -1054,3 +1054,8 @@ scripts/unittest_case_inventory.py text eol=lf
 scripts/achilles/identity_build_v6.py text eol=lf
 scripts/achilles/reconcile_identity_metadata_v1.py text eol=lf
 docs/achilles-complete46-metadata.md text eol=lf
+
+# Frozen actual46 metadata replay adoption.
+scripts/achilles/identity_build_v7.py text eol=lf
+scripts/achilles/identity_build_contract.py text eol=lf
+scripts/achilles/build.py text eol=lf
