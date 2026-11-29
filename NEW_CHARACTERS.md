@@ -431,10 +431,14 @@ may proceed in parallel while heavy programs take turns.
   Subsequent quiet Idle120/Taunt60 source44, strict722-sample audit and full
   728-source/packed-frame visual review pass. Actual source export preserves
   the old41 clips/model; complete86 composition retains all79 protected files.
-  This set is uninstalled. Prospective native identity now passes302 integer
-  frames, finite60 Taunt and four post-Taunt Idle updates; the Wait constructor
-  remains a declared service. Complete86 installation, canonical reproduction
-  and fresh45-resource qualification remain pending; see the
+  The complete86 set is installed and reproduced byte for byte by canonical
+  export. Fresh capture `20261129-051922-939092` passes all46 distinct checks
+  (18 data/28 native),45 resources/43 owned payloads,98-fighter native animation
+  heap and boot. There are42 parameter bindings plus native GrabWait holding
+  terminal GrabPull; no separate GrabWait file load is claimed. Actual public
+  parent exit0 is observed; root qualification is `c9198048`. Prospective identity
+  also passes302 integer frames; the Wait constructor remains a declared service.
+  Live gameplay and GPU acceptance remain manual; see the
   [actual identity checkpoint](docs/achilles-native-identity-checkpoint.md).
 
 ### Ludwig von Mises

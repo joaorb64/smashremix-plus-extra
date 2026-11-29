@@ -1,5 +1,35 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 05:31 UTC
+
+Continue with the two existing workers; no stop after a pair. Shared CSS window
+remains released at356546b; preserve Project64 PID41272/full28 ROM32cd39ac.
+Routing discovery cause is unconfirmed. Explicit cwd and durable detached jobs
+provide recovery; they do not guarantee the app will avoid another timeout.
+
+- Achilles fresh public46 PASSED266.8s with observed PowerShell parent0.
+  Capture20261129-051922-939092; independent root qualificationc9198048 at
+  identity-20261128/root-public46-review-v1/qualification.json. All120 current
+  and executed helper snapshots exact; all86 source/first/repeat/captured/fresh
+  canonical repeat bytes exact.46 distinct=18data28native,45Files43payloads,
+  42 parameter bindings plus descriptorlessGrabWait, native98/heap10784/boot.
+  ROM59c860af/fighter0x4D; live gameplay remains manual. V5 failed capture stays
+  failed. Worker1 prepares seven unbound original ground motions artifact-only.
+- Rodman V11 entry40/stale4/AV3/effect5 PASSED66.8s, actualreceipte2ad0545,
+  rootd6111d9b. Fresh243 now ACTIVE PID20820, root-fresh243-v11-job-v1,
+  readiness269e8111 with121helpers353inputs; no old smoke substituted.
+  Held production75 V3 ready857f73ad with223 proposed/current helpers361inputs,
+  all actual source/install/repeat/process/budget/public pins None. Real wildcard
+  inventory preserves5files34cases, plus9captured cases/1735rows. Worker2 now
+  drafts an independent source locomotion study outside live Rodman helpers.
+- Z actual current-context short152389c1/rootf1cd42f3 PASSED60.8s. Full304
+  playback readyf50f7e17 atjabs-20261128/lifecycle-final-css-playback-ready-v1,
+  214helpers108inputs,3600s, UNRUN; full138/48 ONEBOX contacts follow separately.
+- Mises fresh constructed-contact shortd887/root145057c5 PASSED66.2s. Full
+  readinessc5595c02/148helpers221inputs/7200s remains UNRUN. Dragonite115 ready
+  f99716ef source movies -> native9/budget/full578; T Rex balancedgrid51/95
+  960dd317 remains UNRUN. Cu shield/Mises taunt source studies are actionable.
+
 ## Active rolling checkpoint - 2026-11-29 05:12 UTC
 
 Continue; no final response/stop after a pair. Two existing workers remain active.

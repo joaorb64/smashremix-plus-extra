@@ -38,3 +38,17 @@ after root reviews the actual metadata replay and makes a named literal-pin
 transition. A fresh public46 run must then finish all18 data/28 native cases,
 identity playback, native98 heap, boot and externally observed parent0 before
 qualification. Live GPU/gameplay acceptance remains separate.
+
+Actual metadata replay passed with all46 IDs and five rejecting corruption
+controls; root review is `b060fe8b`. Literal-pin builderV7 preserves every V6
+function and the six-tested owned-Popen step. Its120-helper readiness is
+`473006da`; no prior failed capture is upgraded.
+
+Fresh public capture `20261129-051922-939092` now passes all ten phases and
+the complete46 reconciliation,18 data/28 native. The public PowerShell parent
+exited0 after266.8 seconds. Independent root review `c9198048` verifies the
+closed recorded processes, all120 current/executed helper copies, complete86
+source/first/direct-repeat/captured/fresh-repeat equality, all45 Files,43
+payloads,42 parameter bindings plus the descriptorless GrabWait hold,98-fighter
+native heap10784 bytes and exact-ROM boot/CRC. This is offline qualification;
+manual gameplay and GPU acceptance remain pending.

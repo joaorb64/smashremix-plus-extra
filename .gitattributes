@@ -1067,3 +1067,7 @@ scripts/rodman/crouch75_player_av_v9.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v11.py text eol=lf
 scripts/rodman/probe_crouch_native75_v11.py text eol=lf
 docs/rodman-effect-control-observer-v11.md text eol=lf
+
+# Held Rodman production source authority, no live adoption.
+scripts/rodman/crouch75_authority_v3.py text eol=lf
+docs/rodman-production75-transition-v3.md text eol=lf

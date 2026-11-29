@@ -93,3 +93,12 @@ dispatcher now selects V5; fresh114-helper readiness is `d5518854`. The new
 native43-resource/42-parameter schema,39 distinct cases,98-fighter heap, boot
 and actual public parent exit0 still require fresh execution. Source86 and
 the original83 backup remain unchanged.
+
+The later metadata defect and its complete46 correction are documented in
+[the reconciliation checkpoint](achilles-complete46-metadata.md). Fresh V7
+capture `20261129-051922-939092` passes46 distinct checks,45 Files/43 payloads,
+42 parameter bindings plus native descriptorless GrabWait,98-fighter heap and
+boot, with actual public parent exit0. Root qualification `c9198048` verifies
+all86 package bytes and all120 executed helper snapshots. This supersedes the
+pending fresh-build status above; older failed captures remain unqualified.
+Live gameplay remains unverified.
