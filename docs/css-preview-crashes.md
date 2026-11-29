@@ -109,8 +109,11 @@ CRC356F33A6/300721A1. All28 packages were freshly appended; their5160 tracked
 character/stage inputs stayed byte-identical during the build. Canonical
 InputDelay and offline boot/CRC checks pass. Project64 was reopened with the
 candidate and its8MB profile (PID16428); this observes launch, not gameplay.
-The user's two reported sequences and four-player transitions remain manual
-acceptance gates until a result is recorded.
+On November29 the user confirmed both reported sequences work in this ROM:
+leaving the actual Training practice match back to character select, and
+selecting Zangief, unselecting him, then pressing Z with only P1 open. These
+two regressions now have live user acceptance in addition to the22 offline
+checks. Four-player transitions and TagTeam still need separate live acceptance.
 
 The other coordinator's existing worker supplied an independent read-only
 review at `artifacts/shared-css-training-lifetime-review-20261129/worker-review.md`.

@@ -1487,3 +1487,15 @@ no match-pool rewrite or TagTeam pass is claimed here. Next: record the user's
 live result; if either reported sequence still fails, capture that precise
 session before changing it. Otherwise retain the candidate for four-player and
 costume/Random/start/return acceptance while character work continues.
+
+
+## 2026-11-29 — live acceptance of both CSS crash regressions
+
+The user reports "Both sequences work" in the immutable all28 stability ROM
+from checkpoint98ee900: actual Training practice match exit back to character
+select, and Zangief select/unselect/Z cycling with only P1 open. Recorded scoped
+manual acceptance in `docs/css-preview-crashes.md` and the ignored candidate's
+build receipt. The22 offline checks remain separate evidence. Four-player and
+TagTeam live acceptance remain unset. No rebuild, package edits or emulator
+restart was needed; the other coordinator was notified to preserve the session
+and continue its separate TagTeam work.
