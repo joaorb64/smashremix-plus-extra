@@ -1,6 +1,6 @@
 // Included in CharacterSelect. Model files and their real dependency lists are unchanged.
-// One large-model slot and seven ordinary slots fit the full-roster CSS budget.
-// Previous-frame protection can defer the fourth simultaneous change by a frame.
+// One large-model slot and five ordinary slots leave room for late CSS setup.
+// Four current previews fit; concurrent changes retry without evicting live data.
 
 scope load_additional_characters_: {
     OS.patch_start(0x00139458, 0x8013B1D8)

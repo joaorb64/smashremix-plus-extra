@@ -21,7 +21,7 @@ def scope_span(source: str, name: str) -> tuple[int, int]:
 
 
 def patch_preview_allocator(source: str) -> str:
-    """Retain native model sizes; fit every non-original preview in eight slots.
+    """Retain native model sizes; use six slots and leave room for late CSS setup.
 
     The native screen already loads IDs 0..11. No other model is permanently
     preloaded. Slots use malloc rather than advancing the heap past its ceiling.
@@ -48,7 +48,7 @@ def patch_preview_allocator(source: str) -> str:
         raise ValueError('Expected one CSS heap size')
     source = re.sub(r'^\s*constant ACTIVE_HEAP_COUNT\([^\n]*\)\s*$', '', source, flags=re.M)
     source = source.replace(f'constant HEAP_SIZE(0x{heap_size:08X})',
-                            f'constant HEAP_SIZE(0x{heap_size:08X})\n        constant LARGE_HEAP_SIZE(0x{large_heap_size:08X})\n        constant ACTIVE_HEAP_COUNT(8)')
+                            f'constant HEAP_SIZE(0x{heap_size:08X})\n        constant LARGE_HEAP_SIZE(0x{large_heap_size:08X})\n        constant ACTIVE_HEAP_COUNT(6)')
     for name in ('load_additional_characters_', 'clear_first_obsolete_heap_slot_',
                  'initialize_dynamic_css_'):
         start, end = scope_span(source, name)

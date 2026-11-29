@@ -16,7 +16,7 @@ class CssPreviewGenerationTests(unittest.TestCase):
         result=patch_preview_allocator(source)
         table=lambda s:s.split('alt_malloc_table:',1)[1].split('alt_req_list:',1)[0]
         self.assertEqual(table(source),table(result))
-        self.assertIn('constant ACTIVE_HEAP_COUNT(8)',result)
+        self.assertIn('constant ACTIVE_HEAP_COUNT(6)',result)
         self.assertNotIn('_forced_zero:',result)
         self.assertIn('jal     defer_unavailable_preview_',result)
         self.assertIn('include "ExtraCharacterSelect.asm"',result)

@@ -81,53 +81,69 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
         self.execute(q,'initialize_dynamic_css_')
 
-    def test_01_native_malloc_reserves_all_slots_inside_real_1p_heap_regions(self):
-        q=self.fixture(0x11)
-        # Read-only crash capture: first large preload (Sonic) started here,
-        # after the actual 1P screen setup and twelve original model loads.
-        initial=0x8032E4A0;ceiling=0x803903E0
-        for off,value in [(0,0x10000),(4,0x801396D0),(8,ceiling),(12,initial)]:q.write(0x800465E8+off,value)
-        allocations=[]
-        # Object registration is a renderer boundary, not a malloc substitute.
-        q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
-        self.execute(q,'initialize_dynamic_css_')
-        for i in range(8):
-            hp=q.read(self.slot(i));floor=q.read(hp+4);end=q.read(hp+8)
-            self.assertEqual(floor,q.read(hp+12))
-            self.assertTrue(initial<=floor<end<=ceiling or self.labels['custom_heap']<=floor<end<=0x80800000)
-            allocations.append((floor,end))
-        for i,(a,b) in enumerate(allocations):
-            for c,d in allocations[:i]:self.assertTrue(b<=c or d<=a)
-        sizes=[b-a for a,b in allocations]
-        table=self.address('alt_malloc_table')
-        count=(self.address('alt_req_list')-table)//4
-        largest=sorted(set(q.read(table+i*4) for i in range(12,count)),reverse=True)
-        align=lambda x:(x+0x1000+15)&~15
-        self.assertEqual(sizes,[align(largest[0])]+[align(largest[1])]*7)
-        self.assertEqual(q.read(self.address('dynamic_css.slot_used_by_port')),0xFFFFFFFF)
-        info=self.address('expansion_expansion_ram')
-        remaining=q.read(0x800465F0)-q.read(0x800465F4)+q.read(info+4)-q.read(info)
-        self.assertGreaterEqual(remaining,0x10000,'Keep the native CSS object buffer available')
+    def test_01_native_cache_plus_late_ui_allocations_fit_both_captured_baselines(self):
+        # Actual pre-cache cursors from regular 1P and the failed Training run.
+        for screen,initial,floor in [(0x11,0x8032E4A0,0x801396D0),(0x12,0x8032D520,0x80138CC0)]:
+            with self.subTest(screen=screen):
+                q=self.fixture(screen);ceiling=0x803903E0
+                for off,value in [(0,0x10000),(4,floor),(8,ceiling),(12,initial)]:q.write(0x800465E8+off,value)
+                q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+                self.execute(q,'initialize_dynamic_css_')
+                allocations=[]
+                for i in range(6):
+                    hp=q.read(self.slot(i));begin=q.read(hp+4);end=q.read(hp+8)
+                    self.assertEqual(begin,q.read(hp+12))
+                    self.assertTrue(initial<=begin<end<=ceiling or self.labels['custom_heap']<=begin<end<=0x80800000)
+                    allocations.append((begin,end))
+                for i,(a,b) in enumerate(allocations):
+                    for c,d in allocations[:i]:self.assertTrue(b<=c or d<=a)
+                table=self.address('alt_malloc_table');count=(self.address('alt_req_list')-table)//4
+                largest=sorted(set(q.read(table+i*4) for i in range(12,count)),reverse=True)
+                align=lambda x:(x+0x1000+15)&~15
+                self.assertEqual([b-a for a,b in allocations],[align(largest[0])]+[align(largest[1])]*5)
+                # The first revision checked allocation only. Reserve 384 KiB
+                # AFTER the cache for controls, portraits and preview objects.
+                q.r[5]=16
+                q.run(0x80004980,a0=0x60000,limit=30000)
+                self.assertNotEqual(q.r[2],0)
+                # Main-thread context in the live Training freeze: PC80006CF4,
+                # a1=FEF0, while neither remaining region could satisfy it.
+                q.r[5]=16
+                q.run(0x80004980,a0=0xFEF0,limit=30000)
+                self.assertNotEqual(q.r[2],0)
+                info=self.address('expansion_expansion_ram')
+                remaining=q.read(0x800465F0)-q.read(0x800465F4)+q.read(info+4)-q.read(info)
+                self.assertGreaterEqual(remaining,0x10000)
 
     def test_02_four_simultaneous_changes_defer_then_retry_without_live_eviction(self):
         q=self.fixture()
         for port in range(4):self.assign(q,port+1,77+port);self.live(q,port,77+port)
         self.protect(q,[1,2,3,4],[1,2,3,4])
-        for port in range(3):
-            result=self.execute(q,'clear_first_obsolete_heap_slot_',81+port)
-            self.assertEqual(result,self.slot(5+port))
-            self.assign(q,5+port,81+port);self.live(q,port,81+port)
-            q.write(self.address('dynamic_css.curr_slot_used_by_port')+port,5+port,1)
-        oldfiles=[q.read(0x81010000+i*4) for i in range(77,84)]
-        q.r[5]=3
-        self.assertEqual(self.execute(q,'defer_unavailable_preview_',84),80)
-        self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',84),0)
-        self.assertEqual(oldfiles,[q.read(0x81010000+i*4) for i in range(77,84)])
-        self.execute(q,'sync_slot_used_by_port')
-        self.assertEqual(self.execute(q,'defer_unavailable_preview_',84),84)
-        self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',84),self.slot(1))
-        self.assertEqual(q.read(0x81010000+77*4),0)
-        for i in range(80,84):self.assertNotEqual(q.read(0x81010000+i*4),0)
+        pending=set(range(4));deferred=0
+        for frame in range(4):
+            for port in sorted(pending):
+                proposed=81+port;old=q.read(self.panel(0x10,port)+0x48)
+                q.r[5]=port
+                accepted=self.execute(q,'defer_unavailable_preview_',proposed)
+                if accepted==old:
+                    self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',proposed),0)
+                    self.assertNotEqual(q.read(0x81010000+old*4),0)
+                    deferred+=1
+                    continue
+                self.assertEqual(accepted,proposed)
+                result=self.execute(q,'clear_first_obsolete_heap_slot_',proposed)
+                index=(result-self.slot(0))//16
+                self.assertIn(index,range(1,6))
+                self.assign(q,index,proposed);self.live(q,port,proposed)
+                q.write(self.address('dynamic_css.curr_slot_used_by_port')+port,index,1)
+                pending.remove(port)
+            if not pending:break
+            self.execute(q,'sync_slot_used_by_port')
+        self.assertFalse(pending)
+        self.assertGreater(deferred,0)
+        for port in range(4):
+            self.assertEqual(q.read(self.panel(0x10,port)+0x48),81+port)
+            self.assertNotEqual(q.read(0x81010000+(81+port)*4),0)
 
     def test_03_1p_and_bonus_preserve_old_model_and_previous_frame(self):
         for screen in (0x11,0x13,0x14):
