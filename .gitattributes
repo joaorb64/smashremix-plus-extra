@@ -1243,3 +1243,23 @@ scripts/zangief/render_air_motion_source_v1.py text eol=lf
 docs/zangief-air-motion-study-v1.md text eol=lf
 scripts/dragonite/forecast_translation_residuals578_v1.py text eol=lf
 docs/character-execution-checkpoint-20261129.md text eol=lf
+
+# Frozen Cu source-rounding diagnostics and corrected full-audit preview consumers.
+docs/cu-chulainn-shield-body-codec-diagnosis.md text eol=lf
+docs/cu-chulainn-shield-body-word-policy-previews.md text eol=lf
+docs/cu-chulainn-shield-body-word-policy-study.md text eol=lf
+scripts/cu_chulainn/audit_shield_body_words_v1.py text eol=lf
+scripts/cu_chulainn/audit_shield_body_words_v2.py text eol=lf
+scripts/cu_chulainn/diagnose_shield_body_codec_v1.py text eol=lf
+scripts/cu_chulainn/encode_shield_body_words_v1.py text eol=lf
+scripts/cu_chulainn/encode_shield_body_words_v2.py text eol=lf
+scripts/cu_chulainn/export_shield_body_word_candidate_v1.py text eol=lf
+scripts/cu_chulainn/export_shield_body_words_v1.py text eol=lf
+scripts/cu_chulainn/preview_shield_body_words_v1.py text eol=lf
+scripts/cu_chulainn/preview_shield_body_words_v2.py text eol=lf
+scripts/cu_chulainn/render_shield_body_words_v1.py text eol=lf
+scripts/cu_chulainn/render_shield_body_words_v2.py text eol=lf
+scripts/cu_chulainn/shield_body_word_codec_v1.py text eol=lf
+scripts/cu_chulainn/shield_body_words_preview_data_v1.py text eol=lf
+scripts/cu_chulainn/shield_body_words_preview_data_v2.py text eol=lf
+docs/cu-chulainn-shield-word-report-correction-v2.md text eol=lf
