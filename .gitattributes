@@ -860,3 +860,14 @@ scripts/dragonite/export_source_bind_motion_x2_v1.py text eol=lf
 scripts/dragonite/render_source_bind_motion_x2_v1.py text eol=lf
 scripts/dragonite/encode_source_bind_motion_x2_v1.py text eol=lf
 docs/dragonite-source-bind-transport-preparation.md text eol=lf
+
+# Frozen Zangief actual status and typed battle successors.
+scripts/zangief/punch_status_lifecycle_v2.py text eol=lf
+scripts/zangief/punch_battle_stale_v2.py text eol=lf
+scripts/zangief/probe_punch_playback_v2.py text eol=lf
+scripts/zangief/probe_punch_contacts_v2.py text eol=lf
+scripts/zangief/punch_captured_v2.py text eol=lf
+scripts/zangief/punch_native_loops_v2.py text eol=lf
+scripts/zangief/punch_native_checks_v2.py text eol=lf
+scripts/zangief/probe_punch_stale_lifecycle_v2.py text eol=lf
+docs/zangief-punch-native-lifecycle.md text eol=lf
