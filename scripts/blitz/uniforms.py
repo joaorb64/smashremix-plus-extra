@@ -12,6 +12,18 @@ EXTERNAL_HEAD = 0x1C
 TEAMS = ('Chicago Bears', 'Miami Dolphins', 'San Francisco 49ers', 'Dallas Cowboys')
 
 
+def main_requirements(profile, *, custom_shield_pose):
+    dependencies = profile['donor']['main']['dependencies']
+    if custom_shield_pose and dependencies.count(0x14E) != 9:
+        raise ValueError('Blitz custom shield requires the nine native Falcon shield references')
+    requirements = [
+        '${CHARACTER}' if value == profile['donor']['character']['file_id']
+        else '${SHIELD_POSE}' if custom_shield_pose and value == 0x14E
+        else f'{value:04X} native donor resource'
+        for value in dependencies]
+    return requirements + ['${FILE_6}', 'END OF REQ LIST']
+
+
 def build_uniforms(profile, main, model, report, costumes, animations):
     """Costume texture maps come exclusively from packed saved materials.
 
@@ -110,9 +122,7 @@ def build_uniforms(profile, main, model, report, costumes, animations):
     struct.pack_into('>H',output_main,main_external[-1],dependency//4)
     if chain(output_main,profile['donor']['main']['resource_head'])!=main_external+[dependency]:
         raise ValueError('Uniform main dependency did not round-trip')
-    requirements=[('${CHARACTER}' if value==profile['donor']['character']['file_id']
-                   else f'{value:04X} native donor resource') for value in profile['donor']['main']['dependencies']]
-    requirements+=['${FILE_6}','END OF REQ LIST']
+    requirements = main_requirements(profile, custom_shield_pose='shield_pose' in report)
     markers=animations['NSP_GROUND']['markers']
     float_bits=lambda value:struct.unpack('>I',struct.pack('>f',value))[0]
     constants=dict(ATTRIBUTES_DEPENDENCY=dependency-profile['engine']['attribute_offset'],
