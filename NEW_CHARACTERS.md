@@ -14,15 +14,17 @@ pending.
 
 T. rex's normalized source-track V3 passes all866 offline rows and a15180-call
 native prefix with exact neutral/end joins. Exact native point-kernel replay,
-signed-zero controls and a fresh138-state cache prefix pass; a distinct full
-1362-state native-cache/derived-mesh run is queued. Real and derived counts stay
-separate; File/GPU and installation remain unproved. Godzilla's coherent source4
+signed-zero controls and the complete1362-state native-cache/derived-mesh pass
+now succeed, including both Idle cycles and finite END holds. Real and derived
+counts stay separate; actual native Size, actor/File/GPU and installation remain
+unproved. Godzilla's coherent source4
 and four source movies pass review. The bounded Float32 half-centroid packets
 now pass all578 byte samples and48 held rows; actual flags8/order30 native
 parsing and draw/Size gates are next. Mises has six complete ground clips passing
 1266 quarters. Run remains negative in two bounded right-shin rate cases; no
 limit changed or source32 adoption. Mundo's first276 poses pass6900 typed roles;
-its complete980 resource/END pass finished; detailed review is pending. SubZero's full1028 protocol,
+its complete980 resource/END pass is reviewed and passes. Complete entrance
+movies and retained slope-event controls are queued. SubZero's full1028 protocol,
 Zangief's full1347, remaining full movies and native passes stay actionable.
 See the current [work log](docs/agent-worklog.md) for receipts and ownership.
 

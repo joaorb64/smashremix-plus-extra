@@ -1475,3 +1475,22 @@ scripts/trex/probe_native_cache_derived_prefix_v1.py text eol=lf
 scripts/trex/probe_point_kernel_controls_v1.py text eol=lf
 scripts/trex/study_point_kernel_saved_calls_v1.py text eol=lf
 scripts/gyarados/screen_fourth_owner_bounds_v1.py text eol=lf
+
+# Freeze LF native-format, event and visual follow-up preparation.
+scripts/godzilla/atomic_float32_native_fixture_v1.py text eol=lf
+scripts/godzilla/probe_atomic_float32_native_pair_v1.py text eol=lf
+docs/godzilla-source4-Float32-native-pair-v1.md text eol=lf
+scripts/godzilla/render_atomic_float32_packed_v1.py text eol=lf
+scripts/godzilla/encode_atomic_float32_packed_preview_v1.py text eol=lf
+docs/godzilla-source4-Float32-packed-movies-v1.md text eol=lf
+scripts/godzilla/measure_atomic_muzzle_transport_v1.py text eol=lf
+docs/godzilla-atomic-first-functional-binding-plan-v1.md text eol=lf
+scripts/mises/diagnose_RUN_rz_strips_v1.py text eol=lf
+docs/mises-RUN-exact-rz-strip-diagnosis-v1.md text eol=lf
+scripts/drmundo/probe_retained_Idle_slope_events_v1.py text eol=lf
+docs/drmundo-retained-Idle6C-event-consumer-v1.md text eol=lf
+scripts/trex/actor_size_path_inventory_v1.py text eol=lf
+docs/trex-actor-Size-lifecycle-path-v1.md text eol=lf
+tests/tagteam_initial_native_files_witness_v1.py text eol=lf
+docs/tagteam-initial-native-files-witness-v1.md text eol=lf
+docs/gyarados-fourth-owner-pair-bounds-v1.md text eol=lf

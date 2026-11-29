@@ -3,9 +3,10 @@
 ## Active rolling checkpoint - November 29, 2026
 
 Continue the rolling TWO-worker pool; do not stop after a pair. Worker1 owns
-Godzilla's flags8 native-prefix preparation plus the disjoint Mises RUN
-local-codec gap diagnosis. Worker2 owns T. rex's actor/lifecycle/Size planning
-and Mundo's complete resource review. Root runs the full native/cache method.
+Godzilla's source/export/native work and Mises RUN gap diagnosis; its current
+light refill is Achilles' bounded native-prefix input/context review. Worker2
+owns T. rex's native Size work and Mundo's retained-event/Wait path. Root runs
+all heavy jobs; the complete T native-cache/derived method now passes.
 No descendants or worker heavy jobs. Root owns all heavy jobs and commits.
 Use the existing lease,2 threads, below-normal priority; queued timeouts include
 waiting. Keep explicit cwd; no new scheduler or dependency installation.
@@ -44,6 +45,9 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   TOTAL1.984543/motion.203379/support0; original local limits and neutral words
   pass. Roota41a0e16 verifies97/574 live/archive closure. Native prefix is next;
   actual alias draw, InitFighter/Size, File/firing/GPU/install remain unproved.
+  Native pair105/594 is queued (PID3140); actual packed four-movie render/encode
+  batch108/907 is queued (PID11176),292RAW/4GIF/8boards expected.
+  Worker1 now prepares first functional breath bindings/asset entry points.
 - T. rex: source43/all1388 returns exactc472c330. Native8a5b305a reproduced
   phase quantization and crossclip NULL constraints. Original Blender NumPy234
   regenerates both old packets exactly; venv differs only2 TX RATE one-ULPs.
@@ -60,9 +64,14 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   origin queries/383088 DERIVED mesh vectors, including11 saved whole-geometry
   anchors. Native caches/scalars/NULL/root and numeric guards pass every frame.
   Rootfccd9228 and measured budget74f4f7b1 authorize one distinct full1362-state
-  replay (866 unique source states,1360 real updates/42222 real origins and
-  3780912 derived vectors). Launch80e2c81c is queued with4800-second lease cap.
-  Old naive all-mesh MIPS plan remains unrun; no File/GPU/install credit.
+  replay. Actual6ecc8bb9 now PASSES all1362 states/866 unique/1360 real updates,
+  42222 REAL origins/3780912 DERIVED vectors; both Idle periods and16 finite
+  END holds pass,1262.85s body/1265.8s wrapper. All81 quiet-return rows and
+  original numeric limits pass. Root2865bcc5 streamed every RAW frame and
+  verified typed NPZ/cache/origin words plus96/246 before-after closure.
+  Next is a separate actual native Size primitive; inherited foot/item/stat
+  mappings and own compiled fighter identity remain unqualified. The old naive
+  all-mesh MIPS plan stays unrun; no actor/File/GPU/install credit.
 - Mises: ground7 source32 author/readback5a71ff49/source893b8c03 preserves
   old25 Actions/17 packets/current27/staged41. WALK_SLOW341378ba4aa,
   WALK_MIDDLE3819278b88d, WALK_FAST257, DASH117, BRAKE121 andTURN49 full
@@ -80,8 +89,14 @@ Shared appender/build outputs are released; future all28 builds use banked96.
 - Mundo: context successor2f7c1b7d preserves all51 helper bodies/old archives,
   updates only proven MIPS zero-operand DADDU context. Actual first276 ordinary
   resource poses99603754 pass272 updates/6900 typed roles, maxscalar0,112s.
-  Full980 resource/END/hold successor1e60c6fa (53helpers566inputs) completed
-  exit0 in388.7s; detailed root/worker review is pending. Natural END callback/retained Idle audio, Wait reset,
+  Full980 resource/END/hold7e5951de PASSES976updates/24500roles/4END/16holds;
+  root244de806 and worker4c110a97 verify all RAW identities and53/566 closure.
+  Its retained Idle6C stream is exactly BC000003/END (slope flags3); a bounded
+  real event-consumer proof3bed04fc is queued, with the output argv corrected
+  inside required F.BASE before execution. Its planned controls require mute
+  off and forbid all AV/status/model/effect services; no actual result yet.
+  Complete8 source/packed render jobs488RAW are queued (PID14296).
+  Natural END callback/retained Idle audio, Wait reset,
   world/Size/entry ownership and full visuals are separate unresolved gates.
 - TagTeam: bounded four-slot preflight source4+compiled10 pass zero skips.
   Actual match File ledger1198cb09 and descriptor-scanV3 complete. Boot-initial
@@ -89,9 +104,15 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   Gengar/Blitz families exceed4C000 after modeled queue preloads; no heap growth
   or preload patch. Native cold3 validates Main closures/publication only,
   not initial four-player allocation, retirement, compaction or full RAM reserve.
-- SubZero full1028 resource protocol, Zangief full1347, Achilles native prefix,
-  remaining Mises movies, and Cu/
-  Dragonite/Rodman full native passes remain actionable. Keep advancing them;
+  A seven-case actual initial-hook/File/allocator witness on immutablef85 is
+  queued at artifacts/tagteam-initial-native-files-20261129 (PID7628). It
+  records exceptions as unclassified fixture observations, never crash causes.
+- SubZero full1028 resource protocol is queued (current-context8692c396,
+  rootPID10800). Zangief full1347 is RUNNING (context2094a47e,rootPID5228).
+  Both transitions preserve old helper/inputs/archives except the announced
+  zero-operand DADDU test-model branch; source/restore/timing proofs are not
+  rebased. Achilles native prefix, remaining Mises movies, and Cu/Dragonite/
+  Rodman full native passes remain actionable. Keep advancing them;
   missing manual acceptance does not stop independent offline work.
 
 Gyarados eight fixed-target trajectories64bdb96f are all negative under world2;
