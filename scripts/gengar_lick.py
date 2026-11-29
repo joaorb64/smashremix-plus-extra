@@ -16,7 +16,8 @@ DURATION = 40
 VISIBLE_BEGIN, VISIBLE_END = 6, 26
 ACTIVE_BEGIN, ACTIVE_END = 12, 20
 TONGUE_SCALE_MIN, TONGUE_SCALE_MAX = .125, 1.6
-DAMAGE, ANGLE, BASE_KB, KB_SCALING = 12, 55, 40, 80
+DAMAGE, ANGLE, BASE_KB, KB_SCALING = 12, 90, 40, 80
+# User clarification: launch the opponent upward; Gengar keeps his own momentum.
 # One collision group, four overlapping spheres along the existing mesh.
 # Coordinates are in tongue-joint local units; its animation transforms both
 # the visible tongue and each hitbox position. Radius remains in game units.

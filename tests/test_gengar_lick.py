@@ -54,7 +54,7 @@ class GengarLickTests(unittest.TestCase):
         self.assertEqual({b['frame'] for b in boxes}, {12})
         for box in boxes:
             self.assertEqual((box['damage'], box['element'], box['targets']), (12, 0, 3))
-            self.assertEqual((box['angle'], box['scaling'], box['fixed'], box['base']), (55, 80, 0, 40))
+            self.assertEqual((box['angle'], box['scaling'], box['fixed'], box['base']), (90, 80, 0, 40))
         self.assertEqual(events[-1], dict(frame=20, clear=True))
 
     def test_ground_air_pose_and_hitbox_contract_are_identical(self):

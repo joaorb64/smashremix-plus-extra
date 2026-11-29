@@ -1,5 +1,12 @@
 # Down B: Lick
 
+November29: opponent-upward launch is now encoded at90 degrees. The exact
+96-byte move changes only eight angle bytes; only the DSPG/DSPA source hashes
+are refreshed. All12 focused decoder/compiled-callback checks and all149
+existing Gengar tests pass. The fresh scoped ROM build and live trajectory/
+balance acceptance remain pending. The current immutable all28 emulator
+session is preserved.
+
 Down B now performs a big forward lick on the ground and in the air. Gengar
 gathers back, leans into the strike, extends his tongue, then reels it in and
 returns to his hover. The ground/air model poses match at every frame.
@@ -7,10 +14,10 @@ returns to his hover. The ground/air model poses match at every frame.
 | Property | Value |
 | --- | --- |
 | Total animation | 40 frames |
-| Tongue visible | Frames 6–25 |
-| Active hitboxes | Frames 12–19; clear at 20 |
+| Tongue visible | Frames 6Ã¢â‚¬â€œ25 |
+| Active hitboxes | Frames 12Ã¢â‚¬â€œ19; clear at 20 |
 | Damage | One 12% normal hit |
-| Launch | 55°, base knockback 40, scaling 80 |
+| Launch | 90 degrees upward (opponent), base knockback 40, scaling 80 |
 | Coverage | Grounded and airborne opponents; four overlapping tongue spheres |
 | Aerial behavior | Preserve momentum/jumps; native gravity and air drift |
 | Landing/floor loss | Continue current frame and hit records |
@@ -24,7 +31,7 @@ screen labels now identify Lick/LickAir. The package AI table uses frame 12 and
 the new forward reach, with the donor's Disable-specific facing/ground veto
 removed. Other attack choices retain their previous measurements.
 
-The existing tongue uses a positive local-Z scale of 0.125–1.6. Torso and tongue
+The existing tongue uses a positive local-Z scale of 0.125Ã¢â‚¬â€œ1.6. Torso and tongue
 counter-pitch keep the active strike almost horizontal. Runtime joint 19 owns
 all four spheres, so their centers follow that same transform. Native hitbox
 radii stay independent of joint scale; shared collision group zero prevents
@@ -103,4 +110,21 @@ surface selection in an unsaved mesh and checks the original scene hash.
 Manual acceptance remains pending: inspect ground/air Lick and FAIR from both
 facings, hit/miss/shield, interruption into damage/landing, and costume changes.
 Confirm that the main tongue remains visible and the extra red structure is
-gone. The separate upward-movement idea still needs the target clarified.
+gone. On November 29 the user clarified that Lick should launch the opponent
+upward. The encoded angle90 correction is documented below; Gengar keeps his own motion.
+
+## November 29: clarified opponent launch
+
+The user clarified that upward motion applies to the opponent. The generator
+and independent native-event expectation now specify angle90, retaining the
+12 damage, base40, growth80 and four group0 spheres active12-19. Gengar keeps
+his existing ground/air momentum, gravity, jumps, frame continuity and ordinary
+Wait/Fall endings. Tongue geometry/cavity correction and fluid-leg motion stay
+unchanged.
+
+The96-byte payload and two DSPG/DSPA hash receipts are now updated. Exactly
+eight angle bytes change; all other507 physical package files remain exact.
+The12 focused decoder/native-callback checks and all149 current Gengar tests
+pass. A fresh scoped ROM verification remains pending. Earlier build/ROM
+results above describe their historical subjects. Live victim trajectory and
+balance remain unobserved.

@@ -1381,3 +1381,11 @@ scripts/mises/encode_ground_study_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/render_ground_study_v2.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/ground_clearance_rule_v5.py text eol=lf whitespace=-blank-at-eof
 scripts/zangief/probe_ground_clearance_matched_v5.py text eol=lf whitespace=-blank-at-eof
+
+# Preserve current Lick generator and independent decoder RAW bytes.
+scripts/gengar_lick.py text eol=lf whitespace=-blank-at-eof
+tests/test_gengar_lick.py text eol=lf whitespace=-blank-at-eof
+docs/agent-worklog.md text eol=lf
+
+# Pose receipt remains byte-matched with the existing CRLF package.
+extra_characters/Gengar/ghost-pose-book.json -text whitespace=cr-at-eol

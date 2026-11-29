@@ -51,7 +51,10 @@ The user runs the emulator manually; movement acceptance remains pending.
 Next manual checks: stopped-to-run, direction changes, brake, takeoff, repeated
 air lifts, drift and landing. Compare the foot follow-through at normal camera
 scale, and confirm that the successful floating/ghost direction is retained.
-The ambiguous Lick upward-motion and elemental-punch ideas are unchanged.
+The November 29 Lick clarification targets the opponent upward; its narrow
+angle90 correction is tracked in [LICK_STATUS.md](LICK_STATUS.md). Gengar
+self-motion and this leg pass stay unchanged. Elemental-punch choices remain
+separate and unassigned.
 
 ## Scoped build verification
 

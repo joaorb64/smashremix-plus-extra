@@ -45,11 +45,11 @@ turning every suggestion into a fixed specification.
   pending. See [Lick evidence](extra_characters/Gengar/LICK_STATUS.md).
 - [ ] **Launch the opponent upward with Lick.** On November29 the user
   clarified that the opponent should move upward. A scoped90-degree launch
-  patch is prepared, preserving Gengar's own momentum/jumps, damage12, base40,
-  growth80 and the existing hit window. Canonical55-degree files remain
-  coherent while the shared CSS stability build owns the next heavy window;
-  matched move generation, receipt refresh, tests/build and manual feel remain
-  pending. See the active work log for the held patch and exact next commands.
+  correction is encoded, preserving Gengar's own momentum/jumps, damage12,
+  base40, growth80 and the existing hit window. Exactly eight payload bytes
+  and two receipt hashes change; all12 focused decoder/native-callback checks
+  and all149 current Gengar tests pass. Fresh scoped ROM verification and
+  manual feel remain pending. See the active work log for the current build.
 - [ ] **Make movement more fluid.** The kite-like, ghost-like changes helped,
   but Gengar still feels solid, blocky, and stiff. Investigate jump posing and
   leg bend/movement, turning and swiveling, direction changes, and transitions
