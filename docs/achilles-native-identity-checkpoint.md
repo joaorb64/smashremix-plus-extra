@@ -75,3 +75,21 @@ The public branch now selects V3. Fresh execution readiness `833ec5ec` freezes
 110 consumed helpers, both new CSS inputs and all39 original case IDs. The
 fresh39/45-resource/43-clip/native98heap/boot result and actual public parent
 exit remain pending. Live gameplay is unverified.
+
+The first real fresh public capture `20261129-043225-866590` failed its File
+observer after export, unit discovery, append, assembly and both callback
+suites passed. Public parent exit1 is recorded. That capture stays failed.
+Its observer incorrectly required all43 payloads to be parameter-bound;
+native GrabWait intentionally holds terminal GrabPull without loading its
+separate file. The corrected observer passes2.8 seconds against that immutable
+ROM:45 resources,43 exact payloads,42 parameter clips and one verified native
+descriptorless hold. No row is fabricated and all41 old payloads remain exact.
+
+Focused root review `3489580a` authorizes a fresh run only. V5 is a literal-pin
+successor of the frozen V4 observer/schema builder; all its functions are
+identical to V4 and its Popen step AST matches the actual six-tested V3.
+Actual source adoption V3 `fc86a460` retains those scoped proofs. The public
+dispatcher now selects V5; fresh114-helper readiness is `d5518854`. The new
+native43-resource/42-parameter schema,39 distinct cases,98-fighter heap, boot
+and actual public parent exit0 still require fresh execution. Source86 and
+the original83 backup remain unchanged.

@@ -1019,3 +1019,9 @@ scripts/rodman/crouch75_player_av_v7.py text eol=lf whitespace=-blank-at-eof
 scripts/rodman/probe_crouch_entry20_v9.py text eol=lf
 scripts/rodman/probe_crouch_native75_v9.py text eol=lf
 docs/rodman-native-effect-status-store-v9.md text eol=lf
+
+# Frozen actual Achilles descriptorless-observer adoption.
+scripts/achilles/identity_build_v5.py text eol=lf
+scripts/achilles/identity_build_contract.py text eol=lf
+scripts/achilles/build.py text eol=lf
+docs/achilles-native-identity-checkpoint.md text eol=lf
