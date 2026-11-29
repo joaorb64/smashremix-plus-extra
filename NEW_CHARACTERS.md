@@ -8,7 +8,8 @@ source/packed front/side movies; both entrance clips pass all482 source/packed
 quarters and await complete movies. Group menu authoring retains a fractional
 static-joint failure for diagnosis. Its source33 Action-only merge is prepared
 and held for group and entrance visual proofs. Achilles' separate two-word Run
-candidate has a matched108-payload export; fresh full1319 audit is running.
+candidate has a matched108-payload export and passes the fresh full1319 audit;
+complete source/packed movies are in progress.
 T. rex's original-clock866 XYZ forecast passes both numerical assessments;
 encoding and native replay remain separate gates, with the finite attack return
 comparison explicitly unresolved. Zangief's bounded100-trial boot study improves
@@ -16,6 +17,9 @@ clearance but does not yet define an accepted full-domain source rule. Gyarados'
 fixed target13 owner reduction is excluded at the current provisional guide;
 this is not a proof that every33-owner mapping fails. See the latest
 [work log](docs/agent-worklog.md) for exact receipts and active ownership.
+SubZero's current129 typed entry diagnostic now passes both facings through the
+real first player and one update; quiet entrance resources/full lifecycle and
+complete entrance movies remain separate pending gates.
 
 ## Characters to build
 

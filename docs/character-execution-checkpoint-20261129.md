@@ -1,5 +1,33 @@
 # November 29 execution checkpoint
 
+Latest checkpoint91a8606 supersedes the older12:40 status below. Achilles'
+fresh two-word source55 full1319 audit955ccb17 passes14joins/11hurtboxes with
+maximumTOTAL1.962184, motion1.378743, rigid.00030672, stance1.240170 and
+floor delta-1.260022; root4b17252d releases complete source/packed movies.
+Front source rendering is active. Mises selected full visuald16f720b passes
+four GIFs/eight boards and is indexed. Entrance strict Start361f76fd0f5 plus
+End121418ad3e4/root1af7a2f5 pass; complete entrance movies remain pending.
+Group authorV3 retains a fractional-static-joint failure; read-only diagnostic
+e14af16b is prepared. Quiet taunt fullV6 and Cu full642 remain ready/unrun.
+SubZero current129 typed diagnostic5370736c/root701df548 passes32.6s: both
+facings real initializer/selector/loader/firstplayer and one ordinary update,
+all26roles, maximum difference.000053244 against unchanged.03. This resolves
+the old observer's descriptor/game mismatch for this scope only; new quiet
+source16 entry binding/full lifecycle/GPU remain unaccepted.
+T original-clock866 forecast774c7c57/rootf88304a6 permits distinct encoding
+trial only. Actual encoded trialc9baa5ca now passes19.9s/root299bd031:
+all866 new-byte decoded rows pass TOTAL1.926640/motion1.817742/floor+.057617,
+Idle965 and finite773 angular/scale quarterwords stay exact, secondIdlecycle
+and finitehold pass without clock dilation. Idle46212B/7a5fd31b and
+FIVE37004B/91e2bf3e retain original17/16 programs plus only leaf26/31 XYZ.
+FIVE finite source-return comparison remains explicitly unresolved; native
+prefix/full866 budget/File/functional/GPU acceptance remains unset.
+Zangief's100 bounded up/plane trialsfe1518c8/root77e69501 improve clearance
+but Run still lacks source-zero clearance. Gyarados bound761ab924/rootce25d115
+excludes fixed target13 for six owner12 vertices under current guide world2;
+this is conditional, not a global33-owner impossibility. Original assets stay
+unchanged. Dragonite four prefixes pass; full578 high/low remain unrun.
+
 Latest12:40 UTC status supersedes earlier pending notes below: Dragonite's
 clock4 high/low quarter and high ordinary-update nine-row prefixes pass; low
 ordinary-update and complete578 native replay remain pending. Mises complete

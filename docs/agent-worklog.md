@@ -5,10 +5,13 @@
 Exactly worker1 Mises fractional-static-joint diagnosis (then literal-only
 T original-clock encoding release) and worker2 source33 presentation merge
 preparation (then Zangief full-domain measured repair study) are active.
-Root owns shared edits, commits and sole heavy execution. Last stable1fce353.
+Root owns shared edits, commits and sole heavy execution. Last stable91a8606.
 Sole heavy: Achilles two-word full1319 retry2, PID35900; actual UTC/argv are
 root-ground-two-word-full1319-job-v3-retry2/job.json. Do not trust a bare PID.
 
+- Fresh Achilles two-word full1319 audit955ccb17 passes150.6s/root4b17252d: maximumTOTAL1.962184, motion1.378743, stance1.240170, 14joins/11hurtboxes. Complete front source rendering is now active, root-ground-two-word-source-front-job-v3/job.json; supersedes prior active audit above.
+- SubZero current129 typed diagnostic5370736c passes32.6s/root701df548, both facings/26roles/real initializer+loader+firstplayer+one update, maxdifference.000053244<.03. OldV8 observer negative remains; no quiet source16 or full entry/GPU acceptance.
+- T actual original-clock encoder c9baa5ca passes19.9s/root299bd031:866 rows0fail/TOTAL1.926640/motion1.817742/floor+.057617. Idle46212B7a5fd31b/FIVE37004B91e2bf3e, exact original angular+scale event words/times/clocks,965Idle+773finitehold quarters and secondIdlecycle. FIVE source-return comparison remains unaccepted. No new nativequery/fullbudget/File/functional credit. Mstatic diagnostic e14af16b is soleheavy, job root-menu-static-fractional-diagnosis-job-v1; old sources/packages untouched.
 - Mises selected complete visual reviewd16f720b passes all484 RAW/263 decoded
   frames/four GIFs/eight boards; selected481 strict721bb699 and source26
   author0ee787ad stay unbound. Both front/side animation links are indexed.
