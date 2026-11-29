@@ -23,9 +23,10 @@ class CssPreviewGenerationTests(unittest.TestCase):
         self.assertNotIn('scope load_additional_characters_',result)
 
     def test_larger_added_model_controls_slot_size_without_shrinking_native_models(self):
-        source=self.source().replace('    // ADD NEW CHARACTERS HERE','    dw 0x61001 + 0x200 // synthetic large preview\n    // ADD NEW CHARACTERS HERE',1)
+        source=self.source().replace('    // ADD NEW CHARACTERS HERE','    dw 0x71001 + 0x200 // synthetic large preview\n    // ADD NEW CHARACTERS HERE',1)
         result=patch_preview_allocator(source)
-        self.assertIn('constant LARGE_HEAP_SIZE(0x00062210)',result)
+        constants=[line.strip() for line in result.splitlines() if 'constant ' in line and 'HEAP_SIZE' in line]
+        self.assertIn('constant LARGE_HEAP_SIZE(0x00072210)',constants)
 
     def test_rejects_unknown_allocation_expression_and_missing_native_scope(self):
         source=self.source()

@@ -42,6 +42,12 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         q.map(0x81000000,bytes(0x30000))
         q.map(0x81100000,bytes(0x20000))
         q.map(0x800D62E0,bytes(0x40))
+        # Only the entry jumps are overlaid here. Native renderer/setter bodies
+        # have their own explicit boundary or stop point in each caller test.
+        for vram,offset in [(0x80136128,0x1343A8),(0x80135804,0x13DA04),(0x80133E30,0x143410),(0x8013476C,0x14A79C)]:
+            q.map(vram,self.rom.data[offset:offset+8])
+        if 'CharacterSelect.dynamic_css.cache_ready' in self.labels:
+            q.write(self.address('dynamic_css.cache_ready'),1)
         for i in range(125):
             q.write(0x80116E10+i*4,0x81000000+i*0x100)
             q.write(0x81000028+i*0x100,0x81010000+i*4)
@@ -57,7 +63,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
     def slot(self,index):return self.address('dynamic_css.heap_slot_0')+index*16
     def assign(self,q,index,char):
         q.write(self.slot(index)+4,char)
-        q.write(0x81010000+char*4,0x80700000+index*0x1000)
+        q.write(0x81010000+char*4,q.read(q.read(self.slot(index))+4))
     def panel(self,screen,port):
         if screen==0x10:return 0x8013BA88+0xBC*port
         if screen==0x12:return 0x80138558+0xB8*port
@@ -77,13 +83,14 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         for i,value in enumerate(previous+current):q.write(at+i,value,1)
 
     def initialize(self,q):
-        for off,value in [(0,0x10000),(4,0x801396D0),(8,0x803903E0),(12,0x8032E4A0)]:q.write(0x800465E8+off,value)
+        for off,value in [(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
         q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
         self.execute(q,'initialize_dynamic_css_')
 
-    def test_01_native_cache_plus_late_ui_allocations_fit_both_captured_baselines(self):
-        # Actual pre-cache cursors from regular 1P and the failed Training run.
-        for screen,initial,floor in [(0x11,0x8032E4A0,0x801396D0),(0x12,0x8032D520,0x80138CC0)]:
+    def test_01_native_cache_plus_late_ui_allocations_fit_all_captured_baselines(self):
+        # Actual first-native-model cursors in all three live captures. The
+        # twelve unused originals are now skipped, not budgeted as live data.
+        for screen,initial,floor in [(0x11,0x8023F870,0x801396D0),(0x12,0x8023E8F0,0x80138CC0),(0x10,0x802459D0,0x8013C4C0)]:
             with self.subTest(screen=screen):
                 q=self.fixture(screen);ceiling=0x803903E0
                 for off,value in [(0,0x10000),(4,floor),(8,ceiling),(12,initial)]:q.write(0x800465E8+off,value)
@@ -98,11 +105,14 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 for i,(a,b) in enumerate(allocations):
                     for c,d in allocations[:i]:self.assertTrue(b<=c or d<=a)
                 table=self.address('alt_malloc_table');count=(self.address('alt_req_list')-table)//4
-                largest=sorted(set(q.read(table+i*4) for i in range(12,count)),reverse=True)
+                largest=sorted(set(q.read(table+i*4) for i in range(count)),reverse=True)
                 align=lambda x:(x+0x1000+15)&~15
                 self.assertEqual([b-a for a,b in allocations],[align(largest[0])]+[align(largest[1])]*5)
-                # The first revision checked allocation only. Reserve 384 KiB
+                # The first revision checked allocation only. Reserve 768 KiB
                 # AFTER the cache for controls, portraits and preview objects.
+                q.r[5]=16
+                q.run(0x80004980,a0=0x60000,limit=30000)
+                self.assertNotEqual(q.r[2],0)
                 q.r[5]=16
                 q.run(0x80004980,a0=0x60000,limit=30000)
                 self.assertNotEqual(q.r[2],0)
@@ -168,7 +178,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         before=bytes(q.region(self.slot(0),128)[0])
         self.assertEqual(self.execute(q,'find_safe_preview_slot_',79),0)
         self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',79),0)
-        self.assertEqual(self.execute(q,'find_safe_preview_slot_',59),self.slot(0))
+        self.assertEqual(self.execute(q,'find_safe_preview_slot_',8),self.slot(0))
         self.assertEqual(before,bytes(q.region(self.slot(0),128)[0]))
 
     def test_06_all_preview_change_callers_defer_before_committing_or_destroying(self):
@@ -191,8 +201,9 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         self.assertEqual(self.execute(q,'defer_unavailable_preview_',NONE),NONE)
         self.assertEqual(self.execute(q,'defer_unavailable_preview_',0x1B),0x1B)
 
-    def test_08_every_extra_uses_a_fitting_slot_and_loaded_models_are_shared(self):
-        for char in [59]+list(range(0x4D,0x69)):
+    def test_08_every_fighter_uses_a_fitting_slot_and_loaded_models_are_shared(self):
+        for char in range(125):
+            if char in (0x1B,NONE):continue
             with self.subTest(char=hex(char)):
                 q=self.fixture();self.initialize(q);player=self.live(q,0,char)
                 pointer=0x81010000+char*4
@@ -216,7 +227,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 self.assertEqual(q.read(self.address('dynamic_css.alt_heap_pointer')),0)
                 self.assertEqual(q.read(self.address('alt_malloc_size')),0)
                 self.assertEqual(q.read(0x800D62F8),123)
-                self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port'),1),0 if char==59 else 1)
+                self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port'),1),0 if char==8 else 1)
                 q.r[13]=q.read(pointer)
                 self.execute(q,'dynamically_load_character_')
                 self.assertEqual(loads,[char])
@@ -231,10 +242,216 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 else:q.r[2]=79;q.r[3]=panel+0x28;q.write(q.r[29]+0x18,port)
                 drawn=[]
                 q.traps[self.address('draw_variant_indicator_')]=lambda cpu:drawn.append((cpu.r[4],cpu.r[5]))
-                q.run(self.address('character_change_._'+mode),stop_at=setter,limit=30000)
-                self.assertEqual(q.pc,setter)
+                q.run(self.address('character_change_._'+mode),stop_at=setter+8,limit=30000)
+                self.assertEqual(q.pc,setter+8)
                 self.assertEqual(q.r[4],port)
                 self.assertEqual(q.read(panel+0x48),79)
                 self.assertEqual(drawn,[(79,port)])
+
+    def test_10_initial_native_preload_pass_is_sparse_but_live_and_non_css_loads_work(self):
+        for screen in (0x10,0x11,0x12,0x13,0x14):
+            with self.subTest(screen=screen):
+                q=self.fixture(screen);q.write(self.address('dynamic_css.cache_ready'),0)
+                calls=[];q.traps[0x800D786C]=lambda cpu:calls.append(cpu.r[4])
+                for char in range(12):self.execute(q,'load_character_model_',char)
+                self.assertEqual(calls,[])
+                q.write(self.address('dynamic_css.cache_ready'),1)
+                self.execute(q,'load_character_model_',0)
+                self.assertEqual(calls,[0])
+                self.assertEqual(q.read(self.address('alt_req_list')),0)
+                self.assertEqual(q.read(self.address('alt_malloc_size')),0)
+        q=self.fixture(0x1A);q.write(self.address('dynamic_css.cache_ready'),0)
+        calls=[];q.traps[0x800D786C]=lambda cpu:calls.append(cpu.r[4])
+        self.execute(q,'load_character_model_',0)
+        self.assertEqual(calls,[0])
+
+    def test_11_scene_reset_clears_owned_main_aliases_and_preserves_foreign_loads(self):
+        q=self.fixture();self.assign(q,1,79);self.assign(q,2,82)
+        q.write(self.slot(1)+8,int.from_bytes(bytes([80,81,250,NONE]),'big'))
+        q.write(0x81010000+80*4,0x80701040)
+        q.write(0x81010000+81*4,0x80200000)
+        q.write(self.address('dynamic_css.alt_heap_pointer'),q.read(self.slot(1)))
+        q.write(self.address('alt_req_list'),0x1234);q.write(self.address('alt_malloc_size'),0x5678)
+        q.write(self.address('dynamic_css.pending_ids'),79)
+        self.execute(q,'reset_preview_cache_')
+        for char in (79,80,82):self.assertEqual(q.read(0x81010000+char*4),0)
+        self.assertEqual(q.read(0x81010000+81*4),0x80200000)
+        for i in range(8):
+            self.assertEqual(q.read(self.slot(i)+4),NONE)
+            self.assertEqual(q.read(self.slot(i)+8),0x1C1C1C1C)
+            hp=q.read(self.slot(i))
+            self.assertEqual([q.read(hp+off)for off in (4,8,12)],[0,0,0])
+        for name in ('dynamic_css.cache_ready','dynamic_css.alt_heap_pointer','alt_req_list','alt_malloc_size'):
+            self.assertEqual(q.read(self.address(name)),0)
+        self.assertEqual([q.read(self.address('dynamic_css.pending_ids')+i*4)for i in range(4)],[0xFFFFFFFF]*4)
+        self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port')),0xFFFFFFFF)
+
+    def test_12_general_heap_reset_hook_preserves_native_return_and_clears_cache(self):
+        q=self.fixture();self.assign(q,1,79)
+        q.write(self.address('expansion_expansion_ram'),0x80380000)
+        q.write(self.address('expansion_expansion_ram')+4,0x803903E0)
+        q.write(self.address('expansion_expansion_ram')+8,0x80700000)
+        original_stack=q.r[29];q.r[29]-=0x18
+        q.write(q.r[29]+0x14,0x8FFFFFFC)
+        q.run(0x80004970,limit=30000)
+        self.assertEqual(q.r[29],original_stack)
+        self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),0)
+        self.assertEqual([q.read(self.address('expansion_expansion_ram')+off)for off in (0,4,8)],[0,0,0])
+
+    def test_13_unselect_releases_ownership_after_render_grace_not_immediately(self):
+        q=self.fixture();self.assign(q,1,104);self.live(q,0,104)
+        self.protect(q,[1,255,255,255],[1,255,255,255])
+        q.write(self.panel(0x10,0)+8,0);q.write(self.panel(0x10,0)+0x48,NONE)
+        self.execute(q,'sync_slot_used_by_port')
+        self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port')),0xFFFFFFFF)
+        self.assertNotEqual(self.execute(q,'find_safe_preview_slot_',79),self.slot(1))
+        self.execute(q,'sync_slot_used_by_port')
+        self.assertEqual(self.execute(q,'clear_first_obsolete_heap_slot_',79),self.slot(1))
+        self.assertEqual(q.read(0x81010000+104*4),0)
+
+    def test_14_direct_setter_callers_queue_without_destroying_old_preview(self):
+        for mode,screen,port,entry in [('vs',0x10,3,0x80136128),('single',0x11,0,0x80135804),('training',0x12,1,0x80133E30),('bonus',0x13,0,0x8013476C)]:
+            with self.subTest(mode=mode):
+                q=self.fixture(screen);self.assign(q,1,80);self.live(q,port,80,screen)
+                self.protect(q,[1,2,3,4],[4,5,255,255])
+                panel=self.panel(screen,port);obj=q.read(panel+8)
+                q.write(panel+0x48,79)
+                q.run(entry,a0=port,limit=30000)
+                self.assertEqual(q.pc,0x8FFFFFFC)
+                self.assertEqual(q.read(panel+8),obj)
+                self.assertEqual(q.read(0x81010000+80*4),0x80701000)
+                self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+port*4),79)
+                self.assertEqual(q.read(self.address('dynamic_css.pending_screens')+port,1),screen)
+                calls=[]
+                def native_body(cpu):
+                    calls.append(cpu.r[4])
+                    if mode in ('single','bonus'):cpu.r[29]+=0x20
+                q.traps[entry+8]=native_body # Native rendering/body boundary after real guarded prologue.
+                self.execute(q,'sync_slot_used_by_port')
+                self.assertEqual(calls,[port])
+                self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+port*4),0xFFFFFFFF)
+
+    def test_15_pending_changes_cancel_on_scene_or_target_change(self):
+        for changed_scene in (False,True):
+            q=self.fixture();self.live(q,0,80)
+            q.write(self.address('dynamic_css.pending_ids'),79)
+            q.write(self.address('dynamic_css.pending_screens'),0x10 if not changed_scene else 0x12,1)
+            self.execute(q,'sync_slot_used_by_port')
+            self.assertEqual(q.read(self.address('dynamic_css.pending_ids')),0xFFFFFFFF)
+
+    def test_16_training_ignores_closed_nonexistent_panels_and_none_is_not_a_slot(self):
+        q=self.fixture(0x12);self.assign(q,1,79);self.live(q,0,79,0x12)
+        self.execute(q,'sync_slot_used_by_port')
+        curr=self.address('dynamic_css.curr_slot_used_by_port')
+        self.assertEqual([q.read(curr+i,1)for i in range(4)],[1,255,255,255])
+        for char in (NONE,125,255,0xFFFFFFFF):
+            self.assertEqual(self.execute(q,'get_heap_slot_for_char_id_',char),0xFFFFFFFF)
+        q=self.fixture(0x11);self.assign(q,1,79);self.live(q,0,79,0x11)
+        self.execute(q,'sync_slot_used_by_port')
+        self.assertEqual([q.read(curr+i,1)for i in range(4)],[1,255,255,255])
+
+    def test_17_repeated_scene_entries_clear_match_pointers_without_heap_growth(self):
+        q=self.fixture()
+        ends=[]
+        for cycle in range(50):
+            self.assign(q,1,79)
+            q.write(0x81010000+82*4,0x80280000) # Separate preceding-match load.
+            self.execute(q,'reset_preview_cache_')
+            for off,value in [(0,0x10000),(4,0x8013C4C0),(8,0x803903E0),(12,0x802459D0)]:q.write(0x800465E8+off,value)
+            q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+            self.execute(q,'load_additional_characters_')
+            self.assertEqual(q.read(0x81010000+82*4),0)
+            self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),1)
+            self.assertEqual(q.read(self.address('dynamic_css.curr_slot_used_by_port')),0xFFFFFFFF)
+            ends.append(q.read(0x800465F4))
+        self.assertEqual(len(set(ends)),1)
+
+    def test_18_z_and_r_cycle_the_entire_bonus_roster_without_allocating(self):
+        # Execute the real shared input handler, including token ownership,
+        # portrait lookup, repeat timer and wraparound. Only settings UI/audio
+        # are service boundaries; no preview renderer is exercised here.
+        for screen,ports in [(0x10,range(4)),(0x11,range(1)),(0x12,range(2)),(0x13,range(1))]:
+            for port in ports:
+                with self.subTest(screen=screen,port=port):
+                    q=self.fixture(screen)
+                    q.traps[self.labels['Toggles.settings_shortcut']]=lambda cpu:cpu.r.__setitem__(4,0)
+                    sounds=[];q.traps[0x800269C0]=lambda cpu:sounds.append(cpu.r[4])
+                    indices=self.address('bonus_char_index_vs')
+                    q.write(self.address('bonus_char_index_pointer'),indices)
+                    roster=self.address('bonus_chars')
+                    # This byte table ends at the next aligned label. Ignore
+                    # alignment padding (Mario=0 is not a bonus-bookend entry).
+                    count=0
+                    while q.read(roster+count,1):count+=1
+                    self.assertEqual(count,33)
+                    self.assertEqual(q.read(roster+count-1,1),104) # full-roster Zangief
+                    portrait=q.read(self.address('portrait_id_table_pointer'))
+                    panel=self.panel(screen,port)
+                    q.write(panel+0x80,port)
+                    q.r[3]=panel;q.r[5]=port
+                    q.write(q.r[29]+0x10,104)
+                    q.write(indices+port,count-1,1)
+                    self.assertEqual(q.read(portrait+104,1),q.read(portrait+q.read(roster,1),1))
+                    before=[q.read(q.read(self.slot(i))+12)for i in range(6)]
+                    for button,step in [(0x2000,-1),(0x0010,1)]:
+                        visited=set()
+                        for press in range(count*3):
+                            old=q.read(indices+port,1)
+                            q.write(0x80045228+port*10,button,2)
+                            q.write(self.address('variant_cycle_timer')+port*4,0xFFFFFFFF)
+                            q.r[24]=button
+                            self.execute(q,'check_variant_input_._shared')
+                            new=q.read(indices+port,1)
+                            self.assertEqual(new,(old+step)%count)
+                            visited.add(new)
+                        self.assertEqual(visited,set(range(count)))
+                    # No token held: Z must not update any bonus index.
+                    q.write(panel+0x80,0xFFFFFFFF)
+                    old=q.read(indices)
+                    self.execute(q,'check_variant_input_._shared')
+                    self.assertEqual(q.read(indices),old)
+                    self.assertEqual(before,[q.read(q.read(self.slot(i))+12)for i in range(6)])
+                    self.assertEqual(len(sounds),count*6)
+
+    def test_19_actual_training_exit_selects_css_before_new_arena_initialization(self):
+        # Actual Training match exit (t2=0), not the CSS back button. Audio
+        # services are boundaries. The task manager's destruction/render loop
+        # is not simulated: execute its separate heap/CSS entry hooks afterward.
+        for port in range(4):
+            for temporary_owner in (-1,port):
+                with self.subTest(port=port,temporary_owner=temporary_owner):
+                    q=self.fixture(0x36)
+                    start=0x80190600;offset=start-0x800797E0
+                    q.map(start,self.rom.data[offset:offset+0xD0])
+                    q.map(0x800A4AD0,bytes(0x40))
+                    q.write(0x800A4AD0,0x36,1)
+                    q.write(0x800A4AE3,port if temporary_owner<0 else (port+1)%4,1)
+                    q.write(self.labels['Training.owner_player_port'],temporary_owner)
+                    q.write(self.labels['Training.action_control_object'],0x81118000)
+                    q.write(self.labels['Training.spam_practice_.timer'],75)
+                    q.write(self.labels['Training.reset_counter'],7)
+                    q.write(self.labels['Training.advance_frame_.freeze'],1)
+                    for audio in (0x80020A74,0x80020D58,0x80020B38):
+                        q.traps[audio]=lambda cpu:cpu.r.__setitem__(2,0)
+                    stack=q.r[29];q.r[29]-=0x20
+                    q.write(q.r[29]+0x1C,0x8FFFFFFC)
+                    q.r[10]=0
+                    q.run(0x80190668,limit=30000)
+                    self.assertEqual(q.r[29],stack)
+                    self.assertEqual(q.read(0x800A4AD0,1),0x12)
+                    self.assertEqual(q.read(0x800A4AD1,1),0x36)
+                    self.assertEqual(q.read(0x800A4AE3,1),port)
+                    self.assertEqual(q.read(self.labels['Training.owner_player_port']),0xFFFFFFFF)
+                    for name in ('Training.action_control_object','Training.spam_practice_.timer','Training.reset_counter','Training.advance_frame_.freeze'):
+                        self.assertEqual(q.read(self.labels[name]),0)
+                    q.write(0x81010000+104*4,0x80280000) # Previous match's Main.
+                    q.r[29]-=0x18;q.write(q.r[29]+0x14,0x8FFFFFFC)
+                    q.run(0x80004970,limit=30000)
+                    self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),0)
+                    for off,value in [(0,0x10000),(4,0x80138CC0),(8,0x803903E0),(12,0x8023E8F0)]:q.write(0x800465E8+off,value)
+                    q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x81100000)
+                    self.execute(q,'load_additional_characters_')
+                    self.assertEqual(q.read(0x81010000+104*4),0)
+                    self.assertEqual(q.read(self.address('dynamic_css.cache_ready')),1)
 
 if __name__=='__main__':unittest.main()

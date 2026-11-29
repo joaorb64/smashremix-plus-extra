@@ -23,8 +23,8 @@ def scope_span(source: str, name: str) -> tuple[int, int]:
 def patch_preview_allocator(source: str) -> str:
     """Retain native model sizes; use six slots and leave room for late CSS setup.
 
-    The native screen already loads IDs 0..11. No other model is permanently
-    preloaded. Slots use malloc rather than advancing the heap past its ceiling.
+    All previews, including IDs 0..11, load on demand. Slots use malloc rather
+    than advancing the heap past its ceiling. Scene changes clear cache owners.
     Selection is deferred before the old preview is destroyed if all slots are
     still protected by live models or the previous/current rendered frame.
     """
@@ -39,7 +39,7 @@ def patch_preview_allocator(source: str) -> str:
         sizes.append(sum(int(value.strip(), 0) for value in expression.split('+')))
     if len(sizes) < 13:
         raise ValueError('Incomplete CSS allocation table')
-    largest = sorted(set(sizes[12:]), reverse=True)
+    largest = sorted(set(sizes), reverse=True)
     large_heap_size = (largest[0] + 0x1000 + 15) & ~15
     heap_size = (largest[min(1, len(largest)-1)] + 0x1000 + 15) & ~15
     source, count = re.subn(r'constant HEAP_SIZE\([^\n]*\)',
@@ -49,8 +49,14 @@ def patch_preview_allocator(source: str) -> str:
     source = re.sub(r'^\s*constant ACTIVE_HEAP_COUNT\([^\n]*\)\s*$', '', source, flags=re.M)
     source = source.replace(f'constant HEAP_SIZE(0x{heap_size:08X})',
                             f'constant HEAP_SIZE(0x{heap_size:08X})\n        constant LARGE_HEAP_SIZE(0x{large_heap_size:08X})\n        constant ACTIVE_HEAP_COUNT(6)')
+    source=source.replace('    scope dynamic_css {','''    scope dynamic_css {
+        cache_ready:; dw 0
+        pending_ids:; dw -1, -1, -1, -1
+        pending_screens:; db -1, -1, -1, -1
+''',1)
     for name in ('load_additional_characters_', 'clear_first_obsolete_heap_slot_',
-                 'initialize_dynamic_css_'):
+                 'initialize_dynamic_css_', 'get_heap_slot_for_char_id_',
+                 'sync_slot_used_by_port', 'clear_expansion_expansion_ram_'):
         start, end = scope_span(source, name)
         source = source[:start] + source[end:]
     # Replace the threshold policy while retaining the native fighter-loader ABI.
@@ -71,7 +77,7 @@ def patch_preview_allocator(source: str) -> str:
     # The first matching lw is in a branch delay slot in the native source;
     # replace through the recycler call so slot size is checked on every load.
     finish = dynamic.index('        lw      t0, 0x0000(v0)              // t0 = custom heap struct', finish+1)
-    dynamic = dynamic[:begin] + '''        // Slot 0 is reserved for the largest dependency set (currently Sonic).
+    dynamic = dynamic[:begin] + '''        // Slot 0 is reserved for the largest dependency set (currently Kirby).
         jal     clear_first_obsolete_heap_slot_
         lw      a0, 0x0008(v0)              // requested fighter, not port
 ''' + dynamic[finish:]
@@ -95,11 +101,33 @@ def patch_preview_allocator(source: str) -> str:
         raise ValueError('Missing dynamic loader slot handoff')
     source = source[:start] + dynamic + source[end:]
     # Both existing scan helpers must use the initialized slot count.
-    for name in ('get_free_heap_slot_', 'get_heap_slot_for_char_id_'):
+    for name in ('get_free_heap_slot_',):
         start, end = scope_span(source, name)
         block = re.sub(r'lli\s+t2, (?:0x0007|dynamic_css.ACTIVE_HEAP_COUNT - 1)',
                        'lli     t2, dynamic_css.ACTIVE_HEAP_COUNT - 1', source[start:end])
         source = source[:start] + block + source[end:]
+    # Native CSS startup previously loaded all twelve original models before
+    # initializing the cache. Skip that pass; constructors load only live models.
+    start,end=scope_span(source,'load_character_model_')
+    loader=source[start:end]
+    marker='        // a0 = character id\n'
+    if loader.count(marker)!=1:raise ValueError('Missing native CSS preload entry')
+    loader=loader.replace(marker,marker+'''        OS.save_registers()
+        OS.read_byte(Global.current_screen, t0)
+        addiu   t0, t0, -0x0010
+        sltiu   t0, t0, 5
+        beqz    t0, _preview_load_ready
+        nop
+        OS.read_word(dynamic_css.cache_ready, t0)
+        bnez    t0, _preview_load_ready
+        nop
+        OS.restore_registers()
+        jr      ra
+        lli     v0, 0
+        _preview_load_ready:
+        OS.restore_registers()
+''')
+    source=source[:start]+loader+source[end:]
     start, end = scope_span(source, 'get_character_id_')
     getter = source[start:end]
     marker = '        _end:\n        lw      t0, 0x0004(sp)'

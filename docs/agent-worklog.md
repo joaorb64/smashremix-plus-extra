@@ -1444,3 +1444,46 @@ MechaKiryu/Mecha sourceacquisitionblocked, nosubstitution. Useroperatesemulator;
 manualacceptance neverblocks independentofflinework. Preserve unrelated dirty
 scripts/mises/assemble_previews.py andhistorical untracked experiments/backups.
 Detailed earlier handoffs remainin agent-worklog-history.md.
+
+
+## 2026-11-29 15:35 UTC — all-28 CSS lifecycle stability pass
+
+The separate user-requested stability coordinator owns only shared CSS runtime,
+generation, tests and this report. The character coordinator's existing worker
+provided a read-only Training/TagTeam review; no new worker or package export
+was started. Shared build ownership is released. Preserve Project64 PID16428
+for the user; it runs the immutable candidate below with an8MB profile.
+
+Captured the failed P1-only VS CSS session: native malloc80006CF4 requested36B
+for an AObj with only20B in expansion RAM/28B in the leftover region. Finite
+valid SubZero animation lists were present. The user separately clarified that
+Training fails leaving its actual practice match; its precise live crash PC is
+not captured. Original0..11 previews now load on demand, every CSS entry retires
+old Main pointers, general heap reset retires owned aliases/cache/alternate
+loader state, and all four native setter entries guard before destruction and
+queue bounded screen/target retries. Live panel ownership releases on unselect
+with one frame of protection. No character or stage package was changed here.
+
+Fresh all28 append/assembly and boot prerequisites passed; all5160 tracked
+package inputs stayed exact. Candidate:
+`artifacts/full-roster-stability-20261129/SmashRemix-EXTRA-All-28-Stability.z64`,
+SHA c58799ff0187b8a5023c84db826322f1f01cc9bc6c6af4629bd5bbd59e867121,
+CRC356F33A6/300721A1. Compiled regression suite now has22 tests: all123 concrete
+fighter IDs, four-player defer/retry, native malloc against three captures plus
+768KiB/FEF0 late allocations, scene/reset ownership, direct setter calls,
+Zangief unselect, all33 real Z/R bonus entries,50 reentries, and actual Training
+match exit for all controller ports including temporary pause ownership. File
+DMA/render/audio/settings boundaries are explicit. Native task-manager object
+destruction/rendering and complete live gameplay are not established by this
+suite. User has been asked to retry Training exit and P1 Zangief/unselect/Z.
+
+Details: `docs/css-preview-crashes.md`; immutable build/verification receipts,
+symbols and live snapshots are retained under the candidate artifact directory.
+The worker's independent review remains in
+`artifacts/shared-css-training-lifetime-review-20261129/worker-review.md`.
+TagTeam's separate unbounded four-slot replacement search and dependency/heap
+closure audit were handed back to the character coordinator for scoped follow-up;
+no match-pool rewrite or TagTeam pass is claimed here. Next: record the user's
+live result; if either reported sequence still fails, capture that precise
+session before changing it. Otherwise retain the candidate for four-player and
+costume/Random/start/return acceptance while character work continues.
