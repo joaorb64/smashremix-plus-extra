@@ -1093,3 +1093,22 @@ scripts/zangief/punch_build_support_v3.py text eol=lf
 docs/zangief-held51-real-case-metadata-v3.md text eol=lf
 scripts/cu_chulainn/diagnose_shield_quarters_v1.py text eol=lf
 docs/cu-chulainn-shield-quarter-diagnosis.md text eol=lf
+
+# Scoped follow-up preparations; accepted packages remain unchanged.
+scripts/mises/normal41_completion_v1.py text eol=lf
+docs/mises-production41-completion-review.md text eol=lf
+scripts/trex/diagnose_balanced_grid_tail_v1.py text eol=lf
+docs/trex-balanced-grid-whole-cycle-diagnosis-v1.md text eol=lf
+docs/mechagodzilla-acquisition-20261129.md text eol=lf
+docs/gyarados-first-functional-chain-audit-20261129.md text eol=lf
+scripts/cu_chulainn/shield_timing_data_v1.py text eol=lf
+scripts/cu_chulainn/author_shield_timing_v1.py text eol=lf
+scripts/cu_chulainn/audit_shield_timing_v1.py text eol=lf
+scripts/cu_chulainn/render_shield_timing_v1.py text eol=lf
+scripts/cu_chulainn/preview_shield_timing_v1.py text eol=lf
+scripts/cu_chulainn/encode_shield_timing_v1.py text eol=lf
+docs/cu-chulainn-shield-timing-refinement.md text eol=lf
+scripts/dragonite/motion_float32_native_fixture_v3.py text eol=lf
+scripts/dragonite/probe_source_bind_motion_float32_native_v4.py text eol=lf
+scripts/dragonite/motion_float32_native_contract_v4.py text eol=lf
+docs/dragonite-native32-observer-schema-transition-v4.md text eol=lf

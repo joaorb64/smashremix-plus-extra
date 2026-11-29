@@ -1,5 +1,67 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 06:28 UTC
+
+Continue the rolling pool; exactly worker1 Dragonite native9 triage and worker2
+Rodman pending-Jab1/old-hook triage remain active. Root handles heavy jobs and
+commits. No new scheduler/service. Preserve all old failed captures and source
+freezes. Shared CSS window remains released at356546b; Project64 PID41272 stays
+untouched. Routing error cause remains unconfirmed; detached jobs preserve work.
+
+- Rodman V11 full1690 FAILED796.5s, actual86459813/root641e3f5f. Completed60
+  source-resource rows +12 old constructors +35 partial body rows; old476 not
+  complete. All121helpers356inputs/current63 exact. Failure was actual BE/Jab1
+  pending initializer8014EA04 from setter8014EA44/RA8014EA8C, which old lifecycle
+  admitted only for C9/8014FCCC. Artifact V12 ready671137cd/124helpers361inputs
+  targeted witness then FAILED34.0s:outputc3d4e76e. It proves actual native
+  initializer/JALR/A0C clear with unchanged9D0/status/clock, then reaches a second
+  source-player guard that incorrectly assumes old ownedJab1 keeps ordinary-row
+  callbacks after its real compiled hook. Worker2 prepares exact tuple guardV13;
+  no old476 assertions/rows or original13 case bodies silently changed. All new
+  entry/243/full/compiled75/install/repeat positives remainNone. Promotion audit
+  confirms existing report-bearing transport/rollback63/direct-repeat order.
+- Achilles ground7 strict1319 PASSED84.7s:actual555d02f6/rootd197e08a,
+  total1.809980/motion1.184093/rigid.00036695/11hurt-corner.849788/stance1.432211,
+  floor-.046528,14 joins/all6695 source vertices. Movie readiness44d65a28 at
+  ground-study-movies-ready-v1:2 fullsource views+1both-packed+28GIF encoder,
+  all1340RAW/full visual review UNRUN. Current qualified86/source44/native43
+  remains untouched; candidate51/50 is unbound, no velocity/physics change.
+- Cu timing2 source31 author PASSED50.8s:author30caaa80/candidate1caf0d87,
+  rootaac4eb1b;642normalized source poses raw-exact before/afterreload, protected
+  old29Actions/18referencepackets/current42 exact. New72/88 unbound takes retain
+  the old36/44 negatives. Strict642/7062regional/4joins PASSED99.2s, total1.401077,
+  floor-.213273 under unchanged limits; rootreview/8fullmovies are next. Ready
+  d7559a45/44helpers56inputs; actual audit jobroot-shield-timing2-audit-job-v1
+  closed. PID41572 was REUSED for this Cu job after old Rodman41572 exited;
+  identify process ownership by job UTC/argv/retained handle, never PID alone.
+- Dragonite first actual high9 V3 FAILED8.2s with Python observer KeyError after
+  native loader returned;0rows/queries, receipt16d40570/root46c17308. No native
+  instruction fault inferred. Named fixtureV3 changes only loaded graph flag
+  access; probeV4 imports and contractV4 future producer filename only. New120/
+  1196 ready5be79a06 adoptedroot778b123f, source/movies/native math/counts unchanged.
+  Fresh high/low9 remain UNRUN; full578/budget/functionality unaccepted.
+- T full866 balanced negative7d/root67 preserved. New bounded two-tail866
+  diagnostic helper3cbdb2ce/doc prepared52/97 ready5c2f794e, adoptedroot495100da,
+  UNRUN. Native32 packets already retain source angles; inspection indicates
+  primary lookup bins, not native16 quantization, lose tiny yaw around-pi/2.
+  Both opposite Idle30/90 extremes need the actual bounded witness; no new
+  fit/native/model/source mutation or global impossibility claim.
+- Mises held completion151/221/133 ae3bd6b8 reviewedad84816e; no public adoption.
+  Current fullcontact readyV2 a6cdf31f/148helpers221inputs explicitly records
+  root prose-doc delta only; actual freshshortd887/root145057 remains valid at
+  its scope. Full7200s still UNRUN. Worker1 completed named owned-export second
+  preparationfcb07919 with both inner900/outer960 cleanup, public-import-only
+  builder successor, builder6+export6 UNRUN, budget14610 within300min; old151/
+  M148 and dirtyassemble_previews.py preserved. Rootreview/adoption/tests pending.
+- Mechagodzilla/Kiryu leads remain tentative; three current ordinary download
+  attempts returned403, local source absent, receiptcdafcde2. No substitute or
+  repeated requests. Gyarados chaine565c1c7 confirms existing six ready maps are
+  current; no missing bridge. Next actual male full5598 neutral fit is the
+  already-ready900s command; independent RGBV2 derivation300s also UNRUN. Female
+  source recovery remains independent; all13 model/source acceptance pinsNone.
+- Gengar upward-target async clarification remains pending. Manual gameplay and
+  all other queued actual gates continue independently; no end after one pair.
+
 ## Active rolling checkpoint - 2026-11-29 06:02 UTC
 
 Continue without final/stop after a pair. Exactly two existing workers active:
