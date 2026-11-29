@@ -956,3 +956,7 @@ docs/mises-taunt-source-study.md text eol=lf
 scripts/dragonite/motion_codec_units_v2.py text eol=lf
 scripts/dragonite/export_source_bind_motion_float32_v2.py text eol=lf
 docs/dragonite-actual-typed16-to-native32-export.md text eol=lf
+
+# Frozen actual per-case T-Rex basis grid successor.
+scripts/trex/regrid_actual_native33_v2.py text eol=lf
+docs/trex-native33-measured-grid-v2.md text eol=lf
