@@ -1413,3 +1413,15 @@ scripts/trex/probe_byte_scalar_f32_v1.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/presentation_merge_contract_v3.py -text whitespace=cr-at-eol
 scripts/mises/merge_presentation_source_v3.py -text whitespace=cr-at-eol
 docs/mises-presentation-source33-group-v4-transition-v3.md -text whitespace=cr-at-eol
+
+# Preserve the opt-in SRAM candidate and exact legacy source bytes.
+smashremix_overwrite/SRAM.asm -text whitespace=cr-at-eol
+smashremix_overwrite/SRAMLegacy.asm -text whitespace=cr-at-eol
+smashremix_overwrite/SRAM96.asm -text whitespace=cr-at-eol
+smashremix_overwrite/ExtraSRAM96.asm -text whitespace=cr-at-eol
+smashremix_overwrite/ExtraSRAMLayout.asm -text whitespace=cr-at-eol
+smashremix_overwrite/Boot.asm -text whitespace=cr-at-eol
+smashremix_extra/smashremix/sram.py -text whitespace=cr-at-eol
+tests/test_sram96_generation.py -text whitespace=cr-at-eol
+tests/test_sram96_runtime.py -text whitespace=cr-at-eol
+docs/sram96-banked-candidate-v1.md -text whitespace=cr-at-eol

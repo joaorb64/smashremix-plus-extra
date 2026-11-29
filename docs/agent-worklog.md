@@ -1621,3 +1621,25 @@ Action-only merge functions exact with actualV4 schema/import/proof changes.
 Nine missing strict/visual gates reject before output/source writes; original
 V2 remains untouched. Worker1 parked it to implement the new concrete SRAM
 fix. Source33/full3532/merged25packets/install remain unrun.
+
+## Banked SRAM source checkpoint / integration handoff - November 29
+
+Stable9helper source9e241873 passes all4 source tests with zero skips. Exact
+legacy SRAMd4dab3f8 is retained behind default legacy32 selector. Opt-in
+banked96 uses F8+64-bit generated layout identity, separate SRAM96 title/ED40
+profile, native resident zero-pointer write gate, full-span validation and
+32KiB bank splits. Whole96K uniform blank scan precedes authorization; unknown
+or mismatched data refuses native/custom writes and initialization. All16
+blocks including Bonus3 are initialized before identity commit. Native8 and
+actual ROM/hardware remain unrun; no real save files were accessed.
+
+CSS coordinator owns shared appender integration, sequential banked build and
+compiled controls after its regression job. Root is NOT integrating/building
+in parallel. Exact artifact-only proposed appender4bd7bd42 preserves current
+CSS/Sandbag parent0991a555 and adds only import/post-edit identity emitter/
+optional --sram-profile flag. Default fallback remains usable. New ED40
+inventories must use matching compiled File-table pos/count via the existing
+explicit SSBtbl API; SSB.py stays exact. Integration manifest:
+artifacts/character-queue-coordination-20261129/sram-appender-integration.json.
+Worker1 prepares additive capture verification, worker2 Godzilla source4 prep.
+SubZero timing/directWait job now passes162.6s; actual receipt review is next.
