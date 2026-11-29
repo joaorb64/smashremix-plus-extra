@@ -33,3 +33,18 @@ Next, `motion_x2_support_v2.py` pins those four actual neutral receipts, and
 SHA256 `d62b576c8d2c44a67ccc2e415a3e1a542accf836ef5f6cfddb73ebe58fc1c437`.
 The original96/48 source design and all source preservation guards are unchanged.
 This preparation grants no source578, native578, movie or functional credit.
+
+The actual authorV2 completed13.7s with exit0 and saved/reopened its new scene.
+Author receipt `motion-x2-source-v1/authoring.json` SHA256
+`a01b732119cfdffe9d01c5e22ad54cb4ea2f1e687faa4f40699b3ade51bcf6f3`
+retains the original art/rig/images and appends both original96/48 takes. Each
+BIN contains30 ordinary entries. All89helpers245inputs remain exact. Root
+review27abfe9f accepts saved source authoring only. The original fit scene had
+zero Actions; the new saved scene has exactly two.
+
+SupportV3 adds only that actual author pin; samplerV3 changes only its support
+import from the prepared normal/material-output samplerV2. Full578 source
+Float64 sampling is ready at `motion-x2-source578-ready-v3/readiness.json`,
+91helpers250inputs, SHA256
+`d7b9e199af4c0c33b0e638f9ce281dbdf87a672ac2f5dd5ca3cd53f934727750`.
+No source578 or native moving-pose positive is inferred from authoring.

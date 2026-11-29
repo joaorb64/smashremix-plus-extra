@@ -819,3 +819,6 @@ scripts/mises/normal41_checks_v3.py text eol=lf
 scripts/mises/normal41_smoke_v3.py text eol=lf
 scripts/mises/normal41_tests_v3.py text eol=lf
 scripts/rodman/probe_crouch_native75_v4.py text eol=lf
+
+scripts/dragonite/motion_x2_support_v3.py text eol=lf
+scripts/dragonite/sample_source_motion_x2_v3.py text eol=lf
