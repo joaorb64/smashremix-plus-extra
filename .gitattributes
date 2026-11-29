@@ -938,3 +938,7 @@ scripts/dragonite/motion_float32_native_fixture_v1.py text eol=lf
 scripts/dragonite/motion_float32_native_contract_v1.py text eol=lf
 scripts/dragonite/probe_source_bind_motion_float32_native_v1.py text eol=lf
 docs/dragonite-native32-motion-preparation.md text eol=lf
+
+# Frozen measured T-Rex native-basis grid prediction.
+scripts/trex/regrid_actual_native33_v1.py text eol=lf
+docs/trex-native33-measured-grid-study.md text eol=lf
