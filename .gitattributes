@@ -773,3 +773,18 @@ scripts/mises/normal41_receipts_v4.py text eol=lf
 scripts/mises/install_normal_stage_v2.py text eol=lf
 docs/mises-A0C-status-lifecycle.md text eol=lf
 docs/mises-A0C-native-validation.md text eol=lf
+
+# Preserve matched x2 source/native motions, actual cloud movies and reviewed emitter.
+scripts/dragonite/motion_x2_support.py text eol=lf
+scripts/dragonite/author_motion_x2_v1.py text eol=lf
+scripts/dragonite/sample_source_motion_x2_v1.py text eol=lf
+scripts/dragonite/motion_x2_native_fixture_v1.py text eol=lf
+scripts/dragonite/probe_motion_x2_v1.py text eol=lf
+docs/dragonite-x2-original-motion-preparation.md text eol=lf
+scripts/dragonite/sample_source_motion_x2_v2.py text eol=lf
+scripts/dragonite/probe_motion_x2_v2.py text eol=lf
+scripts/dragonite/movie_motion_x2_v1.py text eol=lf
+scripts/dragonite/render_motion_clouds_x2_v1.py text eol=lf
+scripts/dragonite/encode_motion_cloud_movies_x2_v1.py text eol=lf
+docs/dragonite-x2-full-motion-movies.md text eol=lf
+scripts/dragonite/prepare_native_bind_x2_v2.py text eol=lf
