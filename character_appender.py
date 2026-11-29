@@ -16,6 +16,7 @@ from smashremix_extra.smashremix.charenvcolor import (
     omit_unselected_gengar_hooks, omit_unselected_gengar_integrations,
 )
 from smashremix_extra.smashremix.pokemonannouncer import restore_native_throw_damage
+from smashremix_extra.smashremix.characterselect import patch_preview_file
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
@@ -505,103 +506,6 @@ class CharacterAppender:
         #     regexp=r'.*0x16320 \+ 0x22260 \+ 0x170E8 \+ 0x200.*'
         # )
 
-        # Increase dynamic css heap size
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line=f'\t\tconstant HEAP_SIZE(0x0001D000)',
-            regexp=r'.*constant HEAP_SIZE\(.*\)'
-        )
-
-        # Keep the dynamic CSS heap slots small in count: every slot costs HEAP_SIZE of
-        # main-heap RAM at CSS init, and large extra characters (Boris/Gengar/Skellington
-        # main files are 180-250 KB each) are loaded permanently in the first pass, so with
-        # 5 slots the CSS heap overruns all expansion regions and malloc hangs (crash at
-        # 0x80006CF4) as soon as their combined size crosses the remaining margin. 2 slots
-        # free 3 * 0x1D000 (~356 KB); the worst case is model reload flicker when 3+ players
-        # hover dynamically-loaded characters at once, never corruption.
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line=f'\t\tconstant ACTIVE_HEAP_COUNT(2)',
-            inserter=lineinfile.AfterLast(r'.*constant HEAP_SIZE\(.*\)')
-        )
-
-        for _ in range(2):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line=(f'\t\tlli s2, dynamic_css.ACTIVE_HEAP_COUNT '
-                      '// s2 = loop index'),
-                regexp=r'\s*lli\s+s2, 0x0008\s+// s2 = loop index'
-            )
-
-        for _ in range(2):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line=(f'\t\tlli t2, dynamic_css.ACTIVE_HEAP_COUNT - 1 '
-                      '// t2 = times to loop - 1'),
-                regexp=r'\s*lli\s+t2, 0x0007\s+// t2 = times to loop - 1'
-            )
-
-        # clear_first_obsolete_heap_slot_'s eviction search has no bound of its own - it walks past
-        # heap_slot_0 looking for a slot not currently claimed by a player, trusting that with 8
-        # slots and at most 4 players one is always spare. With only ACTIVE_HEAP_COUNT slots actually
-        # initialized above, if it didn't find a candidate in range it would fall through into
-        # heap_slot_4+, whose backing heap_struct was never given a real floor/ceiling (they're
-        # left zeroed), so malloc would then hand out memory from a null heap - this is what was
-        # causing the malloc errors/instability with 4 players on the CSS at once.
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                'slti    at, v0, dynamic_css.ACTIVE_HEAP_COUNT // at = 1 if v0 is still a real slot',
-                'beqz    at, _out_of_slots // if v0 ran past the real slots, stop and fall back instead of reading garbage']),
-            inserter=lineinfile.AfterFirst(
-                r'addiu\s+v0,\s*v0,\s*0x0001\s+// v0 = next heap slot')
-        )
-
-        # If no obsolete slot is found, fall back to a second pass that only enforces the hard
-        # safety rule (never evict a slot that's char_id-matched to one of the 4 currently active
-        # players, t1-t4) and drops the softer "was used last frame" anti-flicker rule. When
-        # ACTIVE_HEAP_COUNT > 4, at least one slot can never match t1-t4, so this pass is
-        # guaranteed to find a genuinely safe slot; with fewer slots _forced_zero is reachable
-        # and force-reuses slot 0 (a live model may reload, but nothing is corrupted).
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                '_out_of_slots:',
-                'li      t0, dynamic_css.heap_slot_0',
-                'addiu   v0, r0, -0x0001',
-                '_loop_2:',
-                'addiu   v0, v0, 0x0001   // v0 = next heap slot',
-                'slti    at, v0, dynamic_css.ACTIVE_HEAP_COUNT // at = 1 if v0 is still a real slot',
-                'beqz    at, _forced_zero // unreachable in practice; force-reuse slot 0 rather than read past the array',
-                'lw      at, 0x0004(t0)   // at = slot\'s char_id',
-                'beql    at, t1, _loop_2  // if slot\'s char_id still in use, skip',
-                'addiu   t0, t0, 0x0010   // t0 = next heap slot address',
-                'beql    at, t2, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'beql    at, t3, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'beql    at, t4, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'b       _clear',
-                'nop',
-                '_forced_zero:',
-                'lli     v0, 0x0000 // v0 = 0'
-            ]),
-            inserter=lineinfile.BeforeFirst(r'\s*_clear:')
-        )
-
-        # Character Data uses its own heap recycler
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                'OS.read_byte(Global.current_screen, t7)',
-                'lli     t8, Global.screen.DATA_CHARACTERS',
-                'beq     t7, t8, _normal_load',
-                'nop'
-            ]),
-            inserter=lineinfile.BeforeLast(r".*// Custom heap Logic:")
-        )
-
         # increase_heap_ moves the main heap through: vanilla RAM -> expansion RAM -> leftover
         # vanilla RAM. When the leftover RAM overflowed, it restarted expansion RAM from
         # custom_heap_address, which is where the CSS preloads (Sonic first) live, so new files
@@ -639,22 +543,10 @@ class CharacterAppender:
             inserter=lineinfile.AfterFirst(r'\s*sw\s+r0, 0x0000\(at\)\s+// clear start address')
         )
 
-        # The "load normally or use a heap slot" checks (second CSS loading pass and
-        # dynamically_load_character_) only test the heap address against 0x80500000. Once the
-        # heap falls back to leftover vanilla RAM, that test fails and hovered characters load
-        # permanently, filling the last free memory. Also use slots once the heap has moved to
-        # expansion RAM (expansion_expansion_ram start is set at that point).
-        for inserter in (lineinfile.AfterFirst, lineinfile.AfterLast):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line="\t\t"+"\n\t\t".join([
-                    'li      t7, expansion_expansion_ram // t7 = expansion expansion RAM info',
-                    'lw      t7, 0x0000(t7)              // t7 = leftover RAM start, set once heap moved to expansion RAM',
-                    'sltu    t7, r0, t7                  // t7 = 1 if heap already moved to expansion RAM',
-                    'or      t8, t8, t7                  // t8 = 1 if above threshold or heap already expanded'
-                ]),
-                inserter=inserter(r'\s*sltu\s+t8, t7, t8\s+// t1 = 1 if above threshold')
-            )
+        # Preview slots are sized from the complete native allocation table.
+        # The shared cache loads previews on demand instead of preloading every
+        # large extra fighter, and defers changes before destroying a live model.
+        patch_preview_file(Path('src/CharacterSelect.asm'))
 
         idStrings = []
         offsetStrings = []
