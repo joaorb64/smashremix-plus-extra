@@ -942,3 +942,12 @@ docs/dragonite-native32-motion-preparation.md text eol=lf
 # Frozen measured T-Rex native-basis grid prediction.
 scripts/trex/regrid_actual_native33_v1.py text eol=lf
 docs/trex-native33-measured-grid-study.md text eol=lf
+
+# Frozen original Mises unbound lapel-taunt source study.
+scripts/mises/taunt_study_data_v1.py text eol=lf
+scripts/mises/taunt_scene_v1.py text eol=lf
+scripts/mises/author_taunt_study_v1.py text eol=lf
+scripts/mises/audit_taunt_study_v1.py text eol=lf
+scripts/mises/render_taunt_study_v1.py text eol=lf
+scripts/mises/encode_taunt_study_v1.py text eol=lf
+docs/mises-taunt-source-study.md text eol=lf
