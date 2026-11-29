@@ -1425,3 +1425,23 @@ smashremix_extra/smashremix/sram.py -text whitespace=cr-at-eol
 tests/test_sram96_generation.py -text whitespace=cr-at-eol
 tests/test_sram96_runtime.py -text whitespace=cr-at-eol
 docs/sram96-banked-candidate-v1.md -text whitespace=cr-at-eol
+
+# Frozen sequential resources, native reference and animation-study preparation.
+scripts/subzero/quiet_entry_resource_contract_v1.py -text whitespace=cr-at-eol
+scripts/subzero/probe_quiet_entry_resources_v1.py -text whitespace=cr-at-eol
+docs/subzero-quiet27-sequential-resource-protocol-v1.md -text whitespace=cr-at-eol
+scripts/subzero/probe_quiet_entry_resources_v2.py -text whitespace=cr-at-eol
+scripts/drmundo/arrival_resource_contract_v1.py -text whitespace=cr-at-eol
+scripts/drmundo/probe_arrival_resources_v1.py -text whitespace=cr-at-eol
+docs/drmundo-arrival-native-resource-prefix-v1.md -text whitespace=cr-at-eol
+scripts/trex/actual_byte_reference_contract_v1.py -text whitespace=cr-at-eol
+scripts/trex/probe_original_clock_native_prefix_f32_v2.py -text whitespace=cr-at-eol
+docs/trex-original-clock-native-prefix-f32-v2.md -text whitespace=cr-at-eol
+scripts/godzilla/atomic_coherent_data_v1.py -text whitespace=cr-at-eol
+scripts/godzilla/atomic_coherent_source_v1.py -text whitespace=cr-at-eol
+scripts/godzilla/measure_atomic_coherent_transport_v1.py -text whitespace=cr-at-eol
+docs/godzilla-coherent-breath-source4-v1.md -text whitespace=cr-at-eol
+scripts/sram96/verify_capture_v1.py -text whitespace=cr-at-eol
+tests/test_sram96_capture_metadata.py -text whitespace=cr-at-eol
+docs/sram96-banked-capture-verification-v1.md -text whitespace=cr-at-eol
+docs/mises-menu-group-full-visual-transition-v5.md -text whitespace=cr-at-eol

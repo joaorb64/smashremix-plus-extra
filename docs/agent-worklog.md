@@ -1643,3 +1643,40 @@ explicit SSBtbl API; SSB.py stays exact. Integration manifest:
 artifacts/character-queue-coordination-20261129/sram-appender-integration.json.
 Worker1 prepares additive capture verification, worker2 Godzilla source4 prep.
 SubZero timing/directWait job now passes162.6s; actual receipt review is next.
+
+## Rolling resource / visual preparation checkpoint - November 29
+
+Root keeps exactly worker1 (TT match dependency ledger) and worker2 (preferred
+Stadium Gyarados next reduction study) active. CSS coordinator committeda7c4fc9,
+integrated the opt-in save hook and owns sequential legacy-parity/banked96
+build+59controls. Legacy ROM byte parity is already exact; current banked
+assembly/control window is preserved. No root appender/build overlap or user
+save/emulator access.
+
+- T: fresh same-geometry nine-row native prefixab19b03e passes291.3s, all26100
+  genuine point queries, scalar0/primary-point0, original angle/scale/NULL
+  checks exact. Geometry producer/calls/predicates remain unchanged. Full866
+  budget staysNone; diagnose the still-failed source2e-5 finite return before
+  a long replay of an unadoptable endpoint. Source/current/flags8 untouched.
+- SubZero: sequential resource timing9a7937bd passes162.6s,148poses/144updates/
+  3848roles/scalar0 plus4 real direct Wait resets. Root0bc0c707 permits only
+  fresh full1028 resources/END/hold/Wait, ready6c33e4f3 with102 unchanged
+  helpers257inputs and measured2740s cap. Natural entry callbacks/lifecycle/
+  visuals/File/GPU remain pending. Source95/59/current129/source61 exact.
+- Mundo: first own unbound276-pose source61 resource prefix9852e796 is prepared
+  and UNRUN; retained Idle FileEB event prevents a fake quiet-Wait positive.
+- Godzilla: source578e510 plus full4movies292RAW/8boards reviewedc3213ea8;
+  complete integrity1a489fb8. Actual source32/native28 transportf6caee49
+  fails459/578 rows, max16.616world;594 rigid-owner counterexamples, peak
+  necessary bound5.88784>2. Roota8acc53c authorizes append-only coherent
+  group-root source4 preparation only. Source4 readiness83b770b3 is80helpers/
+  517inputs; author/578/transport/fullmovies are UNRUN, originals2/156 kept.
+- Mises: all four complete reports pass2208quarters/8joins/50held, aggregate
+  root9b33998c. Named fullvisual177d454e keeps59helpers unchanged,143inputs;
+  exact24 serial commands produce2220RAW/16GIF/32boards in fresh absolute
+  paths. Source33 merge/entry fullvisual/native/install remain pending.
+- SRAM capture verifier3d4c832d is additive; metadata6 queued, actual fresh
+  banked capture/compiled8/profile/hardware remain distinct pending gates.
+
+Stable new helpers/docs are frozen with RAW index parity. Preserve unrelated
+scripts/mises/assemble_previews.py and older untracked experiments.

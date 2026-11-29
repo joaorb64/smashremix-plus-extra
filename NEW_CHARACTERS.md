@@ -5,8 +5,8 @@ fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
 Latest rolling evidence (November 29): Mises selection has complete reviewed
 source/packed front/side movies; both entrance clips pass all482 quarters and
-await full movies. Four menu Actions are authored; Wait passes1101 quarters,
-with three clips and complete group movies next. Source33 merge remains held
+await full movies. All four menu Actions pass the complete2208-quarter
+audit with eight joins and fifty held rows; sixteen complete movies are next. Source33 merge remains held
 for actual group and entrance visual proofs. Achilles' two-word Run candidate
 passes the full1319 audit and complete28-movie review; the bounded native
 resource prefix is ready. Final cadence and stage foot synchronization remain
