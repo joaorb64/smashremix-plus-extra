@@ -1,6 +1,6 @@
 # Character work log
 
-## Active rolling checkpoint - 2026-11-29 08:58 UTC
+## Active rolling checkpoint - 2026-11-29 08:54 UTC
 
 Rodman fullV15 remains the sole heavy job, started07:40:05 UTC. Five completed
 groups total770 actual rows (60+12+476+144+78); crouch482 is running. Runtime
@@ -27,6 +27,14 @@ preparation after finishing menu/entry source helpers. No worker heavy jobs.
   loses some original material/texture/additive behavior; low polygon count is
   not proof of native compatibility. Separate DSM originals retain distinct
   version provenance. No XY/WiiU source switch or model/native acceptance.
+
+Root also copied the ten new inert Mundo inventory/arrival helper/doc files
+from frozen proposals byte-for-byte; root review at
+`artifacts/drmundo/entrance-next-20261128/root-source-helper-checkpoint-review-v1/review.json`.
+Both ready closures (34/542 and9/541) and Python ASTs pass. The actual265
+inventory must still run and earn a root review before the author literals
+can be filled; source59/native58/current265 and all old untracked work exact.
+No inventory, authoring, visual, binding or install positive is earned.
 
 ## Active rolling checkpoint - 2026-11-29 08:26 UTC
 

@@ -1172,3 +1172,34 @@ docs/subzero-entrance-source-study-v1.md text eol=lf
 
 # Preserve the frozen preparation renderer RAW hash, including its blank line.
 scripts/subzero/render_entrance_source_v1.py text eol=lf whitespace=-blank-at-eol
+
+# Preserve exact frozen Mises and Mundo presentation helper bytes.
+scripts/mises/menu_study_data_v1.py text eol=lf
+scripts/mises/author_menu_study_v1.py text eol=lf
+scripts/mises/audit_menu_study_v1.py text eol=lf
+scripts/mises/render_menu_study_v1.py text eol=lf
+scripts/mises/encode_menu_study_v1.py text eol=lf
+docs/mises-menu-source-study-v1.md text eol=lf
+scripts/mises/menu_group_data_v1.py text eol=lf
+scripts/mises/menu_group_scene_v1.py text eol=lf
+scripts/mises/author_menu_group_v1.py text eol=lf
+scripts/mises/audit_menu_group_v1.py text eol=lf
+scripts/mises/render_menu_group_v1.py text eol=lf
+scripts/mises/encode_menu_group_v1.py text eol=lf
+docs/mises-menu-group-source-v1.md text eol=lf
+scripts/mises/entry_study_data_v1.py text eol=lf
+scripts/mises/author_entry_study_v1.py text eol=lf
+scripts/mises/audit_entry_study_v1.py text eol=lf
+scripts/mises/render_entry_study_v1.py text eol=lf
+scripts/mises/encode_entry_study_v1.py text eol=lf
+docs/mises-entry-source-study-v1.md text eol=lf
+docs/drmundo-original-entrance-study-v1.md text eol=lf
+scripts/drmundo/audit_entrance_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/author_entrance_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/encode_entrance_study_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/entrance_study_data_v1.py text eol=lf
+scripts/drmundo/entrance_study_pose_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/drmundo/entrance_study_v1.py text eol=lf
+scripts/drmundo/render_entrance_study_packed_v1.py text eol=lf
+scripts/drmundo/render_entrance_study_source_v1.py text eol=lf
+scripts/drmundo/probe_entrance_binding_v2.py text eol=lf
