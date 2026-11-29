@@ -892,3 +892,11 @@ scripts/mises/normal41_tests_v4.py text eol=lf
 scripts/mises/normal41_receipts_v7.py text eol=lf whitespace=-blank-at-eof
 scripts/mises/install_normal_stage_v5.py text eol=lf
 docs/mises-constructed-production41.md text eol=lf
+
+# Frozen source-derived Gyarados model bridge and byte/cache emitter.
+scripts/gyarados/native_model_study_v1.py text eol=lf
+scripts/gyarados/export_native_source_binding_v1.py text eol=lf
+scripts/gyarados/emit_native_model_v1.py text eol=lf
+scripts/gyarados/audit_native_model_v1.py text eol=lf
+scripts/gyarados/preview_native_model_v1.py text eol=lf
+docs/gyarados-native-model-emission-preparation.md text eol=lf
