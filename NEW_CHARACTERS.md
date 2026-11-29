@@ -12,17 +12,19 @@ passes the full1319 audit and complete28-movie review; the bounded native
 resource prefix is ready. Final cadence and stage foot synchronization remain
 pending.
 
-T. rex's normalized source-track V3 now passes all866 offline rows and a
-15180-call native prefix with exact neutral/end joins; full native/lifecycle,
-File and GPU acceptance remain separate. Godzilla's coherent source4 and
-whole-owner578 transport pass, with all four source movies reviewed. Its first
-packed578 trial is negative; bounded quantization/compensation work continues
-under unchanged bounds. Mises ground7/source32 authoring passes; four complete
-locomotion clips pass1096 quarters, while Run has four local-codec failures
-under diagnosis. Mundo's first276 ordinary resource poses pass6900 typed roles.
-SubZero's full1028 protocol, Zangief's full1347 and remaining movies/native
-passes remain actionable. See the current [work log](docs/agent-worklog.md)
-for exact receipts, worker ownership and queued commands.
+T. rex's normalized source-track V3 passes all866 offline rows and a15180-call
+native prefix with exact neutral/end joins. Exact native point-kernel replay,
+signed-zero controls and a fresh138-state cache prefix pass; a distinct full
+1362-state native-cache/derived-mesh run is queued. Real and derived counts stay
+separate; File/GPU and installation remain unproved. Godzilla's coherent source4
+and four source movies pass review. The bounded Float32 half-centroid packets
+now pass all578 byte samples and48 held rows; actual flags8/order30 native
+parsing and draw/Size gates are next. Mises has six complete ground clips passing
+1266 quarters. Run remains negative in two bounded right-shin rate cases; no
+limit changed or source32 adoption. Mundo's first276 poses pass6900 typed roles;
+its complete980 resource/END pass finished; detailed review is pending. SubZero's full1028 protocol,
+Zangief's full1347, remaining full movies and native passes stay actionable.
+See the current [work log](docs/agent-worklog.md) for receipts and ownership.
 
 ## Characters to build
 

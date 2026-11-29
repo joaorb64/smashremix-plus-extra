@@ -1456,3 +1456,22 @@ scripts/godzilla/forecast_atomic_translation_compensation_v2.py -text whitespace
 
 # Preserve this recorded producer's CRCRLF bytes and its execution hashes.
 scripts/godzilla/forecast_atomic_translation_compensation_v2.py -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve the measured LF native/cache and new byte-study sources.
+docs/drmundo-arrival-complete-resource-END-hold-v1.md text eol=lf
+docs/godzilla-source4-half-centroid-Float32-byte-trial-v1.md text eol=lf
+docs/mises-RUN-rate-pair-study-v1.md text eol=lf
+docs/trex-full1362-native-cache-derived-study-v1.md text eol=lf
+docs/trex-native-cache-derived-full866-proposal-v1.md text eol=lf
+docs/trex-native-point-kernel-study-v1.md text eol=lf
+scripts/drmundo/probe_arrival_resources_complete_v1.py text eol=lf
+scripts/godzilla/audit_atomic_float32_bytes_v1.py text eol=lf
+scripts/godzilla/encode_atomic_float32_trial_v1.py text eol=lf
+scripts/mises/audit_RUN_rate_candidate_v1.py text eol=lf
+scripts/mises/study_RUN_rate_pairs_v1.py text eol=lf
+scripts/trex/point_kernel_f32_v1.py text eol=lf
+scripts/trex/probe_native_cache_derived_full_v1.py text eol=lf
+scripts/trex/probe_native_cache_derived_prefix_v1.py text eol=lf
+scripts/trex/probe_point_kernel_controls_v1.py text eol=lf
+scripts/trex/study_point_kernel_saved_calls_v1.py text eol=lf
+scripts/gyarados/screen_fourth_owner_bounds_v1.py text eol=lf

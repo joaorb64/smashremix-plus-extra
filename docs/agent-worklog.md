@@ -3,9 +3,9 @@
 ## Active rolling checkpoint - November 29, 2026
 
 Continue the rolling TWO-worker pool; do not stop after a pair. Worker1 owns
-Godzilla's bounded compensation/source review plus the disjoint Mises RUN
-local-codec diagnostic preparation. Worker2 owns T. rex's native review and
-bounded exact point-kernel study, plus Mundo's context/full-resource handoff.
+Godzilla's flags8 native-prefix preparation plus the disjoint Mises RUN
+local-codec gap diagnosis. Worker2 owns T. rex's actor/lifecycle/Size planning
+and Mundo's complete resource review. Root runs the full native/cache method.
 No descendants or worker heavy jobs. Root owns all heavy jobs and commits.
 Use the existing lease,2 threads, below-normal priority; queued timeouts include
 waiting. Keep explicit cwd; no new scheduler or dependency installation.
@@ -36,14 +36,14 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   4 joins/50 holds781aa999; whole-owner transport2c834c5d max.000331946.
   All292 source RAWs,4 GIFs/172 decoded frames,8 complete boards reviewed;
   root097aa6ab/worker ec08d83a, two GIFs shown. Source acting only accepted.
-  Actual two12984B packetsed16d567 fail full578 TOTAL2 (c4c636ed,max2.749857).
-  Actual corner0b84686d proves unchanged model grid alone2.070410 at Size2.5.
-  Float32 alone cannot fix this. Six full578 compensation controls23e4c31b
-  are negative; centroid source-F32 fits geometry1.984542 but violatesT.131
-  and own-initial neutral-word guards. Additional half-centroid/reference
-  diagnosis3c4e5d90 is queued; no packet/native/Size/model/156 changes allowed.
-  Current forecast closure94 newly archives five imported shared readers;
-  old89 preparation was cancelled while waiting, before any numeric execution.
+  First16-bit packets fail full578 TOTAL2 (c4c636ed,max2.749857); the exact
+  unchanged model grid alone exceeds2 at Size2.5. The bounded half-centroid
+  Float32 trial preserves all source/Main/model/156/NULL/protected bytes.
+  New25816B GROUND001b5b27/AIRd08bccae flags8/order30 packets now PASS actual
+  full578 byte audit60848436 plus48 post-END holds/10512 input value cases.
+  TOTAL1.984543/motion.203379/support0; original local limits and neutral words
+  pass. Roota41a0e16 verifies97/574 live/archive closure. Native prefix is next;
+  actual alias draw, InitFighter/Size, File/firing/GPU/install remain unproved.
 - T. rex: source43/all1388 returns exactc472c330. Native8a5b305a reproduced
   phase quantization and crossclip NULL constraints. Original Blender NumPy234
   regenerates both old packets exactly; venv differs only2 TX RATE one-ULPs.
@@ -54,23 +54,35 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   FIVEa6748ffa37004B. Native prefix853bdf68 now PASSES10 observations/770
   ordinary updates/774 exact scalar states/15180 genuine point calls, including
   five whole1388 packed+float rows and exact typed/whole-surface returns.
-  No full866 native/lifecycle/File/GPU/install credit. Naive point-loop work
-  projects8.7h; no full budget approved. Worker2 studies exact captured point
-  kernel replay before allowing it to monopolize the shared heavy lease.
+  Exact native point-kernel replay9593965e matches41280 saved calls/123840
+  output words; genuine42 signed-zero controls68803845 also match all126 words.
+  Fresh method prefix1f2e7441 passes138 states/132 actual updates/4278 REAL
+  origin queries/383088 DERIVED mesh vectors, including11 saved whole-geometry
+  anchors. Native caches/scalars/NULL/root and numeric guards pass every frame.
+  Rootfccd9228 and measured budget74f4f7b1 authorize one distinct full1362-state
+  replay (866 unique source states,1360 real updates/42222 real origins and
+  3780912 derived vectors). Launch80e2c81c is queued with4800-second lease cap.
+  Old naive all-mesh MIPS plan remains unrun; no File/GPU/install credit.
 - Mises: ground7 source32 author/readback5a71ff49/source893b8c03 preserves
   old25 Actions/17 packets/current27/staged41. WALK_SLOW341378ba4aa,
-  WALK_MIDDLE3819278b88d, WALK_FAST257 andDASH117 full strict pass (1096 rows).
-  RUN81 completes NEGATIVEb56b91bd: four fractional local-R failures0.5/9.5/
-  10.5/19.5, max.004978; TOTAL1.4301/support/floor/hurt all pass. Raw matrix
-  geodesic/orthogonality witness52/142 ready92c05428 is queued. BRAKE121 and
-  TURN49 remain. No source32 adoption. GroupV4 strict2208 passes/root9b33998c;
-  its2220-frame movies and entry488-frame movies remain actionable/unrun.
+  WALK_MIDDLE3819278b88d, WALK_FAST257, DASH117, BRAKE121 andTURN49 full
+  strict pass (six clips/1266 rows). RUN81 NEGATIVEb56b91bd retains four raw
+  fractional local-R failures. Actual matrix diagnosis8dcae9e confirms real
+  codec error. Four bounded rate-pair gridsfd94de29 are negative in two right
+  shin intervals (.004103/.004076 >.00401); the left two pass. Best pairs are
+  centered, so no blind grid expansion, candidate emission or full81 adoption.
+  Exact source matrices/allowed-rz strips are next. All original bounds remain.
+  GroupV4 strict2208 passes/root9b33998c; its2220-frame movies remain unrun.
+  Entry source/packed488-RAW,8-GIF/16-board exact12-job visual batch is queued
+  (artifact root-complete-visual-batch-v1); first timeout includes lease waiting.
   Presentation heap ledgere7011d69/root6f47007e predicts187936 menu maximum;
-  real all28 runtime reserve is unknown, so no Main heap edit/install approval.
+  real all28 runtime reserve remains unknown; no heap growth or installation.
 - Mundo: context successor2f7c1b7d preserves all51 helper bodies/old archives,
   updates only proven MIPS zero-operand DADDU context. Actual first276 ordinary
   resource poses99603754 pass272 updates/6900 typed roles, maxscalar0,112s.
-  Full gesture/END/Wait/world/entry ownership/visuals remain separate gates.
+  Full980 resource/END/hold successor1e60c6fa (53helpers566inputs) completed
+  exit0 in388.7s; detailed root/worker review is pending. Natural END callback/retained Idle audio, Wait reset,
+  world/Size/entry ownership and full visuals are separate unresolved gates.
 - TagTeam: bounded four-slot preflight source4+compiled10 pass zero skips.
   Actual match File ledger1198cb09 and descriptor-scanV3 complete. Boot-initial
   segment zeros are not reserve; descriptor maximum65264/fourbound261056.
@@ -78,9 +90,15 @@ Shared appender/build outputs are released; future all28 builds use banked96.
   or preload patch. Native cold3 validates Main closures/publication only,
   not initial four-player allocation, retirement, compaction or full RAM reserve.
 - SubZero full1028 resource protocol, Zangief full1347, Achilles native prefix,
-  Gyarados eight alternative trajectories, remaining Mises movies, and Cu/
+  remaining Mises movies, and Cu/
   Dragonite/Rodman full native passes remain actionable. Keep advancing them;
   missing manual acceptance does not stop independent offline work.
+
+Gyarados eight fixed-target trajectories64bdb96f are all negative under world2;
+each has a necessary pair-distance exclusion. Root reviewed all8/archive.
+A read-only bound screen of the existing1088 fourth-owner choices is queued;
+source meshes/UVs/normals/clips/Size stay exact. This cannot establish arbitrary
+33-joint impossibility, normal acceptance or native capacity.
 
 Coordination: artifacts/character-queue-coordination-20261129/current.json.
 Preserve InputDelay SHAa7bf31d8, heavy helper710e3611, locked dependencies,
