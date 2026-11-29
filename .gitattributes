@@ -1125,3 +1125,26 @@ docs/mises-owned-export-process-review.md text eol=lf
 scripts/dragonite/diagnose_lut_bound_transport_v1.py text eol=lf
 docs/dragonite-native-aware-transport-diagnosis-v1.md text eol=lf
 docs/gyarados-actual-neutral-fit-20261129.md text eol=lf
+
+# Actual native diagnostics and fresh authored locomotion successor.
+scripts/dragonite/diagnose_lut_bound_transport_v2.py text eol=lf
+scripts/dragonite/encode_Idle0_translation_diagnostic_v1.py text eol=lf
+scripts/dragonite/probe_encoded_Idle0_translation_native_v1.py text eol=lf
+scripts/dragonite/probe_encoded_Idle0_translation_native_v2.py text eol=lf
+scripts/trex/probe_tail_extremes_native_v1.py text eol=lf
+scripts/trex/probe_tail_extremes_native_v2.py text eol=lf
+scripts/gyarados/source_motion_fit_v2.py text eol=lf
+scripts/gyarados/audit_source_motion_v2.py text eol=lf
+scripts/achilles/ground_study_data_v2.py text eol=lf
+scripts/achilles/ground_study_scene_v3.py text eol=lf
+scripts/achilles/author_ground_study_v3.py text eol=lf
+scripts/achilles/audit_ground_study_v3.py text eol=lf
+scripts/achilles/render_ground_study_source_v2.py text eol=lf
+scripts/achilles/preview_ground_study_packed_v2.py text eol=lf
+scripts/achilles/encode_ground_study_v2.py text eol=lf
+docs/dragonite-native-aware-transport-schema-v2.md text eol=lf
+docs/dragonite-encoded-Idle0-translation-first-row-v1.md text eol=lf
+docs/gyarados-actual-neutral-source-motion-transition-v2.md text eol=lf
+docs/trex-native-tail-opposite-extremes-v1.md text eol=lf
+docs/achilles-ground-refinement-v2.md text eol=lf
+docs/rolling-native-animation-checkpoint-20261129.md text eol=lf

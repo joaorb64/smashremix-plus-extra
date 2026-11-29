@@ -1,5 +1,47 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 07:42 UTC
+
+Exactly worker1 Gyarados copy-integrity delta witness and worker2 Achilles
+supported-stride refinement are active. Root owns heavy/commits. Full Rodman
+V15 native1690 is RUNNING: root-full1690-v15-job-v1, PID30944 started07:40:05 UTC,
+ready6c88b543/137helpers381inputs/7200s. Check UTC+argv/lease, never stale PID.
+No second heavy job until it closes. Project64 PID41272 remains untouched.
+
+- Dragonite separate constant Idle0 encoding PASS6.9s:5202c710,1168B packetd77d,
+  root490ccf73. Actual first-row native PASS16.1s:c737e177/root415b005f,
+  785+785 points/24 bases/1666 entries, scalar0/TOTAL1.525224/motion1.002269,
+  floor-.131385/sole.131385. Real descriptor9 Clear1. Source/Main1188/profile/
+  pixels/old packets exact. Constant96 is NOT source motion after0; native9/
+  full578 remainNone. Read-only forecast578 ready55fe5299 (127/1217), UNRUN.
+- T actual finite2x866 diagnosis2598207f completed3.3s. Actual native Idle30/90
+  V2 completed66.0s:0149e817/root03d324da.360 actual updates/20 queries; packed
+  2.477650/2.449060, float2.480430/2.444019 remain world2 negative, primary
+  point parity0. V1 failed1.5s before native due unit-label guard; V2 explicitly
+  preserves WORLD100 height variant and actual1091.622990 world/source ratio,
+  same immutable profile/maths. No source/grid/packet/Size/model changes.
+- A ground7 complete encoder1701de00:1340RAW/1324decoded/28GIF/96 boards.
+  All96 viewed by worker64e52c85; root key run/dash panels confirm readability
+  FAIL. Preserve rejected51/50/current86. Worker prepares new source44-based51
+  candidate with measured stride/support and explicit body pelvis pose; native
+  root/TopN/TransN/physics and all numeric bounds stay exact.
+- Cu timing2 complete8GIF/648RAW+648decoded/all16 boards personally viewed by
+  root:b78943da. Source/packed continuity pass; upright arm-only action needs
+  whole-body pose refinement before binding. Current42/source27 remains exact;
+  source31/72+88 timing stays unbound, no new native/gameplay acceptance.
+- Gya original-motion author FAILED4.6s at source-copy geometry/rig integrity
+  guard before save. root-original-motion-author-job-v1 and fresh source-v1
+  retained; no actual motion positive. Worker prepares an exact copy-delta
+  witness, without waiving the guard or assuming names are the cause. Neutral
+  6a8/RGB remain their separate earlier passing scope.
+- Rodman full ready6c88; held productionV4 ready42bae315 (24 files/246 closure/
+  379inputs) remains unadopted. After actualfull, new captured75/import/process/
+  install/repeat/public gates remain. Z current full304 readyf50f7e17 verified
+  exact214helpers108inputs by reconciliationebe001c0; source43/current package
+  stays exact, full playback/contact pending. M fullcontacta6cdf still pending.
+
+See docs/rolling-native-animation-checkpoint-20261129.md for exact scope notes.
+
 ## Active rolling checkpoint - 2026-11-29 07:15 UTC
 
 Exactly worker1 Dragonite schema repair and worker2 Rodman held production V15
