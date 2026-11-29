@@ -1212,3 +1212,22 @@ docs/stadium-preferred-source-contract-20261129.md text eol=lf
 # Source-acquisition and Mises entry feasibility research, no runtime adoption.
 docs/mechagodzilla-source-acquisition-v2.md text eol=lf
 docs/mises-entry-native-transport-feasibility-v1.md text eol=lf
+
+# Frozen Achilles air and Zangief ground source studies; execution pending.
+scripts/achilles/inventory_air_reference_v3.py text eol=lf
+scripts/achilles/air_study_data_v1.py text eol=lf
+scripts/achilles/air_study_scene_v1.py text eol=lf
+scripts/achilles/author_air_study_v1.py text eol=lf
+scripts/achilles/audit_air_study_v1.py text eol=lf
+scripts/achilles/render_air_study_source_v1.py text eol=lf
+scripts/achilles/preview_air_study_packed_v1.py text eol=lf
+scripts/achilles/encode_air_study_v1.py text eol=lf
+docs/achilles-air-source-study-v1.md text eol=lf
+scripts/zangief/ground_motion_data_v1.py text eol=lf
+scripts/zangief/ground_motion_scene_v1.py text eol=lf
+scripts/zangief/author_ground_motion_v1.py text eol=lf
+scripts/zangief/audit_ground_motion_v1.py text eol=lf
+scripts/zangief/render_ground_motion_source_v1.py text eol=lf
+scripts/zangief/render_ground_motion_packed_v1.py text eol=lf whitespace=-blank-at-eof
+scripts/zangief/encode_ground_motion_v1.py text eol=lf
+docs/zangief-ground-motion-study-v1.md text eol=lf

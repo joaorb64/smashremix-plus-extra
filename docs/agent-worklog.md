@@ -1,5 +1,44 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 09:57 UTC
+
+R fullV15 hit its declared7200s limit during source_hand_Size_and_own11.
+Completed1252, remaining438 unproved. Root closed-tree/timeout review349754a8
+is in root-full1690-v15-job-v1; all137/381 remain exact, no lease/owned process
+left. No75 install or full-positive. V7 remains held; after short source jobs,
+run a fresh same-helper1690 with a longer bounded outer timeout/fresh output.
+No partial-row union. This is the test timeout, not the app routing error.
+
+- A ground refinement actual author89462ca1/source4f202d27 passes256.8s,
+  old44/43/current86 exact, root1d0b07f5. Actual strict570cdf94 passes112.2s:
+  all1319/14joins/6695vertices/11boxes; TOTAL1.962184,motion1.330753,
+  rigid.00030672,hurt1.135679,stance1.24017,floor-1.26002 under unchanged
+  bounds, root9e81d1aa. Full sourcefront335 passes104.1s; source-side335 is
+  sole heavy job at root-ground7-refined-source-side-job-v2 (09:54:34 UTC).
+  Full packed670 and encoder28GIF/96boards/visual review remain pending.
+- Cu supported-body author423fdba2/source56f3530e passes27.5s, old27/16/
+  current42 exact, root158412a6. Actual strictb8354092 fails23.5s at compact20:
+  spearvertex40/hand.R TOTAL2.045277>2, motion1.639273,rigid.0001093.
+  Only80 quarters/880hurt rows/onejoin completed. Rootnegative28d7b4a6 keeps
+  all limits/body/source/reference bytes; no full642/movie/native positive.
+  Worker2 now owns a concrete codec/rest/interpolation diagnosis, not a timing
+  repeat or body-motion deletion. Old passing timing2 remains separate.
+- A air-readya34a006b preserves52helpers1727input records (1641physical;
+  explicit86 aliases), source44/43/current86 and ground39/1705. Nine missing
+  ordinary resources, source53/52packet study, strict845/24joins and872RAW/
+  36movies prepared only. Own processed-File/static observer V3 fixes only
+  proven observer mistakes; V1/V2 negatives preserved. Actual XRotN, squat
+  Size-hook clocks and heavy.5 playback remain native gates.
+- Z ground-ready925596a8 preserves37helpers87inputs/current43/source23,
+  adds seven source30 unbound motions, strict1347/14817hurt/14joins and1368RAW/
+  28movies/56boards, all actual positivesNone. Root static checkpoint verifies
+  every current/archive helper/input and the17 new A/Z helper/doc files at
+  artifacts/root-air-ground-helper-checkpoint-review-20261129/review.json.
+
+Exactly worker1 Z source23-based missing air study and worker2 Cu failed-body
+codec diagnosis are active after immediate refill. Root owns all heavy jobs.
+Current matched packages, canonical InputDelay and user emulator stay intact.
+
 ## Active rolling checkpoint - 2026-11-29 09:34 UTC
 
 Rodman fullV15 is still sole heavy job, now1252 completed rows: the full482
