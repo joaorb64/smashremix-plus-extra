@@ -45,3 +45,22 @@ The female source has different UVs and its own recovery/view/fit chain. Male
 RGB/ST/material or motion evidence cannot authorize it. Original normal/shiny
 pixels stay intact; Mega is separate and unrequested. No helper, source,
 package, shared appender or launcher was added by this audit.
+
+A later read-only recheck preserves the original report and records the same
+six current/archive maps at
+`artifacts/gyarados/first-functional-chain-recheck-20261129/chain-audit.json`,
+SHA256 `772a8a490650c883d2a1107fc0ceaedce681ab3bb598bc099ae4ebaa4ba38285`.
+All first-fit/RGBV2/motion/female outputs remain absent. The existing root
+commands are still the next work; no helper or bridge change is required.
+
+The already-frozen source-motion author is also independently runnable through
+the existing sole helper with a900-second limit, using `original-motion-ready-v1`
+job0. It opens the actual recovered male source, appends four Actions only on
+separate soft62/rigid33 copies, keys hemisphere-continuous quaternions at60Hz,
+and retains the original unanimated references and both palettes. Actual
+author proof must precede the642-quarter audit; actual fit/review is additionally
+required for its optional scaled comparison. This source-only branch supplies
+no native animation File, decoded playback, male-to-female UV substitution or
+first functional-package acceptance. An emitted-motion contract should follow
+actual model/constructor/LUT-bind evidence, so a continuous analytic fit is
+never silently reused as a measured native bind.

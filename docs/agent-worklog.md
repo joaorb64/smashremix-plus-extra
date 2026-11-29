@@ -1,5 +1,43 @@
 # Character work log
 
+## Active rolling checkpoint - 2026-11-29 07:12 UTC
+
+Exactly worker1 Gyarados existing functional-chain/source boundary review and
+worker2 Rodman endpoint V15 remain active. Root owns commits and the single heavy
+lease. Achilles packed ground7 preview is running under owned PID40208, started
+06:56:55 UTC; identify by argv and creation time, never stale PID alone. Last
+observation 641/670 packed frames. Public/shared output jobs remain serialized;
+Project64 PID41272 is untouched. Detached jobs and frozen receipts preserve
+recovery; the Codex routing retry timeout cause is not confirmed or repaired.
+
+- Rodman actual V14 pending-Jab1 target passed:6bff9bad/root6ced455c. It proves
+  real Idle0 followed by a fresh-A same-tick native Jab1 initializer/A0C return
+  and the compiled owned callback tuple. V15 readiness950d2546 freezes137 helpers
+  and373 inputs; all476 unique input/body/end row IDs remain48/392/36. Root
+  prepared actual fresh entry launch at root-entry-v15-job-v1; entry/243/full1690
+  remain unrun for V15. Old failed V11/V12/V13 evidence stays negative.
+- Cu timing2 actual strict642 passed a2b02f30. Root verified642 quarters,
+  7062 hurt rows/four joins, old29 Actions/18 reference packets/current42 exact.
+  Actual-source31/author/strict-pinned movies readiness77d05355 at
+  root-shield-timing2-movies-ready-v1 freezes44 helpers/65 inputs. Eight full
+  source/packed movies and all visual review remain unrun; no gameplay choice.
+- Mises actual builder6/export6 passed2a5d154b/3c3c68db; rootab717132 reviews
+  retained real process handles and unrelated sentinel preservation. Export
+  harness V1 NameError is retained; V3 adds only missing Path in isolated AST
+  namespace, candidate4d847ab5 unchanged. Three inert named export modules are
+  saved; public builder/wrapper/authority remain held, timing/production pins
+  unset. Full fresh constructed-contact V2 readya6cdf31f remains unrun.
+- Dragonite actual high9 V4 completed negative with real leg-cache failure.
+  Paired8/9 witnessc1b6f651 proves descriptor9 executes real ClearAnimLocks and
+  removes the catastrophic leg cache error, but tail/leg still exceed world2.
+  Descriptor9 is unadopted; no low/full/budget advance. Saved analysis40ba7235
+  isolates analytic-bind versus actual-LUT-bind reference and primary LUT error.
+  Worker1 prepared bounded122/1206 diagnostic6c1abcd9, unrun; no source/model/
+  packet/tolerance edits. Gyarados chain recheck772a8a49 verifies six existing
+  freezes; all actual fit/RGB/source-motion/model positives remain unset.
+
+Previous checkpoint details below remain historical evidence.
+
 ## Active rolling checkpoint - 2026-11-29 06:28 UTC
 
 Continue the rolling pool; exactly worker1 Dragonite native9 triage and worker2
