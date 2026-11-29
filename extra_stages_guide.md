@@ -21,14 +21,15 @@ MyStage/
 
 ```yaml
 offsets:
-  header:     ["0098", "0014"]
-  stage:      ["52E4", "3FFFC"]
+  header: ["0098", "0014"]
+  stage: ["52E4", "3FFFC"]
   background: ["269D0", "3FFFC"]
 
 name: "My Stage"
-series: MARIO                 # series logo constant, or the folder name
-                             # if series_logo.png is present
-hazard_type: "HAZARDS"       # NONE | HAZARDS | MOVEMENT | BOTH
+series:
+  MARIO # series logo constant, or the folder name
+  # if series_logo.png is present
+hazard_type: "HAZARDS" # NONE | HAZARDS | MOVEMENT | BOTH
 mushroom_kingdom_camera: true
 
 music:
@@ -42,17 +43,18 @@ spawn_locations:
   neutral: { p1: [-2500, 0], p2: [2500, 0], p3: [1000, 0], p4: [-1000, 0] }
 
 # --- MPGroundData (header.bin) - any subset; patched in place ---
-blast_zones:   { top: 5700, bottom: -1500, left: -6000, right: 6000 }
+blast_zones: { top: 5700, bottom: -1500, left: -6000, right: 6000 }
 camera_bounds: { top: 3900, bottom: -1500, left: -4200, right: 4200 }
-light_angle:   [80, 25]                 # [pitch deg, yaw deg]
-magnifying_glass_color: "#88CCFF"       # #RRGGBB or [r,g,b] - tints the far-player
-                                        # zoom lens + death colour-anim.
-                                        # Overwritten in Training Mode.
+light_angle: [80, 25] # [pitch deg, yaw deg]
+magnifying_glass_color:
+  "#88CCFF" # #RRGGBB or [r,g,b] - tints the far-player
+  # zoom lens + death colour-anim.
+  # Overwritten in Training Mode.
 
 # --- rebirth (revival) platform - the kind-0x20 map object in stage.bin ---
-rebirth: [0, 2800]                      # [x, y]; the stage must already
-                                        # have one (add in GE)
-
+rebirth:
+  [0, 2800] # [x, y]; the stage must already
+  # have one (add in GE)
 # --- map collision - see the "collision:" section below ---
 ```
 
@@ -73,13 +75,13 @@ function (replacing the default clone function). It must define a
 `scope setup:` that returns via `jr ra`. See `extra_stages/BattleHarbor` for
 a minimal example.
 
-## files:  (imported bin files, like a character's `files:`)
+## files: (imported bin files, like a character's `files:`)
 
 ```yaml
 files:
   - [extra_model, "022C", "3FFFC", { footer: extra_model_hitbox }]
-  - [extra_model_hitbox, "3FFFC", "0040"]     # the ITAttributes footer .bin
-  - [misc]                                     # offsets default to "3FFFC"
+  - [extra_model_hitbox, "3FFFC", "0040"] # the ITAttributes footer .bin
+  - [misc] # offsets default to "3FFFC"
 ```
 
 `[name, tableOffset, resourceOffset, {opts}]`. Each `<name>.bin` in the stage
@@ -106,18 +108,18 @@ FILES.<NAME>.sprite0, sprite1, ..  the sprite image data (the skin variants)
 ```
 
 `{ footer: <name> }` names the `<name>_hitbox.bin` whose ITAttributes footer
-points into this model - needed for the mobjsub / sprites / sprite* offsets.
+points into this model - needed for the mobjsub / sprites / sprite\* offsets.
 
 Load a file at runtime with `Render.load_file_` (a0 = FILES.<NAME>.id, a1 = the
 `.ptr` slot); reference it from `header_reqlist.txt` with `${<NAME>}` to load it
 with the stage.
 
-## sounds:  (imported sound effects / FGM, like a character's `sounds:`)
+## sounds: (imported sound effects / FGM, like a character's `sounds:`)
 
 ```yaml
 sounds:
   custom_sfx: {}
-  custom_sfx2: { sample_rate: 32000, fgm_type: VOICE, reverb: 0, length: -1 }
+  custom_sfx2: { sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1 }
 ```
 
 Each key maps to `sounds/<key>.aifc` in the stage folder - or to
@@ -135,7 +137,7 @@ Play it with `li a0, FGM.CUSTOM_SFX` then `jal FGM.play_` (register-safe) - set
 a0 BEFORE the jal, `li` is a two-instruction load and would split across the
 delay slot. Stage sound ids continue the sequence after all character sounds.
 
-## collision:  (rewrite stage.bin's map-collision from YAML)
+## collision: (rewrite stage.bin's map-collision from YAML)
 
 A flat list, one entry per collision line. The appender rebuilds the 4
 `MPGeometryData` arrays, appends them to stage.bin and repoints the (self-
@@ -145,10 +147,10 @@ GoldEditor made.
 
 ```yaml
 collision:
-  - {group: 1, floor: [-2100,1807, 2100,1807], flags: [drop_through]}
-  - {group: 2, floor: [-7500,1807, -2100,1807]}
-  - {group: 2, rwall: [-2100,-120, -2100,1807], flags: [ledge]}
-  - {group: 6, floor: [2100,1807, 2700,1807, 7500,1807]}   # polyline: just add points
+  - { group: 1, floor: [-2100, 1807, 2100, 1807], flags: [drop_through] }
+  - { group: 2, floor: [-7500, 1807, -2100, 1807] }
+  - { group: 2, rwall: [-2100, -120, -2100, 1807], flags: [ledge] }
+  - { group: 6, floor: [2100, 1807, 2700, 1807, 7500, 1807] } # polyline: just add points
 ```
 
 Each entry: `group:` (yakumono id, toggled from hazards.asm) + exactly one of

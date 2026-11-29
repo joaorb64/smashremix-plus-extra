@@ -14,4 +14,4 @@ sounds:
   # se_common_freeze from Smash Ultimate: freezing, hits while frozen and the ice breaking
   ice_hit:
     fgm_type: VOICE
-    sample_rate: 32000
+    sample_rate: 16000
