@@ -740,3 +740,10 @@ docs/dragonite-neutral-native-bind-x2.md text eol=lf
 # Preserve actual-native x2 preview preparation bytes.
 scripts/dragonite/preview_native_bind_x2_v1.py text eol=lf
 docs/dragonite-x2-preview-and-motion-handoff.md text eol=lf
+
+# Preserve strict native snapshot V2 observers without changing native state.
+scripts/dragonite/native_snapshot_json_v2.py text eol=lf
+scripts/dragonite/diagnose_native_bind_v2.py text eol=lf
+scripts/dragonite/probe_native_bind_x2_v2.py text eol=lf
+scripts/dragonite/preview_native_bind_x2_v2.py text eol=lf
+docs/dragonite-native-snapshot-observers-v2.md text eol=lf
