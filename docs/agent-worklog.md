@@ -2,52 +2,58 @@
 
 ## Active rolling checkpoint - November 29, 2026
 
-Shared CSS window released after immutableaf8f5330/CRC3571196A-E85FC748
-and42 matched tests (28CSS/source +14TagTeam, zero skipped TT controls).
-Candidate includes Gengar90 and is not promoted/launched while save fix is
-pending. Root resumed serialized offline work: T scalar prefix and full
-byte-reference now pass; Godzilla AIR-side source render is active.
-Worker1 owns banked96KiB SRAM/Boot/header implementation for identified
-EverDrive-64 PRO. Worker2 owns Mundo source61 resource prefix preparation.
+Keep the rolling two-worker pool active; do not stop after a pair. Worker1 owns
+Godzilla's actual Main/156-packet ABI and new breath codec preparation. Worker2
+owns T. rex's measured finite-return normalization preparation. Neither starts
+heavy work or edits another character. Root owns commits and the sole existing
+heavy lease. Mises ground7/source32 authoring is active; Godzilla coherent
+GROUND-front source movie is queued through the same helper. No new scheduler.
 
-Root continues the rolling two-worker pool. Worker1 owns the TagTeam-only
-source/test handoff, then a read-only CSS story/simultaneous-player review.
-Worker2 finished the private T. rex independent Float32 byte reader and
-now owns SubZero quiet27 full resource-gesture/END/hold preparation. Neither
-worker starts heavy jobs or edits shared CSS. Root owns commits and serialized
-character jobs. The separate stability coordinator owns shared CSS runtime,
-generator/tests and the next shared build window for new story/1P and
-simultaneous extra/original preview crashes. Its earlier Training-exit and
-P1 Zangief/Z-cycle fixes have scoped user acceptance; the new reports remain
-open. No character appender/build is running. The user controls the emulator.
+Shared stability checkpoints a7c4fc9 and98b769e are committed. Immutable
+artifacts/full-roster-stability-20261129-r2/EXTRA28-SRAM96.z64 (d602190fa083)
+passes all59 matched CSS/native File/TagTeam/SRAM controls, including story
+resources for every concrete fighter. Legacy32 parity is exact; all5160 package
+inputs are preserved and Gengar's opponent-upward90 is included. Build/package
+outputs are released. Preserve isolated Project64 Dev6807 PID11308, Interpreter
+with32-bit CPU. Title/attract render and actual40980-byte separate save reload
+with F8/layout identity and bank1 data are verified. Its recompiler fault also
+reproduces on the prior ROM; installed Project643 cannot write upper SRAM banks.
+Manual story/simultaneous-player/TagTeam/gameplay and EverDrive PRO trials remain
+pending. Do not touch the open emulator or old saves.
 
-- Gengar: opponent-upward90 encoded. Exact96-byte payload SHA5aa406e5,
-  four angle halfwords/eight changed bytes; only DSPG/DSPA receipt hashes
-  refreshed, all other507 physical package files exact. Focused12 and all149
-  tests pass. Locked scoped build prepared but waits for stable CSS window;
-  no new ROM or live upward-launch claim.
-- TagTeam: tracked override39fde489 protects four match slots before teardown.
-  Source4 passes after a test-only regex correction, readiness2f7043b0.
-  Compiled10 all SKIPPED without fresh ROM/symbols; no compiled pass claimed.
-  Heap4C000 capacity/dependency closure and full live lifecycle remain pending.
-- T. rex: actual original-peer arithmetic witness3f2d3dfc passes2461 native
-  arithmetic steps; rootc576a151 accepts private reader preparation only.
-  Native LINEAR, independent byte parsing, new prefix/full866/END/return are
-  separate pending gates. All shared readers/packets/source remain exact.
-- Godzilla: actual full578 source audite5103879 passes original bounds;
-  roota0b5253b. Source movies now rendering. First relative-output attempt
-  stopped after one frame; a named absolute-path argv successor preserves
-  helper/math and uses fresh output. Existing28 mapping still unqualified.
-- Zangief: actual exact channel restore control747b6c74 passes. Full1347
-  paired source/packed study is ready at ground-clearance-full-ready-v7,
-  readinessa48c3f17/root77aa18cb;57 unchanged helpers167 inputs. Still UNRUN.
-- Other actionable queue remains in prior entries and both priority lists;
-  keep Mises menu/entry movies, ground pass, native prefixes, SubZero/Mundo
-  movies and Cu/Dragonite/Rodman full native passes moving after current jobs.
+- Gengar: exact96-byte Lick SHA5aa406e5, angle90;12 focused/all149 tests pass.
+  Included in the immutable fresh all28 capture; manual victim trajectory pending.
+- TagTeam: override39fde489 source4+compiled10 pass with matching fresh ROM,
+  zero skips. Four4C000 heap capacity remains unqualified. Actual full match
+  dependency ledgerV2 readiness05f051c7 is prepared, not yet executed.
+- Godzilla: append-only coherent source4 author01feb16a/scene7926bae3;
+  actual strict781aa999 passes578 rows,4 joins,50 holds, fixed feet/root.
+  Root97c71c09. Whole-owner transport2c834c5d/archivee4879e1b passes all578;
+  max world error.000331946, no failed rows/counterexamples, rootd7daa2e0.
+  Actual156 packets have11 real flag/order classes; no assumed32-entry header.
+  New packet/native/firing/GPU work is still separate. Source4 movies underway.
+- T. rex: private Float32 reader passes9 native rows/26100 real point queries
+  (ab19b03e/rootfd8ccf28). Source-return witnessc472c330 confirms all43 source
+  channels/all1388 evaluated vertices return bit-exactly. Actual finite native
+  END8a5b305a passes10 observations/770 updates/1360 queries and all80 native
+  Sin/Cos trace comparisons. Both peers retain.1876966-world right-rotor return
+  error from actual phase-bin quantization; no reader/source-curve fix indicated.
+  A separate cross-clip game32 local XYZ mismatch remains recorded. Source/old
+  packets are unchanged; bounded reproducible export normalization is next.
+- Mises: all4 groupV4 source/packed strict studies now pass2208 rows,8 joins,
+  50 holds (root9b33998c). Full2220-frame group movies readiness177d454e is
+  unrun. Actual animation allocation ledger e7011d69 identifies FTData+74/native
+  scan authority and187936-byte prospective menu maximum; real8MiB fit unknown.
+  Ground7/source32 is now authoring independently of presentation33 merge.
+- SubZero: actual quiet27 timing/directWait9a7937bd passes148 poses/3848 roles;
+  full1028 resource protocol is ready6c33e4f3 with measured2740s cap, unrun.
+- Zangief full1347, Mundo entrance prefix, Achilles native prefix, Gyarados
+  eight trajectory alternatives, Mises entry/group movies, and Cu/Dragonite/
+  Rodman complete native passes remain actionable. Continue serially.
 
 Coordination snapshot: artifacts/character-queue-coordination-20261129/current.json.
-Existing shared resource helper and InputDelay stay exact. Preserve unrelated
-scripts/mises/assemble_previews.py and all untracked experiments/backups.
+Preserve InputDelay SHAa7bf31d8, existing heavy helper, locked dependencies,
+unrelated scripts/mises/assemble_previews.py, experiments and backup checkouts.
 
 Worklog repair: exponential pre-existing mojibake inflated this file to
 63,769,880 bytes. Exact original is preserved locally under

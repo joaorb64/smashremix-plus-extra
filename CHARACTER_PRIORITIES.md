@@ -48,8 +48,9 @@ turning every suggestion into a fixed specification.
   correction is encoded, preserving Gengar's own momentum/jumps, damage12,
   base40, growth80 and the existing hit window. Exactly eight payload bytes
   and two receipt hashes change; all12 focused decoder/native-callback checks
-  and all149 current Gengar tests pass. Fresh scoped ROM verification and
-  manual feel remain pending. See the active work log for the current build.
+  and all149 current Gengar tests pass. The fresh all28 stability ROM includes
+  this change and passes59 matched controls; manual launch feel remains pending.
+  See the active work log for the immutable build and emulator profile.
 - [ ] **Make movement more fluid.** The kite-like, ghost-like changes helped,
   but Gengar still feels solid, blocky, and stiff. Investigate jump posing and
   leg bend/movement, turning and swiveling, direction changes, and transitions
