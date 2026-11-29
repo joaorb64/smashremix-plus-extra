@@ -882,3 +882,13 @@ scripts/dragonite/source_bind_transport_x2_v2.py text eol=lf
 scripts/dragonite/export_source_bind_motion_x2_v2.py text eol=lf
 scripts/dragonite/render_source_bind_motion_x2_v2.py text eol=lf
 scripts/dragonite/encode_source_bind_motion_x2_v2.py text eol=lf
+
+# Frozen real motion-tag contact and complete41 production successors.
+scripts/mises/constructed_normal_contacts.py text eol=lf
+scripts/mises/probe_normals_contacts_v8.py text eol=lf
+scripts/mises/normal41_checks_v4.py text eol=lf
+scripts/mises/normal41_smoke_v4.py text eol=lf
+scripts/mises/normal41_tests_v4.py text eol=lf
+scripts/mises/normal41_receipts_v7.py text eol=lf whitespace=-blank-at-eof
+scripts/mises/install_normal_stage_v5.py text eol=lf
+docs/mises-constructed-production41.md text eol=lf
