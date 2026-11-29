@@ -1,6 +1,6 @@
 # Character work log
 
-## Active rolling handoff — November29,00:46UTC
+## Active rolling handoff - 2026-11-29,01:13UTC
 
 Keep this run going through successive passes. Exactly two workers; root owns
 shared edits, commits and the single heavy lease. Refill immediately. No new
@@ -45,6 +45,12 @@ Check the real process tree before the next heavy job; never kill other chats.
 
 ## Next heavy jobs and concrete gates
 
+After Cu closes, verify its full owned process tree/lease before the next job.
+Rodman75 source export is independently ready. Dragonite native24 V1 is HELD
+for the read-only observer correction below; use only reviewed V2 successors.
+Short source/native jobs can proceed while corrected Mises lifecycle work is
+prepared. Never launch the old Mises112 contact job from its earlier ready flag.
+
 1. Finish/review Cu fresh35. Preserve actual timeout/descendant evidence if it
    fails; no qualification by partial results. Show current animation previews.
 2. **Mises old full contact is HELD**, despite ready112helpers58inputs/66079d99:
@@ -59,7 +65,9 @@ Check the real process tree before the next heavy job; never kill other chats.
    Full42 startups/480 samples/168 surfaces/126 own11 victims is unrun. Old
    V3 receipt validator e1a447ca/review doc remain historical preparation;
    ready36d0143d preserves114/174. Three proposed contract/installer/support
-   copies remain ignored/unapplied, all5pinsNone. Do not run old112 or adopt
+   copies remain ignored/unapplied, all5pinsNone. Olde1/36d/proposed3 copies need
+   new corrected-lifecycle producer/receipt/contract review, not just new pins.
+   Do not run old112 or adopt
    old V3 proofs as corrected-lifecycle authority. After actual fresh corrected
    input/contact review, adopt explicit transition/pin preinstall contact; guarded41
    install/full27 backup, direct canonical-only repeat, actual5pins and fresh
@@ -78,9 +86,20 @@ Check the real process tree before the next heavy job; never kill other chats.
    bit-exact to native4096-angle/1024-table Float32 math including locked ankles.
    Continuous Float32 alone does not reproduce failure. Native-bind inverse
    regrid at oldSize2.5 still fails2.012541. New witnessreadycf4dfa8b/68helpers
-   206inputs/root392ea03c is ready for one actual ctor/24-owner direct points;
-   no native execution yet. Worker2 prepares separate x2units/Size1.25 neutral
-   candidate preserving worlddimensions/source/pixels/cache; all578 stillpending.
+   206inputs/root392ea03c was prepared for one actual ctor/24-owner direct points.
+   **HOLD old77a native observer:** native C.snapshot/P.graph has integer node
+   keys, saved JSON has string keys; old native witness/audit/renderer would
+   reject identical snapshots. Worker2 prepares narrowly versioned V2 read-only
+   serialization observers, preserving all old68/70/71 and all native state/
+   scalar/point/word guards. Review those before any native24 launch.
+   Separate x2units/Size1.25 prep d3026573/70helpers210inputs/rootbfc6f330
+   is committed254def6; math-only1.008925, no candidate emitted. Native eight
+   views c29bd7fa/71helpers220inputs/rootded00b3e committed681bb80 use real
+   native point queries and original4PNG/camera guards; no renderer ran.
+   Before x2 emission, apply reviewed explicit writer successor metadata diff
+   6c5901c3: JAT attributes from actual loaded candidate, not old fit texture
+   entries. All old373 bytes preserved. Full578 source/export/LUT-player/movie
+   bridge is being prepared with allneutral/root8 pinsNone; no source save.
 4. Rodman worker75 prep -> actual source/export20/native crouch clocks0/1,
    contacts and complete matched preservation -> install/repeat/fresh production.
    Old69 tests unrun and cannot substitute source29 acceptance.
