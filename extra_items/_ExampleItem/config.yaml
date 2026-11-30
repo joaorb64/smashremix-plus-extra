@@ -1,0 +1,54 @@
+# ExampleItem (extra item). _ExampleItem is the template for new items: the build
+# skips it, copy it with scripts/new_from_template.py (see extra_items_guide.md).
+
+# Name on the Item Switch screen and in Training mode (rendered with the game's fonts).
+name: "Example Item"
+# training_name: "Example\nItem"    # optional: Training menu text / where to split it
+
+# Spawn weight on every stage (Remix's own items use 5).
+rate: 5
+
+# Model + ITAttributes. example_item.bin is a placeholder flat sprite (ExampleItem.asm
+# BILLBOARD = 1; a 3D model needs BILLBOARD 0). Edit it in Blender with
+# appender/scripts/ssb64_model (export this folder's "example_item", edit, import).
+files:
+  - [example_item, "08F4", "3FFFC"]
+  - [example_item_hitbox, "3FFFC", "0000"]
+
+# Sounds: WAVs in sounds/, played with FGM.<NAME>, e.g.:
+# sounds:
+#   example_item_break: { sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1 }
+
+# ITAttributes footer values, written into the build copy of the file.
+# Anything left out keeps what's in the file. All fields:
+# appender/smashremix_extra/item/attributes.py
+attributes:
+  file: example_item_hitbox
+  offset: 0x0
+  weight: light               # light | heavy
+  type: throw                 # melee | shoot | throw | collision | other
+  attack_count: 1             # hitboxes while thrown
+  priority: 1
+  can_setoff: true            # clanks with attacks
+  damage: 8                   # thrown hit (SSB64 adds 0.1x the thrown speed)
+  angle: 361
+  knockback_scale: 100
+  knockback_base: 20
+  knockback_weight: 0
+  size: 200                   # hitbox diameter
+  hit_sfx: 40
+  can_reflect: true
+  can_shield: true
+  can_hop: true
+  drop_sfx: 57
+  throw_sfx: 57
+  smash_sfx: 57
+  vel_scale: 100              # thrown velocity %
+  spin_speed: 100
+  map_coll: { top: 80, center: 0, bottom: -50, width: 100 }
+
+# Optional: your own name images instead of the generated ones
+# name_images:
+#   item_switch: item_switch.png
+#   training: training.png
+#   training_hud: training_hud.png

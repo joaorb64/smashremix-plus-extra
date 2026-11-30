@@ -14,6 +14,55 @@ then 15 custom items per page (Remix's 13 first, then the extra items), and R cy
 the pages. The cap comes from the enabled bits: 12 free bits in the vanilla item bitmask plus
 32 in Remix's extended one make 44 custom items, and Remix uses 13 of them.
 
+## Making a new item
+
+The appender ships a working template, `extra_items/_ExampleItem/`: a throwable item that
+falls, lands, can be picked up, hits when thrown, bounces off fighters and shields, can be
+reflected and breaks after 3 hits. Its model is a placeholder sprite. The build skips folders
+that start with `_`, so it isn't in the game until you copy it:
+
+```
+python3 appender/scripts/new_from_template.py appender/extra_items/_ExampleItem extra_items/MyItem
+```
+
+That copies the folder and renames `ExampleItem` / `example_item` / `EXAMPLE_ITEM` /
+`Example Item` to `MyItem` / `my_item` / `MY_ITEM` / `My Item` in file names and text files
+(scope, `FILES.MY_ITEM`, reqlist, display name). Use a CamelCase name: it becomes the asm
+scope (`Item.MyItem`) and has to be unique among items. Then:
+
+1. **Build and try it.** It's ON by default, with spawn rate `rate:` on every stage. Training
+   mode's item menu spawns it on demand.
+2. **Name**: `name:` in config.yaml (and `training_name:` if the Training menu needs two
+   lines). The name images are rendered at build time (see [config.yaml](#configyaml)).
+3. **Model**: edit it in Blender with `appender/scripts/ssb64_model`
+   (see its README, "Items and projectiles"):
+   ```
+   python3 appender/scripts/ssb64_model/ssb64_model.py export extra_items/MyItem my_item OUT_DIR
+   # edit OUT_DIR/model.blend
+   python3 appender/scripts/ssb64_model/ssb64_model.py import OUT_DIR
+   ```
+   The import prints the model's chain head: copy it into the first `files:` entry
+   (`[my_item, "<head>", "3FFFC"]`). A 3D model (not a camera-facing sprite) needs
+   `BILLBOARD` 0 in the asm. To start from another model, export any extra item folder, or
+   a vanilla item from a ROM (`export ROM.z64 HAMMER OUT_DIR`), and import it with `--out`
+   into your folder (then rename the files to `my_item.bin` / `my_item_hitbox.bin`).
+   The ECB (map collision box) is edited in Blender too, or with `map_coll:`.
+4. **Hitbox and physics**: `attributes:` (damage, knockback, size, weight, `type`, sounds,
+   throw speed...). Every field: `smashremix_extra/item/attributes.py`.
+5. **Behaviour**: `MyItem.asm`. States are rows of `item_state_table` (update, map, hit,
+   shield, hop, setoff, reflector, damage procs), switched with `itMainSetStatus`. Per-item
+   memory is ITStruct `0x350`-`0x35F` (item_vars). Engine routine names and addresses come from
+   ssb-decomp-re (US); Remix's `src/items/` and the other extra items show more involved
+   things (fighter checks, custom hitboxes, projectiles, edible items).
+6. **Sounds**: WAVs in `sounds/`, listed under `sounds:`, played with `FGM.<NAME>`
+   (`jal 0x800269C0`, a0 = FGM id).
+
+Notes:
+- Don't `li` in a branch delay slot (it's two instructions); use `lui` for float bits.
+- Procs return `v0` = TRUE to destroy the item, so return 0 otherwise.
+- An item that summons interchangeable things can use [parts](#parts-sub-folders) (one
+  folder each).
+
 ## Folder
 
 ```
@@ -23,6 +72,8 @@ extra_items/ExtraItem/
     extra_item.bin          <- model
     extra_item_hitbox.bin   <- ITAttributes (+ extra_item_hitbox_reqlist.txt: ${EXTRA_ITEM})
 ```
+
+A folder whose name starts with `_` is skipped (templates, work in progress).
 
 ## config.yaml
 
@@ -97,8 +148,9 @@ item_info_array:                       // ITDesc: id, &FILES.X.ptr, attributes o
 constant ITEM_INFO_ARRAY_ORIGIN(origin())
 ```
 
-Remix's own items in `src/items/` are working examples of this interface (states, map
-collision, fighter checks); engine routine addresses come from ssb-decomp-re.
+`extra_items/_ExampleItem/ExampleItem.asm` is a complete, commented example; Remix's own
+items in `src/items/` are more working examples of this interface (states, map collision,
+fighter checks); engine routine addresses come from ssb-decomp-re.
 
 ## Parts (sub-folders)
 
