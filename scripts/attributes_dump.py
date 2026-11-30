@@ -2,6 +2,7 @@ import re
 import os
 import struct
 import sys
+import numpy as np
 import pandas as pd
 import yaml
 import tempfile
@@ -42,6 +43,26 @@ BITFIELD_NAMES = [
     "is_have_speciallw", "is_have_specialairlw",
     "is_have_catch", "is_have_voice",
 ]
+
+
+# Vanilla fighter files holding FTAttributes (main file of each fighter in
+# the original ROM's file table; Remix clones reference the file before
+# these as their parent's shared file, e.g. Mario 0x0CA/0x0CB).
+VANILLA_CHARACTERS = {
+    "MARIO": 0x0CB, "METAL": 0x0CE, "NMARIO": 0x0CF,
+    "FOX": 0x0D1, "NFOX": 0x0D3,
+    "DONKEY": 0x0D5, "NDONKEY": 0x0D6, "GDONKEY": 0x0D7,
+    "SAMUS": 0x0D9, "NSAMUS": 0x0DB,
+    "LUIGI": 0x0DD, "NLUIGI": 0x0DF,
+    "LINK": 0x0E1, "NLINK": 0x0E3,
+    "KIRBY": 0x0E5, "NKIRBY": 0x0E7,
+    "JIGGLYPUFF": 0x0E9, "NJIGGLYPUFF": 0x0EA,
+    "CAPTAIN": 0x0EC, "NCAPTAIN": 0x0ED,
+    "NESS": 0x0EF, "NNESS": 0x0F1,
+    "PIKACHU": 0x0F3, "NPIKACHU": 0x0F5,
+    "YOSHI": 0x0F7, "NYOSHI": 0x0F8,
+    "BOSS": 0x0FA,
+}
 
 
 class AttributesDumper:
@@ -102,7 +123,9 @@ class AttributesDumper:
 
         def f32(name):
             nonlocal off
-            attrs[name] = struct.unpack_from(">f", binary_data, base + off)[0]
+            # Shortest decimal that round-trips the f32 (0.3, not 0.30000001192092896)
+            val = np.frombuffer(binary_data, dtype=">f4", count=1, offset=base + off)[0]
+            attrs[name] = float(np.format_float_positional(val, unique=True, trim="-"))
             off += 4
 
         def s32(name):
@@ -327,6 +350,10 @@ class AttributesDumper:
         constants_map.update(
             self.extract_original_constants(filename_overrides))
 
+        if not self.args.no_vanilla:
+            vanilla = {name: f"{fid:04X}" for name, fid in VANILLA_CHARACTERS.items()}
+            constants_map = {**vanilla, **constants_map}
+
         characters = self.process_binary_files(constants_map)
 
         if format == "yaml":
@@ -344,6 +371,22 @@ class AttributesDumper:
         if csv_output_file and format != "csv":
             df = pd.DataFrame.from_dict(characters, orient='index')
             df.to_csv(csv_output_file)
+
+        if self.args.markdown_output:
+            self.write_markdown(characters, self.args.markdown_output)
+
+    def write_markdown(self, characters, path):
+        """One collapsible <details> block per character, for GitHub step
+        summaries."""
+        with open(path, "w") as f:
+            for name, attrs in characters.items():
+                body = yaml.dump([{attr: value} for attr, value in attrs.items()],
+                                 Dumper=IndentedListDumper, sort_keys=False,
+                                 default_flow_style=False)
+                f.write(f"<details><summary>{name}</summary>\n\n")
+                f.write("```yaml\n")
+                f.write(body)
+                f.write("```\n\n</details>\n\n")
 
     def cleanup(self):
         self.temp_dir.cleanup()
@@ -371,6 +414,11 @@ def main():
                         default=os.path.join(
                             SMASHREMIX_DIR, "roms", "filename_overrides.txt"),
                         help='Filename overrides path')
+    parser.add_argument('--markdown-output', default=None,
+                        help='If set, also write a Markdown file with one collapsible '
+                             '<details> section per character (for GitHub step summaries)')
+    parser.add_argument('--no-vanilla', action='store_true',
+                        help='Skip the vanilla fighters (included by default)')
     args = parser.parse_args()
 
     output_file = args.output or (
