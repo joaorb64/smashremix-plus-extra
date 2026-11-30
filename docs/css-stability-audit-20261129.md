@@ -77,12 +77,55 @@ Native Story startup constructs Zangief on physical port 3. Native Training
 startup constructs that human and Donkey Kong on physical port 0. Both complete
 their first ownership synchronization without the old fault.
 
-Further native draw, repeated select/recall/costume and teardown controls are in
-progress. Final evidence will be added after those runs complete. Their declared
-boundaries include ROM I/O/VPK decoding, particle registration, audio/controller
-mailboxes, kernel thread registration and GPU task submission. Fighter/object
-construction, pool allocation/recycling, animation and CPU drawing are executed
-from the captured ROM, not replaced by success stubs.
+The revised ROM then completed these additional native controls:
+
+- Twenty Story and twenty Training select/recall/costume cycles on physical port
+  3, with actual name/stock/emblem rebuilds and selected-pose animation. The six
+  tracked object/process counters all return to zero after native scene ejection.
+- Ten dense/mixed four-player rosters, drawing both graphics contexts. Four Boris
+  and four Zangief previews are included. The largest measured graphics allocation
+  is 11,248 bytes of the actual compiled 31,384-byte per-context arena. Native
+  display-list finalization and length checks also pass.
+- Seven more four-player rosters cover native construction, animation and drawing
+  of **every one of the 28 extras**, in both contexts. Maximum graphics allocation
+  is 10,448 bytes in this pass.
+- Nine complete native task/scene entries alternate Story, Training and VS, with
+  real object teardown between them. Every return to a scene reaches exactly the
+  same heap cursor: Story 0x807400FC; Training 0x807713F0; VS 0x8077BBEC. Their
+  remaining expansion headroom is 786,180 / 584,720 / 541,716 bytes respectively.
+
+Declared boundaries include ROM I/O/VPK decoding, particle registration,
+audio/controller mailboxes, kernel thread registration and GPU task submission.
+Fighter/object construction, pool allocation/recycling, animation, matrices,
+materials and CPU drawing execute captured ROM instructions. These services are
+not replaced by success stubs. Both actual display contexts are tested; testing
+only context 0 would understate dynamic matrix demand. The current ROM already
+enlarges graphics arenas relative to upstream defaults; no speculative buffer
+enlargement was added.
+
+The diagnostic was corrected when it exposed missing fixture behavior: fighters
+use the native 16-bit animation dispatcher, shared object helpers require the
+proper overlay ROM delta, and Story costume changes receive a slot pointer from
+the preceding native cursor callback. These fixture failures are preserved
+separately and are not attributed to the game. The original shared 59 controls
+did not execute these complete native paths.
+
+Source correction checkpoint: `1e0c5f9`. The captured build's source-head receipt
+predates that commit, but its recorded input hashes include the exact correction.
+An isolated copy of the existing Project64 Dev 6807 binary runs the new ROM with
+the Interpreter/8MB profile (PID 12884). The original process remains alive. The
+new session displayed its normal tutorial and title sequence. Two passive
+two-minute observation windows recorded 3,464 samples with no guest fault,
+including automatic demo fights. The second window uses the actual allocated
+fighter buffer and confirms finite, ordinary match positions. This is passive
+observation; no gameplay controls were automated.
+
+Live RAM contains the exact new `preview_actor_` instructions. The isolated save
+is 40,980 bytes, has the expected F8/layout header, and contains 2,570 nonzero
+bytes beyond the first 32KB. All fifteen payload blocks match captured boot RAM;
+the native write gate and compatible-save mode are both enabled. Old saves were
+not copied, migrated or overwritten. This verifies the emulator's banked save,
+not an EverDrive roundtrip.
 
 ## Separate floating-point observation and hardware scope
 
