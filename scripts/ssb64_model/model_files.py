@@ -301,41 +301,17 @@ def load_object(attr_path, model_path=None, attr_int_head=None, attr_ext_head=No
             f.modelparts[joint] = [[dict(field=None, char_field=4 * k, dl=dl, mobjsubs=None, scripts=None, flags=0),
                                     dict(field=None, char_field=None, dl=None, mobjsubs=None, scripts=None, flags=0)]
                                    for k, dl in enumerate(table)]
-            f.object['frame_table'] = dict(joint=joint, count=len(table),
-                                           names=frame_names(model_path, len(table)))
+            f.object['frame_table'] = dict(joint=joint, count=len(table))
+        elif len(table) > 1:
+            print(f'  note: {os.path.basename(model_path)} starts with a display list table ({len(table)} entries, '
+                  'sprite frames) but no joint draws one of them: not exported as model parts')
     return f
 
 
-FRAMES_ASM = 'frames.asm'           # beside a sprite model: its code's FRAME_<name>(index) constants
-
-
-def frame_names(model_path, count):
-    """The frames' names from frames.asm beside the model file (constant FRAME_<name>(k)),
-    [None] * count when it's missing / doesn't name them all."""
-    names = [None] * count
-    path = os.path.join(os.path.dirname(model_path), FRAMES_ASM)
-    if os.path.exists(path):
-        for m in re.finditer(r'constant\s+FRAME_(\w+)\s*\(\s*(\d+)\s*\)', open(path).read()):
-            if int(m.group(2)) < count:
-                names[int(m.group(2))] = m.group(1)
-    return names
-
-
-def write_frame_names(model_path, names):
-    """frames.asm beside the model file: FRAME_<name>(k) for the frame table's entries."""
-    path = os.path.join(os.path.dirname(model_path), FRAMES_ASM)
-    with open(path, 'w') as f:
-        f.write('// Frame indices into the display list table at the start of '
-                f'{os.path.basename(model_path)} (written by the model tool\'s import: Blender frame names)\n')
-        for k, n in enumerate(names):
-            f.write(f'constant FRAME_{n}({k})\n')
-    return path
-
-
 def frame_table(char, char_int):
-    """A sprite model's display list table at the start of the file (AssistSprite.asm: the
-    code swaps the DObj's dl for entry k to animate): the run of pointers at 0, 4, 8... to
-    display lists. [] if the file doesn't start with one."""
+    """A sprite model's display list table at the start of the file (the code swaps the DObj's
+    dl for entry k to animate): the run of pointers at 0, 4, 8... to display lists. [] if the
+    file doesn't start with one."""
     out = []
     while 4 * len(out) in char_int:
         t = char_int[4 * len(out)]
@@ -555,10 +531,15 @@ def row_bytes(w, siz):
 
 
 def texture_dimensions(tile_size, wrap):
-    """Source image dimensions from the render tile's masks, falling back to its extents."""
+    """Source image dimensions. A clamped tile stops at its own extent (the RDP clamps before
+    the wrap mask): a 48x50 sprite can live with a 64x64 mask, stored in 48-texel rows.
+    Otherwise the tile reads a 1 << mask sized image (repeat / mirror)."""
     w, h = tile_size
-    mask_s, mask_t = wrap[2:4]
-    return (1 << mask_s if mask_s else w, 1 << mask_t if mask_t else h)
+    cm_s, cm_t, mask_s, mask_t = wrap
+    mask_w = 1 << mask_s if mask_s else w
+    mask_h = 1 << mask_t if mask_t else h
+    return (w if cm_s & 2 and w <= mask_w else mask_w,
+            h if cm_t & 2 and h <= mask_h else mask_h)
 
 
 def clamp_fill(rgba, wrap, extent):

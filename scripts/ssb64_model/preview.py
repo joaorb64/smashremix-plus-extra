@@ -502,8 +502,9 @@ def sheets(folder, size=200):
                'layers': layers_sheet(md, size),
                'variants': expressions_sheet(md, size)}
         return {k: v for k, v in out.items() if v is not None}
-    if md.man.get('object'):      # items / projectiles: alternate images (e.g. damage stages), full size
-        out = {'body': body_sheet(md, size), 'variants': expressions_sheet(md, size)}
+    if md.man.get('object'):      # items / projectiles: model parts (sprite frames), alternate images
+        out = {'body': body_sheet(md, size), 'parts': parts_sheet(md, size // 2 + 30),
+               'variants': expressions_sheet(md, size)}
         return {k: v for k, v in out.items() if v is not None}
     out = {'body': body_sheet(md, size), 'expressions': expressions_sheet(md, size // 2 + 30),
            'parts': parts_sheet(md, size // 2 + 30), 'skeleton': skeleton_sheet(md, size)}

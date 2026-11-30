@@ -192,6 +192,15 @@ def read_config(char_dir):
     return cfg
 
 
+def config_tex_flip_v(cfg):
+    """config.yaml 'tex_flip_v' (default True): the model stores textures in the game's
+    bottom-up order, so the export flips them upright to edit. False: the file already stores
+    them top-down (made by a tool that wrote PNG row order), so flipping would turn them
+    upside down."""
+    v = cfg.get('tex_flip_v', True)
+    return v if isinstance(v, bool) else str(v).strip().lower() not in ('0', 'false', 'no', 'off')
+
+
 COLOR_FIELDS = {'prim': 0x50, 'env': 0x58, 'blend': 0x5C, 'light1': 0x60, 'light2': 0x64}   # in MObjSub
 COLOR_FLAG_OF = {'prim': 0x200, 'env': 0x400, 'blend': 0x800, 'light1': 0x1000, 'light2': 0x2000}
 COLOR_FLAGS = 0x3E00
@@ -225,9 +234,9 @@ TEX_FLIP_V = True
 
 
 class Exporter:
-    def __init__(self, f, out_dir, costumes):
+    def __init__(self, f, out_dir, costumes, flip_v=TEX_FLIP_V):
         self.f, self.out, self.costumes = f, out_dir, costumes
-        self.flip_v = TEX_FLIP_V
+        self.flip_v = flip_v
         os.makedirs(os.path.join(out_dir, 'textures'), exist_ok=True)
         self.gl = {'asset': {'version': '2.0', 'generator': 'smashremix-extra ssb64_model/export_model.py'},
                    'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'materials': [],
@@ -1118,7 +1127,7 @@ def main(argv=None):
             ap.error('--stage needs the stage folder (STAGE_DIR OUT_DIR)')
         else:
             f = MF.load_stage(**stage_files(cfg, char_dir))
-        ex = Exporter(f, out_dir, 1)
+        ex = Exporter(f, out_dir, 1, config_tex_flip_v(cfg))
         ex.manifest['object'] = f.object
         ex.manifest['source'] = source_info('stage', char_dir, a, a.stage if isinstance(a.stage, str) else None)
         try:                       # collision lines, map objects, spawns, bounds (Blender: 'Collision')
@@ -1140,7 +1149,7 @@ def main(argv=None):
         return
     if a.object or a.attr or a.item:
         f = load_object_args(a, ap, cfg, char_dir, out_dir)
-        ex = Exporter(f, out_dir, a.costumes or costumes_in_scripts(f) or 1)
+        ex = Exporter(f, out_dir, a.costumes or costumes_in_scripts(f) or 1, config_tex_flip_v(cfg))
         ex.manifest['object'] = f.object
         ex.manifest['source'] = source_info('object', char_dir if a.object else None, a, a.object or a.item)
         # its map collision diamond (Blender: 'ECB')
@@ -1216,7 +1225,7 @@ def main(argv=None):
     # Ice Climbers' file has Popo's and Nana's, twice its num_costumes)
     n = (a.costumes or costumes_in_scripts(f) or cfg.get('num_costumes')
          or (VANILLA_FIGHTER_COSTUMES.get(a.fighter, 4) if a.fighter else None) or 1)
-    ex = Exporter(f, out_dir, n)
+    ex = Exporter(f, out_dir, n, config_tex_flip_v(cfg))
     import legs
     _, _, _, note = legs.check(f)
     if note:

@@ -423,16 +423,6 @@ if parts or not IS_STAGE:
     c_parts = coll('Model parts', hide=True)
     for o in parts:
         move(o, c_parts)
-    # a sprite model's frames (its display list table): each frame object keeps its name
-    # (frames.asm's FRAME_<name>), so it follows the frame when frames are added / moved
-    _ft = (man.get('object') or {}).get('frame_table')
-    if _ft:
-        for o in parts:
-            _m = re.match(r'part(\d+)_(hi|lo)_j(\d+)$', o.name)
-            if _m and int(_m.group(3)) == _ft['joint']:
-                _k = int(_m.group(1))
-                _names = _ft.get('names') or []
-                o['n64_frame'] = (_names[_k] if _k < len(_names) and _names[_k] else f'F{_k}')
 if skel:
     c_skel = coll('Electric skeleton', hide=True)
     for o in skel:

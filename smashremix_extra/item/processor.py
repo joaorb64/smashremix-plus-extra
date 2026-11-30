@@ -128,10 +128,11 @@ class ItemProcessor(ExtraImportProcessor):
                 continue
             part = yaml.safe_load(open(path, encoding="utf-8")) or {}
             where = f"{sub}/config.yaml"
-            unknown = set(part) - {"files", "sounds", "textures", "attributes"}
+            unknown = set(part) - {"files", "sounds", "textures", "attributes", "tex_flip_v"}
             if unknown:
                 raise ValueError(f"{base}/{where}: only files: / sounds: / textures: / attributes: "
-                                 f"go in a part's config.yaml (not {', '.join(sorted(unknown))})")
+                                 f"(and the model tool's tex_flip_v:) go in a part's config.yaml "
+                                 f"(not {', '.join(sorted(unknown))})")
             for e in part.get("files", []) or []:
                 claim("file", e[0], where)
                 config.setdefault("files", []).append([f"{sub}/{e[0]}", *e[1:]])

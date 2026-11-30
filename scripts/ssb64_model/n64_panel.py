@@ -1155,9 +1155,9 @@ def build_combiner(m, nt, tex, out, bsdf):
     # translucent: the render mode's (cycle 2) blender weighs memory by 1 - alpha (XLU modes:
     # 0x0050...., 0x4410....); opaque / cut-out modes use memory coverage (0x0055...., 0xC411....)
     blending, comb_a = _edge_alpha(m, cmds, node, nt, comb_a)
-    # Sprite-table frames are coplanar at y = 0; EEVEE's DITHERED pass overwrites a lower-index
-    # frame black where an overlapping frame is transparent, so draw sprite-table models BLENDED.
-    if not blending and any('n64_frame' in o.keys() for o in bpy.data.objects):
+    # Coplanar sprite pieces at y = 0; EEVEE's DITHERED pass overwrites a lower-index piece
+    # black where an overlapping piece is transparent, so draw those models BLENDED.
+    if not blending and len([o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('part')]) > 1:
         blending = True
     if isinstance(comb_a, float):
         comb_a = val(comb_a)
@@ -5048,7 +5048,8 @@ class N64_PT_bone_joint(bpy.types.Panel):
     def poll(cls, context):
         bone = _context_bone(context)
         arm = context.object
-        return bone is not None and _has_joint_attrs(arm) and _bone_joint(bone.name) is not None
+        return (bone is not None and _bone_joint(bone.name) is not None
+                and (_has_joint_attrs(arm) or bpy.data.collections.get('Model parts') is not None))
 
     def draw(self, context):
         lay = self.layout
@@ -5056,48 +5057,50 @@ class N64_PT_bone_joint(bpy.types.Panel):
         name = _context_bone(context).name
         b = arm.data.bones[name]
         g = _bone_joint(name)
+        fighter = _has_joint_attrs(arm)
         lay.label(text=f'Game joint {g}' + (f' (DObjDesc {g - 4})' if g >= 4 else ''), icon='BONE_DATA')
         if context.scene.get('n64_joint_msg'):
             lay.label(text=context.scene['n64_joint_msg'], icon='SORTALPHA')
         if 'n64_joint_orig' in b.keys() and int(b['n64_joint_orig']) != g - 4:
             lay.label(text=f'joint_{int(b["n64_joint_orig"]):02d} in the export (renumbered: joints removed)',
                       icon='INFO')
-        roles = joint_roles(arm, name)
-        box = lay.box()
-        if roles:
-            for text, icon in roles:
-                box.label(text=text, icon=icon)
-        else:
-            box.label(text='No attribute names this joint', icon='INFO')
-        col = lay.column()
-        col.use_property_split = True
-        if arm.mode == 'EDIT':
-            lay.label(text='Pose or Object Mode to edit these', icon='INFO')
-            col.enabled = False
-        if g >= 4:
-            col.prop(b, 'n64_setup')
-            col.prop(b, 'n64_animlock')
-        col.prop(b, 'n64_translate_scale')
-        hb = lay.box()
-        if int(b.get('n64_hidden_index', -1)) >= 0:
-            hb.label(text=f'Hidden part {b["n64_hidden_index"]}: motion flag '
-                          f'{1 << (31 - int(b["n64_hidden_index"])):08X} adds it', icon='HIDE_OFF')
-            c = hb.column()
-            c.use_property_split = True
-            c.enabled = arm.mode != 'EDIT'
-            c.prop_search(b, 'n64_hidden_parent', arm.data, 'bones')
-            if b.get('n64_hidden_parent', 'TopN') == 'TopN':
-                c.label(text='TopN: the fighter\'s top joint')
-            c.prop(b, 'n64_hidden_kind')
-            c.prop(b, 'n64_hidden_init')
-            hb.operator('n64.hidden_part_remove', icon='X')
-        elif g >= 1:
-            hb.operator('n64.hidden_part_add', icon='HIDE_OFF')
-        if g >= 4:
-            draw_joint_materials(lay, context, arm, g - 4)
+        if fighter:
+            roles = joint_roles(arm, name)
+            box = lay.box()
+            if roles:
+                for text, icon in roles:
+                    box.label(text=text, icon=icon)
+            else:
+                box.label(text='No attribute names this joint', icon='INFO')
+            col = lay.column()
+            col.use_property_split = True
+            if arm.mode == 'EDIT':
+                lay.label(text='Pose or Object Mode to edit these', icon='INFO')
+                col.enabled = False
+            if g >= 4:
+                col.prop(b, 'n64_setup')
+                col.prop(b, 'n64_animlock')
+            col.prop(b, 'n64_translate_scale')
+            hb = lay.box()
+            if int(b.get('n64_hidden_index', -1)) >= 0:
+                hb.label(text=f'Hidden part {b["n64_hidden_index"]}: motion flag '
+                              f'{1 << (31 - int(b["n64_hidden_index"])):08X} adds it', icon='HIDE_OFF')
+                c = hb.column()
+                c.use_property_split = True
+                c.enabled = arm.mode != 'EDIT'
+                c.prop_search(b, 'n64_hidden_parent', arm.data, 'bones')
+                if b.get('n64_hidden_parent', 'TopN') == 'TopN':
+                    c.label(text='TopN: the fighter\'s top joint')
+                c.prop(b, 'n64_hidden_kind')
+                c.prop(b, 'n64_hidden_init')
+                hb.operator('n64.hidden_part_remove', icon='X')
+            elif g >= 1:
+                hb.operator('n64.hidden_part_add', icon='HIDE_OFF')
+            if g >= 4:
+                draw_joint_materials(lay, context, arm, g - 4)
         if g >= 4 and bpy.data.collections.get('Model parts') is not None:
-            draw_part_variants(lay, context.scene, g - 4)
-        if g >= 4:
+            draw_part_variants(lay, context.scene, g - 4, events=fighter)
+        if fighter and g >= 4:
             r = lay.row()
             r.enabled = arm.mode != 'EDIT'
             r.operator('n64.joint_add', icon='ADD')
@@ -5841,27 +5844,6 @@ class N64_OT_part_add(bpy.types.Operator):
     def execute(self, context):
         j = self.joint
         have = part_objects(j)
-        if self.frames:
-            v = max(have) + 1 if have else 0
-            r = self._add(context, j, v, self.source)
-            if r is not None:
-                return r
-            taken = {frame_name(j, w) for w in have}
-            base = frame_name(j, self.source) if self.source >= 0 else 'FRAME'
-            name, n = f'{base}_COPY', 2
-            while name in taken:
-                name, n = f'{base}_COPY{n}', n + 1
-            for o in part_objects(j, v).get(v, []):
-                o['n64_frame'] = name
-            if 0 <= self.source < v - 1:         # in place: after the source
-                mapping = {w: w + 1 for w in range(self.source + 1, v)}
-                mapping[v] = self.source + 1
-                _renumber_parts(context.scene, j, mapping)
-                v = self.source + 1
-            apply_parts(context.scene)
-            bpy.ops.n64.part_select(joint=j, variant=v)
-            self.report({'INFO'}, f'frame {v} added: {name} (a copy of frame {self.source})')
-            return {'FINISHED'}
         if not have and self.source == -2:
             # the game starts every joint with a body piece on model part id 0 (drawing the body's
             # piece) and goes back to variant 0's mesh when parts reset: variant 0 must look like
@@ -5893,7 +5875,7 @@ class N64_OT_part_add(bpy.types.Operator):
             self.report({'ERROR'}, 'No Model parts collection')
             return {'CANCELLED'}
         made = []
-        for detail in ('hi',) if self.frames else ('hi', 'lo'):     # (frame tables: no low detail)
+        for detail in ('hi', 'lo'):
             if source == -2:
                 src = next((o for o in body_objects(j, detail) if not re.search(r'_c\d+$', o.name)), None)
             else:
@@ -5957,8 +5939,6 @@ class N64_OT_part_remove(bpy.types.Operator):
     bl_options = {'UNDO'}
     joint: bpy.props.IntProperty()
     variant: bpy.props.IntProperty(default=-1, description='-1: the last')
-    frames: bpy.props.BoolProperty(default=False, description='A sprite model\'s frame table: any frame can go '
-                                   '(the code uses frame names), the last one stays')
 
     def execute(self, context):
         j = self.joint
@@ -5968,21 +5948,6 @@ class N64_OT_part_remove(bpy.types.Operator):
         v = max(have) if self.variant < 0 else self.variant
         if v not in have:
             return {'CANCELLED'}
-        if self.frames:
-            if len(have) == 1:
-                self.report({'ERROR'}, 'The frame table needs at least one frame')
-                return {'CANCELLED'}
-            name = frame_name(j, v)
-            for o in have[v]:
-                bpy.data.objects.remove(o)
-            shown = dict(context.scene.get('n64_parts_shown') or {})
-            if shown.get(str(j)) == v:
-                shown.pop(str(j))
-                context.scene['n64_parts_shown'] = shown
-            _renumber_parts(context.scene, j, {w: w - 1 for w in sorted(have) if w > v})
-            apply_parts(context.scene)
-            self.report({'INFO'}, f'frame {v} ({name}) removed: code using FRAME_{name} won\'t build')
-            return {'FINISHED'}
         if v == 0 and len(have) > 1:
             self.report({'ERROR'}, 'Variant 0 is the body\'s look the joint starts with: remove the others first')
             return {'CANCELLED'}
@@ -6011,8 +5976,6 @@ class N64_OT_part_move(bpy.types.Operator):
     joint: bpy.props.IntProperty()
     variant: bpy.props.IntProperty()
     direction: bpy.props.IntProperty(default=1, description='-1: up (a lower number), 1: down')
-    frames: bpy.props.BoolProperty(default=False, description='A sprite model\'s frame table: any frames swap '
-                                   '(the code uses frame names)')
 
     def execute(self, context):
         j, v = self.joint, self.variant
@@ -6020,10 +5983,6 @@ class N64_OT_part_move(bpy.types.Operator):
         have = part_objects(j)
         if v not in have or w not in have:
             return {'CANCELLED'}
-        if self.frames:
-            _renumber_parts(context.scene, j, {v: w, w: v})
-            apply_parts(context.scene)
-            return {'FINISHED'}
         if 0 in (v, w):
             self.report({'ERROR'}, 'Variant 0 is the body\'s look the joint starts with: it stays variant 0')
             return {'CANCELLED'}
@@ -6247,91 +6206,54 @@ class N64_OT_copy_text(bpy.types.Operator):
         return {'FINISHED'}
 
 
-def frame_name(j, v):
-    """Frame v's name (FRAME_<name> in the code's frames.asm: the import rewrites it)."""
-    hi = next(iter(part_objects(j, v, 'hi').get(v, [])), None)
-    return str(hi.get('n64_frame', f'F{v}')) if hi is not None else f'F{v}'
-
-
-def draw_frame_table(lay, scene, j):
-    """A sprite model's frames (the display list table at the start of its file, which the code
-    swaps a DObj's dl to): joint_j's model part variants, one per table entry, each with the
-    name its FRAME_<name> constant gets (frames.asm, rewritten by the import). Add / remove /
-    reorder freely: the code uses the names."""
-    have = part_objects(j)
-    cur = int(dict(scene.get('n64_parts_shown') or {}).get(str(j), -2))
-    box = lay.box()
-    box.label(text=f'Frames: {len(have)} (display list table, joint_{j:02d})', icon='RENDERLAYERS')
-    box.label(text='The code uses FRAME_<name> (frames.asm, written by the import)', icon='INFO')
-    r = box.row(align=True)
-    op = r.operator('n64.part_show', text='Body (spawn DL)', depress=cur == -2)
-    op.joint, op.variant = j, -2
-    last = max(have) if have else -1
-    for v in sorted(have):
-        hi = next((o for o in have[v] if '_hi_' in o.name), have[v][0])
-        r = box.row(align=True)
-        op = r.operator('n64.part_select', text=f'{v}', depress=cur == v)
-        op.joint, op.variant = j, v
-        if 'n64_frame' in hi.keys():
-            r.prop(hi, '["n64_frame"]', text='')
-        else:
-            r.label(text=f'F{v}')
-        sub = r.row(align=True)
-        sub.enabled = v > 0
-        op = sub.operator('n64.part_move', text='', icon='TRIA_UP')
-        op.joint, op.variant, op.direction, op.frames = j, v, -1, True
-        sub = r.row(align=True)
-        sub.enabled = v < last
-        op = sub.operator('n64.part_move', text='', icon='TRIA_DOWN')
-        op.joint, op.variant, op.direction, op.frames = j, v, 1, True
-        op = r.operator('n64.part_add', text='', icon='DUPLICATE')
-        op.joint, op.source, op.frames = j, v, True
-        sub = r.row(align=True)
-        sub.enabled = len(have) > 1
-        op = sub.operator('n64.part_remove', text='', icon='X')
-        op.joint, op.variant, op.frames = j, v, True
-
-
-def draw_part_variants(lay, scene, j):
-    """The joint's model part variants: show (body / nothing / each), select, add, remove."""
+def draw_part_variants(lay, scene, j, events=True):
+    """The joint's model part variants: show (body / nothing / each), select, add, remove.
+    events: show the moveset event that picks each variant (fighters; items have no movesets)."""
     have = part_objects(j)
     cur = int(dict(scene.get('n64_parts_shown') or {}).get(str(j), -2))
     box = lay.box()
     box.label(text=f'Model parts: {len(have)} variant{"s" if len(have) != 1 else ""}', icon='MESH_DATA')
-    row = box.row(align=True)
-    for v, text in [(-2, 'Body'), (-1, 'None')] + [(v, str(v)) for v in sorted(have)]:
-        op = row.operator('n64.part_show', text=text, depress=cur == v)
+    r = box.row(align=True)
+    for v, text in ((-2, 'Body'), (-1, 'None')):
+        op = r.operator('n64.part_show', text=text, depress=cur == v)
         op.joint, op.variant = j, v
+    # a sprite frame table can have dozens of variants: wrap them in rows
+    grid = box.grid_flow(row_major=True, columns=8, align=True)
     for v in sorted(have):
+        op = grid.operator('n64.part_show', text=str(v), depress=cur == v)
+        op.joint, op.variant = j, v
+    r = box.row(align=True)
+    op = r.operator('n64.part_add', text='Add New', icon='ADD')
+    op.joint, op.source = j, -2
+    if cur in have:
+        op = r.operator('n64.part_add', text=f'Add (copy {cur})', icon='DUPLICATE')
+        op.joint, op.source = j, cur
+    if cur in have:
         r = box.row(align=True)
-        r.label(text=f'Variant {v}: ' + ', '.join(o.name for o in have[v]))
+        r.label(text=f'Variant {cur}: ' + ', '.join(o.name for o in have[cur]))
         op = r.operator('n64.part_select', text='', icon='RESTRICT_SELECT_OFF')
-        op.joint, op.variant = j, v
+        op.joint, op.variant = j, cur
         sub = r.row(align=True)
-        sub.enabled = v >= 2
+        sub.enabled = cur >= 2
         op = sub.operator('n64.part_move', text='', icon='TRIA_UP')
-        op.joint, op.variant, op.direction = j, v, -1
+        op.joint, op.variant, op.direction = j, cur, -1
         sub = r.row(align=True)
-        sub.enabled = 1 <= v < max(have)
+        sub.enabled = 1 <= cur < max(have)
         op = sub.operator('n64.part_move', text='', icon='TRIA_DOWN')
-        op.joint, op.variant, op.direction = j, v, 1
+        op.joint, op.variant, op.direction = j, cur, 1
         sub = r.row(align=True)
-        sub.enabled = v > 0 or len(have) == 1
+        sub.enabled = cur > 0
         op = sub.operator('n64.part_remove', text='', icon='X')
-        op.joint, op.variant = j, v
-        r2 = box.row(align=True)
-        ev = part_event(j, v)
-        r2.label(text=f'   moveset: {ev}' + ('   (the body\'s look: the game starts with it)' if v == 0 else ''))
-        r2.operator('n64.copy_text', text='', icon='COPYDOWN').text = ev
+        op.joint, op.variant = j, cur
+        if events:
+            r2 = box.row(align=True)
+            ev = part_event(j, cur)
+            r2.label(text=f'   moveset: {ev}'
+                           + ('   (the body\'s look: the game starts with it)' if cur == 0 else ''))
+            r2.operator('n64.copy_text', text='', icon='COPYDOWN').text = ev
     if have and 0 in have:
         box.label(text='Variant 0 is what the joint starts with and goes back to: keep it the body\'s look',
                   icon='INFO')
-    r = box.row(align=True)
-    op = r.operator('n64.part_add', text='Add (copy body)', icon='ADD')
-    op.joint, op.source = j, -2
-    if have:
-        op = r.operator('n64.part_add', text=f'Add (copy {max(have)})', icon='DUPLICATE')
-        op.joint, op.source = j, max(have)
 
 
 # -- reference items / opponent (blend_reference.py): show, pick the opponent's animation, hold joints
@@ -6627,20 +6549,12 @@ class N64_PT_fighter_view(bpy.types.Panel):
                                        f'{tp["index"] + 1} to it in Armature > N64 Fighter Joints')
         joints = sorted({int(m.group(1)) for o in _view_objects('Model parts')
                          if (m := re.match(r'part\d+_hi_j(\d+)$', o.name))})
-        ft = ((man or {}).get('object') or {}).get('frame_table')
-        if ft and ft['joint'] in joints:
-            draw_frame_table(lay, sc, ft['joint'])
-            joints.remove(ft['joint'])
         if joints:
-            lay.label(text='Model parts (select a bone to add / edit)', icon='MESH_DATA')
-            shown = dict(sc.get('n64_parts_shown') or {})
+            # fighters and items: the same part editor (Body / None, frames, add / move / remove);
+            # moveset events only mean something on a fighter
+            fighter = _fighter_armature(context) is not None
             for j in joints:
-                row = lay.row(align=True)
-                row.label(text=f'joint_{j:02d}')
-                cur_v = int(shown.get(str(j), -2))
-                for v, text in [(-2, 'Body'), (-1, 'None')] + [(v, str(v)) for v in sorted(part_objects(j))]:
-                    op = row.operator('n64.part_show', text=text, depress=cur_v == v)
-                    op.joint, op.variant = j, v
+                draw_part_variants(lay, sc, j, events=fighter)
         draw_reference(lay, context)
 
 

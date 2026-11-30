@@ -98,10 +98,18 @@ from those entries; the attributes are at the attributes file's external chain h
 `export ROM.z64 HAMMER OUT_DIR` (see `VANILLA_ITEMS` in export_model.py).
 
 The model is a DObj tree or a bare display list (sprite projectiles: one quad);
-the .blend has one costume. Materials with several images (e.g. damage stages a
-hazard swaps in) are drawn in `previews/variants.png`. Items fade toward the env
-color by its alpha (flashing), which the game keeps at 0: the preview and Blender
-draw them with env 00000000.
+the .blend has one costume. A file that starts with a display list table (a sprite
+model's frames) exports the table as model part variants, one per frame: the
+`previews/parts.png` sheet shows them, and an import writes the table back from
+them. Materials with several images (e.g. damage stages a hazard swaps in) are
+drawn in `previews/variants.png`. Items fade toward the env color by its alpha
+(flashing), which the game keeps at 0: the preview and Blender draw them with env
+00000000.
+
+Export flips textures upright (the game stores them bottom-up) and records it as
+`tex_flip_v` in the manifest, which the import flips back. A model whose file
+already stores them top-down (a generated sprite table) keeps its rows as they
+are: set `tex_flip_v: false` in its config.yaml.
 
 ### Stages
 

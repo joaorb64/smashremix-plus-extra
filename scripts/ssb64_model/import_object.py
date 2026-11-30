@@ -473,21 +473,8 @@ def write_frame_table(f, ft, work_dir, textures, writer):
     missing = [k for k in range(n) if k not in frames]
     if not frames or missing:
         raise SystemExit(f'frame table: variants {missing or [0]} missing: the frames have to be variants 0..N-1')
-    # names (Blender: each frame object's n64_frame; else the export's, else F<k>)
-    blend = {}
-    cj = os.path.join(work_dir, 'costumes.json')
-    if os.path.exists(cj):
-        blend = json.load(open(cj)).get('frame_names') or {}
-    old = ft.get('names') or []
-    names = []
-    for k in range(n):
-        nm = blend.get(f'part{k}_hi_j{joint:02d}') or (old[k] if k < len(old) and n == ft['count'] else None)
-        names.append(re.sub(r'\W', '_', nm.strip()).upper() if nm else f'F{k}')
-    dup = sorted({x for x in names if names.count(x) > 1})
-    if dup:
-        raise SystemExit(f'frame table: frame names used twice: {", ".join(dup)} (rename them in Blender)')
     if n != ft['count']:
-        print(f'  note: {ft["count"]} -> {n} frames (frames.asm renumbered by name)')
+        print(f'  note: {ft["count"]} -> {n} frames (the table points at the model parts)')
     table = blob.add(b'\0' * (4 * n), 4)
     if table != 0:
         raise SystemExit('frame table: the file keeps other data before the model, the table can\'t be at its start')
@@ -505,7 +492,7 @@ def write_frame_table(f, ft, work_dir, textures, writer):
             raise SystemExit(f'frame table: part{k}_hi_j{joint:02d} uses MObj materials ({mats[joint]}): the code '
                              'only swaps the display list, so frames can only draw textures set in the DL')
         blob.ptr(table + 4 * k, dls[joint])
-    return n, names
+    return n
 
 
 def main(argv=None):
@@ -560,7 +547,7 @@ def main(argv=None):
     writer = ModelWriter(f, textures, blob, {ms: remap[sc] for ms, sc in scripts.items()})
     ft = f.object.get('frame_table')
     if ft:                       # (first: the table is read at the file's start)
-        n_frames, frame_names = write_frame_table(f, ft, a.work_dir, textures, writer)
+        n_frames = write_frame_table(f, ft, a.work_dir, textures, writer)
     targets, dls = writer.build('hi', objs, [r for r in (MOBJSUBS, MATANIM) if attr_off + r in ext])
     # joint animations (anim_joints, attributes +8): Blender's (blend_to_gltf.py joint_anims)
     for fld, tgt in write_joint_anims(f, a.work_dir, blob, remap).items():
@@ -611,8 +598,6 @@ def main(argv=None):
     if added:
         open(place(reqlist_path), 'w', encoding='utf-8', newline='').write(
             newline.join(req) + (newline if req_raw.endswith(b'\n') else ''))
-    if ft:                      # the code's FRAME_<name> numbers, in the frames' new order
-        print(f'  {MF.write_frame_names(model_out, frame_names)}: {len(frame_names)} frame names')
     if a.out is None:
         set_config_head(cfg_path, os.path.relpath(os.path.splitext(kw['model_path'])[0], a.folder)
                         .replace(os.sep, '/'), head)
