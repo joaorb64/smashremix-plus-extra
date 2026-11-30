@@ -1494,3 +1494,26 @@ docs/trex-actor-Size-lifecycle-path-v1.md text eol=lf
 tests/tagteam_initial_native_files_witness_v1.py text eol=lf
 docs/tagteam-initial-native-files-witness-v1.md text eol=lf
 docs/gyarados-fourth-owner-pair-bounds-v1.md text eol=lf
+
+# Preserve frozen sources and pause handoff without newline conversion.
+scripts/achilles/probe_ground_native_resource_prefix_v2.py text eol=lf
+tests/tagteam_initial_native_allocation_trace_v2.py text eol=lf
+scripts/trex/probe_default_Size_primitive_v1.py text eol=lf
+scripts/trex/own_foot_attribute_writer_v1.py text eol=lf
+scripts/trex/probe_foot_consumer_traversal_v1.py text eol=lf
+scripts/drmundo/probe_direct_Wait_resource_reset_v1.py text eol=lf
+scripts/godzilla/forecast_atomic_LUT_windings_v1.py text eol=lf
+scripts/mises/study_RUN_coupled_rates_v1.py text eol=lf
+scripts/zangief/ground_clearance_saved35_v1.py text eol=lf
+scripts/zangief/author_ground_clearance_saved35_v1.py text eol=lf
+scripts/zangief/audit_ground_clearance_saved35_v1.py text eol=lf
+scripts/gyarados/screen_original37_coverage_v1.py text eol=lf
+docs/drmundo-direct-Wait-resource-reset-v1.md text eol=lf
+docs/godzilla-GROUND0-LUT-winding-feasibility-v1.md text eol=lf
+docs/gyarados-original37-coverage-screen-v1.md text eol=lf
+docs/mises-RUN-coupled-rate-feasibility-v1.md text eol=lf
+docs/trex-native-default-Size-primitive-v1.md text eol=lf
+docs/trex-own-attachment-attribute-plan-v1.md text eol=lf
+docs/trex-private-four-foot-writer-consumer-v1.md text eol=lf
+docs/zangief-saved35-clearance-source-v1.md text eol=lf
+docs/character-pipeline-pause-20261129.md text eol=lf

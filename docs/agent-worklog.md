@@ -1,3 +1,19 @@
+## USER STOP - November 29, 2026
+
+The user explicitly paused the rolling character lifecycle for the other
+chat's hardening pass. No refills, retries, builds, exports, renders or new
+native studies are authorized from this queue until the user resumes it.
+At 2026-11-30 01:46:31 UTC no owned job/driver was running and the shared
+lease was absent; all recorded standalone jobs had already exited.
+Mises visual batch remains incomplete after its failed second command; no
+retry. Mundo and Godzilla existing visual batches finished. Worker1 saved
+read-only CSS coverage notes and stopped. Worker2 now audits EXISTING
+appearance evidence, prioritizing Scorpion/Sub-Zero, with no fixes or jobs.
+The other chat's native actor hardening and user's emulator remain untouched.
+See docs/character-pipeline-pause-20261129.md and the local shutdown evidence
+in artifacts/character-pipeline-stop-20261129. This stop supersedes all older
+rolling-queue next steps below; preserve prepared and partial work.
+
 # Character work log
 
 ## Active rolling checkpoint - November 29, 2026
