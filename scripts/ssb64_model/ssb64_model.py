@@ -41,10 +41,30 @@ BLEND_NAMES = ('model.blend', 'model.blend')      # (model.blend: exports made b
 
 # ---------------------------------------------------------------------------- Blender
 
+WINDOWS = os.name == 'nt'
+
+
+def split_cmd(cmd):
+    """A --blender / $BLENDER string -> argv. On Windows shlex's POSIX mode eats the
+    backslashes of `C:\\...\\blender.exe`, so split non-POSIX and drop the quotes it keeps."""
+    if os.path.isfile(cmd):                     # a bare path, even with spaces
+        return [cmd]
+    if not WINDOWS:
+        return shlex.split(cmd)
+    return [t[1:-1] if len(t) >= 2 and t[0] == t[-1] and t[0] in '"\'' else t
+            for t in shlex.split(cmd, posix=False)]
+
+
+def fmt_cmd(argv):
+    """argv as a printable command line (never raises: items may be non-strings)."""
+    argv = [str(x) for x in argv]
+    return subprocess.list2cmdline(argv) if WINDOWS else ' '.join(shlex.quote(x) for x in argv)
+
+
 def blender_cmd(opt=None):
     for cmd in (opt, os.environ.get('BLENDER')):
         if cmd:
-            return shlex.split(cmd)
+            return split_cmd(cmd)
     if shutil.which('blender'):
         return ['blender']
     if shutil.which('flatpak') and subprocess.run(['flatpak', 'info', 'org.blender.Blender'],
@@ -61,7 +81,7 @@ def blender_argv(cmd, script, folder, blend=None):
         print(f'  warning: Flatpak Blender can\'t see /tmp ({folder}): use a folder elsewhere')
     argv = cmd + ['-b', '--factory-startup'] + ([os.path.abspath(blend)] if blend else []) + \
         ['--python-exit-code', '1', '--python', os.path.join(HERE, script), '--', folder]
-    print('$', ' '.join(shlex.quote(x) for x in argv))
+    print('$', fmt_cmd(argv))
     return argv
 
 
@@ -151,7 +171,7 @@ def export_argv(a):
 def cmd_export(a, extra):
     import export_model as EX
     kind, argv = export_argv(a)
-    print(f'exporting {kind}: {" ".join(shlex.quote(x) for x in argv + extra)}')
+    print(f'exporting {kind}: {fmt_cmd(argv + extra)}')
     EX.main(argv + extra)
     if not a.no_blend:
         kh = os.path.join(a.out_dir, 'kirby_hat')
