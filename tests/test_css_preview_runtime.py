@@ -43,6 +43,10 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         q.map(0x81100000,bytes(0x20000))
         q.map(0x800D62E0,bytes(0x40))
         q.write(0x8003CB30,0)
+        # These are real static floats before the native single-player struct,
+        # not its actor field. The normalized base only aligns fkind at +0x48.
+        if screen in (0x11,0x13,0x14):
+            q.write(self.panel(screen,0)+8,0xC4898000 if screen==0x11 else 0x40C90FDB)
         # Only the entry jumps are overlaid here. Native renderer/setter bodies
         # have their own explicit boundary or stop point in each caller test.
         for vram,offset in [(0x80136128,0x1343A8),(0x80135804,0x13DA04),(0x80133E30,0x143410),(0x8013476C,0x14A79C)]:
@@ -73,9 +77,11 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         panel=self.panel(screen,port)
         obj=0x81100000+port*0x100
         player=0x81110000+port*0x100
-        q.write(panel+8,obj);q.write(panel+0x48,char)
+        q.write(self.actor_field(screen,port),obj);q.write(panel+0x48,char)
         q.write(obj+0x84,player);q.write(player+8,char);q.write(player+0xD,port,1)
         return player
+    def actor_field(self,screen,port=0):
+        return self.panel(screen,port)+(8 if screen in(0x10,0x12)else 0x30)
     def execute(self,q,name,char=None):
         if name=='sync_slot_used_by_port':q.write(0x8003CB30,q.read(0x8003CB30)+1)
         q.run(self.address(name),a0=char,limit=30000)
@@ -211,7 +217,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 else:q.r[2]=79;q.r[3]=panel+0x28
                 q.run(self.address('character_change_._'+mode),limit=30000)
                 self.assertEqual(q.read(panel+0x48),80)
-                self.assertEqual(q.read(panel+8),0x81100000+port*0x100)
+                self.assertEqual(q.read(self.actor_field(screen,port)),0x81100000+port*0x100)
 
     def test_07_non_css_and_none_requests_bypass_preview_capacity(self):
         q=self.fixture(0x1A);self.protect(q,[1,2,3,4],[4,5,6,7])
@@ -348,11 +354,11 @@ class CssPreviewRuntimeTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 q=self.fixture(screen);self.assign(q,1,80);self.live(q,port,80,screen)
                 self.protect(q,[1,2,3,4],[4,5,255,255])
-                panel=self.panel(screen,port);obj=q.read(panel+8)
+                panel=self.panel(screen,port);obj=q.read(self.actor_field(screen,port))
                 q.write(panel+0x48,79)
                 q.run(entry,a0=port,limit=30000)
                 self.assertEqual(q.pc,0x8FFFFFFC)
-                self.assertEqual(q.read(panel+8),obj)
+                self.assertEqual(q.read(self.actor_field(screen,port)),obj)
                 self.assertEqual(q.read(0x81010000+80*4),0x80701000)
                 self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+port*4),79)
                 self.assertEqual(q.read(self.address('dynamic_css.pending_screens')+port,1),screen)
@@ -373,7 +379,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
             self.execute(q,'sync_slot_used_by_port')
             self.assertEqual(q.read(self.address('dynamic_css.pending_ids')),0xFFFFFFFF)
 
-    def test_16_training_ignores_closed_nonexistent_panels_and_none_is_not_a_slot(self):
+    def test_16_closed_training_slots_and_none_are_not_live_owners(self):
         q=self.fixture(0x12);self.assign(q,1,79);self.live(q,0,79,0x12)
         self.execute(q,'sync_slot_used_by_port')
         curr=self.address('dynamic_css.curr_slot_used_by_port')
@@ -578,7 +584,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         for screen,entry in [(0x11,0x80135804),(0x13,0x8013476C)]:
             with self.subTest(screen=screen):
                 q=self.fixture(screen);panel=self.panel(screen,0)
-                q.write(panel+8,0);q.write(panel+0x48,NONE)
+                q.write(self.actor_field(screen),0);q.write(panel+0x48,NONE)
                 calls=[];q.traps[entry+8]=lambda cpu:calls.append(True)
                 q.run(entry,a0=3,limit=30000)
                 self.execute(q,'sync_slot_used_by_port')
@@ -669,11 +675,42 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         # entry/prologue. With NONE + no actor, its unguarded native body writes
         # through NULL before any rendering service can be called.
         q.map(0x80135804,self.rom.data[0x13DA04:0x13DA04+0xB8])
-        panel=self.panel(0x11,0);q.write(panel+8,0);q.write(panel+0x48,NONE)
+        panel=self.panel(0x11,0);q.write(self.actor_field(0x11),0);q.write(panel+0x48,NONE)
         q.run(0x80135804,a0=0,limit=30000)
         self.execute(q,'sync_slot_used_by_port')
-        self.assertEqual(q.read(panel+8),0)
+        self.assertEqual(q.read(self.actor_field(0x11)),0)
         self.assertEqual(q.read(panel+0x48),NONE)
         self.assertEqual(q.read(self.address('dynamic_css.pending_ids')),0xFFFFFFFF)
+
+    def test_30_single_player_actor_fields_do_not_alias_static_matrix_constants(self):
+        for screen,entry in[(0x11,0x80135804),(0x13,0x8013476C),(0x14,0x8013476C)]:
+            with self.subTest(screen=screen):
+                q=self.fixture(screen);self.assign(q,1,80);self.live(q,0,80,screen)
+                panel=self.panel(screen,0)
+                static=q.read(panel+8)
+                self.execute(q,'sync_slot_used_by_port')
+                curr=self.address('dynamic_css.curr_slot_used_by_port')
+                self.assertEqual(q.read(curr,1),1)
+                self.protect(q,[255]*4,[255]*4)
+                self.assertNotEqual(self.execute(q,'find_safe_preview_slot_',79),self.slot(1))
+                q.write(panel+0x48,79)
+                q.run(entry,a0=3,limit=30000)
+                self.assertEqual(q.read(panel+0x48),80)
+                self.assertEqual(q.read(self.address('pending_preview_baselines')),80)
+                self.assertEqual(q.read(panel+8),static)
+
+    def test_31_training_tracks_live_human_models_on_every_physical_port(self):
+        for port in range(4):
+            with self.subTest(port=port):
+                q=self.fixture(0x12);self.assign(q,1,80);self.live(q,port,80,0x12)
+                self.execute(q,'sync_slot_used_by_port')
+                curr=self.address('dynamic_css.curr_slot_used_by_port')
+                self.assertEqual(q.read(curr+port,1),1)
+                self.protect(q,[255]*4,[255]*4)
+                self.assertNotEqual(self.execute(q,'find_safe_preview_slot_',79),self.slot(1))
+                panel=self.panel(0x12,port);q.write(panel+0x48,79)
+                q.run(0x80133E30,a0=port,limit=30000)
+                self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+4*port),79)
+                self.assertEqual(q.read(panel+0x48),80)
 
 if __name__=='__main__':unittest.main()

@@ -114,7 +114,7 @@ scope find_safe_preview_slot_: {
     beq     t0, t1, _players
     nop
     li      s2, CSS_PLAYER_STRUCT_TRAINING
-    lli     s3, 2
+    lli     s3, 4                     // Training stores human/CPU at physical controller indices
     lli     s4, 0x00B8
     lli     t1, Global.screen.TRAINING_CSS
     beq     t0, t1, _players
@@ -127,10 +127,11 @@ scope find_safe_preview_slot_: {
     nop
     li      s2, CSS_PLAYER_STRUCT_BONUS
     _players:
-    lw      t0, 0x0008(s2)
-    beqz    t0, _next_player
+    jal     preview_actor_
+    or      a0, s2, r0
+    beqz    v0, _next_player
     nop
-    lw      t0, 0x0084(t0)
+    lw      t0, 0x0084(v0)
     beqz    t0, _next_player
     nop
     jal     get_heap_slot_for_char_id_
@@ -340,8 +341,9 @@ scope initialize_dynamic_css_: {
     nop
 }
 
-// Return the normalized panel for this screen/port, without reading closed or
-// nonexistent Training P3/P4 panels. Single-player screens use panel zero.
+// Return the normalized selection-field base for this screen/physical port.
+// Training owns four structs, even though only its human and CPU are visible.
+// Story/Bonus normalize their fkind to +0x48; their actor is therefore at +0x30.
 scope preview_panel_: {
     OS.save_registers()
     OS.read_byte(Global.current_screen, t0)
@@ -357,7 +359,7 @@ scope preview_panel_: {
     _training:
     lli     t3, Global.screen.TRAINING_CSS
     bne     t0, t3, _single
-    sltiu   t3, a0, 2
+    sltiu   t3, a0, 4
     beqz    t3, _none
     nop
     li      t1, CSS_PLAYER_STRUCT_TRAINING
@@ -385,6 +387,27 @@ scope preview_panel_: {
     _none:
     sw      r0, 8(sp)
     _return:
+    OS.restore_registers()
+    jr      ra
+    nop
+}
+
+// a0 = normalized panel returned above. Resolve its actual native actor field.
+// The normalized bases align selection fields, not the beginning of each struct.
+scope preview_actor_: {
+    OS.save_registers()
+    OS.read_byte(Global.current_screen, t0)
+    lli     t1, 0x10
+    beq     t0, t1, _multiplayer
+    lli     t1, 0x12
+    beq     t0, t1, _multiplayer
+    nop
+    b       _return
+    lw      t0, 0x30(a0)
+    _multiplayer:
+    lw      t0, 8(a0)
+    _return:
+    sw      t0, 8(sp)
     OS.restore_registers()
     jr      ra
     nop
@@ -492,8 +515,9 @@ scope preview_setter_prepare_: {
     lli     t0, Character.id.NONE
     bne     s1, t0, _check_load
     nop
-    lw      t0, 8(s0)
-    bnez    t0, _check_load
+    jal     preview_actor_
+    or      a0, s0, r0
+    bnez    v0, _check_load
     nop
     // Native single-player setters dereference player even for NONE.
     b       _clear_pending
@@ -538,10 +562,11 @@ scope preview_setter_prepare_: {
     // transaction can run. Costume/confirm callbacks must not see new ID with
     // an old fighter's descriptor or model.
     lli     t2, Character.id.NONE
-    lw      t3, 8(s0)
-    beqz    t3, _baseline
+    jal     preview_actor_
+    or      a0, s0, r0
+    beqz    v0, _baseline
     nop
-    lw      t3, 0x84(t3)
+    lw      t3, 0x84(v0)
     beqz    t3, _baseline
     nop
     lw      t2, 8(t3)
@@ -613,10 +638,11 @@ scope sync_slot_used_by_port: {
     or      a0, s1, r0
     beqz    v0, _next_owner
     nop
-    lw      t0, 8(v0)
-    beqz    t0, _next_owner
+    jal     preview_actor_
+    or      a0, v0, r0
+    beqz    v0, _next_owner
     nop
-    lw      t0, 0x84(t0)
+    lw      t0, 0x84(v0)
     beqz    t0, _next_owner
     nop
     jal     get_heap_slot_for_char_id_
