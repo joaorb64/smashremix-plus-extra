@@ -23,6 +23,7 @@ from smashremix_extra.stage.processor import StageProcessor
 from smashremix_extra.extra_import.processor import ExtraImportProcessor, EXTRA_IMPORTS_ASM
 from smashremix_extra.item.processor import ItemProcessor, EXTRA_ITEMS_ASM
 from smashremix_extra.audio.processor import AudioProcessor
+from smashremix_extra.gfx.processor import GFXProcessor
 from smashremix_extra.injector import ROMInjector, MODIFIED_FILES
 
 
@@ -199,6 +200,10 @@ class CharacterAppender:
 
     def prepare_files(self):
         """Process all character and stage folders, registering files with FileManager."""
+        # Extra GFX ids, needed to compile character movesets (config.yaml gfx: placeholders)
+        self.gfx_proc = GFXProcessor(self.char_folders)
+        self.char_proc.gfx_ids = self.gfx_proc.ids
+
         for character_folder in self.char_folders:
             self._process_character(character_folder)
 
@@ -297,6 +302,8 @@ class CharacterAppender:
         self._patch_character_asm()
         self._patch_stage_asm()
         self._patch_toggle_asm()
+        # Extra GFX (extra_graphics/, extra_characters/<Char>/gfx/) -> src/GFX.asm
+        self.gfx_proc.patch_gfx_asm()
 
     def _patch_src_paths(self, original_size):
         # main.asm
