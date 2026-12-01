@@ -1,0 +1,51 @@
+# Template: an 8-way radial burst. Copy to extra_gfx/<Name>/ (or a character/stage
+# gfx/ folder) and replace the frame image.
+emit:
+  - script:
+      - velocity: [45, 0, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [31.82, 31.82, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [0, 45, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [-31.82, 31.82, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [-45, 0, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [-31.82, -31.82, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [0, -45, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]
+  - script:
+      - velocity: [31.82, -31.82, 0]
+      - lifetime: 90
+      - size: 200.0
+      - loop:
+          - frame: [orb.png, 1]

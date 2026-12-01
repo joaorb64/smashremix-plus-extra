@@ -2,48 +2,35 @@
 
 A GFX lives in its own folder with a config.yaml:
 
-- extra_graphics/<Name>/                     -> GFX.<Name>
-- extra_characters/<Char>/gfx/<Name>/         -> GFX.<Char>_<Name>
-  (only for the characters being built)
+- extra_gfx/<Name>/                       -> GFX.<Name>
+- extra_characters/<Char>/gfx/<Name>/     -> GFX.<Char>_<Name>
+- extra_stages/<Stage>/gfx/<Name>/        -> GFX.<Stage>_<Name>  ('/' in a
+                                             variant becomes '_')
 
-A GFX is a list of particles under `emit`, or (without `emit`) a single
-particle whose fields sit at the top level. Each particle is fully
-self-contained -- it declares its own frames (inline sprite), velocity,
-lifetime, size, color/fades and animation:
+See appender/gfx_guide.md for the full reference (event types, color/env-color
+alpha, flags, and how transparency works). A GFX is a list of particles under
+`emit`, or (without `emit`) a single particle whose `script` sits at the top
+level. A particle is just a `script` -- a flat list of events that mirrors the
+lbParticle bytecode 1:1:
 
     emit:
-      - frames:                     # inline sprite: each frame is an image + how long to show it
-          - image: orb_0.png
-            duration: 3
-          - image: orb_1.png
-            duration: 3
-        format: rgba5551             # optional: rgba5551 | rgba32 | ia8 | i8 (default rgba5551)
-        width: 16                    # optional: default = largest frame rounded up to a power of 2
-        height: 16
-        velocity: [45, 0, 0]         # 1..3 components
-        lifetime: 90                 # frames
-        lifetime_rand: 15            # lifetime += rand()*[0..15)
-        size: 200.0                  # world units
-        size_to: 300.0               # scale to this over size_duration frames
-        size_duration: 30            # default: lifetime
-        gravity: 0.0                 # subtracted from vel y every frame
-        friction: 1.0                # velocity multiplier every frame
-        color: [255, 255, 255, 255]  # prim color the texture is multiplied by (instant)
-        color_to: [255, 255, 255, 0] # fade prim color (incl. alpha) to this over color_duration
-        color_duration: 30           # default: lifetime
-        loop: true                   # false: the particle dies after the last frame
-      - frames: [orb_0.png, orb_1.png, orb_2.png, orb_3.png]   # bare paths -> duration 1 each
-        velocity: [0, 45, 0]
-        lifetime: 90
-        size: 200.0
-    base_gfx: 0x1C                   # optional, see below
+      - script:
+          - velocity: [45, 0, 0]              # SETVEL
+          - lifetime: 90                       # SETLIFERAND (base 90)
+          - size: 200.0                        # SETSIZELERP (instant)
+          - loop:                              # SETRETURN .. RETURN
+              - frame: [orb_0.png, 1]          # show orb_0 for 1 frame
+              - frame: [orb_1.png, 1]
+              - frame: [orb_2.png, 1]
+              - frame: [orb_3.png, 1]
+    base_gfx: 0x1C                 # optional, see below
 
-A frame image resolves against the GFX folder first, then the character's gfx/
-directory, so shared sprites can just sit directly in gfx/ and be referenced by
-a bare name. Each frame may also be a [path, duration] pair or an
-{image, duration} mapping. Several particles -- even across different GFX --
-can share a sprite; identical (format, width, height, unique images) sprites
-are deduplicated into one texture block.
+The sprite (texture block) is the unique images used by `frame` events, in
+first-seen order. A frame image resolves against the GFX folder first, then the
+character/stage's gfx/ directory, so shared sprites can sit directly in gfx/
+and be referenced by a bare name. Identical (format, width, height, images)
+sprites are deduplicated into one texture block. `format`/`width`/`height` are
+the only optional non-event fields (texture config; rgba5551 by default).
 
 The GFX is used from a moveset GFX command with GFX.<Name>.ID. A character's
 movesets can use a placeholder id instead, mapped in its config.yaml like sounds:
@@ -106,11 +93,27 @@ OP_ADDVEL = 0x98
 OP_SETSIZELERP = 0xA0   # interpolate size to target over N frames
 OP_SETGRAVITY = 0xA2
 OP_SETFRICTION = 0xA3
+OP_MAKESCRIPT = 0xA4    # spawn child from script, copying only position
 OP_SETLIFERAND = 0xA6   # lifetime = base + rand()*range (u16 base, u16 range)
+OP_TRYDEADRAND = 0xA7   # % chance to die early (u8 percent)
+OP_ADDVELRAND = 0xA8    # add rand()*axis to position (misnamed in lbdef.h)
+OP_SETVELANGLE = 0xA9   # rotate velocity by an angle (f32)
 OP_MULVELUFORM = 0xAB   # multiply velocity (all axes) by one f32
 OP_SETSIZERAND = 0xAC   # like SETSIZELERP but target += rand()*amount
-OP_MAKESCRIPT = 0xA4    # spawn child from script, copying only position
+OP_ENVCOLOR = 0xAD      # set the ENVCOLOR flag
+OP_NOMASKST = 0xAE      # clear S/T mask flags
+OP_MASKS = 0xAF         # set the S mask flag
+OP_MASKT = 0xB0         # set the T mask flag
+OP_MASKST = 0xB1        # set both S and T mask flags
+OP_ALPHABLEND = 0xB2    # set the ALPHABLEND flag
+OP_NODITHER = 0xB3      # clear the DITHER flag
+OP_DITHER = 0xB4        # set the DITHER flag
+OP_NONOISE = 0xB5       # set the NOISE flag (names are inverted in lbdef.h)
+OP_NOISE = 0xB6         # clear the NOISE flag
 OP_MAKEID = 0xB9        # spawn child from script, copying position AND velocity
+OP_PRIMBLENDRAND = 0xBA # add rand()*byte to each prim color channel
+OP_ENVBLENDRAND = 0xBB  # add rand()*byte to each env color channel
+OP_SETFRAMEIDRAND = 0xBC  # frame = base + rand()*range (u8 base, u8 range)
 OP_SETVELMAG = 0xBD     # velocity magnitude = base + rand()*range, keeping direction
 OP_MULVELAXIS = 0xBE    # multiply each velocity axis by its own f32
 OP_SETPRIMBLEND = 0xC0  # interpolate prim color (RGBA) to target over N frames
@@ -122,6 +125,12 @@ OP_RETURN = 0xFD
 OP_END = 0xFF
 FLAG_GRAVITY = 0x1
 FLAG_FRICTION = 0x2
+FLAG_MASKS = 0x20       # wrap/clamp texture on the S axis
+FLAG_MASKT = 0x40       # wrap/clamp texture on the T axis
+FLAG_ENVCOLOR = 0x80    # use env color in the combine
+FLAG_NOISE = 0x100      # use noise as the combine source
+FLAG_ALPHABLEND = 0x200 # blend using env color's alpha
+FLAG_DITHER = 0x400     # alpha-compare dither mode
 
 def _pow2(n):
     p = 1
@@ -157,6 +166,15 @@ def _wait(duration, frame):
     return bytes((0x60 | (duration >> 8), duration & 0xFF, frame))
 
 
+def _pause(duration):
+    """Bytecode: wait `duration` frames without changing the shown frame."""
+    if not 1 <= duration <= 0x1FFF:
+        raise ValueError(f"wait duration {duration} must be 1..8191")
+    if duration <= 0x1F:
+        return bytes((duration,))
+    return bytes((0x20 | (duration >> 8), duration & 0xFF))
+
+
 def _ushort(length):
     """Variable-length ushort as read by lbParticleReadUShort (returns value + 1)."""
     if not 1 <= length <= 0x8000:
@@ -167,32 +185,165 @@ def _ushort(length):
     return bytes((0x80 | ((length >> 8) & 0x7F), length & 0xFF))
 
 
-def _prim_blend(color, duration):
-    """SETPRIMBLEND: interpolate RGBA to `color` over `duration` frames (1 = instant)."""
-    return bytes((OP_SETPRIMBLEND | 0xF,)) + _ushort(duration) + bytes(int(c) for c in color)
-
-
 def _size_lerp(size, duration):
     """SETSIZELERP: interpolate size to `size` over `duration` frames."""
     return bytes((OP_SETSIZELERP,)) + _ushort(duration) + struct.pack(">f", float(size))
 
 
-def _particle_setup(part, lifetime):
-    """Bytecode prologue: color/opacity and size tweaks before the animation loop."""
+def _size_rand(target, rand, duration):
+    """SETSIZERAND: interpolate size to target + rand()*rand over `duration` frames."""
+    return bytes((OP_SETSIZERAND,)) + _ushort(duration) + struct.pack(">ff", float(target), float(rand))
+
+
+def _script_bytecode(script, folder, index):
+    """Compile a particle's script (a flat list of events) to bytecode.
+
+    Each event is one opcode. A `loop` event wraps its nested list of events in
+    SETRETURN..RETURN (repeat until the lifetime expires). An implicit END is
+    appended after the last event.
+    """
+    events = list(script) if isinstance(script, list) else []
     code = bytearray()
-    color = part.get("color")
-    if color is not None:
-        code += _prim_blend(color, 1)
-    color_to = part.get("color_to")
-    if color_to is not None:
-        code += _prim_blend(color_to, int(part.get("color_duration", lifetime)))
-    size_to = part.get("size_to")
-    if size_to is not None:
-        code += _size_lerp(size_to, int(part.get("size_duration", lifetime)))
-    lifetime_rand = part.get("lifetime_rand")
-    if lifetime_rand is not None:
-        code += bytes((OP_SETLIFERAND,)) + struct.pack(">HH", lifetime, int(lifetime_rand))
+    for event in events:
+        code += _event_bytecode(event, folder, index)
+    code.append(OP_END)
     return code
+
+
+def _event_bytecode(event, folder, index):
+    """Compile one script event to bytecode."""
+    if isinstance(event, str):
+        name, value = event, None
+    elif isinstance(event, dict) and len(event) == 1:
+        (name, value), = event.items()
+    else:
+        raise ValueError(f"{folder}: each script event must be a name or a single-key mapping")
+
+    if name == "loop":
+        return _loop_bytecode(value, folder, index)
+    if name == "frame":
+        return _event_frame(value, folder, index)
+    if name == "wait":
+        return _pause(int(value))
+    if name == "velocity":
+        vel = _vector(value, folder)
+        return bytes((OP_SETVEL | 0x07,)) + b"".join(struct.pack(">f", x) for x in vel)
+    if name == "gravity":
+        return bytes((OP_SETGRAVITY,)) + struct.pack(">f", float(value))
+    if name == "friction":
+        return bytes((OP_SETFRICTION,)) + struct.pack(">f", float(value))
+    if name == "size":
+        return _event_size(value)
+    if name == "lifetime":
+        return _event_lifetime(value)
+    if name == "color":
+        return _event_blend(value, OP_SETPRIMBLEND)
+    if name == "env_color":
+        return bytes((OP_ENVCOLOR,)) + _event_blend(value, OP_SETENVBLEND)
+    if name == "color_rand":
+        return bytes((OP_PRIMBLENDRAND,)) + bytes(int(c) for c in value)
+    if name == "env_color_rand":
+        return bytes((OP_ENVBLENDRAND,)) + bytes(int(c) for c in value)
+    if name == "size_rand":
+        return _event_size_rand(value)
+    if name == "frame_rand":
+        return bytes((OP_SETFRAMEIDRAND, 0, int(value)))
+    if name == "death_chance":
+        return bytes((OP_TRYDEADRAND, int(value)))
+    if name == "position_rand":
+        return bytes((OP_ADDVELRAND,)) + b"".join(struct.pack(">f", float(x)) for x in value)
+    if name == "velocity_angle":
+        return bytes((OP_SETVELANGLE,)) + struct.pack(">f", float(value))
+    if name == "velocity_mag":
+        return _event_vel_mag(value)
+    if name == "velocity_scale":
+        return bytes((OP_MULVELUFORM,)) + struct.pack(">f", float(value))
+    if name == "velocity_scale_axis":
+        return bytes((OP_MULVELAXIS,)) + b"".join(struct.pack(">f", float(x)) for x in value)
+    if name == "alpha_blend":
+        return bytes((OP_ALPHABLEND,))
+    if name == "dither":
+        return bytes((OP_DITHER,))
+    if name == "noise":
+        return bytes((OP_NONOISE,))
+    if name == "mask":
+        op = {"s": OP_MASKS, "t": OP_MASKT, "st": OP_MASKST, "ts": OP_MASKST}.get(value)
+        if op is None:
+            raise ValueError(f"{folder}: mask must be s, t, or st")
+        return bytes((op,))
+    if name in ("end", "dead"):
+        return bytes((OP_END,))
+    raise ValueError(f"{folder}: unknown script event '{name}'")
+
+
+def _loop_bytecode(events, folder, index):
+    """Compile a `loop` event: SETRETURN, its nested events, RETURN."""
+    if not isinstance(events, list) or not events:
+        raise ValueError(f"{folder}: loop event needs a non-empty list of events")
+    code = bytearray([OP_SETRETURN])
+    for event in events:
+        code += _event_bytecode(event, folder, index)
+    code.append(OP_RETURN)
+    return code
+
+
+def _event_frame(value, folder, index):
+    image = _frame_image(value)
+    if not image:
+        raise ValueError(f"{folder}: frame event needs an image")
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        duration = int(value[1])
+    elif isinstance(value, dict):
+        duration = int(value.get("for", value.get("duration", 1)))
+    else:
+        duration = 1
+    resolved = _resolve_frame(image, folder, os.path.dirname(folder))
+    if resolved not in index:
+        raise ValueError(f"{folder}: frame image '{image}' not in the sprite")
+    return _wait(duration, index[resolved])
+
+
+def _event_blend(value, opcode):
+    """color / env_color: a plain [r,g,b,a] (instant) or {to, over} (fade)."""
+    if isinstance(value, dict):
+        to = value.get("to")
+        over = int(value.get("over", 1))
+        if to is None:
+            raise ValueError("blend event needs 'to'")
+        return bytes((opcode | 0xF,)) + _ushort(over) + bytes(int(c) for c in to)
+    return bytes((opcode | 0xF,)) + _ushort(1) + bytes(int(c) for c in value)
+
+
+def _event_size(value):
+    """size: a plain number (instant) or {to, over} (lerp)."""
+    if isinstance(value, dict):
+        to = value.get("to")
+        over = int(value.get("over", 1))
+        if to is None:
+            raise ValueError("size event needs 'to'")
+        return _size_lerp(to, over)
+    return _size_lerp(value, 1)
+
+
+def _event_lifetime(value):
+    """lifetime: a frame count, or {base, rand} (lifetime = base + rand()*rand)."""
+    if isinstance(value, dict):
+        return bytes((OP_SETLIFERAND,)) + struct.pack(">HH", int(value.get("base", 60)), int(value.get("rand", 0)))
+    return bytes((OP_SETLIFERAND,)) + struct.pack(">HH", int(value), 0)
+
+
+def _event_vel_mag(value):
+    """velocity_mag: a number (base) or {base, rand}."""
+    if isinstance(value, dict):
+        return bytes((OP_SETVELMAG,)) + struct.pack(">ff", float(value["base"]), float(value.get("rand", 0.0)))
+    return bytes((OP_SETVELMAG,)) + struct.pack(">ff", float(value), 0.0)
+
+
+def _event_size_rand(value):
+    target = float(value.get("target", 100.0))
+    rand = float(value.get("rand", 0.0))
+    over = int(value.get("over", 1))
+    return _size_rand(target, rand, over)
 
 
 def _header(texture_block_id, lifetime, flags, gravity, friction, vel, size):
@@ -247,90 +398,81 @@ def _resolve_frame(frame, folder, gfx_root):
     return os.path.normpath(os.path.join(gfx_root, frame))
 
 
-def _parse_frames(frames, folder):
-    """Split a particle's frames into (unique images, animation steps).
+def _frame_image(value):
+    """The image path a `frame` event's value references."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        return value[0]
+    if isinstance(value, dict):
+        return value.get("image")
+    return None
 
-    Each frame entry is a bare path, a [path, duration] pair, or an
-    {image, duration} mapping. The sprite (texture block) is the unique images
-    in first-seen order; the animation is the sequence of (image index, duration).
+
+def _parse_frame_images(script, folder):
+    """Collect the sprite (unique images) from a script's `frame` events.
+
+    Descends into `loop` blocks. Returns (images, index): the ordered unique
+    images (the texture block) and a resolved-path -> index map used to compile
+    each `frame` event.
     """
-    if not isinstance(frames, list) or not frames:
-        raise ValueError(f"{folder}: particle needs a non-empty frames list")
     gfx_root = os.path.dirname(folder)
     images = []
-    image_index = {}
-    steps = []
-    for entry in frames:
-        if isinstance(entry, str):
-            image, duration = entry, 1
-        elif isinstance(entry, (list, tuple)) and 1 <= len(entry) <= 2:
-            image, duration = entry[0], (int(entry[1]) if len(entry) == 2 else 1)
-        elif isinstance(entry, dict):
-            image, duration = entry.get("image"), int(entry.get("duration", 1))
-        else:
-            raise ValueError(
-                f"{folder}: each frame must be a path, [path, duration], or {{image, duration}}"
-            )
-        resolved = _resolve_frame(image, folder, gfx_root)
-        if resolved not in image_index:
-            image_index[resolved] = len(images)
-            images.append(resolved)
-        steps.append((image_index[resolved], duration))
-    return images, steps
+    index = {}
+
+    def scan(events):
+        for event in (events or []):
+            name = event if isinstance(event, str) else (next(iter(event), None) if isinstance(event, dict) else None)
+            if name == "loop":
+                scan(list(event.values())[0])
+            elif name == "frame":
+                value = None if isinstance(event, str) else list(event.values())[0]
+                image = _frame_image(value)
+                if not image:
+                    raise ValueError(f"{folder}: frame event needs an image")
+                resolved = _resolve_frame(image, folder, gfx_root)
+                if resolved not in index:
+                    index[resolved] = len(images)
+                    images.append(resolved)
+
+    scan(script)
+    if not images:
+        raise ValueError(f"{folder}: particle needs at least one frame event")
+    return tuple(images), index
 
 
 def _sprite_key(particle, folder):
-    """Resolve a particle's frames to a dedup key.
+    """Resolve a particle's sprite (its frame images) to a dedup key.
 
-    Identical (format, width, height, unique images) share one texture block,
-    so particles -- even in different GFX -- can reuse the same sprite without
+    Identical (format, width, height, images) share one texture block, so
+    particles -- even in different GFX -- can reuse the same sprite without
     duplicating its textures.
     """
-    images, _ = _parse_frames(particle.get("frames"), folder)
+    images, _ = _parse_frame_images(particle.get("script"), folder)
     fmt = str(particle.get("format", "rgba5551")).lower()
     if fmt not in FORMATS:
         raise ValueError(f"{folder}: format must be one of {list(FORMATS)}")
-    return (fmt, particle.get("width"), particle.get("height"), tuple(images))
+    return (fmt, particle.get("width"), particle.get("height"), images)
 
 
 def _resolve_particle(particle, texture_block_id, folder):
-    """Build a full LBScript (header + bytecode) from a fully-declared particle."""
-    lifetime = int(particle.get("lifetime", 60))
-    size = float(particle.get("size", 100.0))
-    gravity = float(particle.get("gravity", 0.0))
-    friction = float(particle.get("friction", 1.0))
-    vel = [float(v) for v in _vector(particle.get("velocity", [0, 0, 0]), folder)]
-    flags = (FLAG_GRAVITY if gravity != 0.0 else 0) | (FLAG_FRICTION if friction != 1.0 else 0)
-
-    code = _particle_setup(particle, lifetime)
-
-    _, steps = _parse_frames(particle.get("frames"), folder)
-    loop = bool(particle.get("loop", True))
-    if loop:
-        code.append(OP_SETRETURN)
-    for idx, duration in steps:
-        code += _wait(duration, idx)
-    code.append(OP_RETURN if loop else OP_END)
-
-    return _header(texture_block_id, lifetime, flags, gravity, friction, vel, size) + code
+    """Build a full LBScript (header + bytecode) from a particle."""
+    script = particle.get("script")
+    _, index = _parse_frame_images(script, folder)
+    code = _script_bytecode(script, folder, index)
+    # Header uses defaults; the script's events (velocity/size/lifetime/...) set state.
+    return _header(texture_block_id, 60, 0, 0.0, 1.0, [0.0] * 3, 100.0) + code
 
 
 class GFXProcessor:
-    def __init__(self, char_folders):
+    def __init__(self, char_folders, stage_folders=None):
         self.entries = []   # (scope name, folder)
-        if os.path.isdir("extra_graphics"):
-            for name in sorted(os.listdir("extra_graphics")):
-                folder = os.path.join("extra_graphics", name)
-                if not name.startswith("_") and os.path.isfile(os.path.join(folder, "config.yaml")):
-                    self.entries.append((name, folder))
+        self._scan_gfx_root("extra_gfx", "")
         for char in char_folders:
-            gfx_root = os.path.join("extra_characters", char, "gfx")
-            if not os.path.isdir(gfx_root):
-                continue
-            for name in sorted(os.listdir(gfx_root)):
-                folder = os.path.join(gfx_root, name)
-                if not name.startswith("_") and os.path.isfile(os.path.join(folder, "config.yaml")):
-                    self.entries.append((f"{char}_{name}", folder))
+            self._scan_gfx_root(os.path.join("extra_characters", char, "gfx"), char)
+        for stage in (stage_folders or []):
+            self._scan_gfx_root(
+                os.path.join("extra_stages", stage, "gfx"), stage.replace("/", "_"))
 
         for scope, _ in self.entries:
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", scope):
@@ -366,6 +508,15 @@ class GFXProcessor:
             self.ids[scope] = FIRST_GFX_ID + gfx_count
             if self.ids[scope] > 0x1FF:
                 raise ValueError("too many GFX (moveset GFX ids are 9-bit)")
+
+    def _scan_gfx_root(self, gfx_root, prefix):
+        """Collect GFX folders under `gfx_root`, scoped as `prefix_<name>`."""
+        if not os.path.isdir(gfx_root):
+            return
+        for name in sorted(os.listdir(gfx_root)):
+            folder = os.path.join(gfx_root, name)
+            if not name.startswith("_") and os.path.isfile(os.path.join(folder, "config.yaml")):
+                self.entries.append((f"{prefix}_{name}" if prefix else name, folder))
 
     def _build_texture(self, sprite_key, texture_block_id):
         """Build one texture block (a shared sprite) from a dedup key.

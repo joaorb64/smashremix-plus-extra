@@ -37,62 +37,13 @@ This means that you'll have to adapt your main file where:
 - Moveset files are named "filename". So if you have "Jab1.bin", reference it as Jab1.
 
 # GFX (particle effects)
-Each folder gfx/<Name>/ in the character folder (or extra_graphics/<Name>/ in the
-project, for GFX not tied to a character) is a new GFX made from PNG frames: a
-config.yaml plus the frames (every *.png, sorted by name). Everything in
-config.yaml is optional:
-
-particle:
-  lifetime: 60        # frames
-  size: 100.0         # world units
-  velocity: [0, 0, 0]
-  gravity: 0.0
-  friction: 1.0
-  color: [255, 255, 255, 255]
-animation:
-  frame_duration: 3   # game frames per animation frame
-  sequence: [0, 1, [2, 6], 3]   # frame index or [index, duration]; default: all frames in order
-  loop: true          # false: the particle dies after the last frame
-texture:
-  format: rgba5551    # rgba5551 | rgba32 | ia8 | i8
-  width: 32           # default: the largest frame, rounded up to a power of 2
-  height: 32
-base_gfx: 0x1C        # moveset GFX commands only: vanilla effect routine to borrow (see below)
-frames: [a.png, b.png]  # explicit frame order
-
-base_gfx: a moveset GFX command with the new id runs the vanilla effect routine
-of that effect kind (ftParamMakeEffect), loading our script instead of its own.
-The default 0x1C (SparkleWhite) just plays the script at the joint; others add
-their own behaviour, e.g. 0x06 (FlameLR) = random offset, velocity away from
-the facing direction and 1-2x scale. It doesn't matter for GFX.make_particle_.
-
-`emit` is a mapping of named groups. Each group's `speed` is applied at every
-listed `angle` (degrees, counter-clockwise from right). This produces eight
-particles at speed 45 and four additional cardinal particles at speed 22.5:
-
-    emit:
-      fast_ring:
-        speed: 45
-        angles: [0, 45, 90, 135, 180, 225, 270, 315]
-      slow_cardinals:
-        speed: 22.5
-        angles: [0, 90, 180, 270]
-
-The older list of explicit velocity vectors (`emit: [[45, 0], [0, 45]]`) is
-also supported.
-
-The GFX becomes a burst script: for each angle it sets the velocity,
-spawns a copy of the particle script (bytecode SETVEL + MAKEID), then dies
-before drawing.
-
-The GFX is GFX.<Char>_<Name> (or GFX.<Name>), with constants ID (moveset GFX
-command id), TEXTURE_BLOCK_ID, INSTRUCTION_ID and SCRIPT. To spawn one particle
-from code with your own position / velocity:
-
-    li      a0, GFX.<Char>_<Name>.SCRIPT
-    addiu   a1, sp, <Vec3f position>
-    addiu   a2, sp, <Vec3f velocity>  // or r0 for the config velocity
-    jal     GFX.make_particle_        // v0 = particle, 0 if the pool is full
+A GFX is a burst of particles built from PNG frames. Each folder
+`gfx/<Name>/` in the character folder is a new GFX (`GFX.<Char>_<Name>`);
+`extra_gfx/<Name>/` is a global GFX (`GFX.<Name>`) and
+`extra_stages/<Stage>/gfx/<Name>/` a stage GFX (`GFX.<Stage>_<Name>`). See
+[gfx_guide.md](gfx_guide.md) for the full schema (frames, velocity, size,
+color/env-color/alpha, gravity/friction, randomization, velocity tweaks, flags)
+and how color + transparency work.
 # SERIES LOGO
 One logo mesh makes the 3D logo of the results / data screens, the CSS logo
 (series_logo.png) and the HUD emblem (hud.png). Put in the character folder one of:

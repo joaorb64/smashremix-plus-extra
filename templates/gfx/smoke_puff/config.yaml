@@ -1,0 +1,9 @@
+# Template: a smoke puff that grows and fades out.
+script:
+  - velocity: [0, 2, 0]
+  - lifetime: 40
+  - size: 80.0
+  - color: {to: [200, 200, 200, 0], over: 40}
+  - size: {to: 240.0, over: 40}
+  - loop:
+      - frame: [puff.png, 1]

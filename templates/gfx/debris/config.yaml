@@ -1,0 +1,23 @@
+# Template: gravity-affected debris with a randomized lifetime.
+emit:
+  - script:
+      - velocity: [20, 25, 0]
+      - gravity: 1.5
+      - lifetime: {base: 40, rand: 20}
+      - size: 60.0
+      - loop:
+          - frame: [chunk.png, 1]
+  - script:
+      - velocity: [-15, 30, 0]
+      - gravity: 1.5
+      - lifetime: {base: 40, rand: 20}
+      - size: 60.0
+      - loop:
+          - frame: [chunk.png, 1]
+  - script:
+      - velocity: [5, 35, 0]
+      - gravity: 1.5
+      - lifetime: {base: 40, rand: 20}
+      - size: 60.0
+      - loop:
+          - frame: [chunk.png, 1]

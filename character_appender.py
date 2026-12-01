@@ -201,7 +201,7 @@ class CharacterAppender:
     def prepare_files(self):
         """Process all character and stage folders, registering files with FileManager."""
         # Extra GFX ids, needed to compile character movesets (config.yaml gfx: placeholders)
-        self.gfx_proc = GFXProcessor(self.char_folders)
+        self.gfx_proc = GFXProcessor(self.char_folders, self.stage_folders)
         self.char_proc.gfx_ids = self.gfx_proc.ids
 
         for character_folder in self.char_folders:
@@ -302,7 +302,7 @@ class CharacterAppender:
         self._patch_character_asm()
         self._patch_stage_asm()
         self._patch_toggle_asm()
-        # Extra GFX (extra_graphics/, extra_characters/<Char>/gfx/) -> src/GFX.asm
+        # Extra GFX (extra_gfx/, extra_characters/<Char>/gfx/) -> src/GFX.asm
         self.gfx_proc.patch_gfx_asm()
 
     def _patch_src_paths(self, original_size):

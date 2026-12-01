@@ -1,0 +1,11 @@
+# Template: a single particle that shrinks and fades out. Events before `loop`
+# run once; the loop repeats until lifetime expires. No `emit` -> the GFX is this
+# one particle.
+script:
+  - velocity: [0, 10, 0]
+  - lifetime: 30
+  - size: 120.0
+  - color: {to: [255, 220, 120, 0], over: 30}   # fade to transparent
+  - size: {to: 40.0, over: 30}                  # shrink
+  - loop:
+      - frame: [spark.png, 1]
