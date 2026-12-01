@@ -648,8 +648,35 @@ def _trace_mobjsub(nodes, p_mobjsubs):
     return (mobjsub, sprites, imgs)
 
 
-def describe_offsets(model_bytes, footer_bytes=None):
-    """Named byte offsets inside a GoldEditor model .bin, for build-generated
+def _describe_effect_offsets(data, nodes):
+    """Offsets used by effect descriptors whose display list begins at 0x40."""
+    if len(data) < 0x44 or data[0x40:0x44] != b"\xE7\x00\x00\x00":
+        return {}
+    if not nodes or nodes[-1].next is not None:
+        return {}
+    if u16(data, nodes[-1].field) != 0xFFFF:
+        return {}
+    if any(node.target >= len(data) for node in nodes):
+        return {}
+
+    animation_offsets = [
+        node.field
+        for previous, node in zip(nodes, nodes[1:-1])
+        if node.target == previous.field
+    ]
+    if len(animation_offsets) != 1:
+        return {}
+
+    return {
+        "gfx_offset": 0x40,
+        "anim_offset": animation_offsets[0],
+        "file_offset": 0,
+        "end_offset": nodes[-1].field,
+    }
+
+
+def describe_offsets(model_bytes, footer_bytes=None, table_offset=None):
+    """Named byte offsets inside imported .bin files, for build-generated
     constants that a re-export regenerates cleanly.  -> {name: offset}:
 
         head                 fixup-chain head
@@ -659,10 +686,11 @@ def describe_offsets(model_bytes, footer_bytes=None):
         footer_dobjdesc      where <name>_hitbox.bin's footer points (in this file)
         footer_mobjsubs      "
         mobjsub, sprites     the MObjSub and its 3-entry sprite pointer table
+        gfx_offset, ...      custom effect descriptor offsets when recognized
     """
     d = bytes(model_bytes)
-    head = find_chain_head(d)
-    if head is None:
+    head = table_offset if table_offset is not None else find_chain_head(d)
+    if head is None or head == CHAIN_END or head < 0 or head + 4 > len(d) or head % 4:
         return {}
     nodes = walk_chain(d, head)
     out = {"head": head}
@@ -686,4 +714,5 @@ def describe_offsets(model_bytes, footer_bytes=None):
                 out["mobjsub"], out["sprites"], imgs = ms
                 for i, im in enumerate(imgs):
                     out[f"sprite{i}"] = im
+    out.update(_describe_effect_offsets(d, nodes))
     return out

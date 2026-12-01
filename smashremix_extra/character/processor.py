@@ -25,6 +25,7 @@ from smashremix_extra.rom_util import get_attrib_offset
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.character.hurtbox import Hurtbox
 from smashremix_extra.character import hud_icons, series_logo
+from smashremix_extra.character.file_offsets import generate_character_file_offsets
 from smashremix_extra.smashremix.kirbyshared import kirby_shared, KirbyJumpConfig
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
@@ -2393,6 +2394,13 @@ class CharacterProcessor:
         main_data = open(
             f"{original_path}/main.asm", 'r', encoding="utf-8").readlines()
 
+        has_file_offsets = generate_character_file_offsets(
+            config,
+            output_path,
+            trimmed_heads,
+            extra_files_merged_offsets_str,
+        )
+
         with open(f"{output_path}/main.asm", 'w', encoding="utf-8") as main_compiled_file:
             appended_movesets = False
 
@@ -2400,6 +2408,9 @@ class CharacterProcessor:
                 main_compiled_file.write(line)
 
                 if line.lstrip().startswith("scope") and not appended_movesets:
+                    if has_file_offsets:
+                        main_compiled_file.write(
+                            '\tinclude "./file_offsets.asm"\n\n')
                     main_compiled_file.write(
                         "\t// Moveset files, auto generated\n")
                     for moveset_file in moveset_files:
@@ -2426,15 +2437,6 @@ class CharacterProcessor:
                             main_compiled_file.write(
                                 f'\t\tconstant {sfx_name.upper()}(0x{sfx_id})\n')
 
-                        main_compiled_file.write("\t}\n\n")
-
-                    if len(extra_files_merged_offsets_str) > 0:
-                        main_compiled_file.write(
-                            "\t// External file offsets, auto generated\n")
-                        main_compiled_file.write(
-                            "\tscope FILE_OFFSETS {\n")
-                        for offset in extra_files_merged_offsets_str:
-                            main_compiled_file.write(f"\t\t{offset}\n")
                         main_compiled_file.write("\t}\n\n")
 
                     charge_smash_frames = {

@@ -427,25 +427,29 @@ class StageProcessor:
         return f"{res.new_head:X}"
 
     @staticmethod
-    def _model_offsets(output_path, name, footer_name):
+    def _model_offsets(output_path, name, footer_name, table_offset=None):
         """{const_name: offset} of interesting spots inside a GE model .bin
         (empty for non-GE files). `footer_name` = the _hitbox.bin whose footer
         points into this model, if any."""
         path = f"{output_path}/{name}.bin"
         try:
-            data = open(path, "rb").read()
+            with open(path, "rb") as model_file:
+                data = model_file.read()
         except OSError:
             return {}
         footer = None
         if footer_name:
             try:
-                footer = open(f"{output_path}/{footer_name}.bin", "rb").read()
+                with open(f"{output_path}/{footer_name}.bin", "rb") as footer_file:
+                    footer = footer_file.read()
             except OSError:
                 logger.warning(f"{name}: footer {footer_name}.bin not found "
                                f"for FILES.{name.upper()} offsets")
         try:
             from smashremix_extra import ge_bin
-            raw = ge_bin.describe_offsets(data, footer)
+            if isinstance(table_offset, str):
+                table_offset = int(table_offset, 16)
+            raw = ge_bin.describe_offsets(data, footer, table_offset)
         except Exception as e:                      # noqa: BLE001
             logger.warning(f"{name}: could not describe offsets ({e})")
             return {}
@@ -529,21 +533,27 @@ class StageProcessor:
 
             imported_file_ids[name] = import_file.id
             up = name.upper()
+            table_offset = int(tbl_off, 16) if isinstance(tbl_off, str) else tbl_off
+            resource_offset = int(res_off, 16) if isinstance(res_off, str) else res_off
+            file_size = os.path.getsize(f"{output_path}/{name}.bin")
 
             # FILES.<NAME>.id   - file id
             # FILES.<NAME>.ptr  - word; setup fills it with the file's RAM addr
             #                     via resolve_stage_file(FILES.<NAME>.id, .ptr)
-            # FILES.<NAME>.<x>  - byte offsets inside the .bin (GE self-reloc
-            #                     model only): head / obj0.. / tex0.. / tlut0.. /
-            #                     mobjsub / sprites / sprite0.. - regenerated on
-            #                     every GE re-export so ASM never hard-codes them.
+            # FILES.<NAME>.<x>  - generic file bounds/table offsets, plus named
+            #                     offsets discovered in recognized binary formats.
             lines = [f"    scope {up} {{",
                      f"        constant id(0x{import_file.id:X})",
                      f"        OS.align(16)",
                      f"        ptr:",
-                     f"        dw 0"]
+                     f"        dw 0",
+                     "        constant file_start(0x0)",
+                     f"        constant file_size(0x{file_size:X})",
+                     f"        constant file_end(0x{file_size:X})",
+                     f"        constant table_offset(0x{table_offset:X})",
+                     f"        constant resource_offset(0x{resource_offset:X})"]
             for oname, ooff in self._model_offsets(
-                    output_path, name, opts.get("footer")).items():
+                    output_path, name, opts.get("footer"), table_offset).items():
                 lines.append(f"        constant {oname}(0x{ooff:X})")
             # opts constants: {name: int} extra FILES.<NAME>.<name> constants
             for cname, cval in (opts.get("constants") or {}).items():

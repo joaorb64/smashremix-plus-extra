@@ -36,6 +36,29 @@ This means that you'll have to adapt your main file where:
 - Animation files are named File.CHARNAME_ANIM_FILENAME (like in the File.RYU_ANIM_IDLE example)
 - Moveset files are named "filename". So if you have "Jab1.bin", reference it as Jab1.
 
+# IMPORTED FILE OFFSETS
+Every binary declared in a character's `config.yaml` `files:` or `append_files:` gets a scoped
+`FILE_OFFSETS.<FILE>` block in generated assembly. Each block contains generic file bounds and
+configured table/resource offsets, plus offsets recognized in the binary (including GoldEditor
+model offsets and effect-animation descriptor offsets). For example:
+
+```asm
+dw Terry.FILE_OFFSETS.BK_GFX.gfx_offset
+dw Terry.FILE_OFFSETS.BK_GFX.anim_offset
+dw Terry.FILE_OFFSETS.BK_GFX.file_offset
+dw Terry.FILE_OFFSETS.BK_GFX.end_offset
+```
+
+For merged files, a `MERGED_FILE_<n>` block describes the combined binary, and each source file
+gets a scoped block whose offsets include its position in that binary. The existing
+`MERGED_FILESTART_*`, `MERGED_FILETABLE_OFFSET_*`, and `MERGED_FILERESOURCE_*` constants remain
+available in `FILE_OFFSETS`.
+
+The build regenerates these values from the current binaries on every build. After a Blender import,
+put any updated binary and its updated `config.yaml` back in the character folder before building.
+The fighter Blender round-trip currently rewrites `main.bin`, `character.bin`, and animations, not
+the separate external effect binaries.
+
 # GFX (particle effects)
 A GFX is a burst of particles built from PNG frames. Each folder
 `gfx/<Name>/` in the character folder is a new GFX (`GFX.<Char>_<Name>`);
