@@ -40,9 +40,6 @@ call "%~dp0patch_extra.bat"
 if errorlevel 1 (
     echo(
     echo Patching Remix failed. Check output.log for in-depth information.
-    echo(
-    echo Last 10 lines of output.log:
-    call "%~dp0scripts\tail.bat" output.log 10
     @echo %cmdcmdline%|find /i """%~f0""">nul && pause
     exit /b 1
 )
