@@ -477,9 +477,14 @@ for m in list(bpy.data.materials):
         if track in keys or (track in static and flags & MA.FLAG_OF[track] and track not in MA.DISCRETE
                              and track != 'lfrac'):
             PANEL.anim_prop_create(m, MA.PROP[track], static.get(track, 0.0))
+    cc0 = (entry.get('costume_colors') or [{}])[0]
     for track in MA.COLORS:
         if track in keys:
             PANEL.anim_prop_create(m, MA.PROP[track], keys[track][0][1])
+        elif track in ('prim', 'env') and cc0.get(track) and flags & MA.FLAG_OF[track]:
+            # a static MObj color (its flags enable it): what it draws with - the display
+            # list's own prim / env (FA / FB in n64_state) come before the MObj's and lose
+            PANEL.anim_prop_create(m, MA.PROP[track], int(cc0[track], 16))
     if keys:
         m['n64_anim_frames'] = int(anim['frames'])
         m['n64_anim_loop'] = bool(anim['loop'])

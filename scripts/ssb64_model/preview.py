@@ -129,12 +129,12 @@ OPAQUE_MODES = {0xC4112078}
 
 def combine(cc, T, S, P, E):
     """N64 color combiner, 2-cycle: (a - b) * c + d per cycle, color and alpha.
-    T: texel rgba (..., 4), S: shade rgb (..., 3); P, E: prim / env rgba (0..1).
+    T: texel rgba (..., 4), S: shade rgb or rgba (..., 3 / 4); P, E: prim / env rgba (0..1).
     TEXEL1 is taken as TEXEL0, LOD fraction as 1 (texture LOD is off), noise as 0.5."""
     w0, w1 = cc
     sh = T.shape[:-1]
     one, zero = np.ones(sh + (1,)), np.zeros(sh + (1,))
-    S4 = np.concatenate([S, one], -1)
+    S4 = S if S.shape[-1] == 4 else np.concatenate([S, one], -1)     # (shade alpha: vertex alpha)
     P4, E4 = np.broadcast_to(P, sh + (4,)), np.broadcast_to(E, sh + (4,))
     fields = [((w0 >> 20) & 15, (w1 >> 28) & 15, (w0 >> 15) & 31, (w1 >> 15) & 7,
                (w0 >> 12) & 7, (w1 >> 12) & 7, (w0 >> 9) & 7, (w1 >> 9) & 7),
@@ -284,6 +284,9 @@ def raster(img, zb, q, UV, nrm, vcol, tex, col, wrap, blend, shading, zmode, rot
     else:                                     # unlit: vertex colors
         c = vcol[:, :3]                       # linear in the glTF: back to the game's (sRGB) values
         vshade = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.clip(c, 0, 1) ** (1 / 2.4) - 0.055)
+    # shade alpha: the vertex alpha (unlit; glTF alpha is linear), 1 when lit
+    va = vcol[:, 3:4] if not shading[3] and vcol.shape[1] > 3 else np.ones((3, 1))
+    vshade = np.concatenate([vshade, va], 1)
     if focal:
         w = 1.0 / -q[:, 2]                    # 1 / depth: larger is closer, linear on screen
         x = W / 2 + focal * q[:, 0] * w
