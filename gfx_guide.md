@@ -12,7 +12,10 @@ A GFX is a folder with a `config.yaml`. It can live in three places:
 - `extra_gfx/<Name>/`           -> `GFX.<Name>`            (global, shared by everyone)
 - `extra_characters/<Char>/gfx/<Name>/` -> `GFX.<Char>_<Name>`  (character-specific)
 - `extra_stages/<Stage>/gfx/<Name>/` -> `GFX.<Stage>_<Name>`    (stage-specific; `/` in a
-  stage variant name becomes `_`, e.g. `ShadowMosesIsland/dl` -> `GFX.ShadowMosesIsland_dl_<Name>`)
+  stage variant name becomes `_`, e.g. `<Stage>/dl` -> `GFX.<Stage>_dl_<Name>`)
+- `extra_items/<Item>/gfx/<Name>/` -> `GFX.<Item>_<Name>`         (item-specific)
+- `extra_items/<Item>/<Part>/gfx/<Name>/` -> `GFX.<Item>_<Part>_<Name>` (a part of an item, e.g.
+  one assist of the Assist Trophy: removing the part's folder removes its GFX too)
 
 A folder whose name starts with `_` is ignored (useful for keeping unused
 experiments around).

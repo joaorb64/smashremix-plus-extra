@@ -6,6 +6,8 @@ A GFX lives in its own folder with a config.yaml:
 - extra_characters/<Char>/gfx/<Name>/     -> GFX.<Char>_<Name>
 - extra_stages/<Stage>/gfx/<Name>/        -> GFX.<Stage>_<Name>  ('/' in a
                                              variant becomes '_')
+- extra_items/<Item>/gfx/<Name>/          -> GFX.<Item>_<Name>
+- extra_items/<Item>/<Part>/gfx/<Name>/   -> GFX.<Item>_<Part>_<Name>
 
 See appender/gfx_guide.md for the full reference (event types, color/env-color
 alpha, flags, and how transparency works). A GFX is a list of particles under
@@ -473,6 +475,12 @@ class GFXProcessor:
         for stage in (stage_folders or []):
             self._scan_gfx_root(
                 os.path.join("extra_stages", stage, "gfx"), stage.replace("/", "_"))
+        from smashremix_extra.item.processor import ItemProcessor
+        for item, base in ItemProcessor.list_items().items():
+            folder = os.path.join(base, item)
+            self._scan_gfx_root(os.path.join(folder, "gfx"), item)
+            for part in ItemProcessor.parts(folder):
+                self._scan_gfx_root(os.path.join(folder, part, "gfx"), f"{item}_{part}")
 
         for scope, _ in self.entries:
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", scope):
