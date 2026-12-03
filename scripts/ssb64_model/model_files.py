@@ -866,8 +866,12 @@ def decode_script(d, addr, limit=200):
             at = t + payload if op in (10, 11) else t
             for b in range(10):
                 if fl >> b & 1:
+                    if o + 4 > len(d):           # runs off the file: not a script after all
+                        break
                     v = f32(d, o)
                     o += 4
+                    if not np.isfinite(v):
+                        continue
                     if b == 9:
                         sets.append((at, 'pal', int(round(v))))
                     elif b == 0:
@@ -877,7 +881,7 @@ def decode_script(d, addr, limit=200):
         elif op in (18, 19, 20, 21):
             at = t + payload if op in (18, 19) else t
             for b in range(5):
-                if fl >> b & 1:
+                if fl >> b & 1 and o + 4 <= len(d):
                     sets.append((at, COLOR_TRACKS[b], u32(d, o)))
                     o += 4
             if op in (18, 20):

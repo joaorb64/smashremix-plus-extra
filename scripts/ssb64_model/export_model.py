@@ -288,7 +288,8 @@ class Exporter:
             if kids:
                 self.gl['nodes'][self.joint_node[j.index]]['children'] = kids
         roots = [self.joint_node[j.index] for j in joints if j.parent is None]
-        ibm = [np.linalg.inv(j.world).T.reshape(-1) for j in joints]
+        # (pinv: a joint scaled to 0, e.g. a hidden stage part, has no inverse)
+        ibm = [np.linalg.pinv(j.world).T.reshape(-1) for j in joints]
         skin_joints = [self.joint_node[j.index] for j in joints]
         self.root_node = {}
         if name == 'fighter' and not getattr(self.f, 'object', None):
