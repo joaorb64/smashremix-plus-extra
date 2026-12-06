@@ -132,6 +132,11 @@ def outer_guard(package, supplied_manifest=None):
     manifest = json.loads((package / 'source-manifest.json').read_text(encoding='utf-8'))
     if supplied_manifest is not None and supplied_manifest != manifest:
         raise ValueError('Menus changed protected qualified input supplied metadata')
+    if manifest.get('own_original_arrival'):
+        from scripts.drmundo import arrival_package_v1 as arrival
+        arrival.outer_guard(package, manifest)
+        # The protected menu proof remains the exact original265 subject.
+        return proof_guard(json.loads((package / PROOF).read_text(encoding='utf-8')))
     proof = json.loads((package / PROOF).read_text(encoding='utf-8'))
     records, prior = proof_guard(proof)
     author = records['authoring']
@@ -174,6 +179,9 @@ def validate_stage(package):
     package = Path(package)
     outer_guard(package)
     manifest = json.loads((package / 'source-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('own_original_arrival'):
+        from scripts.drmundo.arrival_package_v1 import validate_stage as validate_arrival
+        return validate_arrival(package)
     report = json.loads((package / 'report.json').read_text(encoding='utf-8'))
     names = set(manifest['generated_files']) | {'source-manifest.json'}
     if len(names) != 261 or set(report) != set(manifest) | {'files'} or any(report[k] != v for k, v in manifest.items()) or set(report['files']) != names:
@@ -217,6 +225,9 @@ def hud_view(package):
 
 def canonical_request(package, args):
     outer_guard(package)
+    if json.loads((Path(package) / 'source-manifest.json').read_text(encoding='utf-8')).get('own_original_arrival'):
+        from scripts.drmundo.arrival_package_v1 import canonical_request as arrival_request
+        return arrival_request(package,args)
     names = ('create', 'source_blend', 'author_signatures', 'refine_bonesaw', 'runtime_reference',
         'grab_runtime', 'motion_audit', 'air_evidence', 'taunt_evidence', 'hud_evidence', 'hud_input',
         'menu_study', 'menu_native_proof')

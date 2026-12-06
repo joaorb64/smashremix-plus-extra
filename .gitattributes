@@ -1599,3 +1599,63 @@ scripts/scorpion/probe_native_spear_opponent_v7.py text eol=lf
 scripts/scorpion/probe_native_spear_opponent_v8.py text eol=lf
 
 tests/scorpion_native_spear_fpu_controls.py text eol=lf
+
+scripts/drmundo/arrival_entry_capture_v1.py text eol=lf
+
+scripts/drmundo/install_arrival_v1.py text eol=lf
+
+tests/test_drmundo_air_runtime.py -text
+
+tests/test_drmundo_arrival_runtime.py text eol=lf
+
+tests/test_drmundo_attacks.py -text
+
+tests/test_drmundo_combat.py -text
+
+tests/test_drmundo_dash.py -text
+
+tests/test_drmundo_grabs.py -text
+
+tests/test_drmundo_recovery.py -text
+
+scripts/drmundo/arrival_boot_check_v1.py text eol=lf
+
+scripts/drmundo/arrival_owned_process_v1.py text eol=lf
+
+scripts/drmundo/export_arrival_v3.py text eol=lf
+
+scripts/build-drmundo.ps1 -text
+
+scripts/drmundo/arrival_public_actual_v1.py text eol=lf
+
+scripts/drmundo/arrival_public_contract_v2.py text eol=lf
+
+scripts/drmundo_pipeline.py -text
+
+scripts/drmundo/arrival_entry_bindings_v1.py text eol=lf
+
+scripts/drmundo/arrival_entry_carrier_v1.py text eol=lf
+
+scripts/drmundo/arrival_entry_fixture_v1.py text eol=lf
+
+scripts/drmundo/arrival_entry_fixture_v2.py text eol=lf
+
+scripts/drmundo/arrival_entry_runtime_v1.py text eol=lf
+
+scripts/drmundo/arrival_package_v1.py text eol=lf
+
+scripts/drmundo/compose_arrival_export_v2.py text eol=lf
+
+scripts/drmundo/export_arrival_body_v1.py text eol=lf
+
+scripts/drmundo/export_arrival_v1.py text eol=lf
+
+scripts/drmundo/export_arrival_v2.py text eol=lf
+
+scripts/drmundo/probe_arrival_entry_lifecycle_v1.py text eol=lf
+
+scripts/drmundo/probe_arrival_entry_lifecycle_v2.py text eol=lf
+
+scripts/drmundo/probe_direct_Wait_resource_reset_v2.py text eol=lf
+
+docs/drmundo-entrance-development-20261206.md text eol=lf

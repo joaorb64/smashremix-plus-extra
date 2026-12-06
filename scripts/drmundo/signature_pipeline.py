@@ -19,6 +19,10 @@ PACKAGE=ROOT/'extra_characters/DrMundo'
 def canonical_air_request(package,args,current_manifest=None):
     """Installed air exports use only their validated, embedded source contract."""
     current=current_manifest if current_manifest is not None else json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
+    if current.get('own_original_arrival'):
+        from scripts.drmundo.arrival_package_v1 import canonical_request
+        canonical_request(package,args)
+        return
     if current.get('own_menu_acting'):
         from scripts.drmundo.menu_contract import canonical_request
         canonical_request(package,args)
@@ -38,6 +42,9 @@ def canonical_air_request(package,args,current_manifest=None):
 def run(args):
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Run through scripts/heavy_resource.py')
     current_manifest=json.loads((PACKAGE/'source-manifest.json').read_text())
+    if current_manifest.get('own_original_arrival') or getattr(args,'arrival_study',None) or getattr(args,'arrival_native_proof',None):
+        from scripts.drmundo.export_arrival_v3 import run as arrival_run
+        return arrival_run(args,PACKAGE)
     if current_manifest.get('own_menu_acting') or getattr(args,'menu_study',None) or getattr(args,'menu_native_proof',None):
         from scripts.drmundo.export_menus import run as menus_run
         return menus_run(args,PACKAGE)

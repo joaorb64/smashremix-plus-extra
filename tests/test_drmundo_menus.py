@@ -31,6 +31,17 @@ class MundoMenuDataTests(unittest.TestCase):
             package = Path(folder) / 'package'
             shutil.copytree(PACKAGE, package)
             edit(package)
+            if self.manifest.get('own_original_arrival'):
+                # Same physical corruptions remain rejected, now by the complete269 guard.
+                message={
+                    'protected qualified input prior250':'Complete actual269',
+                    '(scene|resource/report)':'Complete actual269|Exact reviewed source61',
+                    'Accepted menu subject changed':'Complete actual269',
+                    'Original255 text differs':'Complete actual269',
+                    'scene/main/menu event':'Complete actual269|Exact reviewed source61',
+                    'Actual bindings/integration':'Exact actual entry bindings/integration required',
+                    'resource/report':'Complete265 managed/60 native',
+                }[message]
             with self.assertRaisesRegex(ValueError, message):
                 C.outer_guard(package)
 
@@ -50,6 +61,19 @@ class MundoMenuDataTests(unittest.TestCase):
 
     def test_complete261_and_every250_protected_RAW_input(self):
         actual = C.inventory(PACKAGE)
+        if self.manifest.get('own_original_arrival'):
+            from scripts.drmundo import arrival_package_v1 as arrival
+            records,prior,exported=arrival.outer_guard(PACKAGE,self.manifest)
+            baseline=records['authoring']['baseline265_RAW']
+            physical=arrival.inventory(PACKAGE)
+            self.assertEqual((len(actual),len(physical),len(self.manifest['animations'])),(265,269,60))
+            self.assertEqual(set(physical),set(baseline)|arrival.ADDED)
+            for name,expected in baseline.items():
+                if name not in arrival.OVERLAYS:self.assertEqual(physical[name],expected,name)
+            self.assertEqual((len(prior['animations']),self.records['authoring']['source_actions']),(58,59))
+            self.assertTrue(self.records['native_menu']['prototype_only'])
+            self.assertFalse(self.records['full_movie_review']['RAW_lossless_claimed'])
+            return
         baseline = self.records['authoring']['baseline255_RAW']
         self.assertEqual((len(actual), len(C.ADDED), len(C.OVERLAYS)), (261, 6, 5))
         self.assertEqual(set(actual), set(baseline) | C.ADDED)
@@ -127,7 +151,7 @@ class MundoMenuDataTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'canonical-only'):
                         C.canonical_request(package, SimpleNamespace(**{name: Path('external')}))
             self.flip(package, 'character.bin')
-            with self.assertRaisesRegex(ValueError, 'protected qualified input prior250'):
+            with self.assertRaisesRegex(ValueError, 'Complete actual269' if self.manifest.get('own_original_arrival') else 'protected qualified input prior250'):
                 C.previous_bytes(package, 'main.asm')
 
 

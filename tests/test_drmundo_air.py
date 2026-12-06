@@ -48,10 +48,16 @@ class MundoAirDataTests(unittest.TestCase):
         # temporary copy; retain the actual installed manifest/hash checks.
         with duplicate()as stage:
             names=set(self.manifest['generated_files'])|{'source-manifest.json'}
+            if self.manifest.get('own_original_arrival'):
+                from scripts.drmundo.arrival_package_v1 import inventory
+                names=set(inventory(stage))
             report=dict(self.manifest,files={n:dict(bytes=(stage/n).stat().st_size,sha256=sha(stage/n))for n in names})
             (stage/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
             report=validate(stage)
-        if self.manifest.get('own_menu_acting'):
+        if self.manifest.get('own_original_arrival'):
+            from scripts.drmundo.arrival_package_v1 import SOURCE as expected_source
+            expected_counts=(269,60)  # Full physical report, including four support files.
+        elif self.manifest.get('own_menu_acting'):
             from scripts.drmundo.menu_contract import SOURCE as expected_source
             expected_counts=(261,58)
         elif self.manifest.get('own_taunt'):

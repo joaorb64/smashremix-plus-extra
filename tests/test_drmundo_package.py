@@ -141,6 +141,9 @@ class DrMundoPackageTests(unittest.TestCase):
         if manifest.get('own_source_hud'):
             from scripts.drmundo.hud_contract import ADDITIONS,guard
             guard(PACKAGE,manifest);expected|=ADDITIONS
+        if manifest.get('own_original_arrival'):
+            from scripts.drmundo.arrival_package_v1 import ADDED,outer_guard
+            outer_guard(PACKAGE,manifest);expected|=ADDED
         self.assertEqual(set(manifest['generated_files']),expected)
         for name,identity in manifest['generated_files'].items():
             self.assertEqual(artifact_digest(name,(PACKAGE/name).read_bytes()),identity,name)

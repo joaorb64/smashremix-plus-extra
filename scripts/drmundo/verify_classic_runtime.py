@@ -130,6 +130,11 @@ def verify(rom_path,symbol_path,package):
     air_motions=bool(manifest.get('own_air_motions'))
     taunt=bool(manifest.get('own_taunt'))
     menus=bool(manifest.get('own_menu_acting'))
+    arrival=bool(manifest.get('own_original_arrival'))
+    if arrival:
+        from scripts.drmundo import arrival_package_v1 as arrival_contract
+        from scripts.drmundo import arrival_entry_bindings_v1 as arrival_bindings
+        arrival_contract.outer_guard(package,manifest)
     owned_menus={}
     if menus:
         from scripts.drmundo.menu_contract import outer_guard as menu_guard
@@ -142,6 +147,7 @@ def verify(rom_path,symbol_path,package):
     expected_names=set(report['assets'])|{'IDLE','BONESAW_GROUND','BONESAW_AIR','DOSAGE_GROUND','DOSAGE_AIR'}|(set(RECOVERY)if recovery else set())|(set(ATTACKS)if attacks else set())|(set(COMBAT)if combat else set())|(set(GRABS)if grabs else set())|({'DASH_ATTACK'}if dash else set())|(set(GROUND_MOTIONS)if major_motions else set())|(set(AIR_MOTIONS)if air_motions else set())
     if taunt:expected_names.add('TAUNT')
     if menus:expected_names.update(MENU)
+    if arrival:expected_names.update(arrival_bindings.SLOTS)
     if set(definitions)!=expected_names:raise ValueError('Actual compiled file definitions omit or add a classic animation')
     for name,resource in definitions.items():
         entry=table[resource];payload=bytes(entry.extract('data'))
@@ -173,6 +179,7 @@ def verify(rom_path,symbol_path,package):
     if major_motions:owned_actions.extend((manifest['motion_authoring']['motion_tuning'][slot]['action'],slot)for slot in GROUND_MOTIONS)
     if air_motions:owned_actions.extend((action,slot)for slot in AIR_MOTIONS for action in manifest['air_authoring']['motion_tuning'][slot]['native_actions'])
     if taunt:owned_actions.append((0xBD,'TAUNT'))
+    if arrival:owned_actions.extend((action,slot)for slot,actions in arrival_bindings.SLOTS.items()for action in actions)
     for action,name in owned_actions:
         offset=0xa45d8+action*20 if action<0xdc else old.offset(captain_action)+(action-0xdc)*20
         parameter=struct.unpack_from('>H',original,offset)[0]>>6;own[parameter]=name
@@ -190,6 +197,15 @@ def verify(rom_path,symbol_path,package):
             if name in AIR_MOTIONS:
                 expected_flags=manifest['air_authoring']['motion_tuning'][name]['native_flags'];expected_command=route['command']
             if name=='TAUNT':expected_command=labels['DrMundoTaunt.taunt']
+            if arrival and name in arrival_bindings.SLOTS:
+                expected_flags=arrival_bindings.FLAGS
+                event='start_moves' if name=='ENTRANCE_ARRIVE' else 'end_moves'
+                expected_command=labels['DrMundoArrival.'+event]
+                for action in arrival_bindings.SLOTS[name]:
+                    at=labels['Character.DRMUNDO_action_array']+(action-0xDC)*20
+                    before_at=captain_action+(action-0xDC)*20
+                    if tuple(rom.word(at+i*4)for i in range(1,5))!=tuple(old.word(before_at+i*4)for i in range(1,5)):
+                        raise ValueError('Compiled arrival changed native callbacks')
         else:expected_flags=route['flags'];expected_command=route['command']
         if route['kind']=='menu' and route['index'] in owned_menus:
             expected_flags=1;expected_command=labels['DrMundoMenuData.quiet']
@@ -214,6 +230,12 @@ def verify(rom_path,symbol_path,package):
             if [rom.word(address+i*4)for i in range(1,5)]!=[labels['DrMundoRecovery.main_'],0,labels['DrMundoRecovery.physics_'],labels['DrMundoRecovery.map_']]:raise ValueError('Owned physical recovery callbacks missing')
         for table_name,routine in [('ground_usp','ground_'),('air_usp','air_')]:
             if rom.word(labels['Character.'+table_name+'.table']+fighter*4)!=labels['DrMundoRecovery.'+routine]:raise ValueError('Owned recovery input dispatch missing')
+    if arrival:
+        from scripts.drmundo.arrival_entry_runtime_v1 import START_EVENTS,END_EVENTS
+        if rom.word(labels['Character.entry_script.table']+fighter*4)!=labels['DrMundoArrival.begin_']:
+            raise ValueError('Compiled arrival table does not own its guarded begin')
+        if rom.block(labels['DrMundoArrival.start_moves'],len(START_EVENTS))!=START_EVENTS or rom.block(labels['DrMundoArrival.end_moves'],len(END_EVENTS))!=END_EVENTS:
+            raise ValueError('Compiled arrival quiet events differ')
     processed=[];capture_dir=rom_path.parent
     if recovery:
         if not (capture_dir/'source-inputs').is_dir()or not (capture_dir/'package').is_dir():raise ValueError('Recovery capture must own raw and processed source inputs')

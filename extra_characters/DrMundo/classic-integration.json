@@ -631,11 +631,11 @@
     "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
-    "main.asm": "36fa7029d559f166e16ee29437a643e4574dfa5faf1bad90ca2fd09c0fb879f0",
+    "main.asm": "c4bc5d5653f013f8446299bd9fd97ebffacce47e073654a246ec844619f104ea",
     "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
-    "animation_sources.json": "79c75e154c5bbec0623877ab92912344dae63bd0e9413ecb29affd90d5c226ff"
+    "animation_sources.json": "ef3968f4ed6cea978fd88c2e67edb842036ae9570dde676de3d7bd47e4d1a254"
   },
   "geometry_default_size_policy": "Bake existingFTAttributes.size once into WP geometry/bounds; local hand muzzle remains unscaled; native WP scale1",
   "native_ids_hierarchy_setup_attachments_preserved": true,
@@ -3186365,5 +3186365,45 @@
     ],
     "flags": 1,
     "callbacks_changed": false
+  },
+  "original_arrival_overlay": {
+    "schema": "drmundo-classic-original-arrival-v1",
+    "source_sha256": "042b49c90749bb203ec2f79374e241dd4e8fd19319ca160f42a4a5f7628c0f81",
+    "reviewed_proof_sha256": "25430ea342edf7b585b83d7f8c807ea033e67c45f647648450a3e32fb9af4d1c",
+    "native_slots": [
+      "ENTRANCE_ARRIVE",
+      "ENTRANCE_SETTLE"
+    ],
+    "native_flags": 1073741825,
+    "native_order": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "only_four_parameter_rows_and_own_entry_script": true,
+    "new_car_effect_voice_or_physics": false
   }
 }

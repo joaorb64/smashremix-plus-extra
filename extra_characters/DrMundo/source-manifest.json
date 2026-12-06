@@ -1,9 +1,9 @@
 {
-  "schema": "drmundo-classic-original-menus-v1",
+  "schema": "drmundo-classic-original-arrival-v1",
   "source": "Riot League of Legends patch11.11 classic pre-rework SKN geometry and diffuse textures",
   "source_variant": "classic-11.11",
   "source_lock_sha256": "00e55681d6e0250b2e781b8d7d1e8c36a60fe994021a7459233ab6f257fa3801",
-  "blend_sha256": "cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf",
+  "blend_sha256": "042b49c90749bb203ec2f79374e241dd4e8fd19319ca160f42a4a5f7628c0f81",
   "profile_sha256": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
   "main_sha256": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
   "character_sha256": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
@@ -2347,6 +2347,166 @@
         [
           "END",
           36
+        ]
+      ]
+    },
+    "ENTRANCE_ARRIVE": {
+      "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+      "report": {
+        "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+        "source_fps": 60,
+        "game_fps": 60,
+        "duration_ticks": 90,
+        "samples": 91,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2196,
+        "sha256": "5d053890221c464b2708f8fc347c8246383c3a87bbe98b14acfc1bb110bb3462"
+      },
+      "ordinary_source_report": {
+        "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+        "source_start": 0.0,
+        "source_end": 90.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 90,
+        "source_duration_ticks": 90.0,
+        "retimed": false,
+        "samples": 91,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2196,
+        "sha256": "984afa0fee59c909b7e560a2f1eebc69f0743ad3c533f61873da94d05d5e4c1f",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.10333251953125
+      },
+      "native_flags": 1073741825,
+      "native_roles": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "LOOK",
+          24
+        ],
+        [
+          "RELEASE",
+          46
+        ],
+        [
+          "NEUTRAL",
+          70
+        ],
+        [
+          "END",
+          90
+        ]
+      ]
+    },
+    "ENTRANCE_SETTLE": {
+      "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+      "report": {
+        "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+        "source_fps": 60,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1224,
+        "sha256": "17e1579e6cc34110615456d8994871f4b88a442680e953af47aa4b17df4ada2a"
+      },
+      "ordinary_source_report": {
+        "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1224,
+        "sha256": "ec5a94b573b20ae609db82bd0616e675d6bcac36b79fc9e66bf28340ad96dd3e",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.10333251953125
+      },
+      "native_flags": 1073741825,
+      "native_roles": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SETTLE",
+          10
+        ],
+        [
+          "NEUTRAL",
+          24
+        ],
+        [
+          "END",
+          30
         ]
       ]
     }
@@ -14231,7 +14391,7 @@
     "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
     "DrMundoSpecials.asm": "e59b62fbbd00d4fe1f8216b8575679437b1c5ddd6451def077338da6c454e0c5",
     "air_motions_data.asm": "cf539f10c178fdc1d1978d4534e77f10cbc4bb5e1ea9ad5a4873ccb74c12a57b",
-    "animation_sources.json": "79c75e154c5bbec0623877ab92912344dae63bd0e9413ecb29affd90d5c226ff",
+    "animation_sources.json": "ef3968f4ed6cea978fd88c2e67edb842036ae9570dde676de3d7bd47e4d1a254",
     "animations/AIR_JUMP_B.bin": "5ea16d35c27543f6d592ee5034a4cf61d059f780ebc492f0f421757dd4019cd5",
     "animations/AIR_JUMP_F.bin": "1ad52c3135e88687ea91c61eb3e015093110460633ca34390c04472a93a71e64",
     "animations/BAIR.bin": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3",
@@ -14449,16 +14609,16 @@
     "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
     "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
-    "classic-integration.json": "6b1d323e957ff2e4f7901e76f3d09fd3ca3ca78627aa6be27654431897c4d5f0",
+    "classic-integration.json": "24b4aaf4579e396eff0d40d24ccfb53f116acd37552f18e1ff963832d3fcf45c",
     "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
     "combat_data.asm": "385fe7a45ac521f77884b79032a74d487911173623e27fc2c98af5ee68471999",
     "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
     "dash_data.asm": "d0a39dfa09b1bd9d55f643be3f8af5c0dd16381b1c57c5bd5a88f0826d393d35",
-    "drmundo.blend": "cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf",
+    "drmundo.blend": "042b49c90749bb203ec2f79374e241dd4e8fd19319ca160f42a4a5f7628c0f81",
     "grabs_data.asm": "95bd92fb83ab2eab1dc1b929c423f939b9ccd2e58c72b7e5eff1513b95cf41e3",
     "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
     "inherited_bank.asm": "a95beeff54009bfd0380fafd9137e3e8533df59cadfd2c0db6071e2509f4da18",
-    "main.asm": "36fa7029d559f166e16ee29437a643e4574dfa5faf1bad90ca2fd09c0fb879f0",
+    "main.asm": "c4bc5d5653f013f8446299bd9fd97ebffacce47e073654a246ec844619f104ea",
     "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
     "main_reqlist.txt": "717fffa125eb56febb4fb336cb7694909ed98270baee45986202a97ab707c123",
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
@@ -14484,7 +14644,11 @@
     "animations/MENU_VICTORY_1.bin": "b075211c6b9bf035289455ffb9019874b22a9208f9c417ba346766c226740041",
     "animations/MENU_VICTORY_2.bin": "689fadcf7289048bda274298b00d6deaa21020a124120fe70b2c5dbb84e26bec",
     "menus-source.json": "ab316b1d738e584e3b40faa38f38c7cfe68811aa073a643df09c86b1998c619a",
-    "menus_data.asm": "374e9827119ba9098132ea4caead7dbce5d9ac46a16bd945606ea2c5e6e0eb40"
+    "menus_data.asm": "374e9827119ba9098132ea4caead7dbce5d9ac46a16bd945606ea2c5e6e0eb40",
+    "animations/ENTRANCE_ARRIVE.bin": "5d053890221c464b2708f8fc347c8246383c3a87bbe98b14acfc1bb110bb3462",
+    "animations/ENTRANCE_SETTLE.bin": "17e1579e6cc34110615456d8994871f4b88a442680e953af47aa4b17df4ada2a",
+    "arrival-source.json": "25430ea342edf7b585b83d7f8c807ea033e67c45f647648450a3e32fb9af4d1c",
+    "arrival_data.asm": "7a055b902309c7215351362730e7942801a75af5bd351f01a174cf65391885ec"
   },
   "recovery_runtime_reference": {
     "schema": "drmundo-qualified-recovery-runtime-v1",
@@ -59361,7 +59525,7 @@
   "owned_shield_lookup_and_sectors": true,
   "source_body_hurtboxes": 11,
   "source_profile_original_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "classic_integration_sha256": "6b1d323e957ff2e4f7901e76f3d09fd3ca3ca78627aa6be27654431897c4d5f0",
+  "classic_integration_sha256": "24b4aaf4579e396eff0d40d24ccfb53f116acd37552f18e1ff963832d3fcf45c",
   "original197_preserved_except_declared_source_and_bindings": true,
   "declared_original197_changes": [
     "animation_sources.json",
@@ -130754,5 +130918,2829 @@
     "main.asm",
     "source-manifest.json"
   ],
-  "original255_preserved_except_declared_source_and_bindings": true
+  "original255_preserved_except_declared_source_and_bindings": true,
+  "own_original_arrival": true,
+  "original_arrival_authoring": {
+    "pass_all": true,
+    "author_helper_sha256": "ad3ac80ecba4b75f7965b6cbd8611ae46005221722b19a26867e1c1554a475f9",
+    "candidate": "C:\\Users\\jack\\smashremix-plus-extra\\artifacts\\drmundo\\entrance-next-20261128\\original-arrival-source-v2\\drmundo-entrance-study.blend",
+    "candidate_sha256": "042b49c90749bb203ec2f79374e241dd4e8fd19319ca160f42a4a5f7628c0f81",
+    "baseline_source_sha256": "cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf",
+    "baseline265_RAW": {
+      "air_motions_data.asm": "cf539f10c178fdc1d1978d4534e77f10cbc4bb5e1ea9ad5a4873ccb74c12a57b",
+      "animation_sources.json": "79c75e154c5bbec0623877ab92912344dae63bd0e9413ecb29affd90d5c226ff",
+      "attacks_data.asm": "dc7c9bf3d7d7bcf6777f45dff9a29962feb586ff19719b3467edd3f097be194a",
+      "body-coverage.json": "133b5f1c4ce1f591d413aba7ae1bd82e386785ad66c8d1039c8d0d548bcf04a4",
+      "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
+      "character.bin": "bde6c95f545527b9f45b25ce667a67c55acebc517a03923196a1b0c4a6727d35",
+      "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "classic-integration.json": "6b1d323e957ff2e4f7901e76f3d09fd3ca3ca78627aa6be27654431897c4d5f0",
+      "CLASSIC_SOURCE.md": "4d4e0371ab28a877f7c9fd90fa380210d7953e4f2a52ab1a14ef01ae79ba211d",
+      "cleaver_visual.asm": "aecbea89cbf236a8492ef9adfbb1e3d192d032237361e9694ae75fa87c7bcb73",
+      "combat_data.asm": "385fe7a45ac521f77884b79032a74d487911173623e27fc2c98af5ee68471999",
+      "config.yaml": "0539c35752a2d83971ea7094f50dced7d4def1e4caaf0f7d09a7ff47b6f650f0",
+      "dash_data.asm": "d0a39dfa09b1bd9d55f643be3f8af5c0dd16381b1c57c5bd5a88f0826d393d35",
+      "drmundo.blend": "cff058215f0431c0fed95fdcda064ca08d0d57e942867692bf7983c4678cabcf",
+      "DrMundoAttacks.asm": "db57348ce11adf2edc7b617b5673f0cc9a92d4f0f1a1d9fd345024bd2c5affbb",
+      "DrMundoCombat.asm": "08ccc8929940b66a217d1606d4725049b4f44da248651d54e147d5325dde6e4a",
+      "DrMundoGrabs.asm": "8c0787e83f25605ad488c0f49e0a05fb45cfb2a605df67a11360272c85960f3c",
+      "DrMundoRecovery.asm": "4fccec20243a436a2e415b6a4b2e63add07ca520b319ba5be32648be6e22bee8",
+      "DrMundoSpecials.asm": "82c2dbf40af97246f28018deebcbca54459bfd3da5b3387d556f8e5e6b9ed4ad",
+      "falcon_runtime.asm": "a3e68a90fde9e753a28e213f44ee272eadf6cead478c3cd16e323a9b6652ce58",
+      "grabs_data.asm": "95bd92fb83ab2eab1dc1b929c423f939b9ccd2e58c72b7e5eff1513b95cf41e3",
+      "hud-source.json": "d29cbc848032b4d7940bfffe49616750f9ebded178dfed61fd1a9718aac9efb7",
+      "hud.png": "e343b9752ceaba7a52b1eb3c72b76ad4a5b372aa4cd91d19d95073c140ef3b19",
+      "identity-source.json": "55acaae317aef171f12f5449c000f3837495e5ff95374b1385c4480509f6294f",
+      "inherited_bank.asm": "b9697660992dd7f624584a4559065f3b01ed173f2e9bb75df5d2baf1a6b38a31",
+      "main.asm": "36fa7029d559f166e16ee29437a643e4574dfa5faf1bad90ca2fd09c0fb879f0",
+      "main.bin": "44c961032842ff46d4f7cc56955616bd9924ce0c08fa92fa111a2593fa5a4177",
+      "main_reqlist.txt": "1c0c768c0dfcc5a0b8dcaec7fd09c077bdb496ddaf8a3d98a647662db6358a20",
+      "menus-source.json": "ab316b1d738e584e3b40faa38f38c7cfe68811aa073a643df09c86b1998c619a",
+      "menus_data.asm": "374e9827119ba9098132ea4caead7dbce5d9ac46a16bd945606ea2c5e6e0eb40",
+      "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
+      "motions_data.asm": "dcd989e75b18c1f9995b5b693973b526a12b95c5ee43bc04d6df14a707dfc60b",
+      "moves_data.asm": "b523a46c240d9efca9f69ba251fcce11cfd8b5607373c932d248a0f3b3601120",
+      "native-bank-report.json": "3c81c44180ce44c72adb2965c21195e37cc040536f35f600139aa74887c3e347",
+      "native-original-profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+      "portrait.png": "365da39ac395b2a1181b4cbff1fdc459872802fcedd4ea76afd16d9d2bc33ca0",
+      "portrait_flash.png": "b3b59d115259e506317df5db51573cf8759cf138a56e109269a6c85f06c7e230",
+      "profile.json": "a743a99ba425f331d023a68f8772f999a8831365a67667c6cfb36e561ee79ea1",
+      "README.md": "660ce7f2a20481fdb1851ab4393d14912ff67cda94f1d3615056c10ecffbf287",
+      "recovery_data.asm": "da8239655b3dc369fe6b16d6313a588601c3950ed7c8e44db97a369d07af74c9",
+      "rest-calibration.json": "2c86f3c1a575319f65c52a2622bf12eebe6118710a662dd668fb6aff57837624",
+      "shield-retarget.json": "c605b3e58a440854feeff09e861880052466bc14e5ac3b97768f246e3d573656",
+      "shield_pose.bin": "fb8f0c515f82d02df841371105254b8f7edc1d7bb22b98ecd591fb3beb43d5f4",
+      "source-manifest.json": "2c508eecda963bc4f637b0837716306bb4c2cfdb93aca672ad8eed317d11b84d",
+      "stock_icon_0.png": "6a26cc8ae27c3c908230193267e9022203b2746c0aa38c0ed4e611ebdd0dd2d4",
+      "taunt-source.json": "6a643ee8f661ab780278d7d8ba7ad0f0e9ea2a41478b42636015f7443961800d",
+      "taunt_data.asm": "1b4345942f7edf73e041bb987c1d71a020bd1ad01182a2e1d02747bebb25ca17",
+      "additions/falcon_runtime.yaml": "98ff11dde35480233aaf133711d9daa955b0a4b1c6643f217cea285d2631e955",
+      "animations/AIR_JUMP_B.bin": "5ea16d35c27543f6d592ee5034a4cf61d059f780ebc492f0f421757dd4019cd5",
+      "animations/AIR_JUMP_F.bin": "1ad52c3135e88687ea91c61eb3e015093110460633ca34390c04472a93a71e64",
+      "animations/BAIR.bin": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3",
+      "animations/BONESAW_AIR.bin": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "animations/BONESAW_GROUND.bin": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "animations/DAIR.bin": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+      "animations/DASH.bin": "30542723155196f0a7e514161fdc5b42e6bfe0fb9e41d52c0e4366ef0da070ee",
+      "animations/DASH_ATTACK.bin": "cad88563e6690f157d0be58e5d4c65a24842c989a20a645d58fe1ac4c4fdbbc5",
+      "animations/DOSAGE_AIR.bin": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "animations/DOSAGE_GROUND.bin": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "animations/DSMASH.bin": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
+      "animations/DTILT.bin": "1fd3cfb66130d31c966b153327d546b2ade042791d1f237801aae6611bb0c6cd",
+      "animations/FAIR.bin": "2a3427a018273911498b9d5185eaf4878591ae305e81e706410c564dd20d85d2",
+      "animations/FALL.bin": "eec46804656a7ca125cbfb1826c0e7fcb699350b074ffc0811e7590493fcd865",
+      "animations/FALL_AERIAL.bin": "4caea9a3f16ce8b66bbe9ad7d3b25ce6fef6198c88a25fa4f88b5db3e4df1a92",
+      "animations/FALL_SPECIAL.bin": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+      "animations/FSMASH.bin": "4aa6c3cf46dd8faaa044a25197edae269a28aa5dae1a7691aca4400c8569dae3",
+      "animations/FSMASH_HIGH.bin": "e9dc120585cd4094867cecfe5c667e999c54bfc86edd5ad383a6a3c2fbeff8be",
+      "animations/FSMASH_LOW.bin": "8afa4f623ef0fc07badea006b7f0adb94372f93f11231e540a882c47f8359155",
+      "animations/FTILT.bin": "cc6a440e2e6335e177316df4d2fdd9fc5eacc106ac1750a892821b044b68bec4",
+      "animations/FTILT_HIGH.bin": "97c2e74d759b22fb2def21d366ccc5ce5466264fea482e87e3fec228cf8af7da",
+      "animations/FTILT_LOW.bin": "9aaa2fdc52117843fb2c092861f6abe471ab86518c2d75ffc98ab7d7d930c402",
+      "animations/GRAB.bin": "65f08ef0ea45919725573cf85863825d81a00b3dba302e76aed1a8d1058786e2",
+      "animations/GRAB_PULL.bin": "098e405984759bbdc973ac1f3e60b68aca8095d26b9b1199af57cc90a4e5951b",
+      "animations/IDLE.bin": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "animations/JAB_1.bin": "4a03b44b1793317ddf44d1788b155186482479bd9323492548432d4fa2924abe",
+      "animations/JAB_2.bin": "9aaa1eda00a2c8c5326c1511ef6c35aa2448b68264ac8bacc340a25315052b95",
+      "animations/JUMP_B.bin": "0a8236560f2dbe741aabd199bb8734705c773e2a0fd50757f0ab3ef6a347f6cf",
+      "animations/JUMP_F.bin": "d1498aa172f4f5fa19b513a63b5cbf84a29f4233d106b1c944f36a705ac6fdd7",
+      "animations/JUMP_SQUAT.bin": "c30dce12747db9ff64b2162197be87e77b15e7ff44e1f798801c93406a249781",
+      "animations/LANDING_BAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "animations/LANDING_DAIR.bin": "44e3922eca04600e999bcb1c086f29d43bd747c20985b69d017f61a04bc40e87",
+      "animations/LANDING_FAIR.bin": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "animations/LANDING_HEAVY.bin": "13ded5af58927d802f351d0dbea6799465dddb7ab054ebd42017d0b4780e8b0f",
+      "animations/LANDING_LIGHT.bin": "bc096841b151e381bd1ed7e29c55d3dcb36f6dec0250820e2d5d4d6fbe6c82b9",
+      "animations/LANDING_NAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "animations/LANDING_SPECIAL.bin": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+      "animations/LANDING_UAIR.bin": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "animations/MENU_LOSE.bin": "f81bc4de629d92a0d3b825cc26cb5f2774bba831e93f5761216263f212215359",
+      "animations/MENU_SELECTED.bin": "14eece7fcf16a3284c6ce31567fa7db57f8a5d4c93b6a6254fb337d0cc5d08d9",
+      "animations/MENU_VICTORY_1.bin": "b075211c6b9bf035289455ffb9019874b22a9208f9c417ba346766c226740041",
+      "animations/MENU_VICTORY_2.bin": "689fadcf7289048bda274298b00d6deaa21020a124120fe70b2c5dbb84e26bec",
+      "animations/NAIR.bin": "31e2ef220a5564dd8499861df661ea775db050a1c213a3f304329d858f7ff62e",
+      "animations/NATIVE_01AD.bin": "140ebca73a1ca1bd59d56023c24c51092ce37391c718dd04c226931718af7edd",
+      "animations/NATIVE_01AE.bin": "6f4421dc5444d46b52293a1f93c46fc6741b32c7f86b38dd46f65cc66e5f0f15",
+      "animations/NATIVE_01AF.bin": "2cd054c24eada0b7d4fdd0ef5a32ed8aa167ca0c1e0ac389755e2964bffc36fa",
+      "animations/NATIVE_01B0.bin": "6bc595297ffdd93635ce1366b52976519d593e68d1bfc1431f3f80415a860077",
+      "animations/NATIVE_01B1.bin": "1cdf103332163da550f700cb10e8df1efbbe2177375c4041e9569d38b9db180f",
+      "animations/NATIVE_01B2.bin": "740647c6e27497c69612a0c794ebe67031b7d151e5c02bc1df158d2cad1162e6",
+      "animations/NATIVE_01B3.bin": "82f913f665060777593edcefbbc39cc71d75aba42317013b983545237f6d948b",
+      "animations/NATIVE_05E8.bin": "a04f4f673a5a1b248016c828ee4a2e4aa70cfaeab35c6f4aaadbf8a22aed6f14",
+      "animations/NATIVE_05E9.bin": "e54b47d21c0c107691ec82d6ae99a86e744f54881fbaea68366ae394459b62f0",
+      "animations/NATIVE_05EA.bin": "ca7e8cbf2caadd18f1506612b2b27fbd67f2ef985e5296d713327db4bda6c16c",
+      "animations/NATIVE_05EB.bin": "a475c7a6694b42ce1393481847a4e484f0cfdd06f6dcac03fc69cb96a5785a20",
+      "animations/NATIVE_05EC.bin": "7bf4d554167d5803894727f71f8c0cda2441d7b54f74fead2a77c9558b87ad8b",
+      "animations/NATIVE_05ED.bin": "fa91b38ec09f6e2f4b18a46972f5f4829bbe6752f793456c64314fdd392b974d",
+      "animations/NATIVE_05EE.bin": "93cd1eb67edf7efad3c91932dcc5e2fd44fef5d1f99162ff9f7128bac6f55ca2",
+      "animations/NATIVE_05EF.bin": "ac725d8e516c044232237e672f032c89ce5937237f3799d0d606fc779d58d92f",
+      "animations/NATIVE_05F0.bin": "60b095c8c5c1da704396ec2fa58c8b9db9ff76200a3a9ddd8f6946467c5602e0",
+      "animations/NATIVE_05F1.bin": "8ed86d8bfc3d464ae873d65ecf27e93d40646954a4a164f442230bc508096a2e",
+      "animations/NATIVE_05F2.bin": "2632ff6159c7546855c06a1444d672c866c6d920771e9d412151902b9e843600",
+      "animations/NATIVE_05F3.bin": "f95f020b1ef57e08656aaeeb269033a7ae711313392fa98bc20d020c4bc89bc8",
+      "animations/NATIVE_05F4.bin": "81504055f18384e335461cb8e081688c93d42e0b5b6e5f363b75cfc6aca47b10",
+      "animations/NATIVE_05F5.bin": "6828c89a4f21b1f1470e99fc08c4998c15d7f4ce9a86fb987a987a512b9a5378",
+      "animations/NATIVE_05F6.bin": "47a5b88ec2dfc8ab38e62000d35d04a5ac5a7a06a8b7913eab766c9f368e2875",
+      "animations/NATIVE_05F7.bin": "11cf862ed618353977195235ff2f60afb32c64d6c41b71c27604a654be6f5f2d",
+      "animations/NATIVE_05F8.bin": "f0d90663f63185584c240c1aaf6329b102108c40b50ee156be366285efaf5d7a",
+      "animations/NATIVE_05F9.bin": "c50d65c358c6a6a5ac0c4967883e80b586a0d21ce4418b048216e9018fab3e19",
+      "animations/NATIVE_05FA.bin": "f0d620984e36b2737a2c6f0ebeddc3ad40808f327ac0a0910d71d8a7ea9ddd70",
+      "animations/NATIVE_05FB.bin": "79b1a54708593b3f98339b2c1361ae226076e9a304d37cb1f0e343d611bbfff2",
+      "animations/NATIVE_05FC.bin": "d3ca4533048077b7001adb878dd322934faf3fcaa0199e5412b9a3d04e2da4d6",
+      "animations/NATIVE_05FD.bin": "09c1443e6dcbb3f6e24cf1df519f058133553cfa83c761a5f309e19c6e21c21c",
+      "animations/NATIVE_05FE.bin": "a95715b4ffb3efe0d936ff7f2561fb0c74397a07369c321327177725f6788704",
+      "animations/NATIVE_05FF.bin": "7a9be71e3df97e495e07b1e9cf1197c3dc7fbe603ad6f84c8030fa27280141f3",
+      "animations/NATIVE_0600.bin": "9e911394508c3eee87c1b7994e2a5cf49982fb3b2a41a55fa99e72b8b1c6f456",
+      "animations/NATIVE_0601.bin": "3855d101075db58c301010732d844b477a8d9bba31113ffc9eb511b2b7fa4c08",
+      "animations/NATIVE_0602.bin": "984b77ee40ef5c23bc1d7904426ce52980d92d352b8f1fc9cb783f6d4dbfd153",
+      "animations/NATIVE_0603.bin": "fdc7c239c9a15c6ff673681ceaa1f84aec2a00dc0f674a7284683b4bf8f86d14",
+      "animations/NATIVE_0604.bin": "4775d7843d212d844c3fd48ec02680d2b0cdc590289d31fc74cf3454e3b5e3b3",
+      "animations/NATIVE_0605.bin": "bb0086a938c028a0a080e0b5bf2e4f7bc8381c421a177b356f6f5269dddc01ad",
+      "animations/NATIVE_0606.bin": "a8c957ed5220f82e0855e5f0b9c01e56ca3277e72793d72d92253481413b676a",
+      "animations/NATIVE_0607.bin": "52cf4f70a7c0138d2bb4d46fb59a56637ecdb4ec4ed4032f09124d7a319fb89c",
+      "animations/NATIVE_0608.bin": "991642d1b7ce12a274177f4e6ed280b17fa33684a2ecb8f70bbf1738187d6b31",
+      "animations/NATIVE_0609.bin": "2d46ab32dfc289d546d19e666dfae499030c073f6ad8d28380436261d241e927",
+      "animations/NATIVE_060A.bin": "fc03a72734bc5b8820cb339ea4f9dbd562b5b64d125a20a4cd54af43a1ee9210",
+      "animations/NATIVE_060B.bin": "f5a97946a1b7f9d4cbe21f17d6bfdd2a61457e5403a84c6197ec6433c9c6b72c",
+      "animations/NATIVE_060C.bin": "16e4feb098efd866edf8d347d59e3e35ac326fa4383bfb5aba3586663d23497d",
+      "animations/NATIVE_060D.bin": "5c5abaf93c394442f3d499f18e7978626adea2537bbad110c742f0c11e64131d",
+      "animations/NATIVE_060E.bin": "9ace13778d562ce09d08a7f88545d87cf4177010f84ec9036dde73f478c20de5",
+      "animations/NATIVE_060F.bin": "a6541530a90b8913e8bf6c89ac9c8762411277930a37d4ccbe0324c3f3b71a93",
+      "animations/NATIVE_0610.bin": "04bf7b7cdfcd8b036ec5ee6965abb84a068547227c4ecbe483ce1eb1db14835c",
+      "animations/NATIVE_0611.bin": "086ccb559f2cbdafa6a3fb08a9b538a54e1273a4976f759150068edc6d2786be",
+      "animations/NATIVE_0612.bin": "c6711f9098e745b47887d89c66af2a0e450a860fb342793e58d6178b3c3eb719",
+      "animations/NATIVE_0613.bin": "148533715038a52cb3c9ccb76a40eda56ee1b9a854b2eb7dba71191d2efd11d4",
+      "animations/NATIVE_0614.bin": "3b6258797227381cdf4453f108560a2e53e7c654664566c1cad63754d1b6795f",
+      "animations/NATIVE_0615.bin": "8bc92aa8efc9ff8129be6b8492de96e26997f17fbb482dc0e13421e13351084d",
+      "animations/NATIVE_0616.bin": "d11ae027cfbf2236d46ab289af52d9972d21f2f750f20a516c2b9f38158281be",
+      "animations/NATIVE_0617.bin": "6f9a0eadc079fadaed526c24df77a029165eaf5caa62c9e23e5de913cc4c4c73",
+      "animations/NATIVE_0618.bin": "7fdfe4cec88f75510c86983e9a23cb67a1e82cfd61e99f13d60d63d9991cdf5a",
+      "animations/NATIVE_0619.bin": "c8a809e4c42b3e3b2ce91e0e09055fb3354780066f9c7c7ee72cd3dbcd2ec794",
+      "animations/NATIVE_061A.bin": "75ff598daf802b9a1ce646a226a2c408199b7ded85041998cbebd2e1a579009a",
+      "animations/NATIVE_061B.bin": "bf07a5e49915be30c1949397c3518ddeca44891d9dd4a3c8df2fcf7b02f251d3",
+      "animations/NATIVE_061C.bin": "9016a1b70e76b9acb8fbda403caec917c9771da9622e2f8cb745e16d22745da8",
+      "animations/NATIVE_061D.bin": "5ef45ac590480a2e205cc2cd1b83b931debb883a56c826d967ddfc1fd8502cdb",
+      "animations/NATIVE_061E.bin": "c6be3ebeb2357a028f5059baf66e1ee291206f0be8ae8c19fb7987b71d48d474",
+      "animations/NATIVE_061F.bin": "a9f749787bd61acf3e5811e232dc1b6023fb50c4388510285302a6964d705287",
+      "animations/NATIVE_0620.bin": "7fe6319eda591219a2254c29d40a097d6dcdd6a99ad6c69b8ea207ed0c65460e",
+      "animations/NATIVE_0621.bin": "ead4e6516abf591c3a76d09fbcddf265a0ba5a6e17c1d9c782d2e6683b43c302",
+      "animations/NATIVE_0622.bin": "d765e338ed76193656ca0bc5f5a8a045a8249109495a2b0e06eae12aa8c838d4",
+      "animations/NATIVE_0623.bin": "42d6e8f3fc509813e5167c3c9db230c8113827201534b51a7066ca3aa5b41843",
+      "animations/NATIVE_0624.bin": "b7f33d5c81d6c968013251e55d4f679a12047f74efd0cd1f4f299c5984919429",
+      "animations/NATIVE_0625.bin": "a8daa86c55e0813a169d2b4aff68ab99f3b4c47dd292f8b1db332d6dd57d0cea",
+      "animations/NATIVE_0626.bin": "0dc5ac9d95b2f12482a266e6ecef2eaa763ffb4865d009cd85d649ee1f827d6f",
+      "animations/NATIVE_0627.bin": "85f8d2d4d4e7f430815d6d57b43f03e8fe41d3a590436c893fb17c6bb140ee7f",
+      "animations/NATIVE_0628.bin": "fb14dbfe84196da234cb15062e01ac714437f8fa184bf88bd4e32ae4ddb87084",
+      "animations/NATIVE_0629.bin": "23d5f75b1bcab09effd47c2b400d6bf5bb99ddcdeb79b77c97a5b7348587600b",
+      "animations/NATIVE_062A.bin": "15bb7188f9ffb5618123fe156dbcb3c28280554718dc7d0d370918f65ef02fde",
+      "animations/NATIVE_062B.bin": "38274064b017ad65ad8437fa177e104cd64ea1f795a2107dacc5d424a2b6cd09",
+      "animations/NATIVE_062C.bin": "9ecc42245ac92fd7f7b18431fbc89df6c6b8d132f4a77bffeff844209763b367",
+      "animations/NATIVE_062D.bin": "4a71c9beec3af7b78f9fa2cbfcf2bec0acc3966b3a5af0457393fed04a734b32",
+      "animations/NATIVE_062E.bin": "b4a494e1b128a40d9a99fbd316c4402c187dc726ce872d9bd7362ef4f82b53b8",
+      "animations/NATIVE_062F.bin": "4d82dc5c578434f07b5cf38432e3d9ac3f4716e4f2aedfdb2f49e7194d531aab",
+      "animations/NATIVE_0630.bin": "d01b8f233472694493f5c73cebf4edc5ec312ecbfedb1f241bce77791df5cb0b",
+      "animations/NATIVE_0631.bin": "e1e7600a751b82a3e3fe6f6602711330f5d09262407b7006ae78581dd2d98f80",
+      "animations/NATIVE_0632.bin": "1254985991b268262549688bad4950ff8bb5558837df520286496e6ad9a52f4c",
+      "animations/NATIVE_0633.bin": "5a4c64601bdb57df9f264c5e6f2f8cdd9045503b453017be0190adec794442b9",
+      "animations/NATIVE_0634.bin": "2bc17585e6709f08da4b0bd48eb6da2ad38e35d306b61e51293b1aa051186ace",
+      "animations/NATIVE_0635.bin": "9a2e308f84ac2488b2dcc1e498b3821d453dd18f8771c223da3906ba044315b6",
+      "animations/NATIVE_0636.bin": "d3562bba9e50327fc97ed840a5685699b8588a7392b1a4fb24f18d205406b63e",
+      "animations/NATIVE_0637.bin": "e0ec9b7be7df4db88f7b233e60329dbc4cd9bad9b6b92c167ba39ab5c647e22f",
+      "animations/NATIVE_0638.bin": "0ccaa0c93b3cb66711896f76545f87bd6d3257e7a0df264dbc7d877f84afc50b",
+      "animations/NATIVE_0639.bin": "104c60485b5d5811d6777c38fd052bdde31287437733eacd9e394ffabb48d9f1",
+      "animations/NATIVE_063A.bin": "f44aaa37ec362b7f91b11f93368c4543a420978bf6afc2bd0fd1f14446ca51d7",
+      "animations/NATIVE_063B.bin": "0a80c0e8e0d40f7a85ffc3239edb4e0fd0557b979d0dcec02f71f2c5528e6a90",
+      "animations/NATIVE_063C.bin": "b8eb001b365acd2adb6c5f49995a70b438e2a18acf238dbe50af3d04a529bf1e",
+      "animations/NATIVE_063D.bin": "3ccfa4fbde71b85cd45a6232a34d89b9b28b8abcf3e800bf7d5c692a249697a4",
+      "animations/NATIVE_063E.bin": "9f67a096bae8cdb2df62f629c75c31b4ffca1330fea5b5c6d17d99cee7d7d8a5",
+      "animations/NATIVE_063F.bin": "1ccf9ec06461311f776d094dfd3420ce0dbd0d7b664ccc47cb72733e9c68a1e9",
+      "animations/NATIVE_0640.bin": "2a176cbd4f24f153fd1ddb2442b299887ab4a761a3cb456a2fac27f540a29799",
+      "animations/NATIVE_0641.bin": "db76cb9909a70fec3fa6dcc6b3221fe9a7e5cd0ca2cf1c3c680e0844af3ee299",
+      "animations/NATIVE_0642.bin": "acd6f9f34ac70eee3a572a338ee6860f57c9f2e89986d5d8ba7a105a02fc3fe6",
+      "animations/NATIVE_0643.bin": "eccbf29edd62a86d0afdfe170b17b6ec9be7e21e0f64d683a3636982a12faf71",
+      "animations/NATIVE_0644.bin": "105585ba25f7104c83fcc436ff7b32a0fc6c92d483693c876e098648791a302a",
+      "animations/NATIVE_0645.bin": "6e35cf00edb305f63f295bd8aeab671a52a516b418c743abcca16741e7c0c06e",
+      "animations/NATIVE_0646.bin": "158cdc82bbece7be3eff51702560b0a387de59e3e285582bb272405af02468ee",
+      "animations/NATIVE_0647.bin": "4da0f1dad14662e8df0b51593c05aa1cb12b2976fbd8f7ea29ecbf157498b38a",
+      "animations/NATIVE_0648.bin": "96f91341c5393395b518ab51dcaabbc8b3b4550da98ed059744f2d134315b1f9",
+      "animations/NATIVE_0649.bin": "972c1355f18d5a59ac64214258f3b9d0c2e98ba6b597e971805d875f9b4be8aa",
+      "animations/NATIVE_064A.bin": "85608da2e3e830e800f7ce0b31bfdcb016fcb8df7ba62458279cf8ea313b729a",
+      "animations/NATIVE_064B.bin": "ca2c9b13fca7c16d4c4a0d22dff628d15151f483a1ad6983be72f08115a69467",
+      "animations/NATIVE_064C.bin": "c2d07b392a857f123bd3b097f7e26b0aa3a5746528b705f0025dd9ad8f7cfb78",
+      "animations/NATIVE_064D.bin": "22470654ac015835985d8d2ab14486dbc20844e1f0a7e54f40b53903fe9d041b",
+      "animations/NATIVE_064E.bin": "1b9ea5f7a77319e192bbfadc0250857cf94c3a335b03e0515de188e0961bbd71",
+      "animations/NATIVE_064F.bin": "588717b04c0c3a0fa7eedb377722e52e5051a467c8418edb1a94d1482dce847e",
+      "animations/NATIVE_0650.bin": "de56ca10cc44c698f6a07ac676deab9eb1d64375d4b31419c2c7911a3a20d125",
+      "animations/NATIVE_0651.bin": "7a33320b38164e446336caa381c9178febe5885563cf9bc3f6c36e2a7ccc668d",
+      "animations/NATIVE_0652.bin": "27dfc2ed6cd5f7fe8086e39954faadd1df05a2f73913cfff0904d1ad16db8e54",
+      "animations/NATIVE_0653.bin": "843e84d7a1b5c4e9e1526ec134f26a2053257e4315c8597d2d6faf523c068fc4",
+      "animations/NATIVE_0654.bin": "d42b3c221b216ae44d73e8eb11085b8dedc40fac140f379a2407fd7f90dc353a",
+      "animations/NATIVE_0655.bin": "9a77cc8c14980f26923ede57613a04b2564d9d713173743db5cd62379e65d3ed",
+      "animations/NATIVE_0656.bin": "029c61f4c450c4c6cac7412f75dd8293349863c8b51f9d2dd1e92ca9637aa8fb",
+      "animations/NATIVE_0657.bin": "e1229c2fefe28d4897262e7ace34e73b84c1df8e408d6266eda802305de4b26a",
+      "animations/NATIVE_0658.bin": "aec60c4b31f7cf6beacf0b127d1bb3b7ae433136ea0b08477d0febcba8e455df",
+      "animations/NATIVE_0659.bin": "612e194d022873133b4ee98e72d4eda9c8923a65a1b1eb50591444293854d850",
+      "animations/NATIVE_065A.bin": "545587545461bd242abf8c422e21591bbef7f706a603d05ea74145a75a0481de",
+      "animations/NATIVE_065B.bin": "d2964b9e19970330ce909a4879c6d14affb68e79820ccba7f0401342753c0fcc",
+      "animations/NATIVE_065C.bin": "6bcb59586c6c1659f271d7255704b8c2f693d4d0c530a6c1dd877ba0fab0b981",
+      "animations/NATIVE_065D.bin": "9ac14306894063eaf0a7409eb8c4f4f2977428a99009984de156a22975393899",
+      "animations/NATIVE_065E.bin": "48d1ec0cbde5aedb07f73253466aef3ac1173dfc6db1b7e10d9b1f2a657e8899",
+      "animations/NATIVE_065F.bin": "a93888abc21417de995c6ef5a9a41331b8aa7d80716ce677ebd688de38a709d1",
+      "animations/NATIVE_0660.bin": "de01e2692d8060f9317e8d2b2b09115761abe2d9a91d5a3da1a00552afeaad9d",
+      "animations/NATIVE_0661.bin": "977980785ce65bbe64583a96e23ed84a8b9b38027ed8ec4c7071eb2c83fb215a",
+      "animations/NATIVE_0662.bin": "9356aa3d2d061e919c0951bfe87c11d2101a18ca7d288992ac47cf115a330c15",
+      "animations/NATIVE_0663.bin": "406ad1e2e89735ba428e90d58b9513583d7980afa43c5fc10f8012bfc5bf8cae",
+      "animations/NATIVE_0664.bin": "5ade875f9ab284af765c6dff995b634c9e97e1164ecd470a7d4b4d23f60e04cf",
+      "animations/NATIVE_0665.bin": "6afe0a5b7b58cf992d0d31aad8c2718df7410f8aff7b27ea9a789b9497670504",
+      "animations/NATIVE_0666.bin": "01263c0d9024b3bf7136cb5c558e7f7e28a5e7bcef492a45ec5474940c0ac093",
+      "animations/NATIVE_0667.bin": "d1eac7fc9e1558c677ca5d159a2da4fb5701608a98cc44489f9a90b074f3542f",
+      "animations/NATIVE_0668.bin": "83b4f346b251aeed1a1d7db59040edc9e9ea54b80e34eadf6949420651728751",
+      "animations/NATIVE_0669.bin": "45f39d767f50f559bf9e769d797f00bbb764d4d4dc2d91811adc7b6d269095b8",
+      "animations/NATIVE_066A.bin": "5927e14f9f839d951c3fe33152c24c15d6be64093a80f5439dcd7267d9bdaba3",
+      "animations/NATIVE_066B.bin": "a72ba363f2dfcbb1c21e9c36a46d18343ce743aa0aaaf9538db7e81ca385be03",
+      "animations/NATIVE_066C.bin": "d569880512200f962f13cd10eb63e0b670d662e419995b4051999fe360d6997f",
+      "animations/NATIVE_066D.bin": "9baadfffcc4e6337906f2247775ae0c8455fe74df6b6f15bf3b1361d5b0e3139",
+      "animations/NATIVE_066E.bin": "487209e6702bd2b6b09ddcde1f31d044aa2d8412cdf157e5e7849de3ab2dc6da",
+      "animations/NATIVE_066F.bin": "b2900bb48c118bd070f67ab985a3b92ab63b099728da7293aaea6fec789ce95c",
+      "animations/NATIVE_0670.bin": "674e3c77604ee6db061e96e2d98809e62462d53fb56f1336980186792856e51f",
+      "animations/NATIVE_0671.bin": "a5c579b185396c7eaeac019a2aa925f9608a38e3be4ecd97adccdc8a76f780cd",
+      "animations/NATIVE_0672.bin": "2cc0df93ff53ec056299040bd97b36e125f1f1d45b091d62c00f4b65ec1bb2a0",
+      "animations/NATIVE_0673.bin": "57b80f26954b64dd730d623516ed6513f2e716d15298dfd6919820deedc9c0b6",
+      "animations/NATIVE_0674.bin": "f9ad58a499c75bde385bdaf786e4f7666443ae4e9d39b77c337e43199be438ac",
+      "animations/NATIVE_0675.bin": "48d14378230d514efbde59db5956d5c142ac8661991c989c3975a27e901c1c17",
+      "animations/NATIVE_0676.bin": "5f9f16d6c75ba07371d7335a35e25e9a58841df0297f88e6b46d5b18cbbac674",
+      "animations/NATIVE_0677.bin": "cbe288ff8e7f28736a23239eca033c88a68f82d18c27616e17f1ed805ec65060",
+      "animations/NATIVE_0678.bin": "1f92305136a5b7ae8c7f2b8af50af3e7d73bc9984ed5236cac1e219bdf947198",
+      "animations/NATIVE_0679.bin": "5f0488bd4285e9ff1b3d06980b4dfebc03bac5fa4e31ed345261ab684a1e3cc4",
+      "animations/NATIVE_067A.bin": "8f3408c4bd7de145c7e1ec877bc3c31a4347d9b232807ae70bc7cc627888ff45",
+      "animations/NATIVE_067B.bin": "ea03cd88f7818170378e1439a0fe7618a0a7b377122b73c83ce6c766516b93bc",
+      "animations/NATIVE_067C.bin": "01b93296d610ca18cce7bf9182e4c169ea763a943379153071a782a46d69382e",
+      "animations/NATIVE_067D.bin": "6d1928b6019711013702534a3f869ce5acb4aab80d730a26f1a5395c2f8a4baa",
+      "animations/NATIVE_067E.bin": "3f084c7e5f9ab3dc4ad43e2a399bda4374ac2c5bdc7cac71918348ac6158b23a",
+      "animations/NATIVE_067F.bin": "795d5c841391df742fabe40ee9102ea9398377ce917cdc82a11057a3daab1acd",
+      "animations/RUN.bin": "38d197764579e2b21965362b4d89e84ce4739fcf2448d8534a9699b10f0857ac",
+      "animations/RUN_BRAKE.bin": "b89b44ec2f8f7877568176eab931e90dbb5e450466c39df8fd1a1783da69da1b",
+      "animations/RUN_TURN.bin": "77e80080fbdadcf59e79e1e7c2720120cf98f9aaa134286a8132bc1cb4f90ca7",
+      "animations/TAUNT.bin": "fcc70fdf307b3c6e43d12b8f0fad2f8a3a86d4e707a0c6a21f97555f845baf2f",
+      "animations/THROW_B.bin": "f809499644f1aadef3fea52d42c7f7d69ad08bae44936c78802c5f405a62410c",
+      "animations/THROW_F.bin": "eb385eb10e4773378adcd3a174321c62b1ed960f8b087977a141cb00504b30d3",
+      "animations/TURN.bin": "db1b3f4a8004e51507076ea0d55f3a93ac21115c551966ce23dad3466c1f549c",
+      "animations/UAIR.bin": "038adb610583cdb8833e35114b60c697e0e57a6f5782bd1da6ede153c963806a",
+      "animations/USMASH.bin": "3888bae30f8e09626c07793b42dc6572a75cdf650a522fcc00849de39fe61ac0",
+      "animations/USP_AIR.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/USP_GROUND.bin": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "animations/UTILT.bin": "61d1287492da37efdb5be3515dcaea4f11604ab496d90aedfcd73cdc5e1d73f3",
+      "animations/WALK_FAST.bin": "55963de3674925200fac650f854d21da1a776baeb2f1c54582c652436a0f90ee",
+      "animations/WALK_MEDIUM.bin": "dfb069b754a34ec4962e6b568d43f01e9c1cc89f7212adabde7e242d45cd555c",
+      "animations/WALK_SLOW.bin": "c67aab1b664030f02cd48db9ed5a7e351aba4434e3306dae6a999de37b1d67ae"
+    },
+    "preserved59_fingerprints": {
+      "materials": {
+        "Mundo_body_0_0": "462be52a86ad698e157177665ff541b7025983a2dbfdee35d0e3e11735b556b9",
+        "Mundo_body_0_1": "2d924c09f6e17c670f00177cb9c0fe97b977912d96cea64e8fef093d098a9d6a",
+        "Mundo_body_0_2": "616f46a9940c439beb45d2193e0f46019524e97dcb351ae47da6d9f4d0067dce",
+        "Mundo_body_0_3": "101531556d50036062a6a16a3e6848d84826ca5c5ca72681ed3d4fefd8a39438",
+        "Mundo_body_1_0": "043a7ce3ab414178b2fa9270ee320b7709f8f639606ee040e7eebf8a6ce36cbc",
+        "Mundo_body_1_1": "213970d20816290b6cc9bf3032ec3b0efb274439b7d0897d38194161967b1b8b",
+        "Mundo_body_1_2": "6029488ca449e825a36a477e9ce58676d740119941699008cd3ce32eebcfa292",
+        "Mundo_body_1_3": "d1a221d695eabe4f8da8fe75bc5a2363d12bd40b2d93e689355187f76ea91d8d",
+        "Mundo_body_2_0": "0fdfb88f1d969b0b937b8cf443863a5725680c448eb24f55a8b0d46ba63acf3c",
+        "Mundo_body_2_1": "93d65306996a56c1a65ba87c6e0950f82b4464031b555cbb60d7594bdf461f08",
+        "Mundo_body_2_2": "224886c44028bbe498c1ed289affd4e3d27fb5deeb5901742a550863a2b54160",
+        "Mundo_body_2_3": "71a5394630cd1a42355428fa9dd8a2340995b8220ed0f4f67e93b50c9ef6d49b",
+        "Mundo_body_3_0": "58ad06a1d3f56f691299edac13be714ac8497e13560c33ba986f8215f25c67a4",
+        "Mundo_body_3_1": "fc123e35d4decd3757148870a12f92a729ac3af195209d1069b65f6ade4e4c58",
+        "Mundo_body_3_2": "e6b27a3b6271eb43f273563d1e1156829490eee7e023fea8c6bf2b59c88576df",
+        "Mundo_body_3_3": "9493a3c9a353a559ea1711b2d7087733c537c928654dd4d8b59df5d0c8c62487",
+        "Mundo_classic_0_0": "6daf901664e4473b21c0f40ba75fc551dd063f6461c884a36ee17fca3c1e5016",
+        "Mundo_classic_0_1": "b8fe80362f75f84ae2a89f552b033b0336749e0e0b08c0f896b6466598181ce1",
+        "Mundo_classic_0_2": "5de632e96aab452059f760bb022192805f5c17ece0a4385d9ac4ad831048f9f3",
+        "Mundo_classic_0_3": "4cf29c1a39dbec685d13094fb197dd0575cd7a2967f2aa8679544b4ec98b3332",
+        "Mundo_classic_1_0": "744dd5f3b5c0a214f9267f81ba15a650ea806bf53afc86d3980f5397d6ebf7dd",
+        "Mundo_classic_1_1": "6330db7dcc4df1cdfd06dcab6224f4fa0ca2c554a5de919a18ec961396fe1789",
+        "Mundo_classic_1_2": "1fd8720491a66c56fa613b08d825a96a22c62f52c9f7f1ee15174a7a3cb3115d",
+        "Mundo_classic_1_3": "d991838a20971a86edca65550acb83e334f9e8f7061cb6416d7b4068d6216dea",
+        "Mundo_classic_2_0": "968d044e35bdea820bf336a7b2c3b2c665a5050d7ea5fcf17e1c5d6f2df3378e",
+        "Mundo_classic_2_1": "aa34c636f966476d3d7a9e21c4e1fca987d414aa01329bbea57ff4a35e99da97",
+        "Mundo_classic_2_2": "7a20277e88cd7b2bb8567897c944b13e91b0d0eb4d8424b87333e32b6b20930f",
+        "Mundo_classic_2_3": "719e40b3d8c358ea03417c146c99caddaf8db723d8cabdfc52b68eb67c5962e8",
+        "Mundo_classic_3_0": "7904630f3ab975cccaa57eae2fb2102fe7d66526cc349b16233b5ed6d9715f85",
+        "Mundo_classic_3_1": "ba3b537da684dce4ba67a5a6f698595aa78ce147ccedfd59d02ede340da18387",
+        "Mundo_classic_3_2": "435bbe6fee5a8ac66db8303bf31c8892ddb2f1f6a5621eead82877a553df1c76",
+        "Mundo_classic_3_3": "9e20ae26d42525e02c1513231de75a74ab38d043fc220d282a303b18532ae50a",
+        "Mundo_weapon_0_0": "b8154de2340ad8b83580f3a65dc62b359341277ee33842aa45e1d34c9385058f",
+        "Mundo_weapon_0_1": "4637a5ceeb57f8710f9924550cae49800de980177886efdc7e69242c1961dad9",
+        "Mundo_weapon_1_0": "689428942f9475b94c7a8c74005ac1f8d842fc796b8d20a930446d40c0adc738",
+        "Mundo_weapon_1_1": "36d2da762a5bb785f5d21ab8dfdbfff958b1a0c9cee32419d81aea42863889ce"
+      },
+      "images": {
+        "body_0_0.png": "8ff4ff694cc91b9d3d7c8fc8fa3a6598e03acbd3202807d3621761b04c3b34a2",
+        "body_0_1.png": "6f20ce77536bc9b038b2a973de7fa6d38906d8aa84489cc553622b1c5bc6d5fd",
+        "body_0_2.png": "ceede902a0b89bd9d28979e3e7360e6611a29f2ad3dfb6634a8398d1e8c61550",
+        "body_0_3.png": "4466fdbb45d462fe0ec4efc51f1883cbc5d0849765f8f010ef3cb72ba6df2b4d",
+        "body_1_0.png": "8f69a82bbe448b5c8c3682d28a905e2c4d7392fbe2755ea2c0b15074137e1079",
+        "body_1_1.png": "58c93f49dcdb8b2abd26c76fecfabea378241df4c5be95f34d4117336801eaeb",
+        "body_1_2.png": "97a0cfb27b8a20380ce3e4ba4a0a871f20e916b6c76ed8f028b057be5b9b8464",
+        "body_1_3.png": "5257421c67c42a3406a3fc43225cabe8cae9075bfabb7024df6891993d1bda9f",
+        "body_2_0.png": "dfce741a5ab66249936c8fc30bc0f736440655649d23b7aa0644ff0891243502",
+        "body_2_1.png": "e0834099fca8408abf3c58b8215e4db44c88b7b7f4da3ebc961ca07e3d14a666",
+        "body_2_2.png": "01f233cbfa3328c2e9289875a7a3f47b7fbb5f46bca256cdb8be772e14bce686",
+        "body_2_3.png": "4a9a36bec024b6ad147c06ac6ce4368fe85801e26a951ab95b43e1a090ab41ab",
+        "body_3_0.png": "58612c4664c794e4dc6c3417e0cad55e790ebfd0ea51d6b194d66d5e2a6b43a2",
+        "body_3_1.png": "cf156883fd2142795570a71c2296f92c5eb688f4d987edfeec48fc8e5e65859e",
+        "body_3_2.png": "512654a9fdb2602d5e41b4244a99111758bdb3f8af7a8b0b68bcd2418c593e3e",
+        "body_3_3.png": "b2ba552b01e5634270d6895dbf4f22f0364e637c62ae7b1866ad9e0d98e76961",
+        "classic_0_0.png": "4c650601993d1bb3f6db88e2d43c7dde7cfbd4fe13dc1676c1ca5dcb98d7dddf",
+        "classic_0_1.png": "d7aaf2a61829f42ab2943095594c07838522203b2384d940e9025a0cecb142fa",
+        "classic_0_2.png": "387bbd9ffef5d692bc68fb56affcb6d7f95e3dab2eb2d8c23c8c760e097c353f",
+        "classic_0_3.png": "95c56470f648a90e082fd06542868b81ba791a16acac81c917be593241f78b6d",
+        "classic_1_0.png": "0fa9797ce3b03669cd0495d3d78266ed5c0fe93d340df89642e88ad2c6b24ede",
+        "classic_1_1.png": "f5ed98d3d16ff87a0096bc551a82958684db04506948b739d056ad14a378d197",
+        "classic_1_2.png": "75a701291132855a727402e145ec82a6aac0450da44bd9d2a74602a96520c46a",
+        "classic_1_3.png": "deec11f9df2bdf2f0d60e9639c36e8a7d67ef8fb9ea7f7852190716efb561c68",
+        "classic_2_0.png": "7e3b3c44422d5b5bfe62852a7bffa6f174d38e19ddb740a605f89adbe3cfa8a8",
+        "classic_2_1.png": "ecd732e825f572c4f83395d7dadf456af4168d8cc904a8f05c88bec5c62d616f",
+        "classic_2_2.png": "7df96f5ad955204dea506a1b5efa05865a3cf2d9c7ab2ba68a8907899942a91e",
+        "classic_2_3.png": "a21af91984c0e113954d14e42f62ac8e6a961ed49d87cbb1989783ff8ac97699",
+        "classic_3_0.png": "6d35fc6e86956f78a3f1148b52f5d3526f0d4594851195229497430bd47fcac2",
+        "classic_3_1.png": "066fac1da11e146f28708ac6417d1bae8a30cae7b6bca5f920a671929dd6c70c",
+        "classic_3_2.png": "da604d92954ff0fb7d2f75f97b64e77c747079da790fea45c50ef1482066dbd6",
+        "classic_3_3.png": "0e6cb0ddc3c92e948641cab5330346d2452e10c5701a0afe21f18116a6f18e6b",
+        "Render Result": "b595df841910ce58c76b630e439f4a45c18d91afff21ca9b85942d0f56e40901",
+        "Viewer Node": "d9ecc2597fb102fad16fe775f78c0e86c750c51d75160b2c11bc426879d50a93",
+        "weapon_0_0.png": "c12fe380ce82b061e313f2c0cfff9e3358f3f8272fc98399f2be4837ed458586",
+        "weapon_0_1.png": "3ae706ab249617ad9e8d6c0492e7a12bdc6f3ddf1ce272077e279aa295aa5394",
+        "weapon_1_0.png": "5a809ba0d5e85a9ec5996ae9e35ca63a9372c19d845f89e87bdc7b261a5c9936",
+        "weapon_1_1.png": "07c66e89d55cee747854be64f2c7805d01a4a54bcc28bde1818714816fa74b68"
+      },
+      "meshes": {
+        "Classic_actual_cleaver_projectile": "93c0d2d6a49058f7d7b5769a265aa0a488d038091787994474f0e62d70ef75c5",
+        "Classic_Riot_native_source_mesh": "ef57207398f4fece90522cc6100a8616d8862d88137a27d57284e69e30faef83"
+      },
+      "objects": {
+        "DrMundo_Riot_import": "3ba5613dd7ceeed9c299fe6681bcea52c261cb5ec7f5bfbd517239966380d4dd",
+        "DrMundoBonesawSource": "5b74af184a008dc21b23ca54bd051de89af228038942e089294cdcce2e2c15bb",
+        "HumanoidRig": "1c061f7b79d240a9d3746e88bff2ee56a3305110b7591cb15531ca728e60bc56"
+      },
+      "armatures": {
+        "HumanoidSkeleton": "e82bf1db4053f227e3a9a1a0753e1bdd4e6410c3963f30c7f03bc10c2f934390"
+      },
+      "actions": {
+        "DRMUNDO_AIR_JUMP_B": "32ce9d3e80a6e9bd72b5d4b757d76165d2b1f900cd739b63478d8d4acbba9cbc",
+        "DRMUNDO_AIR_JUMP_F": "f6249398a161f388e2b8c245d4d97cb2e65b07506d3a6a8b3e949463cb498328",
+        "DRMUNDO_BAIR": "eab6a043d98bf8fc170cec8f57c441c2606708a25eeeb9ac4efa64ab4cd9a4ea",
+        "DRMUNDO_BONESAW_AIR": "1a2692bb450f98a57695d0a8ccc6e90274bf4dae11ea9ba4288a44c8ffbf6de9",
+        "DRMUNDO_BONESAW_GROUND": "a551546b876ad0cbb789a8422897f5999c7db15aebccebdc82300f0fd3ae4b71",
+        "DRMUNDO_DAIR": "6ac5fc4871e46025a8b3898b2bf5cd44741f928337e8eef852819940244939da",
+        "DRMUNDO_DASH": "de86893241bc80b3dc4e883f335e60add980d58ed5246efad3d96f444527c3f6",
+        "DRMUNDO_DASH_ATTACK": "4e57d432f1d684e4c8a8fc5bb6dba0c9b3a3d459eab18cc5c152f5d72a6cf90f",
+        "DRMUNDO_DOSAGE_AIR": "5c5b09614dcce31637c1a665406e072618ccd8d4df256378117380376ed44916",
+        "DRMUNDO_DOSAGE_GROUND": "e020bdf18267d7df93a531b56365ea213b3439688e2c797aa9af89284d27314e",
+        "DRMUNDO_DSMASH": "e685d7c73e8c1f2e9170a1510a8801030f1f2ab1e54f7313165badbeeafc2e18",
+        "DRMUNDO_DTILT": "7fada0ce707ad4cbd595e4474c323c6615113108bf3c950f7cea948a64bafee6",
+        "DRMUNDO_FAIR": "6e55652a92ae1ae3d8e7468d42fbc3dca662a09deeca346d17c444266e54b2c6",
+        "DRMUNDO_FALL": "bf25093b7b96b961e01e53d3d15d0e03109fb11e039084578730c8638cbffdb1",
+        "DRMUNDO_FALL_AERIAL": "c5b2a1829018dd209bd4319dae869f0d233c090f8aa3a74a9f7cc8d4727e07fb",
+        "DRMUNDO_FALL_SPECIAL": "f17c055624551bea97e632062838ca2a542bdbe6fc55d9ea9a12b74368446efe",
+        "DRMUNDO_FSMASH": "575eb6149c25fd0b307f343733088cc76727684da5c5983e1deb84e10e377768",
+        "DRMUNDO_FSMASH_HIGH": "69429a0a9b41c51eb08d7dd0f6cdd2891296fde243b6aaa9ef9f30ddab28c186",
+        "DRMUNDO_FSMASH_LOW": "d595064b5b6feaf8e6a17144c3e65e65fa27c3dd61e3f05cd7ccbe9a5481f79d",
+        "DRMUNDO_FTILT": "20c963581eeb522b73a6e6f4a12443d393370ff4566cede6887384de3e07a34f",
+        "DRMUNDO_FTILT_HIGH": "a577ba4519078c49a1cb584cf095ceb140abe0942cb68c671461794f0a423c7d",
+        "DRMUNDO_FTILT_LOW": "15092135747ed92e78823f51bf0b108d420f6ab3a5f933b4584f58226a7cb108",
+        "DRMUNDO_GRAB": "1cf5ec6fb7f32c3b1ea5f4e1f2470b6890d70f644dec1c50d878a18f2447c66c",
+        "DRMUNDO_GRAB_PULL": "a3e9ce91bc6266bff0a0ec62e0ef4fef03e7216b859aee557d3c2794c08735b6",
+        "DRMUNDO_IDLE": "9f1da530e614bc1e29b2a11651211a44a7d46021a3500845426ffb46df0e5841",
+        "DRMUNDO_JAB_1": "8ae78db1f68fccff387ffc174f8f781715c5e521d0c8a3bfa99d1e7601cc5428",
+        "DRMUNDO_JAB_2": "4b96b8f8e5e4d20e7e3688b198c66b0cc4b3821936a03e84525981c829604850",
+        "DRMUNDO_JUMP_B": "6f93ff960a84504a8cdabe925c9b63f3c2c029efb5bf9e46e1b7b710221061ce",
+        "DRMUNDO_JUMP_F": "c77f477abea0700f353f2cac37cadef96337695e2696170d8df4480c4f004c21",
+        "DRMUNDO_JUMP_SQUAT": "753b6f0667d5975e59368f0122c66d45e52f4925e95158dbe593d74f070681fe",
+        "DRMUNDO_LANDING_BAIR": "45a01658a2bd97343e20ac586f8b7d4655cc26d43af52d3c50a8b236d0f23773",
+        "DRMUNDO_LANDING_DAIR": "6e2642b11d61913d2583ea47009e059f36426aab9ed7422916058e2d71c145f7",
+        "DRMUNDO_LANDING_FAIR": "45a01658a2bd97343e20ac586f8b7d4655cc26d43af52d3c50a8b236d0f23773",
+        "DRMUNDO_LANDING_HEAVY": "4ad8bdfd3c23e28ef5028d55a9f4a7c84aa4f17c9cacfa74d4cd2f089d9d69db",
+        "DRMUNDO_LANDING_LIGHT": "69f0cf235390e9abac63b552f6232961774de636694547ba5e1e3b62126963f3",
+        "DRMUNDO_LANDING_NAIR": "e4b1f605b5b9c982835496dfd2752a46ca182c3c95b0cfb734f6e5ae4b314605",
+        "DRMUNDO_LANDING_SPECIAL": "8a32815b567e22767d7d4e8cdb240209ef3d63ec4750db4cbc8d5b0fe8450f9e",
+        "DRMUNDO_LANDING_UAIR": "e4b1f605b5b9c982835496dfd2752a46ca182c3c95b0cfb734f6e5ae4b314605",
+        "DRMUNDO_MENU_LOSE": "e578c5eafdfb046c5197e6a8b3aba622b04e26b099b46455700beec82f558e39",
+        "DRMUNDO_MENU_SELECTED": "e87a04cef4a75376c980f1a7335e9fbcc9365d8bfda4ceb019f4170233a9e3f5",
+        "DRMUNDO_MENU_VICTORY_1": "07b22f8a1d3a4b96c129d2fc8954d9ad1a19d02b9a50c72fafc407bf01abf432",
+        "DRMUNDO_MENU_VICTORY_2": "93d8addda9c2a2db16ded345598b43259a2371a2a9878d255c0d2c75f758c6f3",
+        "DRMUNDO_NAIR": "b3c52b8b8c97137848f9e3123d10b8ecbd46fcb209c0f2dc2bf4f40aa46c4f2c",
+        "DRMUNDO_RUN": "c80ee1605a6b024322e3e014bd5825db40cb9ce7c8ded27e8986145632d7844a",
+        "DRMUNDO_RUN_BRAKE": "73b96101bd5ab22fe4349d1130c96bea7b6b92098bbf5a3bd12070e4164ddd97",
+        "DRMUNDO_RUN_TURN": "f83cbf87ec74baef9e3495576d6802ad79d8dcaf62c1ae14270e8a1e72baa46f",
+        "DRMUNDO_TAUNT_BOAST": "80b182361da23851faf1dd85aef4e18707346d9184f90e439f777d1ef43a98dc",
+        "DRMUNDO_THROW_B": "3b961c4add4273cefc8155dd7265561ef370828e40f40f250ee0b87d0c95b4e0",
+        "DRMUNDO_THROW_F": "cec862fcb1e7bde62975ac73d1473545b69a2d30a3f9aeefde368a97784873fd",
+        "DRMUNDO_TURN": "da3992cc2b3d2e1be3828725688065440e7dd9bcab6d8ce22ad4da348c6454d2",
+        "DRMUNDO_UAIR": "fd3a340f4eeafa857827887d7108b9faa33821add9522fa7095f9962e1a4b92e",
+        "DRMUNDO_USMASH": "8563c34daf993b361088f87c51a3449b5a90bffc53562cd07d90af4a699e8b38",
+        "DRMUNDO_USP_AIR": "0d8b1fb505d825dc43d2d4f831530da42a533958bcff89dedc25156008307b22",
+        "DRMUNDO_USP_GROUND": "0d8b1fb505d825dc43d2d4f831530da42a533958bcff89dedc25156008307b22",
+        "DRMUNDO_UTILT": "d6672083dfac62f403bb3ea29a8441b4c5841ac51f2fc673a4a75d349cc0dbf4",
+        "DRMUNDO_WALK_FAST": "b088b7e16de759c0020a05223922b99554e578cd7cbb331a1dc9dd3d560ccc25",
+        "DRMUNDO_WALK_MEDIUM": "b29a54addc814c93ecb9013bf6b560857160e10c6f3ecd72ce17225cc564b6e3",
+        "DRMUNDO_WALK_SLOW": "39ed74a5ec7776770d1770728911c86a87f26afa1f6dda0c00bb2cad31e59059",
+        "MUNDO_ARTICULATION_CHECK": "ba2dc714786ad81834b81cb5b8f3da90c54939fb9b1cd2c08c922c890dc2cd2b"
+      },
+      "node_groups": {},
+      "ids": {
+        "materials": "964ee2a9bc3900aa29219ce2f11e06c3ee06910fcb09015da4737b3226665fa9",
+        "images": "847f785e840f7db7f1ab5193eaa6e89f27d657aecf78e9d19e8bda7d2819308e",
+        "meshes": "b6883078ccc09330fa0d58912ae4cdbf74ae1b6572a7cb5868f25e0e4bcdb6e6",
+        "armatures": "97669315e01cec4c6f783b58742e2b1d7c5834ecee695b81421cc73dd77a389c",
+        "actions": "70e0c59831f1f412b2715c9a50460bfa99d9eab237d50ebfa7b706673ef7c64a",
+        "node_groups": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "curves": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "cameras": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "lights": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "collections": "7412965b926b15198dd2e41f9f93e4e4228b126b44240b08dd0c44b27e10a6c8",
+        "objects": "144388c2068c7c01a54aa464c9c83b46cb922877b235a1dfb236da3950d81ba1"
+      }
+    },
+    "saved59_fingerprints": {
+      "materials": {
+        "Mundo_body_0_0": "462be52a86ad698e157177665ff541b7025983a2dbfdee35d0e3e11735b556b9",
+        "Mundo_body_0_1": "2d924c09f6e17c670f00177cb9c0fe97b977912d96cea64e8fef093d098a9d6a",
+        "Mundo_body_0_2": "616f46a9940c439beb45d2193e0f46019524e97dcb351ae47da6d9f4d0067dce",
+        "Mundo_body_0_3": "101531556d50036062a6a16a3e6848d84826ca5c5ca72681ed3d4fefd8a39438",
+        "Mundo_body_1_0": "043a7ce3ab414178b2fa9270ee320b7709f8f639606ee040e7eebf8a6ce36cbc",
+        "Mundo_body_1_1": "213970d20816290b6cc9bf3032ec3b0efb274439b7d0897d38194161967b1b8b",
+        "Mundo_body_1_2": "6029488ca449e825a36a477e9ce58676d740119941699008cd3ce32eebcfa292",
+        "Mundo_body_1_3": "d1a221d695eabe4f8da8fe75bc5a2363d12bd40b2d93e689355187f76ea91d8d",
+        "Mundo_body_2_0": "0fdfb88f1d969b0b937b8cf443863a5725680c448eb24f55a8b0d46ba63acf3c",
+        "Mundo_body_2_1": "93d65306996a56c1a65ba87c6e0950f82b4464031b555cbb60d7594bdf461f08",
+        "Mundo_body_2_2": "224886c44028bbe498c1ed289affd4e3d27fb5deeb5901742a550863a2b54160",
+        "Mundo_body_2_3": "71a5394630cd1a42355428fa9dd8a2340995b8220ed0f4f67e93b50c9ef6d49b",
+        "Mundo_body_3_0": "58ad06a1d3f56f691299edac13be714ac8497e13560c33ba986f8215f25c67a4",
+        "Mundo_body_3_1": "fc123e35d4decd3757148870a12f92a729ac3af195209d1069b65f6ade4e4c58",
+        "Mundo_body_3_2": "e6b27a3b6271eb43f273563d1e1156829490eee7e023fea8c6bf2b59c88576df",
+        "Mundo_body_3_3": "9493a3c9a353a559ea1711b2d7087733c537c928654dd4d8b59df5d0c8c62487",
+        "Mundo_classic_0_0": "6daf901664e4473b21c0f40ba75fc551dd063f6461c884a36ee17fca3c1e5016",
+        "Mundo_classic_0_1": "b8fe80362f75f84ae2a89f552b033b0336749e0e0b08c0f896b6466598181ce1",
+        "Mundo_classic_0_2": "5de632e96aab452059f760bb022192805f5c17ece0a4385d9ac4ad831048f9f3",
+        "Mundo_classic_0_3": "4cf29c1a39dbec685d13094fb197dd0575cd7a2967f2aa8679544b4ec98b3332",
+        "Mundo_classic_1_0": "744dd5f3b5c0a214f9267f81ba15a650ea806bf53afc86d3980f5397d6ebf7dd",
+        "Mundo_classic_1_1": "6330db7dcc4df1cdfd06dcab6224f4fa0ca2c554a5de919a18ec961396fe1789",
+        "Mundo_classic_1_2": "1fd8720491a66c56fa613b08d825a96a22c62f52c9f7f1ee15174a7a3cb3115d",
+        "Mundo_classic_1_3": "d991838a20971a86edca65550acb83e334f9e8f7061cb6416d7b4068d6216dea",
+        "Mundo_classic_2_0": "968d044e35bdea820bf336a7b2c3b2c665a5050d7ea5fcf17e1c5d6f2df3378e",
+        "Mundo_classic_2_1": "aa34c636f966476d3d7a9e21c4e1fca987d414aa01329bbea57ff4a35e99da97",
+        "Mundo_classic_2_2": "7a20277e88cd7b2bb8567897c944b13e91b0d0eb4d8424b87333e32b6b20930f",
+        "Mundo_classic_2_3": "719e40b3d8c358ea03417c146c99caddaf8db723d8cabdfc52b68eb67c5962e8",
+        "Mundo_classic_3_0": "7904630f3ab975cccaa57eae2fb2102fe7d66526cc349b16233b5ed6d9715f85",
+        "Mundo_classic_3_1": "ba3b537da684dce4ba67a5a6f698595aa78ce147ccedfd59d02ede340da18387",
+        "Mundo_classic_3_2": "435bbe6fee5a8ac66db8303bf31c8892ddb2f1f6a5621eead82877a553df1c76",
+        "Mundo_classic_3_3": "9e20ae26d42525e02c1513231de75a74ab38d043fc220d282a303b18532ae50a",
+        "Mundo_weapon_0_0": "b8154de2340ad8b83580f3a65dc62b359341277ee33842aa45e1d34c9385058f",
+        "Mundo_weapon_0_1": "4637a5ceeb57f8710f9924550cae49800de980177886efdc7e69242c1961dad9",
+        "Mundo_weapon_1_0": "689428942f9475b94c7a8c74005ac1f8d842fc796b8d20a930446d40c0adc738",
+        "Mundo_weapon_1_1": "36d2da762a5bb785f5d21ab8dfdbfff958b1a0c9cee32419d81aea42863889ce"
+      },
+      "images": {
+        "body_0_0.png": "8ff4ff694cc91b9d3d7c8fc8fa3a6598e03acbd3202807d3621761b04c3b34a2",
+        "body_0_1.png": "6f20ce77536bc9b038b2a973de7fa6d38906d8aa84489cc553622b1c5bc6d5fd",
+        "body_0_2.png": "ceede902a0b89bd9d28979e3e7360e6611a29f2ad3dfb6634a8398d1e8c61550",
+        "body_0_3.png": "4466fdbb45d462fe0ec4efc51f1883cbc5d0849765f8f010ef3cb72ba6df2b4d",
+        "body_1_0.png": "8f69a82bbe448b5c8c3682d28a905e2c4d7392fbe2755ea2c0b15074137e1079",
+        "body_1_1.png": "58c93f49dcdb8b2abd26c76fecfabea378241df4c5be95f34d4117336801eaeb",
+        "body_1_2.png": "97a0cfb27b8a20380ce3e4ba4a0a871f20e916b6c76ed8f028b057be5b9b8464",
+        "body_1_3.png": "5257421c67c42a3406a3fc43225cabe8cae9075bfabb7024df6891993d1bda9f",
+        "body_2_0.png": "dfce741a5ab66249936c8fc30bc0f736440655649d23b7aa0644ff0891243502",
+        "body_2_1.png": "e0834099fca8408abf3c58b8215e4db44c88b7b7f4da3ebc961ca07e3d14a666",
+        "body_2_2.png": "01f233cbfa3328c2e9289875a7a3f47b7fbb5f46bca256cdb8be772e14bce686",
+        "body_2_3.png": "4a9a36bec024b6ad147c06ac6ce4368fe85801e26a951ab95b43e1a090ab41ab",
+        "body_3_0.png": "58612c4664c794e4dc6c3417e0cad55e790ebfd0ea51d6b194d66d5e2a6b43a2",
+        "body_3_1.png": "cf156883fd2142795570a71c2296f92c5eb688f4d987edfeec48fc8e5e65859e",
+        "body_3_2.png": "512654a9fdb2602d5e41b4244a99111758bdb3f8af7a8b0b68bcd2418c593e3e",
+        "body_3_3.png": "b2ba552b01e5634270d6895dbf4f22f0364e637c62ae7b1866ad9e0d98e76961",
+        "classic_0_0.png": "4c650601993d1bb3f6db88e2d43c7dde7cfbd4fe13dc1676c1ca5dcb98d7dddf",
+        "classic_0_1.png": "d7aaf2a61829f42ab2943095594c07838522203b2384d940e9025a0cecb142fa",
+        "classic_0_2.png": "387bbd9ffef5d692bc68fb56affcb6d7f95e3dab2eb2d8c23c8c760e097c353f",
+        "classic_0_3.png": "95c56470f648a90e082fd06542868b81ba791a16acac81c917be593241f78b6d",
+        "classic_1_0.png": "0fa9797ce3b03669cd0495d3d78266ed5c0fe93d340df89642e88ad2c6b24ede",
+        "classic_1_1.png": "f5ed98d3d16ff87a0096bc551a82958684db04506948b739d056ad14a378d197",
+        "classic_1_2.png": "75a701291132855a727402e145ec82a6aac0450da44bd9d2a74602a96520c46a",
+        "classic_1_3.png": "deec11f9df2bdf2f0d60e9639c36e8a7d67ef8fb9ea7f7852190716efb561c68",
+        "classic_2_0.png": "7e3b3c44422d5b5bfe62852a7bffa6f174d38e19ddb740a605f89adbe3cfa8a8",
+        "classic_2_1.png": "ecd732e825f572c4f83395d7dadf456af4168d8cc904a8f05c88bec5c62d616f",
+        "classic_2_2.png": "7df96f5ad955204dea506a1b5efa05865a3cf2d9c7ab2ba68a8907899942a91e",
+        "classic_2_3.png": "a21af91984c0e113954d14e42f62ac8e6a961ed49d87cbb1989783ff8ac97699",
+        "classic_3_0.png": "6d35fc6e86956f78a3f1148b52f5d3526f0d4594851195229497430bd47fcac2",
+        "classic_3_1.png": "066fac1da11e146f28708ac6417d1bae8a30cae7b6bca5f920a671929dd6c70c",
+        "classic_3_2.png": "da604d92954ff0fb7d2f75f97b64e77c747079da790fea45c50ef1482066dbd6",
+        "classic_3_3.png": "0e6cb0ddc3c92e948641cab5330346d2452e10c5701a0afe21f18116a6f18e6b",
+        "Render Result": "b595df841910ce58c76b630e439f4a45c18d91afff21ca9b85942d0f56e40901",
+        "Viewer Node": "d9ecc2597fb102fad16fe775f78c0e86c750c51d75160b2c11bc426879d50a93",
+        "weapon_0_0.png": "c12fe380ce82b061e313f2c0cfff9e3358f3f8272fc98399f2be4837ed458586",
+        "weapon_0_1.png": "3ae706ab249617ad9e8d6c0492e7a12bdc6f3ddf1ce272077e279aa295aa5394",
+        "weapon_1_0.png": "5a809ba0d5e85a9ec5996ae9e35ca63a9372c19d845f89e87bdc7b261a5c9936",
+        "weapon_1_1.png": "07c66e89d55cee747854be64f2c7805d01a4a54bcc28bde1818714816fa74b68"
+      },
+      "meshes": {
+        "Classic_actual_cleaver_projectile": "93c0d2d6a49058f7d7b5769a265aa0a488d038091787994474f0e62d70ef75c5",
+        "Classic_Riot_native_source_mesh": "ef57207398f4fece90522cc6100a8616d8862d88137a27d57284e69e30faef83"
+      },
+      "objects": {
+        "DrMundo_Riot_import": "3ba5613dd7ceeed9c299fe6681bcea52c261cb5ec7f5bfbd517239966380d4dd",
+        "DrMundoBonesawSource": "5b74af184a008dc21b23ca54bd051de89af228038942e089294cdcce2e2c15bb",
+        "HumanoidRig": "1c061f7b79d240a9d3746e88bff2ee56a3305110b7591cb15531ca728e60bc56"
+      },
+      "armatures": {
+        "HumanoidSkeleton": "e82bf1db4053f227e3a9a1a0753e1bdd4e6410c3963f30c7f03bc10c2f934390"
+      },
+      "actions": {
+        "DRMUNDO_AIR_JUMP_B": "32ce9d3e80a6e9bd72b5d4b757d76165d2b1f900cd739b63478d8d4acbba9cbc",
+        "DRMUNDO_AIR_JUMP_F": "f6249398a161f388e2b8c245d4d97cb2e65b07506d3a6a8b3e949463cb498328",
+        "DRMUNDO_BAIR": "eab6a043d98bf8fc170cec8f57c441c2606708a25eeeb9ac4efa64ab4cd9a4ea",
+        "DRMUNDO_BONESAW_AIR": "1a2692bb450f98a57695d0a8ccc6e90274bf4dae11ea9ba4288a44c8ffbf6de9",
+        "DRMUNDO_BONESAW_GROUND": "a551546b876ad0cbb789a8422897f5999c7db15aebccebdc82300f0fd3ae4b71",
+        "DRMUNDO_DAIR": "6ac5fc4871e46025a8b3898b2bf5cd44741f928337e8eef852819940244939da",
+        "DRMUNDO_DASH": "de86893241bc80b3dc4e883f335e60add980d58ed5246efad3d96f444527c3f6",
+        "DRMUNDO_DASH_ATTACK": "4e57d432f1d684e4c8a8fc5bb6dba0c9b3a3d459eab18cc5c152f5d72a6cf90f",
+        "DRMUNDO_DOSAGE_AIR": "5c5b09614dcce31637c1a665406e072618ccd8d4df256378117380376ed44916",
+        "DRMUNDO_DOSAGE_GROUND": "e020bdf18267d7df93a531b56365ea213b3439688e2c797aa9af89284d27314e",
+        "DRMUNDO_DSMASH": "e685d7c73e8c1f2e9170a1510a8801030f1f2ab1e54f7313165badbeeafc2e18",
+        "DRMUNDO_DTILT": "7fada0ce707ad4cbd595e4474c323c6615113108bf3c950f7cea948a64bafee6",
+        "DRMUNDO_FAIR": "6e55652a92ae1ae3d8e7468d42fbc3dca662a09deeca346d17c444266e54b2c6",
+        "DRMUNDO_FALL": "bf25093b7b96b961e01e53d3d15d0e03109fb11e039084578730c8638cbffdb1",
+        "DRMUNDO_FALL_AERIAL": "c5b2a1829018dd209bd4319dae869f0d233c090f8aa3a74a9f7cc8d4727e07fb",
+        "DRMUNDO_FALL_SPECIAL": "f17c055624551bea97e632062838ca2a542bdbe6fc55d9ea9a12b74368446efe",
+        "DRMUNDO_FSMASH": "575eb6149c25fd0b307f343733088cc76727684da5c5983e1deb84e10e377768",
+        "DRMUNDO_FSMASH_HIGH": "69429a0a9b41c51eb08d7dd0f6cdd2891296fde243b6aaa9ef9f30ddab28c186",
+        "DRMUNDO_FSMASH_LOW": "d595064b5b6feaf8e6a17144c3e65e65fa27c3dd61e3f05cd7ccbe9a5481f79d",
+        "DRMUNDO_FTILT": "20c963581eeb522b73a6e6f4a12443d393370ff4566cede6887384de3e07a34f",
+        "DRMUNDO_FTILT_HIGH": "a577ba4519078c49a1cb584cf095ceb140abe0942cb68c671461794f0a423c7d",
+        "DRMUNDO_FTILT_LOW": "15092135747ed92e78823f51bf0b108d420f6ab3a5f933b4584f58226a7cb108",
+        "DRMUNDO_GRAB": "1cf5ec6fb7f32c3b1ea5f4e1f2470b6890d70f644dec1c50d878a18f2447c66c",
+        "DRMUNDO_GRAB_PULL": "a3e9ce91bc6266bff0a0ec62e0ef4fef03e7216b859aee557d3c2794c08735b6",
+        "DRMUNDO_IDLE": "9f1da530e614bc1e29b2a11651211a44a7d46021a3500845426ffb46df0e5841",
+        "DRMUNDO_JAB_1": "8ae78db1f68fccff387ffc174f8f781715c5e521d0c8a3bfa99d1e7601cc5428",
+        "DRMUNDO_JAB_2": "4b96b8f8e5e4d20e7e3688b198c66b0cc4b3821936a03e84525981c829604850",
+        "DRMUNDO_JUMP_B": "6f93ff960a84504a8cdabe925c9b63f3c2c029efb5bf9e46e1b7b710221061ce",
+        "DRMUNDO_JUMP_F": "c77f477abea0700f353f2cac37cadef96337695e2696170d8df4480c4f004c21",
+        "DRMUNDO_JUMP_SQUAT": "753b6f0667d5975e59368f0122c66d45e52f4925e95158dbe593d74f070681fe",
+        "DRMUNDO_LANDING_BAIR": "45a01658a2bd97343e20ac586f8b7d4655cc26d43af52d3c50a8b236d0f23773",
+        "DRMUNDO_LANDING_DAIR": "6e2642b11d61913d2583ea47009e059f36426aab9ed7422916058e2d71c145f7",
+        "DRMUNDO_LANDING_FAIR": "45a01658a2bd97343e20ac586f8b7d4655cc26d43af52d3c50a8b236d0f23773",
+        "DRMUNDO_LANDING_HEAVY": "4ad8bdfd3c23e28ef5028d55a9f4a7c84aa4f17c9cacfa74d4cd2f089d9d69db",
+        "DRMUNDO_LANDING_LIGHT": "69f0cf235390e9abac63b552f6232961774de636694547ba5e1e3b62126963f3",
+        "DRMUNDO_LANDING_NAIR": "e4b1f605b5b9c982835496dfd2752a46ca182c3c95b0cfb734f6e5ae4b314605",
+        "DRMUNDO_LANDING_SPECIAL": "8a32815b567e22767d7d4e8cdb240209ef3d63ec4750db4cbc8d5b0fe8450f9e",
+        "DRMUNDO_LANDING_UAIR": "e4b1f605b5b9c982835496dfd2752a46ca182c3c95b0cfb734f6e5ae4b314605",
+        "DRMUNDO_MENU_LOSE": "e578c5eafdfb046c5197e6a8b3aba622b04e26b099b46455700beec82f558e39",
+        "DRMUNDO_MENU_SELECTED": "e87a04cef4a75376c980f1a7335e9fbcc9365d8bfda4ceb019f4170233a9e3f5",
+        "DRMUNDO_MENU_VICTORY_1": "07b22f8a1d3a4b96c129d2fc8954d9ad1a19d02b9a50c72fafc407bf01abf432",
+        "DRMUNDO_MENU_VICTORY_2": "93d8addda9c2a2db16ded345598b43259a2371a2a9878d255c0d2c75f758c6f3",
+        "DRMUNDO_NAIR": "b3c52b8b8c97137848f9e3123d10b8ecbd46fcb209c0f2dc2bf4f40aa46c4f2c",
+        "DRMUNDO_RUN": "c80ee1605a6b024322e3e014bd5825db40cb9ce7c8ded27e8986145632d7844a",
+        "DRMUNDO_RUN_BRAKE": "73b96101bd5ab22fe4349d1130c96bea7b6b92098bbf5a3bd12070e4164ddd97",
+        "DRMUNDO_RUN_TURN": "f83cbf87ec74baef9e3495576d6802ad79d8dcaf62c1ae14270e8a1e72baa46f",
+        "DRMUNDO_TAUNT_BOAST": "80b182361da23851faf1dd85aef4e18707346d9184f90e439f777d1ef43a98dc",
+        "DRMUNDO_THROW_B": "3b961c4add4273cefc8155dd7265561ef370828e40f40f250ee0b87d0c95b4e0",
+        "DRMUNDO_THROW_F": "cec862fcb1e7bde62975ac73d1473545b69a2d30a3f9aeefde368a97784873fd",
+        "DRMUNDO_TURN": "da3992cc2b3d2e1be3828725688065440e7dd9bcab6d8ce22ad4da348c6454d2",
+        "DRMUNDO_UAIR": "fd3a340f4eeafa857827887d7108b9faa33821add9522fa7095f9962e1a4b92e",
+        "DRMUNDO_USMASH": "8563c34daf993b361088f87c51a3449b5a90bffc53562cd07d90af4a699e8b38",
+        "DRMUNDO_USP_AIR": "0d8b1fb505d825dc43d2d4f831530da42a533958bcff89dedc25156008307b22",
+        "DRMUNDO_USP_GROUND": "0d8b1fb505d825dc43d2d4f831530da42a533958bcff89dedc25156008307b22",
+        "DRMUNDO_UTILT": "d6672083dfac62f403bb3ea29a8441b4c5841ac51f2fc673a4a75d349cc0dbf4",
+        "DRMUNDO_WALK_FAST": "b088b7e16de759c0020a05223922b99554e578cd7cbb331a1dc9dd3d560ccc25",
+        "DRMUNDO_WALK_MEDIUM": "b29a54addc814c93ecb9013bf6b560857160e10c6f3ecd72ce17225cc564b6e3",
+        "DRMUNDO_WALK_SLOW": "39ed74a5ec7776770d1770728911c86a87f26afa1f6dda0c00bb2cad31e59059",
+        "MUNDO_ARTICULATION_CHECK": "ba2dc714786ad81834b81cb5b8f3da90c54939fb9b1cd2c08c922c890dc2cd2b"
+      },
+      "node_groups": {},
+      "ids": {
+        "materials": "964ee2a9bc3900aa29219ce2f11e06c3ee06910fcb09015da4737b3226665fa9",
+        "images": "847f785e840f7db7f1ab5193eaa6e89f27d657aecf78e9d19e8bda7d2819308e",
+        "meshes": "b6883078ccc09330fa0d58912ae4cdbf74ae1b6572a7cb5868f25e0e4bcdb6e6",
+        "armatures": "97669315e01cec4c6f783b58742e2b1d7c5834ecee695b81421cc73dd77a389c",
+        "actions": "38b99a0f475f86bba477be6283c522abef144a0f7e3842f6acdd9373308a26d4",
+        "node_groups": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "curves": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "cameras": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "lights": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "collections": "7412965b926b15198dd2e41f9f93e4e4228b126b44240b08dd0c44b27e10a6c8",
+        "objects": "144388c2068c7c01a54aa464c9c83b46cb922877b235a1dfb236da3950d81ba1"
+      }
+    },
+    "image_relocation_records": [],
+    "old59_markers": {
+      "DRMUNDO_AIR_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          18
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "DRMUNDO_AIR_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          25
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          50
+        ]
+      ],
+      "DRMUNDO_BAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "DRMUNDO_BONESAW_AIR": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ],
+      "DRMUNDO_BONESAW_GROUND": [
+        [
+          "BONESAW_RELEASE",
+          14
+        ]
+      ],
+      "DRMUNDO_DAIR": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          19
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          6
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          35
+        ]
+      ],
+      "DRMUNDO_DASH": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_RUN_WINDOW",
+          16
+        ],
+        [
+          "END",
+          29
+        ]
+      ],
+      "DRMUNDO_DASH_ATTACK": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "CLEAVER_SHOULDER_CONTACT",
+          9
+        ],
+        [
+          "INHERITED_ROOT_END",
+          40
+        ]
+      ],
+      "DRMUNDO_DOSAGE_AIR": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ],
+      "DRMUNDO_DOSAGE_GROUND": [
+        [
+          "DOSAGE_HEAL_1",
+          30
+        ],
+        [
+          "DOSAGE_HEAL_2",
+          60
+        ],
+        [
+          "DOSAGE_HEAL_3",
+          90
+        ],
+        [
+          "DOSAGE_HEAL_4",
+          120
+        ],
+        [
+          "DOSAGE_HEAL_5",
+          150
+        ]
+      ],
+      "DRMUNDO_DSMASH": [
+        [
+          "END",
+          54
+        ],
+        [
+          "HIT_ON",
+          15
+        ],
+        [
+          "HIT_OFF",
+          20
+        ],
+        [
+          "HIT_2_ON",
+          32
+        ],
+        [
+          "HIT_2_OFF",
+          37
+        ],
+        [
+          "CHARGE_READY",
+          10
+        ]
+      ],
+      "DRMUNDO_DTILT": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "CLEAVER_CONTACT",
+          9
+        ]
+      ],
+      "DRMUNDO_FAIR": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          5
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          32
+        ]
+      ],
+      "DRMUNDO_FALL": [
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_LAG",
+          4
+        ],
+        [
+          "FALL_NEUTRAL",
+          8
+        ]
+      ],
+      "DRMUNDO_FALL_AERIAL": [
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          0
+        ],
+        [
+          "SMALL_HOLD",
+          4
+        ],
+        [
+          "LOOP_NEUTRAL",
+          8
+        ]
+      ],
+      "DRMUNDO_FALL_SPECIAL": [
+        [
+          "END",
+          24
+        ]
+      ],
+      "DRMUNDO_FSMASH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FSMASH_HIGH": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FSMASH_LOW": [
+        [
+          "END",
+          48
+        ],
+        [
+          "HIT_ON",
+          17
+        ],
+        [
+          "HIT_OFF",
+          22
+        ],
+        [
+          "CHARGE_READY",
+          11
+        ]
+      ],
+      "DRMUNDO_FTILT": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_FTILT_HIGH": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_FTILT_LOW": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          34
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_GRAB": [
+        [
+          "END",
+          26
+        ],
+        [
+          "SEARCH_ON",
+          10
+        ],
+        [
+          "SEARCH_OFF",
+          14
+        ]
+      ],
+      "DRMUNDO_GRAB_PULL": [
+        [
+          "END",
+          18
+        ],
+        [
+          "HELD_TERMINAL",
+          18
+        ]
+      ],
+      "DRMUNDO_IDLE": [],
+      "DRMUNDO_JAB_1": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          24
+        ],
+        [
+          "FIST_CONTACT",
+          6
+        ],
+        [
+          "COMBO_ON",
+          14
+        ]
+      ],
+      "DRMUNDO_JAB_2": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "END",
+          32
+        ],
+        [
+          "CLEAVER_CONTACT",
+          10
+        ]
+      ],
+      "DRMUNDO_JUMP_B": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          20
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          40
+        ]
+      ],
+      "DRMUNDO_JUMP_F": [
+        [
+          "TAKEOFF",
+          0
+        ],
+        [
+          "TUCK",
+          18
+        ],
+        [
+          "ORDINARY_AIR_NEUTRAL",
+          35
+        ]
+      ],
+      "DRMUNDO_JUMP_SQUAT": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD",
+          3
+        ],
+        [
+          "SHARED_TAKEOFF_HOLD_END",
+          4
+        ],
+        [
+          "UNUSED_RESOURCE_TAIL",
+          5
+        ],
+        [
+          "RESOURCE_END",
+          11
+        ]
+      ],
+      "DRMUNDO_LANDING_BAIR": [
+        [
+          "END",
+          16
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          16
+        ]
+      ],
+      "DRMUNDO_LANDING_DAIR": [
+        [
+          "END",
+          20
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          20
+        ]
+      ],
+      "DRMUNDO_LANDING_FAIR": [
+        [
+          "END",
+          16
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          16
+        ]
+      ],
+      "DRMUNDO_LANDING_HEAVY": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "DRMUNDO_LANDING_LIGHT": [
+        [
+          "AIR_NEUTRAL",
+          0
+        ],
+        [
+          "WEIGHT_SETTLE",
+          3
+        ],
+        [
+          "IDLE_JOIN",
+          11
+        ]
+      ],
+      "DRMUNDO_LANDING_NAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "DRMUNDO_LANDING_SPECIAL": [
+        [
+          "END",
+          22
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ],
+      "DRMUNDO_LANDING_UAIR": [
+        [
+          "END",
+          12
+        ],
+        [
+          "CONTACT",
+          0
+        ],
+        [
+          "RECOVER",
+          12
+        ]
+      ],
+      "DRMUNDO_MENU_LOSE": [
+        [
+          "START",
+          0
+        ],
+        [
+          "BREATH",
+          18
+        ],
+        [
+          "LOOP_JOIN",
+          36
+        ],
+        [
+          "END",
+          36
+        ]
+      ],
+      "DRMUNDO_MENU_SELECTED": [
+        [
+          "START",
+          0
+        ],
+        [
+          "FLEX_HOLD",
+          64
+        ],
+        [
+          "END",
+          120
+        ]
+      ],
+      "DRMUNDO_MENU_VICTORY_1": [
+        [
+          "START",
+          0
+        ],
+        [
+          "BOAST",
+          32
+        ],
+        [
+          "NEUTRAL",
+          100
+        ],
+        [
+          "END",
+          120
+        ]
+      ],
+      "DRMUNDO_MENU_VICTORY_2": [
+        [
+          "START",
+          0
+        ],
+        [
+          "ACKNOWLEDGE",
+          38
+        ],
+        [
+          "NEUTRAL",
+          108
+        ],
+        [
+          "END",
+          120
+        ]
+      ],
+      "DRMUNDO_NAIR": [
+        [
+          "END",
+          40
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          29
+        ]
+      ],
+      "DRMUNDO_RUN": [
+        [
+          "LEFT_PLANT",
+          4
+        ],
+        [
+          "RIGHT_PLANT",
+          14
+        ],
+        [
+          "LOOP",
+          20
+        ]
+      ],
+      "DRMUNDO_RUN_BRAKE": [
+        [
+          "BRAKE",
+          0
+        ],
+        [
+          "SETTLE",
+          20
+        ],
+        [
+          "END",
+          30
+        ]
+      ],
+      "DRMUNDO_RUN_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACE_FLAG",
+          19
+        ],
+        [
+          "RUN_HANDOFF",
+          28
+        ]
+      ],
+      "DRMUNDO_TAUNT_BOAST": [
+        [
+          "START_IDLE",
+          0
+        ],
+        [
+          "GATHER",
+          12
+        ],
+        [
+          "BOAST",
+          25
+        ],
+        [
+          "HEAD_ACKNOWLEDGMENT",
+          34
+        ],
+        [
+          "SETTLE",
+          45
+        ],
+        [
+          "END_IDLE",
+          60
+        ]
+      ],
+      "DRMUNDO_THROW_B": [
+        [
+          "END",
+          48
+        ],
+        [
+          "RELEASE",
+          22
+        ]
+      ],
+      "DRMUNDO_THROW_F": [
+        [
+          "END",
+          44
+        ],
+        [
+          "RELEASE",
+          20
+        ]
+      ],
+      "DRMUNDO_TURN": [
+        [
+          "START",
+          0
+        ],
+        [
+          "NATIVE_FACING_FLAG",
+          4
+        ],
+        [
+          "END",
+          12
+        ]
+      ],
+      "DRMUNDO_UAIR": [
+        [
+          "END",
+          38
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "AUTO_CANCEL_OFF",
+          4
+        ],
+        [
+          "AUTO_CANCEL_ON",
+          27
+        ]
+      ],
+      "DRMUNDO_USMASH": [
+        [
+          "END",
+          44
+        ],
+        [
+          "HIT_ON",
+          13
+        ],
+        [
+          "HIT_OFF",
+          19
+        ],
+        [
+          "CHARGE_READY",
+          8
+        ]
+      ],
+      "DRMUNDO_USP_AIR": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ],
+      "DRMUNDO_USP_GROUND": [
+        [
+          "END",
+          40
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          18
+        ]
+      ],
+      "DRMUNDO_UTILT": [
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          17
+        ],
+        [
+          "END",
+          36
+        ],
+        [
+          "CLEAVER_CONTACT",
+          11
+        ]
+      ],
+      "DRMUNDO_WALK_FAST": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          11
+        ],
+        [
+          "LOOP",
+          64
+        ]
+      ],
+      "DRMUNDO_WALK_MEDIUM": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          16
+        ],
+        [
+          "LOOP",
+          95
+        ]
+      ],
+      "DRMUNDO_WALK_SLOW": [
+        [
+          "LEFT_PLANT",
+          0
+        ],
+        [
+          "RIGHT_PLANT",
+          14
+        ],
+        [
+          "LOOP",
+          85
+        ]
+      ],
+      "MUNDO_ARTICULATION_CHECK": []
+    },
+    "old58_native_reexports": {
+      "IDLE": "2e15291ac20cb49d1d4b16e661db1f8a64c2ea0872769b7f4d194fb8b4a555de",
+      "BONESAW_GROUND": "f94b71f59d5d56e68c2c9f6636b1cb6b91e4934ac10478f5ed4455af0eb28137",
+      "BONESAW_AIR": "8a77906203e5988714bbbe103f32eb6c703229c5e32b26460356dbdd6bca8c55",
+      "DOSAGE_GROUND": "3e0a285b8aee4aba1d3f83ebf26418ca885d64b1ee70b7c0cf1c75374aab97e0",
+      "DOSAGE_AIR": "a4ec7aebabac740c6823cf9bc432aa39689655df83e78702efcb848cc1e1ee0a",
+      "USP_GROUND": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "USP_AIR": "7a0de632b65ab03ef1854d17492d9cc33b6a4317735176f2f089eb88c8dce9aa",
+      "FALL_SPECIAL": "9ba4b926b93363a99474f1c8ed3d761502f8a7b10107262a4265d809cdeace5b",
+      "LANDING_SPECIAL": "39903e07dd9745fe1ecc23022cee0343448253ec7674d5305646d48eee99f4da",
+      "JAB_1": "4a03b44b1793317ddf44d1788b155186482479bd9323492548432d4fa2924abe",
+      "JAB_2": "9aaa1eda00a2c8c5326c1511ef6c35aa2448b68264ac8bacc340a25315052b95",
+      "FTILT_HIGH": "97c2e74d759b22fb2def21d366ccc5ce5466264fea482e87e3fec228cf8af7da",
+      "FTILT": "cc6a440e2e6335e177316df4d2fdd9fc5eacc106ac1750a892821b044b68bec4",
+      "FTILT_LOW": "9aaa2fdc52117843fb2c092861f6abe471ab86518c2d75ffc98ab7d7d930c402",
+      "UTILT": "61d1287492da37efdb5be3515dcaea4f11604ab496d90aedfcd73cdc5e1d73f3",
+      "DTILT": "1fd3cfb66130d31c966b153327d546b2ade042791d1f237801aae6611bb0c6cd",
+      "FSMASH_HIGH": "e9dc120585cd4094867cecfe5c667e999c54bfc86edd5ad383a6a3c2fbeff8be",
+      "FSMASH": "4aa6c3cf46dd8faaa044a25197edae269a28aa5dae1a7691aca4400c8569dae3",
+      "FSMASH_LOW": "8afa4f623ef0fc07badea006b7f0adb94372f93f11231e540a882c47f8359155",
+      "USMASH": "3888bae30f8e09626c07793b42dc6572a75cdf650a522fcc00849de39fe61ac0",
+      "DSMASH": "40139bceb85f1b2b2566a289383bfcfe94d283fe80f333ced328388229b8e25e",
+      "NAIR": "31e2ef220a5564dd8499861df661ea775db050a1c213a3f304329d858f7ff62e",
+      "FAIR": "2a3427a018273911498b9d5185eaf4878591ae305e81e706410c564dd20d85d2",
+      "BAIR": "af9c766102f3bbe76a1a100e6b38cf2191b43ce727c4cb348c43b0aa2e3dcdd3",
+      "UAIR": "038adb610583cdb8833e35114b60c697e0e57a6f5782bd1da6ede153c963806a",
+      "DAIR": "7f60b09017077e0d4fac71e4b5d9f0c64c6eccc89220f89364f884da05e5d858",
+      "LANDING_NAIR": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "LANDING_FAIR": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "LANDING_BAIR": "0343714e6b03fc492d43ef09d449fc6360f4b294c2c6449471b5eeef74df43a0",
+      "LANDING_UAIR": "9375ef212981156b489f8da4083a9195d3ebf24e8dccda4e092736e0cfb12775",
+      "LANDING_DAIR": "44e3922eca04600e999bcb1c086f29d43bd747c20985b69d017f61a04bc40e87",
+      "GRAB": "65f08ef0ea45919725573cf85863825d81a00b3dba302e76aed1a8d1058786e2",
+      "GRAB_PULL": "098e405984759bbdc973ac1f3e60b68aca8095d26b9b1199af57cc90a4e5951b",
+      "THROW_F": "eb385eb10e4773378adcd3a174321c62b1ed960f8b087977a141cb00504b30d3",
+      "THROW_B": "f809499644f1aadef3fea52d42c7f7d69ad08bae44936c78802c5f405a62410c",
+      "DASH_ATTACK": "cad88563e6690f157d0be58e5d4c65a24842c989a20a645d58fe1ac4c4fdbbc5",
+      "WALK_SLOW": "c67aab1b664030f02cd48db9ed5a7e351aba4434e3306dae6a999de37b1d67ae",
+      "WALK_MEDIUM": "dfb069b754a34ec4962e6b568d43f01e9c1cc89f7212adabde7e242d45cd555c",
+      "WALK_FAST": "55963de3674925200fac650f854d21da1a776baeb2f1c54582c652436a0f90ee",
+      "DASH": "30542723155196f0a7e514161fdc5b42e6bfe0fb9e41d52c0e4366ef0da070ee",
+      "RUN": "38d197764579e2b21965362b4d89e84ce4739fcf2448d8534a9699b10f0857ac",
+      "RUN_BRAKE": "b89b44ec2f8f7877568176eab931e90dbb5e450466c39df8fd1a1783da69da1b",
+      "TURN": "db1b3f4a8004e51507076ea0d55f3a93ac21115c551966ce23dad3466c1f549c",
+      "RUN_TURN": "77e80080fbdadcf59e79e1e7c2720120cf98f9aaa134286a8132bc1cb4f90ca7",
+      "JUMP_SQUAT": "c30dce12747db9ff64b2162197be87e77b15e7ff44e1f798801c93406a249781",
+      "JUMP_F": "d1498aa172f4f5fa19b513a63b5cbf84a29f4233d106b1c944f36a705ac6fdd7",
+      "JUMP_B": "0a8236560f2dbe741aabd199bb8734705c773e2a0fd50757f0ab3ef6a347f6cf",
+      "AIR_JUMP_F": "1ad52c3135e88687ea91c61eb3e015093110460633ca34390c04472a93a71e64",
+      "AIR_JUMP_B": "5ea16d35c27543f6d592ee5034a4cf61d059f780ebc492f0f421757dd4019cd5",
+      "FALL": "eec46804656a7ca125cbfb1826c0e7fcb699350b074ffc0811e7590493fcd865",
+      "FALL_AERIAL": "4caea9a3f16ce8b66bbe9ad7d3b25ce6fef6198c88a25fa4f88b5db3e4df1a92",
+      "LANDING_LIGHT": "bc096841b151e381bd1ed7e29c55d3dcb36f6dec0250820e2d5d4d6fbe6c82b9",
+      "LANDING_HEAVY": "13ded5af58927d802f351d0dbea6799465dddb7ab054ebd42017d0b4780e8b0f",
+      "TAUNT": "fcc70fdf307b3c6e43d12b8f0fad2f8a3a86d4e707a0c6a21f97555f845baf2f",
+      "MENU_VICTORY_1": "b075211c6b9bf035289455ffb9019874b22a9208f9c417ba346766c226740041",
+      "MENU_VICTORY_2": "689fadcf7289048bda274298b00d6deaa21020a124120fe70b2c5dbb84e26bec",
+      "MENU_SELECTED": "14eece7fcf16a3284c6ce31567fa7db57f8a5d4c93b6a6254fb337d0cc5d08d9",
+      "MENU_LOSE": "f81bc4de629d92a0d3b825cc26cb5f2774bba831e93f5761216263f212215359"
+    },
+    "retained_zero_user_IDs": [],
+    "entrance_tuning": {
+      "ENTRANCE_ARRIVE": {
+        "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+        "duration_ticks": 90,
+        "loop": false,
+        "neutral_from": 70,
+        "gesture": "Quiet shoulder roll and glance across the stage; cleaver stays low"
+      },
+      "ENTRANCE_SETTLE": {
+        "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+        "duration_ticks": 30,
+        "loop": false,
+        "neutral_from": 24,
+        "gesture": "Small head nod and relaxed free-left-hand settle into ownedIdle"
+      }
+    },
+    "markers": {
+      "ENTRANCE_ARRIVE": {
+        "START": 0,
+        "LOOK": 24,
+        "RELEASE": 46,
+        "NEUTRAL": 70,
+        "END": 90
+      },
+      "ENTRANCE_SETTLE": {
+        "START": 0,
+        "SETTLE": 10,
+        "NEUTRAL": 24,
+        "END": 30
+      }
+    },
+    "new_animation_reports": {
+      "ENTRANCE_ARRIVE": {
+        "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+        "report": {
+          "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+          "source_start": 0.0,
+          "source_end": 90.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 90,
+          "source_duration_ticks": 90.0,
+          "retimed": false,
+          "samples": 91,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 2196,
+          "sha256": "984afa0fee59c909b7e560a2f1eebc69f0743ad3c533f61873da94d05d5e4c1f",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.10333251953125
+        },
+        "markers": {
+          "START": 0,
+          "LOOK": 24,
+          "RELEASE": 46,
+          "NEUTRAL": 70,
+          "END": 90
+        }
+      },
+      "ENTRANCE_SETTLE": {
+        "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+        "report": {
+          "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+          "source_start": 0.0,
+          "source_end": 30.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 30,
+          "source_duration_ticks": 30.0,
+          "retimed": false,
+          "samples": 31,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 1224,
+          "sha256": "ec5a94b573b20ae609db82bd0616e675d6bcac36b79fc9e66bf28340ad96dd3e",
+          "maximum_local_rotation_error_radians": 0.0013810679083690047,
+          "maximum_local_translation_error_runtime_units": 0.10333251953125
+        },
+        "markers": {
+          "START": 0,
+          "SETTLE": 10,
+          "NEUTRAL": 24,
+          "END": 30
+        }
+      }
+    },
+    "pose_guides": [
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 0,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 1,
+        "weight": 0.0050636574074074065,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 2,
+        "weight": 0.019675925925925927,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 3,
+        "weight": 0.04296875,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 4,
+        "weight": 0.07407407407407407,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 5,
+        "weight": 0.11212384259259262,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 6,
+        "weight": 0.15625,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 7,
+        "weight": 0.20558449074074078,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 8,
+        "weight": 0.25925925925925924,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 9,
+        "weight": 0.31640625,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 10,
+        "weight": 0.37615740740740744,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 11,
+        "weight": 0.43764467592592593,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 12,
+        "weight": 0.5,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 13,
+        "weight": 0.562355324074074,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 14,
+        "weight": 0.6238425925925927,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 15,
+        "weight": 0.68359375,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 16,
+        "weight": 0.7407407407407407,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 17,
+        "weight": 0.7944155092592593,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 18,
+        "weight": 0.84375,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 19,
+        "weight": 0.8878761574074073,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 20,
+        "weight": 0.925925925925926,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 21,
+        "weight": 0.95703125,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 22,
+        "weight": 0.9803240740740741,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 23,
+        "weight": 0.9949363425925927,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 24,
+        "weight": 1.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 25,
+        "weight": 0.998602778006082,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 26,
+        "weight": 0.9944933015533821,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 27,
+        "weight": 0.9877948549354812,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 28,
+        "weight": 0.9786307224459604,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 29,
+        "weight": 0.9671241883784006,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 30,
+        "weight": 0.9533985370263829,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 31,
+        "weight": 0.9375770526834881,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 32,
+        "weight": 0.9197830196432975,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 33,
+        "weight": 0.9001397221993918,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 34,
+        "weight": 0.8787704446453521,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 35,
+        "weight": 0.8557984712747596,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 36,
+        "weight": 0.831347086381195,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 37,
+        "weight": 0.8055395742582395,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 38,
+        "weight": 0.778499219199474,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 39,
+        "weight": 0.7503493054984796,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 40,
+        "weight": 0.721213117448837,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 41,
+        "weight": 0.6912139393441276,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 42,
+        "weight": 0.6604750554779321,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 43,
+        "weight": 0.6291197501438317,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 44,
+        "weight": 0.5972713076354073,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 45,
+        "weight": 0.5650530122462399,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 46,
+        "weight": 0.5325881482699104,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 47,
+        "weight": 0.5,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 48,
+        "weight": 0.4674118517300896,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 49,
+        "weight": 0.4349469877537602,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 50,
+        "weight": 0.40272869236459286,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 51,
+        "weight": 0.3708802498561682,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 52,
+        "weight": 0.33952494452206783,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 53,
+        "weight": 0.30878606065587244,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 54,
+        "weight": 0.278786882551163,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 55,
+        "weight": 0.24965069450152044,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 56,
+        "weight": 0.22150078080052604,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 57,
+        "weight": 0.19446042574176048,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 58,
+        "weight": 0.16865291361880508,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 59,
+        "weight": 0.1442015287252404,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 60,
+        "weight": 0.12122955535464774,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 61,
+        "weight": 0.09986027780060824,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 62,
+        "weight": 0.08021698035670266,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 63,
+        "weight": 0.06242294731651177,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 64,
+        "weight": 0.046601462973617114,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 65,
+        "weight": 0.03287581162159936,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 66,
+        "weight": 0.021369277554039723,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 67,
+        "weight": 0.012205145064518752,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 68,
+        "weight": 0.005506698446617886,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 69,
+        "weight": 0.0013972219939180075,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 70,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 71,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 72,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 73,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 74,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 75,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 76,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 77,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 78,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 79,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 80,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 81,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 82,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 83,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 84,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 85,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 86,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 87,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 88,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 89,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 90,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 0,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 1,
+        "weight": 0.028000000000000004,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 2,
+        "weight": 0.10400000000000002,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 3,
+        "weight": 0.216,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 4,
+        "weight": 0.3520000000000001,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 5,
+        "weight": 0.5,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 6,
+        "weight": 0.648,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 7,
+        "weight": 0.7839999999999999,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 8,
+        "weight": 0.8960000000000001,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 9,
+        "weight": 0.972,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 10,
+        "weight": 1.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 11,
+        "weight": 0.9854227405247813,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 12,
+        "weight": 0.9446064139941691,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 13,
+        "weight": 0.8819241982507289,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 14,
+        "weight": 0.8017492711370262,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 15,
+        "weight": 0.7084548104956268,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 16,
+        "weight": 0.6064139941690962,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 17,
+        "weight": 0.5,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 18,
+        "weight": 0.39358600583090386,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 19,
+        "weight": 0.29154518950437314,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 20,
+        "weight": 0.1982507288629738,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 21,
+        "weight": 0.11807580174927113,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 22,
+        "weight": 0.055393586005830886,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 23,
+        "weight": 0.014577259475218707,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 24,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 25,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 26,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 27,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 28,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 29,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 30,
+        "weight": 0.0,
+        "planted_lower_body_and_wrist_channels_exact": true,
+        "original_right_arm_channels_exact": true,
+        "world_carry_baked": false
+      }
+    ],
+    "exact_source_joins": [
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 70,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 71,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 72,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 73,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 74,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 75,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 76,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 77,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 78,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 79,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 80,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 81,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 82,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 83,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 84,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 85,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 86,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 87,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 88,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 89,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_ARRIVE",
+        "tick": 90,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 24,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 25,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 26,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 27,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 28,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 29,
+        "exact_source_channels": true
+      },
+      {
+        "slot": "ENTRANCE_SETTLE",
+        "tick": 30,
+        "exact_source_channels": true
+      }
+    ],
+    "native_entry_sha256": "f16c34b428312ac02c2d5ca5158741bdceaf21c7706fe4833237aa8b544f8929",
+    "entry_root_review_sha256": "1479e3ea0588797282b307528f72c9fdba8dfb8384cae937cab672d2ade3dd71",
+    "native_entry_helper_sha256": "f1ebd62b24cb8380a66c559ae3adcc528112473fdba932adadbe62dfbd6aa4f1",
+    "saved_reload_passed": true,
+    "source_actions": 61,
+    "prospective_native_clips": 60,
+    "unbound_source_study_only": true,
+    "gameplay_E0_E3_and_menu9_A_unchanged": true,
+    "world_carry_baked": false,
+    "geometry_visual_native_compiled_install_pending": true,
+    "authentic_voice_claimed": false,
+    "live_gameplay_verified": false
+  },
+  "arrival_source_sha256": "25430ea342edf7b585b83d7f8c807ea033e67c45f647648450a3e32fb9af4d1c",
+  "declared_original265_changes": [
+    "animation_sources.json",
+    "classic-integration.json",
+    "drmundo.blend",
+    "main.asm",
+    "source-manifest.json"
+  ],
+  "original265_preserved_except_declared_source_and_bindings": true
 }

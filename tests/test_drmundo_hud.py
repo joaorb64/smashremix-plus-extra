@@ -39,19 +39,19 @@ class MundoSourceHUDTests(unittest.TestCase):
 
     def test_actual255_and_all252_predecessor_RAW_positive(self):
         view=guard(PACKAGE,self.manifest)
-        self.assertEqual(len(self.manifest['generated_files'])+1,261 if self.manifest.get('own_menu_acting') else 255)
+        self.assertEqual(len(self.manifest['generated_files'])+1,265 if self.manifest.get('own_original_arrival')else 261 if self.manifest.get('own_menu_acting') else 255)
         self.assertEqual(len(view['raw']),253);self.assertEqual(len(view['manifest']['generated_files'])+1,253)
         self.assertEqual(sha(PACKAGE/'hud.png'),PNG_SHA)
         from scripts.drmundo.menu_contract import ADDED as MENU_ADDED
-        self.assertEqual(set(self.manifest['generated_files'])-set(view['manifest']['generated_files']),ADDITIONS | (MENU_ADDED if self.manifest.get('own_menu_acting') else set()))
-        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),261 if self.manifest.get('own_menu_acting') else 255)
+        self.assertEqual(set(self.manifest['generated_files'])-set(view['manifest']['generated_files']),ADDITIONS | (MENU_ADDED if self.manifest.get('own_menu_acting') else set()) | (__import__('scripts.drmundo.arrival_package_v1',fromlist=['ADDED']).ADDED if self.manifest.get('own_original_arrival') else set()))
+        if (PACKAGE/'report.json').exists():self.assertEqual(len(validate_stage(PACKAGE)['files']),269 if self.manifest.get('own_original_arrival')else 261 if self.manifest.get('own_menu_acting') else 255)
 
     def test_rehashed_old_body_profile_motion_runtime_and_art_fail_closed(self):
         for name in ('character.bin','profile.json','drmundo.blend','animations/TAUNT.bin','DrMundoSpecials.asm','portrait.png','stock_icon_0.png'):
             if not (PACKAGE/name).is_file():raise AssertionError('Explicit protected input absent: '+name)
             with self.subTest(name=name),duplicate() as stage:
                 p=stage/name;p.write_bytes(p.read_bytes()+b'\0');m=rehash(stage)
-                with self.assertRaisesRegex(ValueError,'protected qualified input'):guard(stage,m)
+                with self.assertRaisesRegex(ValueError,('Complete actual269|Exact reviewed source61' if m.get('own_original_arrival') else 'protected qualified input')):guard(stage,m)
 
     def test_rehashed_HUD_proof_inventory_and_metadata_cannot_rebase(self):
         for name in ('hud.png','hud-source.json'):

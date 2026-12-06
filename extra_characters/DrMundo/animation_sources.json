@@ -406,6 +406,94 @@
       "screen_proc_update_is_NULL": true,
       "original_quiet_acting": true,
       "source_game_animation_claimed": false
+    },
+    "ENTRANCE_ARRIVE": {
+      "action": "DRMUNDO_ENTRANCE_ARRIVE_STUDY",
+      "loop": false,
+      "actions": [
+        224,
+        225
+      ],
+      "duration_ticks": 90,
+      "native_flags": 1073741825,
+      "native_roles": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "ordinary_heavy_compatibility25_unconsumed": true,
+      "entry_header_neutral_TransN_then25body": true,
+      "native_body_and_root_codec": "typed16",
+      "native_callbacks_and_physics_preserved": true,
+      "new_car_effect_voice_or_gameplay_physics": false
+    },
+    "ENTRANCE_SETTLE": {
+      "action": "DRMUNDO_ENTRANCE_SETTLE_STUDY",
+      "loop": false,
+      "actions": [
+        226,
+        227
+      ],
+      "duration_ticks": 30,
+      "native_flags": 1073741825,
+      "native_roles": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "ordinary_source_entries": 26,
+      "ordinary_heavy_compatibility25_unconsumed": true,
+      "entry_header_neutral_TransN_then25body": true,
+      "native_body_and_root_codec": "typed16",
+      "native_callbacks_and_physics_preserved": true,
+      "new_car_effect_voice_or_gameplay_physics": false
     }
   },
   "inherited_retarget": {
@@ -437,6 +525,26 @@
       14
     ],
     "native_NULL_callbacks_preserved": true,
+    "live_acceptance_pending": true
+  },
+  "original_arrival": {
+    "source_actions": 61,
+    "native_clips": 60,
+    "slots": [
+      224,
+      225,
+      226,
+      227
+    ],
+    "timings": [
+      90,
+      30
+    ],
+    "unbound_study_timing_defaults": true,
+    "native_flags": 1073741825,
+    "neutral_TransN": true,
+    "old_menu_rows_unchanged": true,
+    "old_callbacks_and_physics_unchanged": true,
     "live_acceptance_pending": true
   }
 }
