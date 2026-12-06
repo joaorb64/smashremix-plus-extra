@@ -16,7 +16,11 @@ STOP_DISTANCE=200.0
 def attribute_words():
     # Native US WPAttributes bitfield layout, independently documented by the
     # matching US decomp. Diameter -> radius in wpManagerMakeWeapon.
-    fields=[[(240,16),(180,10)],[(0,10),(5,8),(0,4),(80,10)],
+    # Fixed-weight knockback still multiplies by knockback_scale before the
+    # native engine adds the base. Scale0/base0 suppresses damage status and
+    # hitstun, so the attributed pull guard can never acquire its hurt victim.
+    # Unit scale activates the existing weight80 without changing its tuning.
+    fields=[[(240,16),(180,10)],[(100,10),(5,8),(0,4),(80,10)],
         [(0,8),(1,2),(1,1),(28,10),(1,3),(0,1),(0,1),(0,1),(1,1),(1,1),(1,1),(0,1)],
         [(0,1),(0,10)]]
     words=[]

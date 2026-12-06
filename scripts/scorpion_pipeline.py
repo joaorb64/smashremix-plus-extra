@@ -54,6 +54,10 @@ def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
     if args.install_stage:
         report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
+    from scripts.scorpion.spear_damage_contract import corrected_manifest
+    if (PACKAGE/'source-manifest.json').is_file() and corrected_manifest(json.loads((PACKAGE/'source-manifest.json').read_text(encoding='utf-8'))):
+        from scripts.scorpion.spear_damage_pipeline import run as run_corrected_spear
+        return run_corrected_spear(args,PACKAGE)
     if getattr(args,'entry_study',None)or getattr(args,'entry_capture',None)or(PACKAGE/'entrance-source.json').exists():
         from scripts.scorpion.export_entrance import export
         from scripts.scorpion.verify_specials import verify

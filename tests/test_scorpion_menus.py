@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from scripts.scorpion.spear_damage_contract import real_predecessor
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.verify_specials import verify,logical_bytes
 from scripts.scorpion.menu_contract import baseline_subject,validate_proof,OVERLAYS,NATIVE_SHA
@@ -33,7 +34,7 @@ class ScorpionMenuSourceTests(unittest.TestCase):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);a=json.loads(proof['records']['authoring']['text'])
         self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(101,80,58)if m.get('own_grounded_entry')else(97,80,56)if m.get('own_stock_hud_icons')else(94,80,56)if m.get('own_source_portrait')else(91,80,56));self.assertEqual((len(a['preserved_actions']),len(a['new_action_fingerprints'])),(55,4));self.assertEqual(len(set(a['canonical_package_sha256'])-OVERLAYS),161)
         for n,h in a['canonical_package_sha256'].items():
-            if n not in OVERLAYS:self.assertEqual(sha(self.package/n),h,n)
+            if n not in OVERLAYS:self.assertEqual(sha(real_predecessor(self.package)/n),h,n)
         for slot,row in prior['animations'].items():self.assertEqual(m['animations'][slot],row);self.assertEqual(sha(self.package/'animations'/f'{slot}.bin'),row['sha256'])
 
     def test_exact_six_menu_rows_no_gameplay_callback_or_slotF_and_quiet_END(self):

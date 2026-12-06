@@ -1,4 +1,5 @@
 """Explicit dash overlay on the qualified32-clip source; no historical rebase."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib
 import json
 from pathlib import Path
@@ -21,6 +22,7 @@ def prior_blend(package,manifest):
     return BASELINE_BLEND
 
 
+@historical_scope('dash')
 def verify_dash(package,manifest,*,stage=False):
     from scripts.scorpion.verify_specials import logical_bytes
     from scripts.scorpion.special_air_contract import historical_raw_reader

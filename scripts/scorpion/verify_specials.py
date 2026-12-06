@@ -46,7 +46,12 @@ def slots_for_manifest(manifest):
 
 
 def verify(package,*,stage=False,allow_runtime_updates=()):
-    package=Path(package);manifest=json.loads((package/'source-manifest.json').read_text());source=json.loads((package/'special-source.json').read_text())
+    package=Path(package);manifest=json.loads((package/'source-manifest.json').read_text())
+    from scripts.scorpion.spear_damage_contract import corrected_manifest,verify_current
+    if corrected_manifest(manifest):
+        if allow_runtime_updates:raise ValueError('Spear correction does not permit runtime refresh')
+        return verify_current(package,stage=stage)
+    source=json.loads((package/'special-source.json').read_text())
     from scripts.scorpion.dash_contract import prior_blend,verify_dash,ADDITIONS
     historical_blend=prior_blend(package,manifest);dash=manifest.get('own_native_dash',False)
     updates=set(allow_runtime_updates)

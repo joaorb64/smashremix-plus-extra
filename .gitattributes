@@ -1539,3 +1539,63 @@ scripts/bomberman/**/*.asm -text
 tests/css_native_files.py text eol=lf
 
 tests/css_native_file_metadata_controls.py text eol=lf
+
+scripts/scorpion/spear_damage_contract.py text eol=lf
+
+scripts/scorpion/spear_damage_pipeline.py text eol=lf
+
+scripts/scorpion/check_spear_damage_guards.py text eol=lf
+
+scripts/scorpion/verify_specials.py -text
+
+scripts/scorpion/spear_data.py text eol=lf
+
+scripts/scorpion/export_spear_damage.py text eol=lf
+
+scripts/scorpion/probe_native_spear_opponent_v6.py text eol=lf
+
+scripts/scorpion/native_spear_capture.py text eol=lf
+
+scripts/scorpion/measure_native_animation_sizes.py text eol=lf
+
+tests/test_scorpion_spear_data.py text eol=lf
+
+scripts/scorpion/entrance_contract.py text eol=lf
+
+scripts/scorpion/icon_contract.py -text
+
+scripts/scorpion/portrait_contract.py text eol=lf
+
+scripts/scorpion/menu_contract.py text eol=lf
+
+scripts/scorpion/taunt_contract.py text eol=lf
+
+scripts/scorpion/special_air_contract.py text eol=lf
+
+scripts/scorpion/air_contract.py text eol=lf
+
+scripts/scorpion/motion_contract.py text eol=lf
+
+scripts/scorpion/dash_contract.py -text
+
+tests/test_scorpion_entrance.py text eol=lf
+
+tests/test_scorpion_menus.py -text
+
+tests/test_scorpion_taunt.py -text
+
+tests/test_scorpion_combat.py -text
+
+tests/test_scorpion_special_package.py -text
+
+docs/scorpion-native-triage-20261206.md text eol=lf
+
+scripts/scorpion_pipeline.py text eol=lf
+
+scripts/scorpion/native_spear_fpu_v1.py text eol=lf
+
+scripts/scorpion/probe_native_spear_opponent_v7.py text eol=lf
+
+scripts/scorpion/probe_native_spear_opponent_v8.py text eol=lf
+
+tests/scorpion_native_spear_fpu_controls.py text eol=lf

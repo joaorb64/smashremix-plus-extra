@@ -24,7 +24,12 @@ class ScorpionSpecialPackageTests(unittest.TestCase):
             dst=stage/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(PACKAGE/name,dst)
         # A real valid source-only comment change exercises replacement,
         # including the manifest, without inventing fake model/animation data.
-        if manifest.get('own_grounded_entry'):
+        if manifest.get('spear_damage_correction'):
+            # The fixed current181 correction allows no documentary edits to
+            # old proofs. An identical valid full transaction still executes
+            # every copy/rollback boundary below, including the manifest.
+            pass
+        elif manifest.get('own_grounded_entry'):
             note=json.loads((stage/'entrance-source.json').read_text(encoding='utf-8'));note['transaction_fixture_note']='Documentary-only valid entry transaction; all qualified177 historical files remain exact'
             (stage/'entrance-source.json').write_text(json.dumps(note,indent=2)+'\n',encoding='utf-8')
         elif manifest.get('own_stock_hud_icons'):

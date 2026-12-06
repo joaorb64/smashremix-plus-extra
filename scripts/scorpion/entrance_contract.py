@@ -1,4 +1,5 @@
 """Explicit181-file entry derivation over the qualified177 icon subject."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import copy,hashlib,json
 from pathlib import Path
 from scripts.scorpion.source_contract import sha,content_sha
@@ -74,6 +75,7 @@ def collect_study(package,study,capture):
     return proof
 
 
+@historical_scope('entrance')
 def baseline_subject(package,manifest=None):
     """Validate181 current bytes before exposing only pinned177 historical input."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
@@ -98,6 +100,7 @@ def baseline_subject(package,manifest=None):
     return proof,prior
 
 
+@historical_scope('entrance')
 def historical_view(package):
     """Typed old scene identity plus only the two explicit historical text files."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))

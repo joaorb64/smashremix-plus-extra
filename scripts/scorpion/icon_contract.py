@@ -1,4 +1,5 @@
 """Exact177-file stock/HUD layer over the qualified174 portrait subject."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib,io,json
 from pathlib import Path
 from PIL import Image
@@ -66,6 +67,7 @@ def collect_study(package,study,capture):
     return proof,images
 
 
+@historical_scope('icon')
 def baseline_subject(package,manifest=None):
     """Verify177 files; expose only the pinned historical174 portrait manifest."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))

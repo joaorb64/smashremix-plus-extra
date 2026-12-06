@@ -6,7 +6,7 @@ scope ScorpionProjectileData {
     dw nodes, 0, 0, 0
     dh 0,0,0,0,0,0
     dh 80,0,-80,80
-    dw 0x00F02D00, 0x00014050, 0x0060E11C, 0x00000000
+    dw 0x00F02D00, 0x19014050, 0x0060E11C, 0x00000000
     dw 0,0,0
     OS.align(16)
     nodes:

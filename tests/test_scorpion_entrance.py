@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from scripts.scorpion.spear_damage_contract import real_predecessor
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.verify_specials import verify,logical_bytes
 from scripts.scorpion.entrance_contract import baseline_subject,validate_proof,OVERLAYS,RECORD_SHA,NATIVE_SHA,PROOF_FILE,SOURCE_SHA
@@ -33,7 +34,7 @@ class ScorpionEntranceSourceTests(unittest.TestCase):
     def test_complete181_preserves173_raw59_actions56_native_clips(self):
         m=verify(self.package,stage=True);proof,prior=baseline_subject(self.package,m);a=json.loads(proof['records']['authoring']['text']);inputs=json.loads(proof['records']['qualified_inputs']['text'])
         self.assertEqual((len(m['matched_outputs'])+1,len(m['reference_files']),len(m['animations'])),(101,80,58));self.assertEqual((len(a['preserved_actions']),len(a['new_action_fingerprints'])),(59,2));self.assertEqual(len(set(inputs)-OVERLAYS),173);self.assertEqual(sha(self.package/'scorpion.blend'),SOURCE_SHA)
-        for n in set(inputs)-OVERLAYS:self.assertEqual(sha(self.package/n),inputs[n],n)
+        for n in set(inputs)-OVERLAYS:self.assertEqual(sha(real_predecessor(self.package)/n),inputs[n],n)
         for s,row in prior['animations'].items():self.assertEqual(m['animations'][s],row);self.assertEqual(sha(self.package/'animations'/f'{s}.bin'),row['sha256'])
 
     def test_exact_four_parameter_rows_native16_neutral_root_quiet_events(self):

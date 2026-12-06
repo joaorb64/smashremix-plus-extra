@@ -6,6 +6,7 @@ import struct
 import unittest
 import numpy as np
 
+from scripts.scorpion.spear_damage_contract import real_predecessor
 from scripts.scorpion.source_contract import PACKAGE,content_sha,sha
 from scripts.scorpion.audit_specials import joint_cloud
 from scripts.scorpion.specials_data import ALL_SLOTS
@@ -59,7 +60,7 @@ class ScorpionCombatSourceTests(unittest.TestCase):
         from scripts.scorpion.special_air_contract import historical_raw_reader
         old_raw=historical_raw_reader(PACKAGE)
         for slot in (*ALL_SLOTS,*ATTACKS):self.assertEqual(old_raw(f'animations/{slot}.bin'),manifest['protected_prior_animation_bytes'][slot])
-        for name in PROTECTED_NORMAL_FILES:self.assertEqual(content_sha(PACKAGE/name),manifest['protected_normal_files'][name])
+        for name in PROTECTED_NORMAL_FILES:self.assertEqual(content_sha(real_predecessor(PACKAGE)/name),manifest['protected_normal_files'][name])
         source=json.loads((PACKAGE/'combat-source.json').read_text());packed=source['packed_combat_audit']
         self.assertLessEqual(packed['maximum_support_sole_difference_native'],2)
         self.assertGreaterEqual(packed['minimum_grounded_boot_clearance_native'],-2)

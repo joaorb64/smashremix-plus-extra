@@ -1,4 +1,5 @@
 """Explicit165-file taunt derivation over qualified v11; no historical rebase."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib
 import json
 from pathlib import Path
@@ -89,6 +90,7 @@ def validate_proof(proof):
     return prior,a
 
 
+@historical_scope('taunt')
 def baseline_subject(package,manifest=None):
     """Validate every current byte and derivation before exposing old v11."""
     package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
@@ -128,6 +130,7 @@ def baseline_subject(package,manifest=None):
     return proof,prior
 
 
+@historical_scope('taunt')
 def previous_bytes(package,name):
     """Actual old main/binding bytes only, after full new-subject validation."""
     package=Path(package);m=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))

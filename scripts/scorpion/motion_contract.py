@@ -1,4 +1,5 @@
 """Explicit149-file ground-motion layer on the qualified139-file dash subject."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib
 import json
 from pathlib import Path
@@ -81,6 +82,7 @@ def validate_proof(proof):
     return prior,author
 
 
+@historical_scope('motion')
 def baseline_subject(package,manifest):
     """Verify outer derivation before historical dash checks use its old subject."""
     package=Path(package);air_proof=None
@@ -109,6 +111,7 @@ def baseline_subject(package,manifest):
     return proof,prior
 
 
+@historical_scope('motion')
 def verify_motions(package,manifest):
     package=Path(package);proof,prior=baseline_subject(package,manifest);author=authoring(proof)
     for slot,row in MOTIONS.items():

@@ -1,4 +1,5 @@
 """Explicit portrait-only layer over the immutable qualified171 menu subject."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib
 import io
 import json
@@ -74,6 +75,7 @@ def collect_study(package,study,capture):
     return proof,path
 
 
+@historical_scope('portrait')
 def baseline_subject(package,manifest=None):
     """Verify174 current files; expose only the pinned historical171 manifest."""
     package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))

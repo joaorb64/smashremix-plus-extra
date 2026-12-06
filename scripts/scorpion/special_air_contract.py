@@ -1,4 +1,5 @@
 """Explicit two-clip continuity layer; historical proofs are never rebased."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import copy
 import hashlib
 import json
@@ -87,6 +88,7 @@ def validate_proof(proof):
     return prior,author
 
 
+@historical_scope('continuity')
 def baseline_subject(package,manifest=None):
     """Validate every current byte before exposing the explicit old-v10 view."""
     package=Path(package);current=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
@@ -128,6 +130,7 @@ def baseline_subject(package,manifest=None):
     return proof,prior
 
 
+@historical_scope('continuity')
 def historical_raw_reader(package):
     """Only past-preservation checks may read the two retained actual old BINs.
 

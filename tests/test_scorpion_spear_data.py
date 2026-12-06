@@ -61,5 +61,36 @@ class ScorpionSpearDataTests(unittest.TestCase):
         self.assertEqual((words[0]>>6)&1023,180)
         self.assertEqual((words[1]>>14)&255,5)
 
+    def test_fixed_weight_spear_can_enter_native_damage_status(self):
+        # Independently decode the US bitfields. ftParamGetCommonKnockback
+        # (800E9D78) multiplies the weight term by growth, then adds base.
+        # The old0/80/0 encoding queued5 damage but produced no hurt status;
+        # the real native counterexample is preserved under artifacts/scorpion.
+        words=attribute_words()
+        growth=(words[1]>>22)&1023
+        fixed_weight=words[1]&1023
+        base=(words[3]>>21)&1023
+        self.assertEqual((growth,fixed_weight,base),(100,80,0))
+        for body_weight_factor in (.5,1.,1.5):
+            with self.subTest(body_weight_factor=body_weight_factor):
+                fixed_term=(1+10*fixed_weight*.05)*body_weight_factor*1.4+18
+                self.assertEqual(fixed_term*0+base,0) # historical failure
+                self.assertGreater(fixed_term*(growth*.01)+base,0)
+        from scripts.scorpion.export_spear_damage import check_word_delta
+        old=(b'    dw 0x00F02D00, 0x00014050, 0x0060E11C, 0x00000000\n'
+             b'    head_vertices:; dh 1,2,3\n')
+        corrected=old.replace(b'0x00014050',b'0x19014050')
+        check_word_delta(old,corrected)
+        for unrelated in (corrected.replace(b'0x00F02D00',b'0x00F12D00'),
+                          corrected.replace(b'dh 1,2,3',b'dh 1,2,4')):
+            with self.assertRaises(ValueError):check_word_delta(old,unrelated)
+        current=json.loads((PACKAGE/'source-manifest.json').read_text())
+        if current.get('spear_damage_correction'):
+            # These run against actual installed/generated current data, never
+            # a synthetic future source receipt. Historical84 cases remain.
+            from scripts.scorpion.check_spear_damage_guards import controls
+            report=controls(PACKAGE)
+            self.assertTrue(report['pass_all']);self.assertEqual(report['actual_controls'],7)
+
 
 if __name__=='__main__':unittest.main()

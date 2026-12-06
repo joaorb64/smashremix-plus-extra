@@ -1,4 +1,5 @@
 """Explicit161-file air layer on the qualified149-file/41-clip subject."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib
 import json
 from pathlib import Path
@@ -109,6 +110,7 @@ def validate_proof(proof):
     return prior,author
 
 
+@historical_scope('air')
 def baseline_subject(package,manifest):
     """Validate outer scope before any old-v9 verifier uses its old subject."""
     package=Path(package);continuity=None
@@ -133,6 +135,7 @@ def baseline_subject(package,manifest):
     return proof,prior
 
 
+@historical_scope('air')
 def verify_air(package,manifest):
     package=Path(package);proof,prior=baseline_subject(package,manifest);author=authoring(proof);audit=json_record(proof,'audit')
     for slot,row in AIR_MOTIONS.items():

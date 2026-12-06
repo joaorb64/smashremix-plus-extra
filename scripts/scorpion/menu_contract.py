@@ -1,4 +1,5 @@
 """Explicit171-file quiet-menu layer; prior165-file taunt subject is immutable."""
+from scripts.scorpion.spear_damage_contract import historical_scope
 import hashlib,json
 from pathlib import Path
 from scripts.scorpion.source_contract import sha,content_sha
@@ -97,6 +98,7 @@ def validate_proof(proof):
     return prior,a
 
 
+@historical_scope('menu')
 def baseline_subject(package,manifest=None):
     """Validate all current bytes, then expose only the exact old taunt subject."""
     package=Path(package);actual=json.loads((package/'source-manifest.json').read_text(encoding='utf-8'))
