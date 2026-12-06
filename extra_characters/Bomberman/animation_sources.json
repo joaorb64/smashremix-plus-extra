@@ -1,0 +1,1440 @@
+{
+  "owned": {
+    "BAIR": {
+      "action": "BOMBERMAN_BAIR",
+      "frames": 33,
+      "ticks": 32,
+      "loop": false,
+      "flags": 1,
+      "bytes": 672,
+      "sha256": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906"
+    },
+    "BRAKE": {
+      "action": "BOMBERMAN_BRAKE",
+      "frames": 17,
+      "ticks": 16,
+      "loop": false,
+      "flags": 1,
+      "bytes": 364,
+      "sha256": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e"
+    },
+    "CROUCH": {
+      "action": "BOMBERMAN_CROUCH",
+      "frames": 61,
+      "ticks": 60,
+      "loop": true,
+      "flags": 1,
+      "bytes": 304,
+      "sha256": "504208cf5458bff55c57f82c125b0b0214e9b03a1ccc01df69067fc4287a9ae2"
+    },
+    "CROUCH_DOWN": {
+      "action": "BOMBERMAN_CROUCH_DOWN",
+      "frames": 8,
+      "ticks": 7,
+      "loop": false,
+      "flags": 1,
+      "bytes": 428,
+      "sha256": "a6c9a4033d415f8a08e7c0ceea50237b86e5ebb4f7d47601b5d1b1328ffb4be4"
+    },
+    "CROUCH_UP": {
+      "action": "BOMBERMAN_CROUCH_UP",
+      "frames": 8,
+      "ticks": 7,
+      "loop": false,
+      "flags": 1,
+      "bytes": 428,
+      "sha256": "538082816b616e44fb96d6f729bcc90660a26608e7ae5f59729bf6d2342134c0"
+    },
+    "DAIR": {
+      "action": "BOMBERMAN_DAIR",
+      "frames": 39,
+      "ticks": 38,
+      "loop": false,
+      "flags": 1,
+      "bytes": 596,
+      "sha256": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61"
+    },
+    "DASH": {
+      "action": "BOMBERMAN_DASH",
+      "frames": 17,
+      "ticks": 16,
+      "loop": false,
+      "flags": 1,
+      "bytes": 760,
+      "sha256": "d18ff5b89b9581f3b76dcf3c111c7df2c2755841eada224520ad86f72c95a2ea"
+    },
+    "DASH_ATTACK": {
+      "action": "BOMBERMAN_DASH_ATTACK",
+      "frames": 33,
+      "ticks": 32,
+      "loop": false,
+      "flags": 1,
+      "bytes": 728,
+      "sha256": "2d1b0088680ed2b62e8654d69538eb39d012ac7311a9339e6b75cf23eadaeb08"
+    },
+    "DIZZY": {
+      "action": "BOMBERMAN_DIZZY",
+      "frames": 65,
+      "ticks": 64,
+      "loop": true,
+      "flags": 1,
+      "bytes": 304,
+      "sha256": "22dc301c15688422f40e4f62ddb545d7dd187edf802184d99c64ae3367b3f177"
+    },
+    "DSMASH": {
+      "action": "BOMBERMAN_DSMASH",
+      "frames": 43,
+      "ticks": 42,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1100,
+      "sha256": "6c7688353c915df5c99603014ad55cc6a7a12a02d6baf2c85f115538c7cb50e3"
+    },
+    "DSP_AIR": {
+      "action": "BOMBERMAN_DSP_AIR",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1792,
+      "sha256": "54515de517fd185c76ddb77895f94686d69cac94ddbe2147131f3e700ec62232"
+    },
+    "DSP_GROUND": {
+      "action": "BOMBERMAN_DSP_GROUND",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1784,
+      "sha256": "d1ed4649cd2d89245969ef056b046403074fb39f668d1e3e94a6207e639bb58a"
+    },
+    "DTILT": {
+      "action": "BOMBERMAN_DTILT",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 728,
+      "sha256": "be351754a73b56c32ea539c3904a26330c2c810e3689c5910225db02c9edd3d1"
+    },
+    "ENTRY": {
+      "action": "BOMBERMAN_ENTRY",
+      "frames": 46,
+      "ticks": 45,
+      "loop": false,
+      "flags": 1,
+      "bytes": 216,
+      "sha256": "f4e5ba3e460b4d68b37463320b3c54b20b9022fbf6f1006a752ce6e0e9c141bd"
+    },
+    "FAIR": {
+      "action": "BOMBERMAN_FAIR",
+      "frames": 37,
+      "ticks": 36,
+      "loop": false,
+      "flags": 1,
+      "bytes": 700,
+      "sha256": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955"
+    },
+    "FALL": {
+      "action": "BOMBERMAN_FALL",
+      "frames": 31,
+      "ticks": 30,
+      "loop": true,
+      "flags": 1,
+      "bytes": 272,
+      "sha256": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d"
+    },
+    "FALL_SPECIAL": {
+      "action": "BOMBERMAN_FALL_SPECIAL",
+      "frames": 31,
+      "ticks": 30,
+      "loop": true,
+      "flags": 1,
+      "bytes": 272,
+      "sha256": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d"
+    },
+    "FSMASH": {
+      "action": "BOMBERMAN_FSMASH",
+      "frames": 39,
+      "ticks": 38,
+      "loop": false,
+      "flags": 1,
+      "bytes": 732,
+      "sha256": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24"
+    },
+    "FTILT": {
+      "action": "BOMBERMAN_FTILT",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 648,
+      "sha256": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63"
+    },
+    "GRAB": {
+      "action": "BOMBERMAN_GRAB",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 648,
+      "sha256": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16"
+    },
+    "HURT": {
+      "action": "BOMBERMAN_HURT",
+      "frames": 25,
+      "ticks": 24,
+      "loop": false,
+      "flags": 1,
+      "bytes": 280,
+      "sha256": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816"
+    },
+    "IDLE": {
+      "action": "BOMBERMAN_IDLE",
+      "frames": 121,
+      "ticks": 120,
+      "loop": true,
+      "flags": 1,
+      "bytes": 232,
+      "sha256": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8"
+    },
+    "JAB1": {
+      "action": "BOMBERMAN_JAB1",
+      "frames": 19,
+      "ticks": 18,
+      "loop": false,
+      "flags": 1,
+      "bytes": 528,
+      "sha256": "c58fb60777608c08c0f1004a809b65c790b01c5e3d826061106a72e5c339c1cd"
+    },
+    "JAB2": {
+      "action": "BOMBERMAN_JAB2",
+      "frames": 23,
+      "ticks": 22,
+      "loop": false,
+      "flags": 1,
+      "bytes": 592,
+      "sha256": "f004e658d806ca2c03a390dc47dc117eed3aa50bc7f2b1f0cc5bebbf3cdbc18c"
+    },
+    "JAB3": {
+      "action": "BOMBERMAN_JAB3",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 664,
+      "sha256": "498d2abe555e71ea275788aefc07d70814aa5eec5e1364a679b462e7a6d0556a"
+    },
+    "JUMP": {
+      "action": "BOMBERMAN_JUMP",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 592,
+      "sha256": "aa3ace7f9752acb5f06c6845397f464f47b83919eceb2ee7738b09afc28cd55e"
+    },
+    "JUMP_AERIAL": {
+      "action": "BOMBERMAN_JUMP_AERIAL",
+      "frames": 25,
+      "ticks": 24,
+      "loop": false,
+      "flags": 1,
+      "bytes": 652,
+      "sha256": "134641381dd7ea64e7e8a3a455db4bfe5daf6b24438db1fe0a7a97df43ba23ab"
+    },
+    "JUMP_SQUAT": {
+      "action": "BOMBERMAN_JUMP_SQUAT",
+      "frames": 5,
+      "ticks": 4,
+      "loop": false,
+      "flags": 1,
+      "bytes": 460,
+      "sha256": "21d748b1577547aec39934f0c5e4b64ad1ce9bbbae8215ab6fbefe61db677362"
+    },
+    "KICK_GROUND": {
+      "action": "BOMBERMAN_KICK_GROUND",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 692,
+      "sha256": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c"
+    },
+    "LAND": {
+      "action": "BOMBERMAN_LAND",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 1,
+      "bytes": 936,
+      "sha256": "0acaa906a4f8f7aa1c46dc8868f51917abdfeb4ce6ec0351bb04b4be66c662c6"
+    },
+    "LAND_SPECIAL": {
+      "action": "BOMBERMAN_LAND_SPECIAL",
+      "frames": 19,
+      "ticks": 18,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1172,
+      "sha256": "7e3fdc1c4fc5d03bb40ecb0157628504a53dab62de65911f179cae34b65888ef"
+    },
+    "LOSE": {
+      "action": "BOMBERMAN_LOSE",
+      "frames": 61,
+      "ticks": 60,
+      "loop": true,
+      "flags": 1,
+      "bytes": 176,
+      "sha256": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85"
+    },
+    "NAIR": {
+      "action": "BOMBERMAN_NAIR",
+      "frames": 33,
+      "ticks": 32,
+      "loop": false,
+      "flags": 1,
+      "bytes": 652,
+      "sha256": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c"
+    },
+    "NSP_AIR": {
+      "action": "BOMBERMAN_NSP_AIR",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 608,
+      "sha256": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d"
+    },
+    "NSP_GROUND": {
+      "action": "BOMBERMAN_NSP_GROUND",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 608,
+      "sha256": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d"
+    },
+    "RUN": {
+      "action": "BOMBERMAN_RUN",
+      "frames": 33,
+      "ticks": 32,
+      "loop": true,
+      "flags": 1,
+      "bytes": 1376,
+      "sha256": "6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523"
+    },
+    "RUN_TURN": {
+      "action": "BOMBERMAN_RUN_TURN",
+      "frames": 19,
+      "ticks": 18,
+      "loop": false,
+      "flags": 1,
+      "bytes": 384,
+      "sha256": "cb0067f45eb85fb5ef4c34372b851c68a9cc848784590b92ac9af1c75e2a34a2"
+    },
+    "TAUNT": {
+      "action": "BOMBERMAN_TAUNT",
+      "frames": 73,
+      "ticks": 72,
+      "loop": false,
+      "flags": 1,
+      "bytes": 628,
+      "sha256": "ccf04a508688132477ede303b89af1c49f6a6657467f2be15b973824dd2fec69"
+    },
+    "THROW_B": {
+      "action": "BOMBERMAN_THROW_B",
+      "frames": 41,
+      "ticks": 40,
+      "loop": false,
+      "flags": 1,
+      "bytes": 792,
+      "sha256": "05d5c1a51157108984e0497d5385d552738f95cbf417fae72b0757b747d3b77d"
+    },
+    "THROW_F": {
+      "action": "BOMBERMAN_THROW_F",
+      "frames": 37,
+      "ticks": 36,
+      "loop": false,
+      "flags": 1,
+      "bytes": 740,
+      "sha256": "9425fe299f956ed8d56bff7cd9df7e28bc922d3e5fe42ab919de8a24e1d4ca5a"
+    },
+    "TURN": {
+      "action": "BOMBERMAN_TURN",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 1,
+      "bytes": 348,
+      "sha256": "ee6cfd1277bc4770f67fe089e2445f38b94eaba2b43c6397a70b8090b50fa70e"
+    },
+    "UAIR": {
+      "action": "BOMBERMAN_UAIR",
+      "frames": 35,
+      "ticks": 34,
+      "loop": false,
+      "flags": 1,
+      "bytes": 672,
+      "sha256": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02"
+    },
+    "USMASH": {
+      "action": "BOMBERMAN_USMASH",
+      "frames": 41,
+      "ticks": 40,
+      "loop": false,
+      "flags": 1,
+      "bytes": 772,
+      "sha256": "88919b8e276e1d32db3652c7ee8c079722ffbc37502df489150a389010fbbd2c"
+    },
+    "USP_AIR": {
+      "action": "BOMBERMAN_USP_AIR",
+      "frames": 53,
+      "ticks": 52,
+      "loop": false,
+      "flags": 1,
+      "bytes": 988,
+      "sha256": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440"
+    },
+    "USP_GROUND": {
+      "action": "BOMBERMAN_USP_GROUND",
+      "frames": 53,
+      "ticks": 52,
+      "loop": false,
+      "flags": 1,
+      "bytes": 988,
+      "sha256": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440"
+    },
+    "UTILT": {
+      "action": "BOMBERMAN_UTILT",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 664,
+      "sha256": "b78777982a5a7c04a0677b4e62b6ae51af0093f3ebbc8322fb71550075fcccd1"
+    },
+    "VICTORY": {
+      "action": "BOMBERMAN_VICTORY",
+      "frames": 91,
+      "ticks": 90,
+      "loop": false,
+      "flags": 1,
+      "bytes": 628,
+      "sha256": "070f36924ade9549b506928458fb455516aefc14014f2fe6664c3ae4ccf36b62"
+    },
+    "WALK": {
+      "action": "BOMBERMAN_WALK",
+      "frames": 65,
+      "ticks": 64,
+      "loop": true,
+      "flags": 1,
+      "bytes": 1316,
+      "sha256": "d9d3b912a34e7883054a555825b67205e84ad5b81f7013c8bb99289e8f03b0d1"
+    }
+  },
+  "compatibility": {
+    "COMPAT_013": {
+      "source": "ReviveWait | Entry | Action_006 | Idle | EggLay | Menu 0 (MARIO)",
+      "source_rom_file": 499,
+      "flags": 1,
+      "frames": 51,
+      "bytes": 3388
+    },
+    "COMPAT_014": {
+      "source": "Walk1 (MARIO)",
+      "source_rom_file": 500,
+      "flags": 1,
+      "frames": 91,
+      "bytes": 5368
+    },
+    "COMPAT_015": {
+      "source": "Walk2 (MARIO)",
+      "source_rom_file": 501,
+      "flags": 1,
+      "frames": 61,
+      "bytes": 5848
+    },
+    "COMPAT_016": {
+      "source": "Walk3 (MARIO)",
+      "source_rom_file": 502,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 4636
+    },
+    "COMPAT_017": {
+      "source": "Action_00E (MARIO)",
+      "source_rom_file": 503,
+      "flags": 1,
+      "frames": 11,
+      "bytes": 1616
+    },
+    "COMPAT_018": {
+      "source": "Dash (MARIO)",
+      "source_rom_file": 504,
+      "flags": 1,
+      "frames": 24,
+      "bytes": 2888
+    },
+    "COMPAT_019": {
+      "source": "Run | Menu 6 (MARIO)",
+      "source_rom_file": 505,
+      "flags": 1,
+      "frames": 26,
+      "bytes": 3528
+    },
+    "COMPAT_020": {
+      "source": "RunBrake (MARIO)",
+      "source_rom_file": 506,
+      "flags": 1,
+      "frames": 24,
+      "bytes": 3388
+    },
+    "COMPAT_021": {
+      "source": "Turn (MARIO)",
+      "source_rom_file": 507,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1784
+    },
+    "COMPAT_022": {
+      "source": "TurnRun (MARIO)",
+      "source_rom_file": 508,
+      "flags": 1073741825,
+      "frames": 23,
+      "bytes": 3072
+    },
+    "COMPAT_023": {
+      "source": "JumpF (MARIO)",
+      "source_rom_file": 509,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 2412
+    },
+    "COMPAT_024": {
+      "source": "JumpB (MARIO)",
+      "source_rom_file": 510,
+      "flags": 1,
+      "frames": 101,
+      "bytes": 4924
+    },
+    "COMPAT_025": {
+      "source": "JumpAerialF (MARIO)",
+      "source_rom_file": 511,
+      "flags": 1,
+      "frames": 61,
+      "bytes": 4348
+    },
+    "COMPAT_026": {
+      "source": "JumpAerialB (MARIO)",
+      "source_rom_file": 512,
+      "flags": 1,
+      "frames": 91,
+      "bytes": 4164
+    },
+    "COMPAT_027": {
+      "source": "Fall (MARIO)",
+      "source_rom_file": 513,
+      "flags": 1,
+      "frames": 11,
+      "bytes": 976
+    },
+    "COMPAT_028": {
+      "source": "FallAerial (MARIO)",
+      "source_rom_file": 514,
+      "flags": 1,
+      "frames": 11,
+      "bytes": 984
+    },
+    "COMPAT_029": {
+      "source": "Crouch (MARIO)",
+      "source_rom_file": 515,
+      "flags": 1,
+      "frames": 9,
+      "bytes": 1184
+    },
+    "COMPAT_030": {
+      "source": "CrouchIdle (MARIO)",
+      "source_rom_file": 516,
+      "flags": 1,
+      "frames": 132,
+      "bytes": 3056
+    },
+    "COMPAT_031": {
+      "source": "CrouchEnd (MARIO)",
+      "source_rom_file": 517,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1456
+    },
+    "COMPAT_032": {
+      "source": "JumpSquat | ShieldJumpSquat | LandingLight | LandingHeavy | LandingSpecial | LandingAirX (MARIO)",
+      "source_rom_file": 518,
+      "flags": 1,
+      "frames": 8,
+      "bytes": 1072
+    },
+    "COMPAT_033": {
+      "source": "Pass | ShieldDrop (MARIO)",
+      "source_rom_file": 519,
+      "flags": 1,
+      "frames": 26,
+      "bytes": 2648
+    },
+    "COMPAT_034": {
+      "source": "Teeter (MARIO)",
+      "source_rom_file": 520,
+      "flags": 1,
+      "frames": 186,
+      "bytes": 13768
+    },
+    "COMPAT_035": {
+      "source": "TeeterStart (MARIO)",
+      "source_rom_file": 521,
+      "flags": 1,
+      "frames": 14,
+      "bytes": 1648
+    },
+    "COMPAT_036": {
+      "source": "Stun | Sleep (MARIO)",
+      "source_rom_file": 522,
+      "flags": 1,
+      "frames": 121,
+      "bytes": 4920
+    },
+    "COMPAT_037": {
+      "source": "DamageHigh1 (MARIO)",
+      "source_rom_file": 523,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1764
+    },
+    "COMPAT_038": {
+      "source": "DamageHigh2 (MARIO)",
+      "source_rom_file": 524,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3636
+    },
+    "COMPAT_039": {
+      "source": "DamageHigh3 | FalconDivePulled (MARIO)",
+      "source_rom_file": 525,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3972
+    },
+    "COMPAT_040": {
+      "source": "DamageMid1 (MARIO)",
+      "source_rom_file": 526,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1988
+    },
+    "COMPAT_041": {
+      "source": "DamageMid2 (MARIO)",
+      "source_rom_file": 527,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3920
+    },
+    "COMPAT_042": {
+      "source": "DamageMid3 (MARIO)",
+      "source_rom_file": 528,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 4792
+    },
+    "COMPAT_043": {
+      "source": "DamageLow1 (MARIO)",
+      "source_rom_file": 529,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1928
+    },
+    "COMPAT_044": {
+      "source": "DamageLow2 (MARIO)",
+      "source_rom_file": 530,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3792
+    },
+    "COMPAT_045": {
+      "source": "DamageLow3 (MARIO)",
+      "source_rom_file": 531,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3332
+    },
+    "COMPAT_046": {
+      "source": "DamageAir1 (MARIO)",
+      "source_rom_file": 532,
+      "flags": 1,
+      "frames": 13,
+      "bytes": 1940
+    },
+    "COMPAT_047": {
+      "source": "DamageAir2 (MARIO)",
+      "source_rom_file": 533,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 2392
+    },
+    "COMPAT_048": {
+      "source": "DamageAir3 (MARIO)",
+      "source_rom_file": 534,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3768
+    },
+    "COMPAT_049": {
+      "source": "DamageFlyHigh (MARIO)",
+      "source_rom_file": 535,
+      "flags": 1,
+      "frames": 30,
+      "bytes": 3852
+    },
+    "COMPAT_050": {
+      "source": "DamageFlyMid (MARIO)",
+      "source_rom_file": 536,
+      "flags": 1,
+      "frames": 30,
+      "bytes": 4440
+    },
+    "COMPAT_051": {
+      "source": "DamageFlyLow (MARIO)",
+      "source_rom_file": 537,
+      "flags": 1,
+      "frames": 30,
+      "bytes": 4596
+    },
+    "COMPAT_052": {
+      "source": "DamageFlyTop | ShieldBreak (MARIO)",
+      "source_rom_file": 538,
+      "flags": 1,
+      "frames": 61,
+      "bytes": 8008
+    },
+    "COMPAT_053": {
+      "source": "DamageFlyRoll (MARIO)",
+      "source_rom_file": 539,
+      "flags": 1,
+      "frames": 17,
+      "bytes": 616
+    },
+    "COMPAT_054": {
+      "source": "WallBounce | DeadU | ScreenKO | Tumble | InhalePulled | Tornado | ShieldBreakFall | InhaleSpat | InhaleCopied | Action_0B4 (MARIO)",
+      "source_rom_file": 540,
+      "flags": 1,
+      "frames": 30,
+      "bytes": 3352
+    },
+    "COMPAT_055": {
+      "source": "FallSpecial (MARIO)",
+      "source_rom_file": 541,
+      "flags": 1,
+      "frames": 7,
+      "bytes": 528
+    },
+    "COMPAT_056": {
+      "source": "CeilingBonk (MARIO)",
+      "source_rom_file": 542,
+      "flags": 1,
+      "frames": 9,
+      "bytes": 1188
+    },
+    "COMPAT_057": {
+      "source": "Revive1 | DownBounceD | StunLandD (MARIO)",
+      "source_rom_file": 543,
+      "flags": 1,
+      "frames": 27,
+      "bytes": 3480
+    },
+    "COMPAT_058": {
+      "source": "DownBounceU | StunLandU (MARIO)",
+      "source_rom_file": 544,
+      "flags": 1,
+      "frames": 27,
+      "bytes": 3396
+    },
+    "COMPAT_059": {
+      "source": "Revive2 | DownStandD | StunStartD (MARIO)",
+      "source_rom_file": 545,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 4316
+    },
+    "COMPAT_060": {
+      "source": "DownStandU | StunStartU (MARIO)",
+      "source_rom_file": 546,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 4308
+    },
+    "COMPAT_061": {
+      "source": "TechF (MARIO)",
+      "source_rom_file": 547,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 5684
+    },
+    "COMPAT_062": {
+      "source": "TechB (MARIO)",
+      "source_rom_file": 548,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 6020
+    },
+    "COMPAT_063": {
+      "source": "DownForwardD (MARIO)",
+      "source_rom_file": 549,
+      "flags": 1073741825,
+      "frames": 37,
+      "bytes": 4752
+    },
+    "COMPAT_064": {
+      "source": "DownForwardU (MARIO)",
+      "source_rom_file": 550,
+      "flags": 1073741825,
+      "frames": 37,
+      "bytes": 5132
+    },
+    "COMPAT_065": {
+      "source": "DownBackD (MARIO)",
+      "source_rom_file": 551,
+      "flags": 1073741825,
+      "frames": 37,
+      "bytes": 4932
+    },
+    "COMPAT_066": {
+      "source": "DownBackU (MARIO)",
+      "source_rom_file": 552,
+      "flags": 1073741825,
+      "frames": 37,
+      "bytes": 4888
+    },
+    "COMPAT_067": {
+      "source": "DownAttackD (MARIO)",
+      "source_rom_file": 553,
+      "flags": 1,
+      "frames": 51,
+      "bytes": 7832
+    },
+    "COMPAT_068": {
+      "source": "DownAttackU (MARIO)",
+      "source_rom_file": 554,
+      "flags": 1,
+      "frames": 51,
+      "bytes": 7032
+    },
+    "COMPAT_069": {
+      "source": "Tech (MARIO)",
+      "source_rom_file": 555,
+      "flags": 1,
+      "frames": 27,
+      "bytes": 3488
+    },
+    "COMPAT_070": {
+      "source": "ClangRecoil (MARIO)",
+      "source_rom_file": 556,
+      "flags": 1,
+      "frames": 17,
+      "bytes": 2352
+    },
+    "COMPAT_071": {
+      "source": "ShieldOn (MARIO)",
+      "source_rom_file": 557,
+      "flags": 2684354561,
+      "frames": 5,
+      "bytes": 808
+    },
+    "COMPAT_072": {
+      "source": "ShieldOff (MARIO)",
+      "source_rom_file": 558,
+      "flags": 2684354561,
+      "frames": 13,
+      "bytes": 1944
+    },
+    "COMPAT_073": {
+      "source": "RollF (MARIO)",
+      "source_rom_file": 559,
+      "flags": 1073741825,
+      "frames": 33,
+      "bytes": 4744
+    },
+    "COMPAT_074": {
+      "source": "RollB (MARIO)",
+      "source_rom_file": 560,
+      "flags": 1073741825,
+      "frames": 33,
+      "bytes": 4632
+    },
+    "COMPAT_075": {
+      "source": "Grab (MARIO)",
+      "source_rom_file": 561,
+      "flags": 268435457,
+      "frames": 17,
+      "bytes": 2516
+    },
+    "COMPAT_076": {
+      "source": "GrabPull (MARIO)",
+      "source_rom_file": 562,
+      "flags": 268435457,
+      "frames": 3,
+      "bytes": 608
+    },
+    "COMPAT_077": {
+      "source": "ThrowF (MARIO)",
+      "source_rom_file": 563,
+      "flags": 268435457,
+      "frames": 29,
+      "bytes": 3992
+    },
+    "COMPAT_078": {
+      "source": "ThrowB (MARIO)",
+      "source_rom_file": 564,
+      "flags": 268435457,
+      "frames": 68,
+      "bytes": 8068
+    },
+    "COMPAT_079": {
+      "source": "CapturePulled | EggLayPulled (MARIO)",
+      "source_rom_file": 565,
+      "flags": 2147483649,
+      "frames": 4,
+      "bytes": 712
+    },
+    "COMPAT_080": {
+      "source": "ThrownDKPulled (MARIO)",
+      "source_rom_file": 566,
+      "flags": 2147483649,
+      "frames": 21,
+      "bytes": 2956
+    },
+    "COMPAT_081": {
+      "source": "ThrownMarioBros (MARIO)",
+      "source_rom_file": 567,
+      "flags": 2147483649,
+      "frames": 11,
+      "bytes": 1428
+    },
+    "COMPAT_082": {
+      "source": "ThrownDK (MARIO)",
+      "source_rom_file": 568,
+      "flags": 2147483649,
+      "frames": 13,
+      "bytes": 1612
+    },
+    "COMPAT_083": {
+      "source": "Thrown2 (MARIO)",
+      "source_rom_file": 569,
+      "flags": 2147483649,
+      "frames": 25,
+      "bytes": 2516
+    },
+    "COMPAT_084": {
+      "source": "Thrown1 (MARIO)",
+      "source_rom_file": 570,
+      "flags": 2147483649,
+      "frames": 41,
+      "bytes": 2936
+    },
+    "COMPAT_085": {
+      "source": "Taunt (MARIO)",
+      "source_rom_file": 571,
+      "flags": 1,
+      "frames": 181,
+      "bytes": 3096
+    },
+    "COMPAT_086": {
+      "source": "CliffCatch (MARIO)",
+      "source_rom_file": 572,
+      "flags": 1073741825,
+      "frames": 9,
+      "bytes": 920
+    },
+    "COMPAT_087": {
+      "source": "CliffWait (MARIO)",
+      "source_rom_file": 573,
+      "flags": 1073741825,
+      "frames": 101,
+      "bytes": 4036
+    },
+    "COMPAT_088": {
+      "source": "CliffQuick (MARIO)",
+      "source_rom_file": 574,
+      "flags": 1073741825,
+      "frames": 16,
+      "bytes": 2236
+    },
+    "COMPAT_089": {
+      "source": "CliffClimbQuick1 (MARIO)",
+      "source_rom_file": 575,
+      "flags": 1073741825,
+      "frames": 6,
+      "bytes": 972
+    },
+    "COMPAT_090": {
+      "source": "CliffClimbQuick2 (MARIO)",
+      "source_rom_file": 576,
+      "flags": 1073741825,
+      "frames": 16,
+      "bytes": 2212
+    },
+    "COMPAT_091": {
+      "source": "CliffSlow (MARIO)",
+      "source_rom_file": 577,
+      "flags": 1073741825,
+      "frames": 31,
+      "bytes": 3036
+    },
+    "COMPAT_092": {
+      "source": "CliffClimbSlow1 (MARIO)",
+      "source_rom_file": 578,
+      "flags": 1073741825,
+      "frames": 11,
+      "bytes": 1380
+    },
+    "COMPAT_093": {
+      "source": "CliffClimbSlow2 (MARIO)",
+      "source_rom_file": 579,
+      "flags": 1073741825,
+      "frames": 31,
+      "bytes": 3636
+    },
+    "COMPAT_094": {
+      "source": "CliffAttackQuick1 (MARIO)",
+      "source_rom_file": 580,
+      "flags": 1073741825,
+      "frames": 6,
+      "bytes": 1048
+    },
+    "COMPAT_095": {
+      "source": "CliffAttackQuick2 (MARIO)",
+      "source_rom_file": 581,
+      "flags": 1073741825,
+      "frames": 39,
+      "bytes": 5768
+    },
+    "COMPAT_096": {
+      "source": "CliffAttackSlow1 (MARIO)",
+      "source_rom_file": 582,
+      "flags": 1073741825,
+      "frames": 11,
+      "bytes": 1580
+    },
+    "COMPAT_097": {
+      "source": "CliffAttackSlow2 (MARIO)",
+      "source_rom_file": 583,
+      "flags": 1073741825,
+      "frames": 31,
+      "bytes": 4144
+    },
+    "COMPAT_098": {
+      "source": "CliffEscapeQuick1 (MARIO)",
+      "source_rom_file": 584,
+      "flags": 1073741825,
+      "frames": 6,
+      "bytes": 820
+    },
+    "COMPAT_099": {
+      "source": "CliffEscapeQuick2 (MARIO)",
+      "source_rom_file": 585,
+      "flags": 1073741825,
+      "frames": 35,
+      "bytes": 3784
+    },
+    "COMPAT_100": {
+      "source": "CliffEscapeSlow1 (MARIO)",
+      "source_rom_file": 586,
+      "flags": 1073741825,
+      "frames": 11,
+      "bytes": 1420
+    },
+    "COMPAT_101": {
+      "source": "CliffEscapeSlow2 (MARIO)",
+      "source_rom_file": 587,
+      "flags": 1073741825,
+      "frames": 65,
+      "bytes": 6544
+    },
+    "COMPAT_102": {
+      "source": "LightItemPickup (MARIO)",
+      "source_rom_file": 588,
+      "flags": 1,
+      "frames": 9,
+      "bytes": 1304
+    },
+    "COMPAT_103": {
+      "source": "ItemThrowF | ItemThrowB | ItemThrowSmashF | ItemThrowSmashB (MARIO)",
+      "source_rom_file": 589,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 4088
+    },
+    "COMPAT_104": {
+      "source": "ItemThrowU | ItemThrowSmashU (MARIO)",
+      "source_rom_file": 590,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3052
+    },
+    "COMPAT_105": {
+      "source": "ItemThrowD | ItemThrowSmashD (MARIO)",
+      "source_rom_file": 591,
+      "flags": 1,
+      "frames": 21,
+      "bytes": 2816
+    },
+    "COMPAT_106": {
+      "source": "ItemThrowDash (MARIO)",
+      "source_rom_file": 592,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 4732
+    },
+    "COMPAT_107": {
+      "source": "ItemDrop (MARIO)",
+      "source_rom_file": 593,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 2540
+    },
+    "COMPAT_108": {
+      "source": "ItemThrowAirF | ItemThrowAirB | ItemThrowAirSmashF | ItemThrowAirSmashB (MARIO)",
+      "source_rom_file": 594,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3048
+    },
+    "COMPAT_109": {
+      "source": "ItemThrowAirU | ItemThrowAirSmashU (MARIO)",
+      "source_rom_file": 595,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3076
+    },
+    "COMPAT_110": {
+      "source": "ItemThrowAirD | ItemThrowAirSmashD (MARIO)",
+      "source_rom_file": 596,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3228
+    },
+    "COMPAT_111": {
+      "source": "HeavyItemPickup (MARIO)",
+      "source_rom_file": 597,
+      "flags": 268435457,
+      "frames": 41,
+      "bytes": 5712
+    },
+    "COMPAT_112": {
+      "source": "HeavyItemThrowF | HeavyItemThrowB | HeavyItemThrowSmashF | HeavyItemThrowSmashB (MARIO)",
+      "source_rom_file": 598,
+      "flags": 268435457,
+      "frames": 41,
+      "bytes": 5432
+    },
+    "COMPAT_113": {
+      "source": "BeamSwordNeutral | BatNeutral | FanNeutral | StarRodNeutral (MARIO)",
+      "source_rom_file": 599,
+      "flags": 1,
+      "frames": 25,
+      "bytes": 3568
+    },
+    "COMPAT_114": {
+      "source": "BeamSwordTilt | BatTilt | FanTilt | StarRodTilt (MARIO)",
+      "source_rom_file": 600,
+      "flags": 1,
+      "frames": 43,
+      "bytes": 5364
+    },
+    "COMPAT_115": {
+      "source": "BeamSwordSmash | BatSmash | FanSmash | StarRodSmash (MARIO)",
+      "source_rom_file": 601,
+      "flags": 1,
+      "frames": 61,
+      "bytes": 6760
+    },
+    "COMPAT_116": {
+      "source": "BeamSwordDash | BatDash | FanDash | StarRodDash (MARIO)",
+      "source_rom_file": 602,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 4720
+    },
+    "COMPAT_117": {
+      "source": "HammerIdle (MARIO)",
+      "source_rom_file": 603,
+      "flags": 1,
+      "frames": 17,
+      "bytes": 1892
+    },
+    "COMPAT_118": {
+      "source": "HammerWalk | HammerTurn | HammerJumpSquat | HammerAir | HammerLanding (MARIO)",
+      "source_rom_file": 604,
+      "flags": 1,
+      "frames": 17,
+      "bytes": 1896
+    },
+    "COMPAT_119": {
+      "source": "RayGunShoot | FireFlowerShoot (MARIO)",
+      "source_rom_file": 605,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3060
+    },
+    "COMPAT_120": {
+      "source": "Jab1 (MARIO)",
+      "source_rom_file": 606,
+      "flags": 1,
+      "frames": 19,
+      "bytes": 2276
+    },
+    "COMPAT_121": {
+      "source": "Jab2 (MARIO)",
+      "source_rom_file": 607,
+      "flags": 1,
+      "frames": 21,
+      "bytes": 2816
+    },
+    "COMPAT_122": {
+      "source": "Jab3 (MARIO)",
+      "source_rom_file": 608,
+      "flags": 1,
+      "frames": 27,
+      "bytes": 3588
+    },
+    "COMPAT_123": {
+      "source": "DashAttack (MARIO)",
+      "source_rom_file": 609,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 4524
+    },
+    "COMPAT_124": {
+      "source": "FTiltHigh (MARIO)",
+      "source_rom_file": 610,
+      "flags": 1,
+      "frames": 44,
+      "bytes": 5316
+    },
+    "COMPAT_125": {
+      "source": "FTilt (MARIO)",
+      "source_rom_file": 611,
+      "flags": 1,
+      "frames": 44,
+      "bytes": 5316
+    },
+    "COMPAT_126": {
+      "source": "FTiltLow (MARIO)",
+      "source_rom_file": 612,
+      "flags": 1,
+      "frames": 44,
+      "bytes": 5340
+    },
+    "COMPAT_127": {
+      "source": "UTilt (MARIO)",
+      "source_rom_file": 613,
+      "flags": 1073741825,
+      "frames": 43,
+      "bytes": 4944
+    },
+    "COMPAT_128": {
+      "source": "DTilt (MARIO)",
+      "source_rom_file": 614,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 4224
+    },
+    "COMPAT_129": {
+      "source": "FSmashHigh (MARIO)",
+      "source_rom_file": 615,
+      "flags": 1,
+      "frames": 55,
+      "bytes": 6628
+    },
+    "COMPAT_130": {
+      "source": "FSmashMidHigh (MARIO)",
+      "source_rom_file": 616,
+      "flags": 1,
+      "frames": 55,
+      "bytes": 6564
+    },
+    "COMPAT_131": {
+      "source": "FSmash (MARIO)",
+      "source_rom_file": 617,
+      "flags": 1,
+      "frames": 55,
+      "bytes": 6584
+    },
+    "COMPAT_132": {
+      "source": "FSmashMidLow (MARIO)",
+      "source_rom_file": 618,
+      "flags": 1,
+      "frames": 55,
+      "bytes": 6584
+    },
+    "COMPAT_133": {
+      "source": "FSmashLow (MARIO)",
+      "source_rom_file": 619,
+      "flags": 1,
+      "frames": 55,
+      "bytes": 6608
+    },
+    "COMPAT_134": {
+      "source": "USmash (MARIO)",
+      "source_rom_file": 620,
+      "flags": 1,
+      "frames": 61,
+      "bytes": 5612
+    },
+    "COMPAT_135": {
+      "source": "DSmash (MARIO)",
+      "source_rom_file": 621,
+      "flags": 1,
+      "frames": 46,
+      "bytes": 6148
+    },
+    "COMPAT_136": {
+      "source": "AttackAirN (MARIO)",
+      "source_rom_file": 622,
+      "flags": 1,
+      "frames": 51,
+      "bytes": 4016
+    },
+    "COMPAT_137": {
+      "source": "AttackAirF (MARIO)",
+      "source_rom_file": 623,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 4964
+    },
+    "COMPAT_138": {
+      "source": "AttackAirB (MARIO)",
+      "source_rom_file": 624,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 5012
+    },
+    "COMPAT_139": {
+      "source": "AttackAirU (MARIO)",
+      "source_rom_file": 625,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 3728
+    },
+    "COMPAT_140": {
+      "source": "AttackAirD (MARIO)",
+      "source_rom_file": 626,
+      "flags": 2147483649,
+      "frames": 40,
+      "bytes": 5688
+    },
+    "COMPAT_141": {
+      "source": "LandingAirF (MARIO)",
+      "source_rom_file": 627,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3796
+    },
+    "COMPAT_142": {
+      "source": "LandingAirB (MARIO)",
+      "source_rom_file": 628,
+      "flags": 1,
+      "frames": 16,
+      "bytes": 2384
+    },
+    "COMPAT_143": {
+      "source": "LandingAirU (MARIO)",
+      "source_rom_file": 629,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 5012
+    },
+    "COMPAT_144": {
+      "source": "EnterPipe (MARIO)",
+      "source_rom_file": 630,
+      "flags": 1,
+      "frames": 33,
+      "bytes": 1568
+    },
+    "COMPAT_145": {
+      "source": "ExitPipe (MARIO)",
+      "source_rom_file": 631,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 1900
+    },
+    "COMPAT_146": {
+      "source": "ExitPipeWalk (MARIO)",
+      "source_rom_file": 632,
+      "flags": 1,
+      "frames": 41,
+      "bytes": 4628
+    },
+    "COMPAT_147": {
+      "source": "Appear1 (MARIO)",
+      "source_rom_file": 633,
+      "flags": 1073741825,
+      "frames": 121,
+      "bytes": 5536
+    },
+    "COMPAT_148": {
+      "source": "Appear2 (MARIO)",
+      "source_rom_file": 634,
+      "flags": 1073741825,
+      "frames": 121,
+      "bytes": 5440
+    },
+    "COMPAT_149": {
+      "source": "Fireball (MARIO)",
+      "source_rom_file": 635,
+      "flags": 1,
+      "frames": 47,
+      "bytes": 4380
+    },
+    "COMPAT_150": {
+      "source": "FireballAir (MARIO)",
+      "source_rom_file": 636,
+      "flags": 1,
+      "frames": 47,
+      "bytes": 5284
+    },
+    "COMPAT_151": {
+      "source": "SuperJumpPunch | SuperJumpPunchAir (MARIO)",
+      "source_rom_file": 637,
+      "flags": 1073741825,
+      "frames": 41,
+      "bytes": 5092
+    },
+    "COMPAT_152": {
+      "source": "MarioTornado (MARIO)",
+      "source_rom_file": 638,
+      "flags": 1,
+      "frames": 88,
+      "bytes": 10456
+    },
+    "COMPAT_153": {
+      "source": "MarioTornadoAir (MARIO)",
+      "source_rom_file": 639,
+      "flags": 1,
+      "frames": 84,
+      "bytes": 9608
+    },
+    "COMPAT_154": {
+      "source": "DamageElec1 | DamageElec2 (MARIO)",
+      "source_rom_file": 640,
+      "flags": 1,
+      "frames": 5,
+      "bytes": 368
+    },
+    "COMPAT_155": {
+      "source": "RayGunShootAir | FireFlowerShootAir (MARIO)",
+      "source_rom_file": 641,
+      "flags": 1,
+      "frames": 31,
+      "bytes": 3492
+    }
+  },
+  "compatibility_note": "Mario status-specific rotations, translations fitted to measured Bomberman origins; not Hero animation rips"
+}

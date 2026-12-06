@@ -1772,3 +1772,83 @@ save/emulator access.
 
 Stable new helpers/docs are frozen with RAW index parity. Preserve unrelated
 scripts/mises/assemble_previews.py and older untracked experiments.
+
+## 2026-12-06 — Bomberman source/base ownership
+
+The user explicitly requests Bomberman next, using the supplied Hero ZIP and
+several passes: restrained Hero motions, bomb throw/place/kick, Bomber Jet
+recovery, punch/kick normals and expressive eyes. This coordinator owns only
+`extra_characters/Bomberman`, `scripts/bomberman`, its build entry point and
+shared notes. Existing-fighter work remains preserved and paused. No active
+Python/Blender/bass process or heavy lease existed at takeover. Two independent
+read-only workers own animation research and runtime design notes; neither
+exports or edits the matched character package.
+
+ZIP SHA256 `9f18b609d8f21ecb574983c76b9a89d2fd44b9f54a26142388403ddaf21ce308`.
+Original assets are preserved in the new source directory. The static archive
+has 292 triangles, segmented T-pose geometry and actual scared/death/spiral eye
+textures, no rig or clips. Native Mario pair CB/128, movesetCA/shield12A, is
+extracted by the existing generic model tool; source front/side review is next.
+Heavy jobs continue through the existing shared lease. No build/live claim.
+
+## 2026-12-06 — Bomberman base, motion, specials and native checkpoint
+
+Installed matched export `artifacts/bomberman/exports/20261206-180651-699232`:
+original292 triangles (286 static plus six camera-facing source triangles),
+packed editable25-joint scene,48 authored Actions/45 bound and143 fitted native
+compatibility clips. Punch/kick normals, native timed black bombs, throw/place,
+repeat-Down-B ground kick, finite steerable Bomber Jet, quiet entrance,
+distress/spiral eyes and owned UI art are implemented. Three grab/throw studies
+are unbound; distinct costumes/authentic voice and exact Hero-curve retargeting
+are not claimed. Jet props are authored approximations.
+
+Source/packed comparison passes1715 integer poses, maximum model error0.511749.
+Native geometry gates pass strike directions, ground contacts and64/32/16 gait
+lengths. Initial backward strikes, material-name collision, malformed menu count,
+skipped stock/HUD, CI4 palette overflow and zero-centered shield were corrected;
+negative evidence remains local. Shield now has361 fitted directional samples.
+
+Fresh capture `artifacts/bomberman/builds/20261206-180747-484041`, fighter0x4D,
+ROM SHA256 `4a553fe323e53a538146c7b9ef4b8017d23f71cb2c00d88cffba7d3f2574daef`.
+43 distinct focused checks pass (5 body/3 source sprite/24 compiled specials and
+entrance/11 compiled sprite lifecycle). The five body checks also pass against
+actual ROM resources. Resource/UI/boot audits pass; captured native allocation
+executes and requests13776 bytes for each selected animation bank. Canonical
+InputDelay is preserved. No dependency installs or emulator operation occurred.
+
+Full revised CPU front/side movies are rendering in
+`artifacts/bomberman/packed-preview-v3`; complete visual review is the next gate.
+Then record exact handoff paths and commit reviewed evidence. The user handles
+manual stage/gameplay acceptance. Two workers own disjoint research/validation
+notes and bounded audit helpers; the coordinator owns the package, heavy jobs
+and commits. All unrelated tracked and untracked work remains preserved.
+
+
+## 2026-12-06 — Bomberman reviewed manual candidate
+
+Final matched export182419 preserves all31 source-file hashes before/after
+isolated image saves. The generic importer had cleared the absent hurtbox-helper
+collection; export now restores ten measured body regions and rejects an empty
+array. Captured hurtbox audit passes10; prior180747 is rejected (0 active regions
+and metadata-only rewrites of11 source PNGs). All original pixels were unchanged.
+
+Final capture `artifacts/bomberman/builds/20261206-182540-868932`, fighter0x4D,
+ROM SHA256 `65712097c1db12e2f83a4e485f08eec9a1c3a729edc643dd44bbe82aa69a7ddc`.
+Friendly copy: `artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v1.z64`.
+Fresh43 focused checks, actual-ROM body/material/resource/UI/boot/hurtbox audits
+and captured native13776-byte animation allocation pass. Native Main closure
+needs68128 bytes. Canonical InputDelay is unchanged; no installs/emulator use.
+
+All48 authored clips have complete front/side review (96boards/3430viewframes).
+V3's independent review and refresh-equivalence receipts qualify the final set:
+only282 non-rendered Main hurtbox bytes changed; all216 other generated outputs
+are exact, and fresh V4 audit-only decoding passes1715 poses with identical
+bounds and visual-event metadata. Source/packed maximum error remains0.511749.
+
+`docs/bomberman-validation.md` and animation research record the evidence,
+source/video links, limits and manual checklist.45 clips are bound; three
+unbound grab/throw studies,143 fitted compatibility motions, approximate Jet
+props, five identical white costumes and absent authentic voice remain explicit
+first-pass limitations. Core requested offline passes are finished. The user's
+next step is manual gameplay acceptance; do not claim live success or open their
+emulator. Preserve all earlier negative evidence and unrelated work.

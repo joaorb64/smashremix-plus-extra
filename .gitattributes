@@ -1517,3 +1517,11 @@ docs/trex-own-attachment-attribute-plan-v1.md text eol=lf
 docs/trex-private-four-foot-writer-consumer-v1.md text eol=lf
 docs/zangief-saved35-clearance-source-v1.md text eol=lf
 docs/character-pipeline-pause-20261129.md text eol=lf
+
+# Bomberman matched source bytes and reproducible helper line endings.
+extra_characters/Bomberman/** -text
+scripts/bomberman/** text eol=lf
+scripts/build-bomberman.ps1 text eol=lf
+tests/test_bomberman* text eol=lf
+docs/bomberman* text eol=lf
+scripts/bomberman/**/*.asm -text

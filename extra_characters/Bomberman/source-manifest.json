@@ -1,0 +1,451 @@
+{
+  "schema": "bomberman-matched-v1",
+  "blend_sha256": "6c4f34f376ac7b1cafea3e315057ca21e5306fea06edb70fec570947bccc3286",
+  "files": {
+    "animation_sources.json": "c6dd7a6f1fe699889badc5a72be9c2c9cfad4c0949a96579d5e4603c6cefc757",
+    "bomb.bin": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+    "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
+    "BombermanSpecial.asm": "01d8eac4fcd1c8eda65ad25b3bd3e548f06f10017a2212bf8d527e5fa551f29d",
+    "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
+    "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+    "character.bin": "1ae32e28e749ddeff43f001437cd998e1689ce53399e0882226f66cc674a5fe0",
+    "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+    "config.yaml": "46ba1f107fb206518732ab585c57852f00cff39c602d3ad7a40883b04671567d",
+    "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
+    "main.asm": "5a8f4309f8b05a88a0f3677138affedf105537779666cef7e63fa615e81f5893",
+    "main.bin": "b4732024f6e35230be78ed431ceb727b20c98bd08363e7ea1e6b80e7d4c377f6",
+    "main_reqlist.txt": "6983dc7a900e185006330248d7a5b9287e35d1958529e66801b6e82aca6f1102",
+    "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
+    "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
+    "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
+    "presentation_source.json": "ea976c4e47408f48a749ed7864d3fbac8a3499e1ab76396ebc844969a9900070",
+    "profile.json": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
+    "shield_pose.bin": "d9b4f70dcf464024947ecd69eae3248925a8dbdd8bbfb5f1d2e1a058b110111e",
+    "sprites.bin": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+    "sprites_reqlist.txt": "bd510b0862761fa614dba8262e011bb6b78fe978467887c49301b486597c182d",
+    "stock_icon_0.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_1.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_2.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_3.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_4.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "animations/BAIR.bin": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906",
+    "animations/BRAKE.bin": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e",
+    "animations/COMPAT_013.bin": "5d95a29f4d26efacce9f1860130ef874ecac8447d2dab7a0e332f7db23cb0b16",
+    "animations/COMPAT_014.bin": "914a0b9dc76fd8e3f84512c8047a8c6ae2764b61eb0056b1dfb9d6bf058cdf84",
+    "animations/COMPAT_015.bin": "bff7b91cd4e1dc70f6199c2b3800cca473918fe54170b63628fdafc701a3a589",
+    "animations/COMPAT_016.bin": "fd24f9abf03af831efa6e3b9ec2ef1ce1f1c56b6419decf62ddf0ab71345e10c",
+    "animations/COMPAT_017.bin": "646cb116b1658c7a5ce63803ae99b4f5518c9aeae0716d825559cc3ee0794972",
+    "animations/COMPAT_018.bin": "ee3c51d227df7282fc13f75ef15a0456183157998eccc99eb827afc569dc2de0",
+    "animations/COMPAT_019.bin": "879796961443eac6cd4c05c6ffaca704bfa361f1b429c991b1ab84499120858e",
+    "animations/COMPAT_020.bin": "069a99b963d8aa064c599368f45d0f77ce822cdfdae5343e40bc7f7560005a6f",
+    "animations/COMPAT_021.bin": "48a688954b715559015b0278c7651717d488b6774565bce583c16922e8e4aa95",
+    "animations/COMPAT_022.bin": "fa1e4e5ff35e62e700ab0171daa23a994f20293fdf8e70be3ab4b63a74295eda",
+    "animations/COMPAT_023.bin": "b694bafede67e2c1a51527c3b7e538518912b80d78e06b0881756ba33351edf7",
+    "animations/COMPAT_024.bin": "a48003806d3cb10d7954fe6e6f8778798fb08a14cb1664450460f4ee0a622338",
+    "animations/COMPAT_025.bin": "27ee395444da7e52a77f1900e4185e85626530991718eb7871b8b154f58e6f11",
+    "animations/COMPAT_026.bin": "1809b508acdf45099f59f0a5958df96009091f9a3c40749cc9ad1f2e963c7797",
+    "animations/COMPAT_027.bin": "ec9ad68eb1baa97e6d604ecc3a8c71f5958834f02e781dc0394b5973e79c62cf",
+    "animations/COMPAT_028.bin": "3570be2825e556475fead33d0270c4a0a4c7c4d6cf34210ae10622a2536a2b7e",
+    "animations/COMPAT_029.bin": "7b6c8dfbc7443a3f220df568d07cf7caac4ebfb115a3b14a78df9b1450275f3a",
+    "animations/COMPAT_030.bin": "d5754a535ff2e9d6e8c1fcb26960a26d29cedf917ca8019e3e7155147fb27640",
+    "animations/COMPAT_031.bin": "d4e6a45eff07b40ecc1322c66bb9946553b284d7b89d272f84454cda3ae2dd8b",
+    "animations/COMPAT_032.bin": "e93ea310b23e3daa8c480578cb2a3f857c500843b2a02a681556c983f5681807",
+    "animations/COMPAT_033.bin": "0084c10ee5d5a57c66d80579cb772c3c7bc39f08cfeb83b67f8ae5265911254c",
+    "animations/COMPAT_034.bin": "f5c0e16f7696fb0258d116d8bd7b47b6a4551a05305b960b563482315d3bf69d",
+    "animations/COMPAT_035.bin": "d0762d47c8ead668fd13c57a335c2930451422978aa0d1c1ff7975270da7c0a6",
+    "animations/COMPAT_036.bin": "4a4f62bb1f7af89b189f110c188743b9f3fc4d7cc9c634984a15d709c2b5573b",
+    "animations/COMPAT_037.bin": "90351f90ae955055a0d7ad434f27187fdd441a6f06469cbfb421ce1d7a360582",
+    "animations/COMPAT_038.bin": "e6bf8ad6aac5e5862fe71cdc00edc2cb3314c290442fffc8a0facb15c1d1e5d6",
+    "animations/COMPAT_039.bin": "f9a7d96d8d090f0e77c89ecebc9be887d65e53e67ee5339d0c6dd4788cede94b",
+    "animations/COMPAT_040.bin": "a144ff81ffa0955628fb821fe9e1b95b3bd790912f4c653ff5de68c68f55c3a5",
+    "animations/COMPAT_041.bin": "bb9e62572c80638f52c0dad8408183feec876c83a3b74b5a465ed3623414748a",
+    "animations/COMPAT_042.bin": "7e084f5b5c565b4a28bd58693390005f9ad58b972a37b13f52789a739e33d424",
+    "animations/COMPAT_043.bin": "9d7035dbcf29ae0eee8485b1625003a3d8269dd7b1ea98d3f39a28fecaa07796",
+    "animations/COMPAT_044.bin": "ca23269eb68d56adc2ee60d4547b9d86f1aa5781c4a3307b3764c4c794a62398",
+    "animations/COMPAT_045.bin": "7bbecff1e979f2e777252e0595b34f18d4f245ec72e39a9ca164d47d43bfd5e2",
+    "animations/COMPAT_046.bin": "90f67e78d814b2d0bef0d1926db08d567d13e4bf3f733801cfc8809616142299",
+    "animations/COMPAT_047.bin": "883179874d4c489306a3d7809163ab12bddb2a5096d643ed127fff68b11d0d12",
+    "animations/COMPAT_048.bin": "daed1796bd1ecac4a2eba4c64f47a740ef707d330fef3bc80eea9d809ae8d904",
+    "animations/COMPAT_049.bin": "a681d27553c5da8729cf036e10bfdc80070d1a68af0323a175524a6dc21f8e2e",
+    "animations/COMPAT_050.bin": "3709568affc393fbfa7745b502b9c3a7a377bbdbc2894d66ac109cef699fca57",
+    "animations/COMPAT_051.bin": "78f7bd3800786aaf6a943bdb4cb1d025d7e09e68574bf673909c4c069cbbbf3e",
+    "animations/COMPAT_052.bin": "ed57bef332a685f06f2426adb22960c11d34586bb327ce6e9fde0625cd15aeaa",
+    "animations/COMPAT_053.bin": "04c9c2fd9007f621da9bf7194539b91821fd653d299d4705fee6f77d43b489da",
+    "animations/COMPAT_054.bin": "b8c3b3831588d8d633f4a3b0c33272d8f97bfdce8f120e6eccc14fbe913d7252",
+    "animations/COMPAT_055.bin": "f8399f276fca79e5410f9c581e6bf75184ca4012224f9e2c4bc16cf2721557bf",
+    "animations/COMPAT_056.bin": "1c60847c25d4c8b7b344dc57002a25a818afb18e2cb873b225cd3dd2bf3a3950",
+    "animations/COMPAT_057.bin": "a98bc8c7b8c76e5d3a576c866faf0079a64936b994f18e22749c914954a60eb7",
+    "animations/COMPAT_058.bin": "3fb162d8426ba2b14363ab0d6963a0678363e5f16e8063f2e9bbec7103549216",
+    "animations/COMPAT_059.bin": "fc80ba4c433c1da48ce01a81ff9d4c8b5e1263807559020dbbf3a5d6a7cd6c86",
+    "animations/COMPAT_060.bin": "5c93cb7a1889d30267fa3d8d0a1012ac3702929ede4bc2e37b7a381deb9de4a4",
+    "animations/COMPAT_061.bin": "fcc3a9e2e1a7e20dfb00aee4ade51e2fbb4d935b2883afd3c42fca7a7dd9f10a",
+    "animations/COMPAT_062.bin": "ccdbe906c626dd6c297f0e71df8d9a7c68566a8c40d8f2ff82b25e8396155769",
+    "animations/COMPAT_063.bin": "814f7a8a5f1d1f5575c82731d5424dc3ab4d4e12e1d4f2ee7fc8bf0e70fd0c17",
+    "animations/COMPAT_064.bin": "ecef3b00ef6794eed8d4e99da181180b5cca5836248e1f67079dfa1bb046c1ce",
+    "animations/COMPAT_065.bin": "902ba4713240addedf39b9c3c1a1991081e952aee2b47138b35aa6c9c0fc6195",
+    "animations/COMPAT_066.bin": "9aff61ee2e64973fb0c26c0581a469b9b5cb6d58a1ba5ccf6cf2dfe0a434c100",
+    "animations/COMPAT_067.bin": "31bb35d917b04ebcbeb52dd243d943a85157b9f94c42e39ec3904c1c19176ba8",
+    "animations/COMPAT_068.bin": "b6c700fdd8408a4c1b2278498cef352cebe4495620ccc4a77d732ac8e4a18e77",
+    "animations/COMPAT_069.bin": "4d2cc2fdfd828f8751ae34f84a899c7d1dacadd7ebfe142cf429e181c1536ca6",
+    "animations/COMPAT_070.bin": "2d09725e1e60544b943983fda5adc5b50b6a86b2cc2909093d744dc6dbe7cd94",
+    "animations/COMPAT_071.bin": "db72bf7c003daccce88c5d4e3870edca32bb1730317cd2882f75c37b1ce8ea6c",
+    "animations/COMPAT_072.bin": "c0b509dee1b0ca7c76990b7c238dcf782ba40a6c7a7be9d680b6db654fd40964",
+    "animations/COMPAT_073.bin": "98848b2f0e833dd60deadae4b3aeef03e8b0ea757dd64c49007bc0ce320a2b0e",
+    "animations/COMPAT_074.bin": "e108a86c5ea381d785da84a28fa94c388993f0c77b1016e527ae27114cd10955",
+    "animations/COMPAT_075.bin": "d63fb573dc2a4ff2938599ac0b22d1010e3145985804162164618fc1d8fbcbab",
+    "animations/COMPAT_076.bin": "c6a4adcc5e1935853cdcac490daec71091e02918fd88fa8149c2b8f004f20f9d",
+    "animations/COMPAT_077.bin": "4063f75b9524ee47ef606b23f883736f0eb426d505202e7048fa490026542e87",
+    "animations/COMPAT_078.bin": "2f1825cca27b38fb3ac1eac8ba98c3a4d12312842c3d9e3f630aba652f63f306",
+    "animations/COMPAT_079.bin": "5429a9fa0aaf3c0a451f5a6d4c6e7968910d60f41e02be089486bbf297818b36",
+    "animations/COMPAT_080.bin": "63a995f192d0f19ff196f02a27cfddc04173f83d4ab68d4f26fa57ec757804fe",
+    "animations/COMPAT_081.bin": "8000cab660e07662181860521319c26e00bbb8802f6e5c5ed08adea8ff74742b",
+    "animations/COMPAT_082.bin": "31b17a14cfc533c89aa886f1c9e8368547b4600f4bc5d93a97aa790440259e84",
+    "animations/COMPAT_083.bin": "ea48fb9c5f1ce4c8861276fc0cc5f7cfc8e859255d1a62a322cc4af8afb319f0",
+    "animations/COMPAT_084.bin": "6a57b7b1caf1baa160b3c51e764ac0c71886856b513ca460d8060587267056ae",
+    "animations/COMPAT_085.bin": "230c877ffb6999c9f2ceaab878079c845acc57b4ffe5234ba326f6dc67ae7433",
+    "animations/COMPAT_086.bin": "630e485298b089727baf986ab65710e86501c4501593a8c7d528a72080bcfb68",
+    "animations/COMPAT_087.bin": "1cbf4fe9e91a708da7c06d887cb3cc8ec3b7ffcfd6acaa7bd1993d33fa835b5a",
+    "animations/COMPAT_088.bin": "1d2cc7cd2ce03f8642befee0f1ab372ee708cb25439085808cab5121f8153d4b",
+    "animations/COMPAT_089.bin": "d9c211ab9b5688473f1625db4e1bcf827c8ca626851333fd780eef087b6b9415",
+    "animations/COMPAT_090.bin": "e5c06636c16d7db0998f40a4e262b475b657c90f95790a381a1b2a474a6ae45a",
+    "animations/COMPAT_091.bin": "a0ecb82742c7764ed298b7275f5e3ce42b5daa17cea364e16247c0b269ef9dd3",
+    "animations/COMPAT_092.bin": "7ebad7bc0084888a579bdb776c2fa959d4729099f29ce11ef09781a45378f41e",
+    "animations/COMPAT_093.bin": "8f55fc731ac3100462bab8b0e85afa376dba7b4cb254fa30fb85596187ba863a",
+    "animations/COMPAT_094.bin": "c379e681e1a28ff7056c525f6c38b6bae9a7b0b796bfd248d770d15e29889401",
+    "animations/COMPAT_095.bin": "1792fdf9eb1fc616e26ce1d698d23949a43638ed644a42ef06dbc26864697b05",
+    "animations/COMPAT_096.bin": "bbc70f1afa69159002a9a3ad9859128a8e9ed9734fdef8379bf3a819c2edd3de",
+    "animations/COMPAT_097.bin": "5c617be67b151e891f8f85b1622d5c9568f55c9e34d1974443a22d621020c81b",
+    "animations/COMPAT_098.bin": "1a1e0b1e50e1e2a694d09f99c429ce01797498f59aa133da2bcb883817428497",
+    "animations/COMPAT_099.bin": "cab87f5c1cf42b5aa172c059cde48b5eb5c42a6dcbf557c031ea6c659b11dca2",
+    "animations/COMPAT_100.bin": "7550fda2270725c49290e14d76672e0823aeeb9a1cae5328aa37ee33e142af6c",
+    "animations/COMPAT_101.bin": "0da040bacf81827f0e297637c54fbf71c898d4d2328e46650d6de24b503191ea",
+    "animations/COMPAT_102.bin": "66a721eb9789e80a3403ab0b180c575afe725b8ff00e230f080f870b535e4b63",
+    "animations/COMPAT_103.bin": "bcfc027bf74c2430b912c76e7010690e46686a505150fb3601e26ae3be1e05a5",
+    "animations/COMPAT_104.bin": "70e99a52cbd7b24f32a99c8d6eaa85f34935454567bfbbbd199e51fe02076e74",
+    "animations/COMPAT_105.bin": "42b89a9ec5f7890ea368b35f5c6c2c1ba43b9f79f14eefc8c66a238dfaf53262",
+    "animations/COMPAT_106.bin": "fc93fc9c44fa05f6cdfd57e3c204bc6865ebb3b379f0e197ddeeb945311253bb",
+    "animations/COMPAT_107.bin": "1f76d2b340feb83c46b26e6a2527d781fb1bdce4541de303e58e6808c733c715",
+    "animations/COMPAT_108.bin": "5b02d7acc2021456434afc3944e6876d76538ebb34eb48bb327c4ba2ba2b9720",
+    "animations/COMPAT_109.bin": "26d9ff5dbb6a4f543be760fdeca74a33c651e5ad43bf9e9c20d7c8ce664d6965",
+    "animations/COMPAT_110.bin": "02c4c6b9e906c4a92bb5711b9ce01dc96168777cb4afecf8f8fd11e814c7d0b9",
+    "animations/COMPAT_111.bin": "342f7a217d75ebfe46bf33270b11aab7188f89e0d4398abcc3a3a4897f12ae86",
+    "animations/COMPAT_112.bin": "dca13df2d4e634f30324b8c96b9ec1435c46461a5fd8df0d3209b351299104a8",
+    "animations/COMPAT_113.bin": "612c82f38a7b008b8598ee621d30a8c73404f4372849dedc5f4bc109647c4842",
+    "animations/COMPAT_114.bin": "604954bedc7861c93ff4a6fbe6705b3d58632b647addbe4c039e6ed6c459f3c2",
+    "animations/COMPAT_115.bin": "da85b53baf62b339b8406bf4e52e904d8c47f9e797601b049e03f315ffe11f8e",
+    "animations/COMPAT_116.bin": "0d5f59348c6c7a0d65ec063b144934fc0dce17294123c3510e318ca33d707d6e",
+    "animations/COMPAT_117.bin": "64b031739dbd4398ce7cc5121d38ed9a64b970d3437a772993331220ef77c7b7",
+    "animations/COMPAT_118.bin": "8ce7323e6bdc38316fb9219b7149c327a44edcdbec9ba1fca53ddca9aa46a9f7",
+    "animations/COMPAT_119.bin": "03d4352338db1beea6ffb3a61f0d21785e1a5a2a5aa60966be770815839f09ab",
+    "animations/COMPAT_120.bin": "4644d99bccdb72e261e162cf3f44bbcb48b5393aa6aaa54448f3dff345fc6edb",
+    "animations/COMPAT_121.bin": "21156082aa2f45c1c186d04a4e3fdf21f4482b960f4ad1bf86acd92e265f2210",
+    "animations/COMPAT_122.bin": "b2225f7c875091ad6af38975a3d2c76ea56ffc2074def02e13d571ae4c0c51bb",
+    "animations/COMPAT_123.bin": "e326290a5c124e508ec2d0971b43d7abf75d877a2b673b0a9d2cb2f22b71bbd5",
+    "animations/COMPAT_124.bin": "4e092d9714e9406fb361fa4e9f5eeacb38f43e903d8293084e42a50e451c094d",
+    "animations/COMPAT_125.bin": "44b301d531ae9610dce6e4ac9930326f07396e538ee903d373903af6d04c1711",
+    "animations/COMPAT_126.bin": "07502f46487dfc57f4b5d69df853298cfe5d46bc77ef9d5c09d45c4e1cc60f7a",
+    "animations/COMPAT_127.bin": "68778729e616c1d7bd51e1a705c341f88e6400b709e48db8010b56be3d240f7b",
+    "animations/COMPAT_128.bin": "15baad25277273dc64d200af5e964be3fd0f4aec6c6c2bc8092abc098614ba1f",
+    "animations/COMPAT_129.bin": "32717dd9b5e107b76fcd401bdb5db63cfd63b0f0b8e49e1e83c83652bfff50ca",
+    "animations/COMPAT_130.bin": "a9d07240149e199fcf93c00d18480e1fa8967c62837a418352c61d90aa26829b",
+    "animations/COMPAT_131.bin": "9de95366ffc6d00ecea9519fd60452f520b00f311b0e9afccabbcc47693ec1e5",
+    "animations/COMPAT_132.bin": "531e7b2b4f978b5ab6f71bdc0e039ca46248a12bed1d2522e8e0092aacc9229a",
+    "animations/COMPAT_133.bin": "173402b6d94bf0e28f0b8ffca10d42d962cc9e11bb87bcb593d60899236bf662",
+    "animations/COMPAT_134.bin": "de4347a3ec8c28100548a0f9099ba776398d4ef536aaf43ec8625308460d7e6f",
+    "animations/COMPAT_135.bin": "a21bddb9668bd7eaf693c5a22513def9df23e18495c43cb3254f43d82708a00f",
+    "animations/COMPAT_136.bin": "0b4ac0d2b04cdd590a1cfb99d6683645244265db8597cf64e1b2361b7324ed33",
+    "animations/COMPAT_137.bin": "57dcc7fc7a8d1bc2cc9822e851ca7e78b7350f02056e27b0933bad9a96f0e162",
+    "animations/COMPAT_138.bin": "b580cf4643e572aeadaefe61aa6b89e7bbe1c06d75ada0c060ba34ac08ecab18",
+    "animations/COMPAT_139.bin": "179ebb76703358b0d8d57fd9466de9cb72f60afb9d743fb8aa8c1ff063cece51",
+    "animations/COMPAT_140.bin": "63b96d92ef2c866ead47cd184cd25e271dfc1569dee154a1b917b050c257478f",
+    "animations/COMPAT_141.bin": "b100c2d9588e37aaa01dd3cf1224a569377127c087ee62787c942b325f07ec8e",
+    "animations/COMPAT_142.bin": "de44ad3dcbecf7ad5fe0e56f6bbfb2a1c612e482bfcbdde838ae33dc444d5d13",
+    "animations/COMPAT_143.bin": "223d4022ad0531ff47df6554bd5f7c238f7d15f94c620b9bd295543d8228b240",
+    "animations/COMPAT_144.bin": "678dd1c3e2054ca0bb38dc72f5bbdd1158f3dc83cde62d841ab5d3142cd991d8",
+    "animations/COMPAT_145.bin": "71b00e3908c007a634157347623d5b80a6a760cc11aafb8e3f2ed4aa958857b0",
+    "animations/COMPAT_146.bin": "e1a28939cb27594de6c337e9a65f10ebe31abc6ee3bf8b1506001555822b37e8",
+    "animations/COMPAT_147.bin": "d3be162ba57d8a013a8633f9cf9ad008249a3c98683150738839c3dc7288ebde",
+    "animations/COMPAT_148.bin": "2e8ff65f2d99e623f74fef2d364b3d5d592b998903d0a35b8569436fef33d474",
+    "animations/COMPAT_149.bin": "52d04279f286bd72d56adfc64dc937549eecb8530168722a41b8a8544a9d8674",
+    "animations/COMPAT_150.bin": "cfbce393eedfe96e39be2ccab243493939d565cd90e1c5048a3e96a965ce76da",
+    "animations/COMPAT_151.bin": "524a0729c93d7853b2fa5653daddecd050e4b1a1b23da2951c775d5f49b6f12d",
+    "animations/COMPAT_152.bin": "85214a48b6d46e050b323be626ddeff892acf77e9f31f41e582c37e40161836c",
+    "animations/COMPAT_153.bin": "89304ea6ae5b5a2d52f2fcda011b005a8a91797974ac478a4030f436382e0a7a",
+    "animations/COMPAT_154.bin": "6b6277687a5b9f16651ebe79f731228f98c505e50dbc06cff1559c38a353e82f",
+    "animations/COMPAT_155.bin": "fb33a5191c57f26155c42cf61fd7764d1b32db64ae8b58393a88fb59a5f8e831",
+    "animations/CROUCH.bin": "504208cf5458bff55c57f82c125b0b0214e9b03a1ccc01df69067fc4287a9ae2",
+    "animations/CROUCH_DOWN.bin": "a6c9a4033d415f8a08e7c0ceea50237b86e5ebb4f7d47601b5d1b1328ffb4be4",
+    "animations/CROUCH_UP.bin": "538082816b616e44fb96d6f729bcc90660a26608e7ae5f59729bf6d2342134c0",
+    "animations/DAIR.bin": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61",
+    "animations/DASH.bin": "d18ff5b89b9581f3b76dcf3c111c7df2c2755841eada224520ad86f72c95a2ea",
+    "animations/DASH_ATTACK.bin": "2d1b0088680ed2b62e8654d69538eb39d012ac7311a9339e6b75cf23eadaeb08",
+    "animations/DIZZY.bin": "22dc301c15688422f40e4f62ddb545d7dd187edf802184d99c64ae3367b3f177",
+    "animations/DSMASH.bin": "6c7688353c915df5c99603014ad55cc6a7a12a02d6baf2c85f115538c7cb50e3",
+    "animations/DSP_AIR.bin": "54515de517fd185c76ddb77895f94686d69cac94ddbe2147131f3e700ec62232",
+    "animations/DSP_GROUND.bin": "d1ed4649cd2d89245969ef056b046403074fb39f668d1e3e94a6207e639bb58a",
+    "animations/DTILT.bin": "be351754a73b56c32ea539c3904a26330c2c810e3689c5910225db02c9edd3d1",
+    "animations/ENTRY.bin": "f4e5ba3e460b4d68b37463320b3c54b20b9022fbf6f1006a752ce6e0e9c141bd",
+    "animations/FAIR.bin": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955",
+    "animations/FALL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
+    "animations/FALL_SPECIAL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
+    "animations/FSMASH.bin": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24",
+    "animations/FTILT.bin": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63",
+    "animations/GRAB.bin": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16",
+    "animations/HURT.bin": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816",
+    "animations/IDLE.bin": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8",
+    "animations/JAB1.bin": "c58fb60777608c08c0f1004a809b65c790b01c5e3d826061106a72e5c339c1cd",
+    "animations/JAB2.bin": "f004e658d806ca2c03a390dc47dc117eed3aa50bc7f2b1f0cc5bebbf3cdbc18c",
+    "animations/JAB3.bin": "498d2abe555e71ea275788aefc07d70814aa5eec5e1364a679b462e7a6d0556a",
+    "animations/JUMP.bin": "aa3ace7f9752acb5f06c6845397f464f47b83919eceb2ee7738b09afc28cd55e",
+    "animations/JUMP_AERIAL.bin": "134641381dd7ea64e7e8a3a455db4bfe5daf6b24438db1fe0a7a97df43ba23ab",
+    "animations/JUMP_SQUAT.bin": "21d748b1577547aec39934f0c5e4b64ad1ce9bbbae8215ab6fbefe61db677362",
+    "animations/KICK_GROUND.bin": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c",
+    "animations/LAND.bin": "0acaa906a4f8f7aa1c46dc8868f51917abdfeb4ce6ec0351bb04b4be66c662c6",
+    "animations/LAND_SPECIAL.bin": "7e3fdc1c4fc5d03bb40ecb0157628504a53dab62de65911f179cae34b65888ef",
+    "animations/LOSE.bin": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85",
+    "animations/NAIR.bin": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c",
+    "animations/NSP_AIR.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
+    "animations/NSP_GROUND.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
+    "animations/RUN.bin": "6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523",
+    "animations/RUN_TURN.bin": "cb0067f45eb85fb5ef4c34372b851c68a9cc848784590b92ac9af1c75e2a34a2",
+    "animations/TAUNT.bin": "ccf04a508688132477ede303b89af1c49f6a6657467f2be15b973824dd2fec69",
+    "animations/THROW_B.bin": "05d5c1a51157108984e0497d5385d552738f95cbf417fae72b0757b747d3b77d",
+    "animations/THROW_F.bin": "9425fe299f956ed8d56bff7cd9df7e28bc922d3e5fe42ab919de8a24e1d4ca5a",
+    "animations/TURN.bin": "ee6cfd1277bc4770f67fe089e2445f38b94eaba2b43c6397a70b8090b50fa70e",
+    "animations/UAIR.bin": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02",
+    "animations/USMASH.bin": "88919b8e276e1d32db3652c7ee8c079722ffbc37502df489150a389010fbbd2c",
+    "animations/USP_AIR.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
+    "animations/USP_GROUND.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
+    "animations/UTILT.bin": "b78777982a5a7c04a0677b4e62b6ae51af0093f3ebbc8322fb71550075fcccd1",
+    "animations/VICTORY.bin": "070f36924ade9549b506928458fb455516aefc14014f2fe6664c3ae4ccf36b62",
+    "animations/WALK.bin": "d9d3b912a34e7883054a555825b67205e84ad5b81f7013c8bb99289e8f03b0d1"
+  },
+  "owned_clips": 48,
+  "original_source_files_verified": 31,
+  "compatibility_clips": 143,
+  "body_source_triangles": 292,
+  "static_body_triangles": 286,
+  "attached_source_triangles": 6,
+  "bomb": {
+    "schema": "bomberman-bomb-v1",
+    "bytes": 9504,
+    "sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+    "internal_head": "0040",
+    "external_head": "3FFFC",
+    "footer": "0040",
+    "triangle_count": 174,
+    "radius": 30,
+    "descriptor": 136,
+    "relocations": 20,
+    "native_layout_resource": "Link Main0xE1 @0x40",
+    "native_layout_sha256": "50ec86466ec53ba053710e34291b305849bb66843109e70e38b78485e9ee368b",
+    "config_files_entry": [
+      "bomb",
+      "0040",
+      "3FFFC"
+    ],
+    "rendering": "opaque vertex colors; single DObj identity; no external textures",
+    "pending": [
+      "compiled render pointer audit",
+      "visual prop review",
+      "live gameplay"
+    ]
+  },
+  "sprites": {
+    "schema": "bomberman-attached-sprites-v1",
+    "magic": 1112363856,
+    "internal_head": 20,
+    "external_head": 262140,
+    "bytes": 3592,
+    "texture_offset": 112,
+    "texture_dimensions": [
+      34,
+      34
+    ],
+    "texture_stride": 72,
+    "source_alpha_zero": 344,
+    "source_alpha_opaque": 812,
+    "records": [
+      {
+        "source_object": "Shape_IndexedFaceSet.009",
+        "descriptor_joint": 6,
+        "game_joint": 10,
+        "center_source": [
+          1.062241,
+          1.5473515,
+          0.009335
+        ],
+        "center_attachment": [
+          3.487120275641111,
+          0.06243807396843781,
+          -0.8827044641259576
+        ],
+        "dl": 2656,
+        "source_triangles": 2,
+        "source_corner_uvs": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "vertex_sha256": "162762dfdcbd72a3660d06a9afbd6bb2455c43f028ca25b9b81bfbbf132a2272"
+      },
+      {
+        "source_object": "Shape_IndexedFaceSet.006",
+        "descriptor_joint": 12,
+        "game_joint": 16,
+        "center_source": [
+          -1.08999,
+          1.5473515,
+          0.009335
+        ],
+        "center_attachment": [
+          3.2983782462037574,
+          0.08987672372036037,
+          0.8475463454197651
+        ],
+        "dl": 3000,
+        "source_triangles": 2,
+        "source_corner_uvs": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "vertex_sha256": "431e7e9a3235044157545c5c0de1ce0be267fe1a62be0c1d6c74955b8ee105b6"
+      },
+      {
+        "source_object": "Shape_IndexedFaceSet.016",
+        "descriptor_joint": 8,
+        "game_joint": 12,
+        "center_source": [
+          0.008669999999999997,
+          3.2632174999999997,
+          -0.699047
+        ],
+        "center_attachment": [
+          0.7369499999999998,
+          86.12348749999995,
+          -59.418994999999995
+        ],
+        "dl": 3344,
+        "source_triangles": 2,
+        "source_corner_uvs": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "vertex_sha256": "391994d68eb68ef79b148518074cc9c5232589499b39d7de1e5b53dc25035ccd"
+      }
+    ],
+    "archive_source_texture_sha256": "a95e0f284e8787ff9d1584e3729520c9bc6335cb62574d4da86ecf0fa52e447f",
+    "source_obj_sha256": "0c17a348c84bc1a5c4c615d53a558c3e75e0270267fe3e73aff2add91bffc3b4",
+    "profile_sha256": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
+    "resource_sha256": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+    "internal_fields": [
+      {
+        "field": 20,
+        "target": 2656
+      },
+      {
+        "field": 52,
+        "target": 3000
+      },
+      {
+        "field": 84,
+        "target": 3344
+      },
+      {
+        "field": 2804,
+        "target": 112
+      },
+      {
+        "field": 2836,
+        "target": 2560
+      },
+      {
+        "field": 3148,
+        "target": 112
+      },
+      {
+        "field": 3180,
+        "target": 2904
+      },
+      {
+        "field": 3492,
+        "target": 112
+      },
+      {
+        "field": 3524,
+        "target": 3248
+      }
+    ]
+  },
+  "main_chain_normalization": {
+    "old_head": 844,
+    "new_head": 1056,
+    "targets_preserved": true
+  },
+  "live_verified": false
+}

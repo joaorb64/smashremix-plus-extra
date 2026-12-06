@@ -720,6 +720,32 @@ may proceed in parallel while heavy programs take turns.
   and a five-gun96-tick/21-marker mechanics prototype are prepared, unrun.
   Native gun ownership/projectiles and functional model acceptance remain open.
 
+### Bomberman — Bomberman Hero (next requested character, December 6)
+
+- Use the exact user-supplied **Nintendo 64 Bomberman Hero** model ZIP. It
+  includes an original pose, a separated T-pose mesh (292 triangles), four small
+  body textures and sixteen face textures; no native rig or animation clips.
+- Keep animation minimalist and intentional, guided by Hero running, jumping,
+  bomb handling and reactions. Consider the supplied scared/large-eye face and
+  four spiral-eye frames for distress/dizzy/KO presentation. Preserve the actual
+  death-X face as a separate option rather than equating every expression.
+- **Neutral B:** bomb throw. **Down B:** place/drop a timed bomb. Kicking placed
+  bombs so they slide is a requested feasibility target. Bombs should look like
+  Bomberman's bombs, with a native fuse/explosion lifecycle.
+- **Up B:** Hero's Bomber Jet, the paired rocket apparatus on his back.
+- **A attacks:** straightforward punches and kicks. Work through base, animation,
+  specials and polish passes, with source/packed previews and a manual candidate.
+- Current pass: the supplied mesh is fitted to an editable native short-biped
+  rig, with 48 authored Actions (45 bound, three grab/throw studies), punch/kick
+  normals, bomb throw/place/kick with timed explosions, and finite Bomber Jet
+  recovery. Source textures include distress and four-phase spiral eyes.
+  Hero source research guides restrained motion and walk/fast-run cadence;
+  these are authored animations, not retargeted Hero curves. The remaining143
+  status motions are fitted native compatibility placeholders. Distinct
+  costumes and authentic voice remain later presentation work. See
+  [validation and manual gameplay gates](docs/bomberman-validation.md) and
+  [animation references](docs/bomberman-animation-research.md).
+
 ## How to work this list
 
 When the user adds a character, record their ideas faithfully and start with

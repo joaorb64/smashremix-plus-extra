@@ -1,0 +1,399 @@
+{
+  "status": "Original user-supplied files retained byte for byte",
+  "game": "Bomberman Hero",
+  "platform": "Nintendo 64",
+  "user_supplied_archive": "C:\\Users\\jack\\.codex\\codex-remote-attachments\\01a24c1c-71ed-7e71-ac65-9f6dc54659e6\\904ED03B-E64C-4AED-90E6-002B6F4C298D\\1-Nintendo-64-Bomberman-Hero-Characters-Bomberman.zip",
+  "archive_sha256": "9f18b609d8f21ecb574983c76b9a89d2fd44b9f54a26142388403ddaf21ce308",
+  "archive_bytes": 33883,
+  "author_or_ripper": "The archive has no author statement. The primary asset page credits uploader senjen and contributor RedBomber546.",
+  "extraction": "Standard ZIP member reads; SHA-256 against installed source copies",
+  "contents": [
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Balls.png",
+      "bytes": 871,
+      "sha256": "a95e0f284e8787ff9d1584e3729520c9bc6335cb62574d4da86ecf0fa52e447f",
+      "source_copy_matches": true,
+      "dimensions": [
+        34,
+        34
+      ],
+      "alpha_counts": {
+        "0": 344,
+        "255": 812
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Bomberman (Hero 64).mtl",
+      "bytes": 845,
+      "sha256": "00540f64e90b54717aaaaa722b9fdfd7ab9eda455d0b7f5309073c51a3a126e7",
+      "source_copy_matches": true
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Bomberman (Hero 64).obj",
+      "bytes": 15330,
+      "sha256": "cb01a660c3a816cda326bc38467a3d34aa52a6a5622b15b2488bf9f21679cb33",
+      "source_copy_matches": true
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Bomberman (T-Pose).mtl",
+      "bytes": 716,
+      "sha256": "267bfd0196e0ff5ef2466becf9809760aca2ebb90d01ad05dff618901fb6d23b",
+      "source_copy_matches": true
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Bomberman (T-Pose).obj",
+      "bytes": 24883,
+      "sha256": "0c17a348c84bc1a5c4c615d53a558c3e75e0270267fe3e73aff2add91bffc3b4",
+      "source_copy_matches": true
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Buckle.png",
+      "bytes": 179,
+      "sha256": "37b5cbc5a6344a86354d369806c3e92dcffa3fd793b48d754b01f5f0cf8f2fec",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        19
+      ],
+      "alpha_counts": {
+        "255": 304
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Face.png",
+      "bytes": 352,
+      "sha256": "9be19760860143210cb7963db826fb32bd8ac865d0ff7081f15c8657dd04db80",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Damaged eyes closed.png",
+      "bytes": 353,
+      "sha256": "1c3e2da2a347e05d4fa21c06363aae86580e7374c1951312668e2eafd92365c4",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Death.png",
+      "bytes": 406,
+      "sha256": "7c9a6109bf1d5a81a2688a34045cb21ea345a3550d6e5d6a7df17dd13e41a8f2",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Eyes closed.png",
+      "bytes": 350,
+      "sha256": "87e9db658e8f73b5f36bf2bc20a21b4562a4507de1dc904a1f615458b244e558",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Half happy.png",
+      "bytes": 379,
+      "sha256": "2e4bba069da3494cd594f4bc755c11cb2a94c96ca54efd29736403bc8114814e",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Half serious.png",
+      "bytes": 393,
+      "sha256": "b9c8ef4c40fea2977aaa23b0201e43ae8bf613c41f5ef8ba2cbf0fb69e3066cf",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Half upset.png",
+      "bytes": 361,
+      "sha256": "b190f2f404adee27b07ae859e5d2180bb696e9663e9d84b53dc962d3f86049fb",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Happy.png",
+      "bytes": 379,
+      "sha256": "5c22ea660057f72dc81ba80a24bee5de30bc7349caaea7908a5d0c14f9b2c716",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/knocked1.png",
+      "bytes": 584,
+      "sha256": "5b7ade7e86aec1b9279d87118f7ca76d621a15cbd7242579a60a9052867c0f28",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Knocked2.png",
+      "bytes": 547,
+      "sha256": "752fc3b6c4b9499d0efeca240274bd52b58da88099039037b2e77ecc69ee9d08",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Knocked3.png",
+      "bytes": 581,
+      "sha256": "de2d193dc970d76b543aebb3f17868b0dbabc084c6e2a309c75cf4415189246c",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Knocked4.png",
+      "bytes": 577,
+      "sha256": "2d910d8813064ac5fc284420ddfca15a8d67ad7c6104eb67eb5ff3272a29c460",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Pain.png",
+      "bytes": 428,
+      "sha256": "742157b1013318ff6aa8ad3c22b4536e93296fc6e138c49767dbac9824d50921",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Scared.png",
+      "bytes": 400,
+      "sha256": "c623ac7f10cd55ec2e4ddf280e5d68904f7c2f2363970ba08ddfe377a266a7d1",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/serious.png",
+      "bytes": 372,
+      "sha256": "a1c0b9c758112a8dc6674fb083923a6e614604bda8b8367009ea21dffa1643d2",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Faces/Upset.png",
+      "bytes": 348,
+      "sha256": "d68cf22579b230fd8b0a8af0ef2a839a2f9cd6c4b488495f53c54ff137654964",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Shocked/Balls.png",
+      "bytes": 994,
+      "sha256": "31930408b797d09aa8b9335f9c7ab11f39b2d40dc746685583e11fd6a99abb87",
+      "source_copy_matches": true,
+      "dimensions": [
+        34,
+        34
+      ],
+      "alpha_counts": {
+        "0": 344,
+        "255": 812
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Shocked/Buckle.png",
+      "bytes": 130,
+      "sha256": "f961d3fcadfe76d4fb205337a28e4964c977577f4ff58fd2e62f4aa2645de7bd",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        19
+      ],
+      "alpha_counts": {
+        "255": 304
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Shocked/Pain.png",
+      "bytes": 416,
+      "sha256": "f78b49934c8abab1c861ee589bb7baa80fbed9d4f376b9aef3e2c015dc802fc8",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Shocked/Shoes.png",
+      "bytes": 588,
+      "sha256": "05e90cd1671b457e989d1ec2c872767e5136c9a33852b1eb2d9f006003018e0d",
+      "source_copy_matches": true,
+      "dimensions": [
+        32,
+        32
+      ],
+      "alpha_counts": {
+        "255": 1024
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Shoes.png",
+      "bytes": 508,
+      "sha256": "c805b0a026603812539793e584c3345ef95cbb8f532a8d04a9583681b7e9cfa1",
+      "source_copy_matches": true,
+      "dimensions": [
+        32,
+        32
+      ],
+      "alpha_counts": {
+        "255": 1024
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Stone/Balls.png",
+      "bytes": 917,
+      "sha256": "a888be4c5985c300a43d5e80b8c4b5f1b39432b8388d879dbcd0a89b79a58929",
+      "source_copy_matches": true,
+      "dimensions": [
+        34,
+        34
+      ],
+      "alpha_counts": {
+        "0": 344,
+        "255": 812
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Stone/Buckle.png",
+      "bytes": 328,
+      "sha256": "d0134e19981224c4dcd5563c94dd3b8a4529aba68800a3b080c280627f60f3f3",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        19
+      ],
+      "alpha_counts": {
+        "255": 304
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Stone/Pain.png",
+      "bytes": 665,
+      "sha256": "5c0106df6683c1e7c3cf7237aec18fb2c5e049df7c13ccdd165191acccf1c50a",
+      "source_copy_matches": true,
+      "dimensions": [
+        16,
+        32
+      ],
+      "alpha_counts": {
+        "255": 512
+      }
+    },
+    {
+      "path": "Nintendo 64 - Bomberman Hero - Characters - Bomberman/Bomberman (Hero 64)/Stone/Shoes.png",
+      "bytes": 805,
+      "sha256": "ada4fc2dfcc41f2fc5a344e0c341690dc05fd5eaec121b717abb0df5e61ceb4a",
+      "source_copy_matches": true,
+      "dimensions": [
+        32,
+        32
+      ],
+      "alpha_counts": {
+        "255": 1024
+      }
+    }
+  ],
+  "source_asset_page": "https://models.spriters-resource.com/nintendo_64/bombhero/asset/290392/",
+  "site_uploaded_by": "senjen",
+  "site_contributors": [
+    "RedBomber546"
+  ],
+  "site_submitted": "2014-04-16",
+  "site_identity_evidence": "Primary page lists the same31 archive filenames and33.09KiB size; site ZIP not acquired for hashcomparison",
+  "archive_readme_or_author_statement": null,
+  "asset_page": "https://models.spriters-resource.com/nintendo_64/bombhero/asset/290392/"
+}

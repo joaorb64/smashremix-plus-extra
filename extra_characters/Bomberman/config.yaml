@@ -1,0 +1,16 @@
+offsets:
+  main: ['0420', '0000']
+  character: [0008, 3FFFC]
+definitions: {base_character: MARIO, select_pose: 4, variant_type: NA}
+name: Bomberman
+num_costumes: 5
+results: {name: BOMBERMAN, name_scale: 0.7, name_x: 25, wins_x: 174}
+files:
+- [bomb, '0040', 3FFFC]
+- [sprites, '0014', 3FFFC]
+- '0x129'
+- '0x0'
+shield_pose: [04AC, 3FFFC]
+tag_team_preloads: [bomb, sprites, '0x129']
+attributes: {death_fgm: 02B7, death_fgm_2: 02B7, star_ko_fgm: 02B7, damaged_fgm: 02B7,
+  attack_sfx_1: 02B7, attack_sfx_2: 02B7, attack_sfx_3: 02B7, heavy_lift_fgm: 02B7}
