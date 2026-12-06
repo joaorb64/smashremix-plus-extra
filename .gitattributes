@@ -1673,3 +1673,25 @@ scripts/subzero/probe_native_display_v6.py text eol=lf
 docs/subzero-native-material-context-20261206.md text eol=lf
 
 docs/native-ninja-material-validation-20261206.md -text
+
+scripts/zangief/ground_drive38_data_v1.py text eol=lf
+scripts/zangief/ground_drive38_data_v2.py text eol=lf
+scripts/zangief/ground_drive38_scene_v1.py text eol=lf
+scripts/zangief/ground_drive38_scene_v2.py text eol=lf
+scripts/zangief/author_ground_drive38_v1.py text eol=lf
+scripts/zangief/author_ground_drive38_v2.py text eol=lf
+scripts/zangief/audit_ground_drive38_prefix18_v1.py text eol=lf
+scripts/zangief/audit_ground_drive38_prefix18_v2.py text eol=lf
+scripts/zangief/render_ground_drive38_source_prefix_v1.py text eol=lf
+scripts/zangief/render_ground_drive38_source_prefix_v2.py text eol=lf
+scripts/zangief/render_ground_drive38_packed_prefix_v1.py text eol=lf
+scripts/zangief/render_ground_drive38_packed_prefix_v2.py text eol=lf
+scripts/zangief/encode_ground_drive38_prefix_v1.py text eol=lf
+scripts/zangief/encode_ground_drive38_prefix_v2.py text eol=lf
+scripts/zangief/probe_drive38_reach_failure_v1.py text eol=lf
+scripts/zangief/ground_clearance_visual_data_v1.py text eol=lf
+scripts/zangief/encode_ground_clearance_saved35_v1.py text eol=lf
+scripts/zangief/render_ground_clearance_saved35_source_v1.py text eol=lf
+scripts/zangief/render_ground_clearance_saved35_packed_v1.py text eol=lf
+docs/zangief-saved35-ground-visuals-v1.md text eol=lf
+docs/zangief-ground-drive-phase-v2.md text eol=lf

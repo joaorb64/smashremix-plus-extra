@@ -1,3 +1,19 @@
+## December6 Zangief source/visual checkpoint
+
+Saved35 complete28 movies/56 boards pass structural preservation but fail
+Run/Dash/Brake acting review0a3d61ef. Source35/43 remain uninstalled.
+The source38 V1 author fails after Dash at Run3. Actual unchanged solver
+witness17cdc5e5 reproduces0.02816894m extra lowering against0.02109428m cap,
+with all35 Actions/assets/43RAW unchanged and no save/native execution.
+A named V2 source recipe phases the SAME .12 maximum Run pelvis dip with
+sin(tau*phase)^2 instead of a one-hump envelope. Finite clips and every
+numeric/solver/physics/clock/art bound remain unchanged. All audit/raster/
+renderer ASTs are exact after own import/schema names. Readiness65ae5f36
+is prepared; actual source38V2 author currently runs. No source/native/full
+geometry/visual/install acceptance is inferred. Old V1 source/helpers and
+all old-foot-reference evidence remain intact. Two workers remain active
+on SubZero appearance and Godzilla topology; root owns Z/R/Bom/M studies.
+
 ## December6 queue checkpoint — source audit completed, acting refinements
 
 Mundo complete144 discovery run finished1494.633s:71 actual source checks pass,
