@@ -1,3 +1,30 @@
+## December6 Rodman complete numeric / native-study checkpoint
+
+Rodman source33 neckV2 actual author9b7eb4b8/source96d9f594 passes55.3s;
+selected20/220/9 prefix7ad61882 passes20.7s. All80 contact images render and
+four complete boards are personally reviewed. Photographic body/art/head/
+limbs/boots remain present; side headings are compared accordingly. Crouch
+is lower/readable, while flared elbows and quiet DTilt weight remain open.
+The FULL840 source/packed audit01863330 passes59.1s with9240hurt/6720shoulder/
+16active-hand/9joins, TOTALmax1.5247351 and all original numerical bounds.
+Root32e5beee accepts complete213x4 source/packed movies/16 timedGIFs next,
+not acting/native1690/75 install/GPU. Canonical63 is exact. Ten frozen V1/V2
+proposal helpers are now byte-exact mirrored into scripts/rodman for Git;
+actual jobs/proof paths keep their original immutable artifact subjects.
+New full840 auditor changes sample domain/counts only; all nonmain numeric
+function ASTs stay exact. Full renderer retains original raster/camera math.
+
+Zangief actual8x27 capped-up/independent-knee-plane study completes50.8s,
+all original feet/other-local/solver/43/source38 protected. Not every anchor
+has a tested floor-2 candidate; no repair/source41/save/full/native/visual
+claim. Worker2 continues a distinct less-deep source-dip hypothesis after Cu
+handoff. Achilles full resource-cycle driver is checkpointed while its
+actual2704-update job runs; its partial rows are not acceptance. The actual
+bounded predecessor97dbfa27/root4ef823b5 covers local resource playback only,
+not world/cache/Size/File/Wait or GPU. Current source/movie authority remains
+separate from old installed86. Sub video V7 and Cu transitive-context V7
+preparations are handed to root, native positives still pending.
+
 ## December6 Godzilla native topology checkpoint
 
 Native old-guard V2 executes two actual ctor/loader cases: absent game9 NULL

@@ -1,0 +1,52 @@
+# Zangief source38: whole-shin clearance study
+
+The real saved38 author passes with the original reach cap. Its18-contact
+prefix completes18 rows/198 hurt checks/six joins but fails eight whole-body
+floor rows. All other reported TOTAL/motion/rigid/codec/stance checks pass.
+The lowest points belong to shin17/22, while foot-owner-only soles remain
+above the original lower bound. Run5 packed Y=-15.730263 and TOTAL1.413925
+already imply that the corresponding source Y is at most-14.316338 world;
+codec quantization alone cannot explain the penetration.
+
+The current actual prefix SHA is `3cc9c7a51d47763a030ca2ec256f05e3e72a4212b50270829488c6e3ad559f49`.
+The preserved packed-owner report still names an older2184a22c serialization.
+All eight slot/tick/floor values match the current receipt. The new witness
+pins both files, records that hash discrepancy, and must reproduce all eight
+current TOTAL/floor values from the saved scene and original packets. Its
+`minimum_floor_native` label is world-space in that report; Size1.05 was
+already applied once. It must not be multiplied again.
+
+`probe_drive38_shin_clearance_v1.py` is a bounded read-only study. It identifies
+the actual object/vertex/owner and separates source skin, source rigid float,
+rounded VTX and decoded packet errors for all4093 faces/12279 corners. It
+retains the six original Float32 half-cells and full boot regions, not merely
+foot bones or a guessed material subset.
+
+At the eight actual failed poses it tests216 finite candidates: upward
+fractions0/.01/.02 of his measured leg, with each knee plane independently
+-0.30/0/+0.30 radians. Upward travel is capped by all of the original visual
+dip, current Idle-height gap, exact both-leg reach minus the original reserve,
+and0.02 leg. No height/scale/solver threshold changes. The positive0.5-world
+packing reserve is reported in correctly converted source units; the original
+audit floor remains-2 world.
+
+Every trial starts with the existing exact26-channel/basis/world restoration
+and must retain every other local basis bit, both actual quarter-pose whole
+feet within2e-5, the original fixed lengths/solver epsilons and rigid.003.
+The zero trial must reproduce the saved quarter pose before candidate credit.
+Guides derive from that saved pose's actual thigh/shin axes and knee plane,
+then use the unchanged original solver; fractional poses are not replaced by
+an idealized integer recipe. Pelvis visual translation is body1/game5 only.
+Root0/game4, TopN/TransN, physics, stride, arm/torso drive, clocks, art, old35
+Actions and all source38/30 packet/current43 bytes remain unchanged.
+
+No Action, packet or scene is saved. Best finite floors are diagnostic, not a
+five-pose lookup or chosen repair. Even an all-eight source feasibility result
+needs a smooth geometry-derived integer rule, matched packet reexports,
+full319 and original1347 checks, joins/hurt/stance/codec bounds and complete
+source/packed visual review. Old35's poor acting remains held. No source41,
+native, install or gameplay claim follows.
+
+Root's exact300-second sole-helper command is in
+`artifacts/zangief/drive38-shin-clearance-preparation-v1/readiness.json`.
+Expected work is roughly60–180 seconds; no worker Blender/native/export job ran.
