@@ -1,3 +1,43 @@
+## December6 resumed queue — second live checkpoint
+
+Root now owns Scorpion's source-generated spear correction; worker1 has
+refilled into Zangief and worker2 owns Mundo. This continues the resumed queue;
+no worker or heavy process was duplicated. User emulator sessions11308/12884
+and saves remain untouched.
+
+Scorpion's old scale0/weight80/base0 spear reaches native collision but computes
+zero knockback, suppressing native damage status. The one-field scale100
+candidate preserves all179 other physical files of181, all61 source Actions,
+58 native clips, model/pixels/voice/timings/range/radius. Isolated trial48ace096
+compiled at ID4D. Real centered and natural contacts now apply5 damage, native
+hurt/hitstun, six genuine native hitlag updates and the compiled drag stores
+(vx-95, boundedvy-40). A distant miss causes no damage/pull. Root review1e2f299c
+uses V8 actual store provenance; V7 negative velocity alone is explicitly not
+accepted as pull proof. Corrected181 source-repeat/install/public197 remain
+pending; the appearance defect is still open, with no speculative mesh patch.
+
+The shared File fixture now derives its fighter count from the matching compiled
+12-byte segment table, replacing a literal125 that corrupted scoped98 setup.
+Five metadata controls pass. A private spear double-FPU mixin supports the newly
+reached native damage math; seven controls and actual damage/drag pass. It does
+not change tests/blitz_mips.py or any other worker's frozen CPU context.
+
+Mundo's actual unbound entry lifecycle passes242 regular plus4 terminal rows,
+6150 typed roles,240 updates and five ownership controls. Full eight source/
+packed entrance movies are reviewed. Blender source61/model/all60 export passes;
+RAW JSON transport V2 preserves original CRLF subject hashes after V1 refused.
+Complete269 stage/root reviewcd2254a9 and six original menu corruption controls
+pass. First reversible269 install now passes38.5s with full265 RAW backup;
+canonical repeat/fresh compiled resources/public144 remain pending.
+
+Zangief saved35 full1347/14817 hurt/14 joins/four loops passes with zero
+violations; root reviewea1ac1ec preserves current43, original30Actions and23
+protected exports. Fresh same-probe current-context native short passes73.4s:
+four stale controls,12 constructors,two jab routes,one stock hit. Deterministic
+result152389c1 equals historical bytes, but fresh job/root94ee1a4e records actual
+current dc3 CPU execution. Full304/contact and complete342-frame source/packed
+front/side movies are next. No fresh GPU/world/hardware acceptance is inferred.
+
 ## USER RESUME - December 6, 2026
 
 The user explicitly resumed the rolling two-worker character queue after a

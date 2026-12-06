@@ -35,9 +35,10 @@ appearance review, the later native CSS hardening report and Bomberman's
 December6 manual-candidate report. Source/animation research on all four giants
 has started; they should not be labeled unstarted, nor called playable yet.
 
-The user explicitly resumed the rolling queue on December6. The first two
-workers own Scorpion and Sub-Zero structural appearance fixes. The coordinator
-handles shared support, heavy execution, matched-package review and commits.
+The user explicitly resumed the rolling queue on December6. The initial workers investigated Scorpion and Sub-Zero structural appearance.
+Worker1 has since refilled into Zangief; worker2 owns Mundo. The coordinator
+owns the confirmed Scorpion spear correction, shared support, heavy execution,
+matched-package review and commits.
 Completed slots refill from existing priorities and unfinished character passes.
 Tentative Boris/Gengar moves stay tentative rather than silently replacing
 accepted gameplay. Both user emulator sessions are preserved.

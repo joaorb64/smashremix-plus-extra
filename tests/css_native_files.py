@@ -28,6 +28,22 @@ def compiled_file_table(rom):
     return SSBtbl.fromROM(image, pos=start, num=count)
 
 
+def compiled_fighter_count(labels):
+    """Read the matching compiled roster extent; every sizing row is 3 words."""
+    try:
+        begin=labels['Character.SEGMENT_SIZE_TABLE']
+        end=labels['Character.SEGMENT_SIZE_TABLE_END']
+    except KeyError as error:
+        raise ValueError('Matching compiled roster metadata is required') from error
+    if not (isinstance(begin,int) and isinstance(end,int) and
+            0x80000000<=begin<end<=0x80800000):
+        raise ValueError('Invalid compiled roster sizing extent')
+    count,remainder=divmod(end-begin,12)
+    if remainder or not 0<count<0x100:
+        raise ValueError('Invalid compiled roster sizing rows')
+    return count
+
+
 class NativePreviewFiles:
     def __init__(self,rom,labels,screen=0x10):
         self.rom,self.labels=rom,labels
@@ -42,7 +58,8 @@ class NativePreviewFiles:
         q.map(0x80400000,rom.block(0x80400000,labels['custom_heap']-0x80400000))
         q.write(0x800A4AD0,screen,1)
         q.write(labels['VsRemixMenu.vs_mode_flag'],0)
-        for fighter in range(125):
+        self.fighter_count=compiled_fighter_count(labels)
+        for fighter in range(self.fighter_count):
             data=q.read(0x80116E10+fighter*4)
             for field in(0x28,0x2C,0x30,0x34,0x3C,0x40,0x44,0x48):
                 cell=q.read(data+field)

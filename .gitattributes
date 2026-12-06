@@ -1535,3 +1535,7 @@ scripts/build-bomberman.ps1 text eol=lf
 tests/test_bomberman* text eol=lf
 docs/bomberman* text eol=lf
 scripts/bomberman/**/*.asm -text
+
+tests/css_native_files.py text eol=lf
+
+tests/css_native_file_metadata_controls.py text eol=lf
