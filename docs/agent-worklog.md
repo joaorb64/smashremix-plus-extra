@@ -1,3 +1,33 @@
+## December6 Bomberman/Mises matched-source studies
+
+Mises source-chord prefix actually completes28.1s/23 quarters: all520 integer
+endpoints, original31,928B/20-clock and two exact Idle joins remain intact.
+Surface gap is0 at both former right-shin failures; two local rotation codec
+errors0.00438268/0.00455550 remain negative at0.5/9.5 under unchanged guards.
+No scene/packet saved, native/full81/install approval. Full result is
+artifacts/mises/ground-motion-RUN-source-chord-prefix-v1/RUN-source-chord-prefix.json.
+Do not rerun this known-negative trial or union its prefix into a full pass.
+
+Bomberman grab proposal preserves original253 physical inputs/48 source takes
+and distinguishes native24 ordinary versus25 grab/heavy28 resources. V2 actual
+failure15.7s is a transitive unused PIL import in Blender; no dependency install.
+V3's canonical no-external-chain pair reader exactly matches existing host
+loader bytes/all relocation maps/args/orders; all V2 author functions unchanged.
+V3 actual58.8s reexports original48 twice, then fails an all-scene glove query
+because original low-detail/electric copies also exist. Named V4 selects only
+original .009 in Costume0 and records all candidate object identities, retaining
+all old48/rig/assets/geometry/serializer guards. ReadinessV5 dba2840d,52helpers/
+277inputs; actual author is running. No source53 or public/native positive is
+claimed. Docs and frozen prior attempts are checkpointed as studies, not installs.
+
+Zangief source38V2 actual author/readback passes47.4s, capunchanged; source
+1f7206f7/authorc1986d6f. Its actual18-contact/198hurt/6join prefix156s fails8
+floor rows: stance shins17/22 descend below floor(-15.73/-13.64 Run), while
+feet and all other geometric/codec checks pass. Owner diagnostic is retained;
+no source38 adoption/movie/native/install approval. Worker2 now owns the bounded
+source knee/clearance follow-up; worker1 owns SubZero native materials. Root
+owns handed-off Godzilla/Rodman/Bom/M sets and runs their prepared jobs serially.
+
 ## December6 Zangief source/visual checkpoint
 
 Saved35 complete28 movies/56 boards pass structural preservation but fail

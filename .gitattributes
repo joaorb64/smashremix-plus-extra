@@ -1695,3 +1695,16 @@ scripts/zangief/render_ground_clearance_saved35_source_v1.py text eol=lf
 scripts/zangief/render_ground_clearance_saved35_packed_v1.py text eol=lf
 docs/zangief-saved35-ground-visuals-v1.md text eol=lf
 docs/zangief-ground-drive-phase-v2.md text eol=lf
+
+scripts/bomberman/grab_data.py text eol=lf
+scripts/bomberman/author_grabs_v1.py text eol=lf
+scripts/bomberman/author_grabs_v2.py text eol=lf
+scripts/bomberman/author_grabs_v3.py text eol=lf
+scripts/bomberman/author_grabs_v4.py text eol=lf
+scripts/bomberman/grab_author_pair_v1.py text eol=lf
+scripts/bomberman/stage_grabs_v1.py text eol=lf
+scripts/bomberman/stage_grabs_v2.py text eol=lf
+scripts/bomberman/verify_grab_proposal_v1.py text eol=lf
+docs/bomberman-grabs-proposal-20261206.md text eol=lf
+scripts/mises/probe_RUN_source_chords_v1.py text eol=lf
+docs/mises-RUN-source-chord-prefix-v1.md text eol=lf
