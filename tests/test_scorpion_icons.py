@@ -7,6 +7,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.verify_specials import verify,logical_bytes
+from scripts.scorpion.spear_damage_contract import corrected_manifest
 from scripts.scorpion.icon_contract import baseline_subject,validate_proof,validate_image,BASELINE_MANIFEST,ADDITIONS,PNG_SHA
 
 
@@ -58,7 +59,8 @@ class ScorpionIconSourceTests(unittest.TestCase):
         variant=self.package/'stock_icon_1.png'
         try:
             variant.write_bytes((self.package/'stock_icon_0.png').read_bytes())
-            with self.assertRaisesRegex(ValueError,'Undeclared stock costume variants'):verify(self.package)
+            expected='Spear correction changed protected qualified input' if corrected_manifest(json.loads((self.package/'source-manifest.json').read_text())) else 'Undeclared stock costume variants'
+            with self.assertRaisesRegex(ValueError,expected):verify(self.package)
         finally:variant.unlink()
 
     def test_rehashed_old_portrait_model_scene_config_voice_and_runtime_protected(self):

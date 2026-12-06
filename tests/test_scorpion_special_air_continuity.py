@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from scripts.scorpion.source_contract import PACKAGE,sha,content_sha
 from scripts.scorpion.verify_specials import verify,logical_bytes
+from scripts.scorpion.spear_damage_contract import real_predecessor
 from scripts.scorpion.special_air_data import SPECIAL_AIR
 from scripts.scorpion.special_air_contract import (SCHEMA,REVIEWED_BLEND,PROOF_FILE,
     NATIVE_SHA,OVERLAYS,ADDITIONS,baseline_subject,historical_raw_reader,validate_proof)
@@ -67,7 +68,7 @@ class ScorpionSpecialAirContinuityTests(unittest.TestCase):
                 if manifest.get('own_taunt')and name=='main.asm':
                     from scripts.scorpion.taunt_contract import previous_bytes
                     actual=hashlib.sha256(previous_bytes(self.package,name)).hexdigest()
-                else:actual=sha(self.package/name)
+                else:actual=sha(real_predecessor(self.package)/name)
                 self.assertEqual(actual,h,name)
         for slot in SPECIAL_AIR:
             self.assertEqual(sha(self.package/'animations'/f'{slot}.bin'),NATIVE_SHA[slot]);self.assertEqual(old(f'animations/{slot}.bin'),prior['animations'][slot]['sha256']);self.assertNotEqual(NATIVE_SHA[slot],prior['animations'][slot]['sha256'])
@@ -79,7 +80,7 @@ class ScorpionSpecialAirContinuityTests(unittest.TestCase):
             with self.subTest(slot=slot):
                 try:
                     damaged=bytearray(before);damaged[-1]^=1;path.write_bytes(damaged);self.rehash(name)
-                    with self.assertRaisesRegex(ValueError,'current continuity native|Taunt layer changed protected qualified input|Menu changed protected qualified input|Portrait changed protected qualified input|Icons changed protected qualified input|Entry changed protected qualified input'):historical_raw_reader(self.package)
+                    with self.assertRaisesRegex(ValueError,'Spear correction changed protected qualified input|current continuity native|Taunt layer changed protected qualified input|Menu changed protected qualified input|Portrait changed protected qualified input|Icons changed protected qualified input|Entry changed protected qualified input'):historical_raw_reader(self.package)
                     path.unlink()
                     with self.assertRaises((ValueError,FileNotFoundError)):verify(self.package)
                 finally:path.write_bytes(before);(self.package/'source-manifest.json').write_bytes(ledger)

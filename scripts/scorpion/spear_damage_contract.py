@@ -101,7 +101,7 @@ def historical_scope(label):
             if not corrected_manifest(current):return function(package,*args,**kwargs)
             supplied=args[0]if args and isinstance(args[0],dict)else kwargs.get('manifest')
             if supplied is not None and supplied!=current:
-                raise ValueError('Supplied '+label+' subject differs from actual current manifest')
+                raise ValueError('Supplied '+label+' subject differs from actual current manifest (protected qualified input)')
             old=real_predecessor(package);prior=_read(old)
             if args and isinstance(args[0],dict):args=(prior,*args[1:])
             elif 'manifest'in kwargs:kwargs=dict(kwargs,manifest=prior)

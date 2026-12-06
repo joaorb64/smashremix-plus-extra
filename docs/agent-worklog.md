@@ -1,3 +1,79 @@
+## Latest execution correction - December6
+
+Mundo public144 attempt at builds/20261206-222314-347790 stopped after two
+source cases (one error) before append/assembly/native tests. Old air source
+selector expected menu59 scene instead of actual61. A narrow guarded branch
+now selects arrival SOURCE after the full current269 outer guard; historical
+proof/fingerprints/numerical checks and269 package bytes are unchanged.
+The COMPLETE144 source audit now runs WITHOUT fail-fast via existing helper,
+original3600 source cap, at artifacts/drmundo/root-all144-source-audit-20261206-v1
+(launcher15828). Its73 native discovery skips never count as executed native.
+Public job8200 is finished FAILED; no ROM/public/latest promotion occurred.
+Actual heavy owner file is authoritative. Next fix any actual audit gaps, then
+rerun the strict public wrapper only after free lease; retained process/budget
+and compiled/native/parent-exit qualification remain mandatory.
+
+Scorpion's four targeted regression methods now PASS151.9s after the complete
+178 diagnostic exposed only current-layer wording/old projectile subject gaps.
+Full current85 and actual112 still need final qualification. Sub native-light
+V6 PASS/root7401b147 is genuine CPU evidence only. Z complete28 movies reviewed;
+Run/Dash/Brake acting fails, so worker1 owns new source variants, worker2 owns
+Rodman crouch/DTilt refinement. Neither old Z35 nor Rodman29 is staging-approved.
+
+## December6 rolling continuation — native lighting and critical acting review
+
+Checkpoints: a6b9e05c dynamic compiled File-count fixture;2a9e39ed matched181
+Scorpion spear correction;9ae9389f matched269 Mundo entrance/canonical repeat.
+Two workers remain active: worker1 now refines Zangief Run/Dash/Brake after full
+critical review; worker2 refines Rodman crouch/DTilt after a critical source29
+review. Root owns shared sources, heavy jobs, commits and pending qualifications.
+
+Zangief all four342-frame producers pass, as does55s encoding:28 GIFs,56 whole
+RAW/actual-decoded boards,1,368 RAW samples and1,352 actual decoded frames.
+Worker review0a3d61ef personally inspected all56 boards/all28 timelines.
+Structure/art/limbs/source-packed fidelity pass, but Run/Dash/Brake acting FAIL:
+upright quiet torso/low straight arms/tiny stride; Dash/Brake lack readable
+drive/bracing. Walks/Turn remain first-pass placeholders. Whole-seven staging
+approval is FALSE; canonical43 unchanged. New acting variants preserve all35
+historical Actions/old foot-reference audit. The old exact-foot-reference is a
+clearance-study subject, not an immutable future gait: explicitly versioned new
+foot trajectories are authorized for acting, with original source-native2,
+contact/floor/join bounds, clocks/markers/physics/art unchanged. No world-foot
+sync claim or numerical bound increase. Review complete3 before full audits.
+
+Rodman current-context243 readiness has zero drift. Old1690 result1252/7200s
+stays partial; no union. Ground36 has only a named context/provenance successor,
+no actual author. Critical source29 review62a267e4 finds shallow upright crouch
+and waist-level arm-only DTilt; source/packed agree, art/hair/photos intact.
+Hold old1690/75 install while actual source acting variants are prepared.
+
+SubZero V6 actual native draw passes20.1s/ID66 on immutable r3:72eda8b2 result,
+root7401b147. Correct native overlay ROM/text/data/BSS split preserves BSS,
+and real scene initialization executes803904E0 (no color seeding/trap). Twelve
+native BSS writes restoreFFFFFFFF; four draws each submit741 triangles/49 vertex
+loads/48 matrices, all own actor EnvColorFFFFFFFF and texture bytes available.
+V4 had mapped ROM instruction8FBF0014 over light-color BSS while skipping its
+initializer, contaminating BOTH ninja material observations. Actual taskman/
+segmentF/RSP/TMEM/RDP pixels/user appearance remain unproved. No package or
+geometry fix. Scorpion needs the same separate observer context follow-up.
+
+Scorpion canonical source181 repeat passed. First fail-fast source attempts
+stopped on legacy rejection wording, then new-layer icon/old-projectile subjects.
+Full178 diagnostic actually ran681.5s:85data/93nativeSKIPS, five failure events
+in four methods. Current-layer diagnostics/real historical181 comparisons were
+corrected without product/ROM changes; all four targeted controls now pass151.9s.
+Fresh full85 and all112 actual compiled native checks/heap/boot remain pending.
+Do not treat skipped native cases or source union as fresh public197 success.
+
+Mundo actual canonical repeat820dc6e4/rootdf45dff6 passes all269 source/model/
+60 packets. Strict public144 source/parent protocol adopted. Public job now runs
+through existing scripts/build-drmundo.ps1 -SkipExport after confirming free
+lease, operational cap12600, preserving all phase caps. Record at
+artifacts/drmundo/root-public144-job-20261206-v1 (launcher8200); actual owner
+file is authoritative. Unit/append/assembly/native219resources/entry2/full
+original142/heap/boot/parent-exit review must finish before latest publication.
+No emulator/saves touched and no new scheduler/service. Continue refilling.
+
 ## December6 resumed queue — second live checkpoint
 
 Root now owns Scorpion's source-generated spear correction; worker1 has

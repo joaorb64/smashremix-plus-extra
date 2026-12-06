@@ -1659,3 +1659,17 @@ scripts/drmundo/probe_arrival_entry_lifecycle_v2.py text eol=lf
 scripts/drmundo/probe_direct_Wait_resource_reset_v2.py text eol=lf
 
 docs/drmundo-entrance-development-20261206.md text eol=lf
+
+tests/test_scorpion_icons.py text eol=lf
+
+tests/test_scorpion_special_air_continuity.py -text
+
+scripts/subzero/native_material_capture_v1.py text eol=lf
+
+scripts/subzero/probe_native_display_v5.py text eol=lf
+
+scripts/subzero/probe_native_display_v6.py text eol=lf
+
+docs/subzero-native-material-context-20261206.md text eol=lf
+
+docs/native-ninja-material-validation-20261206.md -text
