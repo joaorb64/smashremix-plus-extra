@@ -1519,6 +1519,14 @@ docs/zangief-saved35-clearance-source-v1.md text eol=lf
 docs/character-pipeline-pause-20261129.md text eol=lf
 docs/character-appearance-audit-20261129.md text eol=lf
 docs/character-development-status.md text eol=lf
+scripts/subzero/native_draw_trace.py text eol=lf
+scripts/subzero/probe_native_display_v3.py text eol=lf
+scripts/subzero/probe_native_display_v4.py text eol=lf
+scripts/subzero/analyze_native_projection.py text eol=lf
+scripts/subzero/draw_trace_controls.py text eol=lf
+scripts/subzero/draw_task_root_controls.py text eol=lf
+docs/subzero-runtime-appearance-20261206.md text eol=lf
+scripts/drmundo/probe_retained_Idle_slope_events_v2.py text eol=lf
 
 # Bomberman matched source bytes and reproducible helper line endings.
 extra_characters/Bomberman/** -text

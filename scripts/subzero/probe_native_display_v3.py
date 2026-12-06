@@ -1,0 +1,126 @@
+"""Observe actual Sub-Zero native CSS construction and emitted body displays.
+
+No source/model modification, GPU/emulator operation or native pose injection.
+Reuses the previously executed actor fixture's exact CPU implementation only.
+"""
+import argparse, ast, hashlib, json, math, os, struct, sys, time, traceback
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(ROOT),str(ROOT/'tests')]
+from tests.test_css_preview_runtime import CssRom
+from tests.blitz_mips import Mips, symbols, signed, word_float
+import tests.css_native_files as files
+from scripts.blitz_humanoid.profile import target
+from scripts.subzero.native_specials import triangles as display_triangles
+from scripts.subzero.native_draw_trace import trace_draw
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--rom',type=Path,required=True);ap.add_argument('--output-dir',type=Path,required=True)
+    a=ap.parse_args();assert os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1'
+    out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=False)
+    rompath=a.rom.resolve();capture=rompath.parent;receipt=json.loads((capture/'build-receipt.json').read_text())
+    assert sha(rompath)==receipt['rom_sha256']=='901b9d14363da51b7cbeab0b247fbef689fd44a66e54656428a5e99a751694c5'
+    package=ROOT/'extra_characters/SubZero';profile=json.loads((package/'profile.json').read_text());model=(package/'character.bin').read_bytes()
+    protected={str(p.relative_to(package)).replace('\\','/'):sha(p) for p in package.rglob('*') if p.is_file()}
+    # Use only the exact existing Cpu class AST; never run the old full-roster job.
+    old=ROOT/'artifacts/css-stability-audit-20261129';support=old/'probe_all_extra_graphics.py'
+    node=next(n for n in ast.parse(support.read_text()).body if isinstance(n,ast.ClassDef) and n.name=='Cpu')
+    seed=(old/'initial-live.ram').read_bytes();namespace=dict(Mips=Mips,signed=signed,word_float=word_float,math=math,seed=seed)
+    exec(compile(ast.Module(body=[node],type_ignores=[]),str(support),'exec'),namespace)
+    files.Mips=namespace['Cpu'];rom=CssRom(rompath);labels=symbols(capture/'symbols.log')
+    f=files.NativePreviewFiles(rom,labels);q=f.cpu
+    report=dict(schema='subzero-native-display-observation-v3',rom_sha256=sha(rompath),symbols_sha256=sha(capture/'symbols.log'),
+        support_sha256=sha(support),seed_sha256=sha(old/'initial-live.ram'),source_package_RAW=protected,
+        boundaries=['ROM DMA','VPK decompression','particle registration','lighting','libc bzero','audio device commands','controller mailbox','task scheduler/GPU submission'],
+        actual_native_constructor=False,actual_native_CPU_draw=False,GPU_or_live_acceptance=False,rows=[],phase='setup')
+    def save():(out/'native-display.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    def run(entry,**kw):report['active_entry']=hex(entry);q.run(entry,limit=2000000,**kw)
+    def block(at,n):
+        region=q.region(at,n)
+        if region is None:
+            report['unavailable_GBI_read'] = dict(address=hex(at),bytes=n,active_entry=report.get('active_entry'))
+            raise ValueError(f'Actual GBI read unavailable at {at:#x} length {n:#x}')
+        data,offset=region;return bytes(data[offset:offset+n])
+    def zero(c):
+        data,offset=c.region(c.r[4],c.r[5]);data[offset:offset+c.r[5]]=bytes(c.r[5])
+    def snap(actor):
+        fp=q.read(actor+0x84);rows=[]
+        for joint in profile['joints']:
+            game=joint['engine_id'];d=q.read(fp+0x8E8+4*game)
+            if not d:rows.append(dict(joint=joint['name'],game=game,DObj=None));continue
+            parts=q.read(d+0x84)
+            rows.append(dict(joint=joint['name'],game=game,DObj=d,parent=q.read(d+0x14),dl=q.read(d+0x50),flags=q.read(d+0x54,1),
+                TRS_words=[q.read(d+o) for o in (0x1C,0x20,0x24,0x30,0x34,0x38,0x40,0x44,0x48)],parts=parts,
+                parts_mode=q.read(parts) if parts else None,parts_flags=q.read(parts+0xC,1) if parts else None))
+        return fp,rows
+    # All mapped regions / device boundaries are copied from the passed native graphics fixture.
+    q.map(0x80000400,rom.data[0x1000:0x1000+0x3F6D0])
+    for begin,end,delta in ((0x800C7840,0x800D62E0,0x80084620),(0x800D6FE0,0x80116000,0x80084800),(0x80390000,0x80392FF0,0x80288A20),(0x80131B00,0x8013BA88,0x80001D80)):
+        q.map(begin,rom.data[begin-delta:end-delta])
+    q.traps[0x800315B0]=zero;q.traps[0x803904E0]=lambda c:None;q.traps.pop(0x80009968)
+    q.traps[0x800269C0]=lambda c:c.r.__setitem__(2,0)
+    q.traps[0x804A2C40]=lambda c:None
+    for at in (0x80005240,0x80004368,0x80005DA0):q.traps[at]=lambda c:None
+    started=time.monotonic()
+    try:
+        data,at=q.region(0x8013BA88,0xA38);data[at:at+0xA38]=bytes(0xA38)
+        start,end=labels['Character.SEGMENT_SIZE_TABLE'],labels['Character.SEGMENT_SIZE_TABLE_END']
+        data,at=q.region(start,end-start);data[at:at+end-start]=(old/'revised-animation-sizes.bin').read_bytes()
+        q.write(0x8013B99C+0xC,0x8013C4C0);q.write(0x8013B99C+0x10,0x803903E0-0x8013C4C0)
+        report['phase']='native_scene_start';q.run(0x8000683C,a0=0x8013B99C,limit=15000000)
+        own=rom.fighter_id(labels['Character.SUBZERO_character_struct']);report['fighter_id']=own
+        for port in range(4):q.write(0x8013BA88+port*0xBC+0x84,0)
+        panel=0x8013BA88;q.write(panel+0x48,own);run(0x80136128,a0=0)
+        for frame in range(20):
+            q.write(0x8003CB30,q.read(0x8003CB30)+1);run(labels['CharacterSelect.sync_slot_used_by_port'])
+            if q.read(labels['CharacterSelect.dynamic_css.pending_ids'])==0xFFFFFFFF:break
+        else:raise AssertionError('Sub-Zero preview queue did not drain')
+        actor=q.read(panel+8);fp=q.read(actor+0x84);assert q.read(fp+8)==own
+        report.update(actual_native_constructor=True,actor=actor,fp=fp)
+        for selected in (False,True):
+            q.write(panel+0x88,int(selected));run(0x8013494C,a0=actor)
+            for tick in range(2):run(0x80390584,a0=actor)
+            for context in (0,1):
+                report['phase']='native_draw';report['selected']=selected;report['context']=context
+                q.write(0x80046630,context);q.write(0x8003B6E8,q.read(0x8003B6E8)+1)
+                for entry in (0x800049B0,0x80004AB0,0x800A26B8,0x800053CC,0x80004B9C):run(entry)
+                _,nodes=snap(actor);known={r['dl']:r for r in nodes if r.get('dl')}
+                streams=[]
+                for channel in range(4):
+                    meta=0x80046570+context*0x20+channel*8;begin,length=q.read(meta),q.read(meta+4);head=q.read(0x800465B0+channel*4)
+                    assert begin<=head<=begin+length
+                    if head>begin:
+                        data=block(begin,head-begin);path=out/f'{int(selected)}-{context}-channel{channel}.bin';path.write_bytes(data)
+                        streams.append(dict(channel=channel,begin=begin,bytes=len(data),sha256=sha(path)))
+                trace = trace_draw(block, streams, nodes)
+                calls = [dict(joint=n['joint'],dl=n['address'],entry_geometry=n['geometry'],
+                    modelview_tokens=n['modelview_tokens'],projection_tokens=n['projection_tokens'])
+                    for n in trace['own_DL_entries']]
+                expected={j['name']:len(display_triangles(model,target(model,profile['descriptor']['high_offset']+j['index']*44+4))) for j in profile['joints'] if target(model,profile['descriptor']['high_offset']+j['index']*44+4)}
+                emitted={n:sum(t['joint']==n for t in trace['triangles']) for n in expected}
+                row=dict(selected=selected,context=context,nodes=nodes,body_calls=calls,streams=streams,expected_triangles=expected,emitted_triangles=emitted,missing_or_changed={n:[v,emitted[n]]for n,v in expected.items()if v!=emitted[n]})
+                trace_path = out / f'{int(selected)}-{context}-GBI-provenance.json'
+                trace_path.write_text(json.dumps(trace, indent=2)+'\n', encoding='utf-8')
+                row['GBI_provenance'] = dict(path=str(trace_path),sha256=sha(trace_path),
+                    own_triangles=trace['own_triangles'],own_vertex_loads=trace['own_vertex_loads'],
+                    matrices=len(trace['matrices']),maximum_modelview_depth=trace['maximum_modelview_depth'],
+                    actual_native_fixed_matrix_words_and_cache_indices_saved=True,
+                    RSP_fixed_point_transform_or_GPU_execution=False)
+                if trace['own_triangles'] != 741:
+                    raise AssertionError('Actual native own GBI triangle/cache count differs from741')
+                report['rows'].append(row);report['actual_native_CPU_draw']=True;save();q.calls.clear();q.writes.clear()
+        report.update(phase='complete',all_body_DL_triangle_counts_match=all(not r['missing_or_changed']for r in report['rows']))
+        if not report['all_body_DL_triangle_counts_match']:
+            raise AssertionError('Actual native Sub-Zero draw omits or changes owned part triangles')
+    except BaseException:
+        report.update(exception=traceback.format_exc(),fault_pc=hex(q.pc),registers=[hex(v)for v in q.r],last_calls=[(hex(pc),args)for pc,args in q.calls[-16:]])
+        raise
+    finally:
+        report['seconds']=time.monotonic()-started
+        report['package_unchanged']=all(sha(package/n)==h for n,h in protected.items());save()
+    print(json.dumps({k:report[k]for k in ('phase','seconds','fighter_id','all_body_DL_triangle_counts_match','package_unchanged')}))
+
+if __name__=='__main__':main()

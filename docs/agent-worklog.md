@@ -3,7 +3,8 @@
 The user explicitly resumed the rolling two-worker character queue after a
 rough per-character assessment. This supersedes the historical pause below.
 See docs/character-development-status.md. Root owns shared support, serialized
-heavy jobs and commits. Worker1 owns Scorpion; worker2 owns SubZero. First
+heavy jobs and commits. Worker1 owns Scorpion; worker2 has moved from the
+completed SubZero diagnostic phase to Mundo's entrance pass. First
 priority is the reported missing lower legs/head defects in actual native
 display paths, then Scorpion spear hit behavior. Existing offline full-body
 previews do not clear the runtime reports. All character source/art is preserved.
@@ -14,6 +15,30 @@ checkpoints1e0c5f9e/9f3d3493 and Bomberman a9f476d7 are retained. No new
 launcher, scheduler, dependencies or emulator automation. Refill finished slots
 until requested actionable work is exhausted, the user stops, or only actual
 blocked/manual gates remain. Save checkpoints and show animation previews.
+
+December6 first source result: Zangief's existing saved35 author/readback now
+passes396s with all original30 Actions/protected23 exports/seven original
+ground packets exact. Scene0da1856f, author reportf5bc5d9c; canonical43 unchanged.
+Saved full1347 audit and visual/native integration remain pending. Ninja probes
+now execute actual r3 actor construction/drawing; early host DL readers failed
+on segmented addresses and the native reset-sublist entry. These are retained
+fixture failures, not established game defects. Corrected task-root probes run
+before any source change. Worker1 continues actual spear hit-path investigation.
+
+SubZero's stable native task-root observer now passes all4 sampled request/
+context draws,741 triangles each, with genuine fixed matrices/VTX/cache records.
+Six pure-data controls pass outside the public129 test-discovery glob. Saved
+matrix analysis finds no gross head/shin/foot collapse or whole-part clip/cull;
+GPU/gameplay appearance remains unresolved. Current95/source59/native59 exact.
+Worker2 immediately refilled into Mundo. Root's additive retained-Idle V2 fixes
+only missing fixture status metadata from actual native Wait word2405000A;
+12 cases/24 native events/24 parser calls pass23.69s, original failure retained.
+Root independently verified all56 helpers/575 inputs/archives. This permits
+bounded Direct Wait/resource reset preparation only, not natural entry/quiet,
+world, audio, File/GPU or installation acceptance. See local89ce7be4 result and
+root6e8d9974 under retained-Idle6C-native-consumer-v2. Zangief full saved audit
+first correctly refused a source-child output; retry uses a fresh sibling
+directory with unchanged helpers/numeric predicates and actual author hash.
 
 ## HISTORICAL USER STOP - November 29, 2026
 
