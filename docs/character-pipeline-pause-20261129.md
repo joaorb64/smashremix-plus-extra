@@ -1,11 +1,18 @@
 # Character pipeline paused at the user's request
 
+Historical record: the user explicitly resumed the rolling queue on December6.
+Current ownership and assessment are in docs/character-development-status.md
+and the latest work log. The shutdown facts below remain preserved.
+
 The user stopped the rolling character lifecycle on November 29, 2026 so the
 other chat can harden the game. Do not refill worker slots, retry failed jobs,
 advance prepared studies, export, render, build, install packages or launch an
 emulator from this queue until the user explicitly resumes character work.
-The only remaining assignment is one critical audit of existing appearance
-evidence, beginning with Scorpion and Sub-Zero. That audit authorizes no fixes.
+The final assignment was one critical audit of existing appearance evidence,
+beginning with Scorpion and Sub-Zero. It is complete in
+`docs/character-appearance-audit-20261129.md`: 43 images inspected, with the
+runtime missing-leg/head defects still open and sixteen imported packages
+explicitly unaudited. Both workers have stopped. No fixes were made.
 
 ## Shutdown evidence
 

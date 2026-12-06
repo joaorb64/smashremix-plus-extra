@@ -1,4 +1,21 @@
-## USER STOP - November 29, 2026
+## USER RESUME - December 6, 2026
+
+The user explicitly resumed the rolling two-worker character queue after a
+rough per-character assessment. This supersedes the historical pause below.
+See docs/character-development-status.md. Root owns shared support, serialized
+heavy jobs and commits. Worker1 owns Scorpion; worker2 owns SubZero. First
+priority is the reported missing lower legs/head defects in actual native
+display paths, then Scorpion spear hit behavior. Existing offline full-body
+previews do not clear the runtime reports. All character source/art is preserved.
+
+Takeover found no Python/Blender/bass job or heavy lease. Two user Project64
+sessions11308/12884 remain untouched. Newer shared CSS/Training hardening
+checkpoints1e0c5f9e/9f3d3493 and Bomberman a9f476d7 are retained. No new
+launcher, scheduler, dependencies or emulator automation. Refill finished slots
+until requested actionable work is exhausted, the user stops, or only actual
+blocked/manual gates remain. Save checkpoints and show animation previews.
+
+## HISTORICAL USER STOP - November 29, 2026
 
 The user explicitly paused the rolling character lifecycle for the other
 chat's hardening pass. No refills, retries, builds, exports, renders or new
@@ -10,6 +27,10 @@ retry. Mundo and Godzilla existing visual batches finished. Worker1 saved
 read-only CSS coverage notes and stopped. Worker2 now audits EXISTING
 appearance evidence, prioritizing Scorpion/Sub-Zero, with no fixes or jobs.
 The other chat's native actor hardening and user's emulator remain untouched.
+The agent appearance audit is now complete: 43 existing images inspected,
+with Scorpion/Sub-Zero runtime missing legs and damaged heads still open.
+Sixteen imported roster packages were not visually audited; no blanket pass.
+See docs/character-appearance-audit-20261129.md. Both workers have stopped.
 See docs/character-pipeline-pause-20261129.md and the local shutdown evidence
 in artifacts/character-pipeline-stop-20261129. This stop supersedes all older
 rolling-queue next steps below; preserve prepared and partial work.
@@ -1772,6 +1793,7 @@ save/emulator access.
 
 Stable new helpers/docs are frozen with RAW index parity. Preserve unrelated
 scripts/mises/assemble_previews.py and older untracked experiments.
+
 
 ## 2026-12-06 — Bomberman source/base ownership
 

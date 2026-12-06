@@ -3,6 +3,12 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December6: the user resumed the rolling two-worker queue after the hardening
+pause. See [the rough development assessment](docs/character-development-status.md).
+Scorpion/Sub-Zero runtime appearance defects take priority. Bomberman's first
+manual candidate is now available; native giant prototypes remain uninstalled.
+Older rolling notes below are historical evidence, not current acceptance.
+
 Latest rolling evidence (November 29): Mises selection has complete reviewed
 source/packed front/side movies; both entrance clips pass all482 quarters and
 await full movies. All four menu Actions pass the complete2208-quarter
