@@ -1,3 +1,24 @@
+## December6 queue checkpoint — source audit completed, acting refinements
+
+Mundo complete144 discovery run finished1494.633s:71 actual source checks pass,
+73 native discovery SKIPs; zero actual native in this run. Receipt
+artifacts/drmundo/root-all144-source-audit-20261206-v1/source-audit.json
+SHA d5977b33e821b92c18ffb5df677cf07b04327bbb143834fba0fe1e9e6e60c7c7.
+All269 installed RAW files remain exact. The narrow arrival61 selector fix in
+air_stage.py is qualified by the complete source run; strict public native73,
+compiled219 resources, heap, entry and parent-exit qualification remain pending.
+Neither failed public attempt is promoted. Latest prior checkpoint dd7a00a8.
+
+Worker1 now owns Mises source-only Run hypothesis and pending presentation
+jobs; worker2 owns Godzilla native topology/visibility diagnosis. Root owns all
+handed-off character sets, heavy execution and commits. No extra worker or
+emulator session was started. Rodman source33 author passes62.4s with all29
+historical Actions/protected20 exports/current63 unchanged; root33dc7755 accepts
+only the selected20 geometry/80-image contact prefix, now running. Zangief
+source38 V1 author failed21.6s at the original .02 extra pelvis-lowering cap
+while constructing Run after Dash completed. Failed V1 and old35/43 are
+preserved; no saved38, visual approval, install or threshold increase claimed.
+
 ## Latest execution correction - December6
 
 Mundo public144 attempt at builds/20261206-222314-347790 stopped after two

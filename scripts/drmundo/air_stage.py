@@ -64,7 +64,11 @@ def select_proof(package,source,scene_author,snapshot,markers,explicit=None):
         baseline=selected['baseline239_content_sha256']
         if set(current['generated_files'])|{'source-manifest.json'}!=set(baseline)or any(content_digest(n,(package/n).read_bytes())!=h for n,h in baseline.items()):raise ValueError('First air export may not rebase an unreviewed canonical239 mutation')
     expected_source=SOURCE_SHA
-    if current.get('own_menu_acting'):
+    if current.get('own_original_arrival'):
+        # outer_guard above validates actual269 and unchanged old58 source packets.
+        from scripts.drmundo.arrival_package_v1 import SOURCE as ARRIVAL_SOURCE_SHA
+        expected_source=ARRIVAL_SOURCE_SHA
+    elif current.get('own_menu_acting'):
         from scripts.drmundo.menu_contract import SOURCE as MENU_SOURCE_SHA
         expected_source=MENU_SOURCE_SHA
     elif current.get('own_taunt'):
