@@ -1,3 +1,23 @@
+## December6 Godzilla native topology checkpoint
+
+Native old-guard V2 executes two actual ctor/loader cases: absent game9 NULL
+at FP+90C forces fallback, with all actor/parts/callback bytes unchanged.
+Actual7.6s report632f4add. Flags8-only exact topology guard then passes two
+actual cases and9 saved-data corruption controls. Independent untrapped outer
+calls each stop at native800F297C/unmapped scene fog801312F0. Actual7.2s
+report58d6bb51; root1cfcf79d. No preload/alias mutation/display/lighting/RSP/
+Size/world geometry/GPU positive. Separate native geometry negatived588 is
+unchanged. Original BASS V1 syntax failure remains intact. Readiness112/605
+bca68e1a and exact report/limits are in the small Godzilla result doc.
+
+Rodman new source33 full840 actually PASSES59.1s:9240hurt/6720shoulder/16hand/
+9joins, original bounds.80 contact images reviewed, structure intact; elbow
+flare and quiet DTilt acting still open. Complete213x4 movies/16GIF next;
+canonical63 unchanged and no native1690/75 installation approval. Root owns
+all handed-off Godzilla/Rodman/Bom/M sets; two workers stay on Sub video and
+Cu historical-input context. Achilles full2704 native resource updates now
+runs under its original3600 lease; no partial progress is a completed pass.
+
 ## December6 Bomberman/Mises matched-source studies
 
 Mises source-chord prefix actually completes28.1s/23 quarters: all520 integer

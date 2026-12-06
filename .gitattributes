@@ -1708,3 +1708,12 @@ scripts/bomberman/verify_grab_proposal_v1.py text eol=lf
 docs/bomberman-grabs-proposal-20261206.md text eol=lf
 scripts/mises/probe_RUN_source_chords_v1.py text eol=lf
 docs/mises-RUN-source-chord-prefix-v1.md text eol=lf
+
+scripts/godzilla/audit_saved_visibility_contract_v1.py text eol=lf
+scripts/godzilla/probe_actual_visibility_guard_v1.py text eol=lf
+scripts/godzilla/probe_actual_visibility_guard_v2.py text eol=lf
+scripts/godzilla/render_visibility_flags8_v2.py text eol=lf
+scripts/godzilla/probe_flags8_topology_outer_v2.py text eol=lf
+docs/godzilla-functional-visibility-review-20261206.md text eol=lf
+docs/godzilla-flags8-outer-boundary-20261206.md text eol=lf
+docs/godzilla-native-topology-results-20261206.md text eol=lf
