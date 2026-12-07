@@ -1,3 +1,13 @@
+## December 7 - Bomberman matched source53 installed / rolling presentation
+
+Canonical260/source53 and strict224-file repeat pass. Public scoped ROM90f3aa04
+is byte-identical to seven-group qualification (31 callbacks,11 sprites,201
+resources,272 native local playback rows, heap/boot/state/bindings). All20
+source/packed movies reviewed. Manual interaction/GPU acceptance remains open.
+NULL-DObj callback return1 is not full cleanup proof: native801728D4 dust path
+dereferences DObj. Shared hardening ownership remains separate. Root sole I/O;
+workers review palettes/audio, one heavy lease. See docs/bomberman-source53-and-hero-fireball-20261207.md.
+
 ## December7 Bomberman direct export and complete movies
 
 Two fresh source53/Hero exports pass43.6s/43.0s:224 managed files+manifest

@@ -1,53 +1,41 @@
-# Bomberman — Hero first pass
+# Bomberman - Hero advanced pass
 
-This package uses the user's original Bomberman Hero N64 mesh and textures.
-The 31 files in `source/` are byte-identical to the supplied archive; provenance
-and hashes are in `model_sources.json`. The archive contained no rig or animation.
-`bomberman.blend` is the editable, packed-image source for the fitted 25-joint
-fighter and 48 authored Actions. Model, motion, moves and auxiliary resources
-must be exported together.
+This package uses the user's original Bomberman Hero N64 meshes and textures.
+The31 files in `source/` remain byte-identical to the supplied archive; see
+`model_sources.json`. The editable `bomberman.blend` has53 authored Actions.
+Export model, animation, moves and auxiliary resources as one matched set.
 
-## Implemented passes
+Implemented passes include owned normals, movement/damage/menu animations,
+four bound grab/pull/forward/back-throw resources, and Hero-inspired bombs.
+The new held-grab loop remains an unbound source reference; native A8 uses its
+existing descriptorless sentinel. There are49 reachable owned motion identities
+and143 explicit compatibility motions with proportion-fitted donor rotations.
 
-- Base: original segmented body, pink boots, source face expressions and three
-  camera-facing source quads; owned portrait, stock and HUD artwork.
-- Motion: restrained idle, measured Hero-inspired walk/fast-run cadence,
-  jumps, landings, crouch, damage, dizzy, quiet entrance and menu poses.
-  The distressed eyes and four spiral phases use the supplied textures.
-- Normals: punches and kicks for jabs, tilts, smashes, dash attack and aerials.
-- Neutral B: throw an owned black bomb with a fuse and explosion.
-- Down B: place a bomb; repeat near an owned grounded bomb in front to kick it.
-  The kick preserves the remaining fuse. A missing kick target whiffs.
-- Up B: finite Bomber Jet recovery, steerable thrust, paired green-topped pods,
-  exhaust, interruption cleanup and special landing/fall.
+Neutral B throws a black bomb; Down B places one or kicks an owned grounded bomb.
+The kick preserves its fuse. Each fighter may own three live bombs. Defaults
+remain180-update fuse,12-damage explosion and44-unit kick speed. The round Hero
+fireball expands/fades over18 updates with a three-update attack window. Its
+owned display geometry shares the bomb object; detonation adds no effect object.
+Up B provides finite steerable Bomber Jet recovery, paired authored approximate
+pods, exhaust, interruption cleanup and special landing/fall.
 
-First-pass defaults: three live bombs per fighter, 180-update fuse, 12-damage
-explosion and 44-unit kick speed. These are tuning choices, not Hero physics.
-The Jet props are authored approximations. No authentic Bomberman voice has
-been installed. Five costume entries currently share the white design.
+The selected Hero fireball is the public export default. From the repository
+root run `./scripts/build-bomberman.ps1`; use `-SkipExport` only for an already
+matched package. It uses the locked environment and sole heavy-resource lease;
+do not nest wrappers. Versioned source extraction validates Action properties,
+all integer source/packed poses, strike direction and flat-floor contact.
+`source-manifest.json` identifies the matched outputs.
 
-## Source and compatibility boundaries
+The current scoped manual candidate is
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v2.z64` (fighter0x4D, ROM90f3aa04).
+Seven offline qualification groups and complete source/packed grab movies pass.
+These establish their stated resource/callback/local-playback scopes; real
+capture/release, rendering, bomb collisions, recovery feel and balance require
+manual gameplay acceptance. A NULL-DObj callback guard does not establish safe
+native destruction; the shared dust/destructor path remains a hardening concern.
 
-45 authored clips are bound to fighter/menu states. Three grab/throw studies
-remain unbound; native compatibility motion handles grabs/throws. Another
-143 status-specific native motions retain donor rotations with translations
-fitted to Bomberman's proportions. These are explicit placeholders.
-
-Hero videos, the manual and a read-only original-ROM study informed timing,
-face sequence and motion intent. The source game's 38-node animation curves
-have not been retargeted into these authored Actions. See
-[`docs/bomberman-animation-research.md`](../../docs/bomberman-animation-research.md).
-
-## Rebuild and review
-
-From the repository root, run `./scripts/build-bomberman.ps1`. It uses the existing
-locked environment and shared heavy-resource lease. `-SkipExport` builds an
-already matched package. Do not nest this wrapper inside another lease.
-`scripts/bomberman/export.py` checks the saved source against every packed
-integer pose and checks strike direction and flat-floor boot contact before
-installing the complete set. `source-manifest.json` records those exact outputs.
-
-Build and captured native-code evidence are recorded separately from gameplay in
-[`docs/bomberman-validation.md`](../../docs/bomberman-validation.md). The user
-operates the emulator. Stage movement, sprite rendering, bomb interactions,
-recovery feel and balance still require manual acceptance.
+Presentation remains in progress: five costume entries share white, authentic
+voice is not installed, and Jet pods are approximations. Hero source curves have
+not been retargeted wholesale. See `docs/bomberman-animation-research.md`,
+`docs/bomberman-validation.md` and
+`docs/bomberman-source53-and-hero-fireball-20261207.md` for provenance/evidence.

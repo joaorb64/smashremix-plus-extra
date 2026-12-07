@@ -1,3 +1,37 @@
+# Installed source53 / Hero fireball checkpoint - December 7
+
+The canonical package now contains the matched source53 scene and260 physical
+files. The canonical-only strict producer regenerates all224 managed payloads
+and the manifest RAW-exact. Original source assets and the previous253-file
+package are preserved locally. Public export defaults to the selected Hero
+fireball; the public scoped build passes in113.1s and matches qualified ROM
+90f3aa041aa12f109f5a7fa79cebf34a16cff677c853228f27b1e9bcd6ef8aa9 and
+symbols7f5faa84 exactly. The separate manual candidate is
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v2.z64`, fighter0x4D.
+
+Final effect R6 restores the unchanged prop's exact original combine state;
+16 synthetic state cases pass. Qualification89.1s passes seven groups:
+31 callback controls,11 sprite controls, four25-entry grab bindings/A8 sentinel,
+201 native resources (196 animation files), boot/portrait/HUD inventory,
+13,776-byte motion/menu heap sizing, decoded graphics state, and272 genuine
+native local animation playback rows. Maximum local25x9 TRS error is1.272e-6.
+The native fixture uses explicit fresh DObjs/AObjs and actual parser/player;
+it does not prove actor construction, status reset, capture/Pull/Wait/release,
+world caches, collision, submitted graphics or hardware. The source565-pose
+matrix audit and all20 reviewed source/packed films remain separate evidence.
+
+A concrete shared-hardening dependency remains: generic
+`itMainDestroyItem(801728D4)` emits dust using `DObj->translate`. A character
+callback's NULL-DObj guard returning1 therefore does not prove NULL-safe
+end-to-end destruction. No shared destructor fix or gameplay-safe claim is
+included. This is a code-path finding, not an attribution of the user's crash.
+
+Next rolling passes remain Bomberman presentation: distinct native costumes,
+authentic Hero audio acquisition/audition, then remaining source and interaction
+gates. His development grade remains advanced features, not Ready.
+
+---
+
 # Bomberman export, movies and native-effect follow-up
 
 The source53 producer now regenerates the new25-entry grab packets and four
@@ -52,7 +86,7 @@ no new ROM has been promoted to replace the user's manual candidate.
 
 ---
 
-# Bomberman source53 and Hero fireball â€” December7
+# Bomberman source53 and Hero fireball - December7
 
 The user selected Hero-style round fireballs and prioritizes finishing Bomberman.
 Root performs workspace I/O and serial heavy jobs; two existing workers review
@@ -66,7 +100,7 @@ The installed253-file package is unchanged. The uninstalled source53 scene is
 V8 preserves all48 Actions, source objects/materials/rig/rotation modes and old
 packets. Thirty unpacked reference images are copied with exact bytes into the
 same relative directory layout; no image path, pixel or packing change.
-Earlier V5â€“V7 failure evidence remains in artifacts. V7's reload refusal was
+Earlier V5-V7 failure evidence remains in artifacts. V7's reload refusal was
 missing relative reference textures, after the actual Idle0 context fixed the
 derived helper-matrix comparison. V8 author passes145.6s and copy-only stage
 V3 passes6.5s:260 files,249 old files exact, four overlays and seven additions.

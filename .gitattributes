@@ -1775,3 +1775,22 @@ scripts/bomberman/runtime/hero_fireball_v5.py -text
 scripts/bomberman/runtime/preview_hero_fireball_v1.py -text
 scripts/bomberman/runtime/preview_hero_fireball_v2.py -text
 scripts/bomberman/runtime/check_fireball_gfx_state_v1.py -text
+
+# Qualified source53/Hero R6 executed helper bytes.
+scripts/bomberman/compile_hero_fireball_trial_v4.py -text
+scripts/bomberman/compile_hero_fireball_trial_v5.py -text
+scripts/bomberman/export_v4.py -text
+scripts/bomberman/export_v5.py -text
+scripts/bomberman/extract_scene_v3.py -text
+scripts/bomberman/install_source53_hero_v1.py -text
+scripts/bomberman/moves_v3.py -text
+scripts/bomberman/probe_grab_native25_v1.py -text
+scripts/bomberman/probe_grab_native25_v2.py -text
+scripts/bomberman/probe_grab_native25_v3.py -text
+scripts/bomberman/qualify_hero_grabs_v1.py -text
+scripts/bomberman/repeat_source53_export_v2.py -text
+scripts/bomberman/runtime/check_fireball_gfx_state_v2.py -text
+scripts/bomberman/runtime/hero_fireball_v6.py -text
+scripts/bomberman/source_contract_v2.py -text
+scripts/bomberman/export.py -text
+scripts/bomberman/check_runtime.py -text

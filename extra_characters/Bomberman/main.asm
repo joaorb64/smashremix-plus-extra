@@ -4,6 +4,7 @@ include "./BombermanSprites.asm"
 include "./BombermanSpecial.asm"
 include "./BombermanEntrance.asm"
 include "./moves_data.asm"
+include "./grabs_data.asm"
 Character.edit_action_parameters(BOMBERMAN,Action.ReviveWait,File.BOMBERMAN_ANIM_COMPAT_013,-1,0x00000001)
 Character.edit_action_parameters(BOMBERMAN,Action.Entry,File.BOMBERMAN_ANIM_COMPAT_013,-1,0x00000001)
 Character.edit_action_parameters(BOMBERMAN,0x006,File.BOMBERMAN_ANIM_COMPAT_013,-1,0x00000001)
@@ -358,4 +359,8 @@ OS.patch_end()
 Character.table_patch_start(on_action_changed,Character.id.BOMBERMAN,4)
 dw action_changed_
 OS.patch_end()
+Character.edit_action_parameters(BOMBERMAN,0xA6,File.BOMBERMAN_ANIM_GRAB_NATIVE_V1,BombermanGrabsData.grab_native_v1,0x10000001)
+Character.edit_action_parameters(BOMBERMAN,0xA7,File.BOMBERMAN_ANIM_GRAB_PULL_NATIVE_V1,BombermanGrabsData.grab_pull_native_v1,0x10000001)
+Character.edit_action_parameters(BOMBERMAN,0xA9,File.BOMBERMAN_ANIM_THROW_F_NATIVE_V1,BombermanGrabsData.throw_f_native_v1,0x10000001)
+Character.edit_action_parameters(BOMBERMAN,0xAA,File.BOMBERMAN_ANIM_THROW_B_NATIVE_V1,BombermanGrabsData.throw_b_native_v1,0x10000001)
 }

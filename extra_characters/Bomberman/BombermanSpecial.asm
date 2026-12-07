@@ -1,4 +1,5 @@
-// Bomberman first-pass native Item bombs and finite Jet recovery.
+// Bomberman owned Hero round fireball prototype; matched resource/layout required.
+include "./bomb_fx_layout.asm"
 // File6 must be bomb.bin (ITAttributes at0x40, own relocated DObj tree).
 // Own movesets raise motion flag0 at throw8 / drop9 / jet8. No saved GObj.
 // Offline draft: final ROM callbacks, packed model and live play need validation.
@@ -118,6 +119,14 @@ scope BombermanBomb {
         nop
         beqz v0, _quiet
         nop
+        lw t1, 0x74(a0)
+        bnez t1, _visual_ready
+        nop
+        sw r0, 0x10C(t0)
+        lli v0, 1 // native dispatcher must retire before DObj physics
+        b _return
+        nop
+        _visual_ready:
         lw t1, 0x350(t0)
         bnez t1, _quiet
         nop
@@ -158,8 +167,11 @@ scope BombermanBomb {
         _explode:
         jal explode_
         lw a0, 0x18(sp)
+        b _return
+        nop
         _quiet:
         or v0, r0, r0
+        _return:
         lw ra, 0x14(sp)
         jr ra
         addiu sp, sp, 0x20
@@ -248,6 +260,14 @@ scope BombermanBomb {
         nop
         beqz v0, _end
         nop
+        lw t1, 0x74(a0)
+        bnez t1, _visual_ready
+        nop
+        sw r0, 0x10C(t0)
+        lli v0, 1
+        b _return // before native refresh's unconditional DObj read
+        nop
+        _visual_ready:
         lw t1, 0x350(t0)
         bnez t1, _end
         nop
@@ -257,7 +277,7 @@ scope BombermanBomb {
         sw r0, 0x30(t0)
         sw r0, 0x34(t0)
         sw r0, 0x248(t0)
-        lli t1, BLAST_TICKS
+        lli t1, BombermanBombFX.VISUAL_TICKS
         sw t1, 0x2C0(t0)
         jal 0x8017279C // clear owner + team; Link-like blast hits creator too
         lw a0, 0x18(sp)
@@ -295,23 +315,86 @@ scope BombermanBomb {
         jal 0x8017275C // refresh records + NEW stationary attack positions
         nop
         lw a0, 0x18(sp)
-        lw a0, 0x74(a0)
-        lli t1, 2
-        sb t1, 0x54(a0) // hide bomb DObj during blast
-        jal 0x801005C8
-        addiu a0, a0, 0x1C
+        jal set_phase_dl_
+        nop
+        bnez v0, _sound
+        nop
+        // A missing visual resource/DObj must not leave invisible damage.
+        lw t0, 0x84(a0)
+        sw r0, 0x10C(t0)
+        lli t1, 1
+        b _end
+        sw t1, 0x2C0(t0)
+        _sound:
         jal 0x800269C0
-        lli a0, 0 // small explosion SFX
+        lli a0, 0 // retain the current small-explosion sound once
         _end:
         or v0, r0, r0
+        _return:
         lw ra, 0x14(sp)
         jr ra
         addiu sp, sp, 0x20
     }
 
+    // Per-object DL only; shared File vertices and all source pixels are immutable.
+    // a0=Item GObj preserved; v0=success; clobbers t0..t6 only.
+    scope set_phase_dl_: {
+        or v0, r0, r0
+        beqz a0, _return
+        nop
+        lw t0, 0x84(a0)
+        beqz t0, _return
+        nop
+        li t4, Character.BOMBERMAN_file_6_ptr
+        lw t4, 0(t4)
+        beqz t4, _return
+        nop
+        lw t5, ITEM_ATTR(t0)
+        addiu t6, t4, FOOTER
+        bne t5, t6, _return
+        nop
+        lw t5, 0x350(t0)
+        lli t6, 1
+        bne t5, t6, _return
+        nop
+        lw t1, 0x2C0(t0)
+        blez t1, _return
+        nop
+        sltiu t5, t1, BombermanBombFX.VISUAL_TICKS + 1
+        beqz t5, _return
+        nop
+        lw t2, 0x74(a0)
+        beqz t2, _return
+        nop
+        lli t3, BombermanBombFX.PHASE0_DL
+        slti t5, t1, 16
+        beqz t5, _commit
+        nop
+        lli t3, BombermanBombFX.PHASE1_DL
+        slti t5, t1, 11
+        beqz t5, _commit
+        nop
+        lli t3, BombermanBombFX.PHASE2_DL
+        slti t5, t1, 6
+        beqz t5, _commit
+        nop
+        lli t3, BombermanBombFX.PHASE3_DL
+        _commit:
+        addu t3, t4, t3
+        lbu t5, 0x54(t2)
+        andi t5, t5, 0xFD
+        sw t3, 0x50(t2)
+        sb t5, 0x54(t2)
+        lli v0, 1
+        _return:
+        jr ra
+        nop
+    }
+
     scope blast_main_: {
         addiu sp, sp, -0x20
         sw ra, 0x14(sp)
+        sw a0, 0x18(sp)
         jal eligible_
         nop
         beqz v0, _quiet
@@ -323,7 +406,18 @@ scope BombermanBomb {
         lw t1, 0x2C0(t0)
         addiu t1, t1, -1
         sw t1, 0x2C0(t0)
-        slti v0, t1, 1 // native scheduler destroys only this Item
+        slti t2, t1, BombermanBombFX.VISUAL_TICKS - BombermanBombFX.DAMAGE_TICKS + 1
+        beqz t2, _attack_checked
+        nop
+        sw r0, 0x10C(t0) // OFF before native attack positions/records processing
+        _attack_checked:
+        slti v0, t1, 1
+        bnez v0, _end // native scheduler destroys before further processing
+        nop
+        lw a0, 0x18(sp)
+        jal set_phase_dl_
+        nop
+        xori v0, v0, 1 // missing visual => retire this Item immediately
         b _end
         nop
         _quiet:

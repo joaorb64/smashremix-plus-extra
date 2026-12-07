@@ -180,6 +180,33 @@
       "bytes": 648,
       "sha256": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16"
     },
+    "GRAB_NATIVE_V1": {
+      "action": "BOMBERMAN_GRAB_NATIVE_V1",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 944,
+      "sha256": "8f26870291f65f7097228dd0a35f57695a04e57b6e111f87abf890bd31ed0c51"
+    },
+    "GRAB_PULL_NATIVE_V1": {
+      "action": "BOMBERMAN_GRAB_PULL_NATIVE_V1",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 612,
+      "sha256": "3bfba8597011f2ba79ea49966b147a35380b310e934098194ae899812c2589fb"
+    },
+    "GRAB_WAIT_REFERENCE_V1": {
+      "action": "BOMBERMAN_GRAB_WAIT_REFERENCE_V1",
+      "frames": 25,
+      "ticks": 24,
+      "loop": true,
+      "flags": 268435457,
+      "bytes": 236,
+      "sha256": "1b0d8b4ee3427ba52e7676e28ba9d8072e00e29753897507de56e157e1bddfbe"
+    },
     "HURT": {
       "action": "BOMBERMAN_HURT",
       "frames": 25,
@@ -351,6 +378,15 @@
       "bytes": 792,
       "sha256": "05d5c1a51157108984e0497d5385d552738f95cbf417fae72b0757b747d3b77d"
     },
+    "THROW_B_NATIVE_V1": {
+      "action": "BOMBERMAN_THROW_B_NATIVE_V1",
+      "frames": 41,
+      "ticks": 40,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 1780,
+      "sha256": "61d1c556bedecd937af57f89696b6cf799001c7b4a45b25f90c100915570f353"
+    },
     "THROW_F": {
       "action": "BOMBERMAN_THROW_F",
       "frames": 37,
@@ -359,6 +395,15 @@
       "flags": 1,
       "bytes": 740,
       "sha256": "9425fe299f956ed8d56bff7cd9df7e28bc922d3e5fe42ab919de8a24e1d4ca5a"
+    },
+    "THROW_F_NATIVE_V1": {
+      "action": "BOMBERMAN_THROW_F_NATIVE_V1",
+      "frames": 37,
+      "ticks": 36,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 1320,
+      "sha256": "b42f50d592ac9a3a1a9b43669d5e2e1cf4953202f3dbb2e5b9fa6d1475f20826"
     },
     "TURN": {
       "action": "BOMBERMAN_TURN",
