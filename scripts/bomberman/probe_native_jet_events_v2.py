@@ -79,6 +79,7 @@ def main():
         actual_Jet_moveset_or_item_or_GPU_or_gameplay_accepted=False,
         boundaries=['Exact ROM DMA', 'VPK decompression', 'recursive File size service during native all-fighter size scan only',
                     'libc bzero', 'unused particle bank registration'])
+    report['native_initialization_context'] = q.initialization_receipt
     started = time.monotonic()
     def save():
         (a.output / 'actor.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')

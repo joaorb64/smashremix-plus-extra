@@ -7,6 +7,10 @@ December7 native-context follow-up: all five affected native gates pass again
 with complete BSS/initialized-byte witnesses; attributed contact and native
 owner/cap passes continue. See [the corrected context](docs/bomberman-native-context-requalification-20261207.md).
 
+December7 owner/cap follow-up: actual Man-Bomberman creates three native bombs
+and refuses a fourth before allocation; Jet C0/C4 event requalification passes.
+See [the current-actor cap](docs/bomberman-native-owner-cap-20261207.md).
+
 December7: Bomberman remains the user priority through final stages, with
 Hero-style round fireballs. Source53, five suits, the torso shader correction
 and recovered original Hero Jet pods are installed and qualified offline
