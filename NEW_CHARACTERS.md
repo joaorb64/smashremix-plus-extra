@@ -20,7 +20,8 @@ three CSS File budgets and public canonical repeat pass. See
 December7 native Item follow-up: the real factory exposed a missing disposable
 parent in the bomb tree. Its scoped resource correction now passes native
 construction, root promotion, first real map dispatch and explicit cleanup.
-The public producer repeats the installed package; natural scheduling continues.
+The public producer repeats the installed package; natural native scheduling
+now passes180 fuse/18 blast updates, natural retirement and a post-release suffix.
 See [the native Item checkpoint](docs/bomberman-native-item-tree-20261207.md).
 
 December6: the user resumed the rolling two-worker queue after the hardening

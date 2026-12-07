@@ -70,14 +70,27 @@ construction and a baseline after GR's stage Item. Native unaligned copies
 required private big-endian LWL/LWR/SWL/SWR semantics, checked by16 independent
 byte witnesses. Shared MIPS tests and engine code are preserved.
 
-The real `gcRunAll` lifetime pass is continuing after a stage-only tick. It
-advances all registered ground, particle, Item and effect processes and tracks
-the born allocation generation without driving fuse/position/phase fields.
-The first run reached14 live ticks before an unsupported finite ABS.S; the
-private model now has witnessed finite semantics and rejects nonfinite inputs.
-This is not yet natural-retirement acceptance. Explicit cleanup is separate.
+The166.45s real `gcRunAll` lifetime pass now succeeds. A stage-only tick runs
+before birth; actual registered ground, particle, Item and effect processes stay
+active. The born allocation generation receives180 fuse callbacks,18 blast
+callbacks and198 native Item-main calls. Search and collision each run197 times:
+the last priority3 update destroys the Item before its lower-priority processes.
+Native retirement comes from8016F5A0 with fuse0, not a bounds/map fallback.
+The same Item/DObj presents phases3/5/5/3/1/1 and three damaging updates. Its
+post-GR free-slot baseline15 is restored, all own process generations unlink,
+and eight further scheduler iterations contain no stale bomb callback.
 
-Bomberman remains **Advanced features / polish**. Natural scheduling, actual
+No fuse, position, phase or process pointer is driven by the fixture. Native
+File guards remain intact. Eighteen initial GObjs and11 registered processes
+include legitimate stage objects. The global frame counter remains1, so these
+are scheduler iterations, not a timed60Hz/GPU test. Sound queuing is an explicit
+service boundary: native landing sound46 and placeholder explosion sound0 are
+recorded. Natural retirement may leave its native dust effect alive.
+The first lifetime run reached14 ticks before unsupported ABS.S; the private
+finite instruction model has independent +/-1.5 and signed-zero witnesses and
+rejects nonfinite inputs. Shared MIPS code and the ROM did not change.
+
+Bomberman remains **Advanced features / polish**. Actual
 attack delivery and fighter-owned spawn/cap/self-hit/capture boundaries remain.
 Full SC frame/video orchestration, GPU appearance, hardware/user gameplay and
 authentic audio are also open. Reviewed R7/Jet CPU previews apply to their
