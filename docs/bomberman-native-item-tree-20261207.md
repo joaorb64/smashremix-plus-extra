@@ -1,5 +1,9 @@
 # Bomberman native Item factory tree correction
 
+The context-dependent native observations below were rerun with corrected ROM/BSS
+initialization; see [the requalification](bomberman-native-context-requalification-20261207.md).
+Historical receipt timings remain below for provenance.
+
 The real native Item factory exposed a character resource bug that earlier
 callback tests masked. It constructs a tree, then unconditionally removes its
 temporary root. Bomberman's old bomb resource contained a single root with its

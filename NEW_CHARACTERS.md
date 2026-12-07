@@ -3,6 +3,10 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 native-context follow-up: all five affected native gates pass again
+with complete BSS/initialized-byte witnesses; attributed contact and native
+owner/cap passes continue. See [the corrected context](docs/bomberman-native-context-requalification-20261207.md).
+
 December7: Bomberman remains the user priority through final stages, with
 Hero-style round fireballs. Source53, five suits, the torso shader correction
 and recovered original Hero Jet pods are installed and qualified offline

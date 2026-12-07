@@ -25,13 +25,60 @@ from scripts.bomberman.prepare import load_folder
 class LocalRom(CssRom):
     def offset(self, address):
         # Newly exercised lbCommon helper is in ovl0, not the fighter overlay.
-        if 0x800C5FC0 <= address < 0x800D62B0:
+        if 0x800C7840 <= address < 0x800D62B0:
             return address - 0x80084620
         return super().offset(address)
 
 
 class LocalCpu(Mips):
     fcr31 = 0
+    initialization_context = 'bomberman-pinned-US-initialized-segments-v3'
+
+    def run(self, entry, *args, **kwargs):
+        if entry == 0x800CDF78 and not hasattr(self, 'initialization_receipt'):
+            # NativePreviewFiles declares only its task heap and scene input
+            # before this first native call. Check whole BSS spans, not merely
+            # the controller bytes that exposed the original SYS overmapping.
+            spans = [('SYS', 0x8003FAD0, 0x800A1980),
+                     ('SC-zbuffer', 0x800A44D0, 0x800C7840),
+                     ('ovl0', 0x800D62B0, 0x800D6490),
+                     ('ovl2', 0x80130D40, 0x80131B00),
+                     ('ovl3', 0x8018CF80, 0x8018D0C0)]
+            declared = {0x800A4AD0: self.read(0x800A4AD0, 1)}
+            heap = [0x10000, 0x8013C4C0, 0x803903E0, 0x802459D0]
+            for i, wanted in enumerate(heap):
+                at = 0x800465E8 + i * 4
+                if self.read(at) != wanted:
+                    raise ValueError('Declared task-heap input differs')
+                declared.update({at + j: b for j, b in enumerate(wanted.to_bytes(4, 'big'))})
+            rows = []
+            for name, begin, end in spans:
+                values = bytes(self.read(at, 1) for at in range(begin, end))
+                if any(value != declared.get(begin + i, 0) for i, value in enumerate(values)):
+                    raise ValueError('Native initialized-segment context has nonzero BSS: ' + name)
+                rows.append(dict(name=name, begin=hex(begin), end=hex(end), bytes=len(values),
+                                 sha256=hashlib.sha256(values).hexdigest()))
+            initialized = []
+            for begin, end, delta in ((0x800D6490, 0x800D6FE0, 0x80084800),
+                                      (0x80130D00, 0x80130D40, 0x80084800)):
+                expected = self.rom.data[begin-delta:end-delta]
+                effective = bytes(self.read(at, 1) for at in range(begin, end))
+                if effective != expected:
+                    raise ValueError('Effective initialized ovl2 prefix/tail differs from ROM')
+                initialized.append(dict(begin=hex(begin), end=hex(end),
+                    sha256=hashlib.sha256(effective).hexdigest()))
+            adapter = Path(__file__).resolve()
+            consumer = Path(sys.modules[type(self).__module__].__file__).resolve()
+            self.initialization_receipt = dict(context=self.initialization_context,
+                first_native_entry=hex(entry), checked_BSS=rows,
+                checked_initialized_prefix_and_tail=initialized,
+                adapter_sha256=hashlib.sha256(adapter.read_bytes()).hexdigest(),
+                consumer_sha256=hashlib.sha256(consumer.read_bytes()).hexdigest(),
+                declared_task_heap=heap, declared_scene_byte=declared[0x800A4AD0],
+                controller_bytes=bytes(self.read(0x80045228+i, 1) for i in range(10)).hex(),
+                initialized_frame_counter=self.read(0x8003CB30),
+                no_controller_or_frame_counter_seed=True)
+        return super().run(entry, *args, **kwargs)
     def ordinary(self, pc):
         ins = self.read(pc, instruction=True)
         if ins >> 26 == 17:
@@ -60,13 +107,31 @@ class LocalCpu(Mips):
         return super().ordinary(pc)
 
     def map(self, at, data):
-        # Exact system static/BSS boundary in the pinned US splat config.
-        # The generic File fixture's broad map is inappropriate for real GC.
-        if at == 0x80000400 and len(data) == 0x80C00:
-            data = data[:0x8003FAD0 - at]
-        if at == 0x80116000 and len(data) == 0x20000:
-            data = data[:0x80130D00 - at]
-        return super().map(at, data)
+        # Pinned US ROM segment identities and initialized extents. These are
+        # initial mappings only; native writes/DMA remain ordinary RAM writes.
+        ends = {0x80000400: 0x8003FAD0, 0x800C7840: 0x800D62B0,
+                0x80116000: 0x80130D40}
+        if at == 0x80116000:
+            # The generic File fixture omits the ovl2 prefix. It is initialized
+            # text, not BSS; preserve its real ROM bytes in this native context.
+            super().map(0x800D6490, self.rom.data[0x51C90:0x527E0])
+        ovl0_before = None
+        if at == 0x800C7840 and hasattr(self, 'initialization_receipt'):
+            ovl0_before = bytes(self.read(a, 1) for a in range(0x800D62B0, 0x800D6490))
+        if at in ends:
+            requested = len(data)
+            data = data[:ends[at] - at]
+            if not hasattr(self, 'initialization_maps'):
+                self.initialization_maps = []
+            self.initialization_maps.append(dict(begin=hex(at), requested_bytes=requested,
+                mapped_end=hex(at + len(data)), sha256=hashlib.sha256(data).hexdigest()))
+        result = super().map(at, data)
+        if ovl0_before is not None:
+            after = bytes(self.read(a, 1) for a in range(0x800D62B0, 0x800D6490))
+            if after != ovl0_before:
+                raise ValueError('Late ovl0 ROM map overwrote already initialized File BSS')
+            self.initialization_receipt['late_ovl0_map_preserved_File_BSS'] = True
+        return result
 
 
 def main():
@@ -113,6 +178,7 @@ def main():
         rom_sha256=build['rom_sha256'], rows=[], phase='setup',
         native_actor_or_warm_costume_setter_or_draw_GPU_accepted=False,
         service_boundaries=['ROM DMA', 'VPK decoder', 'unused particle-registration boundaries'])
+    report['native_initialization_context'] = q.initialization_receipt
     def save():
         a.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     def run(pc, a0=None, a1=0, a2=0, a3=0):

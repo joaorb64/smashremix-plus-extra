@@ -22,51 +22,7 @@ import tests.css_native_files as FILES
 from scripts.bomberman.prepare import load_folder
 
 
-class LocalRom(CssRom):
-    def offset(self, address):
-        # Newly exercised lbCommon helper is in ovl0, not the fighter overlay.
-        if 0x800C5FC0 <= address < 0x800D62B0:
-            return address - 0x80084620
-        return super().offset(address)
-
-
-class LocalCpu(Mips):
-    fcr31 = 0
-    def ordinary(self, pc):
-        ins = self.read(pc, instruction=True)
-        if ins >> 26 == 17:
-            rs, rt, rd = ins >> 21 & 31, ins >> 16 & 31, ins >> 11 & 31
-            if rs in (2, 6) and rd == 31:
-                self.pc = pc
-                if rs == 2:
-                    self.r[rt] = (self.fcr31 & ~(1 << 23)) | (int(self.condition) << 23)
-                else:
-                    self.fcr31 = self.r[rt]
-                    self.condition = bool(self.fcr31 & (1 << 23))
-                self.r[0] = 0
-                return
-        if ins >> 26 == 17 and ins >> 21 & 31 == 16 and ins & 63 in (12, 13, 14, 15, 36):
-            self.pc = pc
-            rd, fd, fn = ins >> 11 & 31, ins >> 6 & 31, ins & 63
-            value = word_float(self.f[rd])
-            mode = {12: 0, 13: 1, 14: 2, 15: 3}.get(fn, self.fcr31 & 3)
-            if not math.isfinite(value):
-                raise ArithmeticError('Nonfinite native FPU conversion')
-            converted = (round, math.trunc, math.ceil, math.floor)[mode](value)
-            if not -0x80000000 <= converted < 0x80000000:
-                raise ArithmeticError('Out-of-range native int32 FPU conversion')
-            self.f[fd] = converted & 0xFFFFFFFF
-            return
-        return super().ordinary(pc)
-
-    def map(self, at, data):
-        # Exact system static/BSS boundary in the pinned US splat config.
-        # The generic File fixture's broad map is inappropriate for real GC.
-        if at == 0x80000400 and len(data) == 0x80C00:
-            data = data[:0x8003FAD0 - at]
-        if at == 0x80116000 and len(data) == 0x20000:
-            data = data[:0x80130D00 - at]
-        return super().map(at, data)
+from scripts.bomberman.probe_native_suit_materials_v9 import LocalCpu, LocalRom
 
 
 def main():
@@ -113,6 +69,7 @@ def main():
         rom_sha256=build['rom_sha256'], rows=[], phase='setup',
         native_actor_or_warm_costume_setter_or_draw_GPU_accepted=False,
         service_boundaries=['ROM DMA', 'VPK decoder', 'unused particle-registration boundaries'])
+    report['native_initialization_context'] = q.initialization_receipt
     def save():
         a.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     def run(pc, a0=None, a1=0, a2=0, a3=0):
