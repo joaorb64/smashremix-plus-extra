@@ -12,21 +12,55 @@ from scripts.bomberman import export_v5 as _producer
 def main():
     selection=argparse.ArgumentParser(add_help=False)
     selection.add_argument('--source-package',type=Path,default=PACKAGE)
+    selection.add_argument('--output',type=Path)
     args,_=selection.parse_known_args()
-    marker=args.source_package/'jet_source/provenance.json'
+    source=args.source_package.resolve()
+    marker=source/'jet_source/provenance.json'
+    scene=hashlib.sha256((source/'bomberman.blend').read_bytes()).hexdigest()
+    manifest_path=source/'source-manifest.json'
+    manifest=json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
+    profile=manifest.get('bomb',{}).get('owned_Hero_fireball',{}).get('schema')
+    r6='bomberman-owned-Hero-round-fireball-resource-v6'
+    r7='bomberman-owned-Hero-round-fireball-resource-v7'
     producer=_producer
-    if marker.exists():
+    if profile==r7 and not (source/'jet_source').is_dir():
+        raise ValueError('Six-phase source package is missing original Jet provenance')
+    if (source/'jet_source').exists():
+        editor=source/'jet_source/JetQuick-component2-editor.png'
+        if not marker.is_file() or not editor.is_file():
+            raise ValueError('Incomplete original Jet source package')
         provenance=json.loads(marker.read_bytes())
-        scene=hashlib.sha256((args.source_package/'bomberman.blend').read_bytes()).hexdigest()
         if (provenance.get('schema')!='Bomberman-uninstalled-original-Jet-source-v2'
                 or not provenance.get('passed') or provenance.get('candidate_scene_sha256')!=scene
-                or not provenance.get('protected_body_base0_rig53Actions_original_images_exact')):
+                or not provenance.get('protected_body_base0_rig53Actions_original_images_exact')
+                or hashlib.sha256(editor.read_bytes()).hexdigest()!=provenance['editor_preparation']['editor_png_sha256']):
             raise ValueError('Original Jet source provenance does not match the saved scene')
-        from scripts.bomberman import export_v6
-        producer=export_v6
+        if profile==r6:
+            from scripts.bomberman import export_v6
+            producer=export_v6
+        elif profile==r7:
+            from scripts.bomberman import export_v7
+            producer=export_v7
+        else:
+            raise ValueError('Unknown original Jet fireball producer profile')
+    decision=dict(source_package=str(source),scene_sha256=scene,fireball_schema=profile,
+        provenance_sha256=hashlib.sha256(marker.read_bytes()).hexdigest() if marker.is_file() else None,
+        producer=producer.__name__,producer_sha256=hashlib.sha256(Path(producer.__file__).read_bytes()).hexdigest())
+    print(json.dumps(dict(public_producer_selection=decision)),flush=True)
     if not any(arg=='--bomb-profile' or arg.startswith('--bomb-profile=') for arg in sys.argv[1:]):
         sys.argv.extend(['--bomb-profile','hero'])
-    return producer.main()
+    result=producer.main()
+    if args.output is not None:
+        receipt=args.output.resolve()/'export.json'
+        execution=json.loads(receipt.read_bytes())
+        stage=Path(execution['stage'])
+        if json.loads((stage/'source-manifest.json').read_bytes())['blend_sha256']!=scene:
+            raise ValueError('Actual producer receipt differs from selected source')
+        decision['outputs']={name:hashlib.sha256((stage/name).read_bytes()).hexdigest()
+            for name in ('bomb.bin','bomb_fx_layout.asm','BombermanSpecial.asm') if (stage/name).exists()}
+        execution['public_producer_selection']=decision
+        receipt.write_text(json.dumps(execution,indent=2)+'\n',encoding='utf-8')
+    return result
 
 
 if __name__=='__main__':main()

@@ -15,6 +15,7 @@ Neutral B throws a black bomb; Down B places one or kicks an owned grounded bomb
 The kick preserves its fuse. Each fighter may own three live bombs. Defaults
 remain180-update fuse,12-damage explosion and44-unit kick speed. The round Hero
 fireball expands/fades over18 updates with a three-update attack window. Its
+last two updates use smaller immutable alpha phases to soften retirement. Its
 owned display geometry shares the bomb object; detonation adds no effect object.
 Up B provides finite steerable Bomber Jet recovery, paired recovered original Hero
 pods with authored mounting/exhaust, interruption cleanup and special landing/fall.
@@ -27,7 +28,7 @@ all integer source/packed poses, strike direction and flat-floor contact.
 `source-manifest.json` identifies the matched outputs.
 
 The current scoped manual candidate is
-`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v5.z64` (fighter0x4D, ROM56571ce8).
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v6.z64` (fighter0x4D, ROM67d31f2a).
 Seven offline qualification groups and complete source/packed grab movies pass.
 These establish their stated resource/callback/local-playback scopes; real
 capture/release, rendering, bomb collisions, recovery feel and balance require

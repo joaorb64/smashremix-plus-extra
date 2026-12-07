@@ -379,6 +379,14 @@ scope BombermanBomb {
         beqz t5, _commit
         nop
         lli t3, BombermanBombFX.PHASE3_DL
+        slti t5, t1, 3
+        beqz t5, _commit
+        nop
+        lli t3, BombermanBombFX.PHASE4_DL
+        slti t5, t1, 2
+        beqz t5, _commit
+        nop
+        lli t3, BombermanBombFX.PHASE5_DL
         _commit:
         addu t3, t4, t3
         lbu t5, 0x54(t2)

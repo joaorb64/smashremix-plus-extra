@@ -6,8 +6,9 @@ fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 December7: Bomberman remains the user priority through final stages, with
 Hero-style round fireballs. Source53, five suits, the torso shader correction
 and recovered original Hero Jet pods are installed and qualified offline
-(scoped56571ce8, fighter0x4D). Complete53-pose packed C0/C4 three-view review,
-source/native material fidelity and local native construction pass. Genuine
+(scoped67d31f2a, fighter0x4D). Complete53-pose packed C0/C4 three-view review,
+source/native material fidelity, local native construction and the smoother
+round-fireball tail pass. Genuine
 fighter/Item/capture integration and manual gameplay remain open. See
 [the current Jet source pass](docs/bomberman-original-jet-source-20261207.md).
 

@@ -1,3 +1,16 @@
+## 2026-12-07 - Bomberman R7 round-fireball tail installed; queue continues
+
+Scoped67d31f2a/4D/manualv6 preservesalloldmanual/all28ROMs. R7immutabletail
+24976B/15472increment,noVTX/objectadd; oldR6prefix onlychainlinkchanged.
+Repeat224/manifest89.2s,build91.1s,7groups+31callbacks/24Gfx/nativeassets/
+V9/freshactor/18ageCPUreview134.4s pass. Separate24976BnativeFile withliveactor
+passes24.8s guards/relocs/unchangedFP. Mainclosure77504 isunchanged anddoesnot
+coverbombaux; this distinction is explicit. FinalCPUresidual~2%, earlier16
+agespixel-exact. Install/publiccanonicalv7repeat45.5s matches224/manifest,
+full267backup. See docs/bomberman-fireball-tail-polish-20261207.md.
+NextgenuineFile6publisher/ItemManager/factory/stage-context gates. Noemulator/
+save/sharedenginechanges; InputDelay preserved. Twoanalysisworkers/rootsoleIO.
+
 ## 2026-12-07 - Bomberman native actor and Jet event parameter checkpoint
 
 Source/package remains ae1d317e, manualv5ROM56571ce8/4D. Fresh no-live-RAM
