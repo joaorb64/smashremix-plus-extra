@@ -1,6 +1,6 @@
 {
   "schema": "bomberman-matched-v1",
-  "blend_sha256": "1e775fb180225c1b1d0ec74a56cbf00e52b82aeac5144216ad563f8a452d7827",
+  "blend_sha256": "0e433877baac1d73b0af3a706a850af8da941b46b73d5abe96aa6afe36b0a239",
   "files": {
     "animation_sources.json": "eaa6344e9e6ac5afeb8a868c8c671b0d1b13ed19fe86aeeea3cb2b3a916e99b2",
     "bomb.bin": "b22d0855492d10e5c250117a1c5daed73b6bba9a3f909f1f472c1612c1638b11",
@@ -9,13 +9,13 @@
     "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
     "bomb_fx_layout.asm": "222242fa4bc425605b861f5d037cfdcfc5a6b345b7ceefba87450526efc80191",
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "character.bin": "1ae32e28e749ddeff43f001437cd998e1689ce53399e0882226f66cc674a5fe0",
+    "character.bin": "4139a5c979e2d1e4c01dfc5a9dd39c7425b76e65406ca035567754dd58c06a62",
     "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "config.yaml": "46ba1f107fb206518732ab585c57852f00cff39c602d3ad7a40883b04671567d",
     "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
     "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
     "main.asm": "5cd842e8f1677094c800f776704130b18f50857c073e4a828d411b7cfbeeec54",
-    "main.bin": "b4732024f6e35230be78ed431ceb727b20c98bd08363e7ea1e6b80e7d4c377f6",
+    "main.bin": "4ec4f287eb50f53377dc5e12510e16411878b1ae0e2f836e4313160e32d7401b",
     "main_reqlist.txt": "6983dc7a900e185006330248d7a5b9287e35d1958529e66801b6e82aca6f1102",
     "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
     "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",

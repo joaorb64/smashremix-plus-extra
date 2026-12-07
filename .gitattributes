@@ -1794,3 +1794,21 @@ scripts/bomberman/runtime/hero_fireball_v6.py -text
 scripts/bomberman/source_contract_v2.py -text
 scripts/bomberman/export.py -text
 scripts/bomberman/check_runtime.py -text
+
+# Executed Bomberman source-preserving suit studies and qualification.
+scripts/bomberman/audit_suit_native_assets_v1.py -text
+scripts/bomberman/author_costume_study_v1.py -text
+scripts/bomberman/author_costume_study_v2.py -text
+scripts/bomberman/author_costume_study_v3.py -text
+scripts/bomberman/compile_suit_trial_v1.py -text
+scripts/bomberman/install_suits_v1.py -text
+scripts/bomberman/prepare_suit_images_v1.py -text
+scripts/bomberman/probe_costume_uv_v1.py -text
+scripts/bomberman/probe_palette_source_v1.py -text
+scripts/bomberman/probe_suit_pose_context_v1.py -text
+scripts/bomberman/probe_suit_pose_context_v2.py -text
+scripts/bomberman/qualify_suit_trial_v1.py -text
+scripts/bomberman/render_costume_study_v1.py -text
+scripts/bomberman/render_costume_study_v2.py -text
+scripts/bomberman/render_suit_contrast_v1.py -text
+scripts/bomberman/repeat_suit_export_v1.py -text

@@ -27,15 +27,21 @@ all integer source/packed poses, strike direction and flat-floor contact.
 `source-manifest.json` identifies the matched outputs.
 
 The current scoped manual candidate is
-`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v2.z64` (fighter0x4D, ROM90f3aa04).
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v3.z64` (fighter0x4D, ROMb150a46a).
 Seven offline qualification groups and complete source/packed grab movies pass.
 These establish their stated resource/callback/local-playback scopes; real
 capture/release, rendering, bomb collisions, recovery feel and balance require
 manual gameplay acceptance. A NULL-DObj callback guard does not establish safe
 native destruction; the shared dust/destructor path remains a hardening concern.
 
-Presentation remains in progress: five costume entries share white, authentic
-voice is not installed, and Jet pods are approximations. Hero source curves have
+Five proposed Smash suit colors now use native RGBA16 costume images: original
+white, black, blue, red and green. The original white helmet/stem,11 Face
+expressions and pink accessories are preserved. See `suit-source.json` for the
+reproducible derived images. Complete source53 and all196 motion files remain
+unchanged by this material pass.
+
+Presentation remains in progress: authentic voice is not installed (source ZIP
+download returned HTTP403), and Jet pods are approximations. Hero source curves have
 not been retargeted wholesale. See `docs/bomberman-animation-research.md`,
 `docs/bomberman-validation.md` and
 `docs/bomberman-source53-and-hero-fireball-20261207.md` for provenance/evidence.

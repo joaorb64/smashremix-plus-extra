@@ -1,3 +1,14 @@
+## December 7 - Bomberman suit colors installed; next native/source pass
+
+ab580d12 checkpointed source53/Hero. Body-only five suit colors now installed:
+224-file repeated export, pose-context parity,264 CPU views/10 sampled Idle movies,
+combined b150a46a build and seven groups+native asset controls pass. Old260 backup
+and canonical-only224 parity pass. Partial-hood visual negative retained. Model
+49792B/Main72544B/motion13776B. No native costume application/GPU/manual claim.
+See docs/bomberman-costume-polish-20261207.md. Two analysis workers continue
+costume/expression observer and authentic Hero Jet source identification; root
+owns all workspace I/O and the sole heavy lease. Audio ZIP403 is a source blocker.
+
 ## December 7 - Bomberman matched source53 installed / rolling presentation
 
 Canonical260/source53 and strict224-file repeat pass. Public scoped ROM90f3aa04

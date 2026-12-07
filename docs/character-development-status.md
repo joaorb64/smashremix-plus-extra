@@ -18,7 +18,7 @@ checks and animation previews remain separate from user gameplay acceptance.
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Advanced features in progress | Source53 grabs/throws and Hero fireball installed; public scoped build and seven offline qualification groups pass. Native capture/render, costumes/audio and gameplay refinement remain. |
+| Bomberman | Advanced features / polish | Source53 grabs/throws, Hero fireball and five suit colors installed; combined build/qualification and CPU appearance pass. Native costume/capture/Item interaction, authentic Jet/audio and manual gameplay remain. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
