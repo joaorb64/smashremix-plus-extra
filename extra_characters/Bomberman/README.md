@@ -5,6 +5,12 @@ The31 files in `source/` remain byte-identical to the supplied archive; see
 `model_sources.json`. The editable `bomberman.blend` has53 authored Actions.
 Export model, animation, moves and auxiliary resources as one matched set.
 
+Owned bomb and hand-sprite files load through two explicit Main dependencies.
+The source Main stays1904 bytes with pending stock extension2; do not replace
+it with the processed1912-byte Main. The public exporter selects this declared
+contract and regenerates the same matched resources. See
+`docs/bomberman-owned-aux-roots-20261207.md` for native evidence and open gates.
+
 Implemented passes include owned normals, movement/damage/menu animations,
 four bound grab/pull/forward/back-throw resources, and Hero-inspired bombs.
 The new held-grab loop remains an unbound source reference; native A8 uses its

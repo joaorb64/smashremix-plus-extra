@@ -23,6 +23,7 @@ def main():
     r6='bomberman-owned-Hero-round-fireball-resource-v6'
     r7='bomberman-owned-Hero-round-fireball-resource-v7'
     producer=_producer
+    aux_contract=None
     if profile==r7 and not (source/'jet_source').is_dir():
         raise ValueError('Six-phase source package is missing original Jet provenance')
     if (source/'jet_source').exists():
@@ -39,11 +40,18 @@ def main():
             from scripts.bomberman import export_v6
             producer=export_v6
         elif profile==r7:
-            from scripts.bomberman import export_v7
-            producer=export_v7
+            from scripts.bomberman.aux_root_contract_v1 import select_aux_contract
+            aux_contract=select_aux_contract(source,manifest)
+            if aux_contract['producer']=='export_v9':
+                from scripts.bomberman import export_v9
+                producer=export_v9
+            else:
+                from scripts.bomberman import export_v7
+                producer=export_v7
         else:
             raise ValueError('Unknown original Jet fireball producer profile')
     decision=dict(source_package=str(source),scene_sha256=scene,fireball_schema=profile,
+        owned_aux_source_contract=aux_contract,
         provenance_sha256=hashlib.sha256(marker.read_bytes()).hexdigest() if marker.is_file() else None,
         producer=producer.__name__,producer_sha256=hashlib.sha256(Path(producer.__file__).read_bytes()).hexdigest())
     print(json.dumps(dict(public_producer_selection=decision)),flush=True)
@@ -57,7 +65,7 @@ def main():
         if json.loads((stage/'source-manifest.json').read_bytes())['blend_sha256']!=scene:
             raise ValueError('Actual producer receipt differs from selected source')
         decision['outputs']={name:hashlib.sha256((stage/name).read_bytes()).hexdigest()
-            for name in ('bomb.bin','bomb_fx_layout.asm','BombermanSpecial.asm') if (stage/name).exists()}
+            for name in ('bomb.bin','bomb_fx_layout.asm','BombermanSpecial.asm','config.yaml','main.bin','main_reqlist.txt') if (stage/name).exists()}
         execution['public_producer_selection']=decision
         receipt.write_text(json.dumps(execution,indent=2)+'\n',encoding='utf-8')
     return result

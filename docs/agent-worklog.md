@@ -1,3 +1,5 @@
+December7 2026 - root resumed the rolling two-worker queue with sole workspace I/O and serial heavy lease. Bomberman R8 dependency pass installed267: only config/main_reqlist/manifest change; source41 to43 requests/processed42 to44, raw Main1904/compiled1912. ROM0eac6298 (manualv7,0x4D),224+manifest source repeat, compiled graph/seven groups31callbacks24Gfx/nativecold20.3s/actor24.7s/materialV10/threeCSS61008-of329840 allPASS. Native worst closure106096, observed malloc104000 with commonC9 reuse; status11/120 and0/7, fourguards intact, noextraIO/setup. Public canonicalv9 repeat47.3s, full267 backup; unchanged196motions/Jet/R7fireball/InputDelay/all28/emulators/saves. Negative oldNULL/camera and initial shared-allocation fixture retained. Grade Advanced/polish; next actual stage/Item manager/factory/dispatcher, no GPU/gameplay claim. See docs/bomberman-owned-aux-roots-20261207.md. Pipeline continues; not stopped.
+
 ## 2026-12-07 - Bomberman R7 round-fireball tail installed; queue continues
 
 Scoped67d31f2a/4D/manualv6 preservesalloldmanual/all28ROMs. R7immutabletail
