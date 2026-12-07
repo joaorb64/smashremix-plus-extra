@@ -139,3 +139,47 @@ and transformed normals. Red rear planes are candidate exhaust ends; their
 role is an inference until source/reference linkage proves it. Real Item
 dispatch/capture, native graphics, recovery feel and hardware acceptance remain
 open. Audio acquisition is still403.
+
+## Complete lower fit and uninstalled original-source candidate
+
+The first lower-fit render was rejected after root updated only the canonical
+README during its final input window. Model/motion/runtime hashes remained
+exact; the failed guard is retained. Its retry uses immutable captured inputs
+and passes120.2s. A subsequent sprite-inclusive pass63.8s includes the actual
+camera-facing gloves and ornament, all53 Air poses, and four-view landmarks.
+Ground/Air pose packets, matrices and visual-event states are explicitly equal,
+so the complete Air views cover this shared pose/event sequence. Root reviewed
+the full front/side boards and four-view plate. These are authored-fit CPU views,
+not original gameplay attachment or native part dispatch.
+
+The lower transform T(0,0,-20)*Rx(-90degrees)*S(1.4) is accepted for an uninstalled
+source study. The original120 triangles, pair spacing and connector are intact;
+the normal body, gloves and head silhouette are retained. Source light colors
+inform its one-light adaptation. The actual red rear regions have four triangles
+per side, centers(+-18,10,-19), and geometric normals along negativeZ. Their
+fitted exits are(+-25.2,83.9,-34) in native bind-world coordinates, facing down.
+Their exhaust role remains an inference from geometry/reference.
+
+The40.8s saved-scene author now passes for candidate source
+4bde5e7b93d98078d19fe878b00dec0e9671cb7167f1e2655f7b49704a54a677.
+Base0, normal body, rig,53Actions and original packed images remain exact after
+save/reload. Only variants1/2 are rebuilt from separate rigid-owner objects;
+the existing importer strips Blender suffixes and merges them into one payload
+per joint/variant/detail. Body geometry is copied separately to preserve its
+custom normals. Expected totals are162/218 triangles (42 torso +120 original
+prop; phase2 also retains the actual56-triangle old flame shape).
+
+Each old flame's measured wide-end center is(+-28.9,79.9,-34). The source candidate
+translates them inward3.7000008 and upward3 native bind-world units, separately
+per side. Their new rim lies one unit beyond the closed outlet cap along its
+normal, avoiding coplanarity. No prop fit/scale is applied to old flame geometry.
+This is a cosmetic attachment adaptation; move physics/timing are unchanged.
+
+Editor pixels are an exact row flip of the recovered native-row image. With the
+existing tex_flip_v=True path and BlenderUV=rawST/512, the export/import flips
+restore original native rows and ST; BB=FFFF is not baked into the UVs. Source
+palette colors are converted losslessly to RGBA16. Emitted pixel words, ST,
+custom-normal directions, int16 geometry, state and selector readback remain
+required; a Blender save alone does not establish them. Two fresh public exports
+are running from the uninstalled candidate. Canonical source20530dab and manualv4
+remain the qualified checkpoint while this original-source pass is evaluated.

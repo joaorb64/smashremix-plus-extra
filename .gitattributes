@@ -1851,3 +1851,7 @@ scripts/bomberman/probe_native_suit_materials_v9.py -text
 scripts/bomberman/qualify_jet_body_trial_v1.py -text
 scripts/bomberman/qualify_jet_body_trial_v2.py -text
 scripts/bomberman/render_jet_source_fit_v2.py -text
+
+# Executed complete original Jet fit and preserved uninstalled source author.
+scripts/bomberman/render_jet_source_fit_v3.py -text
+scripts/bomberman/author_original_jet_v1.py -text

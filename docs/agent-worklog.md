@@ -1,3 +1,14 @@
+## December7 - Original Jet lower full-sprite fit and source candidate
+
+9521f99e installed the qualifiedtorso-shaderfix. Lower original120prop fit now
+passes onimmutablecapture; fullsprite-inclusive53 Airposes/aliasGround and
+fourviewlandmarks63.8s reviewed. Uninstalledsourceauthor40.8s passesprotected
+body/base0/rig53/images afterreload: scene4bde5e7b. Original120prop +actual56
+oldflames translatedinward3.7/up3 eachside to measuredsourceexit, with1unit
+capgap. No physics/events change. Twopublicexports running throughsolelease;
+canonical20530dab/manualv4 stayqualified. See originalJet source report for
+UV/imageflip mapping, sourcecolor adaptation and pendingnative readback.
+
 ## December7 - Bomberman Jet torso texture corrected and checkpoint ready
 
 Exact42 torso tris useBuckle, notBody. FirstsourceBodypropertyhypothesis RAW-
