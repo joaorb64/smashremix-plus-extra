@@ -3,6 +3,11 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7: Bomberman is the user priority through final stages, with Hero-style
+round fireballs. Source53, full565 quarters and complete movies pass; direct
+producer repeat and native/render qualification are in progress. His installed
+first candidate remains unchanged.
+
 December6: the user resumed the rolling two-worker queue after the hardening
 pause. See [the rough development assessment](docs/character-development-status.md).
 Scorpion/Sub-Zero runtime appearance defects take priority. Bomberman's first

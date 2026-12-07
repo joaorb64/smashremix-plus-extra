@@ -18,7 +18,7 @@ checks and animation previews remain separate from user gameplay acceptance.
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | First playable pass with signature features | Compatibility motions, grabs/throws, costumes/audio and gameplay refinement. |
+| Bomberman | Advanced features in progress | Source53 grabs/movies and owned Hero fireball export pass offline; native capture/render, costumes/audio and gameplay refinement remain. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |

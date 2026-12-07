@@ -1755,3 +1755,23 @@ scripts/bomberman/runtime/hero_fireball_v1.py -text
 scripts/bomberman/runtime/hero_fireball_v2.py -text
 scripts/bomberman/runtime/BombermanSpecial_fireball_v1.asm -text
 docs/bomberman-source53-and-hero-fireball-20261207.md text eol=lf
+
+scripts/bomberman/compile_hero_fireball_trial_v2.py -text
+scripts/bomberman/compile_hero_fireball_trial_v3.py -text
+scripts/bomberman/audit_grab_bindings_v1.py -text
+scripts/bomberman/source_contract.py -text
+scripts/bomberman/extract_scene_v2.py -text
+scripts/bomberman/export_v2.py -text
+scripts/bomberman/export_v3.py -text
+scripts/bomberman/moves_v2.py -text
+scripts/bomberman/render_grab_sources_v1.py -text
+scripts/bomberman/repeat_source53_export_v1.py -text
+scripts/bomberman/runtime/BombermanSpecial_fireball_v2.asm -text
+scripts/bomberman/runtime/check_hero_fireball_v1.py -text
+scripts/bomberman/runtime/check_hero_fireball_v2.py -text
+scripts/bomberman/runtime/hero_fireball_v3.py -text
+scripts/bomberman/runtime/hero_fireball_v4.py -text
+scripts/bomberman/runtime/hero_fireball_v5.py -text
+scripts/bomberman/runtime/preview_hero_fireball_v1.py -text
+scripts/bomberman/runtime/preview_hero_fireball_v2.py -text
+scripts/bomberman/runtime/check_fireball_gfx_state_v1.py -text

@@ -1,4 +1,58 @@
-# Bomberman source53 and Hero fireball — December7
+# Bomberman export, movies and native-effect follow-up
+
+The source53 producer now regenerates the new25-entry grab packets and four
+native bindings directly, with measured saved-source glove geometry. Two fresh
+exports passed43.6s and43.0s: all224 managed files and the source manifest are
+RAW-exact (dfd120b8...). All53 animation packets, Main/model, sprites, shield,
+profile and grabs_data are identical to the audited proposal. The producer is
+versioned; the existing public export/build entry is unchanged pending final
+qualification. No artifact overlay is a hidden producer input.
+
+Complete five-clip sourceTRS and packed front/side movies pass61.0s/60.2s:
+580 raw frames,20 GIFs and20 every-frame boards. Root personally inspected all
+20 boards. Mesh/textures/attachments remain present, reach/pull/held reference
+and neutral returns agree, and backward upper-body turn is readable. Source
+movies use actual sampledTRS on the same packed presentation geometry; they
+are separate from the direct-matrix565 audit and not original-material films.
+Real victim interaction, acting weight and gameplay feel remain unaccepted.
+
+The first compiled fireball trial0ba0db48 exposed a genuine NULL-DObj read at
+8016F2DC/VA1C: native attack refresh runs before the late visual guard. The V2
+runtime guards main/explode before native calls and propagates destruction1.
+Valid detonation explicitly returns0 even when sound returns nonzero. Matching
+4bad416a ROM passes all31 callback controls9.528s, including full18-update
+lifetime,3/5/5/5 phases,3-update attack-state window, flag preservation,
+interleaved object isolation, missing-model retirement requests and original
+special/entry controls. Factory/GC/status/stage/audio boundaries remain stated;
+these tests do not execute real collision dispatch or full destruction/GPU.
+
+The initial72-triangle fireball was too faceted and had a Z-dependent color
+shift. Indexed exact16-byte vertex sharing yields216 triangles per phase,
+12-sided hot core/shell, with lower memory: V4 is22880B/+13376B. Decoded phase
+triangles are outward/closed; dark/light front/side CPU films were reviewed.
+A larger14-longitude study exceeded the unchanged16KiB growth budget and was
+rejected. Timings/damage/radii stay unchanged. Final tail fade and floor/overlap
+appearance remain manual/render questions; no new hitbox center is introduced.
+
+A real decoded-state counterexample rejects V4 in all four synthetic two-cycle
+entry cases: E3000A01 forced one-cycle and did not restore the caller cycle.
+V5 removes that unnecessary mutation; both combine/blend cycles already agree.
+Its22848B/+13344B resource68270388 passes all eight one/two-cycle phase cases,
+including primitive alpha, depth/blend, lighting/cull, opaque material exit,
+TLUT and preserved inherited mode bits. Entry cases are explicitly synthetic;
+no native submitted Gfx/GPU claim. Runtime/geometry/timing are otherwise exact.
+
+The direct repeated-producer V4 trial compiled204283e2 in93.1s, fighter4D, and
+is preserved unaccepted because of that graphics-state counterexample. The V5
+producer's fresh repeat is active under the sole lease. Next: compiled V5,
+31 callbacks plus sprite/resource/heap/boot controls, actual four25-entry and
+49-reachable-identity metadata audit, then native parser/capture/Wait/release
+and genuine Item dispatcher/render observations. Canonical253 remains intact;
+no new ROM has been promoted to replace the user's manual candidate.
+
+---
+
+# Bomberman source53 and Hero fireball â€” December7
 
 The user selected Hero-style round fireballs and prioritizes finishing Bomberman.
 Root performs workspace I/O and serial heavy jobs; two existing workers review
@@ -12,7 +66,7 @@ The installed253-file package is unchanged. The uninstalled source53 scene is
 V8 preserves all48 Actions, source objects/materials/rig/rotation modes and old
 packets. Thirty unpacked reference images are copied with exact bytes into the
 same relative directory layout; no image path, pixel or packing change.
-Earlier V5–V7 failure evidence remains in artifacts. V7's reload refusal was
+Earlier V5â€“V7 failure evidence remains in artifacts. V7's reload refusal was
 missing relative reference textures, after the actual Idle0 context fixed the
 derived helper-matrix comparison. V8 author passes145.6s and copy-only stage
 V3 passes6.5s:260 files,249 old files exact, four overlays and seven additions.

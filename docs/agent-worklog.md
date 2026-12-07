@@ -1,3 +1,15 @@
+## December7 Bomberman direct export and complete movies
+
+Two fresh source53/Hero exports pass43.6s/43.0s:224 managed files+manifest
+RAW-exact;53 packets and Main/model/sprites/shield/profile/grab geometry exact.
+Full sourceTRS+packed movies complete580 frames/20GIFs/20boards; all boards
+personally inspected. V2 native bomb runtime fixes actual pre-refresh NULL
+DObj read, passes31 callback checks9.528s against4bad416a. Indexed216-triangle
+fireball keeps original16KiB growth bound. V4 compiled204283e2 is unaccepted:
+synthetic two-cycle state tests find caller-cycle leakage. V5 removes only that
+mutation and passes8 state cases; its fresh producer repeat is active. No new
+package/ROM promotion. Follow docs/bomberman-source53-and-hero-fireball-20261207.md.
+
 ## December7 Bomberman source53 checkpoint
 
 User priority remains Bomberman to final stages, Hero-style round fireball.
