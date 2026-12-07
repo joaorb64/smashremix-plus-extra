@@ -7,8 +7,8 @@ December7: Bomberman remains the user priority through final stages, with
 Hero-style round fireballs. Source53, Hero fireball and five suit colors are
 installed and qualified offline (scopedb150, fighter0x4D). Genuine local native
 material construction and original Jet-demo geometry/texture recovery pass.
-Source pods are in uninstalled fit studies; an existing Jet Body shader defect
-is being corrected. Manual interaction/rendering remains open. See
+Source pods are in uninstalled fit studies; the Jet torso texture shader
+correction is installed in scoped06ed31f7. Manual interaction/rendering remains open. See
 [the current Jet source pass](docs/bomberman-original-jet-source-20261207.md).
 
 December6: the user resumed the rolling two-worker queue after the hardening

@@ -1838,3 +1838,16 @@ scripts/bomberman/extract_jet_demo_textures_v3.py -text
 scripts/bomberman/render_jet_textured_diagnostic_v1.py -text
 scripts/bomberman/render_jet_textured_diagnostic_v2.py -text
 scripts/bomberman/render_jet_source_fit_v1.py -text
+
+# Executed Bomberman torso-state correction and source-material diagnostics.
+scripts/bomberman/audit_jet_body_state_v1.py -text
+scripts/bomberman/author_jet_body_state_v1.py -text
+scripts/bomberman/author_jet_body_state_v2.py -text
+scripts/bomberman/compile_jet_body_trial_v1.py -text
+scripts/bomberman/extract_jet_prop_materials_v1.py -text
+scripts/bomberman/install_jet_body_state_v1.py -text
+scripts/bomberman/install_jet_body_state_v2.py -text
+scripts/bomberman/probe_native_suit_materials_v9.py -text
+scripts/bomberman/qualify_jet_body_trial_v1.py -text
+scripts/bomberman/qualify_jet_body_trial_v2.py -text
+scripts/bomberman/render_jet_source_fit_v2.py -text

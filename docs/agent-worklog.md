@@ -1,3 +1,16 @@
+## December7 - Bomberman Jet torso texture corrected and checkpoint ready
+
+Exact42 torso tris useBuckle, notBody. FirstsourceBodypropertyhypothesis RAW-
+unchanged/rejected; actualBuckleFCrestore passes4activevariant/C0/C4controls
+andoldnegative. Source20530dab, repeated224/196packets89.2s, build06ed31f7/4D
+112.9s, seven groups/native suitassets/localMObjs5+0-4-0 pass. Full212recovery
+CPU views57.7s reviewed. Install45.7s backsupprevious265 and canonical224repeat
+passes; manualv4 preservesoldaliases/all28. Main1904/compiledmodel50044/closure
+72560; source565inherited, noactor/GPU/manualclaim. See originalJet source report.
+Source120prop lightprograms pass0.3s (80tex/20gray/8red/12green). Lower colored
+sourcefitV2 runs next throughlease; no sourceJetadoptionyet. RootsoleI/O avoids
+routingduplication; two analysisworkers continue nativeItem/sourcefit reviews.
+
 ## December7 - Original Jet texels and full native-pose fit review
 
 JetQuick source13textures recovered with exact triangle/rawST/CIrepack/palette

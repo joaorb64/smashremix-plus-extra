@@ -27,7 +27,7 @@ all integer source/packed poses, strike direction and flat-floor contact.
 `source-manifest.json` identifies the matched outputs.
 
 The current scoped manual candidate is
-`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v3.z64` (fighter0x4D, ROMb150a46a).
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v4.z64` (fighter0x4D, ROM06ed31f7).
 Seven offline qualification groups and complete source/packed grab movies pass.
 These establish their stated resource/callback/local-playback scopes; real
 capture/release, rendering, bomb collisions, recovery feel and balance require
@@ -39,6 +39,13 @@ white, black, blue, red and green. The original white helmet/stem,11 Face
 expressions and pink accessories are preserved. See `suit-source.json` for the
 reproducible derived images. Complete source53 and all196 motion files remain
 unchanged by this material pass.
+
+The Jet variants explicitly restore the static torso/Buckle texture shader after
+flat-color pod draws. The previous export loaded the correct image while its
+combiner drew the torso white. The correction preserves all196 motion packets,
+body geometry, five suit images and11 expressions; old variants fail the new
+emitted-state regression. Complete53-pose C0/C4 recovery previews and fresh local
+native material checks pass. Actual submitted graphics remain unverified.
 
 Presentation remains in progress: authentic voice is not installed (source ZIP
 download returned HTTP403), and Jet pods are approximations. Hero source curves have

@@ -1,8 +1,9 @@
 # Bomberman original Jet source pass — December 7
 
-Canonical Bomberman remains the qualified265-file source53/Hero/suit set,
-ROMb150a46a, fighter0x4D. This pass recovers source assets and makes uninstalled
-studies. It does not change the all28 ROM or interrupt the user's emulator.
+Canonical Bomberman is the qualified265-file source53/Hero/suit set, now with
+the narrow torso-state correction (ROM06ed31f7, fighter0x4D). Original Jet asset
+studies remain uninstalled. This pass does not change the all28 ROM or interrupt
+the user's emulator.
 
 The existing user-local US Hero revision0 ROM hashes to
 `e021ec484a88c528256dbff80617e599768b074b0918dcec081ecbf365386542`.
@@ -84,7 +85,57 @@ The [source light setup](https://github.com/Bomberhackers/bmhero/blob/a07c57e1ee
 uses two directional lights and ambient. Any Smash lighting mapping will be an
 explicit adaptation rather than an original Hero render claim.
 
-Next: finish the narrow Body-state candidate, recover the prop's per-VTX light
-programs, revise the source-pod fit against the original reference, then export
-and review a complete matched candidate. Real Item dispatch/capture, graphics,
-recovery feel and hardware acceptance remain open. Audio acquisition is still403.
+## Installed torso correction and continuing source pass
+
+The first source-property candidate targeted `BombermanBody`, which controls
+the limbs. Its emitted model remained RAW-identical and failed all four active
+variant/C0/C4 checks. Work GLTF then established that the42 torso triangles use
+`BombermanBuckle`. This static material now explicitly restores
+FC127E05/FF17F3FF. The generic exporter is unchanged.
+
+Saved source20530dab0472dbd3d24616958bc7dac7ca435355b9a39545adba51d0426ca9cc
+preserves geometry, rig,53Actions, Face and assignments. Author41.0s, two fresh
+public exports89.2s (all224 payloads/manifest identical), native-data readback3.3s
+and scoped build112.9s pass. Old variants remain a real four-case rejection
+control. All196 packets, sprites, moves, fireball and profile are exact. Existing
+565 motion evidence is inherited through this material-only chain, not rerun.
+
+The exact new ROM is
+06ed31f7c9f01b8042f11b64ca8c18c9cdbe12a61687d311df515df9f67b9bc5,
+symbols7f5faa84, fighter0x4D. Seven matched runtime groups pass; native suit
+readback preserves all11 Face images, five Body images and ordered286 C0
+triangles. Fresh genuine local GC/File/MObj/AObj checks pass1.7s for5colors and
+0->4->0 recreation. Main1904B and compiled model50044B are net unchanged by that
+local check; guards pass and its heap settles802578F8. Raw source model49808B
+and closure72560B grow16B. Motion/menu heap remains13776B in the matching gate.
+The fixture still uses a declared12-byte kind identity, not a complete fighter.
+
+The92.5s first aggregate retained a stale pre-suit decode and was rejected;
+the corrected same-ROM asset readback passes. The native probe's fixed receipt
+filename was made explicit in V9. These fixture failures and reports remain
+local; they are not classified as product bugs. Successful seven-group results
+were reused for this unchanged ROM rather than rerun unnecessarily.
+
+Complete C0/C4 recovery movies57.7s contain all53 integer poses in front/side
+(212 rendered views); root reviewed all four every-frame boards. Both identical
+ground/air packets retain the torso's blue texture and the frame52 base reset.
+This is CPU visual/event-source interpretation, not native actor dispatch/GPU.
+The45.7s installation preserves the complete previous265 backup and reproduces
+all224 outputs/manifest from canonical source alone. Separate manualv4 preserves
+v1-v3 and the all28 candidate. The user operates the emulator.
+
+The original prop's0.3s material pass also succeeds:120triangles/360corners,
+102commands,6VTXloads/100loaded vertices. Programs cover80 textured triangles
+(white255/ambient127),20 gray (60/30),8 red (217/108) and12 green
+(72,147,28 /36,73,14). Exact paired BC words/PCs and VTX-latched signed normals
+are retained; no mixed/uninitialized/pending used program was admitted. Raw
+triangle order matches the texture ledger. Source Light1's runtime state remains
+unknown. These facts support an explicit source-color-informed Smash adaptation,
+not original Hero lighting parity.
+
+The initial neck-height fit is held. The next uninstalled study lowers the
+source prop with T(0,0,-20)*Rx(-90degrees)*S(1.4), using the recovered programs
+and transformed normals. Red rear planes are candidate exhaust ends; their
+role is an inference until source/reference linkage proves it. Real Item
+dispatch/capture, native graphics, recovery feel and hardware acceptance remain
+open. Audio acquisition is still403.
