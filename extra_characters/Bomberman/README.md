@@ -16,8 +16,8 @@ The kick preserves its fuse. Each fighter may own three live bombs. Defaults
 remain180-update fuse,12-damage explosion and44-unit kick speed. The round Hero
 fireball expands/fades over18 updates with a three-update attack window. Its
 owned display geometry shares the bomb object; detonation adds no effect object.
-Up B provides finite steerable Bomber Jet recovery, paired authored approximate
-pods, exhaust, interruption cleanup and special landing/fall.
+Up B provides finite steerable Bomber Jet recovery, paired recovered original Hero
+pods with authored mounting/exhaust, interruption cleanup and special landing/fall.
 
 The selected Hero fireball is the public export default. From the repository
 root run `./scripts/build-bomberman.ps1`; use `-SkipExport` only for an already
@@ -27,7 +27,7 @@ all integer source/packed poses, strike direction and flat-floor contact.
 `source-manifest.json` identifies the matched outputs.
 
 The current scoped manual candidate is
-`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v4.z64` (fighter0x4D, ROM06ed31f7).
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v5.z64` (fighter0x4D, ROM56571ce8).
 Seven offline qualification groups and complete source/packed grab movies pass.
 These establish their stated resource/callback/local-playback scopes; real
 capture/release, rendering, bomb collisions, recovery feel and balance require
@@ -48,7 +48,10 @@ emitted-state regression. Complete53-pose C0/C4 recovery previews and fresh loca
 native material checks pass. Actual submitted graphics remain unverified.
 
 Presentation remains in progress: authentic voice is not installed (source ZIP
-download returned HTTP403), and Jet pods are approximations. Hero source curves have
+download returned HTTP403), and native fighter/Item integration remains open. The recovered original Jet
+prop uses an authored mounting/exhaust and source-informed lighting adaptation.
+Complete packed53-pose C0/C4 three-view CPU review passes; this is not original
+Hero GPU shading or genuine native part-selection evidence. Hero source curves have
 not been retargeted wholesale. See `docs/bomberman-animation-research.md`,
 `docs/bomberman-validation.md` and
 `docs/bomberman-source53-and-hero-fireball-20261207.md` for provenance/evidence.

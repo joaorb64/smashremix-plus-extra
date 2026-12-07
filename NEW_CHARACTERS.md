@@ -4,11 +4,11 @@ New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
 December7: Bomberman remains the user priority through final stages, with
-Hero-style round fireballs. Source53, Hero fireball and five suit colors are
-installed and qualified offline (scopedb150, fighter0x4D). Genuine local native
-material construction and original Jet-demo geometry/texture recovery pass.
-Source pods are in uninstalled fit studies; the Jet torso texture shader
-correction is installed in scoped06ed31f7. Manual interaction/rendering remains open. See
+Hero-style round fireballs. Source53, five suits, the torso shader correction
+and recovered original Hero Jet pods are installed and qualified offline
+(scoped56571ce8, fighter0x4D). Complete53-pose packed C0/C4 three-view review,
+source/native material fidelity and local native construction pass. Genuine
+fighter/Item/capture integration and manual gameplay remain open. See
 [the current Jet source pass](docs/bomberman-original-jet-source-20261207.md).
 
 December6: the user resumed the rolling two-worker queue after the hardening

@@ -183,3 +183,53 @@ custom-normal directions, int16 geometry, state and selector readback remain
 required; a Blender save alone does not establish them. Two fresh public exports
 are running from the uninstalled candidate. Canonical source20530dab and manualv4
 remain the qualified checkpoint while this original-source pass is evaluated.
+
+
+## Installed original Jet source and packed review
+
+Saved sourcee00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de
+now replaces only the old approximate pod domains with the recovered120-triangle
+component. The normal body, base0, rig,53Actions and original images remain exact.
+The old56-triangle exhaust is translated inward3.7/up3 units per side. Unused
+untextured flame UVs are explicitly normalized; they are not claimed unchanged.
+Normals use saved Float3 corner attributes on only the six new mesh instances.
+
+The installed Blender glTF evaluation had compressed those normals despite the
+stored Float3 values. A character-only transport now matches saved source
+geometry/UV/material/oriented triangles and restores only their NORMAL buffer
+ranges. It rejects ambiguous mappings and shared/protected-body ranges. All
+other buffer bytes stay exact. The public exporter retains v5 for legacy source
+and selects v6 for the validated original-Jet source marker. Two fresh exports
+pass86.4s:224 managed payloads plus manifest RAW-exact, all196 motions preserved.
+The failed normal-codec/signature investigations remain local; no tolerance was
+relaxed. Source-to-glTF maximum vector error is4.47e-8 against the2e-6 bound.
+
+Native-data readback passes1.2s for both detail levels:42/162/218 torso variants,
+120 original prop triangles per active part,80/20/8/12 material regions,256 exact
+RGBA16 words, original raw ST and actual encoded normals. No part MObjs are
+added. Full ordered joint display-list replay carries state and vertex cache;
+every other joint's triangles/material state stays exact. The flame check
+passes0.8s for56 oriented triangles/detail, actual writer-input quantization,
+material state and corrected normal bytes. A private reachable VTX T128->384
+mutation changes one byte and is rejected by source-ST correspondence without
+consulting SHA. This is content/multiplicity and static data replay, not actual
+fighter selection or GPU execution.
+
+Scoped ROM56571ce80b1f2ce10a5e3b2c4309afb73bc9772697c5d7d7fbcac78d41ff374a
+(fighter0x4D, symbols7f5faa84) builds99.3s and passes the seven matched runtime
+groups plus native suit/Face readback96.2s. Fresh local native GC/File/MObj/AObj
+construction and0->4->0 material recreation pass. Loaded Main1904B/model54980B
+stay immutable with guards intact; rawmodel54744B. The kind-only12B input remains
+explicitly not an FP. This is a scoped legacy32 trial, not a replacement for the
+separate all28/banked96 delivery.
+
+Complete packed CPU review86.1s includes all53 poses in front, side and rear
+three-quarter for C0/C4,318 view frames. Root inspected all six complete boards.
+Waist mounting, paired flames, body/glove clearance, preserved torso and face,
+frame35 flame cutoff and frame52 base reset pass this review. Events are source
+interpretation, not executed native moveset dispatch; original Hero mounting and
+lighting are adaptations. The46.9s installation backs up all previous265 files
+and a fresh canonical-only public export reproduces224 payloads/manifest exactly.
+Manualv5 preserves v1-v4 and every all28 ROM. Actual native fighter part selection,
+Item dispatch/capture, GPU appearance, recovery feel and user acceptance remain
+open. Authentic audio acquisition remains403.

@@ -1,3 +1,15 @@
+## 2026-12-07 — Bomberman original Hero Jet installed; queue continues
+
+Root sole I/O; two analysis workers; all heavy jobs use existing sole lease/max2.
+Original120-triangle Jet prop with saved Float3 normal transport now installed
+on protected source53. RAW224+manifest repeat passes; all196 packets unchanged.
+Scoped56571ce8/4D builds99.3s; seven/native-assets96.2s; local realGC/File/MObj
+and53x3x2 packedCPUreview pass86.1s. Actual56flames + source-STnegative pass.
+Full old265 backup; canonical-only repeat/install46.9s. Separate manualv5.
+See docs/bomberman-original-jet-source-20261207.md. No emulator/save/all28 changed.
+Next: genuine freshactor/Jet selector and ownerlessItem/stage-context diagnostics;
+no Ready or nativeGPU/gameplay claim. Authentic audio remains403. Checkpoint pending.
+
 ## December7 - Original Jet lower full-sprite fit and source candidate
 
 9521f99e installed the qualifiedtorso-shaderfix. Lower original120prop fit now

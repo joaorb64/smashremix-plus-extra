@@ -1,4 +1,4 @@
-# Rough character development status â€” December 6, 2026
+# Rough character development status â€” December 7, 2026
 
 These stages describe character content and integration, not hardware stability.
 Nothing in the active development queue is fully **Ready**. Builds, CPU-native
@@ -18,7 +18,7 @@ checks and animation previews remain separate from user gameplay acceptance.
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Advanced features / polish | Source53, Hero fireball, five suits and Jet torso-shader fix installed (scoped06ed31f7); native local material checks and complete recovery CPU review pass. Original Jet pods acquired, fitting underway. Real actor/capture/Item interaction, audio and manual gameplay remain. |
+| Bomberman | Advanced features / polish | Source53, Hero fireball, five suits and recovered original Jet installed (scoped56571ce8); native local material checks and complete53-pose three-view C0/C4 recovery CPU review pass. Real actor/capture/Item interaction, audio and manual gameplay remain. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
@@ -36,8 +36,8 @@ December6 manual-candidate report. Source/animation research on all four giants
 has started; they should not be labeled unstarted, nor called playable yet.
 
 The user explicitly resumed the rolling queue on December6. The initial workers investigated Scorpion and Sub-Zero structural appearance.
-Worker1 now owns Mises Run/presentation work; worker2 owns Godzilla native
-geometry/visibility investigation. The coordinator owns the handed-off character
+Workers now provide disjoint Bomberman native-boundary and export/visual reviews.
+Root alone performs workspace I/O and serial heavy jobs to avoid routing contention. The coordinator owns the handed-off character
 sets, shared support, heavy execution, matched-package review and commits.
 Completed slots refill from existing priorities and unfinished character passes.
 Tentative Boris/Gengar moves stay tentative rather than silently replacing
