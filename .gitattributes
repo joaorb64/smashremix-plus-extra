@@ -1812,3 +1812,18 @@ scripts/bomberman/render_costume_study_v1.py -text
 scripts/bomberman/render_costume_study_v2.py -text
 scripts/bomberman/render_suit_contrast_v1.py -text
 scripts/bomberman/repeat_suit_export_v1.py -text
+
+# Executed Bomberman native material and original Hero source diagnostics.
+scripts/bomberman/acquire_jet_demo_source_v1.py -text
+scripts/bomberman/inspect_jet_demo_hierarchies_v1.py -text
+scripts/bomberman/inspect_jet_demo_hierarchies_v2.py -text
+scripts/bomberman/inspect_jet_demo_hierarchies_v3.py -text
+scripts/bomberman/render_jet_geometry_diagnostic_v1.py -text
+scripts/bomberman/probe_native_suit_materials_v1.py -text
+scripts/bomberman/probe_native_suit_materials_v2.py -text
+scripts/bomberman/probe_native_suit_materials_v3.py -text
+scripts/bomberman/probe_native_suit_materials_v4.py -text
+scripts/bomberman/probe_native_suit_materials_v5.py -text
+scripts/bomberman/probe_native_suit_materials_v6.py -text
+scripts/bomberman/probe_native_suit_materials_v7.py -text
+scripts/bomberman/probe_native_suit_materials_v8.py -text

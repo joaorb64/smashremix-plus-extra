@@ -1,0 +1,145 @@
+"""Genuine local GC/File/MObj construction and costume scripts, with no actor seed.
+
+This does not construct a fighter or test its warm costume/expression setter.
+Native image indices are read alongside independently qualified image hashes;
+no draw, lighting, RSP/RDP or gameplay claim is made.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import sys
+import traceback
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / 'tests'), str(ROOT / 'scripts/ssb64_model')]
+from tests.blitz_mips import Mips, symbols, STACK, float_word
+from tests.test_css_preview_runtime import CssRom
+import tests.css_native_files as FILES
+from scripts.bomberman.prepare import load_folder
+
+
+class LocalCpu(Mips):
+    def map(self, at, data):
+        # Exact system static/BSS boundary in the pinned US splat config.
+        # The generic File fixture's broad map is inappropriate for real GC.
+        if at == 0x80000400 and len(data) == 0x80C00:
+            data = data[:0x8003FAD0 - at]
+        if at == 0x80116000 and len(data) == 0x20000:
+            data = data[:0x80130D00 - at]
+        return super().map(at, data)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--capture', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    a = p.parse_args()
+    if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
+        raise ValueError('Existing sole lease and fresh diagnostic output required')
+    build = json.loads((a.capture / 'build.json').read_bytes())
+    rom = CssRom(a.capture / 'ssb64asm_extra.z64')
+    if hashlib.sha256(rom.data).hexdigest() != build['rom_sha256']:
+        raise ValueError('Matching immutable suit capture required')
+    labels = symbols(a.capture / 'symbols.log')
+    FILES.Mips = LocalCpu
+    f = FILES.NativePreviewFiles(rom, labels)
+    q = f.cpu
+    q.traps.pop(0x80009968)
+    q.map(0x81000000, bytes(0x10000))
+    report = dict(schema='bomberman-local-native-suit-materials-v1', passed=False,
+        rom_sha256=build['rom_sha256'], rows=[], phase='setup',
+        native_actor_or_warm_costume_setter_or_draw_GPU_accepted=False,
+        service_boundaries=['ROM DMA', 'VPK decoder', 'unused particle-registration boundaries'])
+    def save():
+        a.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    def run(pc, a0=None, a1=0, a2=0, a3=0):
+        report['last_entry'] = hex(pc)
+        if pc in q.traps:
+            raise ValueError('Required native function is trapped')
+        q.r[5:8] = [a1, a2, a3]
+        q.run(pc, a0=a0, limit=2000000)
+        return q.r[2]
+    try:
+        task = 0x8013B99C - 0x80001D80
+        size = lambda off: struct.unpack_from('>I', rom.data, task + off)[0]
+        setup = [0, 0, size(0x44), 0, 0, 0, 0, 0, 0, 0, size(0x58), 0, 0, 0, 0, 0, 0, 0, 0, 0, size(0x74), 0, 0, size(0x7C), 0, 0, size(0x84)]
+        for i, value in enumerate(setup):
+            q.write(0x81008000 + i * 4, value)
+        run(0x8000A6E0, 0x81008000)
+        for i, value in enumerate([f.table_start, f.table_count, 0, 0, 0x803A1000, 120, 0x803A2000, 7]):
+            q.write(0x81009000 + i * 4, value)
+        run(0x800CDF78, 0x81009000)
+        resource = json.loads((a.capture / 'qualification-v1/resource-boot.json').read_bytes())
+        table = {r['name']: int(r['file_id'], 16) for r in resource['resources']}
+        closure = resource['computed_main_dependency_bytes']
+        reservation = run(0x80004980, closure + 32, 16)
+        dest = reservation + 16
+        guard = bytes.fromhex('D15EA5E5') * 4
+        for address in (reservation, dest + closure):
+            for i, value in enumerate(guard):
+                q.write(address + i, value, 1)
+        report['phase'] = 'native-files'
+        main_base = run(0x800CDC88, table['BOMBERMAN_MAIN'], dest)
+        char_base = run(0x800CDC88, table['BOMBERMAN_CHARACTER'], dest)
+        source = load_folder(a.capture / 'inputs')
+        fields = [field for field, target in source.main_ext.items() if target == source.details['hi']['dobjdesc']]
+        if len(fields) != 1:
+            raise ValueError('Unique actual high-detail common-parts row required')
+        field = fields[0]
+        if q.read(main_base + field) != char_base + source.details['hi']['dobjdesc']:
+            raise ValueError('Native Main/model relocation identity differs')
+        mobj_array = q.read(main_base + field + 4)
+        anim_array = q.read(main_base + field + 8)
+        body_subs, face_subs = q.read(mobj_array + 4 * 4), q.read(mobj_array + 8 * 4)
+        body_events, face_events = q.read(anim_array + 4 * 4), q.read(anim_array + 8 * 4)
+        expected = json.loads((a.capture / 'native-suit-assets-v1.json').read_bytes())['costume_words']
+        report.update(main_base=hex(main_base), char_base=hex(char_base),
+            native_body_subs=hex(body_subs), native_face_subs=hex(face_subs),
+            native_body_events=hex(body_events), native_face_events=hex(face_events))
+        report['phase'] = 'native-materials'
+        for costume in range(5):
+            objects = []
+            selected = []
+            for name, subs, events in [('Body', body_subs, body_events), ('Face', face_subs, face_events)]:
+                obj = run(0x80009968, 0xC057, 0, 0, 0x80000000)
+                dobj = run(0x800092D0, obj, 0)
+                objects.append(obj)
+                q.write(STACK + 16, float_word(float(costume)))
+                run(0x800C8CB8, dobj, subs, events, 0)
+                mobj = q.read(dobj + 0x80)
+                if not mobj or q.read(mobj) != 0:
+                    raise ValueError('Expected one genuinely allocated material')
+                index = q.read(mobj + 0x80, 2)
+                sprites = q.read(mobj + 0x0C)
+                image = q.read(sprites + index * 4)
+                memory, offset = q.region(image, 1024)
+                digest = hashlib.sha256(bytes(memory[offset:offset + 1024])).hexdigest()
+                wanted = expected[costume if name == 'Body' else 0]['sha256']
+                if index != (costume if name == 'Body' else 0) or digest != wanted:
+                    raise ValueError('Native material application differs: ' + name)
+                selected.append(dict(name=name, gobj=hex(obj), dobj=hex(dobj), mobj=hex(mobj),
+                    texture_index=index, image=hex(image), image_sha256=digest))
+            for obj in objects:
+                run(0x80009A84, obj)
+            for address in (reservation, dest + closure):
+                if bytes(q.read(address + i, 1) for i in range(16)) != guard:
+                    raise ValueError('Native file/material allocator guard changed')
+            report['rows'].append(dict(costume=costume, materials=selected,
+                                      heap_after_destroy=hex(q.read(0x800465F4))))
+            save()
+        report.update(passed=True, phase='complete', DMA_reads=len(f.dma_reads),
+            decompressions=len(f.decompressions), matching_native_120_and7_status_bounds=True,
+            selected_images_resolved_by_reading_native_index_and_array_not_draw=True)
+        save()
+        print(json.dumps(report), flush=True)
+    except BaseException:
+        report.update(exception=traceback.format_exc(), pc=hex(q.pc), registers=[hex(r) for r in q.r])
+        save()
+        raise
+
+
+if __name__ == '__main__':
+    main()

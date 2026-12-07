@@ -1,3 +1,14 @@
+## December7 - Bomberman native materials and authentic Jet demo source
+
+Exact b150 passes genuine local GC/File/MObj/AObj construction for5colors and
+local removal/recreation0->4->0 (1.7s). Only12-byte declared kind identity context;
+full actor/expression/draw remains open. Main1904/model50028 net unchanged,
+fileguards intact, local heap plateau802578E8. Effective-code mapping/FPU/context
+failures retained; no product patch. Jet Quick named-demo source acquired from
+existing Hero ROM;124800B decoded, three192-tick component streams inspected
+without normalizing hidden scales or replacing the selected fighter body.
+Source texture recovery is next. See docs/bomberman-costume-polish-20261207.md.
+
 ## December 7 - Bomberman suit colors installed; next native/source pass
 
 ab580d12 checkpointed source53/Hero. Body-only five suit colors now installed:
