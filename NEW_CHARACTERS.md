@@ -3,10 +3,13 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
-December7: Bomberman is the user priority through final stages, with Hero-style
-round fireballs. Source53, full565 quarters and complete movies pass; direct
-producer repeat and native/render qualification are in progress. His installed
-first candidate remains unchanged.
+December7: Bomberman remains the user priority through final stages, with
+Hero-style round fireballs. Source53, Hero fireball and five suit colors are
+installed and qualified offline (scopedb150, fighter0x4D). Genuine local native
+material construction and original Jet-demo geometry/texture recovery pass.
+Source pods are in uninstalled fit studies; an existing Jet Body shader defect
+is being corrected. Manual interaction/rendering remains open. See
+[the current Jet source pass](docs/bomberman-original-jet-source-20261207.md).
 
 December6: the user resumed the rolling two-worker queue after the hardening
 pause. See [the rough development assessment](docs/character-development-status.md).
@@ -747,13 +750,14 @@ may proceed in parallel while heavy programs take turns.
 - **A attacks:** straightforward punches and kicks. Work through base, animation,
   specials and polish passes, with source/packed previews and a manual candidate.
 - Current pass: the supplied mesh is fitted to an editable native short-biped
-  rig, with 48 authored Actions (45 bound, three grab/throw studies), punch/kick
+  rig, with53 authored Actions (49 reachable owned identities), punch/kick
   normals, bomb throw/place/kick with timed explosions, and finite Bomber Jet
   recovery. Source textures include distress and four-phase spiral eyes.
   Hero source research guides restrained motion and walk/fast-run cadence;
   these are authored animations, not retargeted Hero curves. The remaining143
   status motions are fitted native compatibility placeholders. Distinct
-  costumes and authentic voice remain later presentation work. See
+  suit colors are installed; authentic voice and source Jet adoption remain
+  presentation work. See
   [validation and manual gameplay gates](docs/bomberman-validation.md) and
   [animation references](docs/bomberman-animation-research.md).
 

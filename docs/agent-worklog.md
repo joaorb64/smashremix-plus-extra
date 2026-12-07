@@ -1,3 +1,15 @@
+## December7 - Original Jet texels and full native-pose fit review
+
+JetQuick source13textures recovered with exact triangle/rawST/CIrepack/palette
+and command-only loadscale gates (0.8s). Source views84.7s; original120tri
+pairedgreenpods identified. Uninstalled fit121.9s, both53integer-pose USP clips,
+front/side boards reviewed; all265 canonical files unchanged. Current Jet
+variants show white Body: actual flatprim combiner persists after pods. Narrow
+sourceBody explicit-shader candidate underway, no sharedexporter patch. Source
+prop lightcolors/attachment need refinement before adoption. See
+[Jet source report](bomberman-original-jet-source-20261207.md).
+Root owns all I/O/lease; two analysis-only workers preserve routing reliability.
+
 ## December7 - Bomberman native materials and authentic Jet demo source
 
 Exact b150 passes genuine local GC/File/MObj/AObj construction for5colors and

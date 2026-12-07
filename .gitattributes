@@ -1827,3 +1827,14 @@ scripts/bomberman/probe_native_suit_materials_v5.py -text
 scripts/bomberman/probe_native_suit_materials_v6.py -text
 scripts/bomberman/probe_native_suit_materials_v7.py -text
 scripts/bomberman/probe_native_suit_materials_v8.py -text
+
+# Executed original Hero Jet texture and reversible fit diagnostics.
+scripts/bomberman/hero_source_textures_v1.py -text
+scripts/bomberman/hero_source_textures_v2.py -text
+scripts/bomberman/hero_source_textures_v3.py -text
+scripts/bomberman/extract_jet_demo_textures_v1.py -text
+scripts/bomberman/extract_jet_demo_textures_v2.py -text
+scripts/bomberman/extract_jet_demo_textures_v3.py -text
+scripts/bomberman/render_jet_textured_diagnostic_v1.py -text
+scripts/bomberman/render_jet_textured_diagnostic_v2.py -text
+scripts/bomberman/render_jet_source_fit_v1.py -text
