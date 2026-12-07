@@ -233,3 +233,8 @@ and a fresh canonical-only public export reproduces224 payloads/manifest exactly
 Manualv5 preserves v1-v4 and every all28 ROM. Actual native fighter part selection,
 Item dispatch/capture, GPU appearance, recovery feel and user acceptance remain
 open. Authentic audio acquisition remains403.
+
+
+Fresh native Demo actor construction/destruction and C0/C4 hidden-part/Jet event
+parameter processing now pass. See [the bounded native report](bomberman-native-actor-events-20261207.md).
+Actual player action physics, Item/capture and submitted Jet drawing remain open.

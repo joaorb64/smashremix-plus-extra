@@ -1,3 +1,14 @@
+## 2026-12-07 - Bomberman native actor and Jet event parameter checkpoint
+
+Source/package remains ae1d317e, manualv5ROM56571ce8/4D. Fresh no-live-RAM
+native GC/File/FT ctor/destroy24.0s passes; FP native free-pool roundtrip exact.
+V1/V2 unconditionalheavy28 assertions were fixture errors: setupFFFFFF00
+withholds hidden28 in DemoNull; no asset changes. C0/C4 actual status/animation
+parameter path passes50.6/50.7s: Grab creates28/Idle ejects; Jet1@0,2@8,1@35,
+0@END52; active10 Idle reset. No clock/selector/FP flag injection. See
+ docs/bomberman-native-actor-events-20261207.md for exact boundaries/failed logs.
+Next all18-age R6 fireball fade review, then remaining genuine Item/stage gates.
+
 ## 2026-12-07 — Bomberman original Hero Jet installed; queue continues
 
 Root sole I/O; two analysis workers; all heavy jobs use existing sole lease/max2.
