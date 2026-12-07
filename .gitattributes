@@ -1737,3 +1737,21 @@ scripts/achilles/probe_ground_native_full_resource_v1.py text eol=lf
 docs/achilles-resource-cycles-and-air-context-20261206.md text eol=lf
 scripts/zangief/probe_drive38_shin_clearance_v1.py text eol=lf
 docs/zangief-drive38-shin-clearance-20261206.md text eol=lf
+
+scripts/bomberman/author_grabs_v5.py -text
+scripts/bomberman/author_grabs_v6.py -text
+scripts/bomberman/author_grabs_v7.py -text
+scripts/bomberman/author_grabs_v8.py -text
+scripts/bomberman/probe_grab_preservation_v1.py -text
+scripts/bomberman/probe_grab_asset_context_v1.py -text
+scripts/bomberman/probe_grab_reload_context_v2.py -text
+scripts/bomberman/probe_grab_image_transport_v1.py -text
+scripts/bomberman/stage_grabs_v3.py -text
+scripts/bomberman/grab_fractional_decoder_v1.py -text
+scripts/bomberman/audit_grab_quarters_v1.py -text
+scripts/bomberman/audit_grab_quarters_v2.py -text
+scripts/bomberman/compile_hero_fireball_trial_v1.py -text
+scripts/bomberman/runtime/hero_fireball_v1.py -text
+scripts/bomberman/runtime/hero_fireball_v2.py -text
+scripts/bomberman/runtime/BombermanSpecial_fireball_v1.asm -text
+docs/bomberman-source53-and-hero-fireball-20261207.md text eol=lf

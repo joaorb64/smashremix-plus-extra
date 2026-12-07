@@ -1,3 +1,15 @@
+## December7 Bomberman source53 checkpoint
+
+User priority remains Bomberman to final stages, Hero-style round fireball.
+Two workers review pure-analysis scopes; root is sole workspace I/O and heavy
+owner after routing timeouts. V8 author source53 passes145.6s, copy-only stage
+V3 passes6.5s, complete53 integer audit passes5.6s/1860 poses, full565 source/
+packed quarters pass20.5s. Old48/source assets/canonical253 exact. Max solid
+0.326683/heavy0.335873; nine source joins and held reference pass original
+bounds. Native Wait stays descriptorless. Uninstalled own round-fireball V2
+resource is23008B/+13504B; isolated combined trial compiling. No native/render/
+public/gameplay acceptance yet. See docs/bomberman-source53-and-hero-fireball-20261207.md.
+
 ## December6 Rodman complete numeric / native-study checkpoint
 
 Rodman source33 neckV2 actual author9b7eb4b8/source96d9f594 passes55.3s;
