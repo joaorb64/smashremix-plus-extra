@@ -3,6 +3,12 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 contact/source-event follow-up: actual native12-damage contact and
+controlled miss pass an independent causal ledger; grounded kick and the
+logical8 ground-throw event also pass. Authentic Hero explosion29 source and
+explicit stock16k derivative are qualified offline; matched audio export/build
+continues. See [the checkpoint](docs/bomberman-native-contact-audio-20261207.md).
+
 December7 native-context follow-up: all five affected native gates pass again
 with complete BSS/initialized-byte witnesses; attributed contact and native
 owner/cap passes continue. See [the corrected context](docs/bomberman-native-context-requalification-20261207.md).
