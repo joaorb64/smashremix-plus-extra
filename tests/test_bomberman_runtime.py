@@ -183,7 +183,11 @@ class BombermanRuntimeTests(unittest.TestCase):
         return calls
 
     def native_constructor_services(self,c):
-        """Execute native constructor; only GC/render/stat boundaries are trapped."""
+        """Native Item fields with explicit GC/tree/pool/stat service boundaries.
+
+        The actual fresh native factory probe separately tests root promotion;
+        this callback fixture supplies the post-promotion visible DObj only.
+        """
         processes=[]
         c.traps[0x8016DFAC]=lambda x:x.r.__setitem__(2,IT)
         c.traps[0x80009968]=lambda x:x.r.__setitem__(2,IBASE)
@@ -197,7 +201,15 @@ class BombermanRuntimeTests(unittest.TestCase):
             x.write(DOBJ+4,IBASE);x.write(DOBJ+0x14,1)
             desc=x.r[5]
             self.assertEqual(x.read(desc),0)
-            self.assertEqual(x.read(desc+44),0x12)
+            if x.read(desc+44)==1:
+                raw=bytes(self.table[self.bomb_id].extract('data'))
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                    'e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21')
+                self.assertEqual(x.read(desc+4),0,'Native disposable parent has no display list')
+                self.assertEqual(x.read(desc+88),0x12)
+                desc+=44 # Explicit GC boundary supplies the promoted child.
+            else:
+                self.assertEqual(x.read(desc+44),0x12) # Historical single-root callback subject.
             x.write(DOBJ+0x50,x.read(desc+4))
             for i in range(3):
                 x.write(DOBJ+0x1C+i*4,x.read(desc+8+i*4))

@@ -11,6 +11,12 @@ it with the processed1912-byte Main. The public exporter selects this declared
 contract and regenerates the same matched resources. See
 `docs/bomberman-owned-aux-roots-20261207.md` for native evidence and open gates.
 
+The native Item factory requires a disposable parent and visible child.
+The bomb resource now supplies that hierarchy; the factory promotes the child
+and returns the temporary parent to its real pool. Native first map dispatch
+and explicit cleanup pass; scheduler lifetime and user gameplay remain open.
+See `docs/bomberman-native-item-tree-20261207.md`.
+
 Implemented passes include owned normals, movement/damage/menu animations,
 four bound grab/pull/forward/back-throw resources, and Hero-inspired bombs.
 The new held-grab loop remains an unbound source reference; native A8 uses its

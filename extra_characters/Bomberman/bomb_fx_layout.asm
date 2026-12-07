@@ -1,6 +1,6 @@
 // Matched immutable six-phase Hero fireball offsets.
 scope BombermanBombFX {
-constant RESOURCE_BYTES(0x6190)
+constant RESOURCE_BYTES(0x6214)
 constant VISUAL_TICKS(18)
 constant DAMAGE_TICKS(3)
 constant ACTIVE_RADIUS(220)

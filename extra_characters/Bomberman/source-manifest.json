@@ -3,11 +3,11 @@
   "blend_sha256": "e00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de",
   "files": {
     "animation_sources.json": "eaa6344e9e6ac5afeb8a868c8c671b0d1b13ed19fe86aeeea3cb2b3a916e99b2",
-    "bomb.bin": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
+    "bomb.bin": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
     "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
     "BombermanSpecial.asm": "f2e8f480d0ba1054a66aa22ffcf2100f35db942f0db83ce1c6a2ca8e31676a0e",
     "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
-    "bomb_fx_layout.asm": "2a566b34b5314b7ddee43531e9834df3adbde9f53dd6fde8e959dee6462fd3ae",
+    "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
     "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
@@ -258,11 +258,11 @@
       "live gameplay"
     ],
     "owned_Hero_fireball": {
-      "schema": "bomberman-owned-Hero-round-fireball-resource-v7",
+      "schema": "bomberman-owned-Hero-round-fireball-resource-v8",
       "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
-      "sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
-      "bytes": 24976,
-      "incremental_bytes": 15472,
+      "sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+      "bytes": 25108,
+      "incremental_bytes": 15604,
       "internal_head": "0040",
       "external_head": "3FFFC",
       "phases": [
@@ -329,12 +329,8 @@
           "shared_R6_phase3_vertex_data": true
         }
       ],
-      "original_prefix_and_ITAttrs_preserved": true,
-      "old_pointer_targets_preserved": true,
-      "R6_changed_only_final_chain_link": [
-        22612,
-        22613
-      ],
+      "original_prefix_and_ITAttrs_preserved": false,
+      "old_pointer_targets_preserved": false,
       "R6_phase3_DL_bytes": 1064,
       "new_tail_vertex_bytes": 0,
       "new_objects_per_frame": 0,
@@ -342,7 +338,112 @@
       "active_damage_radius": 220,
       "visual_ticks": 18,
       "damage_ticks": 3,
-      "runtime_or_native_or_visual_accepted": false
+      "runtime_or_native_or_visual_accepted": false,
+      "R7_sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
+      "R7_changed_bytes": [
+        66,
+        67,
+        24740,
+        24741
+      ],
+      "native_Item_tree": {
+        "schema": "native-disposable-parent-visible-child-v1",
+        "descriptor_offset": 24976,
+        "disposable_parent_id": 0,
+        "visible_child_id": 1,
+        "sentinel": 18,
+        "visible_child_DL": 8576,
+        "added_descriptor_bytes": 132,
+        "added_vertex_or_texture_bytes": 0,
+        "native_factory_or_dispatch_accepted": false
+      },
+      "historical_parent_R7_resource": {
+        "schema": "bomberman-owned-Hero-round-fireball-resource-v7",
+        "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+        "sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
+        "bytes": 24976,
+        "incremental_bytes": 15472,
+        "internal_head": "0040",
+        "external_head": "3FFFC",
+        "phases": [
+          {
+            "index": 0,
+            "first_age": 0,
+            "stop_age": 3,
+            "nominal_radius": 220,
+            "alpha": 1.0,
+            "display_list_offset": 12128,
+            "core_triangles": 96,
+            "outer_triangles": 120
+          },
+          {
+            "index": 1,
+            "first_age": 3,
+            "stop_age": 8,
+            "nominal_radius": 231,
+            "alpha": 0.75,
+            "display_list_offset": 15816,
+            "core_triangles": 96,
+            "outer_triangles": 120
+          },
+          {
+            "index": 2,
+            "first_age": 8,
+            "stop_age": 13,
+            "nominal_radius": 242,
+            "alpha": 0.42,
+            "display_list_offset": 19504,
+            "core_triangles": 96,
+            "outer_triangles": 120
+          },
+          {
+            "index": 3,
+            "first_age": 13,
+            "stop_age": 16,
+            "nominal_radius": 242,
+            "alpha": 0.12,
+            "display_list_offset": 21784,
+            "core_triangles": 96,
+            "outer_triangles": 120
+          },
+          {
+            "index": 4,
+            "first_age": 16,
+            "stop_age": 17,
+            "nominal_radius": 242,
+            "alpha": 0.06,
+            "display_list_offset": 22848,
+            "core_triangles": 96,
+            "outer_triangles": 120,
+            "shared_R6_phase3_vertex_data": true
+          },
+          {
+            "index": 5,
+            "first_age": 17,
+            "stop_age": 18,
+            "nominal_radius": 242,
+            "alpha": 0.015,
+            "display_list_offset": 23912,
+            "core_triangles": 96,
+            "outer_triangles": 120,
+            "shared_R6_phase3_vertex_data": true
+          }
+        ],
+        "original_prefix_and_ITAttrs_preserved": true,
+        "old_pointer_targets_preserved": true,
+        "R6_changed_only_final_chain_link": [
+          22612,
+          22613
+        ],
+        "R6_phase3_DL_bytes": 1064,
+        "new_tail_vertex_bytes": 0,
+        "new_objects_per_frame": 0,
+        "texture_bytes": 0,
+        "active_damage_radius": 220,
+        "visual_ticks": 18,
+        "damage_ticks": 3,
+        "runtime_or_native_or_visual_accepted": false
+      }
     }
   },
   "sprites": {

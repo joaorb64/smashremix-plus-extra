@@ -22,9 +22,10 @@ def main():
     profile=manifest.get('bomb',{}).get('owned_Hero_fireball',{}).get('schema')
     r6='bomberman-owned-Hero-round-fireball-resource-v6'
     r7='bomberman-owned-Hero-round-fireball-resource-v7'
+    r8='bomberman-owned-Hero-round-fireball-resource-v8'
     producer=_producer
     aux_contract=None
-    if profile==r7 and not (source/'jet_source').is_dir():
+    if profile in (r7,r8) and not (source/'jet_source').is_dir():
         raise ValueError('Six-phase source package is missing original Jet provenance')
     if (source/'jet_source').exists():
         editor=source/'jet_source/JetQuick-component2-editor.png'
@@ -48,6 +49,14 @@ def main():
             else:
                 from scripts.bomberman import export_v7
                 producer=export_v7
+        elif profile==r8:
+            from scripts.bomberman.aux_root_contract_v1 import select_aux_contract
+            aux_contract=select_aux_contract(source,manifest)
+            tree=manifest['bomb']['owned_Hero_fireball'].get('native_Item_tree',{})
+            if aux_contract['pending_stock_processor_anchor_slots']!=2 or tree.get('schema')!='native-disposable-parent-visible-child-v1':
+                raise ValueError('Native Item tree requires its explicit owned-root and parent/child source contracts')
+            from scripts.bomberman import export_v10
+            producer=export_v10
         else:
             raise ValueError('Unknown original Jet fireball producer profile')
     decision=dict(source_package=str(source),scene_sha256=scene,fireball_schema=profile,

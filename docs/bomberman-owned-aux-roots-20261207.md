@@ -52,6 +52,9 @@ model, motions, Jet, shaders, fuse, cap and damage timings do not change. Public
 selection rejects partial/unknown roots and already processed Main inputs.
 
 Local manual candidate is `artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v7.z64`.
+That historical candidate is now blocked for gameplay: a subsequent real Item
+factory run exposed the old root-only tree. See the later
+[native Item tree correction](bomberman-native-item-tree-20261207.md).
 Earlier candidates/all28 files and user emulator/save sessions are preserved.
 This scoped one-character build retains legacy32; full28 builds require banked96.
 InputDelay remainsa7bf31d8. Evidence is under `aux-root-trial-20261207-v1`,
