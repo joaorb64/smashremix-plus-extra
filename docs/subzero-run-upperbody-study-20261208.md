@@ -124,3 +124,18 @@ the menu count at+0x70 is a pointer. V2 corrects that ABI reading without
 changing the ROM or descriptor. The pass is read-only resource/binding evidence,
 not native parser, allocation, actor, cache, RSP/GPU or gameplay acceptance.
 Receipt: run-articulated-private97-build-20261208-v1/compiled-reader-v2.json.
+
+The actual FT roster sizing/allocation-request pass completes38.2s. Roster98
+is derived from the matching compiled segment-table extent, and poisoned rows
+prove all declared rows were visited. Current motion/menu routes include the
+new RUN File5500 with flags1. Real native initializer800D6FE0 and allocation
+branches800D7194/800D78B4 select13648-byte motion/menu capacity; guarded native
+malloc requests agree for all three tested allocation-flag branches.
+
+Recursive File sizing, malloc/bzero, DMA and menu lighting are explicit service
+boundaries. The synthetic81400000 arena proves native allocation arithmetic
+and request guards only. It does not prove an actual8Mi reserve, cold File
+residency, actor lifecycle, parser/AObj consumption, continuous playback or
+graphics. Those remain separate gates; no prior character's allocation result
+is inherited. Receipt native-allocation-v1.json (a2682fc1) is beside the compiled
+reader receipt in the same private97 build directory.

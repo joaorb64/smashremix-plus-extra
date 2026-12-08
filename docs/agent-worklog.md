@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero native FT sizing/allocation requests
+Actual38.2s pass a2682fc1 onf694/2f2b, roster98derivedmatchingsegmentextent withpoisonedrowvisit guards. Native800D6FE0/800D7194/800D78B4 includesnewRUN5500 flags1 andselects13648B motion/menu capacities/allthree allocationbranches. Synthetic81400000malloc arena, File-size/DMA/menu-lighting services explicitlylimited toREQUESTarithmetic/guards; no8Mi reserve/parser/AObj/actor/GPU/public claim. WorkercontinuesseparategenuinecontinuousRUN step. Canonical95 andcaptured97 unchanged.
+
+
 ### Queue checkpoint: Bomberman planted-grab source visual HOLD
 Exact private byte loader hostequivalence0f4b passes1.74s withoutPILstub/install/sharedpatch. Actual packetV3 fails atGrab4.25; observationonly full162 passes33s/47f62605, only4.25/.5/.75 fail2-unitbound, intrinsicEulerlinear3.098 dominates reduction.333/quant.200. Sourcepose sampler passes31.4s/6e0caf4e; full84RAW4slowedGIF24quarterviews pass36.6s/1dbe11db using exactrecentdecode. Root+worker each inspectall10boards and HOLD: glove hidesbehindhelmet bothviews Grab8..11/Pull0, weaker thanoldside. Root/workerreports retained; source55 facdae and old275/276 immutable, noadoption/native/packet acceptance. Cubicproposal unrun/stopped; sameworker nowplanninglower/outward natural visible reach withactualgeometry+fixedchains/feet, beforeencoding. User shown honest slowedtrial.
 
