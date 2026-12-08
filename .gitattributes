@@ -1988,3 +1988,13 @@ scripts/bomberman/captured_tuck_matched_contract_v2.py -text
 scripts/bomberman/export_captured_tuck_base_v2.py -text
 scripts/bomberman/export_captured_tuck_matched_v2.py -text
 scripts/bomberman/prepare_captured_tuck_source_v2.py -text
+
+# Frozen Bomberman scoped281 assembly, precise relocation qualification and bounded native controls.
+scripts/bomberman/captured_tuck_compiled_subject_v1.py -text
+scripts/bomberman/compile_captured_tuck_trial_v1.py -text
+scripts/bomberman/captured_tuck_compiled_subject_v2.py -text
+scripts/bomberman/qualify_captured_tuck_build_v1.py -text
+scripts/bomberman/probe_native_captured_tuck_control_v1.py -text
+scripts/bomberman/probe_native_captured_tuck_control_v2.py -text
+scripts/bomberman/audit_native_captured_tuck_surfaces_v1.py -text
+scripts/bomberman/audit_native_captured_tuck_surfaces_v2.py -text
