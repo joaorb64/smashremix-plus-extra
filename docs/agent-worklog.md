@@ -1,3 +1,11 @@
+## 2026-12-08 - Rodman exact C33 public-source transport prepared
+
+Original16,058,201-byte basebeddbbbd roundtrips to1,013,550 compressedbytesa657328a
+and unchangedC33.validate_base passes. Six malformed/pending refusal controls
+pass1.08s. Newdownstreamcodec leavesnative/reviewpinsNone; no source75adoption.
+Running35-helperfull1690 is untouched; canonical63 and originalf0a55authority
+remainexact. Evidence C33-public-codec-preparation-20261208-v1.
+
 ## 2026-12-08 - Hero fireball common-scale and actual GIF timing review
 
 Current packed Idle286 mesh triangles and six attached-sprite triangles are

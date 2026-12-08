@@ -42,3 +42,12 @@ unreviewed config or gameplay allowance follows from the Action-count change.
 
 Evidence is local under `artifacts/rodman/defensive-crouch-source33-v7` and
 `artifacts/rodman/source33-native20-preparation-20261207-v1`.
+
+Public-source transport is prepared separately in
+`scripts/rodman/crouch33_public_codec_v1.py`. Its exact16,058,201-byte original
+base (`beddbbbd`) roundtrips through1,013,550 compressed bytes (`a657328a`)
+and still passes unchanged C33 source validation. Six actual refusal controls
+cover malformed sizes/content/JSON and both pending adoption entry points.
+The original f0a55b59 export authority is retained. Native/review pins remain
+None, so no public envelope or75-file adoption is authorized by this codec.
+This preparation neither edits nor changes the running35-helper native closure.
