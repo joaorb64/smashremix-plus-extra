@@ -1,4 +1,8 @@
 
+### Queue checkpoint: Bomberman source inverse diagnostics preserved
+SourceauthorV1 negative17.8s/062a3732 beforeAction/save; actualnativeSall1 butuniformreaderrejectsF32noise. Fourposewitness18.4s/dded180b showslarge210..2245matrixerrors. V2parent-evaluation removeslargeerrorbutstrict2e-5fails4.29e-5; noauthorpass. Directlocalbasis4clockwitness18.6s/507a836d improvesmax3.24e-5buttwo clocksstillfailoldcap. All7source275/matched277/capture/helperprotections preserved. Worker computesactualgeometrytransportbeforeanynewmetric/privateV3; no sharedguardchange or packet/build. Subno-vehicleDD68 private102producer preparationcontinuesafter64656531nativefloatcheckpoint.
+
+
 ### Queue checkpoint: SubZero native Float32 cold playback
 V1 coldcontrol negative10.2s/e2e30b expected25 but legitimateTransN siblingmakes26. Exactprimary/compileddetach confirmsfivechangedlinks. V2ed031 preservesnativeconstruction/load/pose AST, validatesall26/alllinks andpasses168.9s/dd207056:4roles/260continuousobservations, bodyTRS0/carrier.0013532, Float32only, guards/readsets33 preserved. Supplied26DObj/260AObjslots(228active) only; noGC/heap/actor/callback/GPU/binding/installclaim. NativeentrycallableisDBE0, DD14internalarm callsCaptaincar; no-car characterownedprecedent reviewnext. Bom sourcepitchV1 negative17.8s; fourpose diagnostic18.4s protects275/277, reveals fullmatrixinverse error nottolerancefix; workerprepares exacthierarchy/depsgraph mapping correction.
 

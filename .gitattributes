@@ -1895,3 +1895,9 @@ scripts/subzero/adapt_entry_low_ready_float32_v1.py -text
 # Pinned SubZero native Float32 cold playback controls.
 scripts/subzero/probe_entry_low_ready_float32_cold_v1.py -text
 scripts/subzero/probe_entry_low_ready_float32_cold_v2.py -text
+
+# Preserve exact pinned Bomberman source conversion diagnostics.
+scripts/bomberman/study_captured_body_pitch_v1.py -text
+scripts/bomberman/study_captured_body_pitch_v2.py -text
+scripts/bomberman/diagnose_captured_scale_v1.py -text
+scripts/bomberman/diagnose_captured_local_basis_v1.py -text
