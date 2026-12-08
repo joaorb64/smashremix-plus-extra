@@ -1,3 +1,17 @@
+## 2026-12-07 — source33 acting accepted; Hero native jump/hurt/pitch audited
+
+Rolling two-worker pool continues with root-only I/O/commits/heavy and the same
+single lease. No workspace routing discovery timeout, emulator or shared engine
+mutation in this continuation. Bom canonical272/229/scoped91862468/v10 unchanged.
+Native original-Hero jump8, pitch2+hurt0, HP/hurt5 and uninstalled cue4 audition
+pass; source audio/event association is separate from audible voice acceptance.
+Rodman V6 full movies stay held. V7 closest-feasible elbow passes fresh840 and
+852RAW/16GIF; root reviews12 complete decoded boards plus4 constant Wait views
+and accepts source-only native preparation. Dense840/source and original-target
+wrist diagnostics distinguish exact full-weight bytes from fractional changes.
+Canonical63 unchanged. Native20/source33/public75 successor next; do not relabel
+old29 authority. See updated Bom sound qualification/Rodman movie review/status.
+
 ## 2026-12-07 — rolling queue: Hero audio graph and Rodman transition review
 
 Root remains sole I/O/heavy/commit owner; two existing workers analyze disjoint

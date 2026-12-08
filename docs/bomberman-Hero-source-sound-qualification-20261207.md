@@ -42,3 +42,36 @@ scan output is discovery evidence; it does not assign semantic labels or
 prove indirect-call completeness. Ground/input/state/velocity paths and actual
 pitch handling must establish event association before a matched source export
 and package transition. Manual audio and gameplay acceptance remain separate.
+
+The native jump-start trace now passes eight real input/contact/control cases
+in0.4s. Actual UpdateControllers and UpdateActiveController produce the edge
+bit; native ground contact permits state5/clip6 or state8/clip9 and cue4.
+Held/no input, airborne routing, prior-state suppression and a declared gate
+negative are distinct cases. The actual frame4 callback writes upward velocity
+33.333332 from native rodata. Frame-query, stage and presentation services are
+typed boundaries; this does not run original gameplay. Independent readback
+verifies the clip IDs and full sound ABI including the delay-slot stack argument.
+
+Two native T1 resolver/pitch anchors pass0.6s: actual069D0/06EE8 lookup and07890
+with real zero-cents conversion request0.5 for cue4 and0.25 for normal29.
+Channel zero-cents/scale1 and output32000 are declared inputs, not a fullAC1C
+allocation claim. Output/channel/player canaries and source graph bytes hold.
+The successor adds hurt0 as a third actual lookup/pitch case and passes0.8s.
+
+Cue4's dry audition preserves2628 encoded bytes, its128 coefficient bytes,
+and all4672 decoded samples at16000Hz, duration0.292s. Independent chunk/payload,
+COMM/rate/book, WAV extent and deterministic decode checks pass0.4s. It is
+uninstalled and not yet audibly classified as a voice. Its artifact-only FORM
+uses compressed file size; existing canonical game containers deliberately
+retain the legacy decoded-size FORM consumed byFGM.asm. Neither shared code
+nor canonical sounds were changed. Evidence: Hero-jump-cue4-audition-20261207-v1.
+
+A further native HP/hurt probe passes five cases in0.4s. Typed interaction2
+executes239E4: HP4 becomes3 and damageState61, then normalized-angle0/180
+routes through states27/28, clips43/44 and separate sound requests114 and0.
+Invincible/no-interaction producer negatives preserve HP. HP1 discovery reaches
+HP0/damageState0 and the same hurt0 path; this does not establish a dedicated
+KO voice. The first assertion read the32-bit damage latch as a byte; that failed
+fixture/log is preserved. V2 pins the actual SW/LW instructions and reads the
+word correctly. No original collision, allocated actor, audio output or voice
+installation is claimed. Evidence: Hero-native-HP-hurt-request-20261207-v2.
