@@ -15,3 +15,13 @@ Next: finish the additive routine producer, generate all199/model/Main/runtime/a
 Prepared owned profile SHA256: d51fa326b4ec5b2e1046450cd9d8a0b0984018abb779208c3f2eaff179991700.
 
 Prepared managed manifest SHA256: 01a94a0e1edfdf74c4671b71cd7b68ca5cc2cb3f312ea1154fcf419d0d7fab55.
+
+## Actual fresh export and public repeat
+
+The first complete entry8d335e36 ran76.5seconds. Its actual fresh56 base passed integer/contact checks, produced all228 generated files, and reproduced model/Main/all199 animation payloads exactly. The outer domain predicate then refused229 expected versus228 actual: only capture_source/profile.json was missing, because it is owned metadata input rather than a base-generated output. The original negative receipt ab099b0b and all source/helper protections are preserved.
+
+Additive outer78fa57ff excludes only that explicitly owned profile from the generated-domain expectation. Base db06108d and extractor ef6938ce remain byte-identical. Its77.9-second fresh run passes (aa9d28f8), generating output-local support, actual source56 model/Main/all199 packets and exact280 required composition. No historical capture/support/report is opened by this routine. Config/runtime layers are replayed; the authored AIFC/profile inputs are preserved without audio re-encoding.
+
+The public entry selects this named source schema before the older hurt/audio branches, validates raw source/output paths through the owned contract, and passes only source-package/output to the new child. Read-only controls retain the complete old AST outside that one added branch, reject unknown owned schemas before any child, and show actual canonical275 still selecting V13. The second full export through this public route passes79.3seconds (f5437ad4); its actual child exit0, source56/model/Main/all199 and whole280 required bytes match the first fresh export. The source and both InputDelay copies remain exact; the optional backup is preserved.
+
+The scoped compiler is now running against that actual public output, using the named280 guard directly and demanding literal whole922e ROM/5771 symbols parity. No public source is projected onto a private281 guard. Canonical275 is still installed; adoption waits for this compiled check and a protected six-add/four-change transaction with a final normal public repeat.

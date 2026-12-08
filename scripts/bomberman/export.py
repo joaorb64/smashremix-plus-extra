@@ -21,6 +21,48 @@ def main():
     scene=hashlib.sha256((source/'bomberman.blend').read_bytes()).hexdigest()
     manifest_path=source/'source-manifest.json'
     manifest=json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
+    if 'owned_captured_tuck_source' in manifest:
+        from scripts.bomberman import owned_captured_source56_v1 as owned
+        from scripts.bomberman import export_owned_captured_source56_v2 as closed
+        if manifest['owned_captured_tuck_source'].get('schema') != owned.SCHEMA:
+            raise ValueError('Unknown owned captured source schema')
+        parser=argparse.ArgumentParser(description='Matched owned Hero source56 export',allow_abbrev=False)
+        parser.add_argument('--source-package',type=Path,default=PACKAGE)
+        parser.add_argument('--output',type=Path)
+        parser.add_argument('--bomb-profile',choices=('hero',),default='hero')
+        owned_args=parser.parse_args()
+        source=owned.chain(owned_args.source_package)
+        checked=owned.guard(source)
+        out=(owned.chain(owned_args.output,True) if owned_args.output else
+             Path(__file__).resolve().parents[2]/'artifacts/bomberman/owned56-public-exports'/
+             datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f'))
+        decision=dict(source_package=str(source),active_scene=owned.SCENE,
+            scene_sha256=owned.SCENE_SHA,producer=closed.__name__,
+            producer_sha256=hashlib.sha256(Path(closed.__file__).read_bytes()).hexdigest(),
+            public_dispatch_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            owned_source_contract=manifest['owned_captured_tuck_source'],
+            required_core_files=checked['required_core_files'],physical_source_files=checked['physical_files'],
+            default_operation='fresh uninstalled export')
+        print(json.dumps(dict(public_producer_selection=decision)),flush=True)
+        argv=[sys.executable,'-B',str(Path(closed.__file__).resolve()),
+              '--source-package',str(source),'--output',str(out)]
+        completed=subprocess.run(argv,check=True)
+        decision.update(actual_child_argv=argv,actual_child_exit_code=completed.returncode)
+        receipt=out/'export.json'
+        execution=json.loads(receipt.read_bytes())
+        stage=Path(execution['stage'])
+        if (not execution['passed'] or execution['installed'] or
+                not execution['required280_RAW_exact'] or
+                owned.guard(stage)['files'] != checked['files'] or
+                owned.guard(source)['files'] != checked['files']):
+            raise ValueError('Actual public owned56 export differs from its selected source')
+        execution['public_producer_selection']=decision
+        execution['files']=len(json.loads((stage/'source-manifest.json').read_bytes())['files'])
+        receipt.write_text(json.dumps(execution,indent=2)+'\n',encoding='utf-8')
+        if owned_args.output is None:
+            latest=Path(__file__).resolve().parents[2]/'artifacts/bomberman/latest-export.json'
+            latest.write_bytes(receipt.read_bytes())
+        return 0
     if 'owned_hurt_audio' in manifest:
         # This named source has an authenticated full predecessor. Do not pass
         # its hurt overlay to the older explosion/physics whole-source guards.
