@@ -134,3 +134,39 @@ The189MB raw Action/asset report is preserved locally with SHA d5d08844.
 A single leased8.4s compaction produces5.46MB compact.json (b946464b) under
 grab-source-reach-compact-20261208-v1, omitting only full Action/asset records
 and preserving53 record digests. This keeps worker reads bounded.
+
+## Bounded planted-foot source study, not yet accepted
+
+The frozen DK proxy admits a source-space recipe: visual pelvis1 forward25
+with measured lowering5.833, torso yaw25degrees and fixed-link arm/leg IK.
+Root0/common roots remain unchanged. A high R28-inset trial point is reachable
+with centre-chain68.668 versus required67.960 model units. This one-pose affine
+association is not a universal native predictor. All short/large fighter controls
+and full front/side review remain required. Source55 would append paired Grab/
+Pull variants, preserve old53/assets, reanchor heavy24 from the new glove,
+and retain0/28, Pull12 and Grab8/11/Pull0 joins. It is not installed or exported.
+
+The actual V1 source study stops17.1s at Grab2 before saving: a derived
+head game-local translation differs2.670288e-5 against2e-5. A three-key
+observation-only diagnostic17.7s keeps that guard unchanged and cannot save.
+Actual head basis is identity, physical location words zero/scale1/rest exact.
+All physical basis locations are exact; direct parent-rest/basis Float64
+translation difference is0.0, versus7.80009e-6 using inverse of the same
+rounded world inputs. This proves the failed derived value is cancellation
+noise, not a changed physical head location. Receipt175b1e16 is preserved.
+
+Named V2 measures genuine local translations directly with the SAME2e-5
+tolerance and exact physical basis-location words; unsupported inheritance
+semantics refuse. Old F32 inverse values remain observable. Solver/pose/sample
+math is AST-identical apart from one input-observation assignment. V2 stops
+17.5s at Grab3: foot18Y target error2.0980835e-5 exceeds2e-5, while direct
+physical translation/root/scale are0 and length error1.15179e-5. All source276,
+plan, build and helper protections pass. No source55 is saved. This second
+negative needs numerical IK target analysis; it is not relabeled as success.
+
+The frozen trial helpers and exact negative/witness reports remain separate.
+Evidence: grab-lunge-study-preparation-20261208-v1/plan.json6e7093f7,
+grab-lunge-source-study-20261208-v1/source-lunge-study.json,
+grab-lunge-local-diagnosis-20261208-v1/source-lunge-study.json175b1e16,
+and grab-lunge-source-study-20261208-v2/source-lunge-study.json.
+They confer no packet/native-wordscale, R30 matchup, GPU or gameplay credit.

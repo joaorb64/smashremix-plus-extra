@@ -1,4 +1,6 @@
 
+2026-12-08 UTC: Bomsource55lunge V1/V2 NEGbefore save17.1/17.5s. Three-keyunchangedguardwitness175b provesheadF32inversecancellation: directrest/basisF64localTdelta0/physicalbasiswordsexact. V2same2e-5directguard passeslocal butGrab3foot18Y2.09808e-5exceeds2e-5; allprotections true/no55saved. Workerrefinesfixed-linknumericalIK, notroot/scale/translationcounters orblindthresholdbump. SubV2source60incrementalnativecandidatecheckpoint5c6f86fd, private97matchedexportprep active.
+
 2026-12-08 UTC: SubZeroarticulatedRUNV2 actualauthor51.2s+independentbyteaudit2.6s PASS; source60ec4c2f83/packet3756B, original59+95protected,81/21/231 +38IK/32velocity. Fourpreview/media82.2s complete84RAW/4GIF; root+workerall8boards usefulINCREMENTnativecandidate, frontflarepersists/no publicinstall or headlegsfix. Workerpreparesseparateownedscene/profile/matchedexports. BomV2directlocalguard source55running afteractualthree-keyF32witness; oldnegativespreserved.
 
 2026-12-08 UTC: Rodman freshsamefloorclosureSMOKE243 PASS542.4s:236nativeconstructor/input/body/endWait+7own11hand/Sizecontacts. Receipt ebd9aa35;35helpers/canonical63 exact. Freshfull1690mustconsumeactualnewsmoke; no oldrowsunion/publicpins/adoption. Bomlunge55strict2e-5guardfailedtick2derivedtranslation2.670288e-5; workerdiagnosticwitnesspending/no source saved. SubarticulatedV2authornowrunningsolelease,2workersactive.
