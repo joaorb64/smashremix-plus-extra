@@ -2063,3 +2063,7 @@ extra_characters/Bomberman/animation_sources.json -text
 extra_characters/Bomberman/source-manifest.json -text
 scripts/bomberman/install_owned_captured_source56_v1.py -text
 scripts/bomberman/check_owned_captured_install_rollback_v1.py -text
+
+# Frozen SubZero six-rotation host screen, geometry-positive and tail-negative.
+scripts/subzero/transition_six_rotation_cubic_v1.py -text
+scripts/subzero/probe_transition_six_rotation_feasibility_v1.py -text
