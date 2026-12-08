@@ -1,3 +1,14 @@
+## 2026-12-08 - Bomberman stationary grab is an actionable offline follow-up
+
+Savedlower-leveloperands alreadyinclude targetinverse matrices/extent/scale.
+NewhostFloat64readback reproducesall32realnativequeryoutcomes (30stationary
+misses, incomingmiss/hit); no freshnativeorbitexactclaim. CurrentGRABright-hand
+maximum is correctlytimedattick8, radius30preserved. Frozenpoint-Xdiagnostic
+isnotasourcerepair. Nextsame-ROMoriginalMarioactorcontrol willseparatecustom
+actingfromfixtureopportunity. CanonicalBom272 unchanged; ownedV13stillqueued.
+RodfreshC33full1690 now1252complete; crouch482 independentlyrootreviewed
+a4a48741, remaining438unaccepted. See bomberman-stationary-grab-reach-20261208.md.
+
 ## 2026-12-08 - Rodman exact C33 public-source transport prepared
 
 Original16,058,201-byte basebeddbbbd roundtrips to1,013,550 compressedbytesa657328a

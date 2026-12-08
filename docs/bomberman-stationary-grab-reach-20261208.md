@@ -1,0 +1,38 @@
+# Bomberman stationary-grab reach follow-up
+
+The saved native stationary DK cases each contain15 false fine-geometry
+queries: five DK hurt parts at Catch clocks8,9,10. The width72 case settles
+at248 units of root X separation. Its radius30 catch centre is approximately
+70.31 forward,125.28 high and52.25 deep relative to Bomberman. The matching
+packed29-sample GRAB reaches its maximum right-hand forward pose at source
+tick8, inside the active window; the other hand is not the reaching hand.
+A new source repair has not been selected.
+
+Lower-level native rectangle events already contain the actual target inverse
+matrices, offsets, extents and scale vectors. The lightweight host analysis
+reproduces all32 recorded results:30 stationary negatives and the incoming
+scenario's first miss/second hit. It evaluates saved Float32 inputs with
+Float64; this is neither fresh native execution nor bit-exact intermediate
+validation. The [native rectangle routine](https://raw.githubusercontent.com/VetriTheRetri/ssb-decomp-re/main/src/gm/gmcollision.c)
+uses radius-expanded local box limits; these slab margins are not Euclidean
+surface gaps.
+
+Under frozen target transforms, the smallest positive-X translation of a
+current point into one eligible expanded box is133.89 for width72, versus
+174.39 for the inherited width. This is a diagnostic counterfactual, not a
+feasible authored hand extension or capture result. A trajectory change must
+move both endpoints consistently. The incoming case also changes DK's pose,
+placement and depth, so its success isolates no single cause.
+
+The next bounded native control compares original Mario and Bomberman against
+stationary DK on the same ROM, with the existing incoming case retained. Mario
+must construct from his actual Main/model/moves; the separate Bomberman resource
+preflight cannot be relabeled as Mario evidence. If Mario also misses, inspect
+the opportunity before prescribing custom acting. Preserve the radius, physics
+and existing source while this control is pending.
+
+Actual math/readback: `artifacts/bomberman/stationary-grab-saved-reach-review-20261208-v3/rectangle-analysis.json`.
+Actual helper: `scripts/bomberman/analyze_saved_grab_rectangle_v1.py`. The earlier
+saved reach report remains local; its incomplete target-cache scope is
+corrected by the already captured lower-level operands. No character, emulator,
+save, shared engine or generated build output changes in this analysis.
