@@ -27,6 +27,8 @@ def main():
     aux_contract=None
     from scripts.bomberman.audio_contract_v1 import check_source
     audio_contract=check_source(source,manifest)
+    from scripts.bomberman.physics_contract_v1 import check_source as check_physics
+    physics_contract=check_physics(source,manifest)
     if profile in (r7,r8) and not (source/'jet_source').is_dir():
         raise ValueError('Six-phase source package is missing original Jet provenance')
     if (source/'jet_source').exists():
@@ -66,9 +68,15 @@ def main():
             raise ValueError('Hero audio requires the matched native Item tree producer')
         from scripts.bomberman import export_v11
         producer=export_v11
+    if physics_contract is not None:
+        if producer.__name__!='scripts.bomberman.export_v11':
+            raise ValueError('Push-range profile requires the matched Hero audio producer')
+        from scripts.bomberman import export_v12
+        producer=export_v12
     decision=dict(source_package=str(source),scene_sha256=scene,fireball_schema=profile,
         owned_aux_source_contract=aux_contract,
         owned_audio_source_contract=audio_contract['marker'] if audio_contract else None,
+        owned_physics_source_contract=physics_contract['marker'] if physics_contract else None,
         provenance_sha256=hashlib.sha256(marker.read_bytes()).hexdigest() if marker.is_file() else None,
         producer=producer.__name__,producer_sha256=hashlib.sha256(Path(producer.__file__).read_bytes()).hexdigest())
     print(json.dumps(dict(public_producer_selection=decision)),flush=True)

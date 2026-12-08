@@ -3,6 +3,8 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 spacing checkpoint: uninstalled91862468 passes all15 matched groups, ten costume/detail core checks and fixed64-update native neutral spacing. Named halfwidth72 uses the existing config writer; source model/Main/motions are unchanged. Capture/throw integration and protected install/repeat continue. See [neutral spacing](docs/bomberman-neutral-spacing-profile-20261207.md).
+
 December7 throw checkpoint: fresh native forward/backward held-input throws
 pass130.37/132.26s on751fe453. Actual source14/17 releases apply7/8 damage
 once, detach and return to Wait; native camera/quake and independent ledger

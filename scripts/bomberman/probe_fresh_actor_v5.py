@@ -47,6 +47,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--costume',type=int,choices=range(5),default=0)
+    p.add_argument('--detail',type=int,choices=(1,2),default=1)
     a = p.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
         raise ValueError('Existing sole lease and fresh diagnostic required')
@@ -140,6 +142,8 @@ def main():
         q.write(desc, own)
         q.write(desc + 0x28, 3)
         q.write(desc + 0x38, anim)
+        if a.costume:q.write(desc+0x17,a.costume,1)
+        if a.detail!=1:q.write(desc+0x16,a.detail,1)
         report.update(native_default_descriptor=raw.hex(), submitted_descriptor=block(desc, 0x40).hex(),
             animation_heap=hex(anim), heap_before_constructor=hex(q.read(0x800465F4)))
         report['phase'] = 'native-constructor'
@@ -147,6 +151,8 @@ def main():
         fp = q.read(actor + 0x84)
         if not fp or q.read(fp + 8) != own:
             raise ValueError('Native constructed fighter identity differs')
+        if q.read(fp+0x10,1)!=a.costume or q.read(fp+0xE,1)!=a.detail:
+            raise ValueError('Native costume/detail descriptor was not applied')
         joints = []
         for game in range(37):
             dobj = q.read(fp + 0x8E8 + game * 4)
@@ -155,6 +161,15 @@ def main():
                     DL=hex(q.read(dobj + 0x50)), parts=hex(q.read(dobj + 0x84))))
         report.update(constructor_executed=True, actor=hex(actor), fp=hex(fp), joints=joints,
             heap_after_constructor=hex(q.read(0x800465F4)), fp_joint_word_offsets={hex(o):hex(q.read(fp+o)) for o in range(0x800,0xA00,4)})
+        ft_data=q.read(0x80116E10+own*4);model_base=q.read(q.read(ft_data+0x34))
+        model_raw=(a.capture/'inputs/character.bin').read_bytes()
+        model=load_folder(a.capture/'inputs');detail_name='hi'if a.detail==1 else'lo';selected=[]
+        for source_joint in (2,8):
+            node=q.read(fp+0x8E8+(source_joint+4)*4);dl=q.read(node+0x50)
+            expected=model.details[detail_name]['joints'][source_joint].dl
+            if dl!=model_base+expected:raise ValueError('Native core selects a different packed geometry DL')
+            selected.append(dict(source_joint=source_joint,native_game_joint=source_joint+4,DL_offset=expected,local_TRS=block(node+0x1C,0x30).hex()))
+        report['native_costume_geometry']=dict(costume=a.costume,detail=detail_name,model_base=hex(model_base),model_sha256=hashlib.sha256(model_raw).hexdigest(),core=selected,base_part_selection_matches_packed=True)
         (a.output / 'native-constructed-FP-0xC00.bin').write_bytes(block(fp, 0xC00))
         (a.output / 'native-actor-0x90.bin').write_bytes(block(actor, 0x90))
         save()

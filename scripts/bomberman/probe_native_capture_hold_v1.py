@@ -50,6 +50,9 @@ def main():
     p.add_argument('--incoming-target',action='store_true')
     p.add_argument('--release-held',action='store_true')
     p.add_argument('--throw-direction',choices=('forward','backward'))
+    p.add_argument('--target-kind',choices=('DK','Bomberman'),default='DK')
+    p.add_argument('--settle-updates',type=int,choices=(3,64),default=3)
+    p.add_argument('--settle-only',action='store_true')
     a = p.parse_args()
     if a.release_held and a.throw_direction:raise ValueError('Choose one actual held exit per fresh context')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
@@ -67,6 +70,7 @@ def main():
     files = FILES.NativePreviewFiles(rom, labels, screen=0x16)
     q = files.cpu
     own = rom.fighter_id(labels['Character.BOMBERMAN_character_struct'])
+    target_kind=own if a.target_kind=='Bomberman'else 2
     absolute=Cpu(rom);absolute.map(0x81022000,(0x46002205).to_bytes(4,'big'))
     for source,expected in ((0xBFC00000,0x3FC00000),(0x3FC00000,0x3FC00000),(0x80000000,0)):
         absolute.f[4]=source;absolute.ordinary(0x81022000)
@@ -273,7 +277,7 @@ def main():
         # slope from the opportunity diagnostic while preserving real MP/GR.
         q.write(0x800A4D08+1,a.stage,1)
         q.write(0x800A4ADF,a.stage,1)
-        for port,kind in ((0,own),(1,2)):
+        for port,kind in ((0,own),(1,target_kind)):
             row=0x800A4D08+0x20+port*0x74
             for off,value in ((2,0),(3,kind),(4,port),(5,port),(0xB,q.read(0x800A4D08+7,1))):q.write(row+off,value,1)
         q.write(0x800A4AD0,0x16,1)
@@ -373,7 +377,7 @@ def main():
                 rows.append(at);at=q.read(at+4)
             return rows
         default=rom.block(0x80116DD0,0x40)
-        for port,kind in ((0,own),(1,2)):
+        for port,kind in ((0,own),(1,target_kind)):
             scene=match+0x20+port*0x74
             if [q.read(scene+off,1)for off in (2,3,4,5)]!=[0,kind,port,port]:raise ValueError('Consumed scene identities differ')
             controller=0x80045228+port*0xA
@@ -403,13 +407,30 @@ def main():
             return dict(status=q.read(fp+0x24),motion=q.read(fp+0x28),clock=hex(q.read(g+0x78)),kinetics=q.read(fp+0x14C),percent=q.read(fp+0x2C),catch=q.read(fp+0x840),captured_by=q.read(fp+0x844),heavy28=q.read(fp+0x8E8+28*4),position=block(q.read(g+0x74)+0x1C,12).hex(),LR=signed(q.read(fp+0x44)),current_stick_x=signed(q.read(fp+0x1C2,1),8),status_flags=block(fp+0x188,0x20).hex(),hitstatus=[q.read(fp+off)for off in (0x5AC,0x5B4,0x5B8)])
         report['native_two_Man']=dict(actors=actors,roster=block(match,0x20+4*0x74).hex(),constructor_opportunity=dict(native_MapSpawn_index=0,target_descriptor_X_offset=a.target_x_offset,no_post_construction_position_writes=True),controller_stride=10,SC_player_stride=116)
         settled=[]
-        for tick in range(30):
+        for tick in range(64 if a.settle_updates==64 else 30):
             run(0x8000A5E4,limit=12000000)
             settled.append(dict(tick=tick,owner=state(owner),target=state(target)))
-            if all(q.read(row['FP']+0x14C)==0 for row in actors) and tick>=2:break
-        else:raise ValueError('No legitimate two-player ground opportunity')
+            if a.settle_updates==3 and all(q.read(row['FP']+0x14C)==0 for row in actors) and tick>=2:break
+        if not all(q.read(row['FP']+0x14C)==0 for row in actors):raise ValueError('No legitimate two-player ground opportunity')
         if any(q.read(row['FP']+off)for row in actors for off in (0x840,0x844)):raise ValueError('Participants already have catch links')
         report['native_settling']=settled
+        if a.settle_only:
+            if a.settle_updates!=64 or target_kind!=own:raise ValueError('Neutral spacing task requires the fixed64-update same-kind scenario')
+            widths=[]
+            for actor in actors:
+                attr=q.read(actor['FP']+0x9C8);width=struct.unpack('>f',block(attr+0x80,4))[0]
+                if width!=build.get('physics_profile',{}).get('value',112.5):raise ValueError('Native FP attribute width differs from compiled subject')
+                widths.append(width)
+                if q.read(actor['FP']+0x24)!=10:raise ValueError('Neutral spacing actor left native Wait')
+            positions=[[struct.unpack('>3f',bytes.fromhex(f[who]['position']))for who in('owner','target')]for f in settled[-8:]]
+            if any(p!=positions[0]for p in positions)or any(v[2]!=0 for p in positions for v in p):raise ValueError('Native neutral spacing did not settle with restored depth')
+            distance=abs(positions[-1][1][0]-positions[-1][0][0])
+            if not sum(widths)<=distance<=sum(widths)+13.5:raise ValueError('Native spacing is outside the raw halfwidth sum/push step')
+            if any(block(at,16)!=guard for at in guard_addresses):raise ValueError('Native File guard changed')
+            report['native_neutral_contact']=dict(passed=True,updates=64,actual_actor_halfwidths=widths,settled_root_X_separation=distance,stable_suffix_updates=8,depth_restored_zero=True,host_position_or_physics_or_attribute_write=False,destruction_or_GPU_accepted=False)
+            report.update(passed=True,constructor_executed=True,phase='complete-native-same-kind-neutral-push-spacing')
+            print(json.dumps(report['native_neutral_contact']),flush=True)
+            return
         if a.approach_once or a.incoming_target:
             unlocked=[]
             for actor in actors:

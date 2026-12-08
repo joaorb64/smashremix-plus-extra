@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -20,13 +21,14 @@ def main():
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--resume-baseline-context-correction',action='store_true')
     p.add_argument('--resume-native-warm-File-correction',action='store_true',dest='resume_warm')
+    p.add_argument('--resume-named-physics-graph',action='store_true',dest='resume_physics')
     a=p.parse_args();cap=a.capture;out=cap/'qualification-v1'
-    if a.resume_warm and a.resume_baseline_context_correction:raise ValueError('One explicit correction at a time')
-    if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1' or (out.exists() and not (a.resume_baseline_context_correction or a.resume_warm)):raise ValueError('Existing lease and fresh qualification required')
+    if sum((a.resume_warm,a.resume_baseline_context_correction,a.resume_physics))>1:raise ValueError('One explicit correction at a time')
+    if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1' or (out.exists() and not (a.resume_baseline_context_correction or a.resume_warm or a.resume_physics)):raise ValueError('Existing lease and fresh qualification required')
     build=json.loads((cap/'build.json').read_bytes());audio=json.loads(a.audio_readback.read_bytes())
     if sha(cap/'ssb64asm_extra.z64')!=build['rom_sha256'] or not audio['passed'] or audio['ROM_sha256']!=build['rom_sha256'] or not audio['allows_full_nominal_sample']:
         raise ValueError('Matching audio chain/timer proof required')
-    if not (a.resume_baseline_context_correction or a.resume_warm):
+    if not (a.resume_baseline_context_correction or a.resume_warm or a.resume_physics):
         out.mkdir();shutil.copyfile(a.audio_readback,cap/'audio-readback.json')
     elif sha(a.audio_readback)!=sha(cap/'audio-readback.json'):
         raise ValueError('Resume audio identity changed')
@@ -50,6 +52,19 @@ def main():
     ]
     report=dict(schema='bomberman-matched-Hero-audio-qualification-v1',passed=False,rom_sha256=build['rom_sha256'],steps=[],audio_readback_sha256=sha(cap/'audio-readback.json'),GPU_or_user_gameplay_accepted=False)
     start=0
+    if a.resume_physics:
+        previous=cap/'audio-qualification-before-named-physics-graph.json'
+        if previous.exists():raise ValueError('Named physics graph correction already consumed')
+        prior=json.loads((cap/'audio-qualification.json').read_bytes())
+        manifest=json.loads((cap/'inputs/source-manifest.json').read_bytes())
+        from scripts.bomberman.physics_contract_v1 import check_source
+        if check_source(cap/'inputs',manifest)is None or prior['passed']or prior['rom_sha256']!=build['rom_sha256']or len(prior['steps'])!=8 or prior['steps'][-1]['step']!='owned-graph'or prior['steps'][-1]['exit_code']!=1:raise ValueError('Only the exact named-profile graph failure may resume')
+        if 'Compiled old Main payload changed beyond external next links'not in(out/'owned-graph.stderr.log').read_text():raise ValueError('Unexpected graph failure')
+        for row,(name,relative,_)in zip(prior['steps'][:7],jobs[:7]):
+            if row['step']!=name or row['exit_code']or not row['helper_unchanged']or row['helper_sha256']!=sha(ROOT/relative):raise ValueError('Retained matched helper changed')
+        shutil.copyfile(cap/'audio-qualification.json',previous)
+        for suffix in('stdout.log','stderr.log','helper.snapshot'):shutil.copyfile(out/('owned-graph.'+suffix),out/('owned-graph.before-named-physics.'+suffix))
+        report.update(steps=prior['steps'][:7],retained_same_ROM_groups=7,named_source_physics_context_correction='Exact validated config push_range_width72 projection; all other Main bytes and dependency checks retained',previous_receipt_sha256=sha(previous));start=7
     if a.resume_baseline_context_correction:
         previous=cap/'audio-qualification-before-baseline-context-correction.json'
         if previous.exists():raise ValueError('This one explicit baseline-context correction was already consumed')

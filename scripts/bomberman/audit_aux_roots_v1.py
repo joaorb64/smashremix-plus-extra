@@ -57,8 +57,8 @@ def main():
     a = p.parse_args()
     if a.output.exists():
         raise ValueError('Fresh compiled graph receipt required')
-    old_build, _, old, old_ids = subject(a.baseline)
-    new_build, _, new, ids = subject(a.capture)
+    old_build, old_rom, old, old_ids = subject(a.baseline)
+    new_build, new_rom, new, ids = subject(a.capture)
     cfg = yaml.safe_load((a.capture/'inputs/config.yaml').read_bytes())
     old_req = requests(a.baseline/'inputs/main_reqlist.txt')
     req = requests(a.capture/'inputs/main_reqlist.txt')
@@ -81,7 +81,17 @@ def main():
     if len(oi) != len(ox) or len(ni) != len(nx) or any(fid in oi for fid in ids[1:3]):
         raise ValueError('Dependency slots/IDs are not one-to-one or owned roots were duplicated')
     changed = {off+i for off in ox for i in (0, 1)}
-    if any(value != nd[i] for i, value in enumerate(od) if i not in changed):
+    expected_old=bytearray(od);physics=None
+    source_manifest=json.loads((a.capture/'inputs/source-manifest.json').read_bytes())
+    if source_manifest.get('owned_physics')is not None:
+        from scripts.bomberman.physics_contract_v1 import check_source
+        physics=check_source(a.capture/'inputs',source_manifest)
+        old_ft=symbols(a.baseline/'symbols.log')['Character.BOMBERMAN_character_struct']
+        new_ft=symbols(a.capture/'symbols.log')['Character.BOMBERMAN_character_struct']
+        attr=old_rom.word(old_ft+0x60)
+        if physics is None or new_rom.word(new_ft+0x60)!=attr or struct.unpack_from('>f',od,attr+0x80)[0]!=112.5:raise ValueError('Unexpected named-physics baseline')
+        struct.pack_into('>f',expected_old,attr+0x80,72.0)
+    if any(value != nd[i] for i, value in enumerate(expected_old) if i not in changed):
         raise ValueError('Compiled old Main payload changed beyond external next links')
     # All old chain links except the former final next-link must also be exact.
     last = list(ox)[-1]
@@ -121,6 +131,7 @@ def main():
         old_aligned_closure_bytes=relocation_size(old, old_ids[0]),
         new_aligned_closure_bytes=relocation_size(new, ids[0]), owned_resources=rows,
         native_publication_or_cache_or_GPU_or_gameplay_accepted=False)
+    if physics is not None:result['explicit_owned_physics']=physics['marker']
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in ('actual_external_fields','forward_closure_ids')}), flush=True)
