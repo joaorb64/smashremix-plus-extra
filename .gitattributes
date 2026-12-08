@@ -2046,3 +2046,6 @@ scripts/bomberman/export.py -text
 
 # Frozen SubZero actual inherited-channel attribution and unsaved arrays.
 scripts/subzero/probe_transition_cubic_failure_v2.py -text
+
+# Frozen Bomberman actual closed280 scoped compiler and native File readback.
+scripts/bomberman/compile_owned_captured_source56_v1.py -text

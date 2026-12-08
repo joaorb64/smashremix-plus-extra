@@ -1,3 +1,6 @@
+### Queue checkpoint: Bomberman owned280 compiles to exact qualified native candidate
+Newf9d3 scopedcompiler ACTUALPASS313.9s/build72a1212b/readback6fc3e77c. FullROM922e11ab andsymbols5771c1cd RAWexact; freshfighter0x4D/5660Files/204ownresources incl199motions. ActualprocessedMain/model distinctfromsourceRAW; push72/anchor28/old150/shared171/177, new171to230/205/File5658/440/80000001 andA6/A7 lowerbindings exact. All10protections pass/bothsharedinputs restored/journalrestored/canonical275+InputDelay intact. Threeactualdisposable-installer rollbackcases nowrunning; no canonical adoption/GPU/manual claim. BothworkerscontinueBomDKreach andSubfinitehandinterpolation.
+
 ### Queue checkpoint: SubZero inherited hand rotation isolated
 ActualV2observer8b8a170.9s/c889 reproducesexact92/264negative/all390IK andarchivesexistingall3source/scalar arrays c6ea(7.8MB), notsaved65/full319mesh. AtworsthandL6corner, isolatedsource/packedrotationdifference1.4965973; restoringthatrotation reduces actualroundederror2.10717to.6353602. Shouldertranslation.0572. Frozen4-arm/other22protocolretainednegative; oneexplicitfinite6rotationcodec(4arms+hands6/12) prepares unchangedRUN/fixedinteger/T-S/all20othersRAW, hostscreen beforeactualsourceV3. Bomowned280publicrepeatpassed; scopedbuildcomplete313.9s allROM/symbolparity/10protections, rollbackclonetestsrunning.
 
