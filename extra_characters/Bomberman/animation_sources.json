@@ -476,6 +476,37 @@
       "flags": 1,
       "bytes": 1316,
       "sha256": "d9d3b912a34e7883054a555825b67205e84ad5b81f7013c8bb99289e8f03b0d1"
+    },
+    "GRAB_LOWER_REACH_STUDY_V1": {
+      "action": "BOMBERMAN_GRAB_LOWER_REACH_STUDY_V1",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 2364,
+      "sha256": "f6324681a72e367bf5acdc277c6bc7a2467d368d6afcf8a38bc332045e9276d9"
+    },
+    "GRAB_PULL_LOWER_REACH_STUDY_V1": {
+      "action": "BOMBERMAN_GRAB_PULL_LOWER_REACH_STUDY_V1",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 268435457,
+      "bytes": 1444,
+      "sha256": "7f8858aba80f9675d6e5762901a42291e55f3bcdbb339cf97aa3b18ebf64da3a"
+    },
+    "CAPTURE_TORSO90_NECK15_V1": {
+      "action": "BOMBERMAN_CAPTURE_TORSO90_NECK15_V1",
+      "frames": 4,
+      "ticks": 3,
+      "loop": false,
+      "flags": 2147483649,
+      "file": "ZZ_CAPTURE_TORSO_TUCK_V1.bin",
+      "bytes": 4920,
+      "sha256": "a4fa0a487b58d3d1716e3a3c549e3f68e04964af60154cc6a2bac938568becab",
+      "source_scene": "bomberman-captured-tuck-source56-v1.blend",
+      "source_role": "captured-victim171-only",
+      "native_lookup_isolated": true
     }
   },
   "compatibility": {

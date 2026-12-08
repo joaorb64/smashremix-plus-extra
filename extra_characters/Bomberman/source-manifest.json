@@ -1,35 +1,227 @@
 {
-  "schema": "bomberman-matched-v1",
-  "blend_sha256": "e00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de",
+  "attached_source_triangles": 6,
+  "blend_sha256": "8235200b64877ae0868617d41825ad40162d992b21f57a7af2dcac74437ad5c4",
+  "body_source_triangles": 292,
+  "bomb": {
+    "bytes": 9504,
+    "config_files_entry": [
+      "bomb",
+      "0040",
+      "3FFFC"
+    ],
+    "descriptor": 136,
+    "external_head": "3FFFC",
+    "footer": "0040",
+    "internal_head": "0040",
+    "native_layout_resource": "Link Main0xE1 @0x40",
+    "native_layout_sha256": "50ec86466ec53ba053710e34291b305849bb66843109e70e38b78485e9ee368b",
+    "owned_Hero_fireball": {
+      "R6_phase3_DL_bytes": 1064,
+      "R7_changed_bytes": [
+        66,
+        67,
+        24740,
+        24741
+      ],
+      "R7_sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
+      "active_damage_radius": 220,
+      "bytes": 25108,
+      "damage_ticks": 3,
+      "external_head": "3FFFC",
+      "historical_parent_R7_resource": {
+        "R6_changed_only_final_chain_link": [
+          22612,
+          22613
+        ],
+        "R6_phase3_DL_bytes": 1064,
+        "active_damage_radius": 220,
+        "bytes": 24976,
+        "damage_ticks": 3,
+        "external_head": "3FFFC",
+        "incremental_bytes": 15472,
+        "internal_head": "0040",
+        "new_objects_per_frame": 0,
+        "new_tail_vertex_bytes": 0,
+        "old_pointer_targets_preserved": true,
+        "original_prefix_and_ITAttrs_preserved": true,
+        "phases": [
+          {
+            "alpha": 1.0,
+            "core_triangles": 96,
+            "display_list_offset": 12128,
+            "first_age": 0,
+            "index": 0,
+            "nominal_radius": 220,
+            "outer_triangles": 120,
+            "stop_age": 3
+          },
+          {
+            "alpha": 0.75,
+            "core_triangles": 96,
+            "display_list_offset": 15816,
+            "first_age": 3,
+            "index": 1,
+            "nominal_radius": 231,
+            "outer_triangles": 120,
+            "stop_age": 8
+          },
+          {
+            "alpha": 0.42,
+            "core_triangles": 96,
+            "display_list_offset": 19504,
+            "first_age": 8,
+            "index": 2,
+            "nominal_radius": 242,
+            "outer_triangles": 120,
+            "stop_age": 13
+          },
+          {
+            "alpha": 0.12,
+            "core_triangles": 96,
+            "display_list_offset": 21784,
+            "first_age": 13,
+            "index": 3,
+            "nominal_radius": 242,
+            "outer_triangles": 120,
+            "stop_age": 16
+          },
+          {
+            "alpha": 0.06,
+            "core_triangles": 96,
+            "display_list_offset": 22848,
+            "first_age": 16,
+            "index": 4,
+            "nominal_radius": 242,
+            "outer_triangles": 120,
+            "shared_R6_phase3_vertex_data": true,
+            "stop_age": 17
+          },
+          {
+            "alpha": 0.015,
+            "core_triangles": 96,
+            "display_list_offset": 23912,
+            "first_age": 17,
+            "index": 5,
+            "nominal_radius": 242,
+            "outer_triangles": 120,
+            "shared_R6_phase3_vertex_data": true,
+            "stop_age": 18
+          }
+        ],
+        "runtime_or_native_or_visual_accepted": false,
+        "schema": "bomberman-owned-Hero-round-fireball-resource-v7",
+        "sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
+        "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+        "texture_bytes": 0,
+        "visual_ticks": 18
+      },
+      "incremental_bytes": 15604,
+      "internal_head": "0040",
+      "native_Item_tree": {
+        "added_descriptor_bytes": 132,
+        "added_vertex_or_texture_bytes": 0,
+        "descriptor_offset": 24976,
+        "disposable_parent_id": 0,
+        "native_factory_or_dispatch_accepted": false,
+        "schema": "native-disposable-parent-visible-child-v1",
+        "sentinel": 18,
+        "visible_child_DL": 8576,
+        "visible_child_id": 1
+      },
+      "new_objects_per_frame": 0,
+      "new_tail_vertex_bytes": 0,
+      "old_pointer_targets_preserved": false,
+      "original_prefix_and_ITAttrs_preserved": false,
+      "phases": [
+        {
+          "alpha": 1.0,
+          "core_triangles": 96,
+          "display_list_offset": 12128,
+          "first_age": 0,
+          "index": 0,
+          "nominal_radius": 220,
+          "outer_triangles": 120,
+          "stop_age": 3
+        },
+        {
+          "alpha": 0.75,
+          "core_triangles": 96,
+          "display_list_offset": 15816,
+          "first_age": 3,
+          "index": 1,
+          "nominal_radius": 231,
+          "outer_triangles": 120,
+          "stop_age": 8
+        },
+        {
+          "alpha": 0.42,
+          "core_triangles": 96,
+          "display_list_offset": 19504,
+          "first_age": 8,
+          "index": 2,
+          "nominal_radius": 242,
+          "outer_triangles": 120,
+          "stop_age": 13
+        },
+        {
+          "alpha": 0.12,
+          "core_triangles": 96,
+          "display_list_offset": 21784,
+          "first_age": 13,
+          "index": 3,
+          "nominal_radius": 242,
+          "outer_triangles": 120,
+          "stop_age": 16
+        },
+        {
+          "alpha": 0.06,
+          "core_triangles": 96,
+          "display_list_offset": 22848,
+          "first_age": 16,
+          "index": 4,
+          "nominal_radius": 242,
+          "outer_triangles": 120,
+          "shared_R6_phase3_vertex_data": true,
+          "stop_age": 17
+        },
+        {
+          "alpha": 0.015,
+          "core_triangles": 96,
+          "display_list_offset": 23912,
+          "first_age": 17,
+          "index": 5,
+          "nominal_radius": 242,
+          "outer_triangles": 120,
+          "shared_R6_phase3_vertex_data": true,
+          "stop_age": 18
+        }
+      ],
+      "runtime_or_native_or_visual_accepted": false,
+      "schema": "bomberman-owned-Hero-round-fireball-resource-v8",
+      "sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+      "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+      "texture_bytes": 0,
+      "visual_ticks": 18
+    },
+    "pending": [
+      "compiled render pointer audit",
+      "visual prop review",
+      "live gameplay"
+    ],
+    "radius": 30,
+    "relocations": 20,
+    "rendering": "opaque vertex colors; single DObj identity; no external textures",
+    "schema": "bomberman-bomb-v1",
+    "sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+    "triangle_count": 174
+  },
+  "compatibility_clips": 143,
   "files": {
-    "animation_sources.json": "eaa6344e9e6ac5afeb8a868c8c671b0d1b13ed19fe86aeeea3cb2b3a916e99b2",
-    "bomb.bin": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+    "BombermanCaptureAlignment.asm": "5bedfb7b084a813fb676f1bb007a94731e19337801ba8bac16c6204f5924c85b",
     "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
     "BombermanSpecial.asm": "275ba9008fe71a5aeea5c36b9ff86cd92076df7dd80c09b17c0899ccbda47d96",
     "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
-    "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
-    "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
-    "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "config.yaml": "45be3c1dbbee0747df25d6626ce4393897457607dc951aa757dfa8affce1af84",
-    "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
-    "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
-    "main.asm": "5cd842e8f1677094c800f776704130b18f50857c073e4a828d411b7cfbeeec54",
-    "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
-    "main_reqlist.txt": "3d7377c02536cc0b48bb41f278f6a341f8c1851932cb8b663d4af02a9f0c5124",
-    "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
-    "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
-    "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
-    "presentation_source.json": "ea976c4e47408f48a749ed7864d3fbac8a3499e1ab76396ebc844969a9900070",
-    "profile.json": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
-    "shield_pose.bin": "d9b4f70dcf464024947ecd69eae3248925a8dbdd8bbfb5f1d2e1a058b110111e",
-    "sprites.bin": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
-    "sprites_reqlist.txt": "bd510b0862761fa614dba8262e011bb6b78fe978467887c49301b486597c182d",
-    "stock_icon_0.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
-    "stock_icon_1.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
-    "stock_icon_2.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
-    "stock_icon_3.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
-    "stock_icon_4.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "animation_sources.json": "a0060a42485741a81f5418781d7025d837c0594fa8c2cae926474b2a97ffe00e",
     "animations/BAIR.bin": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906",
     "animations/BRAKE.bin": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e",
     "animations/COMPAT_013.bin": "5d95a29f4d26efacce9f1860130ef874ecac8447d2dab7a0e332f7db23cb0b16",
@@ -193,7 +385,9 @@
     "animations/FSMASH.bin": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24",
     "animations/FTILT.bin": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63",
     "animations/GRAB.bin": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16",
+    "animations/GRAB_LOWER_REACH_STUDY_V1.bin": "f6324681a72e367bf5acdc277c6bc7a2467d368d6afcf8a38bc332045e9276d9",
     "animations/GRAB_NATIVE_V1.bin": "8f26870291f65f7097228dd0a35f57695a04e57b6e111f87abf890bd31ed0c51",
+    "animations/GRAB_PULL_LOWER_REACH_STUDY_V1.bin": "7f8858aba80f9675d6e5762901a42291e55f3bcdbb339cf97aa3b18ebf64da3a",
     "animations/GRAB_PULL_NATIVE_V1.bin": "3bfba8597011f2ba79ea49966b147a35380b310e934098194ae899812c2589fb",
     "animations/GRAB_WAIT_REFERENCE_V1.bin": "1b0d8b4ee3427ba52e7676e28ba9d8072e00e29753897507de56e157e1bddfbe",
     "animations/HURT.bin": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816",
@@ -229,383 +423,450 @@
     "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
     "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
     "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "sounds/hero_normal_explosion_29.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
-    "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
+    "bomb.bin": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+    "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
+    "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+    "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+    "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+    "config.yaml": "45be3c1dbbee0747df25d6626ce4393897457607dc951aa757dfa8affce1af84",
+    "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
+    "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
     "hurt_audio_source/hero-hurt0-original-16k.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
+    "hurt_audio_source/profile.json": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f",
+    "main.asm": "06f02b44ecb54d6490681c0042aabbabacc27ecdb3ce4f417666c7e928cc3aa7",
+    "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
+    "main_reqlist.txt": "3d7377c02536cc0b48bb41f278f6a341f8c1851932cb8b663d4af02a9f0c5124",
+    "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
+    "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
+    "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
+    "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
+    "presentation_source.json": "ea976c4e47408f48a749ed7864d3fbac8a3499e1ab76396ebc844969a9900070",
+    "profile.json": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
+    "shield_pose.bin": "d9b4f70dcf464024947ecd69eae3248925a8dbdd8bbfb5f1d2e1a058b110111e",
     "sounds/hero_hurt_0.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
-    "hurt_audio_source/profile.json": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f"
+    "sounds/hero_normal_explosion_29.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
+    "sprites.bin": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+    "sprites_reqlist.txt": "bd510b0862761fa614dba8262e011bb6b78fe978467887c49301b486597c182d",
+    "stock_icon_0.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_1.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_2.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_3.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "stock_icon_4.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+    "capture_source/profile.json": "d51fa326b4ec5b2e1046450cd9d8a0b0984018abb779208c3f2eaff179991700",
+    "animations/ZZ_CAPTURE_TORSO_TUCK_V1.bin": "a4fa0a487b58d3d1716e3a3c549e3f68e04964af60154cc6a2bac938568becab"
   },
-  "owned_clips": 53,
+  "live_verified": false,
+  "main_chain_normalization": {
+    "new_head": 1056,
+    "old_head": 844,
+    "targets_preserved": true
+  },
   "original_source_files_verified": 31,
-  "compatibility_clips": 143,
-  "body_source_triangles": 292,
-  "static_body_triangles": 286,
-  "attached_source_triangles": 6,
-  "bomb": {
-    "schema": "bomberman-bomb-v1",
-    "bytes": 9504,
-    "sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
-    "internal_head": "0040",
-    "external_head": "3FFFC",
-    "footer": "0040",
-    "triangle_count": 174,
-    "radius": 30,
-    "descriptor": 136,
-    "relocations": 20,
-    "native_layout_resource": "Link Main0xE1 @0x40",
-    "native_layout_sha256": "50ec86466ec53ba053710e34291b305849bb66843109e70e38b78485e9ee368b",
-    "config_files_entry": [
-      "bomb",
-      "0040",
-      "3FFFC"
-    ],
-    "rendering": "opaque vertex colors; single DObj identity; no external textures",
-    "pending": [
-      "compiled render pointer audit",
-      "visual prop review",
-      "live gameplay"
-    ],
-    "owned_Hero_fireball": {
-      "schema": "bomberman-owned-Hero-round-fireball-resource-v8",
-      "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
-      "sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
-      "bytes": 25108,
-      "incremental_bytes": 15604,
-      "internal_head": "0040",
-      "external_head": "3FFFC",
-      "phases": [
-        {
-          "index": 0,
-          "first_age": 0,
-          "stop_age": 3,
-          "nominal_radius": 220,
-          "alpha": 1.0,
-          "display_list_offset": 12128,
-          "core_triangles": 96,
-          "outer_triangles": 120
-        },
-        {
-          "index": 1,
-          "first_age": 3,
-          "stop_age": 8,
-          "nominal_radius": 231,
-          "alpha": 0.75,
-          "display_list_offset": 15816,
-          "core_triangles": 96,
-          "outer_triangles": 120
-        },
-        {
-          "index": 2,
-          "first_age": 8,
-          "stop_age": 13,
-          "nominal_radius": 242,
-          "alpha": 0.42,
-          "display_list_offset": 19504,
-          "core_triangles": 96,
-          "outer_triangles": 120
-        },
-        {
-          "index": 3,
-          "first_age": 13,
-          "stop_age": 16,
-          "nominal_radius": 242,
-          "alpha": 0.12,
-          "display_list_offset": 21784,
-          "core_triangles": 96,
-          "outer_triangles": 120
-        },
-        {
-          "index": 4,
-          "first_age": 16,
-          "stop_age": 17,
-          "nominal_radius": 242,
-          "alpha": 0.06,
-          "display_list_offset": 22848,
-          "core_triangles": 96,
-          "outer_triangles": 120,
-          "shared_R6_phase3_vertex_data": true
-        },
-        {
-          "index": 5,
-          "first_age": 17,
-          "stop_age": 18,
-          "nominal_radius": 242,
-          "alpha": 0.015,
-          "display_list_offset": 23912,
-          "core_triangles": 96,
-          "outer_triangles": 120,
-          "shared_R6_phase3_vertex_data": true
-        }
-      ],
-      "original_prefix_and_ITAttrs_preserved": false,
-      "old_pointer_targets_preserved": false,
-      "R6_phase3_DL_bytes": 1064,
-      "new_tail_vertex_bytes": 0,
-      "new_objects_per_frame": 0,
-      "texture_bytes": 0,
-      "active_damage_radius": 220,
-      "visual_ticks": 18,
-      "damage_ticks": 3,
-      "runtime_or_native_or_visual_accepted": false,
-      "R7_sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
-      "R7_changed_bytes": [
-        66,
-        67,
-        24740,
-        24741
-      ],
-      "native_Item_tree": {
-        "schema": "native-disposable-parent-visible-child-v1",
-        "descriptor_offset": 24976,
-        "disposable_parent_id": 0,
-        "visible_child_id": 1,
-        "sentinel": 18,
-        "visible_child_DL": 8576,
-        "added_descriptor_bytes": 132,
-        "added_vertex_or_texture_bytes": 0,
-        "native_factory_or_dispatch_accepted": false
-      },
-      "historical_parent_R7_resource": {
-        "schema": "bomberman-owned-Hero-round-fireball-resource-v7",
-        "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
-        "sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
-        "bytes": 24976,
-        "incremental_bytes": 15472,
-        "internal_head": "0040",
-        "external_head": "3FFFC",
-        "phases": [
-          {
-            "index": 0,
-            "first_age": 0,
-            "stop_age": 3,
-            "nominal_radius": 220,
-            "alpha": 1.0,
-            "display_list_offset": 12128,
-            "core_triangles": 96,
-            "outer_triangles": 120
-          },
-          {
-            "index": 1,
-            "first_age": 3,
-            "stop_age": 8,
-            "nominal_radius": 231,
-            "alpha": 0.75,
-            "display_list_offset": 15816,
-            "core_triangles": 96,
-            "outer_triangles": 120
-          },
-          {
-            "index": 2,
-            "first_age": 8,
-            "stop_age": 13,
-            "nominal_radius": 242,
-            "alpha": 0.42,
-            "display_list_offset": 19504,
-            "core_triangles": 96,
-            "outer_triangles": 120
-          },
-          {
-            "index": 3,
-            "first_age": 13,
-            "stop_age": 16,
-            "nominal_radius": 242,
-            "alpha": 0.12,
-            "display_list_offset": 21784,
-            "core_triangles": 96,
-            "outer_triangles": 120
-          },
-          {
-            "index": 4,
-            "first_age": 16,
-            "stop_age": 17,
-            "nominal_radius": 242,
-            "alpha": 0.06,
-            "display_list_offset": 22848,
-            "core_triangles": 96,
-            "outer_triangles": 120,
-            "shared_R6_phase3_vertex_data": true
-          },
-          {
-            "index": 5,
-            "first_age": 17,
-            "stop_age": 18,
-            "nominal_radius": 242,
-            "alpha": 0.015,
-            "display_list_offset": 23912,
-            "core_triangles": 96,
-            "outer_triangles": 120,
-            "shared_R6_phase3_vertex_data": true
-          }
-        ],
-        "original_prefix_and_ITAttrs_preserved": true,
-        "old_pointer_targets_preserved": true,
-        "R6_changed_only_final_chain_link": [
-          22612,
-          22613
-        ],
-        "R6_phase3_DL_bytes": 1064,
-        "new_tail_vertex_bytes": 0,
-        "new_objects_per_frame": 0,
-        "texture_bytes": 0,
-        "active_damage_radius": 220,
-        "visual_ticks": 18,
-        "damage_ticks": 3,
-        "runtime_or_native_or_visual_accepted": false
-      }
-    }
+  "owned_audio": {
+    "profile_sha256": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
+    "schema": "hero-normal29-linear2x-16k-v1",
+    "source_directory": "audio_source",
+    "symbol": "Bomberman.FGM.HERO_NORMAL_EXPLOSION_29"
   },
-  "sprites": {
-    "schema": "bomberman-attached-sprites-v1",
-    "magic": 1112363856,
-    "internal_head": 20,
-    "external_head": 262140,
-    "bytes": 3592,
-    "texture_offset": 112,
-    "texture_dimensions": [
-      34,
-      34
+  "owned_capture_wait_alignment": {
+    "captured_posture_binding_changed": false,
+    "native_qualification_accepted": false,
+    "new_action": 172,
+    "parent_build_sha256": "f20f99ea952955964c7f18dcaf172bc28b40af073b99a0143db0cb16d8eb1859",
+    "parent_rom_sha256": "6791f59f996d974666e2474e4467f25ba770bd5e2adaa586ca25c552b2441313",
+    "previous_action": 171,
+    "private_runtime_only": true,
+    "schema": "bomberman-private-capture-wait-alignment-source278-v1",
+    "wrapper_sha256": "5bedfb7b084a813fb676f1bb007a94731e19337801ba8bac16c6204f5924c85b"
+  },
+  "owned_clips": 56,
+  "owned_hurt_audio": {
+    "audible_review_pending": true,
+    "profile": "hurt_audio_source/profile.json",
+    "profile_sha256": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f",
+    "role": "damaged_fgm",
+    "schema": "bomberman-owned-hurt-source-v2",
+    "source_key": 32753
+  },
+  "owned_lower_grab_source": {
+    "author_receipt_sha256": "9d60c7a6188e3b9703ac9d63b8b5b6870228d69ac32e79b58e1d302aa9891bf7",
+    "last_writer_animation_only_actions": [
+      166,
+      167
     ],
-    "texture_stride": 72,
-    "source_alpha_zero": 344,
-    "source_alpha_opaque": 812,
-    "records": [
-      {
-        "source_object": "Shape_IndexedFaceSet.009",
-        "descriptor_joint": 6,
-        "game_joint": 10,
-        "center_source": [
-          1.062241,
-          1.5473515,
-          0.009335
-        ],
-        "center_attachment": [
-          3.487120275641111,
-          0.06243807396843781,
-          -0.8827044641259576
-        ],
-        "dl": 2656,
-        "source_triangles": 2,
-        "source_corner_uvs": [
-          [
-            1.0,
-            0.0
-          ],
-          [
-            1.0,
-            1.0
-          ],
-          [
-            0.0,
-            1.0
-          ],
-          [
-            0.0,
-            1.0
-          ],
-          [
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
-            0.0
-          ]
-        ],
-        "vertex_sha256": "162762dfdcbd72a3660d06a9afbd6bb2455c43f028ca25b9b81bfbbf132a2272"
+    "lower55_scene_sha256": "1813f5192fe635f9472ed67410233a428f6b73ee116ac88940c211fe64908c6e",
+    "lower_variants": {
+      "GRAB_LOWER_REACH_STUDY_V1": {
+        "action": "BOMBERMAN_GRAB_LOWER_REACH_STUDY_V1",
+        "duration": 28,
+        "record_sha256": "15e1580910c310d2b23cabd5f6bb380e5d76945d91570384c360e3c5536a06e3"
       },
-      {
-        "source_object": "Shape_IndexedFaceSet.006",
-        "descriptor_joint": 12,
-        "game_joint": 16,
-        "center_source": [
-          -1.08999,
-          1.5473515,
-          0.009335
-        ],
-        "center_attachment": [
-          3.2983782462037574,
-          0.08987672372036037,
-          0.8475463454197651
-        ],
-        "dl": 3000,
-        "source_triangles": 2,
-        "source_corner_uvs": [
-          [
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
-            1.0
-          ],
-          [
-            0.0,
-            1.0
-          ],
-          [
-            1.0,
-            1.0
-          ],
-          [
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
-            0.0
-          ]
-        ],
-        "vertex_sha256": "431e7e9a3235044157545c5c0de1ce0be267fe1a62be0c1d6c74955b8ee105b6"
-      },
-      {
-        "source_object": "Shape_IndexedFaceSet.016",
-        "descriptor_joint": 8,
-        "game_joint": 12,
-        "center_source": [
-          0.008669999999999997,
-          3.2632174999999997,
-          -0.699047
-        ],
-        "center_attachment": [
-          0.7369499999999998,
-          86.12348749999995,
-          -59.418994999999995
-        ],
-        "dl": 3344,
-        "source_triangles": 2,
-        "source_corner_uvs": [
-          [
-            1.0,
-            0.0
-          ],
-          [
-            1.0,
-            1.0
-          ],
-          [
-            0.0,
-            1.0
-          ],
-          [
-            0.0,
-            1.0
-          ],
-          [
-            0.0,
-            0.0
-          ],
-          [
-            1.0,
-            0.0
-          ]
-        ],
-        "vertex_sha256": "391994d68eb68ef79b148518074cc9c5232589499b39d7de1e5b53dc25035ccd"
+      "GRAB_PULL_LOWER_REACH_STUDY_V1": {
+        "action": "BOMBERMAN_GRAB_PULL_LOWER_REACH_STUDY_V1",
+        "duration": 12,
+        "record_sha256": "a7a978440f06fa34282dc25e682eec9292f18c344bb569b34f93c28593e011ce"
       }
+    },
+    "native_qualification": null,
+    "new_packet_files": [
+      "animations/GRAB_LOWER_REACH_STUDY_V1.bin",
+      "animations/GRAB_PULL_LOWER_REACH_STUDY_V1.bin"
     ],
+    "original53_Action_sha256": {
+      "BOMBERMAN_BAIR": "2cbe4ab33fff757c59794454dd770a099881ce61b0a28e5ba2e4cb245fbb7aa3",
+      "BOMBERMAN_BRAKE": "6ca0a29863a02b29ca70db7ef0e10c9d3b75894def4f7e2d2805e5b86ffb355c",
+      "BOMBERMAN_CROUCH": "3787994ddbab8c4a68157c97a9d7274ed593a93dc85e7977d87e052dfd862877",
+      "BOMBERMAN_CROUCH_DOWN": "2c5f147b25e0d8cd5bc0565a781b57781fe60c2c6b4362be3bad37bb1da4c702",
+      "BOMBERMAN_CROUCH_UP": "b26fe492e525fd58ab194f6298567c123f4cf6dab094f9aea71166577a4a33bb",
+      "BOMBERMAN_DAIR": "524b8e64123abde473ba7a7496b57fecc1f448163263947b117b865cd0899bec",
+      "BOMBERMAN_DASH": "0d753811b8553d12ac61f2136bce5584b993bdf05eb7cc8c19fe67f3703dc6f5",
+      "BOMBERMAN_DASH_ATTACK": "7c17c39c0cdaa2a14b57642b5bdb9601b0d233e8d16d486df26590f0d272e452",
+      "BOMBERMAN_DIZZY": "815f4e1156a72ce42698ad0d92d186db13f36445f853e84a76c8ba2613af9894",
+      "BOMBERMAN_DSMASH": "a89d7df1e8b1e6bb3d48e77ab3c2f3331c906f97f82b8f52fe73020a20df7a03",
+      "BOMBERMAN_DSP_AIR": "643a96f6b656d9f169af81655a5ab30ae9d403cef281b58056dd63028ec7bf65",
+      "BOMBERMAN_DSP_GROUND": "c31cf89e7a391d509991cc39a216383d33ddb2fd8b5584c4400961b5f11d84e0",
+      "BOMBERMAN_DTILT": "975b0bc448746115f0925f3b92063376a127ad09af2c79af93a4b4668080b725",
+      "BOMBERMAN_ENTRY": "af24a5f05140233f08aec61cccf1e3e337f40e9e2c52b50c62a3b140c1dd88dd",
+      "BOMBERMAN_FAIR": "0728fc4dca9f8675f4c2f1fcdb2aa7b0de579e790a75ee6bb77f4c429aafa52d",
+      "BOMBERMAN_FALL": "0594e8c9170ac47047c7ccce72aa855e432080682133620a0650964b1b983733",
+      "BOMBERMAN_FALL_SPECIAL": "ef6370b03e3722ace4795a85f7803e7eb8c10b7fc419e69fbf2e9f03d91bc2d4",
+      "BOMBERMAN_FSMASH": "bc973c433c33f61142cf3c4d995ecd7fbf06cb72fdc3ab8adfa863dfb2d646b3",
+      "BOMBERMAN_FTILT": "a2c546e62b472ae98fb8622939cf6577a93006a5870c139cb0f2fe028e48baa7",
+      "BOMBERMAN_GRAB": "1e431272837c7a094100e7f81e8f7bb39cb46119b91e40a22940498f6a754bc3",
+      "BOMBERMAN_GRAB_NATIVE_V1": "28ccce1c713b677d97f27de8eb9f028656f66265afdfe4933df6ebfd7b59c7bc",
+      "BOMBERMAN_GRAB_PULL_NATIVE_V1": "67bc3c7e3a7a017825f641698cfb335a70e058530e436e30242457ca191d80f4",
+      "BOMBERMAN_GRAB_WAIT_REFERENCE_V1": "f376686f65fea44c32a2c6d450ed8d2479361ad0e2ff44e4c86c686393873611",
+      "BOMBERMAN_HURT": "50e89d99507e4badd6cf3a9fc85931abd4ea0c32ab59a3be018d1be70af1c6e7",
+      "BOMBERMAN_IDLE": "7081b47153530b68a2bde3b8719d5f279a0779dfdf92643ae4231380f4024683",
+      "BOMBERMAN_JAB1": "e30cc41a0f0e920d7b89435339252883ea898dcdfdcb9eff73ef33042fb453f2",
+      "BOMBERMAN_JAB2": "1c5aba0057883a9bc5c4eb2823409c48746d9e5c497ee50dac99ce442346ecfe",
+      "BOMBERMAN_JAB3": "cdf199939f635903dc1f54b61ebb3ab8ef35bca3641c80699331b0ffacd1cea3",
+      "BOMBERMAN_JUMP": "d19ebd9b19eb39f9cea8e41412daa60c3b9613870944e91620639a54ed7c4d97",
+      "BOMBERMAN_JUMP_AERIAL": "e49ee267f0edbf3053c268502a39052188d5fe388cac83d3ab20577e1d12312b",
+      "BOMBERMAN_JUMP_SQUAT": "aa82a2260ba72f70d429c6302736c86cbe9cff78fbc58abafcc9c45bc24f8a81",
+      "BOMBERMAN_KICK_GROUND": "45c684bed5d064ac33000a4cd14b489f62ba220d9f250c163d00c08d0151cbb3",
+      "BOMBERMAN_LAND": "9938b48502dc7fd16f6ee748b1f22c56eda7a1d1ebd5407b15cd841aded7ecf5",
+      "BOMBERMAN_LAND_SPECIAL": "1006eddda1d814719301f2cdc8c1b0f75688524e975c63d5225ead1453dbb019",
+      "BOMBERMAN_LOSE": "e4254e0e06cb72d34977a0ccb869b28112a05c01410695f86d87de9cb6a7d5e5",
+      "BOMBERMAN_NAIR": "8cabb59bb7d5a2bc6052a8ae38b9d8a0bf21604b79a93afa0da00b745894cde6",
+      "BOMBERMAN_NSP_AIR": "fbb67fcb0d79d373e53e52a68eb2ba650844f52612a89729d0cbddbee9ea2b07",
+      "BOMBERMAN_NSP_GROUND": "adc9ade167c526f3ef03d509064cedb6209ae87e4778ee5ed2a266a2e04cc36f",
+      "BOMBERMAN_RUN": "e361fffbe0967db201c9ba5e14d058d75af1e1a2d893ff4e6bda92dd3c7854f5",
+      "BOMBERMAN_RUN_TURN": "deff00c8ab57f9f55a825719d328cca99e34a05cd7685ab8ac0c713757281180",
+      "BOMBERMAN_TAUNT": "5c34ba5f8fa83e647a8919b775ddc0b0dacec6ad412c40c581ca7cd1c211a677",
+      "BOMBERMAN_THROW_B": "68451e6676574582cfe85649934b39357acbbd7c3182d81a58b0594f45c83dde",
+      "BOMBERMAN_THROW_B_NATIVE_V1": "1600b335b90e9008dc0206a9bea5e65f9f9c98b884c5edb1e16a4acbdd255d71",
+      "BOMBERMAN_THROW_F": "d11d97be8680d5f541a14afb4761e47a8b10f6068099b525a2608d8ea41ecabf",
+      "BOMBERMAN_THROW_F_NATIVE_V1": "2b2b4220cbeb581caf7c7490771f42f867ba60d7d88eadea974ca6148f21d46a",
+      "BOMBERMAN_TURN": "20518780df7cc7b7598604d47270332916dc1f783a13d1e3a99916fd80f7438a",
+      "BOMBERMAN_UAIR": "ee28ff9ee200ce12774a18a3f1c1286771aa3742b79e980f4062bd6d1cb00ba5",
+      "BOMBERMAN_USMASH": "0b2b5148b32fb497672e9e7129566750d05c40e55dc86b45278ca12ba47c15d4",
+      "BOMBERMAN_USP_AIR": "f79c311df7058135f79ae47c25db0e663a403ead968fcf586903e729a0120e4f",
+      "BOMBERMAN_USP_GROUND": "b2c6497a10a2edfd966c68811e9373b274441cdccc3897cc951e533a05d0eec8",
+      "BOMBERMAN_UTILT": "f1a6b2c44ca3eccc64890cdf6f12d2943361d23ac41283b7cc79c8ac1eb6a474",
+      "BOMBERMAN_VICTORY": "4ae4c3d3b5035b949b84532ed355b6d294e182e9007fe515d66d28b36fe3f26b",
+      "BOMBERMAN_WALK": "b551f94eaa9e1ea48db7bcffc5a2431fb460f45dfeeb34b8036d12ae3e9fbbf4"
+    },
+    "original53_scene_sha256": "e00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de",
+    "original_R30_events_sha256": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
+    "packet_receipt_sha256": "2620067484e406b561d4cbcf47ede4c6051ce703aedf71221222e932e93cd434",
+    "physics_audio_profiles_are_preserved_predecessor_roles": true,
+    "predecessor275_RAW_sha256": {
+      "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
+      "BombermanSpecial.asm": "275ba9008fe71a5aeea5c36b9ff86cd92076df7dd80c09b17c0899ccbda47d96",
+      "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
+      "README.md": "a376da199677c6eadee3101acea73ead71dddfe9177950b7070d65099d954217",
+      "animation_sources.json": "eaa6344e9e6ac5afeb8a868c8c671b0d1b13ed19fe86aeeea3cb2b3a916e99b2",
+      "animations/BAIR.bin": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906",
+      "animations/BRAKE.bin": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e",
+      "animations/COMPAT_013.bin": "5d95a29f4d26efacce9f1860130ef874ecac8447d2dab7a0e332f7db23cb0b16",
+      "animations/COMPAT_014.bin": "914a0b9dc76fd8e3f84512c8047a8c6ae2764b61eb0056b1dfb9d6bf058cdf84",
+      "animations/COMPAT_015.bin": "bff7b91cd4e1dc70f6199c2b3800cca473918fe54170b63628fdafc701a3a589",
+      "animations/COMPAT_016.bin": "fd24f9abf03af831efa6e3b9ec2ef1ce1f1c56b6419decf62ddf0ab71345e10c",
+      "animations/COMPAT_017.bin": "646cb116b1658c7a5ce63803ae99b4f5518c9aeae0716d825559cc3ee0794972",
+      "animations/COMPAT_018.bin": "ee3c51d227df7282fc13f75ef15a0456183157998eccc99eb827afc569dc2de0",
+      "animations/COMPAT_019.bin": "879796961443eac6cd4c05c6ffaca704bfa361f1b429c991b1ab84499120858e",
+      "animations/COMPAT_020.bin": "069a99b963d8aa064c599368f45d0f77ce822cdfdae5343e40bc7f7560005a6f",
+      "animations/COMPAT_021.bin": "48a688954b715559015b0278c7651717d488b6774565bce583c16922e8e4aa95",
+      "animations/COMPAT_022.bin": "fa1e4e5ff35e62e700ab0171daa23a994f20293fdf8e70be3ab4b63a74295eda",
+      "animations/COMPAT_023.bin": "b694bafede67e2c1a51527c3b7e538518912b80d78e06b0881756ba33351edf7",
+      "animations/COMPAT_024.bin": "a48003806d3cb10d7954fe6e6f8778798fb08a14cb1664450460f4ee0a622338",
+      "animations/COMPAT_025.bin": "27ee395444da7e52a77f1900e4185e85626530991718eb7871b8b154f58e6f11",
+      "animations/COMPAT_026.bin": "1809b508acdf45099f59f0a5958df96009091f9a3c40749cc9ad1f2e963c7797",
+      "animations/COMPAT_027.bin": "ec9ad68eb1baa97e6d604ecc3a8c71f5958834f02e781dc0394b5973e79c62cf",
+      "animations/COMPAT_028.bin": "3570be2825e556475fead33d0270c4a0a4c7c4d6cf34210ae10622a2536a2b7e",
+      "animations/COMPAT_029.bin": "7b6c8dfbc7443a3f220df568d07cf7caac4ebfb115a3b14a78df9b1450275f3a",
+      "animations/COMPAT_030.bin": "d5754a535ff2e9d6e8c1fcb26960a26d29cedf917ca8019e3e7155147fb27640",
+      "animations/COMPAT_031.bin": "d4e6a45eff07b40ecc1322c66bb9946553b284d7b89d272f84454cda3ae2dd8b",
+      "animations/COMPAT_032.bin": "e93ea310b23e3daa8c480578cb2a3f857c500843b2a02a681556c983f5681807",
+      "animations/COMPAT_033.bin": "0084c10ee5d5a57c66d80579cb772c3c7bc39f08cfeb83b67f8ae5265911254c",
+      "animations/COMPAT_034.bin": "f5c0e16f7696fb0258d116d8bd7b47b6a4551a05305b960b563482315d3bf69d",
+      "animations/COMPAT_035.bin": "d0762d47c8ead668fd13c57a335c2930451422978aa0d1c1ff7975270da7c0a6",
+      "animations/COMPAT_036.bin": "4a4f62bb1f7af89b189f110c188743b9f3fc4d7cc9c634984a15d709c2b5573b",
+      "animations/COMPAT_037.bin": "90351f90ae955055a0d7ad434f27187fdd441a6f06469cbfb421ce1d7a360582",
+      "animations/COMPAT_038.bin": "e6bf8ad6aac5e5862fe71cdc00edc2cb3314c290442fffc8a0facb15c1d1e5d6",
+      "animations/COMPAT_039.bin": "f9a7d96d8d090f0e77c89ecebc9be887d65e53e67ee5339d0c6dd4788cede94b",
+      "animations/COMPAT_040.bin": "a144ff81ffa0955628fb821fe9e1b95b3bd790912f4c653ff5de68c68f55c3a5",
+      "animations/COMPAT_041.bin": "bb9e62572c80638f52c0dad8408183feec876c83a3b74b5a465ed3623414748a",
+      "animations/COMPAT_042.bin": "7e084f5b5c565b4a28bd58693390005f9ad58b972a37b13f52789a739e33d424",
+      "animations/COMPAT_043.bin": "9d7035dbcf29ae0eee8485b1625003a3d8269dd7b1ea98d3f39a28fecaa07796",
+      "animations/COMPAT_044.bin": "ca23269eb68d56adc2ee60d4547b9d86f1aa5781c4a3307b3764c4c794a62398",
+      "animations/COMPAT_045.bin": "7bbecff1e979f2e777252e0595b34f18d4f245ec72e39a9ca164d47d43bfd5e2",
+      "animations/COMPAT_046.bin": "90f67e78d814b2d0bef0d1926db08d567d13e4bf3f733801cfc8809616142299",
+      "animations/COMPAT_047.bin": "883179874d4c489306a3d7809163ab12bddb2a5096d643ed127fff68b11d0d12",
+      "animations/COMPAT_048.bin": "daed1796bd1ecac4a2eba4c64f47a740ef707d330fef3bc80eea9d809ae8d904",
+      "animations/COMPAT_049.bin": "a681d27553c5da8729cf036e10bfdc80070d1a68af0323a175524a6dc21f8e2e",
+      "animations/COMPAT_050.bin": "3709568affc393fbfa7745b502b9c3a7a377bbdbc2894d66ac109cef699fca57",
+      "animations/COMPAT_051.bin": "78f7bd3800786aaf6a943bdb4cb1d025d7e09e68574bf673909c4c069cbbbf3e",
+      "animations/COMPAT_052.bin": "ed57bef332a685f06f2426adb22960c11d34586bb327ce6e9fde0625cd15aeaa",
+      "animations/COMPAT_053.bin": "04c9c2fd9007f621da9bf7194539b91821fd653d299d4705fee6f77d43b489da",
+      "animations/COMPAT_054.bin": "b8c3b3831588d8d633f4a3b0c33272d8f97bfdce8f120e6eccc14fbe913d7252",
+      "animations/COMPAT_055.bin": "f8399f276fca79e5410f9c581e6bf75184ca4012224f9e2c4bc16cf2721557bf",
+      "animations/COMPAT_056.bin": "1c60847c25d4c8b7b344dc57002a25a818afb18e2cb873b225cd3dd2bf3a3950",
+      "animations/COMPAT_057.bin": "a98bc8c7b8c76e5d3a576c866faf0079a64936b994f18e22749c914954a60eb7",
+      "animations/COMPAT_058.bin": "3fb162d8426ba2b14363ab0d6963a0678363e5f16e8063f2e9bbec7103549216",
+      "animations/COMPAT_059.bin": "fc80ba4c433c1da48ce01a81ff9d4c8b5e1263807559020dbbf3a5d6a7cd6c86",
+      "animations/COMPAT_060.bin": "5c93cb7a1889d30267fa3d8d0a1012ac3702929ede4bc2e37b7a381deb9de4a4",
+      "animations/COMPAT_061.bin": "fcc3a9e2e1a7e20dfb00aee4ade51e2fbb4d935b2883afd3c42fca7a7dd9f10a",
+      "animations/COMPAT_062.bin": "ccdbe906c626dd6c297f0e71df8d9a7c68566a8c40d8f2ff82b25e8396155769",
+      "animations/COMPAT_063.bin": "814f7a8a5f1d1f5575c82731d5424dc3ab4d4e12e1d4f2ee7fc8bf0e70fd0c17",
+      "animations/COMPAT_064.bin": "ecef3b00ef6794eed8d4e99da181180b5cca5836248e1f67079dfa1bb046c1ce",
+      "animations/COMPAT_065.bin": "902ba4713240addedf39b9c3c1a1991081e952aee2b47138b35aa6c9c0fc6195",
+      "animations/COMPAT_066.bin": "9aff61ee2e64973fb0c26c0581a469b9b5cb6d58a1ba5ccf6cf2dfe0a434c100",
+      "animations/COMPAT_067.bin": "31bb35d917b04ebcbeb52dd243d943a85157b9f94c42e39ec3904c1c19176ba8",
+      "animations/COMPAT_068.bin": "b6c700fdd8408a4c1b2278498cef352cebe4495620ccc4a77d732ac8e4a18e77",
+      "animations/COMPAT_069.bin": "4d2cc2fdfd828f8751ae34f84a899c7d1dacadd7ebfe142cf429e181c1536ca6",
+      "animations/COMPAT_070.bin": "2d09725e1e60544b943983fda5adc5b50b6a86b2cc2909093d744dc6dbe7cd94",
+      "animations/COMPAT_071.bin": "db72bf7c003daccce88c5d4e3870edca32bb1730317cd2882f75c37b1ce8ea6c",
+      "animations/COMPAT_072.bin": "c0b509dee1b0ca7c76990b7c238dcf782ba40a6c7a7be9d680b6db654fd40964",
+      "animations/COMPAT_073.bin": "98848b2f0e833dd60deadae4b3aeef03e8b0ea757dd64c49007bc0ce320a2b0e",
+      "animations/COMPAT_074.bin": "e108a86c5ea381d785da84a28fa94c388993f0c77b1016e527ae27114cd10955",
+      "animations/COMPAT_075.bin": "d63fb573dc2a4ff2938599ac0b22d1010e3145985804162164618fc1d8fbcbab",
+      "animations/COMPAT_076.bin": "c6a4adcc5e1935853cdcac490daec71091e02918fd88fa8149c2b8f004f20f9d",
+      "animations/COMPAT_077.bin": "4063f75b9524ee47ef606b23f883736f0eb426d505202e7048fa490026542e87",
+      "animations/COMPAT_078.bin": "2f1825cca27b38fb3ac1eac8ba98c3a4d12312842c3d9e3f630aba652f63f306",
+      "animations/COMPAT_079.bin": "5429a9fa0aaf3c0a451f5a6d4c6e7968910d60f41e02be089486bbf297818b36",
+      "animations/COMPAT_080.bin": "63a995f192d0f19ff196f02a27cfddc04173f83d4ab68d4f26fa57ec757804fe",
+      "animations/COMPAT_081.bin": "8000cab660e07662181860521319c26e00bbb8802f6e5c5ed08adea8ff74742b",
+      "animations/COMPAT_082.bin": "31b17a14cfc533c89aa886f1c9e8368547b4600f4bc5d93a97aa790440259e84",
+      "animations/COMPAT_083.bin": "ea48fb9c5f1ce4c8861276fc0cc5f7cfc8e859255d1a62a322cc4af8afb319f0",
+      "animations/COMPAT_084.bin": "6a57b7b1caf1baa160b3c51e764ac0c71886856b513ca460d8060587267056ae",
+      "animations/COMPAT_085.bin": "230c877ffb6999c9f2ceaab878079c845acc57b4ffe5234ba326f6dc67ae7433",
+      "animations/COMPAT_086.bin": "630e485298b089727baf986ab65710e86501c4501593a8c7d528a72080bcfb68",
+      "animations/COMPAT_087.bin": "1cbf4fe9e91a708da7c06d887cb3cc8ec3b7ffcfd6acaa7bd1993d33fa835b5a",
+      "animations/COMPAT_088.bin": "1d2cc7cd2ce03f8642befee0f1ab372ee708cb25439085808cab5121f8153d4b",
+      "animations/COMPAT_089.bin": "d9c211ab9b5688473f1625db4e1bcf827c8ca626851333fd780eef087b6b9415",
+      "animations/COMPAT_090.bin": "e5c06636c16d7db0998f40a4e262b475b657c90f95790a381a1b2a474a6ae45a",
+      "animations/COMPAT_091.bin": "a0ecb82742c7764ed298b7275f5e3ce42b5daa17cea364e16247c0b269ef9dd3",
+      "animations/COMPAT_092.bin": "7ebad7bc0084888a579bdb776c2fa959d4729099f29ce11ef09781a45378f41e",
+      "animations/COMPAT_093.bin": "8f55fc731ac3100462bab8b0e85afa376dba7b4cb254fa30fb85596187ba863a",
+      "animations/COMPAT_094.bin": "c379e681e1a28ff7056c525f6c38b6bae9a7b0b796bfd248d770d15e29889401",
+      "animations/COMPAT_095.bin": "1792fdf9eb1fc616e26ce1d698d23949a43638ed644a42ef06dbc26864697b05",
+      "animations/COMPAT_096.bin": "bbc70f1afa69159002a9a3ad9859128a8e9ed9734fdef8379bf3a819c2edd3de",
+      "animations/COMPAT_097.bin": "5c617be67b151e891f8f85b1622d5c9568f55c9e34d1974443a22d621020c81b",
+      "animations/COMPAT_098.bin": "1a1e0b1e50e1e2a694d09f99c429ce01797498f59aa133da2bcb883817428497",
+      "animations/COMPAT_099.bin": "cab87f5c1cf42b5aa172c059cde48b5eb5c42a6dcbf557c031ea6c659b11dca2",
+      "animations/COMPAT_100.bin": "7550fda2270725c49290e14d76672e0823aeeb9a1cae5328aa37ee33e142af6c",
+      "animations/COMPAT_101.bin": "0da040bacf81827f0e297637c54fbf71c898d4d2328e46650d6de24b503191ea",
+      "animations/COMPAT_102.bin": "66a721eb9789e80a3403ab0b180c575afe725b8ff00e230f080f870b535e4b63",
+      "animations/COMPAT_103.bin": "bcfc027bf74c2430b912c76e7010690e46686a505150fb3601e26ae3be1e05a5",
+      "animations/COMPAT_104.bin": "70e99a52cbd7b24f32a99c8d6eaa85f34935454567bfbbbd199e51fe02076e74",
+      "animations/COMPAT_105.bin": "42b89a9ec5f7890ea368b35f5c6c2c1ba43b9f79f14eefc8c66a238dfaf53262",
+      "animations/COMPAT_106.bin": "fc93fc9c44fa05f6cdfd57e3c204bc6865ebb3b379f0e197ddeeb945311253bb",
+      "animations/COMPAT_107.bin": "1f76d2b340feb83c46b26e6a2527d781fb1bdce4541de303e58e6808c733c715",
+      "animations/COMPAT_108.bin": "5b02d7acc2021456434afc3944e6876d76538ebb34eb48bb327c4ba2ba2b9720",
+      "animations/COMPAT_109.bin": "26d9ff5dbb6a4f543be760fdeca74a33c651e5ad43bf9e9c20d7c8ce664d6965",
+      "animations/COMPAT_110.bin": "02c4c6b9e906c4a92bb5711b9ce01dc96168777cb4afecf8f8fd11e814c7d0b9",
+      "animations/COMPAT_111.bin": "342f7a217d75ebfe46bf33270b11aab7188f89e0d4398abcc3a3a4897f12ae86",
+      "animations/COMPAT_112.bin": "dca13df2d4e634f30324b8c96b9ec1435c46461a5fd8df0d3209b351299104a8",
+      "animations/COMPAT_113.bin": "612c82f38a7b008b8598ee621d30a8c73404f4372849dedc5f4bc109647c4842",
+      "animations/COMPAT_114.bin": "604954bedc7861c93ff4a6fbe6705b3d58632b647addbe4c039e6ed6c459f3c2",
+      "animations/COMPAT_115.bin": "da85b53baf62b339b8406bf4e52e904d8c47f9e797601b049e03f315ffe11f8e",
+      "animations/COMPAT_116.bin": "0d5f59348c6c7a0d65ec063b144934fc0dce17294123c3510e318ca33d707d6e",
+      "animations/COMPAT_117.bin": "64b031739dbd4398ce7cc5121d38ed9a64b970d3437a772993331220ef77c7b7",
+      "animations/COMPAT_118.bin": "8ce7323e6bdc38316fb9219b7149c327a44edcdbec9ba1fca53ddca9aa46a9f7",
+      "animations/COMPAT_119.bin": "03d4352338db1beea6ffb3a61f0d21785e1a5a2a5aa60966be770815839f09ab",
+      "animations/COMPAT_120.bin": "4644d99bccdb72e261e162cf3f44bbcb48b5393aa6aaa54448f3dff345fc6edb",
+      "animations/COMPAT_121.bin": "21156082aa2f45c1c186d04a4e3fdf21f4482b960f4ad1bf86acd92e265f2210",
+      "animations/COMPAT_122.bin": "b2225f7c875091ad6af38975a3d2c76ea56ffc2074def02e13d571ae4c0c51bb",
+      "animations/COMPAT_123.bin": "e326290a5c124e508ec2d0971b43d7abf75d877a2b673b0a9d2cb2f22b71bbd5",
+      "animations/COMPAT_124.bin": "4e092d9714e9406fb361fa4e9f5eeacb38f43e903d8293084e42a50e451c094d",
+      "animations/COMPAT_125.bin": "44b301d531ae9610dce6e4ac9930326f07396e538ee903d373903af6d04c1711",
+      "animations/COMPAT_126.bin": "07502f46487dfc57f4b5d69df853298cfe5d46bc77ef9d5c09d45c4e1cc60f7a",
+      "animations/COMPAT_127.bin": "68778729e616c1d7bd51e1a705c341f88e6400b709e48db8010b56be3d240f7b",
+      "animations/COMPAT_128.bin": "15baad25277273dc64d200af5e964be3fd0f4aec6c6c2bc8092abc098614ba1f",
+      "animations/COMPAT_129.bin": "32717dd9b5e107b76fcd401bdb5db63cfd63b0f0b8e49e1e83c83652bfff50ca",
+      "animations/COMPAT_130.bin": "a9d07240149e199fcf93c00d18480e1fa8967c62837a418352c61d90aa26829b",
+      "animations/COMPAT_131.bin": "9de95366ffc6d00ecea9519fd60452f520b00f311b0e9afccabbcc47693ec1e5",
+      "animations/COMPAT_132.bin": "531e7b2b4f978b5ab6f71bdc0e039ca46248a12bed1d2522e8e0092aacc9229a",
+      "animations/COMPAT_133.bin": "173402b6d94bf0e28f0b8ffca10d42d962cc9e11bb87bcb593d60899236bf662",
+      "animations/COMPAT_134.bin": "de4347a3ec8c28100548a0f9099ba776398d4ef536aaf43ec8625308460d7e6f",
+      "animations/COMPAT_135.bin": "a21bddb9668bd7eaf693c5a22513def9df23e18495c43cb3254f43d82708a00f",
+      "animations/COMPAT_136.bin": "0b4ac0d2b04cdd590a1cfb99d6683645244265db8597cf64e1b2361b7324ed33",
+      "animations/COMPAT_137.bin": "57dcc7fc7a8d1bc2cc9822e851ca7e78b7350f02056e27b0933bad9a96f0e162",
+      "animations/COMPAT_138.bin": "b580cf4643e572aeadaefe61aa6b89e7bbe1c06d75ada0c060ba34ac08ecab18",
+      "animations/COMPAT_139.bin": "179ebb76703358b0d8d57fd9466de9cb72f60afb9d743fb8aa8c1ff063cece51",
+      "animations/COMPAT_140.bin": "63b96d92ef2c866ead47cd184cd25e271dfc1569dee154a1b917b050c257478f",
+      "animations/COMPAT_141.bin": "b100c2d9588e37aaa01dd3cf1224a569377127c087ee62787c942b325f07ec8e",
+      "animations/COMPAT_142.bin": "de44ad3dcbecf7ad5fe0e56f6bbfb2a1c612e482bfcbdde838ae33dc444d5d13",
+      "animations/COMPAT_143.bin": "223d4022ad0531ff47df6554bd5f7c238f7d15f94c620b9bd295543d8228b240",
+      "animations/COMPAT_144.bin": "678dd1c3e2054ca0bb38dc72f5bbdd1158f3dc83cde62d841ab5d3142cd991d8",
+      "animations/COMPAT_145.bin": "71b00e3908c007a634157347623d5b80a6a760cc11aafb8e3f2ed4aa958857b0",
+      "animations/COMPAT_146.bin": "e1a28939cb27594de6c337e9a65f10ebe31abc6ee3bf8b1506001555822b37e8",
+      "animations/COMPAT_147.bin": "d3be162ba57d8a013a8633f9cf9ad008249a3c98683150738839c3dc7288ebde",
+      "animations/COMPAT_148.bin": "2e8ff65f2d99e623f74fef2d364b3d5d592b998903d0a35b8569436fef33d474",
+      "animations/COMPAT_149.bin": "52d04279f286bd72d56adfc64dc937549eecb8530168722a41b8a8544a9d8674",
+      "animations/COMPAT_150.bin": "cfbce393eedfe96e39be2ccab243493939d565cd90e1c5048a3e96a965ce76da",
+      "animations/COMPAT_151.bin": "524a0729c93d7853b2fa5653daddecd050e4b1a1b23da2951c775d5f49b6f12d",
+      "animations/COMPAT_152.bin": "85214a48b6d46e050b323be626ddeff892acf77e9f31f41e582c37e40161836c",
+      "animations/COMPAT_153.bin": "89304ea6ae5b5a2d52f2fcda011b005a8a91797974ac478a4030f436382e0a7a",
+      "animations/COMPAT_154.bin": "6b6277687a5b9f16651ebe79f731228f98c505e50dbc06cff1559c38a353e82f",
+      "animations/COMPAT_155.bin": "fb33a5191c57f26155c42cf61fd7764d1b32db64ae8b58393a88fb59a5f8e831",
+      "animations/CROUCH.bin": "504208cf5458bff55c57f82c125b0b0214e9b03a1ccc01df69067fc4287a9ae2",
+      "animations/CROUCH_DOWN.bin": "a6c9a4033d415f8a08e7c0ceea50237b86e5ebb4f7d47601b5d1b1328ffb4be4",
+      "animations/CROUCH_UP.bin": "538082816b616e44fb96d6f729bcc90660a26608e7ae5f59729bf6d2342134c0",
+      "animations/DAIR.bin": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61",
+      "animations/DASH.bin": "d18ff5b89b9581f3b76dcf3c111c7df2c2755841eada224520ad86f72c95a2ea",
+      "animations/DASH_ATTACK.bin": "2d1b0088680ed2b62e8654d69538eb39d012ac7311a9339e6b75cf23eadaeb08",
+      "animations/DIZZY.bin": "22dc301c15688422f40e4f62ddb545d7dd187edf802184d99c64ae3367b3f177",
+      "animations/DSMASH.bin": "6c7688353c915df5c99603014ad55cc6a7a12a02d6baf2c85f115538c7cb50e3",
+      "animations/DSP_AIR.bin": "54515de517fd185c76ddb77895f94686d69cac94ddbe2147131f3e700ec62232",
+      "animations/DSP_GROUND.bin": "d1ed4649cd2d89245969ef056b046403074fb39f668d1e3e94a6207e639bb58a",
+      "animations/DTILT.bin": "be351754a73b56c32ea539c3904a26330c2c810e3689c5910225db02c9edd3d1",
+      "animations/ENTRY.bin": "f4e5ba3e460b4d68b37463320b3c54b20b9022fbf6f1006a752ce6e0e9c141bd",
+      "animations/FAIR.bin": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955",
+      "animations/FALL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
+      "animations/FALL_SPECIAL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
+      "animations/FSMASH.bin": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24",
+      "animations/FTILT.bin": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63",
+      "animations/GRAB.bin": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16",
+      "animations/GRAB_NATIVE_V1.bin": "8f26870291f65f7097228dd0a35f57695a04e57b6e111f87abf890bd31ed0c51",
+      "animations/GRAB_PULL_NATIVE_V1.bin": "3bfba8597011f2ba79ea49966b147a35380b310e934098194ae899812c2589fb",
+      "animations/GRAB_WAIT_REFERENCE_V1.bin": "1b0d8b4ee3427ba52e7676e28ba9d8072e00e29753897507de56e157e1bddfbe",
+      "animations/HURT.bin": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816",
+      "animations/IDLE.bin": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8",
+      "animations/JAB1.bin": "c58fb60777608c08c0f1004a809b65c790b01c5e3d826061106a72e5c339c1cd",
+      "animations/JAB2.bin": "f004e658d806ca2c03a390dc47dc117eed3aa50bc7f2b1f0cc5bebbf3cdbc18c",
+      "animations/JAB3.bin": "498d2abe555e71ea275788aefc07d70814aa5eec5e1364a679b462e7a6d0556a",
+      "animations/JUMP.bin": "aa3ace7f9752acb5f06c6845397f464f47b83919eceb2ee7738b09afc28cd55e",
+      "animations/JUMP_AERIAL.bin": "134641381dd7ea64e7e8a3a455db4bfe5daf6b24438db1fe0a7a97df43ba23ab",
+      "animations/JUMP_SQUAT.bin": "21d748b1577547aec39934f0c5e4b64ad1ce9bbbae8215ab6fbefe61db677362",
+      "animations/KICK_GROUND.bin": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c",
+      "animations/LAND.bin": "0acaa906a4f8f7aa1c46dc8868f51917abdfeb4ce6ec0351bb04b4be66c662c6",
+      "animations/LAND_SPECIAL.bin": "7e3fdc1c4fc5d03bb40ecb0157628504a53dab62de65911f179cae34b65888ef",
+      "animations/LOSE.bin": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85",
+      "animations/NAIR.bin": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c",
+      "animations/NSP_AIR.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
+      "animations/NSP_GROUND.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
+      "animations/RUN.bin": "6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523",
+      "animations/RUN_TURN.bin": "cb0067f45eb85fb5ef4c34372b851c68a9cc848784590b92ac9af1c75e2a34a2",
+      "animations/TAUNT.bin": "ccf04a508688132477ede303b89af1c49f6a6657467f2be15b973824dd2fec69",
+      "animations/THROW_B.bin": "05d5c1a51157108984e0497d5385d552738f95cbf417fae72b0757b747d3b77d",
+      "animations/THROW_B_NATIVE_V1.bin": "61d1c556bedecd937af57f89696b6cf799001c7b4a45b25f90c100915570f353",
+      "animations/THROW_F.bin": "9425fe299f956ed8d56bff7cd9df7e28bc922d3e5fe42ab919de8a24e1d4ca5a",
+      "animations/THROW_F_NATIVE_V1.bin": "b42f50d592ac9a3a1a9b43669d5e2e1cf4953202f3dbb2e5b9fa6d1475f20826",
+      "animations/TURN.bin": "ee6cfd1277bc4770f67fe089e2445f38b94eaba2b43c6397a70b8090b50fa70e",
+      "animations/UAIR.bin": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02",
+      "animations/USMASH.bin": "88919b8e276e1d32db3652c7ee8c079722ffbc37502df489150a389010fbbd2c",
+      "animations/USP_AIR.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
+      "animations/USP_GROUND.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
+      "animations/UTILT.bin": "b78777982a5a7c04a0677b4e62b6ae51af0093f3ebbc8322fb71550075fcccd1",
+      "animations/VICTORY.bin": "070f36924ade9549b506928458fb455516aefc14014f2fe6664c3ae4ccf36b62",
+      "animations/WALK.bin": "d9d3b912a34e7883054a555825b67205e84ad5b81f7013c8bb99289e8f03b0d1",
+      "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
+      "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
+      "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
+      "bomb.bin": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+      "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
+      "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+      "bomberman.blend": "e00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de",
+      "bomberman.blend1": "cefea95197ef20ccdda96c83f28cb7d8208daee1306911f42f4de4810aaa119d",
+      "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
+      "config.yaml": "45be3c1dbbee0747df25d6626ce4393897457607dc951aa757dfa8affce1af84",
+      "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
+      "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
+      "hurt_audio_source/hero-hurt0-original-16k.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
+      "hurt_audio_source/profile.json": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f",
+      "jet_source/JetQuick-component2-editor.png": "be5d16b469a22b6c4672235810ff3e18a2cc519d1fd27a5e029e30a3452a5051",
+      "jet_source/provenance.json": "538fda620dd23eec064af4fa14c3a0d1f8643b09addfe54c4a62e16285fce6b7",
+      "main.asm": "5cd842e8f1677094c800f776704130b18f50857c073e4a828d411b7cfbeeec54",
+      "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
+      "main_reqlist.txt": "3d7377c02536cc0b48bb41f278f6a341f8c1851932cb8b663d4af02a9f0c5124",
+      "model_sources.json": "8d7d842a24f7642755bf72bb06f30d44483db7e30c28e627f96c8654b615f401",
+      "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
+      "palettes/suit-c1.png": "5c033657e80363642253860581d0220eb21de4388f77694b33134e6daaf82d49",
+      "palettes/suit-c2.png": "40334f98c0bd3cbda6d118531eef44ad79663293279a3a76e72c5d5975a43066",
+      "palettes/suit-c3.png": "6bc782a88274bdefab58a0e72c5b0b88f2c593d3ab59e39868e597e61de7b1e8",
+      "palettes/suit-c4.png": "2d5e7bdba362c4e5a41f4c417812a820011896b018feb694bba9cac41ebbf08b",
+      "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
+      "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
+      "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
+      "presentation_source.json": "ea976c4e47408f48a749ed7864d3fbac8a3499e1ab76396ebc844969a9900070",
+      "profile.json": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
+      "shield_pose.bin": "d9b4f70dcf464024947ecd69eae3248925a8dbdd8bbfb5f1d2e1a058b110111e",
+      "sounds/hero_hurt_0.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
+      "sounds/hero_normal_explosion_29.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
+      "source-manifest.json": "3c97a7611f8429320966cc89317853a8a07761b7daacd47c07cd4cdeaa781361",
+      "source/Bomberman (Hero 64)/Balls.png": "a95e0f284e8787ff9d1584e3729520c9bc6335cb62574d4da86ecf0fa52e447f",
+      "source/Bomberman (Hero 64)/Bomberman (Hero 64).mtl": "00540f64e90b54717aaaaa722b9fdfd7ab9eda455d0b7f5309073c51a3a126e7",
+      "source/Bomberman (Hero 64)/Bomberman (Hero 64).obj": "cb01a660c3a816cda326bc38467a3d34aa52a6a5622b15b2488bf9f21679cb33",
+      "source/Bomberman (Hero 64)/Bomberman (T-Pose).mtl": "267bfd0196e0ff5ef2466becf9809760aca2ebb90d01ad05dff618901fb6d23b",
+      "source/Bomberman (Hero 64)/Bomberman (T-Pose).obj": "0c17a348c84bc1a5c4c615d53a558c3e75e0270267fe3e73aff2add91bffc3b4",
+      "source/Bomberman (Hero 64)/Buckle.png": "37b5cbc5a6344a86354d369806c3e92dcffa3fd793b48d754b01f5f0cf8f2fec",
+      "source/Bomberman (Hero 64)/Face.png": "9be19760860143210cb7963db826fb32bd8ac865d0ff7081f15c8657dd04db80",
+      "source/Bomberman (Hero 64)/Faces/Damaged eyes closed.png": "1c3e2da2a347e05d4fa21c06363aae86580e7374c1951312668e2eafd92365c4",
+      "source/Bomberman (Hero 64)/Faces/Death.png": "7c9a6109bf1d5a81a2688a34045cb21ea345a3550d6e5d6a7df17dd13e41a8f2",
+      "source/Bomberman (Hero 64)/Faces/Eyes closed.png": "87e9db658e8f73b5f36bf2bc20a21b4562a4507de1dc904a1f615458b244e558",
+      "source/Bomberman (Hero 64)/Faces/Half happy.png": "2e4bba069da3494cd594f4bc755c11cb2a94c96ca54efd29736403bc8114814e",
+      "source/Bomberman (Hero 64)/Faces/Half serious.png": "b9c8ef4c40fea2977aaa23b0201e43ae8bf613c41f5ef8ba2cbf0fb69e3066cf",
+      "source/Bomberman (Hero 64)/Faces/Half upset.png": "b190f2f404adee27b07ae859e5d2180bb696e9663e9d84b53dc962d3f86049fb",
+      "source/Bomberman (Hero 64)/Faces/Happy.png": "5c22ea660057f72dc81ba80a24bee5de30bc7349caaea7908a5d0c14f9b2c716",
+      "source/Bomberman (Hero 64)/Faces/Knocked2.png": "752fc3b6c4b9499d0efeca240274bd52b58da88099039037b2e77ecc69ee9d08",
+      "source/Bomberman (Hero 64)/Faces/Knocked3.png": "de2d193dc970d76b543aebb3f17868b0dbabc084c6e2a309c75cf4415189246c",
+      "source/Bomberman (Hero 64)/Faces/Knocked4.png": "2d910d8813064ac5fc284420ddfca15a8d67ad7c6104eb67eb5ff3272a29c460",
+      "source/Bomberman (Hero 64)/Faces/Pain.png": "742157b1013318ff6aa8ad3c22b4536e93296fc6e138c49767dbac9824d50921",
+      "source/Bomberman (Hero 64)/Faces/Scared.png": "c623ac7f10cd55ec2e4ddf280e5d68904f7c2f2363970ba08ddfe377a266a7d1",
+      "source/Bomberman (Hero 64)/Faces/Upset.png": "d68cf22579b230fd8b0a8af0ef2a839a2f9cd6c4b488495f53c54ff137654964",
+      "source/Bomberman (Hero 64)/Faces/knocked1.png": "5b7ade7e86aec1b9279d87118f7ca76d621a15cbd7242579a60a9052867c0f28",
+      "source/Bomberman (Hero 64)/Faces/serious.png": "a1c0b9c758112a8dc6674fb083923a6e614604bda8b8367009ea21dffa1643d2",
+      "source/Bomberman (Hero 64)/Shocked/Balls.png": "31930408b797d09aa8b9335f9c7ab11f39b2d40dc746685583e11fd6a99abb87",
+      "source/Bomberman (Hero 64)/Shocked/Buckle.png": "f961d3fcadfe76d4fb205337a28e4964c977577f4ff58fd2e62f4aa2645de7bd",
+      "source/Bomberman (Hero 64)/Shocked/Pain.png": "f78b49934c8abab1c861ee589bb7baa80fbed9d4f376b9aef3e2c015dc802fc8",
+      "source/Bomberman (Hero 64)/Shocked/Shoes.png": "05e90cd1671b457e989d1ec2c872767e5136c9a33852b1eb2d9f006003018e0d",
+      "source/Bomberman (Hero 64)/Shoes.png": "c805b0a026603812539793e584c3345ef95cbb8f532a8d04a9583681b7e9cfa1",
+      "source/Bomberman (Hero 64)/Stone/Balls.png": "a888be4c5985c300a43d5e80b8c4b5f1b39432b8388d879dbcd0a89b79a58929",
+      "source/Bomberman (Hero 64)/Stone/Buckle.png": "d0134e19981224c4dcd5563c94dd3b8a4529aba68800a3b080c280627f60f3f3",
+      "source/Bomberman (Hero 64)/Stone/Pain.png": "5c0106df6683c1e7c3cf7237aec18fb2c5e049df7c13ccdd165191acccf1c50a",
+      "source/Bomberman (Hero 64)/Stone/Shoes.png": "ada4fc2dfcc41f2fc5a344e0c341690dc05fd5eaec121b717abb0df5e61ceb4a",
+      "sprites.bin": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+      "sprites_reqlist.txt": "bd510b0862761fa614dba8262e011bb6b78fe978467887c49301b486597c182d",
+      "stock_icon_0.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+      "stock_icon_1.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+      "stock_icon_2.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+      "stock_icon_3.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+      "stock_icon_4.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
+      "suit-source.json": "823edd4c419a5634043ff028a03d6cae832c42d256d149861fbd221175c0ccae"
+    },
+    "public_self_contained_readset_qualified": false,
+    "schema": "bomberman-private-original53-plus-lower55-matched277-v1",
+    "source_visual_review_sha256": "1a9c70916fb6497792c8ab38402d60ed0c8c99827f0e042601090cdae7362350",
+    "unchanged_assets_sha256": "1af11add8d39c68608dc20883a553ed0b31facf23617026e5fce9caff3ead8aa",
+    "unchanged_event_flags": 268435457
+  },
+  "owned_physics": {
+    "attribute": "push_range_width",
+    "base_producer": "export_v11",
+    "profile": "physics_source/profile.json",
+    "profile_sha256": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
+    "schema": "bomberman-neutral-core-push-range-v1",
+    "value": 72.0
+  },
+  "schema": "bomberman-matched-v1",
+  "sprites": {
     "archive_source_texture_sha256": "a95e0f284e8787ff9d1584e3729520c9bc6335cb62574d4da86ecf0fa52e447f",
-    "source_obj_sha256": "0c17a348c84bc1a5c4c615d53a558c3e75e0270267fe3e73aff2add91bffc3b4",
-    "profile_sha256": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
-    "resource_sha256": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+    "bytes": 3592,
+    "external_head": 262140,
     "internal_fields": [
       {
         "field": 20,
@@ -643,34 +904,171 @@
         "field": 3524,
         "target": 3248
       }
-    ]
+    ],
+    "internal_head": 20,
+    "magic": 1112363856,
+    "profile_sha256": "6faed9837742d0d3e5af001232967ea57f999a9d86f9120d3da063c9da56c94a",
+    "records": [
+      {
+        "center_attachment": [
+          3.487120275641111,
+          0.06243807396843781,
+          -0.8827044641259576
+        ],
+        "center_source": [
+          1.062241,
+          1.5473515,
+          0.009335
+        ],
+        "descriptor_joint": 6,
+        "dl": 2656,
+        "game_joint": 10,
+        "source_corner_uvs": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "source_object": "Shape_IndexedFaceSet.009",
+        "source_triangles": 2,
+        "vertex_sha256": "162762dfdcbd72a3660d06a9afbd6bb2455c43f028ca25b9b81bfbbf132a2272"
+      },
+      {
+        "center_attachment": [
+          3.2983782462037574,
+          0.08987672372036037,
+          0.8475463454197651
+        ],
+        "center_source": [
+          -1.08999,
+          1.5473515,
+          0.009335
+        ],
+        "descriptor_joint": 12,
+        "dl": 3000,
+        "game_joint": 16,
+        "source_corner_uvs": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "source_object": "Shape_IndexedFaceSet.006",
+        "source_triangles": 2,
+        "vertex_sha256": "431e7e9a3235044157545c5c0de1ce0be267fe1a62be0c1d6c74955b8ee105b6"
+      },
+      {
+        "center_attachment": [
+          0.7369499999999998,
+          86.12348749999995,
+          -59.418994999999995
+        ],
+        "center_source": [
+          0.008669999999999997,
+          3.2632174999999997,
+          -0.699047
+        ],
+        "descriptor_joint": 8,
+        "dl": 3344,
+        "game_joint": 12,
+        "source_corner_uvs": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "source_object": "Shape_IndexedFaceSet.016",
+        "source_triangles": 2,
+        "vertex_sha256": "391994d68eb68ef79b148518074cc9c5232589499b39d7de1e5b53dc25035ccd"
+      }
+    ],
+    "resource_sha256": "902248dca7456c0fde8d86ccf2c86dfcf80a52b511604a2f0e25ea465735cce6",
+    "schema": "bomberman-attached-sprites-v1",
+    "source_alpha_opaque": 812,
+    "source_alpha_zero": 344,
+    "source_obj_sha256": "0c17a348c84bc1a5c4c615d53a558c3e75e0270267fe3e73aff2add91bffc3b4",
+    "texture_dimensions": [
+      34,
+      34
+    ],
+    "texture_offset": 112,
+    "texture_stride": 72
   },
-  "main_chain_normalization": {
-    "old_head": 844,
-    "new_head": 1056,
-    "targets_preserved": true
-  },
-  "live_verified": false,
-  "owned_audio": {
-    "schema": "hero-normal29-linear2x-16k-v1",
-    "profile_sha256": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "source_directory": "audio_source",
-    "symbol": "Bomberman.FGM.HERO_NORMAL_EXPLOSION_29"
-  },
-  "owned_physics": {
-    "schema": "bomberman-neutral-core-push-range-v1",
-    "profile": "physics_source/profile.json",
-    "profile_sha256": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
-    "base_producer": "export_v11",
-    "attribute": "push_range_width",
-    "value": 72.0
-  },
-  "owned_hurt_audio": {
-    "schema": "bomberman-owned-hurt-source-v2",
-    "profile": "hurt_audio_source/profile.json",
-    "profile_sha256": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f",
-    "role": "damaged_fgm",
-    "source_key": 32753,
-    "audible_review_pending": true
+  "static_body_triangles": 286,
+  "active_source_scene": "bomberman-captured-tuck-source56-v1.blend",
+  "retained_primary55_scene_sha256": "1813f5192fe635f9472ed67410233a428f6b73ee116ac88940c211fe64908c6e",
+  "owned_captured_tuck_source": {
+    "schema": "bomberman-owned56-closed280-source-v1",
+    "profile": "capture_source/profile.json",
+    "profile_sha256": "d51fa326b4ec5b2e1046450cd9d8a0b0984018abb779208c3f2eaff179991700",
+    "active_scene": "bomberman-captured-tuck-source56-v1.blend",
+    "scene_sha256": "8235200b64877ae0868617d41825ad40162d992b21f57a7af2dcac74437ad5c4",
+    "actual_source_Actions": 56,
+    "required_core_files": 280,
+    "optional_backup": "bomberman.blend1",
+    "finite_packet_sha256": "a4fa0a487b58d3d1716e3a3c549e3f68e04964af60154cc6a2bac938568becab",
+    "original150_and177_binding_preserved": true,
+    "historical_compiled_ROM_sha256": "922e11ab57b45d564744f44a1245b463a024c35edfcd5b812cafbe909a080a0e",
+    "current_public_export_and_compiled_parity_required": true
   }
 }

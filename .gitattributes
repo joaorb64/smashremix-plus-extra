@@ -2049,3 +2049,17 @@ scripts/subzero/probe_transition_cubic_failure_v2.py -text
 
 # Frozen Bomberman actual closed280 scoped compiler and native File readback.
 scripts/bomberman/compile_owned_captured_source56_v1.py -text
+
+# Frozen Bomberman installed owned source56 matched set and verified transaction.
+extra_characters/Bomberman/BombermanCaptureAlignment.asm -text
+extra_characters/Bomberman/animations/GRAB_LOWER_REACH_STUDY_V1.bin -text
+extra_characters/Bomberman/animations/GRAB_PULL_LOWER_REACH_STUDY_V1.bin -text
+extra_characters/Bomberman/animations/ZZ_CAPTURE_TORSO_TUCK_V1.bin -text
+extra_characters/Bomberman/bomberman-captured-tuck-source56-v1.blend -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+extra_characters/Bomberman/capture_source/profile.json -text
+extra_characters/Bomberman/bomberman.blend -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+extra_characters/Bomberman/main.asm -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+extra_characters/Bomberman/animation_sources.json -text
+extra_characters/Bomberman/source-manifest.json -text
+scripts/bomberman/install_owned_captured_source56_v1.py -text
+scripts/bomberman/check_owned_captured_install_rollback_v1.py -text
