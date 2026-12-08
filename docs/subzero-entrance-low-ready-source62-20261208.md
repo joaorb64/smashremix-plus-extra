@@ -29,8 +29,7 @@ pages. Both reviewers inspect all12 front pages and accept the restrained front
 acting pending complete side review. Each Start GIF displays91 observations
 in1520ms; End displays31 in520ms, including one terminal observation. Decoded
 indexed timelines are checked; this is not native entry-clock or real-time tool
-playback evidence. Full source-side122 passes124.5s; packed side and complete
-timed side review remain pending at this checkpoint.
+playback evidence. Full source-side122 and packed-side122 pass124.5s/109.3s; side encoding passes20.0s. Both reviewers now accept all488 RAW observations and24 RAW/decoded pages for private format adaptation. Root review b86f8126 explicitly checks all eight GIF timelines: each period is91 observations/1520ms or31/520ms, with GIF loop=0 repeating the finite resource period forever. This is presentation metadata, not native loop or EOF proof.
 
 Current compiled publicf694 entry rows E0..E3 are exact Captain placeholders:
 params199..202, Files671/670/673/672, flags40000008. They consume TransN plus25
@@ -45,5 +44,5 @@ native work; menu15 is a separate descriptor domain.
 Evidence stays under artifacts/subzero/entrance-low-ready-source62-20261208-v1:
 candidate/authoring.json, candidate/audit-v1/source-native-entrance-audit.json,
 contact-review-v1, encoded-front-v1 and current97-native-carrier-inventory-v1.
-Complete side acting, carrier conversion, real native entry/end-to-Wait,
+Carrier conversion, real native entry/end-to-Wait,
 matched package export/compile, GPU appearance and manual play remain gates.

@@ -1,4 +1,8 @@
 
+### Queue checkpoint: paired capture hold and complete entrance review
+Bomberman V5 native pair passes84.4s, but derived21 CPU plates/three boards show helmet/body overlap; private277 remains held, canonical275 unchanged. PassiveV7 passes84.9s/e471793e: nativeSetStatus172 resets yaw at18 andCapturePhysics restores at19; abort writes excluded byserial boundary. Static4B/FP190 evidence9e1097d6 is not actualdraw. ExactFiledeclaration768/backing256 handoff28792a4f has observedpeak22/nooverflow and no sharedenginefix. Sub62 all488RAW/eightGIFperiods/24pages now accepted bybothreviewers, rootb86f8126; GIFloop0 repeats finiteperiod, no nativeEOFclaim. Worker1 prepares privatefloat32carrierbody adapter; worker2 sourcecontact feasibility. CurrentSub97/InputDelay/emulator sessions preserved.
+
+
 ### Queue checkpoint: Sub-Zero low-ready source62 numeric/contact pass
 Newsource62 fromcurrentec4 preservesall60 Actions/59currentpackets/historicalRUN/97 andsaves83s (scene5de13c,author899bca). Fresh482/5302/50terminal/3join audit90s eeee06 passes unchangedmotion2/total2: .632919/1.091121; feet/rootcarry0. All80contactimages/fourboards inspectedbybothreviewers, acceptfullmotionreviewonly. Fullfrontsource125.8s/packed108.5s/encoder20.8s produce244RAW/fourGIFs/12pages, bothreviewers acceptrestrainedfrontlowready pendingside. SourceSide124.5sPASS; packedSide/timedpending. Currentf694 E0..E3 areexactCaptain4carriers/flags40000008 FLOAT32 TransN+25body; ordinarynew16bitpackets cannotbeswappedunderoldflags. Explicitcarrierformat/nativeend-to-Wait andpublicintegrationpending. Current97 unchanged; newBlenderstudy andrender evidence retainedprivately, noGPU/manualclaim.
 
