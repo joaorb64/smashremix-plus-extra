@@ -1,3 +1,5 @@
+
+2026-12-08 UTC: Queue checkpoint: Bomberman owned Hero hurt b54ef015 and compatibility/native-owner review b715cbcb saved. Private R110 study remains uninstalled; fresh four-control V3 running after wrapper schema corrections, source unchanged. Rodman focused floor40 and entry40 pass under explicit classifier-family closure; fresh smoke243/full1690 still required, canonical63 unchanged. Scorpion native V7 matched processed-model/material audit continues. Two workers, one shared heavy lease; user emulator untouched.
 ## Bomberman native grab control and compatibility review
 
 Native original-Mario stationary DK succeeds9frames; Bomstationary fails45

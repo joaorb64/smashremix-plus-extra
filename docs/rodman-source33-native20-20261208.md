@@ -51,3 +51,29 @@ cover malformed sizes/content/JSON and both pending adoption entry points.
 The original f0a55b59 export authority is retained. Native/review pins remain
 None, so no public envelope or75-file adoption is authorized by this codec.
 This preparation neither edits nor changes the running35-helper native closure.
+
+## Distinct native floor and edge classifiers
+
+The original full1690 run stopped after1674 completed rows at the first crouch
+map row. Its edge-only fixture allowed the actual crouch floor path to enter
+terrain scratch memory, causing an out-of-fixture write at80130DE0. The failed
+receipt is preserved; it is not a completed full gate or a character defect.
+
+The additive `scripts/rodman/source33_native_floor_v1` closure selects the
+actual classifier by map callback: crouch800DDEC4 uses800DDDA8 through800DDDDC;
+retained tilts800DDF44 use800DDE50. It verifies actual compiled call/delay-slot
+words, records the caller/GObj and supplied terrain boolean, and refuses the
+other predicate. Native map/fall/status code continues. Terrain geometry remains
+a declared service; no BSS allowance or status-result trap was added.
+
+Fresh focused40 passes145.0s across both facings and both supplied terrain
+values. Fresh entry40 passes76.2s with native stale/AV/empty-effect controls.
+The35 frozen closure hashes remain exact. Root review checks all40 actual
+classifier-family/caller records in `source33-floor-focused-root-review-20261208-v1`.
+Receipts are `native-floor-map40-v1/physics40.json` (0933f7ea) and
+`native-floor-entry20-v1/native-entry20.json` (44e24f87).
+
+The older smoke243 and partial1674 rows do not qualify the new closure. A fresh
+smoke243 and complete1690 remain required before public pins/export/adoption.
+Canonical63 and all pending public pins remain unchanged. Historical names in
+the copied fixture retain lineage; the actual data authority is source33/f0a55b59.
