@@ -2033,3 +2033,6 @@ scripts/bomberman/prepare_owned_export_support_v1.py -text
 scripts/bomberman/qualify_owned_export_support_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/owned_captured_source56_v1.py -text
 scripts/bomberman/prepare_owned_captured_source56_v1.py -text
+
+# Frozen SubZero exact first-refusal replay attribution.
+scripts/subzero/probe_transition_cubic_failure_v1.py -text
