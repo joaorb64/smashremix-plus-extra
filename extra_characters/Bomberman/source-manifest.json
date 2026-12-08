@@ -11,7 +11,7 @@
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
     "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "config.yaml": "f2759a780e883aa330912b0d7058065e67624a65f4540f2620017e1bad1241a5",
+    "config.yaml": "7f056b8585e11425fbe8f7f0f485e2a9e631eaa827516c23ceaa4d593ad1d44c",
     "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
     "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
     "main.asm": "5cd842e8f1677094c800f776704130b18f50857c073e4a828d411b7cfbeeec54",
@@ -229,7 +229,8 @@
     "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
     "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
     "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "sounds/hero_normal_explosion_29.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12"
+    "sounds/hero_normal_explosion_29.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
+    "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077"
   },
   "owned_clips": 53,
   "original_source_files_verified": 31,
@@ -652,5 +653,13 @@
     "profile_sha256": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
     "source_directory": "audio_source",
     "symbol": "Bomberman.FGM.HERO_NORMAL_EXPLOSION_29"
+  },
+  "owned_physics": {
+    "schema": "bomberman-neutral-core-push-range-v1",
+    "profile": "physics_source/profile.json",
+    "profile_sha256": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
+    "base_producer": "export_v11",
+    "attribute": "push_range_width",
+    "value": 72.0
   }
 }

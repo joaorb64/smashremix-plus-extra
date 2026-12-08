@@ -1,0 +1,255 @@
+{
+  "schema": "bomberman-neutral-core-push-range-v1",
+  "attribute": "push_range_width",
+  "old_value": 112.5,
+  "reserve_world": 1.0,
+  "value": 72.0,
+  "source_core_draw_joints": [
+    2,
+    8
+  ],
+  "source_sha256": {
+    "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
+    "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+    "animations/IDLE.bin": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8",
+    "bomberman.blend": "e00e592a0409f496e5bcca516283490ba9ef2580b78e61bbde30af067aa188de"
+  },
+  "base_config_sha256": "f2759a780e883aa330912b0d7058065e67624a65f4540f2620017e1bad1241a5",
+  "config_newline": "CRLF",
+  "maximum_core_halfextent_hex": "0x1.1a3d70b800000p+6",
+  "measurement_rows_sha256": "72c008bb0c5b8cf2af3b34b0aa85e356f1542c4a38df2c7103435bcbdcb9979c",
+  "packed_core_geometry": {
+    "hi": {
+      "semantic_sha256": "fa13bfeadbe371d009909ab002ed7eb2b4a0653fc3b4fb07a728f199449bdd5f",
+      "core_DL_offsets": {
+        "2": 6728,
+        "8": 9696
+      },
+      "core_triangles": 130
+    },
+    "lo": {
+      "semantic_sha256": "baa5b2fef5ded0df047ae64960bb0f516a9deec7a13968f045c77c32735a3de4",
+      "core_DL_offsets": {
+        "2": 6728,
+        "8": 9696
+      },
+      "core_triangles": 130
+    }
+  },
+  "native_costume_geometry": [
+    {
+      "detail": "hi",
+      "costume": 0,
+      "passed": true,
+      "receipt_sha256": "26bd533da22377d6627cdeffee0bc204186618a2dc4f96c1f5f78ecf3ce52ce0",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "hi",
+      "costume": 1,
+      "passed": true,
+      "receipt_sha256": "5ab16073ab3b6c7de0f7cf2a5722af119e16965ef8d4329af2ef7e99d83a3d56",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "hi",
+      "costume": 2,
+      "passed": true,
+      "receipt_sha256": "5068fe5313961a4902323399f4e2557e8eec82de90999bf07eedfa89bd2c2017",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "hi",
+      "costume": 3,
+      "passed": true,
+      "receipt_sha256": "98dfba6dcb31f987de2e2994b3120f77bf509e43c5f62b9284e6e679fe5daa88",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "hi",
+      "costume": 4,
+      "passed": true,
+      "receipt_sha256": "173d1f6fe2756bfac0a5a17f83092e216c4e55e0794efd8199a54850cbe7758a",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "lo",
+      "costume": 0,
+      "passed": true,
+      "receipt_sha256": "c73dab4967b6636d0e3e8aac29993d3cfe1f109381e6ea156f985fff39c08cce",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "lo",
+      "costume": 1,
+      "passed": true,
+      "receipt_sha256": "d1c4c57d3960ae43a2adad0b95df4ef1c1a6d1acb77b1a5e8b8804e4f8ad1423",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "lo",
+      "costume": 2,
+      "passed": true,
+      "receipt_sha256": "a76b251b499a5362c3d27bf2d6096ae16fc415795de28bc269a91b7458bbe006",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "lo",
+      "costume": 3,
+      "passed": true,
+      "receipt_sha256": "f70e0d44b5e4e9c556e93e1c40154b9bbbb9179d307267f8b5c7f6754f74b0e1",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    },
+    {
+      "detail": "lo",
+      "costume": 4,
+      "passed": true,
+      "receipt_sha256": "a7efaf754093a718b6939ce5d166fa23dbb2cccca88bf8ce1b3d13ae9998f379",
+      "model_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "native_core": [
+        {
+          "source_joint": 2,
+          "native_game_joint": 6,
+          "DL_offset": 6728,
+          "local_TRS": "000000004174cccd000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        },
+        {
+          "source_joint": 8,
+          "native_game_joint": 12,
+          "DL_offset": 9696,
+          "local_TRS": "00000000424c0000000000000000000000000000000000000000000000000000000000003f8000003f8000003f800000"
+        }
+      ]
+    }
+  ],
+  "primary_consumer_audit_sha256": "105edb4eb914befb6e893205e0fee96714f022cf7a1491c71b7a5acfac8a74d0",
+  "primary_commit": "2a299c082d09df5f01d2f7fbb1bcca53fcfa1f50",
+  "named_processor_field": "push_range_width",
+  "scope": "Nominal neutral core spacing; native same-kind/contact/compiled regression acceptance pending"
+}

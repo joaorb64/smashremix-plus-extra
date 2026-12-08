@@ -40,14 +40,27 @@ the40.5 halfwidth reduction. Both separations clear the measured neutral cores.
 The two fixed stationary-DK cases each complete45 updates with15 ordinary
 false fine-geometry queries and a clean return; neither earns capture.
 
-At this source checkpoint, the installed271-file package remains unchanged.
-The bounded final integration job reruns the existing genuine incoming
-capture/three-held-update/abort-release and forward/backward throws against
-91862468 with unchanged inputs. Only all three passing cases permit the
-config/profile/manifest installation, full physical backup, canonical public
-repeat and separate manualv10 ROM. See the job's `qualification.json` and
-`installation/installation.json` for the resulting state; a partial result is
-not acceptance. No all28 build, emulator or save is changed by this job.
+The source work is checkpointed at30076959. The bounded final integration
+job subsequently passes all three unchanged incoming scenarios on91862468:
+capture/three held updates/abort-release68.26s, forward throw128.96s and
+backward throw134.85s. The throws apply7/8 damage once and return to Wait.
+Only then is the config/profile/manifest transition installed, with a full271
+physical-file backup. Canonical public V12 repeats all229 managed files and
+manifest exactly. The complete integration job exits0 in412.8s.
+
+Independent physical-inventory readback confirms271→272: only config and
+manifest change, only the profile is added, and every other physical input
+is exact. The managed stage is complete; its two existing producer exhibits
+(`bomb-report.json`, `sprites-layout.json`) remain nonproducts. Archived scene,
+source art and other explicitly classified nonmanaged inputs match the actual
+compiled input capture. No missing managed file may fall back to canonical.
+
+Evidence is under `artifacts/bomberman/pushbox-final-integration-20261207-v1`:
+`qualification.json`, `independent-install-audit.json` and
+`installation/installation.json`. The separate manual candidate is
+`artifacts/bomberman/SmashRemix-EXTRA-Bomberman-v10.z64`, fighter0x4D, with the
+same91862468 SHA256. Older aliases, all28 builds, emulators and saves are
+preserved. This is a spacing-profile checkpoint, not character-wide readiness.
 
 This evidence does not establish ideal spacing for every animated pose,
 stationary grab reach, rendered pixels, controller feel or user gameplay.

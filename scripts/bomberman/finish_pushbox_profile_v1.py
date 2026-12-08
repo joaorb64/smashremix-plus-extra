@@ -39,7 +39,9 @@ def main():
     inputs=json.loads((capture/'source-inputs.json').read_bytes())
     managed=set(manifest['files'])|{'source-manifest.json'}
     actual={x.relative_to(stage).as_posix()for x in stage.rglob('*')if x.is_file()}
-    if actual!=managed:raise ValueError('Complete exact managed stage inventory required')
+    # Existing producers retain these two diagnostic exhibits beside products.
+    # They cannot stand in for a missing managed payload or source input.
+    if actual!=managed|{'bomb-report.json','sprites-layout.json'}:raise ValueError('Complete managed stage and only declared producer exhibits required')
     archival={'bomberman.blend','bomberman.blend1','model_sources.json','suit-source.json','README.md','jet_source/JetQuick-component2-editor.png','jet_source/provenance.json'}
     for name,wanted in inputs.items():
         if name in managed:path=stage/name
