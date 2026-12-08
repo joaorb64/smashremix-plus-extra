@@ -1908,3 +1908,19 @@ scripts/subzero/export_entry_low_ready_private_v1.py -text
 scripts/subzero/compile_entry_low_ready_private_v1.py -text
 scripts/subzero/compiled_entry_low_ready_private_v1.py -text
 scripts/subzero/probe_entry_low_ready_native_allocation_v1.py -text
+
+# Frozen Bomberman captured-pose mapping and visual studies.
+scripts/bomberman/analyze_capture_mapping_precision_v1.py -text
+scripts/bomberman/study_captured_body_pitch_v3.py -text
+scripts/bomberman/study_captured_body_pitch_v4.py -text
+scripts/bomberman/sample_captured_body_pitch_v1.py -text
+scripts/bomberman/render_captured_body_pitch_v1.py -text
+scripts/bomberman/render_captured_body_pitch_v2.py -text
+scripts/bomberman/analyze_capture_helmet_surfaces_v1.py -text
+scripts/bomberman/study_capture_neck_roll_v1.py -text
+scripts/bomberman/study_capture_torso_fold_v1.py -text
+scripts/bomberman/study_capture_torso_neck_tuck_v1.py -text
+scripts/bomberman/study_captured_torso_tuck_v1.py -text
+scripts/bomberman/sample_captured_torso_tuck_v1.py -text
+scripts/bomberman/render_captured_torso_tuck_v1.py -text
+scripts/bomberman/render_captured_torso_tuck_v2.py -text
