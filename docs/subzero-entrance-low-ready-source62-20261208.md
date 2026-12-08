@@ -56,3 +56,27 @@ source16 poses. The original source audit remains literal and separate. Native
 parser/continuous entry callbacks, AObj capacity, compiled bindings and package
 adoption are still pending; canonical97 is unchanged. See float32-private-v1/
 adaptation.json under the same evidence root.
+
+
+Native cold playback now passes168.9s on the matching f694 ROM (receipt dd207056).
+Four staged uncompiled resources load once and play continuously through260
+observations. Body TRS error is0; preserved TransN error is0.0013532. Native
+Float32 parsing runs throughout; the ordinary16-bit parser is not selected.
+Every context keeps supplied-bank links, source bytes and guards intact.
+All33 declared inputs remain unchanged. This supplies26 DObjs/260 AObj slots
+(228 active); real GC, motion-heap capacity, fighter construction, callbacks,
+physics and GPU drawing are separate gates.
+
+The first10.2s run failed its observer, which expected only25 nodes. Exact ROM
+code and primary ftmain.c show the intended native detach: TransN becomes the
+last TopN-child sibling after the25 body nodes. V2 preserves loader/player
+execution, validates all26 identities and every link, and checks the exact five
+changed links. The first failure remains negative. Passive before/after graph
+records in the final receipt describe the last context; all four contexts run
+the same topology guards.
+
+The next-chain ABI audit also corrects the frozen inventory's initializer label:
+8013DD14 is an internal entry-script arm; callable ftCommonAppearSetStatus begins
+at8013DBE0. The retained arm calls a Captain-car path and retains B4/B5 sounds
+of unresolved audible identity. It is placeholder presentation, not final Sub
+entrance approval. A character-owned no-vehicle precedent is being reviewed.

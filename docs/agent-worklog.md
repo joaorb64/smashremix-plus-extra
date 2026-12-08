@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero native Float32 cold playback
+V1 coldcontrol negative10.2s/e2e30b expected25 but legitimateTransN siblingmakes26. Exactprimary/compileddetach confirmsfivechangedlinks. V2ed031 preservesnativeconstruction/load/pose AST, validatesall26/alllinks andpasses168.9s/dd207056:4roles/260continuousobservations, bodyTRS0/carrier.0013532, Float32only, guards/readsets33 preserved. Supplied26DObj/260AObjslots(228active) only; noGC/heap/actor/callback/GPU/binding/installclaim. NativeentrycallableisDBE0, DD14internalarm callsCaptaincar; no-car characterownedprecedent reviewnext. Bom sourcepitchV1 negative17.8s; fourpose diagnostic18.4s protects275/277, reveals fullmatrixinverse error nottolerancefix; workerprepares exacthierarchy/depsgraph mapping correction.
+
+
 ### Queue checkpoint: SubZero private uniform Float32 entrance transport
 Actual680cf adapter passes16.6s:4preserved TransN roles, explicit25body programs,482quarterposes/12050bodyjoint samples plusEOFsuffix and same741-point transport0.0. Allcurrent97 and immutablecapturereadsets rechecked unchanged; no sourceaudit rebasing/nativeCPU/binding/installclaim. Root/worker completevisualgate b86/d7da retained; GIFloop0 presentation clarified. Worker1 immediatelyprepares genuine nativeFloat32 resource-parser/accounting gate, worker2 Bom owned captured-body contact feasibility.
 
