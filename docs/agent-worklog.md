@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero private no-vehicle arrival102
+Twofreshownedexports PASS143.4s/131.2s (bb06/42bb), exact102: original97protectedexcept3metadataoverlays+source62scene/profile/2ordinaryentrypackets/ownASM. Source62freshmodel/Main/all59currentpackets exact; all60oldActions preserved. Scopedbuild124.9s ROM6c8ecffe/symbols192879/fighter4D, bothsharedgeneratedoutputsrestored/all10protections. Typedreadback7.2s verifies64own/5520Files,4rowsflags1/DD68/quietcommands/36Bphysics; wholecompiledMain2004+modelexactf694. NativeFTrequest46.4s passes98rows/3branches/13648motionmenu; syntheticrequestscope only. DBE0twofacingchains/8Mi/GC/GPU/installpending. Bomsource54V4savedaa58/pass44.1s/all16mappingrows/3assetchecks; 13quarters+heldsamples29.3s pass; pairedvisual72platesqueued.
+
+
 ### Queue checkpoint: Bomberman source inverse diagnostics preserved
 SourceauthorV1 negative17.8s/062a3732 beforeAction/save; actualnativeSall1 butuniformreaderrejectsF32noise. Fourposewitness18.4s/dded180b showslarge210..2245matrixerrors. V2parent-evaluation removeslargeerrorbutstrict2e-5fails4.29e-5; noauthorpass. Directlocalbasis4clockwitness18.6s/507a836d improvesmax3.24e-5buttwo clocksstillfailoldcap. All7source275/matched277/capture/helperprotections preserved. Worker computesactualgeometrytransportbeforeanynewmetric/privateV3; no sharedguardchange or packet/build. Subno-vehicleDD68 private102producer preparationcontinuesafter64656531nativefloatcheckpoint.
 
