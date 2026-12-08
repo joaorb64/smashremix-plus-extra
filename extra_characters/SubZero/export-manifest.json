@@ -2427,6 +2427,66 @@
           36
         ]
       ]
+    },
+    "ENTRY_START": {
+      "action": "SUBZERO_ENTRY_LOW_READY_START_V1",
+      "report": {
+        "action": "SUBZERO_ENTRY_LOW_READY_START_V1",
+        "source_start": 0.0,
+        "source_end": 90.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 90,
+        "source_duration_ticks": 90.0,
+        "retimed": false,
+        "samples": 91,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1820,
+        "sha256": "c2596422bd9b3ead7a017dc7cb6d67d44b5399df3f93cecd2f358523d23c7765",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SOURCE_FINITE_TERMINAL",
+          90
+        ]
+      ]
+    },
+    "ENTRY_END": {
+      "action": "SUBZERO_ENTRY_LOW_READY_END_V1",
+      "report": {
+        "action": "SUBZERO_ENTRY_LOW_READY_END_V1",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1560,
+        "sha256": "bf7d2be7a0b8a2a0b51cd65ae6d68b735722069052ea1f830e314a2a79eb57aa",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "START",
+          0
+        ],
+        [
+          "SOURCE_FINITE_TERMINAL",
+          30
+        ]
+      ]
     }
   },
   "projectile_residency": {
@@ -13347,7 +13407,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-run-articulated-public97-source60-active59-v1",
+  "schema": "subzero-entry-low-ready-public102-source62-incremental-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108302,6 +108362,10 @@
       "bytes": 2215,
       "sha256": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d"
     },
+    "SubZeroEntryLowReady.asm": {
+      "bytes": 516,
+      "sha256": "b06b67e007dff4f3347a3e3409b9ef50ee7b7972e4544147b83ca1ec1e44e2fd"
+    },
     "SubZeroGrabs.asm": {
       "bytes": 19726,
       "sha256": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82"
@@ -108327,8 +108391,8 @@
       "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
     },
     "animation_sources.json": {
-      "bytes": 7099,
-      "sha256": "d9a978eb760575852637c85a4dd3733886250d3ed586527486e6fb21e3043b84"
+      "bytes": 7893,
+      "sha256": "af309711a1750fbe6e5d9733b6e5e1d44bd56225878d5d46e7a01b4f462e48ae"
     },
     "animations/AIR_JUMP_B.bin": {
       "bytes": 3724,
@@ -108361,6 +108425,14 @@
     "animations/DTILT.bin": {
       "bytes": 4940,
       "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990"
+    },
+    "animations/ENTRY_END.bin": {
+      "bytes": 1560,
+      "sha256": "bf7d2be7a0b8a2a0b51cd65ae6d68b735722069052ea1f830e314a2a79eb57aa"
+    },
+    "animations/ENTRY_START.bin": {
+      "bytes": 1820,
+      "sha256": "c2596422bd9b3ead7a017dc7cb6d67d44b5399df3f93cecd2f358523d23c7765"
     },
     "animations/FAIR.bin": {
       "bytes": 5024,
@@ -108590,6 +108662,14 @@
       "bytes": 610,
       "sha256": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b"
     },
+    "entry_source/profile.json": {
+      "bytes": 4942225,
+      "sha256": "1911486ba018f089c28b90d0231407f1d32171aa87bb4253e8a11eec41f82e66"
+    },
+    "entry_source/subzero-entry-low-ready-source62-v1.blend": {
+      "bytes": 16080558,
+      "sha256": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb"
+    },
     "falcon_runtime.asm": {
       "bytes": 2168,
       "sha256": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6"
@@ -108607,8 +108687,8 @@
       "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
     },
     "main.asm": {
-      "bytes": 1158,
-      "sha256": "d8ebb41ffe15c7c7efe70f0381303bb550cde493032fe6643ae1b13087dfa4a3"
+      "bytes": 2336,
+      "sha256": "0bc9d0e998091106a57f3d43a8f05e6f16e241ada10e79baf517f4bbc6c74e88"
     },
     "main.bin": {
       "bytes": 2004,
@@ -134181,5 +134261,25 @@
     "compiled_context": "private97 capture;public current metadata changes are separate",
     "scope": "Incremental RUN only;ordinary25 controlled parser;request-only sizing",
     "full_acting_actor_File_residency_physics_8Mi_RSP_GPU_or_manual_accepted": false
+  },
+  "own_entry_low_ready_private": {
+    "profile": "entry_source/profile.json",
+    "profile_sha256": "1911486ba018f089c28b90d0231407f1d32171aa87bb4253e8a11eec41f82e66",
+    "source62_sha256": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb",
+    "predecessor_public97_manifest_sha256": "011504414b50dbf3dc411abf051abc41d32eabd842f97c3a0d13c5618c15c711",
+    "native_entry_chain_allocation_compiled_File_GPU_or_public_accepted": false
+  },
+  "own_entry_low_ready_incremental": {
+    "root_review_RAW": "{\n  \"schema\": \"subzero-entry-low-ready-incremental-public-review-v1\",\n  \"passed\": true,\n  \"accepted_for_incremental_entry_public_staging\": true,\n  \"private_contract_sha256\": \"23226c5e3758c8bcd6835203390de991c1593361245d9f2c42cfc58177811e87\",\n  \"predecessor_public97_manifest_sha256\": \"011504414b50dbf3dc411abf051abc41d32eabd842f97c3a0d13c5618c15c711\",\n  \"source62_sha256\": \"5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb\",\n  \"source60_sha256\": \"ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80\",\n  \"historical_source59_sha256\": \"07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e\",\n  \"current_RUN_sha256\": \"ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9\",\n  \"source62_visual_root_review_sha256\": \"b86f8126cec6af18f81068dc9677dfbab15025d270c0b20d51da167e2da1ab7d\",\n  \"private_build_sha256\": \"1c7736238a085aa815fcd2c6fc8b7c02be01798603fceb7d42eed0b2b4b3f7d1\",\n  \"private102_manifest_sha256\": \"028bc701034339625796eb1842e9d7c1d83a7c24d40871ec2683eb8d38e0c96b\",\n  \"ROM_sha256\": \"6c8ecffe6a8ae8b10f6c740ac01e7334bd83e45a36eb97f382f859f19fbd504a\",\n  \"symbols_sha256\": \"192879225ecc63ecbc2cd90aee1d9af07dcc333124b74161733f354d88f998ac\",\n  \"compiled_reader_sha256\": \"de4b47e07e1c3f134769336e8562523fa785f962c2434d132ac8c57c1964741a\",\n  \"allocation_sha256\": \"e57b20ef3846f71d56564fc66c244584d346e817b0741565b9f8083f24624e34\",\n  \"native_entry_chain_sha256\": \"ba7b34b34b6ff496b79472737c261103296d4606ceaac93af68218205d1c0e45\",\n  \"source_actions\": 62,\n  \"active_clips\": 61,\n  \"native_entry_rows\": 240,\n  \"native_terminal_observations\": 4,\n  \"neutral_Wait_suffix_rows\": 16,\n  \"max_body_TRS_error\": 0.0,\n  \"native_motion_menu_request_bytes\": 13648,\n  \"no_car_no_B4B5_no_dust\": true,\n  \"ordinary25_no_TransN\": true,\n  \"full_SetStatus_GC_File_actor_terrain_scheduler_8Mi_RSP_GPU_or_manual_accepted\": false,\n  \"fresh_public_ROM_symbols_parity_required_before_adoption\": true\n}\n",
+    "root_review_sha256": "3c9dfc0b311c497f8d5e79e4c64b05383990ddd94bb1f4e1effd38302869f40b",
+    "private_source102_manifest_sha256": "028bc701034339625796eb1842e9d7c1d83a7c24d40871ec2683eb8d38e0c96b",
+    "private_build_sha256": "1c7736238a085aa815fcd2c6fc8b7c02be01798603fceb7d42eed0b2b4b3f7d1",
+    "private_ROM_sha256": "6c8ecffe6a8ae8b10f6c740ac01e7334bd83e45a36eb97f382f859f19fbd504a",
+    "private_symbols_sha256": "192879225ecc63ecbc2cd90aee1d9af07dcc333124b74161733f354d88f998ac",
+    "native_entry_chain_sha256": "ba7b34b34b6ff496b79472737c261103296d4606ceaac93af68218205d1c0e45",
+    "allocation_request_sha256": "e57b20ef3846f71d56564fc66c244584d346e817b0741565b9f8083f24624e34",
+    "private_profile_and_old_pending_markers_are_historical_compilation_inputs": true,
+    "fresh_public_ROM_symbols_parity_required_before_adoption": true,
+    "full_SetStatus_GC_File_actor_terrain_scheduler_8Mi_RSP_GPU_or_manual_accepted": false
   }
 }

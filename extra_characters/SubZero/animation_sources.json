@@ -430,5 +430,29 @@
       28
     ],
     "original_finite_and_NULL_lifecycle": true
+  },
+  "ENTRY_START": {
+    "action": "SUBZERO_ENTRY_LOW_READY_START_V1",
+    "loop": false
+  },
+  "ENTRY_END": {
+    "action": "SUBZERO_ENTRY_LOW_READY_END_V1",
+    "loop": false
+  },
+  "_entry_low_ready_private": {
+    "scene": "entry_source/subzero-entry-low-ready-source62-v1.blend",
+    "source_sha256": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb",
+    "role_actions": {
+      "ENTRY_START": [
+        224,
+        225
+      ],
+      "ENTRY_END": [
+        226,
+        227
+      ]
+    },
+    "native_flags": 1,
+    "status": "Incremental low-ready no-vehicle entry. Reviewed source62 and compiled ordinary25 subsystem chains/sizing requests passed. Full SetStatus, actor/GC/File residency, terrain/scheduler, physical8Mi, graphics and manual gameplay remain open."
   }
 }

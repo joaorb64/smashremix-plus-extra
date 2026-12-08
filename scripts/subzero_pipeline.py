@@ -196,6 +196,66 @@ def air_preflight(args):
             raise ValueError('First reviewed air source requires its explicit accepted evidence')
 
 
+def entry_low_ready_preflight(args, package=None):
+    """Select the complete owned102 before its retained RUN97 history."""
+    from scripts.subzero import entry_low_ready_private_contract_v1 as Q
+    from scripts.subzero import entry_low_ready_public_contract_v1 as P
+    package = PACKAGE if package is None else Path(package)
+    current = json.loads((package/'export-manifest.json').read_text(encoding='utf-8'))
+    if P.MARKER not in current:
+        if Q.MARKER in current or (package/Q.PROFILE).exists() or (package/Q.SCENE).exists():
+            raise ValueError('Private entry source requires its qualified public successor before routine export')
+        return False
+    P.guard(package)
+    overrides = ('create_if_missing', 'source_candidate', 'install_staged',
+                 'author_ice_shot', 'replace_ice_shot', 'grab_runtime',
+                 'motion_audit', 'air_evidence', 'taunt_evidence', 'menu_evidence')
+    if any(getattr(args, name, None) for name in overrides):
+        raise ValueError('Installed entry102 export uses its owned source and review; external source/evidence/stage overrides are disabled')
+    return True
+
+
+def export_entry_low_ready(args):
+    """Freshly repeat all102 owned files without changing the installed set."""
+    from scripts.subzero import entry_low_ready_private_contract_v1 as Q
+    from scripts.subzero import entry_low_ready_public_contract_v1 as P
+    before = P.guard(PACKAGE)['RAW']
+    if not args.blender.is_file():
+        raise FileNotFoundError(args.blender)
+    resources, native_main, native_model = read_donor(args.rom)
+    profile = derive_profile(resources, native_main, native_model)
+    if profile != json.loads((PACKAGE/'profile.json').read_text()):
+        raise ValueError('Native profile changed; preserve the authored entry skeleton')
+    run = ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
+    donor = run/'donor'
+    donor.mkdir(parents=True)
+    (donor/'main.bin').write_bytes(native_main)
+    (donor/'character.bin').write_bytes(native_model)
+    staged = run/'staged'
+    command = [str(args.blender), '--background', '--threads', '2', '--factory-startup',
+               '--disable-autoexec', '--python-exit-code', '1', '--python',
+               str(ROOT/'scripts/subzero/export_entry_low_ready_public_v1.py'), '--',
+               '--package', str(PACKAGE), '--donor-dir', str(donor),
+               '--output-dir', str(staged)]
+    flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS if os.name == 'nt' else 0
+    # The existing outer lease bounds this complete Blender child tree.
+    with (run/'export.stdout.log').open('w') as stdout, (run/'export.stderr.log').open('w') as stderr:
+        subprocess.run(command, cwd=ROOT, check=True, stdout=stdout, stderr=stderr, creationflags=flags)
+    report = json.loads((staged/'export.json').read_text())
+    package = staged/'package'
+    if (report['passed'] is not True or report['complete102_RAW_repeat_exact'] is not True
+            or report['inputs_unchanged'] is not True
+            or report['root_review_sha256'] != P.ROOT_REVIEW_SHA
+            or report['input102_RAW'] != before or report['complete102_RAW'] != before
+            or P.guard(package)['RAW'] != before or P.guard(PACKAGE)['RAW'] != before):
+        raise ValueError('Complete entry102 repeat or canonical preservation failed')
+    print(json.dumps(dict(character='Sub-Zero', stage=str(package), logs=str(run),
+        source_blend_sha256=Q.SOURCE62, historical_source59_sha256=Q.C.SOURCE59,
+        matched_files=102, active_clips=61,
+        status='incremental_entry102_matched_stage' if args.stage_only else 'incremental_entry102_exported_manual_pending',
+        full_SetStatus_GC_File_actor_terrain_scheduler_8Mi_RSP_GPU_or_manual_accepted=False)))
+
+
 def run_articulated_preflight(args):
     """Recognize the current RUN subject before historical95 eligibility."""
     from scripts.subzero import run_articulated_private_contract_v1 as C
@@ -273,6 +333,9 @@ def main():
         raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if entry_low_ready_preflight(args):
+        export_entry_low_ready(args)
+        return
     if run_articulated_preflight(args):
         export_articulated_run(args)
         return

@@ -1924,3 +1924,11 @@ scripts/bomberman/study_captured_torso_tuck_v1.py -text
 scripts/bomberman/sample_captured_torso_tuck_v1.py -text
 scripts/bomberman/render_captured_torso_tuck_v1.py -text
 scripts/bomberman/render_captured_torso_tuck_v2.py -text
+
+# Frozen SubZero no-vehicle native chains and qualified public102 support.
+scripts/subzero/probe_entry_low_ready_chain_v1.py -text
+scripts/subzero/entry_low_ready_public_contract_v1.py -text
+scripts/subzero/stage_entry_low_ready_public_v1.py -text
+scripts/subzero/export_entry_low_ready_public_v1.py -text
+scripts/subzero/compile_entry_low_ready_public_v1.py -text
+scripts/subzero/install_entry_low_ready_public_v1.py -text
