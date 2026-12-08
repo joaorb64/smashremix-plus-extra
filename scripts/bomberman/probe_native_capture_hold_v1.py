@@ -18,10 +18,20 @@ from scripts.bomberman.prepare import load_folder
 import jointattrs as J
 
 class Cpu(SourceCpu):
+    def read(self,address,size=4,instruction=False):
+        value=super().read(address,size,instruction=instruction)
+        capture=getattr(self,'capture',None)
+        if capture and not instruction and address==capture['owner_FP']+0x184 and self.pc in (0x8014A0DC,0x8014A0FC,0x8014A110):
+            capture['throw_flag_reads'].append(dict(tick=capture['tick'],PC=hex(self.pc),address=address,value=value,size=size))
+        return value
+
     def write(self,address,value,size=4):
         capture=getattr(self,'capture',None)
         if capture and address in capture['link_addresses']:
             capture['writes'].append(dict(tick=capture['tick'],PC=hex(self.pc),address=address,before=self.read(address,size),after=value,size=size))
+        if capture and address in (capture['owner_FP']+0x184,capture['target_FP']+0x2C):
+            field='throw_flag_writes'if address==capture['owner_FP']+0x184 else 'percent_writes'
+            capture[field].append(dict(tick=capture['tick'],PC=hex(self.pc),word=hex(self.read(self.pc,instruction=True)),address=address,before=self.read(address,size),after=value,size=size,owner_clock=hex(self.read(capture['owner_GObj']+0x78)),ancestry=[x['id']for x in getattr(self,'native_pending',[])]))
         return super().write(address,value,size)
 
 
@@ -39,7 +49,9 @@ def main():
     p.add_argument('--stage',type=int,choices=(0,6),default=0)
     p.add_argument('--incoming-target',action='store_true')
     p.add_argument('--release-held',action='store_true')
+    p.add_argument('--throw-direction',choices=('forward','backward'))
     a = p.parse_args()
+    if a.release_held and a.throw_direction:raise ValueError('Choose one actual held exit per fresh context')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
         raise ValueError('Existing sole lease and fresh diagnostic required')
     a.output.mkdir(parents=True)
@@ -282,6 +294,17 @@ def main():
         report['phase']='native-complete-MP-initializer'
         run(0x800FC284,limit=12000000)
         report['subsystem_phases'].append(dict(name='MP-complete-init',entry='0x800FC284',returned=True,heap_after=hex(q.read(0x800465F4))))
+        if a.throw_direction:
+            # Same native order and viewport as scVSBattleFuncStart. A throw
+            # legitimately creates a quake; its real update requires the
+            # battle camera. Do not stub or discard the effect to hide a
+            # missing fixture subsystem.
+            if rom.word(0x8010D868)!=0xAC221460:raise ValueError('Actual battle-camera publication store differs')
+            run(0x8010E598,10,10,310,230,limit=12000000)
+            run(0x8010DB00,limit=12000000)
+            camera=q.read(0x80131460);cobj=q.read(camera+0x74)
+            if not camera or not cobj:raise ValueError('Native battle-camera constructor failed')
+            report['native_battle_camera']=dict(entry='0x8010DB00',gobj=hex(camera),CObj=hex(cobj),native_viewport_API='0x8010E598',viewport=[10,10,310,230],host_camera_pointer_or_CObj_write=False)
         report['phase']='native-complete-IT-initializer'
         alloc_start=len(q.alloc_calls)
         run(0x8016DEA0,limit=12000000)
@@ -406,8 +429,9 @@ def main():
             report['native_one_update_approach']=dict(before=before,after=after,controller_X_stimulus=a.approach_stick,only_controller_X_written=True,no_FP_or_position_write=True,stationary_opportunity_claimed=False)
             if block(controller,10)!=saved or after['owner']['current_stick_x']!=a.approach_stick:raise ValueError('Declared approach stimulus was not consumed natively or controller bytes changed')
             if a.approach_stick==20 and after['owner']['status']!=11:raise ValueError('Source-defined slow-walk stimulus did not enter actual WalkSlow')
-        events=[];pending=[];q.capture=dict(link_addresses=sorted({ofp+0x830,ofp+0x840,ofp+0x844,tfp+0x830,tfp+0x840,tfp+0x844}),writes=[],tick=-1)
+        events=[];pending=[];q.native_pending=pending;q.capture=dict(link_addresses=sorted({ofp+0x830,ofp+0x840,ofp+0x844,tfp+0x830,tfp+0x840,tfp+0x844}),writes=[],tick=-1,owner_FP=ofp,target_FP=tfp,owner_GObj=og,throw_flag_reads=[],throw_flag_writes=[],percent_writes=[])
         watched={0x80149BA8:'CatchSet',0x800E5E58:'CatchSearch',0x800EFBA4:'geometry',0x800EE300:'rectangle',0x800E2B88:'CatchStat',0x80149F04:'PullCatch',0x8014A000:'CatchWait',0x80149FCC:'CatchWaitInterrupt',0x8014A860:'Capture',0x8014A6B4:'CapturePhysics',0x8014AA58:'CaptureWait',0x800E6F24:'SetStatus',0x800CDC88:'FileLoad'}
+        watched.update({0x8014A1E8:'ThrowSet',0x8014A0C0:'ThrowUpdate',0x8014AB64:'ThrownPhysics',0x8014AFD0:'ThrownRelease',0x800EA54C:'StaledDamage',0x800EA248:'DamageCommit'})
         def local_pose():
             rows=[]
             for game in range(32):
@@ -428,9 +452,14 @@ def main():
             if kind=='geometry':relevant=tfp+0x5BC<=q.r[5]<tfp+0x7A0
             if kind=='FileLoad':relevant=bool(pending)
             if kind=='rectangle':relevant=any(x['kind']=='geometry'for x in pending)
+            if kind=='StaledDamage':relevant=any(x['kind']=='ThrownRelease'for x in pending)
+            if kind=='DamageCommit':relevant=q.r[4]==tfp
             if not relevant:return
             row=dict(id=len(events),kind=kind,tick=q.capture['tick'],PC=hex(pc),args=list(q.r[4:8]),return_pc=q.r[31],sp=q.r[29],returned=False,owner_before=state(owner),target_before=state(target),ancestry=[x['id']for x in pending])
             if kind=='SetStatus' and q.r[4]==og and q.r[5]==0xA8:row['local_pose_before']=local_pose()
+            if kind=='ThrownRelease':
+                descriptor=q.read(ofp+0x848)
+                row.update(throw_descriptor=hex(descriptor),descriptor_words=[q.read(descriptor+4*k)for k in range(7)],flag2=q.read(ofp+0x184),owner_LR=signed(q.read(ofp+0x44)))
             if kind=='geometry':row.update(attack=q.r[4],attack_bytes=block(q.r[4],0x60).hex(),hurt=q.r[5],hurt_bytes=block(q.r[5],44).hex())
             if kind=='geometry':
                 hand=q.read(ofp+0x8E8+16*4);parts=q.read(hand+0x84)
@@ -494,6 +523,8 @@ def main():
             before=dict(owner=state(owner),target=state(target));event_start=len(events)
             run(0x80149AC8,og,limit=12000000)
             after=dict(owner=state(owner),target=state(target));suffix=[]
+            if after['owner']['status']!=26 or after['target']['status']!=(10 if before['target']['kinetics']==0 else 26):
+                raise ValueError('Native abort-release did not take source-correct Fall/Wait branches')
             if any(q.read(fp+off)for fp in (ofp,tfp)for off in (0x840,0x844)):
                 raise ValueError('Actual captured-state release left reciprocal links')
             for step in range(8):
@@ -506,9 +537,64 @@ def main():
                         raise ValueError('Release changed actor generations or registration')
             if pending or any(not e['returned']for e in events):raise ValueError('Held-release native return observation incomplete')
             report['native_held_release']=dict(API='0x80149AC8',before=before,after=after,native_events=events[event_start:],suffix=suffix,host_link_or_position_or_status_write=False)
+        if a.throw_direction:
+            report['phase']='native-held-input-'+a.throw_direction+'-throw'
+            event_start=len(events);before=dict(owner=state(owner),target=state(target))
+            controller=0x80045228;saved=block(controller,10)
+            stimulus=80*before['owner']['LR']*(1 if a.throw_direction=='forward'else -1)
+            q.write(controller+8,stimulus&0xFF,1)
+            q.capture['tick']=tick+1
+            try:run(0x8000A5E4,limit=12000000)
+            finally:q.write(controller+8,saved[8],1)
+            expected_status=0xA9 if a.throw_direction=='forward'else 0xAA
+            expected_clock=14 if a.throw_direction=='forward'else 17
+            expected_flag=1 if a.throw_direction=='forward'else 2
+            expected_damage=7 if a.throw_direction=='forward'else 8
+            if block(controller,10)!=saved or q.read(ofp+0x24)!=expected_status:
+                raise ValueError('Native held-input selector did not choose intended throw')
+            throw_frames=[dict(tick=q.capture['tick'],owner=state(owner),target=state(target))]
+            for step in range(56):
+                q.capture['tick']=tick+2+step;run(0x8000A5E4,limit=12000000)
+                throw_frames.append(dict(tick=q.capture['tick'],owner=state(owner),target=state(target)))
+                if step%8==0:
+                    report.update(events=events,throw_frames=throw_frames,capture=q.capture)
+                    print(json.dumps(dict(throw_direction=a.throw_direction,tick=q.capture['tick'],owner_status=q.read(ofp+0x24),target_percent=q.read(tfp+0x2C))),flush=True);save()
+            thrown=events[event_start:];select=[e for e in thrown if e['kind']=='ThrowSet'];release=[e for e in thrown if e['kind']=='ThrownRelease'];commits=[e for e in thrown if e['kind']=='DamageCommit'];stale=[e for e in thrown if e['kind']=='StaledDamage']
+            if pending or any(not e['returned']for e in events):raise ValueError('Native throw observation has unclosed calls')
+            if len(select)!=1 or select[0]['args'][:2]!=[og,0] or select[0]['owner_before']['current_stick_x']!=stimulus:
+                raise ValueError('Throw did not originate from native consumed held-stick selection')
+            if len(release)!=1 or release[0]['args']!=[tg,(-release[0]['owner_LR'] if expected_flag==1 else release[0]['owner_LR'])&0xFFFFFFFF,int(a.throw_direction=='backward'),1] or release[0]['flag2']!=expected_flag:
+                raise ValueError('Native throw release ABI/flag/selector differs')
+            rel=release[0]
+            if rel['descriptor_words']!=[0x34,expected_damage,45,80 if expected_damage==7 else 85,0,35,0]:
+                raise ValueError('Native throw used another descriptor')
+            if len(commits)!=1 or commits[0]['args'][:2]!=[tfp,expected_damage]or rel['id']not in commits[0]['ancestry']:
+                raise ValueError('Throw-specific native percent commit lacks causal release ancestry')
+            direct_stale=[e for e in stale if e['ancestry']and e['ancestry'][-1]==rel['id']]
+            if len(direct_stale)!=1 or direct_stale[0]['return_pc']!=0x8014B0E0 or direct_stale[0]['args'][:2]!=[owner['port'],expected_damage]or direct_stale[0]['result']!=expected_damage:
+                raise ValueError('Fresh-context native stale damage differs')
+            flag=[w for w in q.capture['throw_flag_writes']if w['after']]
+            if len(flag)!=1 or flag[0]['after']!=expected_flag or struct.unpack('>f',bytes.fromhex(flag[0]['owner_clock'][2:].zfill(8)))[0]!=expected_clock:
+                raise ValueError('Throw release event is not the actual source clock/value')
+            reads=[w for w in q.capture['throw_flag_reads']if w['value']]
+            clears=[w for w in q.capture['throw_flag_writes']if w['before']==expected_flag and w['after']==0]
+            read_path=[w['PC']for w in reads]
+            if read_path not in (['0x8014a0dc','0x8014a110'],['0x8014a0fc','0x8014a110'])or any(w['value']!=expected_flag or w['address']!=ofp+0x184 for w in reads)or len(clears)!=1 or clears[0]['PC']!='0x8014a154':
+                raise ValueError('Source flag lacks its exact native load/load/clear path')
+            if not any(e['kind']=='ThrownPhysics'and e['returned']and e['args'][0]==tg and e['id']<rel['id']and e['ancestry']==rel['ancestry']for e in thrown):
+                raise ValueError('Throw release lacks actual preceding native thrown physics')
+            positive=[w for w in q.capture['percent_writes']if w['after']>w['before']]
+            if len(positive)!=1 or positive[0]['after']-positive[0]['before']!=expected_damage or commits[0]['id']not in positive[0]['ancestry']:
+                raise ValueError('Victim percent has unexplained or duplicate positive stores')
+            if q.read(tfp+0x2C)!=before['target']['percent']+expected_damage or any(q.read(fp+off)for fp in (ofp,tfp)for off in (0x840,0x844)):
+                raise ValueError('Throw damage or final detachment differs')
+            if any(f['owner']['status']in(0xA9,0xAA)or f['owner']['catch']or f['target']['captured_by']for f in throw_frames[-8:]):
+                raise ValueError('Finite throw did not exit/detach through suffix')
+            report['native_throw']=dict(passed=True,direction=a.throw_direction,stimulus=stimulus,before=before,events=thrown,frames=throw_frames,actual_percent_damage=expected_damage,source_clock=expected_clock,native_flag_field_offset='0x184',flag_value=expected_flag,direct_throw_stale=direct_stale,other_native_stale_calculations=[e for e in stale if e not in direct_stale],knockback_direction_magnitude_or_GPU_accepted=False)
         if any(block(at,16)!=guard for at in guard_addresses):raise ValueError('Native File guard changed')
         report['native_capture_hold']=dict(passed=True,events=events,link_writes=q.capture['writes'],frames=frames,paired_hold_updates=held,A8_retains_Pull_pose_and_no_new_File=True,no_host_capture_links_or_position_or_status_fields=True,throw_detachment_controller_GPU_or_full_attachment_matrix_accepted=False)
         report.update(passed=True,constructor_executed=True,phase='complete-native-two-Man-catch-Pull-A8-hold')
+        if a.throw_direction:report['phase']='complete-native-held-'+a.throw_direction+'-throw-and-damage'
     except BaseException:
         report.update(exception=traceback.format_exc(),events=locals().get('events'),frames=locals().get('frames'),pending=locals().get('pending'),capture=getattr(q,'capture',None),actors=locals().get('actors'),fault_pc=hex(q.pc),registers=[hex(x)for x in q.r],last_calls=[(hex(pc),args)for pc,args in list(q.calls)[-16:]])
         raise
