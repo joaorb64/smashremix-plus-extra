@@ -2027,3 +2027,9 @@ scripts/subzero/transition_elbow_plane_v1.py -text
 scripts/subzero/transition_radial_bridge_v1.py -text
 scripts/subzero/cubic_source_export_v1.py -text
 scripts/subzero/finite_rotation_cubic_v1.py -text
+
+# Frozen Bomberman output-local support and closed owned source preparation.
+scripts/bomberman/prepare_owned_export_support_v1.py -text
+scripts/bomberman/qualify_owned_export_support_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/owned_captured_source56_v1.py -text
+scripts/bomberman/prepare_owned_captured_source56_v1.py -text
