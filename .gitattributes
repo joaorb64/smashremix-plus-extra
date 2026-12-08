@@ -1945,3 +1945,6 @@ scripts/bomberman/runtime/capture_wait_alignment_v1.asm -text
 scripts/subzero/author_run_tucked_plane_source63_v1.py -text
 scripts/subzero/probe_run_tucked_plane_first_failure_v1.py -text
 scripts/subzero/probe_run_tucked_plane_first_failure_v2.py -text
+
+# Frozen SubZero same-packet quarter-coordinate counterexample.
+scripts/subzero/author_run_tucked_native_arc_source63_v2.py -text
