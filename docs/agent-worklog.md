@@ -1,3 +1,12 @@
+## 2026-12-08 - Sub-Zero actual video-context and saved-transform review
+
+V7 native capture c5c26b99 completes17.29s; all four cases retain741 triangles,
+head/shins/feet,49 owned VTX and48 matrices. Both genuine native framebuffer/VI
+messages, current source95 and15 prepared helper archives pass root review30ff2273.
+Independent Q16/rational saved-input math passes; no gross transform/omission
+candidate found. No RSP/GPU/appearance-fix claim or character source changes.
+Rodman source33 full1690 and queued Bom owned-V13 exports remain serialized.
+
 ## 2026-12-08 - Hero hurt trial: native selection, small-hit gate and31 regressions
 
 Private Bom275/232/scoped751ea04c/fighter4D passes both actual compiled audio
