@@ -33,6 +33,8 @@ turning every suggestion into a fixed specification.
   qualification are pending.
   Neither smoke nor a partial replay qualifies75.
 
+  December7: complete source33-V2 source/packed852 RAW frames and16 movies pass, but visual acting is held for high elbows and weak DownTilt body drive. An isolated lower-elbow V3 passes unchanged full840 and80 contacts, yet overfolds its guard; one intermediate V4 source study is underway. Canonical63 and native/install gates remain protected. See [the critical movie review](docs/rodman-defensive-movie-review-20261207.md).
+
 ## Gengar
 
 - [ ] **Clean up Down B Lick.** The main tongue is a good starting point, but
