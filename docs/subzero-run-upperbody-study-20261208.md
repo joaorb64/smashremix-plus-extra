@@ -113,3 +113,14 @@ run-articulated-private97-build-20261208-v1/capture/build.json, and the preserve
 first-export comparison-witness receipt2e5f05c7. These are source/export/build
 results. The current compiled descriptor, real animation allocation/parser,
 continuous native RUN and later public integration still need qualification.
+
+The matching compiled reader V2 now passes3.5s: all62 own File payloads and
+relocation heads match their source/processed roles, including59 exact animation
+packets. Actual RUN uses File5500, flags1, index10 and the preserved native
+callbacks. It derives fighter77 and File-table5518 from this compiled capture.
+The first reader's attempt to dereference primary count0xD6 is preserved as a
+negative fixture result. Native primary count is inline at struct+0x6C; only
+the menu count at+0x70 is a pointer. V2 corrects that ABI reading without
+changing the ROM or descriptor. The pass is read-only resource/binding evidence,
+not native parser, allocation, actor, cache, RSP/GPU or gameplay acceptance.
+Receipt: run-articulated-private97-build-20261208-v1/compiled-reader-v2.json.

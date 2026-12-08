@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero private97 compiled resources/binding
+Actual readerV2 passes3.5s: all62 File payloads/heads matched,59 animation streams exact, fighter77/RUNFile5500/flags1/index10/native callbacks. Primary count6C is inline214; initial failed reader dereference0xD6 preserved, named V2 fixes exactly that ABI and report schema. Source97/canonical95/ROM untouched. Native FT scan/allocation/continuous playback next. Status table updated for Bom saved55/Sub privateRUN/Rod freshsmoke243; no Ready or hardware credit.
+
+
 ### Queue checkpoint: Bomberman saved55 planted-grab source study
 V3 remains negative on rounded-world length. Two-key real-channel witness f67d proves physical fixed links, catches actual MatrixBasis scale ULP. V4 uses unchanged solver/bounds plus direct rest/basis lengths and exact channel triples; source passes but saved assets fail. Read-only d43 witness isolates two unreferenced orphan materials only, not evaluation context. V5 requires exact zero-user/no-owner/fake-false state, declares only two fake-user persistence flags, and passes actual47.3s save/reload, scene facdae69/author12b1bf6d, original53/fullassets/all inputs exact. No packet/native/visual/install acceptance. PacketV2 import fails early on Blender/Pillow ABI; worker preparing exact byte-only dependency isolation, no install. Canonical275/232 and private276 unchanged. See docs/bomberman-stationary-grab-reach-20261208.md.
 
