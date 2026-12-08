@@ -62,3 +62,45 @@ Evidence: `artifacts/bomberman/lower-grab-matched-export-20261208-v1/export.json
 (`f20f99ea952955964c7f18dcaf172bc28b40af073b99a0143db0cb16d8eb1859`), and
 `artifacts/bomberman/grab-lower-packed-critical-review-20261208-v1/review.json`
 (`6d26ef4059270956b8e9267233220acf386992e515a9492b166a3c9286d6124a`).
+
+The new actor controls execute the unchanged native sizing/allocation, recursive
+File publication, constructors and real registered two-player updates. The first
+DK run completed45 updates and15 rejected geometry queries, but its outer
+observer watched only `800CDC88`. The actual animation loader is `800CDDD8`,
+called at `800E7590` with the real owner animation heap in the delay slot.
+A named V2 control observes both APIs with actual return/SP closure and joins
+the selected new packet loads to the owner's A6/A7 SetStatus ancestry. No File
+loader, geometry result, FP, position, clock or capture link is substituted.
+
+Fresh V2 results on the same compiled6791 ROM are:
+
+| Target | Native result | Geometry queries | Time |
+| --- | --- | ---: | ---: |
+| DK | Complete45-update rejection; no capture | 15 | 133.2s |
+| Kirby | Capture, Pull, A8 hold, native abort and8 clean suffix updates | 2 | 101.0s |
+| Pikachu | Capture, Pull, A8 hold, native abort and8 clean suffix updates | 2 | 95.6s |
+
+Both positive controls consume the exact new Grab and Pull files. Pull runs
+through its normal clocks, then A8 selects native `-2`, preserves all26 local
+poses without another animation load, and earns three paired held callbacks.
+Hidden28 is required during actual Grab/Pull/hold, then may retire normally
+when a negative opportunity returns to Idle. Native heap row is actually
+`106240/13776/13776`; the recorded static expectation is not a prior native run.
+
+These results do not approve the candidate. DK still misses. The first saved
+DK point's nearest expanded-box test would require about R45.322, but this is a
+host calculation on frozen operands, not a native counterfactual or a selected
+radius change. The modest higher/forward targets also exceed the measured
+fixed-body arm reach, so another source adjustment needs body/foot review.
+
+The largest captured-root callback displacements are207.52 for Kirby and225.40
+for Pikachu. These numbers need attachment/visible-contact review: they are
+root changes and do not by themselves prove a visible defect. Compiled capture
+uses Main attribute+334 (joint28), native ancestor/world matrices and victim
+alignment. A direct-local-only or missing-parent explanation is not established.
+The next bounded mirror control will passively capture those actual matrix and
+victim operands; it will not add a native call or write runtime state.
+
+Canonical275, frozen producer/compiled inputs and original R30 remain unchanged.
+Public adoption is held pending DK reach and contact/attachment review. No GPU,
+manual controller, audio-hearing or gameplay acceptance is claimed.

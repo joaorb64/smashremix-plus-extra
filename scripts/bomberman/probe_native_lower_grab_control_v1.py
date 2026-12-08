@@ -1,0 +1,260 @@
+"""Private matched277/R30 actor controls using the immutable native two-Man fixture.
+
+Only subject metadata and two additional builtin target choices are adapted.
+Native setup, allocation, File publication, construction, input, geometry,
+capture, descriptorless hold and abort execute from the actual captured ROM.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import struct
+import sys
+import types
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.bomberman import probe_native_grab_owner_control_v1 as BASE
+from scripts.bomberman import lower_grab_compiled_subject_v2 as SUBJECT
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def make_adapter(subject):
+    raw = BASE.BASE.read_bytes()
+    need(sha(raw) == BASE.BASE_SHA, 'Exact qualified two-Man fixture required')
+    tree = ast.parse(raw.decode('utf-8'))
+    edits = dict(heap=0, graph=0, target_choices=0, target_kind=0, push_width=0)
+    old_width = ast.dump(ast.parse("build.get('physics_profile',{}).get('value',112.5)", mode='eval').body,
+                         include_attributes=False)
+
+    class Adapt(ast.NodeTransformer):
+        def visit_Assign(self, node):
+            self.generic_visit(node)
+            if len(node.targets) != 1 or not isinstance(node.targets[0], ast.Name):
+                return node
+            name = node.targets[0].id
+            if name in ('heap', 'graph'):
+                role = 'mathematical_heap_expectation' if name == 'heap' else 'current_Main_graph'
+                expected = ("json.loads((a.capture / 'qualification-v1/motion-heap.json').read_bytes())"
+                            if name == 'heap' else "json.loads((a.capture/'owned-aux-graph-v1.json').read_bytes())")
+                need(ast.dump(node.value, include_attributes=False) == ast.dump(
+                    ast.parse(expected, mode='eval').body, include_attributes=False),
+                    'Unexpected historical metadata read: ' + name)
+                edits[name] += 1
+                node.value = ast.parse('_LOWER_CONTEXT[' + repr(role) + ']', mode='eval').body
+            elif name == 'target_kind':
+                need(ast.dump(node.value, include_attributes=False) == ast.dump(
+                    ast.parse("own if a.target_kind=='Bomberman'else 2", mode='eval').body,
+                    include_attributes=False), 'Unexpected target identity expression')
+                edits[name] += 1
+                node.value = ast.parse("own if a.target_kind=='Bomberman' else _LOWER_TARGETS[a.target_kind]",
+                                       mode='eval').body
+            return node
+
+        def visit_Call(self, node):
+            if ast.dump(node, include_attributes=False) == old_width:
+                edits['push_width'] += 1
+                return ast.copy_location(ast.parse("_LOWER_CONTEXT['push_range_width']", mode='eval').body, node)
+            self.generic_visit(node)
+            if (isinstance(node.func, ast.Attribute) and node.func.attr == 'add_argument'
+                    and node.args and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value == '--target-kind'):
+                choice = [x for x in node.keywords if x.arg == 'choices']
+                need(len(choice) == 1 and ast.literal_eval(choice[0].value) == ('DK', 'Bomberman'),
+                     'Unexpected target parser choices')
+                edits['target_choices'] += 1
+                choice[0].value = ast.parse("('DK','Bomberman','Kirby','Pikachu')", mode='eval').body
+            return node
+
+    tree = ast.fix_missing_locations(Adapt().visit(tree))
+    need(edits == dict(heap=1, graph=1, target_choices=1, target_kind=1, push_width=1),
+         'Unexpected subject-only AST changes: ' + repr(edits))
+    build = json.loads((subject.capture / 'build.json').read_bytes())
+    generated = (subject.capture / 'Character.asm').read_bytes()
+    need(sha(generated) == build['generated_src_RAW']['Character.asm'], 'Actual generated character enum changed')
+    scope = re.search(rb'\bscope id\s*\{([^}]+)\}', generated)
+    need(scope is not None, 'Actual generated character ID scope missing')
+    targets = {}
+    target_rows = {}
+    for name, constant in (('DK', 'DK'), ('Kirby', 'KIRBY'), ('Pikachu', 'PIKACHU')):
+        values = re.findall(rb'\bconstant\s+' + constant.encode() + rb'\((0x[0-9A-Fa-f]+)\)', scope[1])
+        need(len(values) == 1, 'Unique actual builtin enum required: ' + name)
+        kind = int(values[0], 16)
+        data = subject.rom.word(0x80116E10 + kind * 4)
+        need(subject.rom.fighter_id(data) == kind, 'Actual builtin FTData/table identity differs')
+        targets[name] = kind
+        target_rows[name] = dict(kind=kind, FTData=data)
+    metadata = dict(base_source_sha256=BASE.BASE_SHA, edits=edits,
+        adapted_AST_sha256=sha(ast.dump(tree, include_attributes=False).encode()),
+        helper_sha256=sha(Path(__file__).read_bytes()), actual_builtin_targets=target_rows,
+        mathematical_expectations_are_not_prior_native_receipts=True,
+        native_actor_and_runtime_logic_AST_unchanged=True, shared_source_or_ROM_modified=False)
+    module = types.ModuleType('_bomberman_lower_grab_' + metadata['adapted_AST_sha256'][:16])
+    module.__file__ = str(BASE.BASE)
+    module.__dict__.update(_LOWER_CONTEXT=subject.report, _LOWER_TARGETS=targets)
+    sys.modules[module.__name__] = module
+    exec(compile(tree, str(BASE.BASE), 'exec'), module.__dict__)
+    return module, metadata
+
+
+def positions(state):
+    value = struct.unpack('>3f', bytes.fromhex(state['position']))
+    need(all(math.isfinite(x) for x in value), 'Nonfinite actor position')
+    return value
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, add_help=False)
+    for name in ('capture', 'output', 'predecessor-source', 'study', 'packets'):
+        p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--expected-rom-sha256', required=True)
+    p.add_argument('--expected-symbols-sha256', required=True)
+    p.add_argument('--expected-outcome', choices=('capture', 'miss'), required=True)
+    args, base_args = p.parse_known_args()
+    need(os.getenv('BLITZ_HEAVY_LOCK_HELD') == '1', 'Existing sole outer lease required')
+    need(not args.output.exists(), 'Fresh actor/control output required')
+    need(not any(x in base_args for x in ('--approach-once', '--incoming-target', '--settle-only')),
+         'This bounded control requires a stationary target')
+    subject = SUBJECT.read_subject(args.capture, predecessor_source=args.predecessor_source,
+        study=args.study, packets=args.packets, expected_rom_sha256=args.expected_rom_sha256,
+        expected_symbols_sha256=args.expected_symbols_sha256)
+    module, metadata = make_adapter(subject)
+    OriginalCpu = module.Cpu
+    instances = []
+
+    class ObservedCpu(OriginalCpu):
+        def __init__(self, *positional, **keywords):
+            self.lower_search_entries = []
+            super().__init__(*positional, **keywords)
+            instances.append(self)
+
+        def __setattr__(self, name, value):
+            if name == 'native_entry_observer' and callable(value):
+                original = value
+                def observed(pc):
+                    original(pc)
+                    context = getattr(self, 'capture', None)
+                    if (context and pc == 0x800E5E58 and self.r[4] == context['owner_GObj']):
+                        fp = context['owner_FP']
+                        self.lower_search_entries.append(dict(tick=context['tick'], PC=pc,
+                            owner_GObj=self.r[4], owner_FP=fp,
+                            hitbox_state=super(ObservedCpu, self).read(fp + 0x294),
+                            radius_word=super(ObservedCpu, self).read(fp + 0x294 + 0x24)))
+                value = observed
+            super().__setattr__(name, value)
+
+    module.Cpu = ObservedCpu
+    original_argv = sys.argv
+    failure = None
+    try:
+        sys.argv = [original_argv[0], '--capture', str(args.capture), '--output', str(args.output), *base_args]
+        module.main()
+    except BaseException as error:
+        failure = error
+    finally:
+        sys.argv = original_argv
+        module.Cpu = OriginalCpu
+    need(args.output.is_dir() and (args.output / 'actor.json').is_file(),
+         'Native fixture produced no actor receipt: ' + repr(failure))
+    raw = (args.output / 'actor.json').read_bytes()
+    report = json.loads(raw)
+    observed = [q for q in instances if q.lower_search_entries]
+    known_miss = type(failure) is ValueError and failure.args == (BASE.MISS,)
+    result = dict(schema='bomberman-matched277-private-R30-native-control-v1', passed=False,
+        subject=dict(subject.report), adapter=metadata, actor_sha256=sha(raw),
+        actual_search_entries=[r for q in observed for r in q.lower_search_entries],
+        expected_outcome=args.expected_outcome, base_exception=repr(failure) if failure else None,
+        native_world_geometry_and_contact_review_accepted=False,
+        GPU_or_controller_feel_or_gameplay_or_install_accepted=False)
+    save(args.output / 'lower-grab-control.json', result)
+    if failure is not None and not known_miss:
+        raise failure.with_traceback(failure.__traceback__)
+    need(len(observed) == 1, 'Exactly one actual searching actor CPU required')
+    q = observed[0]
+    need(report['rom_sha256'] == args.expected_rom_sha256
+         and report['symbols_sha256'] == args.expected_symbols_sha256
+         and report['fighter_id'] == subject.report['fighter_id'], 'Wrong actual ROM/actor identity')
+    events = report.get('events') or report.get('native_capture_hold', {}).get('events') or []
+    need(events and all(x['returned'] for x in events) and not report.get('pending'),
+         'Native event chain did not close')
+    need(len({x['id'] for x in events}) == len(events), 'Duplicate native event IDs')
+    active = [r for r in q.lower_search_entries if r['hitbox_state'] == 2]
+    need(active and all(r['radius_word'] == 0x41F00000 for r in active), 'Actual active catch radius is not R30')
+    geometry = [r for r in events if r['kind'] == 'geometry']
+    rectangles = [r for r in events if r['kind'] == 'rectangle']
+    need(all(r['attack_bytes'][0x24 * 2:0x28 * 2] == '41f00000' for r in geometry),
+         'Actual native geometry attack struct radius at+24 differs')
+    need(all(r['radius_word'] == '0x41f00000' for r in rectangles), 'Actual native rectangle radius differs')
+    active_frames = [f for f in report['frames'] if f['owner']['status'] in (0xA6, 0xA7, 0xA8)]
+    need(active_frames and all(f['owner']['heavy28'] for f in active_frames),
+         'Actual owner hidden game-joint28 missing during Grab/Pull/hold')
+    selected_loads = [r for r in events if r['kind'] == 'FileLoad'
+                      and r['args'][0] in {b['file_id'] for b in subject.bindings.values()}]
+    by_id = {r['id']: r for r in events}
+    def causal_load(action):
+        fid = subject.bindings[action]['file_id']
+        return [r for r in selected_loads if r['args'][0] == fid and any(
+            by_id[ancestor]['kind'] == 'SetStatus'
+            and by_id[ancestor]['args'][:2] == [q.capture['owner_GObj'], action]
+            for ancestor in r['ancestry'])]
+    need(causal_load(0xA6),
+         'Actual A6 File-load did not consume the new selected packet')
+    snap = []
+    for event in events:
+        if event['kind'] in ('Capture', 'CapturePhysics', 'CaptureWait'):
+            before, after = positions(event['target_before']), positions(event['target_after'])
+            snap.append(dict(event_id=event['id'], kind=event['kind'], tick=event['tick'],
+                before=before, after=after, distance=math.dist(before, after)))
+    result.update(actual_geometry_queries=len(geometry), actual_rectangle_queries=len(rectangles),
+        actual_selected_stream_loads=selected_loads,
+        owner_SetStatus_causal_stream_loads={hex(a): causal_load(a) for a in (0xA6, 0xA7)},
+        observed_hidden_joint28_present_during_actual_Grab_Pull_hold=True,
+        hidden28_presence_after_native_retirement_not_required=True,
+        actual_target_capture_callback_displacements=snap,
+        max_target_capture_callback_displacement=max((r['distance'] for r in snap), default=0),
+        native_world_geometry_and_contact_review_accepted=False)
+    if args.expected_outcome == 'miss':
+        need(known_miss and report['passed'] is False, 'Declared negative unexpectedly captured')
+        proof = BASE.negative_opportunity(report)
+        links = {fp + off for fp in (q.capture['owner_FP'], q.capture['target_FP']) for off in (0x840, 0x844)}
+        need(not any(w['address'] in links and w['after'] for w in q.capture['writes']),
+             'Transient capture link in declared negative')
+        result.update(passed=True, status='COMPLETE45_NATIVE_R30_REJECTION', negative_opportunity=proof)
+    else:
+        hold = report.get('native_capture_hold', {})
+        if known_miss:
+            result.update(status='NO_CAPTURE_IN_DECLARED_POSITIVE_OPPORTUNITY', completed_miss=True)
+            save(args.output / 'lower-grab-control.json', result)
+            raise failure
+        need(report['passed'] is True and hold.get('passed') is True and hold['paired_hold_updates'] == 3,
+             'Positive did not earn genuine three-update paired A8 hold')
+        need(causal_load(0xA7),
+             'Actual A7 File-load did not consume the new Pull packet')
+        need(any(r['result'] for r in geometry), 'Positive lacks actual geometry acceptance')
+        release = report['native_held_release']
+        need(release['API'] == '0x80149AC8' and len(release['suffix']) == 8
+             and release['host_link_or_position_or_status_write'] is False, 'Native abort/suffix incomplete')
+        result.update(passed=True, status='POSITIVE_NATIVE_R30_CAPTURE_HOLD_ABORT')
+    save(args.output / 'lower-grab-control.json', result)
+    print(json.dumps(dict(passed=result['passed'], status=result['status'],
+        geometry_queries=len(geometry), max_capture_displacement=result['max_target_capture_callback_displacement'])), flush=True)
+
+
+if __name__ == '__main__':
+    main()
