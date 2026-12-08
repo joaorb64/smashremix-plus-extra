@@ -77,11 +77,53 @@ source/export; compilation and native playback are separate. The V1 failure
 and source remain immutable. No standalone external-image independence or
 public producer/install claim is made.
 
+The scoped assembly completes343.4s with both append/assemble exits0 and all
+twelve protections/shared restorations true. Its original readback remains
+false/e9990256: five shared status callback words209..213 move from8051CBD4
+to8051CBF4 with the actual labelled fast-fall helper after array reservation.
+No shared171/177 word changes. A separate read-only qualification passes36.1s
+without reassembly:79a95ee5, typed readback194ae991. It replaces only that
+blanket assertion with the exact five-word labelled relocation gate and
+reruns the remaining inspector. All old Bomberman File IDs/bytes remain exact;
+the existing final Freeze import alone moves5658 to5659, with identical
+payload/dependencies/metadata. New capture File5658 is selected by the
+Bomberman-only171 lookup230, descriptor205, flags80000001 and event offset1B8.
+The assembled ROM is922e11ab; symbols5771c1cd. The original failed build.json
+is preserved rather than rewritten as a success.
+
+Actual native construction, stationary mirror capture/hold/abort and the
+new16-bit CUBIC consumer pass102.8s, control9d5ebb56. FP.status171 is retained
+while its lookup selects230/motion205/File5658. Native parser visits cover
+XRotN2 and body4..27; CUBIC AObj states are observed. CaptureWait172 retains
+the pose through minus2 with no new File. Eight callbacks retain one ensure
+each, exactly one extra native alignment call occurs at171-to172, and all18
+isolated guards pass. This is observed consumption, not complete initial
+25-script pointer publication or fractional native-pose qualification.
+
+Direct actual postGC helmet geometry passes all five6/7/17/18/20 samples,
+surface receiptac6de67e. Each tests7744 pairs of actual88-triangle
+head/face/stem surfaces; no transverse crossings or touching pairs occur.
+Minimum separation is0.59863156699 at18/20. Source poses or simulated yaw are
+not substituted. The graph/TopN reconstruction remains derived CPU geometry;
+camera-facing knob, closed-volume penetration and GPU/draw publication are
+outside this test.
+
+Independent host replay observes278 global AObj Gets,274 DObj attaches and51
+Returns, with all return tokens closed and16809 stores committed. Checked-out
+count replays21+278-51=248. All278 observed Gets start with an empty freehead;
+this records the actual allocation path, not a fixed pool capacity or complete
+heap budget. The live target begins with7 cached AObjs, has211 during capture,
+and retains206 after native abort/eight updates. Those206 exactly match the
+observed live-generation cohort. They are native caches; full destructor/
+Return/unlink and177 regression are still separate gates. Worker replay
+7aa06715 is reproducible without rerunning a CPU or geometry decoder.
+
 Native171 and177 share descriptor150/File5528. Private281 source uses the
 existing character-owned action_replace_map to isolate171 with an explicit
 new descriptor while preserving the shared150/177 source and recorded native
-authority. Actual compiled row/File/flag/callback preservation, native177
-initialization and native AObj lifetime remain gates. Source metadata,
+authority. Actual compiled row/File/flag/callback preservation now has the
+separate qualification above. Native177 initialization and full native AObj
+lifetime remain gates. Source metadata,
 physics, radius30, old198 packets, model, bombs, audio and both InputDelay
 copies stay protected. The outgoing DK miss, sprite/single-player/GPU and
 manual gameplay gates remain open.
@@ -91,4 +133,59 @@ combined-capture-append-witness-20261208-v2,
 combined-lower-grab-captured-source56-20261208-v3 and
 captured-tuck-codec-feasibility-20261208-v1,
 captured-tuck-cubic16-feasibility-20261208-v2 and
-captured-tuck-matched-export-20261208-v1/v2. No emulator or all28 build is run.
+captured-tuck-matched-export-20261208-v1/v2,
+captured-tuck-matched-build-20261208-v1/qualification-v1,
+captured-tuck-native-20261208-v1,
+captured-tuck-native-head-surfaces-20261208-v1 and
+captured-tuck-native-independent-review-20261208-v1.
+No emulator or all28 build is run.
+
+The later initial-publication replay783a6251 joins the first native parse for
+each of the25 scripts to the exact4920-byte resource offset and distinct DObj.
+This is a separate earned gate rather than an expanded claim for9d5ebb56.
+
+The native destructor prefix28b729d3 returns the actual206-generation target
+cohort once, frees its FP and unlinks its GObj and six processes. Returns come
+from the observed DObj teardown loop at800095A0/RA800095A8;80008EE4 RemoveAll
+does not execute. No scheduler suffix or global AObj-capacity claim is made.
+Native177 API initialization879df2f3 selects the preserved descriptor150 and
+File5528, skips the new171 lookup, runs ensure once and alignment zero times.
+Separate native Fall cleanupbc1e775c reaches status26/air kinetics before any
+GC. Full Yoshi/Egg capture physics remains outside those API prefixes.
+
+The fresh quarter API receipt6223aa80 now passes all13 clocks0..3 by0.25 plus
+held4/5/8. Every native DObj speed is0.25 and pre-END frames advance to the
+declared clock without host clock, speed, pose or FP writes. Actual CUBIC
+playback matches the typed packet at zero geometric distance; source maximum
+is0.416739697352 model/game units with the observed TopN applied once. The
+fresh destructoraff6dc67 returns its actual211-generation cohort, taking
+checked-out count253 to42 and unlinking the actor/processes. The five extra
+common-track caches are observed rather than inferred from the earlier206.
+Independent worker replay5281fdd4 checks all3600 scalar words against the
+actual packet, native clocks and all211 Returns. It reads the recorded
+geometry metrics; it does not rerun geometry or a CPU.
+
+Root reviewed all three actual quarter/held CPU views at87040085: coherent
+interpolation and finite settling, with helmet/torso occlusion retained as
+readability debt. Fractional paired collision, RSP/GPU publication, audible
+mix and user feel are still not qualified. The direct five-sample helmet
+clearance remains its own actual paired-native gate.
+
+Closed routine-export preparation is separate from this historical private
+producer. The new owned contract contains280 required files, with only the
+named bomberman.blend1 optional and preserved. It retains actual source56,
+all199 packets, primary55 and all chosen assets, while removing a routine
+dependency on historical capture directories or ignored support. Support is
+reconstructed output-locally from the literal locked original ROM. Config and
+runtime layers are replayed through existing pure functions; owned AIFC and
+audio/profile inputs are preserved, not freshly re-encoded. Closed export V1
+retains its76.5-second negativeab099b0b: its base-generated domain incorrectly
+included capture_source/profile.json, an authenticated owned metadata input.
+Root's raw comparison found the actual228 generated payloads exact apart from
+the two intentional config/runtime overlays; all protections passed. Additive
+outer V2 excludes only that input profile from the generated-domain check and
+is running. Repeated all280 byte parity, scoped ROM/symbol parity and canonical
+adoption are not yet claimed. See
+[the owned-source preparation](bomberman-owned-source-export-20261208.md).
+
+The later owned-source integration is complete: fresh V2 aa9d28f8, public repeat f5437ad4, scoped complete ROM/symbol parity72a1212b, rollback controls3abeb1fa, actual canonical transaction77b4835e and canonical public export5eb869bf all pass. Installed checkpoint878103e5 contains280 required files/199 motions. The historical private-only statements above retain their original scope; DK R30 reach and GPU/audible/manual acceptance remain open. Independent quarter replay5281fdd4 verifies3600 actual scalar words and211 exact native Returns without re-executing geometry or native CPU.

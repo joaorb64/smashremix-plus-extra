@@ -2067,3 +2067,7 @@ scripts/bomberman/check_owned_captured_install_rollback_v1.py -text
 # Frozen SubZero six-rotation host screen, geometry-positive and tail-negative.
 scripts/subzero/transition_six_rotation_cubic_v1.py -text
 scripts/subzero/probe_transition_six_rotation_feasibility_v1.py -text
+
+# Frozen Bomberman independent actual scalar and destructor receipt replay.
+scripts/bomberman/audit_captured_tuck_native_quarters_receipt_v1.py -text
+scripts/bomberman/audit_captured_tuck_teardown_receipt_v1.py -text
