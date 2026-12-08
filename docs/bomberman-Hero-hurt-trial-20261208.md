@@ -51,3 +51,25 @@ validates the fresh export roles explicitly. No other job was terminated.
 Evidence: `artifacts/bomberman/Hero-hurt0-audition-20261207-v1`,
 `Hurt0-two-matched-candidates-20261207-v2`, and
 `hurt-audio-build-20261207-v1/capture`.
+
+The compiled-chain and native-selection gates now pass. Actual allocation is
+hurt0x609/explosion0x60A; predecessor explosion0x609 was legitimately renumbered
+by adding the earlier hurt asset. Both payload/book/control/duration semantics
+are exact and the one-shot explosion caller uses its new generated alias. Native
+VOICE timers stop after41/123 intervals, preserving complete nominal samples.
+The fresh native animation scan still allocates13776 bytes for both banks.
+
+Two complete native actor contexts pass66.0s: knockback150 computes exactly80
+hitstun, reads loaded Main+BA with native LHU, and requests0x609 from801414D0.
+Knockback1 computes0.533333 hitstun and makes no hurt request. The earlier100
+input was below the actual80-hitstun threshold, not a failed game voice path.
+An auxiliary native crowd623 request is retained separately and supplies no hurt
+credit. The earlier whole-audio-count assertion failed before this distinction
+was made; its logs remain untouched. The exact ordinary caller identifies the
+hurt role without suppressing other native requests.
+
+All31 inherited Hero fireball/runtime/entry controls also pass, with0 failures,
+errors or skips. Existing test bodies are unchanged; a named setup adapter reads
+the actual nested dual-role receipt rather than fabricating an old flat receipt.
+Root qualification is saved as capture/root-hurt-qualification-v1.json. The
+public export/install transition and manual audio mix remain pending.

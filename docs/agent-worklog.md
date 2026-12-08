@@ -1,3 +1,14 @@
+## 2026-12-08 - Hero hurt trial: native selection, small-hit gate and31 regressions
+
+Private Bom275/232/scoped751ea04c/fighter4D passes both actual compiled audio
+chains/native timers,13776-byte native animation allocation, real actor hurt API
+at80 hitstun plus fresh small-hit negative, and31 inherited runtime/entry cases.
+Actual hurt609/explosion60A allocation and symbolic explosion caller are verified;
+auxiliary crowd623 is visible separately. Root qualificationf619deab saved locally.
+No installation/audible/RSP/GPU acceptance. Canonical272/229/manualv10 unchanged.
+Named public producer/adoption follows; Rodman fresh full1690 is next through the
+same lease, retaining all35 reviewed helpers and zero historical29 row credit.
+
 ## 2026-12-08 - rolling queue: C33 entry40/smoke243 and Hero hurt-only trial
 
 Rodman two fresh source33/active20 exports match; new native entry40 passes81.5s
