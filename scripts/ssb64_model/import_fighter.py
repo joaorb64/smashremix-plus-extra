@@ -170,8 +170,10 @@ class Materials:
             self.root = os.path.dirname(os.path.abspath(mp))
             want = self.manifest.get('character_sha1')
             if want and want != hashlib.sha1(bytes(base_char)).hexdigest():
-                raise SystemExit("the base character.bin isn't the one the .blend was exported from "
-                                 '(its original textures are read from it): pass --char with that file')
+                raise SystemExit("the character folder's character.bin changed since the .blend was exported "
+                                 "(an earlier import?) and the export has no usable copy of it: export again, "
+                                 "or pass --main / --char with the exported files (new materials and textures "
+                                 "are fine: this is about the base file the model is rebuilt from)")
         else:
             print('  warning: no export manifest found: every material is rebuilt as a new CI4 material')
             self.manifest, self.root = {'materials': {}}, None
@@ -232,6 +234,10 @@ class Materials:
         m = MAT.Material(name, entry, self.base, self.root, imgs, self.props.get(name, {}), self.costumes,
                          cloak_safe=self.cloak_safe, layout=int(self.manifest.get('tex_layout') or 1),
                          costume_paths=[(i_ or {}).get('image') for i_ in infos], sources=sources)
+        if not entry:
+            src = (first or {}).get('image')
+            print(f'  new material {name}: ' + ('flat color' if m.untextured else
+                  f'{m.format} {m.w}x{m.h}' + (f' from {src}' if src else '')))
         for w in dict.fromkeys(m.warnings):
             print(f'  warning: {name}: {w}')
         self.mat[name] = m
@@ -530,6 +536,38 @@ def apply_rest_heads(f, work_dir):
     return moved
 
 
+def export_base(a, char_path):
+    """The export's own copies of the base files (OUT_DIR/fighter, manifest fighter_files) when the
+    character folder's character.bin isn't the one the .blend was exported from (e.g. an earlier
+    import rewrote it): the import rebuilds the whole model from the .blend, so it starts from the
+    files the export read. -> (main path, char path, (main int head, main ext head, char int head),
+    main_reqlist.txt copy or None), or None (the folder's files match, or no usable copies)."""
+    mp = a.manifest
+    if not mp:
+        try:
+            tab = json.load(open(os.path.join(a.work_dir, 'costumes.json')))
+        except (OSError, ValueError):
+            return None
+        root = tab.get('export_dir') if 'materials' in tab else None
+        mp = os.path.join(root, 'manifest.json') if root else None
+    if not mp or not os.path.exists(mp):
+        return None
+    man = json.load(open(mp))
+    want = man.get('character_sha1')
+    if not want or not os.path.exists(char_path) or \
+            hashlib.sha1(open(char_path, 'rb').read()).hexdigest() == want:
+        return None
+    ff = man.get('fighter_files') or {}
+    root = os.path.dirname(os.path.abspath(mp))
+    m_, c_ = (os.path.join(root, ff[k]) if ff.get(k) else None for k in ('main', 'char'))
+    if not (m_ and c_ and os.path.exists(m_) and os.path.exists(c_)) or ff.get('char_ext') or \
+            hashlib.sha1(open(c_, 'rb').read()).hexdigest() != want:
+        return None        # (a character.bin with an external chain: its saved copy has the vanilla files in)
+    r_ = os.path.join(root, ff['reqlist']) if ff.get('reqlist') else None
+    heads = (ff.get('main_int_head', 0x2CC), ff.get('main_ext_head', 0), ff.get('char_int_head', 4))
+    return m_, c_, heads, (r_ if r_ and os.path.exists(r_) else None)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('char_dir')
@@ -563,9 +601,23 @@ def main(argv=None):
     off = cfg.get('offsets', {})
     mi_head, me_head = (int(x, 16) for x in off.get('main', ['02CC', '0000']))
     ci_head = int(off.get('character', ['0004'])[0], 16)
+    cfg_heads = (mi_head, me_head)                # config.yaml's (the offsets line is rewritten when they change)
     main_path = a.main or os.path.join(a.char_dir, 'main.bin')
     char_path = a.char or os.path.join(a.char_dir, 'character.bin')
-    char_data, char_ext, ce_head = EX.folder_external_data(cfg, a.char_dir if not a.char else None,
+    reqlist_path = os.path.join(a.char_dir, 'main_reqlist.txt')
+    from_export = False
+    if not a.main and not a.char:
+        base = export_base(a, char_path)
+        if base:          # the folder's files changed since the export (an earlier import): the export's own
+            main_path, char_path, (mi_head, me_head, ci_head), req_ = base
+            from_export = True
+            if req_:
+                reqlist_path = req_
+            print(f'  base: the character folder\'s character.bin changed since the export (an earlier import?): '
+                  f'rebuilding from the export\'s copies ({os.path.dirname(char_path)}: main.bin, character.bin'
+                  + (', main_reqlist.txt' if req_ else '; main_reqlist.txt: the folder\'s, the export saved none')
+                  + ')')
+    char_data, char_ext, ce_head = EX.folder_external_data(cfg, a.char_dir if not (a.char or from_export) else None,
                                                            open(char_path, 'rb').read())
     if char_ext:   # + the vanilla files its external chain points into, as the export read them
         import tempfile
@@ -902,12 +954,20 @@ def main(argv=None):
                         raw[MF.MODELPART_SIZE * (2 * v + k) + 0x10] = src['flags'] if src else 0
                 desc = blob.add(bytes(raw), 4)
                 for v in range(n):
+                    empty_ = not any((joint, v, d_) in built_parts for d_ in ('hi', 'lo'))
+                    if empty_:
+                        # an empty variant: a list has no length, a pair without display lists ends it
+                        # (the tools would lose the variants after it): a display list drawing nothing
+                        built_parts[(joint, v, 'hi')] = (store(bytes.fromhex('DF00000000000000'), 8), None, None)
+                        say(f'  joint {joint} variant {v}: empty (draws nothing; part{v}_hi_j{joint:02d} / '
+                            f'part{v}_lo_j{joint:02d} would give it a look)')
                     for k, detail in enumerate(('hi', 'lo')):
                         e = desc + MF.MODELPART_SIZE * (2 * v + k)
                         got = built_parts.get((joint, v, detail))
                         if got is None:
-                            say(f'  warning: joint {joint} variant {v}: no {detail} object (part{v}_{detail}_j{joint:02d}): '
-                                f'{"nothing drawn in that detail" if detail == "lo" else "empty"}')
+                            if not empty_:
+                                say(f'  warning: joint {joint} variant {v}: no {detail} object (part{v}_{detail}_j{joint:02d}): '
+                                    f'{"nothing drawn in that detail" if detail == "lo" else "empty"}')
                             continue
                         for o_, t_ in zip((0, 4, 8), got):
                             if t_ is not None:
@@ -944,7 +1004,7 @@ def main(argv=None):
             say(f'  electric skeleton: {n_skel} rebuilt')
         return blob, retarget
 
-    reqlist_raw = open(os.path.join(a.char_dir, 'main_reqlist.txt'), 'rb').read()
+    reqlist_raw = open(reqlist_path, 'rb').read()
     newline = '\r\n' if b'\r\n' in reqlist_raw else '\n'
     reqlist_lines = reqlist_raw.decode('utf-8').splitlines()
     extend = int(cfg.get('extend_main_reqlist', 0))                  # last lines: extra files, no pointer
@@ -962,7 +1022,6 @@ def main(argv=None):
     _, replaced = build(len(f.char), quiet=True)
     main = bytearray(f.main)
     char = bytearray(f.char)
-    mi_head_base, me_head_base = mi_head, me_head
     for fld_ in ja_plan.unlink + part_unlink:    # tables that move to character.bin
         mi_head = JAT.unlink_internal(main, mi_head, fld_)    # (f keeps reading the base file's tables)
     # the old variant lists of joints whose list moved: their pointers into character.bin leave
@@ -1112,7 +1171,7 @@ def main(argv=None):
     open(os.path.join(out, 'main_reqlist.txt'), 'w', encoding='utf-8', newline='').write(
         newline.join(reqlist_lines) + (newline if reqlist_raw.endswith(b'\n') else ''))
     print(f'wrote {out}/character.bin ({len(newc)} bytes), main.bin, main_reqlist.txt')
-    if (mi_head, me_head) != (mi_head_base, me_head_base):   # a chain's first pointer moved away
+    if (mi_head, me_head) != cfg_heads:   # a chain's first pointer moved away (or the export's base differs)
         line = f'main: ["{mi_head:04X}", "{me_head:04X}"]'
         path = a.cfg_out
         if path:

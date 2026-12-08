@@ -871,6 +871,10 @@ class Exporter:
         open(os.path.join(d, 'main.bin'), 'wb').write(bytes(f.main))
         open(os.path.join(d, 'character.bin'), 'wb').write(bytes(f.char))     # (ROM: + its external files)
         self.manifest['fighter_files'] = dict(main='fighter/main.bin', char='fighter/character.bin', **la)
+        req = getattr(f, 'reqlist_path', None)      # (the import rebuilds from these after an earlier import)
+        if req and os.path.exists(req):
+            open(os.path.join(d, 'main_reqlist.txt'), 'wb').write(open(req, 'rb').read())
+            self.manifest['fighter_files']['reqlist'] = 'fighter/main_reqlist.txt'
 
     def run(self):
         f = self.f
@@ -1211,6 +1215,8 @@ def main(argv=None):
         else:
             f = MF.load(main_path, char_path, mi, me, ci)
         shield = folder_shield_pose(cfg, char_dir) if char_dir and not (a.main or a.char) else None
+        if char_dir and not a.main:
+            f.reqlist_path = os.path.join(char_dir, 'main_reqlist.txt')
 
     tf = (cfg.get('attributes') or {}).get('texture_forms') if not a.rom else None
     if tf:   # texture parts the build writes into main.bin (config.yaml attributes.texture_forms)

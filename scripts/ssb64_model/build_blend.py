@@ -204,6 +204,10 @@ def tidy_bones(arm):
         apart = [c for c in b.children if (c.head - b.head).length > 1.0]
         if len(apart) > 1:      # not toward a child at the origin (the ground point)
             apart = [c for c in apart if c.head.length > 1.0] or apart
+        if len(apart) > 1 and abs(b.head.x) <= 5:
+            # a bone on the centerline: along the centerline (the waist up the spine, the chest up the
+            # neck), not pulled sideways by a lone side joint (e.g. Falcon's joint_14 on the right hip)
+            apart = [c for c in apart if abs(c.head.x) <= 5] or apart
         stacked = [c for c in b.children if (c.head - b.head).length <= 1.0]
         if apart:
             tgt = sum((c.head for c in apart), b.head * 0) / len(apart)

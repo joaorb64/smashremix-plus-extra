@@ -5098,6 +5098,13 @@ class N64_PT_bone_joint(bpy.types.Panel):
                 hb.operator('n64.hidden_part_add', icon='HIDE_OFF')
             if g >= 4:
                 draw_joint_materials(lay, context, arm, g - 4)
+        if g >= 4 and bpy.data.collections.get('Low detail') is not None and \
+                any(not re.search(r'_c\d+$', o.name) for o in body_objects(g - 4, 'hi')):
+            r = lay.row(align=True)
+            op = r.operator('n64.part_lo_from_hi', text=f'Low ← High (joint_{g - 4:02d})', icon='MOD_DECIM')
+            op.joint, op.variant = g - 4, -2
+            op = r.operator('n64.part_lo_from_hi', text='Low ← High (every joint)')
+            op.joint, op.variant = -1, -2
         if g >= 4 and bpy.data.collections.get('Model parts') is not None:
             draw_part_variants(lay, context.scene, g - 4, events=fighter)
         if fighter and g >= 4:
@@ -5903,6 +5910,111 @@ class N64_OT_part_add(bpy.types.Operator):
         return None
 
 
+def _copy_lo_from_hi(hi, old, name, colls):
+    """A copy of hi (its mesh too) named name in colls, replacing old (removed, its mesh too if
+    nothing else uses it). -> the copy."""
+    hidden = old.hide_get() if old is not None else False
+    if old is not None:
+        me_ = old.data
+        bpy.data.objects.remove(old)
+        if me_ is not None and me_.users == 0:
+            bpy.data.meshes.remove(me_)
+    o = hi.copy()
+    o.data = hi.data.copy()
+    o.name = name
+    o.data.name = name
+    for k in ('n64_costume_preview', 'n64_part_body', 'n64_part_orig'):
+        o.pop(k, None)
+    for i, slot in enumerate(o.material_slots):        # the mesh's own (costume 0) materials
+        if slot.link == 'OBJECT' and i < len(o.data.materials) and o.data.materials[i] is not None:
+            slot.link = 'DATA'
+    for c in colls:
+        c.objects.link(o)
+    o.hide_set(hidden)
+    return o
+
+
+class N64_OT_part_lo_from_hi(bpy.types.Operator):
+    bl_idname = 'n64.part_lo_from_hi'
+    bl_label = 'Low Detail from High'
+    bl_description = ('Replace the low detail piece with a copy of the high detail one (same mesh, materials, '
+                      'weights): the body\'s (lo_jNN in Low detail from hi_jNN in Costume 0) or a model part '
+                      'variant\'s (part<v>_lo_jNN from part<v>_hi_jNN)')
+    bl_options = {'UNDO'}
+    joint: bpy.props.IntProperty(default=-1, description='-1: every joint')
+    variant: bpy.props.IntProperty(default=-2, description='-2: the body\'s piece; -1: every model part variant; '
+                                   'else that variant')
+
+    def execute(self, context):
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        if self.joint < 0:
+            pat = re.compile(r'hi_j(\d+)$')
+            joints = sorted({int(m.group(1)) for o in bpy.data.objects
+                             if o.type == 'MESH' and (m := pat.match(o.name))})
+        else:
+            joints = [self.joint]
+        done, missing = [], []
+        for j in joints:
+            if self.variant == -2:
+                r = self._body(j)
+            else:
+                r = self._parts(j)
+            if r is None:
+                return {'CANCELLED'}
+            done += r[0]
+            missing += r[1]
+        if _costume_shown(context.scene):
+            apply_costume(context.scene, _costume_shown(context.scene))
+        apply_parts(context.scene)
+        if not done:
+            self.report({'ERROR'}, 'No high detail piece to copy' + (f' ({", ".join(missing)})' if missing else ''))
+            return {'CANCELLED'}
+        self.report({'INFO'}, 'Low detail = high detail: ' + ', '.join(done)
+                    + (f' (no high piece: {", ".join(missing)})' if missing else ''))
+        return {'FINISHED'}
+
+    def _body(self, j):
+        lo_coll = bpy.data.collections.get('Low detail')
+        if lo_coll is None:
+            self.report({'ERROR'}, 'No Low detail collection')
+            return None
+        hi = next((o for o in body_objects(j, 'hi') if not re.search(r'_c\d+$', o.name)), None)
+        name = f'lo_j{j:02d}'
+        if hi is None:
+            return [], [name]
+        old = bpy.data.objects.get(name)
+        colls = list(old.users_collection) if old is not None else [lo_coll]
+        _copy_lo_from_hi(hi, old, name, colls)
+        return [name], []
+
+    def _parts(self, j):
+        coll = bpy.data.collections.get('Model parts')
+        if coll is None:
+            self.report({'ERROR'}, 'No Model parts collection')
+            return None
+        have = part_objects(j)
+        vs = sorted(have) if self.variant < 0 else [self.variant]
+        done, missing = [], []
+        for v in vs:
+            objs = have.get(v, [])
+            name = f'part{v}_lo_j{j:02d}'
+            hi = next((o for o in objs if '_hi_j' in o.name), None)
+            if hi is None:
+                missing.append(name)
+                continue
+            old = next((o for o in objs if '_lo_j' in o.name), None)
+            orig = old.get('n64_part_orig') if old is not None else hi.get('n64_part_orig')
+            body = bool(hi.get('n64_part_body'))
+            o = _copy_lo_from_hi(hi, old, name, list(old.users_collection) if old is not None else [coll])
+            if orig is not None:                 # (the export's variant this low piece came from)
+                o['n64_part_orig'] = orig
+            if body:
+                o['n64_part_body'] = True
+            done.append(name)
+        return done, missing
+
+
 def _renumber_parts(scene, j, mapping):
     """Rename joint_j's variants {old: new} (objects part<v>_<hi|lo>_jNN), each keeping the
     export's variant it came from (n64_part_orig: the import takes its material order from it)."""
@@ -6212,15 +6324,17 @@ def draw_part_variants(lay, scene, j, events=True):
     have = part_objects(j)
     cur = int(dict(scene.get('n64_parts_shown') or {}).get(str(j), -2))
     box = lay.box()
-    box.label(text=f'Model parts: {len(have)} variant{"s" if len(have) != 1 else ""}', icon='MESH_DATA')
+    # every number up to the last: a variant with no objects is still in the game's list (draws nothing)
+    allv = list(range(max(have) + 1)) if have else []
+    box.label(text=f'Model parts: {len(allv)} variant{"s" if len(allv) != 1 else ""}', icon='MESH_DATA')
     r = box.row(align=True)
     for v, text in ((-2, 'Body'), (-1, 'None')):
         op = r.operator('n64.part_show', text=text, depress=cur == v)
         op.joint, op.variant = j, v
     # a sprite frame table can have dozens of variants: wrap them in rows
     grid = box.grid_flow(row_major=True, columns=8, align=True)
-    for v in sorted(have):
-        op = grid.operator('n64.part_show', text=str(v), depress=cur == v)
+    for v in allv:
+        op = grid.operator('n64.part_show', text=str(v) if v in have else f'{v} (empty)', depress=cur == v)
         op.joint, op.variant = j, v
     r = box.row(align=True)
     op = r.operator('n64.part_add', text='Add New', icon='ADD')
@@ -6228,6 +6342,14 @@ def draw_part_variants(lay, scene, j, events=True):
     if cur in have:
         op = r.operator('n64.part_add', text=f'Add (copy {cur})', icon='DUPLICATE')
         op.joint, op.source = j, cur
+    if cur in allv and cur not in have:
+        box.label(text=f'Variant {cur}: empty, draws nothing (model part{cur}_hi_j{j:02d} / '
+                       f'part{cur}_lo_j{j:02d} in Model parts to give it a look)', icon='INFO')
+        if events:
+            r2 = box.row(align=True)
+            ev = part_event(j, cur)
+            r2.label(text=f'   moveset: {ev}')
+            r2.operator('n64.copy_text', text='', icon='COPYDOWN').text = ev
     if cur in have:
         r = box.row(align=True)
         r.label(text=f'Variant {cur}: ' + ', '.join(o.name for o in have[cur]))
@@ -6245,6 +6367,12 @@ def draw_part_variants(lay, scene, j, events=True):
         sub.enabled = cur > 0
         op = sub.operator('n64.part_remove', text='', icon='X')
         op.joint, op.variant = j, cur
+        r3 = box.row(align=True)
+        op = r3.operator('n64.part_lo_from_hi', text=f'Low ← High ({cur})', icon='MOD_DECIM')
+        op.joint, op.variant = j, cur
+        if len(have) > 1:
+            op = r3.operator('n64.part_lo_from_hi', text='Low ← High (all)')
+            op.joint, op.variant = j, -1
         if events:
             r2 = box.row(align=True)
             ev = part_event(j, cur)
@@ -7469,7 +7597,7 @@ CLASSES = (N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,
            N64_PT_motion_flags, N64_OT_anim_load_bin, N64_OT_anim_save_bin, N64_OT_rest_pose,
            N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_fighter_joints,
-           N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_costume_show,
+           N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_costume_show,
            N64_OT_expression_show, N64_OT_alt_texture_add, N64_OT_alt_texture_edit, N64_OT_alt_texture_slot,
            N64_OT_ref_item_show,
            N64_OT_ref_opponent_toggle, N64_OT_ref_select_hold, N64_OT_ref_hold_sync, N64_PT_fighter_view,
