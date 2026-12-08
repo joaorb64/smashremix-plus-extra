@@ -1,3 +1,11 @@
+## 2026-12-08 - active Bom grab identity correction
+
+CompiledA6/motion146 selectsGRAB_NATIVE_V1/File5623/flags10000001/payload8f268702,
+matchingcurrent source. The first packed-pose readback sampledretainedGRAB505c027e;
+newactive-bindingrevieweebf3ddb corrects thatidentity. Activeclipalsopeaksattick8,
+so the timing observation remains, while32savednativequeries/mathareunchanged.
+OriginalMario control is prepared, AST-only, notexecuted. No sourcefix chosen.
+
 ## 2026-12-08 - Bomberman stationary grab is an actionable offline follow-up
 
 Savedlower-leveloperands alreadyinclude targetinverse matrices/extent/scale.

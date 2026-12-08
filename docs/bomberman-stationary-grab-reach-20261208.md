@@ -3,9 +3,11 @@
 The saved native stationary DK cases each contain15 false fine-geometry
 queries: five DK hurt parts at Catch clocks8,9,10. The width72 case settles
 at248 units of root X separation. Its radius30 catch centre is approximately
-70.31 forward,125.28 high and52.25 deep relative to Bomberman. The matching
-packed29-sample GRAB reaches its maximum right-hand forward pose at source
-tick8, inside the active window; the other hand is not the reaching hand.
+70.31 forward,125.28 high and52.25 deep relative to Bomberman. The compiled
+A6/motion146 binding selects GRAB_NATIVE_V1 (File5623,flags10000001), not the
+retained GRAB reference. Actual payload8f268702 matches the current source.
+Its29-sample packed clip also peaks in right-hand forward reach at tick8,
+inside the active window; the other hand is not the reaching hand.
 A new source repair has not been selected.
 
 Lower-level native rectangle events already contain the actual target inverse
@@ -36,3 +38,8 @@ Actual helper: `scripts/bomberman/analyze_saved_grab_rectangle_v1.py`. The earli
 saved reach report remains local; its incomplete target-cache scope is
 corrected by the already captured lower-level operands. No character, emulator,
 save, shared engine or generated build output changes in this analysis.
+
+The initial packed-pose readback sampled inactive GRAB505c027e. The new
+`stationary-grab-active-binding-review-20261208-v1/active-binding.json` corrects
+that source identity against the actual compiled binding/payload. The native
+query operands and32-result host analysis are unchanged.
