@@ -1,4 +1,8 @@
 
+### Queue handoff: correct Rodman replay ownership
+Corrected the stale priority note that described a full 1690-row replay as running. No full replay is active. The repaired floor/edge fixture has fresh focused40, entry40 and smoke243 passes; a complete replay with the same closure remains pending. Short Bomberman and Sub-Zero jobs retain priority. The two existing workers continue on the next visible grab pose and continuous run parser checks.
+
+
 ### Queue checkpoint: SubZero native FT sizing/allocation requests
 Actual38.2s pass a2682fc1 onf694/2f2b, roster98derivedmatchingsegmentextent withpoisonedrowvisit guards. Native800D6FE0/800D7194/800D78B4 includesnewRUN5500 flags1 andselects13648B motion/menu capacities/allthree allocationbranches. Synthetic81400000malloc arena, File-size/DMA/menu-lighting services explicitlylimited toREQUESTarithmetic/guards; no8Mi reserve/parser/AObj/actor/GPU/public claim. WorkercontinuesseparategenuinecontinuousRUN step. Canonical95 andcaptured97 unchanged.
 

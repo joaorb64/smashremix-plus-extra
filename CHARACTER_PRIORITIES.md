@@ -37,10 +37,13 @@ turning every suggestion into a fixed specification.
 
   December8: the later source33-V7 closest-anchor study resolves the held
   transition acting and passes fresh full840/previews, two matched active20
-  exports, native entry40 and smoke243. A fresh full1690 is now running; its
-  first770 rows have completed. Source29 evidence remains historical, and no
-  partial-row union is used. Canonical63 remains unchanged; public75/compiled
-  capacity and user likeness/gameplay acceptance are still pending. See
+  exports and native entry40. The later full1690 stopped on an incorrect
+  floor/edge fixture classification; it does not qualify the character. The
+  corrected native floor/edge closure now passes fresh focused40, entry40 and
+  smoke243. A fresh complete1690 with that same closure remains pending;
+  there is no current full replay job. Source29 evidence remains historical,
+  and no partial-row union is used. Canonical63 remains unchanged;
+  public75/compiled capacity and user likeness/gameplay acceptance are still pending. See
   [the current source33 gate](docs/rodman-source33-native20-20261208.md).
 
 ## Gengar
