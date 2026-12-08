@@ -1966,3 +1966,6 @@ scripts/bomberman/study_captured_cubic16_feasibility_v2.py -text
 scripts/subzero/rotation_cubic_v1.py -text
 scripts/subzero/probe_run_compact_cubic_feasibility_v1.py -text
 scripts/subzero/probe_run_compact_cubic_feasibility_v2.py -text
+
+# Frozen SubZero saved-source compact cubic materialization.
+scripts/subzero/author_run_cubic_compact_source63_v1.py -text
