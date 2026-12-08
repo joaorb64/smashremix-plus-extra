@@ -1998,3 +1998,10 @@ scripts/bomberman/probe_native_captured_tuck_control_v1.py -text
 scripts/bomberman/probe_native_captured_tuck_control_v2.py -text
 scripts/bomberman/audit_native_captured_tuck_surfaces_v1.py -text
 scripts/bomberman/audit_native_captured_tuck_surfaces_v2.py -text
+
+# Frozen SubZero exact-plane geometry, saved V6 source and complete paired review.
+scripts/subzero/assess_run_elbow_plane_v1.py -text
+scripts/subzero/exact_elbow_plane_v1.py -text
+scripts/subzero/author_run_exact_plane_source63_v1.py -text
+scripts/subzero/preview_run_exact_plane_source63_v1.py -text
+scripts/subzero/encode_run_exact_plane_source63_v1.py -text
