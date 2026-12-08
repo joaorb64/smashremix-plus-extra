@@ -1,4 +1,15 @@
-# Sub-Zero private RUN upper-body study
+# Sub-Zero articulated RUN source and integration
+
+Canonical97 now owns the articulated V2 RUN (3756 bytes, ca19e00e), with source60
+ec4c2f83 selected and the original source59 retained physically. The protected
+five-path adoption and actual normal-pipeline repeat pass89.3s (3129654a).
+All97 files reproduce; the other58 animations and92 original physical paths
+remain exact. Complete95 backup is under run-articulated-public97-install-
+20261208-v1/before95. No emulator session or save was touched.
+
+This is an incremental run improvement with controlled native parser evidence.
+The front guard remains high/wide, and missing legs/head, actor/graphics and user
+gameplay acceptance remain open. The earlier held V1 study below is historical.
 
 The first private RUN trial is technically valid but held on acting quality.
 The torso responds slightly more; elbows stay wide/high and wrists still follow
@@ -139,3 +150,46 @@ residency, actor lifecycle, parser/AObj consumption, continuous playback or
 graphics. Those remain separate gates; no prior character's allocation result
 is inherited. Receipt native-allocation-v1.json (a2682fc1) is beside the compiled
 reader receipt in the same private97 build directory.
+
+Continuous native parser playback now passes in both facings. The integer pass
+checks82 poses through two20-tick loops (64.3s, b4460ccf). The quarter-rate pass
+checks322 poses through two loops per facing (179.8s,22edc1eb), calling the
+verified resident gcSetAnimSpeed8000BB04 once per context. Both retain one
+reset/load followed by uninterrupted native tree updates, with no per-tick
+pose/clock/speed substitution. All checked local TRS values match exactly;
+native clocks, resource bytes and linked AObj-bank guards pass.
+
+This uses a supplied ordinary25-node graph and250 AObj slots, not native GC
+allocation or fighter construction. The packet has26 pointers; the extra
+compatibility pointer is not executed. File publication, motion commands,
+physics, actual8Mi residency and GPU remain outside this controlled parser
+evidence. A compact19-field root reviewc39cb293 authorizes incremental public
+source staging while explicitly leaving full acting and manual approval false.
+
+The named public97 successor keeps the original source profile/proofs byte
+exact as historical authority, adds current review metadata, and reconstructs
+the exact compiled private97 manifest8b7a7285 in memory. Only the current status
+and manifest differ from the private97. Existing95 eligibility remains unchanged;
+private97 cannot fall through that route. Stale review, wrong marker and rewritten
+historical approval are refused.
+
+Two complete fresh public exports pass138.7s: all97 files match the stage and
+each other, including model/Main, the other58 packets and unchanged profile.
+The independent repeat/refusal review84a234a8 verifies the actual receipts.
+A fresh public build then passes132.1s with exact whole ROMf694f2f3 and
+symbols2f2b9e2a parity. Its capture e1d1b3ae preserves full matching inputs,
+processed/generated sources and File metadata, and restores shared generated
+output. The controlled native parser evidence applies by actual byte parity;
+this does not add actor or graphics acceptance.
+
+The shared pipeline now recognizes the public marker before historical95
+preflight, exports only the owned scenes/review, and verifies a repeat of all97
+files. Twelve functional eligibility/refusal checks pass, including unchanged
+old95 routing and private/external override refusal. The new child job uses the
+existing outer lease timeout. A protected five-path adoption with full95 backup
+and an actual normal-pipeline repeat complete the local integration. The manifest
+is written last after the other four owned paths. The complete95 backup and all
+protected inputs remain exact; no rollback was needed. The actual canonical
+pipeline stage at exports/20261208-145900-520156 reproduces every97 RAW file.
+Installation receipt3129654a records the exact five changed paths and current
+owned source. Routine export uses the owned97 scenes/profile/review only.

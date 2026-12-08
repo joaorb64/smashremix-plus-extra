@@ -196,6 +196,62 @@ def air_preflight(args):
             raise ValueError('First reviewed air source requires its explicit accepted evidence')
 
 
+def run_articulated_preflight(args):
+    """Recognize the current RUN subject before historical95 eligibility."""
+    from scripts.subzero import run_articulated_private_contract_v1 as C
+    from scripts.subzero import run_articulated_public_contract_v1 as P
+    current = json.loads((PACKAGE/'export-manifest.json').read_text(encoding='utf-8'))
+    if P.MARKER not in current:
+        if C.MARKER in current or (PACKAGE/C.PROFILE).exists():
+            raise ValueError('Private RUN source requires its qualified public successor before routine export')
+        return False
+    P.guard(PACKAGE)
+    overrides = ('source_candidate', 'install_staged', 'author_ice_shot',
+                 'replace_ice_shot', 'grab_runtime', 'motion_audit',
+                 'air_evidence', 'taunt_evidence', 'menu_evidence')
+    if any(getattr(args, name, None) for name in overrides):
+        raise ValueError('Installed RUN97 export uses its owned source and review; external source/evidence/stage overrides are disabled')
+    return True
+
+
+def export_articulated_run(args):
+    """Repeat the complete owned97; the canonical package is already installed."""
+    from scripts.subzero import run_articulated_private_contract_v1 as C
+    from scripts.subzero import run_articulated_public_contract_v1 as P
+    before = P.guard(PACKAGE)['RAW']
+    if not args.blender.is_file():
+        raise FileNotFoundError(args.blender)
+    resources, native_main, native_model = read_donor(args.rom)
+    profile = derive_profile(resources, native_main, native_model)
+    if profile != json.loads((PACKAGE/'profile.json').read_text()):
+        raise ValueError('Native profile changed; preserve the authored RUN skeleton')
+    run = ROOT/'artifacts/subzero/exports'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f')
+    donor = run/'donor'
+    donor.mkdir(parents=True)
+    (donor/'main.bin').write_bytes(native_main)
+    (donor/'character.bin').write_bytes(native_model)
+    staged, receipt = run/'staged', run/'export.json'
+    command = [str(args.blender), '--background', '--threads', '2', '--factory-startup',
+               '--disable-autoexec', '--python-exit-code', '1', '--python',
+               str(ROOT/'scripts/subzero/export_run_articulated_public_v1.py'), '--',
+               '--package', str(PACKAGE), '--donor-dir', str(donor),
+               '--output-dir', str(staged), '--report', str(receipt)]
+    flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS if os.name == 'nt' else 0
+    # The existing outer resource helper owns the complete child-tree timeout.
+    with (run/'export.stdout.log').open('w') as stdout, (run/'export.stderr.log').open('w') as stderr:
+        subprocess.run(command, cwd=ROOT, check=True, stdout=stdout, stderr=stderr, creationflags=flags)
+    report = json.loads(receipt.read_text())
+    if (report['passed'] is not True or report['canonical97_RAW_repeat_exact'] is not True
+            or report['source_helper_donor_readset_unchanged'] is not True
+            or P.guard(staged)['RAW'] != before or P.guard(PACKAGE)['RAW'] != before):
+        raise ValueError('Complete RUN97 repeat or canonical preservation failed')
+    print(json.dumps(dict(character='Sub-Zero', stage=str(staged), logs=str(run),
+        source_blend_sha256=C.SOURCE60, historical_source59_sha256=C.SOURCE59,
+        matched_files=97, active_clips=59,
+        status='incremental_RUN97_matched_stage' if args.stage_only else 'incremental_RUN97_exported_manual_pending',
+        full_acting_actor_GPU_or_manual_accepted=False)))
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--rom',type=Path,default=ROOT/'smashremix/roms/original.z64')
@@ -217,6 +273,9 @@ def main():
         raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if run_articulated_preflight(args):
+        export_articulated_run(args)
+        return
     air_preflight(args)
     if args.install_staged:
         if args.source_candidate or args.stage_only or args.author_ice_shot or args.replace_ice_shot or args.grab_runtime or args.motion_audit or args.air_evidence or args.taunt_evidence or args.menu_evidence:raise ValueError('Choose stage export or install')
