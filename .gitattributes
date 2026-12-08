@@ -1940,3 +1940,8 @@ scripts/bomberman/compile_capture_alignment_trial_v1.py -text
 scripts/bomberman/capture_alignment_compiled_subject_v1.py -text
 scripts/bomberman/probe_capture_alignment_control_v1.py -text
 scripts/bomberman/runtime/capture_wait_alignment_v1.asm -text
+
+# Preserve SubZero compact-arm trial and its first-quarter diagnostic history.
+scripts/subzero/author_run_tucked_plane_source63_v1.py -text
+scripts/subzero/probe_run_tucked_plane_first_failure_v1.py -text
+scripts/subzero/probe_run_tucked_plane_first_failure_v2.py -text
