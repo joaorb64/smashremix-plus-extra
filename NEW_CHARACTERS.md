@@ -3,6 +3,11 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 release-event checkpoint: genuine ground-place and native
+KneeBend-to-Jump air-throw/air-place all pass; source clocks8/9, one native
+birth and live source-relative vectors are checked. Native Jet physics and
+capture integration continue. See [ground/air events](docs/bomberman-native-air-release-20261207.md).
+
 December7 Hero-audio checkpoint: the271-file matched package is installed;
 public228/manifest repeats and all15 matched gates pass on scoped751fe453,
 fighter0x4D/manualv9. Independent native owner-clear/self-hit ledger and exact
