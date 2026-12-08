@@ -282,3 +282,31 @@ grab-lower-source-preview-20261208-v2/source-preview.json (5609b009), independen
 critical review1a9c7091 and the separate root source review. Next is the unchanged
 linear writer on this new pose with full paired packet bounds; the held high
 glove and its unrun cubic proposal remain separate.
+
+The unchanged linear writer on V6 passes all162 geometry/floor/heavy samples
+within0.501 model units but correctly fails the new exact catch-hold check:
+key reduction omits the hold boundaries, causing slight pelvis/knee drift at8.25.
+P5 changes only the private new Grab writer by retaining integer keys8 and11
+after reduction. Pull still uses the original writer. No source, shared codec,
+format, tolerance or cubic change is made.
+
+Actual P5 passes32.7s: all162 samples, all13 active quarters with exact decoded
+local words/world positions, joins, endpoints, scale/root words and protected
+old53/assets/inputs. Grab is2364 bytes (f6324681); Pull remains1444 bytes
+(7f8858ab). Receipt26200674 records the full pass. The earlier P4 remains
+negative even though its geometry bounds passed.
+
+Packed review passes43.6s:84 complete integer views,4 slowed movies and24
+quarter views, using the exact source cameras without reframing. Both reviewers
+inspect all10 boards, including paired source/packed contact views, and accept
+PRIVATE MATCHED277 PREPARATION ONLY. The readable lower glove, planted lean
+and settle survive encoding without an obvious new pop or missing part.
+Evidence: grab-lower-packed-preview-20261208-v1, independent review6d26ef40
+and the separate packed root review. Source1813 and canonical275 are unchanged.
+
+The next complete export must use the real275 predecessor and actual new55
+source explicitly, freshly reproducing model/Main and all196 old packets before
+adding the new pair. Old275/physics guards cannot be applied to a new55 source
+by filtering Actions or silently substituting a historical scene. Native heap,
+standing small/large catch controls, actual contact placement and integration
+remain pending after that matched set.
