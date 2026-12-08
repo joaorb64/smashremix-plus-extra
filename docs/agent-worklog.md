@@ -1,4 +1,6 @@
 
+2026-12-08 UTC: SubZeroRUNprivateV1 author50s/81quartersPASS, old59+canonical95exact, source60 candidate51a86cb8/packet3748B; 84source/packedfrontsideimages75s +four20tickGIFs330ms7.6s complete. Root+workerall8boardsreviewHOLDstiffguard/weakwristdrive; no publicpromotion/install or runtimeappearancefix. Workerimmediatelyrefilledarticulatedwrist/elbowV2. BomworkerR30lungeIK55sourcepreparing; Rodnewfloorclosurefreshsmoke243runningsolelease.
+
 2026-12-08 UTC: Bom actual readonlysource53 inspectionPASS45poses/63.7s, all53Actions/assets/private276/reference/helpers unchanged. Lockeddependencybootstrap only; failedmissingyamlV1 preserved. Raw189MB report retained; leased8.4s compaction5.46MB b946464b forworkerreachanalysis. Worker1 prepares appendedSubZeroRUN_ACTING_V1 preservingoriginal59/lowerbody/timing; source/R30 andcanonical95 unchanged.
 
 2026-12-08 UTC: Bom R110private3914 four freshV3 native controls complete722s: stationaryDK/Bom capture-hold-abort pass, far/behind reject15rectangles each/45updates. Rootreadability review184.467snap vsMario70.100 declineswider-onlyadoption. Canonical275R30 unchanged; V14disabledNone with21pure/realdisabledCLIcheckspass. Worker rolls sourceacting/reach, otherworker SubZeroRUN. No gameplay/GPU acceptance.
