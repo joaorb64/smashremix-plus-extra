@@ -1969,3 +1969,7 @@ scripts/subzero/probe_run_compact_cubic_feasibility_v2.py -text
 
 # Frozen SubZero saved-source compact cubic materialization.
 scripts/subzero/author_run_cubic_compact_source63_v1.py -text
+
+# Frozen SubZero complete paired native16 cubic preview and media encoder.
+scripts/subzero/preview_run_cubic_compact_source63_v1.py -text
+scripts/subzero/encode_run_cubic_compact_source63_v1.py -text
