@@ -3,6 +3,10 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 conditional-kick checkpoint: native DropGround selectsE5 via its
+real read-only query; logical9 flag1 is consumed before one native kick,
+without a new Item or fuse reset. See [conditional kick](docs/bomberman-native-conditional-kick-20261207.md).
+
 December7 Jet-physics checkpoint: all four native Man ground/Jump-air
 completion and state-replacement cases pass on751fe453. Actual thrust, source35
 coast, finite SpecialFall and body/callback cleanup are qualified; landing/feel
