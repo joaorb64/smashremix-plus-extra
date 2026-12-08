@@ -1,0 +1,49 @@
+# Sub-Zero low-ready entrance study
+
+The new private source62 take raises one closed right fist toward the waist and
+bends the forearm forward. It replaces the held study's small backward hand draw.
+The front gesture is restrained and readable, with compact elbows and fixed feet.
+This is a body-animation study; current97 remains installed unchanged.
+
+The author opens actual installed source60 ec4c2f83, preserves all60 existing
+Actions, rig, selected mesh/pixels, contexts and markers, then appends only two
+new entry takes. All59 current native clips and the unbound historical RUN
+reexport exactly before and after save/readback. The new scene is5de13caf;
+actual author899bca8b passes83.0s. Its single measured endpoint moves the right
+wrist60 model units up,45 forward and8 inward with fixed links. The endpoint
+is solved once; local-quaternion interpolation defines the path. No per-frame
+pole fallback, clamp or linear-wrist-path claim is used.
+
+Fresh audit eeee06f1 passes90.0s: all482 quarters,5302 inherited regional rows,
+50 terminal observations and three source/packet joins. Motion error0.632919
+and total evaluated source/packet error1.091121 each remain under the original
+independent2-unit limits. Fixed-link error0.125, root carry0, sole support0 and
+source foot-matrix error0 pass. Old source61/482/129 remains separate history;
+none of its acceptance is transferred to the new source62.
+
+Four contact renders cover80 images; all four20-pose boards were independently
+viewed by root and worker. Both accept complete motion review only (root797b244a,
+worker8401d108). Front full source122 and packed122 then pass125.8s/108.5s;
+front encoder passes20.8s with four finite GIFs,244 RAW images and12 RAW/decoded
+pages. Both reviewers inspect all12 front pages and accept the restrained front
+acting pending complete side review. Each Start GIF displays91 observations
+in1520ms; End displays31 in520ms, including one terminal observation. Decoded
+indexed timelines are checked; this is not native entry-clock or real-time tool
+playback evidence. Full source-side122 passes124.5s; packed side and complete
+timed side review remain pending at this checkpoint.
+
+Current compiled publicf694 entry rows E0..E3 are exact Captain placeholders:
+params199..202, Files671/670/673/672, flags40000008. They consume TransN plus25
+body joints and FLOAT AObjEvent32 programs. New source62 packets use ordinary
+AObjEvent16 with25 consumed body entries and an unused compatibility pointer.
+Directly swapping bytes under the old flags is invalid. Four distinct carrier
+roles and their TransN streams must be preserved or separately replaced through
+an explicit format and mapping proof. No wrapper or native binding is installed.
+The current callbacks and C4 event interpretation are retained as unresolved
+native work; menu15 is a separate descriptor domain.
+
+Evidence stays under artifacts/subzero/entrance-low-ready-source62-20261208-v1:
+candidate/authoring.json, candidate/audit-v1/source-native-entrance-audit.json,
+contact-review-v1, encoded-front-v1 and current97-native-carrier-inventory-v1.
+Complete side acting, carrier conversion, real native entry/end-to-Wait,
+matched package export/compile, GPU appearance and manual play remain gates.

@@ -1877,3 +1877,14 @@ scripts/subzero/render_entrance_source_current_v2.py -text
 scripts/subzero/run_articulated_private_contract_v1.py -text
 scripts/subzero/run_articulated_public_contract_v1.py -text
 scripts/subzero/stage_run_articulated_public_v1.py -text
+
+# Executed SubZero low-ready source62 author/audit and preview bytes.
+scripts/subzero/author_entrance_low_ready_source62_v1.py -text
+scripts/subzero/entrance_low_ready_pose_v1.py -text
+scripts/subzero/entrance_low_ready_contract_v1.py -text
+scripts/subzero/audit_entrance_low_ready_source62_v1.py -text
+scripts/subzero/entrance_low_ready_visual_v1.py -text
+scripts/subzero/render_entrance_low_ready_source_v1.py -text
+scripts/subzero/render_entrance_low_ready_packed_v1.py -text
+scripts/subzero/board_entrance_low_ready_contacts_v1.py -text
+scripts/subzero/encode_entrance_low_ready_v1.py -text

@@ -1,4 +1,8 @@
 
+### Queue checkpoint: Sub-Zero low-ready source62 numeric/contact pass
+Newsource62 fromcurrentec4 preservesall60 Actions/59currentpackets/historicalRUN/97 andsaves83s (scene5de13c,author899bca). Fresh482/5302/50terminal/3join audit90s eeee06 passes unchangedmotion2/total2: .632919/1.091121; feet/rootcarry0. All80contactimages/fourboards inspectedbybothreviewers, acceptfullmotionreviewonly. Fullfrontsource125.8s/packed108.5s/encoder20.8s produce244RAW/fourGIFs/12pages, bothreviewers acceptrestrainedfrontlowready pendingside. SourceSide124.5sPASS; packedSide/timedpending. Currentf694 E0..E3 areexactCaptain4carriers/flags40000008 FLOAT32 TransN+25body; ordinarynew16bitpackets cannotbeswappedunderoldflags. Explicitcarrierformat/nativeend-to-Wait andpublicintegrationpending. Current97 unchanged; newBlenderstudy andrender evidence retainedprivately, noGPU/manualclaim.
+
+
 ### Queue checkpoint: Bomberman attachment matrices include the parent
 Native V3 mirror passes84.9s/1geometry/3pairedholds/abort8suffix, with15 passive capturealignment snapshots. Actual28->4->TopN chain includes bodyY95.2 atobservedscale1.12; heavyworldtranslation matchesactualC9A38 output. Savedmatrix/victimalignment replay matches all15 CapturePhysics returnedX/Z floatwords (beda3d3a); Y isseparate nativeplacement flow. Source/P5 localTRS alsoexact atheldPull12 (30aced9d). No directlocal/missingparent fix justified and no visiblecontactapproval fromroots93/207/225 alone. Worker now traces selectedcapturemotion/prefixalignment source beforepairedappearance review. Source62 Subauthor83s/freshstrict90s pass;20contactimages per source/packed/front/side queued serially throughsharedlease. CurrentBOM275/Sub97/InputDelay unchanged.
 
