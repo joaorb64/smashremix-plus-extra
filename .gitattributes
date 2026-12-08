@@ -2014,3 +2014,8 @@ scripts/bomberman/probe_native_captured_tuck_177_v1.py -text
 scripts/bomberman/render_native_captured_tuck_pair_v1.py -text
 scripts/bomberman/audit_captured_tuck_native_receipt_v1.py -text
 scripts/bomberman/audit_captured_tuck_initial_publication_v1.py -text
+
+# Frozen Bomberman actual native quarter tree API and complete CPU preview.
+scripts/bomberman/native_captured_tuck_quarters_v1.py -text
+scripts/bomberman/probe_native_captured_tuck_quarters_v1.py -text
+scripts/bomberman/render_native_captured_tuck_quarters_v1.py -text

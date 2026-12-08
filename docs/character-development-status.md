@@ -18,7 +18,7 @@ checks and animation previews remain separate from user gameplay acceptance.
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball and authentic audio are installed in canonical275. Private source56/matched281 passes compiled/native capture, held head clearance, target track teardown and the other capture-status API regression. Full fractional native pose checks and portable public integration continue. Outgoing R30 grab still misses DK. Audible mix, GPU appearance and gameplay acceptance remain open. |
+| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball and authentic audio are installed in canonical275. Private source56/matched281 passes compiled/native capture, held head clearance, target track teardown and the other capture-status API regression. All13 fractional native API poses plus held suffix and fresh211-track teardown now pass; portable public integration continues. Outgoing R30 grab still misses DK. Audible mix, GPU appearance and gameplay acceptance remain open. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
