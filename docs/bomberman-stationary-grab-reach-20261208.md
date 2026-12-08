@@ -204,3 +204,41 @@ Evidence: grab-lunge-length-diagnosis-20261208-v1/source-lunge-study.json
 (f67d07da), grab-lunge-assets-witness-20261208-v1/asset-readback-witness.json
 (d43da347), and grab-lunge-source-study-20261208-v3/v4/v5 under
 artifacts/bomberman. Negative trials retain their original status and output.
+
+The private byte-only dependency path is verified against the original loader
+in the locked host venv (1.74s). Both resolve the exact54744-byte character,
+resource heads, external map and MF read values. It executes the exact two
+byte-resolution definitions and selected-folder loader in a private namespace;
+no Pillow stub, image service, install or shared module mutation is used.
+
+The actual V3 packet attempt then reaches the real geometry checks and fails
+at Grab4.25. A separate in-memory observation-only sweep completes all162
+quarters in33.0s without writing or qualifying packets. Only Grab4.25/4.5/4.75
+exceed the existing2-unit bound. The dominant source-to-integer-Euler-linear
+error is3.098 at4.5 on forearm11; reduction and quantization maxima are0.333
+and0.200 respectively. The diagnostic does not weaken or pass the packet gate.
+
+Source visual review takes precedence over further encoding work. Actual saved55
+sampling passes31.4s, retaining42 integer poses,12 contact/error quarters and
+six historical source controls. A matching native-presentation decode produces
+all84 integer-frame views,4 complete slowed movies,24 quarter views and10 full
+review boards in36.6s. These show actual saved-source matrices on the unchanged
+packed presentation mesh/materials at model scale1, not a Blender-material film,
+native Size/actor, GPU, opponent or gameplay result.
+
+Both root and worker inspect all10 whole boards and place the recipe on HOLD.
+The planted-foot lean is coherent, but the active glove is almost entirely
+hidden by the helmet in both views at Grab8..11. Old side controls show a clear
+hand ahead of the body; the new pose reads like arms tucked beneath the helmet.
+Pull0 repeats the occlusion and the glove emerges only as it lowers. Solving
+the codec would not fix that acting defect. The saved55 recipe and failed packet
+evidence stay immutable; the cubic diagnostic remains an unexecuted proposal.
+Next is a lower, outward, visibly readable reach using the actual fixed chains
+and planted feet. A modest later gameplay envelope may be considered on its own
+evidence; original R30 is a baseline rather than a reason to distort the pose.
+
+Evidence: grab-lunge-byte-loader-equivalence-20261208-v1/equivalence.json
+(0f4b8b26), grab-lunge-quarter-compression-diagnosis-20261208-v1/
+quarter-compression-diagnosis.json (47f62605), source preview samples6e0caf4e,
+and grab-lunge-source-preview-20261208-v1/source-preview.json (1dbe11db).
+Canonical275 and private276 remain unchanged. No new grab is adopted.

@@ -1,4 +1,8 @@
 
+### Queue checkpoint: Bomberman planted-grab source visual HOLD
+Exact private byte loader hostequivalence0f4b passes1.74s withoutPILstub/install/sharedpatch. Actual packetV3 fails atGrab4.25; observationonly full162 passes33s/47f62605, only4.25/.5/.75 fail2-unitbound, intrinsicEulerlinear3.098 dominates reduction.333/quant.200. Sourcepose sampler passes31.4s/6e0caf4e; full84RAW4slowedGIF24quarterviews pass36.6s/1dbe11db using exactrecentdecode. Root+worker each inspectall10boards and HOLD: glove hidesbehindhelmet bothviews Grab8..11/Pull0, weaker thanoldside. Root/workerreports retained; source55 facdae and old275/276 immutable, noadoption/native/packet acceptance. Cubicproposal unrun/stopped; sameworker nowplanninglower/outward natural visible reach withactualgeometry+fixedchains/feet, beforeencoding. User shown honest slowedtrial.
+
+
 ### Queue checkpoint: SubZero private97 compiled resources/binding
 Actual readerV2 passes3.5s: all62 File payloads/heads matched,59 animation streams exact, fighter77/RUNFile5500/flags1/index10/native callbacks. Primary count6C is inline214; initial failed reader dereference0xD6 preserved, named V2 fixes exactly that ABI and report schema. Source97/canonical95/ROM untouched. Native FT scan/allocation/continuous playback next. Status table updated for Bom saved55/Sub privateRUN/Rod freshsmoke243; no Ready or hardware credit.
 
