@@ -75,3 +75,11 @@ KO voice. The first assertion read the32-bit damage latch as a byte; that failed
 fixture/log is preserved. V2 pins the actual SW/LW instructions and reads the
 word correctly. No original collision, allocated actor, audio output or voice
 installation is claimed. Evidence: Hero-native-HP-hurt-request-20261207-v2.
+
+Hurt0 now also has a dry uninstalled audition:2070 original encoded bytes and128
+coefficient bytes decode to3680 samples at16k, duration0.230s. Its source frames
+are unchanged; standalone FORM2318 and legacy game FORM7406 have distinct roles.
+Two fresh matched full-package hurt-only candidates and a scoped compiled trial
+are prepared. Source key7FF1 resolves to global0x609, with only the actual Main
+damaged field changed. Native Smash selection and audible mix remain pending;
+see [the hurt-only trial](bomberman-Hero-hurt-trial-20261208.md).

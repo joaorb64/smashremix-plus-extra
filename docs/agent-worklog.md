@@ -1,3 +1,14 @@
+## 2026-12-08 - rolling queue: C33 entry40/smoke243 and Hero hurt-only trial
+
+Rodman two fresh source33/active20 exports match; new native entry40 passes81.5s
+and smoke243 passes554.0s in the matched V15-derived closure. Historical29 rows
+contribute zero new coverage. Full1690/public75/heap/GPU remain pending; canonical63
+is unchanged. See rodman-source33-native20-20261208.md. Bom hurt0 dry audition and
+exact two275/232 candidates pass. Scoped751ea04c/fighter4D compiles with only Main
+damaged field changed (actualglobal609). Native audio selection is running; no
+install/audible/GPU acceptance. Canonical272/229/manualv10 unchanged. Root retains
+sole I/O and serialized lease; preserve hardening ownership and user emulators.
+
 ## 2026-12-07 — source33 acting accepted; Hero native jump/hurt/pitch audited
 
 Rolling two-worker pool continues with root-only I/O/commits/heavy and the same
