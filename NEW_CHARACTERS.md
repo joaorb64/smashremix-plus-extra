@@ -3,6 +3,11 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 capture checkpoint: unchanged751fe453 passes real incoming-opponent
+capture, three paired A8 held updates, the native minus2 preservation branch
+and abort-release with eight clean suffix updates. Standing reach, throws and
+stock remain open. See [capture and hold](docs/bomberman-native-capture-hold-20261207.md).
+
 December7 conditional-kick checkpoint: native DropGround selectsE5 via its
 real read-only query; logical9 flag1 is consumed before one native kick,
 without a new Item or fuse reset. See [conditional kick](docs/bomberman-native-conditional-kick-20261207.md).
