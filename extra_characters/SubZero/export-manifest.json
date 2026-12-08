@@ -1775,23 +1775,23 @@
       ]
     },
     "RUN": {
-      "action": "SUBZERO_RUN",
+      "action": "SUBZERO_RUN_ARTICULATED_V2",
       "report": {
-        "action": "SUBZERO_RUN",
-        "source_start": 0.0,
-        "source_end": 20.0,
-        "source_fps": 60.0,
-        "game_fps": 60,
+        "action": "SUBZERO_RUN_ARTICULATED_V2",
+        "bytes": 3756,
         "duration_ticks": 20,
-        "source_duration_ticks": 20.0,
+        "game_fps": 60,
+        "loop": true,
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125,
+        "pointer_count": 26,
         "retimed": false,
         "samples": 21,
-        "loop": true,
-        "pointer_count": 26,
-        "bytes": 3620,
-        "sha256": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8",
-        "maximum_local_rotation_error_radians": 0.001691455952823162,
-        "maximum_local_translation_error_runtime_units": 0.125
+        "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
+        "source_duration_ticks": 20.0,
+        "source_end": 20.0,
+        "source_fps": 60.0,
+        "source_start": 0.0
       },
       "markers": [
         [
@@ -13347,7 +13347,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-five-original-menu-resources-compact-v2",
+  "schema": "subzero-run-articulated-public97-source60-active59-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108327,8 +108327,8 @@
       "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
     },
     "animation_sources.json": {
-      "bytes": 7107,
-      "sha256": "fbe776735e9ec1c67f98876c3cbade8496391479b40e6a45909f585ad739a67e"
+      "bytes": 7099,
+      "sha256": "d9a978eb760575852637c85a4dd3733886250d3ed586527486e6fb21e3043b84"
     },
     "animations/AIR_JUMP_B.bin": {
       "bytes": 3724,
@@ -108499,8 +108499,8 @@
       "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053"
     },
     "animations/RUN.bin": {
-      "bytes": 3620,
-      "sha256": "76ee435ddd9a2206e4c1491cfe4fd5df8aa1e074d404c2b80a4d963749a47ed8"
+      "bytes": 3756,
+      "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9"
     },
     "animations/RUN_BRAKE.bin": {
       "bytes": 4988,
@@ -108641,6 +108641,14 @@
     "profile.json": {
       "bytes": 27244,
       "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+    },
+    "run_source/profile.json": {
+      "bytes": 324762,
+      "sha256": "56ebb28d1de5cdb78e0837efe40163b9c7103169600b960bd866ba15c7f9a458"
+    },
+    "run_source/subzero-run-articulated-v2.blend": {
+      "bytes": 13636639,
+      "sha256": "ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80"
     },
     "sources.json": {
       "bytes": 2808,
@@ -134148,5 +134156,30 @@
   ],
   "original88_preserved_except_declared_source_and_bindings": true,
   "historical87_author_input_source_sha256": "5ea88e156986c0d3226640086a84a15c0ec30783f058b0fd99b0884608fbf1fd",
-  "actual_physical_UI88_preserved": true
+  "actual_physical_UI88_preserved": true,
+  "own_run_articulation_trial": {
+    "profile": "run_source/profile.json",
+    "profile_sha256": "56ebb28d1de5cdb78e0837efe40163b9c7103169600b960bd866ba15c7f9a458",
+    "source_scene": "run_source/subzero-run-articulated-v2.blend",
+    "source_scene_sha256": "ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80",
+    "active_RUN_action": "SUBZERO_RUN_ARTICULATED_V2",
+    "active_RUN_sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
+    "preserved_source59_sha256": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e",
+    "historical95_manifest_sha256": "21f8a50db7173729f8dcf30566e7f83b8a6bf362e4bc70d9227e7594b9d16b2b",
+    "full_acting_or_native_or_public_accepted": false
+  },
+  "own_run_articulation_incremental": {
+    "root_review_RAW": "{\n  \"schema\": \"subzero-run-articulated-incremental-public-review-v1\",\n  \"passed\": true,\n  \"accepted_for_incremental_RUN_public_staging\": true,\n  \"historical_source59_sha256\": \"07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e\",\n  \"source60_sha256\": \"ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80\",\n  \"RUN_sha256\": \"ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9\",\n  \"build_sha256\": \"d680c06e087d3149d9c77e63ff600e3d0edd2201ad24f6384fda7f9a8e1f25ea\",\n  \"rom_sha256\": \"f694f2f33fa86674ad3071cf6c8e520e83d0099982f1bcbb37279759da4717dd\",\n  \"symbols_sha256\": \"2f2b9e2a4418ba603893ef34cd0c94d4c6a84affaa11777f466e17d9339feebb\",\n  \"compiled_reader_sha256\": \"22b38bc1762fe032bd7cee250521e2a7c2f9d4737966a47d6bda2c71080d144f\",\n  \"allocation_sha256\": \"a2682fc1e0cc6ec290e9db9308d40fea28686abefbb3a270363675f6fd92d8a7\",\n  \"integer_sha256\": \"b4460ccf376b195512082057f27a6f55f628e2aae7e012ccf6f1d4737edc8b60\",\n  \"quarter_sha256\": \"22edc1eb674e0488c645c414f51915505c38446015435abfbf25937b01b8cb32\",\n  \"source_actions\": 60,\n  \"active_clips\": 59,\n  \"integer_rows\": 82,\n  \"quarter_rows\": 322,\n  \"full_acting_or_final_visual_approval\": false,\n  \"actor_File_residency_physics_8Mi_RSP_GPU_or_manual_accepted\": false\n}\n",
+    "root_review_sha256": "c39cb2938c7a91dbfa0bc614be9becf7527a25537246417ebdbc5ddab67720b7",
+    "historical_private_contract_sha256": "80fce510ec48cb2d6269e891d7911bee7ccea09bf4c3e4c174a0362f8ab73bab",
+    "source60_sha256": "ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80",
+    "active_RUN_sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
+    "actual_compiled_ROM_sha256": "f694f2f33fa86674ad3071cf6c8e520e83d0099982f1bcbb37279759da4717dd",
+    "integer_sha256": "b4460ccf376b195512082057f27a6f55f628e2aae7e012ccf6f1d4737edc8b60",
+    "quarter_sha256": "22edc1eb674e0488c645c414f51915505c38446015435abfbf25937b01b8cb32",
+    "actual_compiled_source97_manifest_sha256": "8b7a72851cca1b5e70ee966b70b8fca30c45800bb0e878e88b536ab54298fa1b",
+    "compiled_context": "private97 capture;public current metadata changes are separate",
+    "scope": "Incremental RUN only;ordinary25 controlled parser;request-only sizing",
+    "full_acting_actor_File_residency_physics_8Mi_RSP_GPU_or_manual_accepted": false
+  }
 }

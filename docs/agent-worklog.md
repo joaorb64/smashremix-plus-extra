@@ -1,4 +1,8 @@
 
+### Queue checkpoint: saved installed Sub-Zero run source and package
+Saved the exact installed97 package delta after actual protected adoption and normal pipeline repeat (3129654a). The five paths carry the authored source60 ec4c, retained source59, active RUN ca19, binding ledger and matched manifest011504. All97 installed bytes still equal the positive installation receipt; other92 files are preserved. This commits package data separately from the prior dispatcher/qualification support checkpoint. Current quiet entrance remains visual-only: complete front122 RAW plus122 decoded observations show coherent parts but near-idle acting, held pending side/packed review; no full entrance or live gameplay claim.
+
+
 ### Queue checkpoint: Bomberman paired lower grab packets
 P4 passes all162 pose bounds but fails exact active hold because key reduction drifts pelvis/knees. P5 retains only mandatory Grab keys8/11; all other encoder math/format/tolerances and the Pull bytes stay unchanged. Actual32.7s pass (26200674) covers full162 plus13 exact active quarters, joins/scale/root/old53/assets/readsets. New Grab2364B f6324681, Pull1444B7f8858ab. Packed preview43.6s retains84 RAW,4 slowed GIFs,24 quarter views and exact source camera. Root and worker each inspect all10 boards and accept private matched277 preparation only; no native actor/contact/heap/60Hz/Size/GPU or installation claim. Canonical275 and scene1813 remain unchanged. Worker is preparing an explicit fresh275 predecessor plus fresh55/model/Main/all196-old comparison before277 composition; no old275/source-physics guard may be faked by filtering or silent scene substitution.
 

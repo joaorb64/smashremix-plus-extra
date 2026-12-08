@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Fifty-nine saved/native clips; original quiet menu Wait275, three finite120 gestures with native NULL final-body holds and Lose36 loop. Selected4 aliases3; all54 prior clips, selected actual-source UI, Freeze/physics preserved; live screen/gameplay pending.",
+  "_status": "Incremental RUN articulation; matched compiled ordinary25 integer/quarter parser checks passed. Front guard remains high/wide. Actor, graphics and manual gameplay acceptance remain open. The original95/source59 records are historical.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -161,7 +161,7 @@
     "loop": false
   },
   "RUN": {
-    "action": "SUBZERO_RUN",
+    "action": "SUBZERO_RUN_ARTICULATED_V2",
     "loop": true
   },
   "RUN_BRAKE": {
