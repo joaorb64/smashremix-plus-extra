@@ -36,11 +36,19 @@ No BIN is written or format selected. The0.01 diagnostic transport flag is
 separate from actual contact and the existing2-unit pose budget; the earlier
 source-inverse0.01 policy is unchanged.
 
-Next is one finite native16 RATE/CUBIC fit to the unchanged source56, freezing
-all four endpoint words and solving two rates once per interval/channel. It
-must reject overflow, preserve integer/held samples and pass full geometry and
-all five direct head-surface checks. Existing flags80000001 and the actual
-25-script XRotN/body domain remain. Native AObj allocation/reuse/destruction
+One finite native16 RATE/CUBIC fit now completes14.2s/9f183acb: four endpoints
+remain exact, one least-squares rate fit/round per interval/channel, no overflow
+clamp or search. The4920-byte in-memory candidate a4fa0a48 has maximum full
+body/sprite source distance0.4167397 and all five head surfaces clear, minimum
+0.5986339. Its intrinsic Hermite error is0.1050528; quantization contributes
+0.4167342. Existing2-unit/direct-contact predicates pass. The conservative
+0.01 diagnostic remains false and source-inverse0.01 is unchanged. V1
+metadata refuses after15.4s due a missed AST keyword rename; its partial
+result stays unqualified. V2 changes only that private report boundary.
+
+Root accepts private packet materialization and a fresh matched stage. Existing
+flags80000001 and the actual25-script XRotN/body domain remain. No packet has
+been written or bound by this diagnostic. Native AObj allocation/reuse/destruction
 and matched parser playback are required before promotion. No supplied-pool
 or host-decoder result is an allocation or native parser pass.
 

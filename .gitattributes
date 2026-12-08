@@ -1957,3 +1957,7 @@ scripts/bomberman/author_combined_capture_source56_v3.py -text
 scripts/bomberman/diagnose_combined_capture_append_v1.py -text
 scripts/bomberman/diagnose_combined_capture_append_v2.py -text
 scripts/bomberman/study_captured_codec_precision_v1.py -text
+
+# Frozen Bomberman finite native16 cubic fit and exact report-role correction.
+scripts/bomberman/study_captured_cubic16_feasibility_v1.py -text
+scripts/bomberman/study_captured_cubic16_feasibility_v2.py -text
