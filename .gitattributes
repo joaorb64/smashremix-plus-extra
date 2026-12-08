@@ -2071,3 +2071,6 @@ scripts/subzero/probe_transition_six_rotation_feasibility_v1.py -text
 # Frozen Bomberman independent actual scalar and destructor receipt replay.
 scripts/bomberman/audit_captured_tuck_native_quarters_receipt_v1.py -text
 scripts/bomberman/audit_captured_tuck_teardown_receipt_v1.py -text
+
+# Frozen Bomberman actual private R46 source-only preparation.
+scripts/bomberman/owned_grab_envelope_trial_v1.py -text
