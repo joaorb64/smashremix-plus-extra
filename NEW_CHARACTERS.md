@@ -3,6 +3,8 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 post-rebirth checkpoint: current91862468 creates three new native bombs, refuses a fourth before allocation, then completes three180-fuse/18-blast lifetimes, native unlink/free and eight clean updates. All594 callback returns and exact16-slot restoration pass. Presentation voice identification and manual gameplay remain open. See [post-rebirth bombs](docs/bomberman-post-rebirth-bombs-20261207.md).
+
 December7 stock checkpoint: current91862468/manualv10 independently passes native constructor-boundary KO/rebirth,477 sprite refreshes and clean departure. Early bomb retirement is distinct from post-rebirth cap/reuse and manual gameplay. See [native rebirth](docs/bomberman-native-stock-rebirth-20261207.md).
 
 December7 spacing installation:91862468/4D passes unchanged incoming capture/hold/release and both throws. Protected272-file source install and canonical229+manifest public repeat pass; manualv10 is available. Stock/rebirth and user gameplay remain open. See [spacing integration](docs/bomberman-neutral-spacing-profile-20261207.md).

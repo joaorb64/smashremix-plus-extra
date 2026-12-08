@@ -39,3 +39,11 @@ hypothesis, not visual acceptance. The actual saved shoulder/elbow/wrist
 positions, original bounds and complete previews must decide it. DownTilt's
 body-drive concern remains separate. Native binding/full1690, matched75
 installation/public qualification, GPU and user likeness/feel are still held.
+
+The V4 author/prefix/full840/contact80/selected saved-endpoint witness now pass
+in189.4s. Once-carried reconstructed elbows agree within1.3e-7m; V3/V4
+shoulders are exact and wrists differ by at most1.07e-7m. Actual full-guard
+elbow-from-wrist height changes from−.07435m to+.09055m, while lateral
+excursion changes.11268m to.31034m. The V4 preview remains laterally flared.
+A single normalized geodesic midpoint of the two measured endpoint poles
+is under test in a separate V5 study. No source study is installed.
