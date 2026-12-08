@@ -3,6 +3,12 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 Hero-audio checkpoint: the271-file matched package is installed;
+public228/manifest repeats and all15 matched gates pass on scoped751fe453,
+fighter0x4D/manualv9. Independent native owner-clear/self-hit ledger and exact
+Hero sound binding pass. Source ground-place passes; Jump-air release events,
+Jet physics and real capture continue. See [audio and self-hit](docs/bomberman-Hero-audio-selfhit-20261207.md).
+
 December7 contact/source-event follow-up: actual native12-damage contact and
 controlled miss pass an independent causal ledger; grounded kick and the
 logical8 ground-throw event also pass. Authentic Hero explosion29 source and

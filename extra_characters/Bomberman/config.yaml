@@ -15,3 +15,6 @@ tag_team_preloads: [bomb, sprites, '0x129']
 extend_main_reqlist: 2
 attributes: {death_fgm: 02B7, death_fgm_2: 02B7, star_ko_fgm: 02B7, damaged_fgm: 02B7,
   attack_sfx_1: 02B7, attack_sfx_2: 02B7, attack_sfx_3: 02B7, heavy_lift_fgm: 02B7}
+sounds: {7FF0: hero_normal_explosion_29}
+sounds_special:
+  7FF0: {sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1, loop: false}

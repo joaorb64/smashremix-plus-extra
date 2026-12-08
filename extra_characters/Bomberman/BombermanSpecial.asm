@@ -327,7 +327,7 @@ scope BombermanBomb {
         sw t1, 0x2C0(t0)
         _sound:
         jal 0x800269C0
-        lli a0, 0 // retain the current small-explosion sound once
+        lli a0, Bomberman.FGM.HERO_NORMAL_EXPLOSION_29 // Hero normal explosion, explicit stock16k derivative
         _end:
         or v0, r0, r0
         _return:

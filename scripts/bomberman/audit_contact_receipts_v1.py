@@ -7,9 +7,9 @@ from pathlib import Path
 ROM='bc805ffb8df621129caf22a3f447084a75355244655d8854f6e88ef93d4f3ed6'
 
 
-def audit(r,scenario):
+def audit(r,scenario,expected_rom=ROM):
     assert r['passed'] is True and not r.get('exception')
-    assert r['rom_sha256']==ROM
+    assert r['rom_sha256']==expected_rom
     assert r['native_initialization_context']['context']=='bomberman-pinned-US-initialized-segments-v3'
     c=r['contact_observations'];item,ip,fp,victim=c['own_gobj'],c['own_ip'],c['fp'],c['gobj']
     assert not c['pending'] and c['pending_damage'] is None and c['current_epoch'] is None and c['current_item_search'] is None

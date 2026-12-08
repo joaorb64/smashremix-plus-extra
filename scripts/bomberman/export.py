@@ -25,6 +25,8 @@ def main():
     r8='bomberman-owned-Hero-round-fireball-resource-v8'
     producer=_producer
     aux_contract=None
+    from scripts.bomberman.audio_contract_v1 import check_source
+    audio_contract=check_source(source,manifest)
     if profile in (r7,r8) and not (source/'jet_source').is_dir():
         raise ValueError('Six-phase source package is missing original Jet provenance')
     if (source/'jet_source').exists():
@@ -59,8 +61,14 @@ def main():
             producer=export_v10
         else:
             raise ValueError('Unknown original Jet fireball producer profile')
+    if audio_contract is not None:
+        if profile!=r8 or producer.__name__!='scripts.bomberman.export_v10':
+            raise ValueError('Hero audio requires the matched native Item tree producer')
+        from scripts.bomberman import export_v11
+        producer=export_v11
     decision=dict(source_package=str(source),scene_sha256=scene,fireball_schema=profile,
         owned_aux_source_contract=aux_contract,
+        owned_audio_source_contract=audio_contract['marker'] if audio_contract else None,
         provenance_sha256=hashlib.sha256(marker.read_bytes()).hexdigest() if marker.is_file() else None,
         producer=producer.__name__,producer_sha256=hashlib.sha256(Path(producer.__file__).read_bytes()).hexdigest())
     print(json.dumps(dict(public_producer_selection=decision)),flush=True)
