@@ -3,6 +3,8 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 stock checkpoint: current91862468/manualv10 independently passes native constructor-boundary KO/rebirth,477 sprite refreshes and clean departure. Early bomb retirement is distinct from post-rebirth cap/reuse and manual gameplay. See [native rebirth](docs/bomberman-native-stock-rebirth-20261207.md).
+
 December7 spacing installation:91862468/4D passes unchanged incoming capture/hold/release and both throws. Protected272-file source install and canonical229+manifest public repeat pass; manualv10 is available. Stock/rebirth and user gameplay remain open. See [spacing integration](docs/bomberman-neutral-spacing-profile-20261207.md).
 
 December7 spacing checkpoint: uninstalled91862468 passes all15 matched groups, ten costume/detail core checks and fixed64-update native neutral spacing. Named halfwidth72 uses the existing config writer; source model/Main/motions are unchanged. Capture/throw integration and protected install/repeat continue. See [neutral spacing](docs/bomberman-neutral-spacing-profile-20261207.md).

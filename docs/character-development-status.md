@@ -18,7 +18,7 @@ checks and animation previews remain separate from user gameplay acceptance.
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Advanced features / polish | Source53, five suits, original Hero Jet, round blast and authentic explosion audio installed. Matched272/scoped91862468/v10 passes15 gates, native neutral spacing, incoming capture/hold/release and both7/8-damage throws. Ground/air events, conditional kick and Jet cleanup pass on its preserved predecessor. Stock/rebirth matching-context qualification, stationary grab feel and manual appearance/audio/gameplay acceptance remain. |
+| Bomberman | Advanced features / polish | Source53, five suits, original Hero Jet, round blast and authentic explosion audio installed. Matched272/scoped91862468/v10 passes15 gates, native neutral spacing, incoming capture/hold/release and both7/8-damage throws. Ground/air events, conditional kick and Jet cleanup pass on its preserved predecessor. Native constructor-boundary stock/rebirth and sprite refresh also pass. Post-rebirth bomb cap/reuse, stationary grab feel and manual appearance/audio/gameplay acceptance remain. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
