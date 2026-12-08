@@ -1,3 +1,6 @@
+### Queue checkpoint: Bomberman private R46 compiles to exactly one payload-byte change
+Actual34e3 compilerPASS342.1s/build385b107a/readback519f9345. ROM9d07f445 vsparent922e differsONLYpayload offset47833501; symbols5771/all5660Files/all199/model/Main identical. Actualselectedcatch event2153374084 hashalfwordat2153374108 60to92 (R30to46), local3/2/1/search8..11 otherwiseexact. All12protections pass/sharedjournal restored/canonicalR30owned280 intact. NativeDK aac2/3690 queuedandnowrunning; no adoption/GPU/feel claim. SubsourceV3 actual273s/da195b2d succeedsall319mesh+902hurt+49seams/save-reopen/source65scene3e60/freshd07/5b05/b52a; previewsnext, stillprivate.
+
 ### Queue checkpoint: SubZero canonical brake-tail transport passes host screen
 Actualc902/dd6f11.6s/a90486e8 completes319sourceTRS proxies+49originalseams max1.7719181. DeclaredBRprefixCUBbefore20/zero-timeSTEP20/exactcanonicalLIN20..30+8suffix: all26prefix/tail/T-S timing equalitypasses, no newfits. RUNd07e/DASH7448B5b05 exact; BR6788Bb52a newunqualifiedpacket. Endpointauthorityswitch explicit, no wholeclipfixedwriter-code claim. ActualarchivedDASH2.5mesh.906578; remainingactual319mesh902hurt/save/native/visual notcredited. SourceV3 identical319desiredarrays/fullguards prepares. Bom privateR46 oneoperandcompiler34e3 running underlease; installedR30 source56 remains878103e5.
 

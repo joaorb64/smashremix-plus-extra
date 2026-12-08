@@ -2078,3 +2078,6 @@ scripts/bomberman/owned_grab_envelope_trial_v1.py -text
 # Frozen SubZero exact canonical BRAKE tail transport and actual host screening.
 scripts/subzero/transition_canonical_tail_cubic_v1.py -text
 scripts/subzero/probe_transition_canonical_tail_feasibility_v1.py -text
+
+# Frozen Bomberman actual private current-parent radius-only scoped compile.
+scripts/bomberman/compile_owned_grab_envelope_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
