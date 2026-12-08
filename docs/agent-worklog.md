@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero private uniform Float32 entrance transport
+Actual680cf adapter passes16.6s:4preserved TransN roles, explicit25body programs,482quarterposes/12050bodyjoint samples plusEOFsuffix and same741-point transport0.0. Allcurrent97 and immutablecapturereadsets rechecked unchanged; no sourceaudit rebasing/nativeCPU/binding/installclaim. Root/worker completevisualgate b86/d7da retained; GIFloop0 presentation clarified. Worker1 immediatelyprepares genuine nativeFloat32 resource-parser/accounting gate, worker2 Bom owned captured-body contact feasibility.
+
+
 ### Queue checkpoint: paired capture hold and complete entrance review
 Bomberman V5 native pair passes84.4s, but derived21 CPU plates/three boards show helmet/body overlap; private277 remains held, canonical275 unchanged. PassiveV7 passes84.9s/e471793e: nativeSetStatus172 resets yaw at18 andCapturePhysics restores at19; abort writes excluded byserial boundary. Static4B/FP190 evidence9e1097d6 is not actualdraw. ExactFiledeclaration768/backing256 handoff28792a4f has observedpeak22/nooverflow and no sharedenginefix. Sub62 all488RAW/eightGIFperiods/24pages now accepted bybothreviewers, rootb86f8126; GIFloop0 repeats finiteperiod, no nativeEOFclaim. Worker1 prepares privatefloat32carrierbody adapter; worker2 sourcecontact feasibility. CurrentSub97/InputDelay/emulator sessions preserved.
 

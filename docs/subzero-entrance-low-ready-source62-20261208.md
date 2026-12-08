@@ -46,3 +46,13 @@ candidate/authoring.json, candidate/audit-v1/source-native-entrance-audit.json,
 contact-review-v1, encoded-front-v1 and current97-native-carrier-inventory-v1.
 Carrier conversion, real native entry/end-to-Wait,
 matched package export/compile, GPU appearance and manual play remain gates.
+
+
+The private uniform Float32 transport now passes16.6s (helper680cf06a). All four
+wrapper Files preserve the exact old TransN bytes and initialize all25 body
+programs explicitly. Host playback covers482 quarter poses/12050 body-joint
+samples plus EOF suffixes, with same-vertex transport0.0 against the authenticated
+source16 poses. The original source audit remains literal and separate. Native
+parser/continuous entry callbacks, AObj capacity, compiled bindings and package
+adoption are still pending; canonical97 is unchanged. See float32-private-v1/
+adaptation.json under the same evidence root.
