@@ -62,16 +62,19 @@ class BitmapFont:
 
 
 def wrap_bitmap_text(font, text, max_width):
-    """Greedy word-wrap using a BitmapFont's actual glyph widths."""
+    """Greedy word-wrap using a BitmapFont's actual glyph widths.
+    A "\\n" in the text starts a new line (an empty line stays blank)."""
     lines = []
-    current = []
-    for word in text.split(" "):
-        trial = current + [word]
-        if not current or font.text_width(" ".join(trial)) <= max_width:
-            current = trial
-        else:
-            lines.append(" ".join(current))
-            current = [word]
-    if current:
+    for paragraph in text.strip("\n").split("\n"):
+        current = []
+        for word in paragraph.split(" "):
+            if not word:
+                continue
+            trial = current + [word]
+            if not current or font.text_width(" ".join(trial)) <= max_width:
+                current = trial
+            else:
+                lines.append(" ".join(current))
+                current = [word]
         lines.append(" ".join(current))
     return lines
