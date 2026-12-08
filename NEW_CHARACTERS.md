@@ -3,6 +3,11 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December7 Jet-physics checkpoint: all four native Man ground/Jump-air
+completion and state-replacement cases pass on751fe453. Actual thrust, source35
+coast, finite SpecialFall and body/callback cleanup are qualified; landing/feel
+and damage interruption remain separate. See [native Jet physics](docs/bomberman-native-Jet-physics-20261207.md).
+
 December7 release-event checkpoint: genuine ground-place and native
 KneeBend-to-Jump air-throw/air-place all pass; source clocks8/9, one native
 birth and live source-relative vectors are checked. Native Jet physics and
