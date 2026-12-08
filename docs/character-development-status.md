@@ -10,15 +10,15 @@ checks and animation previews remain separate from user gameplay acceptance.
 | NFL Blitz | Polish pass | Costume cycling, animation feel and live gameplay acceptance. |
 | Boris | Polish pass | Awkward A attacks and movement feel; kick alternatives remain studies. |
 | Gengar | Polish pass | Verify Lick/fluidity corrections; punch direction remains exploratory. |
-| Scorpion | Advanced features, blocked by defects | Appearance defects remain open; corrected spear passes native damage/pull controls, full qualification pending. |
+| Scorpion | Advanced features, blocked by defects | Missing legs/head remain unresolved. Four initialized native draw captures submit all parts; exact HUD/model and material audits narrow the investigation. Corrected spear passes native damage/pull controls; full qualification pending. |
 | Sub-Zero | Advanced features, blocked by defects | Missing legs/head; stiff run; unfinished entrance integration. |
 | Dr. Mundo | Advanced features toward polish | Entrance, acting, anatomy and throw/transition refinement. |
-| Dennis Rodman | Advanced features | New source33 crouch/low-hand acting passes full840, complete previews, fresh native entry40 and smoke243. Full1690 and public75 integration are next. Anatomy and Hangtime likeness still need review. |
+| Dennis Rodman | Advanced features | Source33 crouch/low-hand acting passes full840 and previews. New floor/edge fixture passes focused40 and fresh entry40; fresh smoke243/full1690, public75 and compiled23-File integration remain. Anatomy and Hangtime likeness need review. |
 | Zangief | Advanced features | Integrate newer punches/locomotion; expand remaining heavyweight kit. |
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Polish pass | Source53, five suits, original Hero Jet, round blast, authentic explosion and Hero hurt0 audio installed. Canonical275/232 reproduces twice plus canonical public repeat; owned-schema ROM751ea04c/ID4D exactly matches its qualified private trial and symbols. Native neutral spacing, incoming capture/hold/release, both throws, constructor-boundary stock/rebirth and three post-rebirth bomb lifetimes pass. Stationary grab controls and remaining COMPAT visual review continue. Audible mix, GPU appearance and manual gameplay acceptance remain open. |
+| Bomberman | Polish pass | Source53, five suits, original Hero Jet, round blast and authentic explosion/hurt audio installed; canonical275/232 reproduces. Native bomb/Jet/throws/rebirth controls pass. Eight COMPAT motions reviewed. Stationary R30 grab misses; private R110 passes four native controls but is unselected due large capture snap. Grab acting/reach is next. Audible mix, GPU appearance and gameplay acceptance remain open. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
@@ -37,7 +37,7 @@ has started; they should not be labeled unstarted, nor called playable yet.
 
 The user explicitly resumed the rolling queue on December6. The initial workers investigated Scorpion and Sub-Zero structural appearance.
 Workers now provide disjoint Bomberman native-boundary and export/visual reviews.
-Root alone performs workspace I/O and serial heavy jobs to avoid routing contention. The coordinator owns the handed-off character
+Root performs shared edits, commits and serial heavy jobs; workers use bounded light reads/writes in disjoint new files to reduce routing contention. The coordinator owns the handed-off character
 sets, shared support, heavy execution, matched-package review and commits.
 Completed slots refill from existing priorities and unfinished character passes.
 Tentative Boris/Gengar moves stay tentative rather than silently replacing

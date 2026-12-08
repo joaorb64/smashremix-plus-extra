@@ -114,3 +114,23 @@ private276/helper bytes preserved. No public dispatch or canonical change.
 Evidence: grab-envelope110-native-controls-20261208-v3,
 grab-envelope110-four-controls-root-review-20261208-v1 and
 grab-envelope-contact-analysis-20261208-v1, under artifacts/bomberman.
+
+## Exact read-only source pose inspection
+
+The saved53 scene was opened without saving/rendering/exporting and evaluated
+at45 unique poses: Idle0, Grab0..28 plus7.75/8.25, and Pull0..12. Existing
+GameSpace conversion agrees at integer frames; fractions refuse nonuniform
+scale requiring an undeclared rewrite. All53 Action records, assets, complete
+private276 inputs, actual reference and helpers remain RAW exact.
+
+V1 stopped before scene open because Blender lacked the existing YAML import.
+V2 appends the locked venv dependency path while retaining Blender numpy first;
+no installation, frozen V1 edit, argv/global replacement or guard removal. The
+actual V2 inspection passes63.7s. Native common roots, all25 body joints, rest
+matrices, hand-local glove bounds and feet are retained for the acting study.
+It does not qualify native contact, selected pose changes or GPU appearance.
+
+The189MB raw Action/asset report is preserved locally with SHA d5d08844.
+A single leased8.4s compaction produces5.46MB compact.json (b946464b) under
+grab-source-reach-compact-20261208-v1, omitting only full Action/asset records
+and preserving53 record digests. This keeps worker reads bounded.

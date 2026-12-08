@@ -1,4 +1,6 @@
 
+2026-12-08 UTC: Bom actual readonlysource53 inspectionPASS45poses/63.7s, all53Actions/assets/private276/reference/helpers unchanged. Lockeddependencybootstrap only; failedmissingyamlV1 preserved. Raw189MB report retained; leased8.4s compaction5.46MB b946464b forworkerreachanalysis. Worker1 prepares appendedSubZeroRUN_ACTING_V1 preservingoriginal59/lowerbody/timing; source/R30 andcanonical95 unchanged.
+
 2026-12-08 UTC: Bom R110private3914 four freshV3 native controls complete722s: stationaryDK/Bom capture-hold-abort pass, far/behind reject15rectangles each/45updates. Rootreadability review184.467snap vsMario70.100 declineswider-onlyadoption. Canonical275R30 unchanged; V14disabledNone with21pure/realdisabledCLIcheckspass. Worker rolls sourceacting/reach, otherworker SubZeroRUN. No gameplay/GPU acceptance.
 
 2026-12-08 UTC: Scorpion V7 native video/light captures complete4x741tris; exact real HUD processing reconstructs compiled model, specific foot VTX relocation link preserves176vertexbytes, all196 texture loads nonalias HUD edits. Material/nominal UV audit does not prove pixels or fix missinglegs/head. Source181 unchanged. Worker rolls to SubZero stiffRUN; Bomworker investigates R110 snap184.467 vsMario70.100, source/R30 unchanged, two positives+farnegative done; behind stillrunning.
