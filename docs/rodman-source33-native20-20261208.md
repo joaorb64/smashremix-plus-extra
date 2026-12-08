@@ -77,3 +77,19 @@ The older smoke243 and partial1674 rows do not qualify the new closure. A fresh
 smoke243 and complete1690 remain required before public pins/export/adoption.
 Canonical63 and all pending public pins remain unchanged. Historical names in
 the copied fixture retain lineage; the actual data authority is source33/f0a55b59.
+
+## Fresh smoke on the corrected closure
+
+The new same-floor closure completes a fresh243-row smoke in542.4s. It
+contains236 actual constructor/input/body/end/Wait rows and7 source-hand/Size/
+own11 contact rows. All35 frozen helper hashes and canonical63 files remain
+exact. The receipt is native-floor-smoke243-v1/native-crouch75.json,
+SHA ebd9aa353952aa750a36bfd397d57a907ecb29492653ab0fb5d39fd0d9065f1e;
+root review is source33-floor-smoke243-root-review-20261208-v1/review.json.
+The fresh entry witness remains44e24f87 and source exportf0a55b59.
+
+This replaces no historical receipt and contributes no full1690 credit. The
+full run must consume this actual smoke plus identical source/helper/readset
+before public pins can be set. New compiled23 Files/75 package, animation
+heap, boot, appearance and gameplay remain open. Short Bomberman/SubZero
+source jobs take the next shared-resource windows before that long run.
