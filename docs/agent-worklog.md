@@ -1,3 +1,14 @@
+## Bomberman native grab control and compatibility review
+
+Native original-Mario stationary DK succeeds9frames; Bomstationary fails45
+updates/15queries, Bomincoming succeeds21. No forced-radius source change.
+PrivateR1103914000b changesoneROMbyte/all5657Files+symbols exact; freshnative
+heap13776passes. Four native range/hold/release controls/publicadoption pending;
+canonicalR30/275 unchanged. EightCOMPAT previews complete856frames,32normal
+GIFs and41fixedworldTechside1024frames; fullgeometryreviewfindsnomissingparts
+inobservedviews, no nativephysics/GPU acceptance. Bothworkersremainrolling.
+See docs/bomberman-compatibility-motion-review-20261208.md and updatedgrabreport.
+
 ## Bomberman owned Hero hurt adoption / rolling queue
 
 Canonical275/232 installed after two fresh V13 full-source repeats and fresh

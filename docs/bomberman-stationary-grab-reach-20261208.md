@@ -43,3 +43,41 @@ The initial packed-pose readback sampled inactive GRAB505c027e. The new
 `stationary-grab-active-binding-review-20261208-v1/active-binding.json` corrects
 that source identity against the actual compiled binding/payload. The native
 query operands and32-result host analysis are unchanged.
+
+## Fresh original-Mario opportunity control
+
+Three fresh native contexts on unchanged751ea04c complete445.8s. With stage6,
+constructor X offset32 and64 natural settling updates, Bomberman fails the
+stationary DK opportunity after45 updates/15 rejected geometry queries.
+Original Mario succeeds, reaches paired A8 and completes three held updates
+within9 recorded frames. Bomberman also succeeds against the predeclared
+incoming DK trajectory within21 recorded frames. Adapter observations keep
+BOM resource preflight ID77 distinct from original Mario actor kind0.
+The negative remains a completed negative opportunity, never fighter readiness.
+
+Mario's success is not caused by closer roots: actual neutral separations are
+288.5 for Mario and248 for Bomberman. Mario uses a145-unit catch radius and a
+point about218 units forward/235 high; Bomberman's measured glove radius30
+uses about70 forward/125 high. This does not isolate one causal variable.
+
+The saved native Float32 rectangle operands support a bounded host study:
+a frozen point shift of35 forward/60 upward reaches DK part6 at clock10 with
+R30. It is not an authored path or a new native collision. Actual packed arm
+links10->11->12 measure29.75+35.7486; adding model-space65 upward/40 forward at
+clock8 would require111.74 units from a fixed shoulder versus65.50 available.
+That particular target cannot be called a modest supported arm refinement.
+No source joints/root/physics were moved to force the result.
+
+A separate private gameplay-envelope hypothesis now uses R110 while preserving
+the cosmetic glove R30, all53 Actions/196 packets, anchor, window8..11 exclusive,
+push width72 and native capture logic. Its compiled3914000b ROM differs from
+qualified751ea04c at exactly one resident catch-radius byte. All5657 packed
+Files and symbols are identical. A fresh native size/allocation scan again
+gives13776 bytes for motion/menu. This is a private study, not a public-source
+export or selected canonical tuning. Fresh stationary DK/same-kind positives,
+far/behind negatives, native rejection-branch review and contact readability
+remain required. Canonical Bomberman retains R30.
+
+Evidence: artifacts/bomberman/native-grab-owner-controls-20261208-v1,
+stationary-grab-original-owner-comparison-20261208-v1, and
+grab-envelope110-trial-20261208-v1.
