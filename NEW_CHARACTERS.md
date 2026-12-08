@@ -1,5 +1,12 @@
 # New character list
 
+December8: canonical Bomberman now owns Hero hurt0 in275 physical/232 managed
+inputs. Two fresh exports, exact qualified ROM/symbol parity and a protected
+five-path adoption with canonical public repeat pass. Source53/model/all196
+packets and explosion/Jet/suits remain exact. Still Polish pass; native grab
+controls and compatibility appearance review continue, with manual audio/feel
+acceptance open. See [owned hurt adoption](docs/bomberman-owned-Hero-hurt-20261208.md).
+
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 

@@ -1,3 +1,16 @@
+## Bomberman owned Hero hurt adoption / rolling queue
+
+Canonical275/232 installed after two fresh V13 full-source repeats and fresh
+scoped ROM751ea04c/symbol88aa0dfa exact qualified-private parity (ID4D). Five
+paths only; old272 backup/readback and canonical public third repeat pass.
+Source53/model/all196 packets/Jet/suits/fireball preserved. Preflight records
+30 unused fake-user donor images; referenced FILE art packed, external path
+availability independence unqualified. Manual audible/GPU/gameplay still open.
+Native original-Mario/stationary grab controls running; COMPAT8 previews next.
+Rodman fresh full stopped1674 due wrong floor/edge fixture boundary; no full
+credit or package change, corrected named successor and complete rerun pending.
+See docs/bomberman-owned-Hero-hurt-20261208.md.
+
 ## 2026-12-08 - active Bom grab identity correction
 
 CompiledA6/motion146 selectsGRAB_NATIVE_V1/File5623/flags10000001/payload8f268702,

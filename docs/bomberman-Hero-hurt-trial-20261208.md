@@ -73,3 +73,8 @@ errors or skips. Existing test bodies are unchanged; a named setup adapter reads
 the actual nested dual-role receipt rather than fabricating an old flat receipt.
 Root qualification is saved as capture/root-hurt-qualification-v1.json. The
 public export/install transition and manual audio mix remain pending.
+
+The later owned-source V2/V13 adoption is complete: canonical275/232, exact
+qualified ROM/symbol parity and public canonical repeat pass. See
+[the adoption checkpoint](bomberman-owned-Hero-hurt-20261208.md). Earlier
+private-stage statements above describe the trial before adoption.

@@ -4,6 +4,8 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import subprocess
+from datetime import datetime, timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from scripts.bomberman.export_v5 import *
 from scripts.bomberman import export_v5 as _producer
@@ -19,6 +21,45 @@ def main():
     scene=hashlib.sha256((source/'bomberman.blend').read_bytes()).hexdigest()
     manifest_path=source/'source-manifest.json'
     manifest=json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
+    if 'owned_hurt_audio' in manifest:
+        # This named source has an authenticated full predecessor. Do not pass
+        # its hurt overlay to the older explosion/physics whole-source guards.
+        from scripts.bomberman import hurt_audio_contract_v2 as hurt
+        from scripts.bomberman import export_v13
+        if manifest['owned_hurt_audio'].get('schema') != hurt.SCHEMA:
+            raise ValueError('Unknown owned hurt source; private V1 trials are not public sources')
+        parser=argparse.ArgumentParser(description='Matched owned Hero hurt source export')
+        parser.add_argument('--source-package',type=Path,default=PACKAGE)
+        parser.add_argument('--output',type=Path)
+        parser.add_argument('--bomb-profile',choices=('hero',),default='hero')
+        owned_args=parser.parse_args()
+        checked=hurt.guard_v2(source)
+        out=(owned_args.output.resolve() if owned_args.output else
+             Path(__file__).resolve().parents[2]/'artifacts/bomberman/hurt-public-exports'/
+             datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f'))
+        decision=dict(source_package=str(source),scene_sha256=scene,
+            producer=export_v13.__name__,producer_sha256=hashlib.sha256(Path(export_v13.__file__).read_bytes()).hexdigest(),
+            owned_hurt_source_contract=manifest['owned_hurt_audio'],
+            full_source_files=len(checked.source_files),default_operation='fresh uninstalled export')
+        print(json.dumps(dict(public_producer_selection=decision)),flush=True)
+        argv=[sys.executable,'-B',str(Path(export_v13.__file__).resolve()),
+              '--source-package',str(source),'--output',str(out)]
+        completed=subprocess.run(argv,check=True)
+        decision.update(actual_child_argv=argv,actual_child_exit_code=completed.returncode)
+        receipt=out/'export.json'
+        execution=json.loads(receipt.read_bytes())
+        stage=Path(execution['stage'])
+        if (not execution['passed'] or execution['installed'] or
+                hurt.guard_v2(stage).source_files != checked.source_files or
+                hurt.guard_v2(source).source_files != checked.source_files):
+            raise ValueError('Actual public owned hurt export differs from its selected source')
+        execution['public_producer_selection']=decision
+        execution['files']=len(json.loads((stage/'source-manifest.json').read_bytes())['files'])
+        receipt.write_text(json.dumps(execution,indent=2)+'\n',encoding='utf-8')
+        if owned_args.output is None:
+            latest=Path(__file__).resolve().parents[2]/'artifacts/bomberman/latest-export.json'
+            latest.write_bytes(receipt.read_bytes())
+        return 0
     profile=manifest.get('bomb',{}).get('owned_Hero_fireball',{}).get('schema')
     r6='bomberman-owned-Hero-round-fireball-resource-v6'
     r7='bomberman-owned-Hero-round-fireball-resource-v7'
