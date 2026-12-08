@@ -1932,3 +1932,11 @@ scripts/subzero/stage_entry_low_ready_public_v1.py -text
 scripts/subzero/export_entry_low_ready_public_v1.py -text
 scripts/subzero/compile_entry_low_ready_public_v1.py -text
 scripts/subzero/install_entry_low_ready_public_v1.py -text
+
+# Frozen Bomberman private capture-alignment candidate and native controls.
+scripts/bomberman/audit_capture_wait_alignment_abi_v1.py -text
+scripts/bomberman/capture_alignment_source_v1.py -text
+scripts/bomberman/compile_capture_alignment_trial_v1.py -text
+scripts/bomberman/capture_alignment_compiled_subject_v1.py -text
+scripts/bomberman/probe_capture_alignment_control_v1.py -text
+scripts/bomberman/runtime/capture_wait_alignment_v1.asm -text
