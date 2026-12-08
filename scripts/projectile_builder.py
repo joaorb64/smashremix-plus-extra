@@ -596,7 +596,9 @@ def build_gfx(spec):
         if native_field_addrs is not None and len(native_field_addrs) == n_frames:
             field_addrs, old_targets, spacing = find_sprite_array(bytes(data), table_offset, n_frames)
 
+    resized = False  # frames relocated to fresh room at the end of the file (any size fits)
     if field_addrs is None:
+            resized = True
             # Template's native frame count doesn't match -- actually resize
             # the sprite array + animation script rather than giving up.
             current_prefix = resolve_hitbox_pointer_prefix(spec)
@@ -672,8 +674,11 @@ def build_gfx(spec):
     # --- Pack each frame tightly, no padding (see patch_block_load below for why
     # this is safe: LOADBLOCK/SETTILE's row-stride fields get updated to match) ---
     template_dim = int((spacing * 2) ** 0.5)  # CI4: 2 px/byte
-    if w > template_dim or h > template_dim:
-        sys.exit(f"ERROR: frames are {w}x{h}, template slots only fit {template_dim}x{template_dim}")
+    if w * h // 2 > 2048:
+        sys.exit(f"ERROR: frames are {w}x{h}: a CI4 texture can use at most 2KB of TMEM (e.g. 64x64)")
+    if (w > template_dim or h > template_dim) and not resized:
+        sys.exit(f"ERROR: frames are {w}x{h}, template slots only fit {template_dim}x{template_dim} "
+                 f"(bigger frames need a frame-count change, or delete the output gfx.bin to rebuild it)")
     row_bytes = w // 2  # CI4: 2px/byte
     frame_size = row_bytes * h
     base_off = old_targets[0]

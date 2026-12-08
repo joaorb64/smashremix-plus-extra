@@ -271,6 +271,54 @@ def joint_map():
     return out
 
 
+REST_TOL = 0.01        # game units: a bone head further than this from its joint's export position moved
+
+
+def rest_heads():
+    """Fighters: the rest pose edited in Blender (Edit Mode: bone heads moved). When any export joint's
+    bone head is no longer at the joint's rest position -> {DObjDesc index (str): [x, y, z]} every
+    export joint's bone head in the game's space (glTF Y up); import_fighter.py sets the joints'
+    rest translations from them (rotations / scales stay the game's). None when nothing moved."""
+    from mathutils import Matrix
+    gl_path = os.path.join(export_dir, 'model.gltf')
+    if _FIGHTER_ARM is None or not os.path.exists(gl_path):
+        return None
+    nodes = json.load(open(gl_path))['nodes']
+    parent = {c: i for i, n in enumerate(nodes) for c in n.get('children', [])}
+    by_name = {n.get('name'): i for i, n in enumerate(nodes)}
+    from mathutils import Quaternion, Vector       # (the node maths of blend_gamespace._GameSpace)
+
+    def local(n):
+        t = n.get('translation', [0, 0, 0])
+        q = n.get('rotation', [0, 0, 0, 1])
+        sc = n.get('scale', [1, 1, 1])
+        return Matrix.Translation(t) @ Quaternion((q[3], q[0], q[1], q[2])).to_matrix().to_4x4() @ \
+            Matrix.Diagonal((*sc, 1.0))
+    world = {}
+
+    def node_world(i):
+        if i not in world:
+            world[i] = (node_world(parent[i]) @ local(nodes[i])) if i in parent else local(nodes[i])
+        return world[i]
+    A = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))     # glTF (Y up) -> Blender
+    Ai = A.inverted()
+    out, moved = {}, []
+    for b in _FIGHTER_ARM.data.bones:
+        m = re.match(r'joint_(\d+)$', b.name)
+        if not m or b.name not in by_name:
+            continue
+        game = Ai @ Vector((*b.head_local, 1.0))
+        was = node_world(by_name[b.name]).translation
+        out[str(int(m.group(1)))] = [float(game.x), float(game.y), float(game.z)]
+        if (game.xyz - was).length > REST_TOL:
+            moved.append(b.name)
+    if not moved:
+        return None
+    print(f'fighter rest pose edited: {len(moved)} joint(s) moved: ' + ', '.join(moved[:8])
+          + (' ...' if len(moved) > 8 else ''))
+    return out
+
+
 def fighter_joints():
     """Fighters: the export's joints that have no bone anymore (removed) -> dict(removed=[DObjDesc
     indices]); import_fighter.py renumbers everything indexed by joint (jointmap.py)."""
@@ -282,6 +330,9 @@ def fighter_joints():
     if gone:
         print('fighter joints removed: ' + ', '.join(f'joint_{i:02d}' for i in gone))
     info = dict(removed=gone)
+    heads = rest_heads()
+    if heads:
+        info['rest_heads'] = heads
     fj = _FIGHTER_JOINTS or {}
     # every joint's parent now (export / temporary numbers; None: not under a joint) against the export's
     parents = {}

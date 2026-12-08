@@ -247,9 +247,13 @@ class Materials:
 
 # ---------------------------------------------------------------- model
 def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=None, mobj_order=None, slots=None,
-                 epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None):
+                 epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None,
+                 vtx_limit=32, free_at=None):
     """Display lists per joint; triangles joining two joints are drawn in the
     later joint with the earlier joint's cached vertices (reserved cache slots).
+    vtx_limit: cache slots a DL may load (below it); free_at: {joint: that limit} filled in
+    for each joint drawn (a model part replacing the joint's DL must stay under it: the
+    slots above hold vertices joints drawn later still use).
     mobj_order: {joint: [material names]}: the original MObj list order (kept: texture
     parts and code address MObjs by index); None = a slot with no material."""
     Winv = [np.linalg.inv(W) for W in joints_W]
@@ -367,7 +371,7 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
         return setup
 
     def free_below():
-        return min([min(exports[c].values()) for c in waiting] + [32])
+        return min([min(exports[c].values()) for c in waiting] + [vtx_limit])
     for j in sorted(per_joint):
         pj = per_joint[j]
         if keep_order:
@@ -431,6 +435,8 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             GW.emit_tris(dw, {m: cross[m] for m in order(cross)}, setup_fn(mi), free_below())
             waiting.discard(j)
             GW.emit_tris(dw, {m: pj['own'][m] for m in order(pj['own'])}, setup_fn(mi), free_below())
+        if free_at is not None:
+            free_at[j] = free_below()
         # keep the verts later joints' cross triangles need
         for later in sorted(per_joint):
             if later <= j:
@@ -444,6 +450,8 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                 dw.vtx([dw.wedges[w] for w in need], v0)
                 exports.setdefault(later, {}).update({w: v0 + i for i, w in enumerate(need)})
                 waiting.add(later)
+        if free_at is not None:
+            free_at[('after', j)] = free_below()
         if dw.alpha_compare:                     # not reset by the game's render mode
             dw.raw(GW.g(0xE7000000) + b''.join(GW.g(*c) for c in MAT.ALPHA_COMPARE_OFF))
         # texture filter (point / average materials): the game never sets it back, so whatever
@@ -485,6 +493,41 @@ def prologue_of(f, dl):
         out += d[o:o + 8]
         o += 8
     return out
+
+
+def apply_rest_heads(f, work_dir):
+    """The rest pose edited in Blender (blend_to_gltf.rest_heads: every joint's bone head, game space)
+    -> the joints' rest translations (Joint.t, Joint.world; hi and lo) moved in place, so everything
+    built from them (meshes, DObjDesc arrays, hurtboxes, skeleton) uses the new rest pose. Rotations
+    and scales stay the game's. -> the moved DObjDesc indices (empty: nothing edited)."""
+    try:
+        fj = json.load(open(os.path.join(work_dir, 'costumes.json'))).get('fighter_joints') or {}
+    except (OSError, ValueError):
+        return set()
+    heads = {int(k): np.array(v, dtype=float) for k, v in (fj.get('rest_heads') or {}).items()}
+    if not heads:
+        return set()
+    if fj.get('order') or fj.get('removed'):
+        raise SystemExit('rest pose: moving joints and adding / removing / reparenting joints in the same '
+                         'import is not supported: import one change first, export again, then the other')
+    moved = set()
+    for detail, d in f.details.items():
+        js = d.get('joints') or []
+        for j in js:                              # (DObjDesc order: parents first)
+            P = js[j.parent].world if j.parent is not None else np.eye(4)
+            if j.index in heads:
+                t = (np.linalg.inv(P) @ np.append(heads[j.index], 1.0))[:3]
+                if np.abs(t - j.t).max() > 1e-3:
+                    moved.add(j.index)
+                    j.t = np.array([float(np.float32(x)) for x in t])
+            M = np.eye(4)
+            M[:3, :3] = MF.rot_zyx(*j.r) * j.s
+            M[:3, 3] = j.t
+            j.world = P @ M
+    if moved:
+        print(f'  rest pose: {len(moved)} joint(s) moved: '
+              + ', '.join(f'joint_{x:02d}' for x in sorted(moved)))
+    return moved
 
 
 def main(argv=None):
@@ -566,6 +609,7 @@ def main(argv=None):
             print(f'  note: no stock_icon_{missing[0]}.png' + (f' ... ({len(missing)})' if len(missing) > 1 else '')
                   + ': the build uses the stock icon from the files for those costumes')
     textures.cloak_safe = not a.keep_render_modes
+    rest_moved = apply_rest_heads(f, a.work_dir)
     joints = f.details['hi']['joints']
     W = [j.world for j in joints]
     # the model's DL setup: from the first display list that has one (some joints have an
@@ -653,6 +697,17 @@ def main(argv=None):
         for fld_, data_ in ja_plan.new.items():              # joint attribute tables moved / added
             retarget[fld_] = blob.add(data_, 4)
         body_mats = {}                                       # detail -> {joint: MObj list order}
+        body_free = {}                                       # detail -> {joint: cache slots free when it's drawn}
+
+        def part_vtx_limit(detail, joint):
+            """Cache slots a model part on this joint may load: the body's DLs keep vertices in the
+            upper slots for joints drawn later (cross-joint triangles); a part replacing the joint's
+            DL must not overwrite them (they would draw stretched to the part's vertices)."""
+            fa = body_free.get(detail, {})
+            if joint in fa:
+                return fa[joint]
+            before = [k for k in fa if isinstance(k, tuple) and k[1] < joint]
+            return fa[max(before, key=lambda k: k[1])] if before else 32
 
         # ---- materials: MObjSub (original, or a template) + image / palette lists + costume scripts
         template_ms = None
@@ -748,13 +803,16 @@ def main(argv=None):
                 continue
             objs = load_gltf(path)
             order = {int(j): v for j, v in (textures.manifest.get('mobj_order') or {}).get(detail, {}).items()}
+            free_at = body_free.setdefault(detail, {})
             dls, mats = build_joints(objs, W_ext or [j.world for j in d['joints']], textures, blob, prologue,
-                                     store, mobj_order=order)
+                                     store, mobj_order=order, free_at=free_at)
             p_ms, p_an = lists_for(mats, len(d['joints']))
             body_mats[detail] = mats
             arr = bytearray(f.char[d['dobjdesc']:d['dobjdesc'] + MF.DOBJDESC_SIZE * len(d['joints']) + 4])
             for j in range(len(d['joints'])):
                 struct.pack_into('>I', arr, MF.DOBJDESC_SIZE * j + 4, 0)
+                if rest_moved:                    # the rest pose edited in Blender (apply_rest_heads)
+                    struct.pack_into('>3f', arr, MF.DOBJDESC_SIZE * j + 8, *d['joints'][j].t)
             if jm:                                # the new order: removed entries out, added ones in
                 def entry(x, k):
                     if x < len(d['joints']):
@@ -797,7 +855,8 @@ def main(argv=None):
                 part_info = next((p for p in textures.manifest.get('model_parts', [])
                                   if p['joint'] == joint and p['variant'] == v0 and p['detail'] == detail), {})
                 dls, mats = build_joints([o], W_ext or W, textures, blob, prologue, store, only_joint=joint,
-                                         mobj_order={joint: part_info.get('mobj_order') or []})
+                                         mobj_order={joint: part_info.get('mobj_order') or []},
+                                         vtx_limit=part_vtx_limit(detail, joint))
                 lst = blob.add(b'\0' * (4 * (len(mats[joint]) + 1)), 4)
                 an = blob.add(b'\0' * (4 * len(mats[joint])), 4)
                 for i, n in enumerate(mats[joint]):
@@ -874,7 +933,8 @@ def main(argv=None):
                 body = body_mats.get('hi', {}).get(joint, [])
                 info = next((x for x in textures.manifest.get('skeletons', []) if x['object'] == o['name']), {})
                 dls, mats = build_joints([o], W, textures, blob, prologue, store, only_joint=joint,
-                                         mobj_order={joint: body}, slots=info.get('mobj_slots'))
+                                         mobj_order={joint: body}, slots=info.get('mobj_slots'),
+                                         vtx_limit=part_vtx_limit('hi', joint))
                 extra = [n for n in mats[joint] if n not in body]
                 if extra:
                     raise SystemExit(f"{o['name']}: materials {extra} come from MObjs, but the skeleton can only "
@@ -1031,7 +1091,8 @@ def main(argv=None):
         print('  note: ' + note)
     out = a.out or a.char_dir
     os.makedirs(out, exist_ok=True)
-    shield = apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=jm if jm else None)
+    shield = apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=jm if jm else None,
+                               rest_moved=rest_moved)
     open(os.path.join(out, 'character.bin'), 'wb').write(newc)
     open(os.path.join(out, 'main.bin'), 'wb').write(main)
     if char_ext:   # the external chain is gone (its data copied in): no external head, no reqlist
@@ -1101,7 +1162,7 @@ def main(argv=None):
 
 
 
-def apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=None):
+def apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=None, rest_moved=()):
     """The .blend's shield pose (blend_to_gltf.shield_pose) -> a new shield_pose.bin
     (shieldpose.build_file) when it changed: main.bin's 0x2D8..0x2F8 pointers (in place) point
     into it, their main_reqlist.txt lines become ${SHIELD_POSE} (the build's ID for the
@@ -1142,6 +1203,12 @@ def apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=None):
         print('  shield pose: no file to start from (config.yaml shield_pose / the original ROM): not written')
         return None
     sp = SP.load(f, *old[:2])
+    if rest_moved and blend.get('turn') and blend.get('edited') is not None:
+        # the rest pose edited: the moved joints' shield pose (Blender's, sampled on the new rest) is written
+        ed = {tuple(e) for e in blend['edited']}
+        add = [[tag, f'joint_{x:02d}'] for x in sorted(rest_moved) for tag in ('turn', 'neutral')
+               if (tag, f'joint_{x:02d}') not in ed and f'joint_{x:02d}' in blend.get(tag, {})]
+        blend = dict(blend, edited=list(blend['edited']) + add)
     if jm is not None and jm.moved:
         # moved joints: their shield pose relative to the new parent (unless edited in Blender: then
         # Blender's, already relative to it)
