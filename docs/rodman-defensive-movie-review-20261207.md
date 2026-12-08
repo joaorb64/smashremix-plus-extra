@@ -32,9 +32,9 @@ overfolds, with elbows below wrists and forearms pointing up. Its saved scene,
 four packets, source/packed contacts and independent numeric results remain
 immutable under `artifacts/rodman/defensive-crouch-source33-v3`.
 
-One intermediate V4 study is prepared with pole1*outward+.20*forward−.45*up,
+One intermediate V4 study is prepared with pole1*outward+.20*forwardâˆ’.45*up,
 using a separate helper and source directory. Its nominal projected up
-component is about−.23, compared with about−.925 for V3. This is a geometric
+component is aboutâˆ’.23, compared with aboutâˆ’.925 for V3. This is a geometric
 hypothesis, not visual acceptance. The actual saved shoulder/elbow/wrist
 positions, original bounds and complete previews must decide it. DownTilt's
 body-drive concern remains separate. Native binding/full1690, matched75
@@ -43,7 +43,25 @@ installation/public qualification, GPU and user likeness/feel are still held.
 The V4 author/prefix/full840/contact80/selected saved-endpoint witness now pass
 in189.4s. Once-carried reconstructed elbows agree within1.3e-7m; V3/V4
 shoulders are exact and wrists differ by at most1.07e-7m. Actual full-guard
-elbow-from-wrist height changes from−.07435m to+.09055m, while lateral
+elbow-from-wrist height changes fromâˆ’.07435m to+.09055m, while lateral
 excursion changes.11268m to.31034m. The V4 preview remains laterally flared.
 A single normalized geodesic midpoint of the two measured endpoint poles
 is under test in a separate V5 study. No source study is installed.
+
+V5 now passes fresh source/prefix/full840,80 contact renders and saved endpoint
+checks in190.6s, followed by852 RAW frames and16 verified source/packed movies
+in413.4s. Root inspected all12 decoded Down/Up/DownTilt front/side boards.
+The geodesic midpoint improves the final guard: elbow-from-wrist height is
+−.01572m, but Down/Up mid-transition elbows still flare outward/up before the
+plane turns down. This complete-movie hold is preserved at
+`defensive-crouch-source33-v5/full-movies-v1/root-transition-acting-hold-v1.json`.
+DownTilt is a low-hand swat; its body-drive concern is being reassessed against
+that role rather than automatically converting it into a heavy torso attack.
+
+An isolated V6 phase lead applies one smoothstep to min(1,w/.35), changing only
+pole timing. Endpoint, wrist targets, body weights, clocks and original limits
+remain fixed. Fresh author/prefix/full840/contact80/32 selected endpoint rows
+pass in191.6s. Source and packet full movies are running separately. Selected
+midpoint measurements improve modestly; this is not visual approval. Canonical
+photographic63 remains untouched. The V3/V4/V5/V6 saved scenes and failures/holds
+remain independent evidence. Native binding and public75 adoption remain held.

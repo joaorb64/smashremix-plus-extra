@@ -1,3 +1,16 @@
+## 2026-12-07 — rolling queue: Hero audio graph and Rodman transition review
+
+Root remains sole I/O/heavy/commit owner; two existing workers analyze disjoint
+Bomberman/Rodman tasks without routing discovery. No emulator/shared-hardening
+mutation. Bom installed272/229/scoped91862468/manualv10 unchanged: all129 owned
+Hero source sound graphs and real native alLoadParam lengths/book/6loop copies
+pass. No source voice assignment yet. See bomberman-Hero-source-sound-qualification-20261207.md.
+Rodman V5 complete852/16 movies expose mid-transition elbow flap despite840
+numeric pass; V6 pole-only phase lead freshly passes840/contact80/endpoints32,
+full movies running. Canonical63 uninstalled. Original bounds/solvers retained.
+See rodman-defensive-movie-review-20261207.md. Pipeline continues; free slots
+refilled, one shared heavy lease, no routing timeout in this continuation.
+
 December7 2026 - Bommatching91862468 post-rebirth cap/lifetime PASS595.2s/fixture590.74s: genuinefreshKO159prefix saved+SHA; threeactualnewfactorybirths atnativeepoch3, fourthrefusalbeforefactory/malloc/fullITmutation. PerItem180fuse+18blast, all594actualreturnsclosed; finalreturn1at8016F598 beforecommittednativepoolpush8016DFF0/SWAC440000. All3unlinkat197, original16slotSET restored andpushlinkrelationshipaudited,8cleansuffix. IndependentauditPASS. No surviving-oldstock/selfhit/allallocators/GPUclaim; noROMchange. VoiceattrsremainexplicitNONE, authenticHerovoicegraph129inventoryqueued12724; no guessedcues/rates. RodmanV4source+strict840+80contacts+once-plane/targetwitnessPASS189.4s butlateralflareheld (Efromwrist+.0905 versusV3overfold-.0744; wristdiff1e-7m); singlederivednormalizedpolemidpointV5 sourcejob9948 nowprefixpass/full840running, canonical63protected. RootsoleI/O,2analysisworkers,onelease,pipelineactive. See docs/bomberman-post-rebirth-bombs-20261207.md.
 
 December7 2026 - RodmanV2neck-local full852RAW/16GIFmovies PASS407.4s, but actualsource/packedDTiltboards andcrouch8/side10 HOLDhighwingedelbows/weakbodydrive. IsolatedV3lowerpole sourceauthor+20prefix+840/9240hurt/6720shoulder/16hand/9joins+80contacts PASS186.4s; root3imageviewHOLDSoverfoldedguard(elbowsbelowwrists). Same29/current63/model/skin/timing/wristtargets/solver/numericbounds preserved. V4singleintermediatepole1out+.20forward-.45up/newhelper/source queued8480; no visual/native/installacceptance. Bompostrebirthv1 stoppedbeforebirth missingfactoryobserver(hostfixture), failedlogpreserved; repairedactualfactorydispatch/returnv2 wrapper2520running matchingKO thenpostcap thennativefullfuse/blast/free/unlink+8suffix, no productchange. RootsoleI/O,twoanalysisworkers,onelease,pipelineactive. See docs/rodman-defensive-movie-review-20261207.md.
