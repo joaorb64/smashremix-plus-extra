@@ -1973,3 +1973,18 @@ scripts/subzero/author_run_cubic_compact_source63_v1.py -text
 # Frozen SubZero complete paired native16 cubic preview and media encoder.
 scripts/subzero/preview_run_cubic_compact_source63_v1.py -text
 scripts/subzero/encode_run_cubic_compact_source63_v1.py -text
+
+# Frozen Bomberman actual56 matched producers, nested-palette negative and root-scene successor.
+scripts/bomberman/captured_tuck_source_contract_v1.py -text
+scripts/bomberman/captured_tuck_matched_contract_v1.py -text
+scripts/bomberman/extract_captured_source56_v1.py -text
+scripts/bomberman/extract_captured_source56_normals_v1.py -text
+scripts/bomberman/moves_captured_tuck_v1.py -text
+scripts/bomberman/verify_captured_source56_v1.py -text
+scripts/bomberman/export_captured_tuck_base_v1.py -text
+scripts/bomberman/export_captured_tuck_matched_v1.py -text
+scripts/bomberman/prepare_captured_tuck_source_v1.py -text
+scripts/bomberman/captured_tuck_matched_contract_v2.py -text
+scripts/bomberman/export_captured_tuck_base_v2.py -text
+scripts/bomberman/export_captured_tuck_matched_v2.py -text
+scripts/bomberman/prepare_captured_tuck_source_v2.py -text
