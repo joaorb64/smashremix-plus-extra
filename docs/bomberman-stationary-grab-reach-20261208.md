@@ -242,3 +242,43 @@ Evidence: grab-lunge-byte-loader-equivalence-20261208-v1/equivalence.json
 quarter-compression-diagnosis.json (47f62605), source preview samples6e0caf4e,
 and grab-lunge-source-preview-20261208-v1/source-preview.json (1dbe11db).
 Canonical275 and private276 remain unchanged. No new grab is adopted.
+
+## Lower, visible reach source candidate
+
+Saved-evidence geometry analysis completes1.7s (f03f761b). It reconstructs the
+actual88 helmet triangles and source glove centroid, checked against prior
+Blender bounds. The native sprite centroid agrees within1.5e-5 model units.
+Candidate A places the glove at[-30.6131,107.6788,102.3628], below the helmet,
+with0.68885 units of fixed-chain reach reserve. The actual40x38 sprite quad,
+expanded by2 units, has zero projected helmet overlap in front and side.
+This is one-pose source feasibility, not a native contact or pixel proof.
+
+V6 starts again from original53, appends the distinct lower-reach Grab/Pull
+pair, and retains the previous body/foot/timing recipe. The arm follows the
+actual visual centroid, while hidden24 follows the evaluated glove. Original
+Actions/assets, root/scale words, fixed chains, foot placement and all endpoints
+are checked again. Actual save/reload passes48.1s, scene1813f519 and author
+9d60c7a6. All42 integer and162 quarter observations pass; all five joins are
+exact. The two explicitly retained orphan materials remain protected.
+
+Source sampling and complete media pass66.5s combined: all84 integer-frame
+views,4 slowed movies,24 quarter views and10 complete boards. Root and worker
+each review every whole board and accept PRIVATE PAIRED-PACKET PREPARATION ONLY.
+The pink hand now stays visible below/beyond the helmet in both views through
+active8..11 and the contact quarters. The side reads as a forward reach with
+planted lean. Pull starts at that clear reach and settles into the original
+held pose. No obvious foot/knee pop or lost part appears in these views.
+Actual60Hz cadence, native Size/physics, opponent contact and GPU remain open.
+
+The source author field mentioning unchanged30 describes the canonical and
+cosmetic baseline. The literal private276 input still contains the inert R110
+debug provenance; it is not an R30 runtime candidate. No radius was edited by
+the source author. A later native R30 build must restore the authenticated
+original grabs bytes. Canonical275 remains unchanged.
+
+Current evidence under artifacts/bomberman: lower-grab-reach-feasibility-
+20261208-v1/feasibility.json (f03f761b), grab-lower-reach-source-study-20261208-v6,
+grab-lower-source-preview-20261208-v2/source-preview.json (5609b009), independent
+critical review1a9c7091 and the separate root source review. Next is the unchanged
+linear writer on this new pose with full paired packet bounds; the held high
+glove and its unrun cubic proposal remain separate.

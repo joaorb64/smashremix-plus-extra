@@ -1,4 +1,8 @@
 
+### Queue checkpoint: Bomberman visible lower grab source
+Geometry feasibility f03f761b passes 1.7s. Candidate A places the actual visual glove below the helmet with fixed-chain reserve and no expanded front/side projected overlap. Fresh V6 starts from original53 and passes save/reload in 48.1s (scene1813f519, author9d60c7a6), all42/162 observations and five exact joins. Complete source sampling/media passes66.5s with84 RAW views,4 slowed movies,24 quarter views. Root and worker each inspect all10 boards and accept private paired-packet preparation only: visible hand, readable side reach, coherent planted lean and settle. Canonical275 is unchanged. Literal private276 remains inert R110 provenance; the author30 wording refers to the canonical/cosmetic baseline, and future R30 builds must restore authenticated original grabs bytes. Actual linear packet export and native contact remain next. See the updated grab report and independent review1a9c7091.
+
+
 ### Queue handoff: correct Rodman replay ownership
 Corrected the stale priority note that described a full 1690-row replay as running. No full replay is active. The repaired floor/edge fixture has fresh focused40, entry40 and smoke243 passes; a complete replay with the same closure remains pending. Short Bomberman and Sub-Zero jobs retain priority. The two existing workers continue on the next visible grab pose and continuous run parser checks.
 
