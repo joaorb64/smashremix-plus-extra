@@ -81,3 +81,36 @@ remain required. Canonical Bomberman retains R30.
 Evidence: artifacts/bomberman/native-grab-owner-controls-20261208-v1,
 stationary-grab-original-owner-comparison-20261208-v1, and
 grab-envelope110-trial-20261208-v1.
+
+## Private R110 functional controls and contact review
+
+The private3914000b trial changes the source catch radius30 to110 in
+grabs_data.asm. Whole compiled ROM comparison differs at exactly one byte;
+all5657 packed Files and196 packets stay RAW exact. Native animation heap
+allocation still passes at13776 bytes. Canonical275 remainsR30.
+
+Four fresh V3 native contexts complete722.0s under one shared lease:
+stationaryDK and stationaryBomberman each earn genuine capture, three paired
+hold updates and a native abort/eight-update release suffix; farDK and behindDK
+each reject all15 actual geometry/rectangle queries across45 updates, with
+no capture links. No V1/V2 rows are unioned into this four-control result.
+V1 read local-Y at+1C instead of radius+24; V2 then tripped over integer
+paired_hold_updates and API string case. Their native results and failed
+wrappers are preserved. V3 corrects only observer/report checks.
+
+The completed V3 DK contact has248 root-X separation and184.467 immediate
+target-root displacement into Capture,194.282 by first hold. The independent
+originalMario control has288.5 separation but70.100 immediate displacement.
+This comparison has different attributes/poses and does not isolate one factor.
+Saved expanded-box proxy math needs aboutR102.645808 at the accepted Bom
+point; frozenR30 misses. Neither this proxy nor root displacement is visible
+glove-to-mesh contact or GPU evidence. The current arm sample excludes one
+forced shoulder-fixed target, not all possible source acting refinements.
+
+The wider-only catch is not selected for adoption. Source acting/reach is the
+next pass. Prepared owned-envelope V14 remains disabled with a None pin;
+21 fresh pure/refusal checks include a genuine disabled CLI, with complete
+private276/helper bytes preserved. No public dispatch or canonical change.
+Evidence: grab-envelope110-native-controls-20261208-v3,
+grab-envelope110-four-controls-root-review-20261208-v1 and
+grab-envelope-contact-analysis-20261208-v1, under artifacts/bomberman.
