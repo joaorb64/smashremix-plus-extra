@@ -1855,3 +1855,25 @@ scripts/bomberman/render_jet_source_fit_v2.py -text
 # Executed complete original Jet fit and preserved uninstalled source author.
 scripts/bomberman/render_jet_source_fit_v3.py -text
 scripts/bomberman/author_original_jet_v1.py -text
+
+# Preserve exact executed SubZero run/entrance helper bytes across Windows checkouts.
+scripts/subzero/audit_run_articulated_public_v1.py -text
+scripts/subzero/compile_run_articulated_private_v1.py -text
+scripts/subzero/compile_run_articulated_public_v1.py -text
+scripts/subzero/compiled_run_articulated_private_v1.py -text
+scripts/subzero/compiled_run_articulated_private_v2.py -text
+scripts/subzero/encode_entrance_current_v2.py -text
+scripts/subzero/entrance_visual_current_v2.py -text
+scripts/subzero/export_run_articulated_private_v1.py -text
+scripts/subzero/export_run_articulated_private_v2.py -text
+scripts/subzero/export_run_articulated_public_v1.py -text
+scripts/subzero/install_run_articulated_public_v1.py -text
+scripts/subzero/probe_run_continuous_parser_v1.py -text
+scripts/subzero/probe_run_native_allocation_v1.py -text
+scripts/subzero/probe_run_private_export_comparison_v1.py -text
+scripts/subzero/probe_run_quarter_parser_v1.py -text
+scripts/subzero/render_entrance_packed_current_v2.py -text
+scripts/subzero/render_entrance_source_current_v2.py -text
+scripts/subzero/run_articulated_private_contract_v1.py -text
+scripts/subzero/run_articulated_public_contract_v1.py -text
+scripts/subzero/stage_run_articulated_public_v1.py -text
