@@ -104,3 +104,23 @@ victim operands; it will not add a native call or write runtime state.
 Canonical275, frozen producer/compiled inputs and original R30 remain unchanged.
 Public adoption is held pending DK reach and contact/attachment review. No GPU,
 manual controller, audio-hearing or gameplay acceptance is claimed.
+
+The named V3 mirror control also passes84.9s: one accepted geometry query,
+three paired holds and clean native abort/suffix. It passively records15 actual
+capture-transform returns, bounded DObj/Parts data and victim alignment operands;
+only its explicitly mapped fixture stack is allowed outside ordinary RDRAM for
+the native stack-matrix read. No extra native call or runtime write is added.
+
+All15 snapshots include joint28 -> body4 -> TopN. Body4 translation95.2 enters
+the actual parent cache under observed TopN scale1.12. The native heavy world
+translation matches the returned transform. Replaying the affine coefficients
+and actual victim alignment offset matches all15 returned X/Z float words.
+Y follows a separate native map/placement contract. The helper does not define
+a general homogeneous fourth column, so unused words are not an inverse-matrix
+or corruption test. This rules out attributing these captures to an omitted
+body parent. Mirror captured-root displacement93.33 remains a root measurement;
+paired visible model/hand placement and the DK reach fix still need review.
+
+Actual replay evidence is capture-alignment-mirror-review-20261208-v1/review.json
+(beda3d3a) and source/P5 model expectations capture-alignment-expected-20261208-v1/
+expectations.json (30aced9d), both under artifacts/bomberman.
