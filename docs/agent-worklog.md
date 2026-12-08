@@ -1,4 +1,8 @@
 
+### Queue checkpoint: SubZero owned private97 exports and scoped build
+Two actual fresh complete exports match all97 RAW paths, source60 ec4c/active RUN ca19; historical source59 and92 protected paths retained. Named V2 fixes only report object-key ordering, supported by the preserved negative comparison witness. Scoped single-character build passes106.8s, fighter4D ROMf694f2f3/symbols2f2b9e2a; matching inputs/processed/generated/File metadata captured, shared generated ROM restored. Canonical95/public dispatch/InputDelay/emulators unchanged. Compiled binding/native parser+allocation/continuous RUN/public integration remain; visual candidate is incremental with high/wide guard still open. See docs/subzero-run-upperbody-study-20261208.md.
+
+
 2026-12-08 UTC: Bomsource55lunge V1/V2 NEGbefore save17.1/17.5s. Three-keyunchangedguardwitness175b provesheadF32inversecancellation: directrest/basisF64localTdelta0/physicalbasiswordsexact. V2same2e-5directguard passeslocal butGrab3foot18Y2.09808e-5exceeds2e-5; allprotections true/no55saved. Workerrefinesfixed-linknumericalIK, notroot/scale/translationcounters orblindthresholdbump. SubV2source60incrementalnativecandidatecheckpoint5c6f86fd, private97matchedexportprep active.
 
 2026-12-08 UTC: SubZeroarticulatedRUNV2 actualauthor51.2s+independentbyteaudit2.6s PASS; source60ec4c2f83/packet3756B, original59+95protected,81/21/231 +38IK/32velocity. Fourpreview/media82.2s complete84RAW/4GIF; root+workerall8boards usefulINCREMENTnativecandidate, frontflarepersists/no publicinstall or headlegsfix. Workerpreparesseparateownedscene/profile/matchedexports. BomV2directlocalguard source55running afteractualthree-keyF32witness; oldnegativespreserved.

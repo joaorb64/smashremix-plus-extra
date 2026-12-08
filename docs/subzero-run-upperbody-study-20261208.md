@@ -86,3 +86,30 @@ Evidence under run-articulated-study-20261208-v2: candidate/authoring.json,
 candidate/prefix.json, independent-byte-review-v2.json58dc5655,
 FK-arm-motion-diagnostic-v2.jsonf508c66c, critical-visual-review-v2.json9a8d5295,
 media/encoding.json and root-review-v2.json.
+
+The private matched successor now has two fresh complete exports and a scoped
+compiled capture. Each export starts from the owned scene60 and reproduces
+model/Main, all59 historical packets, and the new selected RUN. All97 output
+files match byte for byte, including the manifest. The second export reads its
+scene/profile from the first package rather than the study folder. Original
+source59 remains physically present; the other92 predecessor paths are exact.
+
+The first exporter correctly stopped on JSON object insertion order after the
+new RUN binary itself matched. The observation-only comparison witness proves
+the complete typed report equal under sorted object keys. Named exporter V2
+changes only that comparison; historical manifest encoding and raw hashes remain
+unchanged. Both fresh V2 exports pass103.7s combined. No failed rows are reused.
+
+The single-character build passes106.8s with fighter0x4D, ROM
+f694f2f33fa86674ad3071cf6c8e520e83d0099982f1bcbb37279759da4717dd and
+symbols2f2b9e2a4418ba603893ef34cd0c94d4c6a84affaa11777f466e17d9339feebb.
+Its capture contains the exact97 inputs, processed package, generated sources,
+File-table metadata, ROM and symbols. The previous shared generated ROM was
+backed up and restored under the same heavy lease. Canonical95, InputDelay,
+public dispatch and the user emulator sessions are unchanged.
+
+Evidence: run-articulated-private97-20261208-v2/repeat.json (b9ea7099),
+run-articulated-private97-build-20261208-v1/capture/build.json, and the preserved
+first-export comparison-witness receipt2e5f05c7. These are source/export/build
+results. The current compiled descriptor, real animation allocation/parser,
+continuous native RUN and later public integration still need qualification.
