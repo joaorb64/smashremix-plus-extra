@@ -2074,3 +2074,7 @@ scripts/bomberman/audit_captured_tuck_teardown_receipt_v1.py -text
 
 # Frozen Bomberman actual private R46 source-only preparation.
 scripts/bomberman/owned_grab_envelope_trial_v1.py -text
+
+# Frozen SubZero exact canonical BRAKE tail transport and actual host screening.
+scripts/subzero/transition_canonical_tail_cubic_v1.py -text
+scripts/subzero/probe_transition_canonical_tail_feasibility_v1.py -text
