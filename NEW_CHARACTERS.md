@@ -3,6 +3,21 @@
 New fighter ideas and build progress go here. Fixes and refinements for existing
 fighters stay in [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md).
 
+December8: the private Hero hurt-only trial751ea04c passes native audio chains/
+timers, ordinary hurt at the exact80-hitstun threshold, a fresh small-hit negative,
+native13776-byte motion allocation and31 inherited fireball/runtime controls.
+Canonical Bomberman272/229/manualv10 is unchanged. A packed common-scale
+fireball plate and decoded300ms blast timing are reviewed; see
+[the size/timing pass](docs/bomberman-fireball-scale-review-20261208.md). A distinct owned-source V2/V13
+export transition is queued; audible/GPU/gameplay acceptance remains open. See
+[the hurt trial](docs/bomberman-Hero-hurt-trial-20261208.md).
+
+December8: Rodman source33-V7 closest-anchor acting passes fresh source840, full
+previews, matched active20 exports, native entry40 and smoke243. Fresh full1690
+is running in the same35-helper closure; the first770 rows have completed. Old source29 rows contribute zero fresh coverage.
+Canonical63, compiled75 and manual likeness acceptance remain separate. See
+[the source33 checkpoint](docs/rodman-source33-native20-20261208.md).
+
 December7 post-rebirth checkpoint: current91862468 creates three new native bombs, refuses a fourth before allocation, then completes three180-fuse/18-blast lifetimes, native unlink/free and eight clean updates. All594 callback returns and exact16-slot restoration pass. Presentation voice identification and manual gameplay remain open. See [post-rebirth bombs](docs/bomberman-post-rebirth-bombs-20261207.md).
 
 December7 stock checkpoint: current91862468/manualv10 independently passes native constructor-boundary KO/rebirth,477 sprite refreshes and clean departure. Early bomb retirement is distinct from post-rebirth cap/reuse and manual gameplay. See [native rebirth](docs/bomberman-native-stock-rebirth-20261207.md).

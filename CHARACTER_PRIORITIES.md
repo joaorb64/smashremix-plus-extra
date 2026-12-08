@@ -35,6 +35,14 @@ turning every suggestion into a fixed specification.
 
   December7: complete source33-V2 source/packed852 RAW frames and16 movies pass, but visual acting is held for high elbows and weak DownTilt body drive. An isolated lower-elbow V3 passes unchanged full840 and80 contacts, yet overfolds its guard; one intermediate V4 source study is underway. Canonical63 and native/install gates remain protected. See [the critical movie review](docs/rodman-defensive-movie-review-20261207.md).
 
+  December8: the later source33-V7 closest-anchor study resolves the held
+  transition acting and passes fresh full840/previews, two matched active20
+  exports, native entry40 and smoke243. A fresh full1690 is now running; its
+  first770 rows have completed. Source29 evidence remains historical, and no
+  partial-row union is used. Canonical63 remains unchanged; public75/compiled
+  capacity and user likeness/gameplay acceptance are still pending. See
+  [the current source33 gate](docs/rodman-source33-native20-20261208.md).
+
 ## Gengar
 
 - [ ] **Clean up Down B Lick.** The main tongue is a good starting point, but

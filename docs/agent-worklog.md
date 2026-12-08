@@ -1,3 +1,13 @@
+## 2026-12-08 - Hero fireball common-scale and actual GIF timing review
+
+Current packed Idle286 mesh triangles and six attached-sprite triangles are
+decoded without accepting a stale generic model. Mesh264.70, fullquad299.82;
+blast440/harmless tail484 diameters. Scale1 is declared, no native Size/ground
+claim. Four actual GIFs decode18 blast ages/300ms, with abbreviated80ms prelude.
+Root scale review900724e5 finds no scale change needed; manual GPU/audio/feel
+remain open. Canonical272 untouched; Bom owned-V13 double export stays queued.
+Rodman full1690 has770 completed rows. No generated media/ROM committed.
+
 ## 2026-12-08 - Sub-Zero actual video-context and saved-transform review
 
 V7 native capture c5c26b99 completes17.29s; all four cases retain741 triangles,
