@@ -2005,3 +2005,12 @@ scripts/subzero/exact_elbow_plane_v1.py -text
 scripts/subzero/author_run_exact_plane_source63_v1.py -text
 scripts/subzero/preview_run_exact_plane_source63_v1.py -text
 scripts/subzero/encode_run_exact_plane_source63_v1.py -text
+
+# Frozen Bomberman actual native capture/retirement/177 and paired pose evidence.
+scripts/bomberman/native_captured_tuck_teardown_v1.py -text
+scripts/bomberman/probe_native_captured_tuck_teardown_v1.py -text
+scripts/bomberman/native_captured_tuck_177_v1.py -text
+scripts/bomberman/probe_native_captured_tuck_177_v1.py -text
+scripts/bomberman/render_native_captured_tuck_pair_v1.py -text
+scripts/bomberman/audit_captured_tuck_native_receipt_v1.py -text
+scripts/bomberman/audit_captured_tuck_initial_publication_v1.py -text

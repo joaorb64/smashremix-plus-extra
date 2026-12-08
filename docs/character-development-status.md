@@ -11,14 +11,14 @@ checks and animation previews remain separate from user gameplay acceptance.
 | Boris | Polish pass | Awkward A attacks and movement feel; kick alternatives remain studies. |
 | Gengar | Polish pass | Verify Lick/fluidity corrections; punch direction remains exploratory. |
 | Scorpion | Advanced features, blocked by defects | Missing legs/head remain unresolved. Four initialized native draw captures submit all parts; exact HUD/model and material audits narrow the investigation. Corrected spear passes native damage/pull controls; full qualification pending. |
-| Sub-Zero | Advanced features, blocked by defects | Low-ready arrival is installed as a matched102 package. Compact-run source and cubic data save/replay correctly, but full paired previews still show one flared arm; a further exact-plane pass is being prepared. Missing native head/legs remain unresolved. Actor/GC/File/8Mi/GPU and live gameplay acceptance remain open. |
+| Sub-Zero | Advanced features, blocked by defects | Low-ready arrival is installed as matched102. The revised compact run passes saved-source/decoded-data and complete visual review; dash/brake handoffs are being refined before native integration. Missing native head/legs remain unresolved. Actor/GC/File/8Mi/GPU and live gameplay acceptance remain open. |
 | Dr. Mundo | Advanced features toward polish | Entrance, acting, anatomy and throw/transition refinement. |
 | Dennis Rodman | Advanced features | Source33 crouch/low-hand acting passes full840 and previews. Correct floor/edge fixture passes fresh focused40, entry40 and smoke243; fresh full1690, public75 and compiled23-File integration remain. Anatomy and Hangtime likeness need review. |
 | Zangief | Advanced features | Integrate newer punches/locomotion; expand remaining heavyweight kit. |
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball and authentic explosion/hurt audio are installed in canonical275. Private combined-source56/matched281 reproduces the model and all199 animations; compiled readback qualification and native capture geometry/AObj cleanup/177 controls continue. Outgoing R30 grab still misses DK. Public integration, audible mix, GPU appearance and gameplay acceptance remain open. |
+| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball and authentic audio are installed in canonical275. Private source56/matched281 passes compiled/native capture, held head clearance, target track teardown and the other capture-status API regression. Full fractional native pose checks and portable public integration continue. Outgoing R30 grab still misses DK. Audible mix, GPU appearance and gameplay acceptance remain open. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
