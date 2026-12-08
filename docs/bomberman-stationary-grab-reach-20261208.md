@@ -170,3 +170,37 @@ grab-lunge-source-study-20261208-v1/source-lunge-study.json,
 grab-lunge-local-diagnosis-20261208-v1/source-lunge-study.json175b1e16,
 and grab-lunge-source-study-20261208-v2/source-lunge-study.json.
 They confer no packet/native-wordscale, R30 matchup, GPU or gameplay credit.
+
+The later V3 numerical IK refinement still fails the original2e-5 posed-world
+link-length check before saving. A two-key observation-only diagnostic proves
+all six physical rest/basis Float64 chain lengths unchanged, while also exposing
+a real one-ULP scale change introduced by assigning MatrixBasis. Named V4 keeps
+the numerical bounds, measures physical chain lengths directly, and restores
+and keys actual location/quaternion/scale channels without MatrixBasis setters.
+Construction, quarter/integer poses and joins pass, but its saved55 reload
+correctly fails the full asset digest. That file remains unqualified.
+
+The read-only asset witness isolates exactly two lost material datablocks:
+BomberJetGreen and BomberJetShell. All objects, geometry, UVs, weights, normals,
+material slots, images, bones, constraints, common10 materials and old53 Actions
+are exact. Matching Idle0 does not remove the difference. V5 requires both
+materials to have zero real users, no owners and no retention flag before
+authoring. It explicitly sets only their two fake-user persistence flags before
+save, retaining the full old asset records rather than omitting either material
+from comparison. Solver/sample functions and numerical bounds stay unchanged.
+
+The actual V5 save/reload passes47.3s, scene
+facdae690a310c5f4e78296a2bf8ce514327c99d33405df035b0a2fb14258604,
+with55 Actions and full original asset/old53 preservation. Its receipt is
+12b1bf6df98668e211da8ad5280f504f93f1774f628b9272d52a71ef58b8eb7d.
+All input/helper/plan protections pass. This qualifies the saved source study
+only; private source276 and canonical275 are untouched. New packet export,
+front/side visual review, actual animation allocation and small/large native
+R30 matchups remain. The first packet attempt stops before scene load because
+Blender cannot import the locked venv Pillow binary; no dependency is installed
+or replaced. A separate byte-only dependency path is under review.
+
+Evidence: grab-lunge-length-diagnosis-20261208-v1/source-lunge-study.json
+(f67d07da), grab-lunge-assets-witness-20261208-v1/asset-readback-witness.json
+(d43da347), and grab-lunge-source-study-20261208-v3/v4/v5 under
+artifacts/bomberman. Negative trials retain their original status and output.

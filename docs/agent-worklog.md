@@ -1,4 +1,8 @@
 
+### Queue checkpoint: Bomberman saved55 planted-grab source study
+V3 remains negative on rounded-world length. Two-key real-channel witness f67d proves physical fixed links, catches actual MatrixBasis scale ULP. V4 uses unchanged solver/bounds plus direct rest/basis lengths and exact channel triples; source passes but saved assets fail. Read-only d43 witness isolates two unreferenced orphan materials only, not evaluation context. V5 requires exact zero-user/no-owner/fake-false state, declares only two fake-user persistence flags, and passes actual47.3s save/reload, scene facdae69/author12b1bf6d, original53/fullassets/all inputs exact. No packet/native/visual/install acceptance. PacketV2 import fails early on Blender/Pillow ABI; worker preparing exact byte-only dependency isolation, no install. Canonical275/232 and private276 unchanged. See docs/bomberman-stationary-grab-reach-20261208.md.
+
+
 ### Queue checkpoint: SubZero owned private97 exports and scoped build
 Two actual fresh complete exports match all97 RAW paths, source60 ec4c/active RUN ca19; historical source59 and92 protected paths retained. Named V2 fixes only report object-key ordering, supported by the preserved negative comparison witness. Scoped single-character build passes106.8s, fighter4D ROMf694f2f3/symbols2f2b9e2a; matching inputs/processed/generated/File metadata captured, shared generated ROM restored. Canonical95/public dispatch/InputDelay/emulators unchanged. Compiled binding/native parser+allocation/continuous RUN/public integration remain; visual candidate is incremental with high/wide guard still open. See docs/subzero-run-upperbody-study-20261208.md.
 
