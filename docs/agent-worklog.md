@@ -1,3 +1,8 @@
+## SubZero complete two-facing native movement passes
+
+- Same V6 full gate499.567s passes both fresh facings:194 total GC updates/886 returned events,2 RUN wraps each, neutral BRAKE/Wait8,718 bounded allocations and225 exact body-AObj returns/FP reuse percontext. Current104/readsets/ROM unchanged. Full c899d9bb; independent feab3428.
+- Actual boot points expose floor/cadence review targets; direct22-point/36-triangle boot/floor/root preview is prepared next, with no invented full-body transform or slip/aesthetic/GPU acceptance. Bomberman one measured full-frame host prototype now owns the serial lease. See docs/subzero-native-Man-movement-20261208.md.
+
 ## SubZero genuine controller-earned native Dash startup passes
 
 - V6 smoke62.413s passes after real SC/scene/camera/stage/player/Man construction. Three native grounded Wait updates then raw-controllerX80 earns Dash15; real physics returns ground80 and slope motion. Native unlock API,15 matching callbacks,714 bounded allocations and225 exact body-AObj returns/FP roundtrip independently pass;44 stage AObjs remain. Source104/ROM unchanged. LocalV1-V5 negatives are fixture setup/ABI gaps, not game defects.
