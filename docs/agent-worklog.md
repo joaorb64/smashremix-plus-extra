@@ -1,3 +1,7 @@
+## Bomberman source59 upright-frame fit held
+
+- Actual31.3s three-held-carrier fit preserves46 C9 baselines/609 inputs but rejects centred upright/opposed translation;0 prototype images. Accepted59 acting remains distinct. Next actual DK surface/corridor/arm-workspace evidence; no new source/native adoption. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Bomberman raised-hand source59 and full previews pass
 
 - Actual62.8s source-only author preserves58 Actions/assets/physicalT/S/feet and reloads49 quarters exactly. Actual45.7s comparison gives96plates/6boards/6decoded half-speed movies; both reviews accept acting for one common held-endpoint frame fit only. Side-chin projection/empty-hands context remain; hidden28/native/contact/throws unqualified. Current280/user ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.

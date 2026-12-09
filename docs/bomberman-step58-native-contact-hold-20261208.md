@@ -103,3 +103,16 @@ the old unselected track. No new packet/native/contact/adoption is accepted.
 Next fit uses the three actual held endpoints first; an animated common Pull
 trajectory, capturedA5 compatibility and throw-entry continuity follow if
 contact is supported. Canonical280 and the6b1c6e14 test ROM are unchanged.
+
+The genuine59 held-endpoint fit completes31.3s with all46 baseline C9 frames
+and609 protections exact. This centred upright/opposed frame is rejected:
+DK has no full-solid palm envelope along forward translation; Kirby contact
+ends29.04 before helmet/body clearance34.16; mirror full-solid contact ends
+128.84 before clearance182.47. It generates zero prototype images. Extending
+the pivot behind the palm plane but still ahead of the owner does not resolve
+the small-opponent exclusions. Receipt956d161629653cb4f1c7dba4fbccb8bc6bcfc93655b34aca33160f885f5cab62.
+
+This does not reject the accepted59 acting or every possible full frame. A
+passive closest-DK corridor/feature/workspace diagnostic is next, before another
+orientation or source decision. No angle/grid, source change, native pose,
+radius/scale change or adoption follows from the failed fit.

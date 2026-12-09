@@ -2245,3 +2245,7 @@ scripts/bomberman/author_owned_grab_raised_hold59_v2.py -text whitespace=blank-a
 scripts/bomberman/grab_raised_hold59_source_plan_v2.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/render_owned_grab_raised_hold59_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/grab_raised_hold59_preview_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen source59 held-frame feasibility, negative orientation hypothesis only.
+scripts/bomberman/study_owned_grab_raised_hold59_frame_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_raised_hold59_frame_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
