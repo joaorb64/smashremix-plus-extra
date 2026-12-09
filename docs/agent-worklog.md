@@ -1,3 +1,7 @@
+## Bomberman low bilateral brace rejected; source acting next
+
+- Actual36.1s analytic V2 completes15 carriers/598 protections and rejects only the declared low brace. Exact wrist-child13 and symmetric source-group checks correct the preserved V1 fixture errors. Next one raised-hand/back-brace editable source study, then real previews before contact/export. Canonical280 and6b1c6e14 user ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Zangief saved floor witnesses reviewed
 
 - Actual4.1s/8-pose/10-image saved-source/packed point-cloud check passes with0 transforms; both reviewers confirm source-first shin-owned penetration. V1 TOTAL bit-equality refusal is preserved; V2 pins both existing values, no tolerance changes. One anatomical knee-plane feasibility family is next; current43/source38 unchanged. See docs/zangief-drive38-shin-clearance-20261206.md.

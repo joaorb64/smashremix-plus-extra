@@ -58,3 +58,24 @@ Hero61.88 forward/55.72 lateral. The native target remains grounded. This
 informs one new Hero bilateral chest-height pose and centred forward source
 frame; a bounded geometry/reach check precedes authoring. No donor distance
 is blindly copied, and no radius, victimY, forced yaw or source adoption occurs.
+
+One declared low bilateral brace is analytically rejected after36.1s:
+all15 carriers complete with598 protected checks exact, receipt
+8c0a01ee80f4bde2962b51d4a7d2fabb58c16c153a060a9e91819cbc89a6385a.
+DK and held mirror have no palm outer-envelope support; held Kirby contact
+offsets0..23.78 conflict with helmet clearance above34.33. The low palms sit
+about137 above the floor. This rejects that pose, not all source-owned holds.
+
+The54.4s V1 attempt stopped on an unaccounted nonvisual wrist child13, then
+a Path/name protection-bound bug masked the first error. V2 pins the actual25
+parent map, moves child13 with wrist12, and keeps its relative transform within
+4.55e-13. Source-group bounds are identical before/after; negative receipts
+preserve the primary failure. Neither attempt writes a source/packet/actor.
+The proposed opposed frame is a design hypothesis, not current A5-hook parity.
+
+Next is one editable source-only acting study: raised bilateral hands and a
+small backward upper-torso brace, with unchanged pelvis/legs/physical lengths
+and all58 historical Actions retained. Actual front/side/45-degree review
+precedes a matched capture frame, packets or native adoption. The old grip
+masks are study choices; natural visible support will be judged from geometry
+and acting, including head/helmet support where appropriate.

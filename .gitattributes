@@ -2227,3 +2227,9 @@ scripts/bomberman/render_stock_kirby_grab_reference_v1.py -text whitespace=blank
 
 # Frozen Zangief saved-source/packed vertex-cloud witness.
 scripts/zangief/render_saved_drive38_floor_witness_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen one-pose Bomberman constraint studies, including preserved V1 negative lineage.
+scripts/bomberman/audit_owned_grab_step58_centred_hold_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_centred_hold_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/audit_owned_grab_step58_centred_hold_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_centred_hold_plan_v2.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
