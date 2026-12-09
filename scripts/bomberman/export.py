@@ -21,6 +21,19 @@ def main():
     scene=hashlib.sha256((source/'bomberman.blend').read_bytes()).hexdigest()
     manifest_path=source/'source-manifest.json'
     manifest=json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
+    if 'playtest_feedback' in manifest:
+        from scripts.bomberman import playtest_feedback_v1 as feedback
+        parser=argparse.ArgumentParser(description='Matched Bomberman playtest feedback export',allow_abbrev=False)
+        parser.add_argument('--source-package',type=Path,default=PACKAGE)
+        parser.add_argument('--output',type=Path)
+        parser.add_argument('--bomb-profile',choices=('hero',),default='hero')
+        selected=parser.parse_args()
+        out=(selected.output.resolve() if selected.output else
+            Path(__file__).resolve().parents[2]/'artifacts/bomberman/playtest-public-exports'/
+            datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-%f'))
+        result=feedback.export(selected.source_package.resolve(),out)
+        print(json.dumps(result),flush=True)
+        return 0
     if 'owned_captured_tuck_source' in manifest:
         from scripts.bomberman import owned_captured_source56_v1 as owned
         from scripts.bomberman import export_owned_captured_source56_v2 as closed

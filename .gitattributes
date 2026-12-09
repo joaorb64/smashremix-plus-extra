@@ -2297,3 +2297,15 @@ scripts/bomberman/grab_same_bone_regrasp_plan_v1.json -text whitespace=blank-at-
 # Frozen explicit Bomberman hip-transfer held-endpoint geometry study.
 scripts/bomberman/study_grab_hip_transfer_endpoints_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/grab_hip_transfer_endpoints_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Matched Bomberman playtest-feedback producer bytes are pinned by its profile.
+scripts/bomberman/author_playtest_feedback_v1.py -text
+scripts/bomberman/playtest_runtime_v1.py -text
+scripts/bomberman/playtest_feedback_v1.py -text
+scripts/bomberman/extract_playtest_feedback_v1.py -text
+scripts/bomberman/compile_playtest_feedback_v1.py -text
+scripts/bomberman/probe_playtest_punches_v1.py -text
+scripts/bomberman/probe_playtest_items_v1.py -text
+scripts/bomberman/render_playtest_bomb_v1.py -text
+scripts/bomberman/runtime/check_playtest_feedback_v1.py -text
+scripts/bomberman/runtime/verify_playtest_heap_v1.py -text

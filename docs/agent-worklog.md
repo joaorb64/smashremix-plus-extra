@@ -1,3 +1,5 @@
+2026-12-09 Bomberman playtest feedback checkpoint: private saved68 source,12 reauthored motions, enlarged glove hitboxes, lob/impact/pulse/sizzle and Hero round blast;21 compiled callback controls and twice exact saved-scene export pass. Native scene proof/integration still pending; no private trial delivered. CSS names fixed97e36f77/qualified72a15bd3. Details docs/bomberman-playtest-feedback-20261209.md. Existing two workers usage-limited; root owns package/shared CSS and runs one existing heavy lease, no emulator/save changes.
+
 # 2026-12-09: Training allocator fix qualified; replacement ROM ready
 
 Exact shipped6b1 ROM reproduces permanent File heap overflow65537 on all5
