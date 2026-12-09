@@ -27,3 +27,21 @@ A causal primary/compiled check establishes that the same native C9 matrix also 
 The SAME donor rule is then re-executed as host V2 with both native-implied X/Z and Euler rotation, preserving Y/scales/all non-TopN local TRS and applying the observed later t18 reset/hook order. It passes77.5s/90 plates/nine boards with all598 protected inputs exact, receipt a9e767533a9c2da9d9d720c0a0fe61523e3cd98f7181cc9a09d859744b236484. Independent review ef53e9743d67aaa4879d93c15da01131b6194982e0d4c701b76a927e45f783b4 inspects all90 plus15 keys and rejects this rule: early DK visibility improves, but held DK retains12 helmet intersections each and hands86-104 units from solid; held mirror has151/155/155 intersections with merged helmets; clear Kirby samples still lack consistent grasp. V2's inherited glove-distance field name saysXZ_only, but its expression measures the full changed target; the frozen record is preserved. No new source, angle/offset sweep, packet, actor, gameplay or adoption is accepted.
 
 Next: establish original small-captor Kirby's actual authored/native frame and anatomy before assuming an upright universal hold. Only Bom/Mario original-owner controls currently exist. A single matched Kirby-to-DK native reference may be needed; it will use native events/radius and the existing lease. This particular donor failure does not establish that all source-owned frames are infeasible. Canonical280/source56 and the delivered6b1c6e14 ROM remain unchanged.
+
+The fresh original Kirby-to-DK reference completes203.0s (native body186.3s)
+with actual capture, Pull, three A8 held updates, native abort and eight clean
+suffix updates. Receipt514e70ff0f8ba4cd1540174014be66701f1ecd34c0f9db4409cc69a7313db3d5
+binds actor313a00cc and controlc16f8451. All ten input protections remain exact.
+Original Kirby uses Files1324/1325, flags10000000, heavy joint30, radius130 and
+local catch offset(0,0,-20); these are reference facts, not Bomberman changes.
+
+The initial11.6s reference failed before actor setup on event38. The successor
+adds only its proven four-word length: primary enum/type/handler and18 matching
+compiled dispatch/advance words pin the format. No scanning or opcode skip was
+added. The preserved V1 failure receives no native coverage credit.
+
+All five observed stock C9 frames keep their up axis positiveY with no pitch/roll
+coupling; the stock target stays at yaw-minus-pi/2. Authored Pull heavy30 has
+Ry3.140625 and moves from(0,150,371.25) to(0,90,180). An actual paired-geometry
+review remains next. These results qualify the stock reference only: no new
+Hero source/frame, R30 radius change, private284 adoption or GPU pass.

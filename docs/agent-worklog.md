@@ -1,3 +1,7 @@
+## Bomberman original small-captor reference earned
+
+- Original Kirby-to-DK native capture/Pull/three holds/abort passes203.0s with ten exact protections. Event38 has primary/native four-word authority; initial pre-actor failure remains separate. Stock frame is upright, not pitched. Next actual paired anatomy view informs Hero pose; canonical280 and delivered6b1c6e14 ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Rodman guarded source33 export route checkpoint
 
 - New early route preserves legacy63 AST and passes12 host refusal cases with zero writes; public75 export remains gated by actual full1690/root pins and the shared lease. Four direct public helpers plus bounded probe saved; canonical63 and current6b1c6e14 ROM unchanged. See docs/rodman-source33-native20-20261208.md.
