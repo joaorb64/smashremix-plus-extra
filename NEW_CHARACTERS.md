@@ -1,5 +1,10 @@
 # New character list
 
+December 9 playtest follow-up: new feedback for Bomberman, Zangief, Scorpion,
+Dr. Mundo, NFL Blitz, Cú Chulainn and Achilles is recorded by character in
+[CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md). Those open gameplay/visual
+reports remain separate from the historical offline evidence below.
+
 December9: current canonical Bomberman is source56/280 required inputs; the
 private284 grab revision remains held for visible contact. Original Kirby-to-DK
 native capture/hold/abort and actual paired views now provide a small-captor

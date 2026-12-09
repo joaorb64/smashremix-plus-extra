@@ -1,3 +1,18 @@
+## 2026-12-09 — additional manual playtest feedback recorded
+
+Notes-only follow-up: added all seven characters' feedback to
+CHARACTER_PRIORITIES.md and linked it from NEW_CHARACTERS.md. Zangief's possible
+Neutral B crash and Bomberman's possible explosion-related Hyrule Castle
+corruption need reproduction; tested ROM and exact triggers were not supplied.
+Bomb size/contact, Scorpion idle/run/jump/appearance, Mundo cleaver visibility/
+spin and specials, Blitz movement, Cú Chulainn Neutral B clarity, and Achilles
+Down B posing remain open. Mundo's self-damaging fire-ring Down B is a proposal;
+Cú Chulainn charge behavior and Mundo's missing Up B are unconfirmed. Reviewed
+existing ownership/checkpoints; no worker, export, build or emulator job started.
+The prior focused repair scope and broader queue stop remain in effect. Next
+repair owner should reconcile the tested build and reproduce the critical
+reports before closing items on earlier offline evidence.
+
 ## 2026-12-09 focused three-fighter source checkpoint
 
 Queue remains stopped except requested Bomberman/SubZero/Scorpion fixes. Bomberman V2 private ROM passes21 callback checks, complete motion heap,4 native punch cases and3 actual-release bomb lifecycles; ten punch boards reviewed. Both ninja source exports repeat exactly; scoped coverage material correction restores missing body parts in actual GPU A/B, preserving geometry and resource sizes. Three independent material tests pass. Final combined SRAM96 ROM and matching qualification next. See docs/three-fighter-fixes-20261209.md. No emulator/saves touched.

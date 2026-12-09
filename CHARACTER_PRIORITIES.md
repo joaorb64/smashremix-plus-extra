@@ -1,8 +1,42 @@
 # Character priorities
 
-User notes from November 25–29, 2026. These are grouped by character, not a newly
+User notes from November 25–December 9, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
+
+December 9 playtest follow-up: record the observations below as unresolved user
+reports, separately from earlier offline/build checks. The exact tested ROM was
+not identified. When repair work resumes, reproduce Zangief's crash and the
+possible Bomberman stage corruption before move/animation polish. This entry
+records feedback only; it does not restart the stopped development queue.
+
+## Bomberman
+
+December 9 user playtest feedback:
+
+- [ ] **Investigate possible explosion-related stage corruption.** Hyrule
+  Castle appeared to glitch around bomb explosions. The cause and exact trigger
+  are uncertain; reproduce the reported stage/visual failure and check bomb
+  explosion behavior before treating earlier build checks as sufficient.
+- [ ] **Make the bombs visibly bigger.** The user still finds them too small;
+  no exact scale was specified. Review their apparent size during gameplay.
+- [ ] **Fix Neutral B impact detonation and hits.** Thrown bombs appeared to
+  pass through without exploding or hitting. They should detonate when they
+  land on the ground or contact a character, and the explosion must actually
+  hit opponents. Keep this requirement specific to the Neutral B throw rather
+  than silently changing the timed Down B bomb.
+- [ ] **Improve running and jumping fluidity.** Movement still looks stiff
+  despite earlier animation work. Review run/jump acting and transitions in
+  motion; the user has identified the feel problem, not a precise animation
+  cause. Earlier/private revisions require comparison with the tested build;
+  see [the existing feedback work](docs/bomberman-playtest-feedback-20261209.md).
+
+## Zangief
+
+- [ ] **Reproduce and fix the reported gameplay crash.** December 9: the game
+  crashed while playing Zangief; the user thinks Neutral B triggered it. Treat
+  Neutral B as the first reproduction path, with the exact move/conditions
+  still unconfirmed. Earlier offline move checks do not close this report.
 
 ## Dennis Rodman — NBA Hangtime
 
@@ -89,6 +123,12 @@ turning every suggestion into a fixed specification.
 
 ## NFL Blitz
 
+- [ ] **Refine movement naturalness.** December 9: many animations look good,
+  and the Down B spear tackle looks good in particular, but movement feels
+  wonky/unnatural, including around that tackle. Review motion, transitions
+  and movement timing together while preserving the successful animation
+  direction. The exact source of the awkwardness is not yet identified;
+  this is a refinement request, not a specified physics change.
 - [ ] Add alternate team jerseys/colors for the **Chicago Bears**, **Miami
   Dolphins**, **San Francisco 49ers**, and **Dallas Cowboys**.
   November 26 source pass installs the four exact pinned NFL Blitz 2000 arcade
@@ -189,6 +229,25 @@ The user likes the character as he is. Preserve what is working.
   side/three-quarter previews, scoped build and captured move/resource checks
   pass; user-run feel/release review remains pending. See
   [the current candidate and evidence](docs/drmundo-validation.md).
+- [ ] **Hide the held cleaver during projectile flight.** December 9: throwing
+  creates a second cleaver while the original remains visible in Mundo's hand.
+  Synchronize the held prop's visibility with release and its later return;
+  review both ground and air throws so the duplicate is gone.
+- [ ] **Animate the airborne cleaver's spin.** The thrown cleaver travels but
+  appears stationary in orientation, without rotating or spinning. Give its
+  flight readable rotation and review it together with the hand release.
+- [ ] **Replace/rework the unclear Down B.** The user sees several seconds of
+  strange animation with no apparent effect. Proposed replacement: a circular
+  fire ring spinning around Mundo like a hula hoop, damaging nearby opponents
+  while also damaging Mundo, inspired by his League move. Preserve this as a
+  proposed direction; activation, duration, self-damage, damage ticks and
+  balance are not specified. Clarify those choices before implementing them.
+- [ ] **Check missing or ineffective Up B recovery.** The user recalls having
+  no Up B, but was uncertain. Verify availability, visible action and recovery
+  behavior before deciding what needs repair or replacement.
+- [ ] **Review general animation naturalness.** Mundo still looks unnatural;
+  additional animation refinement may be needed. The cleaver and special-move
+  issues above are the concrete concerns from this playtest.
 
 ## Scorpion
 
@@ -205,6 +264,36 @@ November 29 user playtest feedback:
   and hit behavior and restore the intended spear hit/rope pull. Prior offline
   checks and builds do not resolve this reported gameplay failure; user-run
   opponent contact and pull verification remain required.
+
+December 9 additional user playtest feedback:
+
+- [ ] **Restore a visible idle pose and running animation.** The user reports
+  no idle pose and no running animation. Verify actual in-game pose/bindings
+  and transitions rather than assuming authored clips are displayed.
+- [ ] **Investigate absent or very limited jumping motion.** Jumping did not
+  read properly in the playtest. Establish whether this is missing animation,
+  limited movement/recovery behavior, or both before choosing the correction.
+- [ ] **Revisit the overall appearance.** Scorpion still looks badly wrong and
+  needs substantial visual/animation work. Keep the earlier head/lower-leg
+  defects open for comparison and verify the displayed fighter in gameplay;
+  prior offline evidence does not establish user acceptance.
+
+## Cú Chulainn
+
+- [ ] **Clarify Neutral B's function and distinguish it from neutral A.**
+  December 9: the user cannot tell what Neutral B does. It appears similar to
+  the A attack but with less reach, holds him in place, and may be chargeable.
+  Verify whether charging actually exists, whether holding increases power,
+  and how release works; then make the intended behavior and payoff readable.
+  These are open playtest questions, not confirmed charge mechanics or an
+  instruction to add charging. Review reach and presentation against neutral A
+  after establishing the current behavior.
+
+## Achilles
+
+- [ ] **Give Down B's shield pose a stronger heroic stance.** December 9:
+  the shielding pose looks too dainty. Refine its body/arm acting to feel more
+  heroic and substantial while preserving the shield move's intended function.
 
 ## Sub-Zero
 
