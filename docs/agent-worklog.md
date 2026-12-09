@@ -1,3 +1,7 @@
+## Current stage assessment and Rodman downstream preparation
+
+- Current stage/count notes now identify Bom280, private284 hold, Sub104 and delivered72-check full29 ROM. Rod public75 build/readback/sizing adapters are prepared;4 early-refusal cases have zero file opens/writes/native calls. Reusable12-case route probe now pins the original legacy blob. Full1690/public75 positives remain pending. See docs/rodman-source33-native20-20261208.md and docs/character-development-status.md.
+
 ## Bomberman original small-captor reference earned
 
 - Original Kirby-to-DK native capture/Pull/three holds/abort passes203.0s with ten exact protections. Event38 has primary/native four-word authority; initial pre-actor failure remains separate. Stock frame is upright, not pitched. Next actual paired anatomy view informs Hero pose; canonical280 and delivered6b1c6e14 ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.

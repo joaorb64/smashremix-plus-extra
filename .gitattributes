@@ -2214,3 +2214,10 @@ scripts/rodman/check_crouch33_public_preflight_v1.py -text whitespace=blank-at-e
 # Frozen actual stock Kirby grab-reference controls; no Hero adoption.
 scripts/bomberman/stock_kirby_grab_reference_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/probe_native_stock_kirby_grab_reference_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Rodman gated public75 preparation and reproducible host refusal probes.
+scripts/rodman/check_crouch33_public_preflight_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/build_crouch33_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/verify_crouch33_public_heap_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/crouch33_public_compiled_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/check_crouch33_public_adapter_refusals_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

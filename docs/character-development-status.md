@@ -1,4 +1,4 @@
-# Rough character development status â€” December 7, 2026
+# Rough character development status — December 9, 2026
 
 These stages describe character content and integration, not hardware stability.
 Nothing in the active development queue is fully **Ready**. Builds, CPU-native
@@ -13,12 +13,12 @@ checks and animation previews remain separate from user gameplay acceptance.
 | Scorpion | Advanced features, blocked by defects | Missing legs/head remain unresolved. Four initialized native draw captures submit all parts; exact HUD/model and material audits narrow the investigation. Corrected spear passes native damage/pull controls; full qualification pending. |
 | Sub-Zero | Advanced features, blocked by appearance defects | Matched104/source65 includes low-ready entrance and compact RUN/DASH/BRAKE. Source/export/parity and native Demo236/926 checks pass; real native Man movement passes both directions,194 updates,886 returned callbacks and cleanup. Rig/contour settings match stock; measured foot/floor review supports no configuration change. Native head/leg display defects, full-scene8Mi/four-player/RSP/GPU and live gameplay acceptance remain open. |
 | Dr. Mundo | Advanced features toward polish | Entrance, acting, anatomy and throw/transition refinement. |
-| Dennis Rodman | Advanced features | Source33 crouch/low-hand acting passes full840 and previews. Correct floor/edge fixture passes fresh focused40, entry40 and smoke243; fresh full1690, public75 and compiled23-File integration remain. Anatomy and Hangtime likeness need review. |
+| Dennis Rodman | Advanced features | Source33 crouch/low-hand acting passes full840 and previews. Correct floor/edge fixture passes fresh focused40, entry40 and smoke243; fresh full1690, public75 and compiled23-File integration remain. The guarded normal export route passes12 host refusal checks but does not set pending adoption pins. Anatomy and Hangtime likeness need review. |
 | Zangief | Advanced features | Integrate newer punches/locomotion; expand remaining heavyweight kit. |
 | CÃº Chulainn | Advanced features | Shield moves, regular attacks and presentation refinement. |
 | Achilles | Advanced features | Finish movement integration, remaining kit and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | New combat/presentation studies still require integration. |
-| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball, authentic audio and push72 are installed. Owned source56/280 required files now includes lower Grab/Pull, captured tuck and CaptureWait alignment after repeated fresh exports, exact qualified ROM parity and native capture/13-quarter/cleanup checks. Outgoing R30 grab still misses DK; private source58 step passes source/CPU visual review, two complete matched284 exports and162 source/packet quarters; actual DK/Kirby/mirror captures and far-miss recovery pass, but post-GC paired CPU views show severe solid helmet/DK-torso overlap. Private284 contact is rejected and stays uninstalled while character-owned alignment is studied. Audible mix, GPU appearance and gameplay acceptance remain open. |
+| Bomberman | Polish pass | Hero model, five suits, original Jet, round fireball, authentic audio and push72 are installed. Owned source56/280 required files now includes lower Grab/Pull, captured tuck and CaptureWait alignment after repeated fresh exports, exact qualified ROM parity and native capture/13-quarter/cleanup checks. Outgoing R30 grab still misses DK; private source58 step passes source/CPU visual review, two complete matched284 exports and162 source/packet quarters; actual DK/Kirby/mirror captures and far-miss recovery pass, but post-GC paired CPU views show severe solid helmet/DK-torso overlap. Private284 contact is rejected and stays uninstalled. A fresh stock Kirby-to-DK native reference and paired geometry review now identify the short/lateral hold pivot; a coherent character-owned pose/frame revision remains in development. Audible mix, GPU appearance and gameplay acceptance remain open. |
 | Dragonite | Native prototype | Fit/material/motion work exists; no complete functional fighter. |
 | Godzilla | Native prototype | Native deformation bounds still block functional integration. |
 | T. rex | Rig/animation prototype | Actual fighter model emission, gun integration and actor qualification. |
@@ -36,7 +36,7 @@ December6 manual-candidate report. Source/animation research on all four giants
 has started; they should not be labeled unstarted, nor called playable yet.
 
 The user explicitly resumed the rolling queue on December6. The initial workers investigated Scorpion and Sub-Zero structural appearance.
-Workers now provide disjoint Bomberman native-boundary and export/visual reviews.
+The two workers currently own disjoint Bomberman grab/appearance refinement and Rodman source33 completion work.
 Root performs shared edits, commits and serial heavy jobs; workers use bounded light reads/writes in disjoint new files to reduce routing contention. The coordinator owns the handed-off character
 sets, shared support, heavy execution, matched-package review and commits.
 Completed slots refill from existing priorities and unfinished character passes.

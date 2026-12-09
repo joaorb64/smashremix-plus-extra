@@ -1,5 +1,13 @@
 # New character list
 
+December9: current canonical Bomberman is source56/280 required inputs; the
+private284 grab revision remains held for visible contact. Original Kirby-to-DK
+native capture/hold/abort and actual paired views now provide a small-captor
+reference. SubZero source65/public104 includes qualified compact ground motion.
+The new full29 test ROM passes72 offline controls and preserves SRAM96; hardware
+acceptance remains pending. See [the current test ROM](docs/current29-ground104-test-ROM-c7ebf877.md)
+and [the rough stage assessment](docs/character-development-status.md).
+
 December8: canonical Bomberman now owns Hero hurt0 in275 physical/232 managed
 inputs. Two fresh exports, exact qualified ROM/symbol parity and a protected
 five-path adoption with canonical public repeat pass. Source53/model/all196

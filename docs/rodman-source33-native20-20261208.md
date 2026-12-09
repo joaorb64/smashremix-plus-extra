@@ -108,3 +108,13 @@ The route exports only to a fresh artifact stage and checks all75 source paths,
 repeat and compiled23-File/heap qualification remain required. Canonical63 and
 the delivered full29 ROM are unchanged. Evidence is under
 artifacts/rodman/c33-public-dispatch-preparation-20261209-v1.
+
+The next public75 scoped compiler and actual23-File/native-sizing adapters are
+prepared, with derived roster extent and independent restoration of both fixed
+shared build outputs. Four early-refusal controls pass with zero file opens,
+writes or reader/native/export calls. The supplied0x81400000 sizing arena is
+request-only and does not establish physical8Mi actor capacity. No positive
+public build or sizing run exists yet. The host route probe now pins its
+original legacy commit/blob, so committing the hook cannot invalidate future
+replays; the same12 cases pass again. Current helper pins and gated commands
+are under c33-public75-build-preparation-20261209-v1.
