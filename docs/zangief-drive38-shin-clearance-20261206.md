@@ -109,3 +109,34 @@ whole-assembled-boot contact equation: preserve body and original horizontal
 trajectory/orientation, raise only the foot target as geometry requires, and
 retain fixed-link/reach/flex/floor/codec bounds. The target uses authored lift
 above ground, never the partial foot-patch height bias.
+
+
+## Whole-assembled-boot contact feasibility
+
+Actual V3 completes87 scratch poses with all source, rounded-vertex and
+instantaneous native16 guards positive: Dash33, Run21, Brake33. It preserves
+body/pelvis, physical links, original horizontal foot trajectories and world
+orientation. Only each ankle target rises as required by all821 boot faces;
+maximum correction=.0564989m,14.24% of the original physical domain. All six
+Idle endpoints remain unchanged. Source minimum>=.0000235; rounded>=-.28549;
+instantaneous native16>=-.75101 under the original floor allowance2.
+Receipt bfd95894a680a73632916ea5fbe36f1608c54827958166fa9b6b16b9b2f1031c.
+
+The actual V2 attempt stops4.1s before main while importing an unused PIL
+renderer in Blender. V3 copies only the authenticated pure cap geometry
+functions into a Blender-safe adapter; no dependency install or image stub,
+pose rule, tolerance or geometry change. The failed source/log remain local.
+
+Material plates complete11.1s,39 images, receipt
+9250d48af2ef92eaf5b5f3383c101d0f0e7035fc8b99629e9cd5e2b81aef8444.
+All821 source faces have unique exact compiled material correspondences.
+Both reviewers inspect all36 source/instant16 plates via three complete
+boards plus enlarged Run5/15 keys. No added obvious shape loss or rounding
+tear is seen. Original toe/ankle cut/cap overlap remains; authentic exterior
+sole sits1.3/1.9 world units above generated stance contact in the Run keys.
+This does not establish flat sole contact or final acting quality.
+
+Root review b9d3fb2c and independent review eed5a18c allow one bounded
+temporal source41 authoring attempt. This study saved no Action, scene,
+packet, model or weights; no temporal319/1347, native, GPU or adoption credit.
+Canonical43/source35 and the delivered6b1c6e14 ROM remain unchanged.

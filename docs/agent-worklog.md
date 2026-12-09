@@ -1,3 +1,11 @@
+# 2026-12-09: Zangief whole-boot contact feasibility checkpoint
+
+Actual87 poses pass original source/rounding/instant16 guards under one
+whole-assembled-boot support rule. Actual39 material images reviewed by both
+root and worker: no new tear; original ankle seam and raised authentic sole
+remain caveats. Numericalbfd95894/material9250d48a. Authorized one bounded
+temporal source41 attempt, no canonical/native/gameplay acceptance.
+
 # 2026-12-09: Bomberman source59 full-domain frame checkpoint
 
 Saved passive DK corridor provenance and the completed native transport control.
