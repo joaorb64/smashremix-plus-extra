@@ -1,3 +1,8 @@
+## Expanded bonus-roster test correction
+
+- Fresh EXTRA29 append/assembly and offline boot audit pass. All native full Story/preview File sweeps pass through the matching126-record roster. The first72-check receipt retains eight subcase failures in one bonus-scroll test before its cycling assertions: the old expected33 entries is now34.
+- That fixture now compares the observed table extent with both actual compiled wrap immediates and derives the Zangief bookend ID from its matching compiled struct. No engine, package or ROM byte changes. A fresh72-check qualification of the same captured ROM is required; the first failure log stays intact.
+
 ## Expanded full-roster test build preparation
 
 - Actual current inventory is29 extras: Bomberman is new relative to the previous28. The requested fresh test ROM will include all29 installed packages and use banked96, with a distinct filename and matching immutable capture. PrivateR46 and unqualified SubZero65 remain excluded.

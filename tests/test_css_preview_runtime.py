@@ -426,15 +426,22 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                     # alignment padding (Mario=0 is not a bonus-bookend entry).
                     count=0
                     while q.read(roster+count,1):count+=1
-                    self.assertEqual(count,33)
-                    self.assertEqual(q.read(roster+count-1,1),104) # full-roster Zangief
+                    # Compare the byte-table extent to both actual compiled wrap
+                    # immediates; the installed extra roster can grow.
+                    wrap=self.address('check_variant_input_._set_bonus_char')
+                    self.assertEqual(q.read(wrap+4)>>16,0x3418) # ori t8,r0,last
+                    self.assertEqual(q.read(wrap+8)>>16,0x2F04) # sltiu a0,t8,count
+                    self.assertEqual(q.read(wrap+4)&0xFFFF,count-1)
+                    self.assertEqual(q.read(wrap+8)&0xFFFF,count)
+                    last=self.rom.fighter_id(self.labels['Character.ZANGIEF_character_struct'])
+                    self.assertEqual(q.read(roster+count-1,1),last)
                     portrait=q.read(self.address('portrait_id_table_pointer'))
                     panel=self.panel(screen,port)
                     q.write(panel+0x80,port)
                     q.r[3]=panel;q.r[5]=port
-                    q.write(q.r[29]+0x10,104)
+                    q.write(q.r[29]+0x10,last)
                     q.write(indices+port,count-1,1)
-                    self.assertEqual(q.read(portrait+104,1),q.read(portrait+q.read(roster,1),1))
+                    self.assertEqual(q.read(portrait+last,1),q.read(portrait+q.read(roster,1),1))
                     before=[q.read(q.read(self.slot(i))+12)for i in range(6)]
                     for button,step in [(0x2000,-1),(0x0010,1)]:
                         visited=set()
