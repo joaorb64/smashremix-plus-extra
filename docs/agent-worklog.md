@@ -1,3 +1,9 @@
+## SubZero closed104 repeatable owned-source checkpoint
+
+- Actual two-export batch passes618.0s: firste52d03ee and owned-repeatb22ea471 produce the same whole104 ledger. Both regenerate all102 predecessor payloads, all61 historical packets/unbound oldRUN and complete source/model/Main guards before the three typed replacements. Compact array/visual authorities keep the owned profile67,828bytes and eliminate ignored study/archive dependencies from repeat export.
+- Exactly five old paths change plus two owned additions;97 protected paths and58 other active clips remain exact. Canonical102/public dispatch remain unchanged. Root is running the matched private104 scoped compile under the lease; native allocator/player/GPU/public acceptance remains open. The delivered EXTRA29 ROM stays immutable3266c9a9.
+- Bomberman source58V2 stopped on an unused Pillow import before source/output. Worker2 is preparing a source-only import correction and the actual helper SHA pin, preserving V2 and the installed280 package.
+
 ## Current29 checked user ROM delivered checkpoint
 
 - Fresh current29-extra banked96 test ROM is captured at artifacts/full-roster-test-8c8cd489/EXTRA29-TEST-8C8CD489-SRAM96.z64; SHA3266c9a91f518134c0a9f26a2ce46c0d23a0d9f2fed2158dcd7b3e45000b16a1. Boot/CRC/DMA and all72 checks pass, zero skips. The126-record inventory and8351-entry File table are identified; native sweeps cover124 Story kinds/125 previews, and5451 tracked inputs stay exact.

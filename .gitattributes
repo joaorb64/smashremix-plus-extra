@@ -2106,3 +2106,8 @@ scripts/bomberman/analyze_owned_grab46_visible_surface_v1.py -text
 scripts/bomberman/render_owned_grab46_DK_pair_v1.py -text
 scripts/bomberman/render_owned_grab46_DK_pair_v2.py -text
 scripts/bomberman/render_owned_grab46_DK_pair_v3.py -text
+
+# Frozen SubZero actual closed104 source65 fresh and owned-repeat exports.
+scripts/subzero/ground_compact_private_contract_v1.py -text
+scripts/subzero/derive_ground_compact_source65_v1.py -text
+scripts/subzero/export_ground_compact_private_v1.py -text
