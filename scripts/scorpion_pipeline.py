@@ -52,6 +52,9 @@ def install_specials(stage,package=PACKAGE):
 
 def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
+    if (PACKAGE/'render_source/alpha-edge-profile.json').is_file():
+        from scripts.ninja_alpha_edge import run_pipeline
+        return run_pipeline(args,PACKAGE)
     if args.install_stage:
         report=install_specials(args.install_stage);print(json.dumps(dict(installed=True,source_sha256=report['source_sha256'],clips=report.get('total_native_clips',8),matched_files=len(report['files']),references=len(report['reference_files']))));return
     from scripts.scorpion.spear_damage_contract import corrected_manifest

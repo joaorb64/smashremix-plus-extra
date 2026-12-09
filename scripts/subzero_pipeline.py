@@ -395,6 +395,10 @@ def main():
         raise ValueError('Procedural body creation is retired; supply the reviewed actual-MK4 source candidate')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise RuntimeError('Run this pipeline through scripts/heavy_resource.py')
+    if (PACKAGE/'render_source/alpha-edge-profile.json').is_file():
+        from scripts.ninja_alpha_edge import run_pipeline
+        run_pipeline(args,PACKAGE)
+        return
     if ground_compact_preflight(args):
         export_ground_compact(args)
         return

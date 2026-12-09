@@ -22,8 +22,13 @@ under `artifacts/bomberman/feedback-native-v2-20261209-r1`. Correctly mapped
 native overlays pass21 callback controls and the complete animation heap scan.
 Four actual Man-fighter cases pass: Jab1 hits both facings, forward smash hits
 close, and distant forward smash misses. The former left-facing miss is fixed
-in this diagnostic. Source/model visual review and full native Item release/
-contact/retirement are still required before installing the package.
+in this diagnostic. All ten front/side punch boards have now been reviewed.
+The same captured ROM also passes all three actual native Item release cases:
+timed drop contact, timed drop miss, and Neutral B impact. They execute damage,
+18 blast updates, retirement and clean post-retirement ticks. Evidence is in
+`artifacts/bomberman/feedback-real-release-v2-20261209-r2`; earlier failed
+fixture assumptions remain preserved separately. Final combined-ROM checks
+remain pending.
 
 The callback fixture's earlier full-roster compatibility change accidentally
 dropped its original battle-overlay ROM delta; V2 exposed nine resulting
@@ -39,10 +44,21 @@ partial runs remain in artifacts; they are not counted as passing lifecycles.
 ## Ninja appearance
 
 Earlier CPU draw audits found all741 triangles but did not execute final pixels.
-The missing-leg report remains open. A separate read-only frame capture and
-isolated copy of the existing GLideN64 plugin are being used to inspect actual
-submitted frames. The existing system compiler builds the bounded32-bit harness;
-no dependencies, user emulator configuration or source mesh are replaced.
-The historical body authority is checked for Main/model/profile/config RAW
-identity; current animation work stays protected and is not claimed compiled
-by an older appearance capture. No model correction follows from counts alone.
+An isolated copy of the existing GLideN64 plugin now renders actual native CSS
+display streams. Native material settings reproduce the missing heads, shins
+and feet; disabling culling does not fix them. Replacing alpha threshold with
+texture-edge coverage restores the complete bodies while preserving cutouts.
+The source follows Nintendo's documented G_AC_NONE plus TEX_EDGE combination.
+Texture alpha is kept independent of native fog's SHADE alpha.
+
+The scoped correction replaces50 commands (139 changed bytes) per198352-byte
+model. Meshes, texels, rig, animations, Main, relocation and allocation sizes
+stay exact. Both full historical source exports reproduce byte-for-byte, then
+the material correction repeats exactly. Three independent tests check actual
+triangle material state, all decoded vertex/UV/color/triangle data, and refusal
+of unknown inputs. All pass in `artifacts/ninja-alpha-edge-matched-20261209-r4`.
+
+The durable frame-capture and32-bit GPU harness use existing locked tools;
+no user emulator, saves, dependencies or source meshes are replaced. Final
+compiled-ROM native GPU captures remain required before delivery. Offline
+render evidence is distinct from hardware acceptance.

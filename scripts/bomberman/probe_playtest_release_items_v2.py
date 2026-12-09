@@ -72,6 +72,9 @@ def main():
             scope='Actual native release from a Man actor, stage geometry, registered processes and attributed contact; button/event route separately qualified')
         return
 '''+code[finish:]
+    replace("report['native_initialization_context'] = q.initialization_receipt",
+        "(a.output/'fixture-wrapper.py.txt').write_bytes(_fixture_wrapper_bytes)\n    (a.output/'fixture-native-main.py.txt').write_bytes(_fixture_generated_code.encode())\n    report['fixture_generated_sha256']=hashlib.sha256(_fixture_generated_code.encode()).hexdigest()\n    report['native_initialization_context'] = q.initialization_receipt")
+    g._fixture_wrapper_bytes=Path(__file__).read_bytes();g._fixture_generated_code=code
     g.__dict__['__file__']=str(Path(__file__).resolve())
     exec(compile(code,str(Path(__file__).resolve())+'::<frozen native lifecycle>','exec'),g.__dict__)
     saved=sys.argv;sys.argv=[str(source),'--capture',str(a.capture),'--output',str(a.output),'--scenario',a.scenario]
