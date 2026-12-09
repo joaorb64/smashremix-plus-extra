@@ -1,3 +1,8 @@
+## Full29 SubZero104 user test ROM qualified
+
+- Built new EXTRA29-GROUND104-C7EBF877-SRAM96.z64, SHA6b1c6e14f7ae1268befa0e072306a73269eeec08ffecd3f88d4fc74e99e720f6. All72 matching controls/boot/compiled260-motion checks pass;5453 tracked package/stage inputs and shared sources exact. Includes publicSub104/source65; excludes visually rejected privateBom284. Evidence-copy-only folder assumption failed after tests; separate completion31s snapshots actual Bom280/Sub104 and rechecks original hashes without changing/retesting ROM. Prior3266/save/emulator sessions untouched. See docs/current29-ground104-test-ROM-c7ebf877.md.
+- Two workers continue: SubZero real native Man coupling smoke preparation and Bomberman character-owned grasp/pivot alignment after the fixed head-only counterfactual failed to clear DK.
+
 ## Bomberman private284 actual contact rejected; recovery qualified
 
 - Genuine DK/Kirby/mirror capture and declared R30 far-miss-to-Wait controls pass. Actual post-GC paired CPU views reveal severe solid helmet/DK torso penetration; root and independent reviewer reject contact/public adoption. Canonical280 stays. Thirty exact float32 X/Z attachment replays identify native ground-Y preservation and distinct hand16/capture-pivot28 semantics; no engine/anchor/radius override selected. Next bounded articulation feasibility study is private. See docs/bomberman-step58-native-contact-hold-20261208.md.
