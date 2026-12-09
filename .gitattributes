@@ -2293,3 +2293,7 @@ scripts/zangief/encode_drive41_diagnostic_v1.py -text whitespace=blank-at-eol,-b
 scripts/zangief/attribute_drive41_lin_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/audit_grab_same_bone_regrasp_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/grab_same_bone_regrasp_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen explicit Bomberman hip-transfer held-endpoint geometry study.
+scripts/bomberman/study_grab_hip_transfer_endpoints_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_hip_transfer_endpoints_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

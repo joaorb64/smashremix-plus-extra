@@ -222,3 +222,19 @@ are purely owner1, and its slot5 pointer persists in all retained native rows.
 It was the first eligible R30 hurt query, which originally missed; that is
 separate from accepted bone2. Kirby/mirror retain declared main body2. No
 magic offset/scale table or source/runtime mutation is introduced.
+
+
+The explicit hip-transfer endpoint study completes70.2s, receipt
+196b9f390d2d402a4255e7c53c84b603d14c887bd05dfe897fb1f168602ab863,
+all636 base/631 adapter protections exact. Only mirror has a clear endpoint
+candidate; Kirby's32 sections still fail clearance and DK has no exact
+control-centre-height section. Hip reconstruction residual is7.1e-15.
+
+This does NOT reject DK hip reach: its lowest real surface is180.979 above
+floor, only5.017 above the control centre175.962 and below necessary arm
+reach222.469. The shared necessary anatomical height band is180.979..209.241.
+Mirror's source/presentation helmet gaps2.8428/2.9214 and support-arm gap
+112.31 do not establish natural acting. A centre point is not the whole
+visible glove. Next is a bounded actual opaque-glove/quad surface analysis
+against these three endpoints before another source pose. No runtime,
+per-kind offset/scale table, Y/Euler edit or failed-catch reinterpretation.

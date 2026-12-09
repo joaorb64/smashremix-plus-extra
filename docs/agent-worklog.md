@@ -1,3 +1,12 @@
+# 2026-12-09: Bomberman explicit hip endpoint checkpoint
+
+Hip-transfer196b9f39 completes70.2s; mirror1/3 supported. DK hip is reachable
+but starts5.017 above tested control centre, so exact-centre failure is not
+whole-glove failure. Actual visible-glove surface next, no pose/runtime edit.
+Zangief independent all24 media boards agree inward knees/heavy cadence;
+one anatomical-knee/contact coupled319/3509 no-save family is being prepared.
+Current packages/test ROM unchanged; resource lease released.
+
 # 2026-12-09: Matched diagnostic movies and causal checkpoints
 
 Zangief source164/decoded164 and12 exact-timeline GIFs/24boards complete;
