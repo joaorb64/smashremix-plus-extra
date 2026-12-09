@@ -1,0 +1,53 @@
+{
+  "schema": "bomberman-owned58-native-cross-size-grasp-to-pivot-design-plan-v1",
+  "ROM_sha256": "dcc606892a0873e3a74df94eb2cc80e9480ea0462b90f8413180ddad7d72e465",
+  "symbols_sha256": "5771c1cd0b6d879dd97c2b6453c6acf932994c0e1dfc438e0b1ec10bbf270a80",
+  "cases": {
+    "DK": 2,
+    "Kirby": 8,
+    "mirror": 77
+  },
+  "ticks": [
+    6,
+    7,
+    17,
+    18,
+    20
+  ],
+  "input_sha256": {
+    "artifacts/bomberman/owned-grab-step58-native-DK-20261208-v1/lower-grab-control.json": "7a7517836ae90b50a741621be94077eecd7cc61b3102f435160aa53df632417b",
+    "artifacts/bomberman/owned-grab-step58-native-DK-20261208-v1/actor.json": "5f40a2a72e24368ce6f887e3dbffea9f25874ecf678f472864a848dbb63414bb",
+    "artifacts/bomberman/owned-grab-step58-native-Kirby-20261208-v1/lower-grab-control.json": "d33bd32be8317641b858a6e81a2c483c6c9f4cb09b56d3167d744cdfcddd6f9e",
+    "artifacts/bomberman/owned-grab-step58-native-Kirby-20261208-v1/actor.json": "2fc3e80b347bf845145ee69ed5272f526b8eecbec9da88e89ca3cd8ccf4fb393",
+    "artifacts/bomberman/owned-grab-step58-native-mirror-20261208-v1/lower-grab-control.json": "1b2f8bea052ac82edaa87b215c6ac43d3bc2b0fddc04e5abdc116cecb36501c7",
+    "artifacts/bomberman/owned-grab-step58-native-mirror-20261208-v1/actor.json": "cca4a346db62fc8602a78c11f9f92af021f937ca901b6a28d4fe96bc13d1774f"
+  },
+  "helper_sha256": {
+    "scripts/bomberman/render_owned_grab_step58_native_DK_v2.py": "624ef532960ae4cd7f83e00efac034361e88b1b0091f8a3ce2df0569e7aa11d7",
+    "scripts/bomberman/render_owned_grab_step58_native_DK_v1.py": "76d3edde13511641691213710be3c75a2715566de51d22f901a542281f6f8d50",
+    "scripts/bomberman/render_owned_grab46_DK_pair_v2.py": "4e63050c6a41f1c65153b6dbe9331a04ab424aa61066c7fb5adf188d62446e5c",
+    "scripts/bomberman/render_native_capture_pair_v3.py": "fe148906a10e53d69b2919d6bf791e81d266a4673702178fd341a4e4d7a2210a",
+    "scripts/bomberman/render_native_capture_pair_v1.py": "d592a4f4090400b48ef26de34d6ae57e4852d6fc1918942dd15b04b84c9b3c0c",
+    "scripts/bomberman/analyze_capture_alignment_expected_v1.py": "33d21da3b19b159ebdc0013302f0b1ddaa0bb409024c9086d20f80f676fb62bd",
+    "scripts/bomberman/analyze_capture_helmet_surfaces_v1.py": "dcd94211969e944fceccb830e5819163125bfa8f066e1ce68bc06e31aa5688b5",
+    "scripts/bomberman/owned_grab_step58_compiled_v1.py": "9bd7d1f365748b4dae90c24608c3addd2aaa308680b49b83b95d7f381c4ded9c",
+    "scripts/bomberman/render_preview.py": "0c451701732c7a8b7160b269d163e402284c067d90a39e6bff0dd46c74ac8d92",
+    "scripts/ssb64_model/model_files.py": "cb5017922806412845cf193afff9bfcc1e73509a66805e4669dbd94fcd38b05d",
+    "scripts/ssb64_model/export_model.py": "a001de5825644670afa07b911731342cbab28fe0836a6f9f35b73a18cdb9da64",
+    "scripts/ssb64_model/preview.py": "d256e444fe3722a3306675159f80a021eaea9263338b0faabac1dabc8e2149d9"
+  },
+  "diagnostic_operations": [
+    "actual solid extents and hand-to-solid nearest feature",
+    "actual horizontal mesh cross-section at contact-hand Y",
+    "one full longitudinal hand line intersected with actual solid triangles",
+    "mathematical contact-control-point-to-root/pivot relation replayed through exact native F32 formula, never applied to geometry",
+    "actual baseline pair raster for all3 sizes with shared WORLD cameras"
+  ],
+  "control_point_is_not_cosmetic_glove_surface_or_universal_capture_pivot": true,
+  "pose_source_or_result_modification": false,
+  "selected_offset_or_source_pose": false,
+  "heavy_job_lease_required": true,
+  "expected_native_baseline_plates": 45,
+  "expected_native_baseline_boards": 9,
+  "adoption_or_native_fix_or_source_acceptance": false
+}

@@ -1,3 +1,7 @@
+## Bomberman actual cross-size grasp/pivot baseline complete
+
+- Fresh V2 runs57.7s:45 plates/nine shared-camera boards, all15 actual DK/Kirby/mirror carriers exact. Direct native CapturePhysics operands are separated by innermost caller/SPdelta/prologue from the legitimate nested171-to172 hook; no partial-row union. Root15 board plates show overlap across all sizes; no source correction selected. Old source56 and current284 held local words match, with earlier tiny clearance dependent on unequal groundY. Next: full-frame grasp/pivot source design, old58 history preserved. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Bomberman fixed head-only contact lever rejected
 
 - Actual60-plate/six-board host study runs58.4s with protected inputs exact. Solid helmet/DK crossings worsen at all5 samples; collar crowding and early near-total DK occlusion persist. Root20 board plates and independent all60+7 keys reject it. No angle sweep, source/native/anchor/radius change or adoption. Next: coherent grasp-to-pivot diagnostics on actual DK/short/mirror carriers. See docs/bomberman-step58-native-contact-hold-20261208.md.
