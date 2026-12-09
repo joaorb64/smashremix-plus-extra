@@ -1,3 +1,8 @@
+## SubZero genuine Demo integer checkpoint
+
+- Actual V4 native replay passes388.3s/236rows/bothfacings, maxTRS0; receipt4aefbee2. Real GC/98-roster sizing/File relocation/Demo/player/heap/AObj paths execute. Native13648-byte animation heap is measured, all225 AObjs reused and returned,317mallocs/context; Main/model/scripts/readsets remain exact.
+- Preserved V2 undefined-local and V3 wrong sentinel-address negatives led to narrow verified fixture corrections, no ROM changes or RAM seeding. Same-closure quarter replay is next. No public104/whole-scene8Mi/four-player/RSP/GPU/gameplay credit. Canonical102/current29 delivery stay exact. Details: docs/subzero-ground-compact-private104-build-20261208.md.
+
 ## Bomberman private58 source/visual checkpoint
 
 - Actual sourceV3 passes73.0s, scene97e9a7c4/receipt755ad662; all56 prior Actions/assets,162 reopened quarter rows and five all25 joins remain exact. The4.6s V2 unused Pillow import failure is preserved; an exact source-only guard facade passes full owned280 parity without image stubs. No packets or canonical package changes.

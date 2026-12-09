@@ -2126,3 +2126,9 @@ scripts/bomberman/render_owned_grab_step58_preview_v1.py -text whitespace=blank-
 scripts/bomberman/render_owned_grab_step58_preview_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/render_owned_grab_step58_preview_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/check_step58_preview_primitives_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen SubZero actual native Demo allocation and integer animation consumer.
+scripts/subzero/compiled_ground_compact_private_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve the qualified native fixture EOF padding with its exact SHA.
+scripts/subzero/ground_compact_native_demo_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/probe_ground_compact_demo_consumer_v4.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
