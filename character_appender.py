@@ -203,6 +203,7 @@ class CharacterAppender:
         # Extra GFX ids, needed to compile character movesets (config.yaml gfx: placeholders)
         self.gfx_proc = GFXProcessor(self.char_folders, self.stage_folders)
         self.char_proc.gfx_ids = self.gfx_proc.ids
+        self.char_proc.gfx_proc = self.gfx_proc
 
         for character_folder in self.char_folders:
             self._process_character(character_folder)

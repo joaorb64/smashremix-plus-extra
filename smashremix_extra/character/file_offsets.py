@@ -27,6 +27,7 @@ def _append_file_scope(
     scope_name: str,
     file_start: int,
     table_offsets: dict[str, int | str],
+    file_id: int | None = None,
 ) -> None:
     filename = file_spec[0]
     if not isinstance(filename, str):
@@ -59,6 +60,8 @@ def _append_file_scope(
         f"            constant table_offset(0x{_relative_offset(table_offset, file_start):X})",
         f"            constant resource_offset(0x{_relative_offset(resource_offset, file_start):X})",
     ])
+    if file_id is not None:
+        lines.append(f"            constant file_id(0x{file_id:X})")
     for name, offset in described.items():
         lines.append(
             f"            constant {name}(0x{file_start + offset:X})")
@@ -74,6 +77,7 @@ def generate_character_file_offsets(
     output_path: str,
     table_offsets: dict[str, int | str],
     merged_constants: list[str],
+    file_ids: dict[str, int] | None = None,
 ) -> bool:
     """Write offsets for every configured file, including members of merged files."""
     output_dir = Path(output_path)
@@ -132,7 +136,8 @@ def generate_character_file_offsets(
         if safe_name in seen_scopes:
             raise ValueError(f"Duplicate FILE_OFFSETS scope: {safe_name}")
         seen_scopes.add(safe_name)
-        _append_file_scope(lines, output_dir, entry, scope_name, 0, table_offsets)
+        _append_file_scope(lines, output_dir, entry, scope_name, 0, table_offsets,
+                           (file_ids or {}).get(filename))
 
     lines.extend(f"    {constant}" for constant in merged_constants)
     lines.append("}")

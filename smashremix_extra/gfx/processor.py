@@ -383,7 +383,7 @@ def _collect_particles(cfg, folder):
         if not isinstance(emit, list) or not emit:
             raise ValueError(f"{folder}: emit must be a non-empty list of particles")
         return list(emit)
-    return [{k: v for k, v in cfg.items() if k != "base_gfx"}]
+    return [{k: v for k, v in cfg.items() if k not in ("base_gfx", "always_loaded")}]
 
 
 def _resolve_frame(frame, folder, gfx_root):
@@ -469,9 +469,10 @@ def _resolve_particle(particle, texture_block_id, folder):
 class GFXProcessor:
     def __init__(self, char_folders, stage_folders=None):
         self.entries = []   # (scope name, folder)
+        self.owner = {}     # scope -> character folder (character GFX)
         self._scan_gfx_root("extra_gfx", "")
         for char in char_folders:
-            self._scan_gfx_root(os.path.join("extra_characters", char, "gfx"), char)
+            self._scan_gfx_root(os.path.join("extra_characters", char, "gfx"), char, owner=char)
         for stage in (stage_folders or []):
             self._scan_gfx_root(
                 os.path.join("extra_stages", stage, "gfx"), stage.replace("/", "_"))
@@ -490,6 +491,14 @@ class GFXProcessor:
         # can be compiled with them before GFX.asm is patched: GFX.<scope>.ID by scope
         self.ids = {}
         self.sprites = {}   # sprite_key -> texture block id (deduped across all GFX)
+        # Character GFX load with their character (unless `always_loaded: true`): their textures go
+        # into a file appended to the character's main file (build_character_file), and only the
+        # texture block headers stay in GFX.asm; bind_dynamic_gfx_textures_ points the headers at
+        # the loaded file whenever a custom GFX spawns. Their sprite keys carry the owner (5th item)
+        # so they are never shared with an always-loaded GFX or another character's.
+        self.dynamic = {}         # scope -> owner character, for load-with-character GFX
+        self.dyn_blocks = {}      # texture block id -> (owner, [texture offsets in its file], info)
+        self.char_file_ids = {}   # owner character -> game file id of its GFX texture file
         self.plan = []      # (scope, folder, first gfx number, script count, particles, burst)
         if not self.entries:
             return
@@ -501,8 +510,10 @@ class GFXProcessor:
             with open(os.path.join(folder, "config.yaml"), encoding="utf-8") as f:
                 cfg = yaml.safe_load(f) or {}
             particles = _collect_particles(cfg, folder)
+            if scope in self.owner and not cfg.get("always_loaded", False):
+                self.dynamic[scope] = self.owner[scope]
             for particle in particles:
-                key = _sprite_key(particle, folder)
+                key = self._key(scope, particle, folder)
                 if key not in self.sprites:
                     block_count += 1
                     texture_block_id = FIRST_TEXTURE_BLOCK_ID + block_count
@@ -517,14 +528,45 @@ class GFXProcessor:
             if self.ids[scope] > 0x1FF:
                 raise ValueError("too many GFX (moveset GFX ids are 9-bit)")
 
-    def _scan_gfx_root(self, gfx_root, prefix):
+    def _scan_gfx_root(self, gfx_root, prefix, owner=None):
         """Collect GFX folders under `gfx_root`, scoped as `prefix_<name>`."""
         if not os.path.isdir(gfx_root):
             return
         for name in sorted(os.listdir(gfx_root)):
             folder = os.path.join(gfx_root, name)
             if not name.startswith("_") and os.path.isfile(os.path.join(folder, "config.yaml")):
-                self.entries.append((f"{prefix}_{name}" if prefix else name, folder))
+                scope = f"{prefix}_{name}" if prefix else name
+                self.entries.append((scope, folder))
+                if owner:
+                    self.owner[scope] = owner
+
+    def _key(self, scope, particle, folder):
+        """A particle's sprite dedup key; load-with-character sprites carry their owner."""
+        key = _sprite_key(particle, folder)
+        return key + (self.dynamic[scope],) if scope in self.dynamic else key
+
+    def build_character_file(self, char, out_dir):
+        """Write the textures of `char`'s load-with-character GFX into OUT_DIR/gfx_textures.bin
+        (no relocations; each texture 16-byte aligned) and return its name for the character's
+        append_files, or None when it has none. Runs while the character is processed, before
+        its main reqlist is compiled, so the file loads with the character's main file."""
+        blocks = sorted((bid, key) for key, bid in self.sprites.items() if len(key) == 5 and key[4] == char)
+        if not blocks:
+            return None
+        data = bytearray()
+        for bid, key in blocks:
+            info, texels = self._texture_data(key)
+            offsets = []
+            for t in texels:
+                data += bytes(-len(data) % 16)
+                offsets.append(len(data))
+                data += t
+            self.dyn_blocks[bid] = (char, offsets, info)
+        data += bytes(-len(data) % 16)
+        with open(os.path.join(out_dir, "gfx_textures.bin"), "wb") as out:
+            out.write(data)
+        logger.info(f"GFX textures of {char}: {len(blocks)} blocks, {len(data)} bytes, loaded with the character")
+        return "gfx_textures"
 
     def _build_texture(self, sprite_key, texture_block_id):
         """Build one texture block (a shared sprite) from a dedup key.
@@ -532,7 +574,19 @@ class GFXProcessor:
         Returns the block info used to register it in GFX.asm and to size the
         particle scripts that reference it.
         """
-        fmt, width_cfg, height_cfg, frame_paths = sprite_key
+        info, texels = self._texture_data(sprite_key)
+        os.makedirs(GFX_DIR, exist_ok=True)
+        texture_files = []
+        for i, t in enumerate(texels):
+            name = f"extra_texture_{texture_block_id:02X}_{i + 1}.{info['ext']}"
+            with open(os.path.join(GFX_DIR, name), "wb") as out:
+                out.write(t)
+            texture_files.append(f"gfx/{name}")
+        return dict(info, texture_files=texture_files)
+
+    def _texture_data(self, sprite_key):
+        """A sprite's texture block info + the texels of each frame."""
+        fmt, width_cfg, height_cfg, frame_paths = sprite_key[:4]
         frames = [Image.open(p).convert("RGBA") for p in frame_paths]
 
         ext, tile_format, tile_size, bpp = FORMATS[fmt]
@@ -543,26 +597,148 @@ class GFXProcessor:
         if (width * bpp) % 8:
             raise ValueError(f"{frame_paths[0]}: texture rows must be a multiple of 8 bytes")
 
-        os.makedirs(GFX_DIR, exist_ok=True)
-        texture_files = []
+        texels = []
         for i, im in enumerate(frames):
             if im.width > width or im.height > height:
                 raise ValueError(f"{frame_paths[i]} ({im.width}x{im.height}) "
                                  f"is bigger than the {width}x{height} texture")
             canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
             canvas.paste(im, ((width - im.width) // 2, (height - im.height) // 2))
-            name = f"extra_texture_{texture_block_id:02X}_{i + 1}.{ext}"
-            with open(os.path.join(GFX_DIR, name), "wb") as out:
-                out.write(_texels(canvas, fmt))
-            texture_files.append(f"gfx/{name}")
+            texels.append(_texels(canvas, fmt))
 
         return {
-            "texture_files": texture_files,
+            "ext": ext,
             "tile_format": tile_format,
             "tile_size": tile_size,
             "width": width,
             "height": height,
-        }
+            "size": width * height * bpp,
+        }, texels
+
+    def _dynamic_asm(self):
+        """Table of load-with-character texture blocks + the routine that binds them.
+
+        dynamic_gfx_texture_table: count, then per block: block address, game file id, texture
+        count, texture offsets in that file. bind_dynamic_gfx_textures_ points each block's
+        texture pointers at the loaded file (lbRelocGetStatusBufferFile; files load per scene),
+        or at a blank texture when the file is not loaded this scene (the character is absent:
+        nothing to show, nothing to crash on)."""
+        rows = []
+        blank = 8
+        for bid in sorted(self.dyn_blocks):
+            owner, offsets, info = self.dyn_blocks[bid]
+            file_id = self.char_file_ids.get(owner)
+            if file_id is None:
+                raise RuntimeError(f"GFX textures of {owner}: no file id (not added to its append_files)")
+            blank = max(blank, info["size"])
+            rows.append(f"    dw dynamic_texture_block_{bid:02X}, 0x{file_id:X}, {len(offsets)}\n"
+                        + "".join(f"    dw 0x{o:X}\n" for o in offsets))
+        return (
+            "    // Load-with-character GFX textures (auto generated)\n"
+            "    OS.align(16)\n"
+            "    dynamic_gfx_texture_table:\n"
+            f"    dw {len(rows)}\n" + "".join(rows) +
+            "    OS.align(16)\n"
+            "    dynamic_gfx_blank_texture:\n"
+            f"    fill 0x{blank + (-blank % 16):X}, 0x00\n"
+            "\n"
+            "    // @ Description\n"
+            "    // Points every load-with-character texture block at its character's loaded GFX file\n"
+            "    // (or the blank texture). Called when a custom GFX spawns; keeps every register.\n"
+            "    scope bind_dynamic_gfx_textures_: {\n"
+            "        addiu   sp, sp, -0x0070\n"
+            "        sw      ra, 0x0010(sp)\n"
+            "        sw      s0, 0x0014(sp)\n"
+            "        sw      s1, 0x0018(sp)\n"
+            "        sw      a0, 0x001C(sp)\n"
+            "        sw      a1, 0x0020(sp)\n"
+            "        sw      a2, 0x0024(sp)\n"
+            "        sw      a3, 0x0028(sp)\n"
+            "        sw      v0, 0x002C(sp)\n"
+            "        sw      v1, 0x0030(sp)\n"
+            "        sw      t0, 0x0034(sp)\n"
+            "        sw      t1, 0x0038(sp)\n"
+            "        sw      t2, 0x003C(sp)\n"
+            "        sw      t3, 0x0040(sp)\n"
+            "        sw      t4, 0x0044(sp)\n"
+            "        sw      t5, 0x0048(sp)\n"
+            "        sw      t6, 0x004C(sp)\n"
+            "        sw      t7, 0x0050(sp)\n"
+            "        sw      t8, 0x0054(sp)\n"
+            "        sw      t9, 0x0058(sp)\n"
+            "        sw      at, 0x005C(sp)\n"
+            "        li      s0, dynamic_gfx_texture_table\n"
+            "        lw      s1, 0x0000(s0)              // s1 = blocks left\n"
+            "        addiu   s0, s0, 0x0004              // s0 = first row\n"
+            "        _block:\n"
+            "        beqz    s1, _done\n"
+            "        nop\n"
+            "        jal     0x800CD678                  // lbRelocGetStatusBufferFile(file id)\n"
+            "        lw      a0, 0x0004(s0)              // a0 = file id\n"
+            "        lw      t0, 0x0000(s0)              // t0 = texture block\n"
+            "        lw      t1, 0x0008(s0)              // t1 = textures\n"
+            "        addiu   t2, s0, 0x000C              // t2 = offsets\n"
+            "        addiu   t3, t0, 0x0018              // t3 = the block's texture pointers\n"
+            "        li      t5, dynamic_gfx_blank_texture\n"
+            "        _texture:\n"
+            "        beqz    t1, _next\n"
+            "        lw      t4, 0x0000(t2)              // t4 = offset\n"
+            "        addu    t4, v0, t4                  // t4 = file + offset\n"
+            "        beqzl   v0, _store                  // file not loaded this scene:\n"
+            "        or      t4, t5, r0                  // the blank texture\n"
+            "        _store:\n"
+            "        sw      t4, 0x0000(t3)\n"
+            "        addiu   t2, t2, 0x0004\n"
+            "        addiu   t3, t3, 0x0004\n"
+            "        b       _texture\n"
+            "        addiu   t1, t1, -0x0001\n"
+            "        _next:\n"
+            "        lw      t1, 0x0008(s0)\n"
+            "        sll     t1, t1, 0x0002\n"
+            "        addu    s0, s0, t1\n"
+            "        addiu   s0, s0, 0x000C              // next row\n"
+            "        b       _block\n"
+            "        addiu   s1, s1, -0x0001\n"
+            "        _done:\n"
+            "        lw      ra, 0x0010(sp)\n"
+            "        lw      s0, 0x0014(sp)\n"
+            "        lw      s1, 0x0018(sp)\n"
+            "        lw      a0, 0x001C(sp)\n"
+            "        lw      a1, 0x0020(sp)\n"
+            "        lw      a2, 0x0024(sp)\n"
+            "        lw      a3, 0x0028(sp)\n"
+            "        lw      v0, 0x002C(sp)\n"
+            "        lw      v1, 0x0030(sp)\n"
+            "        lw      t0, 0x0034(sp)\n"
+            "        lw      t1, 0x0038(sp)\n"
+            "        lw      t2, 0x003C(sp)\n"
+            "        lw      t3, 0x0040(sp)\n"
+            "        lw      t4, 0x0044(sp)\n"
+            "        lw      t5, 0x0048(sp)\n"
+            "        lw      t6, 0x004C(sp)\n"
+            "        lw      t7, 0x0050(sp)\n"
+            "        lw      t8, 0x0054(sp)\n"
+            "        lw      t9, 0x0058(sp)\n"
+            "        lw      at, 0x005C(sp)\n"
+            "        jr      ra\n"
+            "        addiu   sp, sp, 0x0070\n"
+            "    }\n")
+
+    @staticmethod
+    def _hook_dynamic(text):
+        """augment_gfx_instructions_loader_ runs for every custom GFX spawn (current_gfx_id set):
+        bind the load-with-character textures there, before the particle script is created."""
+        anchor = ("        // if we're here, then we have a new gfx_id and need to load the new gfx_instructions_id\n")
+        if text.count(anchor) != 1:
+            raise RuntimeError(f"{GFX_ASM}: augment_gfx_instructions_loader_ anchor not found")
+        return text.replace(anchor, anchor +
+                            "        addiu   sp, sp, -0x0018\n"
+                            "        sw      ra, 0x0014(sp)\n"
+                            "        jal     bind_dynamic_gfx_textures_  // load-with-character GFX textures\n"
+                            "        nop\n"
+                            "        lw      ra, 0x0014(sp)\n"
+                            "        addiu   sp, sp, 0x0018\n"
+                            "        li      at, current_gfx_id\n")
 
     def patch_gfx_asm(self):
         """Builds every GFX (textures + scripts) and registers them in src/GFX.asm."""
@@ -577,6 +753,20 @@ class GFXProcessor:
         blocks_asm = []
         for key in sorted(self.sprites, key=self.sprites.get):
             texture_block_id = self.sprites[key]
+            if texture_block_id in self.dyn_blocks:
+                # load-with-character: header only, its texture pointers are bound at spawn time
+                owner, offsets, info = self.dyn_blocks[texture_block_id]
+                blocks_asm.append(
+                    f"    OS.align(16)\n"
+                    f"    dynamic_texture_block_{texture_block_id:02X}:\n"
+                    f"    add_gfx_texture_block(texture_{texture_block_id:02X}, {len(offsets)}, "
+                    f"{info['tile_format']}, {info['tile_size']}, 0x{info['width']:X}, 0x{info['height']:X})\n"
+                    f"    if (0x2E + new_gfx_texture_block_count) != 0x{texture_block_id:X} {{\n"
+                    f"        error \"extra GFX: texture block id mismatch\"\n"
+                    f"    }}\n")
+                continue
+            if len(key) == 5:
+                raise RuntimeError(f"GFX textures of {key[4]} were not built (build_character_file)")
             info = self._build_texture(key, texture_block_id)
             texture_info[key] = info
             blocks_asm.append(
@@ -594,7 +784,7 @@ class GFXProcessor:
 
             scripts = []
             for i, particle in enumerate(particles):
-                key = _sprite_key(particle, folder)
+                key = self._key(scope, particle, folder)
                 texture_block_id = self.sprites[key]
                 data = _resolve_particle(particle, texture_block_id, folder)
                 suffix = f"_particle{i}" if burst else ""
@@ -637,6 +827,9 @@ class GFXProcessor:
                     f"    }}\n")
             gfx_asm.append(asm)
             logger.info(f"GFX {scope}: id 0x{self.ids[scope]:X}, {len(particles)} particles")
+
+        blocks_asm.append(self._dynamic_asm())
+        text = self._hook_dynamic(text)
 
         marker_blocks = "    // ADD NEW GFX HERE\n"
         marker_gfx = "    // writes new GFX to ROM\n"

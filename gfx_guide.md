@@ -20,6 +20,12 @@ A GFX is a folder with a `config.yaml`. It can live in three places:
 A folder whose name starts with `_` is ignored (useful for keeping unused
 experiments around).
 
+A character GFX's textures are only in memory while that character is loaded: they are
+built into the character's own file (`gfx_textures`, loaded with its main file), and a
+spawn while the character isn't loaded draws a blank texture. Put `always_loaded: true`
+in the GFX's `config.yaml` to keep its textures resident all the time like a global GFX
+(e.g. when another character or a stage spawns it).
+
 ## Config
 
 A GFX is a list of particles under `emit`, or (without `emit`) a single particle

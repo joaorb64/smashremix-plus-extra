@@ -143,6 +143,7 @@ class CharacterProcessor:
         # GFX.<scope>.ID of the extra GFX (gfx/<Name>/ folders), set by the appender before
         # process(); config.yaml gfx: {"<placeholder id>": <Name>} maps moveset GFX commands to them
         self.gfx_ids = {}
+        self.gfx_proc = None    # GFXProcessor: load-with-character GFX textures (append file)
         self.items_added = 0
         self.midi_priority_overrides = []
         self.midi_bend_range_overrides = []
@@ -561,6 +562,14 @@ class CharacterProcessor:
         append_files_str = []
         append_files = []
 
+        # Load-with-character GFX: their textures become one more append file (loaded with the
+        # main file through its reqlist); GFX.asm keeps only the texture block headers.
+        gfx_file = self.gfx_proc.build_character_file(character_folder, output_path) \
+            if self.gfx_proc else None
+        if gfx_file:
+            config["append_files"] = list(config.get("append_files", []) or []) + \
+                [[gfx_file, "3FFFC", "3FFFC"]]
+
         for index, file in enumerate(config.get("append_files", [])):
             if isinstance(file, str):
                 append_files_str.append(file)
@@ -573,6 +582,8 @@ class CharacterProcessor:
                 append_files.append(
                     ExtraFile(file[0], index, tbl_off, file[2], file_id))
                 filename_to_id[file[0]] = file_id
+                if gfx_file and file[0] == gfx_file:
+                    self.gfx_proc.char_file_ids[character_folder] = file_id
 
         shield_pose_int_id = None
         shield_pose_is_external = False
@@ -628,6 +639,25 @@ class CharacterProcessor:
                     if not line.startswith("END OF") and len(line.strip()) > 0:
                         req_list_count += 1
                         compiled_reqlist.write(line)
+
+                # append_files with {load: main}: loaded with the main file (a req list entry for one
+                # more external pointer added to main.bin's chain below; the ASM finds the file with
+                # lbRelocGetStatusBufferFile)
+                if reqlist_file == "main_reqlist.txt":
+                    for _entry in config.get("append_files", []) or []:
+                        if isinstance(_entry, list) and len(_entry) > 3 and \
+                                isinstance(_entry[3], dict) and _entry[3].get("load") == "main":
+                            req_list_count += 1
+                            compiled_reqlist.write(
+                                f"{filename_to_id[_entry[0]]:04X} {_entry[0]}\n")
+                            main_file.extend_reqlist += 1
+
+                # Load-with-character GFX textures: likewise (after the Kirby hat's)
+                if reqlist_file == "main_reqlist.txt" and gfx_file:
+                    req_list_count += 1
+                    compiled_reqlist.write(
+                        f"{self.gfx_proc.char_file_ids[character_folder]:04X} {gfx_file}\n")
+                    main_file.extend_reqlist += 1
 
         # Add the file id of all append_files to main_reqlist_compiled.txt just before the "END OF..." line
         with open(f"{output_path}/main_reqlist.txt", 'r', encoding='utf-8') as af:
@@ -1980,9 +2010,11 @@ class CharacterProcessor:
             './extra_characters/'+character_folder+'/main.bin'), 16)
 
         if hud_palette_array is not None:
-            hud_icons.patch_main(hud_palette_array[0], data,
-                                 int(config["offsets"]["main"][0], 16),
-                                 hud_palette_array[1])
+            int_start = hud_icons.patch_main(hud_palette_array[0], data,
+                                             int(config["offsets"]["main"][0], 16),
+                                             hud_palette_array[1])
+            # (the palette array pointer headed the internal chain: main.bin's table offset moves)
+            main_file.internal_file_table_offset = int_start
 
         attr_sounds = {
             "death_fgm": 0xB4,
@@ -2205,10 +2237,13 @@ class CharacterProcessor:
                 # Found end of list
                 print(f"Last entry in the External file list: {pos:X}")
 
-                # Calculate how many new entries we need (+ the Kirby hat file's, last)
-                num_new_entries = config.get("extend_main_reqlist", 0) + (1 if has_kirby_hat else 0)
+                # New entries, in req list order: extend_main_reqlist's, the Kirby hat file's, then the
+                # append_files {load: main} and the load-with-character GFX file (main_file.extend_reqlist
+                # counts them all). The loader only loads a req list file an external pointer consumes.
+                num_new_entries = main_file.extend_reqlist
                 if has_kirby_hat:
-                    kirby_hats.main_slot(character_folder, len(data) + 4 * (num_new_entries - 1))
+                    kirby_hats.main_slot(character_folder,
+                                         len(data) + 4 * config.get("extend_main_reqlist", 0))
 
                 if num_new_entries == 0:
                     break
@@ -2399,6 +2434,7 @@ class CharacterProcessor:
             output_path,
             trimmed_heads,
             extra_files_merged_offsets_str,
+            filename_to_id,
         )
 
         with open(f"{output_path}/main.asm", 'w', encoding="utf-8") as main_compiled_file:

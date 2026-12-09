@@ -196,9 +196,6 @@ class HudIcons:
         if (s + 4) not in int_chain:
             self.reason = "stock palette array pointer is not internal"
             return
-        if int_chain[0] == s + 4:
-            self.reason = "stock palette array pointer heads the reloc chain"
-            return
         self.stock_sprite = _target(main, s)
         self.emblem_sprite = _target(main, s + 8)
         luts = _target(main, s + 4)
@@ -381,17 +378,22 @@ def build_palette_array(icons, char, char_int_start, num_costumes, palettes=None
 
 def patch_main(icons, main, main_int_start, array_offset):
     """Turn FTSprites+4 into an external pointer to the new array in
-    character.bin. Offsets don't move, only reloc links."""
+    character.bin. Offsets don't move, only reloc links.
+    Returns main's internal chain start (the next pointer when FTSprites+4 headed it)."""
     slot = icons.ftsprites + 4
     # unlink from internal chain
     chain = _chain(main, main_int_start)
-    prev = chain[chain.index(slot) - 1]
-    _put_u16(main, prev, _u16(main, slot))
+    if chain[0] == slot:
+        main_int_start = _u16(main, slot) * 4
+    else:
+        prev = chain[chain.index(slot) - 1]
+        _put_u16(main, prev, _u16(main, slot))
     # link into external chain right after the stock sprite pointer
     before = icons.ftsprites
     _put_u16(main, slot, _u16(main, before))
     _put_u16(main, before, slot // 4)
     _set_target(main, slot, array_offset)
+    return main_int_start
 
 
 def insert_reqlist_entry(icons, reqlist_lines):

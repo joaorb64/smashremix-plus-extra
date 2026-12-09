@@ -40,7 +40,10 @@ This means that you'll have to adapt your main file where:
 Every binary declared in a character's `config.yaml` `files:` or `append_files:` gets a scoped
 `FILE_OFFSETS.<FILE>` block in generated assembly. Each block contains generic file bounds and
 configured table/resource offsets, plus offsets recognized in the binary (including GoldEditor
-model offsets and effect-animation descriptor offsets). For example:
+model offsets and effect-animation descriptor offsets). `append_files:` blocks also have
+`file_id`. An `append_files:` entry with a 4th element `{load: main}` is loaded together with the
+character's main file (find it at run time with `lbRelocGetStatusBufferFile(file_id)`, 0x800CD678),
+e.g. `["jab_fx", "0004", "3FFFC", {load: main}]`. For example:
 
 ```asm
 dw Terry.FILE_OFFSETS.BK_GFX.gfx_offset
