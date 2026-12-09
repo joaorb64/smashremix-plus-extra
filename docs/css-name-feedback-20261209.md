@@ -16,8 +16,21 @@ deferred transactions do not publish a different label.
 
 The new compiled regression fails on all five CSS screens in the exact bf71
 ROM. Evidence: artifacts/css-names-fix-20261209-r1/old-ROM-name-counterexamples.json.
-Fresh compilation, all matching controls, and native SObj qualification are
-pending. No hardware pass is claimed at this checkpoint.
+Fresh full29 compilation and all 76 matching controls pass (233.866 seconds).
+Candidate: artifacts/css-names-fix-20261209-r1/EXTRA29-NAMES-FIX-SRAM96.z64,
+SHA256 a3acac45197c096d474b76da2a1ddc7894ebc330a65a773ebfc6470f2b14c48e.
+The 5453 tracked character/stage inputs remain unchanged in this candidate.
+
+Nine native Story/Training/VS scene cycles pass with 36 explicit name changes
+(278.4 seconds). Each sequence requests Dark Samus, Terry, Bomberman, Dark Samus,
+performs the original immediate native label update while the preview waits,
+then runs the frame dispatcher. Both the actual native fighter and the sprite
+source supplied to lbCommonMakeSObjForGObj match the committed character.
+The label object is visible. Sprite construction, removal and actor lifecycle
+are native; they are not mocked in this diagnostic. Scene heap endpoints are
+identical across the three repetitions, including four live VS previews.
+Evidence: the candidate's native-names/native-scene-transitions.json.
+No GPU or hardware pass is claimed.
 
 Native routine addresses are confirmed against primary mnplayersvs.c,
 mnplayers1pgame.c, mnplayers1ptraining.c and mnplayers1pbonus.c from
