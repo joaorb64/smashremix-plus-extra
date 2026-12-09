@@ -2148,3 +2148,12 @@ scripts/bomberman/check_owned_grab_step58_preflight_v1.py -text whitespace=blank
 scripts/bomberman/compile_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/owned_grab_step58_compiled_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/probe_native_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen SubZero qualified public104 source, parity and protected adoption.
+scripts/subzero/ground_compact_public_contract_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/stage_ground_compact_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/export_ground_compact_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/compile_ground_compact_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/install_ground_compact_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero_pipeline.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/check_ground_compact_dispatch_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

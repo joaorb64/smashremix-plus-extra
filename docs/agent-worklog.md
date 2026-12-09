@@ -1,3 +1,8 @@
+## SubZero public104 whole-ROM parity and dispatch checkpoint
+
+- Actual stage12.4s/17e24d30 andownedpublicrepeat378.6s/96062b30 pass. Public scopedbuild146.6s is byte-identical5247/1928 to qualified private104; all14 protections pass. Independentreadback8128cb13 verifiesactual104 identities andconsumedreadsets.
+- Actual subzero_pipeline new104route preserveseverylegacyfunction AST;20real route/refusal controls passcafbb34e. Separate7-write adopter646 rollback/path controls pass6c3a3440. Actualprotectedcanonicaladoption/defaultnormalpipelinecanary is queued/running, no completedinstallclaim yet. Head/leg/nativeGPU/Manphysics/manuallimits remainopen; deliveredcurrent29ROM unchanged.
+
 ## Bomberman actual284 compiled and native capture checkpoint
 
 - Scoped compile339.4s passes: ROMdcc60689/symbol5771, build8fb3b23d/readback2633ba55. All204 prior Bom IDs/all199 packets/Main/model remain exact; newA6/146→5660,A7/147→5659, terminalFREEZE only5659→5661. All12 protections/shared restores and outer source/delivered-ROM checks pass.
