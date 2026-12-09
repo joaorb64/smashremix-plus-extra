@@ -1,0 +1,11 @@
+# Sub-Zero private104 compiled checkpoint
+
+The two actual closed104 exports compiled successfully in a private workspace under the shared lease (135.1 seconds). Canonical102 and public export dispatch are unchanged. This is a resource/build checkpoint; new native playback, heap/AObj, GPU and gameplay qualification remain pending.
+
+The captured ROM is `5247caf2193e6b2b3ca507e27c850db7aa4ce6458d71ea0545ee184f3ff97c49`; symbols are `192879225ecc63ecbc2cd90aee1d9af07dcc333124b74161733f354d88f998ac`; build receipt is `0f7eb1fcd0f52e7b9bb0a90b07e6190369c7f9964e02a5314b6dfdee8ba9c7b4`. Evidence is under `artifacts/subzero/ground-compact-private104-build-20261208-v1/capture`. This single-character diagnostic uses legacy32, fighter0x4D and5520 File entries. It is separate from the delivered current29 banked96 ROM.
+
+All13 build protections pass. Both fixed shared generated files (`original_extra.z64` and `filename_overrides_extra.txt`) were independently captured and restored. Canonical102, both export packages/receipts, captured/working104 sources, the explicit102 baseline, consumed source/donor/helper readsets and both InputDelay copies remain exact. The outer job's `generation-source-protection.json` also confirms the generator/override/donor and delivered current29 ROM readsets are unchanged.
+
+The matching compiled-resource reader passes in8.9 seconds (receipt `100eaee65e37b83ea9227bc33d4fa7e4b64be6535ee55ff402aa7cc1b104da11`). It reads the actual native File-table position/count, validates all64 own resources, and compares61 protected registered resources with public102. Entire processed Main/model bytes, four common descriptors and the ground events/callback/flags are unchanged. DASH/RUN/RUN_BRAKE bind to File5462/5502/5503, indices9/10/11, all flags1.
+
+The next gate uses genuine Demo construction, actual roster animation sizing, native animation-heap malloc and GC AObj allocation, then continuous animation playback in both facings. It must pass integer rows before the same-closure quarter replay. Constructor/status setup is in scope; later events/physics/map/scheduler/GPU and whole-game memory behavior are not inferred from this test. No private104 installation or delivered-ROM replacement is authorized by a build alone.

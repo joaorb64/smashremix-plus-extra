@@ -1,3 +1,8 @@
+## SubZero private104 build/resource checkpoint
+
+- Actual private scoped compile passes135.1s, ROM5247caf2/symbols192879/build0f7eb1fc. All13 protections pass, both shared generated files restored independently; outer generator/override/donor/delivered-ROM protection also passes. Canonical102 and delivered current29 ROM3266c9a9 are unchanged.
+- Actual matching static reader passes8.9s:64 resources,61 protected registered resources, full Main/model/common4 descriptors and ground callbacks/events/flags exact. Native Demo/heap/AObj integer replay is queued after Bomberman's source58 visual preview; no new native/public/GPU acceptance yet. Details: docs/subzero-ground-compact-private104-build-20261208.md.
+
 ## SubZero closed104 repeatable owned-source checkpoint
 
 - Actual two-export batch passes618.0s: firste52d03ee and owned-repeatb22ea471 produce the same whole104 ledger. Both regenerate all102 predecessor payloads, all61 historical packets/unbound oldRUN and complete source/model/Main guards before the three typed replacements. Compact array/visual authorities keep the owned profile67,828bytes and eliminate ignored study/archive dependencies from repeat export.
