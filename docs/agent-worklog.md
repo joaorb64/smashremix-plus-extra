@@ -1,3 +1,11 @@
+# 2026-12-09: Zangief private source41 saved checkpoint
+
+Actual354.7s author/source319/save-reopen/matched30 repeat passes, receipt
+e4ec6f66, scene8b782e21. Only3 takes/18 leg Euler channels added; original38
+Actions/assets/canonical43 and27 packets exact. LIN bytes experimental. Next
+changed domain319 decoded/3509 hurt,6 joins/1loop; old full7=1347/14817 is
+historical, not new evidence. Paired movie/native/build gates remain.
+
 # 2026-12-09: Bomberman existing capture-frame fit checkpoint
 
 Current full-frame/one-forward-delta study40a2528d completes31.2s, input

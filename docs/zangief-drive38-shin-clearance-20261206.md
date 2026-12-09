@@ -140,3 +140,30 @@ Root review b9d3fb2c and independent review eed5a18c allow one bounded
 temporal source41 authoring attempt. This study saved no Action, scene,
 packet, model or weights; no temporal319/1347, native, GPU or adoption credit.
 Canonical43/source35 and the delivered6b1c6e14 ROM remain unchanged.
+
+
+## Actual saved source41 and matched export checkpoint
+
+The first author split completes354.7s, receipt
+e4ec6f6619bfe73e6cd1927afa399e3cb9152baf4f49ed17720caca79e86e23f.
+It constructs all319 real quarter poses, appends exactly3 short-named takes
+(41 total), and changes only18 leg Euler channels. Every other curve/T-S
+channel/marker, all38 historical Actions, assets and canonical43 stay exact.
+Both keyed and saved/reopened source319 checks pass the original full-mesh
+rigid.003/floor-2 and foot XY/orientation/link2e-5/support2 constraints.
+
+Private scene SHA8b782e2159b2b2ac9e39e057c158c6b3ab2277217eed3cda08c5d136a5c8c4a9
+is under drive41-whole-boot-contact-author-preparation-20261209-v1/candidate.
+Fresh30 LIN exports repeat exactly;27 protected packets are unchanged.
+Only GROUND_DASH/RUN/BRAKE are new experimental payloads. They have not yet
+passed full decoded temporal checks, movies, native actors or installation.
+The original long-name plan was never executed; short explicit names avoid
+Blender's63-byte Action limit. The contact equation888 is unchanged.
+
+The next required changed domain is319 source/decoded quarters and3509 hurt
+rows (11 capsules per quarter),6 joins/1loop. Earlier shorthand1347-hurt was
+imprecise: the historical FULL seven-motion domain is1347 quarter poses and
+14817 hurt rows, with14 joins/4loops. No historical row is relabeled as new
+source41 evidence, and the four byte-exact unchanged motion domains need
+no repetition without a concrete concern. Actual whole-motion paired media
+review remains required before any build/adoption.

@@ -2270,3 +2270,7 @@ scripts/zangief/render_drive38_whole_boot_contact_v2.py -text whitespace=blank-a
 # Frozen Bomberman existing full capture-frame forward-delta hypothesis.
 scripts/bomberman/study_raised_hold59_current_frame_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/raised_hold59_current_frame_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen actual private source41 author/save-reopen/matched30 export checkpoint.
+scripts/zangief/author_drive41_whole_boot_contact_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/zangief/drive41_whole_boot_source_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
