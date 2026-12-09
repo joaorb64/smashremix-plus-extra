@@ -2114,3 +2114,15 @@ scripts/subzero/export_ground_compact_private_v1.py -text
 
 # Frozen SubZero private104 matched compile helper.
 scripts/subzero/compile_ground_compact_private_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Bomberman private58 source-only author and CPU preview study.
+scripts/bomberman/author_owned_grab_step58_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/author_owned_grab_step58_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/author_owned_grab_step58_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/owned56_source_guard_blender_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/check_owned56_source_guard_blender_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_plan_v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_step58_preview_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_step58_preview_v2.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_step58_preview_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/check_step58_preview_primitives_v1.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

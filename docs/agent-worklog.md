@@ -1,3 +1,8 @@
+## Bomberman private58 source/visual checkpoint
+
+- Actual sourceV3 passes73.0s, scene97e9a7c4/receipt755ad662; all56 prior Actions/assets,162 reopened quarter rows and five all25 joins remain exact. The4.6s V2 unused Pillow import failure is preserved; an exact source-only guard facade passes full owned280 parity without image stubs. No packets or canonical package changes.
+- Actual CPU preview passes66.5s:126 source plates, six movies and42 frozen-DK comparisons. Root/worker accept source acting for further private research after all9 boards; DK contact/clearance stays held. Antenna/late helmet surface crossings are explicit; frozen miss-DK is not native capture response. R30/push72/current29 ROM remain exact. Details: docs/bomberman-owned-grab-step58-study-20261208.md.
+
 ## SubZero private104 build/resource checkpoint
 
 - Actual private scoped compile passes135.1s, ROM5247caf2/symbols192879/build0f7eb1fc. All13 protections pass, both shared generated files restored independently; outer generator/override/donor/delivered-ROM protection also passes. Canonical102 and delivered current29 ROM3266c9a9 are unchanged.

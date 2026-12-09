@@ -1,0 +1,66 @@
+{
+  "schema": "bomberman-owned56-private58-step-source-plan-v1",
+  "source_scene_sha256": "8235200b64877ae0868617d41825ad40162d992b21f57a7af2dcac74437ad5c4",
+  "source_actions": 56,
+  "candidate_actions": 58,
+  "pelvis_forward": 40,
+  "leading_foot": 23,
+  "free_foot": 18,
+  "peak_catch_point_model": [
+    -30.77945103182873,
+    140.0,
+    141.39051559231916
+  ],
+  "catch_radius": 30,
+  "push_range_width": 72,
+  "source_choice": "One research peak; no amplitude/radius sweep and no accepted acting claim",
+  "appended_actions": [
+    "BOMBERMAN_GRAB_STEP_RESEARCH_V1",
+    "BOMBERMAN_GRAB_PULL_STEP_RESEARCH_V1"
+  ],
+  "timing": {
+    "Grab": {
+      "duration": 28,
+      "body_and_arm_extra": "smooth((t-4)/4) to8; constant8..11; 1-smooth((t-11)/4) to15; zero thereafter",
+      "leading_foot": "advance40/lift6*sin(pi*t/6)^2 during0..6; planted6..15; lift6 and retract40 during15..23; original23..28",
+      "free_foot": "advance25/lift11 times body weight; original before4 and after15"
+    },
+    "Pull": {
+      "duration": 12,
+      "body_and_arm_extra": "1-smooth(t/4), zero after4",
+      "leading_foot": "planted40 through3; lift6/retract during3..8; original8..12",
+      "free_foot": "advance25/lift11 times body weight; lands original by4"
+    },
+    "interpretation": "Only active8..11 leading-foot plant is a required contact interval; all source quarters must expose sole/floor evidence rather than assuming continuous support."
+  },
+  "preserved": [
+    "all56 existing Action records and full source assets/ownership",
+    "all199 packets/model/Main/config/runtime/audio/Jet/suits",
+    "TopN and all common/root channels",
+    "all physical source basis-location and scale words, no link stretch",
+    "original lowerGrab0/28 and lowerPull12; newGrab8/11=newPull0 all25 joints"
+  ],
+  "new_action_only": [
+    "pelvis1 visual translation",
+    "limb rotations with same fixed links",
+    "heavy24 reanchor from actual new glove, retaining original rest orientation"
+  ],
+  "source_guard": {
+    "integer_foot_root_physical": 2e-05,
+    "quarter_floor_min_y": -2.0,
+    "quarter_planted_foot_matrix_max": 2.0,
+    "active_25_joint_quarters": "exact local/world rows8..11"
+  },
+  "next_visual_gate": [
+    "front/side/three-quarter complete source views",
+    "same actual DK/TopN carrier paired HOST COUNTERFACTUAL with original baseline under common fixed union camera",
+    "actual source helmet88 triangles/glove and DK-body surface clearance; knob/billboard limits explicit",
+    "reject or hold crowding/twists/floating; no packets/build/native/adoption before visual review"
+  ],
+  "actual_native_context": {
+    "stage": 6,
+    "constructor_offset": 32,
+    "settle_updates": 64,
+    "negative_R46_actor_sha256": "aed44f04015142f15c0e1449bfa2d681ce71d89dec6d5b6f92422c9c66a364f1"
+  }
+}
