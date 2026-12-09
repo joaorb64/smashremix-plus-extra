@@ -1,3 +1,13 @@
+# 2026-12-09: Matched diagnostic movies and causal checkpoints
+
+Zangief source164/decoded164 and12 exact-timeline GIFs/24boards complete;
+receipt1d84b37f. Root all12 actual-decode boards+5 source keys reviewed;
+source RUN GIF shown. Heavy march/narrow stance/low guard still need polish.
+Cached cause7dcc8720 reproduces319 errors; source hurt excess3.452469 is
+independent of LIN, so no exporter/bound shortcut. Bom same-bone regrasp
+9d9426cd gives8/15 candidates but DK0/5; explicit hip3-endpoint study running.
+Installed packages and6b1c6e14 test ROM unchanged.
+
 # 2026-12-09: Retained temporal and grip counterexamples
 
 Zangief exact changed319/3509 LIN audit857bb05c completes with71 records:

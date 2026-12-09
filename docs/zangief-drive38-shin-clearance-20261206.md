@@ -187,3 +187,37 @@ tolerance change follows. Cached source-world/decoded-track attribution and
 exact failed-subject source/decoded movies are next. Integer movies review
 acting but cannot hide fractional errors at11.25/3.5/26.75. No install,
 native gameplay or public qualification is accepted.
+
+
+## Actual diagnostic movies, critical review and cached cause
+
+Saved source41 front/side each82 integer frames pass31.4/29.3s. The exact
+decoded164 plus12 GIF/24 complete board job passes206.8s; encoding receipt
+1d84b37f094bb81074e6d4de185aa7085457c78c4ca5b3d063a3c392c6391048.
+All328 RAW records and actual indexed-to-decoded GIF pixels/timelines match.
+DASH30/500ms, RUN20/330ms (duplicate loop endpoint omitted), BRAKE31/520ms
+per view/state. GIF repetition is presentation, not native finite-loop proof.
+These are integer failed-LIN diagnostics, not fractional qualification.
+
+Root inspects all12 complete ACTUAL GIF-decode boards plus full-size source
+front DASH14/RUN5/BRAKE15 and sideRUN5/15. The source is a workable contact
+base, not final acting: narrow knee stance, heavy marching cadence, low
+arm guard and existing ankle seams remain. No world carry/foot coupling,
+GPU or gameplay is shown. Actual source-RUN-side GIF was shown to the user
+with explicit private/export/hurt caveats.
+
+The cached causal job completes5.6s, receipt
+7dcc87201955e9393e735d5262f47b991b0e145658b03df8bee8e6987970ffe0.
+All319 constructor-vs-decoded errors reproduce within.00004125, below the
+measured saved-source correspondence. It records exact packet opcodes/local
+channels and labeled algebraic one-joint controls; no fitted packet or new
+source/native candidate is produced.
+
+Full hurt classification also matters: all26 hurt failures exceed the SOURCE
+regional envelope;22 also exceed packed coverage, none fails the derived
+operator inequality. Maximum source excess3.452469 occurs RUN15/left shin:
+source49.995672 versus baseline46.543203, native50.034179. Original source38
+at that same pose was45.079943 and passed. Thus this is a real source-side
+change, not only LIN error. No hurt bound/descriptor relaxation is selected.
+One anatomically justified leg correction is being considered before any
+export fix; source41/current43 remain separate exact subjects.

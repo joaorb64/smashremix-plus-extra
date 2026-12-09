@@ -204,3 +204,21 @@ confirms the narrow negative. Next is an analytic same-bone surface section
 at the actual hand height, asking whether a lower regrasp/source acting is
 possible. It retains full geometry, native Y/Euler, no new bone/Y offset or
 source/runtime mutation.
+
+
+The analytic same-bone regrasp completes236.7s, receipt9d9426cd, with633
+protections exact. Eight of15 observations have cleared geometric candidates:
+DK0/5, Kirby3/5 (Pull0/1 and inherited-flip18 only), mirror5/5. Every DK
+caught-owner2 surface is above the shoulder/free-reach interval; held20
+minimum308.10 exceeds maximum222.47. Normal Kirby held17/20 still fail,
+and mirror support-arm distances96..127 remain unapproved. These are
+per-observation geometry candidates, not common source-frame, natural-grip,
+trajectory, native attachment or gameplay acceptance. Review3f6fc061.
+
+The next three held-endpoint study explicitly transfers DK's hold to its
+lower pelvis/hip descriptor1/game5, preserving original successful catch
+bone2. Exact topology branches to spine2 and legs15/20; all ten hi_j01 faces
+are purely owner1, and its slot5 pointer persists in all retained native rows.
+It was the first eligible R30 hurt query, which originally missed; that is
+separate from accepted bone2. Kirby/mirror retain declared main body2. No
+magic offset/scale table or source/runtime mutation is introduced.
