@@ -1,3 +1,8 @@
+## Bomberman private284 matched producer preparation
+
+- Frozen additive source58 producer passes2.5s bounded host controls (5d198364); root independently validates the actual280/study/review authority. It reconstructs a real280 parent, regenerates full58/model/Main/all199 before adding two bound streams, and owns284 required files. All R30/push72/runtime/audio/Jet/suits protections and limited visual scope remain explicit.
+- First actual export is queued behind SubZero quarter replay using the sole lease, with wait+execution budget. No Blender/export/native/public pass is claimed yet. Old199 File IDs require actual compiled proof. Existing user ROM remains3266c9a9. Details: docs/bomberman-owned-grab-step58-study-20261208.md.
+
 ## SubZero genuine Demo integer checkpoint
 
 - Actual V4 native replay passes388.3s/236rows/bothfacings, maxTRS0; receipt4aefbee2. Real GC/98-roster sizing/File relocation/Demo/player/heap/AObj paths execute. Native13648-byte animation heap is measured, all225 AObjs reused and returned,317mallocs/context; Main/model/scripts/readsets remain exact.

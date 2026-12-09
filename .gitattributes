@@ -2132,3 +2132,14 @@ scripts/subzero/compiled_ground_compact_private_v1.py -text whitespace=blank-at-
 # Preserve the qualified native fixture EOF padding with its exact SHA.
 scripts/subzero/ground_compact_native_demo_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/subzero/probe_ground_compact_demo_consumer_v4.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Bomberman prepared private284 owned-source export adapters.
+scripts/bomberman/grab_step58_roles_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/owned_grab_step58_contract_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/moves_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/extract_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/export_owned_grab_step58_base_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/verify_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/audit_owned_grab_step58_packets_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/export_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/check_owned_grab_step58_preflight_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
