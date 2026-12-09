@@ -152,3 +152,11 @@ DASH16/17 and BRAKE0/1 carry the accepted compact RUN pose coherently, with read
 ## Root contact decision and complete preview launch
 
 Root independently viewed all16 RAW boards and two full-size packed keys. Seal `4a98d2d470becda8220e9dcfe6e03fd249d390d49512a920141575befffed2e7` accepts complete-transition rendering only, with the same broader-elbow timing caveat. The full8-view/2-encoder batch is launched through the existing sole heavy lease, with DASH media produced before BRAKE. Planned scope is488 RAW images,16 GIFs and32 boards; execution and full-motion visual acceptance remain pending at this checkpoint. Canonical102 remains unchanged.
+
+## Complete transition movie review
+
+The actual batch passed683.2seconds, producing488 RAW frames,16 GIFs and32 RAW/decoded boards. DASH encoding is `e4151172f93fdbf748330ca8fb1fb70e02e40e7c2473d05ad388b7cf8349b232`; BRAKE is `ec478e0d458075bb4d21c6eb6df0712e8e553c9b564e99f567c08dacf7155020`. Worker seal `00d4ebcd6edc888f1c7d186edf993e9aa2e6c075d5f121a5e7ef4b33bf53bab0` and independent root seal `8366220250dab6b50c694526d913fa586247d1b79a85cb05740847045f04d6d1` accept the targeted ground-transition acting for private104 export only. Both reviewers personally viewed all32 ordered boards and full-size boundary keys.
+
+DASH keeps the brief broader legacy startup but progressively tucks into the compact12..17 handoff;16/17 is stable and later release remains gradual. BRAKE starts compact, opens during its short legacy blend and settles through the protected20..30 tail. Neither source nor packed19/20/21 views show a visible chart-switch jump. Head, shins and boots remain intact in these offline views, with no new obvious branch flip, twist or body penetration. GIF containers repeat finite periods500/520ms; these are preview timelines, not native callback timing.
+
+Next is a closed104 source/export repeat with compact desired-array digests, followed by actual25-node three-role CUB/STEP/LIN consumers, real animation-buffer/File relocation and GC AObj allocation measurements, two RUN wraps, finiteEND suffixes and the explicitBrake20 switch. The prior13648 request-only gate does not establish active animation heap fit. Canonical102 and its qualified low-ready arrival stay installed. Native missing-head/lower-leg appearance, GPU, public and manual acceptance remain open.

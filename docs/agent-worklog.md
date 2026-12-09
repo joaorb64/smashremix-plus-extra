@@ -1,3 +1,8 @@
+## SubZero complete ground-transition visual checkpoint
+
+- Source65 V3 complete previews pass683.2s:488 RAW/16 GIF/32 boards, independently reviewed by root and worker1. Compact RUN handoffs and19/20/21 BRAKE tail switch are coherent; broader short legacy transitions remain explicit. This earns private104 export only, with no native/allocation/GPU/public acceptance.
+- Canonical SubZero102 remains qualified for the requested next all28 test ROM. Bomberman owned280 source56/R30 remains installed; privateR46 and unqualified source65 are excluded. Root is preparing a distinct banked96 all28 test artifact at this natural checkpoint, preserving old ROMs/saves and both worker tasks.
+
 ## Bomberman current-context reach negative checkpoint
 
 - Private current-owned R46 ROM9d07 differs from qualified922e by one catch payload byte. Actual342.1s compile preserves5660 Files/199 motions and all12 protections. Native223.8s DK control rejects all15 geometry queries despite consuming actualR46; this candidate is not adopted.
