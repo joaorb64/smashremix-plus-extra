@@ -1,3 +1,11 @@
+# 2026-12-09: Bomberman contact-feature audit counterexample
+
+Cached audit90d7/182f stops26.7s on mixed native triangle ownership, receipt
+c35cbb9e, protections exact. DK caught DL has12 mixed/20 purely caught-owner
+faces. V1 point/partial metrics unqualified. Approved narrow rigid-feature
+successor with ALL geometry retained for overlap. Native hook review proves
+no persistent grip-point field; no runtime scaffold/source edit authorized.
+
 # 2026-12-09: Zangief private source41 saved checkpoint
 
 Actual354.7s author/source319/save-reopen/matched30 repeat passes, receipt

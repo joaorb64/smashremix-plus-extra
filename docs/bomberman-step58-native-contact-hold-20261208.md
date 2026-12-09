@@ -158,3 +158,31 @@ actual per-hand surfaces and target bone semantics to choose a deliberate
 grip/attachment rule, preserving functional source58 capture/miss behavior.
 No arbitrary per-kind offset, source pose or runtime change is selected by
 this negative study. Actual source59 acting remains private and unchanged.
+
+
+## Caught feature persistence audit and ownership counterexample
+
+The retained accepted R30 rectangle identifies a hurt DObj that remains
+target slot6 at all five sampled times. Its native API returns a boolean,
+not a contact point. Query centre, nearest unexpanded proxy point and a
+derived visible point are therefore distinct diagnostics. The first cached
+audit stops26.7s after DK6 on rigid-coordinate equality, receipt
+c35cbb9e19b2eaf5a8c53c9ca9dac880c509dfa0eec73bdbd19e847f6723e7bf;
+all input protections stay exact. It establishes no complete workspace
+conclusion and changes no source/runtime/actor.
+
+The exact cause is native corner ownership: DK hi_j02 draws32 triangles,
+but12 mix owners1/2 and only20 are wholly owner2. Selected triangle0 has
+[2,1,1], so treating its whole display list as one rigid caught-bone surface
+is invalid. This is neither a changed draw route nor a precision failure.
+The narrow successor will choose a genuinely caught-owner rigid feature,
+report the excluded mixed faces/distance debt, and retain ALL geometry in
+helmet/body checks. It must not call that point the nearest full-DL surface.
+
+A source-backed hook audit also finds no persistent native grip-point field.
+ftMainUpdateCatchStatFighter retains the selected opponent/distance but
+does not forward damage_coll to catch/capture callbacks. CatchSet installs
+those callbacks after SetStatus returns; an on_action_changed-only change
+would be overwritten. Any eventual adaptive attachment needs a justified
+Bom-local derivation and compiled/native ordering/lifetime proof. None is
+implemented or selected before the visible-feature height/workspace result.
