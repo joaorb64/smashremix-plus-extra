@@ -1,3 +1,7 @@
+## Zangief authentic boot versus added closure separated
+
+- Actual6.1s material/owner witness +2.2s fullXYZ/UV classification account for all821boot faces. Worst points are added ANKLE closures, but authentic exterior also fails4poses, so cap-only flattening is insufficient. No reweight/gait/model edit; one wholeboot contact equation is next with actual intendedlift and physicalbounds. Source point-mask caveat remains explicit. See docs/zangief-drive38-shin-clearance-20261206.md.
+
 ## Bomberman source59 upright-frame fit held
 
 - Actual31.3s three-held-carrier fit preserves46 C9 baselines/609 inputs but rejects centred upright/opposed translation;0 prototype images. Accepted59 acting remains distinct. Next actual DK surface/corridor/arm-workspace evidence; no new source/native adoption. See docs/bomberman-step58-native-contact-hold-20261208.md.

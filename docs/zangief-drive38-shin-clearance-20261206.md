@@ -84,3 +84,28 @@ pose after true sole landmarks are established. The old feet-exact condition
 was a study restriction, not a permanent requirement to retain incorrect
 support; floor/reach/codec bounds remain protected. No further dip/pole grid
 or arbitrary sole IDs are selected.
+
+## Boot surface and closure attribution
+
+The real material/ownership witness passes6.1s/three poses/21 images, with
+all4093 model faces and four exact RGBA16 tiles. Both reviewers inspect all
+three boards. V1 stops0.7s on a generic missing manifest filename; V2 uses the
+actual qualified export-manifest.json, with unchanged geometry.
+
+A2.2s full XYZ+UV classification accounts for1094 generated leg-closure faces
+and all821 boot faces:485 closures and336 acquired-cut exterior. All18
+adjacent faces at the three worst vertices are authenticated shin-side ANKLE
+closures, carrying the original boot texture. They are not proof that the
+acquired sole was assigned to the wrong bone. Yet the acquired exterior also
+crosses in four poses: packed Dash14.5=-4.64153, Run5=-12.53211,
+Run15=-9.87321 and Brake15=-7.50758. Cap-only flattening is insufficient.
+Classification receipt6f3a29efc227d274bcabe70e7e51e76b19d8c4d3251fe32b6a898d09a2d2181c.
+
+Archived source point masks use owner+canonical-coordinate equivalence and can
+share contour/collapsed vertices; their exterior values are diagnostic. The
+decisive result above uses complete packed triangle XYZ+UV provenance, with no
+boot face omitted. No weight/model/pose change is chosen. Next is one bounded
+whole-assembled-boot contact equation: preserve body and original horizontal
+trajectory/orientation, raise only the foot target as geometry requires, and
+retain fixed-link/reach/flex/floor/codec bounds. The target uses authored lift
+above ground, never the partial foot-patch height bias.
