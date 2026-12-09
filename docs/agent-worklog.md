@@ -1,3 +1,7 @@
+## Bomberman stock grip geometry reviewed
+
+- Actual stock Kirby/DK21-plate paired preview passes27.3s; both reviews see distinct bodies and localized arm contact. Hero close/lateral pivot is a major visual difference. Next one reachable bilateral pose/centred source frame; no source adoption. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Current stage assessment and Rodman downstream preparation
 
 - Current stage/count notes now identify Bom280, private284 hold, Sub104 and delivered72-check full29 ROM. Rod public75 build/readback/sizing adapters are prepared;4 early-refusal cases have zero file opens/writes/native calls. Reusable12-case route probe now pins the original legacy blob. Full1690/public75 positives remain pending. See docs/rodman-source33-native20-20261208.md and docs/character-development-status.md.

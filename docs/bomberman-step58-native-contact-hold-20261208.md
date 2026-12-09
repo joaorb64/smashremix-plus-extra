@@ -45,3 +45,16 @@ coupling; the stock target stays at yaw-minus-pi/2. Authored Pull heavy30 has
 Ry3.140625 and moves from(0,150,371.25) to(0,90,180). An actual paired-geometry
 review remains next. These results qualify the stock reference only: no new
 Hero source/frame, R30 radius change, private284 adoption or GPU pass.
+
+The stock paired view completes27.3s with21 actual native-pose plates and
+three fixed world-view boards (3e674c55ef70f84ad341358ab9f8939195a66f792fd24b39f16c653219e1b97d).
+Root and independent review inspect all three boards and enlarged held keys.
+Kirby stays distinct alongside DK with localized arm contact; six stock held
+whole-body crossings are not treated as an automatic failure. Landmark origins
+are not palm-centre measurements. No live material/GPU draw is proved.
+
+The held stock pivot is163.8 forward/0 lateral from its root, compared with
+Hero61.88 forward/55.72 lateral. The native target remains grounded. This
+informs one new Hero bilateral chest-height pose and centred forward source
+frame; a bounded geometry/reach check precedes authoring. No donor distance
+is blindly copied, and no radius, victimY, forced yaw or source adoption occurs.

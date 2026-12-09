@@ -2221,3 +2221,6 @@ scripts/rodman/build_crouch33_public_v1.py -text whitespace=blank-at-eol,-blank-
 scripts/rodman/verify_crouch33_public_heap_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/rodman/crouch33_public_compiled_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/rodman/check_crouch33_public_adapter_refusals_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen original small-captor paired CPU reference renderer.
+scripts/bomberman/render_stock_kirby_grab_reference_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
