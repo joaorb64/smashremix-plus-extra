@@ -167,3 +167,23 @@ imprecise: the historical FULL seven-motion domain is1347 quarter poses and
 source41 evidence, and the four byte-exact unchanged motion domains need
 no repetition without a concrete concern. Actual whole-motion paired media
 review remains required before any build/adoption.
+
+
+## Retained complete LIN temporal failure
+
+The changed-domain audit completes184.1s with319 quarters,3509 hurt rows,
+2050 independent integer comparisons,316 adjacent controls,6 joins/1loop.
+Receipt857bb05cc37b030e786497f17a8be3de35091c53c156185b2e6a7ccd634902ab
+retains71 violations:45 distinct bad quarter records plus26 hurt failures.
+DASH3.5 has TOTAL2.16455/local rotation.013158; BRAKE26.75 has
+TOTAL1.78315 but rotation.010169 exceeds.01. RUN has43 bad quarters and
+26 hurt failures; worst11.25 has TOTAL12.69656/motion12.46201/rotation.106173.
+All319 rigid/floor/support checks pass and all6 joins/1loop have EXACT zero
+source/native geometry error.27 protected packets/history/assets stay exact.
+
+The existing temporal rotation bound is.01; integer/instant-storage.004 is
+a separate original bound, not an audit relaxation. No automatic CUB or
+tolerance change follows. Cached source-world/decoded-track attribution and
+exact failed-subject source/decoded movies are next. Integer movies review
+acting but cannot hide fractional errors at11.25/3.5/26.75. No install,
+native gameplay or public qualification is accepted.

@@ -1,3 +1,12 @@
+# 2026-12-09: Retained temporal and grip counterexamples
+
+Zangief exact changed319/3509 LIN audit857bb05c completes with71 records:
+45 bad quarters+26 hurt failures; floor/support/rigid/joins pass. Source41
+remains valid/private, export blocked. Cached cause/media next. Bom rigid
+feature auditV2 e2005875 completes15 rows but DK feature exceeds hand reach
+and XZ alignment overlaps helmets; no runtime rule. Analytic lower regrasp
+check next. Canonical packages and6b1c6e14 test ROM unchanged.
+
 # 2026-12-09: Bomberman contact-feature audit counterexample
 
 Cached audit90d7/182f stops26.7s on mixed native triangle ownership, receipt

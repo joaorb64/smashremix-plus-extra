@@ -186,3 +186,21 @@ those callbacks after SetStatus returns; an on_action_changed-only change
 would be overwritten. Any eventual adaptive attachment needs a justified
 Bom-local derivation and compiled/native ordering/lifetime proof. None is
 implemented or selected before the visible-feature height/workspace result.
+
+
+The corrected rigid-feature V2 completes30.1s, all15 rows, exact canonical
+corner identity and maximum inverse-world residual4.55e-13. Receipt
+e2005875dae5a002eb86db9a4e85b271533242af543201e00cb6724c07c5791c
+keeps628 base/623 adapter checks exact. It rejects the persistent caught
+feature as the held-grip rule: at held20 DK's derived feature is308.10 above
+floor versus hand175.96; the132.14 vertical gap exceeds the shoulder's
+necessary reach bound by85.63. Kirby/mirror gaps36.84/13.00 are vertically
+reachable, but simple XZ coincidence still produces35/27/39 helmet crossing
+pairs for DK/Kirby/mirror. No runtime attachment is implemented.
+
+PreCapture query-to-rigid-feature distances79.38/85.60/14.38 also show why
+R30 proxy acceptance is not a unique mesh contact. Independent review8459d246
+confirms the narrow negative. Next is an analytic same-bone surface section
+at the actual hand height, asking whether a lower regrasp/source acting is
+possible. It retains full geometry, native Y/Euler, no new bone/Y offset or
+source/runtime mutation.
