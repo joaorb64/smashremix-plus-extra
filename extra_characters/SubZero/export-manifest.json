@@ -45,7 +45,7 @@
       "24": 197800
     },
     "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
-    "character_sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+    "character_sha256": "2a107e8ea6e4af802612e1e2d428304f0b48a1e28e0103e189374437ce036214",
     "variants": {},
     "normal_head_display": 183416,
     "normal_head_bounds": null,
@@ -108674,7 +108674,7 @@
     },
     "character.bin": {
       "bytes": 198352,
-      "sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303"
+      "sha256": "2a107e8ea6e4af802612e1e2d428304f0b48a1e28e0103e189374437ce036214"
     },
     "character_reqlist.txt": {
       "bytes": 124,
@@ -108791,6 +108791,10 @@
     "taunt_data.asm": {
       "bytes": 386,
       "sha256": "79ac50b348a5d75c5b4ed31915ae7a41afc58002422f08f20d93f191a82281da"
+    },
+    "render_source/alpha-edge-profile.json": {
+      "bytes": 6102780,
+      "sha256": "3a167e0c5c7372f5c0ecdc0b3dce3f7296bf12bdd88327690241ded019eabd23"
     }
   },
   "own_air_motions": true,
@@ -134341,5 +134345,14 @@
     "old_private_pending_scope_fields_are_historical_compilation_inputs": true,
     "fresh_public_ROM_symbols_parity_required_before_adoption": true,
     "full_Man_scene8Mi_four_players_RSP_GPU_or_manual_accepted": false
+  },
+  "native_alpha_edge_fix": {
+    "schema": "mk4-native-coverage-texture-edge-v1",
+    "profile": "render_source/alpha-edge-profile.json",
+    "profile_sha256": "3a167e0c5c7372f5c0ecdc0b3dce3f7296bf12bdd88327690241ded019eabd23",
+    "model_sha256": "2a107e8ea6e4af802612e1e2d428304f0b48a1e28e0103e189374437ce036214",
+    "historical_guards_apply_to_exact_reconstructed_predecessor": true,
+    "actual_Gfx_GPU_readback_required": true,
+    "hardware_acceptance": false
   }
 }

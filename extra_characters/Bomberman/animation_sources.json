@@ -136,13 +136,13 @@
       "sha256": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955"
     },
     "FALL": {
-      "action": "BOMBERMAN_FALL",
+      "action": "BOMBERMAN_FEEDBACK_FALL",
       "frames": 31,
       "ticks": 30,
       "loop": true,
       "flags": 1,
-      "bytes": 272,
-      "sha256": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d"
+      "bytes": 320,
+      "sha256": "257d553ca4e32f441c78630758b69be51961bdda1c579909dde9d71c236d9e16"
     },
     "FALL_SPECIAL": {
       "action": "BOMBERMAN_FALL_SPECIAL",
@@ -154,22 +154,22 @@
       "sha256": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d"
     },
     "FSMASH": {
-      "action": "BOMBERMAN_FSMASH",
+      "action": "BOMBERMAN_FEEDBACK_FSMASH",
       "frames": 39,
       "ticks": 38,
       "loop": false,
       "flags": 1,
-      "bytes": 732,
-      "sha256": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24"
+      "bytes": 1196,
+      "sha256": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00"
     },
     "FTILT": {
-      "action": "BOMBERMAN_FTILT",
+      "action": "BOMBERMAN_FEEDBACK_FTILT",
       "frames": 27,
       "ticks": 26,
       "loop": false,
       "flags": 1,
-      "bytes": 648,
-      "sha256": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63"
+      "bytes": 936,
+      "sha256": "d06fbe77dfe436a53237309e90cb7be25be40364c7488e9ab421098b04379668"
     },
     "GRAB": {
       "action": "BOMBERMAN_GRAB",
@@ -226,58 +226,58 @@
       "sha256": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8"
     },
     "JAB1": {
-      "action": "BOMBERMAN_JAB1",
+      "action": "BOMBERMAN_FEEDBACK_JAB1",
       "frames": 19,
       "ticks": 18,
       "loop": false,
       "flags": 1,
-      "bytes": 528,
-      "sha256": "c58fb60777608c08c0f1004a809b65c790b01c5e3d826061106a72e5c339c1cd"
+      "bytes": 728,
+      "sha256": "3bc59858e0fbcf1637b11b5297b2e2a006e4c3c99410445e2f1148d55c0bf1e4"
     },
     "JAB2": {
-      "action": "BOMBERMAN_JAB2",
+      "action": "BOMBERMAN_FEEDBACK_JAB2",
       "frames": 23,
       "ticks": 22,
       "loop": false,
       "flags": 1,
-      "bytes": 592,
-      "sha256": "f004e658d806ca2c03a390dc47dc117eed3aa50bc7f2b1f0cc5bebbf3cdbc18c"
+      "bytes": 860,
+      "sha256": "eec1a533a2cc395c28a18c631070a006bf9763355a970c1c88c123531dcc5cc5"
     },
     "JAB3": {
-      "action": "BOMBERMAN_JAB3",
+      "action": "BOMBERMAN_FEEDBACK_JAB3",
       "frames": 29,
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 664,
-      "sha256": "498d2abe555e71ea275788aefc07d70814aa5eec5e1364a679b462e7a6d0556a"
+      "bytes": 996,
+      "sha256": "acd7c86fb2878b0c3436f1b1d95328cacc949dbed51aead503423929ddc6f4b5"
     },
     "JUMP": {
-      "action": "BOMBERMAN_JUMP",
+      "action": "BOMBERMAN_FEEDBACK_JUMP",
       "frames": 29,
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 592,
-      "sha256": "aa3ace7f9752acb5f06c6845397f464f47b83919eceb2ee7738b09afc28cd55e"
+      "bytes": 1972,
+      "sha256": "5bf8104cf9440aa38bd51480dc9a1e545f9ff9c64da1d0ca0e0d3979bde2bf21"
     },
     "JUMP_AERIAL": {
-      "action": "BOMBERMAN_JUMP_AERIAL",
+      "action": "BOMBERMAN_FEEDBACK_JUMP_AERIAL",
       "frames": 25,
       "ticks": 24,
       "loop": false,
       "flags": 1,
-      "bytes": 652,
-      "sha256": "134641381dd7ea64e7e8a3a455db4bfe5daf6b24438db1fe0a7a97df43ba23ab"
+      "bytes": 1712,
+      "sha256": "897961513b1be02db2bd2a30151dc36bc0d24f86326a136c41d890368d211d47"
     },
     "JUMP_SQUAT": {
-      "action": "BOMBERMAN_JUMP_SQUAT",
+      "action": "BOMBERMAN_FEEDBACK_JUMP_SQUAT",
       "frames": 5,
       "ticks": 4,
       "loop": false,
       "flags": 1,
-      "bytes": 460,
-      "sha256": "21d748b1577547aec39934f0c5e4b64ad1ce9bbbae8215ab6fbefe61db677362"
+      "bytes": 576,
+      "sha256": "7853ae27906fd6c015eefe59dd50cdbfe572210a3f72b1612ab6df07cf798b89"
     },
     "KICK_GROUND": {
       "action": "BOMBERMAN_KICK_GROUND",
@@ -289,13 +289,13 @@
       "sha256": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c"
     },
     "LAND": {
-      "action": "BOMBERMAN_LAND",
+      "action": "BOMBERMAN_FEEDBACK_LAND",
       "frames": 13,
       "ticks": 12,
       "loop": false,
       "flags": 1,
-      "bytes": 936,
-      "sha256": "0acaa906a4f8f7aa1c46dc8868f51917abdfeb4ce6ec0351bb04b4be66c662c6"
+      "bytes": 1164,
+      "sha256": "fd2c9a734fcc01b5ce39b476485676d108792bec723c777ff9f636459f07649c"
     },
     "LAND_SPECIAL": {
       "action": "BOMBERMAN_LAND_SPECIAL",
@@ -325,22 +325,22 @@
       "sha256": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c"
     },
     "NSP_AIR": {
-      "action": "BOMBERMAN_NSP_AIR",
+      "action": "BOMBERMAN_FEEDBACK_NSP_AIR",
       "frames": 29,
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 608,
-      "sha256": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d"
+      "bytes": 732,
+      "sha256": "730600e56a2b962568ffdecb085ca139568f865db463b01a6794547139cf5d90"
     },
     "NSP_GROUND": {
-      "action": "BOMBERMAN_NSP_GROUND",
+      "action": "BOMBERMAN_FEEDBACK_NSP_GROUND",
       "frames": 29,
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 608,
-      "sha256": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d"
+      "bytes": 744,
+      "sha256": "9438f28cac1bce738ebcb3c7af7a65e462c8f0f351609c4f87122a8075613ea8"
     },
     "RUN": {
       "action": "BOMBERMAN_RUN",

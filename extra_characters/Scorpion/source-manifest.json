@@ -4,7 +4,7 @@
   "blend_sha256": "6265a1ba1ea81d6b591b22f40946c3820b6c656922b0faadad26fa8e3dace191",
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
   "main_sha256": "d90cb19f37f11165774fa2db83a75d27c9d0eda3a8d44758660eed46d9f40734",
-  "character_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
+  "character_sha256": "cfecd7e82c9d3e4bbcce4fa43c29c5d7e56e07371f9a816a6bea798c7fd23047",
   "donor_main_sha256": "59a4607237fd92c3595f1a8aa26d552310283d71564e35a1f7c2e36e703fb808",
   "donor_character_sha256": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
   "triangles": 741,
@@ -1349,8 +1349,8 @@
       "bytes": 1885
     },
     "character.bin": {
-      "sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
-      "raw_stage_sha256": "aa51588706c91e8b80c479f9529cc4b1cd9ef5ffb77e9932a455ab657d9600b7",
+      "sha256": "cfecd7e82c9d3e4bbcce4fa43c29c5d7e56e07371f9a816a6bea798c7fd23047",
+      "raw_stage_sha256": "cfecd7e82c9d3e4bbcce4fa43c29c5d7e56e07371f9a816a6bea798c7fd23047",
       "bytes": 198352
     },
     "combat-source.json": {
@@ -1984,6 +1984,12 @@
       "raw_stage_sha256": "add2f6c31ab078f21af6cbc5ab52594eabf06c0d30b4c880facdad76365de2a9",
       "bytes": 20126,
       "raw_source_asset": true
+    },
+    "render_source/alpha-edge-profile.json": {
+      "bytes": 352539,
+      "sha256": "c5ab884efbff10fa9d127d9f3dd7ed4dc7545661a06fbc3c77f463620ef370bd",
+      "raw_stage_sha256": "c5ab884efbff10fa9d127d9f3dd7ed4dc7545661a06fbc3c77f463620ef370bd",
+      "raw_source_asset": false
     }
   },
   "runtime_sources": {
@@ -3251,5 +3257,14 @@
       "angle": 180
     },
     "native_applied_damage_or_pull_verified": false
+  },
+  "native_alpha_edge_fix": {
+    "schema": "mk4-native-coverage-texture-edge-v1",
+    "profile": "render_source/alpha-edge-profile.json",
+    "profile_sha256": "c5ab884efbff10fa9d127d9f3dd7ed4dc7545661a06fbc3c77f463620ef370bd",
+    "model_sha256": "cfecd7e82c9d3e4bbcce4fa43c29c5d7e56e07371f9a816a6bea798c7fd23047",
+    "historical_guards_apply_to_exact_reconstructed_predecessor": true,
+    "actual_Gfx_GPU_readback_required": true,
+    "hardware_acceptance": false
   }
 }

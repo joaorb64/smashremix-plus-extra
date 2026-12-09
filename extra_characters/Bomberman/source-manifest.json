@@ -1,6 +1,6 @@
 {
   "attached_source_triangles": 6,
-  "blend_sha256": "8235200b64877ae0868617d41825ad40162d992b21f57a7af2dcac74437ad5c4",
+  "blend_sha256": "d99c1c32473afd1ade1979f5d0c7d8a1774bf823f01b74339f01b19b4b86b129",
   "body_source_triangles": 292,
   "bomb": {
     "bytes": 9504,
@@ -24,7 +24,7 @@
         24741
       ],
       "R7_sha256": "2506a9eeb60d29d4fb8807581bb5e76ff214b0a6f1628b60bed453812ce6ab7e",
-      "active_damage_radius": 220,
+      "active_damage_radius": 275,
       "bytes": 25108,
       "damage_ticks": 3,
       "external_head": "3FFFC",
@@ -198,10 +198,12 @@
       ],
       "runtime_or_native_or_visual_accepted": false,
       "schema": "bomberman-owned-Hero-round-fireball-resource-v8",
-      "sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+      "sha256": "e01d550bc0d41601c3d0dec53d5d36202cb5f29f962247b69c99385577d1761e",
       "source_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
       "texture_bytes": 0,
-      "visual_ticks": 18
+      "visual_ticks": 18,
+      "predecessor_sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+      "instance_blast_scale": 1.25
     },
     "pending": [
       "compiled render pointer audit",
@@ -212,16 +214,23 @@
     "relocations": 20,
     "rendering": "opaque vertex colors; single DObj identity; no external textures",
     "schema": "bomberman-bomb-v1",
-    "sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
-    "triangle_count": 174
+    "sha256": "e01d550bc0d41601c3d0dec53d5d36202cb5f29f962247b69c99385577d1761e",
+    "triangle_count": 174,
+    "predecessor_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
+    "playtest_map_bounds": [
+      105,
+      -53,
+      -53,
+      53
+    ]
   },
   "compatibility_clips": 143,
   "files": {
     "BombermanCaptureAlignment.asm": "5bedfb7b084a813fb676f1bb007a94731e19337801ba8bac16c6204f5924c85b",
     "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
-    "BombermanSpecial.asm": "275ba9008fe71a5aeea5c36b9ff86cd92076df7dd80c09b17c0899ccbda47d96",
+    "BombermanSpecial.asm": "3e2858abddbb122d32c5b65af63d8bbe5f588c24b8a746b63a745164ebba44c7",
     "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
-    "animation_sources.json": "a0060a42485741a81f5418781d7025d837c0594fa8c2cae926474b2a97ffe00e",
+    "animation_sources.json": "d2bbbd4b6959d5896f5ffe970ba6bc4c8739e2809db0bd310c978bce8057852f",
     "animations/BAIR.bin": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906",
     "animations/BRAKE.bin": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e",
     "animations/COMPAT_013.bin": "5d95a29f4d26efacce9f1860130ef874ecac8447d2dab7a0e332f7db23cb0b16",
@@ -380,10 +389,10 @@
     "animations/DTILT.bin": "be351754a73b56c32ea539c3904a26330c2c810e3689c5910225db02c9edd3d1",
     "animations/ENTRY.bin": "f4e5ba3e460b4d68b37463320b3c54b20b9022fbf6f1006a752ce6e0e9c141bd",
     "animations/FAIR.bin": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955",
-    "animations/FALL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
+    "animations/FALL.bin": "257d553ca4e32f441c78630758b69be51961bdda1c579909dde9d71c236d9e16",
     "animations/FALL_SPECIAL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
-    "animations/FSMASH.bin": "ee3ff53aaa013e639054e4b833dd31557ed95e83d2176da2ac18401ed71d8e24",
-    "animations/FTILT.bin": "df754bc836cf8cd9f46cd248c7b099a2c55cf345a52c839660bc049561508a63",
+    "animations/FSMASH.bin": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00",
+    "animations/FTILT.bin": "d06fbe77dfe436a53237309e90cb7be25be40364c7488e9ab421098b04379668",
     "animations/GRAB.bin": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16",
     "animations/GRAB_LOWER_REACH_STUDY_V1.bin": "f6324681a72e367bf5acdc277c6bc7a2467d368d6afcf8a38bc332045e9276d9",
     "animations/GRAB_NATIVE_V1.bin": "8f26870291f65f7097228dd0a35f57695a04e57b6e111f87abf890bd31ed0c51",
@@ -392,19 +401,19 @@
     "animations/GRAB_WAIT_REFERENCE_V1.bin": "1b0d8b4ee3427ba52e7676e28ba9d8072e00e29753897507de56e157e1bddfbe",
     "animations/HURT.bin": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816",
     "animations/IDLE.bin": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8",
-    "animations/JAB1.bin": "c58fb60777608c08c0f1004a809b65c790b01c5e3d826061106a72e5c339c1cd",
-    "animations/JAB2.bin": "f004e658d806ca2c03a390dc47dc117eed3aa50bc7f2b1f0cc5bebbf3cdbc18c",
-    "animations/JAB3.bin": "498d2abe555e71ea275788aefc07d70814aa5eec5e1364a679b462e7a6d0556a",
-    "animations/JUMP.bin": "aa3ace7f9752acb5f06c6845397f464f47b83919eceb2ee7738b09afc28cd55e",
-    "animations/JUMP_AERIAL.bin": "134641381dd7ea64e7e8a3a455db4bfe5daf6b24438db1fe0a7a97df43ba23ab",
-    "animations/JUMP_SQUAT.bin": "21d748b1577547aec39934f0c5e4b64ad1ce9bbbae8215ab6fbefe61db677362",
+    "animations/JAB1.bin": "3bc59858e0fbcf1637b11b5297b2e2a006e4c3c99410445e2f1148d55c0bf1e4",
+    "animations/JAB2.bin": "eec1a533a2cc395c28a18c631070a006bf9763355a970c1c88c123531dcc5cc5",
+    "animations/JAB3.bin": "acd7c86fb2878b0c3436f1b1d95328cacc949dbed51aead503423929ddc6f4b5",
+    "animations/JUMP.bin": "5bf8104cf9440aa38bd51480dc9a1e545f9ff9c64da1d0ca0e0d3979bde2bf21",
+    "animations/JUMP_AERIAL.bin": "897961513b1be02db2bd2a30151dc36bc0d24f86326a136c41d890368d211d47",
+    "animations/JUMP_SQUAT.bin": "7853ae27906fd6c015eefe59dd50cdbfe572210a3f72b1612ab6df07cf798b89",
     "animations/KICK_GROUND.bin": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c",
-    "animations/LAND.bin": "0acaa906a4f8f7aa1c46dc8868f51917abdfeb4ce6ec0351bb04b4be66c662c6",
+    "animations/LAND.bin": "fd2c9a734fcc01b5ce39b476485676d108792bec723c777ff9f636459f07649c",
     "animations/LAND_SPECIAL.bin": "7e3fdc1c4fc5d03bb40ecb0157628504a53dab62de65911f179cae34b65888ef",
     "animations/LOSE.bin": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85",
     "animations/NAIR.bin": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c",
-    "animations/NSP_AIR.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
-    "animations/NSP_GROUND.bin": "d5d2f3c756f37f4f2ffbc836b9bc77b2a516884533d43100e2a54e2ab5ff465d",
+    "animations/NSP_AIR.bin": "730600e56a2b962568ffdecb085ca139568f865db463b01a6794547139cf5d90",
+    "animations/NSP_GROUND.bin": "9438f28cac1bce738ebcb3c7af7a65e462c8f0f351609c4f87122a8075613ea8",
     "animations/RUN.bin": "6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523",
     "animations/RUN_TURN.bin": "cb0067f45eb85fb5ef4c34372b851c68a9cc848784590b92ac9af1c75e2a34a2",
     "animations/TAUNT.bin": "ccf04a508688132477ede303b89af1c49f6a6657467f2be15b973824dd2fec69",
@@ -423,12 +432,12 @@
     "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
     "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
     "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "bomb.bin": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
+    "bomb.bin": "e01d550bc0d41601c3d0dec53d5d36202cb5f29f962247b69c99385577d1761e",
     "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
     "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "config.yaml": "45be3c1dbbee0747df25d6626ce4393897457607dc951aa757dfa8affce1af84",
+    "config.yaml": "c5bb27d6778ef710300bda27988615ac8b228d4e69ce5f00685394b0f0e5ceed",
     "grabs_data.asm": "6c28b74a53e93edef901a266e4d23e77fa87141ac1196d5849066003d6f54cab",
     "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
     "hurt_audio_source/hero-hurt0-original-16k.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
@@ -436,7 +445,7 @@
     "main.asm": "06f02b44ecb54d6490681c0042aabbabacc27ecdb3ce4f417666c7e928cc3aa7",
     "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
     "main_reqlist.txt": "3d7377c02536cc0b48bb41f278f6a341f8c1851932cb8b663d4af02a9f0c5124",
-    "moves_data.asm": "45cca25951e525ad597a0c53117638d69980bdfae3324555238504f870b691ed",
+    "moves_data.asm": "fd6f2f3fad794184ba0b901c01538f4dbc993a7213eff791e402bbcc424ca0f2",
     "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
     "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
     "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
@@ -453,7 +462,10 @@
     "stock_icon_3.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
     "stock_icon_4.png": "b76776294061ef0d5596732535b2cce6f7485cf641cacfdaf5ce42e01e24dc1c",
     "capture_source/profile.json": "d51fa326b4ec5b2e1046450cd9d8a0b0984018abb779208c3f2eaff179991700",
-    "animations/ZZ_CAPTURE_TORSO_TUCK_V1.bin": "a4fa0a487b58d3d1716e3a3c549e3f68e04964af60154cc6a2bac938568becab"
+    "animations/ZZ_CAPTURE_TORSO_TUCK_V1.bin": "a4fa0a487b58d3d1716e3a3c549e3f68e04964af60154cc6a2bac938568becab",
+    "feedback_source/profile.json": "19779548f77c30fa9c193b753fb62f8bb37a768a5f1f3b25edf5037354fdedb3",
+    "feedback_source/bomberman-playtest-feedback-v2.blend": "d99c1c32473afd1ade1979f5d0c7d8a1774bf823f01b74339f01b19b4b86b129",
+    "sounds/fuse_sizzle.aifc": "feaef4c02b37755c074e157199aa5af2beb9982be050f2c0fd0231e5d12f7604"
   },
   "live_verified": false,
   "main_chain_normalization": {
@@ -1055,9 +1067,9 @@
     "texture_stride": 72
   },
   "static_body_triangles": 286,
-  "active_source_scene": "bomberman-captured-tuck-source56-v1.blend",
+  "active_source_scene": "feedback_source/bomberman-playtest-feedback-v2.blend",
   "retained_primary55_scene_sha256": "1813f5192fe635f9472ed67410233a428f6b73ee116ac88940c211fe64908c6e",
-  "owned_captured_tuck_source": {
+  "retained_owned56_source_history": {
     "schema": "bomberman-owned56-closed280-source-v1",
     "profile": "capture_source/profile.json",
     "profile_sha256": "d51fa326b4ec5b2e1046450cd9d8a0b0984018abb779208c3f2eaff179991700",
@@ -1070,5 +1082,15 @@
     "original150_and177_binding_preserved": true,
     "historical_compiled_ROM_sha256": "922e11ab57b45d564744f44a1245b463a024c35edfcd5b812cafbe909a080a0e",
     "current_public_export_and_compiled_parity_required": true
+  },
+  "playtest_feedback": {
+    "schema": "bomberman-playtest-feedback-package-v2",
+    "profile": "feedback_source/profile.json",
+    "profile_sha256": "19779548f77c30fa9c193b753fb62f8bb37a768a5f1f3b25edf5037354fdedb3",
+    "active_source_scene": "feedback_source/bomberman-playtest-feedback-v2.blend",
+    "actual_source_Actions": 68,
+    "changed_bound_clips": 12,
+    "recipe": "explicit package-only playtest revision; body/Main/rig retained exact",
+    "GPU_or_gameplay_accepted": false
   }
 }

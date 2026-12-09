@@ -27,11 +27,11 @@ scope BombermanBomb {
     dw FOOTER
     dw 0x1B000000 // translate + radians RPY + scale
     dw 0 // flight has no active attack
-    dw main_, map_, 0, 0, 0, 0, 0, 0
+    dw main_, map_, explode_, explode_, 0, 0, 0, 0
 
     // The state table starts at own flight state0; blast1 is finite and quiet.
     states:
-    dw main_, map_, 0, 0, 0, 0, 0, 0
+    dw main_, map_, explode_, explode_, 0, 0, 0, 0
     dw blast_main_, 0, 0, 0, 0, 0, 0, 0
 
     // Validate the actual item descriptor before looking at its owner/status.
@@ -76,6 +76,7 @@ scope BombermanBomb {
         sw t1, 0x2C0(t0)
         sw r0, 0x350(t0) // blast phase0
         sw r0, 0x354(t0) // creator FT identity stamp; compare only, never deref
+        sw r0, 0x358(t0) // impact mode is armed only by Neutral B
         sw r0, 0x248(t0) // no bomb hurtbox/chain reactions in first pass
         sw r0, 0x10C(t0) // flight is a timed hazard, not contact damage
         // Keep native team/port ownership without retaining a creator pointer.
@@ -104,6 +105,8 @@ scope BombermanBomb {
         sw t2, 0x24(t0)
         // Non-pickup was initialized false by itManagerMakeItem. Leave it so.
         _end:
+        jal fuse_visual_
+        lw a0, 0x1C(sp)
         lw v0, 0x1C(sp)
         lw ra, 0x24(sp)
         jr ra
@@ -130,6 +133,8 @@ scope BombermanBomb {
         lw t1, 0x350(t0)
         bnez t1, _quiet
         nop
+        jal fuse_visual_
+        nop
         lw t1, 0x2C0(t0)
         blez t1, _explode
         nop
@@ -142,8 +147,14 @@ scope BombermanBomb {
         nop
         or a0, t0, r0
         lui a1, 0x3FC0 // gravity1.5
+        lui a2, 0x4210 // native total-speed cap36 for timed/drop bombs
+        lw t1, 0x358(t0)
+        beqz t1, _gravity
+        nop
+        lui a2, 0x4260 // cap56 preserves the deliberate Neutral B lob
+        _gravity:
         jal 0x80172558
-        lui a2, 0x4210 // terminal36
+        nop
         b _quiet
         nop
         _ground:
@@ -229,7 +240,17 @@ scope BombermanBomb {
         lli a1, 0x0C21
         lw a0, 0x18(sp)
         lw t0, 0x84(a0)
+        lw t2, 0x358(t0)
+        beqz t2, _timed_map
         lhu t1, 0x8E(t0)
+        andi t1, t1, 0x0C21
+        beqz t1, _end
+        nop
+        jal explode_
+        nop
+        b _end
+        nop
+        _timed_map:
         andi t1, t1, 0x0800
         bnez t1, _land
         nop
@@ -271,6 +292,12 @@ scope BombermanBomb {
         lw t1, 0x350(t0)
         bnez t1, _end
         nop
+        lw t2, 0x74(a0)
+        lui t3, 0x3FA0 // 1.25x round blast, independently of fuse pulsing
+        sw t3, 0x40(t2)
+        sw t3, 0x44(t2)
+        sw t3, 0x48(t2)
+        sw r0, 0x38(t2)
         lli t1, 1
         sw t1, 0x350(t0) // consume before calls/particles
         sw r0, 0x2C(t0)
@@ -294,7 +321,7 @@ scope BombermanBomb {
         sw t1, 0x118(t0)
         lli t1, Damage.id.FIRE
         sw t1, 0x11C(t0)
-        lui t1, 0x435C // radius220
+        li t1, 0x43898000 // radius275, matching the 1.25x visible fireball
         sw t1, 0x138(t0)
         lli t1, 65
         sw t1, 0x13C(t0)
@@ -436,6 +463,82 @@ scope BombermanBomb {
         addiu sp, sp, 0x20
     }
 
+    // Instance-local transforms only; no File/DL mutation or new effect GObj.
+    fuse_scales:; dw 0x3FCCCCCD, 0x3FD425C4, 0x3FDA605F, 0x3FDE89DA, 0x3FE00000, 0x3FDE89DA, 0x3FDA605F, 0x3FD425C4, 0x3FCCCCCD, 0x3FC573D6, 0x3FBF393B, 0x3FBB0FBF, 0x3FB9999A, 0x3FBB0FBF, 0x3FBF393B, 0x3FC573D6
+    scope fuse_visual_: {
+        OS.save_registers()
+        jal eligible_
+        nop
+        beqz v0, _return
+        nop
+        lw t1, 0x350(t0)
+        bnez t1, _return
+        nop
+        lw t2, 0x74(a0)
+        beqz t2, _return
+        nop
+        lw t1, 0x2C0(t0)
+        slti t3, t1, 60
+        beqz t3, _index
+        or t4, t1, r0
+        sll t4, t4, 1
+        _index:
+        andi t4, t4, 15
+        sll t4, t4, 2
+        li t3, fuse_scales
+        addu t3, t3, t4
+        lw t3, 0(t3)
+        sw t3, 0x40(t2)
+        sw t3, 0x44(t2)
+        sw t3, 0x48(t2)
+        andi t3, t1, 31
+        bnez t3, _return
+        nop
+        jal 0x800269C0
+        lli a0, Bomberman.FGM.FUSE_SIZZLE
+        _return:
+        OS.restore_registers()
+        jr ra
+        nop
+    }
+
+    scope arm_impact_: {
+        addiu sp, sp, -0x20
+        sw ra, 0x14(sp)
+        sw a0, 0x18(sp)
+        jal eligible_
+        nop
+        beqz v0, _return
+        nop
+        lli t1, 1
+        sw t1, 0x358(t0)
+        sw t1, 0x110(t0) // light impact, followed by the existing 12-damage blast
+        sw t1, 0x160(t0)
+        lui t1, 0x3F80
+        sw t1, 0x114(t0)
+        sw t1, 0x118(t0)
+        sw r0, 0x11C(t0)
+        lui t1, 0x4240 // radius48: the enlarged visible bomb body
+        sw t1, 0x138(t0)
+        lli t1, 45
+        sw t1, 0x13C(t0)
+        sw r0, 0x140(t0)
+        sw r0, 0x144(t0)
+        sw r0, 0x148(t0)
+        sw r0, 0x14C(t0)
+        lli t1, 2
+        sb t1, 0x158(t0) // shieldable; no reflector, hop, rehit or setoff
+        lli t1, 1
+        sb t1, 0x154(t0) // fighters only
+        sh r0, 0x156(t0)
+        jal 0x8017275C
+        lw a0, 0x18(sp)
+        _return:
+        lw ra, 0x14(sp)
+        jr ra
+        addiu sp, sp, 0x20
+    }
+
     // a0 fighter GObj, a1 mode0throw /1place /2dry kick scan /3kick only.
     // Dry scan and kick-only NEVER allocate. A vanished target stays a whiff.
     // Return bool1 for eligible/kicked, created GObj for spawn, or0 for none.
@@ -567,16 +670,16 @@ scope BombermanBomb {
         lwc1 f8, 0x24(sp)
         add.s f8, f8, f6
         swc1 f8, 0x24(sp)
-        lui t1, 0x422C //43 horizontal
+        lui t1, 0x41D0 //26 horizontal: deliberate lob
         mtc1 t1, f6
         mul.s f4, f4, f6
         swc1 f4, 0x30(sp)
-        lui t1, 0x41C0 //24 vertical
+        lui t1, 0x4230 //44 vertical: visible rising arc
         sw t1, 0x34(sp)
         b _spawn
         nop
         _drop:
-        lui t1, 0x4220 //40 high, close to floor
+        lui t1, 0x428C //70 high: native bottom bound -53 starts above the floor
         mtc1 t1, f6
         lwc1 f8, 0x24(sp)
         add.s f8, f8, f6
@@ -592,6 +695,12 @@ scope BombermanBomb {
         jal spawn_
         addiu a3, sp, 0x30
         sw v0, 0x4C(sp)
+        beqz v0, _end
+        nop
+        bnez s1, _end // Down B remains timed and kickable
+        nop
+        jal arm_impact_
+        or a0, v0, r0
         _end:
         lw v0, 0x4C(sp)
         lw s0, 0x50(sp)
