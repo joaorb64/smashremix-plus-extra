@@ -2810,8 +2810,13 @@ scope Item {
 
         _end:
         lw      a2, 0x000C(t2)              // original line 1
+        lbu     at, 0x0000(t2)              // at = match type
+        lli     a3, 0x0007                  // a3 = training id
+        beq     at, a3, _training           // training: no extended items (its containers, spawned
+        or      at, a2, r0                  // from the Item menu, stay empty as in vanilla)
         OS.read_word(EXTENDED_ENABLED_BITMASK, at) // at = extended bit mask
         or      at, a2, at                  // at = original bit mask | extended bitmask (for non-zero check)
+        _training:
         j       _return                     // return
         lui     t3, 0x8013                  // original line 2
     }
