@@ -2166,3 +2166,10 @@ extra_characters/SubZero/animations/RUN_BRAKE.bin -text
 extra_characters/SubZero/motion_source/profile.json -text
 extra_characters/SubZero/motion_source/subzero-run-transitions-source65-v3.blend -text
 extra_characters/SubZero/export-manifest.json -text
+
+# Frozen Bomberman native miss recovery, selected DK head route and rejected-contact audit.
+scripts/bomberman/probe_native_owned_grab_step58_far_miss_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_step58_native_DK_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_step58_native_DK_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/audit_owned_grab_step58_attachment_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/analyze_capture_alignment_expected_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

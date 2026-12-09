@@ -1,3 +1,8 @@
+## Bomberman private284 actual contact rejected; recovery qualified
+
+- Genuine DK/Kirby/mirror capture and declared R30 far-miss-to-Wait controls pass. Actual post-GC paired CPU views reveal severe solid helmet/DK torso penetration; root and independent reviewer reject contact/public adoption. Canonical280 stays. Thirty exact float32 X/Z attachment replays identify native ground-Y preservation and distinct hand16/capture-pivot28 semantics; no engine/anchor/radius override selected. Next bounded articulation feasibility study is private. See docs/bomberman-step58-native-contact-hold-20261208.md.
+- Current full29 SRAM96 checkpoint build includes installed SubZero104, excludes private Bom284, preserves the prior user ROM/saves and is serialized through the shared lease. Two workers continue disjoint preparation.
+
 ## SubZero matched104 canonical ground-motion checkpoint
 
 - Actualprotected7-write adoption passes469.6s/cdff0bfe: full102backupretained, manifestlast,97oldpathsRAWexact. Normal subzero_pipeline --stage-only freshlyrepeatsall104bytes (028a2afb), with source/donor/code/backup/sharedoutputs/InputDelaypreserved. CanonicalSubZero nowowns source65 pluscompact RUN/DASH/BRAKE.
