@@ -34,10 +34,34 @@ are explicit boundaries there; the separate native scene tests check actual
 fighters, geometry, registered Item processes and retirement. Earlier fixture
 failures and the flattened-lob counterexample remain preserved in artifacts.
 
-## Integration status
+## Held at the user's wrap-up request
 
-Canonical package integration and full29 qualification are pending the native
-scene controls. No private scoped ROM is a delivered full-roster build. The CSS
-name fix is separately committed and qualified; see `css-name-feedback-20261209.md`.
-Manual gameplay/hardware acceptance is pending. Emulator sessions and saves are
-left to the user. Heavy jobs share the existing single lease and two-thread cap.
+The feedback package is **not installed or delivered**. Native Duel Zone tests
+with real Man fighters, camera/quake, GC and particles confirm all five punches
+hit DK facing right for 3/4/5/7/14 damage. Facing left, Jab1 misses after native
+push collision puts the actors about 240 units apart. The diagnostic observes
+the actual native glove world positions; opposite-facing reach needs more work.
+The failed evidence remains in `playtest-native-stage-20261209-v7` and
+`playtest-native-left-20261209-v1` under `artifacts/bomberman/`.
+
+The initial native bomb scenario places its factory origin directly on a flat
+floor. The revised -53 bottom bound starts below that surface; this case retires
+at update128 with fuse51, before exploding. That is an invalid clearance scenario
+for the new bounds. Separately, the actual authored Down B release is only40
+above the fighter's origin, also less than the53 clearance required: this is an
+unresolved integration risk, not a passing native drop test. A future revision
+must raise the actual release, then test its real placement/contact/lifecycle.
+The amended airborne impact diagnostic has not completed and has no pass claim.
+
+Fixture corrections preserve the original failed logs: use a flat native stage
+instead of Castle's moving platform, run the actual camera constructor before
+quake effects, and use real particle services. No game fault was attributed to
+these missing fixture subsystems. No native contact/lifecycle gate was waived
+to install the package. The integration gate failed before any canonical write.
+
+At the user's request to wrap up and supply a stable build, the owned diagnostic
+process tree and queued follow-up were stopped; evidence and authored work remain
+saved. Canonical owned56 still passes its guard and every original tracked package
+hash matches the qualified names/Training-memory ROM. The separate release is
+documented in `stable-build-20261209.md`. The CSS name fix is committed/qualified;
+see `css-name-feedback-20261209.md`. Emulator sessions and saves were untouched.

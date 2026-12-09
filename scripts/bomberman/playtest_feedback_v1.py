@@ -100,10 +100,14 @@ def guard(source):
     from scripts.bomberman import playtest_runtime_v1 as R
     f=files(source);p=json.loads(f[PROFILE]);assert p['schema']==SCHEMA
     assert tuple(p['changed_slots'])==SLOTS and p['actual_source_Actions']==68
-    expected=p['payload_SHA256']
+    expected=dict(p['payload_SHA256'])
+    # The inherited editor backup is local evidence, never a required Git
+    # payload. If present its original hash remains mandatory.
+    if 'bomberman.blend1' not in f:expected.pop('bomberman.blend1',None)
     assert {n:sha(b)for n,b in f.items()if n not in (PROFILE,'source-manifest.json')}==expected
     old=p['predecessor_inputs_SHA256']
-    assert {n for n in old if n!='source-manifest.json' and sha(f[n])!=old[n]}==CHANGED
+    assert {n for n in old if n!='source-manifest.json' and
+        (n!='bomberman.blend1' or n in f) and sha(f[n])!=old[n]}==CHANGED
     for n,wanted in p['recipes_SHA256'].items():assert sha((ROOT/'scripts/bomberman'/n).read_bytes())==wanted,n
     text={n:base64.b64decode(b,validate=True)for n,b in p['predecessor_text_base64'].items()}
     for n,b in text.items():assert sha(b)==old[n]
