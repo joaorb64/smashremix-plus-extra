@@ -1,3 +1,7 @@
+## Bomberman fixed head-only contact lever rejected
+
+- Actual60-plate/six-board host study runs58.4s with protected inputs exact. Solid helmet/DK crossings worsen at all5 samples; collar crowding and early near-total DK occlusion persist. Root20 board plates and independent all60+7 keys reject it. No angle sweep, source/native/anchor/radius change or adoption. Next: coherent grasp-to-pivot diagnostics on actual DK/short/mirror carriers. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Full29 SubZero104 user test ROM qualified
 
 - Built new EXTRA29-GROUND104-C7EBF877-SRAM96.z64, SHA6b1c6e14f7ae1268befa0e072306a73269eeec08ffecd3f88d4fc74e99e720f6. All72 matching controls/boot/compiled260-motion checks pass;5453 tracked package/stage inputs and shared sources exact. Includes publicSub104/source65; excludes visually rejected privateBom284. Evidence-copy-only folder assumption failed after tests; separate completion31s snapshots actual Bom280/Sub104 and rechecks original hashes without changing/retesting ROM. Prior3266/save/emulator sessions untouched. See docs/current29-ground104-test-ROM-c7ebf877.md.

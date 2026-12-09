@@ -2173,3 +2173,7 @@ scripts/bomberman/render_owned_grab_step58_native_DK_v1.py -text whitespace=blan
 scripts/bomberman/render_owned_grab_step58_native_DK_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/audit_owned_grab_step58_attachment_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/analyze_capture_alignment_expected_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen rejected Bomberman single-angle host geometry study; no runtime/source adoption.
+scripts/bomberman/study_owned_grab_step58_head_away_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_head_away_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
