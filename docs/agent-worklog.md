@@ -1,3 +1,7 @@
+## SubZero measured foot/floor preview complete
+
+- Actual33.1s direct preview preserves all22 native coordinates/36 boot triangles with0ULP error across194 states;2 GIFs97frames/1620ms/loop0 and all4 RAW/decoded boards pass review. Brief planted phases oppose a constant-skating diagnosis; lowering/slope floor crossings need attribution before any motion/physics edit. Next bounded contour/stock comparison remains read-only. See docs/subzero-native-Man-movement-20261208.md.
+
 ## SubZero complete two-facing native movement passes
 
 - Same V6 full gate499.567s passes both fresh facings:194 total GC updates/886 returned events,2 RUN wraps each, neutral BRAKE/Wait8,718 bounded allocations and225 exact body-AObj returns/FP reuse percontext. Current104/readsets/ROM unchanged. Full c899d9bb; independent feab3428.

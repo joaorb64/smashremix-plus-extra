@@ -2188,3 +2188,6 @@ scripts/subzero/inspect_ground_movement_runway_v1.py -text whitespace=blank-at-e
 scripts/subzero/inspect_ground_movement_runway_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/subzero/ground_movement_man_v6.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/subzero/probe_ground_movement_coupling_v6.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen direct native measured-foot visualization; no invented full body.
+scripts/subzero/preview_recorded_native_boots_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
