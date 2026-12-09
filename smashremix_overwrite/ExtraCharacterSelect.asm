@@ -618,6 +618,60 @@ scope preview_setter_guards_ {
     guard(bonus,    0x14A79C, 0x8013476C, 0x27BDFFE0, 0xAFB00018)
 }
 
+// Native cursor callers refreshed labels before a queued model change committed.
+// Refresh from the committed panel so names/emblems cannot lag one selection.
+scope refresh_preview_name_: {
+    OS.save_registers()
+    or      s6, a0, r0
+    jal     preview_panel_
+    nop
+    beqz    v0, _return
+    nop
+    OS.read_byte(Global.current_screen, t0)
+    lli     t1, 0x10
+    beq     t0, t1, _multiple
+    lli     t1, 0x12
+    beq     t0, t1, _multiple
+    nop
+    lw      t1, 0x34(v0)                 // single-player name/emblem GObj
+    beqz    t1, _return                  // startup may precede label creation
+    nop
+    li      t1, pending_preview_players
+    sll     t2, s6, 2
+    addu    t1, t1, t2
+    lw      a0, 0(t1)                    // preserve the physical controller
+    lli     t1, 0x11
+    beq     t0, t1, _single
+    nop
+    jal     0x801347F8                  // Bonus: update name and emblem
+    nop
+    b       _return
+    nop
+    _single:
+    jal     0x801358C4                  // Story: update name and emblem
+    nop
+    b       _return
+    nop
+    _multiple:
+    lw      t1, 0x10(v0)
+    beqz    t1, _return
+    or      a0, s6, r0
+    lli     t1, 0x10
+    beq     t0, t1, _vs
+    nop
+    jal     0x80133EE0                  // Training: update name and emblem
+    nop
+    b       _return
+    nop
+    _vs:
+    jal     0x80136300                  // VS: update name and emblem
+    nop
+    _return:
+    OS.restore_registers()
+    jr      ra
+    nop
+}
+
 scope sync_slot_used_by_port: {
     OS.save_registers()
     OS.read_word(Global.frame_counter, s4)
@@ -727,6 +781,8 @@ scope sync_slot_used_by_port: {
     addiu   t1, r0, -1
     bne     t0, t1, _next_pending
     nop
+    jal     refresh_preview_name_
+    or      a0, s1, r0
     li      t0, dynamic_css.last_preview_frame
     sw      s4, 0(t0)
     addiu   t1, s1, 1

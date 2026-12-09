@@ -722,4 +722,29 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                 self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+4*port),79)
                 self.assertEqual(q.read(panel+0x48),80)
 
+    def test_32_queued_selection_refreshes_its_committed_name_on_every_css(self):
+        cases=[(0x10,3,0x80136128,0x80136300),(0x11,0,0x80135804,0x801358C4),
+               (0x12,2,0x80133E30,0x80133EE0),(0x13,0,0x8013476C,0x801347F8),
+               (0x14,0,0x8013476C,0x801347F8)]
+        for screen,port,setter,refresh in cases:
+            with self.subTest(screen=screen):
+                q=self.fixture(screen);self.assign(q,1,80);self.live(q,port,80,screen)
+                panel=self.panel(screen,port)
+                q.write(panel+(0x10 if screen in (0x10,0x12) else 0x34),0x81130000)
+                seen=[]
+                def label(cpu):seen.append((cpu.r[4],cpu.read(panel+0x48)))
+                q.traps[refresh]=label
+                def native(cpu):
+                    actor=cpu.read(self.actor_field(screen,port))
+                    cpu.write(cpu.read(actor+0x84)+8,cpu.read(panel+0x48))
+                    if screen not in (0x10,0x12):cpu.r[29]+=0x20
+                q.traps[setter+8]=native
+                for kind in (34,104,79,34):
+                    q.write(panel+0x48,kind)
+                    q.run(setter,a0=port,limit=30000)
+                    before=len(seen)
+                    self.execute(q,'sync_slot_used_by_port')
+                    self.assertEqual(seen[before:],[(port,kind)])
+                    self.assertEqual(q.read(self.address('dynamic_css.pending_ids')+4*port),0xFFFFFFFF)
+
 if __name__=='__main__':unittest.main()
