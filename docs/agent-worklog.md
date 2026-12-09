@@ -1,3 +1,16 @@
+# 2026-12-09: Training allocator fix qualified; replacement ROM ready
+
+Exact shipped6b1 ROM reproduces permanent File heap overflow65537 on all5
+normal CSS screens:2080B native particle allocation consumed model reserve.
+24714b3f routes banks to scene heap in every mode and clears stale File override.
+Fresh full29 bf71b805293f passes75 controls,9 native scene starts/teardowns and20
+Training character/costume/pose changes; heap steady807C6DAC,234068B headroom,
+all6 active pools empty on exit. Matching native Boot sizing126 rows used.
+Replacement: artifacts/training-stability-20261209-r1/EXTRA29-TRAINING-FIX-SRAM96.z64
+SRAM96/StartGame STD. Old candidate withdrawn; saves/emulator untouched.
+All owned jobs done/lease released; no hardware/GPU acceptance claimed.
+Workers remain usage-limited; see docs/training-slot0-stability-20261209.md.
+
 # 2026-12-09: User Training crash takes priority over character queue
 
 User reports immediate ML ALLOC OVERFLOW65537 in current29 test ROM6b1c6e14.
