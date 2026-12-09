@@ -11,7 +11,7 @@
     "action": "SUBZERO_ICE_SHOT_AIR",
     "loop": false
   },
-  "_status": "Incremental RUN articulation; matched compiled ordinary25 integer/quarter parser checks passed. Front guard remains high/wide. Actor, graphics and manual gameplay acceptance remain open. The original95/source59 records are historical.",
+  "_status": "Incremental source65 compact RUN arms and matched DASH/BRAKE. Source/visual, real Demo animationheap/AObj reuse and continuous native16 integer/quarter playback passed. Man input/physics, later motion events, full scene8Mi/four-player capacity, RSP/GPU and manual gameplay remain open.",
   "SLIDE_GROUND": {
     "action": "SUBZERO_SLIDE_GROUND",
     "loop": false
@@ -157,15 +157,15 @@
     "loop": true
   },
   "DASH": {
-    "action": "SUBZERO_DASH",
+    "action": "SUBZERO_DASH_CANONICAL_TAIL_CUBIC_V3",
     "loop": false
   },
   "RUN": {
-    "action": "SUBZERO_RUN_ARTICULATED_V2",
+    "action": "SUBZERO_RUN_EXACT_PLANE_CUBIC_V6",
     "loop": true
   },
   "RUN_BRAKE": {
-    "action": "SUBZERO_RUN_BRAKE",
+    "action": "SUBZERO_BRAKE_CANONICAL_TAIL_CUBIC_V3",
     "loop": false
   },
   "TURN": {
@@ -454,5 +454,25 @@
     },
     "native_flags": 1,
     "status": "Incremental low-ready no-vehicle entry. Reviewed source62 and compiled ordinary25 subsystem chains/sizing requests passed. Full SetStatus, actor/GC/File residency, terrain/scheduler, physical8Mi, graphics and manual gameplay remain open."
+  },
+  "own_ground_compact_private": {
+    "scene": "motion_source/subzero-run-transitions-source65-v3.blend",
+    "source_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+    "role_actions": {
+      "RUN": "SUBZERO_RUN_EXACT_PLANE_CUBIC_V6",
+      "DASH": "SUBZERO_DASH_CANONICAL_TAIL_CUBIC_V3",
+      "RUN_BRAKE": "SUBZERO_BRAKE_CANONICAL_TAIL_CUBIC_V3"
+    },
+    "native_flags": 1,
+    "predecessor102_metadata_historical_for_ground_roles": true,
+    "native_allocation_GPU_public_manual_accepted": false
+  },
+  "own_ground_compact_incremental": {
+    "profile": "motion_source/profile.json",
+    "scene": "motion_source/subzero-run-transitions-source65-v3.blend",
+    "source65_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+    "root_review_sha256": "d46c15c6a9489a281c386090ce71fce4697098d31d8900e12af79829320e5c40",
+    "private_compilation_pending_fields_are_historical": true,
+    "complete_acting_polish_RSP_GPU_or_manual_accepted": false
   }
 }

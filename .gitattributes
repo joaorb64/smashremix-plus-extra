@@ -2157,3 +2157,12 @@ scripts/subzero/compile_ground_compact_public_v1.py -text whitespace=blank-at-eo
 scripts/subzero/install_ground_compact_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/subzero_pipeline.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/subzero/check_ground_compact_dispatch_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Matched SubZero source65 authored scene and exact runtime motion payloads.
+extra_characters/SubZero/animation_sources.json -text
+extra_characters/SubZero/animations/DASH.bin -text
+extra_characters/SubZero/animations/RUN.bin -text
+extra_characters/SubZero/animations/RUN_BRAKE.bin -text
+extra_characters/SubZero/motion_source/profile.json -text
+extra_characters/SubZero/motion_source/subzero-run-transitions-source65-v3.blend -text
+extra_characters/SubZero/export-manifest.json -text

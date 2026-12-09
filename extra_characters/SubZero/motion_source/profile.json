@@ -1,0 +1,707 @@
+{
+  "schema": "subzero-ground-compact-private104-source65-v1",
+  "scene": "motion_source/subzero-run-transitions-source65-v3.blend",
+  "source65_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+  "predecessor102_RAW": {
+    "air-source.json": "6b95d09fe220c0d70dea1091148fc3053c0dfe6f0844e401ad28a0f532d62737",
+    "air_data.asm": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5",
+    "animation_sources.json": "af309711a1750fbe6e5d9733b6e5e1d44bd56225878d5d46e7a01b4f462e48ae",
+    "attacks_data.asm": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb",
+    "character.bin": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303",
+    "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+    "combat_data.asm": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78",
+    "config.yaml": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee",
+    "dash_data.asm": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b",
+    "export-manifest.json": "451f67acf16cdc57fa893b64f2ca054a6e3522e2f84634eae0146c3964727e88",
+    "falcon_runtime.asm": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6",
+    "grabs_data.asm": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908",
+    "head-ui-source.json": "2ff74aaee1fd4968f15b5d5ca086a236beb9259cd1a84b66b44bab2d90577654",
+    "ice_shot.bin": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7",
+    "main.asm": "0bc9d0e998091106a57f3d43a8f05e6f16e241ada10e79baf517f4bbc6c74e88",
+    "main.bin": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "menu-source.json": "637593ca33af9010c1c2fc633d8ea07ba0d048d0a8ce858ad7da7a2923518c16",
+    "menus_data.asm": "3ca9567305698d946c0046d3e2e66fe4af6ee577f5e2c0e411bc123fd303ec26",
+    "motions_data.asm": "4901434207530ed82efc37abdfd82144673e32d06efc37090b3a537411ce6e0e",
+    "moves_data.asm": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0",
+    "portrait.png": "452272ceb478aca65dd24ee131cab03b8270af6bdeeeef10a0c2de90dd923650",
+    "profile.json": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
+    "README.md": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915",
+    "sources.json": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a",
+    "special_data.asm": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4",
+    "stock_icon_0.png": "6fc345402de8754f6b9f6f6fb011676daacf9786a197f5eb91963c363182169e",
+    "subzero.blend": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e",
+    "SubZeroAttacks.asm": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d",
+    "SubZeroCombat.asm": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d",
+    "SubZeroEntryLowReady.asm": "b06b67e007dff4f3347a3e3409b9ef50ee7b7972e4544147b83ca1ec1e44e2fd",
+    "SubZeroGrabs.asm": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82",
+    "SubZeroIce.asm": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f",
+    "SubZeroSpecials.asm": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2",
+    "taunt-source.json": "36453a1c9e91e518fe6a4bfff93a5d9db5b96ae9b7ecc78dbfd9484f7d59022a",
+    "taunt_data.asm": "79ac50b348a5d75c5b4ed31915ae7a41afc58002422f08f20d93f191a82281da",
+    "additions/falcon_runtime.yaml": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae",
+    "animations/AIR_JUMP_B.bin": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe",
+    "animations/AIR_JUMP_F.bin": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0",
+    "animations/BAIR.bin": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698",
+    "animations/DAIR.bin": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b",
+    "animations/DASH.bin": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+    "animations/DASH_ATTACK.bin": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf",
+    "animations/DSMASH.bin": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49",
+    "animations/DTILT.bin": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990",
+    "animations/ENTRY_END.bin": "bf7d2be7a0b8a2a0b51cd65ae6d68b735722069052ea1f830e314a2a79eb57aa",
+    "animations/ENTRY_START.bin": "c2596422bd9b3ead7a017dc7cb6d67d44b5399df3f93cecd2f358523d23c7765",
+    "animations/FAIR.bin": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71",
+    "animations/FALL.bin": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241",
+    "animations/FALL_AERIAL.bin": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21",
+    "animations/FALL_SPECIAL.bin": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1",
+    "animations/FSMASH.bin": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568",
+    "animations/FSMASH_HIGH.bin": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567",
+    "animations/FSMASH_LOW.bin": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a",
+    "animations/FTILT.bin": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f",
+    "animations/FTILT_HIGH.bin": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5",
+    "animations/FTILT_LOW.bin": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e",
+    "animations/GRAB.bin": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430",
+    "animations/GRAB_PULL.bin": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f",
+    "animations/ICE_SHOT_AIR.bin": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb",
+    "animations/ICE_SHOT_GROUND.bin": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009",
+    "animations/IDLE.bin": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24",
+    "animations/JAB_1.bin": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c",
+    "animations/JAB_2.bin": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf",
+    "animations/JUMP_B.bin": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d",
+    "animations/JUMP_F.bin": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2",
+    "animations/JUMP_SQUAT.bin": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff",
+    "animations/LANDING_BAIR.bin": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846",
+    "animations/LANDING_DAIR.bin": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd",
+    "animations/LANDING_FAIR.bin": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136",
+    "animations/LANDING_HEAVY.bin": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7",
+    "animations/LANDING_LIGHT.bin": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5",
+    "animations/LANDING_NAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+    "animations/LANDING_SPECIAL.bin": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0",
+    "animations/LANDING_UAIR.bin": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50",
+    "animations/MENU_LOSE.bin": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f",
+    "animations/MENU_WAIT.bin": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c",
+    "animations/MENU_WIN1.bin": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87",
+    "animations/MENU_WIN2.bin": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f",
+    "animations/MENU_WIN3.bin": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784",
+    "animations/NAIR.bin": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053",
+    "animations/RUN.bin": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
+    "animations/RUN_BRAKE.bin": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+    "animations/RUN_TURN.bin": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507",
+    "animations/SLIDE_AIR_WHIFF.bin": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33",
+    "animations/SLIDE_GROUND.bin": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0",
+    "animations/TAUNT.bin": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4",
+    "animations/THROW_B.bin": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53",
+    "animations/THROW_F.bin": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657",
+    "animations/TURN.bin": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf",
+    "animations/UAIR.bin": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17",
+    "animations/USMASH.bin": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9",
+    "animations/USP_AIR.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+    "animations/USP_GROUND.bin": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2",
+    "animations/UTILT.bin": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016",
+    "animations/WALK_FAST.bin": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556",
+    "animations/WALK_MEDIUM.bin": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718",
+    "animations/WALK_SLOW.bin": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37",
+    "entry_source/profile.json": "1911486ba018f089c28b90d0231407f1d32171aa87bb4253e8a11eec41f82e66",
+    "entry_source/subzero-entry-low-ready-source62-v1.blend": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb",
+    "run_source/profile.json": "56ebb28d1de5cdb78e0837efe40163b9c7103169600b960bd866ba15c7f9a458",
+    "run_source/subzero-run-articulated-v2.blend": "ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80"
+  },
+  "predecessor_bindings_RAW": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Incremental RUN articulation; matched compiled ordinary25 integer/quarter parser checks passed. Front guard remains high/wide. Actor, graphics and manual gameplay acceptance remain open. The original95/source59 records are historical.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  },\n  \"JAB_1\": {\n    \"action\": \"SUBZERO_JAB_1\",\n    \"loop\": false\n  },\n  \"JAB_2\": {\n    \"action\": \"SUBZERO_JAB_2\",\n    \"loop\": false\n  },\n  \"FTILT_HIGH\": {\n    \"action\": \"SUBZERO_FTILT_HIGH\",\n    \"loop\": false\n  },\n  \"FTILT\": {\n    \"action\": \"SUBZERO_FTILT\",\n    \"loop\": false\n  },\n  \"FTILT_LOW\": {\n    \"action\": \"SUBZERO_FTILT_LOW\",\n    \"loop\": false\n  },\n  \"UTILT\": {\n    \"action\": \"SUBZERO_UTILT\",\n    \"loop\": false\n  },\n  \"DTILT\": {\n    \"action\": \"SUBZERO_DTILT\",\n    \"loop\": false\n  },\n  \"FSMASH_HIGH\": {\n    \"action\": \"SUBZERO_FSMASH_HIGH\",\n    \"loop\": false\n  },\n  \"FSMASH\": {\n    \"action\": \"SUBZERO_FSMASH\",\n    \"loop\": false\n  },\n  \"FSMASH_LOW\": {\n    \"action\": \"SUBZERO_FSMASH_LOW\",\n    \"loop\": false\n  },\n  \"USMASH\": {\n    \"action\": \"SUBZERO_USMASH\",\n    \"loop\": false\n  },\n  \"DSMASH\": {\n    \"action\": \"SUBZERO_DSMASH\",\n    \"loop\": false\n  },\n  \"NAIR\": {\n    \"action\": \"SUBZERO_NAIR\",\n    \"loop\": false\n  },\n  \"FAIR\": {\n    \"action\": \"SUBZERO_FAIR\",\n    \"loop\": false\n  },\n  \"BAIR\": {\n    \"action\": \"SUBZERO_BAIR\",\n    \"loop\": false\n  },\n  \"UAIR\": {\n    \"action\": \"SUBZERO_UAIR\",\n    \"loop\": false\n  },\n  \"DAIR\": {\n    \"action\": \"SUBZERO_DAIR\",\n    \"loop\": false\n  },\n  \"LANDING_NAIR\": {\n    \"action\": \"SUBZERO_LANDING_NAIR\",\n    \"loop\": false\n  },\n  \"LANDING_FAIR\": {\n    \"action\": \"SUBZERO_LANDING_FAIR\",\n    \"loop\": false\n  },\n  \"LANDING_BAIR\": {\n    \"action\": \"SUBZERO_LANDING_BAIR\",\n    \"loop\": false\n  },\n  \"LANDING_UAIR\": {\n    \"action\": \"SUBZERO_LANDING_UAIR\",\n    \"loop\": false\n  },\n  \"LANDING_DAIR\": {\n    \"action\": \"SUBZERO_LANDING_DAIR\",\n    \"loop\": false\n  },\n  \"GRAB\": {\n    \"action\": \"SUBZERO_GRAB\",\n    \"loop\": false\n  },\n  \"GRAB_PULL\": {\n    \"action\": \"SUBZERO_GRAB_PULL\",\n    \"loop\": false\n  },\n  \"THROW_F\": {\n    \"action\": \"SUBZERO_THROW_F\",\n    \"loop\": false\n  },\n  \"THROW_B\": {\n    \"action\": \"SUBZERO_THROW_B\",\n    \"loop\": false\n  },\n  \"DASH_ATTACK\": {\n    \"action\": \"SUBZERO_DASH_ATTACK\",\n    \"loop\": false\n  },\n  \"WALK_SLOW\": {\n    \"action\": \"SUBZERO_WALK_SLOW\",\n    \"loop\": true\n  },\n  \"WALK_MEDIUM\": {\n    \"action\": \"SUBZERO_WALK_MEDIUM\",\n    \"loop\": true\n  },\n  \"WALK_FAST\": {\n    \"action\": \"SUBZERO_WALK_FAST\",\n    \"loop\": true\n  },\n  \"DASH\": {\n    \"action\": \"SUBZERO_DASH\",\n    \"loop\": false\n  },\n  \"RUN\": {\n    \"action\": \"SUBZERO_RUN_ARTICULATED_V2\",\n    \"loop\": true\n  },\n  \"RUN_BRAKE\": {\n    \"action\": \"SUBZERO_RUN_BRAKE\",\n    \"loop\": false\n  },\n  \"TURN\": {\n    \"action\": \"SUBZERO_TURN\",\n    \"loop\": false\n  },\n  \"RUN_TURN\": {\n    \"action\": \"SUBZERO_AIR_MOTION_RUN_TURN\",\n    \"loop\": false\n  },\n  \"JUMP_SQUAT\": {\n    \"action\": \"SUBZERO_AIR_MOTION_JUMP_SQUAT\",\n    \"loop\": false\n  },\n  \"JUMP_F\": {\n    \"action\": \"SUBZERO_AIR_MOTION_JUMP_F\",\n    \"loop\": false\n  },\n  \"JUMP_B\": {\n    \"action\": \"SUBZERO_AIR_MOTION_JUMP_B\",\n    \"loop\": false\n  },\n  \"AIR_JUMP_F\": {\n    \"action\": \"SUBZERO_AIR_MOTION_AIR_JUMP_F\",\n    \"loop\": false\n  },\n  \"AIR_JUMP_B\": {\n    \"action\": \"SUBZERO_AIR_MOTION_AIR_JUMP_B\",\n    \"loop\": false\n  },\n  \"FALL\": {\n    \"action\": \"SUBZERO_AIR_MOTION_FALL\",\n    \"loop\": false\n  },\n  \"FALL_AERIAL\": {\n    \"action\": \"SUBZERO_AIR_MOTION_FALL_AERIAL\",\n    \"loop\": true\n  },\n  \"LANDING_LIGHT\": {\n    \"action\": \"SUBZERO_AIR_MOTION_LANDING_LIGHT\",\n    \"loop\": false\n  },\n  \"LANDING_HEAVY\": {\n    \"action\": \"SUBZERO_AIR_MOTION_LANDING_HEAVY\",\n    \"loop\": false\n  },\n  \"TAUNT\": {\n    \"action\": \"SUBZERO_TAUNT_COLD_CHALLENGE\",\n    \"loop\": false,\n    \"native_actions\": [\n      189\n    ],\n    \"native_flags\": 1,\n    \"native_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"native_duration\": 60,\n    \"original_quiet_acting\": true,\n    \"no_recording_or_new_ice_effect\": true\n  },\n  \"MENU_WAIT\": {\n    \"action\": \"SUBZERO_MENU_WAIT\",\n    \"loop\": true,\n    \"menu_slots\": [\n      0\n    ],\n    \"source_duration\": 275,\n    \"source_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"original_finite_and_NULL_lifecycle\": true\n  },\n  \"MENU_WIN1\": {\n    \"action\": \"SUBZERO_MENU_WIN1\",\n    \"loop\": false,\n    \"menu_slots\": [\n      1\n    ],\n    \"source_duration\": 120,\n    \"source_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"original_finite_and_NULL_lifecycle\": true\n  },\n  \"MENU_WIN2\": {\n    \"action\": \"SUBZERO_MENU_WIN2\",\n    \"loop\": false,\n    \"menu_slots\": [\n      2\n    ],\n    \"source_duration\": 120,\n    \"source_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"original_finite_and_NULL_lifecycle\": true\n  },\n  \"MENU_WIN3\": {\n    \"action\": \"SUBZERO_MENU_WIN3\",\n    \"loop\": false,\n    \"menu_slots\": [\n      3,\n      4\n    ],\n    \"source_duration\": 120,\n    \"source_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"original_finite_and_NULL_lifecycle\": true\n  },\n  \"MENU_LOSE\": {\n    \"action\": \"SUBZERO_MENU_LOSE\",\n    \"loop\": true,\n    \"menu_slots\": [\n      5\n    ],\n    \"source_duration\": 36,\n    \"source_roles\": [\n      4,\n      5,\n      6,\n      7,\n      8,\n      9,\n      10,\n      11,\n      12,\n      13,\n      14,\n      15,\n      16,\n      17,\n      18,\n      19,\n      20,\n      21,\n      22,\n      23,\n      24,\n      25,\n      26,\n      27,\n      28\n    ],\n    \"original_finite_and_NULL_lifecycle\": true\n  },\n  \"ENTRY_START\": {\n    \"action\": \"SUBZERO_ENTRY_LOW_READY_START_V1\",\n    \"loop\": false\n  },\n  \"ENTRY_END\": {\n    \"action\": \"SUBZERO_ENTRY_LOW_READY_END_V1\",\n    \"loop\": false\n  },\n  \"_entry_low_ready_private\": {\n    \"scene\": \"entry_source/subzero-entry-low-ready-source62-v1.blend\",\n    \"source_sha256\": \"5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb\",\n    \"role_actions\": {\n      \"ENTRY_START\": [\n        224,\n        225\n      ],\n      \"ENTRY_END\": [\n        226,\n        227\n      ]\n    },\n    \"native_flags\": 1,\n    \"status\": \"Incremental low-ready no-vehicle entry. Reviewed source62 and compiled ordinary25 subsystem chains/sizing requests passed. Full SetStatus, actor/GC/File residency, terrain/scheduler, physical8Mi, graphics and manual gameplay remain open.\"\n  }\n}\n",
+  "predecessor_manifest_patch": {
+    "schema": "subzero-entry-low-ready-public102-source62-incremental-v1",
+    "animations": {
+      "RUN": {
+        "action": "SUBZERO_RUN_ARTICULATED_V2",
+        "report": {
+          "action": "SUBZERO_RUN_ARTICULATED_V2",
+          "bytes": 3756,
+          "duration_ticks": 20,
+          "game_fps": 60,
+          "loop": true,
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125,
+          "pointer_count": 26,
+          "retimed": false,
+          "samples": 21,
+          "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
+          "source_duration_ticks": 20.0,
+          "source_end": 20.0,
+          "source_fps": 60.0,
+          "source_start": 0.0
+        },
+        "markers": [
+          [
+            "LEFT_PLANT",
+            4
+          ],
+          [
+            "LEFT_TOE_OFF",
+            6
+          ],
+          [
+            "RIGHT_PLANT",
+            14
+          ],
+          [
+            "RIGHT_TOE_OFF",
+            16
+          ],
+          [
+            "LOOP",
+            20
+          ]
+        ]
+      },
+      "DASH": {
+        "action": "SUBZERO_DASH",
+        "report": {
+          "action": "SUBZERO_DASH",
+          "source_start": 0.0,
+          "source_end": 29.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 29,
+          "source_duration_ticks": 29.0,
+          "retimed": false,
+          "samples": 30,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 5000,
+          "sha256": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
+          "maximum_local_rotation_error_radians": 0.0015440809074789286,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "START",
+            0
+          ],
+          [
+            "NATIVE_RUN_WINDOW",
+            16
+          ],
+          [
+            "END",
+            29
+          ]
+        ]
+      },
+      "RUN_BRAKE": {
+        "action": "SUBZERO_RUN_BRAKE",
+        "report": {
+          "action": "SUBZERO_RUN_BRAKE",
+          "source_start": 0.0,
+          "source_end": 30.0,
+          "source_fps": 60.0,
+          "game_fps": 60,
+          "duration_ticks": 30,
+          "source_duration_ticks": 30.0,
+          "retimed": false,
+          "samples": 31,
+          "loop": false,
+          "pointer_count": 26,
+          "bytes": 4988,
+          "sha256": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
+          "maximum_local_rotation_error_radians": 0.001691455952823162,
+          "maximum_local_translation_error_runtime_units": 0.125
+        },
+        "markers": [
+          [
+            "BRAKE",
+            0
+          ],
+          [
+            "SETTLE",
+            20
+          ],
+          [
+            "END",
+            30
+          ]
+        ]
+      }
+    },
+    "files": {
+      "README.md": {
+        "bytes": 5228,
+        "sha256": "6aedf61515400698ad8651e520fcfa3429db2632d3161472dd4c4c1b93df6915"
+      },
+      "SubZeroAttacks.asm": {
+        "bytes": 1339,
+        "sha256": "5028d486a0095611327dac3b6c61ce432dc649fde9274b8f87814d4649c40e3d"
+      },
+      "SubZeroCombat.asm": {
+        "bytes": 2215,
+        "sha256": "411410a81d908631214e9e5eb2c75bac1a5272e1ae0ffb63ccb7ba8a48d1358d"
+      },
+      "SubZeroEntryLowReady.asm": {
+        "bytes": 516,
+        "sha256": "b06b67e007dff4f3347a3e3409b9ef50ee7b7972e4544147b83ca1ec1e44e2fd"
+      },
+      "SubZeroGrabs.asm": {
+        "bytes": 19726,
+        "sha256": "9655dd281495fa5313204444f6c1b57bbf83eed6768fc41dec89fac628c12a82"
+      },
+      "SubZeroIce.asm": {
+        "bytes": 7590,
+        "sha256": "78157887d6432a5e93cc396fedc3e20b2db67c1d27cf4bdf196e99a76d8d4f1f"
+      },
+      "SubZeroSpecials.asm": {
+        "bytes": 12123,
+        "sha256": "f299a196ec18ac52ab85c7b4c155c01794b922fe6dfe697d70e1eeee509054f2"
+      },
+      "additions/falcon_runtime.yaml": {
+        "bytes": 1925,
+        "sha256": "b4b2cb972fef4e495239a8ac248c4c1cecb4c5584ab36ac3076748d15501eeae"
+      },
+      "air-source.json": {
+        "bytes": 51851787,
+        "sha256": "6b95d09fe220c0d70dea1091148fc3053c0dfe6f0844e401ad28a0f532d62737"
+      },
+      "air_data.asm": {
+        "bytes": 1270,
+        "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
+      },
+      "animation_sources.json": {
+        "bytes": 7893,
+        "sha256": "af309711a1750fbe6e5d9733b6e5e1d44bd56225878d5d46e7a01b4f462e48ae"
+      },
+      "animations/AIR_JUMP_B.bin": {
+        "bytes": 3724,
+        "sha256": "0315af981b9fdf0f4b9760f46af904656c3514e80879500cb0fac74446ed7dfe"
+      },
+      "animations/AIR_JUMP_F.bin": {
+        "bytes": 4644,
+        "sha256": "2706008946b3f8480e02b8a7aa0b2652be7268ab31a75d0d840b4f90c7b2c2e0"
+      },
+      "animations/BAIR.bin": {
+        "bytes": 4988,
+        "sha256": "82a999292990220f69a577b3b13c3d04b7a2a5d6827c3918e9e2bfed5b1a2698"
+      },
+      "animations/DAIR.bin": {
+        "bytes": 5648,
+        "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b"
+      },
+      "animations/DASH.bin": {
+        "bytes": 5000,
+        "sha256": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5"
+      },
+      "animations/DASH_ATTACK.bin": {
+        "bytes": 5072,
+        "sha256": "6dd31894c7243d3e9069289964647757d5056dc45bc85b83d80a681286f38dbf"
+      },
+      "animations/DSMASH.bin": {
+        "bytes": 5768,
+        "sha256": "32edc09073f984be48e1d4ed27da791f451f6a8590474d32a6b1b42f6a743f49"
+      },
+      "animations/DTILT.bin": {
+        "bytes": 4940,
+        "sha256": "8cced8d18f1be85855734977f53a65f60b1126cb3d47064011646dec97e91990"
+      },
+      "animations/ENTRY_END.bin": {
+        "bytes": 1560,
+        "sha256": "bf7d2be7a0b8a2a0b51cd65ae6d68b735722069052ea1f830e314a2a79eb57aa"
+      },
+      "animations/ENTRY_START.bin": {
+        "bytes": 1820,
+        "sha256": "c2596422bd9b3ead7a017dc7cb6d67d44b5399df3f93cecd2f358523d23c7765"
+      },
+      "animations/FAIR.bin": {
+        "bytes": 5024,
+        "sha256": "ff1987be8e6ebf4f53ca1617087b01aa6f66df078b66c9213ff138d6dee92d71"
+      },
+      "animations/FALL.bin": {
+        "bytes": 1188,
+        "sha256": "208e7ad0cbb48f94a3b4f7a6563ed771cebb8a908e057a31b223737e86580241"
+      },
+      "animations/FALL_AERIAL.bin": {
+        "bytes": 1240,
+        "sha256": "3633eeeb020595da0c8b9f02a633c830b30f187e18777376adcab2905ce4cc21"
+      },
+      "animations/FALL_SPECIAL.bin": {
+        "bytes": 832,
+        "sha256": "9ac9d626955a553e97a07adbd483e27391633c7ff8ba24b95f378cd3b8e4cff1"
+      },
+      "animations/FSMASH.bin": {
+        "bytes": 5404,
+        "sha256": "b3ef5359772b3457422d3982beea95b9a604aed6ad7ef927feae500ac1c17568"
+      },
+      "animations/FSMASH_HIGH.bin": {
+        "bytes": 5412,
+        "sha256": "694b81fddf946b1094d3993401e9c850c6e998ab827b878a605949ce3b6e3567"
+      },
+      "animations/FSMASH_LOW.bin": {
+        "bytes": 5284,
+        "sha256": "97cc4327c846811253510bb7a69156bbe51d29b270f419e9bfbf1bdf0375a56a"
+      },
+      "animations/FTILT.bin": {
+        "bytes": 5156,
+        "sha256": "05f0d2df488713fb677fc5808c7aaa2902239987cf22e84307b42cf2b244994f"
+      },
+      "animations/FTILT_HIGH.bin": {
+        "bytes": 5156,
+        "sha256": "e4d4881280f0de541e6920634340966050f8793a9864415789b5756df41491e5"
+      },
+      "animations/FTILT_LOW.bin": {
+        "bytes": 5156,
+        "sha256": "cc78f60bce8e2d102ef456e23f8535497620a19caf0c307b2286796bd5180a4e"
+      },
+      "animations/GRAB.bin": {
+        "bytes": 3540,
+        "sha256": "f928fa4dd0be185c8807331ba9757922cb117b373113a4059683d86191f3a430"
+      },
+      "animations/GRAB_PULL.bin": {
+        "bytes": 1708,
+        "sha256": "4ecd9067cd98370348f1d2f566a67540486065c12a0c8d95944885bad0f15e3f"
+      },
+      "animations/ICE_SHOT_AIR.bin": {
+        "bytes": 6140,
+        "sha256": "1e9eba3cde52f19d05a139b43f3e25a59e9fcc81d3288eb18ad61f32b44bafcb"
+      },
+      "animations/ICE_SHOT_GROUND.bin": {
+        "bytes": 5832,
+        "sha256": "4654f8292750c57f5cc546a7d56ad2cbd78af8241951aa55dcff0ea221f41009"
+      },
+      "animations/IDLE.bin": {
+        "bytes": 1028,
+        "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+      },
+      "animations/JAB_1.bin": {
+        "bytes": 1956,
+        "sha256": "64a9279589657f1234f1928d742ae56c9b454db1ca0327be97448b49e2c19c6c"
+      },
+      "animations/JAB_2.bin": {
+        "bytes": 3856,
+        "sha256": "4b4094581a6da053c92df9ea63b6669510a54144179a4e119721dc352a527abf"
+      },
+      "animations/JUMP_B.bin": {
+        "bytes": 4036,
+        "sha256": "34d92f355810a8e9d7419d3ac7cf8184e4bc87a43866b5b0c0ddb45131ca8e6d"
+      },
+      "animations/JUMP_F.bin": {
+        "bytes": 3692,
+        "sha256": "6e2f72ca791e01ebf599cc00836c4a5bbce510a56eb7d2de8bd3cb85113057a2"
+      },
+      "animations/JUMP_SQUAT.bin": {
+        "bytes": 2060,
+        "sha256": "e425f65d30340508009499f81d11578eabf2120692ea90c0851260c721a6ddff"
+      },
+      "animations/LANDING_BAIR.bin": {
+        "bytes": 2700,
+        "sha256": "7c6302d119b20dfe80a85983bede4baf23bf6d0d34d2c821303765b9ce084846"
+      },
+      "animations/LANDING_DAIR.bin": {
+        "bytes": 3104,
+        "sha256": "c233e743e5b328a029e8b13fe46fec284a2464ae9ca8e9f31e76f620bb7bc6bd"
+      },
+      "animations/LANDING_FAIR.bin": {
+        "bytes": 2616,
+        "sha256": "6ce9ffb6f959f5ee08688c07c2c008164a9c1859ebc9c5a387d9f15591846136"
+      },
+      "animations/LANDING_HEAVY.bin": {
+        "bytes": 2096,
+        "sha256": "f2b51d11e5a07e47cd87bba3217002647bf65afc920cc8a5cfcde864cb32c0d7"
+      },
+      "animations/LANDING_LIGHT.bin": {
+        "bytes": 2056,
+        "sha256": "85d9fc9dfdc5367bdd17ec9a96a9c49400c1c32c7a971853a32451d1555c54e5"
+      },
+      "animations/LANDING_NAIR.bin": {
+        "bytes": 2336,
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50"
+      },
+      "animations/LANDING_SPECIAL.bin": {
+        "bytes": 3356,
+        "sha256": "5fb6777009f047cc2244784c15798cecf9b054559d22b7b8b361f4d2568d7cb0"
+      },
+      "animations/LANDING_UAIR.bin": {
+        "bytes": 2336,
+        "sha256": "bce615a3dd01f6e19008975d335627390bd21c5c2e11264ad169ea6f370e6a50"
+      },
+      "animations/MENU_LOSE.bin": {
+        "bytes": 884,
+        "sha256": "c7655b9f39876d9b3ea9c5b21ca288f05df05eb5045822e9487a2d50a800da7f"
+      },
+      "animations/MENU_WAIT.bin": {
+        "bytes": 1564,
+        "sha256": "ffc63847d7a68df03f7ee9c992675fe02ae5304d717a1120f4b8c450477fd64c"
+      },
+      "animations/MENU_WIN1.bin": {
+        "bytes": 2560,
+        "sha256": "de6e54460edb710e0b9bddc8d4d25c4cc94eb4fb35603adab0523938ea20eb87"
+      },
+      "animations/MENU_WIN2.bin": {
+        "bytes": 2568,
+        "sha256": "7701343f139eb47eecb4877f4b72f4ff3cc98f6b5dded1bde128d019ee937f2f"
+      },
+      "animations/MENU_WIN3.bin": {
+        "bytes": 2508,
+        "sha256": "daac5c1e1046225a8cec5deca94121ec9ae2a432079ba3e11323ef1a6389c784"
+      },
+      "animations/NAIR.bin": {
+        "bytes": 4564,
+        "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053"
+      },
+      "animations/RUN.bin": {
+        "bytes": 3756,
+        "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9"
+      },
+      "animations/RUN_BRAKE.bin": {
+        "bytes": 4988,
+        "sha256": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92"
+      },
+      "animations/RUN_TURN.bin": {
+        "bytes": 4688,
+        "sha256": "0e21d8cbffbfe640505921c8a32f0c5d14a6c3938a4a0e6d49da75a83362e507"
+      },
+      "animations/SLIDE_AIR_WHIFF.bin": {
+        "bytes": 3428,
+        "sha256": "c347e9eff92f22acf66165edadc60a671907df0fc9343e97d8cd2b5618d3bf33"
+      },
+      "animations/SLIDE_GROUND.bin": {
+        "bytes": 4720,
+        "sha256": "8b37b2a355413dfb6fd4c13425fe51b5525213ca8f3305083586d9e6856033e0"
+      },
+      "animations/TAUNT.bin": {
+        "bytes": 1936,
+        "sha256": "91afaab2da4059744be098f374071873b8465d8ac1dac3c6d24434dc85452dc4"
+      },
+      "animations/THROW_B.bin": {
+        "bytes": 4088,
+        "sha256": "cf69a6d1ac89b8029c5b46ab827bedc7e9182722cfeae2de94a788d7643bac53"
+      },
+      "animations/THROW_F.bin": {
+        "bytes": 4000,
+        "sha256": "83987dedb364470bec8940ce1295fb7727fd703d5156f63864ea49eb85c8b657"
+      },
+      "animations/TURN.bin": {
+        "bytes": 2468,
+        "sha256": "a154e921a3c0a1ea5a5c7d9881f9aaa08d7b1a7c5be32ef5941efab3985c20bf"
+      },
+      "animations/UAIR.bin": {
+        "bytes": 4256,
+        "sha256": "ee07fc7d06a6a6b0a0bf7970f076842979f751adfade065d4ae2c14275444b17"
+      },
+      "animations/USMASH.bin": {
+        "bytes": 5340,
+        "sha256": "ede1f191931ce993618a86c824585dca8047d8f12e27b57cd1da00d25dc168c9"
+      },
+      "animations/USP_AIR.bin": {
+        "bytes": 4184,
+        "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+      },
+      "animations/USP_GROUND.bin": {
+        "bytes": 4184,
+        "sha256": "c4dfa7ae8cd36ac8de9299d8f4e36a298217430a39f55a4b1616872c73ada8d2"
+      },
+      "animations/UTILT.bin": {
+        "bytes": 4996,
+        "sha256": "fdc9fe70f4c390a34b4e556b56d71e1d90116d177605d2aca8c04ec2e9fb5016"
+      },
+      "animations/WALK_FAST.bin": {
+        "bytes": 9608,
+        "sha256": "b5731782804eaa692e199cf192c66d2fbc832bcfd5f509db0095d5663a1c5556"
+      },
+      "animations/WALK_MEDIUM.bin": {
+        "bytes": 13648,
+        "sha256": "344cab526a2873e9b1a697308809e5c4c9c0e9d0b4d8341bd1b569489c510718"
+      },
+      "animations/WALK_SLOW.bin": {
+        "bytes": 11976,
+        "sha256": "d336738bdb4a2804a5c0826091d86f58731618b8332117df2c9be6ab17226c37"
+      },
+      "attacks_data.asm": {
+        "bytes": 1643,
+        "sha256": "578c17aac01911216049f3e3521989aad78ed41de83fe36cf8dee76bd047e8bb"
+      },
+      "character.bin": {
+        "bytes": 198352,
+        "sha256": "1d65f72cfbb5a0528544bc51eb2f12956f865e7c9d786e75d9bbd4f584dac303"
+      },
+      "character_reqlist.txt": {
+        "bytes": 124,
+        "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7"
+      },
+      "combat_data.asm": {
+        "bytes": 3669,
+        "sha256": "24c258395288385daf46977889f715436c050f8d7c12e2090c29da4d72b64b78"
+      },
+      "config.yaml": {
+        "bytes": 627,
+        "sha256": "f72f94b097f561b3b8da60511517748037375ca4a05222f9c87f86a6f15c5fee"
+      },
+      "dash_data.asm": {
+        "bytes": 610,
+        "sha256": "479a80d6b94ac3bb6b40d171d2669570f168e4b558b6436e5a43f0a83aa68a0b"
+      },
+      "entry_source/profile.json": {
+        "bytes": 4942225,
+        "sha256": "1911486ba018f089c28b90d0231407f1d32171aa87bb4253e8a11eec41f82e66"
+      },
+      "entry_source/subzero-entry-low-ready-source62-v1.blend": {
+        "bytes": 16080558,
+        "sha256": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb"
+      },
+      "falcon_runtime.asm": {
+        "bytes": 2168,
+        "sha256": "fa826d6328dc80c184da6d9894700d1c9ec0b7a38af01352bda359c27c85acb6"
+      },
+      "grabs_data.asm": {
+        "bytes": 1119,
+        "sha256": "9c6eee25460dcc2daa16f22aad45b249f1b559a8051adf5e8c168c3155078908"
+      },
+      "head-ui-source.json": {
+        "bytes": 5067829,
+        "sha256": "2ff74aaee1fd4968f15b5d5ca086a236beb9259cd1a84b66b44bab2d90577654"
+      },
+      "ice_shot.bin": {
+        "bytes": 288,
+        "sha256": "078a52774126e9890c13b9b30d282129e52c65545bcbb78f9e71cf6a8e76d6a7"
+      },
+      "main.asm": {
+        "bytes": 2336,
+        "sha256": "0bc9d0e998091106a57f3d43a8f05e6f16e241ada10e79baf517f4bbc6c74e88"
+      },
+      "main.bin": {
+        "bytes": 2004,
+        "sha256": "c5bf7f5f5671d73203c8156902b9d68567163dbfa67f29954fb25ea08e538df0"
+      },
+      "main_reqlist.txt": {
+        "bytes": 1195,
+        "sha256": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1"
+      },
+      "menu-source.json": {
+        "bytes": 726581,
+        "sha256": "637593ca33af9010c1c2fc633d8ea07ba0d048d0a8ce858ad7da7a2923518c16"
+      },
+      "menus_data.asm": {
+        "bytes": 906,
+        "sha256": "3ca9567305698d946c0046d3e2e66fe4af6ee577f5e2c0e411bc123fd303ec26"
+      },
+      "motions_data.asm": {
+        "bytes": 827,
+        "sha256": "4901434207530ed82efc37abdfd82144673e32d06efc37090b3a537411ce6e0e"
+      },
+      "moves_data.asm": {
+        "bytes": 287,
+        "sha256": "804dcc2f59496237a588c9d95fb5523b787a24e91b4dacc9bcb060611ad3cfa0"
+      },
+      "portrait.png": {
+        "bytes": 1273,
+        "sha256": "452272ceb478aca65dd24ee131cab03b8270af6bdeeeef10a0c2de90dd923650"
+      },
+      "profile.json": {
+        "bytes": 27244,
+        "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+      },
+      "run_source/profile.json": {
+        "bytes": 324762,
+        "sha256": "56ebb28d1de5cdb78e0837efe40163b9c7103169600b960bd866ba15c7f9a458"
+      },
+      "run_source/subzero-run-articulated-v2.blend": {
+        "bytes": 13636639,
+        "sha256": "ec4c2f83015348fa21e9431d80ae2ac5cacc9fcf172ba328663591a8e067fe80"
+      },
+      "sources.json": {
+        "bytes": 2808,
+        "sha256": "411d29f6b47bbe544592cd052f9382c2c5acdee0d3d9ea6fd9d52150dc2fd43a"
+      },
+      "special_data.asm": {
+        "bytes": 1035,
+        "sha256": "e678a3d570dd723455d1b8ef09522c0c0c92411ae270f87e7409a3a5aba86fb4"
+      },
+      "stock_icon_0.png": {
+        "bytes": 254,
+        "sha256": "6fc345402de8754f6b9f6f6fb011676daacf9786a197f5eb91963c363182169e"
+      },
+      "subzero.blend": {
+        "bytes": 13625538,
+        "sha256": "07b89a5285c080117075699eab6b1afdbc4a2b8fe631dffa78d27318b2fc668e"
+      },
+      "taunt-source.json": {
+        "bytes": 6763322,
+        "sha256": "36453a1c9e91e518fe6a4bfff93a5d9db5b96ae9b7ecc78dbfd9484f7d59022a"
+      },
+      "taunt_data.asm": {
+        "bytes": 386,
+        "sha256": "79ac50b348a5d75c5b4ed31915ae7a41afc58002422f08f20d93f191a82281da"
+      }
+    }
+  },
+  "predecessor_packet_hex": {
+    "RUN": "0001001a00020021000300450004007d00050084000600bc000700f40008012c00090133000a0161000b0168000c01a0000d01d8000e0210000f02170010021e001102250012025d001302950014029c001502d4001602f50017032d001803650019036cffff03a457ee000000000000000006f30000100010001000080100146800ffe657ee00000000000000000007000010001000100010410001ffe210410001ffb710410001ff9c10410001ff7510410001ff8210410001ff9c10410001ffdf10410001fff910410001001410410001000710410001ffe310410001ffb810410001ff9c10410001ff7410410001ff8110410001ff9c10410001ffdf10410001fff91041000100141041000100076800ff7257ee0057ffea0006000000000000100010001000100f0001005affeb0005100f00010062ffee0004100f0001006bfff30003100f00010073fff90001100f0001007600000000100f000100730007ffff100f0001006b000dfffd100f000100620012fffc100f0001005a0015fffb100f000100570016fffa100f0001005a0015fffb100f000100620012fffc100f0001006b000dfffd100f000100730007ffff100f0001007600000000100f00010073fff90001100f0001006bfff30003100f00010062ffee0004100f0001005affeb0005100f00010057ffea00066800ff2257eefcdc0000fcdc018c0166ff9c100010001000080100146800ffe657ee009dfeb1fea1000000000000100010001000100f00010095fea1feaf100f0001008bfe98fec6100f00010080fe97fee3100f00010074fe9eff02100f00010071fea9ff18100f0001007cfeb0ff16100f00010092feb4ff00100f000100acfebafee1100f000100c3fec5fec4100f000100d0fed6feaf100f000100d4feecfea5100f000100ceff08fea7100f000100c1ff26feb1100f000100b3ff3ffebc100f000100a8ff46fec0100f000100a3ff33feba100f000100a2ff0ffead100f000100a3feeafea0100f000100a1fecafe9c100f0001009dfeb1fea16800ff2257eefc74017ffc3501e900000000100010001000100f0001fc450186fbf1100f0001fc240182fbb9100f0001fc150175fb95100f0001fc170162fb85100f0001fc1f0151fb85100f0001fc1f0148fb92100f0001fc1b0146fbaa100f0001fc1d0146fbd0100f0001fc2c0143fc02100f0001fc4b013afc3e100f0001fc770128fc7b100f0001fcae010bfcb4100f0001fce900e7fce0100f0001fd1c00c7fcfc100f0001fd3700befd07100f0001fd3200d9fcff100f0001fd12010cfce5100f0001fce20140fcb8100f0001fcab0168fc7b100f0001fc74017ffc356800ff2257eefe16fe3f035801a800000000100010001000100f0001fe09fe3c0364100f0001fdf6fe350371100f0001fdddfe2c0381100f0001fdc2fe200391100f0001fda7fe1403a0100f0001fd8ffe0903ac100f0001fd7dfdff03b3100f0001fd73fdf803b4100f0001fd73fdf303af100f0001fd7cfdf103a4100f0001fd8dfdf30395100f0001fda3fdf90384100f0001fdbcfe010373100f0001fdd5fe0c0365100f0001fdedfe190359100f0001fe01fe250351100f0001fe10fe30034d100f0001fe19fe39034d100f0001fe1bfe3e0351100f0001fe16fe3f03586800ff2257ee00000000000000000168ff94100010001000080100146800ffe657eeffee0000000d000000780000100010001000100b0001ffed000d100b0001ffe9000b100b0001ffe40008100b0001ffe00004100b0001ffdf0000100b0001ffe0fffc100b0001ffe4fff8100b0001ffe9fff5100b0001ffedfff3100b0001ffeefff3100b0001ffedfff3100b0001ffe9fff5100b0001ffe4fff8100b0001ffe0fffc100b0001ffdf0000100b0001ffe00004100b0001ffe40008100b0001ffe9000b100b0001ffed000d100b0001ffee000d6800ff4a57eefcdc0000fcdcfe740166ff9c100010001000080100146800ffe657eefefc017bfee3000000000000100010001000100f0001fefe016efee6100f0001ff0a015bfef3100f0001ff1c0143ff08100f0001ff2f012dff1c100f0001ff3a012aff21100f0001ff3a0141ff11100f0001ff300165fef2100f0001ff220185fed1100f0001ff17019afebb100f0001ff1101a4fead100f0001ff0a01a6fea4100f0001feff01a0fe99100f0001feef0194fe8a100f0001fee00187fe7f100f0001fede0181fe88100f0001feeb0185fea8100f0001fefc0189fecd100f0001ff030188fee1100f0001ff000183fee5100f0001fefc017bfee36800ff2257eefe1dfa94012c01e900000000100010001000100f0001fdfbfa8a015f100f0001fdd0fa7d018f100f0001fd9ffa6b01b7100f0001fd71fa5c01d1100f0001fd5afa5b01d9100f0001fd65fa7001cd100f0001fd89fa8f01ae100f0001fdb6faab017f100f0001fde1fabc0147100f0001fe08fac3010e100f0001fe2afac300d7100f0001fe4bfac000a8100f0001fe6bfabc0082100f0001fe84fab8006b100f0001fe8dfab40069100f0001fe80faaf007b100f0001fe69faa9009d100f0001fe51faa200c8100f0001fe38fa9b00f8100f0001fe1dfa94012c6800ff2257eefd09046dfe4901a800000000100010001000100f0001fcf4046dfe37100f0001fcd7046efe22100f0001fcb60472fe0b100f0001fc940479fdf5100f0001fc730480fde1100f0001fc570489fdd2100f0001fc410492fdc7100f0001fc340498fdc2100f0001fc30049cfdc3100f0001fc35049dfdca100f0001fc45049bfdd7100f0001fc5f0496fde8100f0001fc80048ffdfd100f0001fca60488fe14100f0001fccc0480fe2c100f0001fcef047afe40100f0001fd080476fe4f100f0001fd150472fe56100f0001fd15046ffe53100f0001fd09046dfe496800ff2257ee00fafc4202250056fff60026100010001000080100146800ffe657ee000000000000ff41ff2effb0100010001000080100146800ffe657eefcdc0000fcdc0085fed0ffbe100010001000080100146800ffe657ee005fffbcfedd000000000000100010001000100f0001005bffbffef3100f0001005bffbffef3100f0001005fffbafedb100f00010067ffb3feb2100f0001006bffa2fec2100f0001005aff9dff38100f00010054ff85ff72100f00010052ff72ff8d100f00010049ff5effc2100f0001006aff4dff3a100f0001008fff45feab100f000100a9ff59fe29100f000100bbff6ffdb6100f000100cbff83fd4c100f000100c4ff8afd4f100f000100b6ff90fd74100f0001009aff99fdd3100f00010086ffa1fe21100f00010070ffadfe84100f0001005fffbcfedd6800ff2257eefffd00340086028400000000100010001000100f0001fffb00270061100f0001fffb00270061100f0001fffd00380092100f00010004005100de100f00010024007b0184100f0001002a0077017d100f00010059008f01fb100f00010081009b024b100f000100a700a30276100f000100e100a00325100f00010110008b03c7100f0001010800800401100f000100f9007f0415100f000100ee0084041a100f000100cd009f03b3100f0001009d00b20327100f0001005300ab024b100f0001002f009301cb100f0001000d00670124100f0001fffd003400866800ff2257ee00000000fcdc02fb00050007100010001000080100146800ffe657eeffc3ffce00bd000000000000100010001000100f0001ffbeffcf00cd100f0001ffbeffcf00cd100f0001ffc6ffce00b2100f0001ffd1ffcc008c100f0001fff3ffd0ffd6100f0001ffffffd7ff68100f00010019ffeafeb7100f00010028fffbfe54100f00010035000cfdfe100f000100410018fdde100f00010046001ffdcb100f0001003a000efe08100f0001002bfffafe61100f0001001bffeafec4100f00010012ffdfff28100f00010008ffd6ff8b100f0001fff7ffcefffd100f0001ffebffcc002e100f0001ffd9ffcc0073100f0001ffc3ffce00bd6800ff2257eefcdc0000fcdcff7bfed0ffbe10001000100010410001fecf10410001fed010410001fed010410001fecf10410001fecf10410001fed010410001fecf10410002fecf10410001fed010410001fecf10410001fecf10410001fed010410001fecf10410001fed010410001fed010410001fecf10410002fecf10410001fed06800ff7e57eeff9800abff3c000000000000100010001000100f0001ff7400b4feae100f0001ff5a00a2fe2c100f0001ff48008dfdb9100f0001ff38007bfd4e100f0001ff3f0074fd51100f0001ff4d006efd76100f0001ff690064fdd4100f0001ff7c005cfe21100f0001ff91004ffe84100f0001ffa20040fedc100f0001ffa6003cfef4100f0001ffa6003cfef4100f0001ffa20041feda100f0001ff9a0049feb2100f0001ff97005afec2100f0001ffa8005eff39100f0001ffad0075ff73100f0001ffaf0087ff8e100f0001ffb7009bffc3100f0001ff9800abff3c6800ff2257eeff0aff670321028400000000100010001000100f0001fedaff7a03c3100f0001fee1ff8403fe100f0001fef0ff840413100f0001fefaff7f0418100f0001ff1dff6403b1100f0001ff4eff520325100f0001ff98ff5b024b100f0001ffbdff7401cb100f0001ffdfffa00125100f0001ffefffd30089100f0001fff0ffe10061100f0001fff0ffe10061100f0001ffeeffcf0095100f0001ffe8ffb600e0100f0001ffc6ff8d0184100f0001ffc0ff92017c100f0001ff90ff7a01f9100f0001ff69ff6e0249100f0001ff43ff660273100f0001ff0aff6703216800ff2257ee00000000fcdc02fb00050007100010001000080100146800ffe657eeff8e0006fdda000000000000100010001000100f0001ff87fffffdc7100f0001ff950012fe05100f0001ffa80027fe5c100f0001ffbc0039feb9100f0001ffc90045ff18100f0001ffd8004eff76100f0001ffef0055ffe5100f0001fffc00560013100f0001001100560056100f00010029005300a0100f00010030005100b3100f00010031005000bb100f00010029005100ac100f0001001e0052008c100f0001fff50053ffd5100f0001ffe4004dff66100f0001ffc1003afeb9100f0001ffad0028fe53100f0001ff9b0013fdfb100f0001ff8e0006fdda6800ff2257ee0000000000000000f90d0000100010001000080100146800ffe6",
+    "DASH": "0001001a00020021000300510004009d000500a4000600f2000701400008018e00090195000a01c9000b01d0000c021e000d026c000e02ba000f02c1001002c8001102cf0012031d0013036b00140372001503c0001603ea00170438001804860019048dffff04db57ee000000000000000006f300001000100010000801001d0000000057ee00000000000000000000000010001000100010410001ffec10410001ffce10410001ffe410410001fff910410001001410410001000710410001ffe310410001ffb810410001ff9c10410001ff7410410001ff8110410001ff9c10410001ffdf10410001fff910410001001410410001000710410001000710410001ffe610410001ffc610410001ffac10410001ff9810410001ffb110410001ffce10410001fff310410001fffe1041000100031041000100001041000200000000000057ee000000000000000000000000100010001000100f0001000e00000000100f0001002c0003ffff100f00010049000bfffd100f000100570012fffb100f000100570015fffb100f000100570016fffa100f000100570015fffb100f000100570012fffb100f00010057000dfffd100f000100570007fffe100f00020057fff90002100f00010057fff30003100f00010057ffee0005100f00010057ffeb0005100f00010057ffea0006100f00010057ffea0006100f00010055ffec0005100f00010051fff00004100f00010049fff50003100f00010040fffb0002100f0001003600000000100f0001002c0003ffff100f000100210005fffe100f000100170004fffe100f0001000e0003ffff100f000100060002ffff100f0001000200000000100f00010000000000000000000057eefcdc0000fcdc018c0166ff9c1000100010000801001d0000000057ee0045ffaafffd000000000000100010001000100f00010045fed5fff0100f0001005cfe6cffa9100f00010091fe78ff29100f000100b2fe95fed7100f000100b2fe94fede100f000100b1fe94fee2100f000100b0fe96fee3100f000100adfe99fee1100f000100aafe9dfedb100f000100a7fea2fed4100f000100a3fea7feca100f000100a0feacfec0100f0001009dfeaffeb5100f0001009cfeb2feac100f0001009cfeb2fea5100f0001009dfeb1fea1100f0001009dfeb1fea1100f0001009bfeabfead100f00010094fe9dfed2100f00010089fe89ff08100f0001007afe73ff45100f00010069fe67ff7e100f0001005cfe6cffa9100f00010053fe8cffc8100f0001004cfeb5ffdf100f00010048fee9fff0100f00010045ff20fffc100f00010044ff610001100f00010045ffaafffd000057ee00000000000001e900000000100010001000100f0001ff8c01ccff34100f0001fd1e0234fc94100f0001fc2501a4fba2100f0001fbce016cfb73100f0001fbcb0170fb6b100f0001fbcf0176fb6d100f0001fbdb017cfb77100f0001fbec0181fb8a100f0001fc030186fba4100f0001fc1d0189fbc2100f0001fc38018bfbe2100f0001fc51018bfc01100f0001fc660189fc1b100f0001fc740187fc2e100f0001fc790183fc37100f0001fc74017ffc35100f0001fc74017ffc35100f0001fc6d017ffc27100f0001fc690187fc10100f0001fc6b0199fbf8100f0001fc7501b9fbec100f0001fca301f2fc12100f0001fd1e0234fc94100f0001fe3a024efdc1100f0001ff2d0215fec7100f0001ffac01a6ff5a100f0001ffe1012affa5100f0001fff9009cffd7100f0001000000000000000057ee00000000000001a800000000100010001000100f0001ffe1fefd0076100f0001ff4bfe48017d100f0001fe2cfe0102ef100f0001fd73fdf803b4100f0001fd73fdf303af100f0001fd7cfdf103a4100f0001fd8dfdf30395100f0001fda3fdf90384100f0001fdbcfe010373100f0001fdd5fe0c0365100f0001fdedfe190359100f0001fe01fe250351100f0001fe10fe30034d100f0001fe19fe39034d100f0001fe1bfe3e0351100f0001fe16fe3f0358100f0001fe16fe3f0358100f0001fe15fe3b0354100f0001fe27fe330334100f0001fe4dfe2a02f7100f0001fe8afe23029a100f0001fee9fe2a0210100f0001ff4bfe48017d100f0001ff9cfe8200fb100f0001ffccfec500a3100f0001ffe8ff110064100f0001fff7ff5b0039100f0001fffeffab0019100f0001000000000000000057ee00000000000000000168ff941000100010000801001d0000000057ee000000000000000000780000100010001000100b0001fffd0000100b0001fff7fffe100b0001fff1fff9100b0001ffeefff5100b0001ffeefff3100b0002ffeefff3100b0001ffeefff5100b0001ffeefff8100b0004ffee0008100b0001ffee000b100b0001ffee000d100b0002ffee000d100b0001ffee000c100b0001ffef000a100b0001fff10007100b0001fff30003100b0001fff50000100b0001fff7fffe100b0001fff9fffd100b0001fffbfffd100b0002ffffffff100b000100000000100b0001000000000000000057eefcdc0000fcdcfe740166ff9c1000100010000801001d0000000057eeff6c0059ffff000000000000100010001000100f0001ff700142fffa100f0001ff6701b6ffc3100f0001ff33019dff2e100f0001ff090178fead100f0001ff080178fea4100f0001ff060179fe9e100f0001ff03017afe9b100f0001ff00017afe9b100f0001fefc017bfe9e100f0001fef9017bfea4100f0001fef7017bfead100f0001fef6017afeb8100f0001fef70179fec5100f0001fef80179fed2100f0001fefa017afedc100f0001fefc017bfee3100f0001fefc017bfee3100f0001ff040185fef7100f0001ff15019aff1d100f0001ff2b01b0ff4b100f0001ff4301c1ff7a100f0001ff5901c4ffa4100f0001ff6701b6ffc3100f0001ff6d0190ffd6100f0001ff6f0162ffe6100f0001ff70012afff3100f0001ff6f00eefffd100f0001ff6e00a80001100f0001ff6c0059ffff000057ee00000000fffb01e900000000100010001000100f000100affe36feba100f000102e9fe2cfc26100f00010391fedcfb82100f000103edff17fb7c100f000103ebff1bfb85100f000103f1ff20fb85100f000103fdff24fb7d100f0001040fff29fb6d100f00010424ff2dfb58100f0001043bff31fb3f100f00010450ff33fb26100f00010462ff33fb0d100f0001046dff31faf9100f00010470ff2efaea100f0001046dff29fae3100f00010465ff24fae3100f00010465ff24fae3100f00010444ff17faef100f0001040bfefdfb08100f000103d0fedbfb2c100f00010399feb1fb5a100f00010353fe72fba7100f000102e9fe2cfc26100f0001021efdf9fd12100f00010137fe08fe19100f0001008cfe5cfee7100f00010035fed0ff62100f0001000cff5fffb8100f000100000000fffb000057ee00000000000001a800000000100010001000100f0001002a0104009f100f000100d7019e01da100f000101e501b70360100f0001027c01b0040b100f0001027801ac040c100f0001027e01ab0413100f0001028e01ad041f100f000102a701b20430100f000102c801b90445100f000102ee01c1045d100f0001031501c80474100f0001033701ce0489100f0001035001d30498100f0001035e01d7049e100f0001035e01d9049c100f0001035201db0491100f0001035201db0491100f0001031701de0460100f000102a901e103fc100f0001022c01de037f100f000101b501d402fc100f0001013e01bf0269100f000100d7019e01da100f00010082016b0153100f00010049013000ec100f0001002400ec0098100f0001000f00a50059100f0001000300570027100f0001000000000000000057ee00fafc4202250056fff600261000100010000801001d0000000057ee000000000000ff41ff2effb01000100010000801001d0000000057eefcdc0000fcdc0085fed0ffbe1000100010000801001d0000000057ee003affcc000b000000000000100010001000100f00010048ffb5ff9f100f0001004effaaff78100f00010054ff8cff6f100f00010052ff72ff8d100f00010049ff5effc2100f0001006aff4dff3a100f0001008fff45feab100f000100a9ff59fe29100f000100bbff6ffdb6100f000100cbff83fd4c100f000100c4ff8afd4f100f000100b6ff90fd74100f0001009aff99fdd3100f00010086ffa1fe21100f00010070ffadfe84100f0001005fffbcfedd100f0001005fffbcfedd100f0001005affbffef8100f00010059ffbfff06100f00010061ffb5fede100f00010064ffaefed5100f0001005dffa6ff14100f0001004effaaff78100f0001004effa1ff84100f0001004effa1ff82100f0001004cffa5ff8c100f00010049ffaeff9b100f00010042ffbaffc9100f0001003affcc000b000057ee000000000004028400000000100010001000100f00010008003c00a6100f0001001500590109100f0001004d008901d8100f00010081009b024b100f000100a700a30276100f000100e100a00325100f00010110008b03c7100f0001010800800401100f000100f9007f0415100f000100ee0084041a100f000100cd009f03b3100f0001009d00b20327100f0001005300ab024b100f0001002f009301cb100f0001000d00670124100f0001fffd00340086100f0001fffd00340086100f0001fffc00270060100f0001fffc0026005e100f00010003004a00ca100f0001000c005c0108100f0001001b00690141100f0001001500590109100f0001002300690143100f00010024006a0146100f0001001d00610124100f00010011004e00e1100f00010005002f007d100f0001000000000004000057ee00000000fcdc02fb000500071000100010000801001d0000000057eeffcaffca0017000000000000100010001000100f0001ffe3ffccffdb100f0001fff2ffd0ff9d100f00010013ffe5fedb100f00010028fffbfe54100f00010035000cfdfe100f000100410018fdde100f00010046001ffdcb100f0001003a000efe08100f0001002bfffafe61100f0001001bffeafec4100f00010012ffdfff28100f00010008ffd6ff8b100f0001fff7ffcefffd100f0001ffebffcc002e100f0001ffd9ffcc0073100f0001ffc3ffce00bd100f0001ffc3ffce00bd100f0001ffbfffcf00c9100f0001ffc0ffce00bd100f0001ffd2ffcc0075100f0001ffdeffcb003f100f0001fff1ffcfffc8100f0001fff2ffd0ff9d100f0001fffeffd5ff58100f0001fffeffd5ff56100f0001fff9ffd2ff6f100f0001ffeeffceffa3100f0001ffdfffcbffdc100f0001ffcaffca0017000057eefcdc0000fcdcff7bfecfffbe10001000100010410001fed010410001fecf10410001fed010410001fecf10410001fecf10410001fed010410001fecf10410001fecf10410001fed010410001fecf10410001fed010410001fed010410001fecf10410002fecf10410001fed010410001fed010410001fecf10410001fed010410001fed010410001fecf10410004fecf10410001fed010410001fecf10410002fecf0000000057eeffc60034000b000000000000100010001000100f0001ffa8005bff35100f0001ff83006bfe70100f0001ff740064fe0d100f0001ff7c005cfe21100f0001ff91004ffe84100f0001ffa20040fedc100f0001ffa6003cfef4100f0001ffa6003cfef4100f0001ffa20041feda100f0001ff9a0049feb2100f0001ff97005afec2100f0001ffa8005eff39100f0001ffad0075ff73100f0001ffaf0087ff8e100f0001ffb7009bffc3100f0001ff9800abff3c100f0001ff9800abff3c100f0001ff7500b1feae100f0001ff62009bfe3f100f0001ff59008afdf6100f0001ff5a007ffddb100f0001ff6d0075fe1b100f0001ff83006bfe70100f0001ff99005dfed8100f0001ffa90053ff31100f0001ffb50048ff81100f0001ffbd0040ffbc100f0001ffc30039ffec100f0001ffc60034000b000057ee000000000004028400000000100010001000100f0001ffd6ff970165100f0001ff99ff6a0247100f0001ffa0ff640233100f0001ffbdff7401cb100f0001ffdfffa00125100f0001ffefffd30089100f0001fff0ffe10061100f0001fff0ffe10061100f0001ffeeffcf0095100f0001ffe8ffb600e0100f0001ffc6ff8d0184100f0001ffc0ff92017c100f0001ff90ff7a01f9100f0001ff69ff6e0249100f0001ff43ff660273100f0001ff0aff670321100f0001ff0aff670321100f0001fee1ff7803b8100f0001fef7ff7a03cd100f0001ff10ff7303b5100f0001ff2dff67037b100f0001ff63ff5f02e5100f0001ff99ff6a0247100f0001ffcaff890199100f0001ffe3ffa70127100f0001fff3ffc600bd100f0001fffbffdd0073100f0001fffffff20035100f0001000000000004000057ee00000000fcdc02fb000500071000100010000801001d0000000057ee001d00420017000000000000100010001000100f0001ffed0041ff81100f0001ffda0043ff5d100f0001ffeb0051ffc8100f0001fffc00560013100f0001001100560056100f00010029005300a0100f00010030005100b3100f00010031005000bb100f00010029005100ac100f0001001e0052008c100f0001fff50053ffd5100f0001ffe4004dff66100f0001ffc1003afeb9100f0001ffad0028fe53100f0001ff9b0013fdfb100f0001ff8e0006fdda100f0001ff8e0006fdda100f0001ff8a0002fdd0100f0001ff9c0018fe23100f0001ffae002bfe7d100f0001ffbd0036fecd100f0001ffcb003eff1a100f0001ffda0043ff5d100f0001ffed0046ffa1100f0001fff90046ffbf100f000100060045ffdf100f0001000f0043fff3100f0001001700420005100f0001001d00420017000057ee0000000000000000f90d00001000100010000801001d00000000",
+    "RUN_BRAKE": "0001001a00020021000300460004008f00050096000600e7000701380008018900090190000a01c4000b01cb000c021c000d026d000e02be000f02c5001002cc001102d3001203210013036d00140374001503c2001603e400170435001804830019048affff04d857ee000000000000000006f300001000100010000801001e0000000057ee00000000000000000007000010001000100010410001ffe210410001ffb710410001ff9c10410001ff7510410001ff8210410001ff9c10410001ff9f10410001ffa310410002ffa910410001ffad10410001ffb210410002ffbe10410002ffce10410003ffe310410001ffe910410002fff310410001fff710410001fffa10410002fffe104100020000104100020000000057ee0057ffea0006000000000000100010001000100f00010057ffeb0005100f00010057ffee0005100f00010057fff30003100f00010057fff90002100f000200570007fffe100f0001004a000dfffc100f0001003c0011fffb100f0001002f0014fff9100f000100210015fff8100f000100140014fff8100f000100060010fff9100f0001fff9000bfffb100f0001ffee0006fffd100f0001fff000000000100f0001fff2fffb0002100f0001fff4fff70004100f0001fff6fff50005100f0001fff8fff50005100f0001fffafff60005100f0002fffcfffa0003100f0001fffdfffd0002100f0001fffeffff0001100f0001ffff00000000100f0001ffff00010000100f0001000000010000100f0001000000000000100f0002000000000000000057eefcdc0000fcdc018c0166ff9c1000100010000801001e0000000057ee009dfeb1fea1000000000000100010001000100f0001009ffeaffea0100f000100a2feabfea2100f000100a6fea7fea7100f000100a9fea3feaf100f000100adfe9ffeb9100f000100b0fe9bfec3100f000100b5fe99fed3100f000100b9fe99fee1100f000100bcfe99feee100f000100bffe9bfef7100f000100befe9dff02100f000100bafe9eff10100f000100b4fe9eff21100f000100aafe9dff35100f0001009dfe9aff45100f0001008ffe97ff59100f00010081fe93ff6e100f00010074fe90ff86100f00010069fe8eff9d100f0001005ffe8fffb3100f00010057fe94ffc7100f00010051fe9fffd7100f0001004dfeb0ffe4100f0001004afec7ffef100f00010047fee3fff7100f00010046ff04fffd100f00010045ff290001100f00010044ff510002100f00010044ff7b0001100f00010045ffaafffd0000000057eefc74017ffc3501e900000000100010001000100f0001fc67017afc28100f0001fc510175fc13100f0001fc380171fbf7100f0001fc1c016dfbd8100f0001fc01016afbb8100f0001fbea0169fb9b100f0001fbe00169fb8f100f0001fbdd016afb89100f0001fbe0016dfb8b100f0001fbeb0171fb96100f0001fc000176fbab100f0001fc20017ffbc8100f0001fc490189fbec100f0001fc770194fc14100f0001fca001a3fc35100f0001fcca01b3fc57100f0001fcf501c6fc7a100f0001fd2201dbfca2100f0001fd5601f4fcd5100f0001fd9b020cfd1a100f0001fdf7021ffd7b100f0001fe6c0225fdf7100f0001fee70215fe7c100f0001ff4f01edfeef100f0001ff9901b1ff45100f0001ffc90168ff81100f0001ffe50116ffac100f0001fff500beffcd100f0001fffd0063ffe7100f00010000000000000000000057eefe16fe3f035801a800000000100010001000100f0001fe09fe3c0364100f0001fdf6fe350371100f0001fdddfe2c0381100f0001fdc2fe200391100f0001fda7fe1403a0100f0001fd8ffe0903ac100f0001fd84fe0403b1100f0001fd81fe0103b1100f0001fd86fe0103ac100f0001fd93fe0403a2100f0001fdaefe0a038d100f0001fdd8fe15036b100f0001fe09fe220342100f0001fe3dfe310315100f0001fe6ffe3d02e1100f0001fe9efe4902ab100f0001feccfe550272100f0001fef8fe600233100f0001ff23fe6c01f0100f0001ff4dfe7a01a9100f0001ff75fe8c0161100f0001ff99fea3011b100f0001ffb8fec100dc100f0001ffd1fee400a5100f0001ffe3ff0c0078100f0001ffefff390054100f0001fff8ff680037100f0001fffdff990021100f0001ffffffcb000f100f00010000000000000000000057ee00000000000000000168ff941000100010000801001e0000000057eeffee0000000d000000780000100010001000100b0001ffee000d100b0001ffee000b100b0001ffee0008100b0004ffeefff8100b0001ffeefff5100b0001ffeefff3100b0002ffeefff3100b0001ffeffff6100b0001ffeffff9100b0001fff0fffc100b0001fff10000100b0002fff30006100b0001fff40007100b0001fff60007100b0001fff70007100b0001fff80005100b0001fffa0004100b0001fffb0002100b0002fffd0000100b0002ffff0000100b0001ffff0000100b000100000000100b0001000000000000000057eefcdc0000fcdcfe740166ff9c1000100010000801001e0000000057eefefc017bfee3000000000000100010001000100f0001fefe017cfee6100f0001ff00017dfee5100f0001ff03017dfee0100f0001ff05017cfed8100f0001ff07017bfece100f0001ff08017afec3100f0001ff060177febc100f0001ff030174feb7100f0001fefe0171feb4100f0001fef9016ffeb3100f0001fef50170febb100f0001fef40174fed1100f0001fef7017dfef3100f0001fefd018aff20100f0001ff0c019dff4f100f0001ff1e01b0ff7f100f0001ff3001c0ffa9100f0001ff3f01c9ffc9100f0001ff4c01c9ffde100f0001ff5501bfffec100f0001ff5d01aefff4100f0001ff630197fffa100f0001ff67017afffd100f0001ff6b01590000100f0001ff6d01350001100f0001ff6e010e0002100f0001ff6e00e40003100f0001ff6e00b80003100f0001ff6d008a0001100f0001ff6c0059ffff0000000057eefe1dfa94012c01e900000000100010001000100f0001fe10fa990133100f0001fe01fa9e0142100f0001fdeffaa20156100f0001fdddfaa4016e100f0001fdcafaa50188100f0001fdbafaa401a0100f0001fda6faa201c0100f0001fd97faa001db100f0001fd8efa9c01ef100f0001fd8cfa9701fa100f0001fd8dfa9401fc100f0001fd8bfa9301f4100f0001fd84fa9601e5100f0001fd76fa9f01d5100f0001fd64fab201c1100f0001fd4efad001b9100f0001fd37faf801c1100f0001fd1bfb2901db100f0001fcf3fb5d020c100f0001fcb3fb8f025b100f0001fc51fbb602ce100f0001fbcefbca0364100f0001fb3bfbc4040a100f0001fab7fba304a2100f0001fa54fb6c051a100f0001fa10fb250575100f0001f9e4fad305b9100f0001f9cafa7a05ef100f0001f9bcfa1d061d100f0001f9b8f9b806430000000057eefd09046dfe4901a800000000100010001000100f0001fcf4046dfe37100f0001fcd7046efe22100f0001fcb60472fe0b100f0001fc940479fdf5100f0001fc730480fde1100f0001fc570489fdd2100f0001fc370496fdc2100f0001fc1f04a1fdb9100f0001fc1004aafdb5100f0001fc0b04affdb7100f0001fc0a04b1fdb9100f0001fc0704b0fdb5100f0001fbff04acfda7100f0001fbeb04a7fd8c100f0001fbcc049dfd5d100f0001fb9b0493fd16100f0001fb5c048bfcbb100f0001fb170489fc55100f0001fad20490fbee100f0001fa9304a1fb8f100f0001fa5d04bbfb3c100f0001fa3204dbfaf5100f0001fa0f0500fab9100f0001f9f40528fa84100f0001f9df0553fa56100f0001f9cf0580fa2d100f0001f9c405affa09100f0001f9bd05e0f9e9100f0001f9b90612f9ce100f0001f9b80648f9b80000000057ee00fafc4202250056fff600261000100010000801001e0000000057ee000000000000ff41ff2effb01000100010000801001e0000000057eefcdc0000fcdc0085fed0ffbe1000100010000801001e0000000057ee005fffbcfedd000000000000100010001000100f0001005bffbffef3100f0001005bffbffef3100f0001005fffbafedb100f00010067ffb3feb2100f0001006bffa2fec2100f0001005aff9dff38100f00020058ff9fff40100f00010057ff9fff43100f00010057ffa0ff47100f00010056ffa1ff4b100f00010055ffa2ff51100f00010054ffa3ff58100f00010052ffa5ff61100f00010050ffa7ff6b100f0001004effa9ff76100f0001004dffabff82100f0001004bffaeff8e100f00010049ffb0ff9a100f00010047ffb3ffa7100f00010045ffb6ffb3100f00010043ffb8ffc0100f00010042ffbbffcc100f00010040ffbdffd8100f0001003fffc0ffe4100f0001003dffc2ffef100f0001003cffc4fff9100f0001003bffc60000100f0001003bffc60003100f0001003affcc000b000057eefffd00340086028400000000100010001000100f0001fffb00270061100f0001fffb00270061100f0001fffd00380092100f00010004005100de100f00010024007b0184100f0001002a0077017d100f0001002800750177100f0001002700740170100f0001002500720169100f0001002400710163100f00010022006f015b100f00010020006c0150100f0001001e00690143100f0001001b00650134100f0001001800600121100f00010014005b010d100f00010011005500f8100f0001000e004e00e3100f0001000b004800cc100f00010009004100b6100f00010007003a009f100f00020003002c0073100f00020001001e0049100f0001000100180036100f0001000000120024100f00010000000d0016100f00010000000c0012100f00010000000000040000000057ee00000000fcdc02fb000500071000100010000801001e0000000057eeffc3ffce00bd000000000000100010001000100f0001ffbeffcf00cd100f0001ffbeffcf00cd100f0001ffc6ffce00b2100f0001ffd1ffcc008c100f0001fff3ffd0ffd6100f0001ffffffd7ff68100f0001fffeffd7ff6b100f0001fffeffd6ff6e100f0002fffcffd6ff74100f0001fffbffd6ff78100f0001fffaffd5ff7c100f0001fff8ffd4ff82100f0001fff7ffd4ff89100f0001fff4ffd3ff91100f0001fff2ffd2ff9b100f0001ffefffd1ffa4100f0001ffedffd0ffae100f0001ffeaffcfffb9100f0001ffe7ffceffc3100f0001ffe4ffcdffce100f0001ffe0ffcdffd8100f0001ffddffccffe3100f0001ffdaffcbffed100f0001ffd7ffcbfff6100f0001ffd4ffca0000100f0001ffd2ffca0008100f0001ffd0ffca000e100f0001ffcfffca0011100f0001ffcaffca0017000057eefcdc0000fcdcff7bfed0ffbe10001000100010410001fecf10410001fed010410001fed010410001fecf10410001fecf10410001fed010410001fecf10410006fecf10410001fed010410001fed010410001fecf10410004fecf10410001fed010410002fed010410001fecf10410001fecf10410001fed010410001fecf10410003fecf000057eeff9800abff3c000000000000100010001000100f0001ff7400b4feae100f0001ff5a00a2fe2c100f0001ff48008dfdb9100f0001ff38007bfd4e100f0001ff3f0074fd51100f0001ff4d006efd76100f0001ff51006efd89100f0001ff5c006ffdba100f0001ff6a0070fdff100f0001ff7b006efe50100f0001ff8d006afea8100f0001ff9d0063fefc100f0001ffa9005bff40100f0001ffaf0056ff61100f0001ffb10054ff6c100f0001ffb20052ff77100f0001ffb40050ff82100f0001ffb6004dff8e100f0001ffb8004bff9b100f0001ffba0048ffa7100f0001ffbc0046ffb4100f0001ffbd0043ffc1100f0001ffbf0040ffcd100f0001ffc0003effd9100f0001ffc2003bffe4100f0001ffc30039ffef100f0001ffc40037fff9100f0001ffc500350001100f0001ffc500350004100f0001ffc60034000b0000000057eeff0aff670321028400000000100010001000100f0001fedaff7a03c3100f0001fee1ff8403fe100f0001fef0ff840413100f0001fefaff7f0418100f0001ff1dff6403b1100f0001ff4eff520325100f0001ff52ff530318100f0001ff5cff5602f7100f0001ff6cff5c02c3100f0001ff80ff64027b100f0001ff99ff710221100f0001ffb3ff8301bd100f0001ffc7ff970164100f0001ffd1ffa40134100f0001ffd6ffa90121100f0001ffdbffae010d100f0001ffdfffb400f8100f0001ffe4ffbb00e2100f0001ffe8ffc100cc100f0001ffecffc800b6100f0001fff0ffcf009f100f0001fff4ffd60089100f0001fff7ffdd0073100f0002fffbffeb0049100f0001fffdfff10036100f0001fffffff70024100f0001fffffffc0016100f00010000fffd0012100f0001000000000004000057ee00000000fcdc02fb000500071000100010000801001e0000000057eeff8e0006fdda000000000000100010001000100f0001ff87fffffdc7100f0001ff950012fe05100f0001ffa80027fe5c100f0001ffbc0039feb9100f0001ffc90045ff18100f0001ffd8004eff76100f0001ffd6004dff6b100f0001ffd3004bff58100f0001ffd1004aff45100f0001ffd10049ff3d100f0001ffd6004aff44100f0001ffde004cff5b100f0001ffe8004eff78100f0001ffee004eff88100f0001fff1004eff90100f0001fff4004dff9a100f0001fff8004dffa3100f0001fffb004cffae100f0001fffe004bffb8100f00010002004affc3100f000100060049ffcd100f000100090048ffd8100f0001000d0047ffe3100f000200130045fff7100f0001001600440000100f0001001900430008100f0001001b0042000f100f0001001b00420011100f0001001d00420017000057ee0000000000000000f90d00001000100010000801001e00000000"
+  },
+  "source_authorities": {
+    "authoring_sha256": "da195b2d05fb81950fcd47d81625f80092117df036b4d7fda414fe160b56e696",
+    "saved_geometry_sha256": "a61657ec7cfc2966fd75311fc483253deae72b70540ce5f1ed5da87405135d62",
+    "physical_seams_sha256": "c4c1efae17c8ea89def7d3e76370be496fa0fb29b7056cde4959011ff1650238",
+    "full_visual_review_core": {
+      "schema": "subzero-source65-V3-root-complete-transition-critical-review-v1",
+      "decision": "ACCEPT_SOURCE65_GROUND_TRANSITIONS_FOR_PRIVATE104_EXPORT_ONLY",
+      "source65_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+      "authoring_sha256": "da195b2d05fb81950fcd47d81625f80092117df036b4d7fda414fe160b56e696",
+      "encodings_sha256": {
+        "DASH": "e4151172f93fdbf748330ca8fb1fb70e02e40e7c2473d05ad388b7cf8349b232",
+        "RUN_BRAKE": "ec478e0d458075bb4d21c6eb6df0712e8e553c9b564e99f567c08dacf7155020"
+      },
+      "worker_independent_review_sha256": "00d4ebcd6edc888f1c7d186edf993e9aa2e6c075d5f121a5e7ef4b33bf53bab0",
+      "native_actor_animation_heap_GC_AObj_File_GPU_public_manual_accepted": false,
+      "required_next": "Closed104 repeat export then matching native3-role consumer/real allocation, RUN2wraps and explicitBRAKE STEP20; canonical102 unchanged.",
+      "boards_personally_viewed": {
+        "count": 32,
+        "canonical_JSON_sha256": "1e7c6ffc859f6e4cb6234b18db0a8bf26281e9a7dec35ae6ceae95969ce4dabd"
+      },
+      "represented_RAW_images_hash_checked": {
+        "count": 488,
+        "canonical_JSON_sha256": "7b976229bf4b00803114ea7f6a8a4008ccee262a668051e5826343a4cbe6baf0"
+      },
+      "GIFs_hash_checked": {
+        "count": 16,
+        "canonical_JSON_sha256": "656b137b9007dbaf14ad0c96c9738ea2c1d9efde7a0aae030d075daefae3cd37"
+      },
+      "full_size_keys_personally_viewed": {
+        "count": 18,
+        "canonical_JSON_sha256": "5fbe7cea888b2984401e437d7e10348e19db1bd1b15ce94d036ba3a457ab451c"
+      }
+    },
+    "full_visual_review_sha256": "8366220250dab6b50c694526d913fa586247d1b79a85cb05740847045f04d6d1"
+  },
+  "proposal": {
+    "source_actions": 65,
+    "protected_parent_actions": 63,
+    "active_animation_roles": 61,
+    "native_flags": 1,
+    "ordinary_body_DObjs": 25,
+    "source_programs": 26,
+    "source_desired_array_digests": {
+      "RUN": {
+        "shape": [
+          81,
+          26,
+          9
+        ],
+        "sha256": "10d9ab2bbab8d1bf3e81f7871fd5cbfe98bffc0eb6336766bb6a26c218bc97b7"
+      },
+      "DASH": {
+        "shape": [
+          117,
+          26,
+          9
+        ],
+        "sha256": "f25e3534c8b498069f03b34a3d597190e2cb2b29fc8093d32a38bf73dcdb712b"
+      },
+      "RUN_BRAKE": {
+        "shape": [
+          121,
+          26,
+          9
+        ],
+        "sha256": "34714f0fd6afb7a09cc1b4500686fa2e4d311f71d288d6e885c5b3b6c9f384f1"
+      }
+    },
+    "all_source_writer_integer_codes_exact": false,
+    "native_allocation_compiled_GPU_public_manual_accepted": false
+  }
+}

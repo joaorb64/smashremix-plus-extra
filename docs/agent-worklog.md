@@ -1,3 +1,8 @@
+## SubZero matched104 canonical ground-motion checkpoint
+
+- Actualprotected7-write adoption passes469.6s/cdff0bfe: full102backupretained, manifestlast,97oldpathsRAWexact. Normal subzero_pipeline --stage-only freshlyrepeatsall104bytes (028a2afb), with source/donor/code/backup/sharedoutputs/InputDelaypreserved. CanonicalSubZero nowowns source65 pluscompact RUN/DASH/BRAKE.
+- This doesnotfix/acceptnativehead/legs, GPU/manualorfullManphysics. Nextboundedgateiscontroller/physics/cadence/footcontact; worker1preparingactualMantrace. Existing deliveredcurrent29ROM3266c9a9 staysimmutablewithprior102.
+
 ## SubZero public104 whole-ROM parity and dispatch checkpoint
 
 - Actual stage12.4s/17e24d30 andownedpublicrepeat378.6s/96062b30 pass. Public scopedbuild146.6s is byte-identical5247/1928 to qualified private104; all14 protections pass. Independentreadback8128cb13 verifiesactual104 identities andconsumedreadsets.

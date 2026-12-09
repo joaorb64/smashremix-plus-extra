@@ -1741,23 +1741,33 @@
       ]
     },
     "DASH": {
-      "action": "SUBZERO_DASH",
+      "action": "SUBZERO_DASH_CANONICAL_TAIL_CUBIC_V3",
       "report": {
-        "action": "SUBZERO_DASH",
-        "source_start": 0.0,
-        "source_end": 29.0,
-        "source_fps": 60.0,
-        "game_fps": 60,
+        "schema": "subzero-ground-compact-typed-motion-report-v1",
+        "source_action": "SUBZERO_DASH_CANONICAL_TAIL_CUBIC_V3",
         "duration_ticks": 29,
-        "source_duration_ticks": 29.0,
-        "retimed": false,
-        "samples": 30,
         "loop": false,
-        "pointer_count": 26,
-        "bytes": 5000,
-        "sha256": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5",
-        "maximum_local_rotation_error_radians": 0.0015440809074789286,
-        "maximum_local_translation_error_runtime_units": 0.125
+        "native_flags": 1,
+        "ordinary_body_DObjs": 25,
+        "source_programs": 26,
+        "packet_bytes": 7448,
+        "packet_sha256": "5b05093cbc414f5abee824180ae229b283787d68ace483fe850f5ef09ad5a688",
+        "codec": "subzero-transition-six-rotation-CUBIC-native16-v1",
+        "desired_source_array_digest": {
+          "shape": [
+            117,
+            26,
+            9
+          ],
+          "sha256": "f25e3534c8b498069f03b34a3d597190e2cb2b29fc8093d32a38bf73dcdb712b"
+        },
+        "source_writer_control_rows": 780,
+        "source_fit_interval_records": 174,
+        "emitted_CUB_intervals": 174,
+        "non_emitted_source_fit_intervals": 0,
+        "integer_endpoint_authority": "source writer throughout",
+        "all_source_writer_integer_packet_codes_exact": true,
+        "new_native_allocation_compiled_or_public_accepted": false
       },
       "markers": [
         [
@@ -1775,23 +1785,33 @@
       ]
     },
     "RUN": {
-      "action": "SUBZERO_RUN_ARTICULATED_V2",
+      "action": "SUBZERO_RUN_EXACT_PLANE_CUBIC_V6",
       "report": {
-        "action": "SUBZERO_RUN_ARTICULATED_V2",
-        "bytes": 3756,
+        "schema": "subzero-ground-compact-typed-motion-report-v1",
+        "source_action": "SUBZERO_RUN_EXACT_PLANE_CUBIC_V6",
         "duration_ticks": 20,
-        "game_fps": 60,
         "loop": true,
-        "maximum_local_rotation_error_radians": 0.001691455952823162,
-        "maximum_local_translation_error_runtime_units": 0.125,
-        "pointer_count": 26,
-        "retimed": false,
-        "samples": 21,
-        "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9",
-        "source_duration_ticks": 20.0,
-        "source_end": 20.0,
-        "source_fps": 60.0,
-        "source_start": 0.0
+        "native_flags": 1,
+        "ordinary_body_DObjs": 25,
+        "source_programs": 26,
+        "packet_bytes": 4876,
+        "packet_sha256": "d07e112169bc081a77c0eb7533481801420d10b2551748121a3ce90d4a908fc0",
+        "codec": "subzero-four-arm-rotation-CUBIC-native16-v1",
+        "desired_source_array_digest": {
+          "shape": [
+            81,
+            26,
+            9
+          ],
+          "sha256": "10d9ab2bbab8d1bf3e81f7871fd5cbfe98bffc0eb6336766bb6a26c218bc97b7"
+        },
+        "source_writer_control_rows": 546,
+        "source_fit_interval_records": 80,
+        "emitted_CUB_intervals": 80,
+        "non_emitted_source_fit_intervals": 0,
+        "integer_endpoint_authority": "source writer throughout",
+        "all_source_writer_integer_packet_codes_exact": true,
+        "new_native_allocation_compiled_or_public_accepted": false
       },
       "markers": [
         [
@@ -1817,23 +1837,33 @@
       ]
     },
     "RUN_BRAKE": {
-      "action": "SUBZERO_RUN_BRAKE",
+      "action": "SUBZERO_BRAKE_CANONICAL_TAIL_CUBIC_V3",
       "report": {
-        "action": "SUBZERO_RUN_BRAKE",
-        "source_start": 0.0,
-        "source_end": 30.0,
-        "source_fps": 60.0,
-        "game_fps": 60,
+        "schema": "subzero-ground-compact-typed-motion-report-v1",
+        "source_action": "SUBZERO_BRAKE_CANONICAL_TAIL_CUBIC_V3",
         "duration_ticks": 30,
-        "source_duration_ticks": 30.0,
-        "retimed": false,
-        "samples": 31,
         "loop": false,
-        "pointer_count": 26,
-        "bytes": 4988,
-        "sha256": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92",
-        "maximum_local_rotation_error_radians": 0.001691455952823162,
-        "maximum_local_translation_error_runtime_units": 0.125
+        "native_flags": 1,
+        "ordinary_body_DObjs": 25,
+        "source_programs": 26,
+        "packet_bytes": 6788,
+        "packet_sha256": "b52a23b013cf52f8c87365961f44c73c073eea4672459ad0c70c05546e0b5325",
+        "codec": "subzero-six-rotation-CUBIC-prefix-canonical-BRAKE20-LIN-v1",
+        "desired_source_array_digest": {
+          "shape": [
+            121,
+            26,
+            9
+          ],
+          "sha256": "34714f0fd6afb7a09cc1b4500686fa2e4d311f71d288d6e885c5b3b6c9f384f1"
+        },
+        "source_writer_control_rows": 806,
+        "source_fit_interval_records": 180,
+        "emitted_CUB_intervals": 120,
+        "non_emitted_source_fit_intervals": 60,
+        "integer_endpoint_authority": "source writer before20; canonical STEP/LIN from20 through30+8suffix",
+        "all_source_writer_integer_packet_codes_exact": false,
+        "new_native_allocation_compiled_or_public_accepted": false
       },
       "markers": [
         [
@@ -13407,7 +13437,7 @@
     "first_explicit_reference": "C:/Users/jack/smashremix-plus-extra/artifacts/subzero/grabs/runtime/SubZeroGrabs.asm"
   },
   "profile_sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5",
-  "schema": "subzero-entry-low-ready-public102-source62-incremental-v1",
+  "schema": "subzero-ground-compact-public104-source65-incremental-v1",
   "attack_binding_reference": {
     "main.asm": "// Original model with the owned ground/air ice-shot cast and projectile.\ninclude \"./falcon_runtime.asm\"\ninclude \"./moves_data.asm\"\ninclude \"./SubZeroIce.asm\"\ninclude \"./SubZeroSpecials.asm\"\nCharacter.edit_action_parameters(SUBZERO, Action.Idle, File.SUBZERO_ANIM_IDLE, -1, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE4, File.SUBZERO_ANIM_ICE_SHOT_GROUND, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action_parameters(SUBZERO, 0xE5, File.SUBZERO_ANIM_ICE_SHOT_AIR, SubZeroIce.empty_moveset, 0x1)\nCharacter.edit_action(SUBZERO, 0xE4, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.edit_action(SUBZERO, 0xE5, 0x12, SubZeroIce.main_, 0, SubZeroIce.physics_, SubZeroIce.collision_)\nCharacter.table_patch_start(ground_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_ground_\nOS.patch_end()\nCharacter.table_patch_start(air_nsp, Character.id.SUBZERO, 4)\ndw SubZeroIce.initial_air_\nOS.patch_end()\n",
     "animation_sources.json": "{\n  \"IDLE\": {\n    \"action\": \"SUBZERO_IDLE\",\n    \"loop\": true\n  },\n  \"ICE_SHOT_GROUND\": {\n    \"action\": \"SUBZERO_ICE_SHOT_GROUND\",\n    \"loop\": false\n  },\n  \"ICE_SHOT_AIR\": {\n    \"action\": \"SUBZERO_ICE_SHOT_AIR\",\n    \"loop\": false\n  },\n  \"_status\": \"Owned ice shot plus original finite Slide/rising palm/helpless/landing. Remaining inherited motion/combat is compatibility, live acceptance pending.\",\n  \"SLIDE_GROUND\": {\n    \"action\": \"SUBZERO_SLIDE_GROUND\",\n    \"loop\": false\n  },\n  \"SLIDE_AIR_WHIFF\": {\n    \"action\": \"SUBZERO_SLIDE_AIR_WHIFF\",\n    \"loop\": false\n  },\n  \"USP_GROUND\": {\n    \"action\": \"SUBZERO_USP_GROUND\",\n    \"loop\": false\n  },\n  \"USP_AIR\": {\n    \"action\": \"SUBZERO_USP_AIR\",\n    \"loop\": false\n  },\n  \"FALL_SPECIAL\": {\n    \"action\": \"SUBZERO_FALL_SPECIAL\",\n    \"loop\": true\n  },\n  \"LANDING_SPECIAL\": {\n    \"action\": \"SUBZERO_LANDING_SPECIAL\",\n    \"loop\": false\n  }\n}\n"
@@ -108391,8 +108421,8 @@
       "sha256": "33612240138297203e8f861b0f0b867c4d733d0b0125247ab46e426be38511b5"
     },
     "animation_sources.json": {
-      "bytes": 7893,
-      "sha256": "af309711a1750fbe6e5d9733b6e5e1d44bd56225878d5d46e7a01b4f462e48ae"
+      "bytes": 9002,
+      "sha256": "39fa35ead1d2fd547274f2bd807a81f7a48a9ef614e91b5f56476b6ab3590d8a"
     },
     "animations/AIR_JUMP_B.bin": {
       "bytes": 3724,
@@ -108411,8 +108441,8 @@
       "sha256": "61d364c687f029472ab3609febfee019b32ef642a38f8e3eb23d1471a96d738b"
     },
     "animations/DASH.bin": {
-      "bytes": 5000,
-      "sha256": "94953049f0a45f6ae3cee754a69d595e78d70537b966f8902838a3069e5424a5"
+      "bytes": 7448,
+      "sha256": "5b05093cbc414f5abee824180ae229b283787d68ace483fe850f5ef09ad5a688"
     },
     "animations/DASH_ATTACK.bin": {
       "bytes": 5072,
@@ -108571,12 +108601,12 @@
       "sha256": "7f337b6b54b6f17b50649df58ea9e7aaf5122d2eb50a21ddb0320f6eab342053"
     },
     "animations/RUN.bin": {
-      "bytes": 3756,
-      "sha256": "ca19e00eff882e3a3f83c982e65d641b04f69fc10279daa81b9119f1e43b58e9"
+      "bytes": 4876,
+      "sha256": "d07e112169bc081a77c0eb7533481801420d10b2551748121a3ce90d4a908fc0"
     },
     "animations/RUN_BRAKE.bin": {
-      "bytes": 4988,
-      "sha256": "ee960a1810b6a3ee6cc42046820a526dd2e5d60be841b210fd553d6c2ffa0a92"
+      "bytes": 6788,
+      "sha256": "b52a23b013cf52f8c87365961f44c73c073eea4672459ad0c70c05546e0b5325"
     },
     "animations/RUN_TURN.bin": {
       "bytes": 4688,
@@ -108705,6 +108735,14 @@
     "menus_data.asm": {
       "bytes": 906,
       "sha256": "3ca9567305698d946c0046d3e2e66fe4af6ee577f5e2c0e411bc123fd303ec26"
+    },
+    "motion_source/profile.json": {
+      "bytes": 67828,
+      "sha256": "21d803701a1f65b1d325bce476a5a033eed702fc0d63d4df8ab1e3f1ed8b488b"
+    },
+    "motion_source/subzero-run-transitions-source65-v3.blend": {
+      "bytes": 16182584,
+      "sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88"
     },
     "motions_data.asm": {
       "bytes": 827,
@@ -134281,5 +134319,27 @@
     "private_profile_and_old_pending_markers_are_historical_compilation_inputs": true,
     "fresh_public_ROM_symbols_parity_required_before_adoption": true,
     "full_SetStatus_GC_File_actor_terrain_scheduler_8Mi_RSP_GPU_or_manual_accepted": false
+  },
+  "own_ground_compact_private": {
+    "profile": "motion_source/profile.json",
+    "profile_sha256": "21d803701a1f65b1d325bce476a5a033eed702fc0d63d4df8ab1e3f1ed8b488b",
+    "source65_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+    "predecessor_public102_manifest_sha256": "451f67acf16cdc57fa893b64f2ca054a6e3522e2f84634eae0146c3964727e88",
+    "source_authoring_sha256": "da195b2d05fb81950fcd47d81625f80092117df036b4d7fda414fe160b56e696",
+    "full_visual_review_sha256": "8366220250dab6b50c694526d913fa586247d1b79a85cb05740847045f04d6d1",
+    "native_allocation_compiled_GPU_public_manual_accepted": false
+  },
+  "own_ground_compact_incremental": {
+    "root_review_RAW": "{\n  \"schema\": \"subzero-ground-compact65-incremental-public-review-v1\",\n  \"passed\": true,\n  \"accepted_for_incremental_ground_public_staging\": true,\n  \"private_contract_sha256\": \"72d214efdd7560e9ea3f4ee89031705bb797fb3d55f815aa60c9e24354e3d8d3\",\n  \"predecessor_public102_manifest_sha256\": \"451f67acf16cdc57fa893b64f2ca054a6e3522e2f84634eae0146c3964727e88\",\n  \"source65_sha256\": \"3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88\",\n  \"source_authoring_sha256\": \"da195b2d05fb81950fcd47d81625f80092117df036b4d7fda414fe160b56e696\",\n  \"saved_geometry_sha256\": \"a61657ec7cfc2966fd75311fc483253deae72b70540ce5f1ed5da87405135d62\",\n  \"physical_seams_sha256\": \"c4c1efae17c8ea89def7d3e76370be496fa0fb29b7056cde4959011ff1650238\",\n  \"complete_transition_visual_root_review_sha256\": \"8366220250dab6b50c694526d913fa586247d1b79a85cb05740847045f04d6d1\",\n  \"private_build_sha256\": \"0f7eb1fcd0f52e7b9bb0a90b07e6190369c7f9964e02a5314b6dfdee8ba9c7b4\",\n  \"private104_manifest_sha256\": \"ee87c954b69fc12cb07e368469d32bd78ad40f7ac2c684f20a2189cc72529f7f\",\n  \"ROM_sha256\": \"5247caf2193e6b2b3ca507e27c850db7aa4ce6458d71ea0545ee184f3ff97c49\",\n  \"symbols_sha256\": \"192879225ecc63ecbc2cd90aee1d9af07dcc333124b74161733f354d88f998ac\",\n  \"compiled_reader_sha256\": \"100eaee65e37b83ea9227bc33d4fa7e4b64be6535ee55ff402aa7cc1b104da11\",\n  \"native_integer_sha256\": \"4aefbee22388359efb5375bec773e519489639e132406d2d327ef110063c6d5a\",\n  \"native_quarter_sha256\": \"660fbb9b18153096677a8f69f8273037d4fc3c72b8280b9e9e076e67baf803c3\",\n  \"source_actions\": 65,\n  \"active_clips\": 61,\n  \"registered_resources\": 64,\n  \"ordinary_body_DObjs\": 25,\n  \"source_programs\": 26,\n  \"integer_rows\": 236,\n  \"quarter_rows\": 926,\n  \"native_observations\": {\n    \"actual_animation_heap_bytes\": 13648,\n    \"actual_derived_roster_count\": 98,\n    \"actual_body_AObjs\": 225,\n    \"actual_AObj_struct_bytes\": 36,\n    \"max_integer_TRS_error\": 0.0,\n    \"max_quarter_TRS_error\": 0.0\n  },\n  \"native_scope\": \"Real Demo/GC/File/animationheap/AObj reuse and continuous ordinary16 animation-transform only\",\n  \"complete_acting_polish_accepted\": false,\n  \"full_Man_physics_input_motion_events_after_SetStatus_scheduler_scene8Mi_four_players_RSP_GPU_manual_accepted\": false,\n  \"fresh_public_ROM_symbols_parity_required_before_adoption\": true\n}\n",
+    "root_review_sha256": "d46c15c6a9489a281c386090ce71fce4697098d31d8900e12af79829320e5c40",
+    "private104_manifest_sha256": "ee87c954b69fc12cb07e368469d32bd78ad40f7ac2c684f20a2189cc72529f7f",
+    "private_build_sha256": "0f7eb1fcd0f52e7b9bb0a90b07e6190369c7f9964e02a5314b6dfdee8ba9c7b4",
+    "private_ROM_sha256": "5247caf2193e6b2b3ca507e27c850db7aa4ce6458d71ea0545ee184f3ff97c49",
+    "private_symbols_sha256": "192879225ecc63ecbc2cd90aee1d9af07dcc333124b74161733f354d88f998ac",
+    "actual_native_integer_sha256": "4aefbee22388359efb5375bec773e519489639e132406d2d327ef110063c6d5a",
+    "actual_native_quarter_sha256": "660fbb9b18153096677a8f69f8273037d4fc3c72b8280b9e9e076e67baf803c3",
+    "old_private_pending_scope_fields_are_historical_compilation_inputs": true,
+    "fresh_public_ROM_symbols_parity_required_before_adoption": true,
+    "full_Man_scene8Mi_four_players_RSP_GPU_or_manual_accepted": false
   }
 }
