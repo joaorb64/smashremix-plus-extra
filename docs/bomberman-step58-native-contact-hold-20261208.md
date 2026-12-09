@@ -79,3 +79,27 @@ and all58 historical Actions retained. Actual front/side/45-degree review
 precedes a matched capture frame, packets or native adoption. The old grip
 masks are study choices; natural visible support will be judged from geometry
 and acting, including head/helmet support where appropriate.
+
+The raised-hand/back-brace source study now passes62.8s: one appended Pull
+Action, all58 history/assets intact, unchanged physicalT/S and feet, exact
+Pull0 join,49 quarter poses and49 reloaded samples. The actual source59 scene
+is4abbd43c40d7c2787223fa7e8ecddba3769e0f4df7d8d438e627ccb95dc6e08d;
+author receipt1c014875218d6f795e4e9acd6b37080dee57f4388b4adf70ce4fb25857fa1bdd.
+V1 stops20.0s before authoring on an invented42-object count. V2 uses the
+exact16 protected mesh names from all original162 source58 observations,
+with no pose/solver/physical threshold change. The V1 negative remains.
+
+Actual source-pose comparison completes45.7s:96 plates, six full boards and
+six decoded13-frame/430ms half-speed GIFs. All26 full286-triangle source/model
+checks pass with maximum0.81956. All49 rigid glove/helmet checks have zero
+crossings; held gaps are8.2628/11.6023 and rigid arms3.4438. Two knob-quad
+crossings are unchanged in both old/new and remain explicit context.
+Preview receipt ec3647afa4549803210647031c465cb81e9e9cd870d330b089aa002a0fc3c5f3.
+
+Both critical reviews accept acting only for one shared endpoint-frame fit.
+Side projection places the near glove against the chin; isolated it can read
+as hands-up, so real opponent support must give it purpose. Hidden28 is still
+the old unselected track. No new packet/native/contact/adoption is accepted.
+Next fit uses the three actual held endpoints first; an animated common Pull
+trajectory, capturedA5 compatibility and throw-entry continuity follow if
+contact is supported. Canonical280 and the6b1c6e14 test ROM are unchanged.

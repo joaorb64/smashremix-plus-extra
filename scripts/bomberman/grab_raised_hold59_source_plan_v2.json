@@ -1,0 +1,82 @@
+{
+  "checks": [
+    "13 integer FK/goal/physical observations",
+    "49 source quarters before and after save/reload",
+    "full endpoint retention13/16/20",
+    "exact Pull0 all25 join",
+    "whole original58/material/assets readback",
+    "actual evaluated helmet/gloves/knob/feet geometry for immediate3view critique"
+  ],
+  "exact_source_mesh_names": [
+    "hi_j02_",
+    "hi_j04_piece004",
+    "hi_j05_piece005",
+    "hi_j06_piece009",
+    "hi_j08_piece001",
+    "hi_j08_piece002",
+    "hi_j08_piece016",
+    "hi_j10_piece008",
+    "hi_j11_piece007",
+    "hi_j12_piece006",
+    "hi_j15_piece010",
+    "hi_j16_piece011",
+    "hi_j18_piece003",
+    "hi_j20_piece013",
+    "hi_j21_piece014",
+    "hi_j23_piece015"
+  ],
+  "hidden_capture_frame": "current track unchanged and explicitly NOT accepted as following the raised hands. This acting-only source stage selects no frame or victim correction.",
+  "mesh_census_authority": {
+    "all_source_rows_same_names": 162,
+    "selector": "Costume 0.all_objects / MESH / bomberman_source_object; exact tested58 selector",
+    "source58_receipt_sha256": "755ad66275099148ebe8e7790200d48abc1d71e560722bd3bd95a8f722e7dbdb"
+  },
+  "new_Action": "BOMBERMAN_GRAB_PULL_RAISED_HOLD_RESEARCH_V1",
+  "new_total_Actions": 59,
+  "packet_or_runtime_or_native_or_adoption_accepted": false,
+  "preserve": [
+    "all58 Action records",
+    "all source meshes/materials/UVs/weights/rig/rest/images/metadata",
+    "full original control context before assets/save/reload",
+    "all physical T/S words including root/pelvis/heavy",
+    "Catch visible pose/events/clocks/R30",
+    "push72",
+    "all old package bytes"
+  ],
+  "readset": {
+    "artifacts/bomberman/owned-grab-raised-hold59-source-study-20261209-v1/raised-hold59-source-study.json": "40986fc19ed2ff155e807cc23c09eeb6a83e6881c29bf59b33664d78562a85e9",
+    "artifacts/bomberman/owned-grab-step58-centred-hold-constraints-20261209-v2/centred-hold-constraints.json": "8c0a01ee80f4bde2962b51d4a7d2fabb58c16c153a060a9e91819cbc89a6385a",
+    "artifacts/bomberman/owned-grab-step58-source-study-20261208-v3/source-step58-study.json": "755ad66275099148ebe8e7790200d48abc1d71e560722bd3bd95a8f722e7dbdb",
+    "artifacts/bomberman/stock-Kirby-DK-independent-review-20261209-v1/review.json": "00d8a4ba1509abe36d638e19046d13274625411c5fe157bcb8d43a2fb2fc1940",
+    "scripts/bomberman/author_owned_grab_raised_hold59_v1.py": "60b6225d3a3fb17f95be75f0381017408dd3fa681f8e1b8368a9cac9862d6991",
+    "scripts/bomberman/author_owned_grab_step58_v3.py": "392a3d1fee4f1ff1f91b105b90c9f8d88f225e44f9efa6805930fb446e2125ec",
+    "scripts/bomberman/grab_raised_hold59_source_plan_v1.json": "e7cabab11be59b469b2dafc2b2f616639d2543e212c83a11ee0157b8448a816a",
+    "scripts/bomberman/owned56_source_guard_blender_v1.py": "6c1b64815ffccfeb5371eb40d2d687a7165ebe7cc17bb260905c7a7fb6f156ef",
+    "scripts/bomberman/owned58_source_guard_blender_v1.py": "5a3bd39b6ca0cb558d198c39b4e8b352df44a5a08eaf323094d9704e01b4b69a",
+    "scripts/bomberman/study_grab_lower_reach_v6.py": "bf0b4a092672e69ddf31584df36679973dcc7be5d4a2331ad0fe039a8dfe4515"
+  },
+  "recipe": {
+    "elbow_poles": "actual current poles rotated with torso; fixed separate link lengths; no stretching",
+    "left_wrist_model": [
+      65,
+      155,
+      35
+    ],
+    "parent": "GRAB_PULL_STEP_RESEARCH_V1",
+    "physical_root_foot_local_translation_scale_budget": 2e-05,
+    "quarter_floor_bound": -2,
+    "right_wrist_model": [
+      -65,
+      155,
+      35
+    ],
+    "ticks": 12,
+    "torso2_model_X_degrees": -15,
+    "torso_pivot": "actual current torso2 origin; pelvis/root/legs stay fixed",
+    "weight": "smoothstep(t/12)",
+    "wrist_goal_numerical_budget": 0.001
+  },
+  "schema": "bomberman-one-raised-brace59-source-plan-v2",
+  "source_role": "exact actual private284/source58, all history preserved",
+  "visual_acceptance": false
+}

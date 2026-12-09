@@ -2236,3 +2236,12 @@ scripts/bomberman/grab_step58_centred_hold_plan_v2.json -text whitespace=blank-a
 
 # Frozen one-family Zangief knee-plane feasibility; preserved negative source study.
 scripts/zangief/probe_drive38_anatomical_knee_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen source59 Bomberman raised-brace study/guard/previews, with preserved V1 lineage.
+scripts/bomberman/author_owned_grab_raised_hold59_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_raised_hold59_source_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/owned58_source_guard_blender_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/author_owned_grab_raised_hold59_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_raised_hold59_source_plan_v2.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/render_owned_grab_raised_hold59_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_raised_hold59_preview_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

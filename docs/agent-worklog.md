@@ -1,3 +1,7 @@
+## Bomberman raised-hand source59 and full previews pass
+
+- Actual62.8s source-only author preserves58 Actions/assets/physicalT/S/feet and reloads49 quarters exactly. Actual45.7s comparison gives96plates/6boards/6decoded half-speed movies; both reviews accept acting for one common held-endpoint frame fit only. Side-chin projection/empty-hands context remain; hidden28/native/contact/throws unqualified. Current280/user ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## Zangief fixed anatomical knee family also negative
 
 - Actual56.1s/87poses completes with zero solver/chart rejects and unchanged current43/source38. All3 clips still fail floor despite exact foot-bone control, so next actual textured boot/sole ownership witness precedes a geometry-derived support rule. Floor/reach/codec bounds retained; no new source. See docs/zangief-drive38-shin-clearance-20261206.md.
