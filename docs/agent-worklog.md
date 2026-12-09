@@ -1,3 +1,8 @@
+## Native SubZero quarter and matched Bomberman284 checkpoint
+
+- Actual SubZero V4 quarter replay passes1055s/926rows/maxTRS0 under the same qualified integer closure. Real13648 heap/225AObj reuse/destruction and all readsets remain exact. Rootd46c15c6 accepts incremental ground public staging only; public owned repeat/wholeROM parity remain gates. Canonical102 unchanged.
+- Bomberman full284 first86.5s/e4e49f72 and owned-repeat88s/609d6614 pass with all285 physical bytes identical. Fresh58/201/all199 old/model/Main,1948 integer poses and162 quarters pass; old endpoints exact. Scope284 build is running; no native reach/clearance/contact or installation acceptance. Delivered current29 ROM remains3266c9a9.
+
 ## Bomberman private284 matched producer preparation
 
 - Frozen additive source58 producer passes2.5s bounded host controls (5d198364); root independently validates the actual280/study/review authority. It reconstructs a real280 parent, regenerates full58/model/Main/all199 before adding two bound streams, and owns284 required files. All R30/push72/runtime/audio/Jet/suits protections and limited visual scope remain explicit.
