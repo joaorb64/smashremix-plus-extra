@@ -2143,3 +2143,8 @@ scripts/bomberman/verify_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-
 scripts/bomberman/audit_owned_grab_step58_packets_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/export_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/check_owned_grab_step58_preflight_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Bomberman actual284 compiled reader and native capture controls.
+scripts/bomberman/compile_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/owned_grab_step58_compiled_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/probe_native_owned_grab_step58_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

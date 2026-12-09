@@ -1,3 +1,8 @@
+## Bomberman actual284 compiled and native capture checkpoint
+
+- Scoped compile339.4s passes: ROMdcc60689/symbol5771, build8fb3b23d/readback2633ba55. All204 prior Bom IDs/all199 packets/Main/model remain exact; newA6/146→5660,A7/147→5659, terminalFREEZE only5659→5661. All12 protections/shared restores and outer source/delivered-ROM checks pass.
+- Genuine R30 native DK187.8s, Kirby183.7s and mirror274.1s capture→Pull→A8/3hold→abort controls pass, with2/2/1 geometryqueries. No increased radius or forced pose/result. Actual seven-pair DK world/visual review and full miss/EOF recovery remain; no package install/manual/GPU acceptance yet.
+
 ## Native SubZero quarter and matched Bomberman284 checkpoint
 
 - Actual SubZero V4 quarter replay passes1055s/926rows/maxTRS0 under the same qualified integer closure. Real13648 heap/225AObj reuse/destruction and all readsets remain exact. Rootd46c15c6 accepts incremental ground public staging only; public owned repeat/wholeROM parity remain gates. Canonical102 unchanged.
