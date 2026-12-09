@@ -1,3 +1,9 @@
+## Resumed queue: source65 V3 contact checkpoint
+
+- Both rolling workers remain assigned: SubZero closed104/native preparation and Bomberman actual settled-DK contact-gap/source-step feasibility. Root owns shared edits and the sole heavy lease.
+- Source65 V3 saved geometry passes319 quarters/902 hurt rows/49 seams. Contact batch completed445.6s with128 RAW/16 boards; worker065d and root4a98 independently accept only proceeding to full movies. Full8-view/2-encoder batch is running, DASH first. Canonical SubZero102 is unchanged; native/GPU/public/manual gates remain open.
+- Bomberman owned280 source56 remains installed; the private R46 trial misses all15 current settled-DK geometry samples and is not adopted. No radius sweep, emulator or all28 build was started.
+
 ### Queue checkpoint: SubZero source65 V3 passes actual geometry and saved-source replay
 Actual3965/30fc authorPASS273s/da195b2d; scene3e60f78e has63history+2Actions/all61oldpackets exact. Freshandreopened319actualmeshes/902hurt/49seams/390IK identities pass; protectedsource/local0/savedmatrix0. Maxeval1.7719336/direct1.1648453/defaultsourcewrist.00045134; all319desiredarrays exactlyc6ea, no posechange. Threefreshsavedtypedpackets d07e4876/5b057448/b52a6788 exact; distinctBR20canonicalcodeauthority retained. Independentb2a3d83 checksdomains/sourcebounds/43closure/current102, previewverify passes. Contact128RAW16boards batchqueued17244 afternativeBomDK; no visual/native/publicacceptance yet. Bom R46compilecheckpointd1db0b05; actualDKcontrolaac2/3690 running, installedR30 unchanged.
 

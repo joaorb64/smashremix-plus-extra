@@ -2085,3 +2085,8 @@ scripts/bomberman/compile_owned_grab_envelope_v1.py -text whitespace=blank-at-eo
 # Frozen SubZero actual source65 V3 materialization and saved typed transport.
 scripts/subzero/cubic_source_export_canonical_tail_v1.py -text
 scripts/subzero/author_run_transitions_source65_v3.py -text
+
+# Frozen SubZero actual source65 V3 contact preview and typed media transport.
+scripts/subzero/source65_v3_preview_codec.py -text
+scripts/subzero/preview_run_transitions_source65_v3.py -text
+scripts/subzero/encode_run_transitions_source65_v3.py -text
