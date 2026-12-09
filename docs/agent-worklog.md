@@ -1,3 +1,9 @@
+## Bomberman current-context reach negative checkpoint
+
+- Private current-owned R46 ROM9d07 differs from qualified922e by one catch payload byte. Actual342.1s compile preserves5660 Files/199 motions and all12 protections. Native223.8s DK control rejects all15 geometry queries despite consuming actualR46; this candidate is not adopted.
+- Independent primary-code replay matches all15 returns. The earlier45.322 point estimate belongs to stage0/offset120/settle3, while this trial uses stage6/offset32/settle64. Positive scales and degenerate segments prove smaller R30 rejection for these fixed operands; no extra native run or radius recommendation is claimed. Canonical owned280/R30 remains unchanged.
+- Worker2 continues one-planted-foot source-step feasibility and actual paired-gap preview preparation. Both worker slots remain active; root owns serial preview execution.
+
 ## Resumed queue: source65 V3 contact checkpoint
 
 - Both rolling workers remain assigned: SubZero closed104/native preparation and Bomberman actual settled-DK contact-gap/source-step feasibility. Root owns shared edits and the sole heavy lease.

@@ -2090,3 +2090,8 @@ scripts/subzero/author_run_transitions_source65_v3.py -text
 scripts/subzero/source65_v3_preview_codec.py -text
 scripts/subzero/preview_run_transitions_source65_v3.py -text
 scripts/subzero/encode_run_transitions_source65_v3.py -text
+
+# Frozen Bomberman actual current-context R46 native negative and primary replay.
+scripts/bomberman/owned_grab_envelope_compiled_v1.py -text
+scripts/bomberman/probe_native_owned_grab46_DK_v1.py -text
+scripts/bomberman/audit_owned_grab46_rejections_v1.py -text
