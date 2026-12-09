@@ -141,3 +141,20 @@ frame orientation and lateral relationship, use actual source59 surfaces,
 and fit one common forward delta across DK/Kirby/mirror. No yaw grid, radius
 change, source pose change, native contact or public adoption is accepted.
 Canonical280/source56 and the delivered6b1c6e14 ROM remain exact.
+
+
+The actual existing capture-frame alternative completes31.2s with all611
+readsets/protections intact. Receipt
+40a2528de61fb0871445cae5adafe3a424e56aabf9c879b06a2e850131a3f7f3
+preserves the real C9 linear frame/lateral relation, proves zero-delta X/Z
+exactly and references already executed matching native Euler output. It
+changes only one all-real shared forward delta. DK now has a clear two-palm
+band261.2486..277.3977, but Kirby and mirror have none, so no prototype is
+rendered. This rejects that fixed-frame/two-palm hypothesis only.
+
+A common constant frame, both-palms contact, and fixed lateral55.72 are
+study choices rather than user requirements. Next design review uses the
+actual per-hand surfaces and target bone semantics to choose a deliberate
+grip/attachment rule, preserving functional source58 capture/miss behavior.
+No arbitrary per-kind offset, source pose or runtime change is selected by
+this negative study. Actual source59 acting remains private and unchanged.

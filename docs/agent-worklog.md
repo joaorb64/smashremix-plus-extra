@@ -1,3 +1,11 @@
+# 2026-12-09: Bomberman existing capture-frame fit checkpoint
+
+Current full-frame/one-forward-delta study40a2528d completes31.2s, input
+protections exact, but no common two-palm band. This is a narrow negative,
+not a user requirement to freeze the frame or both hands. Worker reviewing
+measured grip/target-bone alternatives. Source59 remains private; installed
+packages/current test ROM unchanged. Status table refreshed.
+
 # 2026-12-09: Zangief whole-boot contact feasibility checkpoint
 
 Actual87 poses pass original source/rounding/instant16 guards under one
