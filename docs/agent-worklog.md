@@ -1,3 +1,9 @@
+## Expanded full-roster test build preparation
+
+- Actual current inventory is29 extras: Bomberman is new relative to the previous28. The requested fresh test ROM will include all29 installed packages and use banked96, with a distinct filename and matching immutable capture. PrivateR46 and unqualified SubZero65 remain excluded.
+- CSS/TagTeam runtime fixtures now derive their roster loops and first-invalid ID from matching compiled sizing metadata instead of125. Assertions and native execution are unchanged; this includes the added final record rather than silently omitting it. Existing metadata controls cover98/125/126 and refuse missing/partial/out-of-range metadata. The fresh full72-check run is pending the build.
+- Shared runtime/generator sources match the qualifiedr3 stability checkpoint; no engine source edit is made in this step. Both workers continue light private preparation during the coordinator build window.
+
 ## SubZero complete ground-transition visual checkpoint
 
 - Source65 V3 complete previews pass683.2s:488 RAW/16 GIF/32 boards, independently reviewed by root and worker1. Compact RUN handoffs and19/20/21 BRAKE tail switch are coherent; broader short legacy transitions remain explicit. This earns private104 export only, with no native/allocation/GPU/public acceptance.

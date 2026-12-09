@@ -2095,3 +2095,7 @@ scripts/subzero/encode_run_transitions_source65_v3.py -text
 scripts/bomberman/owned_grab_envelope_compiled_v1.py -text
 scripts/bomberman/probe_native_owned_grab46_DK_v1.py -text
 scripts/bomberman/audit_owned_grab46_rejections_v1.py -text
+
+# Exact compiled-roster coverage for the Bomberman-expanded full test roster.
+tests/test_css_preview_runtime.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tests/test_tagteam_match_pool_runtime.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

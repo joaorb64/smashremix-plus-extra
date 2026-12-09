@@ -10,6 +10,7 @@ import struct
 import unittest
 
 from tests.blitz_mips import Mips, Rom, STACK, STOP, symbols
+from tests.css_native_files import compiled_fighter_count
 
 ROM_PATH = os.environ.get('TAGTEAM_TEST_ROM')
 SYMBOL_PATH = os.environ.get('TAGTEAM_TEST_SYMBOLS')
@@ -37,6 +38,7 @@ class TagTeamMatchPoolRuntimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rom, cls.labels = TagTeamRom(ROM_PATH), symbols(SYMBOL_PATH)
+        cls.fighter_count = compiled_fighter_count(cls.labels)
         if 'TagTeam.find_match_heap_' not in cls.labels:
             raise ValueError('Old ROM has no reviewed bounded preflight')
 
@@ -60,7 +62,7 @@ class TagTeamMatchPoolRuntimeTests(unittest.TestCase):
         c.map(0x81100000, bytes(0x10000))
         c.map(0x81200000, bytes(0x10000))
         c.map(PLAYER, bytes(0x3000))
-        for char in range(125):
+        for char in range(self.fighter_count):
             c.write(0x80116E10 + char * 4, self.data(char))
             for offset in range(0x28, 0x4C, 4):
                 c.write(self.data(char) + offset, 0 if offset == 0x38 else self.main_cell(char) + offset - 0x28)

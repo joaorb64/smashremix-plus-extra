@@ -9,6 +9,7 @@ from pathlib import Path
 import struct
 import unittest
 from tests.blitz_mips import Mips, Rom, symbols
+from tests.css_native_files import compiled_fighter_count
 
 NONE=0x1C
 CSS_ROM=os.environ.get('CSS_TEST_ROM')
@@ -31,6 +32,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rom=CssRom(CSS_ROM)
         cls.labels=symbols(CSS_SYMBOLS)
+        cls.fighter_count=compiled_fighter_count(cls.labels)
     def address(self,name):return self.labels['CharacterSelect.'+name]
     def fixture(self,screen=0x10):
         q=Mips(self.rom)
@@ -53,7 +55,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
             q.map(vram,self.rom.data[offset:offset+8])
         if 'CharacterSelect.dynamic_css.cache_ready' in self.labels:
             q.write(self.address('dynamic_css.cache_ready'),1)
-        for i in range(125):
+        for i in range(self.fighter_count):
             q.write(0x80116E10+i*4,0x81000000+i*0x100)
             q.write(0x81000028+i*0x100,0x81010000+i*4)
         for i in range(8):
@@ -230,7 +232,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         self.assertEqual(self.execute(q,'defer_unavailable_preview_',0x1B),80)
 
     def test_08_every_fighter_uses_a_fitting_slot_and_loaded_models_are_shared(self):
-        for char in range(125):
+        for char in range(self.fighter_count):
             if char==NONE:continue
             with self.subTest(char=hex(char)):
                 q=self.fixture();self.initialize(q);player=self.live(q,0,char)
@@ -384,7 +386,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         self.execute(q,'sync_slot_used_by_port')
         curr=self.address('dynamic_css.curr_slot_used_by_port')
         self.assertEqual([q.read(curr+i,1)for i in range(4)],[1,255,255,255])
-        for char in (NONE,125,255,0xFFFFFFFF):
+        for char in (NONE,self.fighter_count,255,0xFFFFFFFF):
             self.assertEqual(self.execute(q,'get_heap_slot_for_char_id_',char),0xFFFFFFFF)
         q=self.fixture(0x11);self.assign(q,1,79);self.live(q,0,79,0x11)
         self.execute(q,'sync_slot_used_by_port')
@@ -522,7 +524,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
     def test_21_compiled_model_dependency_closures_fit_actual_malloc_budgets(self):
         from tests.css_native_files import compiled_file_table
         table=compiled_file_table(self.rom)
-        for fighter in range(125):
+        for fighter in range(self.fighter_count):
             if fighter==28:continue
             with self.subTest(fighter=fighter):
                 data=self.rom.word(0x80116E10+fighter*4)
@@ -631,7 +633,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
 
     def test_27_native_story_fallback_publishes_complete_moveset_and_model_roots(self):
         from tests.css_native_files import NativePreviewFiles
-        for char in range(125):
+        for char in range(self.fighter_count):
             if char in(27,28):continue # Random resolves before a match; NONE has no actor.
             with self.subTest(char=char):
                 f=NativePreviewFiles(self.rom,self.labels,0x34);q=f.cpu
@@ -653,7 +655,7 @@ class CssPreviewRuntimeTests(unittest.TestCase):
         f=NativePreviewFiles(self.rom,self.labels);f.initialize();q=f.cpu
         dk=f.load(2,1)
         data=q.read(0x80116E10+2*4);dk_model=q.read(q.read(data+0x34))
-        for char in range(125):
+        for char in range(self.fighter_count):
             if char in(2,28):continue
             with self.subTest(char=char):
                 q.write(0x8013BA88+8,0) # Graphics destruction is an explicit boundary.
