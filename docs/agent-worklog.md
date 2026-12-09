@@ -1,3 +1,7 @@
+## Bomberman full-frame causality proved; donor hold remains rejected
+
+- All46 baseline C9 frames and native EDA0C outputs replay exactly;13 ordinary joins and2 later-reset joins are separated. Same donor rule tested both position-only69.2s and full native-implied consequences77.5s, each90plates/9boards with unchanged inputs. Independent reviews reject this particular grip rule, not all possible source frames; no source/adoption. Next: one small-native-captor Kirby reference before another pose/frame. Current280/6b1c6e14 ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.
+
 ## SubZero measured foot/floor preview complete
 
 - Actual33.1s direct preview preserves all22 native coordinates/36 boot triangles with0ULP error across194 states;2 GIFs97frames/1620ms/loop0 and all4 RAW/decoded boards pass review. Brief planted phases oppose a constant-skating diagnosis; lowering/slope floor crossings need attribution before any motion/physics edit. Next bounded contour/stock comparison remains read-only. See docs/subzero-native-Man-movement-20261208.md.

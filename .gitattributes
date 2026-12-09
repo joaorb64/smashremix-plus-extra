@@ -2191,3 +2191,12 @@ scripts/subzero/probe_ground_movement_coupling_v6.py -text whitespace=blank-at-e
 
 # Frozen direct native measured-foot visualization; no invented full body.
 scripts/subzero/preview_recorded_native_boots_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Bomberman measured donor-frame studies and native Euler causality; no source adoption.
+scripts/bomberman/derive_owned_grab_step58_hold_frame_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/hold_frame_reference_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/study_owned_grab_step58_hold_frame_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_hold_frame_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/audit_owned_grab_step58_native_frame_rotation_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/grab_step58_native_frame_rotation_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/bomberman/study_owned_grab_step58_native_hold_frame_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,50 @@
+{
+  "schema": "bomberman-native-frame-rotation-causal-replay-plan-v1",
+  "ROM_sha256": "dcc606892a0873e3a74df94eb2cc80e9480ea0462b90f8413180ddad7d72e465",
+  "symbols_sha256": "5771c1cd0b6d879dd97c2b6453c6acf932994c0e1dfc438e0b1ec10bbf270a80",
+  "input_sha256": {
+    "artifacts/bomberman/owned-grab-step58-native-DK-20261208-v1/lower-grab-control.json": "7a7517836ae90b50a741621be94077eecd7cc61b3102f435160aa53df632417b",
+    "artifacts/bomberman/owned-grab-step58-native-DK-20261208-v1/actor.json": "5f40a2a72e24368ce6f887e3dbffea9f25874ecf678f472864a848dbb63414bb",
+    "artifacts/bomberman/owned-grab-step58-native-Kirby-20261208-v1/lower-grab-control.json": "d33bd32be8317641b858a6e81a2c483c6c9f4cb09b56d3167d744cdfcddd6f9e",
+    "artifacts/bomberman/owned-grab-step58-native-Kirby-20261208-v1/actor.json": "2fc3e80b347bf845145ee69ed5272f526b8eecbec9da88e89ca3cd8ccf4fb393",
+    "artifacts/bomberman/owned-grab-step58-native-mirror-20261208-v1/lower-grab-control.json": "1b2f8bea052ac82edaa87b215c6ac43d3bc2b0fddc04e5abdc116cecb36501c7",
+    "artifacts/bomberman/owned-grab-step58-native-mirror-20261208-v1/actor.json": "cca4a346db62fc8602a78c11f9f92af021f937ca901b6a28d4fe96bc13d1774f",
+    "artifacts/bomberman/research/native/gmcollision.c": "1669d88df56bc71515e051189606c6d47091d63e3f19bd1aee2a7ffae9034249",
+    "artifacts/bomberman/research/native/ftcommoncapturepulled.c": "80787cc58c3afb123a1970f8c2facffd58a263a3a1a91a10c18874d30406ae52",
+    "artifacts/bomberman/owned-grab-step58-hold-frame-host-study-20261208-v1/hold-frame-study.json": "dff2a7dd24cfd378132d1d8c13d67766b8f8c05d9ebb0da51f3df3224e390269"
+  },
+  "helper_sha256": {
+    "scripts/bomberman/render_owned_grab_step58_native_DK_v2.py": "624ef532960ae4cd7f83e00efac034361e88b1b0091f8a3ce2df0569e7aa11d7",
+    "scripts/bomberman/render_owned_grab_step58_native_DK_v1.py": "76d3edde13511641691213710be3c75a2715566de51d22f901a542281f6f8d50",
+    "scripts/bomberman/render_owned_grab46_DK_pair_v2.py": "4e63050c6a41f1c65153b6dbe9331a04ab424aa61066c7fb5adf188d62446e5c",
+    "scripts/bomberman/render_native_capture_pair_v3.py": "fe148906a10e53d69b2919d6bf791e81d266a4673702178fd341a4e4d7a2210a",
+    "scripts/bomberman/render_native_capture_pair_v1.py": "d592a4f4090400b48ef26de34d6ae57e4852d6fc1918942dd15b04b84c9b3c0c",
+    "scripts/bomberman/analyze_capture_alignment_expected_v1.py": "33d21da3b19b159ebdc0013302f0b1ddaa0bb409024c9086d20f80f676fb62bd",
+    "scripts/bomberman/analyze_capture_helmet_surfaces_v1.py": "dcd94211969e944fceccb830e5819163125bfa8f066e1ce68bc06e31aa5688b5",
+    "scripts/bomberman/owned_grab_step58_compiled_v1.py": "9bd7d1f365748b4dae90c24608c3addd2aaa308680b49b83b95d7f381c4ded9c",
+    "scripts/bomberman/render_preview.py": "0c451701732c7a8b7160b269d163e402284c067d90a39e6bff0dd46c74ac8d92",
+    "scripts/ssb64_model/model_files.py": "cb5017922806412845cf193afff9bfcc1e73509a66805e4669dbd94fcd38b05d",
+    "scripts/ssb64_model/export_model.py": "a001de5825644670afa07b911731342cbab28fe0836a6f9f35b73a18cdb9da64",
+    "scripts/ssb64_model/preview.py": "d256e444fe3722a3306675159f80a021eaea9263338b0faabac1dabc8e2149d9",
+    "scripts/bomberman/hold_frame_reference_v1.py": "7bf96bd2f31a1187a4d3dbf417ccbeaac259f2dde048647035981429e194ea42",
+    "scripts/bomberman/derive_owned_grab_step58_hold_frame_v1.py": "d7af49fa85cd76807890d8ad777d49e323d7493883696df29d9980b6fdbd93d7",
+    "scripts/bomberman/study_owned_grab_step58_grasp_pivot_v2.py": "9f4e97a0e93bac811901462aac652ad428cc7d0ad785be408405b5fc1df181cc",
+    "scripts/bomberman/study_owned_grab_step58_grasp_pivot_v1.py": "f583db4bc299b68d2048df7cfff9bb830e3cb9eb8987b41e7b1cad2ac402a84b",
+    "scripts/bomberman/study_owned_grab_step58_head_away_v1.py": "edd28b8cdf445215d1338be4e44900dffe622a722e7ff9cfa9eea9b17feee6c9",
+    "scripts/bomberman/probe_native_source_throw_v1.py": "0c2d148cda25bf2ea3f5c02d5afb538df5a832e0022b046727167dae34953fa3",
+    "scripts/bomberman/probe_native_bomb_contact_v5.py": "f273d82dc88157deaff028d2ed5bec04f7e69183ec0e8c8af19c368a9968b5f6",
+    "scripts/bomberman/probe_native_suit_materials_v9.py": "838e20c7e83c4f199da81e53c7abe3e61754d98e176ec2d201f1deba67511f00",
+    "scripts/bomberman/native_double_cpu_v1.py": "08c2106f7f2bce607781dbbbad6f7739edee657425d3606ef91f34cebc2e0c36",
+    "scripts/bomberman/native_interrupt_cpu_v1.py": "a8bc50b2c2fdd7955dd03b25c3449d80e39b630349d33910f798c51f9bd5ce02",
+    "tests/blitz_mips.py": "dc3c64517512aa2cec55a146494d5b563a5da310bc4275c84c8df9a6ba0316c2",
+    "tests/test_css_preview_runtime.py": "89274880e0135bf2538805c70aed13be719b81d5785b8459fc1567c314e06ba2"
+  },
+  "position_only_prototype": "artifacts/bomberman/owned-grab-step58-hold-frame-host-study-20261208-v1/hold-frame-study.json",
+  "scope": [
+    "Current compiled A5F0->EDA0C and actual TopN+30 output ABI",
+    "46 actual baseline C9 inputs through untrapped compiled EDA0C/native math",
+    "15 postGC comparisons; inherited DK/Kirby172 t18 reset remains separate from physics output; mirror package hook remains actual",
+    "15 already-saved donor matrices native-implied Euler outputs only, no rotation applied to geometry",
+    "No source save, actor replay, new geometric prototype or adoption"
+  ]
+}
