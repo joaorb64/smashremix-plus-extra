@@ -1,3 +1,9 @@
+## Bomberman actual paired-gap review checkpoint
+
+- Named V1/V2 pair-render fixture negatives remain preserved. ActualV3 passes55.6s with21 plates/3 boards, two distinct native models and a proved unused DK descriptor. Root and worker independently review all3 boards plus active keys; source/native inputs stay exact.
+- Projected glove/forearm overlap does not establish touch. Cached source/triangle math measures76.1299 world-unit centroid distance and a conservative45.2334 full-quad surface separation. These are derived CPU geometry, not GPU or solid-volume acceptance.
+- A bounded private source58 step/Grab/Pull preview may be prepared, preserving all56 historical Actions, R30, push72 and TopN. Actual lifted/planted foot timing and helmet/glove/DK clearance must be reviewed before choosing the acting. No source58 scene, packet, native capture or adoption is credited yet.
+
 ## Expanded bonus-roster test correction
 
 - Fresh EXTRA29 append/assembly and offline boot audit pass. All native full Story/preview File sweeps pass through the matching126-record roster. The first72-check receipt retains eight subcase failures in one bonus-scroll test before its cycling assertions: the old expected33 entries is now34.

@@ -2099,3 +2099,10 @@ scripts/bomberman/audit_owned_grab46_rejections_v1.py -text
 # Exact compiled-roster coverage for the Bomberman-expanded full test roster.
 tests/test_css_preview_runtime.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 tests/test_tagteam_match_pool_runtime.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Bomberman actual paired DK diagnostic and bounded source-step math.
+scripts/bomberman/analyze_owned_grab30_step_feasibility_v1.py -text
+scripts/bomberman/analyze_owned_grab46_visible_surface_v1.py -text
+scripts/bomberman/render_owned_grab46_DK_pair_v1.py -text
+scripts/bomberman/render_owned_grab46_DK_pair_v2.py -text
+scripts/bomberman/render_owned_grab46_DK_pair_v3.py -text
