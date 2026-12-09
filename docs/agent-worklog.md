@@ -1,3 +1,15 @@
+# 2026-12-09: User Training crash takes priority over character queue
+
+User reports immediate ML ALLOC OVERFLOW65537 in current29 test ROM6b1c6e14.
+Exact native reproduction identifies2080B particle-bank allocation inside the
+485104B permanent File heap; next6992B allocation overflows by0x820. Old ROM
+fails all5 normal CSS cases; all5 TagTeam isolation controls pass. Fix routes
+banks to scene heap in every mode and clears stale File override on reset.
+Real-particle fixture/tests added; fresh75-control build/native Training
+qualification pending. Character diagnostics finished; both workers hit usage
+limit. Sole shared-runtime ownership handed off by hardening chat; preserve
+Project64 and saves. See docs/training-slot0-stability-20261209.md.
+
 # 2026-12-09: Bomberman explicit hip endpoint checkpoint
 
 Hip-transfer196b9f39 completes70.2s; mirror1/3 supported. DK hip is reachable

@@ -45,7 +45,7 @@ def compiled_fighter_count(labels):
 
 
 class NativePreviewFiles:
-    def __init__(self,rom,labels,screen=0x10):
+    def __init__(self,rom,labels,screen=0x10,*,real_particles=False,status_count=128,force_count=128):
         self.rom,self.labels=rom,labels
         q=self.cpu=Mips(rom)
         q.map(0x80000000,bytes(0x800000))
@@ -93,12 +93,21 @@ class NativePreviewFiles:
             store(cpu.r[5],data)
         q.traps[0x80002CA0]=dma
         q.traps[0x80003690]=compressed
-        # Particle-bank registration is outside the File/model lifetime proof.
-        q.traps[0x801159F8]=lambda cpu:cpu.r.__setitem__(2,0)
-        q.traps[0x801159B0]=lambda cpu:cpu.r.__setitem__(2,0)
+        if real_particles:
+            # Actual ovl0 particle relocation and ovl2 bank registration. The
+            # broad FTData mapping above contains ROM bytes at these BSS
+            # addresses; initialize them as efParticleInitAll does, not as code.
+            q.map(0x800C7840,rom.data[0x800C7840-0x80084620:0x800D62E0-0x80084620])
+            q.map(0x800D6FE0,rom.data[0x800D6FE0-0x80084800:0x80116000-0x80084800])
+            q.map(0x80131A10,bytes(0x30))
+        else:
+            # Explicitly outside the older File-only proof. Tests of scene
+            # allocations must use real_particles=True instead.
+            q.traps[0x801159F8]=lambda cpu:cpu.r.__setitem__(2,0)
+            q.traps[0x801159B0]=lambda cpu:cpu.r.__setitem__(2,0)
         q.traps[0x80009968]=lambda cpu:cpu.r.__setitem__(2,0x803B8000)
         setup=0x803A0000
-        for i,value in enumerate([self.table_start,self.table_count,0,0,0x803A1000,128,0x803A2000,128]):q.write(setup+i*4,value)
+        for i,value in enumerate([self.table_start,self.table_count,0,0,0x803A1000,status_count,0x803A2000,force_count]):q.write(setup+i*4,value)
         q.run(0x800CDF78,a0=setup,limit=20000)
         assert q.read(0x800D62F8)==0
 

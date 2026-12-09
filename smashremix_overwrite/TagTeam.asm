@@ -1768,7 +1768,10 @@ scope TagTeam {
     }
 
     // @ Description
-    // Prevents particle bank stuff getting loaded inside custom heaps
+    // Particle banks belong to the scene, not a recyclable fighter/File heap.
+    // This applies to CSS previews as well as Tag Team. The fixed preview
+    // budgets reserve File blocks only; any bank allocation there overruns
+    // the permanent Kirby/J Kirby heap and leaves banks dangling on recycling.
     scope load_particle_bank_stuff_in_normal_heap: {
         OS.patch_start(0x9126C, 0x80115A6C)
         jal     load_particle_bank_stuff_in_normal_heap._before_malloc
@@ -1781,10 +1784,7 @@ scope TagTeam {
         OS.patch_end()
 
         _before_malloc:
-        OS.read_word(VsRemixMenu.vs_mode_flag, t0) // t0 = vs_mode_flag
-        lli     t1, VsRemixMenu.mode.TAG_TEAM
-        bne     t0, t1, _end_before         // if not Tag Team, skip
-        li      t0, CharacterSelect.dynamic_css.alt_heap_pointer // yes, delay slot
+        li      t0, CharacterSelect.dynamic_css.alt_heap_pointer
         lw      t1, 0x0000(t0)              // t1 = alt heap pointer
         sw      t1, 0x0010(sp)              // save alt heap pointer value in free stack space
         sw      r0, 0x0000(t0)              // clear alt heap pointer temporarily
@@ -1794,10 +1794,7 @@ scope TagTeam {
         subu    a0, t7, t8                  // original line 2
 
         _after_malloc:
-        OS.read_word(VsRemixMenu.vs_mode_flag, t0) // t0 = vs_mode_flag
-        lli     t1, VsRemixMenu.mode.TAG_TEAM
-        bne     t0, t1, _end_after          // if not Tag Team, skip
-        lw      t1, 0x0010(sp)              // t1 = alt heap pointer
+        lw      t1, 0x0010(sp)              // paired save, including a null alternate heap
         li      t0, CharacterSelect.dynamic_css.alt_heap_pointer
         sw      t1, 0x0000(t0)              // restore alt heap pointer
 

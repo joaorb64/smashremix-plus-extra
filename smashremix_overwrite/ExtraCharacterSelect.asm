@@ -802,6 +802,9 @@ scope reset_preview_cache_: {
     sw      r0, 0(t0)
     li      t0, alt_malloc_size
     sw      r0, 0(t0)
+    // A match-only File-cache policy must not survive an arena/scene reset.
+    li      t0, TagTeam.load_all_files_.always_load
+    sw      r0, 0(t0)
     li      t0, dynamic_css.slot_used_by_port
     addiu   t1, r0, -1
     sw      t1, 0(t0)
