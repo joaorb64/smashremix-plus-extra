@@ -1,3 +1,7 @@
+## Zangief fixed anatomical knee family also negative
+
+- Actual56.1s/87poses completes with zero solver/chart rejects and unchanged current43/source38. All3 clips still fail floor despite exact foot-bone control, so next actual textured boot/sole ownership witness precedes a geometry-derived support rule. Floor/reach/codec bounds retained; no new source. See docs/zangief-drive38-shin-clearance-20261206.md.
+
 ## Bomberman low bilateral brace rejected; source acting next
 
 - Actual36.1s analytic V2 completes15 carriers/598 protections and rejects only the declared low brace. Exact wrist-child13 and symmetric source-group checks correct the preserved V1 fixture errors. Next one raised-hand/back-brace editable source study, then real previews before contact/export. Canonical280 and6b1c6e14 user ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.

@@ -68,3 +68,19 @@ no floor, geometry or numeric tolerance is relaxed. No scene/Action/packet is
 saved. All9 earlier reduced-drop recipes remain negative. Next is one fixed
 anatomical knee-plane family with the existing pelvis, feet, dip and bounds,
 followed by real source/packed movie review if feasible.
+
+The single anatomical knee-plane rule completes87 poses in56.1s but remains
+negative for all three clips. There are no solver rejections or angle-chart
+wraps. Source/roundedVTX minima are Dash-12.57/-12.85, Run-15.43/-15.72 and
+Brake-12.15/-12.43. Foot-matrix error stays below3.58e-7; other local transforms
+remain exact. Preserving those bones therefore does not constrain the actual
+lowest support surface. No Action/scene/packet is saved. Receipt
+f5f88b1df0f6b94b8b5f46184d9e3f66cea841d43fdc3a32c53a7ef56007d30f
+is under drive38-anatomical-knee-preparation-20261209-v1/study-v1.
+
+Next is a textured/ownership surface witness of real boot geometry at Idle0,
+Run5 and Run15. A future source support rule may deliberately change ankle/foot
+pose after true sole landmarks are established. The old feet-exact condition
+was a study restriction, not a permanent requirement to retain incorrect
+support; floor/reach/codec bounds remain protected. No further dip/pole grid
+or arbitrary sole IDs are selected.
