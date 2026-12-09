@@ -1,0 +1,11 @@
+# Current29 checked test ROM
+
+The requested ROM includes 29 extras: Bomberman joins the prior 28. Its distinct output is `artifacts/full-roster-test-8c8cd489/EXTRA29-TEST-8C8CD489-SRAM96.z64`, SHA256 `3266c9a91f518134c0a9f26a2ce46c0d23a0d9f2fed2158dcd7b3e45000b16a1`; 84,087,868 bytes, CRC459261E0/9FE4D2ED. Matching symbols SHA is `639299f2bf9c278d85edb617904a720251d0db23b605be3efb02f6e052139342`.
+
+Append, assembly and boot integrity/DMA checks pass. All 72 source/compiled controls pass with zero failures or skips in 191.555 seconds. The 126-record inventory has 124 concrete Story kinds and 125 renderable preview kinds; the complete matching native File sweeps cover those domains. Mixed-player dispatch, physical-port ownership, Tag Team and all 16 banked-save block controls pass. The compiled File table contains 8,351 entries. All 5,451 tracked character/stage inputs and shared runtime/generator sources remain exact. Both canonical InputDelay files remain exact.
+
+The original 512.7-second build and first failure log are retained: eight subcases stopped on an old 33-entry bonus-roster assertion before cycling. The fixture now compares the actual table extent with both compiled wrap immediates and derives the last fighter from its matching struct. A fresh 213.1-second qualification runs the complete 72 against the same captured ROM and symbols. Its static content reader uses the matching full-ROM DMA segment. Bomberman's 199 and Sub-Zero's 61 compiled animations match installed source bytes; both processed Main/model pairs are exact. These are additional static checks, separate from actor/GPU execution.
+
+Shared runtime/generator inputs match the qualified r3 stability source. This build contains installed Bomberman owned280/source56/R30 and Sub-Zero low-ready102. The private R46 trial and unqualified Sub-Zero65 motion are excluded. Known Bomberman/DK normal-radius reach and reported ninja runtime head/lower-leg appearance remain open. Hardware gameplay acceptance is pending.
+
+On EverDrive-64 PRO, select SRAM96 and Start Game/STD. The distinct filename and SHA receipt identify this candidate. Existing ROMs, saves and emulator sessions were preserved; no actual save was opened or migrated. The queue continues with two rolling workers and one serial heavy lease.

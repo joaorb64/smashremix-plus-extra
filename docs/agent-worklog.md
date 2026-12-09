@@ -1,3 +1,9 @@
+## Current29 checked user ROM delivered checkpoint
+
+- Fresh current29-extra banked96 test ROM is captured at artifacts/full-roster-test-8c8cd489/EXTRA29-TEST-8C8CD489-SRAM96.z64; SHA3266c9a91f518134c0a9f26a2ce46c0d23a0d9f2fed2158dcd7b3e45000b16a1. Boot/CRC/DMA and all72 checks pass, zero skips. The126-record inventory and8351-entry File table are identified; native sweeps cover124 Story kinds/125 previews, and5451 tracked inputs stay exact.
+- Actual compiled Bomberman199/Sub-Zero61 animation resources and processed Main/model pairs match installed sources. PrivateR46/SubZero65 are excluded. The earlier eight stale bonus-roster fixture subcases and their failure log are preserved; fresh qualification uses the same ROM/symbols.
+- EverDrive-64 PRO uses SRAM96 +Start Game/STD. No old saves or emulator sessions were touched. Known Bomberman/DK reach and ninja native appearance remain open; no hardware gameplay acceptance is claimed. Both workers continue private source/native preparation and the next free heavy slot resumes SubZero closed104 exports.
+
 ## Bomberman actual paired-gap review checkpoint
 
 - Named V1/V2 pair-render fixture negatives remain preserved. ActualV3 passes55.6s with21 plates/3 boards, two distinct native models and a proved unused DK descriptor. Root and worker independently review all3 boards plus active keys; source/native inputs stay exact.
