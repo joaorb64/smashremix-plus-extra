@@ -21,6 +21,10 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run(args):
+    from scripts.rodman.crouch33_public_pipeline_v1 import preflight as c33_preflight
+    if c33_preflight(args, PACKAGE) is not None:
+        from scripts.rodman.crouch33_public_pipeline_v1 import run as c33_run
+        return c33_run(args, PACKAGE)
     if getattr(args,'tilt_install_staged',None)is not None or(PACKAGE/'tilt-source.json').is_file():
         from scripts.rodman.tilt_pipeline import run as tilt_run
         return tilt_run(args)

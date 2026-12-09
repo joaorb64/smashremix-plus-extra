@@ -1,3 +1,7 @@
+## Rodman guarded source33 export route checkpoint
+
+- New early route preserves legacy63 AST and passes12 host refusal cases with zero writes; public75 export remains gated by actual full1690/root pins and the shared lease. Four direct public helpers plus bounded probe saved; canonical63 and current6b1c6e14 ROM unchanged. See docs/rodman-source33-native20-20261208.md.
+
 ## SubZero contour attribution closes without a supported source edit
 
 - Actual stock EC/14C and selected Sub104 share all25 bind transforms, movement/size and contour IDs24/19/probe176.270996; File235 contour events match. Child.child and0.924472 probe ratio are intended, not index/length bugs. Host-only stock-shoe transport28 frames extends lower under the same Sub matrices; it does not execute stock. Source/config remains unchanged; optional stock-write plan is not a104 gate. Worker slot rolls to Rodman source33 completion review. See docs/subzero-native-Man-movement-20261208.md.

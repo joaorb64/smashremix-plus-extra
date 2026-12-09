@@ -93,3 +93,18 @@ full run must consume this actual smoke plus identical source/helper/readset
 before public pins can be set. New compiled23 Files/75 package, animation
 heap, boot, appearance and gameplay remain open. Short Bomberman/SubZero
 source jobs take the next shared-resource windows before that long run.
+
+## Guarded normal export route prepared
+
+The source33 public75 route now precedes historical pipeline branches. Twelve
+host-only cases pass in2.1s with zero write attempts: installed63 keeps its
+legacy route, while raw/private33, pending pins and incompatible overrides
+stop before any legacy route. Removing the new dispatch reproduces the old
+module AST exactly. Valid future public input also requires the existing heavy
+lease before envelope decoding. These checks do not set native/review pins.
+
+The route exports only to a fresh artifact stage and checks all75 source paths,
+23 resource roles and20 owned clips. Full1690, independent review, public75
+repeat and compiled23-File/heap qualification remain required. Canonical63 and
+the delivered full29 ROM are unchanged. Evidence is under
+artifacts/rodman/c33-public-dispatch-preparation-20261209-v1.

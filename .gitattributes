@@ -2203,3 +2203,10 @@ scripts/bomberman/study_owned_grab_step58_native_hold_frame_v2.py -text whitespa
 
 # Frozen bounded SubZero/stock contour attribution; host transport is not stock execution.
 scripts/subzero/audit_slope_contact_attribution_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Rodman C33 public guards/export route and host refusal evidence.
+scripts/rodman/crouch33_public_contract_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/crouch33_public_pipeline_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/export_crouch33_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/stage_crouch33_public_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/rodman/check_crouch33_public_preflight_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
