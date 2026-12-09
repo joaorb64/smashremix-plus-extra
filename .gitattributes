@@ -2224,3 +2224,6 @@ scripts/rodman/check_crouch33_public_adapter_refusals_v1.py -text whitespace=bla
 
 # Frozen original small-captor paired CPU reference renderer.
 scripts/bomberman/render_stock_kirby_grab_reference_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen Zangief saved-source/packed vertex-cloud witness.
+scripts/zangief/render_saved_drive38_floor_witness_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

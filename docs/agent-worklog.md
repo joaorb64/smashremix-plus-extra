@@ -1,3 +1,7 @@
+## Zangief saved floor witnesses reviewed
+
+- Actual4.1s/8-pose/10-image saved-source/packed point-cloud check passes with0 transforms; both reviewers confirm source-first shin-owned penetration. V1 TOTAL bit-equality refusal is preserved; V2 pins both existing values, no tolerance changes. One anatomical knee-plane feasibility family is next; current43/source38 unchanged. See docs/zangief-drive38-shin-clearance-20261206.md.
+
 ## Bomberman stock grip geometry reviewed
 
 - Actual stock Kirby/DK21-plate paired preview passes27.3s; both reviews see distinct bodies and localized arm contact. Hero close/lateral pivot is a major visual difference. Next one reachable bilateral pose/centred source frame; no source adoption. See docs/bomberman-step58-native-contact-hold-20261208.md.

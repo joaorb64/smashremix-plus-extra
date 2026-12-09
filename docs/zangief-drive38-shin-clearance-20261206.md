@@ -50,3 +50,21 @@ native, install or gameplay claim follows.
 Root's exact300-second sole-helper command is in
 `artifacts/zangief/drive38-shin-clearance-preparation-v1/readiness.json`.
 Expected work is roughly60–180 seconds; no worker Blender/native/export job ran.
+
+## Saved8 source/packed floor witness
+
+A4.1s read-only point-cloud witness reproduces all8 minima/owner identities
+from the preserved12279-vertex clouds, with no new coordinates or repeated
+Size transform. Both full boards and enlargedDash14.5/Run5 are independently
+reviewed. The source already penetrates the floor (approximately-5.27 through
+-15.06 world), with a small additional packed difference. A codec-only repair
+is unsupported. Colored groups identify rigid bone ownership, not literal
+sole anatomy or opaque triangle visibility. Receipt85fdeaab1d615d50a1ef18af6720bff938462cc582d661b0068afc88772c4dc8
+is under drive38-eight-floor-witness-20261209-v2.
+
+V1 stops0.6s because independently recomputed TOTAL values differ by up to
+4.88498e-15 from the prefix. V2 pins and records both literal values separately;
+no floor, geometry or numeric tolerance is relaxed. No scene/Action/packet is
+saved. All9 earlier reduced-drop recipes remain negative. Next is one fixed
+anatomical knee-plane family with the existing pelvis, feet, dip and bounds,
+followed by real source/packed movie review if feasible.
