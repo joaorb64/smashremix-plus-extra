@@ -24,7 +24,7 @@ from smashremix_extra.file_appender import append_file, get_pointer, update_poin
 from smashremix_extra.rom_util import get_attrib_offset
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.character.hurtbox import Hurtbox
-from smashremix_extra.character import hud_icons, series_logo
+from smashremix_extra.character import hud_icons, series_logo, sprites
 from smashremix_extra.character.file_offsets import generate_character_file_offsets
 from smashremix_extra.smashremix.kirbyshared import kirby_shared, KirbyJumpConfig
 from smashremix_extra.character.kirby_hat import kirby_hats
@@ -2437,6 +2437,9 @@ class CharacterProcessor:
             filename_to_id,
         )
 
+        # sprites/*.png -> sprites.asm (<Char>.sprites.<name>.sprite)
+        has_sprites = sprites.build(original_path, output_path)
+
         with open(f"{output_path}/main.asm", 'w', encoding="utf-8") as main_compiled_file:
             appended_movesets = False
 
@@ -2461,6 +2464,8 @@ class CharacterProcessor:
                         main_compiled_file.write(
                             f'\tinsert kirby_{moveset_file},"kirby_hat/moveset/{moveset_file}.bin"\n')
                     main_compiled_file.write("\n")
+                    if has_sprites:
+                        main_compiled_file.write('\tinclude "./sprites.asm"\n\n')
 
                     if len(config.get('sounds', {})) > 0:
                         main_compiled_file.write(

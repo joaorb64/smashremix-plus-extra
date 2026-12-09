@@ -70,6 +70,23 @@ A GFX is a burst of particles built from PNG frames. Each folder
 [gfx_guide.md](gfx_guide.md) for the full schema (frames, velocity, size,
 color/env-color/alpha, gravity/friction, randomization, velocity tweaks, flags)
 and how color + transparency work.
+
+# SPRITES (2D images for code)
+Each `sprites/<name>.png` in the character folder becomes a libultra Sprite in the character's
+code: `<Char>.sprites.<name>.sprite` (plus `.WIDTH` / `.HEIGHT`), RGBA5551 (alpha >= 128 is opaque),
+ready for `lbCommonMakeSObjForGObj` (0x800CCFDC) on a GObj drawn with `lbCommonDrawSObjAttr`
+(0x800CCF00), e.g. a HUD element on display link 23. `<name>` must be a valid asm identifier.
+
+# CHARACTER HOOKS
+Besides the move tables (`ground_nsp`, ...), per-character routines can be set with
+`Character.table_patch_start(<table>, Character.id.<CHAR>, 0x4)` / `dw routine` / `OS.patch_end()`:
+- `on_action_changed`: a0 = character struct, a1 = new action, a2 = previous action.
+- `on_create`: when the fighter object is created (battle start, fighters made mid-battle, and
+  menu fighters - check the player kind at fp+0x20: 3 = Demo); a0 = fighter object, a1 = character
+  struct, a2 = FTDesc it was made from. Not on respawns (`initial_script` runs on spawn and
+  respawn). A routine may make more fighters (e.g. a partner fighter); those run `on_create`
+  too, so guard against recursion.
+
 # SERIES LOGO
 One logo mesh makes the 3D logo of the results / data screens, the CSS logo
 (series_logo.png) and the HUD emblem (hud.png). Put in the character folder one of:

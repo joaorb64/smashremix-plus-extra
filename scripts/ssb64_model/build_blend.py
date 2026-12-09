@@ -778,6 +778,8 @@ if KH_INFO:
 # fighters: the 1P mode VS screen's cameras, in a collection that's off until enabled
 # (n64_panel make_vs_screen / _sync_vs_screen)
 if man.get('vs_1p') and bpy.data.collections.get('Costume 0') is not None:
+    if (man['vs_1p'].get('decal') or {}).get('image'):
+        man['vs_1p']['decal']['path'] = os.path.join(DIR, man['vs_1p']['decal']['image'])
     PANEL.make_vs_screen(scene, man['vs_1p'])
 
 # the N64 Model panel (dropdowns / color pickers for the n64_* properties), registered

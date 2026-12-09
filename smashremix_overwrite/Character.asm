@@ -3057,6 +3057,57 @@ scope Character {
     }
 
     // @ Description
+    // Runs a function when a fighter object is created (ftManagerMakeFighter): every fighter of a
+    // battle / 1P stage, fighters made mid-battle (Tag Team, 1P teams), and menu fighters (CSS,
+    // results, VS intro...: player kind 3 = Demo, fp+0x20). Not on respawns (see initial_script).
+    // The fighter is fully set up (initial script run, entry / wait status set). A routine may make
+    // more fighters (ftManagerMakeFighter, 0x800D7F3C, e.g. from a copy of the FTDesc): those run
+    // on_create too, so guard against recursion.
+    // Arguments:
+    // - a0 = fighter object
+    // - a1 = character struct
+    // - a2 = FTDesc the fighter was made from (owned by the caller: changes affect later uses)
+    scope on_create {
+        OS.align(4)
+        table:
+        constant TABLE_ORIGIN(origin())
+        fill (Character.NUM_CHARACTERS * 0x4)
+        OS.align(4)
+
+        // ftManagerMakeFighter's last two instructions, before s6 (= the FTDesc) is restored:
+        // lw s6, 0x48(sp) / jr ra / addiu sp, sp, 0x68
+        OS.patch_start(0x53FC0, 0x800D87C0)
+        j       hook_
+        nop
+        OS.patch_end()
+
+        scope hook_: {
+            or      a2, s6, r0              // a2 = FTDesc
+            lw      s6, 0x0048(sp)          // original epilogue
+            addiu   sp, sp, 0x0068          // ~
+
+            addiu   sp, sp, -0x0020
+            sw      ra, 0x0014(sp)
+            sw      v0, 0x0018(sp)
+            lw      a1, 0x0084(v0)          // a1 = character struct
+            lw      t0, 0x0008(a1)          // t0 = character id
+            li      t1, table
+            sll     t0, t0, 2
+            addu    t1, t1, t0
+            lw      t1, 0x0000(t1)          // t1 = routine for this character
+            beqz    t1, _end
+            nop
+            jalr    t1
+            or      a0, v0, r0              // a0 = fighter object
+            _end:
+            lw      ra, 0x0014(sp)
+            lw      v0, 0x0018(sp)          // return value: the fighter object
+            jr      ra
+            addiu   sp, sp, 0x0020
+        }
+    }
+
+    // @ Description
     // Jump table for applying a custom action to a grabbed opponent instead of CapturePulled
     scope custom_capture_action {
         OS.align(4)

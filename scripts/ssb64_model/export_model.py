@@ -1259,7 +1259,13 @@ def main(argv=None):
     ex.manifest['hurtboxes'] = GD.hurtboxes(f, {} if a.rom else cfg)     # (Blender: 'Hurtboxes')
     ex.manifest['ecb'] = GD.fighter_ecb(f.main, f.attr, {} if a.rom else cfg)    # (Blender: 'ECB')
     try:
-        ex.manifest['vs_1p'] = vs1p_info(cfg, a, None if (a.main or a.char) else char_dir)
+        vs = vs1p_info(cfg, a, None if (a.main or a.char) else char_dir)
+        if vs is not None:
+            im, x, y = vs.pop('decal')
+            os.makedirs(os.path.join(out_dir, 'textures'), exist_ok=True)
+            im.save(os.path.join(out_dir, 'textures', 'vs_decal.png'))
+            vs['decal'] = dict(image='textures/vs_decal.png', x=x, y=y, w=im.width, h=im.height)
+        ex.manifest['vs_1p'] = vs
     except (OSError, IndexError, ValueError, struct.error) as e:
         print(f'  note: no 1P VS screen cameras ({e})')
     ex.run()
@@ -1516,6 +1522,7 @@ def vs1p_info(cfg, a, char_dir):
     desc = ram(VS1P_FIGHTER_DESCS + 28 * 6 * k, '>7f')          # (cobj_id 0: no allies)
     player.update(eye=list(desc[0:3]), at=list(desc[3:6]))
     cpu = {'Remix 1P': anim(remix_cam)}
+    decal = vs1p_decal(data)
     for s, stage in enumerate(VS1P_STAGES):
         off = ram(VS1P_STAGE_ANIMS + 4 * s, '>I')[0]
         if stage is None or not off:
@@ -1525,7 +1532,36 @@ def vs1p_info(cfg, a, char_dir):
             desc = ram(VS1P_STAGE_DESCS + 28 * s, '>7f')
             cam.update(eye=list(desc[0:3]), at=list(desc[3:6]))
         cpu[stage] = cam
-    return dict(fighter=name, player=player, cpu=cpu)
+    return dict(fighter=name, player=player, cpu=cpu, decal=decal)
+
+
+VS1P_DECAL = 0x1F10, 135, 104          # file 0xB: the 'VS' Sprite (sc1PIntroMakeVSDecal) + its screen position
+
+
+def vs1p_decal(data):
+    """The VS screen's 'VS' decal: (PIL image, x, y). An RGBA32 Sprite in bitmap strips (rows past
+    the first in each 2-row pair have their 8-byte halves of each 16 bytes swapped, the TMEM layout)."""
+    o, x, y = VS1P_DECAL
+    w, h = struct.unpack_from('>hh', data, o + 4)
+    nb = struct.unpack_from('>h', data, o + 0x28)[0]
+    if data[o + 0x30] != 0 or data[o + 0x31] != 3:
+        raise ValueError('VS decal: not an RGBA32 sprite')
+    bm = struct.unpack_from('>H', data, o + 0x36)[0] * 4
+    im = Image.new('RGBA', (w, h))
+    y0 = 0
+    for i in range(nb):
+        b = bm + 0x10 * i
+        w_img = struct.unpack_from('>h', data, b + 2)[0]
+        bh = struct.unpack_from('>h', data, b + 0xC)[0]
+        buf = struct.unpack_from('>H', data, b + 0xA)[0] * 4
+        for r in range(min(bh, h - y0)):
+            row = bytearray(data[buf + r * w_img * 4:buf + (r + 1) * w_img * 4])
+            if r % 2:
+                for k in range(0, len(row) - 15, 16):
+                    row[k:k + 16] = row[k + 8:k + 16] + row[k:k + 8]
+            im.paste(Image.frombytes('RGBA', (w, 1), bytes(row[:w * 4])), (0, y0 + r))
+        y0 += bh
+    return im, x, y
 
 
 def source_info(kind, folder, a, name=None):

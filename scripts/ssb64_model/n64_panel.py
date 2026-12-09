@@ -3175,6 +3175,43 @@ def _vs_hud_material(name, rgb=(0, 0, 0)):
     return m
 
 
+def _vs_decal_material(path):
+    """The 'VS' decal (export: textures/vs_decal.png): its colors where its alpha is."""
+    name = 'VS HUD decal'
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m['n64_helper'] = True
+    try:
+        m.use_nodes = True
+    except (AttributeError, TypeError):
+        pass
+    for attr, v in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND')):
+        try:
+            setattr(m, attr, v)
+        except (AttributeError, TypeError):
+            pass
+    img = bpy.data.images.get('VS HUD decal')
+    if img is None:
+        img = bpy.data.images.load(path)
+        img.name = 'VS HUD decal'
+        img.pack()                                 # (in the .blend: it moves with it)
+    img.alpha_mode = 'CHANNEL_PACKED'
+    img.colorspace_settings.name = 'sRGB'
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image, tex.interpolation = img, 'Closest'
+    em = nt.nodes.new('ShaderNodeEmission')
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(tex.outputs['Color'], em.inputs['Color'])
+    nt.links.new(tex.outputs['Alpha'], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    return m
+
+
 def _vs_hud_fit(cam, view, fovy):
     """The camera's HUD quads re-fitted to its field of view (they're sized by it)."""
     import math
@@ -3211,6 +3248,15 @@ def make_vs_screen(scene, info):
                                       _vs_hud_material(f'VS HUD {name}', rgb)))
         for name, x, y, w, h in VS_BORDER:
             quads.append(_vs_hud_quad(cam, f'VS HUD {view} {name}', x, y, w, h, fovy, black))
+        d = info.get('decal')
+        if d and d.get('path') and os.path.exists(d['path']):
+            # the 'VS' between the two (both cameras draw over the same screen)
+            ob = _vs_hud_quad(cam, f'VS HUD {view} decal', d['x'], d['y'], d['w'], d['h'], fovy,
+                              _vs_decal_material(d['path']))
+            uv = ob.data.uv_layers.get('UVMap') or ob.data.uv_layers.new(name='UVMap')
+            for li, co in zip(range(4), ((0, 0), (1, 0), (1, 1), (0, 1))):
+                uv.data[li].uv = co
+            quads.append(ob)
         for ob in quads:
             ob['n64_vs_hud'] = view
             ob['n64_vs_fovy'] = float(fovy)
