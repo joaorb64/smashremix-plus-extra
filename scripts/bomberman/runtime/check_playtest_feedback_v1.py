@@ -13,7 +13,14 @@ B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
 # identified ED40 SRAM96 header. Preserve SSB's normal revision validation.
 from tests.test_css_preview_runtime import CssRom
 from tests.css_native_files import compiled_file_table
-B.CompiledRom=CssRom
+class FeedbackRom(CssRom):
+    def offset(self,address):
+        # Keep the original callback fixture's overlay/math mappings while
+        # deriving the custom-code DMA source from this exact ROM's Boot.
+        if 0x8013D930<=address<0x80190000:return address-0x800855C0
+        if 0x800C7A00<=address<0x800C7C98:return address-0x80084620
+        return super().offset(address)
+B.CompiledRom=FeedbackRom
 B.SSBtbl=SimpleNamespace(fromROM=lambda image:compiled_file_table(SimpleNamespace(data=bytes(image.rom))))
 
 class Feedback(B.BombermanRuntimeTests):

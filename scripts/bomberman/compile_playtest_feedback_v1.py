@@ -8,9 +8,13 @@ sys.path.insert(0,str(ROOT))
 from scripts.bomberman import playtest_feedback_v1 as P
 
 def main():
+    global P
     ap=argparse.ArgumentParser();ap.add_argument('--package',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True);a=ap.parse_args()
     assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1' and not a.output.exists()
+    manifest=json.loads((a.package/'source-manifest.json').read_bytes())
+    if manifest.get('playtest_feedback',{}).get('schema')=='bomberman-playtest-feedback-package-v2':
+        from scripts.bomberman import playtest_feedback_v2 as P
     checked=P.guard(a.package);before=P.files(ROOT/'extra_characters/Bomberman')
     delay=(ROOT/'src/InputDelay.asm').read_bytes()
     assert delay==(ROOT/'smashremix/src/InputDelay.asm').read_bytes()

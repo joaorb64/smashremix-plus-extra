@@ -23,6 +23,10 @@ def main():
     manifest=json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
     if 'playtest_feedback' in manifest:
         from scripts.bomberman import playtest_feedback_v1 as feedback
+        if manifest['playtest_feedback']['schema']=='bomberman-playtest-feedback-package-v2':
+            from scripts.bomberman import playtest_feedback_v2 as feedback
+        elif manifest['playtest_feedback']['schema']!='bomberman-playtest-feedback-package-v1':
+            raise ValueError('Unknown feedback package schema')
         parser=argparse.ArgumentParser(description='Matched Bomberman playtest feedback export',allow_abbrev=False)
         parser.add_argument('--source-package',type=Path,default=PACKAGE)
         parser.add_argument('--output',type=Path)

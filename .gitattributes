@@ -2309,3 +2309,8 @@ scripts/bomberman/probe_playtest_items_v1.py -text
 scripts/bomberman/render_playtest_bomb_v1.py -text
 scripts/bomberman/runtime/check_playtest_feedback_v1.py -text
 scripts/bomberman/runtime/verify_playtest_heap_v1.py -text
+scripts/bomberman/author_playtest_feedback_v2.py -text
+scripts/bomberman/playtest_runtime_v2.py -text
+scripts/bomberman/playtest_feedback_v2.py -text
+scripts/bomberman/extract_playtest_feedback_v2.py -text
+scripts/bomberman/probe_playtest_release_items_v2.py -text
