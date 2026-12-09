@@ -2200,3 +2200,6 @@ scripts/bomberman/grab_step58_hold_frame_plan_v1.json -text whitespace=blank-at-
 scripts/bomberman/audit_owned_grab_step58_native_frame_rotation_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/grab_step58_native_frame_rotation_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/study_owned_grab_step58_native_hold_frame_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen bounded SubZero/stock contour attribution; host transport is not stock execution.
+scripts/subzero/audit_slope_contact_attribution_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

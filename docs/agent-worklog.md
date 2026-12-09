@@ -1,3 +1,7 @@
+## SubZero contour attribution closes without a supported source edit
+
+- Actual stock EC/14C and selected Sub104 share all25 bind transforms, movement/size and contour IDs24/19/probe176.270996; File235 contour events match. Child.child and0.924472 probe ratio are intended, not index/length bugs. Host-only stock-shoe transport28 frames extends lower under the same Sub matrices; it does not execute stock. Source/config remains unchanged; optional stock-write plan is not a104 gate. Worker slot rolls to Rodman source33 completion review. See docs/subzero-native-Man-movement-20261208.md.
+
 ## Bomberman full-frame causality proved; donor hold remains rejected
 
 - All46 baseline C9 frames and native EDA0C outputs replay exactly;13 ordinary joins and2 later-reset joins are separated. Same donor rule tested both position-only69.2s and full native-implied consequences77.5s, each90plates/9boards with unchanged inputs. Independent reviews reject this particular grip rule, not all possible source frames; no source/adoption. Next: one small-native-captor Kirby reference before another pose/frame. Current280/6b1c6e14 ROM unchanged. See docs/bomberman-step58-native-contact-hold-20261208.md.
