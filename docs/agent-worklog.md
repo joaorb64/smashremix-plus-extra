@@ -1,3 +1,8 @@
+## SubZero genuine controller-earned native Dash startup passes
+
+- V6 smoke62.413s passes after real SC/scene/camera/stage/player/Man construction. Three native grounded Wait updates then raw-controllerX80 earns Dash15; real physics returns ground80 and slope motion. Native unlock API,15 matching callbacks,714 bounded allocations and225 exact body-AObj returns/FP roundtrip independently pass;44 stage AObjs remain. Source104/ROM unchanged. LocalV1-V5 negatives are fixture setup/ABI gaps, not game defects.
+- Same frozen V6 full two-facing Run2wraps/Brake/Wait8 job is active through shared lease; no foot-aesthetic/full8Mi/GPU/manual acceptance. See docs/subzero-native-Man-movement-20261208.md.
+
 ## Bomberman actual cross-size grasp/pivot baseline complete
 
 - Fresh V2 runs57.7s:45 plates/nine shared-camera boards, all15 actual DK/Kirby/mirror carriers exact. Direct native CapturePhysics operands are separated by innermost caller/SPdelta/prologue from the legitimate nested171-to172 hook; no partial-row union. Root15 board plates show overlap across all sizes; no source correction selected. Old source56 and current284 held local words match, with earlier tiny clearance dependent on unequal groundY. Next: full-frame grasp/pivot source design, old58 history preserved. See docs/bomberman-step58-native-contact-hold-20261208.md.

@@ -1,0 +1,591 @@
+"""Fresh native Man context for the bounded public104 movement diagnostic.
+
+This composes the existing private finite CPU/interrupt implementation and
+native GC/File observation. It calls no Bomberman package guard or task main,
+replaces no module globals, and supplies no FP, pose, collision or AObj bank.
+"""
+from pathlib import Path
+import hashlib
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT/'tests'), str(ROOT/'scripts/ssb64_model')]
+from SSB import VPK
+from tests.blitz_mips import STOP, signed
+from tests.css_native_files import compiled_fighter_count
+from scripts.bomberman.probe_native_bomb_contact_v5 import Cpu as FiniteBattleCpu
+from scripts.bomberman.runtime.verify_native_heap import relocation_size
+from scripts.subzero import ground_compact_native_demo_v2 as N
+from scripts.subzero.inspect_ground_movement_runway_v1 import LogicalFiles, stage_record
+
+CONTROLLER = 0x80045228
+STAGE = 1
+
+
+class ManRom(N.DemoRom):
+    def offset(self, address):
+        if 0x800A1980 <= address < 0x800A44D0:
+            return address-0x800612B0
+        if 0x80131B00 <= address < 0x8018CF80:
+            return address-0x800855C0
+        if 0x8018D0C0 <= address < 0x8018E480:
+            return address-0x80083110
+        return super().offset(address)
+
+
+class ManCpu(FiniteBattleCpu, N.DemoCpu):
+    initialization_context = 'subzero-ground-movement-fresh-US-native-Man-v6'
+
+    def __init__(self, rom):
+        self.host_guard_live = False
+        self.motion_binaries = {}
+        self.host_controller_writes = []
+        self.movement_close_returns = None
+        self.heap_selector_address = None
+        self.allocation_observation = None
+        super().__init__(rom)
+        # The inherited native fault recorder slices this history. The finite
+        # battle CPU's deque otherwise masks a first fault with a slice error.
+        self.calls = list(self.calls)
+
+    def read(self, address, size=4, instruction=False):
+        if (instruction and getattr(self, 'executing', False) and address == N.FILE_FORCE
+                and address != self.previous_fetch):
+            fid = self.r[4]
+            self.allowed_motion = (fid, self.motion_binaries[fid]) if fid in self.motion_binaries else None
+        result = super().read(address, size, instruction=instruction)
+        if (instruction and getattr(self,'executing',False) and address==0x80004980
+                and self.pending and self.pending[-1]['name']=='malloc'
+                and 'arena_header_before' not in self.pending[-1]):
+            self.pending[-1]['arena_header_before'] = self.arena_header()
+        return result
+
+    def arena_header(self):
+        alternate=self.read(self.heap_selector_address) if self.heap_selector_address is not None else None
+        arena=alternate if alternate else 0x800465E8
+        return dict(selector_address=self.heap_selector_address,alternate=alternate,arena=arena,
+            words=[self.read(arena+4*i) for i in range(4)])
+
+    def close_returns(self, pc):
+        first = len(self.events)
+        if (self.pending and self.pending[-1]['return_pc']==pc
+                and self.pending[-1]['stack']==self.r[29] and self.pending[-1]['name']=='malloc'):
+            row=self.pending[-1]
+            observation=dict(row,result=self.r[2],heap_after=self.read(N.HEAP_CURSOR),
+                arena_header_after=self.arena_header())
+            self.allocation_observation=observation
+            if row['args'][1]==0:
+                # Native syMallocSet explicitly branches around alignment for a2=0.
+                # Keep the literal zero ABI argument and validate the exact raw span.
+                words={0x80006CF4:0x10C00007,0x80006D14:0x8CE3000C,
+                       0x80006D1C:0x00651021,0x80006D48:0x00601025}
+                if any(self.read(at)!=word or self.rom.word(at)!=word for at,word in words.items()):
+                    raise ValueError('Native zero-alignment allocator branch differs')
+                before=row['heap_before'];after=observation['heap_after'];pointer=self.r[2];size=row['args'][0]
+                bh=row['arena_header_before'];ah=observation['arena_header_after']
+                if (bh['arena']!=0x800465E8 or ah['arena']!=0x800465E8 or bh['alternate'] or ah['alternate']
+                        or bh['words'][:3]!=[0x10000,0x8013C4C0,N.HEAP_END]
+                        or ah['words'][:3]!=bh['words'][:3] or bh['words'][3]!=before or ah['words'][3]!=after
+                        or not N.HEAP_BEGIN<=before<=after<=N.HEAP_END
+                        or pointer!=before or after!=before+size):
+                    raise ValueError('Native zero-alignment allocation escaped its exact physical arena/span')
+                row=self.pending.pop()
+                row.update(result=pointer,heap_after=after,AObj_active_after=self.read(N.AOBJ_ACTIVE),
+                    arena_header_after=ah,alignment_mode='native_zero_no_rounding')
+                self.malloc_rows.append(dict(row));self.events.append(row)
+        super().close_returns(pc)
+        for row in self.events[first:]:
+            if row['name'] == 'File_force' and row['args'][0] in self.motion_binaries:
+                fid, destination = row['args'][:2]
+                expected, _ = N.relocated_packet(self.motion_binaries[fid], destination)
+                if N.block(self, destination, len(expected)) != expected:
+                    raise ValueError('Native current motion differs from the entire compiled relocated packet')
+                row['entire_compiled_motion_relocation_exact'] = True
+
+    def write(self, address, value, size=4):
+        if self.host_guard_live and not getattr(self, 'executing', False) and 0x80000000 <= address < 0x80800000:
+            if not CONTROLLER <= address <= CONTROLLER+10-size:
+                raise ValueError('Host RDRAM write after Man construction is not controller input')
+            self.host_controller_writes.append(dict(address=address, size=size, value=value))
+        return super().write(address, value, size)
+
+    def run(self, *args, **kwargs):
+        result = super().run(*args, **kwargs)
+        if self.movement_close_returns is not None:
+            self.movement_close_returns(STOP)
+        return result
+
+
+class NativeFiles:
+    """Explicit typed injection of the established File I/O leaves only."""
+    def __init__(self, view):
+        self.view, self.rom, self.labels = view, ManRom(view.rom_path), view.labels
+        self.cpu = q = ManCpu(self.rom)
+        q.heap_selector_address = view.labels['CharacterSelect.dynamic_css.alt_heap_pointer']
+        rom, labels = self.rom, self.labels
+        self.table, self.table_start, self.table_count = view.table, view.table_position, view.table_count
+        self.fighter_count = compiled_fighter_count(labels)
+        q.map(0x80000000, bytes(0x800000))
+        q.map(0x80000400, rom.data[0x1000:0x81000])
+        for begin, end, delta in ((0x800CD620, 0x800CE050, 0x80084620), (0x800D6FE0, 0x800D78B4, 0x80084800)):
+            q.map(begin, rom.data[begin-delta:end-delta])
+        q.map(0x80116000, rom.block(0x80116000, 0x20000))
+        q.map(0x80400000, rom.block(0x80400000, labels['custom_heap']-0x80400000))
+        q.write(0x800A4AD0, 0x10, 1)
+        q.write(labels['VsRemixMenu.vs_mode_flag'], 0)
+        for fighter in range(self.fighter_count):
+            data = q.read(0x80116E10+fighter*4)
+            for field in (0x28, 0x2C, 0x30, 0x34, 0x3C, 0x40, 0x44, 0x48):
+                cell = q.read(data+field)
+                if cell:
+                    q.write(cell, 0)
+        for i, value in enumerate((0x10000, 0x8013C4C0, N.HEAP_END, N.HEAP_BEGIN)):
+            q.write(0x800465E8+4*i, value)
+        self.payloads, self.dma_reads, self.decompressions = {}, [], []
+        data_start = self.table_start+(self.table_count+1)*12
+        for index, entry in enumerate(self.table):
+            offset = struct.unpack_from('>I', rom.data, self.table_start+12*index)[0] & 0x7FFFFFFF
+            self.payloads[data_start+offset] = entry.data
+
+        def store(address, data):
+            if q.file_window is not None and N.HEAP_BEGIN <= address < N.HEAP_END:
+                begin, extent = q.file_window
+                if not begin <= address <= begin+extent-len(data):
+                    raise ValueError('Motion I/O exceeds the actual native animation allocation')
+            memory, offset = q.region(address, len(data)) or (None, None)
+            if memory is None:
+                raise ValueError('Native File I/O escapes mapped RAM')
+            memory[offset:offset+len(data)] = data
+
+        def dma(cpu):
+            offset, length = cpu.r[4] & 0x0FFFFFFF, cpu.r[6]
+            if offset+length > len(rom.data):
+                raise ValueError('DMA exceeds matching ROM')
+            self.dma_reads.append([offset, cpu.r[5], length])
+            store(cpu.r[5], rom.data[offset:offset+length])
+
+        def compressed(cpu):
+            offset = cpu.r[4] & 0x0FFFFFFF
+            payload = self.payloads[offset]
+            if payload[:4] != b'vpk0':
+                raise ValueError('Native VPK leaf selected a non-VPK payload')
+            raw = VPK.dec_file(payload)
+            if len(raw) != int.from_bytes(payload[4:8], 'big'):
+                raise ValueError('VPK output length differs')
+            self.decompressions.append([offset, cpu.r[5], len(raw)])
+            store(cpu.r[5], raw)
+
+        q.traps[0x80002CA0], q.traps[0x80003690] = dma, compressed
+        q.map(0x81000000, bytes(0x10000))
+        self.file_init()
+
+    def file_init(self):
+        for i, value in enumerate((self.table_start, self.table_count, 0, 0, 0x803A1000, 120, 0x803A2000, 7)):
+            self.cpu.write(0x81009000+4*i, value)
+        self.cpu.run(0x800CDF78, a0=0x81009000, limit=20000)
+        if self.cpu.read(0x800D62F8):
+            raise ValueError('Fresh File status unexpectedly populated')
+
+
+class ManContext:
+    def invoke(self, entry, a0=0, a1=0, a2=0, a3=0, limit=12000000):
+        q = self.q
+        if entry in q.traps or q.read(entry) != self.rom.word(entry):
+            raise ValueError('Required native entry is trapped or differs from ROM: '+hex(entry))
+        q.r[5:8] = [a1, a2, a3]
+        q.run(entry, a0=a0, limit=limit)
+        return q.r[2]
+
+    def block(self, address, size):
+        return N.block(self.q, address, size)
+
+    def __init__(self, view, facing):
+        self.q = None
+        try:
+            self.build(view, facing)
+        except BaseException as error:
+            if self.q is not None:
+                q = self.q
+                error.native_man_fault = dict(PC=q.pc, RA=q.r[31], SP=q.r[29], registers=list(q.r),
+                    pending=q.pending, last_native_calls=list(q.calls)[-16:],
+                    phases=getattr(self,'phases',[]), initialization=q.initialization_receipt,
+                    audio_service=getattr(self,'device_audio',[]),rumble_service=getattr(self,'device_rumble',[]),
+                    allocation_observation=q.allocation_observation,
+                    stage_observation=getattr(self,'stage_observation',None),
+                    native_control_boundary=getattr(self,'control_boundary',None),
+                    native_malloc_count=len(q.malloc_rows),
+                    zero_alignment_allocations=[r for r in q.malloc_rows if r['args'][1]==0])
+            raise
+
+    def build(self, view, facing):
+        if facing not in (-1, 1) or type(facing) is not int:
+            raise ValueError('Declared constructor facings are exactly -1/+1')
+        self.view, self.facing = view, facing
+        self.files = NativeFiles(view)
+        q = self.files.cpu
+        self.q, self.rom = q, self.files.rom
+        rom = self.rom
+        self.phases, self.device_audio, self.device_rumble = [], [], []
+        def rumble(cpu):
+            if cpu.r[4] not in range(4) or cpu.r[5] not in (0,1,2):
+                raise ValueError('Invalid outgoing rumble device command')
+            self.device_rumble.append(list(cpu.r[4:6]))
+        def audio(cpu):
+            self.device_audio.append(dict(FGM=cpu.r[4], caller=cpu.r[31]-8))
+            cpu.r[2] = 0
+        q.traps[0x800043C0], q.traps[0x800269C0] = rumble, audio
+        for begin, end, delta in ((0x800C7840, 0x800D62B0, 0x80084620), (0x800D6FE0, 0x80116000, 0x80084800),
+                (0x803903E0, 0x803929D0, 0x80288A20), (0x800A1980, 0x800A44D0, 0x800612B0),
+                (0x80131B00, 0x8018CF80, 0x800855C0), (0x8018D0C0, 0x8018E480, 0x80083110)):
+            q.map(begin, rom.data[begin-delta:end-delta])
+        for i in range(self.files.fighter_count):
+            data = q.read(0x80116E10+i*4)
+            primary, menu, count_at = q.read(data+0x6C), q.read(data+0x68), q.read(data+0x70)
+            if not 0 <= primary <= 512:
+                raise ValueError('Native inline primary count exceeds scan domain')
+            if 0x80390000 <= count_at < 0x80400000:
+                q.map(count_at, rom.block(count_at, 4))
+            count = q.read(count_at)
+            if not 0 <= count <= 512:
+                raise ValueError('Native indirect menu count exceeds scan domain')
+            if count and 0x80390000 <= menu < 0x80400000:
+                q.map(menu, rom.block(menu, count*12))
+
+        def zero(cpu):
+            address, length = cpu.r[4:6]
+            memory, offset = q.region(address, length) or (None, None)
+            if memory is None:
+                raise ValueError('Native bzero escapes declared RAM')
+            memory[offset:offset+length] = bytes(length)
+        q.traps[0x800315B0] = zero
+        q.traps.pop(0x80009968, None)
+        task = rom.offset(0x8018E3F4)
+        size = lambda off: struct.unpack_from('>I', rom.data, task+off)[0]
+        setup = [0,0,size(0x44),0,0,0,0,0,0,0,size(0x58),0,0,0,0,0,0,0,0,0,size(0x74),0,0,size(0x7C),0,0,size(0x84)]
+        for i, value in enumerate(setup):
+            q.write(0x81008000+4*i, value)
+        self.invoke(0x8000A6E0, 0x81008000)
+        if q.read(N.AOBJ_HEAD) or q.read(N.AOBJ_ACTIVE):
+            raise ValueError('Fresh native GC has preprovided AObj slots')
+        self.gc_setup = setup
+        cache, self.size_requests = {}, []
+        def get_size(cpu):
+            fid = cpu.r[4]
+            if not 0 <= fid < self.files.table_count:
+                raise ValueError('Native sizing requested an absent File')
+            if fid not in cache:
+                cache[fid] = relocation_size(self.files.table, fid)
+            self.size_requests.append([fid, cache[fid]])
+            cpu.r[2] = cache[fid]
+        q.traps[0x800CDBD0] = get_size
+        begin, end = view.labels['Character.SEGMENT_SIZE_TABLE'], view.labels['Character.SEGMENT_SIZE_TABLE_END']
+        q.sizing_window = begin, end
+        self.invoke(0x800D6FE0)
+        q.sizing_window = None
+        del q.traps[0x800CDBD0]
+        if set(q.sizing_writes) != set(range(begin, end, 4)):
+            raise ValueError('Native sizing did not write all three fields per actual roster row')
+        self.own_sizes = [q.read(begin+view.fighter_id*12+4*i) for i in range(3)]
+        self.files.file_init()
+        self.guard = bytes.fromhex('5AFECA5E')*4
+        self.guards = (0x803A0FF0, 0x803A1000+120*8, 0x803A1FF0, 0x803A2000+7*8)
+        for address in self.guards:
+            for i, value in enumerate(self.guard):
+                q.write(address+i, value, 1)
+        q.alloc_calls, q.observe_alloc = [], True
+        q.traps.pop(0x801159F8, None)
+        q.traps.pop(0x801159B0, None)
+        self.invoke(0x80115890)
+        self.invoke(0x800D7194, 2, 1)
+        self.invoke(0x800D786C, view.fighter_id)
+        self.ft_data = q.read(0x80116E10+view.fighter_id*4)
+        self.anim_size = q.read(self.ft_data+0x74)
+        if self.anim_size != max(self.own_sizes[1:]) or not self.anim_size:
+            raise ValueError('Native FTData motion allocation does not match real sizing')
+
+        class PrefixBoundary(Exception):
+            pass
+        def boundary(cpu):
+            raise PrefixBoundary()
+        # Body entry19E0 expects an already-framed caller SP. The full
+        # scManagerRunLoop prologue reserves0x418 bytes, but is not executed here.
+        q.map(0x81300000, bytes(0x2000))
+        frame_words = {0x800A1980:0x27BDFBE8, 0x800A19F4:0x27A20030,
+                       0x800A19F8:0x27A30220, 0x800A1A88:0xAF0FFFF8}
+        if q.r[29]!=0x81301000 or any(q.read(at)!=word or rom.word(at)!=word for at,word in frame_words.items()):
+            raise ValueError('Native SC prefix framed-SP/prologue/copy operands differ')
+        default_battle, default_scene = self.block(0x800A3FC8, 0x1F0), self.block(0x800A3F80, 0x48)
+        q.traps[0x800D6FE0] = boundary
+        try:
+            self.invoke(0x800A19E0, limit=200000)
+        except PrefixBoundary:
+            pass
+        else:
+            raise ValueError('Native SC copy prefix did not reach its declared boundary')
+        finally:
+            del q.traps[0x800D6FE0]
+        expected = bytearray(default_battle)
+        for off, value in ((3,3),(6,8),(7,3),(9,1),(0x1C,0)):
+            expected[off] = value
+        if (self.block(0x800A4B18,0x1F0) != default_battle or self.block(0x800A4EF8,0x1F0) != default_battle
+                or self.block(0x800A4D08,0x1F0) != expected or self.block(0x800A4AD0,0x48) != default_scene):
+            raise ValueError('Native SC copy/Settings hook differs')
+        for off, value in ((1,STAGE),(2,0),(4,1),(5,0)):
+            q.write(0x800A4D08+off, value, 1)
+        for off, value in ((2,0),(3,view.fighter_id),(4,0),(5,0),(0xB,q.read(0x800A4D08+7,1))):
+            q.write(0x800A4D28+off, value, 1)
+        q.write(0x800A4AD0, 0x16, 1)
+        q.write(0x800A4ADF, STAGE, 1)
+        q.r[29] = 0x81301000
+        q.traps[0x80007024] = boundary
+        try:
+            self.invoke(0x8018E190, limit=200000)
+        except PrefixBoundary:
+            pass
+        else:
+            raise ValueError('Native VS prefix did not reach pre-video boundary')
+        finally:
+            del q.traps[0x80007024]
+        self.match = q.read(0x800A50E8)
+        if self.match != 0x800A4D08 or q.read(self.match,1) != 1 or q.read(self.match+1,1) != STAGE:
+            raise ValueError('Native VS publication does not match declared scene input')
+        self.invoke(0x800EC130)
+        for entry in (0x800FC284,):
+            self.invoke(entry)
+            self.phases.append(hex(entry))
+        if rom.word(0x8010D868) != 0xAC221460:
+            raise ValueError('Native battle-camera publication ABI differs')
+        self.invoke(0x8010E598, 10, 10, 310, 230)
+        self.invoke(0x8010DB00)
+        self.camera = q.read(0x80131460)
+        if not self.camera or not q.read(self.camera+0x74):
+            raise ValueError('Native battle camera did not publish GObj/CObj')
+        for entry in (0x8016DEA0, 0x80105600, 0x801654B0, 0x800FD300):
+            self.invoke(entry)
+            self.phases.append(hex(entry))
+        self.verify_stage()
+
+        q.record_processes, q.native_processes, q.root_ejections = True, [], []
+        self.invoke(0x801156E4)
+        self.invoke(0x801653E0)
+        if not q.read(0x801319F4) or self.block(CONTROLLER,10) != bytes(10):
+            raise ValueError('Native rumble context or genuinely neutral controller is absent')
+        self.saved_controller = self.block(CONTROLLER, 10)
+        mark = len(q.malloc_rows)
+        self.anim = self.invoke(0x800D78B4, view.fighter_id)
+        alloc = q.malloc_rows[mark:]
+        if len(alloc) != 1 or alloc[0]['result'] != self.anim or alloc[0]['args'][:2] != [self.anim_size,16]:
+            raise ValueError('Native Man animation heap did not use its actual FTData allocation')
+        q.motion_alloc = self.anim, self.anim_size
+        q.motion_binaries = {view.definitions['SUBZERO_ANIM_'+slot]: bytes(view.table[view.definitions['SUBZERO_ANIM_'+slot]].extract('data')) for slot in view.manifest['animations']}
+        self.resources = {}
+        for field, name in ((0x28,'SUBZERO_MAIN'),(0x34,'SUBZERO_CHARACTER')):
+            base = q.read(q.read(self.ft_data+field))
+            raw = bytes(view.table[view.definitions[name]].extract('data'))
+            self.resources[name] = base, self.block(base, len(raw))
+        desc = 0x81004000
+        self.default_descriptor = rom.block(0x80116DD0, 0x40)
+        for i, value in enumerate(self.default_descriptor):
+            q.write(desc+i, value, 1)
+        self.spawn = 0 if facing == 1 else 3
+        self.invoke(0x800FAF64, self.spawn, desc+4)
+        self.spawn_position = list(struct.unpack('>3f', self.block(desc+4,12)))
+        candidates=[r for r in self.stage['map_objects_stride6'] if r[0]==self.spawn]
+        if len(candidates)!=1 or self.spawn_position!=[float(candidates[0][1]),float(candidates[0][2]),0.]:
+            raise ValueError('Native MapSpawn output differs from the inspected source-backed scene input')
+        runway=(self.floor_points[-1][0]-self.spawn_position[0] if facing==1
+            else self.spawn_position[0]-self.floor_points[0][0])
+        if runway<6000:
+            raise ValueError('Native MapSpawn does not retain the declared conservative runway')
+        if (rom.word(0x800D8728),rom.word(0x800D872C)) != (0x82CF001F,0x05E10007):
+            raise ValueError('Native supported skip-entry descriptor consumer differs')
+        for off, value in ((0,view.fighter_id),(0x10,facing&0xFFFFFFFF),(0x28,0),(0x2C,CONTROLLER),(0x38,self.anim)):
+            q.write(desc+off, value)
+        for off, value in ((0x14,0),(0x15,0),(0x16,1),(0x17,0),(0x1B,q.read(self.match+7,1))):
+            q.write(desc+off, value, 1)
+        q.write(desc+0x1F, q.read(desc+0x1F,1)|0x80, 1)
+        self.submitted_descriptor = self.block(desc,0x40)
+        mark = len(q.native_processes)
+        self.actor = self.invoke(0x800D7F3C, desc)
+        self.fp = q.read(self.actor+0x84)
+        self.top = q.read(self.actor+0x74)
+        if (not self.actor or not self.fp or q.read(self.fp+8) != view.fighter_id or q.read(self.fp+0x20) != 0
+                or signed(q.read(self.fp+0x44)) != facing or q.read(self.fp+0x9D0) != self.anim):
+            raise ValueError('Native Man constructor identity/heap/facing differs')
+        self.invoke(0x800E7C4C, 0, self.actor)
+        # Native MakeFighter locks even skip-entry Man actors. Declare the normal
+        # playable-control API boundary without simulating the scene countdown.
+        words={0x800D873C:0x0C039FC5,0x800E7F68:0x8C820084,0x800E7F6C:0x904E018F,
+               0x800E7F70:0x31CFFFFD,0x800E7F74:0x03E00008,0x800E7F78:0xA04F018F,
+               0x800E12E8:0x8CC401B0,0x800E1308:0x808C0008,0x800E1314:0xA04C0006}
+        before=q.read(self.fp+0x18C)
+        self.control_boundary=dict(API=0x800E7F68,actor=self.actor,FP=self.fp,
+            before_flags_word=before,controller_pointer=q.read(self.fp+0x1B0),
+            controller_before_hex=self.block(CONTROLLER,10).hex(),
+            full_countdown_scene_executed=False,no_host_FP_flag_write=True)
+        if any(q.read(at)!=word or rom.word(at)!=word for at,word in words.items()):
+            raise ValueError('Native control lock/unlock or Man controller consumer ABI differs')
+        if not before&2 or self.control_boundary['controller_pointer']!=CONTROLLER:
+            raise ValueError('Native skip-entry Man actor is not locked on its declared controller')
+        self.invoke(0x800E7F68,self.actor)
+        after=q.read(self.fp+0x18C)
+        self.control_boundary.update(after_flags_word=after,
+            controller_after_hex=self.block(CONTROLLER,10).hex())
+        if after!=before&~2 or self.control_boundary['controller_after_hex']!=self.control_boundary['controller_before_hex']:
+            raise ValueError('Native UnlockPlayerControl changed more than its actual control-disable bit')
+        self.processes = [r for r in q.native_processes[mark:] if int(r['gobj'],16) == self.actor]
+        if (len(self.processes) != 6 or {r['priority'] for r in self.processes} != set(range(6))
+                or q.read(self.match+0x20+0x58) != self.actor or q.read(0x800466FC) != self.actor):
+            raise ValueError('Native Man six-process/player/common-link registration differs')
+        attr = q.read(self.fp+0x9C8)
+        if attr != self.resources['SUBZERO_MAIN'][0]+view.profile['engine']['attribute_offset']:
+            raise ValueError('Actual native FTAttributes pointer differs from Main provenance')
+        self.attributes = {name: struct.unpack('>f',self.block(attr+off,4))[0] for name,off in (('traction',0x24),('dash_speed',0x28),('dash_decel',0x2C),('run_speed',0x30),('dash_to_run',0x70))}
+        self.body = [q.read(self.fp+0x8E8+4*(i+4)) for i in range(25)]
+        if not all(self.body) or len(set(self.body)) != 25:
+            raise ValueError('Native Man body lacks25 distinct ordinary DObjs')
+        self.actor_alive, q.host_guard_live = True, True
+        self.check()
+
+    def status_cache(self):
+        q = self.q
+        out = []
+        for n, cap, at in ((0x18,0x1C,0x20),(0x24,0x28,0x2C)):
+            count, maximum, pointer = [q.read(0x800D62E0+v) for v in (n,cap,at)]
+            if not 0 <= count <= maximum:
+                raise ValueError('Native File status capacity exceeded')
+            out.extend((q.read(pointer+8*i),q.read(pointer+8*i+4)) for i in range(count))
+        return out
+
+    def verify_stage(self):
+        q = self.q
+        logical = LogicalFiles(self.view.table)
+        self.stage = stage_record(self.rom, logical, STAGE)
+        residents = self.status_cache()
+        def native(point):
+            matches = [base for fid,base in residents if fid == point[0]]
+            if len(matches) != 1:
+                raise ValueError('Stage logical File is absent or aliased in native status')
+            return matches[0]+point[1]
+        header = (self.stage['file'],self.stage['ground_header_offset'])
+        geo = self.stage['geometry']
+        if q.read(0x80131300) != native(header) or q.read(0x80131368) != native(geo):
+            raise ValueError('Actual native MP header/geometry is not the inspected stage File')
+        for off,cell in ((4,0x80131370),(8,0x80131374),(12,0x80131378),(24,0x80131380)):
+            if q.read(cell) != native(logical.pointer((geo[0],geo[1]+off))):
+                raise ValueError('Native stage arrays differ from logical File relocation')
+        yak_base = q.read(0x80131304)
+        self.floor_carrier = q.read(yak_base+8)
+        self.floor_points = [list(p) for p in next(f['points'] for g in self.stage['collision_groups'] for f in g['floors'] if f['line']==1)]
+        self.floor_carrier_words = self.block(self.floor_carrier+0x1C,0x30)
+        identity = struct.pack('>3f',0,0,0)
+        if (self.block(self.floor_carrier+0x1C,12) != identity or self.block(self.floor_carrier+0x30,12) != identity
+                or self.block(self.floor_carrier+0x40,12) != struct.pack('>3f',1,1,1)):
+            raise ValueError('Declared Sector Z main-floor carrier is not static identity')
+        # This is the generated MPVertexInfo table, not source MPLineInfo.
+        # Native allocation, initialization, and ownership consumer all use10 bytes.
+        words={0x800FB024:0x00042080,0x800FB028:0x00812021,0x800FB02C:0x00042040,
+               0x800FB040:0xAC22136C,0x800FB218:0xA1DE0000,0x800FB2B8:0x2407000A,
+               0x800FB2E8:0x01270019,0x800FB2F4:0xA1620001,
+               0x800FC77C:0x00117880,0x800FC780:0x01F17821,0x800FC788:0x000F7840,
+               0x800FC790:0x93020000}
+        info,line_count=q.read(0x8013136C),q.read(0x80131384)
+        self.stage_observation=dict(vertex_info_pointer=info,native_line_count=line_count,
+            line_id=1,stride_bytes=10,row_address=info+10,
+            native_stride_and_store_words={hex(at):hex(q.read(at)) for at in words})
+        if not info or line_count<2:
+            raise ValueError('Native MPVertexInfo table cannot contain main-floor line1')
+        row=self.block(info+10,10)
+        values=struct.unpack('>BBhhhh',row)
+        self.stage_observation.update(raw_hex=row.hex(),fields=dict(zip(
+            ('yakumono_id','line_type','coll_pos_next','coll_pos_prev','edge_next_line_id','edge_prev_line_id'),values)),
+            vertex_info_malloc=[r for r in q.malloc_rows if r['result']==info])
+        if any(q.read(at)!=word or self.rom.word(at)!=word for at,word in words.items()):
+            raise ValueError('Native MPVertexInfo allocation/initialization/consumer ABI differs')
+        if values[:2]!=(2,0):
+            raise ValueError('Native main-floor line1 does not belong to floor-kind/yakumono2')
+        if self.runtime_floor_points()!=self.floor_points:
+            raise ValueError('Native MP/GR main-floor vertices differ from the inspected File geometry')
+
+    def runtime_floor_points(self):
+        q = self.q
+        links, ids, vertices = [q.read(at) for at in (0x80131378,0x80131374,0x80131370)]
+        first, count = [q.read(links+4+off,2) for off in (0,2)]
+        if not 2 <= count <= 32:
+            raise ValueError('Native controlled floor polyline has an unexpected vertex domain')
+        points=[]
+        for i in range(count):
+            index=q.read(ids+2*(first+i),2)
+            points.append(list(struct.unpack('>hhH',self.block(vertices+6*index,6))))
+        return points
+
+    def check(self):
+        q = self.q
+        if any(self.block(at,16) != self.guard for at in self.guards):
+            raise ValueError('Native File guard changed')
+        if any(self.block(at,len(raw)) != raw for at,raw in self.resources.values()):
+            raise ValueError('Native actor altered relocated Main/model bytes')
+        if self.block(self.floor_carrier+0x1C,0x30) != self.floor_carrier_words:
+            raise ValueError('Main-floor carrier moved during the controlled runway')
+        if self.runtime_floor_points()!=[list(p) for p in self.floor_points]:
+            raise ValueError('Native main-floor geometry changed during the controlled runway')
+        if self.actor_alive and (q.read(self.actor+0x84) != self.fp or q.read(self.fp+0x9D0) != self.anim
+                or q.read(self.ft_data+0x74) != self.anim_size):
+            raise ValueError('Native actor generation or real animation allocation changed')
+
+    def restore_controller(self):
+        for i, value in enumerate(self.saved_controller):
+            self.q.write(CONTROLLER+i, value, 1)
+
+    def actor_aobjs(self):
+        q = self.q
+        allocated = {r['result'] for r in q.events if r['name']=='AObj_get'}
+        native_allocated = {r['result'] for r in q.malloc_rows
+            if r['return_pc']==0x80007E28 and r['args'][:2]==[N.AOBJ_BYTES,4]}
+        if allocated != native_allocated:
+            raise ValueError('Live native AObj address lacks exact sizeof/align malloc provenance')
+        linked, rows = set(), []
+        for i, node in enumerate(self.body):
+            parent = self.view.profile['joints'][i]['parent']
+            if q.read(node+4)!=self.actor or q.read(node+0x14)!=(self.top if parent is None else self.body[parent]):
+                raise ValueError('Native ordinary body owner/parent differs from protected source')
+            at, tracks = q.read(node+0x6C), set()
+            while at:
+                if at in linked or at not in allocated:
+                    raise ValueError('Native actor AObj list is cyclic/aliased/foreign')
+                linked.add(at);track=q.read(at+4,1)
+                if track in tracks or len(tracks)>=9:
+                    raise ValueError('Native actor AObj track is duplicated or excessive')
+                tracks.add(track);at=q.read(at)
+            if tracks!={1,2,3,5,6,7,8,9,10}:
+                raise ValueError('Ordinary25 actor lacks its nine explicit native tracks')
+            rows.append(dict(source_joint=i,DObj=node,tracks=sorted(tracks)))
+        at, free = q.read(N.AOBJ_HEAD), set()
+        while at:
+            if at in free or at in linked or at not in allocated:
+                raise ValueError('Native global AObj free chain is cyclic/foreign/aliases actor')
+            free.add(at);at=q.read(at)
+        if q.read(N.AOBJ_ACTIVE)!=len(allocated-free):
+            raise ValueError('Native global AObj pool accounting differs from real get/return provenance')
+        return linked, dict(body_AObjs=len(linked),body_rows=rows,
+            global_active=q.read(N.AOBJ_ACTIVE),global_free=len(free),global_allocated=len(allocated))
+
+    def destroy(self):
+        self.restore_controller()
+        own, pool_before = self.actor_aobjs()
+        mark = len(self.q.events)
+        self.invoke(0x800D78E8, self.actor)
+        self.actor_alive = False
+        returned = [r['args'][0] for r in self.q.events[mark:] if r['name']=='AObj_return']
+        if any(returned.count(at)!=1 for at in own):
+            raise ValueError('Native actor destruction did not return each actual body AObj exactly once')
+        fp = self.invoke(0x800D7594)
+        if fp != self.fp:
+            raise ValueError('Native FP free-pool roundtrip differs')
+        self.invoke(0x800D75EC, fp)
+        self.check()
+        return dict(native_destroy_executed=True, native_AObj_returns=len(returned),
+            global_AObj_active_after=self.q.read(N.AOBJ_ACTIVE), FP_pool_roundtrip_exact=True,
+            body_AObjs_returned_once=len(own),native_pool_before_destroy=pool_before,
+            SC_scene_teardown_or_global_stage_AObj_zero_accepted=False)

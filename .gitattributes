@@ -2182,3 +2182,9 @@ scripts/bomberman/grab_step58_head_away_plan_v1.json -text whitespace=blank-at-e
 scripts/bomberman/study_owned_grab_step58_grasp_pivot_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/study_owned_grab_step58_grasp_pivot_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 scripts/bomberman/grab_step58_grasp_pivot_plan_v1.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Frozen SubZero measured stage authority and qualified real-Man controller startup.
+scripts/subzero/inspect_ground_movement_runway_v1.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/inspect_ground_movement_runway_v2.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/ground_movement_man_v6.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+scripts/subzero/probe_ground_movement_coupling_v6.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
