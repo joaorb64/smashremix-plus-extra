@@ -17,6 +17,7 @@ scope Item {
     constant NUM_STANDARD_ITEMS(13)         // the appender adds its extra items (extra_items/) here
     constant REMIX_NUM_STANDARD_ITEMS(13)   // Remix's own; extra items' training sprites come from ExtraItems after these
     constant MAX_NUM_STANDARD_ITEMS(12)     // max number of custom items before vanilla bitmask janks out
+    constant TRAINING_CONTAINERS(4)         // Crate / Barrel / Capsule / Egg in the Training mode Item menu, before the custom items
 
     // @ Description
     // Offsets to custom tables added to file 0xFE.
@@ -262,7 +263,9 @@ scope Item {
     // @ Description
     // Extends Training Mode Item menu.
     scope extend_training_mode_item_menu_: {
-        evaluate maxIndex(0x0011 + NUM_STANDARD_ITEMS)
+        // menu: None, vanilla items (0x01-0x10), the containers (0x11-0x14: Crate, Barrel,
+        // Capsule, Egg = items 0-3), Remix's items, then the extra items
+        evaluate maxIndex(0x0011 + NUM_STANDARD_ITEMS + TRAINING_CONTAINERS)
 
         // increase the index for the the Item menu
         OS.patch_start(0x113D50, 0x8018D530)
@@ -284,23 +287,36 @@ scope Item {
 
         _get_selected_item_id:
         // a1 = training menu index
-        sltiu   t0, a1, 0x0011                  // t0 = 1 if vanilla item, 0 if custom
-        beqzl   t0, pc() + 8                    // if a custom item, then adjust the ID
-        addiu   a1, a1, 0x0019                  // adjust ID
+        sltiu   t0, a1, 0x0011                  // t0 = 1 if vanilla item, 0 if container / custom
+        bnez    t0, _selected_item_id_end       // if a vanilla item, use the original ID
+        sltiu   t0, a1, 0x0011 + TRAINING_CONTAINERS // t0 = 1 if a container
+        bnez    t0, _selected_item_id_end       // if a container, item ID = index - 0x11
+        addiu   a1, a1, -(0x0011 + 0x0003)      // adjust ID (container)
+        addiu   a1, a1, 0x0011 + 0x0003 + 0x0019 - TRAINING_CONTAINERS // custom item: undo, then adjust ID
 
+        _selected_item_id_end:
         jr      ra
         addiu   a1, a1, 0x0003                  // original line 2
 
         _get_custom_menu_image:
-        sltiu   t9, t8, 0x0011                  // t9 = 1 if vanilla item, 0 if custom
+        sltiu   t9, t8, 0x0011                  // t9 = 1 if vanilla item, 0 if container / custom
         bnezl   t9, _menu_image_return          // if a vanilla item, then return normally
         lw      t7, 0x0030(v1)                  // original line 1
 
+        addiu   t8, t8, -0x0011                 // t8 = index past the vanilla items
+        sltiu   t9, t8, TRAINING_CONTAINERS
+        beqz    t9, _custom_menu_image          // not a container
+        nop
+        li      t7, ExtraItems.training_container_menu_sprites
+        b       _menu_image_return              // t8 = container index (= item ID)
+        nop
+
+        _custom_menu_image:
         // We need to add a req file entry to the end of file 0xFE for each added item.
         // It will point to the custom item's menu name image, which is likely just going to be appended to file 0x1D.
         lw      t9, 0x0024(v1)                  // t9 = file 0xFE address
         addiu   t7, t9, TRAINING_MENU_IMAGE_TABLE // t7 = address of custom item name image table
-        addiu   t8, t8, -0x0011                 // t8 = index in custom item name image table
+        addiu   t8, t8, -TRAINING_CONTAINERS    // t8 = index in custom item name image table
 
         // extra items (appender extra_items/): their own Sprite* table
         sltiu   t9, t8, REMIX_NUM_STANDARD_ITEMS
@@ -332,7 +348,9 @@ scope Item {
         OS.patch_end()
 
         _fix_item_id_check:
-        bnez    at, _less_than_4                // if at = 1, item ID < 4, so return
+        // vanilla loops forever on an item ID < 4 (containers, spawnable from the Item menu
+        // and holdable): show their name instead
+        bnez    at, _container                  // if at = 1, item ID < 4
         slti    at, a1, 0x0014                  // original line 2
 
         bnez    at, _display_item_image         // if a vanilla item ID < 14, display item image
@@ -352,9 +370,11 @@ scope Item {
         j       0x8018EA40                      // jump here to draw item image
         nop
 
-        _less_than_4:
-        j       _return_fix_item_id_check
-        nop
+        _container:
+        // v0 = held item value (item ID - 3), past every custom item: _get_custom_image
+        // takes it as a container
+        j       0x8018EA50                      // continue with v0 = held item value
+        addiu   v0, a1, 0x002D + NUM_STANDARD_ITEMS - 0x0003
 
         _get_custom_image:
         // t9 = item_id - 3
@@ -367,6 +387,13 @@ scope Item {
         lw      t8, 0x0024(a0)                  // t8 = file 0xFE address
         addiu   t8, t8, TRAINING_HUD_IMAGE_TABLE // t8 = address of custom item name image table
         addiu   t0, t9, -0x002A                 // t0 = index in custom item name image table
+        sltiu   t2, t0, NUM_STANDARD_ITEMS
+        bnez    t2, _custom_hud_image           // a custom item
+        nop
+        li      t8, ExtraItems.training_container_hud_sprites // a container (_fix_item_id_check)
+        b       _remix_hud_image
+        addiu   t0, t0, -NUM_STANDARD_ITEMS     // t0 = container index (= item ID)
+        _custom_hud_image:
         sltiu   t2, t0, REMIX_NUM_STANDARD_ITEMS
         bnez    t2, _remix_hud_image            // a Remix item
         nop
