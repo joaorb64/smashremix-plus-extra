@@ -116,3 +116,28 @@ This does not reject the accepted59 acting or every possible full frame. A
 passive closest-DK corridor/feature/workspace diagnostic is next, before another
 orientation or source decision. No angle/grid, source change, native pose,
 radius/scale change or adoption follows from the failed fit.
+
+
+## Source59 corridor and full-domain control
+
+The passive DK corridor diagnostic completes33.2s, receipt82a0176f. Actual
+current-orientation palm corridors reach hip/leg surfaces; the opposed
+reference finds contact behind the owner. The apparent donor body offset
+is real: all78 non-TopN TRS fields and selected head part agree, including
+the inherited local Z=-130.5 at DK scale1.25. These are conditional workspace
+results, not a rejection of the accepted source59 acting.
+
+The subsequent32.3s control uses raw TopN local matrices, actual stock C9
+position replay and full graph transport. Both controls pass exactly;
+all26 live DK slots and322 solid vertices agree within4.63e-13. The same
+centred upright/opposed frame is then tested over the entire real forward
+axis. DK and mirror retain no contact interval after body/helmet clearance;
+Kirby alone has a narrow surviving interval. Receipt
+8bbf1af42dbfe8b8a924228dae367a5ccc03bbe9c7623b0cd25d141ee24d0c76
+is execution-positive and frame-negative. It produces no prototype images.
+
+Next is one measured alternative: preserve the actual existing native capture
+frame orientation and lateral relationship, use actual source59 surfaces,
+and fit one common forward delta across DK/Kirby/mirror. No yaw grid, radius
+change, source pose change, native contact or public adoption is accepted.
+Canonical280/source56 and the delivered6b1c6e14 ROM remain exact.

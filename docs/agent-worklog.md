@@ -1,3 +1,11 @@
+# 2026-12-09: Bomberman source59 full-domain frame checkpoint
+
+Saved passive DK corridor provenance and the completed native transport control.
+The centred upright/opposed frame fails even over all real forward offsets;
+this does not reject actual source59 acting. Receipt8bbf1af4; transport error
+<=4.63e-13, zero source/packet edits. Next measured fit preserves existing
+C9 orientation/lateral relation. Current delivered ROM6b1c6e14 unchanged.
+
 ## Zangief authentic boot versus added closure separated
 
 - Actual6.1s material/owner witness +2.2s fullXYZ/UV classification account for all821boot faces. Worst points are added ANKLE closures, but authentic exterior also fails4poses, so cap-only flattening is insufficient. No reweight/gait/model edit; one wholeboot contact equation is next with actual intendedlift and physicalbounds. Source point-mask caveat remains explicit. See docs/zangief-drive38-shin-clearance-20261206.md.
