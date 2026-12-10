@@ -947,9 +947,14 @@ class Exporter:
                     if part['dl'] is None:
                         continue
                     lst = MF.pointer_run(f.char_int, part['mobjsubs']) if part['mobjsubs'] is not None else []
+                    # a part's DL may draw with vertices the joints drawn before it left cached for
+                    # its joint (the body's seams): start from the cache the body has at that point
+                    body = f.details.get(detail) or hi
                     try:
+                        _, cache = MF.decode_model(f, body['joints'], body['mobjs'],
+                                                   [(j.index, j.dl) for j in body['joints'] if j.index < joint])
                         geo, _ = MF.decode_model(f, self.joints, {joint: lst}, [(joint, part['dl'])],
-                                                 carry_state=bool(getattr(f, 'object', None)))
+                                                 cache=cache, carry_state=bool(getattr(f, 'object', None)))
                     except MF.BadDL as err:
                         print(f'  note: joint {joint} part {v} {detail}: {err}; not exported (kept as is)')
                         continue
