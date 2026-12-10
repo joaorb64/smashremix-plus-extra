@@ -240,3 +240,18 @@ arguments. Its FP status, motion and moveset scripts deliberately remain the
 old ones: it can prove animation continuation, not attack integration. The
 per-DObj attachment entry is8000BD1C;8000BD50 is its return delay-slot boundary,
 not a callable entry. No continuation execution is yet claimed here.
+
+That continuation subsequently passed in213.68s, receipt
+`86ecffe37dc02141997055aae07d47887348e7df71655ddf96a1bde6c7181633`.
+Both contexts release their38/40 tween AObjs exactly once, load the entire
+authenticated target packets through native File-force into the actual17104B
+figatree allocation, and complete one root attach plus25 genuine BD1C calls and
+returns. Native C87F4 explicitly assigns GObj clock0→4 or0→5. The19/30 subsequent
+player observations match target packet TRS exactly0 through finite EOF and two
+suffix observations. JAB2 reaches EOF at update16 of the continuation and JAB3
+at27; terminal clocks are0 and retained poses match the respective20/32 ends.
+Every observation owns the exact225 ordinary body AObjs; native destruction
+returns them once, leaves44 stage AObjs, and roundtrips the FP pool. All input
+protections pass. FP status, motion, hitbox and moveset-script bytes remain the
+old ones throughout: this is an explicit animation-API continuation proof, not
+native attack timing, integration or live gameplay acceptance.

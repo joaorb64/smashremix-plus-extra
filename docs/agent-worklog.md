@@ -1,3 +1,17 @@
+## 2026-12-10 - exact native16 continuation prerequisite
+
+Boris explicit native tween-to-native16 continuation passes213.68s, receipt
+86ecffe3. Both real File-force target loads and whole relocations fit17104B;
+one root attach plus25 actual per-DObj calls/returns each. Both19/30 player
+traces have exact target poses,225 normal AObjs, exact finite EOF and teardown;
+all readsets/FP/status/scripts/physics stay protected. Explicit native frame
+4/5 is API input; no events advance and no attack integration is claimed.
+Next same-clock3/4 parse-only proof precedes any character-owned runtime trial.
+Source129 remains unchanged. Blitz Ground93 actual normal route passed; its
+oversized original92/93 Action-record manifests are being compacted under
+new explicit122-file ownership before committing the installed source. Old
+markers/evidence remain preserved, both worker slots continue, no emulator.
+
 ## 2026-12-10 - Boris current-pose native tween prerequisite
 
 Release-first native descriptor tween V2 passes both4/5 contexts175.77s,
