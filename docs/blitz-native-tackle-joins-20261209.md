@@ -50,3 +50,39 @@ pose, never the obsolete V1 Fall. No host status/ga/pose/velocity/position input
 is permitted. The prepared private94 role remains separate from the installed
 owned92 contract. Source/front/side review, fresh matched export and new native
 playback still precede any further adoption.
+
+
+## Actual private94 study and support hold
+
+The actual private94/source123 study passes145s and all83 fresh matched outputs.
+Original92 Actions/assets, current six movement takes, all65 other packets,
+Main/model, runtime and uniforms are exact. Both active65-quarter source domains
+stay exact before and after reopen. Active decoded body/hurt differences remain
+below0.45 derived world units, within the unchanged2-unit diagnostic budget.
+
+All eight full/joins boards and four movies were inspected independently.
+Root's closer side-view review and the stored geometry then identify a source
+support defect: new recovery bootY reaches -86.333 decoded at38, whereas the
+old take is +17.977 there. The worst recovery difference is -116.219 at35.5.
+The stored source agrees; this is not compression drift. Real old ground TopNY
+stays0 with uniform1.05, but these values remain anchor-relative expectations,
+not a newly rendered floor contact claim. The trial is held for correction;
+it is not in the delivered ROM. Support report SHA:
+`d65cdd745cdd45b5a05547fde43d72bd3072f196591c8ed033d3bb9da8cc1f3d`.
+
+The first closed repeat produced exact83/123 but failed its helper protection:
+unconsumed compiler drafts changed during the conservative directory readset.
+That negative is retained. After freezing the complete source directory,
+fresh repeatR2 passes all protections (`539bd17d...`). A scoped compile also
+passes: ROM `1f0e35cfdda16af13556dc145e45afdb41481023ed37997ba340b1c8881d2212`,
+matching symbols `bc2adf9c...`, fighter4D. Exactly two DSP File payloads change;
+all77 own aliases/73 motions and bounded runtime bytes are preserved. Both
+shared generated ROM inputs are restored. This is build evidence, not a waiver
+of the visible support defect or new native candidate playback.
+
+The actual offstage input case reaches JumpF25, E7 and Fall1A through45 plus
+eight clean suffix updates. Its final native SetStatus preserve flags are8,
+whereas landed Wait uses0. The V2 receipt is retained as negative because its
+branch guard incorrectly required0. Primary bit semantics and a precisely
+scoped observer correction are required before fresh qualification; no runtime
+change or retrospective passing receipt is claimed.

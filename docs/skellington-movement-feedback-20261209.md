@@ -195,13 +195,66 @@ Timing, long-arm follow-through and complete naturalness await all ordered
 movies. Those contain812 RAW inputs, ten paired GIFs and44 RAW/actual-GIF-decode
 board pages; GIF containers repeat separately from finite resource semantics.
 
+## Complete offline acting review and native observer finding
+
+The complete media actually passed:812 input RAW images, ten paired GIFs and
+44 pages (22 paired RAW and22 actual GIF-decode pages), encoding SHA
+`cc5e4a5a1e43483d29a901b614258ca1fb22d6019a515de5e77f80f253670e3a`.
+The worker personally inspected every page and additional full-size keys;
+review `5e6fca43e9efba961d9d616213fba2001f4c3164853a0d09efb830dc771118ba`
+accepts this actor-local acting for owned export/integration, subject to the
+remaining native and semantic gates. Root independently accepts all22 RAW
+pages in review `622303211f7eb1660ee9f890d2768ecd7b8b2c008d735370a2456cd1f42c2feb`.
+The grounded turn remains upright with level local boot support. The four
+jumps use one gather/coast/settle instead of repeated broad pedaling; long-arm
+returns are gradual. Inherited high/asymmetric elbow endpoints remain visible
+but do not justify another unrelated pose rewrite in this pass. Source and
+decoded progression agree; source lighting and decoded unlit highlights differ.
+
+PIL readback verifies all ten actual GIF frame counts/durations and loop headers.
+The displayed periods are650/600/680/850/600ms for Ground/Jump/Back/Air/AirBack,
+including each final endpoint once. GIF loop0 repeats the container forever;
+it is not native resource-loop evidence. Review used ordered RAW/decode pages
+and verified timing, without claiming every GIF was personally watched in
+real-time playback. No world trajectory, jump-height, effects or GPU acceptance
+comes from these actor-local pictures.
+
+The actual matching107 compile is ROM `fea27cae…`; its typed68-resource reader
+and fresh full-load Demo smoke pass. The smoke's five quarter samples have
+exact-zero local TRS error, actual native FTData animation size20064 and real
+allocation/publication provenance (`81263b4c…`). The first full run then stops
+after392.4s/358 exact-zero rows and two completed resources, before JumpBack
+sampling. Receipt `222de408f48862bc05d96da2d6e2280bb114aac9567f3d11227b9345a2220192`
+remains negative; its rows are not a full1914 qualification and will not be
+unioned with a successor run.
+
+Primary/native attribution identifies the extra36-byte allocation as material
+palette track22: `gcAddAObjForMObj` at80008F44 obtains it through the shared
+allocator (return80008F58), and `gcRemoveAObjFromMObj` at80008FB0 returns it
+(return80008FDC). Four observed225→226→225 pairs reuse one address; the225
+body tracks remain linked. It is not an extra body track or transform scratch.
+A new observer-only successor records native material add/remove lifetimes,
+separately accounts for empty material resets, and still requires225 linked
+body tracks, at most one fully returned/reused palette object, exact real
+malloc/free-list provenance, immutable packets, TRS/clock/EOF and destruction.
+Its actual new smoke passes in59.1s with ten exact-zero rows: Ground0..1,
+then JumpBack0..1. Receipt `271809f179acdb87b5861f7af8d27b19d8a91cafcc3850e7e502126cc847b34d`
+records four real palette borrow/return pairs reusing one address, unique pool
+225→226,225 live body tracks, and actual destructor active count0. All readsets
+remain exact. Neither source/ROM nor any tolerance changes for this correction.
+The fresh full1914 same-closure rerun remains a separate pending gate.
+
+The current107 compiled movement33 also actually passes (no skips/failures),
+receipt `1c6776884b77f9e64a7a1182a0881a3d09cfa3552fbc4c75acfe11af9948aaa4`.
+Root's unchanged20 semantic cases also pass, completing53 current compiled
+controls. The exact68-resource audit is `6bd7e5fa0003d5f48e4f4eaf6cafaca6d12087ceb808329c2f0db228e04f7cc1`.
+These use the matching `fea27cae…` ROM and do not replace the full continuous
+fractional parser gate or imply full Man/GPU/manual acceptance.
+
 ## Remaining gates
 
-An actually passed source study must receive paired source/decoded front/right
-contact and complete-motion review. Prepared media refuses negative/unsaved
-studies before scene/image work. Planned contact scope is94 source plus94
-decoded images; full scope is812 input images and ten paired nominal60Hz GIFs.
-GIF container repetition is separate from finite game-action termination.
+Actual complete same-closure1914 native fractional SetStatus/PlayAnim remains
+pending. The partial negative full run grants no completion credit.
 
 A named owned107 producer must regenerate the original65 scene with its
 authenticated old63 bindings, the selected new70 scene/current63 bindings,

@@ -1,3 +1,22 @@
+## December9 finishing support checkpoint
+
+Jack source70 V5 passes full812-RAW/44-page visual review,53 compiled controls,
+current68 resource/entry audit and material-aware native10 smoke with exact
+TRS0. Primary native MObj palette22 shares/returns one36B AObj. Fresh full1914
+V2 is now running under the lease; no union with failedV1 rows. Owned107
+producer is prepared/fail-closed pending actual full review; public105 stays.
+
+Blitz source94/private123 all83 and frozen repeatR2 pass; scoped ROM1f0e35cf
+compiles with exactly2 DSP File deltas and restored shared inputs. Actual
+full-side review and cached boot scalars reject its new recovery sink: decoded
+bootY-86.333 at38 versus old+17.977. Source V5 pelvis-support correction is
+the next same-character pass, preserving92/history and active9..25. V4 not
+installed/delivered. Offstage case actually reachesFall1A, but flags8 versus
+landedWait0 requires a primary-backed observer correction and fresh case.
+Both workers continue: Jack owns a bounded genuine battle-entry feasibility
+probe; Blitz owns the private support correction. All heavy work serialized.
+Delivered full29 remains863807107e01; no emulator/save action.
+
 ## December9 full29 finishing ROM delivered; queue continues
 
 Offline-qualified immutable ROM863807107e01 is delivered from
