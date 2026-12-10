@@ -36,6 +36,16 @@ Useful local evidence is under `artifacts/skellington/movement-source70-*`,
 `ground-fractional-geometry-witness-20261209-v1`, and
 `ground-prefix-packet-delta-20261209-v1.json`. None is gameplay acceptance.
 
+The third take preserves all 68 second-take packet bytes and clears the first
+hand failure, then fails grounded tick 7.25. A complete no-save diagnostic now
+covers all 797 observations, 153 support checks and ten joins: 170 geometry
+failures across five takes, 28 ground support failures, all ten joins passing.
+Its receipt is `e43c5c9f49c1...`; it explicitly records `pass_all: false`.
+Every integer observation passes. Cached analysis finds rapid multi-axis local
+rotation rather than a native Euler wrap or pointer fault. The next authored
+family uses a single upright ground turn and restrained jump gather/coast/settle,
+with the same acceptance bounds and all original Actions protected.
+
 ## NFL Blitz
 
 The eight-Action draft was rejected because changing tackle entry alters native
@@ -59,6 +69,22 @@ bank, and replaying a cache-publication API could null an existing model pointer
 This is a fixture-context failure, not evidence of a fighter source fault.
 A fresh battle/file initialization is required. No pointer was filled by the
 host and no status or command parser was trapped to force a pass.
+
+That fresh battle actor has now executed successfully on private ROM
+`043b6562f562...` (ID 0x4D). Native initialization publishes Main, motion bank and
+model through the real File cache, then constructs the actor and its six
+processes. All twelve direct SetStatus/first-PlayAnim observations have exact
+initial and first-update setup-joint rotation words, including four chart jumps
+over pi; 13,500 native pose writes are recorded. Context receipt
+`9ba4efd105dc...` and Step receipt `32893f525b64...` retain every boundary. This
+does not execute the actual player transition schedule or prove movement feel.
+
+The same ROM passes all 18 existing compiled callback controls, the 77-resource /
+73-animation identity audit and boot checks. Root and worker reviewed all sixteen
+third-draft boards; root additionally reviewed same-camera Fall ticks 3 through 4
+around the measured worst fractional discrepancy. The new acting is accepted to
+continue qualification. A portable 92-Action source profile and complete fresh
+83-output export are next, followed by actual scheduled tackle entry/return.
 
 The standard preview's historical hardcoded Action lookup also needs to use
 active bindings once the appended Actions are adopted. The deferred proposal
