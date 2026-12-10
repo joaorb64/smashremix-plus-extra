@@ -2,23 +2,18 @@
 
 | Fighter | Current stage | Next evidence/pass |
 | --- | --- | --- |
-| Jack Skellington | Polish; accepted107 movement installed and full29 qualified | Visible hill entry, natural round start and manual feel |
-| NFL Blitz | Polish; installed92 movement; Ground93 source/export pass remains private | Complete paired previews, closed repeat, native floor/joins |
-| Boris | Polish audit; native single-jab smoke passes; source129 unchanged | Real chained-jab transitions both facings, then measured refinements |
+| Jack Skellington | Almost ready; accepted107 movement and current full29 four-fighter native pre-entry pass | Visible hill entry, threaded natural round start and manual feel |
+| NFL Blitz | Polish; Ground93 hand-braced get-up installed, actual default83/build/ten groups pass | Compact the oversized source manifests before checkpoint; then AIR entry/receivers |
+| Boris | Polish; native combos both facings measured and current-pose tween prerequisite passes; source129 unchanged | Native16 continuation, then a bounded character-owned timing policy |
 | Gengar | Established polish work; next finishing slot | Current motion/presentation review; retain tentative punch choices |
 
-Latest full29 test ROM is ce774e103e89 in artifacts/near-completion-full29-20261210-r2.
-It includes accepted Jack movement and installed Blitz movement over prior
-Bomberman/ninja/CSS/Training fixes. Private tackle93/94 and tentative Boris edits
-are excluded. Source, decoded/native evidence and hardware acceptance remain
-separate; the two-worker rolling queue continues.
-
-December10 update: Jack movement107 is now installed and offline qualified
-through full1914, fresh53/68, exact whole-ROM parity, normal export and60-image
-preview. Root continues his entrance/camera and next full29 checkpoint. Worker1
-now owns Boris; worker2 owns Blitz contact-led recoveryV7 after native V6 float
-was confirmed. No fighter is newly marked Ready; gameplay acceptance remains
-separate. See near-completion-queue-20261209.md for current ownership.
+Latest delivered full29 remainsce774e103e89 in artifacts/near-completion-full29-20261210-r2.
+It includes accepted Jack movement and prior Blitz movement over the Bomberman,
+ninja, CSS and Training repairs. The new Ground93 source is scoped-qualified
+but not in that immutable delivery; tentative Boris changes remain excluded.
+Native pre-entry evidence stops before entry/display/GPU. See
+skellington-native-preentry-20261210.md and the owned Boris/Blitz pass notes.
+Two workers continue; no character is newly marked Ready on offline evidence.
 
 # Rough character development status — December 9, 2026
 
