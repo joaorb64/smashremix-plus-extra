@@ -2600,3 +2600,20 @@ extra_characters/Skellington/SkellingtonVisuals.asm text eol=crlf
 scripts/skellington/probe_hill_video_task_prefix_v1.py text eol=lf
 scripts/skellington/probe_hill_video_task_prefix_v2.py text eol=lf
 scripts/skellington/probe_hill_video_task_prefix_v3.py text eol=lf
+
+# Preserve qualified private finishing and native initialization helper RAW.
+scripts/blitz/author_tackle_joins_v6.py text eol=lf
+scripts/blitz/boot_envelope_v5.py text eol=lf
+scripts/blitz/compile_tackle_join_trial_v6.py text eol=lf
+scripts/blitz/export_tackle_join_scene_v6.py text eol=lf
+scripts/blitz/export_tackle_join_trial_v6.py text eol=lf
+scripts/blitz/observe_native_offstage_tackle_v3.py text eol=lf
+scripts/blitz/preflight_tackle_support_v6.py text eol=lf
+scripts/blitz/prepare_tackle_joins_v6.py text eol=lf
+scripts/blitz/probe_native_tackle_join_battle_v6.py text eol=lf
+scripts/blitz/render_tackle_joins_v6.py text eol=crlf
+scripts/blitz/tackle_join_compiled_v6.py text eol=lf
+scripts/blitz/tackle_join_source_v6.py text eol=lf
+scripts/skellington/hill_native_file_io_v1.py text eol=lf
+scripts/skellington/probe_hill_file_camera_prefix_v1.py text eol=lf
+scripts/skellington/probe_hill_file_camera_prefix_v2.py text eol=lf

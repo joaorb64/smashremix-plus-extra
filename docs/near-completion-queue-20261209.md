@@ -9,7 +9,7 @@ queue stop. Root coordinates at most two workers and all shared/heavy work.
 | 1 | worker1: Boris | Critical source/transition review of existing A attacks and movement | Refine concrete defects; preserve tentative kick choices |
 | 2 | worker2: NFL Blitz | Measured locomotion and tackle entry/return refinement | Review matched previews and native transitions, then presentation/compatibility gates |
 
-Both workers have acknowledged ownership and are running. Each owns its entire
+Both worker slots remain assigned and are checked before refill. Each owns its entire
 character source/export set. Neither runs heavy work until root coordinates it.
 Root reviews, commits and immediately refills a completed slot, preferring a
 useful next pass on the same fighter when it moves that fighter toward completion.
@@ -26,14 +26,14 @@ ground recovery is the next source pass, with AIR branches observed separately.
 Jack's reviewed movement107 is now installed after full1914 native samples,
 two complete owned repeats, exact whole-ROM/symbol parity through the standard
 build, fresh53/68 checks, and the actual checkout's normal export and60-image
-preview. Original65/hill scenes and97 old paths remain exact. The same worker
-continues actual native File/camera/entrance work; callback61 and the pre-actor
-video/task gate pass, while visible rendering/round start remain unproved.
+preview. Original65/hill scenes and97 old paths remain exact. Root continues actual native File/camera/entrance work; callback61, pre-actor
+video/task and native File/common/particle-pool/camera gates pass. Visible
+rendering and natural round start remain unproved.
 See [the current source checkpoint](skellington-movement-native-finishing-20261210.md).
 The next full29 SRAM96 checkpoint will integrate the installed Jack changes;
 earlier delivery files remain immutable and the two-worker queue continues.
 
-Gengar and Boris are next among established polish-stage fighters. Their
+Boris is now active and Gengar is next among established polish-stage fighters. Their
 existing approved work must be distinguished from pending manual feel review
 and unresolved punch/kick choices; tentative moves are not silently adopted.
 Bomberman remains a polish-stage fighter with the new matched feedback68 V2

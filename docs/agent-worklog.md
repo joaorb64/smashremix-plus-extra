@@ -1,3 +1,25 @@
+## 2026-12-10 - private native finishing and Boris refill
+
+The two-worker rolling pool remains Boris and Blitz; Root owns Jack and builds.
+Blitz V6 actual ground/first-air/offstage controls now pass observation coverage,
+but native floating ground recovery and offstage entry/return cuts hold adoption.
+All canonical122 and old92/assets remain exact. V7V2 source-only contact-led
+preflight passes81 quarters and57 fixed-link endpoints after retaining V1's
+geometric negative. Next is an honest Ground-only93 saved/reopened matched
+export and full visual review, preserving installed AIR/current6/other packets.
+Jack's actual native VS File/common/particle-pool/camera prefix passes before
+items/fighters. The later first-actor diagnostic safely rejected an IDLE DMA
+into a zero-size figatree heap because its fixture omitted real startup sizing;
+no native memory bound was relaxed and no game crash is attributed to it.
+Boris source129/30 static poses were reviewed; low slaps remain intentional
+pending actual native chain evidence. The matched current129 smoke safely stops on a native common-joint domain
+mismatch before observations; that negative is preserved for investigation.
+New full29 banked96 ROMce774e103e89 includes accepted Jack107 and installed
+Blitz92, passes79 stability regressions, and remains unpromoted while native
+integration controls finish. Expected resource delta is5 Jack motions plus
+Main's3 approved speed floats. Earlier narrow-delta and2C-reader fixture
+negatives remain preserved. No emulator/save or unrelated package was changed.
+
 ## 2026-12-10 - installed Jack107 and rolling slot refill
 
 Jack107 is installed:8 replacements,2 additions,97 protected paths and full105
