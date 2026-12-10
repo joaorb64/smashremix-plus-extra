@@ -1,3 +1,21 @@
+## 2026-12-10 - installed Jack107 and rolling slot refill
+
+Jack107 is installed:8 replacements,2 additions,97 protected paths and full105
+backup. Two owned repeats, exact whole-ROM/symbol parity through the standard
+build, fresh53 semantic/68 resource controls, actual root normal export and
+60-image/10-sheet current-binding preview pass. Root reviewed all10 sheets.
+The initial file-only guard used a synthetic lease flag; it is NOT credited.
+Actual helper-owner/PID validation plus export/preview closes that correction
+before this checkpoint. No emulator/save was touched. Delivered863807 remains
+immutable and excludes Jack107; next full29 delivery must explicitly use banked96.
+Native entrance61 callbacks and pre-actor VS video/taskV3 pass; File/camera/
+visible entrance/real round-start remain separate work now owned by Root.
+Worker1 hands off Jack and immediately takes Boris existing-move/source polish;
+worker2 remains on Blitz. Private BlitzV6 builds/repeats and native ground
+observation pass, but whole-body floating recovery166.85world atclock32/GA0
+holds adoption. V7 contact-led ground recovery is next; AIR branches continue
+independently. Source122,physics and the unpinned public94 bridge stay protected.
+
 ## 2026-12-10 - near-completion rolling queue checkpoint
 
 Root keeps worker1 on Jack Skellington and worker2 on NFL Blitz; all heavy jobs

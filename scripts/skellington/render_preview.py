@@ -149,6 +149,7 @@ def write_sheet(records, path, columns=6):
 
 
 def main():
+    sys.path.insert(0, str(ROOT))
     from scripts.skellington.preview_binding_selection_v1 import has_movement_layer
     if has_movement_layer(Path(bpy.data.filepath).parent):
         from scripts.skellington.render_binding_preview_v1 import main as bound_main

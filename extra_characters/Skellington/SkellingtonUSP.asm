@@ -10,6 +10,10 @@ scope SkellingtonUSP {
     constant LANDING_ACTION(0x003B)     // native LandingSpecial
     constant EVENT_CURSOR(0x017C)       // motion_vars.flags.flag0, owned by this move
     constant TURN_FLAG(0x0180)          // motion_vars.flags.flag1, read by 0x80160370
+    // Per-move origin latch. Neither the authored moveset nor native turn
+    // interrupt uses flag2. Set at initialization, never inferred from an
+    // action/kinetics transition; cleanup clears it before another move.
+    constant ORIGIN_AIR(0x0184)        // motion_vars.flags.flag2: air1, ground0
     constant STATUS_CALLBACK(0x0A0C)
     constant KINETICS(0x014C)           // ground_air: 0 ground, 1 air
     constant FACING(0x0044)             // lr: -1 or +1
@@ -46,10 +50,24 @@ scope SkellingtonUSP {
         lw      t0, 0x0084(a0)
         sw      r0, EVENT_CURSOR(t0)
         sw      r0, TURN_FLAG(t0)
-        // The flip commits Skellington's remaining jumps like the native rise.
+        // Latch the start origin once. Later floor loss or an action-ID
+        // change must not grant an aerial recovery to a grounded start.
+        lw      t1, 0x0024(t0)
+        lli     t2, AIR_ACTION
+        xor     t1, t1, t2
+        sltiu   t1, t1, 1
+        sw      t1, ORIGIN_AIR(t0)
+        beqz    t1, _ground_start
+        nop
+        // Only an airborne recovery commits the remaining jumps.
         lw      t1, ATTR(t0)
         lw      t1, ATTR_JUMPS_MAX(t1)
         sb      t1, JUMPS_USED(t0)
+        b       _cleanup_hook
+        nop
+        _ground_start:
+        sw      r0, VEL_Y(t0)
+        _cleanup_hook:
         li      t1, cleanup_
         sw      t1, STATUS_CALLBACK(t0)
         lw      ra, 0x0014(sp)
@@ -108,8 +126,12 @@ scope SkellingtonUSP {
         bc1f    _end
         nop
         _complete:
-        // Helpless fall with the authored drift multiplier and landing lag.
         lw      a0, 0x0024(sp)
+        lw      t0, 0x0084(a0)
+        lw      t0, ORIGIN_AIR(t0)
+        beqz    t0, _ground_complete
+        nop
+        // Air-origin recovery retains authored helpless drift and landing lag.
         li      t0, SkellingtonMovesData.fall_drift
         lw      a1, 0x0000(t0)         // drift multiplier bits
         or      a2, r0, r0
@@ -121,6 +143,12 @@ scope SkellingtonUSP {
         sw      t0, 0x0014(sp)         // landing animation speed
         jal     0x801438F0             // ftCommonFallSpecialSetStatus
         sw      r0, 0x0018(sp)         // no interrupt
+        b       _end
+        nop
+        _ground_complete:
+        // Wait on a floor; ordinary Fall if the platform was left naturally.
+        jal     0x800DEE54             // mpCommonSetFighterWaitOrFall
+        nop
         _end:
         lw      ra, 0x0020(sp)
         jr      ra
@@ -128,14 +156,17 @@ scope SkellingtonUSP {
     }
 
     // The single launch impulse, fired exactly once by the event cursor.
-    // Forward travel follows the locked facing; a grounded start becomes
-    // airborne here, an air start keeps its current kinetics.
+    // A ground-origin burst has no launch impulse, even after pre-marker
+    // floor loss or an action-ID change. Air-origin travel stays unchanged.
     scope launch_: {
         addiu   sp, sp, -0x0028
         sw      ra, 0x0014(sp)
         sw      a0, 0x0018(sp)
         lw      t0, 0x0084(a0)
         sw      r0, TURN_FLAG(t0)      // facing locks at launch
+        lw      t2, ORIGIN_AIR(t0)
+        beqz    t2, _ground
+        nop
         li      t1, SkellingtonMovesData.launch_velocity
         lwc1    f4, 0x0000(t1)
         lwc1    f6, 0x0004(t1)
@@ -150,6 +181,13 @@ scope SkellingtonUSP {
         nop
         jal     0x800DEEC8             // mpCommonSetFighterAir
         or      a0, t0, r0
+        b       _end
+        nop
+        _ground:
+        lw      t2, KINETICS(t0)
+        bnez    t2, _end              // retain natural falling speed off an edge
+        nop
+        sw      r0, VEL_Y(t0)
         _end:
         jal     flame_
         lw      a0, 0x0018(sp)
@@ -243,6 +281,7 @@ scope SkellingtonUSP {
     scope cleanup_: {
         lw      t0, 0x0084(a0)
         sw      r0, EVENT_CURSOR(t0)
+        sw      r0, ORIGIN_AIR(t0)
         jr      ra
         sw      r0, TURN_FLAG(t0)
     }

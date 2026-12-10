@@ -6,10 +6,21 @@ actors. Every ordinary joint transform matches the independently decoded
 packet exactly. Both actors return their fighter pools and destroy all225
 body animation objects. The final source, capture and helper readsets match.
 
-The source remains private at this checkpoint. Canonical105 is unchanged;
-the closed107 source handoff, fresh repeated exports and standard public
-build/preview integration follow this result. The previously delivered full29
-ROM863807107e01 does not include these Jack movement changes.
+The reviewed source is now installed as a complete107-file package: eight
+existing paths change, two are added and97 remain exact, with a full105 backup.
+Two fresh owned exports reproduce every byte. The standard build reproduces
+the entire private ROM and symbols exactly and passes fresh53-case/68-resource
+checks. The actual checkout's normal export and preview also pass under the
+real shared lease: all five bound takes render from the selected70-Action scene,
+with60 images and ten reviewed front/right sheets. Original65 and hill scenes
+remain preserved. The previously delivered full29 ROM863807107e01 does not
+include these Jack changes; a later full-roster checkpoint will integrate them.
+
+The initial file-only installation incorrectly set the lease guard's environment
+flag without owning the lease. That guard invocation is not credited. Full107
+verification, the normal export and preview were subsequently executed under
+the actual helper owner/PID; the correction and original reports are retained
+under `artifacts/skellington/owned107-adoption-20261210-v1`.
 
 - Source authoring receipt: `b84332ee19a7524341ee1b30853d890f6dd19dc28e93e35cdd304b4bda9e62c1`
 - Saved70-Action scene: `451fe751ab050130912dc2e70f24e20bba42aef3810f8afd04210bcb6f4afd41`
@@ -32,6 +43,13 @@ the actual entry initializer,61 scheduler updates,60 entrance-main callbacks,
 returns zero at clock54 and in Wait, leaving Root4 unchanged. Its receipt is
 `8384794aee17db711669ac52c65ffe654a1f093d19317f0fa2573c42f4a58285` under
 `artifacts/skellington/hill-entry-battle-feasibility-20261210-v1`.
+
+The later pre-actor VS video/task prefix also passes24 native allocations,
+two graphics contexts, exact video globals and the actual interleaved callback
+layout. Its arena ends at the compiled stage reservation803903E0, below the
+first framebuffer. V1/V2 observer refusals are retained. This gate stops before
+scene start; native common File/camera initialization and visible entry remain
+the next presentation work.
 
 The movement replay executes native File loading, Demo construction, animation
 parsing and destruction. It does not execute Man movement physics or a complete

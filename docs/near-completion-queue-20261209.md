@@ -6,22 +6,32 @@ queue stop. Root coordinates at most two workers and all shared/heavy work.
 
 | Slot | Owner | First pass | Follow-up priority |
 | --- | --- | --- | --- |
-| 1 | worker1: Jack Skellington | Ground/air Up B distinction, modest measured speed reduction, natural jump acting | Review matched previews and native behavior, then remaining entrance/camera qualification |
+| 1 | worker1: Boris | Critical source/transition review of existing A attacks and movement | Refine concrete defects; preserve tentative kick choices |
 | 2 | worker2: NFL Blitz | Measured locomotion and tackle entry/return refinement | Review matched previews and native transitions, then presentation/compatibility gates |
 
 Both workers have acknowledged ownership and are running. Each owns its entire
 character source/export set. Neither runs heavy work until root coordinates it.
 Root reviews, commits and immediately refills a completed slot, preferring a
 useful next pass on the same fighter when it moves that fighter toward completion.
+Worker1 handed Jack107 to Root after the qualified source checkpoint and now
+continues Boris. Root retains Jack's remaining native entrance/camera work and
+the next full29 build. Worker2 continues Blitz's contact-led recovery pass.
 
-The first Blitz finishing checkpoint now installs six movement takes after
-complete paired visual review, twelve fresh battle-actor status cases, a real
-public83-output re-export and all ten offline verification groups. The same
-worker immediately continues actual scheduled tackle entry/return. Jack's
-runtime pass is qualified privately; his new grounded-spin/jump source family
-now passes saved-source fractional geometry and an exact native smoke; complete native replay, full movies and portable repeat still precede installation. The full29
-SRAM96 build checkpoint follows earned source installation; earlier delivery
-files remain immutable.
+Blitz's six movement takes remain installed after paired visual review, native
+status checks, a public83-output repeat and all ten verification groups. His
+next private94 tackle study improves entry/return, but real native floor
+observation exposes a floating recovery. It remains uninstalled; a contact-led
+ground recovery is the next source pass, with AIR branches observed separately.
+
+Jack's reviewed movement107 is now installed after full1914 native samples,
+two complete owned repeats, exact whole-ROM/symbol parity through the standard
+build, fresh53/68 checks, and the actual checkout's normal export and60-image
+preview. Original65/hill scenes and97 old paths remain exact. The same worker
+continues actual native File/camera/entrance work; callback61 and the pre-actor
+video/task gate pass, while visible rendering/round start remain unproved.
+See [the current source checkpoint](skellington-movement-native-finishing-20261210.md).
+The next full29 SRAM96 checkpoint will integrate the installed Jack changes;
+earlier delivery files remain immutable and the two-worker queue continues.
 
 Gengar and Boris are next among established polish-stage fighters. Their
 existing approved work must be distinguished from pending manual feel review

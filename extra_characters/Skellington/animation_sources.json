@@ -36,19 +36,19 @@
     "loop": false
   },
   "JUMP": {
-    "action": "SKELLINGTON_JUMP",
+    "action": "SKELLINGTON_FB_SINGLE_JUMP_F_35_V4",
     "loop": false
   },
   "JUMP_BACK": {
-    "action": "SKELLINGTON_JUMP_BACK",
+    "action": "SKELLINGTON_FB_SINGLE_JUMP_B_40_V4",
     "loop": false
   },
   "JUMP_AERIAL": {
-    "action": "SKELLINGTON_JUMP_AERIAL",
+    "action": "SKELLINGTON_FB_SINGLE_AIR_F_50_V4",
     "loop": false
   },
   "JUMP_AERIAL_BACK": {
-    "action": "SKELLINGTON_JUMP_AERIAL_BACK",
+    "action": "SKELLINGTON_FB_SINGLE_AIR_B_35_V4",
     "loop": false
   },
   "FALL": {
@@ -68,7 +68,7 @@
     "loop": false
   },
   "USP_GROUND": {
-    "action": "SKELLINGTON_USP_GROUND",
+    "action": "SKELLINGTON_FB_PLANTED_SPIN_38_V4",
     "loop": false
   },
   "USP_AIR": {

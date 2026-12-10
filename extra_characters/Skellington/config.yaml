@@ -12,9 +12,9 @@ files: [["entry_hill", "0008", "3FFFC"], "0x15E", "0x14D", "0x0"]
 tag_team_preloads: ["0x14D", "0x15E", "entry_hill"]
 shield_pose: ["04D4", "3FFFC"]
 attributes:
-  run_speed: 65.0
-  dash_speed: 70.0
-  aerial_speed_max_x: 27.0
+  run_speed: 60.0
+  dash_speed: 65.0
+  aerial_speed_max_x: 25.0
   gravity: 3.0
   # Lower ordinary ground/air jump launch speed 10%; retain fall and drift feel.
   jump_height_multi: 0.9

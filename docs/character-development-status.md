@@ -1,3 +1,10 @@
+December10 update: Jack movement107 is now installed and offline qualified
+through full1914, fresh53/68, exact whole-ROM parity, normal export and60-image
+preview. Root continues his entrance/camera and next full29 checkpoint. Worker1
+now owns Boris; worker2 owns Blitz contact-led recoveryV7 after native V6 float
+was confirmed. No fighter is newly marked Ready; gameplay acceptance remains
+separate. See near-completion-queue-20261209.md for current ownership.
+
 # Rough character development status — December 9, 2026
 
 December9 finishing queue: Jack Skellington and NFL Blitz are the two active

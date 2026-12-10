@@ -251,18 +251,77 @@ controls. The exact68-resource audit is `6bd7e5fa0003d5f48e4f4eaf6cafaca6d12087c
 These use the matching `fea27cae…` ROM and do not replace the full continuous
 fractional parser gate or imply full Man/GPU/manual acceptance.
 
+## Actual complete native gate and owned repeats
+
+The fresh same-closure full run now passes in2009.7s, receipt
+`aa1459c5f01b0da7a0ce3703588f1ab5a21dbefdc37497b7ec464d052e3a04eb`.
+All1914 rows have exact-zero local TRS error across two fresh contexts and ten
+resources. Each context consumes Ground185, Jump173, Back193, Air233 and
+AirBack173 samples. Actual destruction takes225 linked body AObjs to0 in both
+contexts; the separately observed native palette borrowing is returned/reused.
+All native/source/code readsets remain exact. None of the358 rows in the old
+negative was unioned into this result. Root's actual53-control aggregate is
+`041527ffa4b6ea5f886a78ce2337668fe00704860699f1c5cbd2e811fa619074`.
+The compact acyclic root authority is
+`e7cb34c8b48aff0d4a15a730267b08efcae0b84532d0aa66ae01221129a07168`.
+These are real full-load Demo/File/GC/parser/allocation observations, not full
+Man, scene8Mi, multiplayer, GPU or manual recovery acceptance.
+
+The named owned107 bridge and donor completed, but the first two fresh exports
+failed before output because workspace CPython3.14 NumPy2.4.3 shadowed Blender's
+Python3.13 bundled NumPy. The two new owned exporter headers alone were corrected
+to retain the repository import path without prepending that incompatible venv
+site-packages directory. No dependency, source, packet or native qualification
+closure changed. Both failures remain local evidence. The fresh R3 pair now
+passes in102.7s; both actual external receipts have SHA
+`deb61b6ed6f427389a0e8719cbe2444044bd24552f67b7759da098cf084a216e`.
+The producer freshly regenerates original65/full68, selected70/full68 and the
+unchanged saved hill; the complete107 physical RAW ledger repeats exactly.
+It records Blender's bundled NumPy2.3.4 module path/version. Routine repeat
+consumes the owned scenes/profile/bindings, not the private study archive.
+
+The installed105 hill also has a separate actual native battle-entry feasibility
+pass in140.6s on delivered full29 ROM `86380710…`. Context receipt
+`6cf28f3f45edca2d363e6b542d6a973f050fba88ee6da40c2519f8798edc234a`
+and entry receipt
+`8384794aee17db711669ac52c65ffe654a1f093d19317f0fa2573c42f4a58285`
+record the real initializer,61 native GC updates,60 main/59 physics callbacks,
+E0 clock0 through53/54 and Wait0A, and two hidden prepares returning0 without
+changing Root4. Native Root4 kind75 and resident hill File6=7865 are observed.
+No host FP/Root4/pose/clock repair is used. This closes the lifecycle feasibility
+gap, while camera/video/visible Master submission/pixels/round-start remain
+explicitly unaccepted. The old diagnostic File buffers overlap the configured
+framebuffer range, so they cannot be borrowed for a later pixel claim. The next
+bounded preparation uses actual VS task/video initialization before any actor
+and the native VS File initializer for a later actor path.
+
 ## Remaining gates
 
-Actual complete same-closure1914 native fractional SetStatus/PlayAnim remains
-pending. The partial negative full run grants no completion credit.
+The new normal export/build/preview routes are prepared and root-reviewed. The
+standard default source export passed in build-r2; the following appender import
+failed because that isolated workspace was incomplete. Its logs are preserved,
+and the complete-workspace r3 retry is pending. No default-build/parity acceptance
+comes from that partial run. The remaining actual standard build includes
+whole-ROM/symbol comparison to the qualified `fea27cae…` / `11778db3…` capture,
+current external report/donor provenance, all107 input protections, current53
+semantic/resource checks, and actual binding-aware five-take preview routing.
+Historical package/report.json remains RAW history, not the new mixed report.
 
-A named owned107 producer must regenerate the original65 scene with its
-authenticated old63 bindings, the selected new70 scene/current63 bindings,
-and the separate unchanged hill source. Existing entry guards remain intact.
-The true install baseline is canonical105, not the private runtime stage:
-eight existing paths would change (config/runtime, five packets and bindings),
-two source-layer files would be added, and97 existing paths must stay exact.
-Actual matched exports/repeat, a matching compile, an authority-only successor
-to the33 semantic cases, resource checks and focused animation consumption
-remain before adoption. GPU/manual movement and recovery acceptance remain
-separate from all offline evidence.
+Canonical105 is still the true install baseline, not the private runtime stage.
+Only a protected later adoption may replace eight existing paths (config/runtime,
+five packets and bindings), add two source-layer files, and retain97 old paths
+exactly. No Jack107 adoption has occurred at this checkpoint. Full Man/GPU/manual
+movement and recovery acceptance remain separate; no jump-height/gravity change
+or hill source reauthoring was made in this pass.
+
+The separate pre-actor VS video/task probe now passes, receipt
+`df64cfa00b4377083d8ac9c926e971b1ac99929ad5c88b694122fdc36bd6e017`.
+It observes24 returned native allocations, two real display/graphics contexts,
+configured320x240 video and the native battle-light callback, then stops before
+scene-start8018D228. Earlier V1/V2 observer failures remain preserved: the
+compiled stage patch deliberately ends the arena at803903E0 below framebuffer0,
+and native SYTaskFunction interleaves scene/task callback fields. V3 derives
+the exact lower endpoint and checks that exact layout without writing either.
+All six protections pass; fighter-list/camera pointers and controller bytes
+remain zero. File/common loading, camera construction, visible Master output,
+pixels and the90-tick natural round-start thread are still separate next gates.

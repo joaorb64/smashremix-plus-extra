@@ -2567,3 +2567,36 @@ scripts/skellington/render_binding_preview_v1.py text eol=lf
 scripts/skellington/stage_movement_owned107_v1.py text eol=lf
 tests/check_skellington_owned107_compiled_v1.py text eol=lf
 tests/test_skellington_preview_bindings_v1.py text eol=lf
+
+# Preserve the qualified complete Jack107 source RAW inventory.
+extra_characters/Skellington/additions/falcon_runtime.yaml text eol=crlf
+extra_characters/Skellington/animation_sources.json text eol=lf
+extra_characters/Skellington/audio_sources.json text eol=crlf
+extra_characters/Skellington/character_reqlist.txt text eol=crlf
+extra_characters/Skellington/config.yaml text eol=crlf
+extra_characters/Skellington/ENTRANCE_STUDY.md text eol=lf
+extra_characters/Skellington/entry_resource.json text eol=crlf
+extra_characters/Skellington/entry_source_export.json text eol=crlf
+extra_characters/Skellington/entry_sources.json text eol=crlf
+extra_characters/Skellington/falcon_runtime.asm text eol=crlf
+extra_characters/Skellington/main.asm text eol=crlf
+extra_characters/Skellington/main_reqlist.txt text eol=crlf
+extra_characters/Skellington/model_data.asm text eol=lf
+extra_characters/Skellington/movement_feedback.json text eol=lf
+extra_characters/Skellington/moves_data.asm text eol=lf
+extra_characters/Skellington/profile.json text eol=crlf
+extra_characters/Skellington/README.md text eol=crlf
+extra_characters/Skellington/SkellingtonEntry.asm text eol=crlf
+extra_characters/Skellington/SkellingtonHead.asm text eol=crlf
+extra_characters/Skellington/SkellingtonLocomotion.asm text eol=crlf
+extra_characters/Skellington/SkellingtonMelee.asm text eol=crlf
+extra_characters/Skellington/SkellingtonPresentation.asm text eol=lf
+extra_characters/Skellington/SkellingtonSpecial.asm text eol=crlf
+extra_characters/Skellington/SkellingtonThrow.asm text eol=crlf
+extra_characters/Skellington/SkellingtonUSP.asm text eol=crlf
+extra_characters/Skellington/SkellingtonVisuals.asm text eol=crlf
+
+# Preserve qualified native VS task/video observer versions.
+scripts/skellington/probe_hill_video_task_prefix_v1.py text eol=lf
+scripts/skellington/probe_hill_video_task_prefix_v2.py text eol=lf
+scripts/skellington/probe_hill_video_task_prefix_v3.py text eol=lf
