@@ -1,3 +1,15 @@
+## 2026-12-10 - Boris current-pose native tween prerequisite
+
+Release-first native descriptor tween V2 passes both4/5 contexts175.77s,
+receipt79a2b7d8. Each25 native curve removals preserve actual post-Map pose,
+return225 old AObjs once, and use native fixed4/5 descriptor curves. Current
+pose is within unchanged8F32ULP and both exact target residuals are0; new38/40
+curves teardown exactly,44 stage AObjs remain, FP pool roundtrips. FP/status/
+scripts/physics/TopN/readsets stay exact. The negativeV1 remains preserved.
+Native NULL tween clocks reset at EOF; ordinary motion does not resume. This
+is a prerequisite only: native16 contact/EOF continuation is queued, and no
+Boris source129 or attack runtime change is installed. Two workers continue.
+
 ## 2026-12-10 - measured finishing controls and Ground93 native review
 
 Boris actual native four-context combo/25-live-part topology passes472.51s

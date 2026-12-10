@@ -219,3 +219,24 @@ tweens. The full removal text SHA is02fd7f9a842acf9069528658590e4a254337a40fdc1b
 The same F32 guards, fixed lengths4/5 and native player path remain unchanged.
 Its host-only readiness check passes, but V2 has not yet executed and native16
 reattachment remains a separate unproved integration step.
+
+V2 subsequently passed both actual contexts in175.77s, receipt
+`79a2b7d8f235b9c82eda6d1081b9e7d38cacb6ce8e993be90cf9687bd94f55c6`.
+Every one of25 native removal calls returns exactly its9 original AObjs;
+all225 original lifetimes are accounted for. Visible post-Map TRS, FP, TopN and
+the pre-tween GObj clock remain unchanged. The first applied pose differs only
+by an angular2pi rounding residual of1.74846e-7rad within the unchanged8ULP
+comparison; both contact targets are exact0 residual. The native per-update
+linear formula passes. Native destruction returns38/40 new tween AObjs once,
+leaves44 stage AObjs, and roundtrips the FP pool. All source/capture/code/primary
+protections pass. No source, packet or gameplay change is installed.
+
+Successful current-pose tweening does not preserve an attack clock by itself.
+The actual length4 GObj sequence is0,1,2,3,0,0; length5 is0,1,2,3,4,0,0.
+The target pose is retained when the NULL animation cursor reaches its native
+terminal path, while the global/DObj clock resets. A separately queued native16
+continuation primitive uses the real File loader and native attachment frame4/5
+arguments. Its FP status, motion and moveset scripts deliberately remain the
+old ones: it can prove animation continuation, not attack integration. The
+per-DObj attachment entry is8000BD1C;8000BD50 is its return delay-slot boundary,
+not a callable entry. No continuation execution is yet claimed here.

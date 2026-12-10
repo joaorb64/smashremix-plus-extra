@@ -2637,3 +2637,5 @@ scripts/blitz/compile_grounded_tackle_trial_v7.py text eol=crlf
 scripts/blitz/probe_native_grounded_tackle_battle_v7.py text eol=crlf
 docs/boris-finishing-joins-20261210.md text eol=lf
 docs/blitz-grounded-tackle-getup-20261210.md text eol=crlf
+
+scripts/boris/probe_native_tween_primitive_v2.py text eol=lf
