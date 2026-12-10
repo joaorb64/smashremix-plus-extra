@@ -2318,5 +2318,9 @@ scripts/ninja_alpha_edge.py -text
 scripts/ninja_native_frame_capture.py -text
 scripts/ninja_gpu_frame.cs -text
 scripts/native_fighter_frame_capture.py -text
+scripts/skellington/stage_movement_recovery_v1.py -text
+scripts/skellington/SkellingtonUSP_movement_feedback_v1.asm -text
+scripts/skellington/inspect_movement_feedback_packets_v1.py -text
+tests/test_skellington_movement_feedback_v1.py -text
 extra_characters/Scorpion/source-manifest.json -text
 extra_characters/Scorpion/render_source/alpha-edge-profile.json -text
