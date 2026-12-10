@@ -930,10 +930,16 @@ def main(argv=None):
                 v0 = int(part_origins.get(o['name'], v))            # (renumbered in Blender: the export's)
                 part_info = next((p for p in textures.manifest.get('model_parts', [])
                                   if p['joint'] == joint and p['variant'] == v0 and p['detail'] == detail), {})
+                # variant 0's material list has to be the body's: a costume change (ftParamInitAllParts)
+                # gives the body's DL, still drawn, variant 0's materials (a new part has no order of its own)
+                body_list = body_mats.get(detail, {}).get(joint) if v == 0 else None
                 dls, mats = build_joints([o], W_ext or W, textures, blob, prologue, store, only_joint=joint,
-                                         mobj_order={joint: part_info.get('mobj_order') or []},
+                                         mobj_order={joint: part_info.get('mobj_order') or body_list or []},
                                          vtx_limit=part_vtx_limit(detail, joint),
                                          shared=body_shared.get(detail, {}).get(joint))
+                if body_list and any(n is not None and list(mats[joint])[i:i + 1] != [n] for i, n in enumerate(body_list)):
+                    say(f"  warning: {o['name']}: its materials {list(mats[joint])} aren't in the body's places "
+                        f'{list(body_list)}: after a costume change the body would draw with the wrong ones')
                 lst = blob.add(b'\0' * (4 * (len(mats[joint]) + 1)), 4)
                 an = blob.add(b'\0' * (4 * len(mats[joint])), 4)
                 for i, n in enumerate(mats[joint]):
