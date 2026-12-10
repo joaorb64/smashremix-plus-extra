@@ -1,3 +1,29 @@
+## December9 full29 finishing ROM delivered; queue continues
+
+Offline-qualified immutable ROM863807107e01 is delivered from
+artifacts/near-completion-full29-20261209-r1/EXTRA29-FINISHING-SRAM96.z64.
+Qualification01c295631387 includes79 regressions,9 real selector scene starts
+with native particle registration,36 actual names,12 Blitz native status cases
+and genuine CU airborne tackle123-GC lifecycle. Training headroom233648B;
+three repeated heap cursors per scene are exact. All8345 unrelated File
+resources remain exact; unrelated prior GPU/bomb sweeps are historical, not
+relabelled fresh. SRAM96/StartGame STD. No emulator/save/hardware acceptance.
+
+Jack source70 full812-RAW/10movie/44page visual review is accepted independently
+by root/worker. Unchanged prior20 compiled controls and capture68 pass onfea27.
+Full native V1 stopped after358 exact-zero rows on a too-strict global AObj
+uniqueness guard: primary objman/objdef prove returned material palette track22
+borrows the shared allocator. V1 negative retained; new bounded material-aware
+smoke10 then fresh1914 replay are pending. Canonical Jack105 untouched.
+
+Blitz private94/source123 actual matched83 study passes; current92/history,
+all six committed movement takes and65 other packets remain exact. Source
+active65 quarters are exact; decoded body/hurt maxima below0.45 derived world
+units, within2. Ground recovery matchesIdle by45. Natural-air ground-retirement
+target isIdle; actual offstage Fall check, full media, owned repeat and fresh
+native candidate remain pending. Two original workers continue on finishing
+passes; all heavy work uses one shared lease. See near-completion ROM report.
+
 ## December 9 near-completion finishing checkpoint - private Jack source70
 
 Coordinator retained two workers: Jack Skellington and NFL Blitz. Jack V5 saved

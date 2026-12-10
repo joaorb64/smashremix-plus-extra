@@ -1,5 +1,14 @@
 # Rough character development status — December 9, 2026
 
+December9 finishing queue: Jack Skellington and NFL Blitz are the two active
+workers. Blitz six-take movement polish is installed and included in the new
+offline-qualified full29 ROM863807107e01. Jack movement/source70 remains
+private through native/export qualification. Both ninjas material-edge
+corrections are already included and GPU verified in the priorfddb baseline;
+normal-play feedback remains open. See [current delivery](near-completion-rom-20261209.md)
+and [rolling ownership](near-completion-queue-20261209.md).
+
+
 These stages describe character content and integration, not hardware stability.
 Nothing in the active development queue is fully **Ready**. Builds, CPU-native
 checks and animation previews remain separate from user gameplay acceptance.

@@ -31,6 +31,12 @@ changes installed. Both ninjas' head/lower-leg material corrections are now
 verified in final-ROM CSS GPU renders; broader normal-play animation reports
 remain open. Less-developed prototype fighters follow actionable finishing work.
 
+The first new delivery is now [offline qualified](near-completion-rom-20261209.md):
+full29 SRAM96 ROM `863807107e01...`, including committed Blitz movement polish.
+It passes79 regressions,9 native scene starts,36 name updates and12 native
+Blitz status cases. The two workers continue; neither private Jack107 nor the
+next private tackle94 is included. Hardware acceptance remains separate.
+
 The qualified baseline is the immutable full29 SRAM96 ROM `fddb18d7dfc2...` in
 `artifacts/three-fighter-stable-20261209-r1`. It is not overwritten. Both initially
 assigned packages match that build's tracked input hashes. The resource lease
