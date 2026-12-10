@@ -7,7 +7,10 @@ The frame dump flattens actual mapped RAM in native memory precedence order.
 from pathlib import Path
 import argparse,ast,hashlib,importlib.util,json,os,sys
 r=Path.cwd();sys.path[:0]=[str(r),str(r/'tests')]
-p=argparse.ArgumentParser();p.add_argument('--fighter',choices=('Skellington','Blitz','Boris'),required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--rom',type=Path,default=r/'artifacts/full-roster-stability-20261129-r3/EXTRA28-STABLE3-SRAM96.z64');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--fighter',choices=('Skellington','Blitz','Boris'),required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--rom',type=Path,required=True)
+p.add_argument('--source-package',type=Path,help='Exact captured source inputs; defaults to the canonical package')
+p.add_argument('--observer',type=Path,help='Optional read-only diagnostic module with observe(context), after all four body captures')
+a=p.parse_args()
 assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1'
 from tests.test_css_preview_runtime import CssRom
 from tests.blitz_mips import symbols
@@ -35,6 +38,20 @@ def frame_dump(q,rom,roots,out,selected,context):
   frame_capture_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
  (out/(name+'.json')).write_text(json.dumps(data,indent=2)+'\n')
 g.frame_dump=frame_dump
+g._source_package=(a.source_package or r/'extra_characters'/a.fighter).resolve()
+if a.observer:
+    observer_path=a.observer.resolve()
+    observer_raw=observer_path.read_bytes()
+    observer_spec=importlib.util.spec_from_file_location('owned_native_pose_observer',observer_path)
+    observer=importlib.util.module_from_spec(observer_spec);observer_spec.loader.exec_module(observer)
+    def extra_observe(q,rom,labels,actor,fp,profile,out,report):
+        assert observer_path.read_bytes()==observer_raw,'Observer changed during execution'
+        result=observer.observe(dict(cpu=q,rom=rom,labels=labels,actor=actor,fp=fp,
+            profile=profile,output=out,ROM_sha256=subject_sha,
+            observer_sha256=hashlib.sha256(observer_raw).hexdigest()))
+        assert observer_path.read_bytes()==observer_raw,'Observer changed during execution'
+        report['additional_observation']=result
+    g.extra_observe=extra_observe
 def guard_body_source(package,protected):
     prefix='extra_characters/'+a.fighter+'/'
     required={name.replace('\\','/')[len(prefix):]:h for name,h in source_receipt.items()if name.replace('\\','/').startswith(prefix)}
@@ -60,8 +77,14 @@ class Modify(ast.NodeTransformer):
    if node.value=='SubZero':node.value=a.fighter
   return node
  def visit_Assign(self,node):
+  if any(isinstance(t,ast.Name)and t.id=='package'for t in node.targets):
+   node.value=ast.Name(id='_source_package',ctx=ast.Load());return node
   if any(isinstance(t,ast.Name)and t.id=='trace'for t in node.targets)and isinstance(node.value,ast.Call)and isinstance(node.value.func,ast.Name)and node.value.func.id=='trace_draw':
    return ast.parse('frame_dump(q,rom,task_roots,out,selected,context)').body+[node]
+  return self.generic_visit(node)
+ def visit_Expr(self,node):
+  if a.observer and isinstance(node.value,ast.Call)and isinstance(node.value.func,ast.Attribute)and node.value.func.attr=='update'and isinstance(node.value.func.value,ast.Name)and node.value.func.value.id=='report'and any(k.arg=='phase'and isinstance(k.value,ast.Constant)and k.value.value=='complete'for k in node.value.keywords):
+   return ast.parse('extra_observe(q,rom,labels,actor,fp,profile,out,report)').body+[node]
   return self.generic_visit(node)
 fn=Modify().visit(fn);exec(compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),str(source)+'::<RAM capture only>','exec'),g.__dict__)
 sys.argv=[str(source),'--rom',str(a.rom),'--output-dir',str(a.output)];g.main()
