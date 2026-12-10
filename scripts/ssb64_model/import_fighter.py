@@ -254,12 +254,15 @@ class Materials:
 # ---------------------------------------------------------------- model
 def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=None, mobj_order=None, slots=None,
                  epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None,
-                 vtx_limit=32, free_at=None):
+                 vtx_limit=32, free_at=None, exported=None, shared=None):
     """Display lists per joint; triangles joining two joints are drawn in the
     later joint with the earlier joint's cached vertices (reserved cache slots).
     vtx_limit: cache slots a DL may load (below it); free_at: {joint: that limit} filled in
     for each joint drawn (a model part replacing the joint's DL must stay under it: the
     slots above hold vertices joints drawn later still use).
+    exported: {joint: {(source joint, vertex): slot}} filled with the vertices earlier joints
+    leave cached for it. shared: that dict for only_joint (a model part): its vertices weighted
+    to such a joint, and equal to one the body's piece shares, use the cached one.
     mobj_order: {joint: [material names]}: the original MObj list order (kept: texture
     parts and code address MObjs by index); None = a slot with no material."""
     Winv = [np.linalg.inv(W) for W in joints_W]
@@ -320,7 +323,19 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                 # unlit materials (lighting off): the vertex carries a color instead of a normal
                 rgba = None if tex.lit else o['col'][v]
                 wedge[k] = (j, GW.vertex(lp, ln, st, rgba))
+                src = int(o['joint'][v])
+                if shared and src >= 0 and src != only_joint:
+                    sp = (Winv[src] @ np.append(o['pos'][v], 1))[:3]
+                    sn = Winv[src][:3, :3] @ o['nrm'][v]
+                    sn /= np.linalg.norm(sn) or 1
+                    vb = GW.vertex(sp, sn, st, rgba)
+                    if (src, vb) in shared:
+                        wedge[k] = (src, vb)
                 keys.append(k)
+            if shared:
+                js = sorted({wedge[k][0] for k in keys})
+                if only_joint not in js or js[-1] != only_joint:
+                    raise SystemExit(f"{o['name']}: a triangle with every vertex on another joint")
             if len(js) == 1:
                 per_joint.setdefault(js[0], {'own': {}, 'cross': {}})['own'].setdefault(name, []).append(keys)
                 if preserve_order:
@@ -335,6 +350,11 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                 raise SystemExit(f"{o['name']}: a triangle spans joints {js} (max two)")
     dls, mats = {}, {}
     exports, waiting = {}, set()
+    if shared:                                    # a model part: what the body's DLs cached for it
+        got = {k: shared[(j, vb)] for k, (j, vb) in wedge.items() if j != only_joint}
+        if got:
+            exports[only_joint] = got
+            waiting.add(only_joint)
 
     def skey(w0):
         op = w0 >> 24
@@ -455,6 +475,8 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                     raise SystemExit(f'joint {j}: too many shared vertices for joint {later}')
                 dw.vtx([dw.wedges[w] for w in need], v0)
                 exports.setdefault(later, {}).update({w: v0 + i for i, w in enumerate(need)})
+                if exported is not None:
+                    exported.setdefault(later, {}).update({wedge[w]: v0 + i for i, w in enumerate(need)})
                 waiting.add(later)
         if free_at is not None:
             free_at[('after', j)] = free_below()
@@ -750,6 +772,7 @@ def main(argv=None):
             retarget[fld_] = blob.add(data_, 4)
         body_mats = {}                                       # detail -> {joint: MObj list order}
         body_free = {}                                       # detail -> {joint: cache slots free when it's drawn}
+        body_shared = {}                                     # detail -> {joint: vertices cached for it}
 
         def part_vtx_limit(detail, joint):
             """Cache slots a model part on this joint may load: the body's DLs keep vertices in the
@@ -857,7 +880,8 @@ def main(argv=None):
             order = {int(j): v for j, v in (textures.manifest.get('mobj_order') or {}).get(detail, {}).items()}
             free_at = body_free.setdefault(detail, {})
             dls, mats = build_joints(objs, W_ext or [j.world for j in d['joints']], textures, blob, prologue,
-                                     store, mobj_order=order, free_at=free_at)
+                                     store, mobj_order=order, free_at=free_at,
+                                     exported=body_shared.setdefault(detail, {}))
             p_ms, p_an = lists_for(mats, len(d['joints']))
             body_mats[detail] = mats
             arr = bytearray(f.char[d['dobjdesc']:d['dobjdesc'] + MF.DOBJDESC_SIZE * len(d['joints']) + 4])
@@ -908,7 +932,8 @@ def main(argv=None):
                                   if p['joint'] == joint and p['variant'] == v0 and p['detail'] == detail), {})
                 dls, mats = build_joints([o], W_ext or W, textures, blob, prologue, store, only_joint=joint,
                                          mobj_order={joint: part_info.get('mobj_order') or []},
-                                         vtx_limit=part_vtx_limit(detail, joint))
+                                         vtx_limit=part_vtx_limit(detail, joint),
+                                         shared=body_shared.get(detail, {}).get(joint))
                 lst = blob.add(b'\0' * (4 * (len(mats[joint]) + 1)), 4)
                 an = blob.add(b'\0' * (4 * len(mats[joint])), 4)
                 for i, n in enumerate(mats[joint]):

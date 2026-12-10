@@ -229,7 +229,7 @@ class Material:
         # material animation (stages, items; matanim.py): the tracks it animates, its image list
         # ('N64 Frame <i>' nodes in Blender)
         self.animated = set(props.get('n64_animated') or [])
-        self.frames = [im for im in (load_png(p) for p in props.get('n64_frames') or []) if im is not None]
+        self.frames = [load_indexed(p) for p in props.get('n64_frames') or [] if p and os.path.exists(p)]
         # its palette list ('N64 Palette <i>' nodes: the texture drawn with palette i)
         self.pal_frames = [im for im in (load_png(p) for p in props.get('n64_palettes') or []) if im is not None]
         if not entry and self.frames and len(self.frames) > 1:
@@ -655,6 +655,16 @@ class Material:
             if pi == len(self.palettes):
                 self.palettes.append(pdata)
             self.costume_map.append([ti, pi])
+        if len(self.frames) > 1:             # an image list (alternate textures): palettes per costume
+            if any(getattr(f, 'index', None) is None or f.index.shape != (self.h, self.w) for f in self.frames):
+                raise SystemExit(f'{self.name}: with paletted costume PNGs, every image of its list must be '
+                                 f'a {self.w}x{self.h} paletted PNG too')
+            self.images = [self.pad(pack(f.index.ravel(), bpp)) for f in self.frames]
+            # each costume starts on its own PNG's image if the list holds it, else the first
+            own = [self.pad(pack(costume_imgs[min(c, len(costume_imgs) - 1)].index.ravel(), bpp))
+                   for c in range(len(self.costume_map))]
+            self.costume_map = [[self.images.index(d) if d in self.images else 0, pi]
+                                for d, (_, pi) in zip(own, self.costume_map)]
         self.image_source = 'list' if len(self.images) > 1 else 'inline'
         self.palette_source = 'list' if len(self.palettes) > 1 else 'inline'
         self.flags = (0x01 if self.image_source == 'list' else 0) | (0x04 if self.palette_source == 'list' else 0)

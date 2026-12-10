@@ -14,8 +14,9 @@ Features:
   character folder, in the same format as the inputs below.
 - hud.png in the character folder replaces the emblem.
 - stock_icon_0.png .. stock_icon_<N-1>.png replace the stock icon, one per
-  costume. They share one CI4 texture, so they must have the same shape and
-  only change colors. Missing costumes reuse stock_icon_0.png.
+  costume. They share one CI4 texture (same size; shapes may differ): at most
+  15 different color combinations across costumes. Missing costumes reuse
+  stock_icon_0.png.
 - When stock icons are given, or the character has more costumes than stock
   palettes, the palette array is rebuilt inside character.bin with one entry
   per costume (otherwise extra costumes read garbage palettes).
@@ -290,7 +291,7 @@ def stock_icon_paths(folder, num_costumes):
 
 
 def replace_stock_icon(icons, char, char_int_start, paths):
-    """paths: one png per costume (same shape, only colors differ).
+    """paths: one png per costume (same size).
     Writes the shared CI4 texture; returns one 16-color palette per costume."""
     imgs = [Image.open(p).convert("RGBA") for p in paths]
     w, h = imgs[0].size
@@ -308,10 +309,12 @@ def replace_stock_icon(icons, char, char_int_start, paths):
     for y in range(h):
         for x in range(w):
             colors = tuple(px[x, y] for px in pxs)
-            if colors[0][3] < 128:
+            # transparency is per costume: a pixel clear in one costume's icon is
+            # 0 in that palette only (index 0: clear in every one)
+            key = tuple(_rgba5551(*c) if c[3] >= 128 else 0 for c in colors)
+            if not any(key):
                 indices.append(0)
                 continue
-            key = tuple(_rgba5551(*c) | 1 for c in colors)
             if key not in keys:
                 keys[key] = len(keys) + 1
             indices.append(keys[key])
