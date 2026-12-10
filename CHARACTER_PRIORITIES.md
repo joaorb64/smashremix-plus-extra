@@ -163,7 +163,23 @@ December 9 user playtest feedback:
 
 ## Jack Skellington
 
-The user likes the character as he is. Preserve what is working.
+December 9: the user says Skellington is looking good overall and requests
+minor movement/recovery refinements. Preserve what is working.
+
+- [ ] **Slow his movement down a little.** He zooms around unnaturally fast.
+  The user suspects inherited Captain Falcon speed, but that cause is unverified.
+  Review the actual movement settings and make a modest speed reduction;
+  no exact target speed was specified.
+- [ ] **Make the jump feel more natural.** Its animation still feels stock
+  and unnatural. Review the jump posing and motion in gameplay.
+- [ ] **Review possible excessive jump height.** The user thinks he may jump
+  a little too high, but is uncertain. Treat height as a tuning question for
+  review rather than a confirmed requirement to reduce it by a fixed amount.
+- [ ] **Separate grounded and airborne Up B vertical movement.** When started
+  on the ground, Up B should stay grounded with no upward movement. When started
+  in the air, it should move him upward for recovery. The user compares this
+  ground/air distinction to Link's Up B; preserve that distinction without
+  assuming the rest of Link's move is requested.
 
 - [ ] **Explore a curled-hill entrance.** Inspired by the iconic shot the user
   associates with *Jack's Lament*: Skellington walks along the winding/spiral

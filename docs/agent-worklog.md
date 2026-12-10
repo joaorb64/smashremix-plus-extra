@@ -1,3 +1,13 @@
+## 2026-12-09 — Skellington movement/recovery feedback recorded
+
+Notes-only follow-up in CHARACTER_PRIORITIES.md: the user likes Skellington
+overall. Requested a modest movement-speed reduction, a more natural jump,
+and Up B with no vertical movement when started grounded but upward recovery
+when started airborne. Captain Falcon speed inheritance is only a suspicion;
+possibly excessive jump height remains tentative. No numeric tuning or other
+Link move behavior was specified. No character edits or jobs started; the
+existing queue stop remains in effect.
+
 ## 2026-12-09 three-fighter SRAM96 delivery; rest of queue STOPPED
 
 Installed matched Bomberman feedback V2 (68 Actions,12 revised clips) plus scoped SubZero/Scorpion texture-edge fixes in65e8eeb7; metadata byte protection4f628b40. Exact full29 SRAM96 ROM artifacts/three-fighter-stable-20261209-r1/EXTRA29-THREE-FIXES-SRAM96.z64 SHA256 fddb18d7dfc2d6bd48c54416056a33dee9e86b315d81b9d10a157da9db2e431b passes79 regression controls,21 callbacks,12 native punch cases,3 real bomb release/contact/retirement cases,9 native Story/Training/VS starts,36 name changes,8 reviewed final-ROM GPU frames. Training headroom233648B, VS207248B, Story435104B repeat exactly in measured scenarios. All sources/packages preserved, matched models/318 packets exact. Both heavy jobs exit0; lease released. Delivery receipt and report docs/three-fighter-rom-20261209.md separate offline/native/GPU from pending hardware/gameplay acceptance. User emulators/saves untouched. No workers or other character queue resumed.
