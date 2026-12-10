@@ -1,3 +1,19 @@
+## 2026-12-10 - near-completion rolling pool refilled
+
+Boris same-clock native16 priming passes210.81s, receiptd914df0a: all25
+parser-only calls preserve visible tweenTRS and clock3/4; next ordinary player
+reaches contacts4/5 exactly. Full EOF/225-AObj teardown/readsets pass. This is
+still a prerequisite, not installed attack integration. Worker1 now authors
+an isolated131-input Boris-only runtime trial; canonical129 stays unchanged.
+Worker2 completed Blitz compact-role preparation and moved to Gengar's current
+movement source/decoded audit. Root owns Blitz compact122 adoption/default
+qualification. Private compact repeat passes67.62s: all83 outputs/whole122 and
+all complete93 Action identities exact;203MB duplicate markers are replaced
+by129844B identity/scalar manifest, originals retained ignored. Public default
+build/parity/ten groups is running; source checkpoint awaits that gate. Root
+current107 four-fighter pre-entry proof is checkpointed99c1a2d5. Two workers,
+one genuine heavy lease; no new launcher, emulator, saves or dependencies.
+
 ## 2026-12-10 - exact native16 continuation prerequisite
 
 Boris explicit native tween-to-native16 continuation passes213.68s, receipt

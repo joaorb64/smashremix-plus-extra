@@ -255,3 +255,24 @@ returns them once, leaves44 stage AObjs, and roundtrips the FP pool. All input
 protections pass. FP status, motion, hitbox and moveset-script bytes remain the
 old ones throughout: this is an explicit animation-API continuation proof, not
 native attack timing, integration or live gameplay acceptance.
+
+The same-clock parse-only timing primitive then passed both contexts in210.81s,
+receipt `d914df0a9680cf01168209925016be5add82168d244933bd50ea16a1cf5dbcba`.
+Fresh tweens stop at3/4. Native attachment stays at the same3/4 clock; all25
+native parser calls return with exact SP, prepare225 ordinary body AObjs and
+leave every visible body TRS word, TopN, GObj clock and protected FP/script word
+unchanged. The next ordinary player applies the exact compiled contact4/5 pose.
+All19/30 observations through EOF and two suffix states have TRS error0,
+authenticated cursors,225-body ownership and unchanged scripts. Native teardown
+returns all225 current AObjs once, leaves44 stage AObjs, and roundtrips the FP
+pool; all input protections pass. The old status/motion/moveset boundary remains:
+this does not yet prove a real chained attack's capture, restoration or clocks.
+
+The ignored `native-snapshot-lifetime-contract-v1.json` proposal, SHAa24c3ba0,
+limits a future snapshot to one synchronous wrapper→SetStatus→late-hook call.
+It leaves an unknown nonzero proc_status callback untouched and skips the
+extension. Successful consumption scrubs cached pointers/pose before returning;
+only native DObj/AObj/cursor state persists. No shared hook or additional process
+is proposed. Actual runtime implementation, callback lifetime/interrupt/reuse
+controls, all legal handoff clocks and paired motion review remain pending.
+Canonical129, all original Actions,82 packets, guns and physics are unchanged.

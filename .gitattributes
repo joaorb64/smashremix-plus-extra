@@ -2643,3 +2643,5 @@ scripts/boris/probe_native_tween_primitive_v2.py text eol=lf
 docs/skellington-native-preentry-20261210.md text eol=lf
 
 scripts/boris/probe_native_tween_reattach_v1.py text eol=lf
+
+scripts/boris/probe_native_tween_prime_v1.py text eol=lf

@@ -7,7 +7,19 @@ queue stop. Root coordinates at most two workers and all shared/heavy work.
 | Slot | Owner | First pass | Follow-up priority |
 | --- | --- | --- | --- |
 | 1 | worker1: Boris | Critical source/transition review of existing A attacks and movement | Refine concrete defects; preserve tentative kick choices |
-| 2 | worker2: NFL Blitz | Measured locomotion and tackle entry/return refinement | Review matched previews and native transitions, then presentation/compatibility gates |
+| 2 | worker2: Gengar | Critical current source/decoded movement and transition audit | Review front/side motion and refine concrete defects; keep punch choices tentative |
+
+December10 current handoff: Boris has passed native current-pose tween,
+exact native16 continuation and same-clock3/4 priming to contacts4/5. Worker1
+is authoring only an ignored private131-input runtime trial; canonical129
+and all model/motion assets remain exact. Blitz Ground93 get-up is installed
+and native/default-export/build/ten-group qualified. Root is replacing the
+duplicated203MB Action manifests with an explicit compact122 source role:
+first complete83/whole122 repeat passed67.62s with all full Action identities.
+Normal compact build/parity/ten groups is running; do not commit the giant
+V7 marker. Worker2 now audits Gengar; his whole511-file source stays intact.
+No worker launches heavy jobs. The shared helper owns one current job and
+preserves queued work; no emulator/saves or dependency actions are authorized.
 
 Both worker slots remain assigned and are checked before refill. Each owns its entire
 character source/export set. Neither runs heavy work until root coordinates it.
@@ -15,7 +27,7 @@ Root reviews, commits and immediately refills a completed slot, preferring a
 useful next pass on the same fighter when it moves that fighter toward completion.
 Worker1 handed Jack107 to Root after the qualified source checkpoint and now
 continues Boris. Root retains Jack's remaining native entrance/camera work and
-the next full29 build. Worker2 continues Blitz's contact-led recovery pass.
+the next full29 build. Worker2 completed Blitz Ground93 and its compact-role preparation, then refilled the slot with Gengar. Root owns the current Blitz compact122 installation and normal qualification; AIR transitions remain separate.
 
 Blitz's six movement takes remain installed after paired visual review, native
 status checks, a public83-output repeat and all ten verification groups. His
