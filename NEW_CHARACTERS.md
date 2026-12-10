@@ -1,5 +1,13 @@
 # New character list
 
+December10 full29 R3 checkpoint: Blitz Ground93 contact-led recovery and compact122
+source are included with accepted Jack107 and prior focused repairs. All79
+stability regressions,126-fighter sizing and8,351-File comparison pass. Private
+Boris131 and new Gengar work remain excluded; their two finishing slots continue.
+See [the latest test ROM](docs/near-completion-rom-r3-20261210.md). Hardware and
+full-match acceptance remain open.
+
+
 December 9 queue resume: the user's latest instruction supersedes the earlier
 stop. Prioritize fighters closest to completion, with two rolling worker slots
 starting on Jack Skellington and NFL Blitz. Prefer successive finishing passes

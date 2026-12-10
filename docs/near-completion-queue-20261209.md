@@ -1,82 +1,57 @@
 # Near-completion character queue
 
-The user resumed the rolling queue after the three-fighter SRAM96 delivery,
-with priority on fighters closest to completion. This supersedes the earlier
-queue stop. Root coordinates at most two workers and all shared/heavy work.
+The user's December9 resume supersedes the earlier queue stop. Prioritize
+established fighters closest to completion, using one coordinator and the two
+existing worker slots. Refill each completed slot immediately with the next
+useful pass; manual gameplay acceptance does not stop independent offline work.
 
-| Slot | Owner | First pass | Follow-up priority |
-| --- | --- | --- | --- |
-| 1 | worker1: Boris | Critical source/transition review of existing A attacks and movement | Refine concrete defects; preserve tentative kick choices |
-| 2 | worker2: Gengar | Critical current source/decoded movement and transition audit | Review front/side motion and refine concrete defects; keep punch choices tentative |
+| Owner | Current fighter/pass | Next gate |
+| --- | --- | --- |
+| worker1 | Boris private131 jab continuity | Exact48 guard controls pass; isolated scoped compilation/readback and real-actor early/late chains remain pending. Canonical129 unchanged. |
+| worker2 | Gengar movement finishing | Host32+aux/17-clip audit passes. Texture-explicit saved/decoded preview and actual native first-visible clock review precede authoring. Canonical511 unchanged. |
+| Root | Integration, reviews, commits and the single heavy lease | Preserve accepted Jack107/Blitz93 and finish actual evidence before adopting further work. |
 
-December10 current handoff: Boris has passed native current-pose tween,
-exact native16 continuation and same-clock3/4 priming to contacts4/5. Worker1
-is authoring only an ignored private131-input runtime trial; canonical129
-and all model/motion assets remain exact. Blitz Ground93 get-up is installed
-and native/default-export/build/ten-group qualified. Root is replacing the
-duplicated203MB Action manifests with an explicit compact122 source role:
-first complete83/whole122 repeat passed67.62s with all full Action identities.
-Normal compact build/full7f9e-scope parity/ten groups passed235.93s. The
-installed source is now an explicit122-file role; never reinstate or commit
-the giant V7 marker as routine source metadata. Worker2 now audits Gengar; his whole511-file source stays intact.
-No worker launches heavy jobs. The shared helper owns one current job and
-preserves queued work; no emulator/saves or dependency actions are authorized.
+The latest [full29 R3 test ROM](near-completion-rom-r3-20261210.md) is
+`23041840fb39...`, source checkpoint641b7d04. It includes Blitz's contact-led
+Ground93 get-up and honest compact122 source, Jack107 movement, Bomberman68,
+both ninja texture-edge repairs, CSS names and Training particle accounting.
+All79 stability regressions,126-fighter native sizing and exact8,351-File delta
+checks pass. Only Ground changes against R2; legitimate ROM-reference rebases
+are separately typed and verified. No new GPU/hardware/full-match pass is claimed.
+All private Boris131 and new Gengar work remains excluded.
 
-Both worker slots remain assigned and are checked before refill. Each owns its entire
-character source/export set. Neither runs heavy work until root coordinates it.
-Root reviews, commits and immediately refills a completed slot, preferring a
-useful next pass on the same fighter when it moves that fighter toward completion.
-Worker1 handed Jack107 to Root after the qualified source checkpoint and now
-continues Boris. Root retains Jack's remaining native entrance/camera work and
-the next full29 build. Worker2 completed Blitz Ground93 and its compact-role preparation, then refilled the slot with Gengar. Root owns the current Blitz compact122 installation and normal qualification; AIR transitions remain separate.
+Blitz Ground93 preserves hand contact through gather, plants right/left boots
+at32/36 and returns to Idle45. Native118-GC floor/transition controls, complete
+source/decoded media, default export/repeat/build parity and ten groups pass.
+The rejected floating recovery stays uninstalled. AIR entry/receiver joins
+remain a separate pass; no AIR changes are implied by the ground acceptance.
 
-Blitz's six movement takes remain installed after paired visual review, native
-status checks, a public83-output repeat and all ten verification groups. His
-next private94 tackle study improves entry/return, but real native floor
-observation exposes a floating recovery. It remains uninstalled; a contact-led
-ground recovery is the next source pass, with AIR branches observed separately.
+Jack107 is almost ready with accepted movement and a current four-fighter
+native pre-entry pass. Visible hill drawing, natural threaded round start and
+manual feel remain open. Native pre-entry stops before entrance/display/GPU.
+See [the current native boundary](skellington-native-preentry-20261210.md).
 
-Jack's reviewed movement107 is now installed after full1914 native samples,
-two complete owned repeats, exact whole-ROM/symbol parity through the standard
-build, fresh53/68 checks, and the actual checkout's normal export and60-image
-preview. Original65/hill scenes and97 old paths remain exact. Root continues actual native File/camera/entrance work; callback61, pre-actor
-video/task and native File/common/particle-pool/camera gates pass. Visible
-rendering and natural round start remain unproved.
-See [the current source checkpoint](skellington-movement-native-finishing-20261210.md).
-The next full29 SRAM96 checkpoint will integrate the installed Jack changes;
-earlier delivery files remain immutable and the two-worker queue continues.
+Boris's actual native release-first current-DObj tween, native16 continuation
+and same-clock3/4 priming to contacts4/5 pass. The character-owned private131
+trial is separate from canonical129; synthetic48 guards do not qualify real
+attack integration. Rate/skipped-clock, interruption, full legal-window and
+visual acceptance remain gates. Tentative kick alternatives stay tentative.
 
-Boris is now active and Gengar is next among established polish-stage fighters. Their
-existing approved work must be distinguished from pending manual feel review
-and unresolved punch/kick choices; tentative moves are not silently adopted.
-Bomberman remains a polish-stage fighter with the new matched feedback68 V2
-changes installed. Both ninjas' head/lower-leg material corrections are now
-verified in final-ROM CSS GPU renders; broader normal-play animation reports
-remain open. Less-developed prototype fighters follow actionable finishing work.
+Gengar keeps the selected Stadium mesh/textures, current32-joint rig and161
+clips. The first20 smoke plates were white: preserve them as a preview-context
+negative, not a texture defect or visual pass. A fresh explicit selected-source
+six-PNG rerun uses unchanged pose/camera math. Host model-space jumps do not
+prove native first-visible clock, facing or floor behavior. Lick's approved
+opponent-upward launch remains installed; punch/element ideas remain tentative.
 
-The latest [accepted Jack107 full29 checkpoint](near-completion-rom-20261210.md)
-is ROM `ce774e103e89...`:79 stability regressions,33 Jack/21 Bomberman controls,
-9 native selector starts/36 names and12 Blitz native status cases pass. It keeps
-all private tackle93/94 and tentative Boris changes excluded. Ground93 has now
-passed saved/reopened source and fresh83; complete media/closed-repeat/native
-review remains pending. Boris's real-input single-jab smoke passes, and both-
-facing chain observations are running. Root's actual native first-Jack scene
-constructor also passes; presentation remains open. The rolling queue continues.
+Bomberman and both ninjas retain the focused repair build evidence. Normal-play
+feel and broader visual feedback remain manual acceptance boundaries. Less-
+developed prototypes follow actionable finishing passes, without inventing new
+polish merely to occupy workers. No character becomes Ready on a build alone.
 
-The first new delivery is now [offline qualified](near-completion-rom-20261209.md):
-full29 SRAM96 ROM `863807107e01...`, including committed Blitz movement polish.
-It passes79 regressions,9 native scene starts,36 name updates and12 native
-Blitz status cases. The two workers continue; neither private Jack107 nor the
-next private tackle94 is included. Hardware acceptance remains separate.
-
-The qualified baseline is the immutable full29 SRAM96 ROM `fddb18d7dfc2...` in
-`artifacts/three-fighter-stable-20261209-r1`. It is not overwritten. Both initially
-assigned packages match that build's tracked input hashes. The resource lease
-and process inventory were empty before resume; old Bomberman/Zangief diagnostics
-are frozen and no old launcher is running. User emulator sessions/saves remain
-untouched. Heavy jobs use the existing helper, at most two CPU threads and
-below-normal priority. No new scheduler or dependency change is required.
-
-Actual source/decoded previews, compiled/native evidence and user gameplay
-acceptance stay separate. A successful build does not advance a fighter to
-Ready by itself. New checkpoints and exact next passes belong in the work log.
+Root launches one Blender/export/build/expensive test at a time through
+`scripts/heavy_resource.py`, at most two threads and below-normal priority.
+Workers inspect/edit disjoint character-owned files and do not launch heavy
+jobs. Preserve other chats' jobs, canonical InputDelay, unrelated work, source
+scenes, rigs and matched exports. No emulator/saves/dependency actions are part
+of this queue. No new launcher, scheduler or service is required.

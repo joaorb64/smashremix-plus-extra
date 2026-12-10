@@ -1,3 +1,19 @@
+## 2026-12-10 - full29 R3 grounded recovery checkpoint; pool continues
+
+Delivered23041840fb39/source641b7d04, full29 SRAM96. Ground93/compact122 and
+Jack107 join prior Bomberman68/ninja/CSS/Training repairs. Fresh79 regressions,
+126-fighter28136-request sizing and Bomberman13776B native allocation pass.
+All8351 Files compared: only Ground5516 changes7908->7368;8350 exact. Typed
+1358high/45low ROM-reference rebases validate referenced sample/particle data,
+with all remaining native program/data exact. Earlier broad equality failure
+preserved. Qualificatione1138888; no new hardware/GPU/full-match acceptance.
+Worker1 continues private Boris131 after48 synthetic guards. Later review
+finds two unreachable interrupt stores; named fix and callback controls
+pending, canonical129 exact. Worker2 continues Gengar511 movement; V4 host
+audit passes, first20 white plates held, exact-texture rerun/current readback
+queued through same lease. One coordinator/two workers; no emulator/saves or
+dependency actions. See docs/near-completion-rom-r3-20261210.md.
+
 ## 2026-12-10 - installed Blitz grounded recovery and compact matched export
 
 Ground93 hand-braced get-up and boot plants32/36 are installed. Native118GC
