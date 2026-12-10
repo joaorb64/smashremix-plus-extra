@@ -132,13 +132,21 @@ function ConvertTo-WindowsArgument {
 
 function Get-PackageHashes {
     $hashes = [ordered]@{}
-    $packageFiles = @('main.bin', 'character.bin', 'main_reqlist.txt', 'character_reqlist.txt',
-                     'animations/IDLE.bin', 'animations/TAUNT.bin', 'profile.json', 'animation_sources.json')
-    # Assembly includes and appender additions participate in the built ROM,
-    # even when a Blender export leaves the binary assets unchanged.
-    $packageFiles += @(Get-ChildItem -LiteralPath $package -Recurse -File |
-        Where-Object { @('.asm', '.yaml', '.bin', '.json', '.blend', '.png', '.obj', '.wav') -contains $_.Extension } |
-        ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') })
+    if ((Test-Path -LiteralPath (Join-Path $package 'grounded_tackle_source.json') -PathType Leaf) -or
+        (Test-Path -LiteralPath (Join-Path $package 'owned_source.json') -PathType Leaf)) {
+        # The selected owned93 exporter authenticates its complete current core before this snapshot.
+        $packageFiles = @(Get-ChildItem -LiteralPath $package -Recurse -File |
+            ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') } |
+            Where-Object { $_ -ne 'blitz.blend1' })
+    } else {
+        $packageFiles = @('main.bin', 'character.bin', 'main_reqlist.txt', 'character_reqlist.txt',
+                         'animations/IDLE.bin', 'animations/TAUNT.bin', 'profile.json', 'animation_sources.json')
+        # Assembly includes and appender additions participate in the built ROM,
+        # even when a Blender export leaves the binary assets unchanged.
+        $packageFiles += @(Get-ChildItem -LiteralPath $package -Recurse -File |
+            Where-Object { @('.asm', '.yaml', '.bin', '.json', '.blend', '.png', '.obj', '.wav') -contains $_.Extension } |
+            ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') })
+    }
     foreach ($packageFile in ($packageFiles | Sort-Object -Unique)) {
         $packagePath = Join-Path $package $packageFile
         if (Test-Path -LiteralPath $packagePath -PathType Leaf) {

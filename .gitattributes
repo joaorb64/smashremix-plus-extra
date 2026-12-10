@@ -2645,3 +2645,15 @@ docs/skellington-native-preentry-20261210.md text eol=lf
 scripts/boris/probe_native_tween_reattach_v1.py text eol=lf
 
 scripts/boris/probe_native_tween_prime_v1.py text eol=lf
+
+# Preserve installed Ground93 compact source and actual qualified exporter RAW.
+scripts/blitz/public_owned_grounded_entry_v1.py text eol=crlf
+scripts/blitz/export_grounded_tackle_trial_v7.py text eol=crlf
+scripts/blitz/export_grounded_tackle_scene_v7.py text eol=crlf
+scripts/blitz/owned93_compact_source_v1.py text eol=crlf
+scripts/blitz/export_owned93_compact_scene_v1.py text eol=crlf
+scripts/blitz/export_owned93_compact_trial_v1.py text eol=crlf
+scripts/blitz/public_owned93_compact_entry_v1.py text eol=crlf
+scripts/blitz_pipeline.py text eol=crlf
+scripts/build-blitz.ps1 text eol=crlf
+extra_characters/Blitz/owned_source.json text eol=lf

@@ -184,6 +184,14 @@ def install_outputs(staged: Path, package: Path, expected: tuple[str, ...]) -> d
 
 
 def export(args: argparse.Namespace) -> dict:
+    from scripts.blitz.public_owned93_compact_entry_v1 import export_if_compact_owned93
+    compact93 = export_if_compact_owned93(args, PACKAGE, find_blender)
+    if compact93 is not None:
+        return compact93
+    from scripts.blitz.public_owned_grounded_entry_v1 import export_if_owned93
+    owned93 = export_if_owned93(args, PACKAGE, find_blender)
+    if owned93 is not None:
+        return owned93
     if os.path.lexists(PACKAGE / "movement_source.json"):
         from scripts.blitz.public_owned_movement_entry_v1 import export as owned_export
         return owned_export(args, PACKAGE, find_blender)

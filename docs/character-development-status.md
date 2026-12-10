@@ -3,7 +3,7 @@
 | Fighter | Current stage | Next evidence/pass |
 | --- | --- | --- |
 | Jack Skellington | Almost ready; accepted107 movement and current full29 four-fighter native pre-entry pass | Visible hill entry, threaded natural round start and manual feel |
-| NFL Blitz | Polish; Ground93 hand-braced get-up installed, actual default83/build/ten groups pass | Compact the oversized source manifests before checkpoint; then AIR entry/receivers |
+| NFL Blitz | Polish; Ground93 get-up and compact122 source installed; normal83/build/ten groups and full-ROM parity pass | AIR entry/receivers, then manual tackle and movement feel |
 | Boris | Polish; native combos both facings measured and current-pose tween prerequisite passes; source129 unchanged | Native16 continuation, then a bounded character-owned timing policy |
 | Gengar | Established polish work; next finishing slot | Current motion/presentation review; retain tentative punch choices |
 

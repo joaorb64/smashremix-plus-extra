@@ -1,3 +1,25 @@
+## 2026-12-10 - installed Blitz grounded recovery and compact matched export
+
+Ground93 hand-braced get-up and boot plants32/36 are installed. Native118GC
+floor/joins, full paired media/critical reviews, ordinary active-binding18
+preview, default fresh83/build and all10 unchanged groups pass. Source/damage/
+physics/AIR/current6/model/uniforms remain exact apart from the one Ground
+motion +saved Action/binding. Native entry/exit63.884/0.2625, active17 body
+0.000805/hurt0; outside-active shin debt~9.92world and AIR/manual gates stay.
+Original92/93 duplicate full-Action markers total203883832B. Leased field
+identity audit721cf1, compact closed-repeatf8d7b89 and normal route036164c5
+prove full per-Action/86/92/93 identities and all81/65 scalar guards retained.
+New owned_source.json129844B +121 unchanged payloads is honest122. All83
+fresh outputs and whole122 exact; all122 Git checkout RAWs verified. Default
+whole ROM7f9ee5d8/symbolsbc2ad exactly match native-qualified Ground93; no
+new GPU/manual/full29 delivery claim. Full originals remain ignored/archived;
+routine export reads no historical artifacts and no guard was broadened.
+Source/docs/exporters now checkpointed; latest full29 stillce774, Ground93
+awaits next full29. Worker1 private Boris131 source review caught unsafe
+reject delay-slot loads; no compile yet. Worker2 Gengar V1 typed33-vs32+aux
+observer correction underway; canonical Gengar and Boris remain exact. One
+coordinator/two workers/one lease; no emulator/saves/dependencies touched.
+
 ## 2026-12-10 - near-completion rolling pool refilled
 
 Boris same-clock native16 priming passes210.81s, receiptd914df0a: all25

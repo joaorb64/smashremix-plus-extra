@@ -204,7 +204,7 @@
     "loop": false
   },
   "DSP_GROUND": {
-    "action": "BLITZ_DSP_GROUND",
+    "action": "BLITZ_GROUNDED_TACKLE_V7_DSP_GROUND",
     "loop": false
   },
   "DSP_AIR": {

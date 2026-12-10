@@ -16,8 +16,9 @@ and all model/motion assets remain exact. Blitz Ground93 get-up is installed
 and native/default-export/build/ten-group qualified. Root is replacing the
 duplicated203MB Action manifests with an explicit compact122 source role:
 first complete83/whole122 repeat passed67.62s with all full Action identities.
-Normal compact build/parity/ten groups is running; do not commit the giant
-V7 marker. Worker2 now audits Gengar; his whole511-file source stays intact.
+Normal compact build/full7f9e-scope parity/ten groups passed235.93s. The
+installed source is now an explicit122-file role; never reinstate or commit
+the giant V7 marker as routine source metadata. Worker2 now audits Gengar; his whole511-file source stays intact.
 No worker launches heavy jobs. The shared helper owns one current job and
 preserves queued work; no emulator/saves or dependency actions are authorized.
 
