@@ -1,5 +1,12 @@
 # New character list
 
+December 9 queue resume: the user's latest instruction supersedes the earlier
+stop. Prioritize fighters closest to completion, with two rolling worker slots
+starting on Jack Skellington and NFL Blitz. Prefer successive finishing passes
+on the same fighter before starting less-developed work. Root coordinates all
+heavy jobs, source/export review and commits. See
+[the current ownership and order](docs/near-completion-queue-20261209.md).
+
 December 9 focused repair scope: the character queue is stopped. Only the
 requested Bomberman, Sub-Zero and Scorpion repairs are being qualified; do not
 restart the rolling worker pool. Current canonical Bomberman is matched

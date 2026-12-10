@@ -1,3 +1,7 @@
+## 2026-12-09 queue RESUMED: near-completion first
+
+Latest user explicitly resumes the rolling queue and prioritizes near-done fighters/successive finishing passes. Earlier stop is superseded. Existing workers resumed successfully with no usage error: worker1 owns complete Jack Skellington source/export set (ground/air Up B, modest measured speed reduction, natural jump), worker2 owns complete NFL Blitz set (measured locomotion/tackle transition polish). Root alone handles shared edits, heavy lease, review/install and commits. Both226 tracked package inputs match qualified fddb18d7 baseline; no old Python/Blender job or heavy owner at resume. Old Bom/Zangief diagnostic studies are frozen. Preserve delivered fddb ROM and all user emulator/saves. Keep two-worker rolling pool and refill completed slots with useful finishing passes before less-developed characters. See docs/near-completion-queue-20261209.md.
+
 ## 2026-12-09 — Skellington movement/recovery feedback recorded
 
 Notes-only follow-up in CHARACTER_PRIORITIES.md: the user likes Skellington

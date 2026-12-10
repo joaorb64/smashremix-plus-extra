@@ -1,5 +1,11 @@
 # Character priorities
 
+December 9 queue resume: prioritize near-completion fighters. Jack Skellington
+and NFL Blitz own the first two finishing slots under one coordinator. The
+latest user instruction supersedes the earlier queue stop; preserve the
+qualified three-fighter ROM and its repairs. See
+[the rolling ownership and next passes](docs/near-completion-queue-20261209.md).
+
 December 9 focused repair scope: keep the rest of the character queue stopped.
 Bomberman's matched feedback V2 and both ninjas' scoped texture-edge fixes are
 installed and compiled into a new 29-character SRAM96 build. The combined
