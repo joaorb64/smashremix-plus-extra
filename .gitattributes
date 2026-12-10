@@ -2617,3 +2617,23 @@ scripts/blitz/tackle_join_source_v6.py text eol=lf
 scripts/skellington/hill_native_file_io_v1.py text eol=lf
 scripts/skellington/probe_hill_file_camera_prefix_v1.py text eol=lf
 scripts/skellington/probe_hill_file_camera_prefix_v2.py text eol=lf
+
+# Preserve measured Boris and Ground93 private qualification helper RAW.
+scripts/boris/captured_jab_subject_v2.py text eol=lf
+scripts/boris/native_jab_man_v1.py text eol=lf
+scripts/boris/native_jab_man_v2.py text eol=lf
+scripts/boris/probe_native_jab_chain_v4.py text eol=lf
+scripts/boris/analyze_native_jab_joins_v1.py text eol=lf
+scripts/boris/inspect_current_pose_joins_v1.py text eol=lf
+scripts/boris/inspect_jab_start_envelope_v1.py text eol=lf
+scripts/boris/inspect_native_tween_abi_v1.py text eol=lf
+scripts/boris/render_finishing_jab_baseline_v1.py text eol=lf
+scripts/boris/probe_native_tween_primitive_v1.py text eol=lf
+scripts/blitz/author_grounded_tackle_v7.py text eol=lf
+scripts/blitz/prepare_grounded_tackle_v7.py text eol=lf
+scripts/blitz/grounded_tackle_source_v7.py text eol=lf
+scripts/blitz/grounded_tackle_compiled_v7.py text eol=crlf
+scripts/blitz/compile_grounded_tackle_trial_v7.py text eol=crlf
+scripts/blitz/probe_native_grounded_tackle_battle_v7.py text eol=crlf
+docs/boris-finishing-joins-20261210.md text eol=lf
+docs/blitz-grounded-tackle-getup-20261210.md text eol=crlf

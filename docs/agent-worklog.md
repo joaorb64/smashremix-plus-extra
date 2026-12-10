@@ -1,3 +1,23 @@
+## 2026-12-10 - measured finishing controls and Ground93 native review
+
+Boris actual native four-context combo/25-live-part topology passes472.51s
+(2ad2f991), source129 unchanged. Early static carry was rejected after all
+legal chain timings showed late-tap regressions. Native descriptor tween V1
+completed but is negative: live old AObjs differ from post-Map leg DObjs.
+Native release-first V2 is queued; no attack/source integration is installed.
+Blitz Ground-only93 source/reopen/export83, complete123 closed repeat, all10
+paired boards/four GIFs and native118GC floor/joins are reviewed. Hand brace
+and boot plants32/36 replace rejected V6 float; active17 maxbody0.000805,
+hurt0, exit0.2625. Right-shin source/decoded debt~9.92world remains explicit.
+Controlled source123/default-export/build qualification is now in progress;
+AIR transition research stays separate. Public completion not claimed yet.
+Root baseline863 cold one/four pre-entry audit passes822/1584 native mallocs,
+including the genuine pinned low-to-high bank hook, no protected-gap writes
+and all selected constructors/interfaces. This is baseline105/no entry/GPU,
+not a current107 full-scene acceptance claim. Reports remain in artifacts.
+Current delivered full29 remainsce774, source966328ca. No emulator/saves or
+dependencies touched; two existing workers stay on Boris/Blitz finishing.
+
 ## 2026-12-10 - delivered accepted107 full29 and continued finishing
 
 Delivered ce774e103e897382e729c2474619205338ffeeb0c2bbe68c2b6ca823a78dad42
