@@ -186,6 +186,10 @@ def install_outputs(staged: Path, package: Path, *, outputs=None) -> dict:
 
 
 def export(args: argparse.Namespace) -> dict:
+    from scripts.skellington.movement_owned107_pipeline_v1 import export_if_owned
+    owned = export_if_owned(args, PACKAGE, find_blender)
+    if owned is not None:
+        return owned
     if (PACKAGE/'entry_sources.json').is_file():
         from scripts.skellington.entry_pipeline import routine_export
         return routine_export(args)

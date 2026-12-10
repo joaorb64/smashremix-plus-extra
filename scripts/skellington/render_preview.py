@@ -149,6 +149,10 @@ def write_sheet(records, path, columns=6):
 
 
 def main():
+    from scripts.skellington.preview_binding_selection_v1 import has_movement_layer
+    if has_movement_layer(Path(bpy.data.filepath).parent):
+        from scripts.skellington.render_binding_preview_v1 import main as bound_main
+        return bound_main(default_package=Path(bpy.data.filepath).parent)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--slots', default='IDLE,WALK,RUN,NSP_GROUND,USP_GROUND,DSP_GROUND,THROW_F,JAB1,FTILT,FSMASH,FAIR,DAIR')

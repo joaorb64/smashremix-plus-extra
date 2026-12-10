@@ -1,3 +1,19 @@
+## 2026-12-10 - near-completion rolling queue checkpoint
+
+Root keeps worker1 on Jack Skellington and worker2 on NFL Blitz; all heavy jobs
+share the existing lease, two threads and below-normal priority. Jack's fresh
+1914-row native Demo replay passes exactly, with53 compiled semantic cases
+and a separate61-GC native hill-entry callback pass. Canonical105 is unchanged.
+Closed107 bridge/donor pass; fresh export repeats are queued after correcting
+a Blender cp313 versus workspace cp314 NumPy path conflict, without installs.
+The normal build now has an explicit current-report/full107 branch and actual
+binding preview route. Public107 adoption and qualification remain pending.
+Blitz private V6 preserves active tackle frames and passes source/decoded boot
+support; full media and closed123 repeat precede native checks or adoption.
+See docs/skellington-movement-native-finishing-20261210.md and the rolling
+queue report. Delivered full29 ROM863807107e01 remains unchanged and separate.
+Emulators and saves are untouched; both worker slots continue after this commit.
+
 ## December9 finishing support checkpoint
 
 Jack source70 V5 passes full812-RAW/44-page visual review,53 compiled controls,

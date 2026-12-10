@@ -2549,3 +2549,21 @@ scripts/blitz/observe_native_offstage_tackle_v1.py text eol=lf
 scripts/blitz/observe_native_offstage_tackle_v2.py text eol=lf
 scripts/skellington/movement_native_demo_v3.py text eol=lf
 scripts/skellington/probe_movement_source70_native_v2.py text eol=lf
+
+# Preserve closed Jack source/export and binding-preview helper bytes.
+scripts/skellington/export_movement_owned107_v1.py text eol=lf
+scripts/skellington/export_owned_hill_entry_v1.py text eol=lf
+scripts/skellington/movement_owned107_contract_v1.py text eol=lf
+scripts/skellington/movement_owned107_donor_v1.py text eol=lf
+scripts/skellington/movement_owned107_pipeline_v1.py text eol=lf
+scripts/skellington/movement_owned107_preflight_v1.py text eol=lf
+scripts/skellington/movement_owned_moves_v1.py text eol=lf
+scripts/skellington/movement_owned_native_export_v1.py text eol=lf
+scripts/skellington/movement_owned_native_transport_v1.py text eol=lf
+scripts/skellington/observe_native_hill_entry_v1.py text eol=lf
+scripts/skellington/preview_binding_selection_v1.py text eol=lf
+scripts/skellington/probe_native_hill_battle_v1.py text eol=lf
+scripts/skellington/render_binding_preview_v1.py text eol=lf
+scripts/skellington/stage_movement_owned107_v1.py text eol=lf
+tests/check_skellington_owned107_compiled_v1.py text eol=lf
+tests/test_skellington_preview_bindings_v1.py text eol=lf

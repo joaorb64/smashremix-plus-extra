@@ -121,13 +121,14 @@ function ConvertTo-WindowsArgument {
 }
 
 function Get-PackageHashes {
+    param([switch]$IncludeAllOwnedInputs)
     $hashes = [ordered]@{}
     $packageFiles = @('main.bin', 'character.bin', 'main_reqlist.txt', 'character_reqlist.txt',
                      'animations/IDLE.bin', 'animations/TAUNT.bin', 'profile.json', 'animation_sources.json')
     # Assembly includes and appender additions participate in the built ROM,
     # even when a Blender export leaves the binary assets unchanged.
     $packageFiles += @(Get-ChildItem -LiteralPath $package -Recurse -File |
-        Where-Object { @('.blend1', '.blend2') -notcontains $_.Extension -and $_.Name -ne 'ENTRANCE_STUDY.md' } |
+        Where-Object { @('.blend1', '.blend2') -notcontains $_.Extension -and ($IncludeAllOwnedInputs -or $_.Name -ne 'ENTRANCE_STUDY.md') } |
         ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') })
     foreach ($packageFile in ($packageFiles | Sort-Object -Unique)) {
         $packagePath = Join-Path $package $packageFile
@@ -160,7 +161,19 @@ try {
             throw 'Export did not identify its completed manifest.'
         }
     }
-    $packageHashes = Get-PackageHashes
+    $owned107 = $Character -eq 'Skellington' -and (
+        (Test-Path -LiteralPath (Join-Path $package 'movement_feedback.json')) -or
+        (Test-Path -LiteralPath (Join-Path $package 'movement_feedback.blend')))
+    $ownedExportManifestHash = $null
+    if ($owned107) {
+        if (-not $exportManifest) { throw 'Owned107 requires its completed current export manifest, including with -SkipExport.' }
+        $ownedArguments = @('-B', '-m', 'scripts.skellington.movement_owned107_pipeline_v1',
+                            '--package', $package, '--check-export', $exportManifest)
+        $ownedArguments = @($ownedArguments | ForEach-Object { ConvertTo-WindowsArgument $_ })
+        Invoke-BuildStep -Name 'owned-source' -Executable $python -Arguments $ownedArguments
+        $ownedExportManifestHash = (Get-FileHash -LiteralPath $exportManifest -Algorithm SHA256).Hash
+    }
+    $packageHashes = Get-PackageHashes -IncludeAllOwnedInputs:$owned107
     $capturedInputs = Join-Path $runDirectory 'inputs'
     New-Item -ItemType Directory -Path $capturedInputs | Out-Null
     foreach ($relative in $packageHashes.Keys) {
@@ -183,10 +196,22 @@ try {
     if ($exportManifest) {
         Copy-Item -LiteralPath $exportManifest -Destination (Join-Path $runDirectory 'export.json')
         $exportInfo = Get-Content -LiteralPath $exportManifest -Raw | ConvertFrom-Json
-        $stageDirectory = $exportInfo.stage
-        Copy-Item -LiteralPath (Join-Path $stageDirectory 'package\report.json') -Destination (Join-Path $runDirectory 'export-report.json')
-        if (Test-Path -LiteralPath (Join-Path $stageDirectory 'donor') -PathType Container) {
-            Copy-Item -LiteralPath (Join-Path $stageDirectory 'donor') -Destination (Join-Path $runDirectory 'donor') -Recurse
+        if ($owned107) {
+            if ((Get-FileHash -LiteralPath $exportManifest -Algorithm SHA256).Hash -ne $ownedExportManifestHash -or
+                $exportInfo.schema -ne 'skellington-owned107-normal-pipeline-v1') {
+                throw 'Owned107 current export manifest changed during the build.'
+            }
+            if ((Get-FileHash -LiteralPath $exportInfo.exporter_report -Algorithm SHA256).Hash -ne $exportInfo.exporter_report_sha256) {
+                throw 'Owned107 current exporter report changed during the build.'
+            }
+            Copy-Item -LiteralPath $exportInfo.exporter_report -Destination (Join-Path $runDirectory 'export-report.json')
+            Copy-Item -LiteralPath $exportInfo.donor_dir -Destination (Join-Path $runDirectory 'donor') -Recurse
+        } else {
+            $stageDirectory = $exportInfo.stage
+            Copy-Item -LiteralPath (Join-Path $stageDirectory 'package\report.json') -Destination (Join-Path $runDirectory 'export-report.json')
+            if (Test-Path -LiteralPath (Join-Path $stageDirectory 'donor') -PathType Container) {
+                Copy-Item -LiteralPath (Join-Path $stageDirectory 'donor') -Destination (Join-Path $runDirectory 'donor') -Recurse
+            }
         }
     }
     foreach ($freshOutput in @($outputRom, $outputLog, $outputSymbols)) {
@@ -215,7 +240,7 @@ try {
     if ((Get-FileHash -LiteralPath $capturedRom -Algorithm SHA256).Hash -ne $romHash) {
         throw 'Captured ROM differs from the verified build output.'
     }
-    $currentHashes = Get-PackageHashes
+    $currentHashes = Get-PackageHashes -IncludeAllOwnedInputs:$owned107
     if ($currentHashes.Count -ne $packageHashes.Count) {
         throw 'Package inputs were added or removed during the build; provenance cannot be verified.'
     }
