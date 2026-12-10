@@ -1,3 +1,22 @@
+## 2026-12-10 - delivered accepted107 full29 and continued finishing
+
+Delivered ce774e103e897382e729c2474619205338ffeeb0c2bbe68c2b6ca823a78dad42
+from source966328ca: full29/banked96,79 stability +33 Jack +21 Bom controls,
+9 native selector starts/36 names,126-fighter sizing and12 Blitz status cases.
+All8345 unrelated Files stay exact; Jack Main's only changes are3 approved
+speed floats. Matching symbols/receipts/deltas and fixture negatives are saved.
+No emulator/save/dependency change. Read docs/near-completion-rom-20261210.md.
+Boris rawA smoke now passes actual25 live/26descriptor body topology and28GC
+updates with all31 native pose comparisons exact; full four-context chain is
+running, with source129 unchanged and no speculative kick/contact edits.
+Blitz Ground-only93 saves/reopens and fresh83 passes, only Ground changed;
+AIR/current6/other72 stay exact. Media and closed123 repeat are queued before
+native review or adoption; public122 remains unchanged. Source studies stay
+separate from gameplay acceptance. Both workers remain assigned and active.
+Root's baseline863 first-Jack native scene constructor now passes after genuine
+startup sizing,774 real Task allocations inside strict arena. Status5/before
+stats/interface only; no visible entry or natural round-start acceptance yet.
+
 ## 2026-12-10 - private native finishing and Boris refill
 
 The two-worker rolling pool remains Boris and Blitz; Root owns Jack and builds.

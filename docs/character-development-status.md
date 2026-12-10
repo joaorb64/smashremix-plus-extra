@@ -1,3 +1,18 @@
+## 2026-12-10 - current finishing queue
+
+| Fighter | Current stage | Next evidence/pass |
+| --- | --- | --- |
+| Jack Skellington | Polish; accepted107 movement installed and full29 qualified | Visible hill entry, natural round start and manual feel |
+| NFL Blitz | Polish; installed92 movement; Ground93 source/export pass remains private | Complete paired previews, closed repeat, native floor/joins |
+| Boris | Polish audit; native single-jab smoke passes; source129 unchanged | Real chained-jab transitions both facings, then measured refinements |
+| Gengar | Established polish work; next finishing slot | Current motion/presentation review; retain tentative punch choices |
+
+Latest full29 test ROM is ce774e103e89 in artifacts/near-completion-full29-20261210-r2.
+It includes accepted Jack movement and installed Blitz movement over prior
+Bomberman/ninja/CSS/Training fixes. Private tackle93/94 and tentative Boris edits
+are excluded. Source, decoded/native evidence and hardware acceptance remain
+separate; the two-worker rolling queue continues.
+
 December10 update: Jack movement107 is now installed and offline qualified
 through full1914, fresh53/68, exact whole-ROM parity, normal export and60-image
 preview. Root continues his entrance/camera and next full29 checkpoint. Worker1

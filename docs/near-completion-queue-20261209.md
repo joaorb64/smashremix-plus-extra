@@ -41,6 +41,15 @@ changes installed. Both ninjas' head/lower-leg material corrections are now
 verified in final-ROM CSS GPU renders; broader normal-play animation reports
 remain open. Less-developed prototype fighters follow actionable finishing work.
 
+The latest [accepted Jack107 full29 checkpoint](near-completion-rom-20261210.md)
+is ROM `ce774e103e89...`:79 stability regressions,33 Jack/21 Bomberman controls,
+9 native selector starts/36 names and12 Blitz native status cases pass. It keeps
+all private tackle93/94 and tentative Boris changes excluded. Ground93 has now
+passed saved/reopened source and fresh83; complete media/closed-repeat/native
+review remains pending. Boris's real-input single-jab smoke passes, and both-
+facing chain observations are running. Root's actual native first-Jack scene
+constructor also passes; presentation remains open. The rolling queue continues.
+
 The first new delivery is now [offline qualified](near-completion-rom-20261209.md):
 full29 SRAM96 ROM `863807107e01...`, including committed Blitz movement polish.
 It passes79 regressions,9 native scene starts,36 name updates and12 native
