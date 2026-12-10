@@ -2667,3 +2667,20 @@ scripts/gengar/preview_movement_pairs_v1.py text eol=lf
 scripts/gengar/captured_native_context_v1.py text eol=lf
 scripts/gengar/captured_native_context_v2.py text eol=lf
 docs/gengar-finishing-movement-20261210.md text eol=lf
+
+# Preserve private Boris source/guard/compile/native-observation checkpoint RAW.
+scripts/boris/stage_jab_blend_private_v1.py text eol=lf
+scripts/boris/stage_jab_blend_private_v2.py text eol=lf
+scripts/boris/jab_blend_trial_v1.asm text eol=lf
+scripts/boris/jab_blend_trial_v2.asm text eol=lf
+scripts/boris/check_jab_blend_guards_v1.py text eol=lf
+scripts/boris/check_jab_blend_guards_v2.py text eol=lf
+scripts/boris/check_jab_blend_guards_v3.py text eol=lf
+scripts/boris/compile_jab_blend_private_v2.py text eol=lf
+scripts/boris/compile_jab_blend_private_v3.py text eol=lf
+scripts/boris/captured_jab_blend_private_v2.py text eol=lf
+scripts/boris/private_jab_blend_observer_v2.py text eol=lf
+scripts/boris/private_jab_blend_observer_v3.py text eol=lf
+scripts/boris/probe_native_jab_blend_private_v2.py text eol=lf
+scripts/boris/probe_native_jab_blend_private_v3.py text eol=lf
+docs/boris-private-jab-continuity-20261210.md text eol=lf

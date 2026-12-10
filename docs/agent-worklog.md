@@ -1,3 +1,20 @@
+## 2026-12-10 - Boris private early chain passes; two workers recovered
+
+Private stage6/e250131 append/static and52 guard/callback controls pass.
+Canonical129 unchanged. First realchain observer cae74c38 misclassified normal
+handoff: missed/normal labels alias8059F5C4. Actual BNE observer successor
+preservesruntime/clock/tolerances and fresha5d9a85c passes221.3s:58GC,293events,
+20branch decisions0taken, capture10/12, prime3/4, contacts4/5, restpacket0error,
+Wait/destroy/scrub/readsets pass. No public/aesthetic/rate/latewindow acceptance.
+Fourteen owned helpers/source templates and smallreport checkpointed with RAW
+checkout parity; historical failed paths explicitly distinguished. Native-pose
+visual review next, then remaining gates. Gengar actual R3 Dash6f3b3145 and
+Knee2ee2eaf8 pass directAPI/32body. Native KneeUpdate at5 resetsJump0, next1;
+postGC/draw visibility remains separate. Worker2 prepares isolatedJump0..4
+study, sharedLANDING/allotherclips/physics preserved. Both workerturns hit
+workspace routingtimeout after completed jobs; same two slots refilled using
+local checkpoints only. No duplicate jobs/source mutation/emulator/saves.
+
 ## 2026-12-10 - Gengar current source review and compiled readback checkpoint
 
 Gengar current17-clip host auditV4 passes001237f5: fixed32+staticaux explicit,
