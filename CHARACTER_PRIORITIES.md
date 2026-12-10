@@ -144,6 +144,13 @@ December 9 user playtest feedback:
   and movement timing together while preserving the successful animation
   direction. The exact source of the awkwardness is not yet identified;
   this is a refinement request, not a specified physics change.
+  December 9 finishing pass now installs six appended movement takes: dash,
+  braking, fall/special fall and both landing variants. The original86 Actions,
+  successful tackle, physics, model and four uniforms remain protected. Full
+  source/decoded review, a fresh83-output public export, all ten offline
+  verification groups and twelve direct native status cases pass. Actual
+  scheduled tackle entry/return is the next pass; live movement feel remains
+  pending. See [the finishing checkpoint](docs/blitz-owned92-movement-checkpoint-20261209.md).
 - [ ] Add alternate team jerseys/colors for the **Chicago Bears**, **Miami
   Dolphins**, **San Francisco 49ers**, and **Dallas Cowboys**.
   November 26 source pass installs the four exact pinned NFL Blitz 2000 arcade

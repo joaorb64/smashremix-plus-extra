@@ -14,6 +14,15 @@ character source/export set. Neither runs heavy work until root coordinates it.
 Root reviews, commits and immediately refills a completed slot, preferring a
 useful next pass on the same fighter when it moves that fighter toward completion.
 
+The first Blitz finishing checkpoint now installs six movement takes after
+complete paired visual review, twelve fresh battle-actor status cases, a real
+public83-output re-export and all ten offline verification groups. The same
+worker immediately continues actual scheduled tackle entry/return. Jack's
+runtime pass is qualified privately; his new grounded-spin/jump source family
+remains private while strict fractional pose checks are completed. The full29
+SRAM96 build checkpoint follows earned source installation; earlier delivery
+files remain immutable.
+
 Gengar and Boris are next among established polish-stage fighters. Their
 existing approved work must be distinguished from pending manual feel review
 and unresolved punch/kick choices; tentative moves are not silently adopted.

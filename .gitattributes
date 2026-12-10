@@ -2332,3 +2332,172 @@ scripts/blitz/audit_tackle_chart_boundary_v1.py -text
 scripts/blitz/render_movement_join_quarters_v1.py -text
 extra_characters/Scorpion/source-manifest.json -text
 extra_characters/Scorpion/render_source/alpha-edge-profile.json -text
+
+# Reviewed near-completion source and producer byte contracts.
+extra_characters/Blitz/ASSET_NEEDS.md text eol=lf
+extra_characters/Blitz/BlitzDSP.asm text eol=lf
+extra_characters/Blitz/BlitzFootball.asm text eol=lf
+extra_characters/Blitz/BlitzLocomotion.asm -text
+extra_characters/Blitz/BlitzMelee.asm text eol=crlf
+extra_characters/Blitz/BlitzMeleeBindings.asm text eol=crlf
+extra_characters/Blitz/BlitzPresentation.asm text eol=lf
+extra_characters/Blitz/BlitzSpecial.asm text eol=lf
+extra_characters/Blitz/BlitzThrow.asm text eol=lf
+extra_characters/Blitz/BlitzUSP.asm -text
+extra_characters/Blitz/BlitzUniforms.asm text eol=lf
+extra_characters/Blitz/BlitzVisuals.asm text eol=lf
+extra_characters/Blitz/README.md text eol=crlf
+extra_characters/Blitz/UNIFORMS.md text eol=lf
+extra_characters/Blitz/VALIDATION.md text eol=crlf
+extra_characters/Blitz/additions/falcon_runtime.yaml text eol=crlf
+extra_characters/Blitz/additions/uniforms.yaml text eol=lf
+extra_characters/Blitz/animation_sources.json text eol=crlf
+extra_characters/Blitz/animations/BAIR.bin -text
+extra_characters/Blitz/animations/CATCH.bin -text
+extra_characters/Blitz/animations/CLAP.bin -text
+extra_characters/Blitz/animations/CROUCH.bin -text
+extra_characters/Blitz/animations/CROUCH_END.bin -text
+extra_characters/Blitz/animations/CROUCH_IDLE.bin -text
+extra_characters/Blitz/animations/CSS.bin -text
+extra_characters/Blitz/animations/DAIR.bin -text
+extra_characters/Blitz/animations/DASH.bin -text
+extra_characters/Blitz/animations/DASH_ATTACK.bin -text
+extra_characters/Blitz/animations/DSMASH.bin -text
+extra_characters/Blitz/animations/DSP_AIR.bin -text
+extra_characters/Blitz/animations/DSP_GROUND.bin -text
+extra_characters/Blitz/animations/DTILT.bin -text
+extra_characters/Blitz/animations/ENTRY.bin -text
+extra_characters/Blitz/animations/FAIR.bin -text
+extra_characters/Blitz/animations/FALL.bin -text
+extra_characters/Blitz/animations/FALL_SPECIAL.bin -text
+extra_characters/Blitz/animations/FSMASH.bin -text
+extra_characters/Blitz/animations/FSMASH_HIGH.bin -text
+extra_characters/Blitz/animations/FSMASH_LOW.bin -text
+extra_characters/Blitz/animations/FSMASH_MID_HIGH.bin -text
+extra_characters/Blitz/animations/FSMASH_MID_LOW.bin -text
+extra_characters/Blitz/animations/FTILT.bin -text
+extra_characters/Blitz/animations/FTILT_HIGH.bin -text
+extra_characters/Blitz/animations/FTILT_LOW.bin -text
+extra_characters/Blitz/animations/FTILT_MID_HIGH.bin -text
+extra_characters/Blitz/animations/FTILT_MID_LOW.bin -text
+extra_characters/Blitz/animations/GETUP_ATTACK_D.bin -text
+extra_characters/Blitz/animations/GETUP_ATTACK_U.bin -text
+extra_characters/Blitz/animations/IDLE.bin -text
+extra_characters/Blitz/animations/JAB1.bin -text
+extra_characters/Blitz/animations/JAB2.bin -text
+extra_characters/Blitz/animations/JAB3.bin -text
+extra_characters/Blitz/animations/JUMP.bin -text
+extra_characters/Blitz/animations/JUMP_AERIAL.bin -text
+extra_characters/Blitz/animations/JUMP_AERIAL_BACK.bin -text
+extra_characters/Blitz/animations/JUMP_BACK.bin -text
+extra_characters/Blitz/animations/JUMP_SQUAT.bin -text
+extra_characters/Blitz/animations/LANDING.bin -text
+extra_characters/Blitz/animations/LANDING_AIR_B.bin -text
+extra_characters/Blitz/animations/LANDING_AIR_D.bin -text
+extra_characters/Blitz/animations/LANDING_AIR_F.bin -text
+extra_characters/Blitz/animations/LANDING_AIR_N.bin -text
+extra_characters/Blitz/animations/LANDING_AIR_U.bin -text
+extra_characters/Blitz/animations/LANDING_SPECIAL.bin -text
+extra_characters/Blitz/animations/LEDGE_ATTACK_QUICK_1.bin -text
+extra_characters/Blitz/animations/LEDGE_ATTACK_QUICK_2.bin -text
+extra_characters/Blitz/animations/LEDGE_ATTACK_SLOW_1.bin -text
+extra_characters/Blitz/animations/LEDGE_ATTACK_SLOW_2.bin -text
+extra_characters/Blitz/animations/NAIR.bin -text
+extra_characters/Blitz/animations/NSP_AIR.bin -text
+extra_characters/Blitz/animations/NSP_GROUND.bin -text
+extra_characters/Blitz/animations/ROLL_B.bin -text
+extra_characters/Blitz/animations/ROLL_F.bin -text
+extra_characters/Blitz/animations/RUN.bin -text
+extra_characters/Blitz/animations/RUN_BRAKE.bin -text
+extra_characters/Blitz/animations/SHIELD.bin -text
+extra_characters/Blitz/animations/SHIELD_OFF.bin -text
+extra_characters/Blitz/animations/SHIELD_ON.bin -text
+extra_characters/Blitz/animations/SHIELD_STUN.bin -text
+extra_characters/Blitz/animations/TAUNT.bin -text
+extra_characters/Blitz/animations/THROW_B.bin -text
+extra_characters/Blitz/animations/THROW_F.bin -text
+extra_characters/Blitz/animations/TURN.bin -text
+extra_characters/Blitz/animations/TURN_RUN.bin -text
+extra_characters/Blitz/animations/UAIR.bin -text
+extra_characters/Blitz/animations/USMASH.bin -text
+extra_characters/Blitz/animations/USP_AIR.bin -text
+extra_characters/Blitz/animations/USP_GROUND.bin -text
+extra_characters/Blitz/animations/UTILT.bin -text
+extra_characters/Blitz/animations/VICTORY.bin -text
+extra_characters/Blitz/animations/WALK.bin -text
+extra_characters/Blitz/blitz.blend -text
+extra_characters/Blitz/character.bin -text
+extra_characters/Blitz/character_reqlist.txt text eol=crlf
+extra_characters/Blitz/config.yaml text eol=crlf
+extra_characters/Blitz/falcon_runtime.asm text eol=crlf
+extra_characters/Blitz/hud.png -text
+extra_characters/Blitz/main.asm text eol=crlf
+extra_characters/Blitz/main.bin -text
+extra_characters/Blitz/main_reqlist.txt text eol=lf
+extra_characters/Blitz/melee.json text eol=crlf
+extra_characters/Blitz/model_data.asm text eol=lf
+extra_characters/Blitz/movement_source.json text eol=lf
+extra_characters/Blitz/moves_data.asm text eol=lf
+extra_characters/Blitz/nameplate.png -text
+extra_characters/Blitz/nameplate_singleplayer.png -text
+extra_characters/Blitz/portrait.png -text
+extra_characters/Blitz/portrait_flash.png -text
+extra_characters/Blitz/profile.json text eol=crlf
+extra_characters/Blitz/series_logo.obj text eol=crlf
+extra_characters/Blitz/series_logo.png -text
+extra_characters/Blitz/shield_pose.bin -text
+extra_characters/Blitz/specials.json text eol=crlf
+extra_characters/Blitz/stock_icon_0.png -text
+extra_characters/Blitz/stock_icon_1.png -text
+extra_characters/Blitz/stock_icon_2.png -text
+extra_characters/Blitz/stock_icon_3.png -text
+extra_characters/Blitz/uniform_data.asm text eol=lf
+extra_characters/Blitz/uniform_sources.json text eol=crlf
+extra_characters/Blitz/uniforms.bin -text
+extra_characters/Blitz/uniforms.json text eol=lf
+extra_characters/Blitz/uniforms_reqlist.txt text eol=lf
+scripts/blitz/audit_css_moveset_context_gap_v1.py text eol=lf
+scripts/blitz/audit_tackle_chart_boundary_v1.py text eol=lf
+scripts/blitz/author_movement_polish_v1.py text eol=lf
+scripts/blitz/author_movement_polish_v2.py text eol=lf
+scripts/blitz/author_movement_polish_v3.py text eol=lf
+scripts/blitz/export_owned_movement_scene_v1.py text eol=lf
+scripts/blitz/export_owned_movement_v1.py text eol=lf
+scripts/blitz/observe_native_movement_steps_v1.py text eol=lf
+scripts/blitz/observe_native_movement_steps_v2.py text eol=lf
+scripts/blitz/observe_native_tackle_lifecycle_v1.py text eol=lf
+scripts/blitz/owned_movement_source_v1.py text eol=lf
+scripts/blitz/prepare_binding_preview_patch_v1.py text eol=lf
+scripts/blitz/prepare_movement_polish_v1.py text eol=lf
+scripts/blitz/prepare_movement_polish_v2.py text eol=lf
+scripts/blitz/prepare_movement_polish_v3.py text eol=lf
+scripts/blitz/prepare_owned_movement_source_v1.py text eol=lf
+scripts/blitz/preview_binding_selection_v1.py text eol=lf
+scripts/blitz/probe_native_movement_battle_v1.py text eol=lf
+scripts/blitz/public_owned_movement_entry_v1.py text eol=lf
+scripts/blitz/render_fall_worst_quarter_v1.py text eol=crlf
+scripts/blitz/render_movement_join_quarters_v1.py text eol=lf
+scripts/blitz/render_movement_polish_v1.py text eol=lf
+scripts/blitz/render_movement_polish_v2.py text eol=lf
+scripts/blitz/render_movement_polish_v3.py text eol=lf
+scripts/blitz/render_owned_movement_preview_v1.py text eol=lf
+scripts/blitz/render_preview.py text eol=lf
+scripts/blitz_pipeline.py text eol=crlf
+scripts/skellington/SkellingtonUSP_movement_feedback_v1.asm text eol=crlf
+scripts/skellington/analyze_movement_source70_cache_v1.py text eol=lf
+scripts/skellington/author_movement_source70_v1.py text eol=lf
+scripts/skellington/author_movement_source70_v2.py text eol=lf
+scripts/skellington/author_movement_source70_v3.py text eol=lf
+scripts/skellington/inspect_ground_fractional_geometry_v1.py text eol=lf
+scripts/skellington/inspect_ground_prefix_packet_delta_v1.py text eol=lf
+scripts/skellington/inspect_ground_support_tick0_v1.py text eol=lf
+scripts/skellington/inspect_movement_feedback_packets_v1.py text eol=lf
+scripts/skellington/inspect_movement_full_geometry_v1.py text eol=lf
+scripts/skellington/movement_jump_pose_v1.py text eol=crlf
+scripts/skellington/movement_jump_pose_v2.py text eol=lf
+scripts/skellington/movement_jump_pose_v3.py text eol=lf
+scripts/skellington/stage_movement_recovery_v1.py text eol=crlf
+tests/test_blitz_preview_binding_selection_v1.py text eol=lf
+tests/test_skellington_movement_feedback_v1.py text eol=lf
+scripts/blitz/prepare_owned_public_patch_v1.py text eol=lf
+scripts/blitz/audit_movement_boundaries_v1.py text eol=lf

@@ -32,11 +32,11 @@
     "loop": false
   },
   "FALL": {
-    "action": "BLITZ_FALL",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_FALL",
     "loop": false
   },
   "LANDING": {
-    "action": "BLITZ_LANDING",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_LANDING",
     "loop": false
   },
   "JAB1": {
@@ -212,11 +212,11 @@
     "loop": false
   },
   "FALL_SPECIAL": {
-    "action": "BLITZ_FALL_SPECIAL",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_FALL_SPECIAL",
     "loop": true
   },
   "LANDING_SPECIAL": {
-    "action": "BLITZ_LANDING_SPECIAL",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_LANDING_SPECIAL",
     "loop": false
   },
   "TAUNT": {
@@ -224,11 +224,11 @@
     "loop": false
   },
   "DASH": {
-    "action": "BLITZ_DASH",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_DASH",
     "loop": false
   },
   "RUN_BRAKE": {
-    "action": "BLITZ_RUN_BRAKE",
+    "action": "BLITZ_MOVEMENT_POLISH_V3_RUN_BRAKE",
     "loop": false
   },
   "TURN": {

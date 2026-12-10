@@ -149,6 +149,9 @@ def write_sheet(records, path, columns=6):
     bpy.data.images.remove(image)
 
 
+from scripts.blitz.preview_binding_selection_v1 import resolve_actions
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -181,6 +184,10 @@ def main():
     scene, rig = bpy.context.scene, bpy.data.objects["HumanoidRig"]
     from scripts.blitz_humanoid.profile import load_profile
     profile = load_profile(args.profile)
+    from scripts.blitz.bindings import load_bindings
+    bindings_path = args.profile.parent / 'animation_sources.json'
+    bindings_raw = bindings_path.read_bytes()
+    bindings = load_bindings(bindings_path)
     if bpy.context.object and bpy.context.object.mode != "OBJECT":
         bpy.ops.object.mode_set(mode="OBJECT")
     from scripts.blitz.uniform_scene import apply_costume
@@ -201,18 +208,9 @@ def main():
     scene.camera = camera
     angles = {"three-quarter": (3, -6, 1.8), "right": (6, -.3, 1.3),
               "left": (-6, -.3, 1.3), "front": (0, -6, 1.3)}
-    slots = args.slots.split(",")
-    if args.slots.upper() == "MELEE":
-        slots = sorted(action.name.removeprefix("BLITZ_") for action in bpy.data.actions
-                       if action.name.startswith("BLITZ_")
-                       and any(marker.name == "HIT_1_ON" for marker in action.pose_markers)
-                       and not action.name.startswith(("BLITZ_USP_", "BLITZ_DSP_")))
+    selected = resolve_actions(bindings, bpy.data.actions, args.slots)
     records = []
-    for slot in slots:
-        slot = slot.strip()
-        action = bpy.data.actions.get("BLITZ_"+slot)
-        if action is None:
-            raise ValueError("Missing saved Action: BLITZ_"+slot)
+    for slot, action in selected:
         assign_action(rig, action)
         for facing in args.facings.split(","):
             camera.location = angles[facing.strip()]
@@ -246,8 +244,11 @@ def main():
         write_sheet(records, args.output_dir/"review-contact-sheet.png")
     if hashlib.sha256(source.read_bytes()).hexdigest() != source_hash:
         raise AssertionError("Preview changed the canonical source")
+    if bindings_path.read_bytes() != bindings_raw:
+        raise AssertionError("Preview changed active animation bindings")
     (args.output_dir/"preview-manifest.json").write_text(json.dumps(dict(
         source=str(source), source_sha256=source_hash, source_saved=False,
+        active_bindings_path=str(bindings_path), active_bindings_sha256=hashlib.sha256(bindings_raw).hexdigest(),
         native_particle_effects=False, gameplay_physics=False,costume=args.costume,team=selected_team, records=records), indent=2)+"\n")
 
 

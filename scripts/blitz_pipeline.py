@@ -184,6 +184,9 @@ def install_outputs(staged: Path, package: Path, expected: tuple[str, ...]) -> d
 
 
 def export(args: argparse.Namespace) -> dict:
+    if os.path.lexists(PACKAGE / "movement_source.json"):
+        from scripts.blitz.public_owned_movement_entry_v1 import export as owned_export
+        return owned_export(args, PACKAGE, find_blender)
     blend = args.blend.expanduser().resolve()
     rom = args.rom.expanduser().resolve()
     profile_path = PACKAGE / "profile.json"
