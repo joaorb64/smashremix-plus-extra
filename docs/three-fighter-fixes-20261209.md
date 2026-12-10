@@ -59,6 +59,12 @@ triangle material state, all decoded vertex/UV/color/triangle data, and refusal
 of unknown inputs. All pass in `artifacts/ninja-alpha-edge-matched-20261209-r4`.
 
 The durable frame-capture and32-bit GPU harness use existing locked tools;
-no user emulator, saves, dependencies or source meshes are replaced. Final
-compiled-ROM native GPU captures remain required before delivery. Offline
-render evidence is distinct from hardware acceptance.
+no user emulator, saves, dependencies or source meshes are replaced.
+
+The final combined SRAM96 ROM now passes 79 regression controls, 21 Bomberman
+callback checks, 12 native punch cases, all three bomb release lifecycles,
+nine repeated scene starts and 36 name updates. All eight final-ROM native GPU
+frames were reviewed with both ninjas' heads/shins/feet visible. See
+[the delivery and evidence report](three-fighter-rom-20261209.md). Offline
+render evidence remains distinct from hardware acceptance. The rest of the
+character queue is stopped.

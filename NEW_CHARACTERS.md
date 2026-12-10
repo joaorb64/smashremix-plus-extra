@@ -1,5 +1,17 @@
 # New character list
 
+December 9 focused repair scope: the character queue is stopped. Only the
+requested Bomberman, Sub-Zero and Scorpion repairs are being qualified; do not
+restart the rolling worker pool. Current canonical Bomberman is matched
+feedback V2 with 68 Actions and 12 revised clips over owned56. SubZero public65
+and Scorpion's existing authored source now retain deterministic texture-edge
+corrections that restore their missing heads/shins/feet in native GPU renders.
+The combined 29-character SRAM96 ROM passes 79 regression controls and the
+full 12-case native punch sweep, all three bomb lifecycles, nine native scene
+starts and 36 actual name updates. Eight final-ROM ninja GPU frames are reviewed. See
+[the focused ROM report](docs/three-fighter-rom-20261209.md). Earlier entries
+below are historical and do not replace this scope or current source identity.
+
 December 9 playtest follow-up: new feedback for Bomberman, Zangief, Scorpion,
 Dr. Mundo, NFL Blitz, Cú Chulainn and Achilles is recorded by character in
 [CHARACTER_PRIORITIES.md](CHARACTER_PRIORITIES.md). Those open gameplay/visual

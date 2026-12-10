@@ -1,5 +1,14 @@
 # Character priorities
 
+December 9 focused repair scope: keep the rest of the character queue stopped.
+Bomberman's matched feedback V2 and both ninjas' scoped texture-edge fixes are
+installed and compiled into a new 29-character SRAM96 build. The combined
+offline/native/GPU qualification passed and is recorded in
+[the focused ROM report](docs/three-fighter-rom-20261209.md).
+Do not close the playtest checkboxes below on build evidence alone. In
+particular, the uncertain Hyrule visual report and normal-play ninja appearance
+and animation reports retain their manual acceptance boundary.
+
 User notes from November 25–December 9, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
