@@ -2657,3 +2657,13 @@ scripts/blitz/public_owned93_compact_entry_v1.py text eol=crlf
 scripts/blitz_pipeline.py text eol=crlf
 scripts/build-blitz.ps1 text eol=crlf
 extra_characters/Blitz/owned_source.json text eol=lf
+
+# Preserve measured current Gengar audit/preview/capture helper RAW.
+scripts/gengar/audit_movement_transitions_v1.py text eol=lf
+scripts/gengar/audit_movement_transitions_v2.py text eol=lf
+scripts/gengar/audit_movement_transitions_v3.py text eol=lf
+scripts/gengar/audit_movement_transitions_v4.py text eol=lf
+scripts/gengar/preview_movement_pairs_v1.py text eol=lf
+scripts/gengar/captured_native_context_v1.py text eol=lf
+scripts/gengar/captured_native_context_v2.py text eol=lf
+docs/gengar-finishing-movement-20261210.md text eol=lf

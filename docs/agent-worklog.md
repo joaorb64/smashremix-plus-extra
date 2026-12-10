@@ -1,3 +1,19 @@
+## 2026-12-10 - Gengar current source review and compiled readback checkpoint
+
+Gengar current17-clip host auditV4 passes001237f5: fixed32+staticaux explicit,
+default1370 equals full1424 minusexact54 tongue/cavityfaces. PriorV1/V2/V3
+observer failures preserved; no model/motion/rig/physics change. First20 white
+plates held; explicit selectedsixPNG rerun20 passes e9fed433, independent
+color/silhouette review69914b68. Current162 motionFiles/234 descriptors and
+processedMain/model actualR3 readback passes1c60c1c4; source511/505tracked+six
+namedbackups/processed527 remain distinct and exact. EnabledV2 readback-only;
+constructor/observer still gated. Fresh160 source-clock plates captured
+(a1157e1d), cadence/aesthetic review remains next, no native-clock/GPU claim.
+Seven helpers/doc checkpointed with checkoutRAW parity. Boris stage6 fixes two
+unreachable interrupt stores; all52 compiled predicates/callback controls pass
+a31d6c7d. Actual private actor/build/visual acceptance pending; canonical129
+unchanged. Both slots remain active, one shared lease, no emulator/saves.
+
 ## 2026-12-10 - full29 R3 grounded recovery checkpoint; pool continues
 
 Delivered23041840fb39/source641b7d04, full29 SRAM96. Ground93/compact122 and

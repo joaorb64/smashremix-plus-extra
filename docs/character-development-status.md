@@ -4,8 +4,8 @@
 | --- | --- | --- |
 | Jack Skellington | Almost ready; accepted107/current four-fighter pre-entry | Visible hill/natural round start and manual feel |
 | NFL Blitz | Polish; Ground93/compact122 installed and in full29 R3 | AIR entry/receivers and manual movement/tackle feel |
-| Boris | Polish; native current-pose/continuation/priming and48 private guards pass | Actual private131 actor integration/visual review; canonical129 unchanged |
-| Gengar | Polish; current host movement audit passes | Texture-correct saved/decoded cadence and native first-visible timing; canonical511 unchanged |
+| Boris | Polish; native current-pose/continuation/priming and52 private pointer/callback guards pass | Actual private131 actor integration/visual review; canonical129 unchanged |
+| Gengar | Polish; host movement, textured20 and actual162-File readback pass | Review captured160 cadence and native first-visible timing; canonical511 unchanged |
 
 Latest delivered full29 is23041840fb39 in artifacts/near-completion-full29-20261210-r3,
 qualificatione1138888. It passes79 regressions,126-fighter sizing and complete
