@@ -110,11 +110,96 @@ complete no-save797 feasibility pass first. No new family has been authored,
 encoded, rendered or accepted at this checkpoint; the old65 and public hill
 remain exact.
 
+## Coherent V4 source and measured native representation
+
+The approved V4 family ran in37s (`5aeb22dc…`). Ground now holds the actual
+Idle pelvis height and leg subtrees under one upright full turn6..30. It
+reaches the measured original flame posture at8, holds through23, and returns
+to Idle38. Jumps use one modest gather/coast/settle and actual endpoint-carried
+hand orientation. All153 ground support samples pass; the aerial jump passes
+all201 geometry observations. Maximum native local orientation steps reduce
+from1.30–1.35 radians/tick in the first normal/aerial families to0.259/0.232/
+0.082 in normal/back/aerial V4. This is evidence of reduced abruptness, not
+an aesthetic verdict.
+
+The remaining39 V4 geometry refusals occur on hand-owned corners. A cached
+six-hand-only rotation proxy (`98780a0f…`) fixes ground and aerial-back, but
+does not fix the normal/back jumps. Exact ancestor attribution (`0151bf11…`)
+identifies the corresponding forearm on every remaining22 row. The narrower
+measured six-script proxy (`fd4dbb9c…`) covers the entire797 domain:
+
+| Role | Only native rotation script(s) changed |
+| --- | --- |
+| Ground Up B | hand.R12 |
+| Jump | forearm.L5, forearm.R11 |
+| Jump back | forearm.L5, forearm.R11 |
+| Aerial jump | None; entire packet stays exact |
+| Aerial jump back | hand.L6 |
+
+These target native16's existing initial STEP9/RATE3/CUB3(duration1)/finite END
+grammar. Values/rates use signed16/512; the measured rate codes stay between
+−352 and336, and no source XYZ chart is singular (minimum absolute cosY0.35187).
+There is one analytic two-rate fit per interval, no saturation or parameter
+search. Every integer nine-field code, nonrotation field and all other joint
+scripts remain exact. Existing shared/default decoders and old tests remain
+unchanged; the mixed grammar is an explicitly named opt-in.
+
+Actual serialization then passed in4.0s (`29b8d864…`): all797 cached geometry
+observations and153 support observations pass, with maximum1.568778 world
+units. All31,200 independent generic integer/quarter/finite-END/eight-tick
+suffix scalar samples exactly match the strict typed reader. This host screen
+does not constitute native CPU execution or a saved source.
+
+## Actual private V5 materialization
+
+V5 now passes (`b84332ee…`) with saved source
+`451fe751ab050130912dc2e70f24e20bba42aef3810f8afd04210bcb6f4afd41`.
+All797 source poses are exactly V4; the source recipe was not changed to match
+bad decoded paths. The six target arrays are derived fresh from the actual
+scene/rest/parent transforms by the new opt-in producer, with no ignored cache
+read in that producer. All68 baseline LIN references reproduce exactly.
+
+All797 actual mixed-packet geometry observations,153 support observations and
+ten joins pass, with maximum1.568757 world units. The source was saved/reopened;
+all797 basis readbacks are exactly zero-error and a fresh full68 mixed export
+repeats byte for byte. The five actual packets also match the host screen's
+serialized bytes. The private package contains107 physical files and preserves
+all original65 Actions, both original/hill scenes, model/Main, other58 clips,
+rig, profile, markers and physics settings. It is not installed.
+
+Paired source/decoded media is next, including earlier problematic quarter
+clocks:47 poses per view,188 RAW inputs total and ten paired contact boards.
+Full motion, actual native fractional SetStatus/PlayAnim, focused compiled
+controls and the reproducible owned export remain separate pending gates.
+
+The first source-front preview stopped in7.7s before producing an image. The
+complete asset comparison used Python tuple/list equality across a JSON
+boundary. Actual no-save witness `022c6fb7…` opens both preserved65 and saved70:
+the only typed difference is `collections[0]` (tuple in memory, list in JSON).
+Every complete serialized asset field matches in both scenes, canonical SHA
+`e784aeedee8b6b48f243c4acfc66360b40186353d593827113b05eabce3efa07`.
+All meshes, rig, bones, material names and eight packed-image hashes remain
+exact; there was no path, geometry or image-data discrepancy. A new renderer
+V3 compares the complete canonical JSON fingerprints, retaining every field.
+The failed preview and V2 helper are preserved, and V3 uses a fresh output.
+No source scene, metadata, profile or exporter changes accompany that fix.
+
+Actual V3 contact media now passes:188 RAW images, ten paired boards and all
+readsets exact (`bac1d9f5…`). The worker personally inspected every board and
+five full-size keys; review `baced5a6…` accepts complete movies only. Ground
+contacts show the upright turn and planted local support instead of the old
+both-feet lift. Jump contacts show a restrained gather/settle and matching
+source/typed silhouettes, including earlier problematic quarter clocks.
+The preserved JumpSquat/Fall arm asymmetry and raised elbow are still visible.
+Timing, long-arm follow-through and complete naturalness await all ordered
+movies. Those contain812 RAW inputs, ten paired GIFs and44 RAW/actual-GIF-decode
+board pages; GIF containers repeat separately from finite resource semantics.
+
 ## Remaining gates
 
 An actually passed source study must receive paired source/decoded front/right
 contact and complete-motion review. Prepared media refuses negative/unsaved
-studies before scene/image work. Planned contact scope is60 source plus60
+studies before scene/image work. Planned contact scope is94 source plus94
 decoded images; full scope is812 input images and ten paired nominal60Hz GIFs.
 GIF container repetition is separate from finite game-action termination.
 

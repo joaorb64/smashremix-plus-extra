@@ -19,7 +19,7 @@ complete paired visual review, twelve fresh battle-actor status cases, a real
 public83-output re-export and all ten offline verification groups. The same
 worker immediately continues actual scheduled tackle entry/return. Jack's
 runtime pass is qualified privately; his new grounded-spin/jump source family
-remains private while strict fractional pose checks are completed. The full29
+now passes saved-source fractional geometry and an exact native smoke; complete native replay, full movies and portable repeat still precede installation. The full29
 SRAM96 build checkpoint follows earned source installation; earlier delivery
 files remain immutable.
 

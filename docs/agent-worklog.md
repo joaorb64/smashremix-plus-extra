@@ -1,3 +1,25 @@
+## December 9 near-completion finishing checkpoint - private Jack source70
+
+Coordinator retained two workers: Jack Skellington and NFL Blitz. Jack V5 saved
+source70/private107 passes all797 geometry quarters,153 grounded support rows,
+ten joins, unchanged original65/assets and all68 fresh matched output bytes.
+The exact six native16 rotation scripts use existing RATE3/CUB3; no shared
+decoder/default changes. Both source/decoded contact views are reviewed; full
+movies remain pending. Separate ROM fea27caef1ba passes68-resource identity and
+five actual native Demo quarter rows with exact TRS0, actual full File loading,
+allocator/constructor/AObj destruction. Full1914,33+20 controls and portable
+owned107 repeat remain pending. Canonical Jack105 remains untouched.
+
+Blitz current owned122/six-movement checkpoint0bd69f94 now compiles in full29
+SRAM96 ROM863807107e01 with79 stability regressions and12 fresh native status
+cases passing. Only six animation Files changed;8345 other File resources
+match priorfddb. All45 resident and1358 extra-image changed words classify as
+5108-byte address rebases. Exact-ROM heap/scene/name checks are still pending;
+this is not yet a new delivered hardware-qualified ROM. Ground tackle actual
+118-GC lifecycle passes but measures303/558-unit entry/return pose jumps.
+Natural CU air lifecycle and conditional private94 source pass follow next.
+All heavy jobs share the existing lease; no emulator/save touched.
+
 ## 2026-12-09 Blitz six-take public source checkpoint
 
 Installed reviewed92Action/122fileBlitz source with6newmovementtakes, original86Actions/model/physics/fouruniforms/tackleprotected. Rootjournal84193a7b preserves121backup/9orderedwrites/113oldRAWexact and publichelpers38d748/e90c. ACTUALpublic83 re-export+4bindingregressions+all10offlineverifiergroups PASS199.5s. PrivateROM043b +18callbacks/77resources/73animations/boot and12nativebattleStep cases remainmatchingcompiledproof; actual12firstupdates allzero rotationdiff too. Source/decodedfull16boards,focusedFall3..4 and12actualactivebindingstills reviewed. See docs/blitz-owned92-movement-checkpoint-20261209.md. Root pins exact checkout bytes so sourceledger/producerssurviveGitlineendingconversion. Sameworker immediatelycontinuesactualGC tackle lifecycle; noallmovement/liveacceptanceclaim. JackV4 all153support+AirJump201geometry pass, remaining39handcornerrowsprivate; narrowtypednative16curvefit measuredmathematically butunimplemented/unqualified. Stablefddbfull29preserved; newfull29SRAM96checkpointnext, queuecontinues.
