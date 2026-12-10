@@ -2317,5 +2317,6 @@ scripts/bomberman/probe_playtest_release_items_v2.py -text
 scripts/ninja_alpha_edge.py -text
 scripts/ninja_native_frame_capture.py -text
 scripts/ninja_gpu_frame.cs -text
+scripts/native_fighter_frame_capture.py -text
 extra_characters/Scorpion/source-manifest.json -text
 extra_characters/Scorpion/render_source/alpha-edge-profile.json -text
