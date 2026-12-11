@@ -1,3 +1,19 @@
+## 2026-12-10 - current finishing stages
+
+| Fighter | Rough stage | Current gate |
+| --- | --- | --- |
+| Jack Skellington | Almost ready | Accepted107 in R4; visible hill/natural round start and manual feel remain. |
+| Gengar | Polish pass | Owned185/required506 jump startup included in R4; broader acting and manual feel remain. |
+| Boris | Polish pass | Private82 full476 visual review and fresh owned130/history98/active98/37assertions pass; paired scoped/native/public integration next. Canonical129 unchanged. |
+| NFL Blitz | Polish pass | Ground93/compact122 in R4; private AIR entry held on native foot rotation-wrap mismatch. |
+| Dennis Rodman | Advanced features toward polish | Source33 visual/export/entry40/smoke243 pass; corrected full1690 and source33/public75/compiled23 remain. |
+
+Root visual authority c869b69f accepts Boris recovery as a bounded improvement
+for private native qualification. Small boot settle, static ready tail, inherited
+counter-elbow and earliest Jab1 cut remain. Nothing is newly Ready on offline
+evidence. Latest qualified full29 remains R4,1573513026cc; no new hardware or
+full-match acceptance. Earlier dated entries below retain their historical scope.
+
 ## 2026-12-10 - complete Boris source/front119 and preserved Blitz negative
 
 Boris source/front119 passes417e7157 in508.8s with four protections true.

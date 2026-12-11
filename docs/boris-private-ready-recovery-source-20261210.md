@@ -16,10 +16,29 @@ nominal ticks, about 150 ms. The static tail, inherited counter-elbow, earliest
 Jab1 cut and fractional-prefix interpolation debt remain open. This does not
 accept exact planted feet, native floor contact, final acting or public install.
 
-The owned130 prototype remains disabled pending a fresh revision: its audit
-found that the ordinary model exporter still reads the stock icon from the
-canonical package. The private route must authenticate and supply that input
-explicitly before export. Canonical129 and the qualified R4 ROM stay unchanged.
+The audit found that the ordinary model exporter still read the stock icon
+from canonical source, and its direct child lacked an explicit output boundary.
+A separate V3 private route corrects those inputs without changing the original
+model function beyond one stock-path assignment, or its package-main code.
+It also checks the exact declared child output before any evaluation/write.
+The original V2 proposal and its disabled controls remain preserved.
+
+Private staging now passes `ed079b81...`: exactly four payload overlays and one
+marker produce130 files, preserving canonical129. The fresh export receipt
+`a55b2a95...` passes historical98 and selected98 exports, all97 managed outputs,
+and identical other96 outputs including the separately generated AIFC. Both
+exports authenticate the owned stock input. Typed active33 evaluation checks
+run before/after with all82 saved Actions and35 historical tags retained. The
+named active33 validator runs all37 original assertions and six explicit input
+routes; no numeric bound or assertion is rewritten. The source is never saved.
+All four final source/donor/code/readiness protections pass. This does not claim
+an untouched legacy selector pass or exhaustive Blender RNA identity.
+
+Scoped compilation and actual native controller/heap/AObj qualification are
+next, using a new source-only subject reader. Neither the rejected runtime131
+feature nor its eligibility/guards is part of this source130 path. Canonical129
+and the qualified R4 ROM stay unchanged until those gates and public export
+integration pass.
 
 Canonical Boris remains the 129-file package with 80 saved Actions and 82
 animation bindings. The rejected transient runtime is not installed. This

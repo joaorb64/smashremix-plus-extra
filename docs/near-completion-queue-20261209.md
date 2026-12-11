@@ -7,7 +7,7 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Full476 source/decoded front/right and complete media review accept bounded private export/native progression. Stock-icon canonical read found in disabled owned130 prototype; explicit input correction is next. Boot settle/static ready tail/counter-elbow remain. Canonical129 unchanged. |
+| worker1 | Boris jab finishing | Full476 source/decoded front/right and complete media review accept bounded private export/native progression. Explicit owned stock input/output corrections pass fresh130 stage, history98/active98 and37 assertions. Paired scoped build/native controller gates are next. Boot settle/static ready tail/counter-elbow remain. Canonical129 unchanged. |
 | worker2 | Rodman source33 finishing | Blitz AIR trial is held on an attributed native foot-rotation wrap; Ground93/compact122 protected. Rodman corrected-floor full1690 and public75 route audit are next; canonical63 unchanged. No partial replay union. |
 | Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris fresh owned export follows the source-input correction; Blitz negative attribution stays read-only. |
 
