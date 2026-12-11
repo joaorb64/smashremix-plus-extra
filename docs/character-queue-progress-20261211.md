@@ -12,7 +12,7 @@ has been promoted and no new hardware/manual acceptance is claimed.
 | --- | --- | --- |
 | Boris recovery130 | Full476 visual review; matched history/active98 exports; paired two-File compile/static proof; complete smoke, six normal/both-facing cases and paired speed2 pass | Complete14 late/Wait/rapid case/facing pairs, public export/build/install |
 | Jack107 | Native8-callback draw returns; topology536ccc7d and actual all-root GPU transport8697ab49 pass; complete scene/body/legs visible | Peer critical frame review and next entry-motion boundary; natural start/manual remain |
-| Blitz AIR94 | Exact V4 fresh source/reopen/export passes e5bf64e7; complete47-frame paired front/side media5678032c ready | Critical fractional/boot/wrist review and independent closed123 repeat, then matched native entry/receivers |
+| Blitz AIR94 | Source e5bf64e7, full media5678032c, critical peer a380285a/Root527d7da2 and independent closed123 repeat4714079a pass | Matched scoped compile and actual native entry/recovery controls; public adoption still pending |
 | Gengar185 | Current required506/physical512 guard and stopped-to-run views pass14febe43; no new defect justified | Matched native brake/turn visible-clock evidence before any new animation change |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
 
@@ -49,8 +49,9 @@ Its actual outer e5bf64e7/inner88a72c3b pass: saved94Actions, original93
 identities preserved, all83 fresh matched outputs, source149-quarter tail,
 native149-quarter tail and8658 native linear intervals exact, active65 body/hurt
 unchanged. Root and worker2 have viewed both complete47-frame boards. Full
-source/decoded media5678032c renders successfully; critical fractional review
-and independent closed123 repeat remain in progress. The outside-active
+source/decoded media5678032c renders successfully; critical peer a380285a and
+Root527d7da2 clear only this acting for the next compiled/native step. The
+independent repeat4714079a passes all83 fresh outputs and whole123 bytes. The outside-active
 2.228model-unit hand.L debt at3.5 is inherited ordinary interpolation/quantization,
 not the isolated foot19 change (peer2ef625f5/12c5e047). It remains a visual
 review concern, not an expanded error tolerance or native CPU acceptance.
