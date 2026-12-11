@@ -66,7 +66,23 @@ is not executed or qualified, and the old f469 result is unchanged.
 
 The native task frame counter stays0/0 for each explicit draw. This run is
 ordinary GC updates plus selected draws, not a progressing kernel task loop.
-Actual pixels for these four new frames and any cache implications require
-separate validation. Natural kernel thread startup, the complete rendered
-entrance sequence, full-match behavior and hardware/manual acceptance remain
-open. No emulator session, user save or canonical character source was modified.
+Actual pixels for all four new frames now pass separate GPU transport and
+critical visual reviews. Each readback passes20 protection checks. The first
+matches the earlier cold PNG exactly;53/54 show upright Jack at the closer
+native camera, and Wait1 shows a side-on body with both legs and feet intact.
+No stale initial kneel or apparent mesh/material loss is observed. The hill is
+already inconspicuous at53, so its hidden54 state is a native ownership result,
+not a claim of an obvious isolated pixel disappearance.
+
+Readbacks: `9f89f52f`, `d7da51d7`, `154995f6`, `e12d99f3` under
+`artifacts/skellington/current107-R4-native-motion-GPU-20261211-v1`.
+Peer review `56fd58a9f37d75dedb57f3de9616b955a510148cb99915e2ecc42af17a007188`
+and Root review `1a6b2d7b093023aaf88eaddce5c37ff1c7e2523768adaf11d85712b8438678df`
+accept exactly these selected boundary visuals. Primary/cache audit `de49c561`
+confirms all26 actual kind75 XObjs use the same matrix function in same/different
+counter paths and actual FTParts mode0 computes from live TRS. The fixed counter
+alone therefore does not establish stale skeletal matrices on this path.
+
+Natural kernel thread startup, the complete rendered entrance sequence,
+full-match behavior and hardware/manual acceptance remain open. No emulator
+session, user save or canonical character source was modified.

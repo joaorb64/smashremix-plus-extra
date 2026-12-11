@@ -38,6 +38,18 @@ there is no blanket2-unit pass or native CPU/FPU parity claim.
 
 Evidence is under `artifacts/blitz/air-entry94-physical-ankle-exact-witness-*`
 and the matching independent/Root review folders dated20261211-v4.
-Next is a matched scoped compile and actual native entry/recovery controls.
-Late recovery, Wait/Fall joins, variable incoming poses, floor interactions,
-manual feel and any public-source adoption remain open.
+The matched scoped compile now passes: ROM085b23702a51, symbolsbc2adf9c,
+fighter77,5533 Files and only AIR File5470 changed. Build4157e097 and typed
+readback19452303 retain all ten input/restoration checks. Actual AIR_WAIT and
+offstage AIR_FALL lifecycles pass with one launch/brake/cleanup/exit each;
+audits544d539e/6873e021 independently observe entry0..9 and active17 integer
+clocks with zero typed/native residual. These are not continuity passes.
+
+The actual body jumps are449.57/495.28world on entry and558.18/874.39world
+on exit; Fall's first post-GC destination also moves native TopN Y-66. Floor
+support is not inferred for airborne/sentinel-line observations. Root keeps
+public94 promotion disabled and the same worker on a next private recovery95
+pass, using both real Wait/Fall destination poses while preserving the new
+startup0..8 and active9..25. No runtime blend or gameplay/physics change is
+part of that source-only direction. Variable incoming poses, remaining joins,
+manual feel and public-source adoption stay open.
