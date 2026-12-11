@@ -79,3 +79,14 @@ history. Five host retention/refusal controls passf37b66ac; actual speed API,
 The new actual diagnostic is queued through the same lease. Its outcome may
 block this private approach; no runtime clock repair or public install is
 implied. Source-only recovery/startup feasibility is next if it remains held.
+
+The actual two native contexts completed in212.1s and were preserved as
+d2f1028c. Its aggregate comparator then mistook attack joint_id for DObj*, so
+that aggregate remains failed. Read-only analysise1718b42 checks the exact
+retained data and confirms the counterexample: baseline Jab2 clocks4/6/8/10
+versus private Wait0/1/2/3, with an actual taken rate-fallback BNE and all25
+NULL/finished/frame0/rate2 tracks. Native API writes, both225-AObj returns and
+FP pools pass. The unrecorded attack DObj* field is explicitly unproved.
+Reject private e250/runtime131 for adoption; no remaining long cohort or clock
+repair is warranted. Continue a recovery-only source alternative preserving
+the original raised-palm startups, contacts and native clocks.

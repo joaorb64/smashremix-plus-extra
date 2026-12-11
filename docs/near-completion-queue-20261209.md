@@ -7,7 +7,7 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Private131 normal native chain passes, but visual windup is held. Two-context rate control and source-only recovery/startup alternative are next. Canonical129 unchanged. |
+| worker1 | Boris jab finishing | Private131 is rejected: weaker windup and a native rate2 early-idle counterexample. Recovery-only source animation is next. Canonical129 unchanged. |
 | worker2 | Gengar jump startup | Unit-scale private512 source passes four unchanged limb tests and fresh160 integer previews. True-quarter160 now passes. Full161 repeat/export and native qualification precede adoption. Canonical511 unchanged. |
 | Root | Integration, reviews, commits and the single heavy lease | Preserve accepted Jack107/Blitz93 and finish actual evidence before adopting further work. |
 

@@ -1,3 +1,17 @@
+## 2026-12-10 - Boris transient blend rejected by native rate counterexample
+
+Retained two-context analysise1718b42 confirms actual speed2-at-Jab2clock2:
+baseline BF4/6/8/10, private Wait0/1/2/3, actual rate fallback taken. Both
+complete native contexts/30-write API intervals/225-AObj returns and pools
+are retained in failed aggregated2f1028c; its comparator confused joint_id
+with the unrecorded DObj* field. New read-only analysis authenticates typed
+IDs without inventing pointer evidence. No CPU rerun or clock repair. Reject
+private e250/runtime131; canonical129 unchanged. Worker1 prepares a bounded
+source-only recovery correction preserving raised-palm startups/active contacts.
+Gengar unit-scale V2 passes true-quarter1604e536449 and both critical reviews;
+worker2 prepares complete161 closed-repeat export before scoped native gates.
+One coordinator/two workers/one lease; no emulator/saves/dependencies touched.
+
 ## 2026-12-10 - finishing source and critical visual checkpoint
 
 Gengar unit-scaleV2 source8a511323 passes four unchanged limb tests; first

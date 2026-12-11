@@ -2698,3 +2698,5 @@ scripts/boris/render_native_jab_blend_comparison_v1.py text eol=lf
 scripts/boris/render_native_jab_blend_comparison_v2.py text eol=lf
 scripts/boris/probe_native_jab_blend_rate_control_v1.py text eol=lf
 scripts/boris/probe_native_jab_blend_rate_control_v2.py text eol=crlf
+
+scripts/boris/analyze_native_jab_rate_control_v1.py text eol=lf
