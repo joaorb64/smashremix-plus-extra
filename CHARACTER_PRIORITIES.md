@@ -1,3 +1,9 @@
+December11 latest playtest priority: finish Cú Chulainn's idle and committed
+hurley acting, improve face/muscle/clothing/shield detail, and smooth the spear
+throw. His worker slot resumes after the bounded Scorpion handoff; Bomberman's
+near-complete repair continues in the other slot. Keep one shared heavy lease.
+See [the exact new feedback](docs/cu-chulainn-playtest-priorities-20261211.md).
+
 December11 full29 R5 checkpoint: Boris owned130 jab recovery is included with
 the accepted R4 roster. All79 fresh stability regressions and126-fighter sizing
 pass; only two Boris packets change among8351 native Files. Exact typed ROM
@@ -342,6 +348,24 @@ December 9 additional user playtest feedback:
 
 ## Cú Chulainn
 
+- [ ] **Give him a natural idle.** December11: the user sees an upright,
+  unnatural standing pose. Verify the actual selected Idle resource, then add
+  a grounded ready stance with restrained breathing and weight shifts. Review
+  the loop and joins into attacks, movement and entrance in the game view.
+- [ ] **Make the hurley bash a committed club swing.** The current motion feels
+  timid. Use a clear wind-up, torso/hip drive, a substantial club/golf-like arc
+  and follow-through. Keep the existing input and verify that the weapon path,
+  contact timing and hit geometry agree with the new acting.
+- [ ] **Improve readable character detail.** Refine face features, muscles and
+  clothing using the selected source actor and textures, with front/side and
+  game-scale review and the native resource budget retained.
+- [ ] **Give the shield a stronger Gaelic design.** Explore the user's
+  triquetra/triple-spiral ideas in reversible previews. These are design
+  directions, not a settled exact motif or an instruction to change its move.
+- [ ] **Smooth the spear throw.** The user says the existing move otherwise
+  works: improve fluidity through preparation, release and recovery while
+  preserving its current gameplay behavior. Check the spear/hand release and
+  animation joins together.
 - [ ] **Clarify Neutral B's function and distinguish it from neutral A.**
   December 9: the user cannot tell what Neutral B does. It appears similar to
   the A attack but with less reach, holds him in place, and may be chargeable.

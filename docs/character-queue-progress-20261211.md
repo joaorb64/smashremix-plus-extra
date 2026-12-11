@@ -706,3 +706,12 @@ bounded reviewbff1b70e. Root's exact one-word initialized-buffer experiment
 started18:32UTC/helper14704/child1120, ready85d9a08e; not a compiled-source fix.
 See docs/zangief-first-capture-crash-20261211.md. One heavy lease, no emulator
 operations or app/workspace routing discovery. Latest qualified delivery staysR5.
+
+Latest user steering: Cú Chulainn is now the first new character priority—natural
+idle, committed hurley club/golf swing, more face/muscle/clothing/shield detail,
+and a fluid spear throw preserving existing behavior. Triquetra/triple-spiral
+shield motifs remain options. Worker1 froze Scorpion sourceV5/media handoffs
+with future pinsNone and moved to the entire Cú Chulainn matched set. Worker2
+continues Bomberman. Exact requests are in
+docs/cu-chulainn-playtest-priorities-20261211.md and CHARACTER_PRIORITIES.md.
+No extra worker, emulator action or parallel heavy job was introduced.
