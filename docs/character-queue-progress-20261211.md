@@ -458,3 +458,46 @@ intentional half-speed. Fighter impact/timed lifecycle evidence does not establi
 armed surface Map impact or Hyrule rendering. Same worker now implements that
 genuine SC/Man/device/IT/Map gate, with private RUN polish next; no source/runtime
 fix is invented or installed from the audit alone. Preserve old Bom dirty work.
+
+14:09 UTC matrix/display review gate: primary taskman.c shows commonDraw800063A0
+does not increment dSYTaskmanFrameCount; outer loop increments after task_draw.
+objdisplay.c379/434/1090 uses GObj+0xE frame_draw_last vs native counter to select
+cache/proc_same/proc_diff. ftmanager.c gives fighter TopN/body XObj kind0x4B.
+This is a fixture acceptance gap, not a demonstrated source fault: current Run
+TRS and a returned draw alone do not prove emitted current matrices. Before
+accepting three SubZero Run/GPU frames, verify real XObj/cache/emitted matrices
+against current poses without host counter stores. Independent fresh first-draw
+contexts are an available bounded alternative if repeated draws reuse stale
+state; a genuine native outer-frame component is another option. All frozen
+producer/consumer files remain unchanged. Mundo child kind28 has the same
+explicit cache gate already recorded. Original Jack entry/Wait4 evidence retains
+its stated boundary; do not relabel it as continuous natural-frame motion.
+
+Rodman source/hand/own11 completed258; now1510 passing continuous rows. Only
+display/hooks140 and physics/map40 remain. Worker2's strict SubZero all-root GPU
+consumer is sealed (readye0e096a3, consumerc20d4985, eligibilityf36ac9be, C#a33187dc,
+controls7fd704f1/HANDOFF65145a61):23 cached controls/1300 hashes, no pixels/compile.
+Slot refilled on exact97 endpoint/full/context media consumers. Worker1 continues
+the real armed Bom surface case, with Hyrule4/native constructor8010AB20/File0109
+and own24 common4..27/optional28, never borrowed25/29 fighter grammar.
+
+14:39 UTC milestone: Rodman uninterrupted1690 PASSES. Native8c0849da, Root protection
+07f878c5, reviewff431cb6; all maps/35 exact. Public codecpins now earned (new
+codec98edff97); canonical63 remains unchanged, public75/compiled23/1735 pending.
+See docs/rodman-source33-native-floor-20261211.md. Source97 then acquired and
+PASSED156.5s: outer17e856bd/innerdbd830da/profilee55a4af1/scenee903b61e, AIR
+b3659b80 unchanged, poses8e9ea590/export03b07de3. All83 native outputs unchanged,
+all96 old records intact,185 quarters reopen exact. New44.5 geometry error1.0751
+replaces the old87 error, full envelope2.228 unchanged. Visual acceptance pending.
+Root-enabled media readyee69b9f3/input8a6b8ec1/review94463ef4 prepared, NOT RUN.
+
+Zangief real pair baseline queued14:32 UTC/helper8732 and now owns the lease.
+Bomberman surface next waiter/helper12020, Root-ready7eb9c362; outer4200s includes
+lease wait and bounded native GC/instruction limits. No other waiting helper.
+Source97 previews wait for that reserved sequence. Both existing workers remain
+active: Mundo genuine269 Man/WP baseline and SubZero passive matrix witness with
+the narrow initial pre-IT80112A80 external-call correction. The selected first
+device pump may consume only that authenticated boundary/SP/RA/args and must
+return naturally to STOP; all later calls stay STOP-only. No PC/stack/counter
+seed. Bom private RUN69 author is prepared/frozen (dbe64623, author6c7f9e52,
+readyf04d8994), not executed.
