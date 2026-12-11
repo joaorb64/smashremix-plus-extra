@@ -1,4 +1,10 @@
-December11 latest playtest priority: finish Cú Chulainn's idle and committed
+December11 active queue: worker1 Cú Chulainn acting/spear/detail, worker2 finishes
+Bomberman integration then resumes Scorpion's neutral Idle correction. Root owns
+R6 SRAM96 build and the separately gated compiled Zangief capture crash fix.
+Current R5 remains a historical checkpoint with that later reproduced grab fault;
+R6 is not delivered until its native cleanup and full ROM checks pass.
+
+December11 latest playtest priority: finish CÃº Chulainn's idle and committed
 hurley acting, improve face/muscle/clothing/shield detail, and smooth the spear
 throw. His worker slot resumes after the bounded Scorpion handoff; Bomberman's
 near-complete repair continues in the other slot. Keep one shared heavy lease.
@@ -45,7 +51,7 @@ Do not close the playtest checkboxes below on build evidence alone. In
 particular, the uncertain Hyrule visual report and normal-play ninja appearance
 and animation reports retain their manual acceptance boundary.
 
-User notes from November 25–December 11, 2026. These are grouped by character, not a newly
+User notes from November 25â€“December 11, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
 
@@ -83,7 +89,7 @@ December 9 user playtest feedback:
   Neutral B as the first reproduction path, with the exact move/conditions
   still unconfirmed. Earlier offline move checks do not close this report.
 
-## Dennis Rodman — NBA Hangtime
+## Dennis Rodman â€” NBA Hangtime
 
 - [ ] **Correct the Hangtime likeness.** November 27 user feedback rejects
   the current look; use the attached green-haired Rodman screenshot, including
@@ -346,7 +352,7 @@ December 9 additional user playtest feedback:
   defects open for comparison and verify the displayed fighter in gameplay;
   prior offline evidence does not establish user acceptance.
 
-## Cú Chulainn
+## CÃº Chulainn
 
 - [ ] **Give him a natural idle.** December11: the user sees an upright,
   unnatural standing pose. Verify the actual selected Idle resource, then add

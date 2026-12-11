@@ -35,8 +35,23 @@ Root started a private experiment at18:32UTC. It runs the same typed source,
 File, native input, actor and allocator assertions, then changes exactly the
 HOLD flag word in the initialized ROM buffer before native execution. Physical
 ROM and canonical43 files remain exact. It is explicitly an experiment, not a
-compiled-source successor or a delivery ROM. Actual capture/hold/throw/release
-and cleanup must be reviewed before adopting a matching source/generator fix
-and compiling a qualified candidate. The canonical ground-kit guard is intact.
+compiled-source successor or a delivery ROM. Actual capture/hold/throw/release and cleanup remain delivery gates. The later
+source-only checkpoint below is a candidate, with those gates explicitly open.
 
 The user-operated emulator and all saves remain untouched.
+
+The V4 initialized-buffer experiment passed the original NULL boundary and
+executed capture, hold, landing, throw and release. All33 deliberate hand16
+aliases were restored from the actual native caller stack. At tick151, Mario
+entered native DownWaitU with motion-2; the original rich body reader rejected
+that legitimate NoAnim descriptor. This negative report is preserved, and its
+cleanup is not accepted. It is not evidence of a second native NULL fault.
+
+Checkpoint2aa2a318 adds the exact source flag plus a closed44-file source layer.
+All41 other original inputs and all17 source/packet bindings remain unchanged.
+The original43 contract body remains intact behind three explicit dispatches.
+The R6 build captures this candidate; it must pass an actual compiled native
+capture and destruction cycle before delivery. The new observer recognizes only
+Mario DownWaitD/U's actual signed-2 row and retains real FP+0x198 flags. It keeps
+all native DObj ownership, tree, FTParts, finite-state and lifecycle checks.
+It does not invent a File or frame bound or alter native memory for observation.
