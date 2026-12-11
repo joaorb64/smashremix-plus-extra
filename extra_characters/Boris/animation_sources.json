@@ -112,11 +112,11 @@
     "loop": false
   },
   "JAB1": {
-    "action": "BORIS_JAB1",
+    "action": "BORIS_JAB1_READY_RECOVERY_V1",
     "loop": false
   },
   "JAB2": {
-    "action": "BORIS_JAB2",
+    "action": "BORIS_JAB2_READY_RECOVERY_V1",
     "loop": false
   },
   "JAB3": {

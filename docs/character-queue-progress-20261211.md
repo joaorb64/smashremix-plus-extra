@@ -10,7 +10,7 @@ has been promoted and no new hardware/manual acceptance is claimed.
 
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
-| Boris recovery130 | Native normal/rate/14 pairs and Root8e6f1c76 pass; supported fresh/repeat and nine routing controls pass | Fresh public whole-ROM parity, guarded install and normal build/preview |
+| Boris recovery130 | Complete native/public/parity pass; guarded130 adoption and actual normal pipeline repeat pass | Normal scoped build/preview, then next full29 delivery |
 | Jack107 | Native61GC/four-draw motion4e901438 and all four actual GPU/critical boundary reviews pass | No source correction justified; natural task loop/full movie/manual remain; worker moves to Gengar |
 | Blitz AIR94 | Source/media/repeat, AIR-only compile085b2370 and both actual native AIR cases/audits pass their stated gates | Large observed recovery pose jumps keep public94 disabled; next private recovery95 pass preserves startup/active window |
 | Gengar185 | Corrected native Man controller smoke passes:120 entry +8 grounded Dash updates; Root74e5/b09e | Raw-input Run release/reverse, matched actual-pose review; source unchanged |
@@ -159,6 +159,35 @@ role.load), not new source evidence. Named V4 forwards the exact frozen loader;
 a composed initialization control reproduces V3 and passes corrected imports
 without scene access. Its actual source study is running through the same lease.
 No public94/95 adoption, native95 or media acceptance has been granted.
+
+Boris actual public scoped parity52ea90e0 passes in197.5s: ID77/roster98,
+whole ROM79c97075 and symbolsfc06607d exact against the qualified private130.
+All139 non-marker processed payloads and the authenticated public marker match;
+all eight protections pass. Guarded adoption25dc78ad completes in149.1s with
+full129 backup, four payload overlays and marker last. Actual normal pipeline
+repeat70f9ea21 passes all97 managed/other96 outputs,37 assertions and four
+source/donor/run-spec/helper protections. Canonical Boris is now honest130;
+no AIFC or98 exported-output tree is installed into source. Explicit package
+text EOL pins preserve the entire embedded RAW contract after Git checkout.
+Git filtered-checkout verification covers all130 expected payloads. Two inherited
+mixed-ending config/main blobs require raw Git storage; their working bytes and
+normalized content remain exactly the original parent contract. This records
+their existing endings, without an additional source/config/assembly change.
+Regular scoped build/preview and the next full29 delivery remain pending.
+
+Blitz95 source reviewe0b36735 independently verifies native101x26 channels and
+all5850 Fraction coefficients, active65 body/hurt0, literalIdle endpoints0,
+185-quarter save/reopen0, all94 old Action records, whole123 and fresh83.
+Cached physical review29a15a67 rules out a hidden turn25..26; all-ancestor
+single-interval bounds remain below2pi. Host prediction on actual94 carriers
+reduces the Wait join558.177 to.000807 world and first Fall874.394 to439.304,
+but this is not new95 native evidence or visual acceptance. Full47 source/
+decoded movies and123 comparison quarter keys are rendering; both actual-carrier
+context views and critical airborne get-up/Fall-pop review follow.
+
+Gengar's actual Run-release task exits0/377.6s; worker1 is independently checking
+its native visible boundaries and cleanup before any source correction. Reverse
+is enabled but unexecuted. Two workers remain assigned to Gengar/Blitz finishing.
 
 Before resuming, inspect the real lease owner and
 artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipts.

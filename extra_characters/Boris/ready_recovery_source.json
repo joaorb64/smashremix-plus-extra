@@ -1,0 +1,1568 @@
+{
+  "schema": "boris-owned130-public-export-source-v1",
+  "role": "owned130",
+  "source_contract": {
+    "schema": "boris-owned130-private-seed-v1",
+    "source_author_SHA256": "a6c8ca0aa5873e691f79157595c193711be89740506545a238a7a8d1ebda5da6",
+    "scene_SHA256": "8fa6c9ae3d5b796d58dc2fcfa9b44afe67cfa1449fce2824db7abd444b1d670a",
+    "parent129_RAW": {
+      "1p_icon.png": "503f58436c509328637737631377f42779e6c0737158f2b04af092fb3effd0e7",
+      "additions/falcon_runtime.yaml": "728f4c960ce2d8f425ce8aa17c2fea3862ddf263accf2dd23672274956db666d",
+      "animation_sources.json": "907f49c05be07e22db2699ea36e7588d16321ac745c1f8afd86ba616f69c55a2",
+      "animations/BAIR.bin": "95d3282e812aae2e89d278f92b1c6c5e0f430198d8160edb42252ecc302fd86c",
+      "animations/CLAP.bin": "935c3c58b431dc896b35938903271c9b2347c2bce1066082a4c0dc984a2f4bcf",
+      "animations/DAIR.bin": "17da4c297502e38cc816a6ead1d6ea7fb21ee2ca4a3ae244fe23ba4bedf5134d",
+      "animations/DASH.bin": "640e79cc08477eea3829a0bc46e170528363166351b477e8aabc816da3da4285",
+      "animations/DASH_ATTACK.bin": "76a96f0a1bf65cbb1bb71c721b352d9f02e6471d6ba8ee08d2b79735339ca859",
+      "animations/DSMASH.bin": "2a2c678e23a3ce84316556a8d96b5cea57af45defe9b79b37ebac564234f52e1",
+      "animations/DSP_AIR.bin": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+      "animations/DSP_GROUND.bin": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+      "animations/DTILT.bin": "95ddc7381d7c207b7e12e1fdbc78cbbc52c7dc88f92770d64bbafe0bb1292173",
+      "animations/ENTRY.bin": "d2510e5db4b957396889573128240719f26e348df09a0f66184d92c4ef0674e8",
+      "animations/FAIR.bin": "5a688df67c67a94e28bb6c16ef76d1834d08487177df230a49b4959875fc5023",
+      "animations/FALL.bin": "8c2a2bceea955f08fedbc0fd0e9d1e8294674e99a32be7fe74bbdda890cbf538",
+      "animations/FSMASH.bin": "60530f40781933e4e8eb8b68570634707bc927a666bf4408fcfce3d96bfcf56f",
+      "animations/FSMASH_HIGH.bin": "80977b5ec1f7c6657ef48fb10a427ccd253793e4b66963039842d633593c270c",
+      "animations/FSMASH_LOW.bin": "215ddfecf9df315fc045fc3c8824d464018a38d2cebdb38695b888c8d05c22b2",
+      "animations/FTILT.bin": "dea4103ae5f89f8918466546e03a6d43ac7a72a662d68256d24013a207515856",
+      "animations/FTILT_HIGH.bin": "ad644eda65a191e61a2372f6d47536af009ef6c689cb0479a0dcfa7af622deb2",
+      "animations/FTILT_LOW.bin": "09467658d5161853f4ab7be14eb980f581b920795c4a2b21fec61c119d71108f",
+      "animations/FTILT_MIDHIGH.bin": "8d82ddd0daeebf5079aa97ff377f4ddd42dfb26f5266e066aeebef5b0875e5c6",
+      "animations/FTILT_MIDLOW.bin": "4ef1f4470059a73e192cdeca4d9b3d4a357ff7d430659d3bff755c6d4a1bfbd6",
+      "animations/GETUP_BACK.bin": "0181e9a362b8218eecd83601fa66f352ffd5b9767db73a4e85e205f983cd28f3",
+      "animations/GETUP_FRONT.bin": "39ecbc08a5b426896969bda322d3c0a896ddda0d5e2f0a99c1ed123f3a391d69",
+      "animations/GRAB.bin": "74c5e40354b5c98218600c36f54e5f8ed8808a2a9ad582341601b1144fc85758",
+      "animations/GRAB_PULL.bin": "89c14cc4bf65ec36c4fae64ebe2da46001520443cfb5394d60eceb0bddf2b1e7",
+      "animations/IDLE.bin": "690d6b766038e8d8fa6e4f4733c74f44a5b3ddca8f6d2f33f880557b6fad11e0",
+      "animations/JAB1.bin": "6992102b29c058b3c5058bffda8aa862bdbfc5e7aa1eb0ba5e800c3ff621858c",
+      "animations/JAB2.bin": "ccd174214b0297367b52f1078328bf5c78a3cd44345fbdec2ff28dae7a8c12ac",
+      "animations/JAB3.bin": "75379f73f3f6464cc375d52b4699a4badf7308591603a1bc2658d7a5f767b2b8",
+      "animations/JUMP.bin": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+      "animations/JUMP_AERIAL.bin": "ef3a5a30c5dada680352c7944eaf2c9a5efc6bf34b713d25cd42c54d7e8e24e0",
+      "animations/JUMP_AERIAL_BACK.bin": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+      "animations/JUMP_BACK.bin": "a7f61eec3ab70dcd1cc98a2ce7203bdf0564609a826712fd7270c53baa699c63",
+      "animations/JUMP_SQUAT.bin": "4ba7def42521144205164051ca3d8cd8cb820e7633167af3ec32804e866115d1",
+      "animations/KNIFE_AIR.bin": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+      "animations/KNIFE_GROUND.bin": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+      "animations/LANDING.bin": "a5d210da69422b5f32c63e48968944159a9660602d419c207cc8cfe94d11eea2",
+      "animations/LANDING_BAIR.bin": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+      "animations/LANDING_FAIR.bin": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+      "animations/LEDGE_QUICK1.bin": "3d987f7f2d95cad99c51c8ed59d1ef67e8cb05e8fb17c5ecc88358bd523bde06",
+      "animations/LEDGE_QUICK2.bin": "f9066c22a6836a3b26302805c070c5ce85833fb2136f0d4b3b096eaad1f00606",
+      "animations/LEDGE_SLOW1.bin": "3eeea0ee4e6ee36dcc1ee8814aabc5e91daad07186eacd7422a8519921561c9a",
+      "animations/LEDGE_SLOW2.bin": "069a64256cb4f6b67dcb83810516bf8e2f546c6b53512d5e1e7cad6c5e81ea51",
+      "animations/MELEE_LANDING.bin": "c63ed694993124797b17d642df7f185c775941d1da7f64742820538e16340e3a",
+      "animations/NAIR.bin": "8448f8027f1dd32f83d03ad6b8f3774040c9b32785137a3a5981a38c2fcd6fc0",
+      "animations/NSP_AIR.bin": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+      "animations/NSP_AR33_AIR.bin": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+      "animations/NSP_AR33_GROUND.bin": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+      "animations/NSP_GOLDEN_GUN_AIR.bin": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+      "animations/NSP_GOLDEN_GUN_GROUND.bin": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+      "animations/NSP_GROUND.bin": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+      "animations/NSP_KF7_AIR.bin": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+      "animations/NSP_KF7_GROUND.bin": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+      "animations/NSP_KLOBB_AIR.bin": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+      "animations/NSP_KLOBB_GROUND.bin": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+      "animations/NSP_MOONRAKER_AIR.bin": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+      "animations/NSP_MOONRAKER_GROUND.bin": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+      "animations/NSP_PP7_AIR.bin": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+      "animations/NSP_PP7_GROUND.bin": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+      "animations/NSP_ROCKET_AIR.bin": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+      "animations/NSP_ROCKET_GROUND.bin": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+      "animations/NSP_SNIPER_AIR.bin": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+      "animations/NSP_SNIPER_GROUND.bin": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+      "animations/RAPID_END.bin": "2e98fa222f8479e02dc6d67ff98d5a5413b9a53490a422ee32f5a6162c0b204e",
+      "animations/RAPID_LOOP.bin": "30b5d98fc3ec633ce7484a8f25bf195832ad5d21ff33a7cc56a4573468a80dad",
+      "animations/RAPID_START.bin": "fa5a42741dca8925b0979a93088fcf797242c7e6c42cd8bd2a0fc99623af1da2",
+      "animations/RUN.bin": "8c0f88f9b928223e172a04a83f2e6a965af7ab4d33a1999226408892e16eff6d",
+      "animations/RUN_BRAKE.bin": "af991f2262a70e01562099d83db8e86411dbbd79548dd8e65631e9983e3e4e28",
+      "animations/SELECTED.bin": "9d4b667006f793a168472b23348fde934706a358b0e50133b90c5ac8e0387342",
+      "animations/TAUNT.bin": "ca17972de6476ffeb55cd95093138e06379efce7e04563c9af0914a2111e74c3",
+      "animations/THROW_B.bin": "b1f5451a89f914af887983266d8bc0860ad7ce9247d6946884d8a3c1a97cd318",
+      "animations/THROW_F.bin": "1c86a660c28d626a804cc23e8bf1e47baec364dde38e27e7017f0bb59a6dec65",
+      "animations/TURN.bin": "87eaf872ca2fc5d4c427093fe39e12fe3b2ad30ccbc4af181da13b75de23c2fa",
+      "animations/TURN_RUN.bin": "20ce37593209279f505e843c42d2fcb05e09752a30d37fd6cf62cb613d20e886",
+      "animations/UAIR.bin": "a6aeb5b86e404ae8eabfb99397d1f6c6289402913818ec8dd89cd11c297f27b6",
+      "animations/USMASH.bin": "5a88dce699fedaa5a33cb1376991c91e8a030e644ba4a6a0b702aba0f0219064",
+      "animations/USP_AIR.bin": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+      "animations/USP_GROUND.bin": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+      "animations/UTILT.bin": "6b06d75dc70fd12f34ee9c3802ed572d2aa5f7b8fefc38fe4e37ea7cabe0891c",
+      "animations/VICTORY_1.bin": "3a1d3de1f45730ccce1188b3bbd2a654f4d69183217b01dce5f4f5e4983f42e7",
+      "animations/VICTORY_2.bin": "09fb1d61e3f79b1c309c507fd7d616d9999364b77bd061a47dffb71c71cb744e",
+      "animations/VICTORY_3.bin": "a768bde12fc5cb24061d9249737730c0c656b774f9b1e2e86d2a021834d78ec1",
+      "animations/WALK.bin": "a75a95bb3cdb649ac749979bf96e4b74ffe376be8c6ac3797f0474b6de8e6038",
+      "boris.blend": "b9962a7657db18da99c8ee1a82a1bfe88ea1a2aee4095432129e53bf32801286",
+      "BorisDSP.asm": "6b048c547db79e5ee3f5be6da749e1d9ec4cf0a5ee8811f564b2ff5d8f1edaab",
+      "BorisLedgeData.asm": "c1d800e3b6fe89404a3d92ddf46eb9d13673ea7bfadd50fbc99c2ab22dea0699",
+      "BorisLifecycle.asm": "79738d6ece921ff308dc8818b49ac77855bf6b8b949ac696029e6ea4c34bc7c7",
+      "BorisLocomotion.asm": "2e3726a24a2923c287b46bdce63f2048c17711eeef2eef01bb98110b6a111da2",
+      "BorisMelee.asm": "b6e774523236815240d5aae99f0d98599ad29602768c1d9c0aa975a19ef84028",
+      "BorisNSP.asm": "43734be1964139668a9d263fa1a8196abc0ce8a38c00c694a34af44847e6add1",
+      "BorisProjectiles.asm": "788a6b5d1919092e2fa43a46835472d9f9b37c950f9167d2a0785d5b49131b1a",
+      "BorisTaunt.asm": "5a5e9816e5716c238e7a8881a42147ed78a5ab1bdb1a6e297a4a1d537b481df7",
+      "BorisUSP.asm": "d9192b08f44a70c3836b3a903492da37169cc7487bca10bcc5e9d3af7c9fe052",
+      "BorisWeaponVisuals.asm": "f59e50790af118e80cb0275976f10c6e6e49315b20d64b719a54dbd8d3053c26",
+      "boss_icon.png": "503f58436c509328637737631377f42779e6c0737158f2b04af092fb3effd0e7",
+      "bullet.bin": "7f9f3642f6b4ca0963cd818f98c008a93f005c586fa0689a47caad428830d6a1",
+      "bullet_reqlist.txt": "f5dece05f252637219b36dab1963695749a7a5eb50949e9cc6a6cf1faf4b1592",
+      "character.bin": "208041c9b5820ed0a347f0d8c0c51500e74c74d691112979d32aff8cdc0494a7",
+      "character_reqlist.txt": "d1f3444e978fd732b057e0a28d7a18620c6f2fc0faaaf7ebb70d73127960ea4e",
+      "config.yaml": "32176699b7f49794ed3146a1d0691788ebb20e7ff1c756b6b5773cbbd396a573",
+      "dpad.png": "dbb1729a3a16a654da66f559ec6ba69bb70b491f1020e69d320d63e5ed17aad0",
+      "dsp_data.asm": "2165dd809836cad8aabb7158ab7ecc330f80713b6df573409be103bc3116d527",
+      "falcon_runtime.asm": "e2ca1b989e65f30fb94fac4aba472ef2ceca9d5a016efcc06ef5485058295582",
+      "KICK_PROPOSALS.md": "84470189000c31d191f2a1f16a40d52f525dd4614aa221a4693dabe21661e450",
+      "knife_data.asm": "e9f7002b777bff848b6803a382d7162849129f560ed58bdd10fda962b81c98be",
+      "lifecycle_data.asm": "ee67bebcebfc82a510f21eda1933a43d6ac86169850725028a9b3645fd368528",
+      "locomotion_data.asm": "45f37cb37b5bc7db6c744318259f7acbb585575a0c8a63fd942d4933091ff7dd",
+      "main.asm": "2eec05d970516a050d465470f66f6ba99e4d97b7031e19e511159de75d8839a0",
+      "main.bin": "49f3873012ee2dec0369d6a5056b74e444475c18c76d5f651641b322f37fd077",
+      "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+      "melee.json": "2019ed6b366afa70715649bbd7034a9e2932ab979f24e18dc2bac0a908d1fc9d",
+      "melee_data.asm": "14c0450c9b3f399ab80865144306f77b15ab147239ffa4f3222e5a2f4347131e",
+      "nameplate.png": "4c148694fa943304f4fdb246290af99ae4dfd6724b661a35d6485a8e444beb91",
+      "nameplate_boss.png": "0be3ac75fe142045db595e19ec69c78a22ffc9578125ee3d30dc2f7b82491f5c",
+      "nameplate_singleplayer.png": "0be3ac75fe142045db595e19ec69c78a22ffc9578125ee3d30dc2f7b82491f5c",
+      "nsp_data.asm": "4af4505e2d8b35e3e2724209286697865422a1fa1fbd7616d28982fcb94259d6",
+      "portrait.png": "e8ec47ec43b64152b700c9f0760d5cde2472d022e44c2bcac7723ee30104fc32",
+      "portrait_flash.png": "71590c141c8a6b4b0c96e699723aa6a38e5dbb0d1f5377f930a37a1a7392d09f",
+      "profile.json": "1ab900b6d35774f0093397f865258220f903fddede22909da2ad7e89d2a690af",
+      "README.md": "12994270953ad549a975113a596c3b5901096ada6c4437aa386c1474ce5fda44",
+      "sounds/i_am_invincible.wav": "5801e45c97844ec6d57b9209a6da0f33eb3d575b4ba8b3fc548d3f0957988a00",
+      "stock_icon.png": "dbb1729a3a16a654da66f559ec6ba69bb70b491f1020e69d320d63e5ed17aad0",
+      "taunt_data.asm": "208731739902df6479a27cacdb4b5597af880fe16de38be25c1147b0d5d4391c",
+      "up_special.json": "c7a1c041f15f4d08972efe53a279f0970425f9e874bd822996723cdcac6d431a",
+      "usp_data.asm": "54026371dad5207140cc9816c438126f0fc102e210e370b2744d6ea84fe2c263",
+      "weapons.json": "31e27c61f84e5b06988d5146344f499ed8c23e0bbda03806261fa35a6631af07",
+      "weapons_data.asm": "24b59020beb85aa6333eed88baf4e2d063cbd6d14242c1d244dea34b01cea9a4"
+    },
+    "original80_recorded_snapshot": {
+      "meshes": {
+        "BorisAR33": "a15bd608a86819000d68e7ef8b1e641278c09e85ae775db8c61fa8b82b8474d1",
+        "BorisAR33MuzzleFlash": "073f925a4c1f8c2bf7596442b2e2fd2c51fe0e3a7e7feb9b3b6f24d6552f92f5",
+        "BorisGoldenGun": "5a973a1c188f866131e2fbade7253b457dd657fe691c4d0fab6ef499f3e7b3a6",
+        "BorisGoldenGunMuzzleFlash": "a580c5289f756cd6516c10ca6011acff6a2499457f561deeaa052dae1039c8c6",
+        "BorisKeyboard": "90452a100bde4b7f545db41ef79a7363ca869ff15181a45e12e1ad218b1a417e",
+        "BorisKF7": "2ca2c01e70ccefe2830af66ad4c325ba2ea2f3b7c5fbd817b48e84a36f9f71b5",
+        "BorisKF7MuzzleFlash": "059ee4558758cc1bc15fc04a83862ffb47d6045b6101a88c69ca27b126b928eb",
+        "BorisKlobb": "4a473b7c89039c2213a99933620119f5fb2411cc41fb84d32e017f43978816d3",
+        "BorisKlobbMuzzleFlash": "8fe5733f3a79ac859024a622269aff169a2bd354c8b382b77c3d5ce754ff4716",
+        "BorisMoonraker": "cd3f67e22db24ce601f15b9724f994807fb3ed32166b6931196e74243ae456c4",
+        "BorisMoonrakerMuzzleFlash": "d9fe99fdf41dd046fac526852c7fac682b0bd625ba96930d33cb939aa0cceb07",
+        "BorisMuzzleFlash": "9d720e5bddfbc4145ceaf84033c96c4f11b4bd0a346d17a95db8e3cceddcbcf5",
+        "BorisPP7": "2603649b7e524e90da709c6279a5e9b2e67407271e2aa241bae85c3ff17b3b8f",
+        "BorisPP7MuzzleFlash": "db35d3378df68ab982ae4b82f7cabfc653d773604c19ba338ea25275f1c3b9bb",
+        "BorisRCP90": "b89e395c3b0b612e7eac11e93b548d7ac57d1eb5269bfd3de7a7872e0d95fbc9",
+        "BorisRocketLauncher": "3ecee16ba096040ebed3b50a1325b8051cdd26435589d2019bd9f69952516d1c",
+        "BorisRocketLauncherMuzzleFlash": "a39d9215ea78476d78a9f467b7a9a0e10f1a4b49b684953c7887d2997a649f1e",
+        "BorisSlapper2x.L": "107373a7f551a8ebc1a280a30a166cd799ea1a40ac6dbf37aefe02c2b342d880",
+        "BorisSlapper2x.R": "03999a6dabdc15b50ba8a6c3497cbf40a026ddf66ade4461f20fb21a4071ab31",
+        "BorisSlapper4x.L": "ddcb0bd95584b67a0511684fbca3b1894df2036285557e85c42c71f3e2c2208e",
+        "BorisSlapper4x.R": "93d7f9c92274e01473eb2c4f15b0f07e77621c1b4e49a87df90467997c2412c7",
+        "BorisSniper": "757b3bb604fd3e5a9b511a6c4b3da259528141d7702f514f2352ff332fc17ee8",
+        "BorisSniperMuzzleFlash": "fed79db7276dcae0a59ed257e20197b964b8a32e6edac2ca9bb8aabeda49748a",
+        "BorisThrowingKnife": "5c313244bbe1095f015c7279bb36d71ba189cb46cc33bfc709a9c4a16299a7d5",
+        "HumanoidMesh": "94699f2ff663b42e64d0a0ef8d2409507018e47e9d9c8253cc4b568271454c5f"
+      },
+      "materials": {
+        "116A52D5_c.bmp": "21470a9a3bcaf0339803e2a50ebe377b939be8b5fe78ca8c25581781071d528c",
+        "15B849C5_c.bmp": "21e1d62b8aa6c8931304c956cb3891da7d9be8a7d4316e4ba1fe71d639aa8a63",
+        "190CD304_c.bmp": "21266866707c02d4af3a24f38f4ad1f1373072c359eb74852ecd5b933ec63ad4",
+        "2045302C_c.bmp": "3ca51b1fe597cc244011e13cb8f91f32511e8d13b3a662fc391e1558cb6fdbec",
+        "257DB619_c.bmp": "ffa224d23ada9ab26d02513e0adcf88da10a7e3155098b02d7f11b84a1bab1bd",
+        "2E8AC6D4_c.bmp": "79a5463d7dc7b9485bbb87d96dbdeb31c49f0cb0ca5d9b6c405bc3d40dc9edc1",
+        "380D7CA0_c.bmp": "3e7aec0a9591e12d504a17014c67c8ca3783e0057967bb619c0bac580a8a7520",
+        "4452A4BF_c.bmp": "774a3ed810099c67e75372293011d524bd2a0474c06683dc7a5f2550fb0c59e3",
+        "48FF8A78_c.bmp": "e39a02c3820a903bab1c7c53036e0644e7dd828b3213a4f5f814aa98490ce31d",
+        "53447286_c.bmp": "aba49a2f7e94b56ffd47d2bc9cb551a668367090c3024927b327171b00a82cd4",
+        "59B55364_c.bmp": "bf7b80fe931503bac46b7072fc9454c44f27b8cac415fcae3d6e226ecae69703",
+        "5D79F3BA_c.bmp": "a697ca1e5b52a6bc65b1e88f8736ef775827f45217b14b9a02c2132c493811b4",
+        "5F60E625_c.bmp": "3ffb496cf5acfb75c5ae5fddef41b649c48160bb60761c562afdfb8ff590ea3b",
+        "60944829_c.bmp": "61963e4b613db6e6730ba0d1cc9ad56cebcc4efbc296bd4bf99a276d8b3440b6",
+        "65322669_c.bmp": "06344fed395cc11e6e51a4f4221c53583099ca79b8d934444d9caa418cbb7115",
+        "71AA0F1F_c.bmp": "4e42d2fe4dcd53f7dd2fdfd90c9d6169303b85e62a451f4bca8c54e334b9fe75",
+        "7B56703E_c.bmp": "59196386adfb0b7dba40046582d1af50642760e264567ce2edf2a17f8c7747e9",
+        "9806CD_c.png": "8cbf62388c81e304fc7d3b973d6955540871548e58db9a7a2e6d3e3ad29a938b",
+        "ar33_FlashCore": "fe62eb2e31a568b2232f1ed2a3d0387def5c9881040690f4b098e4b429ab515f",
+        "ar33_FlashEdge": "dff7b0e6fab847c28fc24f4d48d02298a3494a6cb86799b5cc4cb2c5b781e6f2",
+        "AR33_material_10": "aa98a372f7298f6f483a14fb5548677ea273a0f8690e1a09e3a583397058a051",
+        "AR33_material_11": "a2c60082442fa861500a1fffd3ede78828cde5aed8000dff08952deb50ae84cc",
+        "AR33_material_12": "b5a96377b5d53c3c4f840fefbb2bafa74eba416c2426225892ef11c27aeb641c",
+        "AR33_material_6": "e4b1938bfc24f974d91830474b2b4c38bc0f21438207641cb89a12bc8ec3a656",
+        "AR33_material_7": "cb0f6821e31092df7bc79130decd415bfae8baafa9d8de1482c050edf6adf399",
+        "AR33_material_8": "2ae06537cddbd1de148c18b804a2c4d948c9de51388696bc7d400e6b79435850",
+        "AR33_material_9": "caf72a08b454113c42dcc9d043dfb6264152d1ddf7fa9c2a784b996549cf2731",
+        "B392EA2_c.bmp": "de27dc3360f1759572733fd98ee913fad5d9e6ae5699f2b8d5e3154b14e4cb87",
+        "BEAA2D8_c.bmp": "5d22afd274c3c7550fca0e2cf2a1fb994aa858c5bdd5954dbe1b43e96d101bdc",
+        "BorisKeyboardCase": "5384ad12d91eee3cf8cc3ccf0d2e0508979fa5ba6a23fec3991224a71e604aca",
+        "BorisKeyboardKeys": "098cfd1b01966a807c46c335f5425bb88e91323f82194cf35d16b0fd58b2e7a1",
+        "BorisSlapperSkin0": "c17033bd44e9a2b4c7f0803f307c067429ca4a3c17536be8faded1ccc042d65a",
+        "BorisSlapperSkin1": "34a56c5ef695e942fcc6bf71f3cf731c6db70241651d217df07b1bfa357f9f92",
+        "golden_gun_FlashCore": "fe62eb2e31a568b2232f1ed2a3d0387def5c9881040690f4b098e4b429ab515f",
+        "golden_gun_FlashEdge": "b32914d56f21520af6cadd17764385c7c421be7ad5c3a3e2b61e76aed1981f23",
+        "golden_gun_Gold": "751fc0922e1b935176e0d70ecf9894fa2d6ac5d7947e0c207d59dcd1e6351b4d",
+        "golden_gun_LightGold": "f265eef5cfac4af27cb6f51d34f80de3fe2551515e6bebadb055d6079ad1233e",
+        "golden_gun_ShadowGold": "1ea94d5880ca787c6d6927bc3b0965e6db796b4c0d1f808173305964f6fd6e4b",
+        "kf7_FlashCore": "fe62eb2e31a568b2232f1ed2a3d0387def5c9881040690f4b098e4b429ab515f",
+        "kf7_FlashEdge": "dff7b0e6fab847c28fc24f4d48d02298a3494a6cb86799b5cc4cb2c5b781e6f2",
+        "kf7_Magazine": "5efbe2856cfc4acfbf063682df18391e6e2bb29a70965454c5b70d1cf212e4a5",
+        "kf7_Metal": "68c4192eae88071e0eaa10fda92d0be62c5ff235386ba0a60cee0479a0a30ebf",
+        "kf7_MetalEdge": "f2971da0953dc71c3555d3300588c9025bf71021af9edce886db04659f71d590",
+        "kf7_Wood": "2c7bc2cea35fa2709c39e7fcb6c96eb2231194693e955ab4866e620a8079a5d8",
+        "Klobb_material_0": "e4b1938bfc24f974d91830474b2b4c38bc0f21438207641cb89a12bc8ec3a656",
+        "Klobb_material_1": "9f1782a9a0ba62a8ea7695f2c20aefb5951c19d34b735d6553b01d61dea2e462",
+        "Klobb_material_2": "6657fd0d7d10ceeb0e32bdb09742f389baad90b28ae2750f2782857213bce142",
+        "Klobb_material_3": "07b46a18138bcad2e984e67b13a6592d4431487ba1458dc4b2098a4d573b8cc7",
+        "Klobb_material_4": "295248f70a6887ab4d9aa29deeddd39b6910ea1bb8d0eafd04b1793126310f60",
+        "Klobb_material_5": "ee3cc8f34fcf049dd1aefe6db86e289f745476e4d952a4006cfcfe9fd01f0156",
+        "Klobb_material_6": "0863a21bb6680c7d5c21be6ef046db98bbdfd033eb30f24555869fa03f33f518",
+        "Klobb_material_7": "3fe06edd0f36865d1d7b8f3fcac58c0eb8d04fcec17b6b95425fb69d08e90071",
+        "Knife_BladeHighlight": "53bbff1854211618e312ab74c51fbbb5dfe1e3442d00a8cf781826d06da8b826",
+        "Knife_BladeSilver": "cca41e31817cfa8cc5712dc84a655bb95747d06847c2f7dd9915855f6bc94374",
+        "Knife_GuardEdge": "5aaab9f9d99acd550b8ab340b5883b0ab224d0b618e05f17f17c1a2a627da678",
+        "Knife_GuardOliveGold": "9b90cea460cd1e1e6447ef2f9df9e3335babe2482f43ce7e16ca8dc71a304637",
+        "Knife_HandleDark": "68afecf21cb93b8d0a053488b3c7e0f46a75b0c86918847a3066b71789ba7f41",
+        "Knife_HandleRibs": "419982c292762e81ac746aa9c965ecc174ef8f72a6b275ebfef2c1e1d9f1ad91",
+        "moonraker_Dark": "0aa8f854a559ee5498485300697923c5220440baa28581577c7b48dfa4fa72b6",
+        "moonraker_FlashCore": "3a82e977770ace5245f11ab89b522e7bf53909ea45325df2ff4ba8a0c3be8561",
+        "moonraker_FlashEdge": "1ceec8e1a7d92c88ff249bc560d70941a7eb4fe0dd668990a5324643f4311055",
+        "moonraker_Grip": "34204134606544b09761aa8c5b0fceb3a1f42bf062a4a5e262b41429dc6534f9",
+        "moonraker_Light": "d3efc8ac3bf25a58f85cda5cdcc79d0fa482965a199b8994021434dd964d4321",
+        "moonraker_Silver": "5fe918dfcca3bd6f1042b9aecb517de47f3a5f0b046fca6386ecafb479a03320",
+        "Muzzle_Orange": "264fff222ef00732c408d1428d56da04481f691130839aa43abdf44f97571572",
+        "Muzzle_WhiteCore": "a94bf69ac7bf7d129fa32553cce0776398f136c271367961dab35a0398568a80",
+        "Muzzle_Yellow": "7b1f6e43778f9e21df947975cb8d0846f4dbdbf13b6bde02e2cdc7523b4b1e40",
+        "PP7_Bore": "d3f82aae235d82d2a301b5da85da473ffea5363cd56eb8b5f3b9c244ead886a2",
+        "PP7_Grip": "493e89ab7e671964a2c2e00b074d28b1a4228fca7d975644e48f3630049eecef",
+        "PP7_Slide": "1651a78df5f729202aec411dc980e276174ddf844d3617a4b4d83d7448dcb388",
+        "PP7_SlideEdge": "6f566b3a132b3a23ddb7859e731bfbe6af4eaace9534dcb4d10c9882cf1ebd3e",
+        "PP7_Suppressor": "d642147093777c21ca7eb7594f0fbc31e346ec3fc00d166f58e69f7363f96dc1",
+        "PP7_SuppressorEdge": "cfaacfa211d46ddc818bbae5e7d3174c3a83c0c617f34d92177fca2189ec3ff4",
+        "RCP90_material_0": "8dc9b7808c9aa090dd4fb601e47edacda968baa379f48e0c31258f8e88b4f57c",
+        "RCP90_material_1": "9a2e8045f7e8028a0c52a658a8531e52ff466cd7ae25abd66cc25ee2ed6216d4",
+        "RCP90_material_2": "68914ea7b9b7ea0bbeee1a247c505bf2a3a867eead2d6a395a141b1e457011bb",
+        "RCP90_material_3": "9a681a44a04e80a6f2eac644c30e3edb2404ebb002dd06b2f2aafefbd3a67769",
+        "RCP90_material_4": "a858927668c99d888017dad08731446d52b911838a2a02cfffe7cf0b6516b91a",
+        "rocket_Bore": "e548b9fab7fde34fa153d69288efdb911821bb8c480afd4b25fb0cc36b36dcfe",
+        "rocket_Dark": "02cc941c2537a60975ee9e5a0e9e4fb27151b368074671e6b5b0b20c9ffadb50",
+        "rocket_Edge": "35e542414326b4c38766919ac9d86fb361abcb5e6261bd8580b1f10adba83e4f",
+        "rocket_Smoke": "ce2957623d1de164e06e33f37e1ff8e17001d9c8cf5e5897dd09f23ee3b9694d",
+        "rocket_SmokeLight": "14e948f7d8a78c8da9ab3d179e59bca51f27ae7383653e2675a36b4cf285e611",
+        "rocket_Tube": "b793a648dd891f0a35c65f3a9f7a11f82346905ae9fa92b36613d71201badfa5",
+        "sniper_Dark": "c0be4dd733eb37fbc4c56da42f0da925bbad8cb41557cd4db7c663e11bf3e44f",
+        "sniper_FlashCore": "fe62eb2e31a568b2232f1ed2a3d0387def5c9881040690f4b098e4b429ab515f",
+        "sniper_FlashEdge": "dff7b0e6fab847c28fc24f4d48d02298a3494a6cb86799b5cc4cb2c5b781e6f2",
+        "sniper_Light": "4494c6188da37880b72ab1358c8e7f50852711def886150dacbaebf6306d1f68",
+        "sniper_Silver": "edc1b936c1b3727aa2b81db6064c671654180121c43f16b56a3c3a33643df07b",
+        "sniper_Wood": "511778af5daeef7a1785e67a1620f91b9e20a841df8ca095f8c5236cacd391cd"
+      },
+      "images": {
+        "116A52D5_c.bmp": "2410969766210d52e53d6066f3329ab82b1774f848e03a0c089535d82cb2be81",
+        "13FE5980_c.png": "5ce98f9119defb5a606fe6bcd93e55e77044fb8713db05093b794a1de46ab9f1",
+        "15B849C5_c.bmp": "4030dde9868df1392e0945b48efa473b6dbba2318232e666e82161a16cd45752",
+        "190CD304_c.bmp": "b7391afc53955a0800bea9bc4031059ee30d341c73f9e954decac5c62b1d88fd",
+        "2045302C_c.bmp": "7439e93ac7935b22f391c23673a63aa6ff91f93f486a963912971f4e2ce3e5f3",
+        "24F08FEC_c.png": "717ec8770e8d308b00b9250c1fddd00c4c98a3d1b7d66629871990507fa75e2e",
+        "257DB619_c.bmp": "95afff7ac3456e48c23541ce382b60c9718ebb6c8bda3cf5eeb7e7389330d3e9",
+        "2E8AC6D4_c.bmp": "524814155bbe1909c4aeeb330e7652cb46836001ff042a427aebbe67136b21fa",
+        "30D80AB7_c.png": "eb372d86202438e40da89afa92b239370a85835e44358dcda8bc62a856350dd1",
+        "380D7CA0_c.bmp": "0d4c1186051888518f251f9b34bb24c99f1622f380720b05be24a92ce2949fe6",
+        "3B79FDD2_c.png": "460eaf74985f72faa30eb218681806d9b2e0bf7e8fd696a8f196a1bec59396d6",
+        "409FDE60_c.png": "01b2d5dc5c8e7c9ced768d3f0d79e3b7c5506c26c6b11df178ec5e37cff651c3",
+        "4452A4BF_c.bmp": "a3b360caf5fdc3e33c22514b508639f6a26872d397b6e91e514b45a280320c96",
+        "48FF8A78_c.bmp": "b399ac9f6804ae6c56391b69acdb37967eddbd1e966625ba24cf074ad898af65",
+        "4957CD71_c.png": "78ab961403a3f13af45a9a29863ae95f516791ce1a140123b1878c002403a561",
+        "49914752_c.png": "83e452d7bc04641d50c91b4707b6b17d998d4ff23761c0c9e57f25cacb4b6e10",
+        "4D3B2EEE_c.png": "5ce98f9119defb5a606fe6bcd93e55e77044fb8713db05093b794a1de46ab9f1",
+        "53447286_c.bmp": "93f861ebfe027489e9f594c2d72d1a7d8676c7a866f29a0e85735e0221ca832e",
+        "59B55364_c.bmp": "d50b6ae801692537230a72b6771a11390ac5aa2d65f6861aa1e2c20ff98eece9",
+        "5D79F3BA_c.bmp": "21aab8d4107d492a5224c47fcdd493c922f43ff504494a4a826bb020f79bf5c6",
+        "5F60E625_c.bmp": "f3098d139e2afaa427d6463123098d10eade50a9e0ec4ad8f93a33240a968fbf",
+        "5FAF650D_c.png": "b224523827dd8a5e3d86a8bdf2098ae9066eaeba5870acb3631c8f28e00a4862",
+        "60944829_c.bmp": "df3df72efee35ffd2bcbd993531340ac918e9664e988f22de88ace1bfcd5b407",
+        "65322669_c.bmp": "e41cf24644e5f215171f4d1f06c27676b2b37797ab2510809ef733d87c3b94af",
+        "66A13DFF_c.png": "1358585820ea3b247a1386e9c3f7e4ee788fc00e214a0d7c158006b18a81601d",
+        "71AA0F1F_c.bmp": "70197c9263cdf25727f2216a177bc096e107f14164fd9476efd818ccfd7c97c1",
+        "771DA2A9_c.png": "4ecd43c1a812a795f874dabce08d94d5ff04f2ee734234f102f102f1ad8eab65",
+        "7B56703E_c.bmp": "0e3fdf4902071401b97031ca7a743823c3dc7293f54020b2437d649af3448315",
+        "7CB47817_c.png": "5be35a0e836d881ffc70b413d44803858d2ecc260c4b5a4057864c5ba0f8e581",
+        "7FEEDC90_c.png": "2914f226cb5f426466d19ffe077dc7f0d94f53e4fc58a746197be3b27630873c",
+        "9715CCB_c.png": "83e452d7bc04641d50c91b4707b6b17d998d4ff23761c0c9e57f25cacb4b6e10",
+        "AR33_Sight32": "fbf5436086f835e55c912fbf2a1f2d81cece74c11937176adb631a383e1c8fa1",
+        "B392EA2_c.bmp": "5035011852b5c875a051e594dce9d8a6ecbf5c49103f0834e71567afa1e06f33",
+        "BEAA2D8_c.bmp": "992a47b8accc0cf15a7790a3fe1060946c5e76c655fe1b662e1cf649e915abc5",
+        "boris-glasses-cutout.png": "634f62ed3291c990cfbdbab1a4766579bc61089c45cf7ca881e5e889a5c16553",
+        "BorisKeyboardKeys": "8f5bad257082d86c553402f1d9e1172eb2ac78fe57ece2984ea43b7aff78beb9",
+        "BorisSlapperSkinAtlas0": "29d1796e3665fea7f4338e7ef7e2938922cc4d2bd229be55f268fe4612ea83bb",
+        "BorisSlapperSkinAtlas1": "883619be11161cd9c72a33a224ea66e0fd976318605ba90063437253133c3b14"
+      },
+      "actions": {
+        "ARTICULATION": "eb7c9c5f693a4768b804a5ee5437ca22dd14a419bc395b869b900efd310d0d7a",
+        "BORIS_BAIR": "7408dfb8dd8fd6e3785946434aabc720cfa5d83dc8c612cbdbf8a5d81a2451aa",
+        "BORIS_CLAP": "ebbc7a92adecb11ba13d33456b3de6773be1220b1d4563f366b125ac0d1ecd4e",
+        "BORIS_DAIR": "e8bf25bfa24fbf4792cc72198748347c9ac6f5002848d81806df76720ea35a2a",
+        "BORIS_DASH": "344e91b4ae0d4bba453161cd97bd81ef17540e3c1d0124e1d7275c81c1fb8bfd",
+        "BORIS_DASH_ATTACK": "3182ac5685e07ac4b1316c40e1a2aea8fb2327cfd73f8439201614acd4e6abdc",
+        "BORIS_DSMASH": "1ff3b97126625e5eddc18bcf08d1e2e6eb097585543fb418d0bebf590c74b888",
+        "BORIS_DSP_AIR": "604e6dc81f16f3997c0bc98cf51b14d9d865f7a30b33828008c399268cfb0527",
+        "BORIS_DSP_GROUND": "604e6dc81f16f3997c0bc98cf51b14d9d865f7a30b33828008c399268cfb0527",
+        "BORIS_DTILT": "6b7a3dc077f866192b5b8ddbef68f96426898f503166df0c453ab25834190c2c",
+        "BORIS_ENTRY": "27b09d93eddce1200e912d9552f91fe335bf89931c8a2fbf37b206f40b0e9b4a",
+        "BORIS_FAIR": "3f9c19547cd817a81dbd18ec74c0b48339bd41aabf275b59b60b9cdd1e6c2cb8",
+        "BORIS_FSMASH": "6ef051d5643536e2a06afb76e2c57efa68cd61c9447c07600b458a968e52c54f",
+        "BORIS_FSMASH_HIGH": "f7287d347ca91fe84bec78f0373815414a8580d96c3ee04770429f8ac43777ba",
+        "BORIS_FSMASH_LOW": "8eaf54220115aad516b6285b823f83ac02fb954e03978ce92b4d954e8797db0e",
+        "BORIS_FTILT": "afa38f347251403faad83628c724a265b9c87efdc24d7b61b377ff0630d782fa",
+        "BORIS_FTILT_HIGH": "c5fb07df76d161e32b2dc507bf58addcab7d2214f1ae2735fd5374b11bfac9ac",
+        "BORIS_FTILT_LOW": "d9bbd364c21bc5fd76466e900be4fcbec55bc56190d890438a4b881c5e53ec39",
+        "BORIS_FTILT_MIDHIGH": "ca4238efa7145fbdb36b0f99f738f4fa76ed373419d0560785b6b62a253a4785",
+        "BORIS_FTILT_MIDLOW": "bc9d578e773ee794b43798cb5c7e0a07441421735189117e4d44e1bda0837871",
+        "BORIS_GETUP_BACK": "b9bfabb151af678cf053e20c907e0a765993fc20b87204a562c3166d9dc95885",
+        "BORIS_GETUP_FRONT": "6d3a162509a4d38fc01e58c3534ebe0008cd4d9740660144914533bb7699c24a",
+        "BORIS_GRAB": "8476d17be813861d5b78f9d734d5d0adcd00b16da6f8c628c284cba9f761188c",
+        "BORIS_GRAB_PULL": "5488154c85900fd48162c742227100898a0c9dc775b75b781ee95e6f6cada2ed",
+        "BORIS_GRAB_WAIT": "6d36b129534f66be8afe479fe980bb4c847480af5a8711732765f496d3ab386d",
+        "BORIS_JAB1": "5dc363f23b980755c3e82b9a964f923fd3ba9cac8c5b02be499944ab5afb9569",
+        "BORIS_JAB2": "e2a165dcce80d4fa105f1468909de0c1707da8add6f24ca8f02ecb3ed380719d",
+        "BORIS_JAB3": "ce3e90ac82f5149e377b1baa12b25086caaa2d0910465ffcc59bebb3951ed718",
+        "BORIS_JUMP": "3a6a2f79e610f3c42d9e99f506c60db327d44278a8b580839df60531733768f4",
+        "BORIS_KNIFE_AIR": "feb1fac1e1d553da54b44e5613e2e8f85239b03767570e733456e18b9c89c8ae",
+        "BORIS_KNIFE_GROUND": "feb1fac1e1d553da54b44e5613e2e8f85239b03767570e733456e18b9c89c8ae",
+        "BORIS_LANDING_BAIR": "e6f839681847416a8d516fd767e8840c7b6932b12da36e0a983cd18a81e87224",
+        "BORIS_LANDING_FAIR": "e6f839681847416a8d516fd767e8840c7b6932b12da36e0a983cd18a81e87224",
+        "BORIS_LEDGE_QUICK1": "4e63ccd33b6c5058f6d6eeebe33f9cbf80b46e8996f8e1f91e2adc6f4b61fd55",
+        "BORIS_LEDGE_QUICK2": "5da1559febe9ab127ef573c52818ddf34a62a186d803c85110ce8b6e8007c8b5",
+        "BORIS_LEDGE_SLOW1": "6ef4b77bf56672a2514c8a084da8ba79f02d0be50f69b3d1b8a4574240a64e79",
+        "BORIS_LEDGE_SLOW2": "09d31dec0982dce8fab055b5a0655ca31ecdae9f095b9dd9d97b7f990dbf5d05",
+        "BORIS_MELEE_LANDING": "06d74984ef5319fac902b0ceaeeffa25fa8d5a45652bd7222743b5a5314c5b85",
+        "BORIS_NAIR": "47c09742fe547fbcc667e043753b5f43d81311d54628fc39f77ac53ac6ed6828",
+        "BORIS_NSP_AIR": "b8abb3876fc0aa8060461be7410f1635bcb1aacf66eedef63f79e3c350b5e97e",
+        "BORIS_NSP_AIR_UPRIGHT_REFERENCE": "88a0bb3cf9816282431da6a8c5af7dd671ff1d4dc7992934c203fee0407c8dc3",
+        "BORIS_NSP_AR33_AIR": "c4c98ec9a61edf144b27eaeb8c02102173ef09d3fddd7d4ad0c40201e972880b",
+        "BORIS_NSP_AR33_GROUND": "c4c98ec9a61edf144b27eaeb8c02102173ef09d3fddd7d4ad0c40201e972880b",
+        "BORIS_NSP_GOLDEN_GUN_AIR": "6402a371ccec2ec221c52c98562bdfd6365c308847989cafab9c62fc5d265ae0",
+        "BORIS_NSP_GOLDEN_GUN_GROUND": "6402a371ccec2ec221c52c98562bdfd6365c308847989cafab9c62fc5d265ae0",
+        "BORIS_NSP_GROUND": "b8abb3876fc0aa8060461be7410f1635bcb1aacf66eedef63f79e3c350b5e97e",
+        "BORIS_NSP_GROUND_UPRIGHT_REFERENCE": "88a0bb3cf9816282431da6a8c5af7dd671ff1d4dc7992934c203fee0407c8dc3",
+        "BORIS_NSP_KF7_AIR": "dffd751b06df346733babf27ce455f085a465f2ef79efa6ab893b863d0f45582",
+        "BORIS_NSP_KF7_GROUND": "dffd751b06df346733babf27ce455f085a465f2ef79efa6ab893b863d0f45582",
+        "BORIS_NSP_KLOBB_AIR": "49d7b27efef8c68bf820968c32c708021c27472c5a0584eec85f6fab40c6af4b",
+        "BORIS_NSP_KLOBB_GROUND": "49d7b27efef8c68bf820968c32c708021c27472c5a0584eec85f6fab40c6af4b",
+        "BORIS_NSP_MOONRAKER_AIR": "9eb6c8ce22540673de4b465a5051eaefedc4836ee33883ef98ccfafdf2bc3aa0",
+        "BORIS_NSP_MOONRAKER_GROUND": "9eb6c8ce22540673de4b465a5051eaefedc4836ee33883ef98ccfafdf2bc3aa0",
+        "BORIS_NSP_PP7_AIR": "61c1bff3b4f04301a000deddab186f40fd0c262d2421e5ebbefd973528ba56ba",
+        "BORIS_NSP_PP7_GROUND": "61c1bff3b4f04301a000deddab186f40fd0c262d2421e5ebbefd973528ba56ba",
+        "BORIS_NSP_ROCKET_AIR": "3681bd272ea4ddc56f154c22af5bae013de75e7429a5e2c6e1ed5d82bf65c9d8",
+        "BORIS_NSP_ROCKET_GROUND": "3681bd272ea4ddc56f154c22af5bae013de75e7429a5e2c6e1ed5d82bf65c9d8",
+        "BORIS_NSP_SNIPER_AIR": "d4dee4d3b58e38c5ad0728331c2781b2cd65657956837b8309a05dc8a9de3907",
+        "BORIS_NSP_SNIPER_GROUND": "d4dee4d3b58e38c5ad0728331c2781b2cd65657956837b8309a05dc8a9de3907",
+        "BORIS_RAPID_END": "79260db4c7e6935f48205093feffef7933d926d89d2beb081c4c4242b6ef6f0e",
+        "BORIS_RAPID_LOOP": "0aaafbc7c354c36694fe4988c73d6b891705a2b1f26d8ddb24d9f4478618e6a9",
+        "BORIS_RAPID_START": "1220a10cb62d0971cc29175a8248e52fca7ec51c158fc4d01eca6f2392e62c91",
+        "BORIS_RUN": "1414003733507590a8de5811f4914a94e4f2eda0078b68f9c5aa053bcb281baf",
+        "BORIS_RUN_BRAKE": "21cc4b9a49a756489fc64e4195125e181cadc55460006739ee46848d300a5b29",
+        "BORIS_SELECTED": "61e41410aa90b5fd758729a9ca7ce4eba2c3a1b75e3cef18ee66a07e06139a57",
+        "BORIS_TAUNT": "74807bc9ae260e8420d88b500a8584884aff3e875446f65b7f17aacfd83b0f0a",
+        "BORIS_TAUNT_ORIGINAL": "69dc9305d24eb6b6b256ed1e61ac200b6975939023f83917f4c2ae17669604bf",
+        "BORIS_THROW_B": "b3d79e4f4e5c6837484f8a5a89f0a38652b60f63a9816228073832201b8ffd61",
+        "BORIS_THROW_F": "3b8701e25f8f1503d99af970f13e4f530bcce6076e6269f9e402806c1eb546ee",
+        "BORIS_TURN": "77b3014453045040e668b658e90d2f4b7dff391fd456ce597db4035271295cd7",
+        "BORIS_TURN_RUN": "1485c6dc61c17b4949bedc07de3438f85bcbc0f14d3c6f4f7849670bb6be41af",
+        "BORIS_UAIR": "fbee1ba3053230bb0e72fd574792c229b392ae0ad51c9f31932334362a827220",
+        "BORIS_USMASH": "bbdbc6dd2304aebfd3ee34fcf07b8b04eefb09188f82641ebc8230006e782427",
+        "BORIS_USP": "4cb9e7166a90f88ee770e62bcd2adcbd3b47b019396a4a2866faccfb5d6bed1b",
+        "BORIS_UTILT": "482c9d71c076e910a4de1bcd61c3f1f76fb5eee834be05c04069ab2616322538",
+        "BORIS_VICTORY_1": "b8a60d99d3b42fcd4cda527847bbb7ee69fa4400261b8339abad47080bac870c",
+        "BORIS_VICTORY_2": "91f076c603bc55cbfd500deb1c2f5fd4ef0e5208a884f468633e2c25ec3a5cc9",
+        "BORIS_VICTORY_3": "0a8242e739f8170eb99c97be8c38c4621b2d89585d79179cb184d2d0a154b2b0",
+        "BORIS_WALK": "6bf8171209ad7f59be1f6e830dd9dae60e901114ef7adfd9f836e368c769731e",
+        "USER_IDLE": "cd2df5a87d10da556e4c5f84fb4fb66650147dbc0fe48be6ba451ff4e7755834"
+      },
+      "rigs": {
+        "HumanoidRig": "1d1fee2d65af6000ae433743f849b17ed728f50676f05a24291ad04591910e4f"
+      }
+    },
+    "original_bindings": {
+      "IDLE": {
+        "action": "USER_IDLE",
+        "loop": true
+      },
+      "TAUNT": {
+        "action": "BORIS_TAUNT",
+        "loop": false
+      },
+      "WALK": {
+        "action": "BORIS_WALK",
+        "loop": true
+      },
+      "RUN": {
+        "action": "BORIS_RUN",
+        "loop": true
+      },
+      "DASH": {
+        "action": "BORIS_DASH",
+        "loop": false
+      },
+      "RUN_BRAKE": {
+        "action": "BORIS_RUN_BRAKE",
+        "loop": false
+      },
+      "TURN": {
+        "action": "BORIS_TURN",
+        "loop": false
+      },
+      "TURN_RUN": {
+        "action": "BORIS_TURN_RUN",
+        "loop": false
+      },
+      "JUMP_SQUAT": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 0,
+        "end": 13,
+        "duration_ticks": 4
+      },
+      "JUMP": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 35
+      },
+      "JUMP_BACK": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 40
+      },
+      "JUMP_AERIAL": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 50
+      },
+      "JUMP_AERIAL_BACK": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 35
+      },
+      "FALL": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 40,
+        "end": 56
+      },
+      "LANDING": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 75,
+        "end": 84,
+        "duration_ticks": 11
+      },
+      "NSP_GROUND": {
+        "action": "BORIS_NSP_GROUND",
+        "loop": false
+      },
+      "NSP_AIR": {
+        "action": "BORIS_NSP_AIR",
+        "loop": false
+      },
+      "DSP_GROUND": {
+        "action": "BORIS_DSP_GROUND",
+        "loop": false
+      },
+      "DSP_AIR": {
+        "action": "BORIS_DSP_AIR",
+        "loop": false
+      },
+      "USP_GROUND": {
+        "action": "BORIS_USP",
+        "loop": false
+      },
+      "USP_AIR": {
+        "action": "BORIS_USP",
+        "loop": false
+      },
+      "KNIFE_GROUND": {
+        "action": "BORIS_KNIFE_GROUND",
+        "loop": false
+      },
+      "KNIFE_AIR": {
+        "action": "BORIS_KNIFE_AIR",
+        "loop": false
+      },
+      "JAB1": {
+        "action": "BORIS_JAB1",
+        "loop": false
+      },
+      "JAB2": {
+        "action": "BORIS_JAB2",
+        "loop": false
+      },
+      "JAB3": {
+        "action": "BORIS_JAB3",
+        "loop": false
+      },
+      "RAPID_START": {
+        "action": "BORIS_RAPID_START",
+        "loop": false
+      },
+      "RAPID_LOOP": {
+        "action": "BORIS_RAPID_LOOP",
+        "loop": true
+      },
+      "RAPID_END": {
+        "action": "BORIS_RAPID_END",
+        "loop": false
+      },
+      "DASH_ATTACK": {
+        "action": "BORIS_DASH_ATTACK",
+        "loop": false
+      },
+      "FTILT_HIGH": {
+        "action": "BORIS_FTILT_HIGH",
+        "loop": false
+      },
+      "FTILT_MIDHIGH": {
+        "action": "BORIS_FTILT_MIDHIGH",
+        "loop": false
+      },
+      "FTILT": {
+        "action": "BORIS_FTILT",
+        "loop": false
+      },
+      "FTILT_MIDLOW": {
+        "action": "BORIS_FTILT_MIDLOW",
+        "loop": false
+      },
+      "FTILT_LOW": {
+        "action": "BORIS_FTILT_LOW",
+        "loop": false
+      },
+      "UTILT": {
+        "action": "BORIS_UTILT",
+        "loop": false
+      },
+      "DTILT": {
+        "action": "BORIS_DTILT",
+        "loop": false
+      },
+      "FSMASH_HIGH": {
+        "action": "BORIS_FSMASH_HIGH",
+        "loop": false
+      },
+      "FSMASH": {
+        "action": "BORIS_FSMASH",
+        "loop": false
+      },
+      "FSMASH_LOW": {
+        "action": "BORIS_FSMASH_LOW",
+        "loop": false
+      },
+      "USMASH": {
+        "action": "BORIS_USMASH",
+        "loop": false
+      },
+      "DSMASH": {
+        "action": "BORIS_DSMASH",
+        "loop": false
+      },
+      "NAIR": {
+        "action": "BORIS_NAIR",
+        "loop": false
+      },
+      "FAIR": {
+        "action": "BORIS_FAIR",
+        "loop": false
+      },
+      "BAIR": {
+        "action": "BORIS_BAIR",
+        "loop": false
+      },
+      "UAIR": {
+        "action": "BORIS_UAIR",
+        "loop": false
+      },
+      "DAIR": {
+        "action": "BORIS_DAIR",
+        "loop": false
+      },
+      "LANDING_FAIR": {
+        "action": "BORIS_LANDING_FAIR",
+        "loop": false
+      },
+      "LANDING_BAIR": {
+        "action": "BORIS_LANDING_BAIR",
+        "loop": false
+      },
+      "MELEE_LANDING": {
+        "action": "BORIS_MELEE_LANDING",
+        "loop": false
+      },
+      "GETUP_FRONT": {
+        "action": "BORIS_GETUP_FRONT",
+        "loop": false
+      },
+      "GETUP_BACK": {
+        "action": "BORIS_GETUP_BACK",
+        "loop": false
+      },
+      "LEDGE_QUICK1": {
+        "action": "BORIS_LEDGE_QUICK1",
+        "loop": false
+      },
+      "LEDGE_QUICK2": {
+        "action": "BORIS_LEDGE_QUICK2",
+        "loop": false
+      },
+      "LEDGE_SLOW1": {
+        "action": "BORIS_LEDGE_SLOW1",
+        "loop": false
+      },
+      "LEDGE_SLOW2": {
+        "action": "BORIS_LEDGE_SLOW2",
+        "loop": false
+      },
+      "NSP_KLOBB_GROUND": {
+        "action": "BORIS_NSP_KLOBB_GROUND",
+        "loop": false
+      },
+      "NSP_KLOBB_AIR": {
+        "action": "BORIS_NSP_KLOBB_AIR",
+        "loop": false
+      },
+      "NSP_PP7_GROUND": {
+        "action": "BORIS_NSP_PP7_GROUND",
+        "loop": false
+      },
+      "NSP_PP7_AIR": {
+        "action": "BORIS_NSP_PP7_AIR",
+        "loop": false
+      },
+      "NSP_AR33_GROUND": {
+        "action": "BORIS_NSP_AR33_GROUND",
+        "loop": false
+      },
+      "NSP_AR33_AIR": {
+        "action": "BORIS_NSP_AR33_AIR",
+        "loop": false
+      },
+      "NSP_KF7_GROUND": {
+        "action": "BORIS_NSP_KF7_GROUND",
+        "loop": false
+      },
+      "NSP_KF7_AIR": {
+        "action": "BORIS_NSP_KF7_AIR",
+        "loop": false
+      },
+      "NSP_SNIPER_GROUND": {
+        "action": "BORIS_NSP_SNIPER_GROUND",
+        "loop": false
+      },
+      "NSP_SNIPER_AIR": {
+        "action": "BORIS_NSP_SNIPER_AIR",
+        "loop": false
+      },
+      "NSP_MOONRAKER_GROUND": {
+        "action": "BORIS_NSP_MOONRAKER_GROUND",
+        "loop": false
+      },
+      "NSP_MOONRAKER_AIR": {
+        "action": "BORIS_NSP_MOONRAKER_AIR",
+        "loop": false
+      },
+      "NSP_ROCKET_GROUND": {
+        "action": "BORIS_NSP_ROCKET_GROUND",
+        "loop": false
+      },
+      "NSP_ROCKET_AIR": {
+        "action": "BORIS_NSP_ROCKET_AIR",
+        "loop": false
+      },
+      "NSP_GOLDEN_GUN_GROUND": {
+        "action": "BORIS_NSP_GOLDEN_GUN_GROUND",
+        "loop": false
+      },
+      "NSP_GOLDEN_GUN_AIR": {
+        "action": "BORIS_NSP_GOLDEN_GUN_AIR",
+        "loop": false
+      },
+      "GRAB": {
+        "action": "BORIS_GRAB",
+        "loop": false
+      },
+      "GRAB_PULL": {
+        "action": "BORIS_GRAB_PULL",
+        "loop": false
+      },
+      "THROW_F": {
+        "action": "BORIS_THROW_F",
+        "loop": false
+      },
+      "THROW_B": {
+        "action": "BORIS_THROW_B",
+        "loop": false
+      },
+      "ENTRY": {
+        "action": "BORIS_ENTRY",
+        "loop": false
+      },
+      "SELECTED": {
+        "action": "BORIS_SELECTED",
+        "loop": false
+      },
+      "VICTORY_1": {
+        "action": "BORIS_VICTORY_1",
+        "loop": false
+      },
+      "VICTORY_2": {
+        "action": "BORIS_VICTORY_2",
+        "loop": false
+      },
+      "VICTORY_3": {
+        "action": "BORIS_VICTORY_3",
+        "loop": false
+      },
+      "CLAP": {
+        "action": "BORIS_CLAP",
+        "loop": true
+      }
+    },
+    "selected_bindings": {
+      "IDLE": {
+        "action": "USER_IDLE",
+        "loop": true
+      },
+      "TAUNT": {
+        "action": "BORIS_TAUNT",
+        "loop": false
+      },
+      "WALK": {
+        "action": "BORIS_WALK",
+        "loop": true
+      },
+      "RUN": {
+        "action": "BORIS_RUN",
+        "loop": true
+      },
+      "DASH": {
+        "action": "BORIS_DASH",
+        "loop": false
+      },
+      "RUN_BRAKE": {
+        "action": "BORIS_RUN_BRAKE",
+        "loop": false
+      },
+      "TURN": {
+        "action": "BORIS_TURN",
+        "loop": false
+      },
+      "TURN_RUN": {
+        "action": "BORIS_TURN_RUN",
+        "loop": false
+      },
+      "JUMP_SQUAT": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 0,
+        "end": 13,
+        "duration_ticks": 4
+      },
+      "JUMP": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 35
+      },
+      "JUMP_BACK": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 40
+      },
+      "JUMP_AERIAL": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 50
+      },
+      "JUMP_AERIAL_BACK": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 14,
+        "end": 40,
+        "duration_ticks": 35
+      },
+      "FALL": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 40,
+        "end": 56
+      },
+      "LANDING": {
+        "action": "BORIS_JUMP",
+        "loop": false,
+        "start": 75,
+        "end": 84,
+        "duration_ticks": 11
+      },
+      "NSP_GROUND": {
+        "action": "BORIS_NSP_GROUND",
+        "loop": false
+      },
+      "NSP_AIR": {
+        "action": "BORIS_NSP_AIR",
+        "loop": false
+      },
+      "DSP_GROUND": {
+        "action": "BORIS_DSP_GROUND",
+        "loop": false
+      },
+      "DSP_AIR": {
+        "action": "BORIS_DSP_AIR",
+        "loop": false
+      },
+      "USP_GROUND": {
+        "action": "BORIS_USP",
+        "loop": false
+      },
+      "USP_AIR": {
+        "action": "BORIS_USP",
+        "loop": false
+      },
+      "KNIFE_GROUND": {
+        "action": "BORIS_KNIFE_GROUND",
+        "loop": false
+      },
+      "KNIFE_AIR": {
+        "action": "BORIS_KNIFE_AIR",
+        "loop": false
+      },
+      "JAB1": {
+        "action": "BORIS_JAB1_READY_RECOVERY_V1",
+        "loop": false
+      },
+      "JAB2": {
+        "action": "BORIS_JAB2_READY_RECOVERY_V1",
+        "loop": false
+      },
+      "JAB3": {
+        "action": "BORIS_JAB3",
+        "loop": false
+      },
+      "RAPID_START": {
+        "action": "BORIS_RAPID_START",
+        "loop": false
+      },
+      "RAPID_LOOP": {
+        "action": "BORIS_RAPID_LOOP",
+        "loop": true
+      },
+      "RAPID_END": {
+        "action": "BORIS_RAPID_END",
+        "loop": false
+      },
+      "DASH_ATTACK": {
+        "action": "BORIS_DASH_ATTACK",
+        "loop": false
+      },
+      "FTILT_HIGH": {
+        "action": "BORIS_FTILT_HIGH",
+        "loop": false
+      },
+      "FTILT_MIDHIGH": {
+        "action": "BORIS_FTILT_MIDHIGH",
+        "loop": false
+      },
+      "FTILT": {
+        "action": "BORIS_FTILT",
+        "loop": false
+      },
+      "FTILT_MIDLOW": {
+        "action": "BORIS_FTILT_MIDLOW",
+        "loop": false
+      },
+      "FTILT_LOW": {
+        "action": "BORIS_FTILT_LOW",
+        "loop": false
+      },
+      "UTILT": {
+        "action": "BORIS_UTILT",
+        "loop": false
+      },
+      "DTILT": {
+        "action": "BORIS_DTILT",
+        "loop": false
+      },
+      "FSMASH_HIGH": {
+        "action": "BORIS_FSMASH_HIGH",
+        "loop": false
+      },
+      "FSMASH": {
+        "action": "BORIS_FSMASH",
+        "loop": false
+      },
+      "FSMASH_LOW": {
+        "action": "BORIS_FSMASH_LOW",
+        "loop": false
+      },
+      "USMASH": {
+        "action": "BORIS_USMASH",
+        "loop": false
+      },
+      "DSMASH": {
+        "action": "BORIS_DSMASH",
+        "loop": false
+      },
+      "NAIR": {
+        "action": "BORIS_NAIR",
+        "loop": false
+      },
+      "FAIR": {
+        "action": "BORIS_FAIR",
+        "loop": false
+      },
+      "BAIR": {
+        "action": "BORIS_BAIR",
+        "loop": false
+      },
+      "UAIR": {
+        "action": "BORIS_UAIR",
+        "loop": false
+      },
+      "DAIR": {
+        "action": "BORIS_DAIR",
+        "loop": false
+      },
+      "LANDING_FAIR": {
+        "action": "BORIS_LANDING_FAIR",
+        "loop": false
+      },
+      "LANDING_BAIR": {
+        "action": "BORIS_LANDING_BAIR",
+        "loop": false
+      },
+      "MELEE_LANDING": {
+        "action": "BORIS_MELEE_LANDING",
+        "loop": false
+      },
+      "GETUP_FRONT": {
+        "action": "BORIS_GETUP_FRONT",
+        "loop": false
+      },
+      "GETUP_BACK": {
+        "action": "BORIS_GETUP_BACK",
+        "loop": false
+      },
+      "LEDGE_QUICK1": {
+        "action": "BORIS_LEDGE_QUICK1",
+        "loop": false
+      },
+      "LEDGE_QUICK2": {
+        "action": "BORIS_LEDGE_QUICK2",
+        "loop": false
+      },
+      "LEDGE_SLOW1": {
+        "action": "BORIS_LEDGE_SLOW1",
+        "loop": false
+      },
+      "LEDGE_SLOW2": {
+        "action": "BORIS_LEDGE_SLOW2",
+        "loop": false
+      },
+      "NSP_KLOBB_GROUND": {
+        "action": "BORIS_NSP_KLOBB_GROUND",
+        "loop": false
+      },
+      "NSP_KLOBB_AIR": {
+        "action": "BORIS_NSP_KLOBB_AIR",
+        "loop": false
+      },
+      "NSP_PP7_GROUND": {
+        "action": "BORIS_NSP_PP7_GROUND",
+        "loop": false
+      },
+      "NSP_PP7_AIR": {
+        "action": "BORIS_NSP_PP7_AIR",
+        "loop": false
+      },
+      "NSP_AR33_GROUND": {
+        "action": "BORIS_NSP_AR33_GROUND",
+        "loop": false
+      },
+      "NSP_AR33_AIR": {
+        "action": "BORIS_NSP_AR33_AIR",
+        "loop": false
+      },
+      "NSP_KF7_GROUND": {
+        "action": "BORIS_NSP_KF7_GROUND",
+        "loop": false
+      },
+      "NSP_KF7_AIR": {
+        "action": "BORIS_NSP_KF7_AIR",
+        "loop": false
+      },
+      "NSP_SNIPER_GROUND": {
+        "action": "BORIS_NSP_SNIPER_GROUND",
+        "loop": false
+      },
+      "NSP_SNIPER_AIR": {
+        "action": "BORIS_NSP_SNIPER_AIR",
+        "loop": false
+      },
+      "NSP_MOONRAKER_GROUND": {
+        "action": "BORIS_NSP_MOONRAKER_GROUND",
+        "loop": false
+      },
+      "NSP_MOONRAKER_AIR": {
+        "action": "BORIS_NSP_MOONRAKER_AIR",
+        "loop": false
+      },
+      "NSP_ROCKET_GROUND": {
+        "action": "BORIS_NSP_ROCKET_GROUND",
+        "loop": false
+      },
+      "NSP_ROCKET_AIR": {
+        "action": "BORIS_NSP_ROCKET_AIR",
+        "loop": false
+      },
+      "NSP_GOLDEN_GUN_GROUND": {
+        "action": "BORIS_NSP_GOLDEN_GUN_GROUND",
+        "loop": false
+      },
+      "NSP_GOLDEN_GUN_AIR": {
+        "action": "BORIS_NSP_GOLDEN_GUN_AIR",
+        "loop": false
+      },
+      "GRAB": {
+        "action": "BORIS_GRAB",
+        "loop": false
+      },
+      "GRAB_PULL": {
+        "action": "BORIS_GRAB_PULL",
+        "loop": false
+      },
+      "THROW_F": {
+        "action": "BORIS_THROW_F",
+        "loop": false
+      },
+      "THROW_B": {
+        "action": "BORIS_THROW_B",
+        "loop": false
+      },
+      "ENTRY": {
+        "action": "BORIS_ENTRY",
+        "loop": false
+      },
+      "SELECTED": {
+        "action": "BORIS_SELECTED",
+        "loop": false
+      },
+      "VICTORY_1": {
+        "action": "BORIS_VICTORY_1",
+        "loop": false
+      },
+      "VICTORY_2": {
+        "action": "BORIS_VICTORY_2",
+        "loop": false
+      },
+      "VICTORY_3": {
+        "action": "BORIS_VICTORY_3",
+        "loop": false
+      },
+      "CLAP": {
+        "action": "BORIS_CLAP",
+        "loop": true
+      }
+    },
+    "selected_binding_file_SHA256": "7e7353c2358657ed5b0d862f9d7872fad241ee113ec04ca48bff49d7b7988e66",
+    "selected82_packet_RAW": {
+      "IDLE": "690d6b766038e8d8fa6e4f4733c74f44a5b3ddca8f6d2f33f880557b6fad11e0",
+      "TAUNT": "ca17972de6476ffeb55cd95093138e06379efce7e04563c9af0914a2111e74c3",
+      "WALK": "a75a95bb3cdb649ac749979bf96e4b74ffe376be8c6ac3797f0474b6de8e6038",
+      "RUN": "8c0f88f9b928223e172a04a83f2e6a965af7ab4d33a1999226408892e16eff6d",
+      "DASH": "640e79cc08477eea3829a0bc46e170528363166351b477e8aabc816da3da4285",
+      "RUN_BRAKE": "af991f2262a70e01562099d83db8e86411dbbd79548dd8e65631e9983e3e4e28",
+      "TURN": "87eaf872ca2fc5d4c427093fe39e12fe3b2ad30ccbc4af181da13b75de23c2fa",
+      "TURN_RUN": "20ce37593209279f505e843c42d2fcb05e09752a30d37fd6cf62cb613d20e886",
+      "JUMP_SQUAT": "4ba7def42521144205164051ca3d8cd8cb820e7633167af3ec32804e866115d1",
+      "JUMP": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+      "JUMP_BACK": "a7f61eec3ab70dcd1cc98a2ce7203bdf0564609a826712fd7270c53baa699c63",
+      "JUMP_AERIAL": "ef3a5a30c5dada680352c7944eaf2c9a5efc6bf34b713d25cd42c54d7e8e24e0",
+      "JUMP_AERIAL_BACK": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+      "FALL": "8c2a2bceea955f08fedbc0fd0e9d1e8294674e99a32be7fe74bbdda890cbf538",
+      "LANDING": "a5d210da69422b5f32c63e48968944159a9660602d419c207cc8cfe94d11eea2",
+      "NSP_GROUND": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+      "NSP_AIR": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+      "DSP_GROUND": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+      "DSP_AIR": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+      "USP_GROUND": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+      "USP_AIR": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+      "KNIFE_GROUND": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+      "KNIFE_AIR": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+      "JAB1": "54f8a81f0fc029c1134ad05b5acfb435c44ef1f6639f5382bb83e2324d363030",
+      "JAB2": "b2297c25c5e41b90800ca7ad9b51b3f26af09be16009e8a3f8997279809216e6",
+      "JAB3": "75379f73f3f6464cc375d52b4699a4badf7308591603a1bc2658d7a5f767b2b8",
+      "RAPID_START": "fa5a42741dca8925b0979a93088fcf797242c7e6c42cd8bd2a0fc99623af1da2",
+      "RAPID_LOOP": "30b5d98fc3ec633ce7484a8f25bf195832ad5d21ff33a7cc56a4573468a80dad",
+      "RAPID_END": "2e98fa222f8479e02dc6d67ff98d5a5413b9a53490a422ee32f5a6162c0b204e",
+      "DASH_ATTACK": "76a96f0a1bf65cbb1bb71c721b352d9f02e6471d6ba8ee08d2b79735339ca859",
+      "FTILT_HIGH": "ad644eda65a191e61a2372f6d47536af009ef6c689cb0479a0dcfa7af622deb2",
+      "FTILT_MIDHIGH": "8d82ddd0daeebf5079aa97ff377f4ddd42dfb26f5266e066aeebef5b0875e5c6",
+      "FTILT": "dea4103ae5f89f8918466546e03a6d43ac7a72a662d68256d24013a207515856",
+      "FTILT_MIDLOW": "4ef1f4470059a73e192cdeca4d9b3d4a357ff7d430659d3bff755c6d4a1bfbd6",
+      "FTILT_LOW": "09467658d5161853f4ab7be14eb980f581b920795c4a2b21fec61c119d71108f",
+      "UTILT": "6b06d75dc70fd12f34ee9c3802ed572d2aa5f7b8fefc38fe4e37ea7cabe0891c",
+      "DTILT": "95ddc7381d7c207b7e12e1fdbc78cbbc52c7dc88f92770d64bbafe0bb1292173",
+      "FSMASH_HIGH": "80977b5ec1f7c6657ef48fb10a427ccd253793e4b66963039842d633593c270c",
+      "FSMASH": "60530f40781933e4e8eb8b68570634707bc927a666bf4408fcfce3d96bfcf56f",
+      "FSMASH_LOW": "215ddfecf9df315fc045fc3c8824d464018a38d2cebdb38695b888c8d05c22b2",
+      "USMASH": "5a88dce699fedaa5a33cb1376991c91e8a030e644ba4a6a0b702aba0f0219064",
+      "DSMASH": "2a2c678e23a3ce84316556a8d96b5cea57af45defe9b79b37ebac564234f52e1",
+      "NAIR": "8448f8027f1dd32f83d03ad6b8f3774040c9b32785137a3a5981a38c2fcd6fc0",
+      "FAIR": "5a688df67c67a94e28bb6c16ef76d1834d08487177df230a49b4959875fc5023",
+      "BAIR": "95d3282e812aae2e89d278f92b1c6c5e0f430198d8160edb42252ecc302fd86c",
+      "UAIR": "a6aeb5b86e404ae8eabfb99397d1f6c6289402913818ec8dd89cd11c297f27b6",
+      "DAIR": "17da4c297502e38cc816a6ead1d6ea7fb21ee2ca4a3ae244fe23ba4bedf5134d",
+      "LANDING_FAIR": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+      "LANDING_BAIR": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+      "MELEE_LANDING": "c63ed694993124797b17d642df7f185c775941d1da7f64742820538e16340e3a",
+      "GETUP_FRONT": "39ecbc08a5b426896969bda322d3c0a896ddda0d5e2f0a99c1ed123f3a391d69",
+      "GETUP_BACK": "0181e9a362b8218eecd83601fa66f352ffd5b9767db73a4e85e205f983cd28f3",
+      "LEDGE_QUICK1": "3d987f7f2d95cad99c51c8ed59d1ef67e8cb05e8fb17c5ecc88358bd523bde06",
+      "LEDGE_QUICK2": "f9066c22a6836a3b26302805c070c5ce85833fb2136f0d4b3b096eaad1f00606",
+      "LEDGE_SLOW1": "3eeea0ee4e6ee36dcc1ee8814aabc5e91daad07186eacd7422a8519921561c9a",
+      "LEDGE_SLOW2": "069a64256cb4f6b67dcb83810516bf8e2f546c6b53512d5e1e7cad6c5e81ea51",
+      "NSP_KLOBB_GROUND": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+      "NSP_KLOBB_AIR": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+      "NSP_PP7_GROUND": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+      "NSP_PP7_AIR": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+      "NSP_AR33_GROUND": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+      "NSP_AR33_AIR": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+      "NSP_KF7_GROUND": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+      "NSP_KF7_AIR": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+      "NSP_SNIPER_GROUND": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+      "NSP_SNIPER_AIR": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+      "NSP_MOONRAKER_GROUND": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+      "NSP_MOONRAKER_AIR": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+      "NSP_ROCKET_GROUND": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+      "NSP_ROCKET_AIR": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+      "NSP_GOLDEN_GUN_GROUND": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+      "NSP_GOLDEN_GUN_AIR": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+      "GRAB": "74c5e40354b5c98218600c36f54e5f8ed8808a2a9ad582341601b1144fc85758",
+      "GRAB_PULL": "89c14cc4bf65ec36c4fae64ebe2da46001520443cfb5394d60eceb0bddf2b1e7",
+      "THROW_F": "1c86a660c28d626a804cc23e8bf1e47baec364dde38e27e7017f0bb59a6dec65",
+      "THROW_B": "b1f5451a89f914af887983266d8bc0860ad7ce9247d6946884d8a3c1a97cd318",
+      "ENTRY": "d2510e5db4b957396889573128240719f26e348df09a0f66184d92c4ef0674e8",
+      "SELECTED": "9d4b667006f793a168472b23348fde934706a358b0e50133b90c5ac8e0387342",
+      "VICTORY_1": "3a1d3de1f45730ccce1188b3bbd2a654f4d69183217b01dce5f4f5e4983f42e7",
+      "VICTORY_2": "09fb1d61e3f79b1c309c507fd7d616d9999364b77bd061a47dffb71c71cb744e",
+      "VICTORY_3": "a768bde12fc5cb24061d9249737730c0c656b774f9b1e2e86d2a021834d78ec1",
+      "CLAP": "935c3c58b431dc896b35938903271c9b2347c2bce1066082a4c0dc984a2f4bcf"
+    },
+    "generated98": [
+      "main.bin",
+      "main_reqlist.txt",
+      "character.bin",
+      "animations/IDLE.bin",
+      "animations/TAUNT.bin",
+      "animations/WALK.bin",
+      "animations/RUN.bin",
+      "animations/DASH.bin",
+      "animations/RUN_BRAKE.bin",
+      "animations/TURN.bin",
+      "animations/TURN_RUN.bin",
+      "animations/JUMP_SQUAT.bin",
+      "animations/JUMP.bin",
+      "animations/JUMP_BACK.bin",
+      "animations/JUMP_AERIAL.bin",
+      "animations/JUMP_AERIAL_BACK.bin",
+      "animations/FALL.bin",
+      "animations/LANDING.bin",
+      "animations/NSP_GROUND.bin",
+      "animations/NSP_AIR.bin",
+      "animations/DSP_GROUND.bin",
+      "animations/DSP_AIR.bin",
+      "animations/USP_GROUND.bin",
+      "animations/USP_AIR.bin",
+      "animations/KNIFE_GROUND.bin",
+      "animations/KNIFE_AIR.bin",
+      "animations/JAB1.bin",
+      "animations/JAB2.bin",
+      "animations/JAB3.bin",
+      "animations/RAPID_START.bin",
+      "animations/RAPID_LOOP.bin",
+      "animations/RAPID_END.bin",
+      "animations/DASH_ATTACK.bin",
+      "animations/FTILT_HIGH.bin",
+      "animations/FTILT_MIDHIGH.bin",
+      "animations/FTILT.bin",
+      "animations/FTILT_MIDLOW.bin",
+      "animations/FTILT_LOW.bin",
+      "animations/UTILT.bin",
+      "animations/DTILT.bin",
+      "animations/FSMASH_HIGH.bin",
+      "animations/FSMASH.bin",
+      "animations/FSMASH_LOW.bin",
+      "animations/USMASH.bin",
+      "animations/DSMASH.bin",
+      "animations/NAIR.bin",
+      "animations/FAIR.bin",
+      "animations/BAIR.bin",
+      "animations/UAIR.bin",
+      "animations/DAIR.bin",
+      "animations/LANDING_FAIR.bin",
+      "animations/LANDING_BAIR.bin",
+      "animations/MELEE_LANDING.bin",
+      "animations/GETUP_FRONT.bin",
+      "animations/GETUP_BACK.bin",
+      "animations/LEDGE_QUICK1.bin",
+      "animations/LEDGE_QUICK2.bin",
+      "animations/LEDGE_SLOW1.bin",
+      "animations/LEDGE_SLOW2.bin",
+      "animations/NSP_KLOBB_GROUND.bin",
+      "animations/NSP_KLOBB_AIR.bin",
+      "animations/NSP_PP7_GROUND.bin",
+      "animations/NSP_PP7_AIR.bin",
+      "animations/NSP_AR33_GROUND.bin",
+      "animations/NSP_AR33_AIR.bin",
+      "animations/NSP_KF7_GROUND.bin",
+      "animations/NSP_KF7_AIR.bin",
+      "animations/NSP_SNIPER_GROUND.bin",
+      "animations/NSP_SNIPER_AIR.bin",
+      "animations/NSP_MOONRAKER_GROUND.bin",
+      "animations/NSP_MOONRAKER_AIR.bin",
+      "animations/NSP_ROCKET_GROUND.bin",
+      "animations/NSP_ROCKET_AIR.bin",
+      "animations/NSP_GOLDEN_GUN_GROUND.bin",
+      "animations/NSP_GOLDEN_GUN_AIR.bin",
+      "animations/GRAB.bin",
+      "animations/GRAB_PULL.bin",
+      "animations/THROW_F.bin",
+      "animations/THROW_B.bin",
+      "animations/ENTRY.bin",
+      "animations/SELECTED.bin",
+      "animations/VICTORY_1.bin",
+      "animations/VICTORY_2.bin",
+      "animations/VICTORY_3.bin",
+      "animations/CLAP.bin",
+      "nsp_data.asm",
+      "dsp_data.asm",
+      "usp_data.asm",
+      "knife_data.asm",
+      "locomotion_data.asm",
+      "weapons_data.asm",
+      "melee_data.asm",
+      "BorisLedgeData.asm",
+      "bullet.bin",
+      "bullet_reqlist.txt",
+      "taunt_data.asm",
+      "lifecycle_data.asm",
+      "sounds/i_am_invincible.aifc"
+    ],
+    "managed97": [
+      "main.bin",
+      "main_reqlist.txt",
+      "character.bin",
+      "animations/IDLE.bin",
+      "animations/TAUNT.bin",
+      "animations/WALK.bin",
+      "animations/RUN.bin",
+      "animations/DASH.bin",
+      "animations/RUN_BRAKE.bin",
+      "animations/TURN.bin",
+      "animations/TURN_RUN.bin",
+      "animations/JUMP_SQUAT.bin",
+      "animations/JUMP.bin",
+      "animations/JUMP_BACK.bin",
+      "animations/JUMP_AERIAL.bin",
+      "animations/JUMP_AERIAL_BACK.bin",
+      "animations/FALL.bin",
+      "animations/LANDING.bin",
+      "animations/NSP_GROUND.bin",
+      "animations/NSP_AIR.bin",
+      "animations/DSP_GROUND.bin",
+      "animations/DSP_AIR.bin",
+      "animations/USP_GROUND.bin",
+      "animations/USP_AIR.bin",
+      "animations/KNIFE_GROUND.bin",
+      "animations/KNIFE_AIR.bin",
+      "animations/JAB1.bin",
+      "animations/JAB2.bin",
+      "animations/JAB3.bin",
+      "animations/RAPID_START.bin",
+      "animations/RAPID_LOOP.bin",
+      "animations/RAPID_END.bin",
+      "animations/DASH_ATTACK.bin",
+      "animations/FTILT_HIGH.bin",
+      "animations/FTILT_MIDHIGH.bin",
+      "animations/FTILT.bin",
+      "animations/FTILT_MIDLOW.bin",
+      "animations/FTILT_LOW.bin",
+      "animations/UTILT.bin",
+      "animations/DTILT.bin",
+      "animations/FSMASH_HIGH.bin",
+      "animations/FSMASH.bin",
+      "animations/FSMASH_LOW.bin",
+      "animations/USMASH.bin",
+      "animations/DSMASH.bin",
+      "animations/NAIR.bin",
+      "animations/FAIR.bin",
+      "animations/BAIR.bin",
+      "animations/UAIR.bin",
+      "animations/DAIR.bin",
+      "animations/LANDING_FAIR.bin",
+      "animations/LANDING_BAIR.bin",
+      "animations/MELEE_LANDING.bin",
+      "animations/GETUP_FRONT.bin",
+      "animations/GETUP_BACK.bin",
+      "animations/LEDGE_QUICK1.bin",
+      "animations/LEDGE_QUICK2.bin",
+      "animations/LEDGE_SLOW1.bin",
+      "animations/LEDGE_SLOW2.bin",
+      "animations/NSP_KLOBB_GROUND.bin",
+      "animations/NSP_KLOBB_AIR.bin",
+      "animations/NSP_PP7_GROUND.bin",
+      "animations/NSP_PP7_AIR.bin",
+      "animations/NSP_AR33_GROUND.bin",
+      "animations/NSP_AR33_AIR.bin",
+      "animations/NSP_KF7_GROUND.bin",
+      "animations/NSP_KF7_AIR.bin",
+      "animations/NSP_SNIPER_GROUND.bin",
+      "animations/NSP_SNIPER_AIR.bin",
+      "animations/NSP_MOONRAKER_GROUND.bin",
+      "animations/NSP_MOONRAKER_AIR.bin",
+      "animations/NSP_ROCKET_GROUND.bin",
+      "animations/NSP_ROCKET_AIR.bin",
+      "animations/NSP_GOLDEN_GUN_GROUND.bin",
+      "animations/NSP_GOLDEN_GUN_AIR.bin",
+      "animations/GRAB.bin",
+      "animations/GRAB_PULL.bin",
+      "animations/THROW_F.bin",
+      "animations/THROW_B.bin",
+      "animations/ENTRY.bin",
+      "animations/SELECTED.bin",
+      "animations/VICTORY_1.bin",
+      "animations/VICTORY_2.bin",
+      "animations/VICTORY_3.bin",
+      "animations/CLAP.bin",
+      "nsp_data.asm",
+      "dsp_data.asm",
+      "usp_data.asm",
+      "knife_data.asm",
+      "locomotion_data.asm",
+      "weapons_data.asm",
+      "melee_data.asm",
+      "BorisLedgeData.asm",
+      "bullet.bin",
+      "bullet_reqlist.txt",
+      "taunt_data.asm",
+      "lifecycle_data.asm"
+    ],
+    "aliases": {
+      "JAB1": {
+        "original": "BORIS_JAB1",
+        "active": "BORIS_JAB1_READY_RECOVERY_V1"
+      },
+      "JAB2": {
+        "original": "BORIS_JAB2",
+        "active": "BORIS_JAB2_READY_RECOVERY_V1"
+      }
+    }
+  },
+  "payload129_RAW": {
+    "1p_icon.png": "503f58436c509328637737631377f42779e6c0737158f2b04af092fb3effd0e7",
+    "additions/falcon_runtime.yaml": "728f4c960ce2d8f425ce8aa17c2fea3862ddf263accf2dd23672274956db666d",
+    "animation_sources.json": "7e7353c2358657ed5b0d862f9d7872fad241ee113ec04ca48bff49d7b7988e66",
+    "animations/BAIR.bin": "95d3282e812aae2e89d278f92b1c6c5e0f430198d8160edb42252ecc302fd86c",
+    "animations/CLAP.bin": "935c3c58b431dc896b35938903271c9b2347c2bce1066082a4c0dc984a2f4bcf",
+    "animations/DAIR.bin": "17da4c297502e38cc816a6ead1d6ea7fb21ee2ca4a3ae244fe23ba4bedf5134d",
+    "animations/DASH.bin": "640e79cc08477eea3829a0bc46e170528363166351b477e8aabc816da3da4285",
+    "animations/DASH_ATTACK.bin": "76a96f0a1bf65cbb1bb71c721b352d9f02e6471d6ba8ee08d2b79735339ca859",
+    "animations/DSMASH.bin": "2a2c678e23a3ce84316556a8d96b5cea57af45defe9b79b37ebac564234f52e1",
+    "animations/DSP_AIR.bin": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+    "animations/DSP_GROUND.bin": "7fe26eb30c0a0477b498f612caa0f6c43ecc85eb8ff581ba73d6da23867f008e",
+    "animations/DTILT.bin": "95ddc7381d7c207b7e12e1fdbc78cbbc52c7dc88f92770d64bbafe0bb1292173",
+    "animations/ENTRY.bin": "d2510e5db4b957396889573128240719f26e348df09a0f66184d92c4ef0674e8",
+    "animations/FAIR.bin": "5a688df67c67a94e28bb6c16ef76d1834d08487177df230a49b4959875fc5023",
+    "animations/FALL.bin": "8c2a2bceea955f08fedbc0fd0e9d1e8294674e99a32be7fe74bbdda890cbf538",
+    "animations/FSMASH.bin": "60530f40781933e4e8eb8b68570634707bc927a666bf4408fcfce3d96bfcf56f",
+    "animations/FSMASH_HIGH.bin": "80977b5ec1f7c6657ef48fb10a427ccd253793e4b66963039842d633593c270c",
+    "animations/FSMASH_LOW.bin": "215ddfecf9df315fc045fc3c8824d464018a38d2cebdb38695b888c8d05c22b2",
+    "animations/FTILT.bin": "dea4103ae5f89f8918466546e03a6d43ac7a72a662d68256d24013a207515856",
+    "animations/FTILT_HIGH.bin": "ad644eda65a191e61a2372f6d47536af009ef6c689cb0479a0dcfa7af622deb2",
+    "animations/FTILT_LOW.bin": "09467658d5161853f4ab7be14eb980f581b920795c4a2b21fec61c119d71108f",
+    "animations/FTILT_MIDHIGH.bin": "8d82ddd0daeebf5079aa97ff377f4ddd42dfb26f5266e066aeebef5b0875e5c6",
+    "animations/FTILT_MIDLOW.bin": "4ef1f4470059a73e192cdeca4d9b3d4a357ff7d430659d3bff755c6d4a1bfbd6",
+    "animations/GETUP_BACK.bin": "0181e9a362b8218eecd83601fa66f352ffd5b9767db73a4e85e205f983cd28f3",
+    "animations/GETUP_FRONT.bin": "39ecbc08a5b426896969bda322d3c0a896ddda0d5e2f0a99c1ed123f3a391d69",
+    "animations/GRAB.bin": "74c5e40354b5c98218600c36f54e5f8ed8808a2a9ad582341601b1144fc85758",
+    "animations/GRAB_PULL.bin": "89c14cc4bf65ec36c4fae64ebe2da46001520443cfb5394d60eceb0bddf2b1e7",
+    "animations/IDLE.bin": "690d6b766038e8d8fa6e4f4733c74f44a5b3ddca8f6d2f33f880557b6fad11e0",
+    "animations/JAB1.bin": "54f8a81f0fc029c1134ad05b5acfb435c44ef1f6639f5382bb83e2324d363030",
+    "animations/JAB2.bin": "b2297c25c5e41b90800ca7ad9b51b3f26af09be16009e8a3f8997279809216e6",
+    "animations/JAB3.bin": "75379f73f3f6464cc375d52b4699a4badf7308591603a1bc2658d7a5f767b2b8",
+    "animations/JUMP.bin": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+    "animations/JUMP_AERIAL.bin": "ef3a5a30c5dada680352c7944eaf2c9a5efc6bf34b713d25cd42c54d7e8e24e0",
+    "animations/JUMP_AERIAL_BACK.bin": "a547cc1f9be0ba8f709244a58bee158d7e8d2cd0a51b60dfeb0cb94e187a367b",
+    "animations/JUMP_BACK.bin": "a7f61eec3ab70dcd1cc98a2ce7203bdf0564609a826712fd7270c53baa699c63",
+    "animations/JUMP_SQUAT.bin": "4ba7def42521144205164051ca3d8cd8cb820e7633167af3ec32804e866115d1",
+    "animations/KNIFE_AIR.bin": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+    "animations/KNIFE_GROUND.bin": "167f60b022f73e0cb0cd89a1cae1cafa3ff0af276808bd4bfd257506043904e5",
+    "animations/LANDING.bin": "a5d210da69422b5f32c63e48968944159a9660602d419c207cc8cfe94d11eea2",
+    "animations/LANDING_BAIR.bin": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+    "animations/LANDING_FAIR.bin": "c1d25471d2b5f884099cbe762edc9746fef8410b59975bfc20d5e9bdbd9d9302",
+    "animations/LEDGE_QUICK1.bin": "3d987f7f2d95cad99c51c8ed59d1ef67e8cb05e8fb17c5ecc88358bd523bde06",
+    "animations/LEDGE_QUICK2.bin": "f9066c22a6836a3b26302805c070c5ce85833fb2136f0d4b3b096eaad1f00606",
+    "animations/LEDGE_SLOW1.bin": "3eeea0ee4e6ee36dcc1ee8814aabc5e91daad07186eacd7422a8519921561c9a",
+    "animations/LEDGE_SLOW2.bin": "069a64256cb4f6b67dcb83810516bf8e2f546c6b53512d5e1e7cad6c5e81ea51",
+    "animations/MELEE_LANDING.bin": "c63ed694993124797b17d642df7f185c775941d1da7f64742820538e16340e3a",
+    "animations/NAIR.bin": "8448f8027f1dd32f83d03ad6b8f3774040c9b32785137a3a5981a38c2fcd6fc0",
+    "animations/NSP_AIR.bin": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+    "animations/NSP_AR33_AIR.bin": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+    "animations/NSP_AR33_GROUND.bin": "b336fd8853509626c852f312bdc4e99e4f9d0a9ec5844948e778cb7d88fd6adc",
+    "animations/NSP_GOLDEN_GUN_AIR.bin": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+    "animations/NSP_GOLDEN_GUN_GROUND.bin": "f75eefb4c8c7b0c38159547dc56d471e3b409d7422729c9f2fecba072a89c4ba",
+    "animations/NSP_GROUND.bin": "eb2c4c38e161e5adcd0fad6a90dcff33f9e1b40b5b02bc58821875d10e6f2081",
+    "animations/NSP_KF7_AIR.bin": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+    "animations/NSP_KF7_GROUND.bin": "e35c1a84194f7e758455a658da3d038bdc3f4de4999169334b0cf63ad927a67c",
+    "animations/NSP_KLOBB_AIR.bin": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+    "animations/NSP_KLOBB_GROUND.bin": "6775a62ef4cc4f5124c04d5a0fff6b0f95c60c905f160dd91ed01e03af4a7b39",
+    "animations/NSP_MOONRAKER_AIR.bin": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+    "animations/NSP_MOONRAKER_GROUND.bin": "cc20e535d9963c55299d9cd599b2eb845c5ac20819931fc5cc5e2700bde7845b",
+    "animations/NSP_PP7_AIR.bin": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+    "animations/NSP_PP7_GROUND.bin": "4f1c69a49e665bbb8da7ba10d4fbb838553489ff4e5200ec40d74501a3787b78",
+    "animations/NSP_ROCKET_AIR.bin": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+    "animations/NSP_ROCKET_GROUND.bin": "14f6a84c765a3855ebd91dc9f520301a8eb62ade99bc7b773e3fd4342eb65cc3",
+    "animations/NSP_SNIPER_AIR.bin": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+    "animations/NSP_SNIPER_GROUND.bin": "e9bf2cd0412e1b954d8a5840cfa041dd0b4c3f5b60ef95af73d0c42134de3e6d",
+    "animations/RAPID_END.bin": "2e98fa222f8479e02dc6d67ff98d5a5413b9a53490a422ee32f5a6162c0b204e",
+    "animations/RAPID_LOOP.bin": "30b5d98fc3ec633ce7484a8f25bf195832ad5d21ff33a7cc56a4573468a80dad",
+    "animations/RAPID_START.bin": "fa5a42741dca8925b0979a93088fcf797242c7e6c42cd8bd2a0fc99623af1da2",
+    "animations/RUN.bin": "8c0f88f9b928223e172a04a83f2e6a965af7ab4d33a1999226408892e16eff6d",
+    "animations/RUN_BRAKE.bin": "af991f2262a70e01562099d83db8e86411dbbd79548dd8e65631e9983e3e4e28",
+    "animations/SELECTED.bin": "9d4b667006f793a168472b23348fde934706a358b0e50133b90c5ac8e0387342",
+    "animations/TAUNT.bin": "ca17972de6476ffeb55cd95093138e06379efce7e04563c9af0914a2111e74c3",
+    "animations/THROW_B.bin": "b1f5451a89f914af887983266d8bc0860ad7ce9247d6946884d8a3c1a97cd318",
+    "animations/THROW_F.bin": "1c86a660c28d626a804cc23e8bf1e47baec364dde38e27e7017f0bb59a6dec65",
+    "animations/TURN.bin": "87eaf872ca2fc5d4c427093fe39e12fe3b2ad30ccbc4af181da13b75de23c2fa",
+    "animations/TURN_RUN.bin": "20ce37593209279f505e843c42d2fcb05e09752a30d37fd6cf62cb613d20e886",
+    "animations/UAIR.bin": "a6aeb5b86e404ae8eabfb99397d1f6c6289402913818ec8dd89cd11c297f27b6",
+    "animations/USMASH.bin": "5a88dce699fedaa5a33cb1376991c91e8a030e644ba4a6a0b702aba0f0219064",
+    "animations/USP_AIR.bin": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+    "animations/USP_GROUND.bin": "8ce0fd970b1641ea9d90958e6a239513e76687561f9342178aecf48885ce1996",
+    "animations/UTILT.bin": "6b06d75dc70fd12f34ee9c3802ed572d2aa5f7b8fefc38fe4e37ea7cabe0891c",
+    "animations/VICTORY_1.bin": "3a1d3de1f45730ccce1188b3bbd2a654f4d69183217b01dce5f4f5e4983f42e7",
+    "animations/VICTORY_2.bin": "09fb1d61e3f79b1c309c507fd7d616d9999364b77bd061a47dffb71c71cb744e",
+    "animations/VICTORY_3.bin": "a768bde12fc5cb24061d9249737730c0c656b774f9b1e2e86d2a021834d78ec1",
+    "animations/WALK.bin": "a75a95bb3cdb649ac749979bf96e4b74ffe376be8c6ac3797f0474b6de8e6038",
+    "boris.blend": "8fa6c9ae3d5b796d58dc2fcfa9b44afe67cfa1449fce2824db7abd444b1d670a",
+    "BorisDSP.asm": "6b048c547db79e5ee3f5be6da749e1d9ec4cf0a5ee8811f564b2ff5d8f1edaab",
+    "BorisLedgeData.asm": "c1d800e3b6fe89404a3d92ddf46eb9d13673ea7bfadd50fbc99c2ab22dea0699",
+    "BorisLifecycle.asm": "79738d6ece921ff308dc8818b49ac77855bf6b8b949ac696029e6ea4c34bc7c7",
+    "BorisLocomotion.asm": "2e3726a24a2923c287b46bdce63f2048c17711eeef2eef01bb98110b6a111da2",
+    "BorisMelee.asm": "b6e774523236815240d5aae99f0d98599ad29602768c1d9c0aa975a19ef84028",
+    "BorisNSP.asm": "43734be1964139668a9d263fa1a8196abc0ce8a38c00c694a34af44847e6add1",
+    "BorisProjectiles.asm": "788a6b5d1919092e2fa43a46835472d9f9b37c950f9167d2a0785d5b49131b1a",
+    "BorisTaunt.asm": "5a5e9816e5716c238e7a8881a42147ed78a5ab1bdb1a6e297a4a1d537b481df7",
+    "BorisUSP.asm": "d9192b08f44a70c3836b3a903492da37169cc7487bca10bcc5e9d3af7c9fe052",
+    "BorisWeaponVisuals.asm": "f59e50790af118e80cb0275976f10c6e6e49315b20d64b719a54dbd8d3053c26",
+    "boss_icon.png": "503f58436c509328637737631377f42779e6c0737158f2b04af092fb3effd0e7",
+    "bullet.bin": "7f9f3642f6b4ca0963cd818f98c008a93f005c586fa0689a47caad428830d6a1",
+    "bullet_reqlist.txt": "f5dece05f252637219b36dab1963695749a7a5eb50949e9cc6a6cf1faf4b1592",
+    "character.bin": "208041c9b5820ed0a347f0d8c0c51500e74c74d691112979d32aff8cdc0494a7",
+    "character_reqlist.txt": "d1f3444e978fd732b057e0a28d7a18620c6f2fc0faaaf7ebb70d73127960ea4e",
+    "config.yaml": "32176699b7f49794ed3146a1d0691788ebb20e7ff1c756b6b5773cbbd396a573",
+    "dpad.png": "dbb1729a3a16a654da66f559ec6ba69bb70b491f1020e69d320d63e5ed17aad0",
+    "dsp_data.asm": "2165dd809836cad8aabb7158ab7ecc330f80713b6df573409be103bc3116d527",
+    "falcon_runtime.asm": "e2ca1b989e65f30fb94fac4aba472ef2ceca9d5a016efcc06ef5485058295582",
+    "KICK_PROPOSALS.md": "84470189000c31d191f2a1f16a40d52f525dd4614aa221a4693dabe21661e450",
+    "knife_data.asm": "e9f7002b777bff848b6803a382d7162849129f560ed58bdd10fda962b81c98be",
+    "lifecycle_data.asm": "ee67bebcebfc82a510f21eda1933a43d6ac86169850725028a9b3645fd368528",
+    "locomotion_data.asm": "45f37cb37b5bc7db6c744318259f7acbb585575a0c8a63fd942d4933091ff7dd",
+    "main.asm": "2eec05d970516a050d465470f66f6ba99e4d97b7031e19e511159de75d8839a0",
+    "main.bin": "49f3873012ee2dec0369d6a5056b74e444475c18c76d5f651641b322f37fd077",
+    "main_reqlist.txt": "9a950be36fff6f87182d35ae4ab263ff885cd500520fc71286959d8379bc76b1",
+    "melee.json": "2019ed6b366afa70715649bbd7034a9e2932ab979f24e18dc2bac0a908d1fc9d",
+    "melee_data.asm": "14c0450c9b3f399ab80865144306f77b15ab147239ffa4f3222e5a2f4347131e",
+    "nameplate.png": "4c148694fa943304f4fdb246290af99ae4dfd6724b661a35d6485a8e444beb91",
+    "nameplate_boss.png": "0be3ac75fe142045db595e19ec69c78a22ffc9578125ee3d30dc2f7b82491f5c",
+    "nameplate_singleplayer.png": "0be3ac75fe142045db595e19ec69c78a22ffc9578125ee3d30dc2f7b82491f5c",
+    "nsp_data.asm": "4af4505e2d8b35e3e2724209286697865422a1fa1fbd7616d28982fcb94259d6",
+    "portrait.png": "e8ec47ec43b64152b700c9f0760d5cde2472d022e44c2bcac7723ee30104fc32",
+    "portrait_flash.png": "71590c141c8a6b4b0c96e699723aa6a38e5dbb0d1f5377f930a37a1a7392d09f",
+    "profile.json": "1ab900b6d35774f0093397f865258220f903fddede22909da2ad7e89d2a690af",
+    "README.md": "12994270953ad549a975113a596c3b5901096ada6c4437aa386c1474ce5fda44",
+    "sounds/i_am_invincible.wav": "5801e45c97844ec6d57b9209a6da0f33eb3d575b4ba8b3fc548d3f0957988a00",
+    "stock_icon.png": "dbb1729a3a16a654da66f559ec6ba69bb70b491f1020e69d320d63e5ed17aad0",
+    "taunt_data.asm": "208731739902df6479a27cacdb4b5597af880fe16de38be25c1147b0d5d4391c",
+    "up_special.json": "c7a1c041f15f4d08972efe53a279f0970425f9e874bd822996723cdcac6d431a",
+    "usp_data.asm": "54026371dad5207140cc9816c438126f0fc102e210e370b2744d6ea84fe2c263",
+    "weapons.json": "31e27c61f84e5b06988d5146344f499ed8c23e0bbda03806261fa35a6631af07",
+    "weapons_data.asm": "24b59020beb85aa6333eed88baf4e2d063cbd6d14242c1d244dea34b01cea9a4"
+  },
+  "helper_RAW": {
+    "scripts/humanoid/profile.py": "817444d2d4109a6ae738863d759eaf068aa07c81e240638650084bb48b0e90af",
+    "scripts/boris/export_owned130.py": "e21ed6ddbc0c045bff07c796b80b9cf60e0c0afd80ed7df5eabc0d69041e3fc1",
+    "scripts/boris/projectile.py": "52f03a9b75b54ee61570a005be1484846182b45fac747a5ad9fb60eefc568eba",
+    "scripts/humanoid/export_package.py": "55312d0694a2b10b72ee539ead4d880c5774d55a3609c2ee09243c6a679a6f3a",
+    "scripts/boris/melee.py": "365020122051bfc31cc23ce8d00700159ad0473089110cc682cea05b5d19dc04",
+    "scripts/boris/source_snapshot.py": "b52f1f060cb8fdf7df63d1eb3a34929a8ed6b46950f997cb3cf55b83743aad97",
+    "scripts/boris/lifecycle.py": "cafd27e97ee2a7be66d70b30c3aded5a94d4e2985a94936a380cd1e103820e18",
+    "scripts/humanoid/knife_throw.py": "384f469354ac236bbf4e6ed09e01dd87a8c8169ffcdb44c183305119203bc868",
+    "scripts/boris/create_melee_actions.py": "e2c5bd63f3c6d388ca770fbe6d7e2c8a150a11208a68fbb8660003f102c46fc2",
+    "scripts/humanoid/bindings.py": "01bc8cc1716920af0de949960fc1bec70c56683165993677c2777d549892b7b4",
+    "scripts/humanoid/textures.py": "429ce06cf7f777176e8de5c38ef9b080926e881cf5b735d96019f306323e75d1",
+    "scripts/boris/public_owned130.py": "c0d51f0169a592b213a0a32227761779f8e6b8b780509d322a9c2b90dddb5db5",
+    "scripts/humanoid_pipeline.py": "b6905cfc23013873a1e38969311209ead877ac4ac2619b86433d5443f968c4e4",
+    "scripts/humanoid/animation.py": "626ba50f6b9e4b66ceffd600f3ba919a7b940e6b27f25ce602e0fa8e207d76e2",
+    "scripts/humanoid/model.py": "2eb8b8eececaf6208e058aa883934f1e671f7aa206f01cf4fb5304c80512dbb2",
+    "scripts/humanoid/locomotion.py": "9184c3409a40d1a5121ca34e4d3dad58a34e43937a1a503e29521e8fa08261d4",
+    "scripts/boris/weapons.py": "1e02d73b1c6b5fc26edf2bcb6a11321604d048baae25363c7522e8d2e6a9b6a3",
+    "smashremix_extra/audio/vadpcm.py": "e47597b094f37636184682363cd24b501cd7b0bcfb79e373f10f484271f7f57e",
+    "tests/blender_boris_polish.py": "5f4aae8d039d8ea0fc0053314acf5b1066d20a79a50bdbe06af493d44dd515ff",
+    "scripts/boris/ledge_motion.py": "8f38d3a8c1797999365cb6c9e5e9bab738be78dce363cde48ad1fbe6c23cb717",
+    "scripts/humanoid/rig.py": "8b1c2ee451e81efd15a40927381c357915d6ebb4580bb5a9ca5fb6865b43db97",
+    "SSB.py": "8c540bc1d4e19571b6a67e6f34780a7ce5ea9ff6d3d6b7b1fb4f72403d4f6ea8",
+    "tests/blender_boris_melee.py": "1e560a9047d59f6843d97a73f62b85bf70d2445fdd69a9f3e53c6f68834e706b",
+    "scripts/boris/blender_owned130.py": "cabe036ceca658cde82c35cb1a2c015fe228d31fe0a312344597c0c8988c0975",
+    "scripts/humanoid/export_model.py": "0111b9fbd04153cbde8effa0a99e940e0a34453f27506fb701a7a008ec1b0a65",
+    "scripts/humanoid/export_animation.py": "c9a307db96b7d0dce9dd45bad73915ea18d6e209b7e789c06840eb2fa5c28248",
+    "scripts/boris/firing.py": "50c18bfd5cb441762c3cae7d8d5c285f45f4ba4566a3fd0adc8dffb6c2d1bd2e",
+    "scripts/humanoid/scene.py": "4481a51f6d323e8a34eed488c39074cfcc352ddbfd6fdddeda2a16dc01710d83",
+    "scripts/boris/taunt.py": "dfb728a5bf4c3b968f20c6a59d73a823362ab0ee4c99ca7b873c504c34c8a084",
+    "scripts/humanoid/neutral_special.py": "5d8e03967e52cea587d4a69753bb02de59c6af941d72953ff1a7747d9144e214",
+    "scripts/boris/up_special.py": "ef465a07e6dd6428eff486d01b53b8c36020b0c2caf12d8113e6c86c448bd4e5"
+  },
+  "donor_RAW": {
+    "main.bin": "59a4607237fd92c3595f1a8aa26d552310283d71564e35a1f7c2e36e703fb808",
+    "character.bin": "d149e641e5efdac39e350a7359a486f6be7fafafe6e1e6651105b1be5c0d6e92",
+    "BorisLedgeData.asm": "c1d800e3b6fe89404a3d92ddf46eb9d13673ea7bfadd50fbc99c2ab22dea0699",
+    "ledge-report.json": "e13b7421372230570d0ceeae6517915fb7ab0eb106164e6a59bd6b32cf5efac8"
+  },
+  "derived_AIFC_RAW": "381dfbaa8e29639bbb760cd5d9393444760e29fb21e61ea3d3b34334f83d8a3f",
+  "qualification": {
+    "root_review": "8e6f1c763fcaf4a032b95781a49e72ed742109c82a12e5e52793241dbbb58aa6",
+    "normal": "d39230c2fba50ba7b81a0b642e10d3961cd4f7343d0d8d8be1e43d24147b9c82",
+    "rate_reference": "bf32d9ced070c5f250d7ba96b1b05a2d9b57c3f9a7b16388bdf39b441be0019e",
+    "rate_candidate": "7a4e0858733266292f439a18d80a02489de6f0da398d684ffb0d7a125da79ac6",
+    "late_reference": "9010d7d49fc17d2231da0ee8cc316c7d00cdb21ad5a16e67f3443c33fed3a50d",
+    "late_candidate": "01bef2da96ee5983aa5c1b1ed4c47f83ebc9b4aacb52fbd5308565401333033d"
+  },
+  "validation_scope": {
+    "active": 33,
+    "historical_melee": 35,
+    "old_recorded": 80,
+    "total": 82,
+    "original_assertions": 37,
+    "full_RNA_identity": false,
+    "GPU_or_manual": false
+  }
+}
