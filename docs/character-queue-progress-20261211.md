@@ -262,3 +262,21 @@ negative stays failed; separately named exact-witness V2 preparation is allowed
 with strict old95 records, active65, fresh185 reopen, native101/5850 and83 export
 gates. No candidate96 media/native/compile/public credit exists yet. Canonical
 Blitz remainsGround93/122; R5 excludes airborne94–96 and Borisruntime131.
+
+Gengar reverse source-mesh views pass: world-Z201.3s/world-X~74s,60plates/view,
+48nominal+12untimed boundaries. Root personally viewed completepairedboards;
+8554f340 records coherentcompletebody/heldglide, nativeevent892 facingflip and
+manualcadence boundary. See docs/gengar-native-ground-movement-20261211.md.
+
+Zangief V1 fails167.9s before rawB/GC on observer parentgrammar. Actualprimary
+ftMainSetStatus and compiled800E7808..7840 intentionally detach TransN's common
+child and reinsert TransN asTopN sibling. NarrowV2 changes onlyexpectedlivegrammar
+withallnodes/owners/parents/optional29 retained; primary/nativecertificateae14a869
+and38hostcontrols pass. Root reviewedactualdiff andqueuedV2 at11:25:24UTC,
+helper12752/ready3fd17072. Originalnegative/no-destroycredit retained.
+
+Blitz namedV2 exact392 source successor isqueuedbehind at11:26:04UTC/helper15248,
+ready e3c1c0cf/host04f8f136. Completepublishedprefix metadata link now also binds
+amplitude/back/period;17refusals/actualparentpreflight passacc32f26. OriginalV1
+rawguard staysfailed. Strictold95 records/native5850/active65/reopen185/fresh83
+remain; newsource96/media/public credit awaitsactualterminalresult.
