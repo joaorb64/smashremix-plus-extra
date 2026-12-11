@@ -540,3 +540,11 @@ Map epilogue, DF130 is inside motion-event switch with adjusted stack. Named V4
 now observes actual ftMainPlayAnim E07D4 / ftMainPlayAnimEventsAll E0830 instead;
 all return/ABI and native lifecycle predicates remain. Proof f82b1110,
 ready39952b44, helper15756 running. No game-source change or new hardware credit.
+
+15:39 UTC: Bom surface V4 PASS233.2s,685/685 callbacks closed,140 native GC.
+Actual floor impact at68/fuse119,18 blast callbacks/3 attack updates, native
+retirement+8, exact item/process/actor12-AObj/FP cleanup; all8 outer protections.
+See docs/bomberman-armed-surface-native-20261211.md; no native draw/GPU credit.
+Rodman scoped23 original75 build now owns lease (Root-ready62d6e3e2). Next waiter
+SubZero105 typed default-DL/matrix V3, helper7420/readyb54a6a59; no code/ROM edit
+or arbitrary model-range fallback. Both workers active, later phases unearned.
