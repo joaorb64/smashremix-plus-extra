@@ -38,3 +38,23 @@ Next: capture the rich state on every callback return, run fresh same-code
 smoke, then normal/both-facing, speed-change and late-input controls. Ordinary
 public export/build/preview integration and protected installation remain held.
 No GPU, complete scene, hardware or manual gameplay acceptance is claimed.
+
+## Complete smoke closed; both-facing matrix running
+
+Fresh V5 smoke `4a4a7eef058d8e5574ee12da2546eea63e40f6f3a1542da1e644650169f81dad`
+passes with58 native updates,239 completed callbacks, the actual Jab1 callsite,
+all25 finite-END/apply pairs and all58 contour intervals. Every callback before/
+after and callsite-before now records actual finite TopN. Cleanup returns225
+owned animation objects once, active269 to44, with exact fighter-pool roundtrip.
+All source/capture/code protections pass; helper exits0 after191.1 seconds.
+
+The correction uses the original observer entry/close code objects in isolated
+namespaces with the rich state factory. Host controls `3cb225a6` exercise all
+three producer paths with distinctive nonzero values and retain both body and
+TopN nonfinite refusals. Shared observer globals, game code and packets remain
+unchanged; the V3/V4 failed reports are preserved.
+
+The same frozen V5 code is running six single/double/full-chain cases across
+both facings under the existing lease. Rate-change references and candidates,
+paired late/Wait/rapid controls, public export/build parity and installation
+remain unearned. The delivered full29 R4 remains unchanged.
