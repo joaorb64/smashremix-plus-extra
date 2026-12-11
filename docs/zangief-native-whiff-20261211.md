@@ -18,6 +18,10 @@ unique actor AObjs from269 to44 and restores the fighter pool exactly. The eight
 source, code, primary, ROM and InputDelay protections pass. Canonical source and
 the delivered R5 ROM were not changed.
 
+Joint29 genuinely appears in11 transient common-Catch callback states and is
+absent from the completed E4 whiff updates. Those native flag-dependent changes
+remain checked; a blanket NULL requirement would misdescribe the actual case.
+
 Two earlier failed fixtures remain preserved. V1 expected the temporary TransN
 construction tree after native SetStatus had deliberately made TransN a sibling.
 V2 then reached39 entry updates, but blocked in a controller-device queue because
@@ -35,6 +39,8 @@ natural OS-thread/scheduler startup, native GPU output or manual gameplay.
 [Outer qualification](../artifacts/zangief-native-whiff-20261211-v1/candidate-plus1-v3/native-sc-Zangief-whiff.json)
 (`4308233d…`) · [complete whiff/lifetime receipt](../artifacts/zangief-native-whiff-20261211-v1/candidate-plus1-v3/native-Zangief43-whiff-v3.json)
 (`e6c95356…`). The actual task exited0 in334.1 seconds.
+The [complete independent peer review](../artifacts/zangief-native-whiff-preparation-20261211-v1/actual-whiff-V3-peer-review-v2.json)
+(`4d4f57ec…`) covers all1570 retained states and the device/cleanup records.
 
 The next disabled design uses a real second native fighter, controller approach,
 catch/capture/throw/release paths and two-actor cleanup. It must earn a separate

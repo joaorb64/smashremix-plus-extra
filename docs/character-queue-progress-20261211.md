@@ -312,3 +312,35 @@ frozen35/source33-V7/canonical63/export30/capture164 allcurrent. Onecompletefres
 1690 required; nooldpartialrowunion/retry, no source/public75qualificationimplied.
 Keepthislongwindow andlease; no additionalshortjobsjumpit. Bothworkerscontinue
 independentSource97/API andZangiefcapture/previews whilelongcase runs.
+
+12:14 UTC continuation: Rodman full1690 is active. First resource60 and retained
+constructor12 groups passed; the larger476 body/input group is in progress.
+Its child remains BelowNormal on CPU affinity3 (two CPUs); stdout/stderr and the
+owned journal are under source33-full1690-protected-job-20261211-v1. Do not start
+a competing heavy job or union old partial runs.
+
+Zangief V3 now PASSES334.1s: outer4308233d, inner e6c95356, peer4d4f57ec.
+152 GC =120 entry+32 B/Wait, one initializer, E4 clocks0..27→Wait0..3;690 native
+callbacks return. Cleanup225 actor AObjs269→44 and FP pool exact;8 protections
+pass. Device initialization is real native with declared neutral/noPak response;
+153 actor-exact pumps process22 native acknowledgments. Heavy29 is genuinely
+active in11 transient common-Catch states, absent completed E4 frames. Source43
+unchanged. See docs/zangief-native-whiff-20261211.md; no capture/crash closure.
+
+Worker1's capture lead: owned HOLD EF flags1 removes native Heavy29 after
+CatchPull creates it; first CapturePulled physics reads joint29 before the later
+custom hand alias. Actual matrix instruction800C9A4C/8CAF0004 would read4(NULL).
+This remains a primary/compiled-path hypothesis until a real two-actor repro.
+Private HOLD10000001 overlay is being prepared, with existing auxiliary script
+STEP9/WAIT64/END bounded at4520..4548 and full native attachment/cleanup checks.
+No canonical patch or fabricated anchor is authorized before qualification.
+
+Source97 code/endpoint contract reviewed. Separate Root-enabled host d6946c6b,
+ready5f1de65f queued12:14 UTC/helper16864 behind Rodman, task
+Blitz-private97-continuous-footR-endpoint-source-v1. Outer cap18000 includes lease
+wait; child900. Only3 authorization constants differ. New .01 physical endpoint
+cap is explicitly distinct from the unchanged inherited geometry envelope; all
+other endpoints/worlds/source history/prefix/native/exports stay strict. Actual97
+source/media remain unearned. Worker2 now prepares a disabled same-file/same-phase
+attachment and parse-only API gate while the long test runs. Both slots remain
+active; R5 delivery4f54b163 remains the latest qualified ROM.
