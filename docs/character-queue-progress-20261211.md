@@ -777,3 +777,35 @@ accepts source candidate only and requires actual compiled capture/cleanup befor
 promotion. Explicit NoAnim reader uses real FP+0x198 flags and actual native rows;
 unknown negative motions remain refused. R5 remains immutable historical evidence;
 no replacement is called stable yet. One heavy lease, no emulator/save actions.
+
+23:10 UTC continuation: full R6 ROM856ba79a767d440a7fd496e96cf2381ca2b5cc477f748427ce21487bf6d182e7
+assembled unchanged source and29 packages. Original producer passed79 tests in
+222.249s but stopped at missing build.json identity metadata before sizing.
+Its failed reports/logs remain intact. Separate completion supplied actual
+ROM/symbol SHA metadata; native126 scan/three allocation routes pass and the
+original unexecuted receipt tail/source-after checks completed. Typed comparison
+then passes8351 native Files (sole RUN5765), Bom motion4 and Z HOLD214 fields,
+but properly refuses1358 high/45 low native relocation words. Worker2 derives
+closed audio/NALE field domains from the existing R5 typed relocation helper;
+no raw524/2176 offset allowance or ROM change. Whole-physical helperV1 also had
+an exact zero-alignment-tail bug: actual R6 EOF3B0C860 is16-aligned. V2 changes
+only the derived-length slice; original negative/witness preserved. Complete
+relocation/whole-ROM qualification remains required before promotion.
+Actual R6 Z source44/static19-File/17-packet/nativeABI/TransN preflight passes
+14.2s, review3ecaa287. Full actual unmodified-ROM two-Man capture/release/native
+cleanup began23:06UTC, helper9916, readyc8063dc1, entry2ec724d4, cap3600.
+No initialized-buffer overlay; explicit Mario NoAnim-2 and synchronous hand-alias
+ownership observations retain full original body/tree/finite/lifetime checks.
+Cu844 job negative97.2s: all31 Actions constructed and early18 unsaved source
+key poses rendered/restored; decimal finite-difference timestamp trips Blender
+subframe roundtrip guard. Two unrelated hip20 Ty cell changes during whole-basis
+wrist context restoration are retained as separate refusals. No source saved.
+Root reviewed front/side key boards: club now has a useful downward arc and torso
+lead, while Idle still reads static. Worker1 prepares a short key-only successor
+with visible planted-foot lean/shoulder motion, binary-exact derivative epsilon,
+and measured hand-only POSE-to-LOCAL context conversion. No844/full-media waiver.
+Worker2 resumed Scorpion ownership; source62 six-corner job passes117.6s with
+actual saved/reopened62, original61 records and456 checks preserved, packet97fe4880.
+Current canonical182/source61 remains untouched. Independent review679c3187 and
+matched export/media preparation follow. Two workers remain active, one shared
+heavy lease, no emulator/save actions or workspace routing discovery.
