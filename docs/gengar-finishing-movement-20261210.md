@@ -226,3 +226,38 @@ parity. Root inspected all four complete40-pose boards (media2cdc2dfd): tuck
 through gather is coherent and the small unit-scale residual is acceptable for
 this bounded correction. Independent integer critical review464b88a0 agrees.
 Full161 closed repeat, compiled/native qualification and public adoption remain.
+
+## Complete private source, build and native startup qualification
+
+Closed-repeat383cbe98 passes41.7s outer/33.74s inner: every161 active clip is
+freshly generated, whole512 output is exact, all184 historical Action records
+and the appended take are recomputed, validator161/229 and four unchanged
+fluid-leg tests pass. The repeat reads owned inputs, with the six existing
+editor backups retained separately from the future required source core.
+
+Isolated scoped build9e688d99 passes220.8s, source/processed/generated-source
+captures and all seven protection checks intact. Its actual fighter ID is0x4D
+in98 entries, ROM411b50f45be8 and symbols d9859a5f. This is a private scoped
+legacy32 build, not the full29 SRAM96 delivery. The assembler source domain
+has its own8192 capture bound; the unchanged fighter-input bound is separate.
+Version.txt is copied and both InputDelay copies remain exact.
+
+Actual compiled readback90bfb4be passes17.5s:162 motion Files (161 active plus
+the retained articulation diagnostic), Main/model, descriptors, complete512
+source and generated/processed captures. The scoped BootDMA is2C, checked
+against the actual boot word; it is not relabeled as R3's3C role.
+
+Real native startup5b141d47/context696bcea5 passes85.4s. Knee's actual update
+at5 entersJump0, then ordinary native animation players reach1/2/3/4. All160
+joint/time local TRS rows are bit-exact to the captured candidate packet;
+native initializer physics and TopN remain unchanged during those players.
+All75 constructor CPU expressions remain original and all four input
+protection checks pass. This is direct API/update evidence, not natural input,
+last visible post-GC timing, native floor/RSP/GPU or gameplay acceptance.
+
+Root's combined private qualification291a2c41 links these exact results and
+both complete critical visual reviews. Canonical511 remains unchanged. Next
+is a named owned-source506-required/six-optional contract, safe routine export
+and normal build parity. A terminal-only legacy CLI refusal will prevent the
+old command from resetting the new Jump when the owned marker is present;
+legacy recipe/functions and all validator thresholds stay protected.

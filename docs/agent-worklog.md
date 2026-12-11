@@ -1,3 +1,19 @@
+## 2026-12-10 - Gengar private startup qualifies through native gate
+
+Unit-scale V2 combined qualification291a2c41 links complete source/visual/
+repeat/build/readback/native gates. Fresh161/whole512 repeat383cbe98 passes,
+184 history plus one saved take185 is exact, validator161/229 and four fluid
+tests unchanged. Scoped compile9e688d99: actual ID4D, ROM411b50f45be8, Boot2C;
+all seven protection checks pass. Actual162-File readback90bfb4be and native
+Knee5->Jump0->players1..4 receipt5b141d47 pass; all160 local32-body/time rows
+are exact and native initializer physics/TopN preserved. Direct API only, no
+postGC/floor/GPU/manual claim. Canonical511 stays unchanged; worker2 now owns
+required506/six optional source migration, safe normal export and parity gates.
+Boris direct-source V1 hit Blender RNA key-removal failure before geometry;
+768f6a66 preserved, not an acting verdict. Worker1 prepares narrow safe-index
+successor plus source/decoded movies. One lease/two existing workers, no new
+workers, app discovery, emulator, saves or dependency actions. R3 remains23041840.
+
 ## 2026-12-10 - Boris transient blend rejected by native rate counterexample
 
 Retained two-context analysise1718b42 confirms actual speed2-at-Jab2clock2:

@@ -2700,3 +2700,10 @@ scripts/boris/probe_native_jab_blend_rate_control_v1.py text eol=lf
 scripts/boris/probe_native_jab_blend_rate_control_v2.py text eol=crlf
 
 scripts/boris/analyze_native_jab_rate_control_v1.py text eol=lf
+
+# Preserve qualified private Gengar full-export and native startup controls.
+scripts/gengar/repeat_jump_startup_v2.py text eol=lf
+scripts/gengar/compile_jump_startup_private_v1.py text eol=lf
+scripts/gengar/captured_jump_startup_private_v1.py text eol=lf
+scripts/gengar/observe_jump_startup_private_v1.py text eol=lf
+scripts/gengar/native_jump_startup_private_v1.py text eol=lf
