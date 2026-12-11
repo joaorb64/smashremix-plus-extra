@@ -1,6 +1,12 @@
 """Inside Blender (build_blend.py): the fighter .blend's 'Reference' collection (reference.py).
 
   Reference                        hidden; nothing in it is imported back
+    Pipe                           Mushroom Kingdom's warp pipe, its rim on the floor under the
+                                   fighter (EnterPipe / ExitPipe: he sinks into it and rises out;
+                                   the game turns him to the screen, Blender's front view); hidden
+    Side pipe                      the wall pipe's mouth and the edge of the block it's in (what is
+                                   behind that is hidden), where ExitPipeWalk ends; from the side the
+                                   game's view is Blender's -X (Left); hidden
     Light item joint (joint_NN)    empties on the fighter's hold bones, at the game joint's frame
     Heavy item joint (joint_NN)
     Items > Ray Gun, Beam Sword...  each in its own collection: show the one to check
@@ -270,6 +276,11 @@ def build(export_dir, arm):
             lc = _find_layer_coll(bpy.context.view_layer.layer_collection, c.name)
             if lc is not None:
                 lc.hide_viewport = True             # one item at a time (toggle them in the outliner)
+    # ---- the warp pipe (a world object: the fighter is drawn at attr->size, the pipe isn't)
+    if info.get('pipe'):
+        _pipe(os.path.join(ref, info['pipe']['dir']), info['pipe'], info.get('size') or 1.0, _coll(top, 'Pipe'))
+        _side_pipe(os.path.join(ref, info['pipe']['dir']), info['pipe']['side'], info.get('size') or 1.0,
+                   _coll(top, 'Side pipe'))
     # ---- the opponent
     op = info.get('opponent')
     if op:
@@ -280,6 +291,71 @@ def build(export_dir, arm):
     if info.get('shield_graphic'):
         _shield_graphic(ref, info['shield_graphic'])
     return top
+
+
+def _pipe(folder, pipe, size, coll):
+    man = json.load(open(os.path.join(folder, 'manifest.json')))
+    meshes = KG.load_meshes(os.path.join(folder, 'model.gltf'), names={pipe['mesh']})
+    for mesh in meshes.values():
+        P = np.asarray(mesh['pos'], float)          # its top centre -> the origin (where the fighter stands)
+        lo, hi = P.min(0), P.max(0)
+        mesh['pos'] = P - np.array([(lo[0] + hi[0]) / 2, hi[1], (lo[2] + hi[2]) / 2])
+        mats = {mat: _material(f'ref_pipe_{mat}', man['materials'].get(mat) or {}, folder, man.get('lights'))
+                for mat, _ in mesh['tris']}
+        ob = _mesh('Pipe', mesh, mats, coll)
+        ob.scale = (1 / size, 1 / size, 1 / size)
+        ob.hide_select = True
+    lc = _find_layer_coll(bpy.context.view_layer.layer_collection, coll.name)
+    if lc is not None:
+        lc.hide_viewport = True
+
+
+def _side_pipe(folder, side, size, coll):
+    """The stage seen from the fighter's space at the end of the wall exit: he faces +x (local z), so
+    local x = stage depth reversed."""
+    man = json.load(open(os.path.join(folder, 'manifest.json')))
+    mesh = KG.load_meshes(os.path.join(folder, 'model.gltf'), names={side['mesh']})[side['mesh']]
+    P = np.asarray(mesh['pos'], float)
+    mesh['tris'] = [(mat, t) for mat, t in mesh['tris']
+                    if all(abs(P[i][0] - side['mouth_x']) < 1 and P[i][1] <= side['floor_y'] + 600 for i in t)]
+    mouth = sorted({i for _, t in mesh['tris'] for i in t})
+    zc = (P[mouth][:, 2].min() + P[mouth][:, 2].max()) / 2
+    P = np.stack([zc - P[:, 2], P[:, 1] - side['floor_y'], P[:, 0] - side['end_x']], axis=1)
+    new = {v: k for k, v in enumerate(mouth)}       # only the mouth's own vertices
+    mesh['tris'] = [(mat, tuple(new[i] for i in t)) for mat, t in mesh['tris']]
+    mesh['pos'], mesh['uv'], mesh['nrm'] = P[mouth], np.asarray(mesh['uv'])[mouth], None
+    if mesh.get('col') is not None:
+        mesh['col'] = np.asarray(mesh['col'])[mouth]
+    mats = {mat: _material(f'ref_pipe_{mat}', man['materials'].get(mat) or {}, folder, man.get('lights'))
+            for mat, _ in mesh['tris']}
+    obs = [_mesh('Side pipe mouth', mesh, mats, coll)]
+    # the block's front face, cut to size: in the game it covers him while he is still inside the wall
+    x = zc - side['front_z']
+    edge = side['wall_x'] + 7 - side['end_x']
+    quad = [(x, -250, edge - 700), (x, -250, edge), (x, 800, edge), (x, 800, edge - 700)]
+    me = bpy.data.meshes.new('Wall edge')
+    me.from_pydata((np.asarray(quad, float) @ C.T).tolist(), [], [[0, 1, 2, 3]])
+    m = bpy.data.materials.new('ref_pipe_wall')
+    m['n64_helper'] = True
+    m.diffuse_color = (0.25, 0.12, 0.05, 0.5)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get('Principled BSDF')
+    if bsdf is not None:
+        bsdf.inputs['Base Color'].default_value = (0.25, 0.12, 0.05, 1.0)
+        bsdf.inputs['Alpha'].default_value = 0.5
+    try:
+        m.blend_method = 'BLEND'
+    except (AttributeError, TypeError):
+        pass
+    me.materials.append(m)
+    obs.append(bpy.data.objects.new('Wall edge', me))
+    coll.objects.link(obs[-1])
+    for ob in obs:
+        ob.scale = (1 / size, 1 / size, 1 / size)
+        ob.hide_select = True
+    lc = _find_layer_coll(bpy.context.view_layer.layer_collection, coll.name)
+    if lc is not None:
+        lc.hide_viewport = True
 
 
 def _find_layer_coll(lc, name):

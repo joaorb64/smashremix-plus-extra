@@ -1033,6 +1033,12 @@ model.blend gets a hidden **Reference** collection, never imported back:
   with his TransN joint on it (his animations' TransN moves are dropped: the game cancels them),
   at his own size relative to the thrower's (Mario's `attr->size` / the fighter's).
   Which thrown animation a throw plays comes from the thrower's `attr->thrown_status`.
+- **Pipe**: Mushroom Kingdom's warp pipe (from the ROM) under the fighter, rim on the floor, for
+  EnterPipe / ExitPipe (front view is what the game shows). Panel: **Warp Pipe**. Its shaft is
+  234 units in radius (216 at the flat sides): what is wider pokes out of it.
+- **Side pipe**: the wall pipe's mouth and a see-through panel for the edge of the block it sits in
+  (behind it the fighter is hidden), placed where ExitPipeWalk ends (his collision diamond against
+  the wall). The game's view is Blender's Left (-X). Panel: **Side Pipe**.
 Scripts that look for the fighter's armature skip ones flagged `n64_reference`.
 
 **3D View > N64 > N64 Fighter > Reference**: one button per item (shows it in the hand, again
@@ -1042,6 +1048,17 @@ Armature > N64 Fighter Joints names another light / heavy item joint, **Move to 
 reference there (the joint's rest frame without scale, from the export's model.gltf axes; the
 opponent follows the heavy one).
 Mario is minimal: high-detail model, flat colors (each texture's average), the thrown animations.
+
+## Generating the pipe animations
+
+Action Editor sidebar > N64 Animation > **Generate Pipe Animations** (`pipe_anims.py`): from the
+fighter's idle and walk (the character's `animations/idle.bin` / `walk2.bin`, or any action) it generates
+`EnterPipe (generated)` (33 frames), `ExitPipe (generated)` (41) and `ExitPipeWalk (generated)` (41): turned to the
+screen, shrunk to fit the pipe (measured on the visible meshes), sinking in, rising out, walking out
+of the wall like vanilla's. Options: **Square up by the hips** (side-on stances twisted at the waist),
+**Extra turn**, **Pipe radius**, **Walk-out distance**. Edit them if needed, then **Save Animation
+.bin** (flags 0) and point `Action.EnterPipe` / `ExitPipe` / `ExitPipeWalk` at the files. Check them
+against Reference > **Warp Pipe** / **Side Pipe**.
 
 ## Loading animation files in Blender
 

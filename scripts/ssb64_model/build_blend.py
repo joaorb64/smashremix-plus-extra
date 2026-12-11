@@ -17,7 +17,8 @@ Layout of the .blend:
   Armature           one skeleton (bones joint_00..), shared by everything
   Reference          items held in the hold joints (Ray Gun, Beam Sword, Hammer, Crate, Barrel)
                      and an opponent (Mario: grabbed / thrown animations) on the heavy item
-                     joint, for checking item / throw animations (blend_reference.py); hidden,
+                     joint, for checking item / throw animations, and the warp pipe for the pipe
+                     ones (blend_reference.py); hidden,
                      never imported back
   Stages             a type/layer collection with a Room collection per DObj joint
 Every image / palette list entry (facial expressions, extra palettes) is loaded

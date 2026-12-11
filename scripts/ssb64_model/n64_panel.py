@@ -2921,11 +2921,113 @@ class N64_OT_anim_save_bin(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def _fighter_source(context):
+    """The exported character's folder (manifest source), or None."""
+    import json
+    try:
+        ed = N64_OT_anim_load_bin._tools().export_dir_of(context.scene)
+        return (json.load(open(os.path.join(ed, 'manifest.json'))).get('source') or {}).get('folder')
+    except (OSError, ValueError, ImportError):
+        return None
+
+
+def _pipe_sources(context, stem, words):
+    """Where an idle / walk can come from: the character's animations/<stem>.bin, then the fighter's
+    actions (those whose name starts with one of words first)."""
+    out = []
+    src = _fighter_source(context)
+    if src and os.path.isfile(os.path.join(src, 'animations', stem + '.bin')):
+        out.append(('FILE', f'animations/{stem}.bin', "The character folder's file"))
+    acts = [a.name for a in bpy.data.actions if not a.get('n64_reference') and not a.name.endswith('(generated)')]
+    acts.sort(key=lambda n: (next((i for i, w in enumerate(words) if n.startswith(w)), len(words)), n))
+    return out + [(n, n, 'This action') for n in acts] or [('NONE', '(none)', '')]
+
+
+_PIPE_ITEMS = {}                                  # (Blender needs the enum's strings kept alive)
+
+
+def _pipe_idle_items(self, context):
+    _PIPE_ITEMS['idle'] = _pipe_sources(context, 'idle', ('Idle', 'Wait'))
+    return _PIPE_ITEMS['idle']
+
+
+def _pipe_walk_items(self, context):
+    _PIPE_ITEMS['walk'] = _pipe_sources(context, 'walk2', ('Walk2', 'Walk'))
+    return _PIPE_ITEMS['walk']
+
+
+class N64_OT_generate_pipe_anims(bpy.types.Operator):
+    """Generate EnterPipe / ExitPipe / ExitPipeWalk from the fighter's idle and walk (pipe_anims.py):
+    turned to the screen, shrunk to fit the pipe, sinking in / rising out / walking out of the wall.
+    New actions: edit them and Save Animation .bin"""
+    bl_idname = 'n64.generate_pipe_anims'
+    bl_label = 'Generate Pipe Animations'
+    bl_options = {'REGISTER', 'UNDO'}
+    idle: bpy.props.EnumProperty(name='Idle', items=_pipe_idle_items)
+    walk: bpy.props.EnumProperty(name='Walk', items=_pipe_walk_items)
+    square_up: bpy.props.BoolProperty(name='Square up by the hips', default=False,
+                                      description='Side-on stances twisted at the waist: turn the whole '
+                                                  'model by the hips, then square the chest')
+    turn: bpy.props.FloatProperty(name='Extra turn (degrees)', default=0.0, min=-180.0, max=180.0,
+                                  description='Added to the automatic turn toward the screen')
+    radius: bpy.props.FloatProperty(name='Pipe radius', default=215.0, min=100.0, max=600.0,
+                                    description='Game units he is shrunk to fit in (the pipe shaft: 234, '
+                                                '216 at its flat sides)')
+    distance: bpy.props.FloatProperty(name='Walk-out distance', default=400.0, min=0.0, max=1000.0,
+                                      description='How far behind the wall ExitPipeWalk starts (vanilla: '
+                                                  '300 Mario, 415 Falcon)')
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self, width=360)
+
+    def execute(self, context):
+        arm = _scene_fighter(context)
+        if arm is None:
+            self.report({'ERROR'}, 'No N64 fighter armature in this scene')
+            return {'CANCELLED'}
+        loaded = []
+        try:
+            al = N64_OT_anim_load_bin._tools()
+            import pipe_anims
+            ed = al.export_dir_of(context.scene)
+            ad = arm.animation_data or arm.animation_data_create()
+            before = ad.action
+
+            def source(value, stem):
+                if value == 'FILE':
+                    path = os.path.join(_fighter_source(context), 'animations', stem + '.bin')
+                    loaded.append(al.load_bin(arm, path, ed, None, f'{stem} (for the pipe)')[0])
+                    return loaded[-1]
+                return bpy.data.actions.get(value)
+
+            idle, walk = source(self.idle, 'idle'), source(self.walk, 'walk2')
+            if idle is None:
+                self.report({'ERROR'}, 'Pick an idle: Load Animation .bin one first')
+                return {'CANCELLED'}
+            ad.action = before
+            made, sc = pipe_anims.make(ed, idle, walk, self.square_up, self.turn, self.radius, self.distance)
+        except Exception as e:                                  # noqa: BLE001 (shown to the user)
+            self.report({'ERROR'}, f'Generate Pipe Animations: {e}')
+            return {'CANCELLED'}
+        finally:
+            for a in loaded:
+                bpy.data.actions.remove(a)
+        ad.action = made[0]
+        if hasattr(ad, 'action_slot') and ad.action_slot is None and getattr(made[0], 'slots', None):
+            ad.action_slot = made[0].slots[0]
+        context.scene.frame_start, context.scene.frame_end = 0, int(made[0].frame_end)
+        context.scene.frame_set(0)
+        self.report({'INFO'}, f'{", ".join(a.name for a in made)} ({sc:.0%} size in the pipe)'
+                    + ('' if walk is not None else ' - no walk: no ExitPipeWalk'))
+        return {'FINISHED'}
+
+
 def draw_motion_flags(lay, context):
     row = lay.row(align=True)
     row.operator('n64.anim_load_bin', icon='FILE_FOLDER')
     row.operator('n64.anim_save_bin', icon='FILE_TICK')
     lay.operator('n64.rest_pose', icon='ARMATURE_DATA')
+    lay.operator('n64.generate_pipe_anims', icon='MOD_ARMATURE')
     ob, act = _flags_owner(context)
     if act is None:
         lay.label(text='Pick a fighter animation in the Action Editor', icon='INFO')
@@ -6233,7 +6335,7 @@ class N64_OT_alt_texture_add(bpy.types.Operator):
             self.report({'ERROR'}, 'The texture part\'s materials have no image list to add to')
             return {'CANCELLED'}
         bpy.ops.n64.expression_show(part=self.part, image=new_i)
-        self.report({'INFO'}, 'Added: ' + ', '.join(made) + ' (costume 0 shows it: paint it in the Image Editor)')
+        self.report({'INFO'}, 'Added: ' + ', '.join(generated) + ' (costume 0 shows it: paint it in the Image Editor)')
         return {'FINISHED'}
 
 
@@ -6456,20 +6558,29 @@ def _ref_shown():
     return item, opp is not None and not opp.hide_viewport
 
 
-def apply_reference(item, opponent):
-    """Show one reference item (None: none) and / or the opponent; the Reference collection only
-    while something is shown."""
+def _pipe_shown(name='Pipe'):
+    ref, pipe = _lc('Reference'), _lc(name)
+    return ref is not None and not ref.hide_viewport and pipe is not None and not pipe.hide_viewport
+
+
+def apply_reference(item, opponent, pipe=None, side=None):
+    """Show one reference item (None: none), the opponent, the warp pipe and / or the side pipe
+    (None: as it is); the Reference collection only while something is shown."""
+    if pipe is None:
+        pipe = _pipe_shown()
+    if side is None:
+        side = _pipe_shown('Side pipe')
     for lab, _ in _ref_items():
         lc = _lc(lab)
         if lc is not None:
             lc.hide_viewport = lab != item
-    for name, on in (('Items', item is not None), ('Opponent', opponent)):
+    for name, on in (('Items', item is not None), ('Opponent', opponent), ('Pipe', pipe), ('Side pipe', side)):
         lc = _lc(name)
         if lc is not None:
             lc.hide_viewport = not on
     ref = _lc('Reference')
     if ref is not None:
-        ref.hide_viewport = not (item is not None or opponent)
+        ref.hide_viewport = not (item is not None or opponent or pipe or side)
 
 
 def _hold_empty(key):
@@ -6534,6 +6645,32 @@ class N64_OT_ref_opponent_toggle(bpy.types.Operator):
     def execute(self, context):
         cur, opp = _ref_shown()
         apply_reference(cur, not opp)
+        return {'FINISHED'}
+
+
+class N64_OT_ref_pipe_toggle(bpy.types.Operator):
+    bl_idname = 'n64.ref_pipe_toggle'
+    bl_label = 'Show Warp Pipe'
+    bl_description = ("Show / hide Mushroom Kingdom's warp pipe under the fighter (Enter Pipe / Exit Pipe; "
+                      'front view is what the game shows)')
+    bl_options = {'UNDO'}
+
+    def execute(self, context):
+        cur, opp = _ref_shown()
+        apply_reference(cur, opp, not _pipe_shown())
+        return {'FINISHED'}
+
+
+class N64_OT_ref_side_pipe_toggle(bpy.types.Operator):
+    bl_idname = 'n64.ref_side_pipe_toggle'
+    bl_label = 'Show Side Pipe'
+    bl_description = ("Show / hide the wall pipe's mouth and the wall's edge (Exit Pipe Walk; the Left "
+                      'view is what the game shows)')
+    bl_options = {'UNDO'}
+
+    def execute(self, context):
+        cur, opp = _ref_shown()
+        apply_reference(cur, opp, side=not _pipe_shown('Side pipe'))
         return {'FINISHED'}
 
 
@@ -6632,6 +6769,12 @@ def draw_reference(lay, context):
                  icon='HIDE_OFF' if opp else 'HIDE_ON')
     if _opponent_arm() is not None:
         row.prop(context.scene, 'n64ui_opponent_action', text='')
+    if bpy.data.collections.get('Pipe') is not None:
+        on = _pipe_shown()
+        row = lay.row(align=True)
+        row.operator('n64.ref_pipe_toggle', text='Warp Pipe', depress=on, icon='HIDE_OFF' if on else 'HIDE_ON')
+        on = _pipe_shown('Side pipe')
+        row.operator('n64.ref_side_pipe_toggle', text='Side Pipe', depress=on, icon='HIDE_OFF' if on else 'HIDE_ON')
     for key, (e, bone, want) in holds.items():
         if e is not None and want and bone and want != bone:
             r = lay.row()
@@ -7642,11 +7785,13 @@ CLASSES = (N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT
            N64_OT_hurtbox_add, N64_OT_hurtbox_remove, N64_OT_hurtbox_select, N64_PT_bone_hurtboxes,
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,
            N64_PT_motion_flags, N64_OT_anim_load_bin, N64_OT_anim_save_bin, N64_OT_rest_pose,
+           N64_OT_generate_pipe_anims,
            N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_fighter_joints,
            N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_costume_show,
            N64_OT_expression_show, N64_OT_alt_texture_add, N64_OT_alt_texture_edit, N64_OT_alt_texture_slot,
            N64_OT_ref_item_show,
-           N64_OT_ref_opponent_toggle, N64_OT_ref_select_hold, N64_OT_ref_hold_sync, N64_PT_fighter_view,
+           N64_OT_ref_opponent_toggle, N64_OT_ref_pipe_toggle, N64_OT_ref_side_pipe_toggle,
+           N64_OT_ref_select_hold, N64_OT_ref_hold_sync, N64_PT_fighter_view,
            N64_OT_stage_joint_add, N64_OT_stage_assign, N64_OT_stage_linear, N64_OT_stage_select,
            N64_OT_stage_joint_remove, N64_OT_stage_joint_move, N64_OT_stage_joint_parent, N64_OT_stage_layer_remove,
            N64_OT_stage_layer_fold, N64_OT_stage_joint_name, N64_PT_stage, N64_PT_stage_joint,

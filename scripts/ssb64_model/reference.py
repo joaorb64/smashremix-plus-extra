@@ -4,6 +4,8 @@
       items/<ITEM>/      Ray Gun, Beam Sword, Hammer (light: held at attr->joint_itemlight_id),
                          Crate, Barrel (heavy: attr->joint_itemheavy_id), from the ROM
       opponent/          Mario from the ROM with his grabbed / thrown animations
+      pipe/              Mushroom Kingdom (its warp pipe and wall pipe mouth are shown), for the
+                         pipe animations
       reference.json     the hold joints (bone, rest world matrix) and what's where
 
 In the game (decomp itMainSetFighterHold) a held item gets a root joint that copies the hold
@@ -33,6 +35,10 @@ ITEMS = [('LGUN', 'Ray Gun'), ('SWORD', 'Beam Sword'), ('HAMMER', 'Hammer'), ('B
 OPPONENT = 'MARIO'
 OPPONENT_ANIMS = ('Capture', 'Thrown')            # the grabbed / thrown animations (names contain these)
 JOINT_COMMON_START = 4                            # game joints 0..3: TopN, TransN, XRotN, YRotN
+PIPE_STAGE, PIPE_MESH = 'MUSHROOM_KINGDOM', 'L1_j03'      # the right warp pipe in the stage's geometry
+# The wall pipe (ExitPipeWalk): its mouth is a flat panel (4 vertices) on the left block's wall. The
+# fighter ends with his map collision diamond against that wall (x = wall + its width).
+SIDE_MESH, SIDE_MOUTH_X, SIDE_WALL_X, SIDE_FLOOR_Y, SIDE_FRONT_Z = 'L1_j05', -856, -885, -1384, 620
 
 
 def bone_of(game_joint):
@@ -67,6 +73,10 @@ def export(f, out_dir, rom=DEFAULT_ROM, animations=True):
     if os.path.exists(ref):
         shutil.rmtree(ref)
     models = build_models(rom, ref, animations)
+    if models.get('pipe'):                          # (his diamond's width: where the wall exit ends)
+        import gamedata as GD
+        side = models['pipe']['side']
+        side['end_x'] = side['wall_x'] + GD.fighter_ecb(f.main, f.attr, {})['width']
     open(os.path.join(ref, 'reference.json'), 'w').write(json.dumps(dict(hold=hold_joints(f), size=fighter_size(f), **models), indent=1))
     return ref
 
@@ -90,6 +100,18 @@ def build_models(rom, folder, animations=True):
                                         hold='light' if weight_light else 'heavy'))
         except (SystemExit, Exception) as e:                     # noqa: BLE001 (a reference: skip it)
             print(f'  note: reference item {name} not exported ({e})')
+    try:
+        import argparse
+        d = os.path.join(folder, 'pipe')
+        st = EX.load_rom_stage(rom, PIPE_STAGE, argparse.ArgumentParser())
+        ex = EX.Exporter(st, d, 1)
+        ex.manifest['object'] = st.object
+        ex.run()
+        models['pipe'] = dict(dir=os.path.relpath(d, folder), mesh=PIPE_MESH,
+                              side=dict(mesh=SIDE_MESH, mouth_x=SIDE_MOUTH_X, wall_x=SIDE_WALL_X,
+                                        floor_y=SIDE_FLOOR_Y, front_z=SIDE_FRONT_Z))
+    except (SystemExit, Exception) as e:                         # noqa: BLE001
+        print(f'  note: reference pipe not exported ({e})')
     try:
         entries = SSBtbl.fromROM(N64(open(rom, 'rb').read()))
         mid, cid = EX.FIGHTER_FILES[OPPONENT]
