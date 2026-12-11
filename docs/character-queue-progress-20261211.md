@@ -280,3 +280,35 @@ ready e3c1c0cf/host04f8f136. Completepublishedprefix metadata link now also bind
 amplitude/back/period;17refusals/actualparentpreflight passacc32f26. OriginalV1
 rawguard staysfailed. Strictold95 records/native5850/active65/reopen185/fresh83
 remain; newsource96/media/public credit awaitsactualterminalresult.
+
+Blitz96 V2 source PASS150.5s: outer44bb2913/inner00e45e83/profile30f1153e,
+scene5a150f78/AIRb3659b80/reportb92bf403/poses207a43a6. Independenta7f1b8e3
+checks full123/old95/canonical122/both83/pre+post exact392 metadata and decoded
+101/5850; active65 body/hurt0,185quarters reopen/Fall45..46error0. Rawprefix
+equality remainsfalse honestly. Complete47/123quarter media449.1s andcontexts
+72.9s passinputprotections; independent62ebb849 and Root507dbfb9 HOLD96acting.
+Savedfoot.R rx44=2.85949564→45=-3.42860413 makesfullturn; nativeinteger
+exportunwraps shortinterval. Source/decoded footerror87.02155 at44.5 isvisible.
+Diagnosisc751ce90 proves allancestorssmall andfrozencode unchanged. No96repeat/
+compile/adoption. Disabled97 willchangeonlynewtakefoot.R endpointrepresentation
+withhonestF32physicalbound, keepold96history and83AIR-only-or-zero comparison.
+
+Gengar reverse peerfd324800 coversall60RAW/48actualGIFstates perview withcorrect
+800ms timingand12untimedboundaries. Root8554f340 agreesnoconcretesourcefault;
+sharpnativeheading switch remainsmanualcadence preference, notmissingbodyparts.
+
+Zangief V2 stops206.5s duringCaptainentry beforeB: innerPC8003026C osRecvMesg
+blockingempty controllerdevicequeue withnoOSthread.39GC/noB; nativecleanupPASS
+228AObjs308→80/FPexact. Exactprimary/controllerABI identifiesmissing device
+initialization/transport infixture. V3reviewed62hostcontrols andcompiledspans: real
+InitDevices/AddClient, declaredneutralport0/noPakSI response, onlyexactnative
+registrationtransportcaller, nativeNOBLOCKrecv+ParseEventpumps withactorstateexact.
+NativeSend/Recv/Rumble/Parserstayuntrapped; noOSthread/gameFP/globalqueue seeds.
+ActualV3started11:47:47UTC/helper480/ready96cef3e5; nofuturewhiffcredityet.
+
+ReservedRodmanfull1690 queued11:48:19UTC/helper12480/ready33f42c6b immediately
+behindV3. Existingone-job guard2c720fcd/plan4dfbda48,cap14400includingwait,
+frozen35/source33-V7/canonical63/export30/capture164 allcurrent. Onecompletefresh
+1690 required; nooldpartialrowunion/retry, no source/public75qualificationimplied.
+Keepthislongwindow andlease; no additionalshortjobsjumpit. Bothworkerscontinue
+independentSource97/API andZangiefcapture/previews whilelongcase runs.
