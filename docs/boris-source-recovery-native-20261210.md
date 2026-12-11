@@ -1,0 +1,40 @@
+# Boris source-only recovery: private native qualification
+
+The private recovery improves the return from Boris's first two palm strikes
+while preserving his GoldenEye model, guns, rig, active contacts and physics.
+Canonical129 and delivered full29 R4 remain unchanged. The rejected runtime131
+blend is excluded from this candidate.
+
+Complete source/decoded front/right review covers476 new frames, all eight GIF
+timelines and four endpoints. Root review `c869b69f` accepts a bounded improvement:
+small boot settle, inherited counter-elbow and the static ready tail remain.
+Private owned130 export `a55b2a95` reproduces all97 managed outputs; historical
+and active98 export passes retain all82 Actions and37 original assertions.
+
+Paired scoped builds `7cbc53bf` use derived fighter ID77. Full5541-File
+comparison `6ad44377` finds only JAB1 and JAB2 payload changes. Supplemental
+`58653a0c` confirms all19222 dependency-index bytes and other stored payloads
+remain exact. This is source-only motion work with no additional runtime hook.
+
+The native observer exposed three test limitations, each preserved separately:
+
+- V1 `a74fbb53` applied raw-animation equality after native slope contouring.
+- V2 `fa427aa6` reached54 updates, then treated a finite animation endpoint's
+  stored frame0 as its sample time. Actual native END/apply state retains the
+  final JAB3 sample32. Root cached study `db26c507` records that distinction.
+- V3 `c536831d` completed58 updates, all three jabs, Wait clocks0/1/2/3 and
+  successful cleanup, then its postprocessing encountered missing TopN fields
+  in170 legacy callback-after snapshots. Its overall result remains failed.
+
+Root cached postvalidation `af507f91` independently checks the retained V3
+trajectory:239 callback-body snapshots are finite, all58 native contour-entry
+packet comparisons are exact, all58 final poses equal actual contour returns,
+and25 authenticated finite-END/apply-NULL pairs agree. Cleanup returns all225
+owned animation objects once, reduces active count269 to44 and restores the
+fighter pool. Missing old TopN values are not inferred. This cached review does
+not replace a successful complete smoke under the corrected observer.
+
+Next: capture the rich state on every callback return, run fresh same-code
+smoke, then normal/both-facing, speed-change and late-input controls. Ordinary
+public export/build/preview integration and protected installation remain held.
+No GPU, complete scene, hardware or manual gameplay acceptance is claimed.
