@@ -1,3 +1,21 @@
+## 2026-12-10 - complete Boris source/front119 and preserved Blitz negative
+
+Boris source/front119 passes417e7157 in508.8s with four protections true.
+Rootfa1419cb and worker96448160 reviewed all119 (44integer/100changedquarters,
+75extra fractions): continuousreturn/stableready, noflip/partloss; smallboot
+lift-settle/counterelbow/neutral-tail debt remains. JAB1-11 sourcefront20 also
+passes; Roota74f937b/worker d8c1a0bc find modest body-height improvement only.
+Decoded/front119 now owns the sole lease, enabledready8ee660af; right/complete
+pacing/native/public gates remain. Private source checkpoint5fb46cae preserves
+all current129 source, exact helper RAW checkout and unchanged mixed-file ASTs.
+Blitz first AIR study fails before save: source tail149 values exact0, complete
+records differ. Observational witness e90b1dfd keeps original assertion failed:
+622handleY fields at9..21, key co/times/LINEAR and othermetadata exact, no empty
+curves. All117 helpers/outer4+inner3 protections pass. Continuous source
+semantics review is read-only; no source/native/export/adoption credit or
+policy repair selected. Canonical122 unchanged. R4 remains1573513026cc with79
+fresh tests/126sizing/exact8351delta; no emulator/saves/dependencies/discovery.
+
 ## 2026-12-10 - full29 R4 delivered; source finishing continues
 
 ROM1573513026cc / qualification32a4cb72 includes Gengar owned185/required506

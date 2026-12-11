@@ -70,3 +70,18 @@ The staged checkout reproduces every helper byte in that ledger. Git attributes
 pin inherited LF dependencies and store four already mixed-line-ending
 `scripts/humanoid` helpers raw. Their working bytes and Python ASTs are unchanged;
 this preserves the measured exporter identity without a codec or bound edit.
+
+The additional Jab1 incoming11 source/front20 comparison now passes. Root
+`a74f937b…` and independent `d8c1a0bc…` reviews find a modest reduction in the
+completed predecessor10→receiver1 body-height cut, with the original windup,
+contact and counter-elbow retained. Decoded/side/late cases are not inferred.
+
+The new complete scope renders the union of44 finite integer poses and100
+changed recovery quarters:119 unique poses per view/representation, with75
+fractional additions. First source/front119 passes in508.8s, manifest417e7157,
+all four protections true. Root reviewed all119 on eight complete boards;
+reviewfa1419cb and independent96448160 accept progression to paired review.
+The quarter return and ready holds are continuous; no flip/collapse/part loss
+appears. Small boot lift/settle, inherited counter-elbow and a long neutral tail
+remain. This is not an exact planted-foot claim. Decoded/front is running;
+right views, paced complete media and native/public adoption remain pending.

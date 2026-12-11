@@ -7,8 +7,8 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Private runtime131 rejected. Source-only V5 saves both takes and passes numeric guards; timed JAB2 receiver1 comparison must judge a potential worse counterhand/body cut. Canonical129 unchanged. |
-| worker2 | Blitz AIR entry | Current Ground93/compact122 protected. One cached FALL6 entry audit completed; review all entry-family tradeoffs before any source trial. |
+| worker1 | Boris jab finishing | V5 saves both takes and passes numeric guards. Two timed tap reviews and full119 source/front accept paired-review progression; small boot settle/counter-elbow remain. Owned130 integration prototype is disabled. Canonical129 unchanged. |
+| worker2 | Blitz AIR entry | Ground93/compact122 protected. Private source trial stopped before save on622 curve handle-Y differences despite exact149 sampled tail poses. Unchanged assertion witness confirms fields; continuous LINEAR semantics review precedes any policy decision. No native/export/adoption credit. |
 | Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris JAB1-11 and private Blitz AIR source study take the next windows. |
 
 The latest delivered [full29 R4 test ROM](near-completion-rom-r4-20261210.md)
