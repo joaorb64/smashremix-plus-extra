@@ -51,3 +51,13 @@ the role. Context job passed74.0s, all3 protections. Selected air_fall joins the
 observed Fall receiver coherently. Unselected air_wait remains unsuitable and
 does not earn ground support/selection credit. These are host97 predictions on
 recorded94 carriers, not native97 or GPU results. CanonicalGround93/122 remains.
+
+The same-AIR94-File phase26 native API primitive passed310.2s. Own compiled
+C87F4 span differs from the prior Boris subject only at three StaticPart jump
+operands; the new certificate verifies all own bytes and untrapped targets.
+Actual relocation,54 continuation frames,77API calls,1558pool events and450
+owned AObj epochs pass; zero unattributed epochs and final body curves. The
+original borrowed-span negative is preserved. Root sealed the output. This is
+an API foundation using AIR94, with no Source97/alternateFile/GA selection
+credit. Source97 isolated compile is now running after two exact normal83
+export repeats; public Ground93 remains unchanged.

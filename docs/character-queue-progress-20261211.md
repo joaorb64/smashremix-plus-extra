@@ -582,3 +582,21 @@ boots18/23; changedgeometry max1.10865. Root reviewb3aedf49 selects exact region
 contract with integer2/TS2e-5/floor2/loop unchanged. V5 author be70dc7e is prepared
 Root-ready0c5d5235, NOT RUN; allold68 and new69 saved/reopened129 matrices required.
 Both workers active; Root jobs remain unnested/sequential. No emulator/save use.
+
+16:51 UTC rolling checkpoint: Scorpion Stage1 native movement V6 PASS319.9s,
+inner3382b9ff / context4da155d5 / bindinge59e841c, all881 protections. Stage6
+Teeter negative retained; longer sloped native runway supplies the original
+Wait64/jump/landing/cleanup opportunity. Root namespace V4/V5 preflight errors
+retained; V6 full synthetic authorization control de3f31f2 precedes actual run.
+Bom V7 source69 PASS71.1s, author691fdad6 / scene9db6443d / RUNcc15fba8;
+all68 records/evaluation/assets,129 saved/reopened quarters,58 exact inherited
+boot-debt locations, all3 input protections. Only V6 temporary name collision
+corrected; geometry/history gates retained. Matched normal13/199 export queued
+behind Source97 isolated compile. No public change or preview credit yet.
+Rodman compiled smoke255 PASS588.5s:12tilt/236crouch/7hand, all5 protections;
+full1735 remains pending, not unioned with original1690. Blitz same94 File phase26
+primitive PASS310.2s:54 native continuation frames,77API/1558pool/450owned epochs,
+zero unattributed/final body curves; no97/alternateFile/GA/runtime claim. Root
+sealed both. SubZero cached exact-scale derivation is promising, but original
+camera/core-mapping/scale-path negatives remain; fresh native observer pending.
+Both worker slots active. No emulator/saves or canonical changes.

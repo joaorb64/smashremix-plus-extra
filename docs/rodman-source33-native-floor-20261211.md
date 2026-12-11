@@ -43,3 +43,10 @@ pass; sizing scans98 fighters and requests10784B for motion/menu. Root protectio
 58c080f4 preserves all6 required readset domains and exact direct sizing command.
 Compiled smoke255 is running; complete1735 and public adoption remain pending.
 Sizing is request evidence, with no physical8Mi residency or GPU claim.
+
+Actual compiled smoke255 passed in588.5s against a5528ee6/5e15be06:12 native tilt
+constructors,236 crouch rows and7 own-hand rows. All5 input protections pass;
+Root sealed exact ROM/symbol/build/readback/sizing correspondence. This is the
+bounded smoke phase: full1735 remains required before adoption. The earlier
+1690 run and this smoke do not constitute a combined full result. No public
+package installation or physical8Mi/native graphics acceptance.
