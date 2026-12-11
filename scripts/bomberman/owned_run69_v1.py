@@ -6,18 +6,18 @@ private study/readiness/export receipts. The one-time projector is separate.
 import hashlib,json,stat
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-SCHEMA='bomberman-owned69-closed285-source-v1'
+SCHEMA='bomberman-owned69-EntryWait-IDLE-closed285-source-v2'
 PROFILE='run_followthrough_source/profile.json';SCENE='run_followthrough_source/bomberman-run69.blend';BACKUP='bomberman.blend1'
 SCENE_SHA='9db6443def0bccbc03b0ce43725af72c6148375b034e0d1484881b5caa7a1d99'
 RUN_SHA='cc15fba803145e4d622432f88d7949bf86a23d5f46aa5f6b576622857eb861b4'
 OLD_RUN_SHA='6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523'
-PAYLOAD_MAP_SHA='876683c39cbe54108d4381510676b23d7ca447745acad4cc99fd36697ece8be4'
+PAYLOAD_MAP_SHA='6600436c1803363ec91a9051e0d00182248606f526fa1961803a45c32546cbe8'
 ACTION='BOMBERMAN_RUN_FOLLOW_V7'
 OLD12=('JAB1','JAB2','JAB3','FTILT','FSMASH','JUMP_SQUAT','JUMP','JUMP_AERIAL','FALL','LAND','NSP_GROUND','NSP_AIR')
 SLOTS=(*OLD12,'RUN')
-PUBLIC_QUALIFICATION_SHA=None
-PUBLIC_PROFILE_SHA=None
-PUBLIC_MANIFEST_SHA=None
+PUBLIC_QUALIFICATION_SHA='ba9370d9c37497eeca5768e1340e2e103fa00afdad77c24658015ea0006266ad'
+PUBLIC_PROFILE_SHA='2d4bca3aee03e2ea5b579debef3bb9be48854c55e4e709619d83a1dccb10876d'
+PUBLIC_MANIFEST_SHA='08f969b8d8d7ef236ffd3b5383d665f3790ee967a76bd3b63d56f6d1933d9a28'
 def need(x,m):
     if not x:raise ValueError(m)
 def sha(b):return hashlib.sha256(b).hexdigest()
