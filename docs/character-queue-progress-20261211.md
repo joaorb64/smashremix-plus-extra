@@ -11,7 +11,7 @@ has been promoted and no new hardware/manual acceptance is claimed.
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
 | Boris recovery130 | Full476 visual review; matched history/active98 exports; paired two-File compile/static proof; complete smoke, six normal/both-facing cases and paired speed2 pass | Complete14 late/Wait/rapid case/facing pairs, public export/build/install |
-| Jack107 | Native8-callback draw returns; topology536ccc7d and actual GPU8697ab49 pass; critical single-frame peer2aca691e accepts progression | Actual61 native GC updates/four selected entrance-to-Wait draws running; natural start/manual remain |
+| Jack107 | Single-frame GPU8697ab49/peer2aca691e and fresh native61GC/four-draw motion4e901438 pass | Four selected-frame GPU review; natural task loop/manual remain |
 | Blitz AIR94 | Source e5bf64e7, full media5678032c, critical peer a380285a/Root527d7da2 and independent closed123 repeat4714079a pass | Matched scoped compile and actual native entry/recovery controls; public adoption still pending |
 | Gengar185 | Current required506/physical512 guard and stopped-to-run views pass14febe43; no new defect justified | Matched native brake/turn visible-clock evidence before any new animation change |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
@@ -62,6 +62,9 @@ Jack's bounded native motion task is
 `Jack-current107-native-entry-61GC-four-draws-v1`, enabled readiness2c2ef489
 and separate driver896bf172. Frozen leaf52a141d7 performs one actual appear,
 61 actual gcRunAll updates and independently owned native draws at0/53/54/Wait1.
+Actual outer4e901438 passes all9 protections and all four draw receipts; native
+hill visibility T/T/F/F and final Wait1/facing/floor restoration pass. Task
+frame counter stays0/0, explicitly not a kernel-task-loop progression claim.
 It explicitly does not execute or pass the strict host GBI interpreter. The new
 per-draw schema requires its own later GPU eligibility; oldf469 is not rewritten.
 

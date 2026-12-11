@@ -9,7 +9,8 @@ It clears one frame for continued motion review, not the complete entrance.
 
 Root and worker1 independently viewed the original image. The peer review also
 uses a separately saved lossless nearest-neighbor enlargement. The original
-320x240 device image, captured native RAM and task remain unchanged.
+640x480 GPU image, captured native RAM and task remain unchanged. Native video
+metadata is320x240; the plugin readback is640x480, not a native-resolution image.
 
 - Native eight-callback capture: `f469fa7f63db9cf4a2012d895609b0dd22a8074bf0c40b7eb44d9fed77dec5cd`.
 - Separate cached topology/camera qualification: `536ccc7d0e2a9caa8c470258506c8deb5ef20c28072f6e619870c4c175693a61`.
@@ -43,8 +44,29 @@ current/captured107 packages and both InputDelay files remain exact. Presence
 of the private INIs does not establish the plugin's configuration lookup rule,
 and process-wide filesystem-write isolation is not claimed.
 
-Next is ordinary native entrance motion through its real endpoint and Wait,
-with matched draw captures at selected clocks. Natural kernel thread startup,
-the complete entrance sequence, full-match behavior and hardware/manual
-acceptance remain open. No emulator session, user save or canonical character
-source was modified for this frame.
+## Native entrance continuation
+
+The next fresh current107/R4 run passes all61 ordinary gcRunAll updates and
+four independently validated draws. Native appear runs once, entry_main60,
+entry_physics59, PlayAnim63 and SetStatus2. All callbacks return, the controller
+remains neutral, and the real endpoint returns to Wait/status0xA clock1 with
+saved facing/floor restored. All nine final protection checks pass.
+
+The selected captures are start0, entry53, entry54 and post-update61/Wait1.
+Hill visibility is true/true/false/false; hidden draws require native prepare0,
+no64-byte prop allocation and restored Root4. Every draw separately checks
+relocated source26/live25/empty-heavy ownership and actual camera/task returns.
+No FP, pose, clock, status, velocity, controller or frame-counter repair occurs.
+
+Outer receipt: `4e901438ecedfcb663c7418f36ea5ec8465a671b6d7f1a89203c2f226cd32089`
+under `artifacts/skellington/current107-R4-entry-motion-draws-20261211-v1`.
+Selected draw receipts are `b444726e`, `368ae7ea`, `d996dc3a` and `38c8b617`.
+These are a new bounded native-motion schema. The strict software GBI interpreter
+is not executed or qualified, and the old f469 result is unchanged.
+
+The native task frame counter stays0/0 for each explicit draw. This run is
+ordinary GC updates plus selected draws, not a progressing kernel task loop.
+Actual pixels for these four new frames and any cache implications require
+separate validation. Natural kernel thread startup, the complete rendered
+entrance sequence, full-match behavior and hardware/manual acceptance remain
+open. No emulator session, user save or canonical character source was modified.
