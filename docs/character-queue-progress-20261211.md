@@ -410,3 +410,28 @@ recv/send/parser traps or thread seeds. Original V1/supplement remain frozen.
 No new ninja native or GPU credit, and no canonical source changes. Rodman still
 has five completed groups/770 passing rows, native child16780 active BelowNormal;
 Blitz97 remains the sole waiting helper. No competing build or emulator action.
+
+13:42 UTC checkpoint: Rodman full1690 completed its482 crouch rows, now1252
+passing rows in six groups; source/hand/own11, display/hooks and physics/map
+remain. One uninterrupted run; no terminal qualification yet. Blitz97 is still
+the sole lease waiter. Zangief capture Root-ready f4ff48ab remains unlaunched.
+
+Mundo private family sealed276ec233/readye7d48536. Root verified all core/proof
+hashes and reviewed complete runtime/emitter/two-node consumer. V2 preserves
+original v0/v1 in both grab wrappers and projectile_main_ bytes remain exact.
+Proposed private272 has four overlays and three additions,265 unchanged inputs;
+all219 animation packets/source61/canonical269 remain unchanged. Host32 policy
+and14 preparation controls are STATIC only. Native Man269 driver, current Boolean
+mask witness and actual XObj/draw-cache controls remain pending; no private package
+was written. In particular TRS spin is not evidence that cached matrices change.
+The future baseline/review authority needs its own typed positive receipt checks
+before Root enables the writer; current None pins remain disabled. Worker1 slot
+refilled immediately with a bounded current Bomberman finishing/visual audit.
+
+Worker2 implements concrete Scorpion/Sub-Zero genuine-device successors. Exact
+845 component lacked InitDevices/AddClient and constructor Entry5 still needed
+native Appear8013DBE0. Successors remove only the old rumble trap, add registration-
+only scheduler transport, initialize devices before actor construction and drain
+real native parser/ack queues with actor equality. Separate direct auth entries
+will preserve disabled immutable helper/readset bytes; Root-enabled entry bytes
+will be protected separately. No new native/GPU run or source mutation.
