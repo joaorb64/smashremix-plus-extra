@@ -9,7 +9,14 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 | --- | --- | --- |
 | worker1 | Boris jab finishing | Private runtime131 rejected. Source-only V5 saves both takes and passes numeric guards; timed JAB2 receiver1 comparison must judge a potential worse counterhand/body cut. Canonical129 unchanged. |
 | worker2 | Blitz AIR entry | Current Ground93/compact122 protected. One cached FALL6 entry audit completed; review all entry-family tradeoffs before any source trial. |
-| Root | Gengar integration, reviews, commits and the single heavy lease | Owned506/optional512 installed; all149 tests, full161 default repeat and20 normal previews pass. Commit and fresh full29 SRAM96 delivery are next. |
+| Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris JAB1-11 and private Blitz AIR source study take the next windows. |
+
+The latest delivered [full29 R4 test ROM](near-completion-rom-r4-20261210.md)
+is1573513026cc, qualification32a4cb72. Only Gengar HOVER_JUMP changes against
+R3, at the same11436 bytes; other8350 Files, symbols and native program/data
+are exact. All79 fresh regressions and126-fighter/28136-request sizing pass.
+No new hardware, GPU or full-match acceptance is claimed. R3 below is retained
+as the comparison baseline, not the latest delivery.
 
 The latest [full29 R3 test ROM](near-completion-rom-r3-20261210.md) is
 `23041840fb39...`, source checkpoint641b7d04. It includes Blitz's contact-led

@@ -1,3 +1,11 @@
+December10 full29 R4 checkpoint: Gengar owned185/required506 startup is now
+included with the accepted R3 roster. All79 fresh stability regressions,
+126-fighter sizing and the full8351-File comparison pass. Only the same-size
+Gengar jump payload changes; other8350 Files and native code/data are exact.
+Boris recovery82 and Blitz AIR94 remain private. See
+[the latest test ROM](docs/near-completion-rom-r4-20261210.md). The two-worker
+finishing queue continues; hardware/full-match acceptance remains open.
+
 # New character list
 
 December10 full29 R3 checkpoint: Blitz Ground93 contact-led recovery and compact122

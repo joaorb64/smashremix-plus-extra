@@ -2743,3 +2743,5 @@ extra_characters/Gengar/VALIDATION.md text eol=lf
 extra_characters/Gengar/additions/presentation.yaml text eol=lf
 extra_characters/Gengar/model-abi-v1.json -text
 extra_characters/Gengar/runtime-baseline.json text eol=lf
+
+docs/near-completion-rom-r4-20261210.md text eol=lf

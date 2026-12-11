@@ -1,3 +1,18 @@
+## 2026-12-10 - full29 R4 delivered; source finishing continues
+
+ROM1573513026cc / qualification32a4cb72 includes Gengar owned185/required506
+startup, source4ed5f913. All79 fresh tests pass260.155s; native126-fighter sizing
+accounts28136 requests and Bomberman13776B. Exact8351-File delta finds only
+same-size GengarJump6571/11436B; other8350 payloads, symbols and nativeprogram/
+data exact. Actual Gengar ID57, SRAM96/PRO StartGame STD; no emulator/saves or
+new hardware/GPU/full-match claim. R3 preserved. Boris sourceV5/a6c8ca0a saves
+82Actions/100changedquarters with original80/129 exact. Root3a6260eb and worker
+5dca6579 review all88 JAB2-12 states: less body-height pop, visible arm/counter-
+elbow debt remains, no complete-take adoption. JAB1-11 follows through lease.
+Worker2's709 cached Blitz entry comparisons improve; one private FALL6 AIR0..8
+source study is queued, strict149 source/native tail rows and all93 history.
+Two existing workers continue; no app discovery/dependencies/emulator actions.
+
 ## 2026-12-10 - Gengar owned source installed; finishing queue continues
 
 Gengar marker40000f50 owns506 required files and six named optional backups.

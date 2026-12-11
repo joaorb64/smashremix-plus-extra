@@ -53,6 +53,12 @@ Normal scoped parity `eeab8be1…` reproduces the private qualified ROM
 `411b50f4…` and symbols `d9859a5f…`, actual scoped ID `0x4D`, Boot DMA `0x2C`.
 The final report/marker refresh changes only publication metadata relative to
 that scoped build. All other 504 payloads are exact. A fresh full-roster SRAM96
-build is the next delivery gate; the older R3 ROM does not include this startup.
+build was the next delivery gate; the older R3 ROM does not include this startup.
 Native direct-update evidence is documented in
 [the movement report](gengar-finishing-movement-20261210.md).
+
+That delivery gate now passes in [full29 R4](near-completion-rom-r4-20261210.md),
+ROM1573513026cc and qualification32a4cb72. Actual Gengar ID is0x57, distinct
+from the scoped0x4D. All79 regressions,126-fighter native sizing and complete
+8351-File comparison pass. Only the same-size jump payload changes againstR3;
+all other native payloads, program/data and symbols are exact.
