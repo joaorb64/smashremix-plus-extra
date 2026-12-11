@@ -44,6 +44,10 @@ if args.melee:
     from scripts.boris.melee import load_melee
     import bmesh
     melee_config = load_melee(ROOT / 'extra_characters/Boris/melee.json')
+    from scripts.boris import public_owned130 as _owned130_preview
+    _owned130_preview_subject = _owned130_preview.preflight(ROOT / 'extra_characters/Boris')
+    if _owned130_preview_subject is not None:
+        melee_config = _owned130_preview.active_melee_preview_config(melee_config, bindings, _owned130_preview_subject[0])
     melee_by_action = {m['action']: m for m in melee_config['moves']}
     # Native rendering replaces each hand DL. Remove those original body
     # faces in this unsaved preview scene so the preview shows the same swap.

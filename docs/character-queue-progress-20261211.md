@@ -10,10 +10,10 @@ has been promoted and no new hardware/manual acceptance is claimed.
 
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
-| Boris recovery130 | Full476 visual review, matched98 exports, two-File compile, smoke/normal/rate and eleven late case/facing pairs pass | Remaining three opposite-facing Wait/rapid pairs, then public export/build/install |
+| Boris recovery130 | Full476 visual review, matched98 exports, two-File compile and complete normal/rate/14 late pairs pass; Root native authority8e6f1c76 | Supported export/build route added; fresh public export/repeat, whole-ROM parity and guarded install remain |
 | Jack107 | Native61GC/four-draw motion4e901438 and all four actual GPU/critical boundary reviews pass | No source correction justified; natural task loop/full movie/manual remain; worker moves to Gengar |
 | Blitz AIR94 | Source/media/repeat, AIR-only compile085b2370 and both actual native AIR cases/audits pass their stated gates | Large observed recovery pose jumps keep public94 disabled; next private recovery95 pass preserves startup/active window |
-| Gengar185 | Current required506/physical512 guard and stopped-to-run views pass14febe43; no new defect justified | Matched native brake/turn visible-clock evidence before any new animation change |
+| Gengar185 | Current required506/physical512 guard; actual native appear120 to Wait passes | Correct fixture stick byte+2 to authentic+8, then raw-input/native brake/turn proof; no source change justified |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
 
 Boris late reports use one frozen V2 closure. Completed pairs are +1 JAB1-pre20
@@ -23,11 +23,12 @@ JAB1-Wait-followup(45a9dd74/1cba2e73) and +1
 JAB2-Wait-followup(31ffb64b/f8c0e710), +1 rapid(631c5f36/1471046a), and
 -1 JAB1-pre20(0ef24d59/68b22a64). All seven+1 cases and first-1 case pass.
 -1 JAB1-pre21(e6caf01a/140e533b), -1 JAB2-pre18(e18e086a/d71f0f86) and
--1 JAB2-pre19(075d91f4/dd189e35) also pass. Only opposite-facing two Wait
-followups and rapid remain; their baselines are active/queued. The other
-complete case/facing reports must be recorded individually under identical code,
-source and capture; every candidate must validate its exact baseline hash. A
-complete manifest requires all14 unique pairs, not partial native-context rows.
+-1 JAB2-pre19(075d91f4/dd189e35), -1 JAB1-Wait-followup(4ed161ac/230275d6),
+-1 JAB2-Wait-followup(3c8fa616/0a8f2a19) and -1 rapid(787c0bbe/d36b1323)
+also pass. Complete reference9010d7d4 and candidate01bef2da manifests cover
+all14 whole-context pairs. Root V2 authority8e6f1c76 validates those, six normal
+cases, both rate runs and the separate exact defined-ABI comparisonbcc754db.
+No more private case jobs are needed before public source130 export.
 Rates bf32d9ce/7a4e0858 and cached comparisonbcc754db close only the rate gate.
 
 Root's GPU backend source1f598772 and compiled x86 EXEf12e25d0 are distinct.
@@ -107,6 +108,30 @@ Portable public94 proposals remain disabled under owned94-public-preparation.
 Root found a deletion edge in automatic rollback: FileNotFoundError could stop
 restoration of other owned writes. The separately named V2 fixes that conflict
 handling and passes disposable controls; no actual package install occurred.
+
+Recovery95 V1 and exact553 V2 remain retained pre-save negatives. V1 found only
+553 inactive LINEAR handle-Y differences; all101 early source poses and1725
+prefix coefficients were exact. Narrow V2 authenticates that exact witness but
+then correctly refuses raw Idle endpoint inequality. Bounded authenticated
+Ground93/Idle extraction4c6e338d finds27 tiny channel differences at45/46,
+maximum2.384e-7 (no2pi jump), with pinned-rig surface residual below.000129.
+A separately named V3 will key savedIdle0 directly at45/46; it must preserve
+Ground26..44 and all startup/active/native-prefix/history guards. Nothing from
+these failed studies is eligible for source installation or native acceptance.
+
+Boris shared support uses the reviewed three additive hooks plus three portable
+helpers. Unchanged lines preserve their actual mixed legacy endings; explicit
+.gitattributes pins retain those bytes and new LF helpers. Public qualification
+pins are earned native evidence, not artifact imports at routine execution.
+First public job V1 retained an early CLI import failure before Blender; fixed
+the exporter ROOT import path. Separate supported fresh/repeat V2 passes in237s:
+freshbb34f0af/repeat977aa496, all97 managed/other96 exact,37 assertions and
+source130/private130/canonical129/helper protections pass. Root additive-route
+review preserves the whole legacy Python AST after removing five/three new
+nodes; build text is exact after removing eight new blocks and one added blank
+line. PowerShell parses without errors and canonical preflight reports legacy.
+Canonical129 remains untouched. Public scoped compile parity and default-route
+controls must pass before the guarded four-payload/marker-last source adoption.
 
 Before resuming, inspect the real lease owner and
 artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipts.

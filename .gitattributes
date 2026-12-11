@@ -2779,3 +2779,11 @@ scripts/humanoid/textures.py text eol=lf
 tests/blender_boris_melee.py text eol=lf
 scripts/boris/render_ready_recovery_source_v3.py text eol=lf
 scripts/boris/encode_ready_recovery_complete_v2.py text eol=lf
+
+# Preserve qualified Boris owned130 helpers and mixed legacy shared bytes.
+scripts/boris/public_owned130.py text eol=lf
+scripts/boris/export_owned130.py text eol=lf
+scripts/boris/blender_owned130.py text eol=lf
+scripts/humanoid_pipeline.py -text
+scripts/build-boris.ps1 -text
+scripts/boris/render_preview.py text eol=crlf

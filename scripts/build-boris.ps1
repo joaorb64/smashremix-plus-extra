@@ -118,8 +118,26 @@ function ConvertTo-WindowsArgument {
     return '"' + $escaped + '"'
 }
 
+# BEGIN OWNED130 INITIAL STATE (draft; existing legacy defaults remain below)
+$script:owned130 = $false
+$script:owned130ExporterReport = $null
+$script:owned130ProcessedAudio = $null
+$script:owned130ProcessedAIFCSHA = $null
+# END OWNED130 INITIAL STATE
+
 function Get-PackageHashes {
     $hashes = [ordered]@{}
+    # BEGIN OWNED130 FULL SNAPSHOT
+    if ($script:owned130) {
+        $allOwned = @(Get-ChildItem -LiteralPath $package -Recurse -File |
+            ForEach-Object { $_.FullName.Substring($package.Length + 1).Replace('\', '/') })
+        foreach ($packageFile in ($allOwned | Sort-Object -Unique)) {
+            $hashes[$packageFile] = (Get-FileHash -LiteralPath (Join-Path $package $packageFile) -Algorithm SHA256).Hash
+        }
+        if ($hashes.Count -ne 130) { throw 'Owned Boris requires its entire exact130 source inventory.' }
+        return $hashes
+    }
+    # END OWNED130 FULL SNAPSHOT
     $packageFiles = @('main.bin', 'character.bin', 'main_reqlist.txt', 'character_reqlist.txt',
                      'profile.json', 'animation_sources.json', 'weapons.json', 'melee.json', 'up_special.json', 'boris.blend')
     # Assembly includes and appender additions participate in the built ROM,
@@ -141,6 +159,16 @@ function Get-PackageHashes {
 }
 
 try {
+    # BEGIN OWNED130 PREFLIGHT (unconditional for Boris, including -SkipExport)
+    if ($Character -eq 'Boris') {
+        $ownedPreflightArguments = @('-u', (Join-Path $repo 'scripts/boris/export_owned130.py'),
+            '--mode', 'preflight', '--package', $package)
+        $ownedPreflightArguments = @($ownedPreflightArguments | ForEach-Object { ConvertTo-WindowsArgument $_ })
+        Invoke-BuildStep -Name 'owned-preflight' -Executable $python -Arguments $ownedPreflightArguments
+        $ownedPreflight = Get-Content -LiteralPath (Join-Path $runDirectory 'owned-preflight.stdout.log') -Raw | ConvertFrom-Json
+        $script:owned130 = [bool]$ownedPreflight.handled
+    }
+    # END OWNED130 PREFLIGHT
     $sourceRomHash = (Get-FileHash -LiteralPath $sourceRom -Algorithm SHA256).Hash
     $audioEncoderPath = Join-Path $repo 'smashremix_extra/audio/vadpcm.py'
     $audioEncoderHash = (Get-FileHash -LiteralPath $audioEncoderPath -Algorithm SHA256).Hash
@@ -151,6 +179,17 @@ try {
         if ($Action) { $exportArguments += @('--action', $Action) }
         if ($BlendPath) { $exportArguments += @('--blend', $BlendPath) }
         if ($BlenderPath) { $exportArguments += @('--blender', $BlenderPath) }
+        # BEGIN OWNED130 DONOR + DIRECT OUTPUT
+        if ($script:owned130) {
+            $ownedDonor = Join-Path $runDirectory 'owned-donor'
+            $ownedOutput = Join-Path $runDirectory 'owned-export'
+            $ownedDonorArguments = @('-u', (Join-Path $repo 'scripts/boris/export_owned130.py'), '--mode', 'donor',
+                '--package', $package, '--original-rom', $sourceRom, '--output', $ownedDonor)
+            $ownedDonorArguments = @($ownedDonorArguments | ForEach-Object { ConvertTo-WindowsArgument $_ })
+            Invoke-BuildStep -Name 'owned-donor' -Executable $python -Arguments $ownedDonorArguments
+            $exportArguments += @('--owned-donor', $ownedDonor, '--owned-output', $ownedOutput)
+        }
+        # END OWNED130 DONOR + DIRECT OUTPUT
         $exportArguments = @($exportArguments | ForEach-Object { ConvertTo-WindowsArgument $_ })
         Invoke-BuildStep -Name 'export' -Executable $python -Arguments $exportArguments
         $exportResult = Get-Content -LiteralPath (Join-Path $runDirectory 'export.stdout.log') -Raw | ConvertFrom-Json
@@ -158,12 +197,50 @@ try {
         if (-not (Test-Path -LiteralPath $exportManifest -PathType Leaf)) {
             throw 'Export did not identify its completed manifest.'
         }
+        # BEGIN OWNED130 CURRENT REPORT
+        if ($script:owned130) {
+            if ($exportResult.schema -ne 'boris-owned130-current-export-v1' -or -not $exportResult.passed -or
+                -not $exportResult.managed97_exact -or -not $exportResult.source130_unchanged) {
+                throw 'Owned export did not return its actual passed current97/98 report.'
+            }
+            $script:owned130ExporterReport = $exportResult.exporter_report
+            $expectedCurrentReport = Join-Path (Join-Path (Join-Path $runDirectory 'owned-export') 'generated98-active') 'report.json'
+            if ([IO.Path]::GetFullPath($script:owned130ExporterReport) -ne [IO.Path]::GetFullPath($expectedCurrentReport)) {
+                throw 'Owned exporter report is not this current active export.'
+            }
+            if (-not (Test-Path -LiteralPath $script:owned130ExporterReport -PathType Leaf)) {
+                throw 'Current owned exporter report is missing; no retained report fallback.'
+            }
+            if ((Get-FileHash -LiteralPath $script:owned130ExporterReport -Algorithm SHA256).Hash.ToLowerInvariant() -ne
+                $exportResult.exporter_report_RAW) { throw 'Current owned exporter report bytes differ.' }
+            $expectedCurrentManifest = Join-Path (Join-Path $runDirectory 'owned-export') 'export.json'
+            if ([IO.Path]::GetFullPath($exportManifest) -ne [IO.Path]::GetFullPath($expectedCurrentManifest)) {
+                throw 'Owned exporter returned a foreign or stale manifest.'
+            }
+        }
+        # END OWNED130 CURRENT REPORT
     }
     $packageHashes = Get-PackageHashes
     Invoke-BuildStep -Name 'append' -Executable $python -Arguments @(
         '-u', ('"{0}"' -f (Join-Path $repo 'character_appender.py')),
         '--single_character', $Character
     )
+    # BEGIN OWNED130 DERIVED AUDIO BEFORE ASSEMBLY
+    if ($script:owned130) {
+        $processedOwnedPackage = Join-Path $repo 'build/extra_characters/Boris'
+        $ownedAudioArguments = @('-u', (Join-Path $repo 'scripts/boris/export_owned130.py'), '--mode', 'processed-audio',
+            '--package', $package, '--processed', $processedOwnedPackage)
+        if (-not $SkipExport) { $ownedAudioArguments += @('--manifest', $exportManifest) }
+        $ownedAudioArguments = @($ownedAudioArguments | ForEach-Object { ConvertTo-WindowsArgument $_ })
+        Invoke-BuildStep -Name 'owned-processed-audio' -Executable $python -Arguments $ownedAudioArguments
+        $script:owned130ProcessedAudio = Join-Path $runDirectory 'owned-processed-audio.stdout.log'
+        $ownedAudioResult = Get-Content -LiteralPath $script:owned130ProcessedAudio -Raw | ConvertFrom-Json
+        if (-not $ownedAudioResult.processed_AIFC_exact -or -not $ownedAudioResult.source130_unchanged) {
+            throw 'Owned processed audio did not retain actual derived-AIFC/source identity.'
+        }
+        $script:owned130ProcessedAIFCSHA = (Get-FileHash -LiteralPath (Join-Path $processedOwnedPackage 'sounds/i_am_invincible.aifc') -Algorithm SHA256).Hash
+    }
+    # END OWNED130 DERIVED AUDIO BEFORE ASSEMBLY
     Invoke-BuildStep -Name 'assemble' -Executable $env:ComSpec -Arguments @(
         '/d', '/s', '/c', ('call "{0}"' -f (Join-Path $repo 'patch_extra.bat'))
     )
@@ -225,6 +302,24 @@ try {
         diagnostic_input_allowed = [bool]$AllowModifiedInputDelay
         status = 'build_passed_runtime_not_tested'
     }
+    # BEGIN OWNED130 POST-ASSEMBLY AIFC GUARD
+    if ($script:owned130) {
+        if ((Get-FileHash -LiteralPath (Join-Path $processedOwnedPackage 'sounds/i_am_invincible.aifc') -Algorithm SHA256).Hash -ne
+            $script:owned130ProcessedAIFCSHA) { throw 'Actual processed AIFC changed after its pre-assembly identity check.' }
+    }
+    # END OWNED130 POST-ASSEMBLY AIFC GUARD
+    # BEGIN OWNED130 BUILD METADATA
+    if ($script:owned130) {
+        $result['actual_source_role'] = 'owned130'
+        $result['source_required_files'] = 130
+        $result['whole130_source_snapshot'] = $true
+        $result['exporter_report'] = $script:owned130ExporterReport
+        $result['owned_export_skipped'] = [bool]$SkipExport
+        $result['derived_AIFC_check'] = $script:owned130ProcessedAudio
+        $result['derived_AIFC_SHA256'] = $script:owned130ProcessedAIFCSHA
+        $result['owned_preflight'] = Join-Path $runDirectory 'owned-preflight.stdout.log'
+    }
+    # END OWNED130 BUILD METADATA
     $json = $result | ConvertTo-Json -Depth 5
     $json | Set-Content -LiteralPath (Join-Path $runDirectory 'build.json') -Encoding UTF8
     $json | Set-Content -LiteralPath (Join-Path $diagnostics 'latest-build.json') -Encoding UTF8

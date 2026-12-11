@@ -186,6 +186,10 @@ def install_outputs(staged: Path, package: Path) -> dict:
 
 
 def export(args: argparse.Namespace) -> dict:
+    from scripts.boris.export_owned130 import export_if_owned
+    owned130 = export_if_owned(args, PACKAGE)
+    if owned130 is not None:
+        return owned130
     blend = args.blend.expanduser().resolve()
     rom = args.rom.expanduser().resolve()
     profile_path = PACKAGE / "profile.json"
@@ -285,6 +289,8 @@ def main() -> None:
     parser.add_argument("--rom", type=Path, default=ROOT / "smashremix/roms/original.z64")
     parser.add_argument("--timeout-seconds", type=int, default=1200)
     parser.add_argument("--build-lock-held", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--owned-donor", type=Path, help="Owned130 only: explicit freshly prepared exact donor directory")
+    parser.add_argument("--owned-output", type=Path, help="Owned130 only: fresh current export output below artifacts/boris")
     args = parser.parse_args()
     if args.action == "" or args.timeout_seconds <= 0:
         parser.error("An explicit --action must be nonempty and --timeout-seconds must be positive")
