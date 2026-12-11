@@ -12,11 +12,17 @@ exact. Canonical Rodman is unchanged.
 
 - Native receipt: `8c0849dacc6d77c60acee22d9f9f635e9b5abf312edd8e2547ee63c62eb7d10d`.
 - Root job protections: `07f878c5202144227a1dec8d4586af9a20fe580e742927a97798074c1dfc5ab1`.
-- Root review: `ff431cb60384305b932a8a2359bfc772a966cf73832e779611ed75b6f0204c21`.
+- Public-contract Root review: `a8b671c1d1c1580ecaf0f81b5433a2d13df82778ffe22e6243c47cdea625d3e8`.
+- Initial full audit (retained): `ff431cb60384305b932a8a2359bfc772a966cf73832e779611ed75b6f0204c21`.
 
 Evidence is under `artifacts/rodman/defensive-crouch-source33-v7/native-floor-full1690-v1`
 and `artifacts/rodman/source33-full1690-protected-job-20261211-v1`.
-The public source codec now pins those actual native/review receipts.
+The public source codec now pins the actual native receipt and compact review.
+The initial full audit had extra top-level fields and did not satisfy the public
+contract. CompactV2 preserves them in details; the actual public-envelope reader
+passes without weakening its schema. The initial codec-only roundtrip did not
+establish that semantic compatibility. A staged75 normal export is now running;
+no result is credited in advance.
 
 This qualifies prospective native source20 behavior. Public75 staging and
 normal export parity, a fresh compiled23 build/readback, matching255 smoke and

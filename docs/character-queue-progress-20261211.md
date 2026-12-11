@@ -501,3 +501,26 @@ device pump may consume only that authenticated boundary/SP/RA/args and must
 return naturally to STOP; all later calls stay STOP-only. No PC/stack/counter
 seed. Bom private RUN69 author is prepared/frozen (dbe64623, author6c7f9e52,
 readyf04d8994), not executed.
+
+15:26 UTC continuation: Rodman compact-review semantic correction is pinned in
+codec318f8d6a (native8c0849da; compacta8b671c1; original auditff431cb6 retained).
+Actual public-envelope reader passed; direct75 stage plus one complete normal
+export now running through the lease, helper10120/ready1aa920d2. No installation.
+Blitz97 focus100.3s and full430.4s media completed; peer reviewed all47 integer
+states,123 quarter pairs/view and every GIF state. No new part loss. Source96
+boot-spin negative retained; contexts and native97 qualification still pending.
+Zangief raw80 baseline failed on released catch forecast after523.6s, no B/capture;
+cleanup passed. WALK32 V2 prepared, unrun; no teleport or HOLD patch authorized.
+SubZero105 native matrix job failed207.3s before frames: selected default DL absent
+from observer allowlist. Exact descriptor-derived supplement pending; no GPU credit.
+Bom RUN69 V2 sampling is genuinely fractional but stopped22.1s on unchanged
+joint03.ty; no packet/scene saved. Worker2 diagnosing without widening tolerances.
+Bom surface V1 wrong Item malloc return PC8016DEAC corrected to actual8016DEB4;
+SC already initializes pools (no duplicate init). V2 reached raw throw, sizzle,
+then refused native ItemMap FGM46 at8017376C (229.3s). Exact R5 ROM/RAM and primary
+itmap.c prove that audio return is unused. V3 adds only that third output service
+(proof836de264, ready35ba726a); queued helper9324 behind Rodman. All native Map,
+arming/blast/cleanup predicates remain. No source/gameplay repair inferred.
+Both existing workers rolling: full Blitz review then ninja default routes; Bom
+RUN failure observation. Root owns runtime jobs, reviews and commits. R5 remains
+latest qualified delivery; emulator/saves untouched.
