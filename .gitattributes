@@ -2745,3 +2745,35 @@ extra_characters/Gengar/model-abi-v1.json -text
 extra_characters/Gengar/runtime-baseline.json text eol=lf
 
 docs/near-completion-rom-r4-20261210.md text eol=lf
+
+# Preserve private Boris source-study and executed negative ancestry RAW.
+scripts/boris/analyze_recovery_source_refusal_v1.py text eol=lf
+scripts/boris/author_ready_recovery_source_v2.py text eol=lf
+scripts/boris/author_ready_recovery_source_v5.py text eol=lf
+scripts/boris/encode_ready_recovery_transition_v1.py text eol=lf
+scripts/boris/ready_recovery_support_v3.py text eol=lf
+scripts/boris/render_ready_recovery_source_v2.py text eol=lf
+scripts/boris/author_ready_recovery_source_v1.py text eol=lf
+scripts/boris/author_ready_recovery_source_v3.py text eol=lf
+scripts/boris/author_ready_recovery_source_v4.py text eol=lf
+scripts/boris/ready_recovery_support_v1.py text eol=lf
+scripts/boris/ready_recovery_support_v2.py text eol=lf
+scripts/boris/inspect_fixed_ready_retime_v1.py text eol=lf
+docs/boris-private-ready-recovery-source-20261210.md text eol=lf
+
+# Keep inherited Boris source-study dependency bytes on checkout.
+scripts/boris/create_melee_actions.py text eol=lf
+scripts/boris/firing.py text eol=lf
+scripts/boris/lifecycle.py text eol=lf
+scripts/boris/melee.py text eol=lf
+scripts/boris/source_snapshot.py text eol=lf
+scripts/boris/up_special.py text eol=lf
+scripts/boris/weapons.py text eol=lf
+scripts/humanoid/bindings.py text eol=lf
+scripts/humanoid/export_animation.py -text
+scripts/humanoid/export_model.py -text
+scripts/humanoid/model.py -text
+scripts/humanoid/neutral_special.py text eol=lf
+scripts/humanoid/profile.py -text
+scripts/humanoid/textures.py text eol=lf
+tests/blender_boris_melee.py text eol=lf
