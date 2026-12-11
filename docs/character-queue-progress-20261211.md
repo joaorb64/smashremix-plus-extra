@@ -372,7 +372,7 @@ entry3auth constants plus exact observer-copy path only. Run after higher-priori
 Zangief capture/correction work, through the same lease.
 
 Worker2's Scorpion cached audit854c0599/current182=R4=R5 verifies19 routes/58
-clips; actual kind64/Main7803/model7804. Nonconstant Idle/Run/Jump packets do not
+clips; actual kind0x64 (100)/Main7803/model7804. Nonconstant Idle/Run/Jump packets do not
 prove current input playback. Disabled current182 native gate ready9adbf394 has
 13 cached controls and870 inputs; source3ea3488d/drivera66a7c9c/observer46a83df8.
 Native entry->Wait,8Idle, raw Dash/Run/release,Cup8 jump/land,suffix,destroy.
@@ -384,7 +384,7 @@ native parse timing. Worker2 prepares separate timing supplement and Sub-Zero
 current battle-visibility audit; Scorpion V1 and all Blitz inputs stay frozen.
 
 Worker1's Mundo audit51e87b5e maps269 current inputs to R4/R5,61Actions/60clips,
-kind56/Main6256/model6257/blade6258/223Files. Up B EB/EE exists but raw input proof
+kind0x56 (86)/Main6256/model6257/blade6258/223Files. Up B EB/EE exists but raw input proof
 remains. Clear duplicate-held blade and no-spin gaps support PRIVATE disabled
 implementation preparation: selected104 blade triangles removed from317 hand
 triangles leaves213, all6 roles; model companion adds2768 bytes. Separate identity
@@ -393,7 +393,20 @@ visual child for projectile adds96 bytes/retains86 source faces and root heading
 required. Source snapshot omits BOOLEAN mask; current-mask/cached104 witness may
 need integration in eventual export. Visibility uses CURRENT GObj+native playernum
 (epoch changes on reflected ownership); no stale last-WP cache or cooldown change.
-Native WP pool32x2C0=5800, GObj kind3F4/link5, head80046704, next+4. Overlap24
+Native WP pool32×0x2C0=0x5800, GObj kind3F4/link5, head80046704, next+4. Overlap24
 ticks from throw46/release14/lifetime70 is retained. Runtime soft fallback and
 validated instance-only DL changes are required; no canonical/Blender/native work.
 Both existing worker slots remain active, no descendants.
+
+13:25 UTC continuation: both existing workers are active. Mundo private concrete
+implementation remains worker1-owned. Worker2 completed Scorpion Idle timing-only
+supplement743120f2 and Sub-Zero current105 audit/disabled plan a15f227c, then
+received the runnable native full-body subject/observer task. Root reviewed the
+Scorpion current182 subject/driver/observer and found the immutable845 scene
+component omits genuine device initialization. This is the same fixture gap
+that blocked Zangief V2 before raw B. Worker2 will integrate the already-qualified
+InitDevices/AddClient/ack component in named successors for the ninja cases; no
+recv/send/parser traps or thread seeds. Original V1/supplement remain frozen.
+No new ninja native or GPU credit, and no canonical source changes. Rodman still
+has five completed groups/770 passing rows, native child16780 active BelowNormal;
+Blitz97 remains the sole waiting helper. No competing build or emulator action.
