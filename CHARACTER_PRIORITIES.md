@@ -45,7 +45,7 @@ Do not close the playtest checkboxes below on build evidence alone. In
 particular, the uncertain Hyrule visual report and normal-play ninja appearance
 and animation reports retain their manual acceptance boundary.
 
-User notes from November 25–December 9, 2026. These are grouped by character, not a newly
+User notes from November 25–December 11, 2026. These are grouped by character, not a newly
 invented ranking across characters. Keep exploratory ideas open rather than
 turning every suggestion into a fixed specification.
 
@@ -376,6 +376,23 @@ December 9 additional user playtest feedback:
   after establishing the current behavior.
 
 ## Achilles
+
+December 11 user playtest feedback:
+
+- [ ] **Make Up B stronger.** The user wants a stronger Up B; the exact tuning
+  target (recovery lift/reach, attack power, or both) remains unspecified.
+- [ ] **Give his movement an overall fluidity pass.** He needs to move a little
+  more smoothly. Review animation and transitions; no specific physics change
+  was requested.
+- [ ] **Add an idle animation.** Give him a readable authored idle in gameplay.
+- [ ] **Make growing anger more expressive.** Preserve the red effect the user
+  likes, but add more visible pulsing as he gets angrier. The current tint reads
+  as merely hot rather than angry. Explore pulsing intensity and possibly color
+  variation; the exact colors and rhythm are open, not a fixed palette change.
+- [ ] **Clarify Neutral B and explore a stronger charge-up.** Its current
+  behavior confuses the user. Make charging, release and payoff easier to read;
+  charging up more is a tentative idea. Clarify whether that means a longer
+  charge, more power or stronger presentation before changing its mechanics.
 
 - [ ] **Give Down B's shield pose a stronger heroic stance.** December 9:
   the shielding pose looks too dainty. Refine its body/arm acting to feel more
