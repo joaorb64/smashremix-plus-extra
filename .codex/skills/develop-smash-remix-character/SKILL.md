@@ -1,6 +1,6 @@
 ---
 name: develop-smash-remix-character
-description: Create, build, and refine Smash Remix +EXTRA characters in this repository. Use for new fighter packages, source model research/import, iterative moves and animation work, scoped builds, fighter-ID discovery, resource-list hangs, or runtime model triage.
+description: Create, build, and refine Smash Remix +EXTRA characters in this repository. Use for new fighter packages, source model research/import, moves and animation work, motion-quality review, scoped builds, fighter-ID discovery, resource-list hangs, or runtime model triage.
 ---
 
 # Develop a Smash Remix character
@@ -19,6 +19,16 @@ presentation. A complete moveset design is not required before beginning.
 
 Delegate independent work with disjoint file ownership, following repository
 coordination rules. Keep short checkpoints in `docs/agent-worklog.md`.
+
+## Review motion quality
+
+Use the dedicated [motion quality pass](references/motion-quality.md) during
+animation refinement and before calling a fighter polished. It covers every
+move family, everyday movement, and transitions. Review changed groups as work
+progresses, then account for the whole fighter. Independently identify weak
+acting and refine clear problems within the authorized scope. Record inspected
+actions, evidence, artistic verdicts and gaps; sampled or technically valid
+animations do not clear unreviewed motion. Keep gameplay acceptance separate.
 
 ## Build and verification
 

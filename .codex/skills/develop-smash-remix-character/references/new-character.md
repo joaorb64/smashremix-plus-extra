@@ -72,6 +72,20 @@ refinement, then presentation polish and the user's fix priorities.
   checks and packed-pose previews; keep rendered appearance, compiled behavior,
   and the user's observed gameplay results distinct.
 
+## Review motion quality across the fighter
+
+- [ ] Run the dedicated [motion quality pass](motion-quality.md) over combat,
+  everyday movement, presentation, and the transitions between actions. Review
+  changed groups during development and cover the full reachable kit before
+  calling its motion polished. Include inherited motions and fallbacks.
+- [ ] Record each action or justified group as unreviewed, needs work, or
+  acceptable offline, with version-matched evidence and a specific artistic
+  judgment. Identify fluidity, weight, appeal and acting problems independently;
+  do not leave discovery of obvious weak motion to the user.
+- [ ] Refine clear problems in coherent groups, re-export the matched package,
+  and re-review affected actions and transitions. Preserve intended mechanics
+  and character style. Keep missing gameplay/context evidence explicit.
+
 ## Polish identity and presentation
 
 - [ ] Finish name/nameplate, stock icon, portrait/flash, costume colors, and
@@ -82,6 +96,7 @@ refinement, then presentation polish and the user's fix priorities.
 - [ ] Author entrance, selection reaction, victory poses, and losing presentation.
   Match props, expressions, visibility, effects, and sound timing to the Actions.
   Treat elaborate scene ideas as feasibility work before committing to a design.
+  Apply the motion quality pass to these new Actions as well.
 
 ## Checkpoint and hand off
 

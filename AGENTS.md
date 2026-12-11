@@ -36,6 +36,17 @@ so another coordinator or a still-running job is not duplicated. Missing manual
 gameplay acceptance does not stop independent offline work. A build alone does
 not complete a character's pending moves, visual review, animation or polish.
 
+## Motion quality review
+
+Treat motion quality as a dedicated development pass across the entire fighter:
+combat, locomotion, presentation, and transitions. Follow
+`.codex/skills/develop-smash-remix-character/references/motion-quality.md`.
+Independently inspect for fluidity, natural or deliberately stylized movement,
+weight, appeal, and polished, intentional acting; do not wait for the user to
+identify each weak move. Record coverage and an artistic verdict separately
+from technical checks. A sample does not clear a moveset; unreviewed actions
+remain unreviewed. Repeat the relevant review after animation changes.
+
 ## Character integrity
 
 - Use the user's selected source meshes and textures when supplied. A blocked

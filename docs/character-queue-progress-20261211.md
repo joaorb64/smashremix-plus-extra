@@ -1,5 +1,12 @@
 # Character queue continuation - December11
 
+December11 workflow update: the user requested a dedicated motion quality pass
+across the full fighter, including combat, everyday movement and transitions.
+Use the [motion quality reference](../.codex/skills/develop-smash-remix-character/references/motion-quality.md)
+for finishing work and report explicit action coverage. The earlier four-fighter
+review remains a sample; this workflow change grants no new animation acceptance
+and does not change existing worker ownership.
+
 Keep the existing two workers rolling. Root owns shared support, heavy jobs,
 review and commits. Use only the existing resource lease; do not operate the
 user emulator/saves or change dependencies. This small note carries current

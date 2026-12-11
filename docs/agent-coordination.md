@@ -29,6 +29,12 @@ work meanwhile.
    workers to finish or end the run after one pair. Continue subsequent moves,
    animation, refinement and presentation passes using the character checklist.
    A successful build or a baseline model does not finish the remaining kit.
+   Include the dedicated [motion quality pass](../.codex/skills/develop-smash-remix-character/references/motion-quality.md)
+   in finishing work: review artistic quality across combat, everyday movement,
+   and transitions, with explicit action coverage. The parent checks the actual
+   motion and verdict before accepting a polish result; a sample clears only
+   the actions and contexts actually reviewed. Re-review relevant motion after
+   changes, preserving existing ownership and heavy-job turns.
 6. After a useful step, record what changed, what was checked, any remaining
    issue, and the exact next action. Commit stable source checkpoints. Keep
    ROMs, logs, and other generated evidence in ignored artifacts.
