@@ -524,3 +524,19 @@ arming/blast/cleanup predicates remain. No source/gameplay repair inferred.
 Both existing workers rolling: full Blitz review then ninja default routes; Bom
 RUN failure observation. Root owns runtime jobs, reviews and commits. R5 remains
 latest qualified delivery; emulator/saves untouched.
+
+15:35 UTC checkpoint: actual Rodman75 stage + normal repeat PASS186.9s, all8
+protections/all75 through fresh exporter exact; Root review806c9b43. Worker2
+preparing original-stage scoped23 build entry, then Bom source numerical audit.
+Blitz97 contextual media PASS74.0s, all3 protections; Root viewed all4 boards,
+selected Fall coherent, unselected ground/Wait limitation retained. Worker1
+preparing typed ninja descriptor routes, then Blitz97 next integration.
+Bom source TS witness reproduced negative21.4s (2fddbdc3), all3 protections;
+8 local translation drifts 2.098e-5..4.196e-5, no saved candidate. No guard widened.
+Bom surface V3 actually reached fuse119 floor impact at68,18 blast callbacks,
+retirement+8 and exact FP/item cleanup, then refused on12 incomplete observer
+events. Two inherited PCs were mislabeled function entries: DF0D4 is a weapon
+Map epilogue, DF130 is inside motion-event switch with adjusted stack. Named V4
+now observes actual ftMainPlayAnim E07D4 / ftMainPlayAnimEventsAll E0830 instead;
+all return/ABI and native lifecycle predicates remain. Proof f82b1110,
+ready39952b44, helper15756 running. No game-source change or new hardware credit.

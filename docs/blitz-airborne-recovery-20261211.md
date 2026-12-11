@@ -40,3 +40,14 @@ remain subsequent gates.
 · [exact late-foot diagnosis](../artifacts/blitz/air-recovery96-late-footR-chart-review-20261211-v1/analysis.json)
 · [complete critical media review](../artifacts/blitz/air-recovery96-independent-media-review-20261211-v2/critical-review-v1.json)
 · [Root review](../artifacts/blitz/air-recovery96-Root-media-review-20261211-v2/review.json).
+
+Source97 complete media and contexts now exist. Peer c70a1993 reviewed every
+integer state, all123 old/new quarter comparisons/view and every GIF decode;
+Root viewed complete front/side integer boards and all4 full context boards.
+The visible Source96 raised-boot full turn is gone. No new limb/material loss.
+Stale descriptive outer source_role wording and inactive LINEAR handle metadata
+are recorded in the peer review; actual97 scene/profile/output pins establish
+the role. Context job passed74.0s, all3 protections. Selected air_fall joins the
+observed Fall receiver coherently. Unselected air_wait remains unsuitable and
+does not earn ground support/selection credit. These are host97 predictions on
+recorded94 carriers, not native97 or GPU results. CanonicalGround93/122 remains.

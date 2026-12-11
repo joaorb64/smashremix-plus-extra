@@ -29,3 +29,10 @@ normal export parity, a fresh compiled23 build/readback, matching255 smoke and
 1,735 compiled controls, sizing, graphics and manual likeness/gameplay remain.
 It does not establish natural Man/kernel startup, physical8Mi residency or GPU
 appearance. R5 remains the delivered ROM while those next gates run.
+
+The actual public75 stage and exactly one complete normal export passed186.9s.
+All75 RAW maps agree through the fresh exporter; all8 Root protections pass.
+Qualification1d9599da, stage2e20d193, repeat0b1faf79, exporter e7c30177, Root
+review806c9b43 are retained under source33-public75-stage-normal-repeat-20261211-v1.
+No package is installed. The compiled23 pass will use that original stage as
+its package argument, matching the actual exporter command's subject identity.
