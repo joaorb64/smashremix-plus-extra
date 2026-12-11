@@ -343,13 +343,13 @@
       "sha256": "9438f28cac1bce738ebcb3c7af7a65e462c8f0f351609c4f87122a8075613ea8"
     },
     "RUN": {
-      "action": "BOMBERMAN_RUN",
+      "action": "BOMBERMAN_RUN_FOLLOW_V7",
       "frames": 33,
       "ticks": 32,
       "loop": true,
       "flags": 1,
-      "bytes": 1376,
-      "sha256": "6d0ba67a7444f09e65e316eee63164137e23c1dd1fe970343247a6219fc35523"
+      "bytes": 1900,
+      "sha256": "cc15fba803145e4d622432f88d7949bf86a23d5f46aa5f6b576622857eb861b4"
     },
     "RUN_TURN": {
       "action": "BOMBERMAN_RUN_TURN",

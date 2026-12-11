@@ -238,7 +238,7 @@ Character.edit_action_parameters(BOMBERMAN,Action.CrouchEnd,File.BOMBERMAN_ANIM_
 Character.edit_action_parameters(BOMBERMAN,Action.FallSpecial,File.BOMBERMAN_ANIM_FALL_SPECIAL,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.LandingSpecial,File.BOMBERMAN_ANIM_LAND_SPECIAL,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.Taunt,File.BOMBERMAN_ANIM_TAUNT,BombermanMoves.quiet,0x1)
-Character.edit_action_parameters(BOMBERMAN,Action.Entry,File.BOMBERMAN_ANIM_ENTRY,BombermanMoves.quiet,0x1)
+Character.edit_action_parameters(BOMBERMAN,Action.Entry,File.BOMBERMAN_ANIM_IDLE,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.Jab1,File.BOMBERMAN_ANIM_JAB1,BombermanMoves.JAB1,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.Jab2,File.BOMBERMAN_ANIM_JAB2,BombermanMoves.JAB2,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.MARIO.Jab3,File.BOMBERMAN_ANIM_JAB3,BombermanMoves.JAB3,0x1)

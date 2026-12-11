@@ -1,10 +1,11 @@
 # Bomberman RUN69 finishing pass
 
-Public feedback68 and the qualified R5 ROM remain unchanged. The private69
-source adds one phased upper-body run followthrough Action. Root, feet, gait,
-physics, source assets and the original68 Actions remain intact. Source, visual
-and bounded native component gates pass; public installation and a new full29
-ROM remain pending.
+Public source69 is installed with its intended IDLE binding. The qualified R5
+ROM remains unchanged until the next complete build. The source adds one phased
+upper-body run followthrough Action. Root, feet, gait, physics, source assets and
+the original68 Actions remain intact. Source, visual, bounded native component,
+portable public export and installed-default gates pass; a new full29 ROM
+remains pending.
 
 The V7 author passed71.1s, saved/reopened all129 quarter poses and preserved
 original key/evaluation records and all198 other native packets. Its report is
@@ -66,25 +67,34 @@ fresh whole-package proof of the new binding/marker role.
 The final public-role preparation has285 required files plus the original
 optional backup. Its actual source-only structural guard passes. The supported
 math file was normalized from CRLF to its exact committed LF bytes with the
-entire AST unchanged. Only role/payload constants changed in the public guard;
-its three authorization pins remain unset at this checkpoint. The combined
-qualificationba9370d9 and Root review4cce5909 bind the actual source, media,
-native, private-normal and LF proofs. They authorize the next public-source
-gates and do not claim those gates have run.
+entire AST unchanged. Only role/payload constants and the three earned
+authorization pins changed in the public guard. The combined qualification
+ba9370d9 and Root review4cce5909 bind the actual source, media, native,
+private-normal and LF proofs. Routine export reads the portable source and
+supported code; it does not read these ignored qualification artifacts.
 
-The disabled direct public CLI and six-path installation handoff is
+The direct public CLI and six-path installation handoff is
 `artifacts/bomberman-run69-binding-public-preparation-20261211-v2/handoff-final-v3.json`.
 All15 disposable transaction checks and16 cached refusal checks pass. The
 installer requires a real portable public export first, backs up every original
 file, publishes only four existing changes and two new paths with the manifest
 last, then runs the actual canonical default export. On failure it restores
 still-owned bytes while preserving and reporting concurrent edits/deletions.
-The canonical284-file package remains unchanged.
+The actual portable public CLI then passed92.7s (e62141d9), followed by the
+protected six-path installation and actual default CLI in90.1s. The default
+command deliberately omitted `--source-package`; it used canonical source69
+through the normal public entry. The journal4d5350fe records the full284-file
+backup, all six writes, marker last, success and no rollback. Default
+qualification5c4f4244 binds the fresh exporter6e9aaacb. The portable and default
+routes regenerated the same13 actual clip files, honestly copied186, matched
+all199 packets and complete286-file output, and passed all69 record/evaluation
+and129 source-quality checks plus all5+5 outer/producer protections. Current
+canonical `owned_run69_v1.guard` independently passes with all286 physical
+bytes exact. Canonical now contains285 required files plus its original backup.
 
-Remaining mandatory offline gates are the final-LF public direct repeat, guarded
-matched installation and actual default repeat, followed by a fresh29-character
-banked96 build,79 stability regressions,126-fighter sizing and the strict typed
-R5 comparison. The intended native delta is one RUN File plus the independently
+Remaining mandatory offline gates are a fresh29-character banked96 build,79
+stability regressions,126-fighter sizing and the strict typed R5 comparison.
+The intended native delta is one RUN File plus the independently
 derived generic Entry/Wait selector word. Actual ROM layout changes must be
 classified from the fresh ROM;524 raw packet bytes are not a relocation waiver.
 Prior ROMs, saves, InputDelay and emulator state remain preserved. Jump-family
