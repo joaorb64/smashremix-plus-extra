@@ -615,3 +615,18 @@ Stage1 real margin7610; no substitute status or physics edits. LongIdle280 prep
 7b13f18b is Root-enabled but not launched. Worker2 refilled with portable Bom69
 integration preparation; worker1 continues passive own-scale matrix provenance.
 Rodman full1735 Root phase prepared, not launched; no combined partial pass.
+
+17:07 UTC: HEAD63a5e7b7 saved current stages. Bom media PASS272.6s,263af0b7;
+1032 fresh stills/eight33-frame30fps GIFs, all7 protections. Root viewseb682cc0
+cover complete33 new source/decoded front/side boards and focused quarter/start
+comparisons; all8 timelines independently decoded33/1100ms. No new part/material
+loss; upper change is subtle and upright gait remains. User shown decoded side
+half-speed preview. Worker2 owns portable69/default branch support only; current
+package remains68. Source97 actual air_fall PASS244.9s, context2baa3630 /
+entryfb510238 / lifecycle69b8f515 / passive7010a295,170GC returns/54 recorded
+frames/all input protections. Cached unchanged geometry audit queued behind
+SubZero fresh scale/camera V6 (Rootentryf5496566,ready835c5602).
+Worker1 continuity9a175f1b proves95/97 decoded physical prefix exact through25,
+but26 error32.75,27 error104.57,late up487.49. No late alternate switch is safe
+merely because prefix25 agrees; runtime unchanged. Scorpion Idle280 prepared,
+Rodman full1735 prepared, both unlaunched. Two workers active; no emulator use.

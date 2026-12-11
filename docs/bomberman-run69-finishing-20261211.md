@@ -26,8 +26,12 @@ the original backup. Receipt:
 `artifacts/bomberman-run69-matched-normal-export-20261211-v2/export.json`
 (1138c766).
 
-Fresh current-mesh old/new source/decoded front and side previews are queued.
+Fresh current-mesh old/new source/decoded front and side previews passed272.6s.
 They use newly decoded mesh, UVs, textures and materials. Their full quarter
-stills and intentionally half-speed integer GIFs require review before visual
-credit. Native playback, portable public-role support, adoption and a matched
+stills and intentionally half-speed integer GIFs have complete timeline checks.
+Root viewed all33 new source/decoded front and side boards and selected quarter
+comparisons, finding no new limb/material loss. The change is subtle upper-body
+followthrough; the upright gait remains. Receipt263af0b7 and Root revieweb682cc0
+are under the dated current-mesh preview directory. The decoded side GIF was
+shown to the user. Native playback, portable public-role support, adoption and a matched
 stable ROM are still pending.

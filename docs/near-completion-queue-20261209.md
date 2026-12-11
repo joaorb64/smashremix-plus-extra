@@ -1,11 +1,11 @@
 # Near-completion character queue
 
-December11 current ownership: worker1 reviews Zangief's genuine native Neutral B
-path and Gengar's recorded-native movement visuals; worker2 refines Blitz's
-private airborne recovery96. Boris owned130 is installed and included in R5;
+December11 17:07 UTC ownership: worker1 audits Blitz95/97 late recovery
+continuity after handing off Sub-Zero's native scale proof; worker2 prepares
+Bomberman69 portable public integration. Boris owned130 is included in R5;
 Jack107's four actual native entry/Wait GPU boundaries passed critical review.
 Root coordinates reviews, commits and the sole shared heavy lease. Rodman's
-fresh complete1690 now owns the reserved long window. Use the
+compiled smoke255 passes; its complete1735 window is still pending. Use the
 [current continuation note](character-queue-progress-20261211.md) for job details.
 
 The user's December9 resume supersedes the earlier queue stop. Prioritize
@@ -15,9 +15,9 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Zangief genuine opponent capture preparation | Actual native whiff V3 passes152 GC/690 callbacks and exact cleanup. Gengar paired release/reverse views pass; manual feel remains. |
-| worker2 | Blitz private97 source correction and recovery API plan | Source96 passes but fractional foot.R full turn holds acting. New97 changes two endpoint keys; source/export/media gates remain. Ground93/122 remains canonical. |
-| Root | Shared review, commits and one heavy lease | R5 includes Boris130; all79 fresh checks and126 sizing pass. Rodman source33-V7 single fresh1690 now running under frozen35 helpers; no partial-row union. |
+| worker1 | Blitz95/97 late-phase transition audit | Same-prefix25 is insufficient: next-step26/27 and later alternate switches have large measured physical discontinuities. No speculative runtime selection. Source97 air-Fall native passes; cached geometry audit queued. |
+| worker2 | Bomberman69 portable role/default export and scoped native preparation | Saved69 source, matched199 export and fresh1032-state current-mesh previews pass. Root reviewed front/side and shown half-speed preview. No canonical install yet. |
+| Root | Shared review, commits and one heavy lease | Sub-Zero fresh native scale/camera proof active. Blitz cached97 audit is the only waiting helper. Scorpion longIdle280 and Rodman complete compiled1735 are prepared. R5 remains the qualified delivery. |
 
 The latest delivered [full29 R5 test ROM](near-completion-rom-r5-20261211.md)
 is4f54b163ab65, qualificationed04d9ee. Only Boris JAB1/2 payloads change against
