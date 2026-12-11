@@ -36,3 +36,10 @@ Qualification1d9599da, stage2e20d193, repeat0b1faf79, exporter e7c30177, Root
 review806c9b43 are retained under source33-public75-stage-normal-repeat-20261211-v1.
 No package is installed. The compiled23 pass will use that original stage as
 its package argument, matching the actual exporter command's subject identity.
+
+The staged75 compiled successfully (a5528ee6 ROM; all12 builder and6 authorization
+protections). Fresh actual23 readback18598c8d and native request sizing862f6ced
+pass; sizing scans98 fighters and requests10784B for motion/menu. Root protection
+58c080f4 preserves all6 required readset domains and exact direct sizing command.
+Compiled smoke255 is running; complete1735 and public adoption remain pending.
+Sizing is request evidence, with no physical8Mi residency or GPU claim.

@@ -548,3 +548,37 @@ See docs/bomberman-armed-surface-native-20261211.md; no native draw/GPU credit.
 Rodman scoped23 original75 build now owns lease (Root-ready62d6e3e2). Next waiter
 SubZero105 typed default-DL/matrix V3, helper7420/readyb54a6a59; no code/ROM edit
 or arbitrary model-range fallback. Both workers active, later phases unearned.
+
+16:10 UTC checkpoint: HEAD251b7ebb before this note. Rodman scoped75/23 build
+PASS186.4s, a5528ee6 ROM/5e15be06 symbols, build01be689e, all12 original +6
+authorization protections. Actual23 readback PASS7.9s/18598c8d, all23 bytes +
+processedMain independently derived,20 uniqueclips/22bindings. Native request
+sizing PASS31.2s/862f6ced:98fighters,10784Bmotion/menu. Root sizing protection
+58c080f4 guards262code/63canonical/1source/30export/4297capture/61evidence; exact
+original direct child argv. Root before ledgerV2 preserves earlier lease refusal
+as emptyV1 (no job/source mutation). Smoke255 queued then acquired16:09:31,
+helper16172/Root-readyb7d89629; full1735 unearned. No install.
+Blitz97 two normal83 exports PASS35.0s, full123/canonical122/helpers protected;
+immutable original host authorized in memory. Initial Root host failed1.4s before
+output due workspace import path; corrected host-only path in V2, no exporter
+body change. SameFile94 phase26 primitive refused146.6s before transaction at
+C87F4 borrowed Boris span digest. Worker proves three StaticPart J operands are
+subject-specific; every other word matches. Own-ROM/trap predicate retained,
+new typed certificate/successor pending. No alternateFile/GA/97native credit.
+SubZero nativeV3 ran379.8s: Wait8/Run5 draws passed; Run15 refused full-state
+equality. DiagnosticV4 ran380.1s and retains all3 RAM/before/after/write traces.
+Exact onlystate delta is0x40000 is_magnify_show: nativeF2B54 writesFP+18D,
+EBА34/EBА68 project magnify_pos+1A8/+1AC (RA F2B44). Actual primary display owns
+those fields; no source pose/input mutation shown. Worker will prepare precise
+draw-owned contract, allother state guards remain. No GPU acceptance.
+Scorpion V3 native movement ran215.4s: realEntry120/Idle8/Dash16/Run2 thenBrake
+reaches actual edgeX2278, TeeterStart24 thenTeeter23; not Wait. All881 protections
+pass/no pending. Preserve fixture opportunity negative, no character bug inferred.
+Worker2 preparing longer real-runway opportunity, no physics/status pose seed.
+Bom matrix canary28.7s retained originalnegative but proves fullmatrix local
+derivation, originalRUN RAW exact/lowerpacked exact, all28 TS129quarters exact.
+Regional analysis4555c7ed attributes all58 fractional over2 corners ONLY identical
+boots18/23; changedgeometry max1.10865. Root reviewb3aedf49 selects exact regional
+contract with integer2/TS2e-5/floor2/loop unchanged. V5 author be70dc7e is prepared
+Root-ready0c5d5235, NOT RUN; allold68 and new69 saved/reopened129 matrices required.
+Both workers active; Root jobs remain unnested/sequential. No emulator/save use.
