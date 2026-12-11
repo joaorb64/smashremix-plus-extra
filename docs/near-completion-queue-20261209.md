@@ -1,13 +1,12 @@
 # Near-completion character queue
 
-December11 ownership update: the two existing slots now own Gengar native
-movement and Blitz AIR recovery95. Boris's source-only recovery has cleared the
-complete14 paired native cases, normal/rate qualification and two fresh public
-exports. Root owns its supported-route parity and guarded adoption. Jack's four
-actual native entry/Wait GPU boundary views have passed critical review; natural
-task-loop/full-movie/manual acceptance remains open. Use the
-[current continuation note](character-queue-progress-20261211.md) for exact
-ownership and pending jobs; the older table below records the earlier handoff.
+December11 current ownership: worker1 reviews Zangief's genuine native Neutral B
+path and Gengar's recorded-native movement visuals; worker2 refines Blitz's
+private airborne recovery96. Boris owned130 is installed and included in R5;
+Jack107's four actual native entry/Wait GPU boundaries passed critical review.
+Root coordinates reviews, commits and the sole shared heavy lease. Rodman's
+fresh complete1690 remains the next reserved long window. Use the
+[current continuation note](character-queue-progress-20261211.md) for job details.
 
 The user's December9 resume supersedes the earlier queue stop. Prioritize
 established fighters closest to completion, using one coordinator and the two
@@ -16,11 +15,17 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Fresh130 stage/98+98/37assertions and paired129/130 scoped builds/static5541+IDX pass. First native smoke stops on an invalid post-GC raw-pose guard before any A; actual native contour observer correction is next. Canonical129 unchanged. |
-| worker2 | Jack entry visibility | New disabled cold-camera/nativeGPU proposal follows actual current107 audit. Natural threaded start/manual feel remain open. Rodman C33 public/native23 proposals are disabled; full1690 pending, source63/35helpers exact. Blitz AIR held; Ground93/122 retained. |
-| Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris native contour-boundary correction and Jack cold-camera visibility take the next short windows; Rodman full1690 follows without a partial-row union. |
+| worker1 | Zangief native whiff and Gengar movement review | Zangief V1 stops before input on parent-grammar observer assertion; diagnose against actual native topology. Gengar release paired views pass; reverse views follow. |
+| worker2 | Blitz private airborne96 source | Preserve first pre-save negative; separately named exact392 LINEAR-metadata witness successor retains all source/native/export guards. Ground93/122 remains canonical. |
+| Root | Shared review, commits and one heavy lease | R5 includes Boris130; all79 fresh checks and126 sizing pass. Short native/source gates precede Rodman's single complete1690 run; no partial-row union. |
 
-The latest delivered [full29 R4 test ROM](near-completion-rom-r4-20261210.md)
+The latest delivered [full29 R5 test ROM](near-completion-rom-r5-20261211.md)
+is4f54b163ab65, qualificationed04d9ee. Only Boris JAB1/2 payloads change against
+R4; typed ROM-relative rebases are verified separately and every other payload
+is exact. All79 fresh checks and126-fighter sizing pass. No new hardware or
+full-match acceptance is claimed. The remaining dated sections are history.
+
+The prior delivered [full29 R4 test ROM](near-completion-rom-r4-20261210.md)
 is1573513026cc, qualification32a4cb72. Only Gengar HOVER_JUMP changes against
 R3, at the same11436 bytes; other8350 Files, symbols and native program/data
 are exact. All79 fresh regressions and126-fighter/28136-request sizing pass.
