@@ -218,9 +218,54 @@ def parse_character_file(character_file, actions):
 
                 if action_key != "UNKNOWN":
                     handled_actions.add(action_key)
-                    action_to_anim[f"Action.{action_key}"] = anim_full
+                    # a later -1 keeps the animation an earlier line set
+                    if anim_full != "-1" or f"Action.{action_key}" not in action_to_anim:
+                        action_to_anim[f"Action.{action_key}"] = anim_full
 
     return handled_actions, action_to_anim, character_vars, menu
+
+
+def split_args(text):
+    return [a.strip() for a in text.split(",")]
+
+
+def parse_action_remaps(character_file):
+    """{action name: animation} for the actions a character swaps for a new one
+    through action_replace_map (e.g. CrouchIdle -> Snake.Action.CROUCH). The
+    animation is None when the new action keeps the original's animation.
+
+    A main.asm is read together with the .asm files next to it, which may
+    declare the new actions."""
+    files = [character_file]
+    folder = os.path.dirname(os.path.abspath(character_file))
+    if os.path.basename(character_file) == "main.asm":
+        files = sorted(os.path.join(folder, f) for f in os.listdir(folder) if f.endswith(".asm"))
+    text = ""
+    for path in files:
+        with open(path, encoding="utf-8") as f:
+            text += "".join(strip_comment(line).rstrip("\n") + "\n" for line in f)
+
+    params = {}  # (character, params name) -> animation
+    for match in re.finditer(r"Character\.add_new_action_params\(([^)\n]+)\)", text):
+        args = split_args(match.group(1))
+        if len(args) >= 4:
+            params[(args[0], args[1])] = args[3]
+    new_actions = {}  # (character, new action name) -> animation
+    for match in re.finditer(r"Character\.add_new_action\(([^)\n]+)\)", text):
+        args = split_args(match.group(1))
+        if len(args) >= 4:
+            anim = params.get((args[0], args[3].split(".")[-1]))
+            new_actions[(args[0], args[1])] = None if anim == "-1" else anim
+
+    remaps = {}
+    for block in re.finditer(r"scope\s+action_replace_map\w*\s*:?\s*\{([^}]*\bdh\b[^}]*)\}", text):
+        for original, character, new in re.findall(
+                r"dh\s+Action\.(\w+)\s*;?\s*dh\s+(?:(\w+)\.)?Action\.(\w+)", block.group(1)):
+            for key, anim in new_actions.items():
+                if key[1] == new and (not character or key[0] == character.upper()):
+                    remaps[original] = anim
+                    break
+    return remaps
 
 
 def get_all_used_actions_in_src(actions):
@@ -305,6 +350,12 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
 
     handled_actions, action_to_anim, character_vars, menu = parse_character_file(
         character_file, actions)
+
+    # A remapped action plays the new action's animation, not its own entry.
+    for action, anim in parse_action_remaps(character_file).items():
+        if anim is not None:
+            handled_actions.add(action)
+            action_to_anim[f"Action.{action}"] = anim
 
     if len(character_vars) > 1:
         print(
