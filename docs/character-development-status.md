@@ -1,3 +1,18 @@
+## 2026-12-10 - Gengar owned source installed; finishing queue continues
+
+Gengar marker40000f50 owns506 required files and six named optional backups.
+Protected install a5a1b2fa passes all149 unchanged tests, full161 canonical
+repeat ffa104ed and20 normal source/decoded previews, all reviewed by Root.
+Five payloads plus marker change: the first148/149 failure caught stale report
+inventory and rolled back exactly; regenerated4d9a2d6a changes one jump hash.
+All184 historical Actions plus new take185 preserved; no test relaxation.
+Normal scoped parity eeab8be1 has exact native411b50f4/symbolsd9859a5f; fresh
+full29 SRAM96 delivery is next, R3 remains23041840. Boris V5 source82 passes
+numeric save/reopen but JAB2 first-visible1 may worsen; timed eight-view review
+runs before adoption. Canonical129 unchanged. Worker2 reviews completed Blitz
+cached FALL6 entry audit; Ground93/compact122 frozen. Two existing workers,
+one shared lease, no app discovery/emulator/saves/dependency actions.
+
 ## 2026-12-10 - finishing source and critical visual checkpoint
 
 Gengar unit-scaleV2 source8a511323 passes four unchanged limb tests; first

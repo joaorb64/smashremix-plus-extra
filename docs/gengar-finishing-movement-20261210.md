@@ -261,3 +261,35 @@ is a named owned-source506-required/six-optional contract, safe routine export
 and normal build parity. A terminal-only legacy CLI refusal will prevent the
 old command from resetting the new Jump when the owned marker is present;
 legacy recipe/functions and all validator thresholds stay protected.
+
+## Installed owned source and default export
+
+The public source is now installed under marker40000f50: 506 required files,
+with the six existing optional backups preserved locally. Complete185 saved
+Action identities and historical184 records are retained. Required core and
+physical512 repeat receipts11a0c8c5 and6f506fe0 pass. Normal scoped parity
+eeab8be1 reproduces the qualified ROM411b50f4 and symbolsd9859a5f exactly.
+
+An initial install trial correctly caught the stale jump hash in the runtime
+report:148/149 tests passed, then the exact original511 tree was restored.
+Independent read-only report regeneration4d9a2d6a changes only
+package_animations.files.HOVER_JUMP.bin.sha256. All static model/contract/
+geometry/material/output/evidence-scope fields remain exact. The final install
+therefore changes five payloads plus its marker, not four. No test or runtime
+threshold was relaxed.
+
+Protected install a5a1b2fa passes all149 unchanged tests, complete canonical
+full161 default export ffa104ed and20 normal current preview plates. Root
+reviewed every saved-source/decoded front/side Idle0/Landing5/Jump0/2/4 plate:
+the selected source and decoded startup agree. The small unit-scale entry
+residual remains acceptable for the bounded crouch correction; full-jump arm
+acting and side occlusion remain separate debt. Optional backups, all500
+unchanged required payloads, helpers and both InputDelay copies are exact.
+
+The normal scoped parity predates the report-only inventory refresh. Its504
+non-publication payloads, including every native binary and assembly input,
+match the installed source exactly. A fresh full29 build remains required;
+R3 still excludes this startup. See the
+[current owned export instructions](gengar-owned-source-export-20261210.md).
+No natural-input, post-GC display, floor, GPU, hardware or full-match pass is
+claimed by these source/export checks.

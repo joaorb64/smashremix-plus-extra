@@ -2707,3 +2707,39 @@ scripts/gengar/compile_jump_startup_private_v1.py text eol=lf
 scripts/gengar/captured_jump_startup_private_v1.py text eol=lf
 scripts/gengar/observe_jump_startup_private_v1.py text eol=lf
 scripts/gengar/native_jump_startup_private_v1.py text eol=lf
+
+# Preserve qualified Gengar owned-source/export RAW across checkout.
+scripts/gengar/owned_jump_startup_v1.py text eol=lf
+scripts/gengar/prepare_owned_jump_startup_v1.py text eol=lf
+scripts/gengar/export_owned_jump_startup_v1.py text eol=lf
+scripts/build_gengar_ghost_animations.py text eol=lf
+extra_characters/Gengar/owned_source.json text eol=lf
+extra_characters/Gengar/runtime-report.json text eol=crlf
+docs/gengar-owned-source-export-20261210.md text eol=lf
+
+# Keep inherited Gengar manifest payloads byte-exact; mixed files are raw.
+.gitattributes text eol=lf
+extra_characters/Gengar/ANIMATION_AND_FLIGHT_PLAN.md text eol=lf
+extra_characters/Gengar/ANIMATION_AUTHORING.md text eol=lf
+extra_characters/Gengar/AUDIT.md text eol=lf
+extra_characters/Gengar/FLIGHT_POLISH_STATUS.md text eol=lf
+extra_characters/Gengar/FLUID_LEG_STATUS.md text eol=lf
+extra_characters/Gengar/GengarAI.asm text eol=lf
+extra_characters/Gengar/GengarFlight.asm text eol=lf
+extra_characters/Gengar/GengarLick.asm text eol=lf
+extra_characters/Gengar/GengarMotion.asm text eol=lf
+extra_characters/Gengar/GengarPresentation.asm text eol=lf
+extra_characters/Gengar/Gengar_Stadium2_Assets/gengar.dae text eol=lf
+extra_characters/Gengar/LESSONS.md text eol=lf
+extra_characters/Gengar/LICK_STATUS.md text eol=lf
+extra_characters/Gengar/POLISH_STATUS.md text eol=lf
+extra_characters/Gengar/PRESENTATION.md text eol=lf
+extra_characters/Gengar/PUNCH_PROPOSALS.md text eol=lf
+extra_characters/Gengar/README.md text eol=lf
+extra_characters/Gengar/RECOVERY_PLAN.md text eol=lf
+extra_characters/Gengar/REPAIR_STATUS.md text eol=lf
+extra_characters/Gengar/SPECIAL_ANIMATIONS.md -text
+extra_characters/Gengar/VALIDATION.md text eol=lf
+extra_characters/Gengar/additions/presentation.yaml text eol=lf
+extra_characters/Gengar/model-abi-v1.json -text
+extra_characters/Gengar/runtime-baseline.json text eol=lf

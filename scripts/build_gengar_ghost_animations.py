@@ -430,4 +430,7 @@ def main():
     print(f"Built {len(clips)} authored clips covering {len(rows)} installed bindings; runtime acceptance remains pending.")
 
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    if (PACKAGE/"owned_source.json").exists():
+        raise SystemExit("Owned Gengar source: use scripts/gengar/export_owned_jump_startup_v1.py; legacy regeneration refused.")
+    main()

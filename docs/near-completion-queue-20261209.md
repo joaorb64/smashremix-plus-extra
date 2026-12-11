@@ -7,9 +7,9 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Private131 is rejected: weaker windup and a native rate2 early-idle counterexample. Recovery-only source animation is next. Canonical129 unchanged. |
-| worker2 | Gengar jump startup | Unit-scale private512 source passes four unchanged limb tests and fresh160 integer previews. True-quarter160 now passes. Full161 repeat/export and native qualification precede adoption. Canonical511 unchanged. |
-| Root | Integration, reviews, commits and the single heavy lease | Preserve accepted Jack107/Blitz93 and finish actual evidence before adopting further work. |
+| worker1 | Boris jab finishing | Private runtime131 rejected. Source-only V5 saves both takes and passes numeric guards; timed JAB2 receiver1 comparison must judge a potential worse counterhand/body cut. Canonical129 unchanged. |
+| worker2 | Blitz AIR entry | Current Ground93/compact122 protected. One cached FALL6 entry audit completed; review all entry-family tradeoffs before any source trial. |
+| Root | Gengar integration, reviews, commits and the single heavy lease | Owned506/optional512 installed; all149 tests, full161 default repeat and20 normal previews pass. Commit and fresh full29 SRAM96 delivery are next. |
 
 The latest [full29 R3 test ROM](near-completion-rom-r3-20261210.md) is
 `23041840fb39...`, source checkpoint641b7d04. It includes Blitz's contact-led
@@ -18,7 +18,10 @@ both ninja texture-edge repairs, CSS names and Training particle accounting.
 All79 stability regressions,126-fighter native sizing and exact8,351-File delta
 checks pass. Only Ground changes against R2; legitimate ROM-reference rebases
 are separately typed and verified. No new GPU/hardware/full-match pass is claimed.
-All private Boris131 and new Gengar work remains excluded.
+All private Boris131 and new Gengar work remains excluded from R3. Installed
+Gengar startup is qualified separately in the
+[owned source report](gengar-owned-source-export-20261210.md); its next full29
+build must preserve the R3 ROM and all other native payloads.
 
 Blitz Ground93 preserves hand contact through gather, plants right/left boots
 at32/36 and returns to Idle45. Native118-GC floor/transition controls, complete
