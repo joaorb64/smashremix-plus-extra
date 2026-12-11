@@ -190,3 +190,39 @@ a source regeneration proof.
 Root owns all heavy launches, compiled/native follow-up and adoption. Passing
 observer/export/build evidence remains separate from visual and manual gameplay
 acceptance.
+
+## Unit-scale jump startup study
+
+The current native KneeBend update at clock5 enters Jump at0; its next ordinary
+player reaches1. The measured source reset at this join motivated a private
+startup correction. Direct API/update observation is separate from post-GC
+draw timing. Current Dash and Knee witnesses pass6f3b3145 and2ee2eaf8.
+
+Private V1 copied the LANDING5 squash into Jump. Its images improved the join,
+but its changing body scale conflicts with the original rigid limb-length
+checks. That study and its integer/fractional media are preserved and rejected
+for public adoption; no test threshold was changed.
+
+V2 keeps unit scale, carries the measured local tuck translation/rotation and
+rejoins the original Jump at4. Source study8a511323 passes all four unchanged
+fluid-leg tests. All original184 saved Actions remain, plus one new take:
+185 total,162 named authored Actions,161 active clips and229 bindings. Only
+Jump startup, its saved Action and matching source metadata change in the
+private512-file role. All other packets, model, rig and physics remain exact.
+The canonical511-file package remains unchanged.
+
+Fresh integer preview3a1f000d passes112.8s: all160 source/decoded front/side
+plates, with source/private/helper protection checks. Root viewed all four
+complete40-pose boards and both full11-pose startup boards. The upright reset
+is removed; a small unsquash residual remains at entry because unit scale is
+preserved. This accepts progression through fractional/export/native gates,
+not GPU, floor or gameplay acceptance. Review media170f1999 retains all RAWs
+and a slowed old/V2 comparison. The true quarter-sample successor is running
+separately; no V1 visual result is borrowed as V2 acceptance.
+
+Actual V2 true-quarter preview4e536449 passes153.7s. All160 old/trial source
+and typed-native16 plates are preserved with real source subframes and integer
+parity. Root inspected all four complete40-pose boards (media2cdc2dfd): tuck
+through gather is coherent and the small unit-scale residual is acceptable for
+this bounded correction. Independent integer critical review464b88a0 agrees.
+Full161 closed repeat, compiled/native qualification and public adoption remain.

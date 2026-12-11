@@ -1,3 +1,20 @@
+## 2026-12-10 - finishing source and critical visual checkpoint
+
+Gengar unit-scaleV2 source8a511323 passes four unchanged limb tests; first
+measured-squashV1 is preserved/rejected for world-length conflict. Canonical511
+unchanged. New private512 has185 total saved Actions,162 named/161 active and
+229 bindings, original184 history retained. Fresh160 integer preview3a1f000d
+passes112.8s; Root inspected all four40 boards and both11-pose joins, accepts
+fractional/export/native progression only. True-quarter160 passes4e536449 (153.7s); Root viewed all160. Full161
+self-contained repeat route is being prepared. No public/GPU/gameplay claim.
+Boris actual76 native-pose render9462fffc and independent ba25c82a both hold
+promotion: smoother resets weaken palm windup. Canonical129 unchanged. Rate
+V1adcbba10 failed host deque slicing before verdict; V2 complete-write observer
+and five retention controls preserve all runtime guards, queued for fresh
+baseline/private diagnostic. No cohort or clock repair. Two existing workers
+continue locally, one heavy lease; R3delivery23041840 remains unchanged.
+No emulator/saves/dependency/discovery actions. Historical note tails preserved.
+
 ## 2026-12-10 - Boris private early chain passes; two workers recovered
 
 Private stage6/e250131 append/static and52 guard/callback controls pass.

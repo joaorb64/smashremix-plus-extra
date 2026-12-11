@@ -54,3 +54,28 @@ baseline chains, the full legal input window, interruption/reuse and animation
 rate/skipped-clock controls remain gates before adoption. GPU/full-scene/manual
 acceptance is separate. The worker pool continues; tentative kick ideas remain
 tentative and no emulator or save was touched.
+
+## Critical visual hold and bounded rate diagnostic
+
+The fresh76-view recorded-native-pose reconstruction passes9462fffc with
+unchanged inputs. Its direct rigid source renderer uses authenticated local
+source vertices and actual25-body native TRS; this is not RSP/GPU drawing.
+The earlier Blender bone roundtrip failed an underestimated numerical budget
+before pixels and is preserved separately. The successor checks binary64
+forward propagation and F32 source-point quantization without fitted tolerances.
+
+Root and independent worker reviewba25c82a both HOLD promotion. Body resets are
+smoother, but Jab2 startup1..3 and Jab3 startup1..4 lose raised-palm anticipation
+and read as low-hand repositioning. Original contact poses stay unchanged.
+Smaller numerical pose jumps do not establish better attack acting.
+
+A two-context baseline/private speed2-at-Jab2-clock2 diagnostic is separate
+from the successful normal-rate smoke. The first167.2s runadcbba10 stopped on
+an invalid deque slice in the host write observer, so it reached no feature
+verdict. Successor driver028ee4af captures the complete native API write
+interval in an unbounded temporary deque and restores the original bounded
+history. Five host retention/refusal controls passf37b66ac; actual speed API,
+26-field plus40-byte stack checks and all runtime thresholds remain unchanged.
+The new actual diagnostic is queued through the same lease. Its outcome may
+block this private approach; no runtime clock repair or public install is
+implied. Source-only recovery/startup feasibility is next if it remains held.

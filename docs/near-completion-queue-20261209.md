@@ -7,8 +7,8 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris private131 jab continuity | Exact48 guard controls pass; isolated scoped compilation/readback and real-actor early/late chains remain pending. Canonical129 unchanged. |
-| worker2 | Gengar movement finishing | Host32+aux/17-clip audit passes. Texture-explicit saved/decoded preview and actual native first-visible clock review precede authoring. Canonical511 unchanged. |
+| worker1 | Boris jab finishing | Private131 normal native chain passes, but visual windup is held. Two-context rate control and source-only recovery/startup alternative are next. Canonical129 unchanged. |
+| worker2 | Gengar jump startup | Unit-scale private512 source passes four unchanged limb tests and fresh160 integer previews. True-quarter160 now passes. Full161 repeat/export and native qualification precede adoption. Canonical511 unchanged. |
 | Root | Integration, reviews, commits and the single heavy lease | Preserve accepted Jack107/Blitz93 and finish actual evidence before adopting further work. |
 
 The latest [full29 R3 test ROM](near-completion-rom-r3-20261210.md) is
