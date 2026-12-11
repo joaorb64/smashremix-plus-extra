@@ -715,3 +715,31 @@ with future pinsNone and moved to the entire Cú Chulainn matched set. Worker2
 continues Bomberman. Exact requests are in
 docs/cu-chulainn-playtest-priorities-20261211.md and CHARACTER_PRIORITIES.md.
 No extra worker, emulator action or parallel heavy job was introduced.
+
+20:59 UTC continuation: Cu worker confirms canonical42/source27/16 clips match
+R5 exactly. Idle is actual authored stiffness (only pelvis6mm keyed), and the
+hurley mainly extends the arm with little torso drive. Idle/three club-swing
+source aliases and their recovery joins are first; spear fluidity and readable
+detail follow. No new Cu source/model has been accepted or installed.
+Bom's binding stage/build/readback PASS132.9s: ROM585d6128, readback0a2133da;
+sole804CA270 File selector5616→5629, all5660 File records/everyotherROMbyte exact.
+NativeV3 constructed the actual actor but stopped48.4s because full-engine exec
+overwrote the injected observer loader. V4 restores it afterexec;14 hostcontrols
+exercise the real full AST. RootnativeV4 started20:58/helper15148, readyc62c4750;
+source/observer numeric checks unchanged, no movement or public acceptance yet.
+Scorpion neutralV4 study failed107.5s before save, with all456 rows retained.
+All source preservation checks pass; exactly6 fractional source/packet geometry
+checks fail. Short original-source diagnostic20.6s independently measures the
+same inherited6-corner debt (75ad2076); original4 adjacent integers pass. Narrow
+sourceV5/chord successorfc8a9c3b and full matched/media03a2513f are frozen/held
+with futurepinsNone while Cu takes priority. Canonical182/source61 unchanged.
+Zangief oneflagV3 experiment passes the original NULL boundary but stops at an
+ownership observer seeing the source's deliberate synchronous hand16 alias.
+This is a fixture boundary, not a new native fault or full fix acceptance.
+Reviewd7ef8f40 preserves it. V4 strictly recovers the still-live original heavy
+pointer from the exact native caller saved stack for ownership observation only;
+native execution sees its real slot.9 refusal controls plus7 exact AST controls
+pass. Only three read-only observations are added; original runtime predicates
+remain. Root queued one waiting helper2120 behindBom, ready0e489306. It remains
+an initialized-buffer experiment; no compiled/public source repair accepted.
+Latest delivery staysR5; no emulator or save actions.
