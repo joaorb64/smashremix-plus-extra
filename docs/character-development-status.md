@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Jack Skellington | Almost ready | Accepted107 in R4; visible hill/natural round start and manual feel remain. |
 | Gengar | Polish pass | Owned185/required506 jump startup included in R4; broader acting and manual feel remain. |
-| Boris | Polish pass | Private82 full476 visual review and fresh owned130/history98/active98/37assertions pass; paired two-File proof and complete native chain smoke pass; both-facing/rate/late/public integration next. Canonical129 unchanged. |
+| Boris | Polish pass | Private82 full476 visual review and fresh owned130/history98/active98/37assertions pass; paired two-File proof, complete smoke and six normal both-facing cases pass; rate/late/public integration next. Canonical129 unchanged. |
 | NFL Blitz | Polish pass | Ground93/compact122 in R4; private AIR entry held on native foot rotation-wrap mismatch. |
 | Dennis Rodman | Advanced features toward polish | Source33 visual/export/entry40/smoke243 pass; corrected full1690 and source33/public75/compiled23 remain. |
 

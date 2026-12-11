@@ -58,3 +58,15 @@ The same frozen V5 code is running six single/double/full-chain cases across
 both facings under the existing lease. Rate-change references and candidates,
 paired late/Wait/rapid controls, public export/build parity and installation
 remain unearned. The delivered full29 R4 remains unchanged.
+
+## Six normal contexts qualified
+
+`normal-owned130-v5.json` passes SHA
+`d39230c2fba50ba7b81a0b642e10d3961cd4f7343d0d8d8be1e43d24147b9c82`.
+All single/double/full-chain cases run at both facings:242 completed native
+updates,946 callback returns, four Wait suffix updates per case and six exact
+225-object/fighter-pool cleanups. The overall report and all three source,
+capture and frozen-code protections pass. The helper exits0 after780.7 seconds.
+This closes the normal-case gate; rates, paired late inputs and public adoption
+remain open. A fresh typed canonical129 smoke is queued after Jack's cold-frame
+job so subsequent speed and late outcomes have their own matched references.
