@@ -10,7 +10,7 @@ has been promoted and no new hardware/manual acceptance is claimed.
 
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
-| Boris recovery130 | Full476 visual review, matched98 exports, two-File compile, smoke/normal/rate and eight late case/facing pairs pass | Remaining six late pairs, then public export/build/install |
+| Boris recovery130 | Full476 visual review, matched98 exports, two-File compile, smoke/normal/rate and eleven late case/facing pairs pass | Remaining three opposite-facing Wait/rapid pairs, then public export/build/install |
 | Jack107 | Native61GC/four-draw motion4e901438 and all four actual GPU/critical boundary reviews pass | No source correction justified; natural task loop/full movie/manual remain; worker moves to Gengar |
 | Blitz AIR94 | Source/media/repeat, AIR-only compile085b2370 and both actual native AIR cases/audits pass their stated gates | Large observed recovery pose jumps keep public94 disabled; next private recovery95 pass preserves startup/active window |
 | Gengar185 | Current required506/physical512 guard and stopped-to-run views pass14febe43; no new defect justified | Matched native brake/turn visible-clock evidence before any new animation change |
@@ -22,8 +22,9 @@ Boris late reports use one frozen V2 closure. Completed pairs are +1 JAB1-pre20
 JAB1-Wait-followup(45a9dd74/1cba2e73) and +1
 JAB2-Wait-followup(31ffb64b/f8c0e710), +1 rapid(631c5f36/1471046a), and
 -1 JAB1-pre20(0ef24d59/68b22a64). All seven+1 cases and first-1 case pass.
--1 JAB1-pre21 baselinee6caf01a passes; candidate is running/queued along with
--1 JAB2-pre18 baseline. The other
+-1 JAB1-pre21(e6caf01a/140e533b), -1 JAB2-pre18(e18e086a/d71f0f86) and
+-1 JAB2-pre19(075d91f4/dd189e35) also pass. Only opposite-facing two Wait
+followups and rapid remain; their baselines are active/queued. The other
 complete case/facing reports must be recorded individually under identical code,
 source and capture; every candidate must validate its exact baseline hash. A
 complete manifest requires all14 unique pairs, not partial native-context rows.
@@ -93,6 +94,14 @@ They do not accept continuity: entry body deltas449.57/495.28world and exits
 public94 promotion and requested the next source-only recovery95 pass after25,
 using both real first Wait/Fall destination poses and preserving startup/active.
 No runtime blend, physics or input repair is authorized by that animation pass.
+Peer native reviewcf6cb1ce confirms both branches' large residual joins and
+holds public94. The next95 proposalbcab4ff0 uses the accepted Ground93 get-up
+26..45/46 toward actual Idle0. Wait0/Fall0 match their current packets'225
+live TRS channels, but same-carrier target separation492.475body/457.735hurt
+imposes fixed-endpoint lower bounds246.237/228.867. No exact-both claim is made.
+First source/native0..25 guards and complete94 record preservation must pass
+before any new95 media; the measured6.283203125 foot chart difference is not
+permission to rebase a chart, change serializer hints or relax tolerances.
 
 Portable public94 proposals remain disabled under owned94-public-preparation.
 Root found a deletion edge in automatic rollback: FileNotFoundError could stop
