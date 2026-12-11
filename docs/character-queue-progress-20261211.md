@@ -600,3 +600,18 @@ zero unattributed/final body curves; no97/alternateFile/GA/runtime claim. Root
 sealed both. SubZero cached exact-scale derivation is promising, but original
 camera/core-mapping/scale-path negatives remain; fresh native observer pending.
 Both worker slots active. No emulator/saves or canonical changes.
+
+16:57 UTC: checkpoint0c644452 saved the source/native review milestones.
+Blitz isolated97 compile PASS256.0s, de6f1497 / build08dfe938 / readback90d014c9;
+symbolsbc2adf9c. Actual5533 Files/214motions, onlyAIR File5470 changes versus
+same-scope canonical93; all9 final protections. Root did not copy/write/restore
+shared generated outputs. Actual air_fall native queued then acquired; unselected
+ground-receiver97 case remains disabled. Bom69 matched export PASS67.3s,
+1138c766,13fresh/199complete/198unchanged, all5 protections, fresh current model
+decode. Its1032-still/eight-GIF current-mesh preview is the only waiting helper.
+Worker2 finished independent Scorpion review0980eabf:265GC,9469 returned events,
+Brake-to-Wait31 updates, native jump/landing/225AObj cleanup/FP/controller exact.
+Stage1 real margin7610; no substitute status or physics edits. LongIdle280 prep
+7b13f18b is Root-enabled but not launched. Worker2 refilled with portable Bom69
+integration preparation; worker1 continues passive own-scale matrix provenance.
+Rodman full1735 Root phase prepared, not launched; no combined partial pass.
