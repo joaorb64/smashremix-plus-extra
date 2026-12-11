@@ -10,10 +10,10 @@ has been promoted and no new hardware/manual acceptance is claimed.
 
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
-| Boris recovery130 | Full476 visual review, matched98 exports, two-File compile and complete normal/rate/14 late pairs pass; Root native authority8e6f1c76 | Supported export/build route added; fresh public export/repeat, whole-ROM parity and guarded install remain |
+| Boris recovery130 | Native normal/rate/14 pairs and Root8e6f1c76 pass; supported fresh/repeat and nine routing controls pass | Fresh public whole-ROM parity, guarded install and normal build/preview |
 | Jack107 | Native61GC/four-draw motion4e901438 and all four actual GPU/critical boundary reviews pass | No source correction justified; natural task loop/full movie/manual remain; worker moves to Gengar |
 | Blitz AIR94 | Source/media/repeat, AIR-only compile085b2370 and both actual native AIR cases/audits pass their stated gates | Large observed recovery pose jumps keep public94 disabled; next private recovery95 pass preserves startup/active window |
-| Gengar185 | Current required506/physical512 guard; actual native appear120 to Wait passes | Correct fixture stick byte+2 to authentic+8, then raw-input/native brake/turn proof; no source change justified |
+| Gengar185 | Corrected native Man controller smoke passes:120 entry +8 grounded Dash updates; Root74e5/b09e | Raw-input Run release/reverse, matched actual-pose review; source unchanged |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
 
 Boris late reports use one frozen V2 closure. Completed pairs are +1 JAB1-pre20
@@ -132,6 +132,33 @@ nodes; build text is exact after removing eight new blocks and one added blank
 line. PowerShell parses without errors and canonical preflight reports legacy.
 Canonical129 remains untouched. Public scoped compile parity and default-route
 controls must pass before the guarded four-payload/marker-last source adoption.
+
+Actual default-route V1 correctly refused recursion into a historical private
+workspace junction. V2 inventories only the consumed immutable private capture
+plus explicit pair.json; strict common.safe and frozen one_build stay unchanged.
+Real filesystem preflight verifies9600 regular files/13 inputs. Actual V2
+routing controls c963a8fb pass all nine cases and eight protection checks in72s.
+The routing exporter/discovery are explicitly stubbed; this is not a new export.
+Actual fresh/repeat exports above carry that separate authority. Fresh scoped
+public parity is queued as Boris-public130-fresh-whole-ROM-scoped-parity-v2.
+
+Gengar corrected smoke innerd8304fae/outer32bd228d passes in298.5s. Original
+negative controller byte+2 had written button_tap; native SYController stickX
+is byte+8. New proof uses only raw+8=80 then0, authentic parsed Man input,
+120 EntryNull decrements and eight grounded Dash clocks1..8 on actual floor1.
+All656 observed native callbacks return;124 owned AObjs return168 to44 and
+FP roundtrip is exact. All eight source/code/ROM protections pass. Root74e5bff4
+and typed compact joinb09e47b4 accept only the next bounded Run cases. Source,
+physics, status, global GO and task counters are unchanged. Optional passive
+GroundCheck label80151108 was not observed/proven; the actual Wait JAL targets
+80151098. No source/visual/full-Run/GPU/manual acceptance follows from this smoke.
+Run release/reverse V3 enabled readies974f6aff/9cbbc074 retain those exact proofs.
+
+Blitz direct-Idle V3 was a pre-authoring composition negative (missing forwarded
+role.load), not new source evidence. Named V4 forwards the exact frozen loader;
+a composed initialization control reproduces V3 and passes corrected imports
+without scene access. Its actual source study is running through the same lease.
+No public94/95 adoption, native95 or media acceptance has been granted.
 
 Before resuming, inspect the real lease owner and
 artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipts.

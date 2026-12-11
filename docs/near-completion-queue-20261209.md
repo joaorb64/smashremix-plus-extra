@@ -1,5 +1,14 @@
 # Near-completion character queue
 
+December11 ownership update: the two existing slots now own Gengar native
+movement and Blitz AIR recovery95. Boris's source-only recovery has cleared the
+complete14 paired native cases, normal/rate qualification and two fresh public
+exports. Root owns its supported-route parity and guarded adoption. Jack's four
+actual native entry/Wait GPU boundary views have passed critical review; natural
+task-loop/full-movie/manual acceptance remains open. Use the
+[current continuation note](character-queue-progress-20261211.md) for exact
+ownership and pending jobs; the older table below records the earlier handoff.
+
 The user's December9 resume supersedes the earlier queue stop. Prioritize
 established fighters closest to completion, using one coordinator and the two
 existing worker slots. Refill each completed slot immediately with the next
