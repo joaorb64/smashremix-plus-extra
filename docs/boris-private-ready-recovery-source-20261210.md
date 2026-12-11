@@ -1,5 +1,26 @@
 # Boris private recovery source study
 
+Complete V5 review now covers 476 actual source/decoded front/right plates:
+119 unique states per call, including all 100 changed recovery quarters and
+the complete integer clips. Root and the independent worker reviewed all four
+views. The media receipt `f6986128...` verifies 36 boards, eight GIFs and four
+separate finite endpoints. Root also decoded all eight GIFs, checked their
+22/20-frame counts and 370/330 ms nominal or 2200/2000 ms slower periods, and
+verified identical slower/nominal RGB sequences. Ordered actual frames and
+timing were reviewed; this does not claim real-time playback or native cadence.
+
+Root visual authority `c869b69f...` accepts a bounded recovery improvement for
+private fresh owned export and native qualification. The body rises briskly
+over four/three ticks, with a small boot settle, then holds ready for nine
+nominal ticks, about 150 ms. The static tail, inherited counter-elbow, earliest
+Jab1 cut and fractional-prefix interpolation debt remain open. This does not
+accept exact planted feet, native floor contact, final acting or public install.
+
+The owned130 prototype remains disabled pending a fresh revision: its audit
+found that the ordinary model exporter still reads the stock icon from the
+canonical package. The private route must authenticate and supply that input
+explicitly before export. Canonical129 and the qualified R4 ROM stay unchanged.
+
 Canonical Boris remains the 129-file package with 80 saved Actions and 82
 animation bindings. The rejected transient runtime is not installed. This
 study changes saved animation recovery only; hit timing, scripts, physics,

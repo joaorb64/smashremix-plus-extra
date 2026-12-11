@@ -2777,3 +2777,5 @@ scripts/humanoid/neutral_special.py text eol=lf
 scripts/humanoid/profile.py -text
 scripts/humanoid/textures.py text eol=lf
 tests/blender_boris_melee.py text eol=lf
+scripts/boris/render_ready_recovery_source_v3.py text eol=lf
+scripts/boris/encode_ready_recovery_complete_v2.py text eol=lf
