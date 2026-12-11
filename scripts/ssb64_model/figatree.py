@@ -360,16 +360,26 @@ def _hermite_rows(n, keys):
     return Hv, Hr
 
 
-def _fit_rates(V, keys):
+def _fit_rates(V, keys, loop=False):
     """Each key's rate (per frame), one per key shared by its two segments like the game's,
     that bring the cubics closest to the samples (least squares over every frame) ->
-    (rates (tracks x keys), played values (tracks x frames))."""
+    (rates (tracks x keys), played values (tracks x frames)). loop: the last key takes the
+    first key's rate: the game goes from the last key's value and rate straight to the second
+    key, so a rate of its own (barely constrained over a short last segment) would swing the
+    joint the wrong way at every loop."""
     import numpy as np
     n = V.shape[1]
     Hv, Hr = _hermite_rows(n, keys)
     vals = V[:, keys]                                   # the key values: the samples there
     R = V.T - Hv @ vals.T                               # (frames, tracks)
-    rates, *_ = np.linalg.lstsq(Hr, R, rcond=None)      # (keys, tracks)
+    tie = loop and len(keys) > 1
+    A = Hr
+    if tie:
+        A = Hr[:, :-1].copy()
+        A[:, 0] += Hr[:, -1]
+    rates, *_ = np.linalg.lstsq(A, R, rcond=None)       # (keys, tracks)
+    if tie:
+        rates = np.vstack([rates, rates[:1]])
     return rates.T, (Hv @ vals.T + Hr @ rates).T
 
 
@@ -481,7 +491,7 @@ def write_joint_cubic(values, rest, candidates=(), loop=False):
     cand = sorted({int(c) for c in candidates if 0 < c < n - 1})
     keys = [0, n - 1]
     for _ in range(n):
-        rates, played = _fit_rates(V, keys)
+        rates, played = _fit_rates(V, keys, loop)
         err = (np.abs(played - V) / (tol * 0.6)).max(0)          # (room for the quantization)
         at = int(np.argmax(err))
         if err[at] <= 1.0:
@@ -496,7 +506,7 @@ def write_joint_cubic(values, rest, candidates=(), loop=False):
             break
         keys = sorted(keys + [mid])
     for _ in range(n):                                  # played as written (quantized)
-        rates, _ = _fit_rates(V, keys)
+        rates, _ = _fit_rates(V, keys, loop)
         rmap = {t: {k: float(rates[i][j]) for j, k in enumerate(keys)} for i, t in enumerate(tr)}
         script = encode_script(tracks, keys, rmap, loop)
         out, _ = simulate16(script, 0, n)
