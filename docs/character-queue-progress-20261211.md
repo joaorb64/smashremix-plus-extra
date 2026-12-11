@@ -630,3 +630,18 @@ Worker1 continuity9a175f1b proves95/97 decoded physical prefix exact through25,
 but26 error32.75,27 error104.57,late up487.49. No late alternate switch is safe
 merely because prefix25 agrees; runtime unchanged. Scorpion Idle280 prepared,
 Rodman full1735 prepared, both unlaunched. Two workers active; no emulator use.
+
+17:22 UTC: SubZero V6 NEGATIVE469.7s, matrix09343ddc/nativeb8ea2849/movemente0fa2fc6.
+Wait8/Run5 each20 Watch errors; offscreen15 passes. No visiblematrix/GPU credit.
+Actual reset stores Y/X areF2BF0/F2C00, while observer expectedF2BEC/F2BFC;
+worker derives allwriter cohorts anew, retains oldcode/evidence, adds failed
+Scale.r persistence +shortWait8 diagnostic. Original tail also reachesTeeter23
+rather thanWait64; no teardown credit after abort, all8 input protections pass.
+Blitz actual97 cached audit PASS15.0s,0cb52a16:17integer active clocks9..25,
+typed/native world residual0; source quarters remain separate. Immediate native
+exit shape delta0.3035 at unchangedTopN; noground/late-switch/GPU acceptance.
+Scorpion longIdle280 active from17:12; no waiting helper currently. Worker2
+prepares canonical68/ref69 serial isolated pair/allFile typed comparison before
+new RUN qualification. Four portable69 support modules and exact3-node dispatch
+branch reviewed with24 controls; public pinsNone/canonical68 unchanged. Stable
+support checkpoint only; no default69 export/native/public-install claim.
