@@ -1,3 +1,11 @@
+December11 full29 R5 checkpoint: Boris owned130 jab recovery is included with
+the accepted R4 roster. All79 fresh stability regressions and126-fighter sizing
+pass; only two Boris packets change among8351 native Files. Exact typed ROM
+reference checks account for their2176-byte reduction. Private runtime131 and
+Blitz airborne studies remain excluded. See
+[the latest test ROM](docs/near-completion-rom-r5-20261211.md).
+Two rolling finishing workers continue; manual/hardware acceptance remains open.
+
 December10 full29 R4 checkpoint: Gengar owned185/required506 startup is now
 included with the accepted R3 roster. All79 fresh stability regressions,
 126-fighter sizing and the full8351-File comparison pass. Only the same-size

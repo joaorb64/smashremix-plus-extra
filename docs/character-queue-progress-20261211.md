@@ -239,3 +239,26 @@ artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipt
 Do not duplicate queued/running jobs. Preserve existing workers and all unrelated
 Bomberman/Mises/docs/untracked work. Character-specific reports retain fuller
 hashes and exact scope. Routine source remains canonical129/Jack107/Blitz122.
+
+December11 R5 is qualified and delivered: ROM4f54b163, source7641984e, all79
+fresh regressions,126-fighter sizing and8351-File comparison. Boris130 JAB1/2
+are the only changed payloads; other8349 exact. Original strict byte comparison
+negative is retained; named V2 proves the exact2176-byte typed ROM rebase without
+changing the assembled ROM. Qualificationed04d9ee and delivery report
+docs/near-completion-rom-r5-20261211.md record the offline/manual boundary.
+
+Gengar release front/side reviews cover all59 plates/view and53 nominal states;
+peerac0e1011 pairs exact native fields and both protection maps. Root viewed the
+complete front board; no concrete part-loss/flip/collapse supported. Manual
+full-speed cadence/feel remains open. Reverse source-mesh world-Z is queued
+behind actual Zangief raw-B native whiff; both reuse frozen/readset-checked code.
+Zangief task started11:14UTC/helper9816 with only two authorization flags enabled.
+No capture/gameplay/crash closure follows from a whiff-only result.
+
+Blitz96 first source attempt stops before save: exact392 inactive LINEAR handle-Y
+metadata changes, zero key-value/time/coefficient differences. Worker and Root
+independently verify all1725 LINEAR intervals and published curve states. V1
+negative stays failed; separately named exact-witness V2 preparation is allowed
+with strict old95 records, active65, fresh185 reopen, native101/5850 and83 export
+gates. No candidate96 media/native/compile/public credit exists yet. Canonical
+Blitz remainsGround93/122; R5 excludes airborne94–96 and Borisruntime131.
