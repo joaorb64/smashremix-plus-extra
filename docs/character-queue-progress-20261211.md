@@ -11,14 +11,15 @@ has been promoted and no new hardware/manual acceptance is claimed.
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
 | Boris recovery130 | Full476 visual review; matched history/active98 exports; paired two-File compile/static proof; complete smoke, six normal/both-facing cases and paired speed2 pass | Complete14 late/Wait/rapid case/facing pairs, public export/build/install |
-| Jack107 | Native8-callback draw returns; separate fixed-frame topology/cached-camera qualification536ccc7d passes | Actual all-root GPU readback and critical visual review; natural start/manual remain |
-| Blitz AIR94 | Physical ankle target solves; original V3 stopped before save on named signature mismatch; exact V4 fresh study running | Actual source/reopen/native tail/export then full paired media/repeat |
+| Jack107 | Native8-callback draw returns; topology536ccc7d and actual all-root GPU transport8697ab49 pass; complete scene/body/legs visible | Peer critical frame review and next entry-motion boundary; natural start/manual remain |
+| Blitz AIR94 | Exact V4 fresh source/reopen/export passes e5bf64e7; complete47-frame paired front/side media5678032c ready | Critical fractional/boot/wrist review and independent closed123 repeat, then matched native entry/receivers |
 | Gengar185 | Current required506/physical512 guard and stopped-to-run views pass14febe43; no new defect justified | Matched native brake/turn visible-clock evidence before any new animation change |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
 
 Boris late reports use one frozen V2 closure. Completed pairs are +1 JAB1-pre20
 (32b661eb/65b80c6a), +1 JAB1-pre21(6e8ce1f0/ab312af4), +1 JAB2-pre18
-(686c5cd3/ac6207a7). Baseline +1 JAB2-pre19 is queued/running next. The other
+(686c5cd3/ac6207a7), and +1 JAB2-pre19(ef5f6b1c/d3881b1a). Baseline +1
+JAB1-Wait-followup is running next. The other
 complete case/facing reports must be recorded individually under identical code,
 source and capture; every candidate must validate its exact baseline hash. A
 complete manifest requires all14 unique pairs, not partial native-context rows.
@@ -28,9 +29,14 @@ Root's GPU backend source1f598772 and compiled x86 EXEf12e25d0 are distinct.
 The original nativeCPU f469fa7f remains failed at the strict software GBI walker;
 new536ccc7d proves submitted3502+264 topology and cached return/identity predicates.
 It does not derive effective MVP/coordinates or grant old GPU eligibility.
-Root's new readback V3 bridge has one pre-execution output-ownership defect;
-worker1 prepares a separate V4 with guarded owned-output augmentation. All native
-roots/flags4/size0/task pointers and private config/source/IO gates must remain.
+The V3 bridge's output-ownership defect was corrected in separate V4; the
+original failed/disabled drafts remain preserved. Sixteen host controls1555389a
+pass. Root enabled only actual input pins/flag in a separate copy7278e886,
+readiness1dd672b2. Actual readback8697ab49 passes all21 protection checks,
+one native root/flags4/size0 processed once, one screen update. PNG58228dbf
+shows the complete DreamLand scene and Jack's native entrance pose; both legs
+are present. Original CPU status remains false. Private config consumption and
+process-wide IO isolation are explicitly unproven; no manual/hardware acceptance.
 
 Worker2 owns the Blitz private source and actual V4 result/media review. Exact
 V4 source readiness40c2f036 selects only trial7b2b0a06/diff366eb1ac; same six
@@ -39,6 +45,15 @@ V3 outer00f8d3ef/inner856ab49d remain negative/source_savedfalse. Root48627425
 and peer0c5ce566 establish record/state evidence only. No source/handle/serializer
 repair or generic allowance was adopted. V4 output is
 artifacts/blitz/air-entry94-physical-ankle-exact-witness-source-study-20261211-v4.
+Its actual outer e5bf64e7/inner88a72c3b pass: saved94Actions, original93
+identities preserved, all83 fresh matched outputs, source149-quarter tail,
+native149-quarter tail and8658 native linear intervals exact, active65 body/hurt
+unchanged. Root and worker2 have viewed both complete47-frame boards. Full
+source/decoded media5678032c renders successfully; critical fractional review
+and independent closed123 repeat remain in progress. The outside-active
+2.228model-unit hand.L debt at3.5 is inherited ordinary interpolation/quantization,
+not the isolated foot19 change (peer2ef625f5/12c5e047). It remains a visual
+review concern, not an expanded error tolerance or native CPU acceptance.
 
 Before resuming, inspect the real lease owner and
 artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipts.
