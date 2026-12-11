@@ -10,10 +10,10 @@ has been promoted and no new hardware/manual acceptance is claimed.
 
 | Work | Current evidence | Next gate |
 | --- | --- | --- |
-| Boris recovery130 | Complete native/public/parity pass; guarded130 adoption and actual normal pipeline repeat pass | Normal scoped build/preview, then next full29 delivery |
+| Boris recovery130 | Native/public/parity/guarded adoption, normal scoped build and normal12 preview pass; checkpoint7641984e | Fresh full29 R5/79 regressions/resource delta and motion sizing running |
 | Jack107 | Native61GC/four-draw motion4e901438 and all four actual GPU/critical boundary reviews pass | No source correction justified; natural task loop/full movie/manual remain; worker moves to Gengar |
-| Blitz AIR94 | Source/media/repeat, AIR-only compile085b2370 and both actual native AIR cases/audits pass their stated gates | Large observed recovery pose jumps keep public94 disabled; next private recovery95 pass preserves startup/active window |
-| Gengar185 | Corrected native Man controller smoke passes:120 entry +8 grounded Dash updates; Root74e5/b09e | Raw-input Run release/reverse, matched actual-pose review; source unchanged |
+| Blitz AIR94/95 | AIR94 native and95 source/full media pass their stated gates; contextual95 review rejects unsupported airborne get-up | Separate non-contact airborne source take and reviewed post-map selection design; canonical93/122 frozen |
+| Gengar185 | Corrected input smoke and actual Run release/reverse pass; source unchanged | Recorded-native59/60-pose visualization; world-Z release queued |
 | Rodman source33 | Current63/source33/export30/frozen35 exact; protected full1690 driver ready | One complete full1690 after short windows; no partial-row unions |
 
 Boris late reports use one frozen V2 closure. Completed pairs are +1 JAB1-pre20
@@ -188,6 +188,51 @@ context views and critical airborne get-up/Fall-pop review follow.
 Gengar's actual Run-release task exits0/377.6s; worker1 is independently checking
 its native visible boundaries and cleanup before any source correction. Reverse
 is enabled but unexecuted. Two workers remain assigned to Gengar/Blitz finishing.
+
+Boris normal public build20261211-100819-219-Boris passes263.9s with owned130,
+fresh export and actual processedAIFC checks; full scoped ROM79c97075 and symbols
+fc06607d exactly match the previously qualified captures. The first launcher used
+old WindowsPowerShell5 with missing inherited Get-FileHash and stopped before
+source work; the successor uses the verified existing Codex PowerShell runtime.
+Actual normal selected-melee preview passes28s. Root viewed all12 start/contact/
+recovery PNGs for both jabs and facings; exact new Action bindings are visible,
+all body parts remain complete, source8fa6c9ae unsaved/unchanged. Root normal-route
+review45584e00 accepts the next full29 build only, without new GPU/manual credit.
+
+Full29 R5 actual task Full29-R5-qualified-Boris130-build-and-stability-v1 started
+10:33UTC. Exact R4 workflow is adapted only for the two earned Boris packets;
+all79 fresh regressions and126 sizing remain. Exactly four Boris source overlays
+plus marker are allowed against R4's complete package/stage map; every unrelated
+input must match. All8351 payloads must differ only at the two jabs, and native
+code/data/symbol checks remain strict. Any actual ROM-reference rebase stops for
+inspection. Boris130 is included; rejected runtime131 and privateBlitz94/95 are
+excluded. No new ROM is qualified or delivered until the whole job passes.
+
+Blitz full media58654659 passes452.4s, with188 integer/984 quarter pose tiles;
+peer c8d3dcbc reviews all32 pages/all123 quarters, both47-frame/1570ms sequences.
+Context media completes159.4s; peer5ede5688 and Root's personal four-board review
+HOLD95 as complete AIR recovery. Actual-GA0 Wait get-up fits the measured floor;
+GA1 Fall has an unsupported hand-brace/boot-plant/stand and visibly resets into
+the asymmetric Fall receiver. This does not claim native95 levitation or a
+second native run. No95 repeat/compile/public install is justified. Source96
+non-contact airborne gathering is next in private; post-Map selection, same-phase
+priming and late-GA continuity remain separate reviewed design requirements.
+
+Gengar reverse actual task passes458.1s. Peer c3b95947 checks167GC/914 returned
+events, all47 contour/postGC poses, native Update11/12/13 and exactly one LR/flag
+consumption at Update12. TopN yaw changes only on resumed Run, with actual sibling
+TransN retained. Cleanup124 returns168 to44, no new get during destroy, FPexact;
+all eight+additional source protections pass. No source defect is inferred.
+Release native59/view renderer0aa11618 uses actual32 TRS and TopN on the selected
+mesh/six source textures, without source0/packed/GPU claims; world-Z is queued
+behind R5, readinessbf155d78. Reverse60/view disabled copies hold earned pins.
+
+Worker1's read-only Zangief audit78c6cdf7 finds canonical43/17 Actions exactly
+match R4; no crash cause is established. Existing13 SPD tests stub real loading,
+capture/effects and collision paths. Minimum next gate is a fresh genuine raw-B
+whiff/Wait/cleanup case using actual Boot3C transport and Zangief25 enabled joints
+plus truthful optional hidden29, followed by real capture only after whiff passes.
+This preparation stays private/disabled; Gengar result review takes priority.
 
 Before resuming, inspect the real lease owner and
 artifacts/near-completion-queue-20261209-r1 per-job launch/stdout/stderr receipts.
