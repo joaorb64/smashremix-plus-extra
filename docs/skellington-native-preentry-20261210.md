@@ -45,3 +45,38 @@ intentionally disabled slot explicitly. No fake joint or pose will be supplied.
 Visible hill/body drawing, actual submitted roots, GPU output, natural threaded
 round start and manual gameplay acceptance are still pending. Existing ROMs,
 emulator sessions and saves are unchanged.
+
+## Typed body/entrance pass; drawing arithmetic boundary
+
+Fresh V5 continuation `b50246f4` verifies the source, processed and actually
+relocated26-descriptor contract. Native setup creates25 body joints4..28;
+TopN0 is live, structural1/2/3 and empty heavy29 are measured NULL. All required
+body joints have the actual owner, FTParts IDs, parents and finite transforms.
+The native appear API returns statusE0/clock0 with all required parts retained.
+
+The overall result remains failed: drawing reaches the unimplemented64-bit
+logical-shift helper at800309B0 before the camera/body draw completes. Its
+44 compiled bytes hash `675cfd7a`; actual caller80017C60 passes two word pairs
+and stores returned high/low words at80017C68/6C. A narrowly scoped private
+instruction extension is being reviewed; no game or shared CPU source changed.
+The [manufacturer instruction manual](https://faculty.kfupm.edu.sa/COE/mudawar/coe501/tools_manuals/MIPS64_Vol2.pdf)
+defines the64-bit shift operations used here. Full camera/GPU/natural-start
+acceptance is still open. All nine source/code/readiness/InputDelay/ROM
+protection checks pass.
+
+The queued V4 successor never executed. Root cancelled only that waiting job
+after finding its new preflight could retain the prefix success flag on error.
+V5 clears success before preflight; host control `7a55b003` demonstrates the
+old stale-success negative and new fail-closed result. No actor state was
+changed by that reporting correction.
+
+## Complete native callback returns; strict GBI trace still open
+
+Root's exact-helper V6 executes all eight appear/task/scene/owned-display/
+prepare/visual/native-body/restore callbacks and304 paired-word shift calls.
+All native callbacks return and all nine protections pass. Original report
+`f469fa7f` remains failed: the strict software GBI walker refuses actual
+G_MW_MATRIX insertion before its final triangle-count/owner-link closure.
+The complete cold RAM, frame/task roots and native observer records are retained.
+Cached topology/mutation analysis is separate; no matrix operation is ignored,
+no world coordinate is invented, and no GPU/pixel/Ready status is claimed.

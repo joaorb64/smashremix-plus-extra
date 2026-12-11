@@ -70,3 +70,21 @@ capture and frozen-code protections pass. The helper exits0 after780.7 seconds.
 This closes the normal-case gate; rates, paired late inputs and public adoption
 remain open. A fresh typed canonical129 smoke is queued after Jack's cold-frame
 job so subsequent speed and late outcomes have their own matched references.
+
+## Matched rates and first complete late pair
+
+Fresh canonical smoke `f9077db5` and baseline rates `bf32d9ce` pass. Candidate
+rates `7a4e0858` also pass both native speed2-at-Jab2clock2/clock9 cases. Cached
+paired comparison `bcc754db` verifies all56 completed rows,224 callbacks at both
+boundaries, input/status/clock/hitbox/physics and defined callback arguments,
+both30-write speed-API intervals and exact teardown. Undefined argument and
+void-return residue is retained but excluded by explicit ABI; declared poses
+and cursors remain separately qualified against each role's own packets.
+
+The first complete late pair passes: canonical `32b661eb`, candidate `65b80c6a`.
+At +1 facing, an exact pre-GC Jab1clock20 tap reaches Jab2, then Wait0/1/2/3.
+All46 updates,257 callbacks, script/gameplay event boundaries and cleanup agree.
+The other13 case/facing pairs remain unqualified. Complete per-case reports may
+be serialized to yield the shared lease; final coverage must enumerate all14
+unique pairs with the same frozen V2 source/code/capture and exact matching
+baseline hashes. Partial native-context rows and older closures do not count.

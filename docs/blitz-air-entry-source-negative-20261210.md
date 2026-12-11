@@ -37,3 +37,20 @@ manifest, so it must never be treated as matched source.
 No further AIR change is authorized by this negative. Preserve both failed
 trials and witnesses; retain Ground93/compact122. The worker slot proceeds to
 Rodman's already-requested source33 finishing gates.
+
+## One physical ankle study, December11
+
+A separate current93-to-private94 study changes only the physical left-foot
+entry pitch by about2.04 degrees through the actual rig/rest/native basis.
+The solve achieves2.98e-7 linear and7.63e-6 position residual, exact localT/S,
+and zero other-joint world change. Outer `00f8d3ef` and inner `856ab49d` remain
+failed before save/export because the original exact622-handle signature differs.
+All four outer and three inner preservation checks pass; canonical122 is exact.
+
+New cached record audit `48627425` finds the same622 inactive LINEAR handle-Y
+locations across43 curves, unchanged69 curve/co/time/other-key records and2553
+identical retained LINEAR intervals. Compared with old V2's trial,20 unused
+handle-Y values on foot curves51/53 differ. This is limited record-level proof:
+live evaluation/native tail/export/visual quality and any separately named new
+witness remain unqualified. No source, serializer, tolerance or handle repair is
+adopted, and the original failed reports remain unchanged.
