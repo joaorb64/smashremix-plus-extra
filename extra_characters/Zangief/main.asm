@@ -8,7 +8,7 @@ Character.edit_action_parameters(ZANGIEF, 0xE4, File.ZANGIEF_ANIM_SPD_START, Zan
 Character.edit_action_parameters(ZANGIEF, 0xE5, File.ZANGIEF_ANIM_SPD_AIR_WHIFF, ZangiefMovesData.empty_moveset, 0x1)
 Character.edit_action(ZANGIEF, 0xE4, 0x12, ZangiefSPD.start_main_, 0, ZangiefSPD.physics_, ZangiefSPD.start_collision_)
 Character.edit_action(ZANGIEF, 0xE5, 0x12, ZangiefSPD.start_main_, 0, ZangiefSPD.physics_, ZangiefSPD.start_collision_)
-Character.add_new_action_params(ZANGIEF, ZANGIEF_SPD_HOLD, -1, File.ZANGIEF_ANIM_SPD_HOLD, ZangiefMovesData.hold_moveset, 0x1)
+Character.add_new_action_params(ZANGIEF, ZANGIEF_SPD_HOLD, -1, File.ZANGIEF_ANIM_SPD_HOLD, ZangiefMovesData.hold_moveset, 0x10000001)
 Character.add_new_action(ZANGIEF, ZANGIEF_SPD_HOLD, -1, ActionParams.ZANGIEF_SPD_HOLD, 0x12, ZangiefSPD.hold_main_, 0, ZangiefSPD.physics_, ZangiefSPD.hold_collision_)
 Character.add_new_action_params(ZANGIEF, ZANGIEF_SPD_RECOVERY, -1, File.ZANGIEF_ANIM_SPD_RECOVERY, ZangiefMovesData.empty_moveset, 0x1)
 Character.add_new_action(ZANGIEF, ZANGIEF_SPD_RECOVERY, -1, ActionParams.ZANGIEF_SPD_RECOVERY, 0x12, ZangiefSPD.start_main_, 0, ZangiefSPD.physics_, ZangiefSPD.start_collision_)

@@ -750,3 +750,30 @@ pass. Only three read-only observations are added; original runtime predicates
 remain. Root queued one waiting helper2120 behindBom, ready0e489306. It remains
 an initialized-buffer experiment; no compiled/public source repair accepted.
 Latest delivery staysR5; no emulator or save actions.
+
+22:36 UTC continuation: worker1 owns Cú Chulainn, worker2 Bomberman; Root owns
+Zangief/shared build/lease/commits. Bom owned69 plus shared Entry/Wait IDLE binding
+is installed/checkpointed dbfb0d37 and public guard enabled00565f1d. Actual default
+CLI passes after marker-last six-path transaction; all old source/actions/assets
+are preserved. Native DD-entry/two RUN loops pass5275 callbacks/156GC. Genuine
+raw-CU ground/aerial jump/fall/land passes152GC/5177 callbacks with actor, AObj,
+FP and controller cleanup. LAND EOF is the completed frame12 pose despite clock0;
+worker independently compares it with the actual packed endpoint. No GPU/manual
+or final29 acceptance is inferred. Full R6 banked96 build/79/126 is next.
+Cu604-quarter trial was rejected before save: six accumulated weapon-geometry
+errors exceed2; acting is still too restrained and the club retracts rather than
+following through. Actual packed front/side GIFs were shown explicitly as a
+rejected WIP. Immutable media certificate3ea81a73 verifies308PNG/16GIF/24boards,
+separately preserving the original reporter ledger-variable bug. Worker prepares
+an actual-axis120-tick Idle and three club30 aliases (844quarters), clear gameplane
+down/across arc, torso lead, nonzero impact tangent, then spear/detail/joins. No
+Cu model, source31 or packet is installed from a failed study.
+Z private one-word experiment V4 reaches real capture/land/release,33 synchronous
+hand-alias transactions restored, but old rich reader refuses legitimate Mario
+DownWaitU/motion-2 at tick151. It is not a native NULL fault or complete cleanup
+pass. Source44 now stages only HOLD flags1→0x10000001, preserving all41 other
+inputs/17 packets; closed source layer and generation checks pass. Contractca38cccc
+accepts source candidate only and requires actual compiled capture/cleanup before
+promotion. Explicit NoAnim reader uses real FP+0x198 flags and actual native rows;
+unknown negative motions remain refused. R5 remains immutable historical evidence;
+no replacement is called stable yet. One heavy lease, no emulator/save actions.

@@ -114,6 +114,9 @@ def source_bindings(proof):
 
 
 def main_source(proof):
+    if '_capture_attachment_layer_v1' in proof:
+        from scripts.zangief.capture_attachment_v1 import main_source as capture_main_source
+        return capture_main_source(proof)
     original = proof['predecessor_main_RAW'].encode('utf-8')
     return original+(b'' if original.endswith(b'\n') else b'\n')+integration_source()
 
@@ -128,6 +131,9 @@ def commands(proof):
 def manifest(package, proof):
     """Extend the predecessor, preserving its old proof pins and model reports."""
     package = Path(package)
+    if '_capture_attachment_layer_v1' in proof:
+        from scripts.zangief.capture_attachment_v1 import manifest as capture_manifest
+        return capture_manifest(package, proof)
     result = copy.deepcopy(json.loads(proof['predecessor_export_manifest_RAW']))
     result.update(source_blend_sha256=proof['source_sha256'],
         status='owned_ground_kit_offline_export_gameplay_unverified',
@@ -149,6 +155,9 @@ def manifest(package, proof):
 
 def guard(package):
     package = Path(package)
+    if (package / 'capture-attachment-source.json').exists():
+        from scripts.zangief.capture_attachment_v1 import guard as capture_guard
+        return capture_guard(package)
     raw = (package/'ground-kit-source.json').read_bytes()
     if hashlib.sha256(raw).hexdigest() != SOURCE_PROOF_SHA256:
         raise ValueError('Exact actually exported reviewed seventeen-Action source proof RAW required; provenance cannot be rebased')

@@ -3743,12 +3743,16 @@
       "sha256": "b5e8a5b7acfba22210308462bcd4ac35bd12f8b8d7ed3643db6a3bcf772442e3"
     },
     "main.asm": {
-      "bytes": 3552,
-      "sha256": "fe781413803d866cd9a14eb209945fa990a8f05e79d35c4e6dbd34569c392956"
+      "bytes": 3559,
+      "sha256": "6c2c711d02d61e3b7eea4c90569eb8b9bb0e08e54b6e2c4af8e6a4be63ba44ab"
     },
     "tilt_data.asm": {
       "bytes": 1195,
       "sha256": "453ad49d4548c291ce933ae2ac19f8cf44a53d876e1647e6e299896f9f84b7e0"
+    },
+    "capture-attachment-source.json": {
+      "bytes": 5228,
+      "sha256": "b708a4126653337dda8d2df29d323de889eb10d726a843af5b1da6c0a32ad6be"
     }
   },
   "ground_kit": {
@@ -3759,5 +3763,14 @@
     "strict_crouch_audit_sha256": "f2895ea51b969becabfa091fadbf57bb9d16aaa43b2431133216060585cdbcbf",
     "native_qualification_tracked_separately": true,
     "live_gameplay_verified": false
+  },
+  "capture_attachment_fix": {
+    "source": "capture-attachment-source.json",
+    "status": 239,
+    "old_flags": 1,
+    "new_flags": 268435457,
+    "source_Actions_unchanged": 17,
+    "native_experiment_SHA": "c7fba77208d9f19f164310fc30e840400d83e43a27196ff55aa84df5853e0987",
+    "compiled_delivery_and_manual_acceptance_tracked_separately": true
   }
 }
