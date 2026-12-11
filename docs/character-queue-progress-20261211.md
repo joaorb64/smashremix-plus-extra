@@ -435,3 +435,26 @@ only scheduler transport, initialize devices before actor construction and drain
 real native parser/ack queues with actor equality. Separate direct auth entries
 will preserve disabled immutable helper/readset bytes; Root-enabled entry bytes
 will be protected separately. No new native/GPU run or source mutation.
+
+13:59 UTC native-ready checkpoint: Root-enabled copies are prepared but NOT RUN.
+Scorpion movement entry16d39a42/ready9e88fbe9; optional Idle280 entry0a29b3db/
+ready6002cbd0. SubZero visibility entryb39efad6/readye35487cd. Exact review
+e9c19bce is at artifacts/near-completion-queue-20261209-r1/
+ninja-Root-enabled-entry-review-20261211-v1.json. Copies change only two entry
+authorization assignments plus readiness flag/two argv paths; AST reverses exact.
+Mapped helpers remain RAW unchanged; actual enabled-entry bytes need Root outer
+protection when run. Worker2 slot refilled on strict current105 all-root GPU
+consumer; a metadata-only C# successor is needed because old EXE accepts literal
+Jack schemas. No API/render/root-loop change, compiler or pixel acceptance yet.
+
+Bomberman audit handoffd2715b53 (critical8f4139c2/current0d8c7fc7):283 R5 inputs
+exact; optional preserved blend1 gives284 physical. Active feedback scene68 is
+d99c1c32, kind0x4F/Main5577/model5578/199 packets. Worker inspected16 RAW boards,
+340 actual GIF states and98 bomb states. Root personally inspected complete front
+movement/jump GIF boards. Upright torso/held elbow-wrist shapes support a private
+acting polish pass; upper arms DO swing, no collapse/unsafe join proved. Old Run
+geometry/rest match current, UVs differ, so no old-material acceptance.30fps is
+intentional half-speed. Fighter impact/timed lifecycle evidence does not establish
+armed surface Map impact or Hyrule rendering. Same worker now implements that
+genuine SC/Man/device/IT/Map gate, with private RUN polish next; no source/runtime
+fix is invented or installed from the audit alone. Preserve old Bom dirty work.
