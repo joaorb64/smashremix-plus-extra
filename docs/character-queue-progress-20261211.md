@@ -344,3 +344,56 @@ other endpoints/worlds/source history/prefix/native/exports stay strict. Actual9
 source/media remain unearned. Worker2 now prepares a disabled same-file/same-phase
 attachment and parse-only API gate while the long test runs. Both slots remain
 active; R5 delivery4f54b163 remains the latest qualified ROM.
+
+12:59 UTC long-run checkpoint: Rodman completed770 rows in five groups: resources60,
+constructors12, body/input476, hand/size144, stock victims78. The482 crouch group
+is active; no terminal receipt or failure. Preserve native child16780, helper
+12480 and its lease. Blitz97 helper16864 remains waiting with18000s wait-inclusive
+cap. R5 remains4f54b163; current stage assessment is now in
+docs/character-finishing-status-20261211.md (b7127b3c).
+
+Zangief capture baseline reviewed: frozen handoff936a4170, disabledreadyb8d31417,
+host23 controls8601f5f8. Real SC inputs [105,0], two normal controllers/pattern3,
+actual Z25/Mario24 typed bodies and own entries, one geometry-forecast approach
+and raw B attempt, native catch/capture only. Forecast is approximate; no forced
+catch/retry. Prepared Root-enabled copyf4ff48ab changes only two flags/readypath;
+NOT LAUNCHED. Launch after queued Blitz97 acquires/completes to avoid lease races.
+Overlay remains disabled pending actual exactNULL-at4/caller800C9A4C certificate.
+Existing HOLD auxiliary pointer25 points4520..4548, STEP9/WAIT64/END; actual parsing/
+first-frame placement and all allocation/lifetime proof remain required.
+
+Blitz same-file phase26 primitive is reviewed and prepared, NOT RUN: original
+readiness62d38aa2/readset630f0215/22 cheap controls91dc7228. Only actual AIR94
+File at postGC26 STOP; native remove/force/C87F4/EC238 parse-only, ordinary54-frame
+continuation and final body-AObj release. No alternate clip, GA policy,97 or whole
+actor teardown credit. Root-enabled ready aecf54d6, observer1a5d2016, entry208b22d0
+use separate copies, original246-input readset unchanged; observer2auth constants,
+entry3auth constants plus exact observer-copy path only. Run after higher-priority
+Zangief capture/correction work, through the same lease.
+
+Worker2's Scorpion cached audit854c0599/current182=R4=R5 verifies19 routes/58
+clips; actual kind64/Main7803/model7804. Nonconstant Idle/Run/Jump packets do not
+prove current input playback. Disabled current182 native gate ready9adbf394 has
+13 cached controls and870 inputs; source3ea3488d/drivera66a7c9c/observer46a83df8.
+Native entry->Wait,8Idle, raw Dash/Run/release,Cup8 jump/land,suffix,destroy.
+Actual Main proves25 common4..28/unused29, plus flagged structural nodes; no
+borrowed eligibility. Source61 census is historical, not new Blender credit.
+Idle275 cached supplement379d2f3c finds1..8 motion only.60world max;64/192 about
+4.5/4.2world.0->1 and274->0 forearm89world are leads pending evaluated-source/
+native parse timing. Worker2 prepares separate timing supplement and Sub-Zero
+current battle-visibility audit; Scorpion V1 and all Blitz inputs stay frozen.
+
+Worker1's Mundo audit51e87b5e maps269 current inputs to R4/R5,61Actions/60clips,
+kind56/Main6256/model6257/blade6258/223Files. Up B EB/EE exists but raw input proof
+remains. Clear duplicate-held blade and no-spin gaps support PRIVATE disabled
+implementation preparation: selected104 blade triangles removed from317 hand
+triangles leaves213, all6 roles; model companion adds2768 bytes. Separate identity
+visual child for projectile adds96 bytes/retains86 source faces and root heading
+(+38)/reflection. Old direct-WP validator stays unchanged; named two-node successor
+required. Source snapshot omits BOOLEAN mask; current-mask/cached104 witness may
+need integration in eventual export. Visibility uses CURRENT GObj+native playernum
+(epoch changes on reflected ownership); no stale last-WP cache or cooldown change.
+Native WP pool32x2C0=5800, GObj kind3F4/link5, head80046704, next+4. Overlap24
+ticks from throw46/release14/lifetime70 is retained. Runtime soft fallback and
+validated instance-only DL changes are required; no canonical/Blender/native work.
+Both existing worker slots remain active, no descendants.
