@@ -35,10 +35,34 @@ All four final source/donor/code/readiness protections pass. This does not claim
 an untouched legacy selector pass or exhaustive Blender RNA identity.
 
 Scoped compilation and actual native controller/heap/AObj qualification are
-next, using a new source-only subject reader. Neither the rejected runtime131
-feature nor its eligibility/guards is part of this source130 path. Canonical129
-and the qualified R4 ROM stay unchanged until those gates and public export
-integration pass.
+now separate gates. Fresh paired canonical129/source130 scoped builds pass in
+322.5 seconds, pair `7cbc53bf...`, with all six protections true. The new typed
+reader `6ad44377...` compares all5541 File payloads and relocation heads: only
+JAB1 File5483 (3348 to2244 bytes) and JAB2 File5484 (3044 to1972 bytes) differ.
+All82 clips per role, whole Main/model,21 processed ASMs,4115 native sources,
+root main and symbols agree otherwise. Actual scoped ID is77/0x4D, roster98.
+A separate no-decompression supplement `58653a0c...` closes the reader's missing
+dependency check: all19222 IDX bytes, native compression flags, unchanged row
+metadata and other stored payloads are exact. No ignored-byte rule is used.
+
+The first native smoke `a74fbb53...` is negative, with all three final input
+protections true. It stops on the first neutral Idle update, before any A/jab,
+because the new probe incorrectly demands raw packet equality after the whole
+GC update. PlayAnim-return Idle1 and the retained velocity-transfer states are
+exact. Historical native GC0 Idle1 already has eight thigh/shin rotation changes
+after Map/slope contour, with the other217 TRS cells exact. The failed new final
+row was not saved, so its exact residual is not invented. A fresh observation
+boundary correction must capture the genuine contour entry/return and writes;
+no source data or numeric bound is changed to hide the mismatch. The failed
+smoke also proves exact225-body-AObj returns,269-to44 active delta and native
+FP pool roundtrip, separately from its unearned combo gate. Genuine sizing
+produces `[309184,17104,17104]`; FTData assignment and native allocation give
+the observed17104-byte animation heap. This diagnostic Task arena does not
+establish whole-scene physical8Mi or GPU acceptance.
+
+Neither the rejected runtime131 feature nor its eligibility/guards is part of
+the source130 path. Canonical129 and the qualified R4 ROM stay unchanged until
+native qualification and public export integration pass.
 
 Canonical Boris remains the 129-file package with 80 saved Actions and 82
 animation bindings. The rejected transient runtime is not installed. This

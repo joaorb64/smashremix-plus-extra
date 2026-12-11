@@ -7,9 +7,9 @@ useful pass; manual gameplay acceptance does not stop independent offline work.
 
 | Owner | Current fighter/pass | Next gate |
 | --- | --- | --- |
-| worker1 | Boris jab finishing | Full476 source/decoded front/right and complete media review accept bounded private export/native progression. Explicit owned stock input/output corrections pass fresh130 stage, history98/active98 and37 assertions. Paired scoped build/native controller gates are next. Boot settle/static ready tail/counter-elbow remain. Canonical129 unchanged. |
-| worker2 | Rodman source33 finishing | Blitz AIR trial is held on an attributed native foot-rotation wrap; Ground93/compact122 protected. Rodman corrected-floor full1690 and public75 route audit are next; canonical63 unchanged. No partial replay union. |
-| Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris fresh owned export follows the source-input correction; Blitz negative attribution stays read-only. |
+| worker1 | Boris jab finishing | Fresh130 stage/98+98/37assertions and paired129/130 scoped builds/static5541+IDX pass. First native smoke stops on an invalid post-GC raw-pose guard before any A; actual native contour observer correction is next. Canonical129 unchanged. |
+| worker2 | Jack entry visibility | New disabled cold-camera/nativeGPU proposal follows actual current107 audit. Natural threaded start/manual feel remain open. Rodman C33 public/native23 proposals are disabled; full1690 pending, source63/35helpers exact. Blitz AIR held; Ground93/122 retained. |
+| Root | Reviews, checkpoints and the single heavy lease | Gengar checkpoint4ed5f913 is in fresh full29 R4. All79 tests,126-fighter sizing and exact8351-File comparison pass. Boris native contour-boundary correction and Jack cold-camera visibility take the next short windows; Rodman full1690 follows without a partial-row union. |
 
 The latest delivered [full29 R4 test ROM](near-completion-rom-r4-20261210.md)
 is1573513026cc, qualification32a4cb72. Only Gengar HOVER_JUMP changes against
