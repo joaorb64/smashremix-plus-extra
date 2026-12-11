@@ -673,3 +673,36 @@ Worker2 seals native two-loop and portable default qualification, publicpinsNone
 Zangief one-shotWALK32 two-Man baseline is active17:49:48/helper15964,readyb7819972;
 no speculative Heavy29 fix/captureclaim. Rodman compiled full1735 stillprepared,
 unlaunched; no partialunion. Rootheavy lease one job, two workers active.
+
+17:57 UTC CENSUS CORRECTION: the17:51 note's inferred58-Action count is WRONG.
+Root independently parsed current entrance-source.records.authoring.text:
+59preserved fingerprints +2disjoint new entry fingerprints =61 saved Actions.
+The58 count is actual native motion/binding rows, not Actions;19 is only the
+ordinary movement/air/taunt binding subset. Physical currentpackage182 stays
+separate. Corrected source62 author must independently reopen/verify61, append1
+and reopen62. Unexecuted source59 draft is preserved/refused; Root never enabled
+or queued it. Exact census proof76fa3de6. No source change/Blender job occurred.
+Bom native qualificationV1 also held BEFORE execution after new modelparts key
+interpretation bug: actual sourcevariant containerkey2, notenginepartID. Worker
+prepares narrow namednativeV2; defaultqualificationV1 independent and disabled.
+
+18:35 UTC continuation: rolling ownership remains worker1 Scorpion, worker2
+Bomberman; Root Zangief/shared review/heavy lease. Bom private default export
+PASS127.3s, all285 logical inputs and public pins stillNone. NativeV2 refused
+before gameplay: actual Wait10 selects ENTRY instead of IDLE. Stock generic
+Entry5/Wait10 share motion4; Bom's later generic Entry edit overwrites Idle.
+Worker2 prepares the separate exact source-line repair, preserving dedicated
+DD/DE196/197 and all199 packets. Prior RUN-only File comparison remains valid
+historical proof, not evidence that the intended Idle played.
+Scorpion t0 diagnostic completed22.2s with the unchanged strict guard and no
+save. Only dependent item_light13 exceeds the trial runtime-world2e-5 bound:
+2.980232176e-5 runtime translation versus8.9406967e-8 authoring units under
+A333.333. Feet/legs/body/head world matrices and non-arm local bases are exact.
+Worker1 prepares a unit-correct V2, retaining this negative and all geometry,
+codec and floor checks. No canonical Scorpion adoption yet.
+Zangief actual455GC capture baseline faults PC800C9A4C/VA4. CommonCatchPull
+creates29; HOLD flags1 ejects it before first victim capture physics. Sealed
+bounded reviewbff1b70e. Root's exact one-word initialized-buffer experiment
+started18:32UTC/helper14704/child1120, ready85d9a08e; not a compiled-source fix.
+See docs/zangief-first-capture-crash-20261211.md. One heavy lease, no emulator
+operations or app/workspace routing discovery. Latest qualified delivery staysR5.
