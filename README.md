@@ -40,6 +40,9 @@ The build consists of two parts:
 The appender caches its expensive, deterministic steps (VPK0 compression, VADPCM sound encoding and stage preview renders) in a per-user cache, keyed by the input content. Rebuilds that only touch part of the content reuse those results and are much faster. Run with `SMASHREMIX_NO_CACHE=1` to disable it, or set `SMASHREMIX_CACHE_DIR` to move the cache (default: `~/.cache/smashremix-extra` on Linux, `%LOCALAPPDATA%\smashremix-extra` on Windows). On a cold cache, VPK0 compression runs in parallel; set `SMASHREMIX_JOBS` to limit the worker count.
 
 ## Modding Resources
+- **Balance reference spreadsheet** (`scripts/balance_sheet.py`): reads a built ROM and writes `balance.xlsx`, with the attributes, normals and throws of your extra characters listed under the 12 original fighters. Values outside the original game's range are coloured, and Smash Remix's fighters are included for comparison. Build first, then run `python3 scripts/balance_sheet.py` (it uses the latest build's ROM and logs).
+  - `--chars NAME ...` lists only those characters, `--no-remix` hides Remix's fighters, `--out` renames the file, and `--rom`, `--log`, `--sym` point to another build (see `--help`).
+  - Behaviour a character does in custom ASM isn't included.
 - [Modding Wiki](https://joaorb64.github.io/smash64-modding-wiki/)
 - [Moveset Editor](https://github.com/joaorb64/ssb64-moveset-file-editor)
 - [Scripts](https://github.com/joaorb64/smashremix-plus-extra/tree/main/scripts) for extracting characters/stages from ROM, fixing normals from Blender, projectile creation, etc. are included with +EXTRA's source.
