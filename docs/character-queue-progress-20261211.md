@@ -645,3 +645,31 @@ prepares canonical68/ref69 serial isolated pair/allFile typed comparison before
 new RUN qualification. Four portable69 support modules and exact3-node dispatch
 branch reviewed with24 controls; public pinsNone/canonical68 unchanged. Stable
 support checkpoint only; no default69 export/native/public-install claim.
+
+17:51 UTC: HEAD ee056a3c checkpoints disabled Bom69 support. Scorpion longIdle280
+PASS651.1s: contexte18c20e2/movement87577fe1/binding2694dae6,537GC/225AObjs,
+native clock274→0 atupdate275. Root review5eac3213 +local observation53bbb573.
+Worker1 cached62255d74 attributes real one-sample elbow pop: all280 armTRS match
+ownFile7827 atactualclock, loopforearm85.26 modelunits whilehands nearlyfixed.
+Exact source branch restores originalIdle at0/275 but applies fixed-pole IK
+inside; source59 endpoint-only successor now prepares. IMPORTANT census:182 is
+physical packageinputs, NOT Actions. Preserve all58 actual Actions, append1→59;
+new physical source domain must be counted. No canonical Scorpion change.
+Sub Wait8 forensic diagnostic338.0s: caseTrue/26scale+26Default/3reset/errors0,
+225AObj cleanup/FP/controller pass; fullpassedFalse intentional. Matrix5bc331de.
+OriginalV6 negative andTeeter tail remain. Frozen C# compiled0.5s/exed3cb086a/
+receipt7cd6a46f. Diagnostic pixels initial0.6s refusal .venv junction retained;
+named82 physical dependency mappings preserve allSHA and strict gamepaths.
+Successor diagnostic18.8s,d208e114,all1328protections; Roote8dd63c4 reviewed three
+completePNG, Wait/Run legsvisible, Run15offscreen. User shownRunPNG; no positive
+matrix/wholemovement/hardware/GPUqualification claimed from these negativeV6
+captures. No emulator actions.
+Bom fresh current68/private69 pair PASS279.6s,d8063d6c; refb59407c4/build4987ac89,
+candidateb880604b/build8f677842; sharedsymbolsb67ce80d. All5 protections/restoration
+journals pass. Typed readbackPASS4.0s/ee2d4f54 +Rootd19f3e79:5660File records,
+soleRUN5643 delta;204own/199motion+auxclosure, Main/model tiedfresh68reference.
+NonFile audio/code/Boot/header/layout comparisons remain finalwhole29 scope.
+Worker2 seals native two-loop and portable default qualification, publicpinsNone.
+Zangief one-shotWALK32 two-Man baseline is active17:49:48/helper15964,readyb7819972;
+no speculative Heavy29 fix/captureclaim. Rodman compiled full1735 stillprepared,
+unlaunched; no partialunion. Rootheavy lease one job, two workers active.
