@@ -84,3 +84,19 @@ and failures visible only in real matches.
 The immediate next step is to compare these four judgments with the user's
 hits/misses before turning them into another set of animation edits. Do not
 silently add all four to the implementation queue as confirmed defects.
+
+## Blind comparison of Bomberman's run
+
+One independent reviewer received only unlabeled front and side views of the two
+packed runs, with the same mesh, camera, scale and all 32 steps of one loop.
+The reviewer called it a **tie at play scale**. Both read as brisk, jaunty marching.
+The upturned leading boot and lifted heel made the stride clear from the side.
+The upright head and low gloves still looked slightly stiff in both versions.
+The reviewer inspected the pose sequences, including silhouettes at roughly
+40 pixels tall. The viewer exposed stills, so the verdict covers poses and
+readability. Playback timing and controller feel remain open.
+
+A was Run69 with added upper-body follow-through. B was the earlier run.
+The difference was too small for this reviewer to prefer A. A side-by-side
+look at Bomberman travelling across a stage would answer a different question.
+[Clip A](../artifacts/intent-review-20261211/A.gif) · [Clip B](../artifacts/intent-review-20261211/B.gif)

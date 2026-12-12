@@ -2,9 +2,9 @@
 
 These are content/integration stages. Offline checks and previews do not establish
 hardware stability or user gameplay acceptance. No fighter in this development
-pass is newly marked Ready. [Full29 R5](near-completion-rom-r5-20261211.md) is
-the last test checkpoint; a later native capture test reproduces its Zangief
-grab crash. R6 must pass compiled capture/cleanup before replacing it.
+pass is newly marked Ready. Use the [local playtest entry](../README.md#local-playtest)
+for the current delivery. The [R5 build note](near-completion-rom-r5-20261211.md)
+records its Zangief grab fault and the subsequent R6 result.
 
 | Character | Rough stage | Remaining work |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ grab crash. R6 must pass compiled capture/cleanup before replacing it.
 | Scorpion | Advanced features toward polish; Idle correction resumed | Long Idle280 reproduces an elbow-route pop. Private neutral-preserving source62 now passes save/reopen, all61 original records and456 checks. Matched export, visual timing and native adoption remain. Canonical182/source61 stays unchanged pending acceptance. |
 | Dennis Rodman | Advanced features toward polish | Source33-V7 full1690 and normal public75 export pass. Its isolated compiled23 build/readback/request sizing and smoke255 pass. Complete compiled1735, public adoption and likeness/gameplay acceptance remain. |
 | Dr. Mundo | Advanced features toward polish | Classic selected model and throw acting retained. Cleaver hiding/spin are confirmed gaps; private blade-only/two-node presentation preparation continues. Up B is wired, with actual input/recovery proof pending. |
-| Zangief | Advanced features; compiled crash-fix qualification | Native capture reproduces the missing heavy attachment. A one-flag experiment passes capture/land/release but reaches a legitimate NoAnim state unsupported by its old reader. Closed source44 preserves the attachment and all17 packets; actual compiled capture, release and complete native destruction remain the R6 delivery gate. |
+| Zangief | Advanced features | R5 crashes on a successful grounded grab. R6 completed a native catch, release and cleanup with Mario. Normal play on hardware remains open. [Build and test evidence](near-completion-rom-r5-20261211.md) |
 | Cú Chulainn | Advanced features; priority acting/detail repairs | Upright idle and timid hurley are confirmed source problems. Source31 studies remain uninstalled: the first acting/geometry trial was rejected; the next gives a useful downward club arc but an idle that still reads static. A stronger planted-foot idle, spear fluidity, face/muscle/clothes/shield detail and recovery joins remain. Current42/source27 is unchanged. |
 | Achilles | Advanced features | Stronger heroic Down B acting, remaining movement/kit integration and presentation. |
 | Ludwig von Mises | Basic pass toward advanced features | Existing combat/presentation studies need current integration and qualification; no new acceptance inferred in this queue. |

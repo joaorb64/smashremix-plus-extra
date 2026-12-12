@@ -5,7 +5,7 @@ Continue development here. The previous checkouts remain intact as backups.
 
 | Character | Package | Authored scene | Export and build entry point |
 | --- | --- | --- | --- |
-| Gengar | `extra_characters/Gengar` | `Gengar_Stadium2_Assets/gengar_ghost_polish.blend` | `.codex/skills/develop-smash-remix-character/scripts/build-character.ps1 -Character Gengar` |
+| Gengar | `extra_characters/Gengar` | `Gengar_Stadium2_Assets/gengar_ghost_polish.blend` | [Scoped build](../.codex/skills/develop-smash-remix-character/references/build.md) with `--single_character Gengar` |
 | Boris | `extra_characters/Boris` | `boris.blend` | `scripts/build-boris.ps1` |
 | Jack Skellington | `extra_characters/Skellington` | `skellington.blend` | `scripts/build-skellington.ps1` |
 | NFL Blitz | `extra_characters/Blitz` | `blitz.blend` | `scripts/build-blitz.ps1` |
@@ -13,7 +13,7 @@ Continue development here. The previous checkouts remain intact as backups.
 Run PowerShell scripts from this repository root. Boris, Skellington, and Blitz
 build wrappers expect the existing locked environment at `.venv/Scripts/python.exe`.
 Use `-SkipExport` to compile the committed matched package without re-exporting
-its Blender scene. The Gengar wrapper compiles its existing package.
+its Blender scene. For Gengar, the scoped build compiles its installed package.
 This checkout's ignored `.venv` junction reuses the existing
 `smashremix-plus-extra-hIQ-FUNF` environment; no dependencies were installed.
 

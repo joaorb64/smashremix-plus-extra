@@ -1,65 +1,8 @@
-December11 active queue: worker1 Cu Chulainn acting/spear/detail, worker2 finishes
-Bomberman integration then resumes Scorpion's neutral Idle correction. Root owns
-R6 SRAM96 build and the separately gated compiled Zangief capture crash fix.
-Current R5 remains a historical checkpoint with that later reproduced grab fault;
-R6 is not delivered until its native cleanup and full ROM checks pass.
-
-December11 latest playtest priority: finish Cú Chulainn's idle and committed
-hurley acting, improve face/muscle/clothing/shield detail, and smooth the spear
-throw. His worker slot resumes after the bounded Scorpion handoff; Bomberman's
-near-complete repair continues in the other slot. Keep one shared heavy lease.
-See [the exact new feedback](docs/cu-chulainn-playtest-priorities-20261211.md).
-
-December11 full29 R5 checkpoint: Boris owned130 jab recovery is included with
-the accepted R4 roster. All79 fresh stability regressions and126-fighter sizing
-pass; only two Boris packets change among8351 native Files. Exact typed ROM
-reference checks account for their2176-byte reduction. Private runtime131 and
-Blitz airborne studies remain excluded. See
-[the latest test ROM](docs/near-completion-rom-r5-20261211.md).
-Two rolling finishing workers continue; manual/hardware acceptance remains open.
-
-December10 full29 R4 checkpoint: Gengar owned185/required506 startup is now
-included with the accepted R3 roster. All79 fresh stability regressions,
-126-fighter sizing and the full8351-File comparison pass. Only the same-size
-Gengar jump payload changes; other8350 Files and native code/data are exact.
-Boris recovery82 and Blitz AIR94 remain private. See
-[the latest test ROM](docs/near-completion-rom-r4-20261210.md). The two-worker
-finishing queue continues; hardware/full-match acceptance remains open.
-
 # Character priorities
 
-December10 full29 R3 checkpoint: Blitz Ground93 contact-led recovery and compact122
-source are included with accepted Jack107 and prior focused repairs. All79
-stability regressions,126-fighter sizing and8,351-File comparison pass. Private
-Boris131 and new Gengar work remain excluded; their two finishing slots continue.
-See [the latest test ROM](docs/near-completion-rom-r3-20261210.md). Hardware and
-full-match acceptance remain open.
+These are Jack’s observations from playing. Keep his suggested fixes tentative where he was unsure. Reproduce crashes and possible stage corruption first. His latest finishing requests include Cú Chulainn’s idle, hurley, spear and appearance, and Achilles’s recovery and anger cues. [Current ownership](docs/agent-worklog.md) · [Local test build and known issue](README.md#local-playtest) · [New character briefs](NEW_CHARACTERS.md)
 
-
-December 9 queue resume: prioritize near-completion fighters. Jack Skellington
-and NFL Blitz own the first two finishing slots under one coordinator. The
-latest user instruction supersedes the earlier queue stop; preserve the
-qualified three-fighter ROM and its repairs. See
-[the rolling ownership and next passes](docs/near-completion-queue-20261209.md).
-
-December 9 focused repair scope: keep the rest of the character queue stopped.
-Bomberman's matched feedback V2 and both ninjas' scoped texture-edge fixes are
-installed and compiled into a new 29-character SRAM96 build. The combined
-offline/native/GPU qualification passed and is recorded in
-[the focused ROM report](docs/three-fighter-rom-20261209.md).
-Do not close the playtest checkboxes below on build evidence alone. In
-particular, the uncertain Hyrule visual report and normal-play ninja appearance
-and animation reports retain their manual acceptance boundary.
-
-User notes from November 25–December 11, 2026. These are grouped by character, not a newly
-invented ranking across characters. Keep exploratory ideas open rather than
-turning every suggestion into a fixed specification.
-
-December 9 playtest follow-up: record the observations below as unresolved user
-reports, separately from earlier offline/build checks. The exact tested ROM was
-not identified. When repair work resumes, reproduce Zangief's crash and the
-possible Bomberman stage corruption before move/animation polish. This entry
-records feedback only; it does not restart the stopped development queue.
+The December 9 playtest did not identify the exact ROM. A later test reproduced a specific Zangief grab fault on R5. See the [build note](docs/near-completion-rom-r5-20261211.md) for the R5 and R6 results. The dated observations below preserve what the player actually saw.
 
 ## Bomberman
 
@@ -414,12 +357,3 @@ November 29 user playtest feedback:
 - [ ] **Fix the head appearance.** The user reports that the head is messed
   up. Diagnose the visible structural problem and review the corrected head
   in character select and during gameplay.
-
-## Working style
-
-Keep it simple. Delegate independent tasks to subagents, coordinate expensive
-programs so they take turns, and save progress in [the work log](docs/agent-worklog.md).
-Use [the short coordination rules](docs/agent-coordination.md). A new chat should
-be able to pick up these files when the current context gets large. The user
-runs the emulator manually. No new launcher or scheduling project is needed
-before starting character work.
