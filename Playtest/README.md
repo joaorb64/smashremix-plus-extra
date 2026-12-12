@@ -6,12 +6,14 @@
 
 **If you have five minutes.** Pick Zangief and Mario. Catch Mario with grounded Neutral B, finish the round, then start a rematch. If you have a second round, try Bomberman and see how his run looks when he comes to a stop. A result can be as short as “R6, EverDrive, grab and rematch worked.”
 
+December 11 carry-forward: R6 remains the pick while the private Cú Chulainn and Scorpion passes are reviewed; no newer package has been promoted.
+
 ## Where work stands
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Cú Chulainn | The club swing reads better. His idle is still hard to see at game size. | Review the revised idle at match size before putting it into a build. |
-| Scorpion | The revised elbow motion looks smoother where the idle loops. | Watch the whole idle and check how it looks in game before including it. |
+| Cú Chulainn | The club arc is stronger; its export still needs a between-frame correction. The revised side-facing idle is moving into a full review. | Check the complete new idle at match size and fix the club export before a build. |
+| Scorpion | The loop repair passed complete source/export renders. The whole idle movies are next. | Review the movies, then check compiled movement and cleanup before including it. |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)
 

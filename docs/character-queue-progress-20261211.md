@@ -1,5 +1,9 @@
 # Character queue continuation - December11
 
+Cú Chulainn’s next Neutral B pass replaces the projectile with a tap-or-hold
+melee spear thrust. A stored charge shared with spear A attacks is an option
+for a later pass. [Current fighter priority](../CHARACTER_PRIORITIES.md#cú-chulainn)
+
 December11 workflow update: the user requested a dedicated motion quality pass
 across the full fighter, including combat, everyday movement and transitions.
 Use the [motion quality reference](../.codex/skills/develop-smash-remix-character/references/motion-quality.md)
@@ -892,3 +896,29 @@ is explicitly separated from18 rendered Idle phases and288 evaluation samples.
 Root sampled artistic review680e3d2a confirms olddecoded274 elbow pop/newneutral
 consistency; full276/native visibility remain open. Worker2 seals bounded real-API
 SubZero costume5/low2 diagnostic. Two workers/one lease; no emulator/save actions.
+
+01:31 UTC continuation: minimal Cu intervalV2 fixes only dictionary operand
+construction, controls execute actual4BIN/844/26x9. Complete177.1s audit463e7a28
+NEGATIVE:844geometry/9284hurt/60contact/48edges, allprotections.232 club fractional
+geometry failures (High80/Mid76/Low76), maxTOTAL32.4677 at High20.5; all481Idle
+geometry passes.986 tiny source-only region refusals (max .000133397 over old
+envelope), all packed exposures within derived bound; float32 inverse precision
+is investigated, no hurtbox/limit change. OriginalV1 44.3s/9e223c5d failed on
+decoder dict-key iteration, no hidden credit. Spear source33V1 failed32.2s at
+storedC1bound beforekeys/save (ef66f664); exact RNA-operand diagnostic nowrunning
+helper17148/ready4d828e13, no source33 accepted.
+Cu sagittalIdle32 keyV1 passes80.2s numeric8f40fe1e but visualHOLD: leaked prior
+feet-loop sign gave leftarm right-pole and chest-crossing shield. Exact one-loop
+poleV2+actual-function capture controls fix L+1/R-1, terminal80.9s witness1b0e75a1;
+all20images/31history/assets/club3/endpoints protected. Root saw all4 packed side
+keys; shieldcorrect/direction provisionallyuseful, full481/source32/timing open.
+Scorpion completecandidate4x276 passes579.2s/1104images;4-only encoder pending
+actualpins. No8old/new or456quarter credit. SubZero native attempt357.7s negative
+136d6f86/firstmovement0e0ff041: native120entry+Idle8/two real appearance APIs,
+firstdraw matrix observer refused oldcamera/mode0 scope. No Run/jump/cleanup.
+Only false protection is inheritedgroundkit oldpin5927 vsalready-R6-qualified76d,
+no evidenceofmutation. Worker2 prepares proven magnifier/scale composition and
+exacttwo-readset refresh; shared/native predicates remain unchanged.
+Externaldocsda2ec954 preserved, newAGENTS dailyPlaytest instruction read. Existing
+Dec11 PlaytestR6 copy hashverified856ba79a againstqualification5a5d08ca; carried
+forward with reasons/rows updated. No package/ROM/emulator/save mutation.
