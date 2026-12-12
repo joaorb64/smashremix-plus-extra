@@ -1,3 +1,9 @@
+December11 full29 R6 test checkpoint: Bomberman owned69/Wait-IDLE repair and
+Zangief's native capture attachment fix are included. All79 stability checks,
+126-fighter sizing,641-GC capture/release/cleanup and complete physical ROM proof
+pass. See docs/near-completion-rom-r6-20261211.md. Hardware/full-match acceptance
+remains open; Cu Chulainn/Scorpion private finishing work continues in two slots.
+
 # Character priorities
 
 These are Jack’s observations from playing. Keep his suggested fixes tentative where he was unsure. Reproduce crashes and possible stage corruption first. His latest finishing requests include Cú Chulainn’s idle, hurley, spear and appearance, and Achilles’s recovery and anger cues. [Current ownership](docs/agent-worklog.md) · [Local test build and known issue](README.md#local-playtest) · [New character briefs](NEW_CHARACTERS.md)

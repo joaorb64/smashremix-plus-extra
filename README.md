@@ -6,7 +6,7 @@
 
 ## Local playtest
 
-Start with the [full-roster test build and its known crash](docs/near-completion-rom-r5-20261211.md). The note identifies the local file, EverDrive settings, and a short two-player test. ROM downloads in local playtest notes work in this development checkout.
+Start with the [full29 R6 test build](docs/near-completion-rom-r6-20261211.md). It includes the qualified Bomberman update and Zangief grab repair; the note identifies the local file, EverDrive settings, validation and remaining gameplay checks. ROM downloads in local playtest notes work in this development checkout.
 
 [Fighter progress](docs/character-finishing-status-20261211.md) · [Playtest fixes](CHARACTER_PRIORITIES.md) · [New character briefs](NEW_CHARACTERS.md)
 

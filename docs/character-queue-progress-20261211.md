@@ -809,3 +809,31 @@ actual saved/reopened62, original61 records and456 checks preserved, packet97fe4
 Current canonical182/source61 remains untouched. Independent review679c3187 and
 matched export/media preparation follow. Two workers remain active, one shared
 heavy lease, no emulator/save actions or workspace routing discovery.
+
+00:07 UTC continuation: actual R6 native641 passes1530.6s. Bounded review7bb9d3ad
+checks onecatch/capture, landing/throw/release, all actual matrix argsnonnull,
+HOLD29 preserved,33aliases restored, nativeNoAnimFP198, both native actor/AObj/FP
+cleanup/controller restored. Native outer14d900f0 protections alltrue; no overlay.
+Final File/206/closedrelocation/SBK415 component020d0bc0 passes. Complete physical
+NALE4 coverage passes4.2s: four additional registered signed LUI/ADDIU producers
+are typed, all other gap bytes exact,0unaccounted. Final conjunctive30.2s qualification
+5a5d08ca passes29packages/5466inputs,79tests/126sizing/native641/allROMbytes on the
+same immutable856ba79a ROM. docs/near-completion-rom-r6-20261211.md is delivery.
+No emulator/save changes. Original failed producer/comparison/reader reports stay
+negative; no source ROM reassembly after fixture corrections.
+Cu full844 v2 is negative587d4356: all481 readableIdle rows pass/zero wrist-code
+refusals, but all3club3.0 TOTAL-only fail2.00745. No source saved. Actual45.4s
+attribution06afd7a8 identifies foot.L/source19, OriginalWarrior5441/q47,-1,21;
+rounding.681654 and motion1.355991 reinforce. Original same3 passes; HURL/hand.R
+scope is correct. Worker1 prepares explicit tiny foot-head target feasibility
+inside original5e-5m/link/floor/Q/code limits; no threshold/clock-table waiver.
+Spear follow-through recipe/source-birth eligibility and color/detail inputs
+continue; full saved31/media/public gates remain open.
+Scorpion private complete58 export failed26.7s AFTER all58 packets freshly matched
+(all57others exact): accessory14 non-NULL DL is legitimate DF-END/0triangles;
+old empty cloud ndarray shape triggers matmul. Worker2 seals typed-empty successor
+and retains505 protections/source61 history. No stage/public/canonical mutation.
+Read-only R6 ninja audit00996591 finds bothLOD741tri/leg256, same6nonemptyleg/foot
+DLs, opaque used inlineRGBA16/default six-costume metadata; no static missing-leg
+resource. RuntimeLOD/costume/state visibility/rootGPU boundary remains untested.
+Two workers remain active, one heavy lease, no routing-discovery/app calls.
