@@ -837,3 +837,24 @@ Read-only R6 ninja audit00996591 finds bothLOD741tri/leg256, same6nonemptyleg/fo
 DLs, opaque used inlineRGBA16/default six-costume metadata; no static missing-leg
 resource. RuntimeLOD/costume/state visibility/rootGPU boundary remains untested.
 Two workers remain active, one heavy lease, no routing-discovery/app calls.
+
+00:25 UTC continuation: R6 delivered with exactROM856ba79a/qualification5a5d08ca,
+sourcecheckpoint2aa2a318 and deliverycommit8e71a62c. Both finishing workers remain
+active; no emulator/save actions or installs/upgrades. An independent documentation
+cleanup4bf75e0e was preserved; local-playtest links now point to the R6 note.
+Scorpion authenticated-empty v3 complete58 export passes30.0s:10a3659e, peer8d34f510,
+private183/marker047c3ad2/manifest244660ce and512 protections. Original182/source61
+canonical remains exact. First source-front seam adapter fails before raster in
+its emitted main's missing argparse namespace. Worker2 prepares complete original
+module definitions/import closure for both source/decoded modes plus real emitted
+main host controls; no visual/source58 rollback. The erroneous inherited command
+metadata was separately retained/refused3.7s before its corrected fresh-output run.
+Cu full360/3pose foot witness passes155.8s, ac599804/peer9c297553: explicit new
+head shift[+2.35402e-5,-1.75676e-5,+5.37146e-6]m, originalhead delta2.98617e-5m,
+Q residual1.19209e-7, links1.32566e-7, TOTAL1.99699914/floors pass. All26 native
+cells/all3BINs exact;187/canonical42/old27/assets protected. No source saved.
+Worker1 prepares ONE generic everypose full-foot844 successor, all4BINspinned,
+original27/16/limits/save-reopen intact. Fullsource31/media/hurt/joins/heap/public
+remain open. Spear source-only proposal preserves0..12/28..38 and release/code;
+actual threshold>=12 skip-rate births and AIR originalleg trajectory have explicit
+separate future native gates. No hidden handler/codec/model change.
