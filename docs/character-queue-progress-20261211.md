@@ -969,3 +969,33 @@ ColourV2 peer3a6fd652 finds3231 RGB-only byte changes, exact geometry/UV/alpha/
 commands and268 V1shield faces. Full/game128 boards show useful but modest arm,
 underpec and linen separation. Face/detail remain basic. Worker1 proceeds with
 the tap/hold thrust and measured character-local guard continuity.
+
+Integration continuation: Scorpion independent native reviewb25fded5 classifies
+550 actual player returns (537 ordinary,12 SetStatus,1 Dash second application).
+All280 Idle x25x9 local channels exactly match the compiled packet; later terrain
+changes remain separate. Portable current183 materializationa4b1504c and fresh
+58/62 repeat aa5d54f2 pass25.2s/all3 protections. Source/native qualificatione923014e
+enables the exact owned role; canonical182 is unchanged. Root's current verifier
+accepts actual portable183. Actual prechange/current generic legacy182 verification
+has the same existing strict metadata refusal; no old-source execution is invented.
+Worker2's real production installer and thirteen typed source-test modules are
+ready for isolated discovery; the first runner needs its actual SSB.py import
+copied/protected before launch. No new skips or test-only installer substitute.
+Cu pair d29fcec5 passes all6protections. StaticV1 c968d80d is negative on a wrong
+fixed menu-address bound. Symbol-bound readerV2 passes73.5s/08158a27 on the same
+ROMs: all5475 File heads/IDX exact, sole changed Idle5462, other18 own resources,
+native code/arrays exact. Actual menu804caa60/size804cab14. Motion/menu maximum
+10784->16272, Main closure300384. Cu43+1 native component run now active helper20468,
+readiness91ba138d,4343 fixed inputs; opposite facing remains separate/unrun.
+Thrust keysV1 stop after60 plates on duplicate report-row slot metadata. V2 fixes
+only that construction and completes90.0s/all15 rows/protections. Full-ground11
+has real TOTAL2.29578 over2.0 (motion1.87947), cause operands not yet recorded.
+Critical review9ed289ab holds Full acting: it remains too much like planted Tap.
+Worker1 implements the authorized lead-foot step, rear-load and longer recovery;
+the first eight aliases remain unsaved direction studies, not source40 admission.
+SubZero retentionV3 completes349.3s negative65d6b107/movementb76fe4df, all8protections.
+The retained first errors identify wrong observer reset PCs: expected2BEC/2BFC
+are ADDIU/J; certified native stores are800F2BE0/2BF0/2C00 with exact8/4/0 offsets.
+Display epoch remains0 and cascades into missing scale proof. Worker2 owns a new
+strict reset-PC observer successor after suite handoff; native code is unchanged.
+R6 remains856ba79a. Both workers active, one heavy lease, no emulator/save actions.
