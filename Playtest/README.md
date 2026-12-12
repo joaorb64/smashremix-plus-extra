@@ -10,6 +10,8 @@ December 11 carry-forward: R6 remains the pick while the private Cú Chulainn an
 
 ## Where work stands
 
+**Jack’s December 11 playtest.** Bomberman’s thrown bombs have stopped passing through people. Kicked bombs still pass through, and he wants the bombs about twice their current visible size. Boris’s torso twists away from his head on character select. Scorpion looks better, but his spear flies over Kirby. Blitz’s running attack is worth keeping. [Full feedback and move ideas](../CHARACTER_PRIORITIES.md)
+
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
 | Cú Chulainn | The complete side-facing idle review passed. The club export still needs a between-frame correction; Neutral B is now a tap-or-hold melee thrust by Jack's choice. | Check idle transitions in a private build, develop the thrust, and finish the appearance pass. |

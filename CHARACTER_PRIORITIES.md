@@ -12,19 +12,26 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
-December 9 user playtest feedback:
+December 9 and 11 playtests
 
 - [ ] **Investigate possible explosion-related stage corruption.** Hyrule
   Castle appeared to glitch around bomb explosions. The cause and exact trigger
   are uncertain; reproduce the reported stage/visual failure and check bomb
   explosion behavior before treating earlier build checks as sufficient.
-- [ ] **Make the bombs visibly bigger.** The user still finds them too small;
-  no exact scale was specified. Review their apparent size during gameplay.
-- [ ] **Fix Neutral B impact detonation and hits.** Thrown bombs appeared to
-  pass through without exploding or hitting. They should detonate when they
-  land on the ground or contact a character, and the explosion must actually
-  hit opponents. Keep this requirement specific to the Neutral B throw rather
-  than silently changing the timed Down B bomb.
+- [ ] **Make the bomb itself look about twice its current size.** On December 11
+  Jack said the last increase was too small to notice. Compare thrown and
+  grounded bombs side by side with the current version at normal match zoom.
+- [ ] **Fix kicked bombs passing through fighters.** Place a Down B bomb,
+  kick it toward a second fighter and check that the moving bomb makes contact.
+  Down B currently uses a timed fuse. What should happen on contact is open.
+- **Neutral B progress.** On December 9 thrown bombs passed through fighters.
+  On December 11 Jack reported that throws no longer pass through people. Preserve that
+  improvement. Ground detonation, blast damage and the Castle visual glitch
+  remain separate checks.
+- [ ] **Give Bomberman a natural idle and smooth out his movement.** His idle
+  still looks wonky in play. Watch him at rest, starting to move and settling
+  after a run. Jack also suspects he moves a little too fast. Try a modest
+  speed reduction as a comparison before choosing a value.
 - [ ] **Improve running and jumping fluidity.** Movement still looks stiff
   despite earlier animation work. Review run/jump acting and transitions in
   motion; the user has identified the feel problem, not a precise animation
@@ -123,6 +130,12 @@ December 9 user playtest feedback:
 
 ## NFL Blitz
 
+December 11 playtest. Jack says Blitz is looking better and likes his running attack. Preserve that attack while exploring changes to the specials.
+
+- [ ] **Give the Down B tackle a visible push-off.** In Jack’s description the feet drop and slide back, then the player travels forward so suddenly it looks like a teleport. Watch the grounded tackle from the side. The feet should plant and drive the player forward into the leap.
+- **Movement and A inputs to identify from the playtest.** Between the Bomberman and Blitz comments, Jack described a down input that appears to freeze in one pose, a jump that may be a little too high, and possibly too much running speed. Down A or tapping A rapidly also produced a punch followed by an abrupt dip. Confirm the fighter and input for each before changing a move binding or tuning jump height or speed.
+- [ ] **Explore alternatives to throwing footballs on Neutral B.** Jack has two ideas. One is a forward charge carrying the ball with a stiff arm. The other moves the current Down B tackle to Neutral B and gives Down B a defensive spin like the one in *NFL Blitz*. In that version, the spin works from a standstill, carries existing momentum when moving, deals zero damage and gives brief invulnerability. Move slots and timing are open.
+
 - [ ] **Refine movement naturalness.** December 9: many animations look good,
   and the Down B spear tackle looks good in particular, but movement feels
   wonky/unnatural, including around that tackle. Review motion, transitions
@@ -146,6 +159,11 @@ December 9 user playtest feedback:
   manual costume cycling remains pending. See [uniform notes](extra_characters/Blitz/UNIFORMS.md).
 
 ## Boris
+
+- [ ] **Fix the twisting body on character select.** In the December 11 playtest,
+  Jack saw Boris’s lower torso rotate the wrong way relative to his head.
+  Watch the whole selection animation and check the hips, chest and head turn
+  together naturally. Also check the previously reported final facing direction.
 
 - [ ] **Revisit the regular A attacks.** Some attacks feel awkward after the
   Slapper work. Explore using more kicks for regular A moves; this is a
@@ -273,6 +291,11 @@ minor movement/recovery refinements. Preserve what is working.
   issues above are the concrete concerns from this playtest.
 
 ## Scorpion
+
+December 11 playtest. Jack says Scorpion’s body looks better. Move quality is now his priority for this fighter.
+
+- [ ] **Make grounded Neutral B reach Kirby.** The spear visibly travels over Kirby’s head and misses. Reproduce with the two fighters on level ground. Check the visible spear path, contact and pull against Kirby and a taller opponent.
+- [ ] **Review the full moveset against Scorpion in Mortal Kombat.** Jack finds the attacks stiff and unlike the source game. Compare how Scorpion sets up, strikes and recovers across his normals, aerials and specials. Watch how each flows back into movement at match speed.
 
 November 29 user playtest feedback:
 
