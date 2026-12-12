@@ -858,3 +858,19 @@ original27/16/limits/save-reopen intact. Fullsource31/media/hurt/joins/heap/publ
 remain open. Spear source-only proposal preserves0..12/28..38 and release/code;
 actual threshold>=12 skip-rate births and AIR originalleg trajectory have explicit
 separate future native gates. No hidden handler/codec/model change.
+
+00:35 UTC continuation: two active owners remain Cu/worker1 and Scorpion/worker2;
+R6 test ROM remains856ba79a with no emulator/save changes. Scorpion complete
+original namespace adapter passes actual source-front63.0s and decoded-front53.2s,
+18 quarter seam plates/protections each on exact private62/58/183. Root inspected
+source273/275/0/2: complete legs and no obvious sampled elbow seam pop; no full
+motion/runtime visibility claim. Remaining six seam views are one fixed sequential
+batch queued behind Cu (helper15288), no nested wrappers or third worker.
+Cu full844 source31 v3 runs helper13632/ready201be6bd with198 protected inputs.
+Generic whole360-foot predicate has completed all844 calibrations with exactly
+three original phase3 corrections, all native packets exact and no calibration
+refusals. Full source geometry/save/reopen remains in progress; no earned31/media
+claim. Worker1 prepares earned media/newReady native gates, worker2 a bounded
+real-API costume5/lowLOD Sub-Zero visibility diagnostic. Existing selected triskele
+and requested face/muscle/cloth detail remain active. Ownership text in the Cu
+playtest priority note was stale and is corrected; user requests are unchanged.

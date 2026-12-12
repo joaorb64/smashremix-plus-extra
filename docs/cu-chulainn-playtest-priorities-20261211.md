@@ -15,9 +15,10 @@ weapon attachments and matched animation/move export set. Keep shield motif
 options tentative until reviewed. Do not infer a new charging mechanic from the
 older Neutral B questions.
 
-Worker1 owns Cú Chulainn's entire matched set after freezing Scorpion's bounded
-source study and handoff. Worker2 continues Bomberman's near-complete repair.
-Root owns shared edits, commits and serialized heavy work. The queue continues
+Worker1 owns Cú Chulainn's entire matched source/export set. Worker2 owns
+Scorpion's finishing set and the independent read-only ninja visibility audit.
+Root owns shared edits, commits and serialized heavy work. Bomberman's current
+qualified update is included in the R6 test ROM. The queue continues
 through actionable passes; the user runs the emulator manually. Source/decoded
 animation previews and game-scale appearance reviews remain required before
 claiming visual progress. Builds and offline controls are reported separately
