@@ -950,3 +950,22 @@ No Run/jump/cleanup credit. Passive first-error retention is next, without
 changing native calls or predicates. Both workers active; one lease, one waiter.
 R6 remains the qualified daily pick856ba79a. No emulator, saves or public package
 changed; no routing-discovery calls or dependency changes.
+
+Scorpion native183 continuation:755.4s PASS, context7ef611fd and movementdae64fdb.
+537 returned native GC calls include entry120/Idle280/Dash16/Run2/release31,
+prejump4/C-up5/air+landing71/neutral8. All1465 input protections and four context
+protections pass. Controller restored,225 body AObjs returned once, FP pool exact.
+This is native component evidence, not GPU/natural scheduler/full-match gameplay.
+Passive player-return/caller ordering receives a separate bounded review.
+Cu pair acquired next; SubZero passive first-error diagnostic is the sole waiter
+(helper15584, Root readiness3f0186c7,1557 exact inputs). No overlapping heavy job.
+Root added an explicit saved62 source/export route behind the owned marker;
+all public pins remainNone. Legacy182 guard returnsNone, private183 is refused,
+unqualified marker is refused, and the typed structural fixture passes.
+The original pipeline body is inverse-AST exact after removing its marker branch.
+Worker2 implements eleven current-source test callers; pinned verifier/build files
+stay unchanged until the SubZero diagnostic ends. No canonical source adoption.
+ColourV2 peer3a6fd652 finds3231 RGB-only byte changes, exact geometry/UV/alpha/
+commands and268 V1shield faces. Full/game128 boards show useful but modest arm,
+underpec and linen separation. Face/detail remain basic. Worker1 proceeds with
+the tap/hold thrust and measured character-local guard continuity.

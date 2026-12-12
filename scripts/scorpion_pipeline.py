@@ -52,6 +52,9 @@ def install_specials(stage,package=PACKAGE):
 
 def run(args):
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':raise RuntimeError('Invoke through heavy_resource.py')
+    if (PACKAGE/'owned_idle_source.json').exists()or(PACKAGE/'private_idle_loop_source.json').exists():
+        from scripts.scorpion.owned_idle_pipeline_v1 import run as run_owned62
+        return run_owned62(args,PACKAGE)
     if (PACKAGE/'render_source/alpha-edge-profile.json').is_file():
         from scripts.ninja_alpha_edge import run_pipeline
         return run_pipeline(args,PACKAGE)
