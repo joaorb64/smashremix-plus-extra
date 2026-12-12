@@ -922,3 +922,31 @@ exacttwo-readset refresh; shared/native predicates remain unchanged.
 Externaldocsda2ec954 preserved, newAGENTS dailyPlaytest instruction read. Existing
 Dec11 PlaytestR6 copy hashverified856ba79a againstqualification5a5d08ca; carried
 forward with reasons/rows updated. No package/ROM/emulator/save mutation.
+
+02:39 UTC continuation: Jack explicitly selected replacement tap-or-hold melee
+thrust for Cu Neutral B. Legacy throw34 refinement is retired from the active
+pass; worker1 owns the new design and the full Cu matched set. Stronger sagittal
+Idle32 passes full481 source/serialized poses, saved32 b83a937a/fee239f2, four
+complete views484PNGs, verified120-tick movies and critical reviewfd302b66.
+Fresh Idle+15 canonical motions export90ff80e7 passes; held club prototypes are
+not selected. Native old-neutral/new-guard continuity remains blocking (~215U).
+Private43 stage/paired42-43/static readback is queued helper16660 behind the
+current Scorpion native job; fixed171 inputs and generated-output isolation.
+ColourV2 passes76.3s, receipt3cb07fa5/scenee9e6f91a/model36cf0caa: source31 RGB-only,
+all31 Actions/16BINs/save-reopen exact; exact V1 shield retained. Root's actual
+front/side review still finds basic face/chest/arms/clothes. Worker1 is reviewing
+all16 plates at game size; no artistic or source32 rebase credit yet.
+Scorpion full candidate Idle276 review3ea04909 accepts the narrow elbow/loop
+repair for native checks; restrained middle acting remains a later polish pass.
+Paired182/183 builds pass596.7s, pairbae64238/readback6346e0a7: all5516 File entries,
+sole changed payload Idle5479; Main/model/58 exports/owned code+23ABI spans exact.
+Actual scoped ID77/roster98, ROM537d4f7f/symbolsf353f065, capture070856de. Native
+Idle280/movement/jump/cleanup is running helper14628, readiness83029ac9 with1465
+inputs. Canonical182 restored and all5 build protections pass. Worker2 owns
+current183 typed caller migration and independent SubZero visibility diagnostics.
+SubZero composedV2 remains negative4481cc54 after128GC: frame/camera transaction
+now passes, but strict scale provenance refuses missing fresh-entry proof.
+No Run/jump/cleanup credit. Passive first-error retention is next, without
+changing native calls or predicates. Both workers active; one lease, one waiter.
+R6 remains the qualified daily pick856ba79a. No emulator, saves or public package
+changed; no routing-discovery calls or dependency changes.

@@ -12,8 +12,8 @@ December 11 carry-forward: R6 remains the pick while the private Cú Chulainn an
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Cú Chulainn | The club arc is stronger; its export still needs a between-frame correction. The revised side-facing idle is moving into a full review. | Check the complete new idle at match size and fix the club export before a build. |
-| Scorpion | The loop repair passed complete source/export renders. The whole idle movies are next. | Review the movies, then check compiled movement and cleanup before including it. |
+| Cú Chulainn | The complete side-facing idle review passed. The club export still needs a between-frame correction; Neutral B is now a tap-or-hold melee thrust by Jack's choice. | Check idle transitions in a private build, develop the thrust, and finish the appearance pass. |
+| Scorpion | The complete idle movies and paired reference/candidate builds passed for the narrow elbow/loop repair. Native movement and cleanup checks are running. | Finish native checks and current-source integration before including it. |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)
 
