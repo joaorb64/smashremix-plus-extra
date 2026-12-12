@@ -23,3 +23,8 @@ through actionable passes; the user runs the emulator manually. Source/decoded
 animation previews and game-scale appearance reviews remain required before
 claiming visual progress. Builds and offline controls are reported separately
 from gameplay acceptance.
+
+December11 continuation: the private Mid club sequence improves the requested
+arc; the new idle remains too quiet at game size and is not accepted.
+[Current source/exported preview review](cu-chulainn-ready-club-review-20261211.md).
+Face, muscle, clothing, selected triskele contrast and spear flow remain active.

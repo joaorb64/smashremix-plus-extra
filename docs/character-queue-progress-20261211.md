@@ -874,3 +874,21 @@ claim. Worker1 prepares earned media/newReady native gates, worker2 a bounded
 real-API costume5/lowLOD Sub-Zero visibility diagnostic. Existing selected triskele
 and requested face/muscle/cloth detail remain active. Ownership text in the Cu
 playtest priority note was stale and is corrected; user requests are unchanged.
+
+00:57 UTC continuation: Cu full844 V3 passes247.2s, author0c11386c/scene5099263e,
+Root bounded review516ba30d and peerf6ec530b. All27history/old16/reopen+4/canonical42
+exact. Four complete152 calls pass661.7s;608 RAW source/packed front/side frames.
+Both nominal/half encoders pass62s (side7bc31b06, front0bc015cc),8movies+4game128
+each, Idle2000ms/Mid500ms, terminal untimed. Root reviewed complete paired side
+boards and ordered decoded timelines, then front nominal source/packed boards;
+user was shown actual exported Mid and game128Idle GIFs. Mid isolated arc improves;
+Idle is NEEDSWORK for nearly static game-facing motion. No all4/native/joins/public
+acceptance. One sagittal Idle successor requested; existing V3 remains frozen.
+Read-only full844 serialized/hurt/context job running helper15228/ready03423242;
+CPU collision/reflector/native-display not executed. Spear33 disabled actual31
+proposal and broad detail preparation continue. Scorpion all8 seam renders/144PNG
+pass, encoder passes6.4s (all8seal7e428286, fresh timing-v3); inherited gait label
+is explicitly separated from18 rendered Idle phases and288 evaluation samples.
+Root sampled artistic review680e3d2a confirms olddecoded274 elbow pop/newneutral
+consistency; full276/native visibility remain open. Worker2 seals bounded real-API
+SubZero costume5/low2 diagnostic. Two workers/one lease; no emulator/save actions.
