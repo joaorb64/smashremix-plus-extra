@@ -549,6 +549,9 @@ json.dump(dict(export_dir=export_dir, materials=costumes, props=props, lights=li
                # model part variants renumbered in Blender (removed / moved): object -> its export variant
                part_origins={base_name(o.name): int(o['n64_part_orig']) for o in bpy.data.objects
                              if o.type == 'MESH' and 'n64_part_orig' in o.keys()},
+               # electric skeleton pieces copied in Blender: object -> the export's one it copies
+               skel_origins={base_name(o.name): str(o['n64_skel_src']) for o in bpy.data.objects
+                             if o.type == 'MESH' and 'n64_skel_src' in o.keys()},
                costume_sources={str(k): int(v) for k, v in dict(bpy.context.scene.get('n64_costume_sources') or {}).items()},
                shield_pose=shield_pose()),
           open(os.path.join(OUT, 'costumes.json'), 'w'), indent=1)
@@ -686,8 +689,8 @@ for c in bpy.data.collections:             # stages: one glTF per type/layer, co
 for coll_name, out in (('Costume 0', 'body.gltf'), ('Low detail', 'lo.gltf'), ('Model parts', 'parts.gltf'),
                        ('Electric skeleton', 'skeleton.gltf'), *LAYERS):
     lc = bpy.context.view_layer.layer_collection.children.get(coll_name)
-    if lc is None:
-        continue
+    if lc is None or (coll_name == 'Electric skeleton' and not any(o.type == 'MESH' for o in lc.collection.objects)):
+        continue                                  # (every skeleton removed: no skeleton.gltf)
     lc.exclude = False
     lc.hide_viewport = False
     bpy.context.view_layer.active_layer_collection = lc

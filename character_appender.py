@@ -511,111 +511,32 @@ class CharacterAppender:
             inserter=lineinfile.AfterLast(r".*ADD NEW CHARACTERS HERE")
         )
 
-        # Do NOT shrink Sonic's alt_malloc_table entry. Loading Sonic on the CSS also loads Classic
-        # Sonic's main file (0xE38), which pulls in its real dependencies: Classic model (0xE39),
-        # SONIC_ENTRY (0xE45), SONIC_SHIELD_POSE (0xE22), spring files (0xDCF/0xDD0) and Fox files
-        # (0xD0/0xC9/0x13B/0x15A). That's 0x4D650 bytes in total, so the 0x22260 term is real.
-        # lineinfile.add_line_to_file(
-        #     filepath="src/CharacterSelect.asm",
-        #     line=f'\tdw  0x16320 + 0x200 + 0x170F0 + 0x200 // 0x3B - SONIC',
-        #     regexp=r'.*0x16320 \+ 0x22260 \+ 0x170E8 \+ 0x200.*'
-        # )
+        # Do NOT shrink Sonic's alt_malloc_table entry: loading him also loads Classic Sonic's main
+        # file and its dependencies, 0x4D650 bytes in total.
 
-        # Increase dynamic css heap size
+        # On the character select screens each character gets exactly its alt_malloc_table size (+
+        # 0x1000), so an entry that is too small overwrites the next character. Metal Mario's request
+        # list also loads Mario's file 0xCA, which the entry doesn't account for.
+        with open("src/CharacterSelect.asm", 'r', encoding='utf-8') as f:
+            css = f.read()
+        css, count = re.subn(r"(?m)^(\s*dw\s.*?)(\s*// 0x0D - METAL)$", r"\g<1> + 0x19A0\g<2>", css)
+        if count != 1:
+            raise RuntimeError("CharacterSelect.asm: alt_malloc_table entry 0x0D - METAL not found")
+        with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
+            f.write(css)
+
+        # Increase dynamic css heap size (on the CSS, only characters bigger than this are placed
+        # from the top of the shared area)
         lineinfile.add_line_to_file(
             filepath="src/CharacterSelect.asm",
             line=f'\t\tconstant HEAP_SIZE(0x0001D000)',
             regexp=r'.*constant HEAP_SIZE\(.*\)'
         )
 
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line=f'\t\tconstant ACTIVE_HEAP_COUNT(5)',
-            inserter=lineinfile.AfterLast(r'.*constant HEAP_SIZE\(.*\)')
-        )
-
-        for _ in range(2):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line=(f'\t\tlli s2, dynamic_css.ACTIVE_HEAP_COUNT '
-                      '// s2 = loop index'),
-                regexp=r'\s*lli\s+s2, 0x0008\s+// s2 = loop index'
-            )
-
-        for _ in range(2):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line=(f'\t\tlli t2, dynamic_css.ACTIVE_HEAP_COUNT - 1 '
-                      '// t2 = times to loop - 1'),
-                regexp=r'\s*lli\s+t2, 0x0007\s+// t2 = times to loop - 1'
-            )
-
-        # clear_first_obsolete_heap_slot_'s eviction search has no bound of its own - it walks past
-        # heap_slot_0 looking for a slot not currently claimed by a player, trusting that with 8
-        # slots and at most 4 players one is always spare. With only ACTIVE_HEAP_COUNT slots actually
-        # initialized above, if it didn't find a candidate in range it would fall through into
-        # heap_slot_4+, whose backing heap_struct was never given a real floor/ceiling (they're
-        # left zeroed), so malloc would then hand out memory from a null heap - this is what was
-        # causing the malloc errors/instability with 4 players on the CSS at once.
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                'slti    at, v0, dynamic_css.ACTIVE_HEAP_COUNT // at = 1 if v0 is still a real slot',
-                'beqz    at, _out_of_slots // if v0 ran past the real slots, stop and fall back instead of reading garbage']),
-            inserter=lineinfile.AfterFirst(
-                r'addiu\s+v0,\s*v0,\s*0x0001\s+// v0 = next heap slot')
-        )
-
-        # If no obsolete slot is found, fall back to a second pass that only enforces the hard
-        # safety rule (never evict a slot that's char_id-matched to one of the 4 currently active
-        # players, t1-t4) and drops the softer "was used last frame" anti-flicker rule. With
-        # ACTIVE_HEAP_COUNT(5) real slots holding at most 4 distinct active character ids, at least
-        # one slot can never match t1-t4, so this pass is guaranteed to find a genuinely safe slot
-        # instead of corrupting a live one. _forced_zero is an unreachable safety net in case that
-        # guarantee is ever violated.
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                '_out_of_slots:',
-                'li      t0, dynamic_css.heap_slot_0',
-                'addiu   v0, r0, -0x0001',
-                '_loop_2:',
-                'addiu   v0, v0, 0x0001   // v0 = next heap slot',
-                'slti    at, v0, dynamic_css.ACTIVE_HEAP_COUNT // at = 1 if v0 is still a real slot',
-                'beqz    at, _forced_zero // unreachable in practice; force-reuse slot 0 rather than read past the array',
-                'lw      at, 0x0004(t0)   // at = slot\'s char_id',
-                'beql    at, t1, _loop_2  // if slot\'s char_id still in use, skip',
-                'addiu   t0, t0, 0x0010   // t0 = next heap slot address',
-                'beql    at, t2, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'beql    at, t3, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'beql    at, t4, _loop_2',
-                'addiu   t0, t0, 0x0010',
-                'b       _clear',
-                'nop',
-                '_forced_zero:',
-                'lli     v0, 0x0000 // v0 = 0'
-            ]),
-            inserter=lineinfile.BeforeFirst(r'\s*_clear:')
-        )
-
-        # Character Data uses its own heap recycler
-        lineinfile.add_line_to_file(
-            filepath="src/CharacterSelect.asm",
-            line="\t\t"+"\n\t\t".join([
-                'OS.read_byte(Global.current_screen, t7)',
-                'lli     t8, Global.screen.DATA_CHARACTERS',
-                'beq     t7, t8, _normal_load',
-                'nop'
-            ]),
-            inserter=lineinfile.BeforeLast(r".*// Custom heap Logic:")
-        )
-
         # increase_heap_ moves the main heap through: vanilla RAM -> expansion RAM -> leftover
         # vanilla RAM. When the leftover RAM overflowed, it restarted expansion RAM from
-        # custom_heap_address, which is where the CSS preloads (Sonic first) live, so new files
-        # were loaded on top of them. Save where expansion RAM left off and resume from there.
+        # custom_heap_address, where files loaded earlier live, so new files were loaded on top of
+        # them. Save where expansion RAM left off and resume from there.
         # If neither region fits, the game now hangs instead of corrupting memory.
         lineinfile.add_line_to_file(
             filepath="src/CharacterSelect.asm",
@@ -649,22 +570,74 @@ class CharacterAppender:
             inserter=lineinfile.AfterFirst(r'\s*sw\s+r0, 0x0000\(at\)\s+// clear start address')
         )
 
-        # The "load normally or use a heap slot" checks (second CSS loading pass and
-        # dynamically_load_character_) only test the heap address against 0x80500000. Once the
-        # heap falls back to leftover vanilla RAM, that test fails and hovered characters load
-        # permanently, filling the last free memory. Also use slots once the heap has moved to
-        # expansion RAM (expansion_expansion_ram start is set at that point).
-        for inserter in (lineinfile.AfterFirst, lineinfile.AfterLast):
-            lineinfile.add_line_to_file(
-                filepath="src/CharacterSelect.asm",
-                line="\t\t"+"\n\t\t".join([
-                    'li      t7, expansion_expansion_ram // t7 = expansion expansion RAM info',
-                    'lw      t7, 0x0000(t7)              // t7 = leftover RAM start, set once heap moved to expansion RAM',
-                    'sltu    t7, r0, t7                  // t7 = 1 if heap already moved to expansion RAM',
-                    'or      t8, t8, t7                  // t8 = 1 if above threshold or heap already expanded'
-                ]),
-                inserter=inserter(r'\s*sltu\s+t8, t7, t8\s+// t1 = 1 if above threshold')
-            )
+        # Character select screen memory. Loading characters up front or for good left too little for
+        # everything else, so characters load when hovered.
+
+        # No second loading pass (it loaded characters for good until the heap reached
+        # 0x80780000). Jumping to the loader's exit keeps the registers as before.
+        lineinfile.add_line_to_file(
+            filepath="src/CharacterSelect.asm",
+            line='\t\tjal     load_additional_characters_._end // no second loading pass',
+            regexp=r'\s*jal\s+load_additional_characters_\._loop'
+        )
+
+        # Characters too big to have been loaded dynamically before are no longer loaded up front
+        lineinfile.add_line_to_file(
+            filepath="src/CharacterSelect.asm",
+            line='\t\tb       _next                       // large characters load when first hovered',
+            regexp=r'\s*b\s+_load\s+// otherwise, load this large character'
+        )
+
+        with open("src/CharacterSelect.asm", 'r', encoding='utf-8') as f:
+            css = f.read()
+
+        def replace_once(pattern, new, what):
+            nonlocal css
+            css, count = re.subn(pattern, lambda m: new, css, flags=re.DOTALL)
+            if count != 1:
+                raise RuntimeError(f"CharacterSelect.asm: {what} not found")
+
+        # On the character select screens every character goes in the shared area (see
+        # extra_imports/CSSCharacterMemory.asm); other screens load normally, the area doesn't exist there.
+        # Replaces the "is the heap above 0x80780000" check.
+        replace_once(
+            r"lui\s+t7, 0x8078[^\n]*\n\s*li\s+t8, 0x800465E8[^\n]*\n\s*lw[^\n]*\n\s*sltu\s+t8, t7, t8[^\n]*(?=\n\s*beqz\s+t8, _normal_load)",
+            "\n        ".join([
+                "// only t7 and t8 are free here: the game keeps at and others live across this hook",
+                "OS.read_byte(Global.current_screen, t8)",
+                "addiu   t8, t8, -Global.screen.VS_CSS // VS, 1P, Training, BTT, BTP CSS are consecutive",
+                "sltiu   t8, t8, 0x0005              // t8 = 1 on a character select screen"]),
+            "heap threshold check")
+
+        # a slot sized for the character, instead of one of the fixed size slots
+        replace_once(
+            r"jal\s+get_free_heap_slot_\s+// v0 = unassigned heap slot.*?(?=_use_alt_heap:\n)",
+            "\n".join([
+                "jal     CSSCharacterMemory.alloc_slot_ // v0 = slot for this character, or 0",
+                "        nop",
+                "        bnezl   v0, _use_alt_heap           // if we got a slot, use it",
+                "        lw      t0, 0x0000(v0)              // t0 = custom heap struct",
+                "        lw      v0, 0x0008(sp)              // else load normally",
+                "        lw      ra, 0x0004(sp)",
+                "        b       _normal_load",
+                "        addiu   sp, sp, 0x0020",
+                "",
+                "        "]),
+            "slot selection")
+
+        # reserve the area instead of carving fixed size slots by moving the heap's free pointer
+        # (which had no bounds check)
+        replace_once(
+            r"li\s+a0, dynamic_css\.heap_struct_0\s+lli\s+s2.*?addiu\s+a0, a0, 0x0010\s+// heap_struct\+\+\n",
+            "\n".join([
+                "jal     CSSCharacterMemory.reserve_",
+                "        nop",
+                ""]),
+            "slot setup")
+
+
+        with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
+            f.write(css)
 
         idStrings = []
         offsetStrings = []

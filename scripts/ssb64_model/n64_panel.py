@@ -4330,6 +4330,11 @@ def _collision_group_object(group):
     return ob
 
 
+def _group_label():
+    used = sum(1 for o in bpy.data.objects if o.get('n64_gamedata') == 'collision_group' and o.users_collection)
+    return f'Group {used}/{COLLISION_GROUP_MAX} used (hazards toggle 2+; 1 is always on):'
+
+
 class N64_OT_coll_group(bpy.types.Operator):
     bl_idname = 'n64.coll_group'
     bl_label = 'Set Collision Group'
@@ -4480,9 +4485,9 @@ class N64_PT_collision_tools(bpy.types.Panel):
                 col.prop(context.scene, 'n64_ui_surface')
             else:
                 lay.label(text='Tab into Edit Mode and select edges or vertices to edit properties')
-            lay.label(text='Group (hazards toggle 2+; 1 is always on):')
+            lay.label(text=_group_label())
             row = lay.row(align=True)
-            for g in range(1, 7):
+            for g in range(1, COLLISION_GROUP_MAX + 1):
                 row.operator('n64.coll_group', text=str(g), depress=(g == group)).group = g
         else:
             lay.label(text=act.name, icon='IPO_LINEAR')
@@ -4493,10 +4498,10 @@ class N64_PT_collision_tools(bpy.types.Panel):
             col.prop(act, 'n64_ui_drop')
             col.prop(act, 'n64_ui_ledge')
             col.prop(act, 'n64_ui_surface')
-            lay.label(text='Group (hazards toggle 2+; 1 is always on):')
+            lay.label(text=_group_label())
             cur = _line_group(act)
             row = lay.row(align=True)
-            for g in range(1, 7):
+            for g in range(1, COLLISION_GROUP_MAX + 1):
                 row.operator('n64.coll_group', text=str(g), depress=(g == cur)).group = g
             if len(sel) > 1:
                 lay.operator('n64.coll_apply', text=f'Copy to {len(sel) - 1} Selected', icon='DUPLICATE')
@@ -4592,6 +4597,13 @@ class N64_OT_hurtbox_add(bpy.types.Operator):
     bl_label = 'Add Hurtbox'
     bl_description = 'A new hurtbox on this joint (up to 11 in all)'
     bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        if len(hurtbox_objects()) >= HURTBOX_MAX:
+            cls.poll_message_set(f'The game has room for {HURTBOX_MAX} hurtboxes')
+            return False
+        return True
 
     def execute(self, context):
         arm = context.object if context.object and context.object.type == 'ARMATURE' else None
@@ -4691,11 +4703,11 @@ class N64_PT_bone_hurtboxes(bpy.types.Panel):
         allboxes = hurtbox_objects()
         row = lay.row()
         row.prop(context.scene, 'n64ui_show_hurtboxes', text='Show Hurtboxes')
-        row.label(text=f'{len(allboxes)} / 11 in all')
+        row.label(text=f'{len(allboxes)}/{HURTBOX_MAX} in all')
         for ob in hurtbox_objects(bone.name):
             box = lay.box()
             row = box.row()
-            row.label(text=ob.name, icon='MESH_CUBE')
+            row.label(text=f'{allboxes.index(ob) + 1}/{HURTBOX_MAX}: {ob.name}', icon='MESH_CUBE')
             row.operator('n64.hurtbox_select', text='', icon='RESTRICT_SELECT_OFF').name = ob.name
             row.operator('n64.hurtbox_remove', text='', icon='X').name = ob.name
             col = box.column()
@@ -4947,7 +4959,7 @@ class N64_OT_hidden_part_add(bpy.types.Operator):
         arm = _fighter_armature(context)
         b = arm.data.bones.get(_context_bone(context).name)
         live = _hidden_live(arm)
-        if len(live) >= 27:
+        if len(live) >= HIDDEN_PART_MAX:
             self.report({'ERROR'}, 'No motion flag bit left (27 hidden parts at most: the low 5 bits are modes)')
             return {'CANCELLED'}
         b['n64_hidden_index'] = len(live)
@@ -5071,7 +5083,13 @@ class N64_OT_joint_add(bpy.types.Operator):
     @classmethod
     def poll(cls, context):
         b = _context_bone(context)
-        return b is not None and (_bone_joint(b.name) or 0) >= 4 and _fighter_armature(context) is not None
+        arm = _fighter_armature(context)
+        if b is None or (_bone_joint(b.name) or 0) < 4 or arm is None:
+            return False
+        if _joint_bone_count(arm) >= JOINT_BONE_MAX:
+            cls.poll_message_set(f'The game has room for {JOINT_BONE_MAX} joints')
+            return False
+        return True
 
     def invoke(self, context, event):
         BJ = _bj(context)
@@ -5231,7 +5249,8 @@ class N64_PT_bone_joint(bpy.types.Panel):
             col.prop(b, 'n64_translate_scale')
             hb = lay.box()
             if int(b.get('n64_hidden_index', -1)) >= 0:
-                hb.label(text=f'Hidden part {b["n64_hidden_index"]}: motion flag '
+                hb.label(text=f'Hidden part {b["n64_hidden_index"]} ({len(_hidden_live(arm))}/{HIDDEN_PART_MAX} '
+                              'used): motion flag '
                               f'{1 << (31 - int(b["n64_hidden_index"])):08X} adds it', icon='HIDE_OFF')
                 c = hb.column()
                 c.use_property_split = True
@@ -5243,7 +5262,11 @@ class N64_PT_bone_joint(bpy.types.Panel):
                 c.prop(b, 'n64_hidden_init')
                 hb.operator('n64.hidden_part_remove', icon='X')
             elif g >= 1:
-                hb.operator('n64.hidden_part_add', icon='HIDE_OFF')
+                n_hidden = len(_hidden_live(arm) or ())
+                hb.label(text=f'Hidden parts: {n_hidden}/{HIDDEN_PART_MAX}')
+                sub = hb.row()
+                sub.enabled = n_hidden < HIDDEN_PART_MAX
+                sub.operator('n64.hidden_part_add', icon='HIDE_OFF')
             if g >= 4:
                 draw_joint_materials(lay, context, arm, g - 4)
         if g >= 4 and bpy.data.collections.get('Low detail') is not None and \
@@ -5256,6 +5279,7 @@ class N64_PT_bone_joint(bpy.types.Panel):
         if g >= 4 and bpy.data.collections.get('Model parts') is not None:
             draw_part_variants(lay, context.scene, g - 4, events=fighter)
         if fighter and g >= 4:
+            lay.label(text=f'Joints: {_joint_bone_count(arm)}/{JOINT_BONE_MAX}', icon='BONE_DATA')
             r = lay.row()
             r.enabled = arm.mode != 'EDIT'
             r.operator('n64.joint_add', icon='ADD')
@@ -5851,7 +5875,7 @@ def reset_previews():
         if 'n64_expr_orig' in m.keys():
             _set_tex_image(m, None)
     bpy.context.scene.pop('n64_detail_shown', None) if 'n64_detail_shown' in bpy.context.scene.keys() else None
-    for name in ('Costume 0', 'Model parts', 'Low detail'):
+    for name in ('Costume 0', 'Model parts', 'Low detail', 'Electric skeleton'):
         for o in _view_objects(name):
             try:
                 o.hide_set(False)
@@ -5894,6 +5918,8 @@ def apply_detail(scene, d):
         if lc is not None:
             lc.exclude = False
             lc.hide_viewport = d != det
+    if d == 'skel':
+        apply_skeleton(scene)
     apply_costume(scene, _costume_shown(scene))
     apply_parts(scene)
 
@@ -5940,6 +5966,244 @@ def apply_parts(scene):
             for o in body_objects(j, d_):
                 o.hide_set(d_ == det and shown.get(j, -2) != -2)
     scene['n64_parts_seen'] = {str(j): 1 for j in shown}
+
+
+# -- electric-shock skeletons ('skel<id>_j<NN>' in Electric skeleton): the game's color scripts set
+# id 1, or alternate 1 and 2 (Samus's electric effect); a missing id draws the normal body
+
+SKEL_IDS = (1, 2)
+
+
+def skel_objects(sid=None, j=None):
+    """{id: {joint: [objects]}} of the Electric skeleton collection (of one id / joint)."""
+    out = {}
+    for o in _view_objects('Electric skeleton'):
+        m = re.match(r'skel(\d+)_j(\d+)(\.\d+)?$', o.name)
+        if m and (sid is None or int(m.group(1)) == sid) and (j is None or int(m.group(2)) == j):
+            out.setdefault(int(m.group(1)), {}).setdefault(int(m.group(2)), []).append(o)
+    return out
+
+
+def _skel_shown(scene):
+    have = sorted(skel_objects())
+    k = int(scene.get('n64_skel_shown', 1))
+    return k if k in have or not have else have[0]
+
+
+def apply_skeleton(scene):
+    """Only the shown skeleton's pieces (they're all at the same place)."""
+    k = _skel_shown(scene)
+    scene['n64_skel_shown'] = k
+    for sid, joints in skel_objects().items():
+        for objs in joints.values():
+            for o in objs:
+                o.hide_set(sid != k)
+
+
+def _skel_joint(context):
+    """The joint the piece buttons act on: the active mesh's or the active bone's."""
+    ob = context.object
+    if ob is not None and ob.type == 'MESH':
+        m = re.match(r'(?:hi|lo|part\d+_hi|part\d+_lo|skel\d+)_j(\d+)((?:_c\d+)?(?:\.\d+)?)$', ob.name)
+        if m:
+            return int(m.group(1))
+    bone = context.active_pose_bone or context.active_bone
+    m = re.match(r'joint_(\d+)$', bone.name) if bone is not None else None
+    return int(m.group(1)) if m else None
+
+
+def _skel_collection(context):
+    c = bpy.data.collections.get('Electric skeleton')
+    if c is None:
+        c = bpy.data.collections.new('Electric skeleton')
+        context.scene.collection.children.link(c)
+    return c
+
+
+def _skel_piece(context, src, sid, j):
+    """skel<sid>_j<j>: a copy of src (another skeleton's piece or the body's), all of it on
+    joint j (skeleton pieces are drawn on one joint)."""
+    o = src.copy()
+    o.data = src.data.copy()
+    o.name = o.data.name = f'skel{sid}_j{j:02d}'
+    origin = src.get('n64_skel_src') or (re.sub(r'\.\d+$', '', src.name) if src.name.startswith('skel') else None)
+    for k in ('n64_costume_preview', 'n64_part_body', 'n64_part_orig', 'n64_skel_src'):
+        o.pop(k, None)
+    if origin:
+        o['n64_skel_src'] = origin           # (the import: its material slots / flags)
+    for slot in o.material_slots:
+        slot.link = 'DATA'
+    o.vertex_groups.clear()
+    o.vertex_groups.new(name=f'joint_{j:02d}').add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+    _skel_collection(context).objects.link(o)
+    return o
+
+
+def _body_piece(j):
+    return next((o for o in body_objects(j, 'hi') if not re.search(r'_c\d+$', o.name)), None)
+
+
+def _skel_show(context, sid):
+    context.scene['n64_skel_shown'] = sid
+    apply_detail(context.scene, 'skel')
+
+
+class N64_OT_skel_show(bpy.types.Operator):
+    bl_idname = 'n64.skel_show'
+    bl_label = 'Show Skeleton'
+    bl_description = 'Show this electric-shock skeleton (the others hidden)'
+    bl_options = {'UNDO'}
+    skeleton: bpy.props.IntProperty(default=1)
+
+    def execute(self, context):
+        _skel_show(context, self.skeleton)
+        return {'FINISHED'}
+
+
+class N64_OT_skel_add(bpy.types.Operator):
+    bl_idname = 'n64.skel_add'
+    bl_label = 'Add Electric Skeleton'
+    bl_description = 'A new electric-shock skeleton (the free id), starting as a copy of another or of the body'
+    bl_options = {'UNDO'}
+    source: bpy.props.IntProperty(default=0, description='0: the body\'s pieces; else the skeleton to copy')
+
+    def execute(self, context):
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        have = skel_objects()
+        sid = next((i for i in SKEL_IDS if i not in have), None)
+        if sid is None:
+            self.report({'ERROR'}, 'The game has skeletons 1 and 2: remove one first')
+            return {'CANCELLED'}
+        if self.source:
+            srcs = {j: objs for j, objs in have.get(self.source, {}).items()}
+        else:
+            joints = sorted({int(m.group(1)) for o in bpy.data.objects
+                             if o.type == 'MESH' and (m := re.match(r'hi_j(\d+)$', o.name))})
+            srcs = {j: [_body_piece(j)] for j in joints if _body_piece(j) is not None}
+        if not srcs:
+            self.report({'ERROR'}, 'Nothing to copy')
+            return {'CANCELLED'}
+        for j, objs in sorted(srcs.items()):
+            for src in objs:
+                _skel_piece(context, src, sid, j)
+        _skel_show(context, sid)
+        self.report({'INFO'}, f'Skeleton {sid} added ({len(srcs)} joints)')
+        return {'FINISHED'}
+
+
+class N64_OT_skel_remove(bpy.types.Operator):
+    bl_idname = 'n64.skel_remove'
+    bl_label = 'Remove Electric Skeleton'
+    bl_description = 'Delete this skeleton: the game draws the normal body where it would show it'
+    bl_options = {'UNDO'}
+    skeleton: bpy.props.IntProperty(default=1)
+
+    def invoke(self, context, event):
+        return context.window_manager.invoke_confirm(self, event)
+
+    def execute(self, context):
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        for objs in skel_objects(self.skeleton).get(self.skeleton, {}).values():
+            for o in objs:
+                bpy.data.objects.remove(o)
+        apply_skeleton(context.scene)
+        self.report({'INFO'}, f'Skeleton {self.skeleton} removed')
+        return {'FINISHED'}
+
+
+class N64_OT_skel_piece_add(bpy.types.Operator):
+    bl_idname = 'n64.skel_piece_add'
+    bl_label = 'Add Skeleton Piece'
+    bl_description = 'Give the shown skeleton a piece on the selected joint, copied from the body\'s or another skeleton\'s'
+    bl_options = {'UNDO'}
+    skeleton: bpy.props.IntProperty(default=1)
+    joint: bpy.props.IntProperty()
+    source: bpy.props.IntProperty(default=0, description='0: the body\'s piece; else the skeleton to copy')
+
+    def execute(self, context):
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        j = self.joint
+        src = (skel_objects(self.source, j).get(self.source, {}).get(j, []) if self.source
+               else [o for o in (_body_piece(j),) if o is not None])
+        if not src or skel_objects(self.skeleton, j):
+            self.report({'ERROR'}, f'joint_{j:02d}: nothing to copy, or it has a piece already')
+            return {'CANCELLED'}
+        made = [_skel_piece(context, o, self.skeleton, j) for o in src]
+        _skel_show(context, self.skeleton)
+        for o in context.selected_objects:
+            o.select_set(False)
+        for o in made:
+            o.select_set(True)
+        context.view_layer.objects.active = made[0]
+        return {'FINISHED'}
+
+
+class N64_OT_skel_piece_remove(bpy.types.Operator):
+    bl_idname = 'n64.skel_piece_remove'
+    bl_label = 'Remove Skeleton Piece'
+    bl_description = 'Delete the shown skeleton\'s piece on the selected joint (the joint draws nothing while shocked)'
+    bl_options = {'UNDO'}
+    skeleton: bpy.props.IntProperty(default=1)
+    joint: bpy.props.IntProperty()
+
+    def execute(self, context):
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        for o in skel_objects(self.skeleton, self.joint).get(self.skeleton, {}).get(self.joint, []):
+            bpy.data.objects.remove(o)
+        apply_skeleton(context.scene)
+        return {'FINISHED'}
+
+
+def draw_skeletons(lay, context):
+    scene = context.scene
+    have = skel_objects()
+    cur = _skel_shown(scene)
+    box = lay.box()
+    box.label(text=f'Electric skeletons: {len(have)}/{len(SKEL_IDS)}', icon='OUTLINER_OB_ARMATURE')
+    free = next((i for i in SKEL_IDS if i not in have), None)
+    if have:
+        r = box.row(align=True)
+        for sid in sorted(have):
+            r.operator('n64.skel_show', text=f'Skeleton {sid}/{len(SKEL_IDS)}', depress=sid == cur).skeleton = sid
+    else:
+        box.label(text='None: the normal body shows when shocked', icon='INFO')
+    r = box.row(align=True)
+    add = r.row(align=True)
+    add.enabled = free is not None
+    if have:
+        add.operator('n64.skel_add', text=f'Add (copy {cur})', icon='DUPLICATE').source = cur
+    add.operator('n64.skel_add', text='Add (copy body)', icon='ADD').source = 0
+    if have:
+        r.operator('n64.skel_remove', text=f'Remove {cur}', icon='X').skeleton = cur
+    if cur == 2 and have:
+        box.label(text='2 only shows with Samus\'s electric effect', icon='INFO')
+        box.label(text='(electric_hit, from the base character)', icon='BLANK1')
+    if not have:
+        return
+    j = _skel_joint(context)
+    if j is None:
+        box.label(text='Select a piece or a bone to add / remove its piece', icon='RESTRICT_SELECT_OFF')
+        return
+    col = box.column(align=True)
+    if j in have.get(cur, {}):
+        op = col.operator('n64.skel_piece_remove', text=f'Remove piece of joint_{j:02d}', icon='X')
+        op.skeleton, op.joint = cur, j
+        return
+    col.label(text=f'joint_{j:02d}: no piece in skeleton {cur}')
+    r = col.row(align=True)
+    if _body_piece(j) is not None:
+        op = r.operator('n64.skel_piece_add', text='Add (copy body)', icon='ADD')
+        op.skeleton, op.joint, op.source = cur, j, 0
+    for sid in sorted(have):
+        if sid != cur and j in have[sid]:
+            op = r.operator('n64.skel_piece_add', text=f'Add (copy {sid})', icon='DUPLICATE')
+            op.skeleton, op.joint, op.source = cur, j, sid
+    if _body_piece(j) is None and not any(j in v for v in have.values()):
+        col.label(text='No body piece to copy on this joint', icon='INFO')
 
 
 class N64_OT_part_show(bpy.types.Operator):
@@ -6017,6 +6281,9 @@ class N64_OT_part_add(bpy.types.Operator):
                                   f'as it is), variant 1 added to edit (moveset event {part_event(j, 1)})')
             return {'FINISHED'}
         v = max(have) + 1 if have else 0
+        if v >= PART_VARIANT_MAX:
+            self.report({'ERROR'}, f'joint_{j:02d} has {PART_VARIANT_MAX} variants: the game\'s limit')
+            return {'CANCELLED'}
         r = self._add(context, j, v, self.source)
         if r is not None:
             return r
@@ -6303,6 +6570,9 @@ class N64_OT_alt_texture_add(bpy.types.Operator):
         tp = next((t for t in texture_parts(sc) if t['index'] == self.part), None)
         if tp is None:
             return {'CANCELLED'}
+        if expression_images(man, tp) >= TEXTURE_IMAGE_MAX:
+            self.report({'ERROR'}, f'{TEXTURE_IMAGE_MAX} images: the game\'s limit')
+            return {'CANCELLED'}
         src_i = int(dict(sc.get('n64_expr_shown') or {}).get(str(self.part), 0))
         made, new_i = [], None
         for base in _expr_materials(man, tp):
@@ -6466,6 +6736,20 @@ class N64_OT_copy_text(bpy.types.Operator):
         return {'FINISHED'}
 
 
+# the game's limits (the panel shows them as count/max and stops adding there)
+HURTBOX_MAX = 11        # FTStruct damage_colls
+JOINT_BONE_MAX = 33     # FTPARTS_JOINT_NUM_MAX 37, less TopN..YRotN
+HIDDEN_PART_MAX = 27    # motion flag bits (the low 5 are modes)
+PART_VARIANT_MAX = 128  # model part ids are s8 (-1: none)
+TEXTURE_IMAGE_MAX = 128  # texture part image ids are s8
+TEXTURE_PART_MAX = 2
+COLLISION_GROUP_MAX = 6  # smashremix_extra/stage/collision.py
+
+
+def _joint_bone_count(arm):
+    return sum(1 for b in arm.data.bones if re.match(r'joint_\d+$', b.name)) if arm is not None else 0
+
+
 def draw_part_variants(lay, scene, j, events=True):
     """The joint's model part variants: show (body / nothing / each), select, add, remove.
     events: show the moveset event that picks each variant (fighters; items have no movesets)."""
@@ -6474,7 +6758,7 @@ def draw_part_variants(lay, scene, j, events=True):
     box = lay.box()
     # every number up to the last: a variant with no objects is still in the game's list (draws nothing)
     allv = list(range(max(have) + 1)) if have else []
-    box.label(text=f'Model parts: {len(allv)} variant{"s" if len(allv) != 1 else ""}', icon='MESH_DATA')
+    box.label(text=f'Model parts: {len(allv)}/{PART_VARIANT_MAX} variants', icon='MESH_DATA')
     r = box.row(align=True)
     for v, text in ((-2, 'Body'), (-1, 'None')):
         op = r.operator('n64.part_show', text=text, depress=cur == v)
@@ -6485,6 +6769,7 @@ def draw_part_variants(lay, scene, j, events=True):
         op = grid.operator('n64.part_show', text=str(v) if v in have else f'{v} (empty)', depress=cur == v)
         op.joint, op.variant = j, v
     r = box.row(align=True)
+    r.enabled = len(allv) < PART_VARIANT_MAX
     op = r.operator('n64.part_add', text='Add New', icon='ADD')
     op.joint, op.source = j, -2
     if cur in have:
@@ -6800,10 +7085,15 @@ class N64_PT_fighter_view(bpy.types.Panel):
         lay.label(text='Detail', icon='MESH_DATA')
         r = lay.row(align=True)
         det = _detail_shown(sc)
+        # (fighters can be given a skeleton; not Kirby-with-the-hat, whose file has none)
+        skels = bpy.data.collections.get('Electric skeleton') is not None or \
+            (_fighter_armature(context) is not None and not (_manifest(sc) or {}).get('kirby_hat'))
         for key, text, _ in DETAILS:
-            if key == 'skel' and bpy.data.collections.get('Electric skeleton') is None:
+            if key == 'skel' and not skels:
                 continue
             r.operator('n64.detail_show', text=text, depress=det == key).detail = key
+        if det == 'skel':
+            draw_skeletons(lay, context)
         lay.label(text=f'Costume ({n})', icon='MATERIAL')
         grid = lay.grid_flow(row_major=True, columns=8, align=True)
         for k in range(n):
@@ -6816,14 +7106,14 @@ class N64_PT_fighter_view(bpy.types.Panel):
         man = _manifest(sc)
         tps = texture_parts(sc) if man else []
         if tps:
-            lay.label(text='Alternate textures (texture parts)', icon='IMAGE_DATA')
+            lay.label(text=f'Alternate textures (texture parts: {len(tps)}/{TEXTURE_PART_MAX})', icon='IMAGE_DATA')
             shown = dict(sc.get('n64_expr_shown') or {})
             for tp in tps:
                 n_img = expression_images(man, tp)
                 mats = _expr_materials(man, tp)
                 row = lay.row(align=True)
-                row.label(text=f'{tp["index"] + 1}: joint_{tp["joint"]:02d} material {tp["mobj_hi"]}'
-                               + (f' ({mats[0]})' if mats else ''))
+                row.label(text=f'{tp["index"] + 1}/{TEXTURE_PART_MAX}: joint_{tp["joint"]:02d} material '
+                               f'{tp["mobj_hi"]}' + (f' ({mats[0]})' if mats else ''))
                 cur_i = int(shown.get(str(tp['index']), -1))
                 # 'Own': no override, what the costume's own script gives the material. The same as
                 # image 0 unless a costume picks another image (most only change palettes): then only 0
@@ -6840,8 +7130,11 @@ class N64_PT_fighter_view(bpy.types.Panel):
                     op = row.operator('n64.expression_show', text=str(i),
                                       depress=cur_i == i or (i == 0 and cur_i < 0 and not own_differs))
                     op.part, op.image = tp['index'], (-1 if i == 0 and not own_differs else i)
+                lay.label(text=f'Images: {max(n_img, 0)}/{TEXTURE_IMAGE_MAX}')
                 r = lay.row(align=True)
-                r.operator('n64.alt_texture_add', text='Add', icon='ADD').part = tp['index']
+                sub = r.row(align=True)
+                sub.enabled = n_img < TEXTURE_IMAGE_MAX
+                sub.operator('n64.alt_texture_add', text='Add', icon='ADD').part = tp['index']
                 sel = cur_i if cur_i >= 0 else (None if own_differs else 0)
                 if n_img > 1 and sel is not None:     # the shown image: move / remove it
                     r.label(text=f'Image {sel}:')
@@ -7780,7 +8073,8 @@ class N64_PT_stage_joint(bpy.types.Panel):
         op.joint = name
 
 
-CLASSES = (N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT_textures_reload, N64_OT_joint_set_parent, N64_OT_copy_text, N64_OT_joint_add, N64_OT_joint_put_meshes, N64_OT_joint_remove, N64_OT_vs_view, N64_OT_joint_anim_set, N64_OT_joint_anim_remove, N64_PT_joint, N64_OT_anim_add, N64_OT_anim_remove, N64_OT_anim_settings, N64_OT_frame_add, N64_OT_frame_remove,
+CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_piece_add, N64_OT_skel_piece_remove,
+           N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT_textures_reload, N64_OT_joint_set_parent, N64_OT_copy_text, N64_OT_joint_add, N64_OT_joint_put_meshes, N64_OT_joint_remove, N64_OT_vs_view, N64_OT_joint_anim_set, N64_OT_joint_anim_remove, N64_PT_joint, N64_OT_anim_add, N64_OT_anim_remove, N64_OT_anim_settings, N64_OT_frame_add, N64_OT_frame_remove,
            N64_OT_texture_add, N64_OT_texture_remove, N64_OT_state_add, N64_OT_state_edit, N64_OT_state_remove, N64_PT_material, N64_PT_scene, N64_PT_gamedata,
            N64_OT_hurtbox_add, N64_OT_hurtbox_remove, N64_OT_hurtbox_select, N64_PT_bone_hurtboxes,
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,
@@ -7842,6 +8136,18 @@ def _collapse_outliner():
     return 0.75 if _collapse_outliner.tries < 3 else None
 
 
+def animation_sidebar(screen):
+    """The Animation workspace has two 3D Views: the N64 sidebar on the right one only."""
+    views = [a for a in screen.areas if a.type == 'VIEW_3D']
+    if len(views) < 2:
+        return
+    right = max(views, key=lambda a: a.x)
+    for a in views:
+        for sp in a.spaces:
+            if sp.type == 'VIEW_3D':
+                sp.show_region_ui = a == right
+
+
 def _sidebar_tabs():
     """The shown 3D Views' sidebars on the scene's n64_sidebar_tab (the N64 tab), once per screen
     (scene n64_sidebar_screens: a tab picked later stays). Needs the sidebar drawn first: retried."""
@@ -7853,7 +8159,13 @@ def _sidebar_tabs():
     pending = False
     for win in bpy.context.window_manager.windows:
         scr = win.screen
-        if scr is None or scr.name in done:
+        if scr is None:
+            continue
+        # (once, also for .blends built with both sidebars open)
+        if win.workspace.name == 'Animation' and not scene.get('n64_anim_sidebar_set'):
+            animation_sidebar(scr)
+            scene['n64_anim_sidebar_set'] = True
+        if scr.name in done:
             continue
         ok = False
         for area in scr.areas:

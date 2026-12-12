@@ -761,6 +761,24 @@ def main(argv=None):
     part_unlink = [mp_[1] + 4 * j for j in sorted(part_rebuild) if j < n_old_joints and mp_[1] + 4 * j in f.main_int]
     new_joint_parts = {}            # added joint (temporary index) -> its variant list (character.bin)
 
+    # electric-shock skeletons: the export's entries whose object is gone are removed; a skeleton
+    # id left with none loses its table pointer (the game then draws the normal body: an empty
+    # table would draw nothing)
+    skel_exported = {(x['id'], x['joint']): x for x in textures.manifest.get('skeletons') or []}
+    skel_path = os.path.join(a.work_dir, 'skeleton.gltf')
+    skel_objs = merge_same_name(load_gltf(skel_path, one_joint=True)) if os.path.exists(skel_path) else []
+    skel_present = {(int(m.group(1)), int(m.group(2))) for o in skel_objs
+                    if (m := re.match(r'skel(\d+)_j(\d+)$', o['name']))}
+    skel_removed = sorted(k for k in skel_exported if k not in skel_present and k[1] in f.skeletons.get(k[0], {}))
+    skel_dead = sorted(sid for sid, ents in f.skeletons.items()
+                       if not any(k[0] == sid for k in skel_present)
+                       and all((sid, j) in skel_exported for j in ents))     # (none kept unexported)
+    skel_new = {}                   # (id, joint) without an entry -> (DL offset in character.bin, flags)
+    try:
+        skel_origins = json.load(open(os.path.join(a.work_dir, 'costumes.json'))).get('skel_origins') or {}
+    except (OSError, ValueError):
+        skel_origins = {}
+
     def build(base_len, quiet=False):
         """The new model as data appended at base_len -> (blob, {main.bin field: new target})."""
         def say(*x):
@@ -1011,18 +1029,26 @@ def main(argv=None):
                 say(f'  model parts: joint {joint}: {old_n} -> {n} variants (list written to character.bin)')
 
         # ---- electric-shock skeleton: objects skel<id>_j<joint>; drawn with the joint's body MObjs
-        skel_path = os.path.join(a.work_dir, 'skeleton.gltf')
-        if os.path.exists(skel_path):
+        skel_new.clear()
+        if skel_objs:
             n_skel = 0
-            for o in merge_same_name(load_gltf(skel_path, one_joint=True)):
+            by_object = {x['object']: x for x in skel_exported.values()}
+            for o in skel_objs:
                 m = re.match(r'skel(\d+)_j(\d+)$', o['name'])
-                ent = f.skeletons.get(int(m.group(1)), {}).get(int(m.group(2))) if m else None
-                if ent is None:
-                    say(f"  warning: {o['name']}: no such skeleton entry in the base file (skel<id>_j<joint>), skipped")
+                if not m or int(m.group(1)) not in (1, 2, 3):
+                    say(f"  warning: {o['name']}: not a skel<1|2|3>_j<joint> object, skipped")
                     continue
-                joint = int(m.group(2))
+                sid, joint = int(m.group(1)), int(m.group(2))
+                ent = f.skeletons.get(sid, {}).get(joint)
+                if ent is not None and (sid, joint) not in skel_exported:
+                    say(f"  warning: {o['name']}: that entry wasn't exported (two display lists, or unreadable): "
+                        'kept as it is, skipped')
+                    continue
                 body = body_mats.get('hi', {}).get(joint, [])
-                info = next((x for x in textures.manifest.get('skeletons', []) if x['object'] == o['name']), {})
+                # the entry it was copied from in Blender (same joint: its material slots / flags)
+                info = by_object.get(skel_origins.get(o['name']), {})
+                if info.get('joint') != joint:
+                    info = skel_exported.get((sid, joint), {})
                 dls, mats = build_joints([o], W, textures, blob, prologue, store, only_joint=joint,
                                          mobj_order={joint: body}, slots=info.get('mobj_slots'),
                                          vtx_limit=part_vtx_limit('hi', joint))
@@ -1030,9 +1056,13 @@ def main(argv=None):
                 if extra:
                     raise SystemExit(f"{o['name']}: materials {extra} come from MObjs, but the skeleton can only "
                                      f"use the body's MObjs on joint {joint} ({body}) or inline textures")
-                retarget[ent['field']] = dls[joint]
+                if ent is not None:
+                    retarget[ent['field']] = dls[joint]
+                else:
+                    skel_new[(sid, joint)] = (dls[joint], info.get('flags', 0))
                 n_skel += 1
-            say(f'  electric skeleton: {n_skel} rebuilt')
+            say(f'  electric skeleton: {n_skel} built'
+                + (f' ({len(skel_new)} new)' if skel_new else ''))
         return blob, retarget
 
     reqlist_raw = open(reqlist_path, 'rb').read()
@@ -1055,16 +1085,23 @@ def main(argv=None):
     char = bytearray(f.char)
     for fld_ in ja_plan.unlink + part_unlink:    # tables that move to character.bin
         mi_head = JAT.unlink_internal(main, mi_head, fld_)    # (f keeps reading the base file's tables)
-    # the old variant lists of joints whose list moved: their pointers into character.bin leave
-    # main.bin's external chain (and main_reqlist.txt), or what they point at would be kept
+    # the old variant lists of joints whose list moved, and removed skeleton entries: their pointers
+    # into character.bin leave main.bin's external chain (and main_reqlist.txt), or what they point at
+    # would be kept
+    skel_fields = [f.skeletons[sid][j]['field'] for sid, j in skel_removed]
     for fld_ in [p['field'] + o for j in sorted(part_rebuild) for pair in f.modelparts.get(j, []) for p in pair
-                 if p['field'] is not None for o in (0, 4, 8, 0xC) if p['field'] + o in f.main_ext]:
+                 if p['field'] is not None for o in (0, 4, 8, 0xC) if p['field'] + o in f.main_ext] + skel_fields:
         ext_ = list(MF.chain(bytes(main), me_head).keys())
         if fld_ not in ext_:
             continue
         lines_ = [i for i, ln in enumerate(reqlist_lines) if not ln.startswith('END OF')]
         del reqlist_lines[lines_[ext_.index(fld_)]]
         me_head = JAT.unlink_internal(main, me_head, fld_)
+    for fld_ in skel_fields:
+        main[fld_ + 4] = 0                                           # (its flags)
+        f.main_ext.pop(fld_, None)
+    if skel_removed:
+        print('  electric skeleton: removed ' + ', '.join(f'skel{s_}_j{j_:02d}' for s_, j_ in skel_removed))
     if not a.no_gc:
         keep = [fld for fld in char_fields_of(main, reqlist_lines) if fld not in replaced]
         res = ge.gc(bytes(char), [0, ci_head] + [f.main_ext[fld] for fld in keep], head=ci_head)
@@ -1125,6 +1162,39 @@ def main(argv=None):
         tail = reqlist_lines[req_idx[-1] + 1:] if req_idx else reqlist_lines
         reqlist_lines = ext_lines + rest + tail
         print('  main.bin per-joint tables: ' + (', '.join(what) or 'none'))
+
+    # ---- electric skeletons: ids with nothing left lose their table pointer; new entries go in their
+    # id's table (a new skeleton: a new table at the end of main.bin)
+    if skel_new or skel_dead:
+        sk = f.ptr_main(f.attr + MF.A_SKELETON)
+        if sk is None or sk[0] != 'main':
+            raise SystemExit('electric skeleton: the fighter has no skeleton container in main.bin')
+        for sid in skel_dead:
+            mi_head = JAT.unlink_internal(main, mi_head, sk[1] + 4 * sid)
+            print(f'  electric skeleton {sid}: removed (the normal body is drawn in its place)')
+        if skel_new:
+            req_idx = [i for i, ln in enumerate(reqlist_lines) if not ln.startswith('END OF')]
+            n_ext = len(MF.chain(bytes(main), me_head))
+            reloc = JM.Relocator(main, mi_head, me_head, [reqlist_lines[i] for i in req_idx[:n_ext]])
+            nj = jm.n_new if jm else len(joints)
+            tables = {}
+            for (sid, joint), (dl, flags) in sorted(skel_new.items()):
+                if sid not in tables:
+                    fld = sk[1] + 4 * sid
+                    tab = reloc.int.get(fld)
+                    if tab is None:
+                        if MF.u32(reloc.d, fld) != 0:
+                            raise SystemExit(f'electric skeleton {sid}: main.bin 0x{fld:X} is not a free pointer')
+                        tab = reloc.new_int[fld] = reloc.alloc(8 * nj, 4)
+                        print(f'  electric skeleton {sid}: new table')
+                    tables[sid] = tab
+                at = tables[sid] + 8 * (jm.idx(joint) if jm else joint)
+                reloc.add_ext(at, dl, '${CHARACTER}')
+                reloc.d[at + 4] = flags
+            main_, mi_head, me_head, ext_lines = reloc.finish()
+            main = bytearray(main_)
+            rest = [reqlist_lines[i] for i in req_idx[n_ext:]]
+            reqlist_lines = ext_lines + rest + reqlist_lines[req_idx[-1] + 1:]
 
     # ---- remove what nothing reaches anymore (roots: main.bin's pointers into character.bin)
     if not a.no_gc:

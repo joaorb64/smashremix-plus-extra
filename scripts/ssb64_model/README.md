@@ -477,7 +477,7 @@ shadow colors and per-material culling:
 | Costume 0 .. N-1 | the hi-detail body once per costume, all at the same place (only Costume 0 shown: toggle the collections' visibility). All costumes share the same meshes (linked duplicates): edit the geometry once, every costume updates. Materials are per costume (linked to the object). |
 | Low detail | lo-detail body (hidden) |
 | Model parts | alternate pieces per joint and variant: hands (open/fist...), held props, effects. Objects `part<variant>_<hi\|lo>_j<joint>` (hidden) |
-| Electric skeleton | the model drawn while electrocuted, `skel<id>_j<joint>` (hidden). It's drawn with the joint's body materials (MObjs) or its own inline textures (usually the shared skeleton texture) |
+| Electric skeleton | the models drawn while electrocuted, `skel<id>_j<joint>` (hidden; see [Electric skeletons](#electric-skeletons)). Drawn with the joint's body materials (MObjs) or their own inline textures (usually the shared skeleton texture) |
 | Armature | the skeleton, bones `joint_00`.. (shared). Shown as sticks, in front, with names; bones reach toward their child joints, joints stacked on one spot (separate rotation axes) are short stubs, and bone collections Left (red, the fighter's left: +X) / Right (blue) / Center (yellow) group them. Display only: the import takes the joints from the game file |
 | Hurtboxes / Collision / Stage objects | editing aids, never rendered: see [Hurtboxes](#hurtboxes-fighters) and [Collision and stage objects](#collision-and-stage-objects-stages) |
 | Stage types / rooms | `Layer 0 - Background`, `Layer 1 - Stage (Z-buffered)`, and `Layer 2/3 - Foreground`; each contains `Room <joint>` collections for its DObj joints. Moving a room to another layer changes its stage type. |
@@ -736,6 +736,26 @@ away from its neutral pose. Then main.bin's 0x2D8..0x2F8 pointers point into the
 needed when it used a ROM file), and config.yaml gets `shield_pose: [its internal head,
 "3FFFC"]` (with `--out`: printed instead). The Shield Bubble's size (display size x scale) goes
 to `shield_size` (attributes + 0x74) when it changed.
+
+#### Limits
+
+The panel shows these as count/max and stops adding at the max: hurtboxes 11, joint bones 33,
+hidden parts 27, electric skeletons 2, stage collision groups 6, model part variants per joint 128,
+images per texture part 128.
+
+#### Electric skeletons
+
+**N64 Fighter > Detail: Skeleton** shows one skeleton at a time, with:
+
+- **Skeleton 1 / 2**: which one is shown. The game's color scripts use 1, and alternate 1 and 2 only
+  with Samus's electric effect (the `electric_hit` table, copied from the base character): for
+  other fighters 2 is never seen.
+- **Add (copy N / body)**: the free id, a copy of the shown skeleton or of the body's pieces.
+  **Remove**: the game draws the normal body where it would show that skeleton.
+- **Add / Remove piece**: the shown skeleton's piece on the selected joint (select a mesh or a bone).
+  A joint without a piece draws nothing while the skeleton shows.
+
+A piece is drawn on one joint (`joint_NN` of its name): weights don't bend it.
 
 #### Costumes, expressions and model parts
 

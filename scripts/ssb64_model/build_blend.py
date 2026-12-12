@@ -803,6 +803,11 @@ for ws in bpy.data.workspaces:
                     if sp.type == 'DOPESHEET_EDITOR':
                         sp.ui_mode = 'ACTION'
                         sp.show_region_ui = True       # its sidebar: N64 Animation, first in Action
+for ws in bpy.data.workspaces:      # its N64 sidebar: on the right 3D View only
+    if ws.name == 'Animation':
+        for scr in ws.screens:
+            PANEL.animation_sidebar(scr)
+scene['n64_anim_sidebar_set'] = True
 if arm is not None and arm.name in bpy.data.objects:
     bpy.context.view_layer.objects.active = arm
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DIR, 'model.blend'), relative_remap=True)
