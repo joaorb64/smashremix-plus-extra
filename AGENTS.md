@@ -12,6 +12,8 @@ Review [motion quality](.codex/skills/develop-smash-remix-character/references/m
 
 ## Share this checkout
 
+Keep [Jack’s playtest page](Playtest/README.md) current at natural stopping points. Once a day, offer the latest qualified full-roster ROM in that folder or carry forward the previous pick. The [daily checkpoint handoff](docs/agent-coordination.md#daily-playtest-checkpoint) covers promotion and manual results.
+
 - One coordinator checks existing workers and jobs before starting. Keep at most two active workers across all descendants. One worker owns each fighter’s entire matched source and export set. The coordinator handles shared edits, heavy jobs, review and commits.
 - Serialize Blender, exports, builds and expensive tests through the existing `scripts/heavy_resource.py` lease, at most two threads and below-normal priority. Build outputs are shared. Use a single wrapper per job. [Ownership and interrupted jobs](docs/agent-coordination.md)
 - Review the result, save a stable checkpoint and refill a free slot with the next actionable pass. Continue until the requested work is complete, Jack stops the run or all remaining work needs outside input. Record short progress notes and preview paths. Work can proceed on other fighters while gameplay acceptance is pending.
