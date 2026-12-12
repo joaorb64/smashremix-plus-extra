@@ -133,7 +133,9 @@ December 9 and 11 playtests
 December 11 playtest. Jack says Blitz is looking better and likes his running attack. Preserve that attack while exploring changes to the specials.
 
 - [ ] **Give the Down B tackle a visible push-off.** In Jack’s description the feet drop and slide back, then the player travels forward so suddenly it looks like a teleport. Watch the grounded tackle from the side. The feet should plant and drive the player forward into the leap.
-- **Movement and A inputs to identify from the playtest.** Between the Bomberman and Blitz comments, Jack described a down input that appears to freeze in one pose, a jump that may be a little too high, and possibly too much running speed. Down A or tapping A rapidly also produced a punch followed by an abrupt dip. Confirm the fighter and input for each before changing a move binding or tuning jump height or speed.
+- [ ] **Check the frozen pose on down input.** Blitz appears to freeze in one pose when Jack presses down. Watch him enter, hold and release down to identify where the motion stalls.
+- [ ] **Try a slightly lower jump and, separately, a slightly slower run.** Blitz’s vertical leap looks unnaturally high to Jack. Compare a shorter leap at match speed. The running-speed change is a tentative option.
+- [ ] **Smooth the punch followed by an abrupt dip.** Jack saw this with Down A or rapid A presses. Try each input separately and watch which animation follows the punch to see whether the moves are paired correctly.
 - [ ] **Explore alternatives to throwing footballs on Neutral B.** Jack has two ideas. One is a forward charge carrying the ball with a stiff arm. The other moves the current Down B tackle to Neutral B and gives Down B a defensive spin like the one in *NFL Blitz*. In that version, the spin works from a standstill, carries existing momentum when moving, deals zero damage and gives brief invulnerability. Move slots and timing are open.
 
 - [ ] **Refine movement naturalness.** December 9: many animations look good,
