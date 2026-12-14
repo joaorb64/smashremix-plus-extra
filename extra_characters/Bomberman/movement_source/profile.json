@@ -1,0 +1,202 @@
+{
+  "scene": "movement_source/bomberman-bm64.blend",
+  "scene_sha256": "ead678bc43e8baa9a12cda4bb2632c0f35bfe44118751107f2449f8076bf2d16",
+  "movement_slots": [
+    "IDLE",
+    "WALK",
+    "RUN",
+    "DASH",
+    "BRAKE",
+    "TURN",
+    "RUN_TURN",
+    "JUMP_SQUAT",
+    "JUMP",
+    "JUMP_AERIAL",
+    "FALL",
+    "LAND"
+  ],
+  "actions": 92,
+  "asset_sha256": "acf253f5e8f3f75b38b6cb3d1b283712ba7f98a05f7f75893537cae136025c6a",
+  "clips": {
+    "IDLE": {
+      "action": "BOMBERMAN_64_IDLE",
+      "frames": 91,
+      "ticks": 90,
+      "loop": true,
+      "flags": 1,
+      "bytes": 2504,
+      "sha256": "123ede813702240f767f9783179caa6dfee29ba0c910d08926bbc00191b16c23"
+    },
+    "WALK": {
+      "action": "BOMBERMAN_64_WALK",
+      "frames": 65,
+      "ticks": 64,
+      "loop": true,
+      "flags": 1,
+      "bytes": 6604,
+      "sha256": "c00a834557af559ba8d4bb2448cc0337a86893344a56e5d706db9fec52ac7fde"
+    },
+    "RUN": {
+      "action": "BOMBERMAN_64_RUN",
+      "frames": 25,
+      "ticks": 24,
+      "loop": true,
+      "flags": 1,
+      "bytes": 3648,
+      "sha256": "01b140ebbd9575ee945c66c2b345f3244df690581dfd2f529f035b41c8664a71"
+    },
+    "DASH": {
+      "action": "BOMBERMAN_64_DASH",
+      "frames": 17,
+      "ticks": 16,
+      "loop": false,
+      "flags": 1,
+      "bytes": 2404,
+      "sha256": "cba65d1c3be61fe9a6bff384ec215987170a69c6d96c5e402499a3fe3f6542a9"
+    },
+    "BRAKE": {
+      "action": "BOMBERMAN_64_BRAKE",
+      "frames": 17,
+      "ticks": 16,
+      "loop": false,
+      "flags": 1,
+      "bytes": 2272,
+      "sha256": "ccba696a454b4f750a245fee5a00d3bfacb71367cff62bacec2534f3234d329e"
+    },
+    "TURN": {
+      "action": "BOMBERMAN_64_TURN",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1608,
+      "sha256": "4add70dd9c40f8f2875eac69afe61030541071f0e0f228eec13b596cb731ee05"
+    },
+    "RUN_TURN": {
+      "action": "BOMBERMAN_64_RUN_TURN",
+      "frames": 19,
+      "ticks": 18,
+      "loop": false,
+      "flags": 1,
+      "bytes": 2408,
+      "sha256": "3ed3bfa20b0dc1a58ed8391ac39ce28ee969c6f9ad358e65d1db3e314ceaa0ac"
+    },
+    "JUMP_SQUAT": {
+      "action": "BOMBERMAN_64_JUMP_SQUAT",
+      "frames": 5,
+      "ticks": 4,
+      "loop": false,
+      "flags": 1,
+      "bytes": 804,
+      "sha256": "87ce170cbb5e8046982ac48344993ddfe0651e2f026714e6174728e6fd7fcafd"
+    },
+    "JUMP": {
+      "action": "BOMBERMAN_64_JUMP",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 3420,
+      "sha256": "10bad93fa7d501c7ac310f169482778dd269212dc20fe65ae9e9216129ee6376"
+    },
+    "JUMP_AERIAL": {
+      "action": "BOMBERMAN_64_JUMP_AERIAL",
+      "frames": 25,
+      "ticks": 24,
+      "loop": false,
+      "flags": 1,
+      "bytes": 2128,
+      "sha256": "304622d4295a66569762d6a1b467afe84dfe0d3a5f9f755d629ecd949239b814"
+    },
+    "FALL": {
+      "action": "BOMBERMAN_64_FALL",
+      "frames": 31,
+      "ticks": 30,
+      "loop": true,
+      "flags": 1,
+      "bytes": 3564,
+      "sha256": "ba3a22a0df6d1b7a7f910bb422ed07e1edc92187f8fceb755f26956e75b0f8cf"
+    },
+    "LAND": {
+      "action": "BOMBERMAN_64_LAND",
+      "frames": 13,
+      "ticks": 12,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1540,
+      "sha256": "d956aa5a15d65af905242cc4273692b9418a40e25b33288f39c2cc4ae0895e6f"
+    },
+    "JAB1": {
+      "action": "BOMBERMAN_FEEDBACK_JAB1",
+      "frames": 19,
+      "ticks": 18,
+      "loop": false,
+      "flags": 1,
+      "bytes": 728,
+      "sha256": "3bc59858e0fbcf1637b11b5297b2e2a006e4c3c99410445e2f1148d55c0bf1e4"
+    },
+    "JAB2": {
+      "action": "BOMBERMAN_FEEDBACK_JAB2",
+      "frames": 23,
+      "ticks": 22,
+      "loop": false,
+      "flags": 1,
+      "bytes": 860,
+      "sha256": "eec1a533a2cc395c28a18c631070a006bf9763355a970c1c88c123531dcc5cc5"
+    },
+    "JAB3": {
+      "action": "BOMBERMAN_FEEDBACK_JAB3",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 996,
+      "sha256": "acd7c86fb2878b0c3436f1b1d95328cacc949dbed51aead503423929ddc6f4b5"
+    },
+    "DASH_ATTACK": {
+      "action": "BOMBERMAN_DASH_ATTACK",
+      "frames": 33,
+      "ticks": 32,
+      "loop": false,
+      "flags": 1073741825,
+      "bytes": 732,
+      "sha256": "25b8079a0c2a0f5ce34d7d7cd64d899a3caa4a11616b2e7ca0b3fd5dae50e477"
+    },
+    "FTILT": {
+      "action": "BOMBERMAN_FEEDBACK_FTILT",
+      "frames": 27,
+      "ticks": 26,
+      "loop": false,
+      "flags": 1,
+      "bytes": 936,
+      "sha256": "d06fbe77dfe436a53237309e90cb7be25be40364c7488e9ab421098b04379668"
+    },
+    "FSMASH": {
+      "action": "BOMBERMAN_FEEDBACK_FSMASH",
+      "frames": 39,
+      "ticks": 38,
+      "loop": false,
+      "flags": 1,
+      "bytes": 1196,
+      "sha256": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00"
+    },
+    "NSP_GROUND": {
+      "action": "BOMBERMAN_FEEDBACK_NSP_GROUND",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 744,
+      "sha256": "9438f28cac1bce738ebcb3c7af7a65e462c8f0f351609c4f87122a8075613ea8"
+    },
+    "NSP_AIR": {
+      "action": "BOMBERMAN_FEEDBACK_NSP_AIR",
+      "frames": 29,
+      "ticks": 28,
+      "loop": false,
+      "flags": 1,
+      "bytes": 732,
+      "sha256": "730600e56a2b962568ffdecb085ca139568f865db463b01a6794547139cf5d90"
+    }
+  }
+}

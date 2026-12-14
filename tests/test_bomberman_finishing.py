@@ -4,21 +4,49 @@ import re
 import unittest
 
 import yaml
+import numpy as np
 
 from scripts.bomberman import owned_finishing80_v1 as F
+from scripts.bomberman import bm64_package
+from scripts.bomberman.runtime.audit_pose_contacts import FT, MF, worlds
 
 
 class BombermanFinishingSource(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.package = F.ROOT/'extra_characters/Bomberman'
-        cls.checked = F.guard(cls.package)
+        cls.has_movement = (cls.package / bm64_package.PROFILE).is_file()
+        cls.checked = bm64_package.guard(cls.package) if cls.has_movement else F.guard(cls.package)
 
     def test_owned80_source_and_complete_motion_inventory(self):
-        self.assertEqual(self.checked['physical_files'], 289)
+        self.assertEqual(self.checked['physical_files'],
+                         288 + (self.package / F.BACKUP).is_file() + 2 * self.has_movement)
         self.assertEqual(len(self.checked['profile']['complete80_Action_record_SHA256']), 80)
         self.assertEqual(len(self.checked['profile']['complete69_original_Action_record_SHA256']), 69)
         self.assertEqual(len(list((self.package/'animations').glob('*.bin'))), 199)
+
+    def test_bm64_fall_and_both_jump_exits(self):
+        if not self.has_movement:
+            self.skipTest('Pre-BM64 source')
+        movement = self.checked['movement']
+        self.assertEqual(movement['actions'], 92)
+        self.assertEqual(len(movement['movement_slots']), 12)
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+        def decode(slot):
+            packet = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=1)
+            self.assertIsNone(packet['note'])
+            return worlds(fighter, packet)
+        fall = decode('FALL')
+        np.testing.assert_allclose(fall[0], fall[-1], atol=.01)
+        for slot in ('JUMP', 'JUMP_AERIAL'):
+            with self.subTest(slot=slot):
+                np.testing.assert_allclose(decode(slot)[-1], fall[0], atol=.01)
+        # In profile the helmet used to hide both gloves. Keep the matched take's
+        # forward and aft reach and its alternating boots across the whole loop.
+        self.assertGreater(np.min(fall[:, 6, 2, 3] - fall[:, 12, 2, 3]), 50.)
+        lead = fall[:, 18, 2, 3] - fall[:, 23, 2, 3]
+        self.assertGreater(lead.max(), 35.)
+        self.assertLess(lead.min(), -35.)
 
     def test_doubled_bomb_resource_and_clearance(self):
         manifest = self.checked['manifest']['bomb']

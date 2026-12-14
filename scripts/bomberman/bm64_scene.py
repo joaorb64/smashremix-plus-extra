@@ -1,0 +1,139 @@
+"""Bake the BM64 takes onto Bomberman's existing rig, or replay a saved scene."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / 'scripts/ssb64_model')]
+import bpy
+import numpy as np
+from mathutils import Matrix
+from blend_gamespace import _GameSpace, sample_action
+import keyreduce
+import model_files as MF
+from scripts.bomberman import bm64_motion_v1 as motion
+from scripts.bomberman import owned_finishing80_v1 as parent
+from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
+from scripts.bomberman.compatibility import linear_animation
+
+
+def load(package, scene, reference, profile):
+    if parent.O.sha((reference / 'model.gltf').read_bytes()) != profile['reference_gltf_SHA256']:
+        raise ValueError('The game-space rig reference differs from the finishing scene')
+    bpy.ops.wm.open_mainfile(filepath=str(scene), load_ui=False)
+    space = _GameSpace.make(reference)
+    control = json.loads((package / profile['parent_control_profile']).read_bytes())['complete_original_control_context']
+    restore_control(space, control)
+    if digest(assets(space.arm)) != profile['asset_sha256']:
+        raise ValueError('Source mesh, materials, textures or rig changed')
+    for name, expected in profile['complete80_Action_record_SHA256'].items():
+        if digest(record(bpy.data.actions[name])) != expected:
+            raise ValueError('Historical action changed: ' + name)
+    return space, control
+
+
+def bake(space, rig, slot):
+    action = bpy.data.actions.new('BOMBERMAN_64_' + slot)
+    action.use_fake_user = True
+    action['bomberman_native_slot'] = slot
+    action['bomberman_ticks'] = motion.CLIP_TICKS[slot]
+    action['bomberman_loop'] = slot in motion.LOOPS
+    space.use(action)
+    # Invert the same rest-axis correction used by _GameSpace.sample. Work in
+    # local axes so a squashed parent does not shear the child's rotation.
+    bases = {}
+    for name in space.bones:
+        bone = space.arm.data.bones[name]
+        rest = bone.matrix_local
+        inverse_parent_correction = Matrix.Identity(4)
+        if bone.parent is not None and bone.parent.name in space.corr:
+            rest = bone.parent.matrix_local.inverted() @ rest
+            inverse_parent_correction = space.corr[bone.parent.name].inverted()
+        bases[name] = (rest.inverted() @ inverse_parent_correction @ space.A,
+                       space.Ai @ space.corr[name])
+    previous = {}
+    for tick, pose in enumerate(motion.frames(slot)):
+        locals_, _misses = rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')
+        for name, (left, right) in bases.items():
+            local = locals_[int(name[6:])] if name.startswith('joint_') else np.eye(4)
+            scale = np.linalg.norm(local[:3, :3], axis=0)
+            rigid = local.copy()
+            rigid[:3, :3] /= scale
+            location, rotation, _ = (left @ Matrix(rigid) @ right).decompose()
+            if name in previous:
+                rotation.make_compatible(previous[name])
+            previous[name] = rotation.copy()
+            bone = space.arm.pose.bones[name]
+            bone.rotation_mode = 'QUATERNION'
+            bone.location = location
+            bone.rotation_quaternion = rotation
+            channels = [1., 1., 1.]
+            for index, value in zip(space.snap[name], scale[[0, 2, 1]]):
+                channels[index] = value
+            bone.scale = channels
+            for channel in ('location', 'rotation_quaternion', 'scale'):
+                bone.keyframe_insert(channel, frame=tick, group=name)
+    for curve in keyreduce.action_fcurves(action):
+        for key in curve.keyframe_points:
+            key.interpolation = 'LINEAR'
+    return action
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    for arg in ('package', 'reference', 'output'):
+        parser.add_argument('--' + arg, type=Path, required=True)
+    parser.add_argument('--author', nargs='+', choices=motion.CLIPS)
+    args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
+    if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
+        raise ValueError('Run through heavy_resource.py')
+    package = args.package.resolve()
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    profile = json.loads((package / parent.PROFILE).read_bytes())
+    fighter = MF.load(package / 'main.bin', package / 'character.bin', 0x420, 0, 8, {})
+    if args.author:
+        parent.guard(package)
+        space, control = load(package, package / parent.SCENE, args.reference, profile)
+        rig = motion.Rig(fighter)
+        slots = args.author
+        for slot in slots:
+            bake(space, rig, slot)
+        restore_control(space, control)
+        scene = out / 'bomberman-bm64.blend'
+        bpy.ops.wm.save_as_mainfile(filepath=str(scene), check_existing=False)
+    else:
+        movement = json.loads((package / 'movement_source/profile.json').read_bytes())
+        scene = package / movement['scene']
+        slots = movement['movement_slots']
+    space, control = load(package, scene, args.reference, profile)
+    if len(bpy.data.actions) != 80 + len(slots):
+        raise ValueError('Incomplete saved action library')
+    # Historical combat and special actions replay on the same rig too.
+    (out / 'animations').mkdir()
+    rows = {}
+    for slot in dict.fromkeys([*slots, *parent.REPLAY]):
+        changed = slot in slots
+        old = profile['clips'].get(slot)
+        name = 'BOMBERMAN_64_' + slot if changed else old['action']
+        count, values, _ = sample_action(space, bpy.data.actions[name])
+        flags = 1 if changed else old['flags']
+        loop = slot in motion.LOOPS if changed else old['loop']
+        raw = linear_animation(fighter, flags, values, loop)
+        if (not args.author or not changed) and raw != (package / 'animations' / (slot + '.bin')).read_bytes():
+            raise ValueError('Saved scene replay differs: ' + slot)
+        (out / 'animations' / (slot + '.bin')).write_bytes(raw)
+        rows[slot] = dict(action=name, frames=count, ticks=count-1, loop=loop, flags=flags,
+                          bytes=len(raw), sha256=parent.O.sha(raw))
+    restore_control(space, control)
+    report = dict(scene='movement_source/bomberman-bm64.blend', scene_sha256=parent.O.sha(scene.read_bytes()),
+                  movement_slots=slots, actions=len(bpy.data.actions), asset_sha256=digest(assets(space.arm)),
+                  clips=rows)
+    (out / 'profile.json').write_bytes(parent.O.encoded(report))
+    print('Reopened', report['actions'], 'actions and exported', len(rows), 'clips', flush=True)
+
+
+if __name__ == '__main__':
+    main()

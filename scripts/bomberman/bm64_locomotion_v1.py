@@ -65,16 +65,6 @@ def decoded_worlds(f, raw):
     return p, out
 
 
-def sole_points(rig, W, s):
-    """Toe, ball and heel sole points of one foot in world space."""
-    F = B.LEGS[s][4]
-    rest = rig.restW[F]
-    ankle = rig.restW[B.LEGS[s][3]][:3, 3]
-    pts = [ankle + np.array([0, -B.ANKLE_Y, dz]) for dz in (B.TOE, B.TOE * .5, 0., -B.HEEL)]
-    M = W[F] @ np.linalg.inv(rest)
-    return [(M @ np.append(p, 1.))[:3] for p in pts]
-
-
 def head_top(W):
     return (W[8] @ np.array([0, B.HEIGHT - 191.25, 0, 1.]))[:3]
 
@@ -107,7 +97,7 @@ def measure(rig, slot, vals, W, miss, decoded):
     root_y = [w[0][1, 3] for w in W]
     top = [head_top(w)[1] for w in W]
     head_yaw = [yaw_of(w[8][:3, :3]) for w in W]
-    soles = [min(p[1] for s in (1, -1) for p in sole_points(rig, w, s)) for w in W]
+    soles = [min((points @ w[foot][1]).min() for foot, points in rig.soles.items()) for w in decoded]
     # Joint 24 is outside every motion's joint tree, so the game never moves it.
     dev = max(np.linalg.norm(a[i][:3, 3] - b[i][:3, 3]) for a, b in zip(W, decoded) for i in range(rig.n - 1))
     m = dict(frames=n, ticks=n - 1, loop=slot in B.LOOPS,

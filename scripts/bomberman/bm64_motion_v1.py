@@ -207,6 +207,13 @@ def planted(x, z, pitch, yaw=0.):
 class Rig:
     def __init__(self, fighter):
         js = fighter.details['hi']['joints']
+        geometry, _ = MF.decode_model(fighter, js, fighter.details['hi']['mobjs'],
+                                      [(j.index, j.dl) for j in js if j.dl is not None])
+        self.soles = {}
+        for foot in (18, 23):
+            vertices = {tuple(corner[1]) for triangle in geometry.tris if triangle.joint == foot
+                        for corner in triangle.corners if corner[0] == foot}
+            self.soles[foot] = np.array([(*p, 1.) for p in sorted(vertices)])
         self.n = len(js)
         self.parent = [j.parent for j in js]
         self.rest = [JA.rest_values(j) for j in js]
@@ -328,6 +335,12 @@ class Rig:
             want = Rf @ self.restW[F][:3, :3]
             RE = W[B][:3, :3].T @ want @ r[F][:3, :3].T
             L[E] = mat(RE, r[E][:3, 3])
+        if feet_frame == 'world':
+            # Seat the support shoe by its actual mesh. The rounded sole rolls over
+            # a different point on each tick, especially in the dash and run.
+            W = self.world(L)
+            low = min((points @ W[foot][1]).min() for foot, points in self.soles.items())
+            L[0][1, 3] -= low
         return L, miss
 
     def values(self, frames, feet_frame='world'):
@@ -466,10 +479,10 @@ def walk(t):
     low = lambda tt: -interp(WALK_BOUNCE, tt, 32) / 25.  # noqa: E731
     st = interp(WALK_STRETCH, t, 32)
     lo1 = low(t - 1)
-    P = pose(root_off=(3 * math.sin(w * t), y, 0),
+    P = pose(root_off=(3 * math.sin(w * t), .86 * y, 0),
              pelvis_rot=(2, -7 * math.cos(w * t), -3 * math.sin(w * t)),
              torso_rot=(5 + 4 * lo1, 5 * math.cos(w * t), 0),
-             torso_scale=(1 + .035 * lo1 - .015 * st, 1 - .07 * lo1 + .04 * st, 1 + .035 * lo1 - .015 * st),
+             torso_scale=(1 + .022 * lo1 - .012 * st, 1 - .044 * lo1 + .024 * st, 1 + .022 * lo1 - .012 * st),
              head_rot=(-2 + 5 * low(t - 2) - 2 * st, 17 * math.cos(w * t), 3 * math.cos(w * t)),
              head_off=(0, -5 * low(t - 2), 0))
     for key, s in SIDE.items():
@@ -535,22 +548,27 @@ def run(t):
 
 def fall(t):
     n = CLIP_TICKS['FALL']
-    w = 2 * math.pi / 15
-    W = 2 * math.pi / n
-    P = pose(root_off=(0, 2 * math.sin(W * t), 0),
-             torso_rot=(-4 + 2 * math.sin(W * t - .6), 0, 0),
-             torso_scale=(1, 1 + .02 * math.sin(W * t), 1),
-             head_rot=(8 + 3 * math.sin(W * t - .8), 3 * math.sin(W * t), 0),
-             head_off=(0, 1.5 * math.sin(W * t - 1.0), 0))
+    angle = math.tau * t / n
+    beat = math.sin(angle)
+    P = pose(root_off=(1.5 * beat, 1.7 * beat, 0),
+             pelvis_rot=(-5, -4 * beat, 2 * beat),
+             torso_rot=(-3 + 2 * beat, -9 + 3 * beat, -3),
+             torso_scale=(1, 1 + .014 * beat, 1),
+             head_rot=(12 + 3 * math.sin(angle - .8), 13 - 5 * beat, 4),
+             head_off=(0, 1.5 * math.sin(angle - 1.), 0))
     for key, s in SIDE.items():
-        ph = s * .5
-        P['hand_' + key] = np.array([s * (44 + 7 * math.cos(w * t + ph)), 52 + 7 * math.sin(w * t + ph),
-                                     4 + 5 * math.sin(w * t + ph + .7)])
+        # The helmet is wider than the shoulders. Split the raised gloves in
+        # depth and circle along its lower rim so they read from the match camera.
+        flutter = 2 * angle + s * .65
+        P['hand_' + key] = np.array([s * (54 + 3 * math.cos(flutter)),
+                                     30 + s * 4 + 9 * math.sin(flutter),
+                                     s * (43 + 6 * math.cos(flutter))])
         P['epole_' + key] = np.array([s * .45, 0., 0.])
-        fp = 0. if s > 0 else math.pi
-        P['foot_' + key] = np.array([s * 15., -62 + 5 * math.sin(w * t + fp), 6 * math.cos(w * t + fp)])
-        P['fpitch_' + key] = 28 + 10 * math.sin(w * t + fp)
-        P['fyaw_' + key] = 6.
+        paddle = angle + (0. if s > 0 else math.pi)
+        P['foot_' + key] = np.array([s * (18 + 3 * math.cos(paddle)),
+                                     -54 + 11 * math.sin(paddle), 3 + 23 * math.cos(paddle)])
+        P['fpitch_' + key] = 26 - 23 * math.cos(paddle) - 10 * math.sin(paddle)
+        P['fyaw_' + key] = 10.
         P['kpole_' + key] = np.array([s * .2, 0., 0.])
     return P
 
@@ -582,24 +600,24 @@ def jump_squat(t):
 
 def jump(t):
     t0 = air(root_off=(0, -12, 0), torso_scale=(1.03, .95, 1.03), head_off=(0, -6, 0), head_rot=(6, 0, 0),
-             **sides(lambda k, s: {'hand_' + k: (s * 34., -8., 8.), 'foot_' + k: (s * 18., -64., 4.),
+             **sides(lambda k, s: {'hand_' + k: (s * 34., -28., -5.), 'foot_' + k: (s * 18., -64., 4.),
                                    'fpitch_' + k: 10.}))
     t2 = air(root_off=(0, 4, 0), torso_scale=(.95, 1.10, .95), head_off=(0, 2, 0), head_rot=(-10, 0, 0),
-             **sides(lambda k, s: {'hand_' + k: (s * 20., 76., 8.), 'epole_' + k: (s * .45, 0., 0.),
+             **sides(lambda k, s: {'hand_' + k: (s * 53., 56., s * 37.), 'epole_' + k: (s * .45, 0., 0.),
                                    'foot_' + k: (s * 11., -74., -6.), 'fpitch_' + k: 50.}))
     t6 = air(root_off=(0, 3, 0), torso_scale=(.98, 1.04, .98), head_off=(0, 4, 0), head_rot=(-6, 0, 0),
              foot_a=(15., -34., 18.), fpitch_a=20., foot_b=(-12., -66., -14.), fpitch_b=40.,
-             **sides(lambda k, s: {'hand_' + k: (s * 38., 58., 6.), 'epole_' + k: (s * .45, 0., 0.)}))
+             **sides(lambda k, s: {'hand_' + k: (s * 57., 46., s * 34.), 'epole_' + k: (s * .45, 0., 0.)}))
     t10 = air(root_off=(0, 2, 0), torso_scale=(1, 1.02, 1), head_off=(0, 1, 0), head_rot=(-3, 0, 0),
               foot_a=(17., -40., 14.), fpitch_a=18., foot_b=(-13., -62., -10.), fpitch_b=34.,
-              **sides(lambda k, s: {'hand_' + k: (s * 48., 44., 4.), 'epole_' + k: (s * .45, 0., 0.)}))
+              **sides(lambda k, s: {'hand_' + k: (s * 61., 31., s * 24.), 'epole_' + k: (s * .45, 0., 0.)}))
     apex = air(root_off=(0, 3, 0), torso_scale=(1.01, .99, 1.01), head_rot=(2, 0, 0),
                **sides(lambda k, s: {'hand_' + k: (s * 60., 22., 2.), 'epole_' + k: (s * .45, 0., 0.),
                                      'foot_' + k: (s * 30., -56., s * 7.), 'fpitch_' + k: 20.}))
     apex2 = {**apex, 'root_off': np.array([0, 1.5, 0])}
     # Three frames of stretch (2-4); the fists finish their throw at frame 3.
-    t2a = {**t2, **sides(lambda k, s: {'hand_' + k: np.array([s * 24., 70., 30.])})}
-    t1 = {**lerp_pose(t0, t2, .45), **sides(lambda k, s: {'hand_' + k: np.array([s * 28., 10., 50.])})}
+    t2a = {**t2, **sides(lambda k, s: {'hand_' + k: np.array([s * 42., 38., s * 49.])})}
+    t1 = {**lerp_pose(t0, t2, .45), **sides(lambda k, s: {'hand_' + k: np.array([s * 33., 1., s * 39.])})}
     keys = [(0, t0), (1, t1), (2, t2a), (3, t2), (4, t2), (6, t6), (10, t10), (13, apex), (16, apex2),
             (22, fall(22 - 28 + 30)), (28, FALL0)]
     return key_poses(keys, t)
@@ -612,7 +630,7 @@ def jump_aerial(t):
                                      'foot_' + k: (s * 14., -32., 26.), 'fpitch_' + k: 30.,
                                      'kpole_' + k: (s * .3, 0., 0.)}))
     kick = air(torso_scale=(.97, 1.06, .97), head_rot=(-6, 0, 0),
-               **sides(lambda k, s: {'hand_' + k: (s * 36., 62., 4.), 'foot_' + k: (s * 13., -70., -4.),
+               **sides(lambda k, s: {'hand_' + k: (s * 54., 49., s * 36.), 'foot_' + k: (s * 13., -70., -4.),
                                      'fpitch_' + k: 45.}))
     keys = [(0, kick), (2, kick), (5, tuck), (17, tuck), (21, fall(21 - 24 + 30)), (24, FALL0)]
     P = key_poses(keys, t)
@@ -633,6 +651,12 @@ def land(t):
     k0 = ready(**sq(-36, .86, -6, 27))
     k1 = ready(**sq(-39, .84, -10, 27))
     k2 = ready(**sq(-37, .85, -10, 27))
+    # Boots take the hit before the gloves drop past the helmet. Catch the
+    # incoming fall silhouette, then let the arms swing down through the rebound.
+    for key, side in SIDE.items():
+        k0['hand_' + key] = np.array([side * 52., 31., side * 40.])
+        k1['hand_' + key] = np.array([side * 53., 23., side * 39.])
+        k2['hand_' + key] = np.array([side * 50., 10., side * 37.])
     over = ready(root_off=(0, -2, 0), torso_scale=(.97, 1.05, .97), head_off=(0, 3, 0), head_rot=(-3, 0, 0),
                  **sides(lambda k, s: {'hand_' + k: (s * 46., -12., 6.), 'foot_' + k: (s * 24., ANKLE_Y, s * 2.),
                                        'fyaw_' + k: 18.}))
@@ -690,8 +714,8 @@ def brake(t):
                   foot_a=planted(21., 8., 0.), foot_b=planted(-21., 0., 0.))
     k0 = ready(**lean)
     lean0 = {**lean, 'root_off': (0, -10, 0), 'torso_rot': (-6, 0, 0), 'pelvis_rot': (0, 0, 0)}
-    keys = [(0, ready(**lean0)), (3, k0), (8, ready(**{**lean, 'torso_rot': (-18, 0, 0)})),
-            (10, ready(**over)), (12, ready(**settle)), (16, READY)]
+    keys = [(0, ready(**lean0)), (3, k0), (6, ready(**{**lean, 'torso_rot': (-17, 0, 0)})),
+            (11, ready(**over)), (13, ready(**settle)), (16, READY)]
     P = key_poses(keys, t)
     u0 = {key: windmill_phase(READY['hand_' + key]) for key in SIDE}
     if t <= 9:
