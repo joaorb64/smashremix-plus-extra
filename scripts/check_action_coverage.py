@@ -55,6 +55,24 @@ optional_actions = [
     "ThrownFoxFStart",
 ]
 
+# Entry actions (facing right, facing left) are character-specific, so their
+# ids follow config.yaml's base_character (decomp nFT<Char>StatusAppearR/L,
+# Start variants for Captain and Ness).
+ENTRY_ACTIONS = {
+    "MARIO": (0xDD, 0xDE),
+    "FOX": (0xDF, 0xE0),
+    "DONKEY": (0xDC, 0xDD),
+    "SAMUS": (0xDC, 0xDD),
+    "LUIGI": (0xDD, 0xDE),
+    "LINK": (0xE0, 0xE1),
+    "YOSHI": (0xDC, 0xDD),
+    "CAPTAIN": (0xE0, 0xE1),
+    "KIRBY": (0xFA, 0xFB),
+    "PIKACHU": (0xDC, 0xDD),
+    "JIGGLYPUFF": (0xE4, 0xE5),
+    "NESS": (0xDD, 0xDE),
+}
+
 # Menu ("demo") actions, index = FTDemoStatus - 0x10000 (decomp ftdef.h).
 # 0x6-0x8 and 0xB-0xC only play in the opening movie (vanilla cast), so they
 # are not reported.
@@ -153,7 +171,10 @@ def get_shared_animation_reuse_map(actions, min_shared=2):
                                 except Exception:
                                     action_name = "Action.UNKNOWN"
 
-                            animation_to_actions[animation].add(action_name)
+                            # character-specific ids (entries, specials) mean
+                            # something else in every character
+                            if not action_name.startswith("Action.UNKNOWN"):
+                                animation_to_actions[animation].add(action_name)
 
     co_usage_count = defaultdict(lambda: defaultdict(int))
     for actions_set in animation_to_actions.values():
@@ -189,6 +210,9 @@ def parse_character_file(character_file, actions):
         r"\s*Character\.edit_menu_action_parameters\(\s*([^,]+),\s*([0-9A-Fa-fx]+),\s*([A-Za-z0-9_.]+|-1)"
     )
     value_to_name = {v: k for k, v in actions.items()}
+    entries = entry_actions(character_file)
+    value_to_name.update({v: k for k, v in entries.items()})
+    local_ids = local_action_ids(character_file)
     menu = {}
 
     with open(character_file, 'r') as file:
@@ -211,6 +235,9 @@ def parse_character_file(character_file, actions):
 
                 if raw_action.startswith("Action."):
                     action_key = raw_action[7:]
+                    if action_key not in actions and action_key in local_ids:
+                        val = local_ids[action_key]
+                        action_key = value_to_name.get(val, f"UNKNOWN_0x{val:X}")
                 else:
                     try:
                         if raw_action.startswith("0x"):
@@ -331,6 +358,28 @@ def group_missing(missing, reuse_map, min_shared=GROUP_MIN_SHARED):
     return sorted(sorted(g) for g in groups.values() if len(g) > 1)
 
 
+def entry_actions(character_file):
+    """{"EntryR": id, "EntryL": id} from the config.yaml next to the character
+    file, or {} when there is none."""
+    config = os.path.join(os.path.dirname(os.path.abspath(character_file)), "config.yaml")
+    if not os.path.isfile(config):
+        return {}
+    with open(config, encoding="utf-8") as f:
+        match = re.search(r"^\s*base_character:\s*(\w+)", f.read(), re.M)
+    ids = ENTRY_ACTIONS.get(match.group(1)) if match else None
+    return dict(zip(("EntryR", "EntryL"), ids)) if ids else {}
+
+
+def local_action_ids(character_file):
+    """{name: id} of the character-specific actions a file names itself, e.g.
+    constant Entry_R(0x0DD)."""
+    with open(character_file, 'r') as file:
+        text = "".join(strip_comment(line).rstrip("\n") + "\n" for line in file)
+    return {name: int(value, 16)
+            for name, value in re.findall(r"constant\s+(\w+)\((0x[0-9A-Fa-f]+)\)", text)
+            if int(value, 16) >= 0xDC}
+
+
 def menu_report(menu):
     """(missing, placeholders): reported menu actions with no entry, and the
     ones that just reuse the idle animation (a stand-in, not a real pose)."""
@@ -356,6 +405,15 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
 
     handled_actions, action_to_anim, character_vars, menu = parse_character_file(
         character_file, actions)
+
+    entries = entry_actions(character_file)
+    filtered_actions.update(entries)
+    action_ids = {**actions, **entries}
+
+    # Action.Entry shares its parameter struct with Idle (as 0x6 does), so
+    # covering Idle covers it.
+    if "Idle" in handled_actions:
+        filtered_actions.pop("Entry", None)
 
     # A remapped action plays the new action's animation, not its own entry.
     for action, anim in parse_action_remaps(character_file).items():
@@ -487,7 +545,7 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
             print(f"\n========== {title} ==========")
             for action in sorted(missing_set):
                 flag = " *" if suggestions_by_action[action] else ""
-                print(f"{action} (0x{actions[action]:02X}){flag}")
+                print(f"{action} (0x{action_ids[action]:02X}){flag}")
             if any(suggestions_by_action[a] for a in missing_set):
                 print("(* has a suggested reuse below)")
 
@@ -505,17 +563,17 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
         print("\n========== Covered With No Animation Of Its Own (-1) ==========")
         print("; these keep the base character's animation (a different skeleton)")
         for a in inherited:
-            print(f"{a} (0x{actions[a]:02X})")
+            print(f"{a} (0x{action_ids[a]:02X})")
 
     if disabled:
         print("\n========== Disabled Moves (animation 0, counted as covered) ==========")
         for a in disabled:
-            print(f"{a} (0x{actions[a]:02X})")
+            print(f"{a} (0x{action_ids[a]:02X})")
 
     if idle_placeholders:
         print("\n========== Idle Animation Placeholders ==========")
         for a in idle_placeholders:
-            print(f"{a} (0x{actions[a]:02X})")
+            print(f"{a} (0x{action_ids[a]:02X})")
 
     if menu_missing or menu_placeholders:
         print("\n========== Menu Actions ==========")
