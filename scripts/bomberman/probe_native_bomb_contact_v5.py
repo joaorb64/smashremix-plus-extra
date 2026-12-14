@@ -305,7 +305,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--scenario',choices=('contact','miss'),required=True)
+    p.add_argument('--scenario',choices=('contact','impact','miss'),required=True)
     a = p.parse_args()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
         raise ValueError('Existing sole lease and fresh diagnostic required')
@@ -592,7 +592,7 @@ def main():
             raise ValueError('A later initializer changed genuine Bomberman publication')
         report['phase']='native-neutral-bomb-factory'
         pos,vel=0x81005000,0x81005010
-        run(0x800FAF64,0 if a.scenario=='contact' else 1,pos)
+        run(0x800FAF64,0 if a.scenario in ('contact','impact') else 1,pos)
         for i in range(3):q.write(vel+i*4,0)
         report['phase']='native-nonDemo-Man-DK-construction'
         diagnostic_audio=[]
@@ -689,10 +689,11 @@ def main():
         resource=json.loads((a.capture/'inputs/source-manifest.json').read_bytes())['bomb']['owned_Hero_fireball']
         expected_dl=q.read(q.read(data+0x3C))+resource['native_Item_tree']['visible_child_DL']
         if q.read(dobj+0x50)!=expected_dl:raise ValueError('Native surviving child flight DL identity differs')
-        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or block(dobj+0x40,12)!=struct.pack('>3f',1,1,1):
-            raise ValueError('Native promoted visual child lost factory position or identity rotation/scale')
+        scales=struct.unpack('>3f',block(dobj+0x40,12))
+        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or any(not 1.45<=x<=1.75 for x in scales):
+            raise ValueError('Native promoted visual child lost factory position, rotation or fuse scale')
         report['native_root_promotion']=dict(before=ejection,after=dict(gobj=hex(item),root=hex(dobj),parent_sentinel=hex(q.read(dobj+0x14)),
-            DL=hex(q.read(dobj+0x50)),recovered_wrapper_free_head=hex(q.read(0x80046A30))),unchanged_native_ejection_executed=True,native_promoted_transform_matches_factory_inputs=True)
+            DL=hex(q.read(dobj+0x50)),scale=scales,recovered_wrapper_free_head=hex(q.read(0x80046A30))),unchanged_native_ejection_executed=True,native_promoted_transform_matches_factory_inputs=True)
         after_spawn=[];at=q.read(0x8018D094)
         while at:
             if at in after_spawn or len(after_spawn)>=16:raise ValueError('Post-spawn Item free chain cyclic/overlong')
@@ -703,6 +704,11 @@ def main():
             raise ValueError('Native factory did not register the actual Item main dispatcher')
         report['native_item']=dict(gobj=hex(item),ip=hex(ip),DObj=hex(dobj),parent=None,
             native_player0_map_spawn=[struct.unpack('>f',block(pos+i*4,4))[0] for i in range(3)],native_registered_processes=registered)
+        if a.scenario=='impact':
+            run(labels['Bomberman.BombermanBomb.arm_impact_'],item,limit=12000000)
+            if not q.read(ip+0x10C) or q.read(ip+0x138)!=0x42C00000:
+                raise ValueError('Native impact arming lacks the doubled contact hitbox')
+            report['native_item']['impact_armed_before_scheduler']=True
         report['phase']='native-natural-Item-gcRunAll-lifecycle'
         def free_nodes():
             out=[];at=q.read(0x8018D094)
@@ -777,7 +783,8 @@ def main():
                 if after_retire==8:break
         else:raise ValueError('Bounded genuine scheduler run did not complete natural retirement plus suffix')
         events=q.life['events'];counts={name:sum(row['entry']==name for row in events) for name in entry_map.values()}
-        if counts['Bom-fuse']!=180 or counts['Bom-blast']!=18 or counts['Item-destroy']!=1 or counts['Item-main']<198:
+        expected_fuse=counts['Bom-fuse'] if a.scenario=='impact' else 180
+        if not 0<expected_fuse<=180 or counts['Bom-fuse']!=expected_fuse or counts['Bom-blast']!=18 or counts['Item-destroy']!=1 or counts['Item-main']<expected_fuse+18:
             raise ValueError('Actual natural native scheduler fuse/blast/destroy counts differ')
         retirement=q.life['retirement']
         if int(retirement['caller'],16)!=min(update_destroy_sites) or retirement['phase']!=1 or retirement['fuse']!=0:
@@ -810,12 +817,12 @@ def main():
             if len(resets)!=1:
                 raise ValueError('SearchAll did not execute exactly one native HitLog reset')
         progress=c['own_progress']
-        if [row['before']['fuse'] for row in progress if row['callback']=='Bom-fuse']!=list(range(180,0,-1)):
-            raise ValueError('Native fuse callbacks did not progress180 to1')
+        if [row['before']['fuse'] for row in progress if row['callback']=='Bom-fuse']!=list(range(180,180-expected_fuse,-1)):
+            raise ValueError('Native fuse callbacks did not progress continuously from180')
         if [row['before']['fuse'] for row in progress if row['callback']=='Bom-blast']!=list(range(18,0,-1)):
             raise ValueError('Native blast callbacks did not progress18 to1')
-        progress_blast=[row['after'] for row in progress if row['after']['phase']==1 and row['after']['fuse']>0]
-        effective_phase_counts=[sum(row['DL']==q.read(q.read(data+0x3C))+part['display_list_offset'] for row in progress_blast) for part in resource['phases']]
+        progress_blast=[row['before'] for row in progress if row['before']['phase']==1 and row['before']['fuse']>0]
+        effective_phase_counts=[sum(int(row['DL'],16)==q.read(q.read(data+0x3C))+part['display_list_offset'] for row in progress_blast) for part in resource['phases']]
         if effective_phase_counts!=[3,5,5,3,1,1] or sum(bool(row['attack']) for row in progress_blast)!=3:
             raise ValueError('Actual progress callbacks changed visual/damaging phase durations')
         report['native_progress_phase_counts']=effective_phase_counts
@@ -826,21 +833,24 @@ def main():
         contributions=[merge for completed in c['completed_damage'] for merge in completed['merges']]
         positive_commits=[row for row in c['commits'] if row['after_percent']>row['before_percent']]
         candidate_by_id={row['id']:row for row in c['candidates']}
-        own_merges=[row for row in contributions if candidate_by_id[row['candidate_id']] in own_candidates]
-        other_merges=[row for row in contributions if row not in own_merges]
+        all_own_merges=[row for row in contributions if candidate_by_id[row['candidate_id']] in own_candidates]
+        ignored_impact=[row for row in all_own_merges if row['delta']==1] if a.scenario=='impact' else []
+        own_merges=[row for row in all_own_merges if row['delta']==12] if a.scenario=='impact' else all_own_merges
+        other_merges=[row for row in contributions if row not in all_own_merges]
         def eligible(event, hurt=False):
             fields=event['eligibility']
             return fields['hitstatus']==[1,1,1] and fields['timers']==[0,0,0] and fields['controller']=='00'*10 and (not hurt or fields['hurt_status']==1)
         chain=None
-        if a.scenario=='contact':
-            if len(own_merges)!=1 or other_merges or len(positive_commits)!=1 or len(own_stats)!=1:
-                raise ValueError('Native contact lacks a single isolated own damage contribution/commit')
+        if a.scenario in ('contact','impact'):
+            expected_stats=2 if a.scenario=='impact' else 1
+            if len(own_merges)!=1 or other_merges or len(positive_commits)!=1 or len(own_stats)!=expected_stats or (a.scenario=='impact' and len(ignored_impact)!=1):
+                raise ValueError('Native contact lacks one applied blast contribution/commit')
             merge=own_merges[0];candidate=candidate_by_id[merge['candidate_id']]
             geometry=[row for row in own_geometry if row['epoch']==candidate['epoch'] and row['item_search_id']==candidate['item_search_id'] and row['id']<candidate['id'] and row['attack_id']==candidate['attack_id'] and row['hurt']==candidate['hurt']]
             matches=[row for row in candidate['inserted_rows'] if row['attacker']==item and row['attack']==ip+0x10C and row['attack_id']==candidate['attack_id'] and row['hurt']==candidate['hurt']]
             if len(matches)!=1 or not geometry or not geometry[-1]['result'] or not eligible(candidate,True) or not eligible(geometry[-1],True):
                 raise ValueError('Own queue contribution lacks eligible true geometry and exact inserted HitLog')
-            stats=own_stats[0]
+            stats=next(row for row in own_stats if row['epoch']==candidate['epoch'] and matches[0] in row['rows'])
             if stats['epoch']!=candidate['epoch'] or matches[0] not in stats['rows']:
                 raise ValueError('Native Stats did not consume the exact own HitLog in its search epoch')
             consumed=[row for row in c['completed_damage'] if merge in row['merges']]
@@ -862,7 +872,7 @@ def main():
         report['native_damage_attribution']=dict(scenario=a.scenario,causal_chain=chain,own_candidate_attempts=len(own_candidates),
             own_geometry_calls=len(own_geometry),own_broadphase_calls=len(own_broad),completed_damage_versions=c['completed_damage'],
             positive_commits=len(positive_commits),unaccounted_queue_changes=0,knockback_source_accepted=False,
-            observed_MapSpawn_index=0 if a.scenario=='contact' else 1,miss_victim_MapSpawn_index=0,
+            observed_MapSpawn_index=0 if a.scenario in ('contact','impact') else 1,miss_victim_MapSpawn_index=0,
             no_fighter_position_or_hurt_or_vulnerability_write=True)
         report['phase']='complete-native-fighter-'+a.scenario+'-and-natural-Item-lifecycle'
         report.update(passed=True,native_aux_publication_writes=q.aux_writes,screen=0x16,native_FT_allocation_flags=2,

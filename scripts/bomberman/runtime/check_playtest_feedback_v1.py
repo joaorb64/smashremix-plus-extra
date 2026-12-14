@@ -96,7 +96,7 @@ class Feedback(B.BombermanRuntimeTests):
             self.assertEqual(c.read(ip+0x350),0)
             scales.append(c.float_at(node+0x40))
             trace.append(dict(tick=tick,remaining=c.read(ip+0x2C0),scale=scales[-1]))
-        self.assertAlmostEqual(min(scales),1.45,places=5);self.assertAlmostEqual(max(scales),1.75,places=5)
+        self.assertTrue(all(abs(scale-1.75)<1e-5 for scale in scales))
         self.assertEqual(len(sounds),5)
         c.run(self.label('main_','BombermanBomb'),a0=obj,limit=100000)
         self.assertEqual(len(sounds),6);self.assertEqual(c.float_at(node+0x40),1.25)
@@ -111,16 +111,25 @@ class Feedback(B.BombermanRuntimeTests):
         self.assertEqual(bytes(c.read(B.BOMB+i,1)for i in range(len(self.bomb))),before)
         self.__class__.pulse_trace=trace;self.__class__.blast_trace=blast
 
+    def test_feedback_airborne_fuse_pulse_is_preserved(self):
+        c=self.fixture();obj,ip,node=self.item(c,ground=False);self.effects(c);scales=[]
+        for _ in range(60):
+            c.run(self.label('main_','BombermanBomb'),a0=obj,limit=100000)
+            scales.append(c.float_at(node+0x40))
+        self.assertAlmostEqual(min(scales),1.45,places=5)
+        self.assertAlmostEqual(max(scales),1.75,places=5)
+
     def test_feedback_initial_and_state_descriptors_both_have_contact_callbacks(self):
         for scope,offset in [('item_info_array',0x1C),('states',8)]:
             address=self.label(scope,'BombermanBomb')
             self.assertEqual(self.rom.word(address+offset),self.label('explode_','BombermanBomb'))
             self.assertEqual(self.rom.word(address+offset+4),self.label('explode_','BombermanBomb'))
-        self.assertEqual(struct.unpack_from('>4h',self.bomb,0x6A),(105,-53,-53,53))
+        self.assertEqual(struct.unpack_from('>4h',self.bomb,0x6A),(210,-106,-106,106))
 
     def test_feedback_both_damage_paths_detonate_only_once(self):
         c=self.fixture();obj,ip,node=self.item(c);sounds=self.effects(c)
         c.run(self.label('arm_impact_','BombermanBomb'),a0=obj,limit=100000)
+        self.assertEqual(c.float_at(ip+0x138),96.)
         for _ in range(4):c.run(self.label('explode_','BombermanBomb'),a0=obj,limit=100000)
         self.assertEqual(c.read(ip+0x2C0),18);self.assertEqual(len(sounds),1)
         self.assertEqual(c.read(ip+0x110),12)
@@ -135,6 +144,7 @@ def main():
         'test_pool_failure_consumes_attempt_and_native_constructor_failure',
         'test_ground_drop_and_air_drop_vectors_have_no_forward_throw',
         'test_kick_only_own_grounded_matching_descriptor_preserves_fuse',
+        'test_kicked_bomb_fighter_contact_detonates_but_floor_landing_stays_timed',
         'test_down_entry_dry_scan_selects_intentional_kick_without_item_writes',
         'test_selected_kick_whiffs_if_bomb_gone_without_fallback_placement',
         'test_three_bomb_cap_is_per_current_owner_without_persistent_counter',

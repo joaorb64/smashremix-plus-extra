@@ -561,6 +561,7 @@ def main():
         if a.throw_direction:
             report['phase']='native-held-input-'+a.throw_direction+'-throw'
             event_start=len(events);before=dict(owner=state(owner),target=state(target))
+            run(0x800E7F68,og,limit=12000000)
             controller=0x80045228;saved=block(controller,10)
             stimulus=80*before['owner']['LR']*(1 if a.throw_direction=='forward'else -1)
             q.write(controller+8,stimulus&0xFF,1)
@@ -587,7 +588,7 @@ def main():
             if len(release)!=1 or release[0]['args']!=[tg,(-release[0]['owner_LR'] if expected_flag==1 else release[0]['owner_LR'])&0xFFFFFFFF,int(a.throw_direction=='backward'),1] or release[0]['flag2']!=expected_flag:
                 raise ValueError('Native throw release ABI/flag/selector differs')
             rel=release[0]
-            if rel['descriptor_words']!=[0x34,expected_damage,45,80 if expected_damage==7 else 85,0,35,0]:
+            if rel['descriptor_words']!=[0x34,expected_damage,45,105 if expected_damage==7 else 110,0,65 if expected_damage==7 else 70,0]:
                 raise ValueError('Native throw used another descriptor')
             if len(commits)!=1 or commits[0]['args'][:2]!=[tfp,expected_damage]or rel['id']not in commits[0]['ancestry']:
                 raise ValueError('Throw-specific native percent commit lacks causal release ancestry')
@@ -611,7 +612,14 @@ def main():
                 raise ValueError('Throw damage or final detachment differs')
             if any(f['owner']['status']in(0xA9,0xAA)or f['owner']['catch']or f['target']['captured_by']for f in throw_frames[-8:]):
                 raise ValueError('Finite throw did not exit/detach through suffix')
-            report['native_throw']=dict(passed=True,direction=a.throw_direction,stimulus=stimulus,before=before,events=thrown,frames=throw_frames,actual_percent_damage=expected_damage,source_clock=expected_clock,native_flag_field_offset='0x184',flag_value=expected_flag,direct_throw_stale=direct_stale,other_native_stale_calculations=[e for e in stale if e not in direct_stale],knockback_direction_magnitude_or_GPU_accepted=False)
+            origin=struct.unpack('>3f',bytes.fromhex(before['target']['position']))
+            displacements=[]
+            for frame in throw_frames:
+                point=struct.unpack('>3f',bytes.fromhex(frame['target']['position']))
+                displacements.append(sum((a-b)**2 for a,b in zip(point,origin))**.5)
+            travel=max(displacements)
+            if travel<150:raise ValueError('Native throw still lacks visible displacement')
+            report['native_throw']=dict(passed=True,direction=a.throw_direction,stimulus=stimulus,before=before,events=thrown,frames=throw_frames,actual_percent_damage=expected_damage,source_clock=expected_clock,native_flag_field_offset='0x184',flag_value=expected_flag,direct_throw_stale=direct_stale,other_native_stale_calculations=[e for e in stale if e not in direct_stale],native_suffix_max_displacement=travel,measured_native_displacement=True,knockback_direction_or_GPU_accepted=False)
         if any(block(at,16)!=guard for at in guard_addresses):raise ValueError('Native File guard changed')
         report['native_capture_hold']=dict(passed=True,events=events,link_writes=q.capture['writes'],frames=frames,paired_hold_updates=held,A8_retains_Pull_pose_and_no_new_File=True,no_host_capture_links_or_position_or_status_fields=True,throw_detachment_controller_GPU_or_full_attachment_matrix_accepted=False)
         report.update(passed=True,constructor_executed=True,phase='complete-native-two-Man-catch-Pull-A8-hold')

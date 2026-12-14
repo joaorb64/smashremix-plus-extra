@@ -17,6 +17,9 @@ def main():
     selection.add_argument('--output',type=Path)
     args,_=selection.parse_known_args()
     source=args.source_package.resolve()
+    if (source/'finishing_source/profile.json').exists():
+        from scripts.bomberman import export_owned_finishing80_v1 as owned80
+        return owned80.dispatch(source)
     if (source/'run_followthrough_source/profile.json').exists():
         from scripts.bomberman import export_owned_run69_v1 as owned69
         return owned69.dispatch(source)

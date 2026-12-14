@@ -180,9 +180,11 @@ class BombermanNativeBodyMaterials(unittest.TestCase):
                     self.assertIsNotNone(part['dl'])
                     mobjs = MF.pointer_run(self.f.char_int, part['mobjsubs']) if part['mobjsubs'] is not None else []
                     geometry, _ = MF.decode_model(self.f, joints, {2: mobjs}, [(2, part['dl'])])
-                    # Jet props are deliberately authored untextured colors.
-                    # Every source-textured torso triangle still needs Buckle.
-                    source = [t for t in geometry.tris if geometry.materials[t.material]['tex_on']]
+                    # Original Jet pods add their own textured surfaces. Keep
+                    # the torso's exact Buckle-material triangles distinct.
+                    buckle_materials = {key for key, m in geometry.materials.items()
+                        if m['tex_on'] and m['img'] is not None and m['size'] == (16, 19)}
+                    source = [t for t in geometry.tris if t.material in buckle_materials]
                     self.assertEqual(len(source), sum(self.expected[2].values()))
                     texture_names = Counter(self.material_image(t.material, geometry.materials[t.material]) for t in source)
                     self.assertEqual(texture_names, self.expected[2])

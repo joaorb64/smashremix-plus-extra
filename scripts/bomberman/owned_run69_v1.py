@@ -18,6 +18,15 @@ SLOTS=(*OLD12,'RUN')
 PUBLIC_QUALIFICATION_SHA='ba9370d9c37497eeca5768e1340e2e103fa00afdad77c24658015ea0006266ad'
 PUBLIC_PROFILE_SHA='2d4bca3aee03e2ea5b579debef3bb9be48854c55e4e709619d83a1dccb10876d'
 PUBLIC_MANIFEST_SHA='08f969b8d8d7ef236ffd3b5383d665f3790ee967a76bd3b63d56f6d1933d9a28'
+# The same owned scene and motion set are used by R6 and the larger-bomb package.
+# Each row binds the payload inventory to its matching profile and manifest.
+PACKAGE_REVISIONS = {
+    PAYLOAD_MAP_SHA: (PUBLIC_PROFILE_SHA, PUBLIC_MANIFEST_SHA),
+    '3a015b873785211c67a2d2d130dd5887f13b43170e3b946c85e1faa8c6df1260': (
+        '26707f4e024c8c9bc989f61a1cc8bf305d3e859cbe87705e5adacb7e3b717fa1',
+        '172184b94931b80e4b85603c9e58ca55150eee4bc98f717da4f5355ef44d9ead',
+    ),
+}
 def need(x,m):
     if not x:raise ValueError(m)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -41,7 +50,7 @@ def source_payload(source):
     p=json.loads(f[PROFILE]);need(p['schema']==SCHEMA and p['actual_source_Actions']==69 and p['original_source_Actions']==68 and p['new_Action']==ACTION,'Explicit owned69 role required; feedback68/private69 projection forbidden')
     if BACKUP in f:need(sha(f[BACKUP])==p['optional_backup_SHA256'],'Named optional original backup must remain exact if present')
     actual={n:sha(b)for n,b in f.items()if n not in(PROFILE,'source-manifest.json',BACKUP)}
-    need(len(actual)==283 and sha(canonical(actual))==PAYLOAD_MAP_SHA and actual==p['required283_payload_SHA256'],'Entire exact source/native payload identity differs')
+    need(len(actual)==283 and sha(canonical(actual)) in PACKAGE_REVISIONS and actual==p['required283_payload_SHA256'],'Entire exact source/native payload identity differs')
     need(sha(f[SCENE])==p['active_scene_sha256']==SCENE_SHA and p['active_scene']==SCENE and sha(f['animations/RUN.bin'])==RUN_SHA,'Actual qualified source69 scene/RUN differs')
     need(sum(n.startswith('animations/')and n.endswith('.bin')for n in f)==199,'Complete199 motion set required')
     need(len(p['complete69_Action_record_SHA256'])==69 and p['complete69_Action_record_SHA256'][ACTION]==p['new_Action_record_SHA256'],'Complete69 record identity required')
@@ -55,5 +64,7 @@ def source_payload(source):
 def guard(source):
     need(all(type(x)is str and len(x)==64 for x in(PUBLIC_QUALIFICATION_SHA,PUBLIC_PROFILE_SHA,PUBLIC_MANIFEST_SHA)),'Owned69 public route disabled pending actual combined source/media/native/default qualification')
     checked=source_payload(source)
-    need(sha(checked['files'][PROFILE])==PUBLIC_PROFILE_SHA and sha(checked['files']['source-manifest.json'])==PUBLIC_MANIFEST_SHA,'Only exact accepted public69 marker bytes may export')
+    revision = sha(canonical(checked['profile']['required283_payload_SHA256']))
+    identity = sha(checked['files'][PROFILE]), sha(checked['files']['source-manifest.json'])
+    need(identity == PACKAGE_REVISIONS[revision], 'Profile and manifest must match the exact owned69 package revision')
     return checked

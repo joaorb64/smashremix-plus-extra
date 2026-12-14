@@ -445,10 +445,11 @@ def main():
         resource=json.loads((a.capture/'inputs/source-manifest.json').read_bytes())['bomb']['owned_Hero_fireball']
         expected_dl=q.read(q.read(data+0x3C))+resource['native_Item_tree']['visible_child_DL']
         if q.read(dobj+0x50)!=expected_dl:raise ValueError('Native surviving child flight DL identity differs')
-        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or block(dobj+0x40,12)!=struct.pack('>3f',1,1,1):
-            raise ValueError('Native promoted visual child lost factory position or identity rotation/scale')
+        scales=struct.unpack('>3f',block(dobj+0x40,12))
+        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or any(not 1.45<=x<=1.75 for x in scales):
+            raise ValueError('Native promoted visual child lost factory position, rotation or fuse scale')
         report['native_root_promotion']=dict(before=ejection,after=dict(gobj=hex(item),root=hex(dobj),parent_sentinel=hex(q.read(dobj+0x14)),
-            DL=hex(q.read(dobj+0x50)),recovered_wrapper_free_head=hex(q.read(0x80046A30))),unchanged_native_ejection_executed=True,native_promoted_transform_matches_factory_inputs=True)
+            DL=hex(q.read(dobj+0x50)),scale=scales,recovered_wrapper_free_head=hex(q.read(0x80046A30))),unchanged_native_ejection_executed=True,native_promoted_transform_matches_factory_inputs=True)
         after_spawn=[];at=q.read(0x8018D094)
         while at:
             if at in after_spawn or len(after_spawn)>=16:raise ValueError('Post-spawn Item free chain cyclic/overlong')

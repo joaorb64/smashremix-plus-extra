@@ -1031,7 +1031,14 @@ scope Command {
 			mul.s   f10, f4, f10            // apply poison multiplier
 
 			_end:
+			beqz    v1, _null_translation
+			nop
 			lwc1    f4, 0x0024(v1)          // original line 2
+			b       _restore
+			nop
+			_null_translation:
+			mtc1    r0, f4
+			_restore:
             lw      t0, 0x0014(sp)          // ~
             lw      t1, 0x0018(sp)          // load t0, t1
             addiu   sp, sp, 0x0020          // deallocate stack space

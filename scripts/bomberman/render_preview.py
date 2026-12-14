@@ -212,7 +212,10 @@ class AnimatedModel:
     def geometry(self, pose, face, parts):
         world, _scale = pose
         out = []
-        normal_matrices = np.linalg.inv(world[:, :3, :3]).transpose(0, 2, 1)
+        try:
+            normal_matrices = np.linalg.inv(world[:, :3, :3]).transpose(0, 2, 1)
+        except np.linalg.LinAlgError:
+            normal_matrices = np.linalg.pinv(world[:, :3, :3]).transpose(0, 2, 1)
         for pr in self.primitives:
             chosen = parts.get(pr.draw_joint)
             if pr.variant is None:
@@ -288,17 +291,26 @@ class AttachedSprites:
 
 
 def clip_data(package, fighter, selected):
-    source = json.loads((package / 'animation_sources.json').read_text())['owned']
+    inventory = json.loads((package / 'animation_sources.json').read_text())
+    source = dict(inventory['owned'])
+    if not selected:
+        source.update(inventory['compatibility'])
+    manifest = json.loads((package / 'source-manifest.json').read_text())['files']
     clips = {}
     for slot, meta in source.items():
         if selected and slot not in selected:
             continue
         path = package / 'animations' / f'{slot}.bin'
+        if not path.exists() and not selected:
+            continue
+        meta = dict(meta)
+        meta.setdefault('sha256', manifest[f'animations/{slot}.bin'])
         if digest(path) != meta['sha256']:
             raise ValueError(f'{slot}: native animation bytes differ from source manifest')
         decoded = FT.load(fighter, path.read_bytes(), flags=meta['flags'])
         if decoded.get('note') or decoded['frames'] != meta['frames']:
             raise ValueError(f'{slot}: native figatree frame/joint mismatch: {decoded.get("note")}, {decoded["frames"]}')
+        meta.setdefault('loop', decoded['loop'])
         clips[slot] = (meta, poses(fighter, decoded))
     if selected and set(clips) != set(selected):
         raise ValueError(f'Unknown owned clips: {set(selected) - set(clips)}')
@@ -431,6 +443,7 @@ def run(args):
                 labeled.paste(image, (0, 30))
                 draw = ImageDraw.Draw(labeled)
                 draw.text((4, 2), f'CPU {slot} {view} {frame:03d}/{len(poses_) - 1:03d}', fill='white')
+                draw.text((args.size-28, 2), f'{frame:03d}', fill='white')
                 draw.text((4, 15), f'face {face}  parts {parts or "base"}', fill=(180, 200, 200))
                 labeled.save(frame_dir / f'{frame:04d}.png')
                 images.append(labeled)
@@ -471,7 +484,7 @@ def main():
     ap.add_argument('--model-export', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--size', type=int, default=240)
-    ap.add_argument('--fps', type=int, default=30, choices=range(1, 51))
+    ap.add_argument('--fps', type=int, default=30, choices=range(1, 61))
     ap.add_argument('--costume', type=int, default=0)
     ap.add_argument('--clips', nargs='+', help='Optional bounded diagnostic subset; omit for all owned motions')
     ap.add_argument('--audit-only', action='store_true', help='Decode and verify all poses/bounds without rasterization')

@@ -10,13 +10,13 @@
       "sha256": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906"
     },
     "BRAKE": {
-      "action": "BOMBERMAN_BRAKE",
+      "action": "BOMBERMAN_FINISH_BRAKE",
       "frames": 17,
       "ticks": 16,
       "loop": false,
       "flags": 1,
-      "bytes": 364,
-      "sha256": "6329ec9e019b66e7db5b4ff9d47106ffe001d190847b7e776350bd9e28d4863e"
+      "bytes": 844,
+      "sha256": "2bba1925a9de7d6b537b4cafdf88196dbd333d30ab562102a9d0ff7c3c5d7f23"
     },
     "CROUCH": {
       "action": "BOMBERMAN_CROUCH",
@@ -55,22 +55,22 @@
       "sha256": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61"
     },
     "DASH": {
-      "action": "BOMBERMAN_DASH",
+      "action": "BOMBERMAN_FINISH_DASH",
       "frames": 17,
       "ticks": 16,
       "loop": false,
       "flags": 1,
-      "bytes": 760,
-      "sha256": "d18ff5b89b9581f3b76dcf3c111c7df2c2755841eada224520ad86f72c95a2ea"
+      "bytes": 880,
+      "sha256": "5177e63b52d8f6e1663152d755572fbebcb65272e81bf8a9bbbfbddc645849c5"
     },
     "DASH_ATTACK": {
       "action": "BOMBERMAN_DASH_ATTACK",
       "frames": 33,
       "ticks": 32,
       "loop": false,
-      "flags": 1,
-      "bytes": 728,
-      "sha256": "2d1b0088680ed2b62e8654d69538eb39d012ac7311a9339e6b75cf23eadaeb08"
+      "flags": 1073741825,
+      "bytes": 732,
+      "sha256": "25b8079a0c2a0f5ce34d7d7cd64d899a3caa4a11616b2e7ca0b3fd5dae50e477"
     },
     "DIZZY": {
       "action": "BOMBERMAN_DIZZY",
@@ -136,13 +136,13 @@
       "sha256": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955"
     },
     "FALL": {
-      "action": "BOMBERMAN_FEEDBACK_FALL",
+      "action": "BOMBERMAN_FINISH_FALL",
       "frames": 31,
       "ticks": 30,
       "loop": true,
       "flags": 1,
-      "bytes": 320,
-      "sha256": "257d553ca4e32f441c78630758b69be51961bdda1c579909dde9d71c236d9e16"
+      "bytes": 608,
+      "sha256": "26c0e13936e28da454956551ebf0fe815edbcc9317acf5dfd8e5646945fe1b98"
     },
     "FALL_SPECIAL": {
       "action": "BOMBERMAN_FALL_SPECIAL",
@@ -217,13 +217,13 @@
       "sha256": "db69e6127f0a6c7301873c9883425199e062d84f10d670ef2b55486f85e6d816"
     },
     "IDLE": {
-      "action": "BOMBERMAN_IDLE",
+      "action": "BOMBERMAN_FINISH_IDLE",
       "frames": 121,
       "ticks": 120,
       "loop": true,
       "flags": 1,
-      "bytes": 232,
-      "sha256": "bab9ea8e1214a180742723e3a629686125b9700bc250dd76d0f25a74f98e5ff8"
+      "bytes": 568,
+      "sha256": "46d713404f715f35ae36d51deccf23c37c0f1dc30e66409058dc56e05a30f856"
     },
     "JAB1": {
       "action": "BOMBERMAN_FEEDBACK_JAB1",
@@ -253,31 +253,31 @@
       "sha256": "acd7c86fb2878b0c3436f1b1d95328cacc949dbed51aead503423929ddc6f4b5"
     },
     "JUMP": {
-      "action": "BOMBERMAN_FEEDBACK_JUMP",
+      "action": "BOMBERMAN_FINISH_JUMP",
       "frames": 29,
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 1972,
-      "sha256": "5bf8104cf9440aa38bd51480dc9a1e545f9ff9c64da1d0ca0e0d3979bde2bf21"
+      "bytes": 2252,
+      "sha256": "9a4ea47c09170e51f63bf583474ca2eb859eba65707f3fbb7c433d9006ce7496"
     },
     "JUMP_AERIAL": {
-      "action": "BOMBERMAN_FEEDBACK_JUMP_AERIAL",
+      "action": "BOMBERMAN_FINISH_JUMP_AERIAL",
       "frames": 25,
       "ticks": 24,
       "loop": false,
       "flags": 1,
-      "bytes": 1712,
-      "sha256": "897961513b1be02db2bd2a30151dc36bc0d24f86326a136c41d890368d211d47"
+      "bytes": 1988,
+      "sha256": "392037c281b0ad3b6148b54623313609fdc98af883b44ccde4e5ae30ce90ac62"
     },
     "JUMP_SQUAT": {
-      "action": "BOMBERMAN_FEEDBACK_JUMP_SQUAT",
+      "action": "BOMBERMAN_FINISH_JUMP_SQUAT",
       "frames": 5,
       "ticks": 4,
       "loop": false,
       "flags": 1,
-      "bytes": 576,
-      "sha256": "7853ae27906fd6c015eefe59dd50cdbfe572210a3f72b1612ab6df07cf798b89"
+      "bytes": 648,
+      "sha256": "ebf68ec86bb98847a7f0ea10e945777eb3e2e573c02f9b3f7e070b3e4c040f90"
     },
     "KICK_GROUND": {
       "action": "BOMBERMAN_KICK_GROUND",
@@ -289,13 +289,13 @@
       "sha256": "7da894ce07239abe7fae83f29cce12cc6e4c93c8305a4a790279d321e456901c"
     },
     "LAND": {
-      "action": "BOMBERMAN_FEEDBACK_LAND",
+      "action": "BOMBERMAN_FINISH_LAND",
       "frames": 13,
       "ticks": 12,
       "loop": false,
       "flags": 1,
-      "bytes": 1164,
-      "sha256": "fd2c9a734fcc01b5ce39b476485676d108792bec723c777ff9f636459f07649c"
+      "bytes": 1440,
+      "sha256": "711b38bafc0e075baf4bf9d79c98588bb4106061369f55200cc16d398d7be123"
     },
     "LAND_SPECIAL": {
       "action": "BOMBERMAN_LAND_SPECIAL",
@@ -343,22 +343,22 @@
       "sha256": "9438f28cac1bce738ebcb3c7af7a65e462c8f0f351609c4f87122a8075613ea8"
     },
     "RUN": {
-      "action": "BOMBERMAN_RUN_FOLLOW_V7",
+      "action": "BOMBERMAN_FINISH_RUN",
       "frames": 33,
       "ticks": 32,
       "loop": true,
       "flags": 1,
-      "bytes": 1900,
-      "sha256": "cc15fba803145e4d622432f88d7949bf86a23d5f46aa5f6b576622857eb861b4"
+      "bytes": 2032,
+      "sha256": "2be9f6bf006d73302da35673fc33a01307b1162ec5b3b869c0d24aa32bc2a468"
     },
     "RUN_TURN": {
-      "action": "BOMBERMAN_RUN_TURN",
+      "action": "BOMBERMAN_FINISH_RUN_TURN",
       "frames": 19,
       "ticks": 18,
       "loop": false,
       "flags": 1,
-      "bytes": 384,
-      "sha256": "cb0067f45eb85fb5ef4c34372b851c68a9cc848784590b92ac9af1c75e2a34a2"
+      "bytes": 804,
+      "sha256": "025c17ddcebfac4d7a08145b23018c52824834a1ffde65bae4670a3bdecee054"
     },
     "TAUNT": {
       "action": "BOMBERMAN_TAUNT",
@@ -406,13 +406,13 @@
       "sha256": "b42f50d592ac9a3a1a9b43669d5e2e1cf4953202f3dbb2e5b9fa6d1475f20826"
     },
     "TURN": {
-      "action": "BOMBERMAN_TURN",
+      "action": "BOMBERMAN_FINISH_TURN",
       "frames": 13,
       "ticks": 12,
       "loop": false,
       "flags": 1,
-      "bytes": 348,
-      "sha256": "ee6cfd1277bc4770f67fe089e2445f38b94eaba2b43c6397a70b8090b50fa70e"
+      "bytes": 796,
+      "sha256": "b239573c1a89404f230634841e09a205c47768d449b17516048bcc8808d82d83"
     },
     "UAIR": {
       "action": "BOMBERMAN_UAIR",

@@ -488,6 +488,11 @@ scope BombermanBomb {
         li t3, fuse_scales
         addu t3, t3, t4
         lw t3, 0(t3)
+        lw t4, 0x108(t0)
+        bnez t4, _commit_scale
+        nop
+        lui t3, 0x3FE0 // grounded body meets the -106 map bound
+        _commit_scale:
         sw t3, 0x40(t2)
         sw t3, 0x44(t2)
         sw t3, 0x48(t2)
@@ -518,7 +523,7 @@ scope BombermanBomb {
         sw t1, 0x114(t0)
         sw t1, 0x118(t0)
         sw r0, 0x11C(t0)
-        lui t1, 0x4240 // radius48: the enlarged visible bomb body
+        lui t1, 0x42C0 // radius96: twice R6's visible bomb body
         sw t1, 0x138(t0)
         lli t1, 45
         sw t1, 0x13C(t0)
@@ -613,7 +618,7 @@ scope BombermanBomb {
         lwc1 f8, 0x24(sp)
         sub.s f6, f6, f8
         abs.s f6, f6
-        lui t2, 0x4282 // within65 vertical
+        lui t2, 0x4302 // within130 vertical for the doubled grounded body
         mtc1 t2, f10
         c.le.s f6, f10
         nop
@@ -638,6 +643,10 @@ scope BombermanBomb {
         mul.s f4, f4, f6
         swc1 f4, 0x2C(t0)
         sw t1, 0x24(t0)
+        jal arm_impact_
+        or a0, s3, r0
+        lw t0, 0x84(s3)
+        sw r0, 0x358(t0) // kicked bombs keep timed terrain behavior
         _kick_success:
         lli t1, 1
         sw t1, 0x4C(sp)
@@ -679,7 +688,7 @@ scope BombermanBomb {
         b _spawn
         nop
         _drop:
-        lui t1, 0x428C //70 high: native bottom bound -53 starts above the floor
+        lui t1, 0x430C //140 high: native bottom bound -106 starts above the floor
         mtc1 t1, f6
         lwc1 f8, 0x24(sp)
         add.s f8, f8, f6

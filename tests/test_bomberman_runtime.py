@@ -204,7 +204,7 @@ class BombermanRuntimeTests(unittest.TestCase):
             if x.read(desc+44)==1:
                 raw=bytes(self.table[self.bomb_id].extract('data'))
                 self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                    'e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21')
+                    '1437b8a149460d208335515e09e53315cacfa0fb0abd28cd22a70813e4d4c61c')
                 self.assertEqual(x.read(desc+4),0,'Native disposable parent has no display list')
                 self.assertEqual(x.read(desc+88),0x12)
                 desc+=44 # Explicit GC boundary supplies the promoted child.
@@ -322,11 +322,11 @@ class BombermanRuntimeTests(unittest.TestCase):
             c=self.fixture(action,air=action==0xE4,facing=-1);made=self.constructor(c)
             c.r[5]=1;c.run(self.label('release_','BombermanBomb'),a0=O)
             self.assertEqual(made[0]['vel'],(0.,-8.,0.))
-            self.assertEqual(made[0]['pos'],(-85.,40.,0.))
+            self.assertEqual(made[0]['pos'],(-85.,110.,0.))
             self.assertEqual(c.read(IT+0x2C0),180)
         c=self.fixture(facing=-1);made=self.constructor(c);c.r[5]=0
         c.run(self.label('release_','BombermanBomb'),a0=O)
-        self.assertEqual(made[0]['vel'],(-43.,24.,0.))
+        self.assertEqual(made[0]['vel'],(-26.,44.,0.))
 
     def test_kick_only_own_grounded_matching_descriptor_preserves_fuse(self):
         for failure in (None,'foreign_owner','creator_stamp','kind','descriptor','air_bomb','air_actor','behind','height','range','blast'):
@@ -342,11 +342,31 @@ class BombermanRuntimeTests(unittest.TestCase):
             c.run(self.label('release_','BombermanBomb'),a0=O)
             if failure is None:
                 self.assertEqual(made,[]);self.assertEqual(c.float_at(it+0x2C),44.);self.assertEqual(c.read(it+0x2C0),73)
+                self.assertEqual(c.read(it+0x358),0)
+                self.assertNotEqual(c.read(it+0x10C),0)
+                self.assertEqual(c.float_at(it+0x138),96.)
             else:
                 self.assertEqual(made,[],failure)
                 self.assertEqual(c.r[2],0,failure)
             if failure=='descriptor':
                 self.assertNotIn(it+8,c.reads,'Invalid descriptor must fail before owner read')
+
+    def test_kicked_bomb_fighter_contact_detonates_but_floor_landing_stays_timed(self):
+        for facing in (-1,1):
+            c=self.fixture(0xE5,facing=facing);obj,it,node=self.item(c,x=90*facing,timer=73);self.effects(c)
+            c.write(0x80046700,obj);c.r[5]=3;c.run(self.label('release_','BombermanBomb'),a0=O)
+            self.assertEqual(c.float_at(it+0x2C),44.*facing)
+            c.write(it+0x380,self.label('explode_','BombermanBomb'))
+            c.run(c.read(it+0x380),a0=obj)
+            self.assertEqual(c.read(it+0x350),1);self.assertEqual(c.read(it+0x2C0),18)
+            self.assertEqual(c.read(it+0x110),12);self.assertEqual(c.float_at(it+0x138),275.)
+        c=self.fixture(0xE5);obj,it,node=self.item(c,timer=73)
+        c.write(0x80046700,obj);c.r[5]=3;c.run(self.label('release_','BombermanBomb'),a0=O)
+        c.write(it+0x108,1)
+        c.traps[0x801737B8]=lambda x:x.write(it+0x8E,0x800,2)
+        c.run(self.label('map_','BombermanBomb'),a0=obj)
+        self.assertEqual(c.read(it+0x350),0);self.assertEqual(c.read(it+0x2C0),73)
+        self.assertEqual(c.read(it+0x108),0)
 
     def test_down_entry_dry_scan_selects_intentional_kick_without_item_writes(self):
         for nearby in (False,True):
@@ -391,7 +411,7 @@ class BombermanRuntimeTests(unittest.TestCase):
         c.run(self.label('main_','BombermanBomb'),a0=obj)
         self.assertEqual(c.read(it+0x350),1);self.assertEqual(c.read(it+8),0)
         self.assertEqual(c.read(it+0x378),self.label('blast_main_','BombermanBomb'))
-        self.assertEqual(c.read(it+0x110),12);self.assertEqual(c.float_at(it+0x138),220.)
+        self.assertEqual(c.read(it+0x110),12);self.assertEqual(c.float_at(it+0x138),275.)
         self.assertEqual(c.read(it+0x158,1),2);self.assertEqual(c.read(it+0x154,1),1)
         self.assertEqual([x[0] for x in fx],['particle','sound'])
         for _ in range(3):c.run(self.label('explode_','BombermanBomb'),a0=obj)

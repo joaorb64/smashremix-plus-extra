@@ -430,12 +430,13 @@ def main():
         if not query['returned'] or query['result']!=1 or query['before']!=query['after'] or query['writes_start']!=query['writes_end']:raise ValueError('Conditional query was not an accepted read-only target scan')
         writes=q.kick['writes'][kick['writes_start']:kick['writes_end']]
         if not kick['returned'] or kick['result']!=1 or kick['fuse_after']!=kick['fuse_before'] or kick['item_updates_before']!=kick['item_updates_after']:raise ValueError('Kick return is not immediate or changes fuse')
-        if {(row['address'],row['size'])for row in writes}!={(ip+0x24,4),(ip+0x2C,4)} or len(writes)!=2:raise ValueError('Immediate kick changed fields beyond velocity/facing')
+        if any(not ip<=row['address']<ip+0x39C for row in writes):raise ValueError('Immediate kick changed GObj/DObj or foreign memory')
         if kick['before'][0]!=kick['after'][0] or kick['before'][2]!=kick['after'][2]:raise ValueError('Immediate kick changed selected GObj/DObj bytes')
         before_IT=bytes.fromhex(kick['before'][1]);after_IT=bytes.fromhex(kick['after'][1])
-        allowed=set(range(0x24,0x28))|set(range(0x2C,0x30))
-        if any(a!=b for i,(a,b) in enumerate(zip(before_IT,after_IT))if i not in allowed):raise ValueError('Immediate kick changed other Item bytes')
+        allowed=set(range(0x24,0x28))|set(range(0x2C,0x30))|set(range(0x10C,0x248))
+        if any(a!=b for i,(a,b) in enumerate(zip(before_IT,after_IT))if i not in allowed):raise ValueError('Immediate kick changed fields beyond velocity/facing/contact arming')
         if kick['velocity_after'][:8]!=struct.pack('>f',44*kick['LR']).hex() or kick['LR_after']!=(kick['LR']&0xFFFFFFFF):raise ValueError('Immediate kick vector/facing differs')
+        if not q.read(ip+0x10C) or q.read(ip+0x138)!=0x42C00000 or q.read(ip+0x358):raise ValueError('Immediate kick lacks fighter-only contact arming')
         trace=event['trace'];ones=[row for row in trace if row['kind']=='flag-store' and row['value']==1 and row['status']==0xE5]
         if len(ones)!=1 or int(ones[0]['clock_word'],16)!=0x41100000 or ones[0]['sequence']>=kick['sequence']:raise ValueError('Kick lacks one native flagVALUE1 atsourceCLOCK9')
         clears=[row for row in trace if row['kind']=='flag-store' and row['value']==0 and int(row['PC'],16)==consumer_store and ones[0]['sequence']<row['sequence']<kick['sequence']]
