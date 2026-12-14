@@ -15,8 +15,12 @@ unused_actions = [
     0x4, 0x6, 0xE, 0xC6, 0xC8
 ]
 
-# Values passed as the animation argument that mean "no override" rather than
-# a real animation asset. Two actions both left at one of these don't tell us
+# Animation 0 (unlike -1, which keeps the parent's) writes a null animation:
+# the character does not have the move, e.g. no angled tilts.
+DISABLED_ANIMATION = "0"
+
+# Values passed as the animation argument that are not a real animation asset
+# (-1 = keep the parent's, 0 = no move). Two actions both left at one of these don't tell us
 # anything about whether their *animations* are interchangeable, so they must
 # be excluded when building the reuse map below or they'd cluster every
 # unrelated action in the game together.
@@ -175,11 +179,11 @@ def parse_character_file(character_file, actions):
     action_to_anim = {}
     character_vars = []
     # The animation argument counts as "handled" whether it's a real asset
-    # (File.X), or one of the "no override" sentinels (0 / -1) - a character
-    # can legitimately configure an action's moveset/hitbox data without
-    # giving it its own animation.
+    # (File.X), -1 (a character can legitimately configure an action's
+    # moveset/hitbox data without giving it its own animation) or 0 (the move
+    # is deliberately removed).
     pattern = re.compile(
-        r"\s*Character\.edit_action_parameters\(\s*([^,]+),\s*([A-Za-z0-9_.]+),\s*(File\.[A-Z0-9_]+|0|-1)\b"
+        r"\s*Character\.edit_action_parameters\(\s*([^,]+),\s*([A-Za-z0-9_.]+),\s*(File\.[A-Z0-9_]+|0x0+|0|-1)\b"
     )
     menu_pattern = re.compile(
         r"\s*Character\.edit_menu_action_parameters\(\s*([^,]+),\s*([0-9A-Fa-fx]+),\s*([A-Za-z0-9_.]+|-1)"
@@ -200,6 +204,8 @@ def parse_character_file(character_file, actions):
             if match:
                 raw_character, raw_action, anim_full = match.groups()
                 character_var = raw_character.strip()
+                if anim_full.startswith("0x"):
+                    anim_full = DISABLED_ANIMATION
                 if character_var not in character_vars:
                     character_vars.append(character_var)
 
@@ -367,6 +373,14 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
 
     character_var = character_vars[0] if character_vars else "character"
 
+    # LandingAirX is only the fallback for an aerial whose LandingAir<direction>
+    # entry has no animation (ftCommonAttackAirProcMap). With all five set it
+    # never plays. -1 / no line count as not set: the parent's may be empty.
+    if "LandingAirX" not in handled_actions and all(
+            action_to_anim.get(f"Action.LandingAir{d}") not in (None, *SENTINEL_ANIMATIONS)
+            for d in "NFBUD"):
+        filtered_actions.pop("LandingAirX", None)
+
     required_missing = set()
     optional_missing = set()
 
@@ -377,10 +391,12 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
             else:
                 required_missing.add(action)
 
-    # Covered, but with no animation of its own: -1 / 0 keep the base
+    # Covered, but with no animation of its own: -1 keeps the base
     # character's animation, which plays on a different skeleton.
     inherited = sorted(a for a in handled_actions
-                       if a in filtered_actions and action_to_anim.get(f"Action.{a}") in SENTINEL_ANIMATIONS)
+                       if a in filtered_actions and action_to_anim.get(f"Action.{a}") == "-1")
+    disabled = sorted(a for a in handled_actions
+                      if a in filtered_actions and action_to_anim.get(f"Action.{a}") == DISABLED_ANIMATION)
     # Covered with the idle animation where other characters don't do that.
     idle_anim = action_to_anim.get("Action.Idle")
     idle_ok = {o for o, _ in reuse_map.get("Action.Idle", [])}
@@ -444,7 +460,9 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
         if rest:
             print(f"  missing: {', '.join(sorted(rest))}")
         if inherited:
-            print(f"  inherited (-1/0): {', '.join(inherited)}")
+            print(f"  inherited (-1): {', '.join(inherited)}")
+        if disabled:
+            print(f"  disabled (0): {', '.join(disabled)}")
         if idle_placeholders:
             print(f"  idle placeholder: {', '.join(idle_placeholders)}")
         if menu_missing or menu_placeholders:
@@ -484,9 +502,14 @@ def analyze_coverage(actions_file, character_file, min_shared=2, max_suggestions
             print(", ".join(g))
 
     if inherited:
-        print("\n========== Covered With No Animation Of Its Own (-1 / 0) ==========")
+        print("\n========== Covered With No Animation Of Its Own (-1) ==========")
         print("; these keep the base character's animation (a different skeleton)")
         for a in inherited:
+            print(f"{a} (0x{actions[a]:02X})")
+
+    if disabled:
+        print("\n========== Disabled Moves (animation 0, counted as covered) ==========")
+        for a in disabled:
             print(f"{a} (0x{actions[a]:02X})")
 
     if idle_placeholders:
