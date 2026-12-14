@@ -12,31 +12,65 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
-December 9 and 11 playtests
+December 9–14 playtest feedback and movement follow-up
+
+[R9](Playtest/EXTRA29-20261214R9-BOMBERMAN-SRAM96.z64) is the current movement
+build. The revised fall, double jump and landing are ready for Jack's match
+test. [Movement comparison and build evidence](docs/bomberman-movement-20261214.md)
+
+[R8](Playtest/EXTRA29-20261213R8-BOMBERMAN-SRAM96.z64) fixes R7's exact null
+translation crash path, seats grounded bombs, widens grabs and strengthens
+throws, and adds the CSS pose/announcer. It passes79 full-roster checks,126
+sizing,23 callbacks, the null guard and native impact/kick/timed-self-hit tests.
+Live confirmation remains required. [R8 evidence](docs/bomberman-followup-20261213.md)
+
+- [ ] **Confirm the run/stop crash repair on R8.** R7 can fault at
+  `0x80486628` through a null translation carrier, even without pressing A.
+  R8 skips that invalid read and adds Dash Attack's missing carrier. The exact
+  null/non-null compiled paths pass; the intermittent live crash is not proven
+  closed until Jack repeats running, stopping, turning and running-A on R8.
+- [ ] **Reopen grounded Down B height.** Jack still saw a hover after receiving
+  R8. Compare the bottom of a placed bomb against the actual platform in that
+  build. The earlier scale and collision-bound checks missed the visible gap.
+- [ ] **Revisit the kick.** Jack reported that kicked bombs lose speed and
+  explode too soon. Compare kick travel and the fuse time left on a freshly
+  placed bomb with one that sat on the floor first.
+- [ ] **Give the match taunt its own acting.** The recovered direction is the
+  150-tick Bomberman 64 podium dance, with a look and fist pump to each side,
+  then a hop into idle. The select-pose binding alone did not deliver this.
+- [ ] **Playtest ordinary fall and the movement around it.** Jack described
+  the descent as stock-looking. Check walking off a ledge, a regular jump,
+  the double-jump flip, holding down to fall faster and touching down.
+- [ ] **Check grab reach and throw feel.** Catch radius is65 instead of30;
+  forward/back force is105/65 and110/70. Native catches at the wider spacing,
+  damage, release, detachment and substantial travel pass in both directions.
+  Live comfort and range still need a match check.
+- [ ] **Review the character-select presentation.** Select pose4 now uses the
+  owned taunt. R8 also binds a16kHz synthetic “Bomberman!” call as FGM`0x0609`;
+  the compiled sample/book and non-silent decode pass. Listen for the actual
+  mixed announcer and check the pose. This is not a recovered original recording.
 
 - [ ] **Investigate possible explosion-related stage corruption.** Hyrule
-  Castle appeared to glitch around bomb explosions. The cause and exact trigger
-  are uncertain; reproduce the reported stage/visual failure and check bomb
-  explosion behavior before treating earlier build checks as sufficient.
-- [ ] **Make the bomb itself look about twice its current size.** On December 11
-  Jack said the last increase was too small to notice. Compare thrown and
-  grounded bombs side by side with the current version at normal match zoom.
-- [ ] **Fix kicked bombs passing through fighters.** Place a Down B bomb,
-  kick it toward a second fighter and check that the moving bomb makes contact.
-  Down B currently uses a timed fuse. What should happen on contact is open.
-- **Neutral B progress.** On December 9 thrown bombs passed through fighters.
-  On December 11 Jack reported that throws no longer pass through people. Preserve that
-  improvement. Ground detonation, blast damage and the Castle visual glitch
-  remain separate checks.
-- [ ] **Give Bomberman a natural idle and smooth out his movement.** His idle
-  still looks wonky in play. Watch him at rest, starting to move and settling
-  after a run. Jack also suspects he moves a little too fast. Try a modest
-  speed reduction as a comparison before choosing a value.
-- [ ] **Improve running and jumping fluidity.** Movement still looks stiff
-  despite earlier animation work. Review run/jump acting and transitions in
-  motion; the user has identified the feel problem, not a precise animation
-  cause. Earlier/private revisions require comparison with the tested build;
-  see [the existing feedback work](docs/bomberman-playtest-feedback-20261209.md).
+  Castle appeared to glitch around bomb explosions. R7 native Castle impact and
+  timed-fuse lifecycles complete without an item/stage memory fault. This does
+  not render the N64 GPU; repeat the visible check on R8 before closing it.
+- [x] **Make the bomb itself look about twice its current size.** R7 doubles
+  the mesh radius30→60 at unchanged fuse/camera scale, with matching collision
+  clearance. Thrown and grounded comparisons are reviewed.
+- [x] **Fix kicked bombs passing through fighters.** Kicked bombs now detonate
+  on fighter/shield contact and preserve their remaining fuse. The enlarged
+  bomb's vertical kick reach is corrected too; the genuine native DownB source
+  event and full-roster fighter-impact tests pass.
+- **Neutral B progress.** R6 throws made contact; R7 preserves that path and
+  applies one12-percent explosion hit on contact. Ground detonation and blast
+  damage also pass native lifecycle checks.
+- [x] **Give Bomberman a natural idle and smooth out his movement.** R7 adds
+  an authored ready/breathing idle, coordinated ready-pose endpoints and modest
+  dash/run speed reductions54→50 and44→40. Live preference remains Jack's check.
+- [x] **Improve running and jumping fluidity.** Eleven movement clips are
+  refined. All193 bound resources plus reference clips were rendered in the
+  audit; loop and takeoff/landing joins were corrected and reviewed. Live feel
+  remains open; see [the finishing evidence](docs/bomberman-fight-ready-20261212.md).
 
 ## Zangief
 

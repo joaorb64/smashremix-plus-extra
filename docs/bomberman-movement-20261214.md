@@ -1,5 +1,20 @@
 # Bomberman movement and fall
 
+**December 14 playtest build.** R9 is the qualified full roster. Bomberman is
+fighter `0x4F`. On EverDrive-64 PRO use SRAM96 and Start Game / STD.
+[Play R9](../Playtest/EXTRA29-20261214R9-BOMBERMAN-SRAM96.z64)
+
+The published copy is 84,098,372 bytes. Its SHA256 matches the build receipt,
+`080b59b324bc427607e31ecffdd766e87a83321f29947a117b4929d2c521a38d`.
+Sixteen focused source, model and sprite tests passed. On the full ROM the
+79 roster tests, offline boot checks, 126-fighter native sizing, 23 bomb
+callback checks and the run/stop translation guard passed. Bomberman's motion
+heap remains 13,776 bytes. The compiled normal fall, aerial fall and menu
+pose 9 all select File `0x166C`. All 199 Bomberman motion packets read back
+from the ROM match the package. Exactly twelve native files changed from R8.
+Jack's emulator and hardware match results are open.
+[Full qualification](../artifacts/bomberman-r9-20261214/candidate/qualification.json)
+
 ## Recovered work
 
 R8 was the last playable build. Its ordinary and aerial fall states both used
@@ -37,7 +52,7 @@ model-space movement without stage physics or player input.
 [Jump and fall comparison](../artifacts/bomberman/bm64-locomotion/review-v2/R8-R9-jump-fall-landing.gif)
 · [All twelve comparisons](../artifacts/bomberman/bm64-locomotion/review-v2/index.html)
 
-The largest joint-position difference between the authored poses and the
+Across the 24 joints in the motion tree, the largest position difference between the authored poses and the
 decoded Blender-exported clips was 0.42 game units, rounded up. The lowest
 supporting shoe vertex stayed within 0.37 units of the flat floor across the
 ground clips. Both jump exits met the fall entrance within 0.002 units.

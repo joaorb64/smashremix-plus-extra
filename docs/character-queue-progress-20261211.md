@@ -1,3 +1,5 @@
+**December 14 Bomberman R9 delivered.** The current daily pick has twelve revised movements, including a paddling fall and double-jump somersault. R9 passed the 79 roster tests, 126-fighter sizing and 23 bomb checks. Jack’s next test is a ledge drop, double jump, fast-fall and landing. The R8 bomb-hover, kick/fuse and taunt feedback stays open. [Build and evidence](bomberman-movement-20261214.md) · [Playtest ROM](../Playtest/EXTRA29-20261214R9-BOMBERMAN-SRAM96.z64).
+
 # Character queue continuation - December11
 
 Cú Chulainn’s next Neutral B pass replaces the projectile with a tap-or-hold
