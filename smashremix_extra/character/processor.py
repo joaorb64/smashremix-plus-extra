@@ -10,6 +10,8 @@ from smashremix_extra.constants import (
     SMASHREMIX_PATH as smashremix_path, resource_path,
     PRIMARY_MOVESETS, SHIELD_POSES, TWELVECB_DEFEAT, SP_DUO_POSES, SP_TEAM_POSES, COMMAND_SIZES, ExtraFile,
 )
+from smashremix_extra.audio.bank import load_bank
+from smashremix_extra.audio.midi_to_bin import convert as convert_midi, MidiConversionError
 from smashremix_extra.image_appender import append_image, get_image_data, ImageMode
 from smashremix_extra.character.gen_datascreen import (
     generate_name_image, generate_bio_image, generate_works_image,
@@ -1281,6 +1283,20 @@ class CharacterProcessor:
 
         # Generate results screen definition
         victory_theme = "0x0B"
+
+        # A victory_theme.mid is converted over any prebuilt .bin. It plays
+        # once unless it has loop markers or config.yaml says otherwise.
+        midi_path = f"{original_path}victory_theme.mid"
+        if os.path.exists(midi_path):
+            theme_config = config.get("victory_theme") or {}
+            try:
+                convert_midi(
+                    midi_path, f"{output_path}victory_theme.bin",
+                    {"loop": theme_config.get("loop", "markers")},
+                    load_bank(os.path.join(smashremix_path, "roms/original.z64"),
+                              "src/midi.asm"))
+            except MidiConversionError as e:
+                raise SystemExit(f"Music: {midi_path} {e}")
 
         if os.path.exists(f"{output_path}/victory_theme.bin"):
             self.victory_theme_strings.append(

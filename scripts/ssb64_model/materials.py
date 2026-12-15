@@ -373,6 +373,8 @@ class Material:
             if im is not None:
                 pals[p] = self._palette_from(im, imgs[ref_i], pals[p], f'palette {p}')
         # image PNGs (drawn with the reference palette)
+        # (the images share the palette: an entry any of them uses isn't free for another's new color)
+        self.pal_used = {int(k) for x in imgs if x is not None and self.ci for k in np.unique(x)}
         for i, rel in enumerate((e.get('images') or [])[:len(imgs)]):
             im = png(rel) if imgs[i] is not None and rel not in shown else None
             if im is not None:
@@ -755,7 +757,9 @@ class Material:
         flat = clean(im).reshape(-1, 4)
         pp = clean(pal_cmp)
         far = np.abs(flat[:, None, :] - pp[None, :, :]).max(-1).min(1) > TOL
-        free = [k for k in range(len(pal)) if k not in set(np.unique(old).tolist())]
+        used = set(np.unique(old).tolist()) | getattr(self, 'pal_used', set())
+        free = [k for k in range(len(pal)) if k not in used]
+        n_far = len(np.unique(flat[far], axis=0)) if far.any() else 0
         if far.any() and free:
             cols, counts = np.unique(flat[far], axis=0, return_counts=True)
             for col in cols[np.argsort(-counts)][:len(free)]:
@@ -764,10 +768,14 @@ class Material:
                 if pal_cmp is not pal:
                     pal_cmp[k] = col
                 self.allocated.append(k)
+                getattr(self, 'pal_used', set()).add(k)
         ix, err = nearest_index(im, pal_cmp)
         if err > 24:
-            self.warnings.append(f'{what}: colors not in the palette were mapped to the nearest one '
-                                 '(edit the palette PNGs to change colors)')
+            left = max(n_far - len(self.allocated), 0)
+            self.warnings.append(
+                f'{what}: {left or n_far} color(s) don\'t fit the {len(pal)}-color palette (the other images use '
+                f'{len(used)} entries): merged into the nearest color, so details are lost. Use colors the '
+                'material already has, or fewer colors in total')
         return ix
 
     def _repaint_ci(self, im, old, pal, what):
@@ -789,7 +797,7 @@ class Material:
             main = cols[counts.argmax()]
             color_of[int(k)] = main
             moved[sel[np.abs(flat[sel] - main).max(1) > TOL]] = True
-        free = [k for k in range(len(pal)) if k not in color_of]
+        free = [k for k in range(len(pal)) if k not in color_of and k not in getattr(self, 'pal_used', set())]
         far = False
         cols, counts = np.unique(flat[moved], axis=0, return_counts=True) if moved.any() else ([], [])
         for col in [cols[i] for i in np.argsort(-np.asarray(counts))]:      # most texels first

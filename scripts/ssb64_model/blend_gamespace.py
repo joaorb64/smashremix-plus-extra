@@ -127,7 +127,7 @@ class _GameSpace:
         replace every action with that other armature's current motion)."""
         ad, sc = self.ad, bpy.context.scene
         state = (ad.action, getattr(ad, 'action_slot', None), sc.frame_current)
-        muted = [c for pb in self.arm.pose.bones for c in pb.constraints if not c.mute]
+        muted = [c for pb in self.arm.pose.bones for c in pb.constraints if not c.mute and not c.name.startswith('N64 IK')]
         for c in muted:
             c.mute = True
 

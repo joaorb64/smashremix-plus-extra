@@ -254,7 +254,7 @@ class Materials:
 # ---------------------------------------------------------------- model
 def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=None, mobj_order=None, slots=None,
                  epilogue=b'', keep_order=False, draw_order=None, preserve_order=False, draw_runs=None,
-                 vtx_limit=32, free_at=None, exported=None, shared=None):
+                 vtx_limit=32, free_at=None, exported=None, shared=None, keep=None):
     """Display lists per joint; triangles joining two joints are drawn in the
     later joint with the earlier joint's cached vertices (reserved cache slots).
     vtx_limit: cache slots a DL may load (below it); free_at: {joint: that limit} filled in
@@ -480,6 +480,10 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
                 waiting.add(later)
         if free_at is not None:
             free_at[('after', j)] = free_below()
+        # a model part replaces the body's DL, so it has to leave the vertices that DL cached for
+        # later joints ({vertex: slot}) in their slots itself
+        for vert, slot in (keep or {}).items():
+            dw.vtx([vert], slot)
         if dw.alpha_compare:                     # not reset by the game's render mode
             dw.raw(GW.g(0xE7000000) + b''.join(GW.g(*c) for c in MAT.ALPHA_COMPARE_OFF))
         # texture filter (point / average materials): the game never sets it back, so whatever
@@ -954,7 +958,9 @@ def main(argv=None):
                 dls, mats = build_joints([o], W_ext or W, textures, blob, prologue, store, only_joint=joint,
                                          mobj_order={joint: part_info.get('mobj_order') or body_list or []},
                                          vtx_limit=part_vtx_limit(detail, joint),
-                                         shared=body_shared.get(detail, {}).get(joint))
+                                         shared=body_shared.get(detail, {}).get(joint),
+                                     keep={w[1]: s for m_ in body_shared.get(detail, {}).values()
+                                           for w, s in m_.items() if w[0] == joint})
                 if body_list and any(n is not None and list(mats[joint])[i:i + 1] != [n] for i, n in enumerate(body_list)):
                     say(f"  warning: {o['name']}: its materials {list(mats[joint])} aren't in the body's places "
                         f'{list(body_list)}: after a costume change the body would draw with the wrong ones')

@@ -117,6 +117,39 @@ Tools (appender/scripts/series_logo.py):
 - `render extra_characters/<Name> OUT_DIR`: preview the generated
   series_logo.png, hud.png and 3D block.
 
+# VICTORY THEME
+The match-won fanfare: put a standard MIDI file at `victory_theme.mid` in the character
+folder and the build converts it (no manual step). Without one, a prebuilt
+`victory_theme.bin` (N64 compressed sequence) is used if present, otherwise a default theme.
+`results.win_bgm` (a music id) overrides all of these.
+
+Instruments come from the file's program changes, using Smash Remix instrument ids (the
+Smash Remix soundfont numbers its presets the same way). Every channel needs a program
+change before its first note, and every note must be in its instrument's key range; the
+build stops with a message otherwise. 16 channels at most.
+
+**Loop.** A theme plays once unless the MIDI has loop markers (text or marker events):
+`loopStart` and `loopEnd` (CC 111 also marks the start). With only one of them, the loop
+runs to the end of the song / from its beginning. Keep a single pair: if there are copies
+in several tracks, only one is used, so an old copy can win over the one you moved.
+config.yaml takes priority over the markers:
+
+```yaml
+victory_theme:
+  loop: {start: 864, end: 4704}  # MIDI ticks. Also: false (play once), markers (default),
+                                 # auto (markers, else a repeated section, else whole song)
+```
+
+The same `victory_theme` block takes `priority_overrides`, `bend_range_overrides` (lists of
+`[instrument, value]` pairs, see the add_..._override macros in src/midi.asm) and
+`master_volume_override` (one number).
+
+To get an editable MIDI from a `.bin` (loops come out as markers, one pair per track):
+
+```
+python3 -m smashremix_extra.audio.bin_to_midi victory_theme.bin [victory_theme.mid]
+```
+
 # KIRBY COPY ABILITY (hat, held item, Kirby's actions)
 What Kirby gets after inhaling the character. Everything optional:
 

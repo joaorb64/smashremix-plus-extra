@@ -34,7 +34,10 @@ instrument ids (the Smash Remix SF2 numbers its presets the same way).
 
 Optional key in the song's yaml (extra_music/<game>/<song>.yaml):
 
-  loop: auto          # auto (default) | false | {start: tick, end: tick}
+  loop: auto          # auto (default) | markers | false | {start: tick, end: tick}
+
+"markers" loops only if the file has loop markers (the default for a
+character's victory_theme.mid). bin_to_midi.py converts a .bin back to .mid.
 """
 
 import os
@@ -416,6 +419,9 @@ def choose_loop(song: Song, parts: List[Part], loop_cfg
         end = end if end is not None else song_end
         logger.info(f"Music:   loop from MIDI markers: ticks {start} -> {end}")
         return start, end
+
+    if loop_cfg == "markers":
+        return None
 
     repeat = detect_repeat(parts, song.division, bar)
     if repeat:

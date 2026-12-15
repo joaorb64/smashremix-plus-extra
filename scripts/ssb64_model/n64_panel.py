@@ -6605,7 +6605,7 @@ class N64_OT_alt_texture_add(bpy.types.Operator):
             self.report({'ERROR'}, 'The texture part\'s materials have no image list to add to')
             return {'CANCELLED'}
         bpy.ops.n64.expression_show(part=self.part, image=new_i)
-        self.report({'INFO'}, 'Added: ' + ', '.join(generated) + ' (costume 0 shows it: paint it in the Image Editor)')
+        self.report({'INFO'}, 'Added: ' + ', '.join(made) + ' (costume 0 shows it: paint it in the Image Editor)')
         return {'FINISHED'}
 
 
@@ -7065,6 +7065,46 @@ def draw_reference(lay, context):
             r = lay.row()
             r.label(text=f'{key.capitalize()} item joint is {want} now', icon='ERROR')
             r.operator('n64.ref_hold_sync', text=f'Move to {want}').key = key
+
+
+class N64_OT_ik_snap(bpy.types.Operator):
+    bl_idname = 'n64.ik_snap'
+    bl_label = 'Snap IK to pose'
+    bl_description = 'Put the limb\'s IK control and pole where the limb is now (so switching IK on changes nothing)'
+    bl_options = {'REGISTER', 'UNDO'}
+    limb: bpy.props.StringProperty()
+
+    def execute(self, context):
+        import blend_ik
+        arm = _fighter_armature(context)
+        if arm is None or not blend_ik.snap(arm, self.limb):
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class N64_PT_ik(bpy.types.Panel):
+    bl_label = 'N64 Easy IK'
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'N64'
+
+    @classmethod
+    def poll(cls, context):
+        arm = _fighter_armature(context)
+        return arm is not None and bool(arm.get('n64_ik_limbs'))
+
+    def draw(self, context):
+        import blend_ik
+        arm = _fighter_armature(context)
+        lay = self.layout
+        lay.label(text='Snap, then switch IK on; drag the IK_ bones', icon='CON_KINEMATIC')
+        for name, d in blend_ik.limbs(arm).items():
+            pb = arm.pose.bones.get(d['ctrl'])
+            if pb is None:
+                continue
+            r = lay.row(align=True)
+            r.prop(pb, '["ik"]', text=name, slider=True)
+            r.operator('n64.ik_snap', text='Snap').limb = name
 
 
 class N64_PT_fighter_view(bpy.types.Panel):
@@ -8085,7 +8125,7 @@ CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_pi
            N64_OT_expression_show, N64_OT_alt_texture_add, N64_OT_alt_texture_edit, N64_OT_alt_texture_slot,
            N64_OT_ref_item_show,
            N64_OT_ref_opponent_toggle, N64_OT_ref_pipe_toggle, N64_OT_ref_side_pipe_toggle,
-           N64_OT_ref_select_hold, N64_OT_ref_hold_sync, N64_PT_fighter_view,
+           N64_OT_ref_select_hold, N64_OT_ref_hold_sync, N64_OT_ik_snap, N64_PT_ik, N64_PT_fighter_view,
            N64_OT_stage_joint_add, N64_OT_stage_assign, N64_OT_stage_linear, N64_OT_stage_select,
            N64_OT_stage_joint_remove, N64_OT_stage_joint_move, N64_OT_stage_joint_parent, N64_OT_stage_layer_remove,
            N64_OT_stage_layer_fold, N64_OT_stage_joint_name, N64_PT_stage, N64_PT_stage_joint,

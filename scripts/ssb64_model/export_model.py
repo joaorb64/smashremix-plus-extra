@@ -771,6 +771,11 @@ class Exporter:
     def save_tex(self, name, suffix, img, fmt, siz, w, h, pal, fill=None, sub=None):
         if img is None:
             return None
+        # materials drawing the same image with the same palette (game addresses) share one file: edit it once
+        ck = (img, pal, fmt, siz, w, h, repr(fill), bool(getattr(self, '_opaque_tex', False)), sub)
+        cache = self.__dict__.setdefault('_tex_files', {})
+        if ck in cache:
+            return cache[ck]
         rgba = MF.decode_texture(self.f.char, img, fmt, siz, w, h, pal)
         if fill:
             rgba = MF.clamp_fill(rgba, *fill)
@@ -783,6 +788,7 @@ class Exporter:
         if self.flip_v:
             rgba = np.ascontiguousarray(rgba[::-1])
         Image.fromarray(rgba, 'RGBA').save(os.path.join(self.out, rel))
+        cache[ck] = rel
         return rel
 
     # ---- meshes
