@@ -2,6 +2,8 @@
 
 **December 14 · Play [R9 — Bomberman movement](EXTRA29-20261214R9-BOMBERMAN-SRAM96.z64).** Bomberman reaches around his helmet and paddles his boots in a fall. His double jump turns into a forward somersault, and he compresses on landing. Walk, run, braking and turns use the same new movement set. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. Bomberman is fighter **0x4F**.
 
+**December 15 · Keep R9.** Cú Chulainn’s fighter-only build passed its offline checks. His new thrust still needs its strongest hit lined up with the spearhead before it goes into a full-roster build.
+
 **One short match.** Walk off a platform, then jump, double-jump and hold down to fast-fall. Look for the two gloves and alternating boots on the descent. Try a short landing, then run and reverse direction. Tell me whether the landing pops up too quickly and whether the run feels right beside another fighter. [R8/R9 movement comparison](../artifacts/bomberman/bm64-locomotion/review-v2/R8-R9-jump-fall-landing.gif)
 
 **Checked offline.** All 79 roster tests, 126-fighter motion sizing, 23 bomb callback checks, boot checks and the run/stop translation guard passed on this ROM. Twelve Bomberman motion files changed from R8. The other 8,339 native files matched. Emulator and N64 match feedback is open. [Release evidence](../docs/bomberman-movement-20261214.md)
