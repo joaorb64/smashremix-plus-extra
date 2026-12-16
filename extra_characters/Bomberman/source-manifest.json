@@ -18,7 +18,7 @@
     "owned_Hero_fireball": {
       "schema": "bomberman-owned-Hero-round-fireball-resource-v9",
       "source_sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
-      "sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
+      "sha256": "e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d",
       "bytes": 25108,
       "incremental_bytes": 15604,
       "internal_head": "0040",
@@ -141,7 +141,7 @@
     "relocations": 20,
     "rendering": "opaque vertex colors; single DObj identity; no external textures",
     "schema": "bomberman-bomb-v1",
-    "sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
+    "sha256": "e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d",
     "triangle_count": 174,
     "predecessor_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
     "playtest_map_bounds": [
@@ -159,7 +159,6 @@
         1.4
       ],
       "local_body_radius": 60,
-      "grounded_support_ring_y": -54,
       "map_bounds_order": [
         "top",
         "center",
@@ -168,42 +167,157 @@
       ],
       "matched_scale_diameter_ratio_to_R9": 1.3125,
       "ground_spawn_height": 72,
-      "air_spawn_height": 140
+      "air_spawn_height": 140,
+      "support": {
+        "method": "Intersect every packed shell triangle with the native collision plane after the emitted draw matrix",
+        "shell_triangles": 144,
+        "packed_shell_vertical_diameter": 120,
+        "center_above_floor": 70,
+        "map_bounds": [
+          168,
+          0,
+          -70,
+          82
+        ],
+        "grounded_draw_scale": 1.3125,
+        "width_axis": "ground tangent in XY",
+        "depth_axis": "orthogonal ground tangent toward Z"
+      }
     },
     "wick": {
-      "source_bomb_sha256": "22ee7fe46df68fa52537a0f50fd7f78296de375b36165ca01060135b795f6a30",
-      "shaft_start": [
+      "stem_base_local": [
         0,
         56,
         0
       ],
-      "shaft_end": [
-        7,
+      "stem_tip_local": [
+        0,
         76,
         0
       ],
       "shaft_diameter": 6,
-      "shaft_tilt_degrees": 19.29,
-      "flame_base": [
-        7,
+      "flame_base_local": [
+        0,
         76,
         0
       ],
-      "flame_belly": [
-        9,
+      "flame_belly_local": [
+        0,
         82,
         0
       ],
-      "flame_tip": [
-        12,
+      "flame_tip_local": [
+        0,
         91,
-        -1
+        0
       ],
-      "old_wick_top": 120,
-      "new_wick_top": 91,
-      "sphere_triangles": 144,
-      "wick_triangles": 12,
-      "flame_triangles": 18
+      "stem_axis_local": [
+        0,
+        1,
+        0
+      ],
+      "equator_normal_local": [
+        0,
+        1,
+        0
+      ],
+      "coordinate_space": "Bomb shell, before the whole-prop roll",
+      "stem_base_after_roll": [
+        19,
+        53,
+        0
+      ],
+      "stem_tip_after_roll": [
+        26,
+        71,
+        0
+      ],
+      "flame_tip_after_roll": [
+        31,
+        86,
+        0
+      ]
+    },
+    "tilt": {
+      "source_bomb_sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
+      "bomb_sha256": "e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d",
+      "signed_roll_degrees_about_positive_z": -20,
+      "rotation_center": [
+        0,
+        0,
+        0
+      ],
+      "source_vertex_count": 522,
+      "source_shading": "Unlit baked RGBA per vertex",
+      "wick": {
+        "stem_base_local": [
+          0,
+          56,
+          0
+        ],
+        "stem_tip_local": [
+          0,
+          76,
+          0
+        ],
+        "shaft_diameter": 6,
+        "flame_base_local": [
+          0,
+          76,
+          0
+        ],
+        "flame_belly_local": [
+          0,
+          82,
+          0
+        ],
+        "flame_tip_local": [
+          0,
+          91,
+          0
+        ],
+        "stem_axis_local": [
+          0,
+          1,
+          0
+        ],
+        "equator_normal_local": [
+          0,
+          1,
+          0
+        ],
+        "coordinate_space": "Bomb shell, before the whole-prop roll",
+        "stem_base_after_roll": [
+          19,
+          53,
+          0
+        ],
+        "stem_tip_after_roll": [
+          26,
+          71,
+          0
+        ],
+        "flame_tip_after_roll": [
+          31,
+          86,
+          0
+        ]
+      },
+      "support": {
+        "method": "Intersect every packed shell triangle with the native collision plane after the emitted draw matrix",
+        "shell_triangles": 144,
+        "packed_shell_vertical_diameter": 120,
+        "center_above_floor": 70,
+        "map_bounds": [
+          168,
+          0,
+          -70,
+          82
+        ],
+        "grounded_draw_scale": 1.3125,
+        "width_axis": "ground tangent in XY",
+        "depth_axis": "orthogonal ground tangent toward Z"
+      }
     }
   },
   "compatibility_clips": 143,
@@ -414,7 +528,7 @@
     "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
     "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
     "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "bomb.bin": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
+    "bomb.bin": "e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d",
     "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "character.bin": "34da21fcfa311c36c73da29fd3299f97a358712ab3ffb332e3b2b64d54627afd",
@@ -1173,5 +1287,9 @@
       "USP_GROUND",
       "USP_AIR"
     ]
+  },
+  "whole_bomb_revision": {
+    "parent_manifest_sha256": "fdd9eacfc249b34674c329895403d03255753633a4e82aca3126d989abc5fb02",
+    "parent_bomb_sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba"
   }
 }

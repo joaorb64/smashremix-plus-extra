@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
-from scripts.bomberman import bomb_floor, bomb_wick, probe_native_source_kick_v1 as kick
+from scripts.bomberman import bomb_floor, bomb_tilt, bomb_wick, probe_native_source_kick_v1 as kick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, PV, geometry
 from scripts.skellington.probe_entry_placement import MatrixRom, Mips, unpack_matrix
 
@@ -66,7 +66,7 @@ def native_matrix(rom, sample):
     return np.array(unpack_matrix(data)).reshape(4,4).T, data.hex()
 
 
-def footprint(tris, matrix, sample):
+def footprint(tris, matrix, sample, rolled=False):
     """Signed distances of the opaque packed mesh from the native floor plane."""
     vertices = np.unique(np.concatenate([tri[0] for tri in tris]),axis=0)
     world = vertices @ matrix[:3,:3].T + matrix[:3,3]
@@ -75,13 +75,43 @@ def footprint(tris, matrix, sample):
     if abs(np.linalg.norm(normal)-1) > .001 or normal[1] < .9:
         raise ValueError('The expected native platform ground plane is absent')
     distances = delta @ normal
+    result=dict(lowest_triangle_distance=float(distances.min()),draw_width=float(np.ptp(world[:,0])))
+    result.update(ground_section(tris[:144],matrix,sample))
+    if rolled:
+        return result
     ring = vertices[:,1] == -54
     if ring.sum() != 12 or vertices[:,1].min() != -60:
         raise ValueError('Unexpected packed opaque sphere meridians')
-    return dict(lowest_triangle_distance=float(distances.min()),
-                first_ring_distance=[float(v) for v in [distances[ring].min(),distances[ring].max()]],
-                support_ring_width=float(np.ptp(world[ring,0])),
-                draw_width=float(np.ptp(world[:,0])))
+    result.update(first_ring_distance=[float(v) for v in [distances[ring].min(),distances[ring].max()]],
+                  support_ring_width=float(np.ptp(world[ring,0])))
+    return result
+
+
+def ground_section(shell, matrix, sample):
+    """Intersect the actual triangle edges with the ground; also sample all 144 face interiors."""
+    normal=np.asarray(sample['normal'])
+    tangent=np.array([normal[1],-normal[0],0.])
+    tangent/=np.linalg.norm(tangent)
+    depth=np.cross(tangent,normal)
+    edges=[]
+    # Include all vertices, edges and interiors on an eighth-triangle grid.
+    bary=np.array([(i,j,8-i-j) for i in range(9) for j in range(9-i)])/8.
+    under=0
+    for tri in shell:
+        xyz=tri[0] @ matrix[:3,:3].T + matrix[:3,3] - sample['floor']
+        distance=xyz @ normal
+        under+=int(np.count_nonzero(bary @ distance<=0))
+        for i,j in ((0,1),(1,2),(2,0)):
+            if distance[i]==0:
+                edges.append(xyz[i])
+            elif distance[i]*distance[j]<0:
+                t=distance[i]/(distance[i]-distance[j])
+                edges.append(xyz[i]+t*(xyz[j]-xyz[i]))
+    unique=np.unique(np.round(edges,8),axis=0)
+    return dict(floor_intersection_points=len(unique),shell_surface_samples=len(shell)*len(bary),
+                samples_touching_or_below_floor=under,
+                floor_section_width=float(np.ptp(unique @ tangent)) if len(unique) else 0.,
+                floor_section_depth=float(np.ptp(unique @ depth)) if len(unique) else 0.)
 
 
 def capture(subject, path, out):
@@ -89,7 +119,8 @@ def capture(subject, path, out):
     digest = bomb_floor.sha(raw)
     seated = subject != 'R9'
     expected = {'R9': bomb_floor.R9_BOMB, 'R10': bomb_floor.R10_BOMB,
-                'R11': bomb_floor.R10_BOMB, 'R12': bomb_wick.R12_BOMB, 'R13': bomb_wick.R12_BOMB}
+                'R11': bomb_floor.R10_BOMB, 'R12': bomb_wick.R12_BOMB, 'R13': bomb_wick.R12_BOMB,
+                'R14': bomb_tilt.R14_BOMB}
     if digest != expected[subject]:
         raise ValueError('Capture contains the wrong bomb for '+subject)
     rom = MatrixRom(path/'ssb64asm_extra.z64')
@@ -114,7 +145,9 @@ def capture(subject, path, out):
     tris,_ = geometry(raw,pointers,visible)
     mesh = np.concatenate([tri[0] for tri in tris])
     wick_top = 91 if digest == bomb_wick.R12_BOMB else 120
-    if len(tris)!=174 or not np.array_equal(mesh.min(axis=0),[-58,-60,-58]) or not np.array_equal(mesh.max(axis=0),[58,wick_top,58]):
+    minimum, maximum = (([-59,-60,-58],[59,86,58]) if subject == 'R14'
+                        else ([-58,-60,-58],[58,wick_top,58]))
+    if len(tris)!=174 or not np.array_equal(mesh.min(axis=0),minimum) or not np.array_equal(mesh.max(axis=0),maximum):
         raise ValueError('The compiled visible child differs from its matched sphere and fuse')
     rows = {}
     rendered = None
@@ -138,7 +171,7 @@ def capture(subject, path, out):
         else:
             if sample['kinetics'] != 0 or sample['shape'] != 0 or sample['draw_offset'] != visible:
                 raise ValueError('Timed grounded item did not publish the flight display list')
-            row.update(footprint(tris,matrix,sample))
+            row.update(footprint(tris,matrix,sample,rolled=subject=='R14'))
             if phase == 'settled':
                 rendered = (tris,matrix,sample)
         rows[phase] = row
@@ -174,7 +207,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('baseline','capture','output'):
         parser.add_argument('--'+arg,type=Path,required=True)
-    parser.add_argument('--candidate-label', choices=('R10', 'R11', 'R12', 'R13'), default='R10')
+    parser.add_argument('--candidate-label', choices=('R10', 'R11', 'R12', 'R13', 'R14'), default='R10')
     args=parser.parse_args()
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise ValueError('Use the shared heavy-resource lease')
@@ -187,12 +220,16 @@ def main():
     old=result['R9']['observations']['settled']
     new=result[args.candidate_label]['observations']['settled']
     ratio=new['draw_width']/old['draw_width']
-    if not (45.5<old['lowest_triangle_distance']<46.5 and 1.30<ratio<1.32):
+    expected_ratio=(118 if args.candidate_label=='R14' else 116)*bomb_floor.GROUND_SCALE/116
+    if not (45.5<old['lowest_triangle_distance']<46.5 and abs(ratio-expected_ratio)<.001):
         raise ValueError('Unexpected R9 hover or measured candidate diameter ratio')
     for phase in ('contact','settled'):
         row=result[args.candidate_label]['observations'][phase]
-        if not -10<row['lowest_triangle_distance']<0 or not -2<row['first_ring_distance'][0]<=row['first_ring_distance'][1]<0:
-            raise ValueError('The full first latitude ring must visibly meet the actual floor')
+        if not (-10<row['lowest_triangle_distance']<0 and 60<row['floor_section_width']<74
+                and 60<row['floor_section_depth']<74 and row['samples_touching_or_below_floor']>0):
+            raise ValueError('The shell must visibly intersect the actual floor across a broad footprint')
+        if args.candidate_label!='R14' and not -2<row['first_ring_distance'][0]<=row['first_ring_distance'][1]<0:
+            raise ValueError('The upright support ring must meet the actual floor')
     image=Image.new('RGB',(images[0].width*2,images[0].height))
     for i,img in enumerate(images):
         image.paste(img,(i*img.width,0))
@@ -204,7 +241,7 @@ def main():
                   gameplay_or_GPU=False,preview='side-by-side.png')
     (args.output/'floor.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(passed=True,diameter_ratio=ratio,R9_gap=old['lowest_triangle_distance'],
-                          candidate=args.candidate_label, first_ring=new['first_ring_distance'])))
+                          candidate=args.candidate_label, section_width=new['floor_section_width'])))
 
 
 if __name__ == '__main__':

@@ -20,11 +20,37 @@ R9_MANIFEST = '280c42326e79fd58938527a60050229c9d3c60390f2f0b54eb1fc0c3344d734a'
 R10_MANIFEST = '88f4676a0f21c4db91482ef4da96391d7b77fc920e8f499daa4922523a8f628d'
 R11_MANIFEST = 'ec23fa93395b7e296e8c8478a772bc1c8f50aa2955b0fbdddbdc5df6328883fa'
 R12_MANIFEST = '3c825d6d04566e97fe8a98baa57d513aa27675abb8067c94d57e74fca923f702'
+R13_MANIFEST = 'fdd9eacfc249b34674c329895403d03255753633a4e82aca3126d989abc5fb02'
 FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def stage_bomb_tilt(source, output):
+    from scripts.bomberman import bomb_tilt
+
+    prior = guard(source)
+    if prior['files'][MANIFEST] != R13_MANIFEST or output.exists():
+        raise ValueError('Tilt the R13 bomb into a fresh matched package')
+    raw, tilt = bomb_tilt.stage((source / 'bomb.bin').read_bytes())
+    manifest = prior['manifest']
+    bomb = manifest['bomb']
+    bomb['tilt'] = tilt
+    bomb['wick'] = tilt['wick']
+    del bomb['floor_contact']['grounded_support_ring_y']
+    bomb['floor_contact']['support'] = tilt['support']
+    bomb['sha256'] = bomb['owned_Hero_fireball']['sha256'] = parent.O.sha(raw)
+    manifest['files']['bomb.bin'] = bomb['sha256']
+    manifest['whole_bomb_revision'] = dict(parent_manifest_sha256=R13_MANIFEST,
+                                            parent_bomb_sha256=prior['files']['bomb.bin'])
+    shutil.copytree(source, output)
+    (output / 'bomb.bin').write_bytes(raw)
+    (output / MANIFEST).write_bytes(parent.O.encoded(manifest))
+    after = guard(output)['files']
+    if {name for name in after if after[name] != prior['files'][name]} != {'bomb.bin', MANIFEST}:
+        raise ValueError('The prop revision changed another R13 input')
 
 
 def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None, recovery_source=None):
@@ -147,6 +173,19 @@ def guard(package):
                 or recovery['jet']['character_sha256'] != jet_visibility.R13):
             raise ValueError('Incomplete run, jet or fall revision')
         expected['character.bin'] = recovery['jet']['character_sha256']
+    if 'whole_bomb_revision' in manifest:
+        from scripts.bomberman import bomb_tilt, bomb_wick
+        revision = manifest['whole_bomb_revision']
+        bomb = manifest['bomb']
+        packed = (package / 'bomb.bin').read_bytes()
+        regenerated, orientation = bomb_tilt.stage(bomb_tilt.prior(packed))
+        if (revision != dict(parent_manifest_sha256=R13_MANIFEST, parent_bomb_sha256=bomb_wick.R12_BOMB)
+                or bomb['sha256'] != bomb_tilt.R14_BOMB
+                or bomb['owned_Hero_fireball']['sha256'] != bomb_tilt.R14_BOMB
+                or packed != regenerated or bomb['tilt'] != orientation
+                or bomb['wick'] != bomb['tilt']['wick']
+                or bomb['floor_contact']['support'] != bomb['tilt']['support']):
+            raise ValueError('The body tilt or straight wick differs from the matched R14 resource')
     for slot in slots:
         row = movement['clips'][slot]
         if row != inventory['owned'][slot] or row['action'] != 'BOMBERMAN_64_' + slot:
@@ -209,12 +248,19 @@ def dispatch(source):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Stage the new movement scene over its original R8 package')
-    for name in ('source', 'study', 'output'):
+    for name in ('source', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--study', type=Path, help='Reopened movement scene and clips')
     revision = parser.add_mutually_exclusive_group()
     revision.add_argument('--feedback-source', type=Path, help='R10 action bindings and expression script')
     revision.add_argument('--run-turn', action='store_true', help='Stage the repaired reversal over R10')
     revision.add_argument('--smash-source', type=Path, help='R12 smash events and bindings')
     revision.add_argument('--recovery-source', type=Path, help='R13 dash events and special fall binding')
+    revision.add_argument('--tilt-bomb', action='store_true', help='Rotate the complete bomb over the matched R13 source')
     args = parser.parse_args()
-    stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source, args.recovery_source)
+    if args.tilt_bomb:
+        stage_bomb_tilt(args.source, args.output)
+    elif args.study:
+        stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source, args.recovery_source)
+    else:
+        parser.error('Supply --study for a movement revision or --tilt-bomb for the R14 prop')

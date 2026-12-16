@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from scripts.bomberman import bomb_floor, bomb_wick
+from scripts.bomberman import bomb_floor, bomb_tilt, bomb_wick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, geometry
 
 
@@ -16,6 +16,8 @@ class BombermanBombFloor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         raw = (PACKAGE / 'bomb.bin').read_bytes()
+        if bomb_floor.sha(raw) == bomb_tilt.R14_BOMB:
+            raw = bomb_tilt.prior(raw)
         if bomb_floor.sha(raw) == bomb_wick.R12_BOMB:
             raw = bomb_wick.prior(raw)
         if bomb_floor.sha(raw) == bomb_floor.R10_BOMB:
@@ -76,3 +78,37 @@ class BombermanBombFloor(unittest.TestCase):
         for tri in mesh[144:]:
             p = tri[0]
             self.assertGreater(np.linalg.norm(np.cross(p[1]-p[0],p[2]-p[0])),0)
+
+    def test_r14_rolls_the_shell_shading_and_radial_wick_together(self):
+        old,_=bomb_wick.stage(self.r10)
+        raw,_=bomb_tilt.stage(old)
+        self.assertEqual(bomb_tilt.prior(raw),old)
+        self.assertEqual(raw[:bomb_tilt.FIRST_VERTEX],old[:bomb_tilt.FIRST_VERTEX])
+        self.assertEqual(raw[bomb_wick.END:],old[bomb_wick.END:])
+        for at in range(bomb_tilt.FIRST_VERTEX,bomb_wick.END,16):
+            self.assertEqual(raw[at+6:at+16],old[at+6:at+16])
+        pre,post=bomb_tilt.axes(old,old),bomb_tilt.axes(raw,old)
+        self.assertEqual(pre['equator_degrees'],0)
+        self.assertGreater(pre['wick_normal_error_degrees'],18)
+        self.assertAlmostEqual(post['equator_degrees'],-20,delta=.6)
+        self.assertAlmostEqual(post['wick_axis_degrees'],post['shell_axis_degrees'],places=6)
+        self.assertLess(post['wick_normal_error_degrees'],.6)
+
+    def test_r14_support_is_a_wide_surface_intersection_on_both_slope_directions(self):
+        from scripts.bomberman.verify_bomb_floor import footprint
+        old,_=bomb_wick.stage(self.r10)
+        raw,_=bomb_tilt.stage(old)
+        tris,_=geometry(raw,MF.chain(raw,0x40),bomb_wick.END)
+        matrix=np.diag([bomb_floor.GROUND_SCALE]*3+[1.])
+        matrix[1,3]=70.
+        for slope in (0.,.00155682,-.1,.1):
+            normal=np.array([slope,1.,0.])
+            sample=dict(floor=[0.,0.,0.],normal=normal/np.linalg.norm(normal))
+            with self.subTest(slope=slope):
+                row=footprint(tris,matrix,sample,rolled=True)
+                self.assertEqual(row['shell_surface_samples'],6480)
+                self.assertGreater(row['floor_intersection_points'],12)
+                self.assertGreater(row['samples_touching_or_below_floor'],350)
+                self.assertTrue(-10<row['lowest_triangle_distance']<-7)
+                self.assertTrue(60<row['floor_section_width']<71)
+                self.assertTrue(63<row['floor_section_depth']<72)

@@ -448,7 +448,9 @@ def main():
         scales=struct.unpack('>3f',block(dobj+0x40,12))
         from scripts.bomberman.bomb_floor import R9_BOMB, R10_BOMB
         from scripts.bomberman.bomb_wick import R12_BOMB
-        low, high = {R9_BOMB: (1.45, 1.75), R10_BOMB: (1.16, 1.4), R12_BOMB: (1.16, 1.4)}[resource['sha256']]
+        from scripts.bomberman.bomb_tilt import R14_BOMB
+        low, high = {R9_BOMB: (1.45, 1.75), R10_BOMB: (1.16, 1.4), R12_BOMB: (1.16, 1.4),
+                     R14_BOMB: (1.16, 1.4)}[resource['sha256']]
         if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or any(not low-1e-5<=x<=high+1e-5 for x in scales):
             raise ValueError('Native promoted visual child lost factory position, rotation or fuse scale')
         report['native_root_promotion']=dict(before=ejection,after=dict(gobj=hex(item),root=hex(dobj),parent_sentinel=hex(q.read(dobj+0x14)),
