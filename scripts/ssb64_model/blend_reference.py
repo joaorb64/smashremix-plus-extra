@@ -538,7 +538,6 @@ def _shield_graphic(ref, g):
     if PANEL.hw_colors():                        # (hardware colors: texels as stored, the lerp's factor)
         img.colorspace_settings.name = 'Non-Color'
     img.alpha_mode = 'CHANNEL_PACKED'
-    img.pack()
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image, tex.extension = img, 'EXTEND'
     # port colors: one RGB node each, picked by n64_shield_port (driven mix chain)

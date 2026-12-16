@@ -100,7 +100,9 @@ def convert_blend():
             continue
         path = os.path.normcase(os.path.abspath(bpy.path.abspath(img.filepath))) if img.filepath else ''
         on_disk = path.startswith(tex_dir) and os.path.exists(path)
-        if on_disk and img.packed_file is None and not img.is_dirty:
+        if on_disk and not img.is_dirty:
+            if img.packed_file is not None:
+                img.unpack(method='REMOVE')
             img.reload()                               # the flipped PNG
         elif img.size[0] and img.size[1]:              # packed / painted / generated: its pixels
             w, h = img.size

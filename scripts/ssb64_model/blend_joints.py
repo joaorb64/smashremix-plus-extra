@@ -467,6 +467,7 @@ def _sync(context, arm):
     have = {b.name for b in ad.bones}
     gone = [n for n in was if n not in have]
     new = [b for b in ad.bones if b.name not in was and b.name not in ROOT_BONES
+           and not b.name.startswith('IK_')     # (blend_ik.py's controls aren't joints)
            and ('n64_joint_orig' not in b.keys() or joint_index(b.name) is None)]
     if 'n64_joint_parents' not in ad.keys():    # (a state from before parents were tracked)
         ad['n64_joint_parents'] = {n: (ad.bones[n].parent.name if ad.bones[n].parent else '')

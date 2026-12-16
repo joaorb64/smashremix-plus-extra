@@ -812,6 +812,21 @@ for ws in bpy.data.workspaces:      # its N64 sidebar: on the right 3D View only
 scene['n64_anim_sidebar_set'] = True
 if arm is not None and arm.name in bpy.data.objects:
     bpy.context.view_layer.objects.active = arm
+# textures are read from their files, by relative path, never packed: a packed copy (the glTF
+# importer packs every image) would keep showing the old pixels after the PNG is edited, and the
+# import would save it back over the PNG
+for img in bpy.data.images:
+    if img.source != 'FILE' or not img.filepath:
+        continue
+    path = bpy.path.abspath(img.filepath)
+    if not os.path.exists(path):                    # (a glTF duplicate without a usable path)
+        path = os.path.join(DIR, 'textures', re.sub(r'\.\d{3}$', '', img.name))
+    if not os.path.isfile(path):
+        continue
+    if img.packed_file is not None:
+        img.unpack(method='REMOVE')
+    img.filepath = '//' + os.path.relpath(path, DIR).replace(os.sep, '/')
+    img.reload()
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(DIR, 'model.blend'), relative_remap=True)
 print(f'built model.blend: {len(hi)} body pieces x {N} costumes (shared meshes), '
       f'{len(lo)} low-detail, {len(parts)} part objects, {n_entries} image/palette entries')

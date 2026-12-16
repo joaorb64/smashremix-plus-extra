@@ -3295,7 +3295,8 @@ def _vs_decal_material(path):
     if img is None:
         img = bpy.data.images.load(path)
         img.name = 'VS HUD decal'
-        img.pack()                                 # (in the .blend: it moves with it)
+        if bpy.data.is_saved:                      # (by relative path: it moves with the folder)
+            img.filepath = bpy.path.relpath(path)
     img.alpha_mode = 'CHANNEL_PACKED'
     img.colorspace_settings.name = 'sRGB'
     nt = m.node_tree
@@ -5900,6 +5901,50 @@ def body_objects(j, detail='hi'):
     return [o for o in bpy.data.objects if o.type == 'MESH' and pat.match(o.name)]
 
 
+def _part0_pairs(j):
+    """[(the body's piece, model part variant 0's)] for each detail joint j has both of."""
+    pairs = []
+    for detail in ('hi', 'lo'):
+        body = bpy.data.objects.get(f'{detail}_j{j:02d}')
+        part = part_objects(j, 0, detail).get(0, [])
+        if body is not None and body.type == 'MESH' and len(part) == 1:
+            pairs.append((body, part[0]))
+    return pairs
+
+
+def _shape(o):
+    """A piece's triangles by position (however its vertices are split or ordered)."""
+    pos = [tuple(round(c, 1) for c in o.matrix_world @ v.co) for v in o.data.vertices]
+    return sorted(sorted(pos[i] for i in p.vertices) for p in o.data.polygons)
+
+
+def part0_differs(j):
+    return any(_shape(body) != _shape(part) for body, part in _part0_pairs(j))
+
+
+def _copy_piece(src, dst):
+    """dst (and every costume's copy of it: they share its mesh) gets src's mesh: shape, UVs,
+    normals, colors, weights and materials."""
+    old, name = dst.data, dst.data.name
+    mesh = src.data.copy()
+    mesh.transform(dst.matrix_world.inverted() @ src.matrix_world)
+    users = [o for o in bpy.data.objects if o.data == old]
+    old.user_remap(mesh)
+    for o in users:
+        m_ = re.search(r'_c(\d+)$', o.name)
+        for slot, base in zip(o.material_slots, mesh.materials):
+            if base is None:
+                continue
+            if m_:                                  # a costume's copy: its own colors
+                slot.link = 'OBJECT'
+                root = re.sub(r'_c\d+$', '', base.name)
+                slot.material = bpy.data.materials.get(f'{root}_c{m_.group(1)}') or base
+            else:
+                slot.link = 'DATA'
+    bpy.data.meshes.remove(old)
+    mesh.name = name
+
+
 def _detail_shown(scene):
     return str(scene.get('n64_detail_shown', 'hi'))
 
@@ -6458,6 +6503,31 @@ def _event_changes(j, mapping):
     return ', '.join(f'{part_event(j, o)} -> {part_event(j, n)}' for o, n in sorted(mapping.items()) if o != n)
 
 
+class N64_OT_part_sync(bpy.types.Operator):
+    bl_idname = 'n64.part_sync'
+    bl_label = 'Match Body and Variant 0'
+    bl_description = ('Make the joint\'s body piece and model part variant 0 the same (high and low detail, every '
+                      'costume): the game starts with the body piece and goes back to variant 0')
+    bl_options = {'UNDO'}
+    joint: bpy.props.IntProperty()
+    to_body: bpy.props.BoolProperty(default=True, description='Copy variant 0 onto the body (off: the reverse)')
+
+    def execute(self, context):
+        pairs = _part0_pairs(self.joint)
+        if not pairs:
+            self.report({'ERROR'}, f'joint_{self.joint:02d} has no body piece and variant 0 to match')
+            return {'CANCELLED'}
+        if context.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')  # (Edit Mode holds its own copy of the mesh)
+        for body, part in pairs:
+            _copy_piece(*((part, body) if self.to_body else (body, part)))
+        apply_costume(context.scene, _costume_shown(context.scene))  # (their materials in the shown colors)
+        apply_parts(context.scene)
+        what = 'the body piece is now variant 0' if self.to_body else 'variant 0 is now the body piece'
+        self.report({'INFO'}, f'joint_{self.joint:02d}: {what} ({", ".join(b.name[:2] for b, _ in pairs)})')
+        return {'FINISHED'}
+
+
 class N64_OT_part_remove(bpy.types.Operator):
     bl_idname = 'n64.part_remove'
     bl_label = 'Remove Model Part Variant'
@@ -6812,6 +6882,14 @@ def draw_part_variants(lay, scene, j, events=True):
             r2.label(text=f'   moveset: {ev}'
                            + ('   (the body\'s look: the game starts with it)' if cur == 0 else ''))
             r2.operator('n64.copy_text', text='', icon='COPYDOWN').text = ev
+    if have and 0 in have and part0_differs(j):
+        col = box.column(align=True)
+        col.alert = True
+        col.label(text='Variant 0 differs from the body piece', icon='ERROR')
+        r = col.row(align=True)
+        for text, to_body in (('Body ← Variant 0', True), ('Variant 0 ← Body', False)):
+            op = r.operator('n64.part_sync', text=text)
+            op.joint, op.to_body = j, to_body
     if have and 0 in have:
         box.label(text='Variant 0 is what the joint starts with and goes back to: keep it the body\'s look',
                   icon='INFO')
@@ -8121,7 +8199,8 @@ CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_pi
            N64_PT_motion_flags, N64_OT_anim_load_bin, N64_OT_anim_save_bin, N64_OT_rest_pose,
            N64_OT_generate_pipe_anims,
            N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_fighter_joints,
-           N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_costume_show,
+           N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_part_sync,
+           N64_OT_costume_show,
            N64_OT_expression_show, N64_OT_alt_texture_add, N64_OT_alt_texture_edit, N64_OT_alt_texture_slot,
            N64_OT_ref_item_show,
            N64_OT_ref_opponent_toggle, N64_OT_ref_pipe_toggle, N64_OT_ref_side_pipe_toggle,

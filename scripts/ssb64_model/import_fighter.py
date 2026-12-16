@@ -990,7 +990,9 @@ def main(argv=None):
                     if not m0:
                         continue
                     b_ = body_.get(f'hi_j{m0.group(1)}')
-                    sig = lambda x: sorted(tuple(round(float(c), 1) for c in p) for p in x['pos'])
+                    # by triangle: the two files can split the same mesh's vertices differently
+                    sig = lambda x: sorted(sorted(tuple(round(float(c), 1) for c in x['pos'][i]) for i in t)
+                                           for _, t in x['tris'])
                     if b_ is not None and sig(b_) != sig(o):
                         say(f"  warning: joint_{int(m0.group(1)):02d}'s model part variant 0 differs from its body piece: "
                             'the fighter starts with the body piece as model part id 0, so an event picking variant 0 '
