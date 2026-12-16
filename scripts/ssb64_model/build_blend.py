@@ -690,7 +690,7 @@ for screen in bpy.data.screens:
             if space.type != 'VIEW_3D':
                 continue
             space.clip_start = 1.0
-            space.clip_end = 100000.0
+            space.clip_end = PANEL.view_clip_end(IS_STAGE)
             space.shading.color_type = 'TEXTURE'               # (Solid view, if switched to)
             space.shading.show_specular_highlight = False
             # Material Preview with the scene's plain world and lights (none): shows the N64 setup

@@ -8326,7 +8326,24 @@ def _collapse_visible_outliners_once():
 LOOP_DESC = 'The animation starts over after its length (its curves repeat: Cycles); off: it stops there'
 
 
+def view_clip_end(stage):
+    """The 3D view's Clip End. Ortho views spread depth over -end..end: too far an end and edit
+    mode's back edges show through the mesh (100000 does; 32768 barely; 16384 doesn't)."""
+    return 32768.0 if stage else 16384.0
+
+
+def _fix_view_clip():
+    """Files built with Clip End 100000: brought down to view_clip_end."""
+    stage = any(sc.get('n64_kind') == 'stage' for sc in bpy.data.scenes)
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == 'VIEW_3D' and space.clip_end == 100000.0:
+                    space.clip_end = view_clip_end(stage)
+
+
 def register():
+    _fix_view_clip()
     if bpy.data.node_groups.get('N64 Collision Line') is not None:
         line_node_group()
     for ob in bpy.data.objects:
