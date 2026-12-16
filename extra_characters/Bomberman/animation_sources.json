@@ -1,13 +1,13 @@
 {
   "owned": {
     "BAIR": {
-      "action": "BOMBERMAN_BAIR",
+      "action": "BOMBERMAN_64_BAIR",
       "frames": 33,
       "ticks": 32,
       "loop": false,
       "flags": 1,
-      "bytes": 672,
-      "sha256": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906"
+      "bytes": 4336,
+      "sha256": "03dd715aa50641368c512be49d6599f3b5693443d77b5fece4c2cf2d7736455d"
     },
     "BRAKE": {
       "action": "BOMBERMAN_64_BRAKE",
@@ -19,40 +19,40 @@
       "sha256": "ccba696a454b4f750a245fee5a00d3bfacb71367cff62bacec2534f3234d329e"
     },
     "CROUCH": {
-      "action": "BOMBERMAN_CROUCH",
+      "action": "BOMBERMAN_64_CROUCH",
       "frames": 61,
       "ticks": 60,
       "loop": true,
       "flags": 1,
-      "bytes": 304,
-      "sha256": "504208cf5458bff55c57f82c125b0b0214e9b03a1ccc01df69067fc4287a9ae2"
+      "bytes": 1820,
+      "sha256": "4bed9cfbe56246aca632d7c53b1923da23505bd146912250936994f1590a081e"
     },
     "CROUCH_DOWN": {
-      "action": "BOMBERMAN_CROUCH_DOWN",
+      "action": "BOMBERMAN_64_CROUCH_DOWN",
       "frames": 8,
       "ticks": 7,
       "loop": false,
       "flags": 1,
-      "bytes": 428,
-      "sha256": "a6c9a4033d415f8a08e7c0ceea50237b86e5ebb4f7d47601b5d1b1328ffb4be4"
+      "bytes": 1260,
+      "sha256": "dd27808e5c4640a2d143ecbe7807a7adee105d04e8d5e7e5da3201c40d2a7b06"
     },
     "CROUCH_UP": {
-      "action": "BOMBERMAN_CROUCH_UP",
+      "action": "BOMBERMAN_64_CROUCH_UP",
       "frames": 8,
       "ticks": 7,
       "loop": false,
       "flags": 1,
-      "bytes": 428,
-      "sha256": "538082816b616e44fb96d6f729bcc90660a26608e7ae5f59729bf6d2342134c0"
+      "bytes": 1288,
+      "sha256": "c119ca3469fa0bec4db9e3d7012a452519e3570d7d231e61708045c5d8947827"
     },
     "DAIR": {
-      "action": "BOMBERMAN_DAIR",
+      "action": "BOMBERMAN_64_DAIR",
       "frames": 39,
       "ticks": 38,
       "loop": false,
       "flags": 1,
-      "bytes": 596,
-      "sha256": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61"
+      "bytes": 4924,
+      "sha256": "9666a81dd1125a5d7d3acc0e7d9a27a3b41feefcae37b772a1b18a53a18fd6e8"
     },
     "DASH": {
       "action": "BOMBERMAN_64_DASH",
@@ -127,13 +127,13 @@
       "sha256": "f4e5ba3e460b4d68b37463320b3c54b20b9022fbf6f1006a752ce6e0e9c141bd"
     },
     "FAIR": {
-      "action": "BOMBERMAN_FAIR",
+      "action": "BOMBERMAN_64_FAIR",
       "frames": 37,
       "ticks": 36,
       "loop": false,
       "flags": 1,
-      "bytes": 700,
-      "sha256": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955"
+      "bytes": 5188,
+      "sha256": "32d16b82bd1bb67f4943e75c6743057d4b2c1ca2369cba3c320cd5ee2d8cbfe7"
     },
     "FALL": {
       "action": "BOMBERMAN_64_FALL",
@@ -316,13 +316,13 @@
       "sha256": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85"
     },
     "NAIR": {
-      "action": "BOMBERMAN_NAIR",
+      "action": "BOMBERMAN_64_NAIR",
       "frames": 33,
       "ticks": 32,
       "loop": false,
       "flags": 1,
-      "bytes": 652,
-      "sha256": "7e37de28385e77c986e8fb0efb6e39ae095417c22355833e80169d54c0742b4c"
+      "bytes": 4360,
+      "sha256": "1244d48a147cd995149e289fc03a50e6d54992545ad9325ec644560075964601"
     },
     "NSP_AIR": {
       "action": "BOMBERMAN_FEEDBACK_NSP_AIR",
@@ -415,13 +415,13 @@
       "sha256": "4add70dd9c40f8f2875eac69afe61030541071f0e0f228eec13b596cb731ee05"
     },
     "UAIR": {
-      "action": "BOMBERMAN_UAIR",
+      "action": "BOMBERMAN_64_UAIR",
       "frames": 35,
       "ticks": 34,
       "loop": false,
       "flags": 1,
-      "bytes": 672,
-      "sha256": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02"
+      "bytes": 5028,
+      "sha256": "e6cf217703a8d6f0e5e8af4b0ef81b33dc26c517ffcf05646b7f72921934b4cc"
     },
     "USMASH": {
       "action": "BOMBERMAN_64_USMASH",

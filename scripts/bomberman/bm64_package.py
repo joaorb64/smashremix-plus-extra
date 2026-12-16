@@ -21,6 +21,7 @@ R10_MANIFEST = '88f4676a0f21c4db91482ef4da96391d7b77fc920e8f499daa4922523a8f628d
 R11_MANIFEST = 'ec23fa93395b7e296e8c8478a772bc1c8f50aa2955b0fbdddbdc5df6328883fa'
 R12_MANIFEST = '3c825d6d04566e97fe8a98baa57d513aa27675abb8067c94d57e74fca923f702'
 R13_MANIFEST = 'fdd9eacfc249b34674c329895403d03255753633a4e82aca3126d989abc5fb02'
+R14_MANIFEST = 'c0a47cc103772931968ca7c76cf2a5f4fe615663573173239222c3112f2e03e3'
 FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
@@ -53,8 +54,8 @@ def stage_bomb_tilt(source, output):
         raise ValueError('The prop revision changed another R13 input')
 
 
-def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None, recovery_source=None):
-    original = guard(source) if feedback_source or run_turn or smash_source or recovery_source else parent.guard(source)
+def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None, recovery_source=None, aerial_source=None):
+    original = guard(source) if any((feedback_source, run_turn, smash_source, recovery_source, aerial_source)) else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
         raise ValueError('Expected a fresh destination and the baked BM64 scene')
@@ -66,12 +67,20 @@ def stage(source, study, output, feedback_source=None, run_turn=False, smash_sou
         raise ValueError('The smash revision requires the released R11 package')
     if recovery_source and original['files'][MANIFEST] != R12_MANIFEST:
         raise ValueError('The recovery revision requires the reviewed R12 package')
+    if aerial_source and original['files'][MANIFEST] != R14_MANIFEST:
+        raise ValueError('The aerial and crouch revision requires the released R14 package')
     shutil.copytree(source, output)
     (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if aerial_source:
+        from scripts.bomberman import bm64_aerials
+        shutil.copyfile(aerial_source / 'moves_data.asm', output / 'moves_data.asm')
+        manifest['files']['moves_data.asm'] = parent.O.sha((output / 'moves_data.asm').read_bytes())
+        manifest['aerial_crouch_revision'] = dict(parent_manifest_sha256=R14_MANIFEST,
+                                                  clips=list(bm64_aerials.TICKS))
     if recovery_source:
         from scripts.bomberman import jet_visibility
         raw, jet = jet_visibility.stage((source / 'character.bin').read_bytes())
@@ -186,6 +195,15 @@ def guard(package):
                 or bomb['wick'] != bomb['tilt']['wick']
                 or bomb['floor_contact']['support'] != bomb['tilt']['support']):
             raise ValueError('The body tilt or straight wick differs from the matched R14 resource')
+    if 'aerial_crouch_revision' in manifest:
+        from scripts.bomberman import bm64_aerials
+        revision = manifest['aerial_crouch_revision']
+        if revision != dict(parent_manifest_sha256=R14_MANIFEST, clips=list(bm64_aerials.TICKS)):
+            raise ValueError('Aerial or crouch revision lineage differs')
+        for slot, ticks in bm64_aerials.TICKS.items():
+            row = movement['clips'][slot]
+            if slot not in slots or (row['ticks'], row['loop'], row['flags']) != (ticks, slot == 'CROUCH', 1):
+                raise ValueError('Aerial or crouch action timing differs: ' + slot)
     for slot in slots:
         row = movement['clips'][slot]
         if row != inventory['owned'][slot] or row['action'] != 'BOMBERMAN_64_' + slot:
@@ -257,10 +275,12 @@ if __name__ == '__main__':
     revision.add_argument('--smash-source', type=Path, help='R12 smash events and bindings')
     revision.add_argument('--recovery-source', type=Path, help='R13 dash events and special fall binding')
     revision.add_argument('--tilt-bomb', action='store_true', help='Rotate the complete bomb over the matched R13 source')
+    revision.add_argument('--aerial-source', type=Path, help='R15 aerial contact bindings')
     args = parser.parse_args()
     if args.tilt_bomb:
         stage_bomb_tilt(args.source, args.output)
     elif args.study:
-        stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source, args.recovery_source)
+        stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source,
+              args.recovery_source, args.aerial_source)
     else:
         parser.error('Supply --study for a movement revision or --tilt-bomb for the R14 prop')

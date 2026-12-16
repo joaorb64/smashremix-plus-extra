@@ -15,7 +15,7 @@ import keyreduce
 import figatree
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
-from scripts.bomberman import bm64_package, bm64_recovery, bm64_smashes, jet_visibility, stage_clear
+from scripts.bomberman import bm64_aerials, bm64_package, bm64_recovery, bm64_smashes, jet_visibility, stage_clear
 from scripts.bomberman import owned_finishing80_v1 as parent
 from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
 from scripts.bomberman.compatibility import linear_animation
@@ -75,16 +75,19 @@ def bake(space, rig, slot):
     action = bpy.data.actions.new('BOMBERMAN_64_' + slot)
     action.use_fake_user = True
     action['bomberman_native_slot'] = slot
-    times = {**motion.CLIP_TICKS, **bm64_smashes.TICKS, **bm64_recovery.TICKS, 'TAUNT': stage_clear.TICKS}
+    times = {**motion.CLIP_TICKS, **bm64_smashes.TICKS, **bm64_recovery.TICKS, **bm64_aerials.TICKS,
+             'TAUNT': stage_clear.TICKS}
     action['bomberman_ticks'] = times[slot]
-    action['bomberman_loop'] = slot in motion.LOOPS
+    action['bomberman_loop'] = slot in motion.LOOPS or slot == 'CROUCH'
     space.use(action)
     # Invert the same rest-axis correction used by _GameSpace.sample. Work in
     # local axes so a squashed parent does not shear the child's rotation.
     bases = {name: local_basis(space, name) for name in space.bones}
     previous = {}
     authored = {**bm64_smashes.MATRICES, **bm64_recovery.MATRICES, 'TAUNT': stage_clear.matrices}
-    if slot in authored:
+    if slot in bm64_aerials.TICKS:
+        matrices = bm64_aerials.matrices(rig, slot)
+    elif slot in authored:
         matrices = authored[slot](rig)
     else:
         matrices = (rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')[0] for pose in motion.frames(slot))
@@ -127,6 +130,7 @@ def main():
     mode.add_argument('--run-turn-carrier', action='store_true', help='Repair the R10 run reversal')
     mode.add_argument('--smashes', action='store_true', help='Author the three R12 smash attacks over R11')
     mode.add_argument('--recovery', action='store_true', help='Author the running attack and both jetpack takes over R12')
+    mode.add_argument('--aerials', action='store_true', help='Author five aerials and the three crouch states over R14')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -144,6 +148,8 @@ def main():
         new_slots = list(bm64_smashes.TICKS)
     elif args.recovery:
         new_slots = list(bm64_recovery.TICKS)
+    elif args.aerials:
+        new_slots = list(bm64_aerials.TICKS)
     jet_character = None
     if new_slots:
         if not args.author:
@@ -156,6 +162,10 @@ def main():
                 expected_parent = bm64_package.R11_MANIFEST
             elif args.recovery:
                 expected_parent = bm64_package.R12_MANIFEST
+            elif args.aerials:
+                expected_parent = bm64_package.R14_MANIFEST
+                profile = dict(profile, asset_sha256=previous['asset_sha256'])
+                jet_character = (package / 'character.bin').read_bytes()
             if prior['files'][bm64_package.MANIFEST] != expected_parent:
                 raise ValueError('Unexpected parent package for the requested take')
             slots = list(dict.fromkeys([*previous['movement_slots'], *new_slots]))
@@ -210,7 +220,7 @@ def main():
         action = bpy.data.actions[name]
         count, values, _ = sample_action(space, action)
         flags = action.get('bomberman_motion_flags', 1) if changed else old['flags']
-        loop = slot in motion.LOOPS if changed else old['loop']
+        loop = bool(action['bomberman_loop']) if changed else old['loop']
         raw = linear_animation(fighter, flags, values, loop)
         if slot not in new_slots and raw != (package / 'animations' / (slot + '.bin')).read_bytes():
             raise ValueError('Saved scene replay differs: ' + slot)

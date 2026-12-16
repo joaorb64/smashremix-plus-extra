@@ -20,6 +20,7 @@ class BombermanFinishingSource(unittest.TestCase):
         cls.stage_clear = 'stage_clear_playtest' in cls.checked['manifest']
         cls.smashes = 'smash_revision' in cls.checked['manifest']
         cls.recovery = 'recovery_revision' in cls.checked['manifest']
+        cls.aerials = 'aerial_crouch_revision' in cls.checked['manifest']
 
     def test_owned80_source_and_complete_motion_inventory(self):
         self.assertEqual(self.checked['physical_files'],
@@ -32,7 +33,7 @@ class BombermanFinishingSource(unittest.TestCase):
         if not self.has_movement:
             self.skipTest('Pre-BM64 source')
         movement = self.checked['movement']
-        expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery
+        expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery + 8 * self.aerials
         self.assertEqual(movement['actions'], 80 + expected_slots)
         self.assertEqual(len(movement['movement_slots']), expected_slots)
         fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
@@ -75,6 +76,31 @@ class BombermanFinishingSource(unittest.TestCase):
                     self.assertEqual(travel[0], 0)
                     self.assertEqual(travel[16], 140)
                     self.assertEqual(travel[-1], travel[16])
+
+    def test_aerial_and_crouch_transitions(self):
+        if not self.aerials:
+            self.skipTest('Pre-aerial revision')
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+
+        def poses(slot):
+            clip = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=1)
+            self.assertIsNone(clip['note'])
+            return worlds(fighter, clip)
+
+        fall = poses('FALL')[0]
+        for slot in ('NAIR', 'FAIR', 'BAIR', 'UAIR', 'DAIR'):
+            with self.subTest(slot=slot):
+                motion = poses(slot)
+                np.testing.assert_allclose(motion[[0, -1]], [fall, fall], atol=.04)
+        down, hold, up = [poses(s) for s in ('CROUCH_DOWN', 'CROUCH', 'CROUCH_UP')]
+        idle = poses('IDLE')[0]
+        for first, second in ((idle, down[0]), (down[-1], hold[0]), (hold[-1], hold[0]),
+                              (hold[0], up[0]), (up[-1], idle)):
+            np.testing.assert_allclose(first, second, atol=.04)
+        self.assertGreater(idle[8, 1, 3] - hold[:, 8, 1, 3].max(), 45)
+        for foot in (18, 23):
+            drift = np.linalg.norm(hold[:, foot, :3, 3] - hold[0, foot, :3, 3], axis=1)
+            self.assertLess(np.max(drift), 1)
 
     def test_doubled_bomb_resource_and_clearance(self):
         manifest = self.checked['manifest']['bomb']
