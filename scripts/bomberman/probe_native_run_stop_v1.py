@@ -1,4 +1,4 @@
-"""Real DropGround conditional selection, source event and immediate native kick."""
+"""Run, stop and reverse a native Bomberman using the primary controller."""
 import argparse
 import hashlib
 import json
@@ -16,6 +16,7 @@ from scripts.bomberman.probe_native_source_throw_v1 import Cpu as SourceCpu,Init
 from scripts.bomberman.runtime.verify_native_heap import relocation_size
 from scripts.bomberman.prepare import load_folder
 import jointattrs as J
+from scripts.bomberman.runtime.run_reversal import run_reversals
 
 class Cpu(SourceCpu):
     def write(self,address,value,size=4):
@@ -33,7 +34,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--direct-reversal', choices=('right', 'left'),
+                   help='Reach Run, reverse the stick and repeat in the opposite direction.')
+    p.add_argument('--expect-reported-fault', action='store_true',
+                   help='Require the historical TurnRun fault at 0x800D8C58 / address 0x1C.')
     a = p.parse_args()
+    if a.expect_reported_fault and not a.direct_reversal:
+        p.error('--expect-reported-fault requires --direct-reversal')
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1' or a.output.exists():
         raise ValueError('Existing sole lease and fresh diagnostic required')
     a.output.mkdir(parents=True)
@@ -397,6 +404,16 @@ def main():
             advance()
         else:raise ValueError('No native ground opportunity')
         run(0x800E7F68,victim,limit=12000000)
+        if a.direct_reversal:
+            report['schema'] = 'bomberman-native-controller-direct-running-reversal-v1'
+            run_reversals(q, rom, labels, own, victim, fp, run, a.direct_reversal,
+                          a.expect_reported_fault, report)
+            if any(block(at,16)!=guard for at in guard_addresses):
+                raise ValueError('Native File guard changed')
+            report.update(passed=True, phase='complete-native-controller-direct-reversal',
+                          constructor_executed=True)
+            print(json.dumps(dict(passed=True, outcome=report['direct_reversal']['outcome'])), flush=True)
+            return
         for value,count,button in ((80,20,0),(80,1,0x80),(80,40,0),(0,60,0),(-80,30,0),(-80,1,0x80),(-80,30,0),(0,40,0)):
             stick(value)
             for index in range(count):

@@ -1,6 +1,6 @@
 {
   "scene": "movement_source/bomberman-bm64.blend",
-  "scene_sha256": "5d92ad84ff5f29d9c08fbc54fb47e56b95a1ad44b4a661dee62770ca47bdad33",
+  "scene_sha256": "668de69e5ba25a786f343bd2f1ef5b6981a8f64ddb7912223edfecb49f60662f",
   "movement_slots": [
     "IDLE",
     "WALK",
@@ -78,9 +78,9 @@
       "frames": 19,
       "ticks": 18,
       "loop": false,
-      "flags": 1,
-      "bytes": 2408,
-      "sha256": "3ed3bfa20b0dc1a58ed8391ac39ce28ee969c6f9ad358e65d1db3e314ceaa0ac"
+      "flags": 1073741825,
+      "bytes": 2516,
+      "sha256": "fdf59388732d9be028c36819987f02a12a8183439f24de83f2dabfad1fac50ce"
     },
     "JUMP_SQUAT": {
       "action": "BOMBERMAN_64_JUMP_SQUAT",

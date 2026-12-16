@@ -12,6 +12,7 @@ import numpy as np
 from mathutils import Matrix
 from blend_gamespace import _GameSpace, sample_action
 import keyreduce
+import figatree
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
 from scripts.bomberman import bm64_package, stage_clear
@@ -35,6 +36,40 @@ def load(package, scene, reference, profile):
     return space, control
 
 
+def local_basis(space, name):
+    bone = space.arm.data.bones[name]
+    rest = bone.matrix_local
+    inverse_parent_correction = Matrix.Identity(4)
+    if bone.parent is not None and bone.parent.name in space.corr:
+        rest = bone.parent.matrix_local.inverted() @ rest
+        inverse_parent_correction = space.corr[bone.parent.name].inverted()
+    return (rest.inverted() @ inverse_parent_correction @ space.A, space.Ai @ space.corr[name])
+
+
+def attach_turn_run_carrier(space, fighter, package):
+    flags = 0x40000001
+    donor = figatree.load(fighter, (package / 'animations/COMPAT_022.bin').read_bytes(), flags=flags)
+    track = donor['values']['TransN']['tz']
+    if donor['note'] or len(track) != 23 or np.argmax(track) != 14:
+        raise ValueError('Expected the original 22-tick turn-run displacement with its pivot on tick 14')
+    action = bpy.data.actions['BOMBERMAN_64_RUN_TURN']
+    space.use(action)
+    action['bomberman_motion_flags'] = flags
+    left, right = local_basis(space, 'TransN')
+    carrier = space.arm.pose.bones['TransN']
+    for tick in range(19):
+        # Bomberman's run_turn script reverses facing on tick 12. Align the
+        # inherited skid's stop with that event and return to zero at Run.
+        donor_tick = np.interp(tick, (0, 12, 18), (0, 14, 22))
+        distance = float(np.interp(donor_tick, np.arange(len(track)), track))
+        carrier.location = (left @ Matrix.Translation((0., 0., distance)) @ right).to_translation()
+        carrier.keyframe_insert('location', frame=tick, group='TransN')
+    for curve in keyreduce.action_fcurves(action):
+        if curve.data_path == carrier.path_from_id('location'):
+            for key in curve.keyframe_points:
+                key.interpolation = 'LINEAR'
+
+
 def bake(space, rig, slot):
     action = bpy.data.actions.new('BOMBERMAN_64_' + slot)
     action.use_fake_user = True
@@ -44,16 +79,7 @@ def bake(space, rig, slot):
     space.use(action)
     # Invert the same rest-axis correction used by _GameSpace.sample. Work in
     # local axes so a squashed parent does not shear the child's rotation.
-    bases = {}
-    for name in space.bones:
-        bone = space.arm.data.bones[name]
-        rest = bone.matrix_local
-        inverse_parent_correction = Matrix.Identity(4)
-        if bone.parent is not None and bone.parent.name in space.corr:
-            rest = bone.parent.matrix_local.inverted() @ rest
-            inverse_parent_correction = space.corr[bone.parent.name].inverted()
-        bases[name] = (rest.inverted() @ inverse_parent_correction @ space.A,
-                       space.Ai @ space.corr[name])
+    bases = {name: local_basis(space, name) for name in space.bones}
     previous = {}
     matrices = (stage_clear.matrices(rig) if slot == 'TAUNT' else
                 (rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')[0] for pose in motion.frames(slot)))
@@ -90,6 +116,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--author', nargs='+', choices=motion.CLIPS)
     mode.add_argument('--stage-clear', action='store_true', help='Extend the saved R9 movement scene')
+    mode.add_argument('--run-turn-carrier', action='store_true', help='Repair the R10 run reversal')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -98,22 +125,31 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     profile = json.loads((package / parent.PROFILE).read_bytes())
     fighter = MF.load(package / 'main.bin', package / 'character.bin', 0x420, 0, 8, {})
-    new_slots = args.author or (['TAUNT'] if args.stage_clear else [])
+    new_slots = args.author or []
+    if args.stage_clear:
+        new_slots = ['TAUNT']
+    elif args.run_turn_carrier:
+        new_slots = ['RUN_TURN']
     if new_slots:
-        if args.stage_clear:
-            previous = bm64_package.guard(package)['movement']
-            if 'TAUNT' in previous['movement_slots']:
-                raise ValueError('Expected the R9 parent scene')
-            slots = [*previous['movement_slots'], *new_slots]
+        if args.stage_clear or args.run_turn_carrier:
+            prior = bm64_package.guard(package)
+            previous = prior['movement']
+            expected_parent = bm64_package.R10_MANIFEST if args.run_turn_carrier else bm64_package.R9_MANIFEST
+            if prior['files'][bm64_package.MANIFEST] != expected_parent:
+                raise ValueError('Unexpected parent package for the requested take')
+            slots = list(dict.fromkeys([*previous['movement_slots'], *new_slots]))
             original_scene = previous['scene']
         else:
             parent.guard(package)
             slots = new_slots
             original_scene = parent.SCENE
         space, control = load(package, package / original_scene, args.reference, profile)
-        rig = motion.Rig(fighter)
-        for slot in new_slots:
-            bake(space, rig, slot)
+        if args.run_turn_carrier:
+            attach_turn_run_carrier(space, fighter, package)
+        else:
+            rig = motion.Rig(fighter)
+            for slot in new_slots:
+                bake(space, rig, slot)
         restore_control(space, control)
         scene = out / 'bomberman-bm64.blend'
         bpy.ops.wm.save_as_mainfile(filepath=str(scene), check_existing=False)
@@ -131,8 +167,9 @@ def main():
         changed = slot in slots
         old = profile['clips'].get(slot)
         name = 'BOMBERMAN_64_' + slot if changed else old['action']
-        count, values, _ = sample_action(space, bpy.data.actions[name])
-        flags = 1 if changed else old['flags']
+        action = bpy.data.actions[name]
+        count, values, _ = sample_action(space, action)
+        flags = action.get('bomberman_motion_flags', 1) if changed else old['flags']
         loop = slot in motion.LOOPS if changed else old['loop']
         raw = linear_animation(fighter, flags, values, loop)
         if slot not in new_slots and raw != (package / 'animations' / (slot + '.bin')).read_bytes():

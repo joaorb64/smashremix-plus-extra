@@ -90,6 +90,25 @@ class BombermanFinishingSource(unittest.TestCase):
         self.assertLess(np.abs(held[:, :, :3, :3]).max(), .005)
         self.assertLess(np.linalg.norm(held[:, :, :3, 3], axis=2).max(), .65)
 
+    def test_running_reversal_uses_real_displacement_at_its_facing_change(self):
+        if 'run_turn_repair' not in self.checked['manifest']:
+            self.skipTest('Pre-reversal repair')
+        flags = self.checked['movement']['clips']['RUN_TURN']['flags']
+        self.assertEqual(flags, 0x40000001)
+        self.assertIn('Action.TurnRun,File.BOMBERMAN_ANIM_RUN_TURN,BombermanMoves.run_turn,0x40000001)',
+                      (self.package/'main.asm').read_text())
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+        def path(slot):
+            packet = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=flags)
+            self.assertIsNone(packet['note'])
+            return packet['values']['TransN']['tz']
+        inherited = path('COMPAT_022')
+        skid = path('RUN_TURN')
+        expected = np.interp(np.interp(np.arange(19), (0, 12, 18), (0, 14, 22)), np.arange(23), inherited)
+        np.testing.assert_allclose(skid, expected, atol=.26)
+        self.assertEqual(np.argmax(skid), 12)
+        self.assertEqual(skid[0], skid[-1])
+
     def test_css_pose_and_synthetic_announcer(self):
         config = yaml.safe_load((self.package/'config.yaml').read_bytes())
         self.assertEqual(config['definitions']['select_pose'], 4)

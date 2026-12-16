@@ -87,7 +87,7 @@ def footprint(tris, matrix, sample):
 def capture(subject, path, out):
     raw = (path/'inputs/bomb.bin').read_bytes()
     digest = bomb_floor.sha(raw)
-    seated = subject == 'R10'
+    seated = subject != 'R9'
     if digest != (bomb_floor.R10_BOMB if seated else bomb_floor.R9_BOMB):
         raise ValueError('Capture contains the wrong bomb for '+subject)
     rom = MatrixRom(path/'ssb64asm_extra.z64')
@@ -171,22 +171,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('baseline','capture','output'):
         parser.add_argument('--'+arg,type=Path,required=True)
+    parser.add_argument('--candidate-label', choices=('R10', 'R11'), default='R10')
     args=parser.parse_args()
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise ValueError('Use the shared heavy-resource lease')
     args.output.mkdir(parents=True,exist_ok=False)
     result = {}; images=[]
-    for label,path in [('R9',args.baseline),('R10',args.capture)]:
+    for label,path in [('R9',args.baseline),(args.candidate_label,args.capture)]:
         out=args.output/label;out.mkdir()
         result[label], data = capture(label,path,out)
         images.append(panel(*data,label+'   grounded Down B'))
     old=result['R9']['observations']['settled']
-    new=result['R10']['observations']['settled']
+    new=result[args.candidate_label]['observations']['settled']
     ratio=new['draw_width']/old['draw_width']
     if not (45.5<old['lowest_triangle_distance']<46.5 and 1.30<ratio<1.32):
         raise ValueError('Unexpected R9 hover or measured candidate diameter ratio')
     for phase in ('contact','settled'):
-        row=result['R10']['observations'][phase]
+        row=result[args.candidate_label]['observations'][phase]
         if not -10<row['lowest_triangle_distance']<0 or not -2<row['first_ring_distance'][0]<=row['first_ring_distance'][1]<0:
             raise ValueError('The full first latitude ring must visibly meet the actual floor')
     image=Image.new('RGB',(images[0].width*2,images[0].height))
@@ -200,7 +201,7 @@ def main():
                   gameplay_or_GPU=False,preview='side-by-side.png')
     (args.output/'floor.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(passed=True,diameter_ratio=ratio,R9_gap=old['lowest_triangle_distance'],
-                          R10_first_ring=new['first_ring_distance'])))
+                          candidate=args.candidate_label, first_ring=new['first_ring_distance'])))
 
 
 if __name__ == '__main__':

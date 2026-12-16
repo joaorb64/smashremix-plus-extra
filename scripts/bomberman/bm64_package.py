@@ -17,6 +17,7 @@ SCENE = 'movement_source/bomberman-bm64.blend'
 MANIFEST = 'source-manifest.json'
 ANIMATIONS = 'animation_sources.json'
 R9_MANIFEST = '280c42326e79fd58938527a60050229c9d3c60390f2f0b54eb1fc0c3344d734a'
+R10_MANIFEST = '88f4676a0f21c4db91482ef4da96391d7b77fc920e8f499daa4922523a8f628d'
 FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
@@ -24,19 +25,30 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def stage(source, study, output, feedback_source=None):
-    original = guard(source) if feedback_source else parent.guard(source)
+def stage(source, study, output, feedback_source=None, run_turn=False):
+    original = guard(source) if feedback_source or run_turn else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
         raise ValueError('Expected a fresh destination and the baked BM64 scene')
     if feedback_source and original['files'][MANIFEST] != R9_MANIFEST:
         raise ValueError('Stage the playtest revision from the delivered R9 package')
+    if run_turn and original['files'][MANIFEST] != R10_MANIFEST:
+        raise ValueError('The direction-change repair requires the matched R10 package')
     shutil.copytree(source, output)
     (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if run_turn:
+        binding = b'Action.TurnRun,File.BOMBERMAN_ANIM_RUN_TURN,BombermanMoves.run_turn,'
+        main = (source / 'main.asm').read_bytes()
+        if main.count(binding + b'0x1)') != 1 or movement['clips']['RUN_TURN']['flags'] != 0x40000001:
+            raise ValueError('Expected one R10 turn-run binding and a matching source carrier')
+        (output / 'main.asm').write_bytes(main.replace(binding + b'0x1)', binding + b'0x40000001)'))
+        manifest['files']['main.asm'] = parent.O.sha((output / 'main.asm').read_bytes())
+        manifest['run_turn_repair'] = dict(parent_manifest_sha256=R10_MANIFEST,
+            clip='RUN_TURN', carrier_source='COMPAT_022', pivot_tick=12)
     if feedback_source:
         from tempfile import TemporaryDirectory
         from scripts.bomberman import bomb_floor
@@ -84,6 +96,10 @@ def guard(package):
                 or 'TAUNT' not in slots or manifest['bomb']['sha256'] != manifest['files']['bomb.bin']):
             raise ValueError('Incomplete playtest revision')
         expected.update({name: manifest['files'][name] for name in FEEDBACK_FILES})
+    if 'run_turn_repair' in manifest:
+        if (manifest['run_turn_repair']['parent_manifest_sha256'] != R10_MANIFEST
+                or movement['clips']['RUN_TURN']['flags'] != 0x40000001):
+            raise ValueError('Reversal source lost its required motion joint')
     for slot in slots:
         row = movement['clips'][slot]
         if row != inventory['owned'][slot] or row['action'] != 'BOMBERMAN_64_' + slot:
@@ -148,6 +164,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Stage the new movement scene over its original R8 package')
     for name in ('source', 'study', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
-    parser.add_argument('--feedback-source', type=Path, help='R10 action bindings and expression script')
+    revision = parser.add_mutually_exclusive_group()
+    revision.add_argument('--feedback-source', type=Path, help='R10 action bindings and expression script')
+    revision.add_argument('--run-turn', action='store_true', help='Stage the repaired reversal over R10')
     args = parser.parse_args()
-    stage(args.source, args.study, args.output, args.feedback_source)
+    stage(args.source, args.study, args.output, args.feedback_source, args.run_turn)

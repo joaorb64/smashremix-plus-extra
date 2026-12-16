@@ -221,7 +221,7 @@ Character.edit_action_parameters(BOMBERMAN,Action.Run,File.BOMBERMAN_ANIM_RUN,Bo
 Character.edit_action_parameters(BOMBERMAN,Action.Dash,File.BOMBERMAN_ANIM_DASH,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.RunBrake,File.BOMBERMAN_ANIM_BRAKE,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.Turn,File.BOMBERMAN_ANIM_TURN,BombermanMoves.turn,0x1)
-Character.edit_action_parameters(BOMBERMAN,Action.TurnRun,File.BOMBERMAN_ANIM_RUN_TURN,BombermanMoves.run_turn,0x1)
+Character.edit_action_parameters(BOMBERMAN,Action.TurnRun,File.BOMBERMAN_ANIM_RUN_TURN,BombermanMoves.run_turn,0x40000001)
 Character.edit_action_parameters(BOMBERMAN,Action.JumpSquat,File.BOMBERMAN_ANIM_JUMP_SQUAT,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.ShieldJumpSquat,File.BOMBERMAN_ANIM_JUMP_SQUAT,BombermanMoves.quiet,0x1)
 Character.edit_action_parameters(BOMBERMAN,Action.JumpF,File.BOMBERMAN_ANIM_JUMP,BombermanMoves.quiet,0x1)
