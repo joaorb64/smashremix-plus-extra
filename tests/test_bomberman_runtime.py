@@ -203,8 +203,10 @@ class BombermanRuntimeTests(unittest.TestCase):
             self.assertEqual(x.read(desc),0)
             if x.read(desc+44)==1:
                 raw=bytes(self.table[self.bomb_id].extract('data'))
+                from scripts.bomberman.bomb_floor import R9_BOMB, R10_BOMB
+                transform = self.rom.word(self.label('item_info_array','BombermanBomb') + 12)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                    '1437b8a149460d208335515e09e53315cacfa0fb0abd28cd22a70813e4d4c61c')
+                                 {0x1B000000: R9_BOMB, 0x1C000000: R10_BOMB}[transform])
                 self.assertEqual(x.read(desc+4),0,'Native disposable parent has no display list')
                 self.assertEqual(x.read(desc+88),0x12)
                 desc+=44 # Explicit GC boundary supplies the promoted child.

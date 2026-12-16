@@ -1,4 +1,4 @@
-"""Build and qualify a Bomberman motion revision against the frozen R8 full roster."""
+"""Build Bomberman's R9 movement or R10 follow-up against its frozen predecessor."""
 import argparse
 import hashlib
 import importlib.util
@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -15,6 +16,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'artifacts/near-completion-full29-20261213-r8-v5'
 R8 = '7d1633947d82f897fba51fefabd34bb8afe40af51fea4ebcceaa3afe94ba50c5'
+R9 = '080b59b324bc427607e31ecffdd766e87a83321f29947a117b4929d2c521a38d'
+R9_CAPTURE = ROOT / 'artifacts/bomberman-r9-20261214'
+R10_GAME_INPUTS = {'BombermanSpecial.asm', 'main.asm', 'moves_data.asm', 'bomb.bin', 'bomb_fx_layout.asm'}
 LOCOMOTION = set('IDLE WALK DASH RUN BRAKE TURN RUN_TURN JUMP_SQUAT JUMP JUMP_AERIAL FALL LAND'.split())
 REGRESSIONS = (
     'tests.test_css_preview_generation', 'tests.test_css_preview_runtime',
@@ -43,7 +47,7 @@ def inventory(package):
             for path in sorted(package.rglob('*')) if path.is_file()}
 
 
-def check_source(package, baseline, slots):
+def check_source(package, baseline, slots, *, r10=False):
     before = inventory(baseline)
     after = inventory(package)
     old_clips = {name: sha for name, sha in before.items() if name.startswith('animations/')}
@@ -57,7 +61,8 @@ def check_source(package, baseline, slots):
         if before.get(name) == after.get(name) or name in new_clips:
             continue
         # Models, game scripts, attributes, audio and dependencies are frozen.
-        if not (name.endswith(('.blend', '.json')) or re.search(r'\.blend\d+$', name)):
+        if not (name.endswith(('.blend', '.json')) or re.search(r'\.blend\d+$', name)
+                or r10 and name in R10_GAME_INPUTS):
             raise ValueError('Non-motion game input changed: ' + name)
     manifest = read(package / 'source-manifest.json')
     if after.get(manifest['active_source_scene']) != manifest['blend_sha256']:
@@ -97,7 +102,62 @@ def run(workspace, out, label, argv, env=None):
         raise RuntimeError(f'{label} exited {result.returncode}, see {log}')
 
 
-def compare_files(old_rom, rom, symbols, file_asm, package, changed):
+def check_descriptors(old_image, image, old_labels, labels, aliases, changed, r10):
+    """Read native status indices and compare each fighter/menu row including its moving script label."""
+    fighter = labels['Character.BOMBERMAN_character_struct']
+    old_fighter = old_labels['Character.BOMBERMAN_character_struct']
+    status_indices = {status: image.word(0x80128DD8 + 20 * status) >> 22 for status in range(0xDC)}
+    for status, index in status_indices.items():
+        if old_image.word(0x80128DD8 + 20 * status) >> 22 != index:
+            raise ValueError(f'Common status {status:#x} changed motion index')
+    old_names = {}
+    for name, value in old_labels.items():
+        if value >= 0x80400000:
+            old_names.setdefault(value, []).append(name)
+    routes = {slot: [] for slot in changed}
+    by_file = {aliases[slot]: slot for slot in changed}
+    replacements = {}
+    if r10:
+        dance = (aliases['TAUNT'], labels['Bomberman.BombermanMoves.stage_clear'], 1)
+        landing = (aliases['LAND'], labels['Bomberman.BombermanMoves.quiet'], 1)
+        replacements = {('action', status_indices[0xBD]): dance, ('menu', 4): dance, ('menu', 7): dance,
+                        ('action', status_indices[0xD6]): landing, ('action', status_indices[0xDA]): landing}
+    shifted = []
+    for name, pointer in [('action', 0x64), ('menu', 0x68)]:
+        def rows(rom, actor):
+            count = rom.word(actor + 0x6C) if name == 'action' else rom.word(rom.word(actor + 0x70))
+            if not 0 < count <= 512:
+                raise ValueError('Invalid Bomberman descriptor count')
+            return list(struct.iter_unpack('>III', rom.block(rom.word(actor + pointer), count * 12)))
+        prior, current = rows(old_image, old_fighter), rows(image, fighter)
+        for i, (old, new) in enumerate(zip(prior, current, strict=True)):
+            fid, address, flags = old
+            target = replacements.get((name, i))
+            if target is not None:
+                if new != target:
+                    raise ValueError(f'Incorrect R10 {name} row {i}: {new}')
+            else:
+                # Runtime code size may move addresses. Require the same exact script
+                # symbol at the new address. Original Main-relative words must stay exact.
+                symbols_at_old = old_names.get(address, [])
+                same_script = (any(labels.get(key) == new[1] for key in symbols_at_old)
+                               if symbols_at_old else new[1] == address)
+                if new[0] != fid or new[2] != flags or not same_script:
+                    raise ValueError(f'Unexpected {name} descriptor change at {i}: {old} -> {new}')
+                if address != new[1]:
+                    shifted.append([name, i, next(key for key in symbols_at_old if labels.get(key) == new[1])])
+            if new[0] in by_file:
+                slot = by_file[new[0]]
+                if name == 'menu':
+                    routes[slot].append([name, i])
+                else:
+                    routes[slot].extend([name, status] for status, index in status_indices.items() if i == index)
+    if any(not uses for uses in routes.values()):
+        raise ValueError('A changed motion has no compiled common action or menu binding')
+    return routes, shifted
+
+
+def compare_files(old_rom, rom, symbols, file_asm, package, changed, *, r10=False):
     from tests.blitz_mips import symbols as parse_symbols
     from tests.css_native_files import compiled_file_table, compiled_fighter_count
     from tests.test_css_preview_runtime import CssRom
@@ -116,8 +176,17 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed):
     for slot, native in aliases.items():
         if files[native].extract('data') != (package / 'animations' / (slot + '.bin')).read_bytes():
             raise ValueError('Compiled motion does not match its source: ' + slot)
+    fighter = labels['Character.BOMBERMAN_character_struct']
+    old_labels = parse_symbols(old_rom.parent / 'symbols.log')
     actual = set()
     changed_ids = {aliases[slot] for slot in changed}
+    permitted = changed_ids.copy()
+    bomb_id = image.word(fighter + 0x14)
+    if r10:
+        if files[bomb_id].extract('data') != (package / 'bomb.bin').read_bytes():
+            raise ValueError('Compiled bomb differs from the matched R10 package')
+        if files[bomb_id].data != old_files[bomb_id].data:
+            permitted.add(bomb_id)
     for index, (a, b) in enumerate(zip(old_files, files)):
         if (a.idx, a.res) != (b.idx, b.res) or (a.tbl != b.tbl and index not in changed_ids):
             raise ValueError(f'Native relocation metadata changed for File {index}')
@@ -129,30 +198,9 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed):
                 raise ValueError(f'Compiled motion relocation head differs for File {index}')
         if a.data != b.data:
             actual.add(index)
-    if actual != changed_ids:
+    if actual != permitted:
         raise ValueError(f'Unexpected stored native File differences: {sorted(actual)}')
-    fighter = labels['Character.BOMBERMAN_character_struct']
-    old_fighter = parse_symbols(old_rom.parent / 'symbols.log')['Character.BOMBERMAN_character_struct']
-    routes = {name: [] for name in changed}
-    # Compare all descriptors, including move-script pointers and transform flags.
-    # The different walk speeds, both jumps, turn variants and menu uses share clips.
-    for table_name, pointer in [('action', 0x64), ('menu', 0x68)]:
-        def descriptors(image_, actor):
-            count = (image_.word(actor + 0x6C) if table_name == 'action' else
-                     image_.word(image_.word(actor + 0x70)))
-            if not 0 < count <= 512:
-                raise ValueError('Invalid movement descriptor count')
-            return image_.block(image_.word(actor + pointer), count * 12)
-        rows = descriptors(image, fighter)
-        if rows != descriptors(old_image, old_fighter):
-            raise ValueError('R8 movement descriptors changed: ' + table_name)
-        names = {aliases[slot]: slot for slot in changed}
-        for offset in range(0, len(rows), 12):
-            slot = names.get(int.from_bytes(rows[offset:offset + 4], 'big'))
-            if slot is not None:
-                routes[slot].append([table_name, offset // 12 + (6 if table_name == 'action' else 0)])
-    if any(not ids for ids in routes.values()):
-        raise ValueError('A reviewed movement clip has no compiled action or menu binding')
+    routes, shifted = check_descriptors(old_image, image, old_labels, labels, aliases, changed, r10)
     # The motion descriptor array starts at action 6. The menu array starts at zero.
     bindings = {}
     for name, pointer, index in [('Fall', 0x64, 0x1A - 6), ('FallAerial', 0x64, 0x1B - 6),
@@ -162,39 +210,86 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed):
         if native != aliases['FALL'] or flags != 1:
             raise ValueError('Compiled FALL binding differs: ' + name)
         bindings[name] = {'File': native, 'flags': flags}
-    return dict(native_File_count=len(files), unchanged_native_Files=len(files) - len(actual),
-                changed_motions={slot: aliases[slot] for slot in sorted(changed)},
-                FALL_bindings=bindings, movement_bindings=routes, fighter_id=hex(image.fighter_id(fighter)))
+    result = dict(native_File_count=len(files), unchanged_native_Files=len(files) - len(actual),
+                  changed_motions={slot: aliases[slot] for slot in sorted(changed)},
+                  FALL_bindings=bindings, movement_bindings=routes, fighter_id=hex(image.fighter_id(fighter)))
+    if r10:
+        from scripts.bomberman.runtime import verify_air_landing_timing
+        css = labels['CharacterSelect.selection_action_table'] + 4 * image.fighter_id(fighter)
+        if image.word(css) != 0x00010004:
+            raise ValueError('Bomberman selection does not select menu submotion 4')
+        stage_clear = labels['Bomberman.BombermanMoves.stage_clear']
+        words = struct.unpack('>7I', image.block(stage_clear, 28))
+        if words != (0x18000000, 0xAC000000, 0x04000006, 0xAC000009, 0x0400005B, 0xAC000000, 0):
+            raise ValueError('Stage-clear expression schedule differs from the reviewed dance')
+        sys.path.insert(0, str(ROOT / 'scripts/ssb64_model'))
+        import figatree
+        import model_files
+        model = model_files.load(package / 'main.bin', package / 'character.bin', 0x420, 0, 8, {})
+        dance = figatree.load(model, bytes(files[aliases['TAUNT']].extract('data')), flags=1)
+        if dance['frames'] != 113 or dance['loop'] or dance['note']:
+            raise ValueError('Stage-clear dance must finish after 112 ticks')
+        result.update(changed_native_Files=sorted(actual), bomb_File=bomb_id,
+                      stage_clear=dict(ticks=112, expression_events=[[0, 0], [6, 9], [97, 0]],
+                                       status='0xBD', menu_slots=[4, 7], CSS_selector=hex(image.word(css))),
+                      shifted_script_labels=shifted, landing_timing=dict(
+                          R9=verify_air_landing_timing.verify(old_rom, old_labels, aliases,
+                              old_rom.parent.parent / 'workspace/extra_characters/Bomberman', old=True),
+                          R10=verify_air_landing_timing.verify(rom, labels, aliases, package)))
+    return result
+
+
+def stage_native_capture(workspace, candidate, target):
+    """Prepare the actual File inputs consumed by the native item actor and draw probe."""
+    inputs = target / 'inputs'
+    inputs.mkdir(parents=True)
+    (target / 'qualification-v1').mkdir()
+    for name in ('build.json', 'ssb64asm_extra.z64', 'symbols.log', 'File.asm'):
+        shutil.copy2(candidate / name, target / name)
+    shutil.copy2(candidate / 'motion-heap.json', target / 'qualification-v1/motion-heap.json')
+    for name in ('main.bin', 'main_reqlist.txt', 'character.bin', 'config.yaml', 'bomb.bin',
+                 'sprites.bin', 'source-manifest.json'):
+        shutil.copy2(workspace / 'extra_characters/Bomberman' / name, inputs / name)
+    run(workspace, target, 'dependency-graph', [sys.executable, '-B', 'scripts/bomberman/audit_full29_aux_v1.py',
+        '--capture', target, '--output', target / 'owned-aux-graph-v1.json'])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--package', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--baseline', default=BASELINE, type=Path,
-                        help='R8 capture containing workspace/ and candidate/')
+    parser.add_argument('--release', choices=('r9', 'r10'), default='r9')
+    parser.add_argument('--baseline', type=Path, help='Predecessor capture containing workspace/ and candidate/')
+    parser.add_argument('--callback-check', type=Path, help='R10 compiled bomb callback suite')
     parser.add_argument('--slots', nargs='+', help='Exact set of motion names expected to change')
     args = parser.parse_args()
-    source, out, base = (path.resolve() for path in (args.package, args.output, args.baseline))
+    r10 = args.release == 'r10'
+    base = (args.baseline or (R9_CAPTURE if r10 else BASELINE)).resolve()
+    source, out = args.package.resolve(), args.output.resolve()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through scripts/heavy_resource.py')
     if out.exists() or not out.is_relative_to(ROOT / 'artifacts') or any(
             out.is_relative_to(path) for path in (source, base)):
         raise ValueError('Select a fresh artifacts directory outside the package and R8 capture')
     old, frozen = base / 'candidate', base / 'workspace'
-    old_rom = old / 'EXTRA29-BOMBERMAN-R8-SRAM96.z64'
-    if digest(old_rom) != R8 or read(old / 'qualification.json')['ROM_SHA256'] != R8:
-        raise ValueError('Qualified R8 ROM required')
-    changed, source_inventory = check_source(source, frozen / 'extra_characters/Bomberman', args.slots)
+    old_rom = old / ('ssb64asm_extra.z64' if r10 else 'EXTRA29-BOMBERMAN-R8-SRAM96.z64')
+    expected_sha = R9 if r10 else R8
+    if digest(old_rom) != expected_sha or read(old / 'qualification.json')['ROM_SHA256'] != expected_sha:
+        raise ValueError('Qualified predecessor ROM required')
+    if r10 and inventory(frozen / 'extra_characters/Bomberman') != read(old / 'source-inputs.json'):
+        raise ValueError('Frozen R9 fighter package differs from the qualified inventory')
+    release_files = BASELINE / 'candidate' if r10 else old
+    changed, source_inventory = check_source(source, frozen / 'extra_characters/Bomberman',
+                                             args.slots or (['TAUNT'] if r10 else None), r10=r10)
     workspace, candidate = out / 'workspace', out / 'candidate'
     candidate.mkdir(parents=True)
     write(candidate / 'source-inputs.json', source_inventory)
-    print('Copying frozen R8 build inputs', flush=True)
+    print('Copying frozen predecessor build inputs', flush=True)
     stage_workspace(frozen, workspace, source)
     staged = workspace / 'extra_characters/Bomberman'
     if inventory(staged) != source_inventory:
         raise ValueError('Candidate package changed during staging')
-    for name, sha in read(old / 'package-before.json').items():
+    for name, sha in read(release_files / 'package-before.json').items():
         if not name.startswith('extra_characters/Bomberman/') and digest(workspace / name) != sha:
             raise ValueError('Isolated roster input differs from R8: ' + name)
     def check_input_delay():
@@ -211,17 +306,17 @@ def main():
         shutil.copy2(workspace / filename, target)
     log = (candidate / 'output.log').read_text(errors='replace')
     ids = dict(re.findall(r'^([A-Z0-9_]+) ID: (0x[0-9A-Fa-f]+)', log, re.M))
-    for name, kind in read(old / 'build-receipt.json')['packages'].items():
+    for name, kind in read(release_files / 'build-receipt.json')['packages'].items():
         if ids.get(name.upper()) != kind or f'Added Character: {name.upper()}' not in log:
             raise ValueError('Fresh fighter registration differs: ' + name)
     identity = {'rom_sha256': digest(rom), 'symbols_sha256': digest(symbols)}
     write(candidate / 'build.json', identity)
-    sys.path[:0] = [str(workspace), str(workspace / 'tests')]
-    delta = compare_files(old_rom, rom, symbols, candidate / 'File.asm', staged, changed)
+    sys.path[:0] = [str(workspace), str(workspace / 'tests'), str(ROOT)]
+    delta = compare_files(old_rom, rom, symbols, candidate / 'File.asm', staged, changed, r10=r10)
     if int(delta['fighter_id'], 16) != int(ids['BOMBERMAN'], 16):
         raise ValueError('Registered and compiled Bomberman IDs disagree')
     write(candidate / 'native-File-delta.json', delta)
-    spec = importlib.util.spec_from_file_location('full_roster_boot_check', old / 'full_roster_boot_check.py')
+    spec = importlib.util.spec_from_file_location('full_roster_boot_check', release_files / 'full_roster_boot_check.py')
     boot_check = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(boot_check)
     boot_check.ROOT = workspace
@@ -236,29 +331,46 @@ def main():
     regressions = (candidate / 'regressions.log').read_text(errors='replace')
     if not re.search(r'^Ran 79 tests in .*\n\s*OK$', regressions, re.M):
         raise ValueError('Full roster qualification requires 79 passing tests without skips')
-    for label, script in [('motion-heap', 'verify_playtest_heap_v1.py'),
-                          ('bomberman-callbacks', 'check_playtest_feedback_v1.py'),
-                          ('translation-guard', 'check_translation_guard_v1.py')]:
-        run(workspace, candidate, label, [sys.executable, '-B', 'scripts/bomberman/runtime/' + script,
+    runtime = workspace / 'scripts/bomberman/runtime'
+    callback_script = runtime / 'check_playtest_feedback_v1.py'
+    if r10:
+        callback_script = (args.callback_check or ROOT / 'scripts/bomberman/runtime/check_playtest_feedback_v1.py').resolve()
+    for label, script in [('motion-heap', runtime / 'verify_playtest_heap_v1.py'),
+                          ('bomberman-callbacks', callback_script),
+                          ('translation-guard', runtime / 'check_translation_guard_v1.py')]:
+        run(workspace, candidate, label, [sys.executable, '-B', script,
             '--rom', rom, '--symbols', symbols, '--output', candidate / (label + '.json')])
     heap = read(candidate / 'motion-heap.json')
     callbacks = read(candidate / 'bomberman-callbacks.json')
     translation = read(candidate / 'translation-guard.json')
     if (heap['native_fighters_scanned'] != 126 or not heap['all_motion_and_menu_bindings_accounted']
             or not heap['capture_identity_verified'] or heap['rom_sha256'] != identity['rom_sha256']
-            or not callbacks['passed'] or callbacks['tests'] != 23 or not translation['passed']
+            or not callbacks['passed'] or callbacks['tests'] != 23 or callbacks['failures'] or callbacks['errors']
+            or not translation['passed']
             or not all(row['stack_restored'] for row in translation['rows'])):
         raise ValueError('Native sizing, callback or translation evidence differs')
+    if r10:
+        baseline_capture = candidate / 'R9-native-capture'
+        capture = candidate / 'native-capture'
+        stage_native_capture(frozen, old, baseline_capture)
+        stage_native_capture(workspace, candidate, capture)
+        run(workspace, candidate, 'bomb-floor', [sys.executable, '-B', ROOT / 'scripts/bomberman/verify_bomb_floor.py',
+            '--baseline', baseline_capture, '--capture', capture, '--output', candidate / 'bomb-floor'])
+        if not read(candidate / 'bomb-floor/floor.json')['passed']:
+            raise ValueError('Native placed-bomb floor comparison failed')
     if inventory(staged) != source_inventory or inventory(source) != source_inventory:
         raise ValueError('Matched source package changed during qualification')
     receipt = dict(passed=True, ROM=str(rom), ROM_SHA256=identity['rom_sha256'],
-                   symbols_SHA256=identity['symbols_sha256'], baseline_ROM_SHA256=R8,
+                   symbols_SHA256=identity['symbols_sha256'], baseline_ROM_SHA256=expected_sha,
                    fighter_id=ids['BOMBERMAN'], save_profile='banked96', package_count=29,
                    source_inventory_SHA256=digest(candidate / 'source-inputs.json'),
-                   stability_checks=79, native_fighters_sized=126, bomb_callback_checks=23,
+                   stability_checks=79, native_fighters_sized=126, bomb_callback_checks=callbacks['tests'],
                    motion_heap_bytes=heap['complete_motion_heap_bytes'], null_translation_guard=True,
                    boot_checks_passed=boot['offline_boot_checks_passed'], native_File_delta=delta,
                    hardware_or_live_match_acceptance=False)
+    if r10:
+        receipt['bomb_floor_receipt_SHA256'] = digest(candidate / 'bomb-floor/floor.json')
+        receipt['bomb_callback_checker_SHA256'] = digest(callback_script)
     write(candidate / 'qualification.json', receipt)
     print(json.dumps(receipt, indent=2), flush=True)
 

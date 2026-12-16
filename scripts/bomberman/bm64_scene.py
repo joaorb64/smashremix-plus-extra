@@ -14,6 +14,7 @@ from blend_gamespace import _GameSpace, sample_action
 import keyreduce
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
+from scripts.bomberman import bm64_package, stage_clear
 from scripts.bomberman import owned_finishing80_v1 as parent
 from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
 from scripts.bomberman.compatibility import linear_animation
@@ -38,7 +39,7 @@ def bake(space, rig, slot):
     action = bpy.data.actions.new('BOMBERMAN_64_' + slot)
     action.use_fake_user = True
     action['bomberman_native_slot'] = slot
-    action['bomberman_ticks'] = motion.CLIP_TICKS[slot]
+    action['bomberman_ticks'] = stage_clear.TICKS if slot == 'TAUNT' else motion.CLIP_TICKS[slot]
     action['bomberman_loop'] = slot in motion.LOOPS
     space.use(action)
     # Invert the same rest-axis correction used by _GameSpace.sample. Work in
@@ -54,8 +55,9 @@ def bake(space, rig, slot):
         bases[name] = (rest.inverted() @ inverse_parent_correction @ space.A,
                        space.Ai @ space.corr[name])
     previous = {}
-    for tick, pose in enumerate(motion.frames(slot)):
-        locals_, _misses = rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')
+    matrices = (stage_clear.matrices(rig) if slot == 'TAUNT' else
+                (rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')[0] for pose in motion.frames(slot)))
+    for tick, locals_ in enumerate(matrices):
         for name, (left, right) in bases.items():
             local = locals_[int(name[6:])] if name.startswith('joint_') else np.eye(4)
             scale = np.linalg.norm(local[:3, :3], axis=0)
@@ -85,7 +87,9 @@ def main():
     parser = argparse.ArgumentParser()
     for arg in ('package', 'reference', 'output'):
         parser.add_argument('--' + arg, type=Path, required=True)
-    parser.add_argument('--author', nargs='+', choices=motion.CLIPS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--author', nargs='+', choices=motion.CLIPS)
+    mode.add_argument('--stage-clear', action='store_true', help='Extend the saved R9 movement scene')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -94,12 +98,21 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     profile = json.loads((package / parent.PROFILE).read_bytes())
     fighter = MF.load(package / 'main.bin', package / 'character.bin', 0x420, 0, 8, {})
-    if args.author:
-        parent.guard(package)
-        space, control = load(package, package / parent.SCENE, args.reference, profile)
+    new_slots = args.author or (['TAUNT'] if args.stage_clear else [])
+    if new_slots:
+        if args.stage_clear:
+            previous = bm64_package.guard(package)['movement']
+            if 'TAUNT' in previous['movement_slots']:
+                raise ValueError('Expected the R9 parent scene')
+            slots = [*previous['movement_slots'], *new_slots]
+            original_scene = previous['scene']
+        else:
+            parent.guard(package)
+            slots = new_slots
+            original_scene = parent.SCENE
+        space, control = load(package, package / original_scene, args.reference, profile)
         rig = motion.Rig(fighter)
-        slots = args.author
-        for slot in slots:
+        for slot in new_slots:
             bake(space, rig, slot)
         restore_control(space, control)
         scene = out / 'bomberman-bm64.blend'
@@ -122,7 +135,7 @@ def main():
         flags = 1 if changed else old['flags']
         loop = slot in motion.LOOPS if changed else old['loop']
         raw = linear_animation(fighter, flags, values, loop)
-        if (not args.author or not changed) and raw != (package / 'animations' / (slot + '.bin')).read_bytes():
+        if slot not in new_slots and raw != (package / 'animations' / (slot + '.bin')).read_bytes():
             raise ValueError('Saved scene replay differs: ' + slot)
         (out / 'animations' / (slot + '.bin')).write_bytes(raw)
         rows[slot] = dict(action=name, frames=count, ticks=count-1, loop=loop, flags=flags,

@@ -17,6 +17,7 @@ class BombermanFinishingSource(unittest.TestCase):
         cls.package = F.ROOT/'extra_characters/Bomberman'
         cls.has_movement = (cls.package / bm64_package.PROFILE).is_file()
         cls.checked = bm64_package.guard(cls.package) if cls.has_movement else F.guard(cls.package)
+        cls.stage_clear = 'stage_clear_playtest' in cls.checked['manifest']
 
     def test_owned80_source_and_complete_motion_inventory(self):
         self.assertEqual(self.checked['physical_files'],
@@ -29,8 +30,8 @@ class BombermanFinishingSource(unittest.TestCase):
         if not self.has_movement:
             self.skipTest('Pre-BM64 source')
         movement = self.checked['movement']
-        self.assertEqual(movement['actions'], 92)
-        self.assertEqual(len(movement['movement_slots']), 12)
+        self.assertEqual(movement['actions'], 92 + self.stage_clear)
+        self.assertEqual(len(movement['movement_slots']), 12 + self.stage_clear)
         fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
         def decode(slot):
             packet = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=1)
@@ -52,16 +53,42 @@ class BombermanFinishingSource(unittest.TestCase):
         manifest = self.checked['manifest']['bomb']
         self.assertEqual(manifest['radius'], 60)
         self.assertEqual(manifest['owned_Hero_fireball']['visible_diameter_multiplier'], 2)
-        self.assertEqual(manifest['playtest_map_bounds'], [210, -106, -106, 106])
+        self.assertEqual(manifest['playtest_map_bounds'],
+                         [168, 0, -70, 82] if self.stage_clear else [210, -106, -106, 106])
         self.assertEqual(manifest['owned_Hero_fireball']['contact_radius'], 96)
 
     def test_grounded_bomb_scale_and_dash_translation_contract(self):
         manifest = self.checked['manifest']['bomb']
         self.assertEqual(manifest['owned_Hero_fireball']['contact_radius'], 96)
         special = (self.package/'BombermanSpecial.asm').read_text()
-        self.assertIn('lui t3, 0x3FE0 // grounded body meets the -106 map bound', special)
+        if self.stage_clear:
+            self.assertIn('dw 0x1C000000', special)
+            self.assertEqual(manifest['floor_contact']['grounded_scale'], 1.3125)
+        else:
+            self.assertIn('lui t3, 0x3FE0 // grounded body meets the -106 map bound', special)
         main = (self.package/'main.asm').read_text()
         self.assertIn('Action.DashAttack,File.BOMBERMAN_ANIM_COMPAT_123,-1,0x40000001)', main)
+
+    def test_packed_stage_clear_turn_and_ready_return(self):
+        if not self.stage_clear:
+            self.skipTest('Pre-stage-clear source')
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+        def decode(slot):
+            return worlds(fighter, FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=1))
+        taunt = decode('TAUNT')
+        idle = decode('IDLE')[0]
+        self.assertEqual(len(taunt), 113)
+        np.testing.assert_allclose(taunt[[0, -1]], np.stack((idle, idle)), atol=.04)
+        root = taunt[:, 0]
+        turns = np.rad2deg(np.unwrap(np.arctan2(root[:, 0, 2], root[:, 2, 2])))
+        self.assertLess(turns[9] - turns[0], -35)
+        self.assertAlmostEqual(turns[-1] - turns[0], 360., delta=1.)
+        self.assertGreater(root[30, 1, 3] - root[0, 1, 3], 50)
+        # Native linear key reduction can move a held joint within a fraction
+        # of a game unit (the helmet stands 264 units tall).
+        held = taunt[72:95] - taunt[94]
+        self.assertLess(np.abs(held[:, :, :3, :3]).max(), .005)
+        self.assertLess(np.linalg.norm(held[:, :, :3, 3], axis=2).max(), .65)
 
     def test_css_pose_and_synthetic_announcer(self):
         config = yaml.safe_load((self.package/'config.yaml').read_bytes())

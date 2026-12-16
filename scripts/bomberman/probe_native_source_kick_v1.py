@@ -29,7 +29,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(observe_item=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
@@ -389,6 +389,8 @@ def main():
             if q.read(fp+0x14C)==0 and q.read(ip+0x108)==0:break
             run(0x8000A5E4,limit=12000000)
         else:raise ValueError('Native placed bomb did not ground')
+        if observe_item is not None:
+            observe_item('contact', q, prepared, ip, dobj)
         spans=((prepared,0x88),(ip,0x39C),(dobj,0x80))
         def snapshot():return [block(at,size).hex()for at,size in spans]
         initial=labels['Bomberman.BombermanDropGround.initial_'];wrapper=labels['Bomberman.BombermanKickGround.main_'];main_callback=labels['Bomberman.BombermanSpecial.bomb_main_'];release=labels['Bomberman.BombermanBomb.release_'];consumer_store=main_callback+0x2C
@@ -422,6 +424,8 @@ def main():
         states=[]
         for tick in range(40):
             event['tick']=tick;run(0x8000A5E4,limit=12000000)
+            if tick == 0 and observe_item is not None:
+                observe_item('settled', q, prepared, ip, dobj)
             if q.read(prepared+0x84)!=ip or q.read(prepared+0x74)!=dobj or ip in free() or free()!=armed_free:raise ValueError('Prepared Item generation/pool changed')
             states.append(dict(tick=tick,status=q.read(fp+0x24),clock=hex(q.read(victim+0x78)),fuse=q.read(ip+0x2C0),position=block(dobj+0x1C,12).hex(),velocity=block(ip+0x2C,12).hex()))
         predicates=[row for row in calls if row['a1']==2];kicks=[row for row in calls if row['a1']==3]
@@ -449,6 +453,11 @@ def main():
         if value!=q.read(ip+0x2C0) or position_before==states[-1]['position']:raise ValueError('Native kick lacks continued motion or fuse lineage')
         if any(block(at,16)!=guard for at in guard_addresses):raise ValueError('Native File guard changed')
         report['native_source_conditional_kick']=dict(passed=True,prepared=dict(gobj=hex(prepared),IT=hex(ip),DObj=hex(dobj),grounding=grounding,armed_fuse=armed_fuse),calls=calls,source_events=trace,Item_writes=q.kick['writes'],states=states,new_Item_factory_calls=factory,native_heap_allocations=alloc,no_allocation_inside_mode2_or3=True,flag_value=1,logical_source_clock=9,consumed_once=True,source_predicate_selects_E5=True,no_FP_flag_clock_fuse_or_position_seed=True,controller_damage_GPU_or_full_trajectory_accepted=False)
+        if observe_item is not None:
+            # The normal kick/fuse evidence above is complete. Invoke the
+            # genuine blast callback on that same Item to inspect its draw state.
+            run(labels['Bomberman.BombermanBomb.explode_'], prepared, limit=12000000)
+            observe_item('blast', q, prepared, ip, dobj)
         report.update(passed=True,phase='complete-native-source-conditional-kick',constructor_executed=True)
     except BaseException:
         report.update(exception=traceback.format_exc(),source_event=getattr(q,'source_event',None),kick_observations=getattr(q,'kick',None),calls=locals().get('calls'),factory_calls=locals().get('factory'),heap_allocations=locals().get('alloc'),fault_pc=hex(q.pc),registers=[hex(x)for x in q.r],last_calls=[(hex(pc),args)for pc,args in list(q.calls)[-16:]])

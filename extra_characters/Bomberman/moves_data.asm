@@ -188,4 +188,12 @@ Moveset.HITBOX(22,0,0,0,0,0,35,1,1,11,0,0,1,20,0,85,270,1,1)
 Moveset.WAIT(5)
 Moveset.END_HITBOXES()
 Moveset.END()
+stage_clear:
+Moveset.END_HITBOXES()
+dw 0xAC000000
+Moveset.WAIT(6)
+dw 0xAC000009 // curved happy eyes from the stage-clear pose
+Moveset.WAIT(91)
+dw 0xAC000000
+Moveset.END()
 }

@@ -446,7 +446,9 @@ def main():
         expected_dl=q.read(q.read(data+0x3C))+resource['native_Item_tree']['visible_child_DL']
         if q.read(dobj+0x50)!=expected_dl:raise ValueError('Native surviving child flight DL identity differs')
         scales=struct.unpack('>3f',block(dobj+0x40,12))
-        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or any(not 1.45<=x<=1.75 for x in scales):
+        from scripts.bomberman.bomb_floor import R9_BOMB, R10_BOMB
+        low, high = {R9_BOMB: (1.45, 1.75), R10_BOMB: (1.16, 1.4)}[resource['sha256']]
+        if block(dobj+0x1C,12)!=block(pos,12) or block(dobj+0x30,12)!=bytes(12) or any(not low-1e-5<=x<=high+1e-5 for x in scales):
             raise ValueError('Native promoted visual child lost factory position, rotation or fuse scale')
         report['native_root_promotion']=dict(before=ejection,after=dict(gobj=hex(item),root=hex(dobj),parent_sentinel=hex(q.read(dobj+0x14)),
             DL=hex(q.read(dobj+0x50)),scale=scales,recovered_wrapper_free_head=hex(q.read(0x80046A30))),unchanged_native_ejection_executed=True,native_promoted_transform_matches_factory_inputs=True)

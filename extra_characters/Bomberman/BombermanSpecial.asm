@@ -14,6 +14,7 @@ scope BombermanBomb {
     constant PLAYER_COLLISION(0)
     constant FOOTER(0x40)
     constant FUSE_TICKS(180)
+    constant GROUNDED_SCALE_HI(0x3FA8) // 1.3125; seats the sphere on its first latitude ring
     constant BLAST_TICKS(3)
     constant OWNER_CAP(3)
     constant ITEM_ATTR(0x2D4)
@@ -25,7 +26,7 @@ scope BombermanBomb {
     dw 0 // assigned by Item.add_item
     dw Character.BOMBERMAN_file_6_ptr
     dw FOOTER
-    dw 0x1B000000 // translate + radians RPY + scale
+    dw 0x1C000000 // nGCMatrixKindTraRotRpyRSca
     dw 0 // flight has no active attack
     dw main_, map_, explode_, explode_, 0, 0, 0, 0
 
@@ -265,6 +266,12 @@ scope BombermanBomb {
         sw r0, 0x30(t0)
         jal 0x80173F54
         or a0, t0, r0
+        lw t0, 0x18(sp)
+        lw t2, 0x74(t0)
+        lui t3, GROUNDED_SCALE_HI
+        sw t3, 0x40(t2)
+        sw t3, 0x44(t2)
+        sw t3, 0x48(t2)
         _end:
         or v0, r0, r0
         lw ra, 0x24(sp)
@@ -464,7 +471,7 @@ scope BombermanBomb {
     }
 
     // Instance-local transforms only; no File/DL mutation or new effect GObj.
-    fuse_scales:; dw 0x3FCCCCCD, 0x3FD425C4, 0x3FDA605F, 0x3FDE89DA, 0x3FE00000, 0x3FDE89DA, 0x3FDA605F, 0x3FD425C4, 0x3FCCCCCD, 0x3FC573D6, 0x3FBF393B, 0x3FBB0FBF, 0x3FB9999A, 0x3FBB0FBF, 0x3FBF393B, 0x3FC573D6
+    fuse_scales:; dw 0x3FA3D70A, 0x3FA9B7D0, 0x3FAEB37F, 0x3FB207E2, 0x3FB33333, 0x3FB207E2, 0x3FAEB37F, 0x3FA9B7D0, 0x3FA3D70A, 0x3F9DF644, 0x3F98FA95, 0x3F95A633, 0x3F947AE1, 0x3F95A633, 0x3F98FA95, 0x3F9DF644
     scope fuse_visual_: {
         OS.save_registers()
         jal eligible_
@@ -491,7 +498,7 @@ scope BombermanBomb {
         lw t4, 0x108(t0)
         bnez t4, _commit_scale
         nop
-        lui t3, 0x3FE0 // grounded body meets the -106 map bound
+        lui t3, GROUNDED_SCALE_HI
         _commit_scale:
         sw t3, 0x40(t2)
         sw t3, 0x44(t2)
@@ -688,7 +695,12 @@ scope BombermanBomb {
         b _spawn
         nop
         _drop:
-        lui t1, 0x430C //140 high: native bottom bound -106 starts above the floor
+        lw t2, 0x84(s0)
+        lw t2, 0x14C(t2)
+        bnez t2, _drop_height
+        lui t1, 0x430C // airborne placement retains its 140-unit offset
+        lui t1, 0x4290 // grounded placement starts two units above the 70-unit bottom
+        _drop_height:
         mtc1 t1, f6
         lwc1 f8, 0x24(sp)
         add.s f8, f8, f6

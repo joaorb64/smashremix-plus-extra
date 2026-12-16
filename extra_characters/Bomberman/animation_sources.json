@@ -361,13 +361,13 @@
       "sha256": "3ed3bfa20b0dc1a58ed8391ac39ce28ee969c6f9ad358e65d1db3e314ceaa0ac"
     },
     "TAUNT": {
-      "action": "BOMBERMAN_TAUNT",
-      "frames": 73,
-      "ticks": 72,
+      "action": "BOMBERMAN_64_TAUNT",
+      "frames": 113,
+      "ticks": 112,
       "loop": false,
       "flags": 1,
-      "bytes": 628,
-      "sha256": "ccf04a508688132477ede303b89af1c49f6a6657467f2be15b973824dd2fec69"
+      "bytes": 8860,
+      "sha256": "09fac292c1e3840fd76516cd495b67e94afc4f2c185f89f4225502cadb3f06b8"
     },
     "THROW_B": {
       "action": "BOMBERMAN_THROW_B",

@@ -13,6 +13,7 @@ B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
 # identified ED40 SRAM96 header. Preserve SSB's normal revision validation.
 from tests.test_css_preview_runtime import CssRom
 from tests.css_native_files import compiled_file_table
+from scripts.bomberman import bomb_floor
 class FeedbackRom(CssRom):
     def offset(self,address):
         # Keep the original callback fixture's overlay/math mappings while
@@ -25,11 +26,20 @@ B.SSBtbl=SimpleNamespace(fromROM=lambda image:compiled_file_table(SimpleNamespac
 
 class Feedback(B.BombermanRuntimeTests):
     __unittest_skip__=False
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        digest = bomb_floor.sha(bytes(cls.table[cls.bomb_id].extract('data')))
+        cls.seated = {bomb_floor.R9_BOMB: False, bomb_floor.R10_BOMB: True}[digest]
+        cls.ground_scale = bomb_floor.GROUND_SCALE if cls.seated else 1.75
+        cls.air_scales = (1.16, 1.40) if cls.seated else (1.45, 1.75)
+        cls.bounds = bomb_floor.BOUNDS if cls.seated else bomb_floor.R9_BOUNDS
     def test_ground_drop_and_air_drop_vectors_have_no_forward_throw(self):
         for air in (False,True):
             c=self.fixture(air=air);made=self.constructor(c);self.effects(c)
             c.r[5]=1;c.run(self.label('release_','BombermanBomb'),a0=B.O,limit=100000)
             self.assertEqual(made[0]['vel'],(0.,-8.,0.))
+            self.assertEqual(made[0]['pos'][1], 72. if self.seated and not air else 140.)
             self.assertEqual(c.read(c.read(c.r[2]+0x84)+0x358),0)
     def test_feedback_real_factory_publishes_contact_callbacks_and_enlarged_bounds(self):
         c=self.fixture();processes=self.native_constructor_services(c);self.effects(c)
@@ -51,7 +61,7 @@ class Feedback(B.BombermanRuntimeTests):
         self.assertEqual(c.read(B.IT+0x380),self.label('explode_','BombermanBomb'))
         self.assertEqual(c.read(B.IT+0x384),self.label('explode_','BombermanBomb'))
         self.assertEqual(c.read(B.IT+0x2C0),180);self.assertEqual(len(processes),3)
-        self.assertTrue(1.45<=c.float_at(B.DOBJ+0x40)<=1.75)
+        self.assertTrue(self.air_scales[0]-1e-5<=c.float_at(B.DOBJ+0x40)<=self.air_scales[1]+1e-5)
 
     def test_feedback_lob_uses_native_gravity_and_arms_contact_on_both_facings(self):
         for facing in (-1,1):
@@ -87,6 +97,8 @@ class Feedback(B.BombermanRuntimeTests):
         c.run(self.label('map_','BombermanBomb'),a0=obj,limit=100000)
         self.assertEqual(c.read(ip+0x350),0);self.assertEqual(c.read(ip+0x2C0),180)
         self.assertEqual(c.read(ip+0x108),0)
+        if self.seated:
+            self.assertEqual([c.float_at(node+off) for off in (0x40,0x44,0x48)], [self.ground_scale]*3)
 
     def test_feedback_pulse_and_sizzle_are_instance_local_and_finite(self):
         c=self.fixture();obj,ip,node=self.item(c);sounds=self.effects(c)
@@ -96,7 +108,7 @@ class Feedback(B.BombermanRuntimeTests):
             self.assertEqual(c.read(ip+0x350),0)
             scales.append(c.float_at(node+0x40))
             trace.append(dict(tick=tick,remaining=c.read(ip+0x2C0),scale=scales[-1]))
-        self.assertTrue(all(abs(scale-1.75)<1e-5 for scale in scales))
+        self.assertTrue(all(abs(scale-self.ground_scale)<1e-5 for scale in scales))
         self.assertEqual(len(sounds),5)
         c.run(self.label('main_','BombermanBomb'),a0=obj,limit=100000)
         self.assertEqual(len(sounds),6);self.assertEqual(c.float_at(node+0x40),1.25)
@@ -116,15 +128,17 @@ class Feedback(B.BombermanRuntimeTests):
         for _ in range(60):
             c.run(self.label('main_','BombermanBomb'),a0=obj,limit=100000)
             scales.append(c.float_at(node+0x40))
-        self.assertAlmostEqual(min(scales),1.45,places=5)
-        self.assertAlmostEqual(max(scales),1.75,places=5)
+        self.assertAlmostEqual(min(scales),self.air_scales[0],places=5)
+        self.assertAlmostEqual(max(scales),self.air_scales[1],places=5)
 
     def test_feedback_initial_and_state_descriptors_both_have_contact_callbacks(self):
         for scope,offset in [('item_info_array',0x1C),('states',8)]:
             address=self.label(scope,'BombermanBomb')
             self.assertEqual(self.rom.word(address+offset),self.label('explode_','BombermanBomb'))
             self.assertEqual(self.rom.word(address+offset+4),self.label('explode_','BombermanBomb'))
-        self.assertEqual(struct.unpack_from('>4h',self.bomb,0x6A),(210,-106,-106,106))
+        self.assertEqual(struct.unpack_from('>4h',self.bomb,0x6A), self.bounds)
+        self.assertEqual(self.rom.word(self.label('item_info_array','BombermanBomb')+12),
+                         0x1C000000 if self.seated else 0x1B000000)
 
     def test_feedback_both_damage_paths_detonate_only_once(self):
         c=self.fixture();obj,ip,node=self.item(c);sounds=self.effects(c)

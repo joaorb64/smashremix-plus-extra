@@ -1,6 +1,6 @@
 {
   "scene": "movement_source/bomberman-bm64.blend",
-  "scene_sha256": "ead678bc43e8baa9a12cda4bb2632c0f35bfe44118751107f2449f8076bf2d16",
+  "scene_sha256": "5d92ad84ff5f29d9c08fbc54fb47e56b95a1ad44b4a661dee62770ca47bdad33",
   "movement_slots": [
     "IDLE",
     "WALK",
@@ -13,9 +13,10 @@
     "JUMP",
     "JUMP_AERIAL",
     "FALL",
-    "LAND"
+    "LAND",
+    "TAUNT"
   ],
-  "actions": 92,
+  "actions": 93,
   "asset_sha256": "acf253f5e8f3f75b38b6cb3d1b283712ba7f98a05f7f75893537cae136025c6a",
   "clips": {
     "IDLE": {
@@ -125,6 +126,15 @@
       "flags": 1,
       "bytes": 1540,
       "sha256": "d956aa5a15d65af905242cc4273692b9418a40e25b33288f39c2cc4ae0895e6f"
+    },
+    "TAUNT": {
+      "action": "BOMBERMAN_64_TAUNT",
+      "frames": 113,
+      "ticks": 112,
+      "loop": false,
+      "flags": 1,
+      "bytes": 8860,
+      "sha256": "09fac292c1e3840fd76516cd495b67e94afc4f2c185f89f4225502cadb3f06b8"
     },
     "JAB1": {
       "action": "BOMBERMAN_FEEDBACK_JAB1",

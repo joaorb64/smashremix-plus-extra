@@ -16,23 +16,39 @@ PROFILE = 'movement_source/profile.json'
 SCENE = 'movement_source/bomberman-bm64.blend'
 MANIFEST = 'source-manifest.json'
 ANIMATIONS = 'animation_sources.json'
+R9_MANIFEST = '280c42326e79fd58938527a60050229c9d3c60390f2f0b54eb1fc0c3344d734a'
+FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
 def read(path):
     return json.loads(path.read_bytes())
 
 
-def stage(source, study, output):
-    original = parent.guard(source)
+def stage(source, study, output, feedback_source=None):
+    original = guard(source) if feedback_source else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
         raise ValueError('Expected a fresh destination and the baked BM64 scene')
+    if feedback_source and original['files'][MANIFEST] != R9_MANIFEST:
+        raise ValueError('Stage the playtest revision from the delivered R9 package')
     shutil.copytree(source, output)
-    (output / PROFILE).parent.mkdir()
+    (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if feedback_source:
+        from tempfile import TemporaryDirectory
+        from scripts.bomberman import bomb_floor
+        with TemporaryDirectory(dir=output.parent) as temporary:
+            item = Path(temporary) / 'item'
+            bomb_floor.stage(source, item)
+            for name in FEEDBACK_FILES:
+                shutil.copyfile((item if (item / name).exists() else feedback_source) / name, output / name)
+                manifest['files'][name] = parent.O.sha((output / name).read_bytes())
+            manifest['bomb'] = read(item / MANIFEST)['bomb']
+        manifest['stage_clear_playtest'] = dict(parent_manifest_sha256=R9_MANIFEST,
+            clip='TAUNT', select_pose=4, aerial_landing_slots=['LandingAirN', 'LandingAirD'])
     for slot in movement['movement_slots']:
         name = f'animations/{slot}.bin'
         shutil.copyfile(study / name, output / name)
@@ -63,6 +79,11 @@ def guard(package):
             or manifest['bm64_movement'] != dict(profile=PROFILE, base_manifest_sha256=parent.PUBLIC_MANIFEST_SHA)):
         raise ValueError('Movement scene inventory differs')
     expected = dict(profile['required286_payload_SHA256'])
+    if 'stage_clear_playtest' in manifest:
+        if (manifest['stage_clear_playtest']['parent_manifest_sha256'] != R9_MANIFEST
+                or 'TAUNT' not in slots or manifest['bomb']['sha256'] != manifest['files']['bomb.bin']):
+            raise ValueError('Incomplete playtest revision')
+        expected.update({name: manifest['files'][name] for name in FEEDBACK_FILES})
     for slot in slots:
         row = movement['clips'][slot]
         if row != inventory['owned'][slot] or row['action'] != 'BOMBERMAN_64_' + slot:
@@ -127,5 +148,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Stage the new movement scene over its original R8 package')
     for name in ('source', 'study', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--feedback-source', type=Path, help='R10 action bindings and expression script')
     args = parser.parse_args()
-    stage(args.source, args.study, args.output)
+    stage(args.source, args.study, args.output, args.feedback_source)
