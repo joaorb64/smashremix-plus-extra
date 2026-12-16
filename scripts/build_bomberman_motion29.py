@@ -24,6 +24,10 @@ R11 = '127819264b5964e6567b1322faf95052e46c9e6d8cd95c2fc4794d818f0d116b'
 R11_CAPTURE = ROOT / 'artifacts/bomberman-r11-20261215'
 R12 = '9cd908f9b8c03e040e692e0190d40c20556af3ee73b6cf92efb6e798555636d0'
 R12_CAPTURE = ROOT / 'artifacts/bomberman-r12-20261215'
+R13 = '74bd4610bbf0db8b58e84d3190c8317cea462c7dca6ca38064f288d0fc0a48b6'
+R13_CAPTURE = ROOT / 'artifacts/bomberman-r13-20261216'
+R13_BOMB = '906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba'
+R14_BOMB = 'e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d'
 SMASHES = ('FSMASH', 'USMASH', 'DSMASH')
 RECOVERY = ('DASH_ATTACK', 'USP_GROUND', 'USP_AIR')
 R10_GAME_INPUTS = {'BombermanSpecial.asm', 'main.asm', 'moves_data.asm', 'bomb.bin', 'bomb_fx_layout.asm'}
@@ -63,6 +67,20 @@ def check_source(package, baseline, slots, *, release='r9'):
     if len(old_clips) != 199 or old_clips.keys() != new_clips.keys():
         raise ValueError('The candidate must provide all 199 R8 animation filenames')
     changed = {Path(name).stem for name, sha in new_clips.items() if sha != old_clips[name]}
+    if release == 'r14':
+        files = {name for name in before.keys() | after.keys() if before.get(name) != after.get(name)}
+        previous = read(baseline / 'source-manifest.json')
+        manifest = read(package / 'source-manifest.json')
+        allowed = {'files', 'bomb', 'whole_bomb_revision'}
+        metadata = {key for key in previous.keys() | manifest.keys() if previous.get(key) != manifest.get(key)}
+        if (slots or changed or before.keys() != after.keys() or files != {'bomb.bin', 'source-manifest.json'}
+                or before['bomb.bin'] != R13_BOMB or after['bomb.bin'] != R14_BOMB or metadata != allowed
+                or manifest['files'] != (previous['files'] | {'bomb.bin': R14_BOMB})
+                or manifest['whole_bomb_revision'] != dict(parent_manifest_sha256=before['source-manifest.json'],
+                                                          parent_bomb_sha256=R13_BOMB)
+                or after.get(manifest['active_source_scene']) != manifest['blend_sha256']):
+            raise ValueError('R14 requires the matched whole-bomb change and the untouched R13 fighter source')
+        return changed, after
     if not changed or (slots is None and changed - LOCOMOTION) or (slots is not None and changed != set(slots)):
         raise ValueError(f'Unexpected changed motions: {sorted(changed)} (requested {slots})')
     for name in before.keys() | after.keys():
@@ -399,11 +417,37 @@ def check_reversals(workspace, candidate, old_capture, capture, historical, rele
     return cases
 
 
+def inherited_r13_checks(old):
+    previous = read(old / 'qualification.json')
+    identity = read(old / 'build.json')
+    if (not previous['passed'] or previous['ROM_SHA256'] != identity['rom_sha256'] or identity['rom_sha256'] != R13
+            or previous['baseline_ROM_SHA256'] != R12 or previous['symbols_SHA256'] != identity['symbols_sha256']
+            or previous['stability_checks'] != 79 or set(previous['smash_reach']) != set(SMASHES)
+            or not re.search(r'^Ran 79 tests in .*\n\s*OK$', (old / 'regressions.log').read_text(errors='replace'), re.M)):
+        raise ValueError('R14 requires the completed R13 release and its 79 passing general tests')
+    names = ('R13-reversal/actor.json', 'R13-smashes/actor.json', 'R13-dash-recovery/actor.json')
+    for name in names:
+        actor = read(old / name)
+        if not actor['passed'] or any(actor[key] != identity[key] for key in ('rom_sha256', 'symbols_sha256')):
+            raise ValueError(f'Unmatched R13 fighter actor receipt: {name}')
+    jet = read(old / 'jetpack/jet.json')
+    if (not jet['passed'] or jet['candidate']['rom_sha256'] != R13 or
+            previous['jetpack_receipt_SHA256'] != digest(old / 'jetpack/jet.json') or
+            previous['dash_and_recovery_receipt_SHA256'] != digest(old / names[2]) or
+            previous['direct_reversal']['R13']['receipt_SHA256'] != digest(old / names[0]) or
+            previous['smash_reach'] != read(old / names[1])['comparison']):
+        raise ValueError('R13 published fighter evidence disagrees with the individual native receipts')
+    return dict(executed_for='R13', ROM_SHA256=R13, retested_on_R14=False,
+                general_stability_checks=79, equivalence_proof='native-File-delta.json',
+                receipts={name: digest(old / name) for name in (*names, 'jetpack/jet.json',
+                          'qualification.json', 'regressions.log', 'native-File-delta.json')})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--package', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--release', choices=('r9', 'r10', 'r11', 'r12', 'r13'), default='r9')
+    parser.add_argument('--release', choices=('r9', 'r10', 'r11', 'r12', 'r13', 'r14'), default='r9')
     parser.add_argument('--baseline', type=Path, help='Predecessor capture containing workspace/ and candidate/')
     parser.add_argument('--callback-check', type=Path, help='Compiled bomb callback suite')
     parser.add_argument('--baseline-reversal', type=Path, help='Qualified R10 historical direct-reversal actor.json')
@@ -416,7 +460,7 @@ def main():
     release = args.release
     followup = release != 'r9'
     base = (args.baseline or {'r9': BASELINE, 'r10': R9_CAPTURE, 'r11': R10_CAPTURE,
-                              'r12': R11_CAPTURE, 'r13': R12_CAPTURE}[release]).resolve()
+                              'r12': R11_CAPTURE, 'r13': R12_CAPTURE, 'r14': R13_CAPTURE}[release]).resolve()
     source, out = args.package.resolve(), args.output.resolve()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through scripts/heavy_resource.py')
@@ -425,7 +469,10 @@ def main():
         raise ValueError('Select a fresh artifacts directory outside the package and R8 capture')
     old, frozen = base / 'candidate', base / 'workspace'
     old_rom = old / ('ssb64asm_extra.z64' if followup else 'EXTRA29-BOMBERMAN-R8-SRAM96.z64')
-    if release == 'r13':
+    if release == 'r14':
+        inherited = inherited_r13_checks(old)
+        expected_sha = R13
+    elif release == 'r13':
         previous = read(R12_CAPTURE / 'candidate/qualification.json')
         if (not previous['passed'] or previous['ROM_SHA256'] != R12 or previous['baseline_ROM_SHA256'] != R11
                 or set(previous['smash_reach']) != set(SMASHES)):
@@ -441,7 +488,7 @@ def main():
     release_files = BASELINE / 'candidate' if followup else old
     changed, source_inventory = check_source(source, frozen / 'extra_characters/Bomberman',
                     args.slots or {'r9': None, 'r10': ['TAUNT'], 'r11': ['RUN_TURN'],
-                                   'r12': SMASHES, 'r13': RECOVERY}[release], release=release)
+                                   'r12': SMASHES, 'r13': RECOVERY, 'r14': ()}[release], release=release)
     workspace, candidate = out / 'workspace', out / 'candidate'
     if args.resume_built:
         if read(candidate / 'source-inputs.json') != source_inventory or (candidate / 'native-File-delta.json').exists():
@@ -486,7 +533,11 @@ def main():
     else:
         write(candidate / 'build.json', identity)
     sys.path[:0] = [str(workspace), str(workspace / 'tests'), str(ROOT)]
-    delta = compare_files(old_rom, rom, symbols, candidate / 'File.asm', staged, changed, release=release)
+    if release == 'r14':
+        from scripts.bomberman.runtime.prop_rom_equivalence import compare
+        delta = compare(old_rom, rom, symbols, staged, R13_BOMB, R14_BOMB)
+    else:
+        delta = compare_files(old_rom, rom, symbols, candidate / 'File.asm', staged, changed, release=release)
     if int(delta['fighter_id'], 16) != int(ids['BOMBERMAN'], 16):
         raise ValueError('Registered and compiled Bomberman IDs disagree')
     write(candidate / 'native-File-delta.json', delta)
@@ -495,6 +546,8 @@ def main():
     spec.loader.exec_module(boot_check)
     boot_check.ROOT = workspace
     boot = boot_check.audit(rom, symbols)
+    if not boot['offline_boot_checks_passed'] or boot['rom_sha256'] != identity['rom_sha256']:
+        raise ValueError('Offline boot evidence differs from the assembled ROM')
     write(candidate / 'boot.json', boot)
     boot_check.write_profile(boot, candidate)
     env = os.environ.copy()
@@ -540,6 +593,14 @@ def main():
         floor = read(candidate / 'bomb-floor/floor.json')
         if not floor['passed'] or floor[release.upper()]['ROM_sha256'] != identity['rom_sha256'] or floor['R9']['ROM_sha256'] != R9:
             raise ValueError('Native placed-bomb floor comparison failed')
+        if release == 'r14':
+            run(workspace, candidate, 'tilt', [sys.executable, '-B', ROOT / 'scripts/bomberman/bomb_tilt.py',
+                '--baseline', old / 'native-capture', '--capture', capture, '--output', candidate / 'tilt'])
+            tilt = read(candidate / 'tilt/tilt.json')
+            if (not tilt['passed'] or tilt['candidate']['rom_sha256'] != identity['rom_sha256']
+                    or tilt['baseline']['rom_sha256'] != R13 or len(tilt['release_forms']) != 8
+                    or not (candidate / 'tilt' / tilt['preview']).is_file()):
+                raise ValueError('Whole-prop release, geometry or capture evidence differs')
         if release in ('r12', 'r13'):
             prior_capture = (old if release == 'r12' else R11_CAPTURE / 'candidate') / 'native-capture'
             if digest(prior_capture / 'ssb64asm_extra.z64') != R11:
@@ -596,17 +657,19 @@ def main():
                 movement = read(candidate / 'R13-dash-recovery/actor.json')
                 if not movement['passed'] or movement['rom_sha256'] != identity['rom_sha256'] or movement['baseline_rom_sha256'] != R11:
                     raise ValueError('Candidate Run+A and recovery receipt is incomplete')
-    run(workspace, candidate, 'regressions', [sys.executable, '-B', '-m', 'unittest', *REGRESSIONS, '-v'], env)
-    regressions = (candidate / 'regressions.log').read_text(errors='replace')
-    if not re.search(r'^Ran 79 tests in .*\n\s*OK$', regressions, re.M):
-        raise ValueError('Full roster qualification requires 79 passing tests without skips')
+    if release != 'r14':
+        run(workspace, candidate, 'regressions', [sys.executable, '-B', '-m', 'unittest', *REGRESSIONS, '-v'], env)
+        regressions = (candidate / 'regressions.log').read_text(errors='replace')
+        if not re.search(r'^Ran 79 tests in .*\n\s*OK$', regressions, re.M):
+            raise ValueError('Full roster qualification requires 79 passing tests without skips')
     if inventory(staged) != source_inventory or inventory(source) != source_inventory:
         raise ValueError('Matched source package changed during qualification')
     receipt = dict(passed=True, ROM=str(rom), ROM_SHA256=identity['rom_sha256'],
                    symbols_SHA256=identity['symbols_sha256'], baseline_ROM_SHA256=expected_sha,
                    fighter_id=ids['BOMBERMAN'], save_profile='banked96', package_count=29,
                    source_inventory_SHA256=digest(candidate / 'source-inputs.json'),
-                   stability_checks=79, native_fighters_sized=126, bomb_callback_checks=callbacks['tests'],
+                   stability_checks=0 if release == 'r14' else 79,
+                   native_fighters_sized=126, bomb_callback_checks=callbacks['tests'],
                    motion_heap_bytes=heap['complete_motion_heap_bytes'], null_translation_guard=True,
                    boot_checks_passed=boot['offline_boot_checks_passed'], native_File_delta=delta,
                    hardware_or_live_match_acceptance=False)
@@ -621,6 +684,15 @@ def main():
     if release == 'r13':
         receipt['jetpack_receipt_SHA256'] = digest(candidate / 'jetpack/jet.json')
         receipt['dash_and_recovery_receipt_SHA256'] = digest(candidate / 'R13-dash-recovery/actor.json')
+    if release == 'r14':
+        receipt['tilt_receipt_SHA256'] = digest(candidate / 'tilt/tilt.json')
+        receipt['fresh_checks'] = dict(executed_for='R14', ROM_SHA256=identity['rom_sha256'],
+                general_stability_checks=0, native_fighters_sized=126, bomb_callbacks=callbacks['tests'],
+                bomb_release_forms=len(tilt['release_forms']), bomb_floor_control='R9', geometry_control='R13',
+                receipts={name: digest(candidate / name) for name in ('native-File-delta.json',
+                'boot.json', 'motion-heap.json', 'bomberman-callbacks.json', 'translation-guard.json',
+                'native-capture/owned-aux-graph-v1.json', 'bomb-floor/floor.json', 'tilt/tilt.json')})
+        receipt['inherited_checks'] = inherited
     write(candidate / 'qualification.json', receipt)
     print(json.dumps(receipt, indent=2), flush=True)
 

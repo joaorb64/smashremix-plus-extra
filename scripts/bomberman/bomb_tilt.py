@@ -191,11 +191,34 @@ def main():
     forms=release_forms(a.capture)
     if not 60<new_sample['floor_section_width']<70 or not 63<new_sample['floor_section_depth']<72:
         raise ValueError('Compiled physical shell lacks its broad grounded footprint')
+    from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF,geometry
+    from scripts.bomberman.verify_bomb_floor import footprint
+    from scripts.skellington.probe_entry_placement import unpack_matrix
+    import numpy as np
+    def support(raw,sample,rolled):
+        triangles,_=geometry(raw,MF.chain(raw,0x40),bomb_wick.END)
+        matrix=np.array(unpack_matrix(bytes.fromhex(sample['native_matrix']))).reshape(4,4).T
+        return footprint(triangles,matrix,sample,rolled=rolled)
+    prior_support=support(old,old_sample,False)
+    candidate_support=support(new,new_sample,True)
+    if (not 0.85<candidate_support['floor_section_width']/prior_support['floor_section_width']<1.05
+            or not .9<candidate_support['floor_section_depth']/prior_support['floor_section_depth']<1.05):
+        raise ValueError('The R14 contact section is too small relative to the actual R13 control')
+    blast_keys=('draw_offset','shape','damage_radius','effective_scale','visible_max_radius')
+    blasts=[]
+    for label,path in (('R13',a.baseline),('R14',a.capture)):
+        receipt=json.loads((path.parent/'bomb-floor/floor.json').read_bytes())
+        blast=receipt[label]['observations']['blast']
+        blasts.append({k:blast[k] for k in blast_keys})
+    if blasts[0]!=blasts[1] or blasts[1]['damage_radius']!=275 or blasts[1]['effective_scale']!=1.25:
+        raise ValueError('The R14 native explosion rendering or damaging radius changed')
     a.output.mkdir(parents=True,exist_ok=False)
     img='tilt-profile.png'
     preview(old,new,old_sample,new_sample,a.output/img)
     result=dict(passed=True,baseline=baseline,candidate=candidate,authored=meta,
                 baseline_axes=axes(old,old),candidate_axes=measured,release_forms=forms,preview=img,
+                baseline_support=prior_support,candidate_support=candidate_support,
+                matching_native_first_blast=blasts[1],all_6_packed_blast_phases_byte_identical=True,
                 native_settled_support={k:new_sample[k] for k in ('floor','normal','lowest_triangle_distance',
                     'shell_surface_samples','samples_touching_or_below_floor','floor_intersection_points',
                     'floor_section_width','floor_section_depth')},
