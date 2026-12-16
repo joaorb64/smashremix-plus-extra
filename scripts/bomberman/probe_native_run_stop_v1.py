@@ -30,7 +30,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(battle_scenario=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
@@ -404,6 +404,12 @@ def main():
             advance()
         else:raise ValueError('No native ground opportunity')
         run(0x800E7F68,victim,limit=12000000)
+        if battle_scenario is not None:
+            battle_scenario(q, rom, labels, files, own, victim, fp, run, report)
+            if any(block(at,16)!=guard for at in guard_addresses):
+                raise ValueError('Native File guard changed')
+            report.update(passed=True, phase='complete-native-battle-scenario')
+            return
         if a.direct_reversal:
             report['schema'] = 'bomberman-native-controller-direct-running-reversal-v1'
             run_reversals(q, rom, labels, own, victim, fp, run, a.direct_reversal,

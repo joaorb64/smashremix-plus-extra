@@ -13,7 +13,7 @@ B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
 # identified ED40 SRAM96 header. Preserve SSB's normal revision validation.
 from tests.test_css_preview_runtime import CssRom
 from tests.css_native_files import compiled_file_table
-from scripts.bomberman import bomb_floor
+from scripts.bomberman import bomb_floor, bomb_wick
 class FeedbackRom(CssRom):
     def offset(self,address):
         # Keep the original callback fixture's overlay/math mappings while
@@ -30,7 +30,7 @@ class Feedback(B.BombermanRuntimeTests):
     def setUpClass(cls):
         super().setUpClass()
         digest = bomb_floor.sha(bytes(cls.table[cls.bomb_id].extract('data')))
-        cls.seated = {bomb_floor.R9_BOMB: False, bomb_floor.R10_BOMB: True}[digest]
+        cls.seated = {bomb_floor.R9_BOMB: False, bomb_floor.R10_BOMB: True, bomb_wick.R12_BOMB: True}[digest]
         cls.ground_scale = bomb_floor.GROUND_SCALE if cls.seated else 1.75
         cls.air_scales = (1.16, 1.40) if cls.seated else (1.45, 1.75)
         cls.bounds = bomb_floor.BOUNDS if cls.seated else bomb_floor.R9_BOUNDS

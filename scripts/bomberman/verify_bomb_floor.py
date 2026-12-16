@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
-from scripts.bomberman import bomb_floor, probe_native_source_kick_v1 as kick
+from scripts.bomberman import bomb_floor, bomb_wick, probe_native_source_kick_v1 as kick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, PV, geometry
 from scripts.skellington.probe_entry_placement import MatrixRom, Mips, unpack_matrix
 
@@ -88,7 +88,9 @@ def capture(subject, path, out):
     raw = (path/'inputs/bomb.bin').read_bytes()
     digest = bomb_floor.sha(raw)
     seated = subject != 'R9'
-    if digest != (bomb_floor.R10_BOMB if seated else bomb_floor.R9_BOMB):
+    expected = {'R9': bomb_floor.R9_BOMB, 'R10': bomb_floor.R10_BOMB,
+                'R11': bomb_floor.R10_BOMB, 'R12': bomb_wick.R12_BOMB, 'R13': bomb_wick.R12_BOMB}
+    if digest != expected[subject]:
         raise ValueError('Capture contains the wrong bomb for '+subject)
     rom = MatrixRom(path/'ssb64asm_extra.z64')
     samples = {}
@@ -111,8 +113,9 @@ def capture(subject, path, out):
     visible = pointers[pointers[0x40] + 44 + 4]
     tris,_ = geometry(raw,pointers,visible)
     mesh = np.concatenate([tri[0] for tri in tris])
-    if len(tris)!=174 or not np.array_equal(mesh.min(axis=0),[-58,-60,-58]) or not np.array_equal(mesh.max(axis=0),[58,120,58]):
-        raise ValueError('The compiled visible child differs from the R9 sphere and fuse')
+    wick_top = 91 if digest == bomb_wick.R12_BOMB else 120
+    if len(tris)!=174 or not np.array_equal(mesh.min(axis=0),[-58,-60,-58]) or not np.array_equal(mesh.max(axis=0),[58,wick_top,58]):
+        raise ValueError('The compiled visible child differs from its matched sphere and fuse')
     rows = {}
     rendered = None
     for phase,sample in samples.items():
@@ -171,7 +174,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('baseline','capture','output'):
         parser.add_argument('--'+arg,type=Path,required=True)
-    parser.add_argument('--candidate-label', choices=('R10', 'R11'), default='R10')
+    parser.add_argument('--candidate-label', choices=('R10', 'R11', 'R12', 'R13'), default='R10')
     args=parser.parse_args()
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise ValueError('Use the shared heavy-resource lease')
