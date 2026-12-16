@@ -12,6 +12,10 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
+December 16 R14 playtest
+
+Jack clarified the wick sits straight on the tilted bomb. R14 rotates the complete shell and fuse. Running A slides, grounded and aerial Up B lead into his animated fall, and all three smashes have updated reach. [Playtest ROM](Playtest/EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64) · [Move and build evidence](docs/bomberman-run-jet-and-bombs-20261216.md)
+
 December 15 playtest follow-up
 
 [R11](Playtest/EXTRA29-20261215R11-BOMBERMAN-SRAM96.z64) repairs the running-reversal crash and contains the larger planted bomb, the stage-clear dance and normal-speed aerial landings. R9's fall and double jump carry forward. [Build evidence](docs/bomberman-stage-clear-20261215.md)
