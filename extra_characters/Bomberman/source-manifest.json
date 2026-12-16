@@ -1,6 +1,6 @@
 {
   "attached_source_triangles": 6,
-  "blend_sha256": "668de69e5ba25a786f343bd2f1ef5b6981a8f64ddb7912223edfecb49f60662f",
+  "blend_sha256": "c589d37d3401e1508ce1b87328077c6382e1e20d3cad22f00533f0cd4a9da43d",
   "body_source_triangles": 292,
   "bomb": {
     "bytes": 25108,
@@ -18,7 +18,7 @@
     "owned_Hero_fireball": {
       "schema": "bomberman-owned-Hero-round-fireball-resource-v9",
       "source_sha256": "e81797b91830bae461cabde2f925168a70f093577fbaf5338f87f3f5ca599f21",
-      "sha256": "22ee7fe46df68fa52537a0f50fd7f78296de375b36165ca01060135b795f6a30",
+      "sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
       "bytes": 25108,
       "incremental_bytes": 15604,
       "internal_head": "0040",
@@ -141,7 +141,7 @@
     "relocations": 20,
     "rendering": "opaque vertex colors; single DObj identity; no external textures",
     "schema": "bomberman-bomb-v1",
-    "sha256": "22ee7fe46df68fa52537a0f50fd7f78296de375b36165ca01060135b795f6a30",
+    "sha256": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
     "triangle_count": 174,
     "predecessor_sha256": "c611187823652a5e7499ef89a84f7f1a3ffc6eb0dfeb0085a0f49dab1506a0e0",
     "playtest_map_bounds": [
@@ -169,6 +169,41 @@
       "matched_scale_diameter_ratio_to_R9": 1.3125,
       "ground_spawn_height": 72,
       "air_spawn_height": 140
+    },
+    "wick": {
+      "source_bomb_sha256": "22ee7fe46df68fa52537a0f50fd7f78296de375b36165ca01060135b795f6a30",
+      "shaft_start": [
+        0,
+        56,
+        0
+      ],
+      "shaft_end": [
+        7,
+        76,
+        0
+      ],
+      "shaft_diameter": 6,
+      "shaft_tilt_degrees": 19.29,
+      "flame_base": [
+        7,
+        76,
+        0
+      ],
+      "flame_belly": [
+        9,
+        82,
+        0
+      ],
+      "flame_tip": [
+        12,
+        91,
+        -1
+      ],
+      "old_wick_top": 120,
+      "new_wick_top": 91,
+      "sphere_triangles": 144,
+      "wick_triangles": 12,
+      "flame_triangles": 18
     }
   },
   "compatibility_clips": 143,
@@ -177,7 +212,7 @@
     "BombermanEntrance.asm": "513b853cdf03658022fd5bff3d74df96cb4bc8acc0026c2f4174d09e7913011a",
     "BombermanSpecial.asm": "cb90d717c2f1e518af07af4638cc4dd198bdaad00eafe1a28106fa6a9f644028",
     "BombermanSprites.asm": "ccc1cab25817826c84bf64ea4c0cf78772b6fbaeae6df6c4b7ed770bfc88eff9",
-    "animation_sources.json": "2bed157d61dea4ee7ca617420a22d764b1ae6de67c367acaede592d644f84769",
+    "animation_sources.json": "d9973a6ca525371abf83fcda01b44fb57cee0349915d755ac6843244062117d1",
     "animations/BAIR.bin": "88d07c9f7e663143d3934b9dac4d7136ed849770b44117dca12b2c6a7a378906",
     "animations/BRAKE.bin": "ccba696a454b4f750a245fee5a00d3bfacb71367cff62bacec2534f3234d329e",
     "animations/COMPAT_013.bin": "5d95a29f4d26efacce9f1860130ef874ecac8447d2dab7a0e332f7db23cb0b16",
@@ -328,9 +363,9 @@
     "animations/CROUCH_UP.bin": "538082816b616e44fb96d6f729bcc90660a26608e7ae5f59729bf6d2342134c0",
     "animations/DAIR.bin": "1d971666e4a5d15c140d3ca8052b9a6bf4ef9f0bb4170f13f1ac5c060ca6fd61",
     "animations/DASH.bin": "cba65d1c3be61fe9a6bff384ec215987170a69c6d96c5e402499a3fe3f6542a9",
-    "animations/DASH_ATTACK.bin": "25b8079a0c2a0f5ce34d7d7cd64d899a3caa4a11616b2e7ca0b3fd5dae50e477",
+    "animations/DASH_ATTACK.bin": "37a1bfa7a4db589e8176e28b363ae9a67a0afdfe7dd82c59af6badfa56678dc4",
     "animations/DIZZY.bin": "22dc301c15688422f40e4f62ddb545d7dd187edf802184d99c64ae3367b3f177",
-    "animations/DSMASH.bin": "6c7688353c915df5c99603014ad55cc6a7a12a02d6baf2c85f115538c7cb50e3",
+    "animations/DSMASH.bin": "f6e16c24a8b88c93db2a05aeeab0a47b5318b480ddf4f631c20aa41c7f0731eb",
     "animations/DSP_AIR.bin": "54515de517fd185c76ddb77895f94686d69cac94ddbe2147131f3e700ec62232",
     "animations/DSP_GROUND.bin": "d1ed4649cd2d89245969ef056b046403074fb39f668d1e3e94a6207e639bb58a",
     "animations/DTILT.bin": "be351754a73b56c32ea539c3904a26330c2c810e3689c5910225db02c9edd3d1",
@@ -338,7 +373,7 @@
     "animations/FAIR.bin": "01c8696bc9414c752ccc12d7e31bc870eca289d3aa945e6b18343e70d3c71955",
     "animations/FALL.bin": "ba3a22a0df6d1b7a7f910bb422ed07e1edc92187f8fceb755f26956e75b0f8cf",
     "animations/FALL_SPECIAL.bin": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d",
-    "animations/FSMASH.bin": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00",
+    "animations/FSMASH.bin": "2f2cd52a9b6dc7d0b6b964fcbdef9e2861732d934fb4648586c9a586584f53bf",
     "animations/FTILT.bin": "d06fbe77dfe436a53237309e90cb7be25be40364c7488e9ab421098b04379668",
     "animations/GRAB.bin": "505c027ee7d795ff397d5b9abb320b4ed54a042cd378d7c1c569d5be67e97d16",
     "animations/GRAB_LOWER_REACH_STUDY_V1.bin": "f6324681a72e367bf5acdc277c6bc7a2467d368d6afcf8a38bc332045e9276d9",
@@ -370,29 +405,29 @@
     "animations/THROW_F_NATIVE_V1.bin": "b42f50d592ac9a3a1a9b43669d5e2e1cf4953202f3dbb2e5b9fa6d1475f20826",
     "animations/TURN.bin": "4add70dd9c40f8f2875eac69afe61030541071f0e0f228eec13b596cb731ee05",
     "animations/UAIR.bin": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02",
-    "animations/USMASH.bin": "88919b8e276e1d32db3652c7ee8c079722ffbc37502df489150a389010fbbd2c",
-    "animations/USP_AIR.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
-    "animations/USP_GROUND.bin": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440",
+    "animations/USMASH.bin": "b87266167b09407de6b42d4eea97517681d86200299124de945fcde835293532",
+    "animations/USP_AIR.bin": "9cfa38170785b81e6f12504de00f07360432046a34e6b1066e2cd6fa7f913fb3",
+    "animations/USP_GROUND.bin": "ca9a42ba7be0a772ebbecc8b2201e3591fc24f6fab2a891be3f77b7a90450073",
     "animations/UTILT.bin": "b78777982a5a7c04a0677b4e62b6ae51af0093f3ebbc8322fb71550075fcccd1",
     "animations/VICTORY.bin": "070f36924ade9549b506928458fb455516aefc14014f2fe6664c3ae4ccf36b62",
     "animations/WALK.bin": "c00a834557af559ba8d4bb2448cc0337a86893344a56e5d706db9fec52ac7fde",
     "audio_source/hero-normal29-original-8k.aifc": "a20d46bb920d8f37d8bc423e6c9215a145b47944371c1243bab10ce87b9fe8a1",
     "audio_source/hero-normal29-playback-16k.aifc": "ea617779d8e181f79d1ec7dbe3a3fb247940a850dc3f85fbe57ad65d0e10bf12",
     "audio_source/profile.json": "9d4d32395c30d1af7bb551ed954a135d374ed32375878e88dd76247f00fa67c5",
-    "bomb.bin": "22ee7fe46df68fa52537a0f50fd7f78296de375b36165ca01060135b795f6a30",
+    "bomb.bin": "906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba",
     "bomb_fx_layout.asm": "c9659b938ab83653f33f4e0e814c5ddb127ad36b5ed086403ced58ee1915f992",
     "bomb_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
-    "character.bin": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+    "character.bin": "34da21fcfa311c36c73da29fd3299f97a358712ab3ffb332e3b2b64d54627afd",
     "character_reqlist.txt": "1d0d4d96a6f2279e0ffaa96ebc4792a41f64356997e174d7681affc36b4d1bef",
     "config.yaml": "de6f4aeab6a63831c5f1db2d23b8383f2b34743d330f763c36d0bcdc6a1235c5",
     "grabs_data.asm": "97e3c2fda975f7556d56257bdbd8151ea0eddcf5c358068f0f03a52b9f2bc34a",
     "hud.png": "fa4b2742bac28472f39958cea11985e565b6c74c53274147cf7b8672e05ebd8b",
     "hurt_audio_source/hero-hurt0-original-16k.aifc": "facf3cb45d0294bb901fe0c04f2ead255a33bc300d7b02784575f06b1f247f02",
     "hurt_audio_source/profile.json": "ae822132806e5c718fdd3173d9e2c0a13e1d9a8b70634ce231c0aaffafca2d4f",
-    "main.asm": "186a17204e9913e5b07465daa5db33930aec92e4e1dc98147e46c0ea9f0b120c",
+    "main.asm": "99a116471564427b022b0339b9d0058a0c8ee88f4267873c181fb389f258e251",
     "main.bin": "0f0ac4b4387712483f5cd2c45a7f294f31a8c976199a28eeee4e25e2806b27e8",
     "main_reqlist.txt": "3d7377c02536cc0b48bb41f278f6a341f8c1851932cb8b663d4af02a9f0c5124",
-    "moves_data.asm": "b04f4518c371408c5babaa08e6edd7b5991ebc42c79782247d8788f5e35fce0c",
+    "moves_data.asm": "afa14dba32d89367d11660527f700617b8c99d488e0f4d3efb1e9ad0ec8e7425",
     "physics_source/profile.json": "b5ede4e57e17b019a65fa31f1548b06ef647765665f1b12ba56f25f4c67ca077",
     "portrait.png": "1d2f4611797f2fa9c2b9877ab860e1462e5029dbc728912a5508594bd67ef1a5",
     "portrait_flash.png": "0a8aec4f91acd3e946d7f1f3e6fbab815f3047ef961090cfd6fe17708c0e7157",
@@ -417,8 +452,8 @@
     "run_followthrough_source/bomberman-run69.blend": "9db6443def0bccbc03b0ce43725af72c6148375b034e0d1484881b5caa7a1d99",
     "finishing_source/bomberman-finishing80.blend": "ac1d5c5ebab2821061d7b80bfbab2cb1212602ba2af7f4d04ee9080a5abdb4ef",
     "finishing_source/profile.json": "329c863de6dd490d4defd41a3762aa2e49327715fc62b8ad467405ef1727f02e",
-    "movement_source/bomberman-bm64.blend": "668de69e5ba25a786f343bd2f1ef5b6981a8f64ddb7912223edfecb49f60662f",
-    "movement_source/profile.json": "b8f5b1d10d0969056fbadb5ed9f4b752cd8853efe17949f8cf4c157c09717099"
+    "movement_source/bomberman-bm64.blend": "c589d37d3401e1508ce1b87328077c6382e1e20d3cad22f00533f0cd4a9da43d",
+    "movement_source/profile.json": "7f8b8f6f2c0aa1755e05225b7a3c4f79d44d6cc716ef89214cb96bc532d9e2dc"
   },
   "live_verified": false,
   "main_chain_normalization": {
@@ -1092,5 +1127,51 @@
     "clip": "RUN_TURN",
     "carrier_source": "COMPAT_022",
     "pivot_tick": 12
+  },
+  "smash_revision": {
+    "parent_manifest_sha256": "ec23fa93395b7e296e8c8478a772bc1c8f50aa2955b0fbdddbdc5df6328883fa",
+    "clips": [
+      "FSMASH",
+      "USMASH",
+      "DSMASH"
+    ]
+  },
+  "recovery_revision": {
+    "parent_manifest_sha256": "3c825d6d04566e97fe8a98baa57d513aa27675abb8067c94d57e74fca923f702",
+    "jet": {
+      "base_character_sha256": "0e3fef8820cc4f2fbe8828a932fb3ce30a92bdcb3b122a6c734e7dd9def41262",
+      "character_sha256": "34da21fcfa311c36c73da29fd3299f97a358712ab3ffb332e3b2b64d54627afd",
+      "origin": "Original JetQuick Hero twin pods, installed textured 120-triangle geometry",
+      "source_prop_scale": 1.42,
+      "pack_anchor_z": -20,
+      "mounted_anchor_z": -28,
+      "start_and_coast_variant": 1,
+      "thrust_variant": 2,
+      "thrust_ticks": [
+        8,
+        35
+      ],
+      "flame_source_triangles_per_side": 28,
+      "flame_length_y": 70,
+      "tip_splay_x": 12,
+      "tip_splay_z": -21,
+      "nozzle_RGB": [
+        255,
+        234,
+        147
+      ],
+      "tip_RGB": [
+        255,
+        92,
+        23
+      ]
+    },
+    "asset_sha256": "11cf1149a6447f4d3585c3c1e675ac967b72c2b36eb77ff5c84834fdf7849a85",
+    "special_fall": "FALL",
+    "clips": [
+      "DASH_ATTACK",
+      "USP_GROUND",
+      "USP_AIR"
+    ]
   }
 }

@@ -15,7 +15,7 @@ import keyreduce
 import figatree
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
-from scripts.bomberman import bm64_package, stage_clear
+from scripts.bomberman import bm64_package, bm64_recovery, bm64_smashes, jet_visibility, stage_clear
 from scripts.bomberman import owned_finishing80_v1 as parent
 from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
 from scripts.bomberman.compatibility import linear_animation
@@ -53,15 +53,16 @@ def attach_turn_run_carrier(space, fighter, package):
     if donor['note'] or len(track) != 23 or np.argmax(track) != 14:
         raise ValueError('Expected the original 22-tick turn-run displacement with its pivot on tick 14')
     action = bpy.data.actions['BOMBERMAN_64_RUN_TURN']
+    positions = np.interp(np.interp(np.arange(19), (0, 12, 18), (0, 14, 22)), np.arange(len(track)), track)
+    key_carrier(space, action, positions)
+
+
+def key_carrier(space, action, positions):
     space.use(action)
-    action['bomberman_motion_flags'] = flags
+    action['bomberman_motion_flags'] = 0x40000001
     left, right = local_basis(space, 'TransN')
     carrier = space.arm.pose.bones['TransN']
-    for tick in range(19):
-        # Bomberman's run_turn script reverses facing on tick 12. Align the
-        # inherited skid's stop with that event and return to zero at Run.
-        donor_tick = np.interp(tick, (0, 12, 18), (0, 14, 22))
-        distance = float(np.interp(donor_tick, np.arange(len(track)), track))
+    for tick, distance in enumerate(positions):
         carrier.location = (left @ Matrix.Translation((0., 0., distance)) @ right).to_translation()
         carrier.keyframe_insert('location', frame=tick, group='TransN')
     for curve in keyreduce.action_fcurves(action):
@@ -74,15 +75,19 @@ def bake(space, rig, slot):
     action = bpy.data.actions.new('BOMBERMAN_64_' + slot)
     action.use_fake_user = True
     action['bomberman_native_slot'] = slot
-    action['bomberman_ticks'] = stage_clear.TICKS if slot == 'TAUNT' else motion.CLIP_TICKS[slot]
+    times = {**motion.CLIP_TICKS, **bm64_smashes.TICKS, **bm64_recovery.TICKS, 'TAUNT': stage_clear.TICKS}
+    action['bomberman_ticks'] = times[slot]
     action['bomberman_loop'] = slot in motion.LOOPS
     space.use(action)
     # Invert the same rest-axis correction used by _GameSpace.sample. Work in
     # local axes so a squashed parent does not shear the child's rotation.
     bases = {name: local_basis(space, name) for name in space.bones}
     previous = {}
-    matrices = (stage_clear.matrices(rig) if slot == 'TAUNT' else
-                (rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')[0] for pose in motion.frames(slot)))
+    authored = {**bm64_smashes.MATRICES, **bm64_recovery.MATRICES, 'TAUNT': stage_clear.matrices}
+    if slot in authored:
+        matrices = authored[slot](rig)
+    else:
+        matrices = (rig.solve(pose, 'pelvis' if slot in motion.AIR else 'world')[0] for pose in motion.frames(slot))
     for tick, locals_ in enumerate(matrices):
         for name, (left, right) in bases.items():
             local = locals_[int(name[6:])] if name.startswith('joint_') else np.eye(4)
@@ -106,6 +111,9 @@ def bake(space, rig, slot):
     for curve in keyreduce.action_fcurves(action):
         for key in curve.keyframe_points:
             key.interpolation = 'LINEAR'
+    travel = {'FSMASH': bm64_smashes.STEP, 'DASH_ATTACK': bm64_recovery.SLIDE}
+    if slot in travel:
+        key_carrier(space, action, [motion.interp(travel[slot], t) for t in range(times[slot] + 1)])
     return action
 
 
@@ -117,6 +125,8 @@ def main():
     mode.add_argument('--author', nargs='+', choices=motion.CLIPS)
     mode.add_argument('--stage-clear', action='store_true', help='Extend the saved R9 movement scene')
     mode.add_argument('--run-turn-carrier', action='store_true', help='Repair the R10 run reversal')
+    mode.add_argument('--smashes', action='store_true', help='Author the three R12 smash attacks over R11')
+    mode.add_argument('--recovery', action='store_true', help='Author the running attack and both jetpack takes over R12')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -130,11 +140,22 @@ def main():
         new_slots = ['TAUNT']
     elif args.run_turn_carrier:
         new_slots = ['RUN_TURN']
+    elif args.smashes:
+        new_slots = list(bm64_smashes.TICKS)
+    elif args.recovery:
+        new_slots = list(bm64_recovery.TICKS)
+    jet_character = None
     if new_slots:
-        if args.stage_clear or args.run_turn_carrier:
+        if not args.author:
             prior = bm64_package.guard(package)
             previous = prior['movement']
-            expected_parent = bm64_package.R10_MANIFEST if args.run_turn_carrier else bm64_package.R9_MANIFEST
+            expected_parent = bm64_package.R9_MANIFEST
+            if args.run_turn_carrier:
+                expected_parent = bm64_package.R10_MANIFEST
+            elif args.smashes:
+                expected_parent = bm64_package.R11_MANIFEST
+            elif args.recovery:
+                expected_parent = bm64_package.R12_MANIFEST
             if prior['files'][bm64_package.MANIFEST] != expected_parent:
                 raise ValueError('Unexpected parent package for the requested take')
             slots = list(dict.fromkeys([*previous['movement_slots'], *new_slots]))
@@ -144,6 +165,20 @@ def main():
             slots = new_slots
             original_scene = parent.SCENE
         space, control = load(package, package / original_scene, args.reference, profile)
+        if args.recovery:
+            historical = assets(space.arm)
+            changed = set(jet_visibility.apply_scene())
+            updated = assets(space.arm)
+            profile = dict(profile, asset_sha256=digest(updated))
+            # Only the six fitted prop meshes can acquire new vertex positions.
+            for scene_assets in (historical, updated):
+                for mesh in scene_assets['meshes']:
+                    if mesh['name'] in changed:
+                        del mesh['vertices']
+            if historical != updated:
+                raise ValueError('Jet fitting changed the fighter, rig, textures, weights or topology')
+            jet_character = jet_visibility.stage((package / 'character.bin').read_bytes())[0]
+            jet_visibility.verify_scene(jet_character)
         if args.run_turn_carrier:
             attach_turn_run_carrier(space, fighter, package)
         else:
@@ -157,7 +192,12 @@ def main():
         movement = json.loads((package / 'movement_source/profile.json').read_bytes())
         scene = package / movement['scene']
         slots = movement['movement_slots']
+        if 'recovery_revision' in bm64_package.guard(package)['manifest']:
+            profile = dict(profile, asset_sha256=movement['asset_sha256'])
+            jet_character = (package / 'character.bin').read_bytes()
     space, control = load(package, scene, args.reference, profile)
+    if jet_character is not None:
+        jet_visibility.verify_scene(jet_character)
     if len(bpy.data.actions) != 80 + len(slots):
         raise ValueError('Incomplete saved action library')
     # Historical combat and special actions replay on the same rig too.

@@ -64,13 +64,13 @@
       "sha256": "cba65d1c3be61fe9a6bff384ec215987170a69c6d96c5e402499a3fe3f6542a9"
     },
     "DASH_ATTACK": {
-      "action": "BOMBERMAN_DASH_ATTACK",
+      "action": "BOMBERMAN_64_DASH_ATTACK",
       "frames": 33,
       "ticks": 32,
       "loop": false,
       "flags": 1073741825,
-      "bytes": 732,
-      "sha256": "25b8079a0c2a0f5ce34d7d7cd64d899a3caa4a11616b2e7ca0b3fd5dae50e477"
+      "bytes": 4396,
+      "sha256": "37a1bfa7a4db589e8176e28b363ae9a67a0afdfe7dd82c59af6badfa56678dc4"
     },
     "DIZZY": {
       "action": "BOMBERMAN_DIZZY",
@@ -82,13 +82,13 @@
       "sha256": "22dc301c15688422f40e4f62ddb545d7dd187edf802184d99c64ae3367b3f177"
     },
     "DSMASH": {
-      "action": "BOMBERMAN_DSMASH",
+      "action": "BOMBERMAN_64_DSMASH",
       "frames": 43,
       "ticks": 42,
       "loop": false,
       "flags": 1,
-      "bytes": 1100,
-      "sha256": "6c7688353c915df5c99603014ad55cc6a7a12a02d6baf2c85f115538c7cb50e3"
+      "bytes": 5480,
+      "sha256": "f6e16c24a8b88c93db2a05aeeab0a47b5318b480ddf4f631c20aa41c7f0731eb"
     },
     "DSP_AIR": {
       "action": "BOMBERMAN_DSP_AIR",
@@ -154,13 +154,13 @@
       "sha256": "87fddedde46830ce3286ea256f3a0bbca210e8e5fc2ef33faa17223729b69b1d"
     },
     "FSMASH": {
-      "action": "BOMBERMAN_FEEDBACK_FSMASH",
+      "action": "BOMBERMAN_64_FSMASH",
       "frames": 39,
       "ticks": 38,
       "loop": false,
-      "flags": 1,
-      "bytes": 1196,
-      "sha256": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00"
+      "flags": 1073741825,
+      "bytes": 5132,
+      "sha256": "2f2cd52a9b6dc7d0b6b964fcbdef9e2861732d934fb4648586c9a586584f53bf"
     },
     "FTILT": {
       "action": "BOMBERMAN_FEEDBACK_FTILT",
@@ -424,31 +424,31 @@
       "sha256": "4ae285adadd86644d6df57fae1c6ca6229bdf11782de2c6e070717cff9027a02"
     },
     "USMASH": {
-      "action": "BOMBERMAN_USMASH",
+      "action": "BOMBERMAN_64_USMASH",
       "frames": 41,
       "ticks": 40,
       "loop": false,
       "flags": 1,
-      "bytes": 772,
-      "sha256": "88919b8e276e1d32db3652c7ee8c079722ffbc37502df489150a389010fbbd2c"
+      "bytes": 4904,
+      "sha256": "b87266167b09407de6b42d4eea97517681d86200299124de945fcde835293532"
     },
     "USP_AIR": {
-      "action": "BOMBERMAN_USP_AIR",
+      "action": "BOMBERMAN_64_USP_AIR",
       "frames": 53,
       "ticks": 52,
       "loop": false,
       "flags": 1,
-      "bytes": 988,
-      "sha256": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440"
+      "bytes": 6628,
+      "sha256": "9cfa38170785b81e6f12504de00f07360432046a34e6b1066e2cd6fa7f913fb3"
     },
     "USP_GROUND": {
-      "action": "BOMBERMAN_USP_GROUND",
+      "action": "BOMBERMAN_64_USP_GROUND",
       "frames": 53,
       "ticks": 52,
       "loop": false,
       "flags": 1,
-      "bytes": 988,
-      "sha256": "7a1bf3a911559fe6ea9b29d3000cbb178e2dd64497fcfbd1b21a8484095bc440"
+      "bytes": 6644,
+      "sha256": "ca9a42ba7be0a772ebbecc8b2201e3591fc24f6fab2a891be3f77b7a90450073"
     },
     "UTILT": {
       "action": "BOMBERMAN_UTILT",

@@ -1,6 +1,6 @@
 {
   "scene": "movement_source/bomberman-bm64.blend",
-  "scene_sha256": "668de69e5ba25a786f343bd2f1ef5b6981a8f64ddb7912223edfecb49f60662f",
+  "scene_sha256": "c589d37d3401e1508ce1b87328077c6382e1e20d3cad22f00533f0cd4a9da43d",
   "movement_slots": [
     "IDLE",
     "WALK",
@@ -14,10 +14,16 @@
     "JUMP_AERIAL",
     "FALL",
     "LAND",
-    "TAUNT"
+    "TAUNT",
+    "FSMASH",
+    "USMASH",
+    "DSMASH",
+    "DASH_ATTACK",
+    "USP_GROUND",
+    "USP_AIR"
   ],
-  "actions": 93,
-  "asset_sha256": "acf253f5e8f3f75b38b6cb3d1b283712ba7f98a05f7f75893537cae136025c6a",
+  "actions": 99,
+  "asset_sha256": "11cf1149a6447f4d3585c3c1e675ac967b72c2b36eb77ff5c84834fdf7849a85",
   "clips": {
     "IDLE": {
       "action": "BOMBERMAN_64_IDLE",
@@ -136,6 +142,60 @@
       "bytes": 8860,
       "sha256": "09fac292c1e3840fd76516cd495b67e94afc4f2c185f89f4225502cadb3f06b8"
     },
+    "FSMASH": {
+      "action": "BOMBERMAN_64_FSMASH",
+      "frames": 39,
+      "ticks": 38,
+      "loop": false,
+      "flags": 1073741825,
+      "bytes": 5132,
+      "sha256": "2f2cd52a9b6dc7d0b6b964fcbdef9e2861732d934fb4648586c9a586584f53bf"
+    },
+    "USMASH": {
+      "action": "BOMBERMAN_64_USMASH",
+      "frames": 41,
+      "ticks": 40,
+      "loop": false,
+      "flags": 1,
+      "bytes": 4904,
+      "sha256": "b87266167b09407de6b42d4eea97517681d86200299124de945fcde835293532"
+    },
+    "DSMASH": {
+      "action": "BOMBERMAN_64_DSMASH",
+      "frames": 43,
+      "ticks": 42,
+      "loop": false,
+      "flags": 1,
+      "bytes": 5480,
+      "sha256": "f6e16c24a8b88c93db2a05aeeab0a47b5318b480ddf4f631c20aa41c7f0731eb"
+    },
+    "DASH_ATTACK": {
+      "action": "BOMBERMAN_64_DASH_ATTACK",
+      "frames": 33,
+      "ticks": 32,
+      "loop": false,
+      "flags": 1073741825,
+      "bytes": 4396,
+      "sha256": "37a1bfa7a4db589e8176e28b363ae9a67a0afdfe7dd82c59af6badfa56678dc4"
+    },
+    "USP_GROUND": {
+      "action": "BOMBERMAN_64_USP_GROUND",
+      "frames": 53,
+      "ticks": 52,
+      "loop": false,
+      "flags": 1,
+      "bytes": 6644,
+      "sha256": "ca9a42ba7be0a772ebbecc8b2201e3591fc24f6fab2a891be3f77b7a90450073"
+    },
+    "USP_AIR": {
+      "action": "BOMBERMAN_64_USP_AIR",
+      "frames": 53,
+      "ticks": 52,
+      "loop": false,
+      "flags": 1,
+      "bytes": 6628,
+      "sha256": "9cfa38170785b81e6f12504de00f07360432046a34e6b1066e2cd6fa7f913fb3"
+    },
     "JAB1": {
       "action": "BOMBERMAN_FEEDBACK_JAB1",
       "frames": 19,
@@ -163,15 +223,6 @@
       "bytes": 996,
       "sha256": "acd7c86fb2878b0c3436f1b1d95328cacc949dbed51aead503423929ddc6f4b5"
     },
-    "DASH_ATTACK": {
-      "action": "BOMBERMAN_DASH_ATTACK",
-      "frames": 33,
-      "ticks": 32,
-      "loop": false,
-      "flags": 1073741825,
-      "bytes": 732,
-      "sha256": "25b8079a0c2a0f5ce34d7d7cd64d899a3caa4a11616b2e7ca0b3fd5dae50e477"
-    },
     "FTILT": {
       "action": "BOMBERMAN_FEEDBACK_FTILT",
       "frames": 27,
@@ -180,15 +231,6 @@
       "flags": 1,
       "bytes": 936,
       "sha256": "d06fbe77dfe436a53237309e90cb7be25be40364c7488e9ab421098b04379668"
-    },
-    "FSMASH": {
-      "action": "BOMBERMAN_FEEDBACK_FSMASH",
-      "frames": 39,
-      "ticks": 38,
-      "loop": false,
-      "flags": 1,
-      "bytes": 1196,
-      "sha256": "4bd6ebd2cfc4df5a360fde25f1eba89046be6d1cf679f573f6f0b9712379fe00"
     },
     "NSP_GROUND": {
       "action": "BOMBERMAN_FEEDBACK_NSP_GROUND",

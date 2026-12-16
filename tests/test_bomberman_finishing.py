@@ -18,6 +18,8 @@ class BombermanFinishingSource(unittest.TestCase):
         cls.has_movement = (cls.package / bm64_package.PROFILE).is_file()
         cls.checked = bm64_package.guard(cls.package) if cls.has_movement else F.guard(cls.package)
         cls.stage_clear = 'stage_clear_playtest' in cls.checked['manifest']
+        cls.smashes = 'smash_revision' in cls.checked['manifest']
+        cls.recovery = 'recovery_revision' in cls.checked['manifest']
 
     def test_owned80_source_and_complete_motion_inventory(self):
         self.assertEqual(self.checked['physical_files'],
@@ -30,8 +32,9 @@ class BombermanFinishingSource(unittest.TestCase):
         if not self.has_movement:
             self.skipTest('Pre-BM64 source')
         movement = self.checked['movement']
-        self.assertEqual(movement['actions'], 92 + self.stage_clear)
-        self.assertEqual(len(movement['movement_slots']), 12 + self.stage_clear)
+        expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery
+        self.assertEqual(movement['actions'], 80 + expected_slots)
+        self.assertEqual(len(movement['movement_slots']), expected_slots)
         fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
         def decode(slot):
             packet = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=1)
@@ -39,7 +42,12 @@ class BombermanFinishingSource(unittest.TestCase):
             return worlds(fighter, packet)
         fall = decode('FALL')
         np.testing.assert_allclose(fall[0], fall[-1], atol=.01)
-        for slot in ('JUMP', 'JUMP_AERIAL'):
+        exits = ['JUMP', 'JUMP_AERIAL']
+        if self.recovery:
+            exits.extend(('USP_GROUND', 'USP_AIR'))
+            self.assertIn('Action.FallSpecial,File.BOMBERMAN_ANIM_FALL,BombermanMoves.quiet,0x1)',
+                          (self.package/'main.asm').read_text())
+        for slot in exits:
             with self.subTest(slot=slot):
                 np.testing.assert_allclose(decode(slot)[-1], fall[0], atol=.01)
         # In profile the helmet used to hide both gloves. Keep the matched take's
@@ -48,6 +56,25 @@ class BombermanFinishingSource(unittest.TestCase):
         lead = fall[:, 18, 2, 3] - fall[:, 23, 2, 3]
         self.assertGreater(lead.max(), 35.)
         self.assertLess(lead.min(), -35.)
+
+    def test_smash_recovery_and_forward_footwork(self):
+        if not self.smashes:
+            self.skipTest('Pre-smash revision')
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+        for slot, ticks in [('FSMASH', 38), ('USMASH', 40), ('DSMASH', 42)]:
+            with self.subTest(slot=slot):
+                flags = self.checked['movement']['clips'][slot]['flags']
+                clip = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=flags)
+                self.assertIsNone(clip['note'])
+                self.assertEqual(clip['frames'], ticks + 1)
+                poses = worlds(fighter, clip)
+                np.testing.assert_allclose(poses[0], poses[-1], atol=.04)
+                if slot == 'FSMASH':
+                    travel = np.array(clip['values']['TransN']['tz'])
+                    self.assertTrue(np.all(np.diff(travel) >= 0))
+                    self.assertEqual(travel[0], 0)
+                    self.assertEqual(travel[16], 140)
+                    self.assertEqual(travel[-1], travel[16])
 
     def test_doubled_bomb_resource_and_clearance(self):
         manifest = self.checked['manifest']['bomb']
@@ -68,6 +95,16 @@ class BombermanFinishingSource(unittest.TestCase):
             self.assertIn('lui t3, 0x3FE0 // grounded body meets the -106 map bound', special)
         main = (self.package/'main.asm').read_text()
         self.assertIn('Action.DashAttack,File.BOMBERMAN_ANIM_COMPAT_123,-1,0x40000001)', main)
+        if self.recovery:
+            fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+            clip = FT.load(fighter, (self.package/'animations/DASH_ATTACK.bin').read_bytes(), flags=0x40000001)
+            travel = np.array(clip['values']['TransN']['tz'])
+            self.assertGreater(travel[1], 15)
+            self.assertTrue(np.all(np.diff(travel) >= 0))
+            self.assertEqual(travel[20], 223)
+            self.assertEqual(travel[-1], travel[20])
+            idle = FT.load(fighter, (self.package/'animations/IDLE.bin').read_bytes(), flags=1)
+            np.testing.assert_allclose(worlds(fighter, clip)[-1], worlds(fighter, idle)[0], atol=.04)
 
     def test_packed_stage_clear_turn_and_ready_return(self):
         if not self.stage_clear:
@@ -136,7 +173,7 @@ class BombermanFinishingSource(unittest.TestCase):
         main = (self.package/'main.asm').read_text()
         bound = set(re.findall(r'File\.BOMBERMAN_ANIM_(\w+)', main))
         physical = {path.stem for path in (self.package/'animations').glob('*.bin')}
-        self.assertEqual(len(bound), 193)
+        self.assertEqual(len(bound), 192 if self.recovery else 193)
         self.assertFalse(bound-physical)
 
 

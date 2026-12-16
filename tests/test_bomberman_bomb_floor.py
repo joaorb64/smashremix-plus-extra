@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from scripts.bomberman import bomb_floor
+from scripts.bomberman import bomb_floor, bomb_wick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, geometry
 
 
@@ -16,7 +16,8 @@ class BombermanBombFloor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         raw = (PACKAGE / 'bomb.bin').read_bytes()
-        # The test works from either checked-in version without an external ROM.
+        if bomb_floor.sha(raw) == bomb_wick.R12_BOMB:
+            raw = bomb_wick.prior(raw)
         if bomb_floor.sha(raw) == bomb_floor.R10_BOMB:
             old = bytearray(raw)
             struct.pack_into('>4h', old, 0x6a, *bomb_floor.R9_BOUNDS)
@@ -51,3 +52,27 @@ class BombermanBombFloor(unittest.TestCase):
         self.assertEqual(70 + np.max(ring[:,1])*bomb_floor.GROUND_SCALE,-.875)
         self.assertEqual(np.ptp(ring[:,0])*bomb_floor.GROUND_SCALE,68.25)
         self.assertEqual(np.ptp(vertex[:,0])*bomb_floor.GROUND_SCALE,152.25)
+
+    def test_r12_reuses_the_grounded_sphere_and_tapers_the_wick_tip(self):
+        raw, metadata = bomb_wick.stage(self.r10)
+        self.assertEqual(bomb_wick.prior(raw), self.r10)
+        self.assertEqual(raw[:bomb_wick.WICK], self.r10[:bomb_wick.WICK])
+        self.assertEqual(raw[bomb_wick.END:], self.r10[bomb_wick.END:])
+        ptrs = MF.chain(raw, 0x40)
+        self.assertEqual(ptrs, MF.chain(self.r10, 0x40))
+        mesh, _ = geometry(raw, ptrs, ptrs[ptrs[0x40] + 48])
+        self.assertEqual(len(mesh), 174)
+        shaft = np.unique(np.concatenate([tri[0] for tri in mesh[144:156]]), axis=0)
+        rings = [shaft[shaft[:,1] == y] for y in (56, 76)]
+        for ring in rings:
+            self.assertEqual(len(ring), 6)
+            self.assertEqual(np.ptp(ring[:,0]), 6)
+        np.testing.assert_array_equal(rings[1].mean(axis=0)-rings[0].mean(axis=0), [7,20,0])
+        self.assertAlmostEqual(metadata['shaft_tilt_degrees'], 20, delta=1)
+        flame = np.unique(np.concatenate([tri[0] for tri in mesh[156:]]), axis=0)
+        np.testing.assert_array_equal(np.unique(flame[:,1]), [76,82,91])
+        self.assertEqual(np.ptp(flame[flame[:,1] == 82,0]),10)
+        np.testing.assert_array_equal(flame[flame[:,1] == 91],[[12,91,-1]])
+        for tri in mesh[144:]:
+            p = tri[0]
+            self.assertGreater(np.linalg.norm(np.cross(p[1]-p[0],p[2]-p[0])),0)

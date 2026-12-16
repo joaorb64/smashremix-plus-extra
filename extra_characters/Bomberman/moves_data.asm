@@ -111,37 +111,43 @@ DASH_ATTACK:
 Moveset.END_HITBOXES()
 Moveset.WAIT(10)
 Moveset.SFX(0x002B)
-Moveset.HITBOX(22,0,0,0,0,0,35,1,1,9,0,0,1,30,0,85,45,1,1)
+Moveset.HITBOX(22,0,0,20,0,-8,40,1,1,9,0,0,1,30,0,85,45,1,1)
 Moveset.WAIT(4)
 Moveset.END_HITBOXES()
 Moveset.END()
 FSMASH:
 Moveset.END_HITBOXES()
+dw 0xAC00000A
 Moveset.WAIT(14)
 Moveset.SFX(0x002B)
-Moveset.HITBOX(16,0,0,0,0,0,65,1,1,14,0,0,1,30,0,100,40,0,1)
+Moveset.HITBOX(16,0,0,0,0,0,52,1,1,14,0,0,1,30,0,100,40,0,1)
 Moveset.WAIT(5)
 Moveset.END_HITBOXES()
+dw 0xAC000000
 Moveset.END()
 USMASH:
 Moveset.END_HITBOXES()
+dw 0xAC00000A
 Moveset.WAIT(13)
 Moveset.SFX(0x002B)
-Moveset.HITBOX(16,0,0,0,0,0,35,1,1,13,0,0,1,30,0,95,85,0,1)
+Moveset.HITBOX(12,0,0,0,37,10,55,1,1,13,0,0,1,30,0,95,85,0,1)
 Moveset.WAIT(5)
 Moveset.END_HITBOXES()
+dw 0xAC000000
 Moveset.END()
 DSMASH:
 Moveset.END_HITBOXES()
+dw 0xAC00000A
 Moveset.WAIT(14)
 Moveset.SFX(0x002B)
-Moveset.HITBOX(27,0,0,0,0,0,35,1,1,11,0,0,1,28,0,95,35,1,1)
+Moveset.HITBOX(27,0,0,20,0,8,36,1,1,11,0,0,1,28,0,95,35,1,1)
 Moveset.WAIT(5)
 Moveset.END_HITBOXES()
 Moveset.WAIT(4)
-Moveset.HITBOX(22,0,0,0,0,0,35,1,1,11,0,0,1,28,0,95,35,1,1)
+Moveset.HITBOX(27,0,0,20,0,8,36,1,1,11,0,0,1,28,0,95,35,1,1)
 Moveset.WAIT(5)
 Moveset.END_HITBOXES()
+dw 0xAC000000
 Moveset.END()
 NAIR:
 Moveset.END_HITBOXES()

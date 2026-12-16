@@ -18,6 +18,8 @@ MANIFEST = 'source-manifest.json'
 ANIMATIONS = 'animation_sources.json'
 R9_MANIFEST = '280c42326e79fd58938527a60050229c9d3c60390f2f0b54eb1fc0c3344d734a'
 R10_MANIFEST = '88f4676a0f21c4db91482ef4da96391d7b77fc920e8f499daa4922523a8f628d'
+R11_MANIFEST = 'ec23fa93395b7e296e8c8478a772bc1c8f50aa2955b0fbdddbdc5df6328883fa'
+R12_MANIFEST = '3c825d6d04566e97fe8a98baa57d513aa27675abb8067c94d57e74fca923f702'
 FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
@@ -25,8 +27,8 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def stage(source, study, output, feedback_source=None, run_turn=False):
-    original = guard(source) if feedback_source or run_turn else parent.guard(source)
+def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None, recovery_source=None):
+    original = guard(source) if feedback_source or run_turn or smash_source or recovery_source else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
         raise ValueError('Expected a fresh destination and the baked BM64 scene')
@@ -34,12 +36,40 @@ def stage(source, study, output, feedback_source=None, run_turn=False):
         raise ValueError('Stage the playtest revision from the delivered R9 package')
     if run_turn and original['files'][MANIFEST] != R10_MANIFEST:
         raise ValueError('The direction-change repair requires the matched R10 package')
+    if smash_source and original['files'][MANIFEST] != R11_MANIFEST:
+        raise ValueError('The smash revision requires the released R11 package')
+    if recovery_source and original['files'][MANIFEST] != R12_MANIFEST:
+        raise ValueError('The recovery revision requires the reviewed R12 package')
     shutil.copytree(source, output)
     (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if recovery_source:
+        from scripts.bomberman import jet_visibility
+        raw, jet = jet_visibility.stage((source / 'character.bin').read_bytes())
+        (output / 'character.bin').write_bytes(raw)
+        manifest['files']['character.bin'] = jet['character_sha256']
+        for name in ('main.asm', 'moves_data.asm'):
+            shutil.copyfile(recovery_source / name, output / name)
+            manifest['files'][name] = parent.O.sha((output / name).read_bytes())
+        manifest['recovery_revision'] = dict(parent_manifest_sha256=R12_MANIFEST, jet=jet,
+            asset_sha256=movement['asset_sha256'], special_fall='FALL',
+            clips=['DASH_ATTACK', 'USP_GROUND', 'USP_AIR'])
+    if smash_source:
+        from scripts.bomberman import bomb_wick
+        raw, wick = bomb_wick.stage((source / 'bomb.bin').read_bytes())
+        (output / 'bomb.bin').write_bytes(raw)
+        bomb = manifest['bomb']
+        bomb['wick'] = wick
+        bomb['sha256'] = bomb['owned_Hero_fireball']['sha256'] = parent.O.sha(raw)
+        manifest['files']['bomb.bin'] = bomb['sha256']
+        for name in ('main.asm', 'moves_data.asm'):
+            shutil.copyfile(smash_source / name, output / name)
+            manifest['files'][name] = parent.O.sha((output / name).read_bytes())
+        manifest['smash_revision'] = dict(parent_manifest_sha256=R11_MANIFEST,
+                                           clips=['FSMASH', 'USMASH', 'DSMASH'])
     if run_turn:
         binding = b'Action.TurnRun,File.BOMBERMAN_ANIM_RUN_TURN,BombermanMoves.run_turn,'
         main = (source / 'main.asm').read_bytes()
@@ -84,9 +114,11 @@ def guard(package):
     if parent.O.sha((package / parent.PROFILE).read_bytes()) != parent.PUBLIC_PROFILE_SHA:
         raise ValueError('R8 finishing profile changed')
     slots = movement['movement_slots']
+    recovery = manifest.get('recovery_revision')
+    asset_sha = recovery['asset_sha256'] if recovery else profile['asset_sha256']
     if (len(slots) != len(set(slots)) or not set(slots) <= set(inventory['owned'])
             or movement['actions'] != 80 + len(slots) or movement['scene'] != SCENE
-            or movement['asset_sha256'] != profile['asset_sha256']
+            or movement['asset_sha256'] != asset_sha
             or set(movement['clips']) != set(slots) | set(parent.REPLAY)
             or manifest['bm64_movement'] != dict(profile=PROFILE, base_manifest_sha256=parent.PUBLIC_MANIFEST_SHA)):
         raise ValueError('Movement scene inventory differs')
@@ -100,6 +132,21 @@ def guard(package):
         if (manifest['run_turn_repair']['parent_manifest_sha256'] != R10_MANIFEST
                 or movement['clips']['RUN_TURN']['flags'] != 0x40000001):
             raise ValueError('Reversal source lost its required motion joint')
+    if 'smash_revision' in manifest:
+        if (manifest['smash_revision']['parent_manifest_sha256'] != R11_MANIFEST
+                or not {'FSMASH', 'USMASH', 'DSMASH'} <= set(slots)
+                or movement['clips']['FSMASH']['flags'] != 0x40000001):
+            raise ValueError('Incomplete smash motion set or forward-step joint')
+    if recovery:
+        from scripts.bomberman import jet_visibility
+        jet_clips = {'DASH_ATTACK', 'USP_GROUND', 'USP_AIR'}
+        if (recovery['parent_manifest_sha256'] != R12_MANIFEST or recovery['special_fall'] != 'FALL'
+                or set(recovery['clips']) != jet_clips or not jet_clips.issubset(slots)
+                or movement['clips']['DASH_ATTACK']['flags'] != 0x40000001
+                or recovery['jet']['base_character_sha256'] != jet_visibility.BASE
+                or recovery['jet']['character_sha256'] != jet_visibility.R13):
+            raise ValueError('Incomplete run, jet or fall revision')
+        expected['character.bin'] = recovery['jet']['character_sha256']
     for slot in slots:
         row = movement['clips'][slot]
         if row != inventory['owned'][slot] or row['action'] != 'BOMBERMAN_64_' + slot:
@@ -167,5 +214,7 @@ if __name__ == '__main__':
     revision = parser.add_mutually_exclusive_group()
     revision.add_argument('--feedback-source', type=Path, help='R10 action bindings and expression script')
     revision.add_argument('--run-turn', action='store_true', help='Stage the repaired reversal over R10')
+    revision.add_argument('--smash-source', type=Path, help='R12 smash events and bindings')
+    revision.add_argument('--recovery-source', type=Path, help='R13 dash events and special fall binding')
     args = parser.parse_args()
-    stage(args.source, args.study, args.output, args.feedback_source, args.run_turn)
+    stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source, args.recovery_source)
