@@ -958,7 +958,11 @@ class Exporter:
                     body = f.details.get(detail) or hi
                     try:
                         _, cache = MF.decode_model(f, body['joints'], body['mobjs'],
-                                                   [(j.index, j.dl) for j in body['joints'] if j.index < joint])
+                                                   # (limb parts replaced together: a later one reuses
+                                                   # the earlier one's vertices, not the body's)
+                                                   [(j.index, (getattr(f, 'part_cache_dls', None) or {})
+                                                     .get((detail, j.index), j.dl))
+                                                    for j in body['joints'] if j.index < joint])
                         geo, _ = MF.decode_model(f, self.joints, {joint: lst}, [(joint, part['dl'])],
                                                  cache=cache, carry_state=bool(getattr(f, 'object', None)))
                     except MF.BadDL as err:

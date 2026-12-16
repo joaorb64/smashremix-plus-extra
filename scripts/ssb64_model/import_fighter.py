@@ -386,6 +386,9 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             want = dict(light_defaults)           # the model's lights unless the material has its own
             for a, b in t.state_commands():
                 want[skey(a)] = (a, b)
+                if a >> 24 == 0xD9:                               # geometry mode bits this DL changes
+                    dw.geo_cleared |= ~a & 0xFFFFFF
+                    dw.geo_set |= b
             changed = [GW.g(a, b) for k, (a, b) in want.items() if dw.cur.get(k) != (a, b)]
             dw.cur.update(want)
             dw.raw(GW.g(0xE7000000) + b''.join(changed))
@@ -434,6 +437,7 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
         dw = GW.DLWriter(blob, prologue)
         dw.blending = False
         dw.alpha_compare = False
+        dw.geo_cleared = dw.geo_set = 0
         dw.wedges = {k: v[1] for k, v in wedge.items()}
         imp = exports.get(j, {})
         cross = {m: [[('slot', imp[w]) if w in imp else w for w in tri] for tri in tris]
@@ -491,6 +495,20 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
         filt = getattr(dw, 'cur', {}).get(skey(MAT.FILTER_CMD))
         if filt is not None and filt[1] != MAT.FILTER['bilinear']:
             dw.raw(GW.g(0xE7000000) + GW.g(MAT.FILTER_CMD, MAT.FILTER['bilinear']))
+        # What the game doesn't set again between joints, so the parts drawn after this one would
+        # inherit it: the render mode, the combiner, lighting / texgen / front culling
+        back = []
+        if dw.blending:
+            back += [GW.g(*c) for c in GW.OPAQUE]
+        comb = base_state.get((0xFC,))
+        if comb is not None and getattr(dw, 'cur', {}).get((0xFC,), comb) != comb:
+            back.append(GW.g(*comb))
+        relight = dw.geo_cleared & 0x20000                        # G_LIGHTING
+        undo = dw.geo_set & (0x40000 | 0x80000 | 0x200)           # G_TEXTURE_GEN(_LINEAR), G_CULL_FRONT
+        if relight or undo:
+            back.append(GW.g(0xD9000000 | (0xFFFFFF & ~undo), relight))
+        if back:
+            dw.raw(GW.g(0xE7000000) + b''.join(back))
         if epilogue:                             # items / stages: the state the original DL left
             dw.raw(epilogue)
         dls[j] = dw.finish()

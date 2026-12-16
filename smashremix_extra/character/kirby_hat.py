@@ -47,10 +47,14 @@ HEADER_SIZE = 4 * PART_SIZE
 def hat_file_offsets(data):
     """kirby_hat.bin (its KHAT / KHT2 trailer, see scripts/ssb64_model/kirby_hat.py) -> (offsets, chain
     head). offsets["extras"]: the extra hats' (more variants of the hat: Kirby's body + other triangles)."""
-    if data[-4:] == b"KHAT":
+    left = data[-4:] in (b"KHAL", b"KHL2")            # the item is on the left hand (joint 0x0C)
+    grab = data[-4:] in (b"KHAG", b"KHG2")            # ... on the grab bone (joint 0x1E)
+    if data[-4:] in (b"KHAT", b"KHAL", b"KHAG"):
         n_extra, end = 0, len(data) - 8
-    elif data[-4:] == b"KHT2":
+    elif data[-4:] in (b"KHT2", b"KHL2", b"KHG2"):
         n_extra, end = struct.unpack_from(">I", data, len(data) - 12)[0], len(data) - 12
+    elif data[-4:] == b"KHPB":                        # arms / feet: block, then n_extra, item joint, head
+        n_extra, end = struct.unpack_from(">I", data, len(data) - 16)[0], len(data) - 16 - 12 * PART_SIZE
     else:
         raise SystemExit("kirby_hat.bin: no KHAT / KHT2 trailer (not made by kirby_hat.py)")
     head = struct.unpack_from(">I", data, len(data) - 8)[0]
@@ -62,6 +66,9 @@ def hat_file_offsets(data):
         if nxt == 0xFFFF:
             break
         node = nxt * 4
+    if data[-4:] == b"KHPB":
+        item_joint = struct.unpack_from(">I", data, len(data) - 12)[0]
+        left, grab = item_joint == 8, item_joint == 26
     hdr = end - HEADER_SIZE - 2 * PART_SIZE * n_extra
 
     def part(at):
@@ -72,7 +79,10 @@ def hat_file_offsets(data):
         return p
     off = part(hdr)
     item = hdr + 2 * PART_SIZE
-    off["item"] = item if (item in ptrs or item + PART_SIZE in ptrs) else -1
+    item = item if (item in ptrs or item + PART_SIZE in ptrs) else -1
+    off["item"], off["left_item"], off["grab_item"] = -1, -1, -1
+    off["grab_item" if grab else "left_item" if left else "item"] = item
+    off["limbs"] = end if data[-4:] == b"KHPB" else -1
     off["extras"] = [part(hdr + 4 * PART_SIZE + 2 * PART_SIZE * k) for k in range(n_extra)]
     return off, head
 
@@ -384,16 +394,57 @@ class KirbyHats:
             f"slti    t6, t2, 0x{first:02X}                // extra: hats from 0x{first:02X} have their own item",
             "beqz    t6, _extra_item                // ~",
             "nop",
+            "lli     t6, 0x000C                     // left hand: Remix's hats have nothing there",
+            "beq     a1, t6, _gun_end",
+            "nop",
+            "lli     t6, 0x001E                     // nor on the grab bone",
+            "beq     a1, t6, _gun_end",
+            "nop",
         )) + "\n", 1)
+        # the left hand (joint 0x0C) goes to the same code
+        guns = re.search(r"\n([ \t]*)lli\s+t8, 0x0011[^\n]*\n", text)
+        if not guns:
+            raise SystemExit("KirbyHats.asm: gun joint check not found (Remix changed it?)")
+        ind = guns.group(1)
+        text = text.replace(guns.group(0), "\n" + "\n".join(ind + x for x in (
+            "lli     t8, 0x000C                     // extra: the left hand",
+            "beq     a1, t8, _left_item             // ~",
+            "lli     t8, 0x001E                     // extra: the grab bone",
+            "beq     a1, t8, _left_item             // ~",
+        )) + guns.group(0), 1)
         gun_end = re.search(r"\n([ \t]*)_gun_end:\n", text)
         ind = gun_end.group(1)
         block = [
             "b       _gun_end                       // extra: (not an extra hat)",
             "nop",
+            "_left_item:                             // extra: the left hand's model part (joint 0x0C)",
+            "addiu   sp, sp,-0x0020                 // (as the gun's: saved registers)",
+            "sw      t0, 0x0004(sp)",
+            "sw      t2, 0x0008(sp)",
+            "sw      t6, 0x000C(sp)",
+            "sw      t7, 0x0010(sp)",
+            "lw      t2, 0x0008(t0)                 // t2 = character id",
+            "lli     t6, Character.id.KIRBY",
+            "beq     t2, t6, _check_hat_id",
+            "lli     t6, Character.id.JKIRBY",
+            "beq     t2, t6, _check_hat_id",
+            "nop",
+            "b       _gun_end",
+            "nop",
             "_extra_item:",
             f"addiu   t2, t2, -0x{first:02X}               // t2 = extra hat index",
             "sll     t2, t2, 0x0002                 // t2 = index * 4",
             "li      t7, extra_hat_items            // t7 = item part pair offsets (-1: none)",
+            "lli     t6, 0x000C",
+            "bne     a1, t6, _check_grab",
+            "nop",
+            "li      t7, extra_hat_left_items       // (left hand)",
+            "_check_grab:",
+            "lli     t6, 0x001E",
+            "bne     a1, t6, _item_table",
+            "nop",
+            "li      t7, extra_hat_grab_items       // (grab bone: no model part slot of its own, v1 = 0)",
+            "_item_table:",
             "addu    t7, t7, t2                     // ~",
             "lw      t7, 0x0000(t7)                 // t7 = its item's offset in the hat file",
             "bltz    t7, _gun_end                   // no item: Kirby's own",
@@ -444,6 +495,14 @@ class KirbyHats:
             "    extra_hat_items:",
             "    dw " + ", ".join(f"0x{self.hats[k]['offsets']['item']:X}" if self.hats[k]["offsets"]["item"] >= 0
                                   else "-1" for k, _, _ in entries),
+            "    // ... and left hand (joint 0x0C) item offsets",
+            "    extra_hat_left_items:",
+            "    dw " + ", ".join(f"0x{self.hats[k]['offsets']['left_item']:X}"
+                                  if self.hats[k]["offsets"]["left_item"] >= 0 else "-1" for k, _, _ in entries),
+            "    // ... and grab bone (joint 0x1E) item offsets",
+            "    extra_hat_grab_items:",
+            "    dw " + ", ".join(f"0x{self.hats[k]['offsets']['grab_item']:X}"
+                                  if self.hats[k]["offsets"]["grab_item"] >= 0 else "-1" for k, _, _ in entries),
             "    // our hats' (by hat id) characters' main file pointers, hat file pointer offsets in those",
             "    extra_hat_owners:",
             "    dw " + ", ".join(f"Character.{self.hats[k]['char'].upper()}_file_1_ptr" for k, _, _ in entries),
@@ -452,9 +511,138 @@ class KirbyHats:
         ]
         last_add = list(re.finditer(r"\n\s*add_hat\([^\n]*\n", text))[-1]
         text = text[:last_add.end()] + "\n".join(lines) + "\n" + text[last_add.end():]
+        if any(h["offsets"]["limbs"] >= 0 for h in self.hats):
+            text = self._limbs_asm(text, entries, first)
         open(KIRBY_HATS_ASM, "w", encoding="utf-8").write(text)
 
         logger.info(f"Kirby hats: {[h['char'] for h in self.hats]} from id 0x{first:02X}")
+
+    def _limbs_asm(self, text, entries, first):
+        """Arms / feet replaced by a hat: every fighter draw (ftDisplayMainProcDisplay), Kirby / J Kirby
+        with such a hat get its display lists on those joints; without it, theirs back."""
+        offs = [self.hats[k]["offsets"]["limbs"] for k, _, _ in entries]
+        lines = f"""
+    // smashremix-extra: arms / feet of the extra characters' hats. Applied at every fighter draw, so
+    // action changes, detail switches and part resets can't undo it for more than that frame.
+    scope extra_limbs_: {{
+        OS.patch_start(0x6E13C, 0x800F293C)
+        j       extra_limbs_
+        nop
+        OS.patch_end()
+
+        lw      t0, 0x0084(a0)                 // t0 = player struct
+        lw      t1, 0x0008(t0)                 // t1 = character id
+        lli     t2, Character.id.KIRBY
+        beq     t1, t2, _kirby
+        lli     t2, Character.id.JKIRBY
+        bne     t1, t2, _end
+        nop
+        _kirby:
+        li      t3, 0                          // t3 = the hat's limb parts (0: none)
+        lb      t2, 0x0980(t0)                 // t2 = hat id
+        addiu   t2, t2, -0x{first:02X}
+        bltz    t2, _apply
+        sltiu   t1, t2, {len(entries)}
+        beqz    t1, _apply
+        sll     t2, t2, 0x0002
+        li      t4, extra_limb_offsets
+        addu    t4, t4, t2
+        lw      t4, 0x0000(t4)                 // t4 = block offset in the hat file
+        bltz    t4, _apply
+        nop
+        li      t5, extra_hat_owners
+        addu    t5, t5, t2
+        lw      t5, 0x0000(t5)
+        lw      t5, 0x0000(t5)                 // t5 = the character's main file
+        beqz    t5, _apply
+        nop
+        li      t6, extra_hat_slots
+        addu    t6, t6, t2
+        lw      t6, 0x0000(t6)
+        addu    t5, t5, t6
+        lw      t5, 0x0000(t5)                 // t5 = the hat file
+        addu    t3, t5, t4
+        lbu     t5, 0x000E(t0)                 // 1 = high detail, 2 = low
+        addiu   t5, t5, -0x0001
+        sltiu   t6, t5, 0x0002
+        beqzl   t6, pc() + 8
+        lli     t5, 0x0000
+        sll     t6, t5, 0x0002
+        addu    t6, t6, t5
+        sll     t6, t6, 0x0002                 // t6 = detail * 0x14
+        addu    t3, t3, t6
+
+        _apply:
+        lbu     t4, 0x000D(t0)                 // port
+        sll     t5, t4, 0x0001
+        addu    t4, t4, t5
+        sll     t4, t4, 0x0003                 // t4 = port * 24
+        li      t5, extra_limb_saved
+        addu    t5, t5, t4                     // t5 = saved display lists (6), applied ones at +0x60
+        li      t6, extra_limb_joints
+        lli     t7, 0x0006
+        _loop:
+        lbu     t8, 0x0000(t6)                 // t8 = joint id
+        sll     t8, t8, 0x0002
+        addu    t8, t8, t0
+        lw      t8, 0x08E8(t8)                 // t8 = joint DObj
+        beqz    t8, _next
+        nop
+        lw      t9, 0x0050(t8)                 // t9 = its display list
+        beqz    t9, _next                      // (hidden)
+        nop
+        li      t1, 0
+        beqz    t3, _wanted
+        nop
+        lw      t1, 0x0000(t3)                 // t1 = the hat's
+        _wanted:
+        beqz    t1, _restore
+        nop
+        beq     t9, t1, _next
+        lw      t2, 0x0060(t5)                 // t2 = what we last put there
+        beq     t9, t2, _put
+        nop
+        sw      t9, 0x0000(t5)                 // the game's: keep it
+        _put:
+        sw      t1, 0x0050(t8)
+        b       _next
+        sw      t1, 0x0060(t5)
+
+        _restore:
+        lw      t2, 0x0060(t5)
+        beqz    t2, _next
+        nop
+        bne     t9, t2, _next
+        sw      r0, 0x0060(t5)
+        lw      t2, 0x0000(t5)
+        sw      t2, 0x0050(t8)
+
+        _next:
+        addiu   t6, t6, 0x0001
+        addiu   t5, t5, 0x0004
+        beqz    t3, pc() + 12
+        nop
+        addiu   t3, t3, 0x0028                 // next joint's {{hi, lo}}
+        addiu   t7, t7, -0x0001
+        bnez    t7, _loop
+        nop
+
+        _end:
+        addiu   sp, sp, -0x0148                // original line 1
+        j       0x800F2944
+        sw      ra, 0x0044(sp)                 // original line 2
+    }}
+
+    extra_limb_joints:
+    db 10, 11, 15, 16, 24, 29                  // game joints (arms, hands, feet)
+    OS.align(4)
+    extra_limb_saved:
+    fill 4 * 24
+    fill 4 * 24                                // (+0x60: applied)
+    extra_limb_offsets:
+    dw """ + ", ".join(f"0x{v:X}" if v >= 0 else "-1" for v in offs) + "\n"
+        after = re.search(r"\n[ \t]*extra_hat_slots:\n[ \t]*dw [^\n]*\n", text)
+        return text[:after.end()] + lines + "\n" + text[after.end():]
 
     def _counters(self):
         """Kirby's / J Kirby's new action / parameter counters before each character's code.

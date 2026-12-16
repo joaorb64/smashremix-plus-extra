@@ -760,6 +760,15 @@ if KH_INFO:
     keep = {f"part{KH_INFO['hat_variant']}_hi_j{KH_INFO['joint']:02d}"}
     if 'item_variant' in KH_INFO:
         keep.add(f"part{KH_INFO['item_variant']}_hi_j{KH_INFO['item_joint']:02d}")
+    limbs = KH_INFO.get('limbs') or {}
+    keep |= {f"part{v}_hi_j{int(j):02d}" for j, v in limbs.items()}
+    for ob in scene.objects:
+        if ob.type == 'MESH' and (m := re.match(r'(?:hi_j)(\d+)(_c\d+)?$', ob.name)) and str(int(m.group(1))) in limbs:
+            try:
+                ob.hide_set(True)
+            except RuntimeError:
+                pass
+            ob.hide_render = True
     lc = bpy.context.view_layer.layer_collection.children.get('Model parts')
     if lc is not None:
         lc.hide_viewport = False
