@@ -12,11 +12,9 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
-December 9–14 playtest feedback and movement follow-up
+December 15 playtest follow-up
 
-[R9](Playtest/EXTRA29-20261214R9-BOMBERMAN-SRAM96.z64) is the current movement
-build. The revised fall, double jump and landing are ready for Jack's match
-test. [Movement comparison and build evidence](docs/bomberman-movement-20261214.md)
+[R11](Playtest/EXTRA29-20261215R11-BOMBERMAN-SRAM96.z64) repairs the running-reversal crash and contains the larger planted bomb, the stage-clear dance and normal-speed aerial landings. R9's fall and double jump carry forward. [Build evidence](docs/bomberman-stage-clear-20261215.md)
 
 [R8](Playtest/EXTRA29-20261213R8-BOMBERMAN-SRAM96.z64) fixes R7's exact null
 translation crash path, seats grounded bombs, widens grabs and strengthens
@@ -24,20 +22,13 @@ throws, and adds the CSS pose/announcer. It passes79 full-roster checks,126
 sizing,23 callbacks, the null guard and native impact/kick/timed-self-hit tests.
 Live confirmation remains required. [R8 evidence](docs/bomberman-followup-20261213.md)
 
-- [ ] **Confirm the run/stop crash repair on R8.** R7 can fault at
-  `0x80486628` through a null translation carrier, even without pressing A.
-  R8 skips that invalid read and adds Dash Attack's missing carrier. The exact
-  null/non-null compiled paths pass; the intermittent live crash is not proven
-  closed until Jack repeats running, stopping, turning and running-A on R8.
-- [ ] **Reopen grounded Down B height.** Jack still saw a hover after receiving
-  R8. Compare the bottom of a placed bomb against the actual platform in that
-  build. The earlier scale and collision-bound checks missed the visible gap.
+- [ ] **Playtest direct run reversals on R11.** Jack saw PC 800D8C58, address 0x1C. R9 reproduced it on the first opposite stick input. R11 restores the missing motion joint and its skid. Hold right until running, snap left, then snap right again.
+- [ ] **Confirm R11 ground contact in a match.** Jack repeatedly saw a gap after placing Down B. R9 drew the bomb 46 units above the sampled floor. R11's larger mesh intersects the floor on its first full ring. Try a flat platform, then a sloped section.
 - [ ] **Revisit the kick.** Jack reported that kicked bombs lose speed and
   explode too soon. Compare kick travel and the fuse time left on a freshly
   placed bomb with one that sat on the floor first.
-- [ ] **Give the match taunt its own acting.** The recovered direction is the
-  150-tick Bomberman 64 podium dance, with a look and fist pump to each side,
-  then a hop into idle. The select-pose binding alone did not deliver this.
+- [ ] **Check the stage-clear dance in both places.** Select Bomberman, then taunt in a match. R11 uses the spin, soft landing, tilted helmet and happy eyes from Jack's reference.
+- [ ] **Check recovery after down-air and neutral-air.** R9 could hold the landing for about 11.7 seconds. Both R11 landing routes return to idle after 12 ticks.
 - [ ] **Playtest ordinary fall and the movement around it.** Jack described
   the descent as stock-looking. Check walking off a ledge, a regular jump,
   the double-jump flip, holding down to fall faster and touching down.
