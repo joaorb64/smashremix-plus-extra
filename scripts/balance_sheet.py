@@ -123,6 +123,48 @@ ATTRIBUTES = [
     ('itemthrow_damage_scale', 0xE6, 'thrown item damage, %'),
 ]
 
+# ---- movement: how high each jump goes and how far a dash carries (decomp ftcommon jump / dash code)
+# vertical speed of each ground jump: the stick's height (53 to 80); C buttons give less at an angle
+JUMP_SPEEDS = [('stick_max', 'Stick jump (max)', 80), ('stick_min', 'Stick jump (min)', 53),
+               ('c_full', 'C full hop', 77), ('c_full_angled', 'C full hop (angled)', 63),
+               ('c_short', 'C short hop', 45), ('c_short_angled', 'C short hop (angled)', 36)]
+MOVEMENT_COLUMNS = [(k, h) for k, h, _ in JUMP_SPEEDS] + [
+    ('double', 'Double jump'), ('air_jumps', 'Air jumps'), ('air_total', 'All air jumps'),
+    ('dash_frames', 'Dash frames'), ('dash_run', 'Dash distance (to run)'),
+    ('dash_slide', 'Dash + slide (stick let go)')]
+MOVEMENT_NOTES = [
+    'Jump heights are in game units, from the jump to its highest point.',
+    'Stick jumps depend only on how far up the stick goes during jumpsquat, so angling one changes nothing.'
+    ' C button jumps are lower when the stick is held to the side.',
+    'The double jump is always the same height. "All air jumps" adds every air jump, each started at the top of'
+    ' the one before. Yoshi and Ness style double jumps follow their animation.',
+    'Dash distance (to run): holding the stick, up to the frame the run starts.',
+    'Dash + slide: stick let go, the whole dash and the slide after it, on normal ground.',
+    'Jumps or dashes changed by custom ASM are not seen.',
+]
+DASH, JUMP_AERIAL_F = 0x0F, 0x18
+# air jumps whose height comes from the animation
+ANIMATED_DOUBLE_JUMP = ('YOSHI', 'NYOSHI', 'JYOSHI', 'NESS', 'NNESS', 'JNESS', 'LUCAS', 'NLUCAS', 'MTWO',
+                        'NMTWO', 'PEACH', 'NPEACH')
+# vertical speeds of the 2nd air jump onwards (Kirby / Jigglypuff style)
+MULTI_JUMPS = {**dict.fromkeys(('KIRBY', 'NKIRBY', 'JKIRBY'), (60, 52, 47, 40, 0)),
+               **dict.fromkeys(('JIGGLY', 'JIGGLYPUFF', 'PUFF', 'NJIGGLY', 'NPUFF', 'JPUFF', 'EPUFF'),
+                               (60, 40, 20, 0, 0)),
+               **dict.fromkeys(('DEDEDE', 'NDEDEDE'), (68, 58, 52, 0, 0))}
+GROUND_FRICTION = 4.0       # the default floor material, times the fighter's traction
+
+
+def rise(speed, gravity):
+    """Height gained from a vertical speed: gravity is taken off before each frame's movement."""
+    n = int(speed // gravity)
+    return n * speed - gravity * n * (n + 1) / 2
+
+
+def rise_formula(speed, gravity):
+    n = f'INT({speed}/{gravity})'
+    return f'ROUND({n}*{speed}-{gravity}*{n}*({n}+1)/2,0)'
+
+
 # (key, header)
 HIT_COLUMNS = [
     ('startup', 'First active frame'), ('active', 'Active frames'), ('windows', 'Active windows'),
@@ -304,7 +346,8 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
     boxes = {}
     made = {}                     # every hitbox set so far, cleared ones too (a refresh brings them back)
     state = dict(new_group=False)
-    result = dict(windows=[], throw=None, flag1=[], armor=0.0, end=0, release=None, safe=[], flag0=None, throw_damage=0, throw_motion=0)
+    result = dict(windows=[], throw=None, flag1=[], armor=0.0, end=0, release=None, safe=[], flag0=None, throw_damage=0, throw_motion=0,
+                  anim_frames=[])
     status = {27: 1, 29: 1}       # hit status of all parts / the fighter (1 = can be hit)
     anim, script_speed, anim_speed = 0.0, speed, speed
     next_script, next_anim = speed, speed
@@ -422,6 +465,7 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
     while frame < limit:
         if anim_frames is not None and anim >= anim_frames:
             break
+        result['anim_frames'].append(anim)
         if frame:
             for t in threads:
                 t['wait'] -= script_speed
@@ -486,6 +530,7 @@ class Fighter:
         self.replace = rom.replacements(cid, replace_table)
         self.names = names or {}
         self.rom, self.cid, self.name, self.base, self.group = rom, cid, name, base, group
+        self.multi_jumps = None   # own air jump speeds, from a config's kirby_jumps
         s = rom.offset(rom.u32(STRUCT_TABLE + 4 * cid))
         self.main_id, self.moveset_id = rom.u32(s), rom.u32(s + 4)
         self.attr_offset = rom.u32(s + 0x60)
@@ -507,6 +552,77 @@ class Fighter:
                 out[name] = struct.unpack_from('>i', data, at)[0]
             else:
                 out[name] = round(struct.unpack_from('>f', data, at)[0], 3)
+        return out
+
+    def double_jump_motion(self):
+        """Height of an animation-driven double jump, or None."""
+        found = self.action(JUMP_AERIAL_F)
+        size = self.attributes().get('size')
+        if not found or not size:
+            return None
+        anim, _, flags = found
+        pointers, ptrs = figatree.pointer_array(anim, figatree.first_pointer_head(anim))
+        if not pointers or pointers[0] is None:
+            return None
+        rest = dict(rx=0.0, ry=0.0, rz=0.0, tx=0.0, ty=0.0, tz=0.0, sx=1.0, sy=1.0, sz=1.0)
+        y = figatree.play(anim, ptrs, pointers[0], rest,
+                          anim_joint=bool(flags & figatree.FLAG_ANIMJOINT))['samples']['ty']
+        self.anim_rise = max(y) - y[0]     # unscaled, for the sheet's formula
+        return half_up((max(y) - y[0]) * size)
+
+    def dash_positions(self):
+        """The Dash action's animation frame on each game frame (its script can change speed)."""
+        found = self.action(DASH)
+        if not found:
+            return None
+        anim, script, _ = found
+        length = anim_length(anim)
+        return run_script(script, length, speed=1.0)['anim_frames'] if length else None
+
+    def movement(self):
+        """{MOVEMENT_COLUMNS key: value}."""
+        a = self.attributes()
+        if not a or a['gravity'] <= 0:
+            return {}
+        g, mul, base = a['gravity'], a['jump_height_mul'], a['jump_height_base']
+        out = {key: half_up(rise(speed * mul + base, g)) for key, _, speed in JUMP_SPEEDS}
+        count = max(0, a['jumps'] - 1)
+        out['air_jumps'] = count
+        double = None
+        if count:
+            if self.name in ANIMATED_DOUBLE_JUMP:
+                double = self.double_jump_motion()
+            else:
+                double = half_up(rise((80 * mul + base) * a['djump_height'], g))
+        out['double'] = double
+        later = self.multi_jumps or MULTI_JUMPS.get(self.name)
+        if double is not None:
+            out['air_total'] = (double + sum(half_up(rise(v, g)) for v in later[:count - 1]) if later
+                                else double * count)
+
+        positions = self.dash_positions()
+        if positions:
+            speed, decel = a['dash_speed'], a['dash_decel']
+
+            def speed_at(frame):
+                return max(0.0, speed - decel * max(0.0, frame - 6)) if frame >= 7 else speed
+
+            # friction is taken off every game frame from animation frame 7
+            velocity, travelled = speed, []
+            for frame in positions:
+                if frame >= 7:
+                    velocity = max(0.0, velocity - decel)
+                travelled.append(velocity)
+            before_run = [v for frame, v in zip(positions, travelled) if frame < a['dash_to_run']]
+            out['dash_frames'] = len(positions)
+            self.dash_anim = positions
+            out['dash_run'] = half_up(sum(before_run))
+            velocity, slide = travelled[-1] * 0.75, 0.0
+            friction = GROUND_FRICTION * a['traction']
+            while friction > 0 and velocity > friction:
+                velocity -= friction
+                slide += velocity
+            out['dash_slide'] = half_up(sum(travelled) + slide)
         return out
 
     def action(self, action):
@@ -886,6 +1002,20 @@ def character_ids(log):
     return ids
 
 
+def config_multi_jumps(root, name):
+    """Air jump speeds 2 onwards from extra_characters/<name>/config.yaml's kirby_jumps, or None."""
+    folder = os.path.join(root, 'extra_characters')
+    for entry in os.listdir(folder) if os.path.isdir(folder) else []:
+        config = os.path.join(folder, entry, 'config.yaml')
+        if entry.upper() == name and os.path.exists(config):
+            block = re.search(r'^kirby_jumps:[^\n]*\n((?:[ \t]+[^\n]*\n|[ \t]*\n)+)',
+                              open(config, encoding='utf-8').read().replace('\r', ''), re.M)
+            if block:
+                values = dict(re.findall(r'height_multiplier_(\d):\s*([\d.]+)', block.group(1)))
+                return tuple(float(values.get(str(i), 100)) for i in range(3, 7))
+    return None
+
+
 def base_fighters(root):
     """{character name: base fighter} from Character.asm and the extra characters' config.yaml."""
     bases = {}
@@ -1136,6 +1266,7 @@ def build(fighters, out, list_remix):
         row = attributes_sheet.add([(f.name, NAME_STYLE[f.group])] + [attrs[f.name].get(a) for a in attr_names])
         track(group_rows, f.group, row)
         cell_of[f.name] = row
+    attribute_row = dict(cell_of)
     foot = footer(attributes_sheet, attribute_refs, attr_names, group_rows)
     colour(attributes_sheet, group_rows, foot, len(attr_names))
     for i, a in enumerate(attr_names, 1):
@@ -1151,6 +1282,84 @@ def build(fighters, out, list_remix):
     for a, _, text in ATTRIBUTES:
         if text:
             attributes_sheet.add([a, text])
+
+    # ---- movement
+    movement = {f.name: f.movement() for f in fighters}
+    keys = [k for k, _ in MOVEMENT_COLUMNS]
+    movement_refs = {k: group_stats(lambda n: movement[n].get(k)) for k in keys}
+    movement_sheet = Sheet('Movement', [20] + [15] * len(keys), freeze=(1, 1))
+    movement_sheet.add([('Character', HEADER)] + [(h, HEADER) for _, h in MOVEMENT_COLUMNS])
+    movement_sheet.notes['A1'] = LEGEND
+    group_rows, cell_of = {}, {}
+
+    def jump_formulas(f):
+        """Jump heights from the Attributes tab's cells, so that edits there show here."""
+        row = attribute_row[f.name]
+
+        def at(attribute):
+            return f"Attributes!{col_name(attr_names.index(attribute) + 1)}{row}"
+
+        mul, base, g = at('jump_height_mul'), at('jump_height_base'), at('gravity')
+        formulas = {k: rise_formula(f'({v}*{mul}+{base})', g) for k, _, v in JUMP_SPEEDS}
+        if f.name not in ANIMATED_DOUBLE_JUMP and movement[f.name].get('double') is not None:
+            formulas['double'] = rise_formula(f"((80*{mul}+{base})*{at('djump_height')})", g)
+        elif movement[f.name].get('double') is not None:   # animation: only the size changes it
+            formulas['double'] = f"ROUND(ROUND({f.anim_rise!r}*{at('size')},6),0)"
+
+        r = len(movement_sheet.rows) + 1
+
+        def mine(key):
+            return f'{col_name(keys.index(key) + 1)}{r}'
+
+        count = mine('air_jumps')
+        formulas['air_jumps'] = f"MAX(0,{at('jumps')}-1)"
+        if movement[f.name].get('air_total') is not None:
+            later = f.multi_jumps or MULTI_JUMPS.get(f.name)
+            formulas['air_total'] = (
+                '+'.join([mine('double')] + [f'IF({count}>{i},{rise_formula(v, g)},0)'
+                                             for i, v in enumerate(later, 1)])
+                if later else f"{mine('double')}*{count}")
+
+        positions = getattr(f, 'dash_anim', None)
+        if positions:
+            speed, decel = at('dash_speed'), at('dash_decel')
+            total, early = len(positions), sum(p < 7 for p in positions)   # no friction before anim frame 7
+
+            def travelled(frames):
+                slowing = f'MAX(0,{frames}-{early})'
+                j = f'IF({decel}>0,MIN({slowing},INT({speed}/{decel})),{slowing})'
+                return f'MIN({frames},{early})*{speed}+{j}*{speed}-{decel}*{j}*({j}+1)/2'
+
+            anim = ','.join(f'{p:g}' for p in positions)
+            to_run = f"SUMPRODUCT(--({{{anim}}}<{at('dash_to_run')}))"
+            formulas['dash_run'] = f'ROUND(ROUND({travelled(to_run)},6),0)'
+            v = f'(MAX(0,{speed}-{decel}*{total - early})*0.75)'
+            friction = f"({GROUND_FRICTION}*{at('traction')})"
+            k = f'MAX(0,-INT(-{v}/{friction})-1)'
+            formulas['dash_slide'] = (f'ROUND(ROUND({travelled(total)}+IF({friction}>0,'
+                                      f'{k}*{v}-{friction}*{k}*({k}+1)/2,0),6),0)')
+        return formulas
+
+    for f in listed:
+        formulas = jump_formulas(f) if movement[f.name] else {}
+        row = movement_sheet.add([(f.name, NAME_STYLE[f.group])] +
+                                 [(movement[f.name].get(k), PLAIN, formulas.get(k)) for k in keys])
+        track(group_rows, f.group, row)
+        cell_of[f.name] = row
+    foot = footer(movement_sheet, movement_refs, keys, group_rows)
+    colour(movement_sheet, group_rows, foot, len(keys))
+    for i, (key, header) in enumerate(MOVEMENT_COLUMNS, 1):
+        ref = movement_refs[key]['vanilla']
+        value_of = {n: movement[n].get(key) for n in members['vanilla']}
+        for name in members['own']:
+            v = movement[name].get(key)
+            note(movement_sheet, cell_of[name], i, v, ref, value_of)
+            if outside(v, ref):
+                outliers.append((name, 'Movement', header, v, ref, None, movement_sheet, i, cell_of[name], foot))
+        add_range('Movement', header, movement_refs[key], movement_sheet, i, foot)
+    movement_sheet.add([])
+    for text in MOVEMENT_NOTES:
+        movement_sheet.add([text])
 
     # ---- moves
     move_sheets = []
@@ -1207,7 +1416,7 @@ def build(fighters, out, list_remix):
         last = len(flags.rows)
         flags.formats += [(f'D2:D{last}', 'D2<E2', 0), (f'D2:D{last}', 'D2>G2', 1)]
 
-    save_xlsx(out, [readme, flags, ranges, attributes_sheet] + move_sheets)
+    save_xlsx(out, [readme, flags, ranges, attributes_sheet, movement_sheet] + move_sheets)
     return len(outliers)
 
 
@@ -1251,6 +1460,7 @@ def main():
         if name in ids:
             fighters.append(Fighter(rom, ids[name], name, bases.get(name), 'own', table,
                                     replaced_names(root, name)))
+            fighters[-1].multi_jumps = config_multi_jumps(root, name)
         else:
             print(f'{name}: not in {log_path}, skipped')
     for name, cid in ids.items():
