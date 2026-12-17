@@ -72,20 +72,20 @@ extra_stages/MyStage/music/my_song.yaml
 `priority_overrides`, ...) plus the game it belongs to in the sound test:
 
 ```yaml
-game: mygame            # constant: the song's id is MYGAME_MY_SONG
+game: mygame            # optional: the song's id is MYGAME_MY_SONG (default: game_name in lower case)
 game_name: "My Game"
 name: "My Song"
 ```
+
+Songs with the same `game_name` are grouped as one game in the sound test, whatever their `game:`.
 
 and the stage uses it as `music: { main: "MYGAME_MY_SONG" }`. A variant stage (`MyStage/dl`)
 can use its base stage's songs, or carry its own.
 
 Several stages can carry the same song: when the song file and yaml are identical the build
 registers one song and shares it, so copy the folder content freely. Two different songs with
-the same id are an error (rename one). Songs written in LMMS (with the Smash Remix soundfont)
-can be exported with `python3 scripts/lmms_to_midi.py song.mmpz song.mid` (optional `--cut` and
-`--fade-from` to shorten and fade a ringing ending); put a `loop: {start: tick, end: tick}` in the
-song yaml to pick the loop points (192 ticks per bar). `extra_music/<game>/` still works for songs that no
+the same id are an error (rename one). Put a `loop: {start: tick, end: tick}` in the song yaml to
+pick the loop points (ticks of the MIDI file). `extra_music/<game>/` still works for songs that no
 stage owns (menu music, sound test only).
 
 ## hazards.asm

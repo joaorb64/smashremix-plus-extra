@@ -42,7 +42,8 @@ class AudioProcessor:
 
         self._num_menu_track = num_menu_track
         self._songs = {}              # midi id name -> (digest, source) of what was added
-        self._games = set()
+        self._games = {}              # game constant -> game_name
+        self._game_by_name = {}       # game_name -> first constant registered with it
 
         for _dir in os.listdir("extra_music"):
             try:
@@ -88,18 +89,33 @@ class AudioProcessor:
                 midi_filename = midi_file.rsplit(".", 1)[0]
                 midi_config = yaml.safe_load(open(
                     f"{music_dir}/{midi_file}", 'r', encoding='utf-8')) or {}
-                game = midi_config.get("game")
+                game_name = midi_config.get("game_name")
+                game = midi_config.get("game") or re.sub(
+                    r"[^a-z0-9]+", "_", str(game_name or "").lower()).strip("_")
                 if not game:
-                    raise SystemExit(f"Music: {music_dir}/{midi_file} needs a game: constant")
-                self._add_game(game, midi_config.get("game_name", game))
+                    raise SystemExit(
+                        f"Music: {music_dir}/{midi_file} needs game_name: (and optionally game:)")
+                self._add_game(game, game_name or game)
                 self._add_song(game, midi_filename, midi_config,
                                music_dir, f"build/extra_stages/{stage}/music")
 
     def _add_game(self, game, game_name):
+        """Register a game for the sound test. The same game_name always maps
+        to one game (its first constant), so songs from different stage
+        folders group together however their `game:` is spelled."""
+        game_name = str(game_name)
+        if game_name in self._game_by_name:
+            self._games.setdefault(game, game_name)
+            return
         if game in self._games:
             return
-        self._games.add(game)
+        self._games[game] = game_name
+        self._game_by_name[game_name] = game
         self.midi_series_list.append(f'add_game({game}, "{game_name}")')
+
+    def _game_group(self, game):
+        """Constant of the game group a song with this `game:` belongs to."""
+        return self._game_by_name.get(self._games.get(game), game)
 
     def _add_song(self, _dir, midi_filename, midi_config, src_dir, out_dir):
         midi_name = midi_config.get("name", midi_filename)
@@ -196,7 +212,7 @@ class AudioProcessor:
             f"{midi_config.get('can_toggle', 'OS.TRUE')}, "
             f"{midi_config.get('has_title', 'OS.TRUE')}, "
             f'"{midi_name}", '
-            f"{_dir}, "
+            f"{self._game_group(_dir)}, "
             f"{1000+len(self.midi_files_list)})"
         )
 
