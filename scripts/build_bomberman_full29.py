@@ -1,4 +1,8 @@
-"""Build and qualify the full29 SRAM96 candidate with a Bomberman-only R8 delta."""
+"""Build and qualify the full29 SRAM96 candidate with a Bomberman-only R8 delta.
+
+Clippy joined after R8. With extra_characters/Clippy present the roster is the same 29
+packages plus Clippy; without it the original full29 expectations apply unchanged.
+"""
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse
@@ -14,6 +18,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 R6 = ROOT/'artifacts/near-completion-full29-20261211-r6'
+CLIPPY = 'extra_characters/Clippy/'
+CLIPPY_FILES, CLIPPY_MOTIONS = 72, 48
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT))
 
@@ -98,8 +104,10 @@ def main():
     source_before = {name: digest(ROOT/name) for name in source_paths}
     (out/'source-before.json').write_text(json.dumps(source_before, indent=2)+'\n')
     packages = sorted(p.name for p in (ROOT/'extra_characters').iterdir() if p.is_dir() and not p.name.startswith('_'))
-    if len(packages) != 29:
-        raise ValueError('Full29 package inventory required')
+    with_clippy = 'Clippy' in packages
+    package_count, fighter_count = (30, 127) if with_clippy else (29, 126)
+    if len(packages) != package_count:
+        raise ValueError(f'Full roster of {package_count} packages required, found {len(packages)}')
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z', '--', 'extra_characters', 'extra_stages'], text=True).split('\0'))
     tracked.update(str(p.relative_to(ROOT)).replace('\\', '/') for p in (ROOT/'extra_characters/Bomberman/finishing_source').glob('*') if p.is_file())
     tracked.add('extra_characters/Bomberman/sounds/announcer.aifc')
@@ -115,7 +123,10 @@ def main():
         'animations/JUMP.bin', 'animations/JUMP_AERIAL.bin', 'animations/JUMP_SQUAT.bin',
         'animations/LAND.bin', 'animations/RUN.bin', 'animations/RUN_TURN.bin', 'animations/TURN.bin',
         'source-manifest.json')}
-    if set(before) != set(old_package_map)|added:
+    clippy_files = {n for n in before if n.startswith(CLIPPY)}
+    if len(clippy_files) != (CLIPPY_FILES if with_clippy else 0):
+        raise ValueError('Clippy package file count changed')
+    if set(before) != set(old_package_map)|added|clippy_files:
         raise ValueError('Unexpected full29 package census change')
     if any(before[n] != h for n, h in old_package_map.items() if n not in changed):
         raise ValueError('Unrelated package/stage input changed since R6')
@@ -134,7 +145,11 @@ def main():
         ('build/sram-layout.json', 'sram-layout.json')]:
         shutil.copy2(ROOT/src, out/dst)
     shutil.copytree(ROOT/'src', out/'generated-src')
-    selected = ['Bomberman', 'SubZero', 'Scorpion', 'Skellington', 'Blitz', 'Boris', 'Gengar', 'Zangief']
+    motion_counts = {'Bomberman': 199, 'SubZero': 61, 'Scorpion': 58, 'Skellington': 64,
+                     'Blitz': 73, 'Boris': 82, 'Gengar': 162, 'Zangief': 17}
+    if with_clippy:
+        motion_counts['Clippy'] = CLIPPY_MOTIONS
+    selected = list(motion_counts)
     for package in selected:
         shutil.copytree(ROOT/'build/extra_characters'/package, out/('processed-'+package))
     after = {p: digest(ROOT/p) for p in before}
@@ -170,12 +185,11 @@ def main():
     rom = CompiledRom(candidate)
     labels = symbols(out/'symbols.log')
     table = compiled_file_table(rom)
-    if compiled_fighter_count(labels) != 126:
-        raise ValueError('Native126 fighter inventory changed')
+    if compiled_fighter_count(labels) != fighter_count:
+        raise ValueError(f'Native{fighter_count} fighter inventory changed')
     content = []
     file_text = (out/'File.asm').read_text()
-    for package, expected in [('Bomberman', 199), ('SubZero', 61), ('Scorpion', 58), ('Skellington', 64),
-                              ('Blitz', 73), ('Boris', 82), ('Gengar', 162), ('Zangief', 17)]:
+    for package, expected in motion_counts.items():
         upper = package.upper()
         pairs = re.findall(r'^\s*constant\s+('+upper+r'_ANIM_\w+)\(0x([0-9A-Fa-f]+)\)', file_text, re.M)
         aliases = {a: int(b, 16) for a, b in pairs}
@@ -200,7 +214,7 @@ def main():
                 raise ValueError('Compiled Main/model differs: '+package)
         content.append(dict(package=package, kind=kind, Main_id=main_id, model_id=model_id,
             animation_count=expected, animations=motions, processed_Main_model_exact=True))
-    (out/'compiled-current-content.json').write_text(json.dumps(dict(passed=True, fighter_records=126,
+    (out/'compiled-current-content.json').write_text(json.dumps(dict(passed=True, fighter_records=fighter_count,
         native_File_count=len(table), packages=content, Bomberman_owned80_included=True,
         native_actor_or_GPU_execution=False), indent=2)+'\n')
     (out/'build.json').write_text(json.dumps(dict(rom_sha256=digest(candidate),
@@ -208,9 +222,9 @@ def main():
     step('motion-heap', [sys.executable, '-B', '-u', 'scripts/bomberman/runtime/verify_playtest_heap_v1.py',
         '--rom', str(candidate), '--symbols', str(out/'symbols.log'), '--output', str(out/'motion-heap.json')])
     heap = json.loads((out/'motion-heap.json').read_bytes())
-    if (heap['rom_sha256'] != digest(candidate) or heap['native_fighters_scanned'] != 126 or
+    if (heap['rom_sha256'] != digest(candidate) or heap['native_fighters_scanned'] != fighter_count or
             not heap['capture_identity_verified'] or not heap['all_motion_and_menu_bindings_accounted']):
-        raise ValueError('Native126 motion sizing failed')
+        raise ValueError(f'Native{fighter_count} motion sizing failed')
     for package in selected:
         target = out/('source-snapshot-'+package)
         package_prefix = 'extra_characters/'+package+'/'
@@ -235,11 +249,11 @@ def main():
     receipt = dict(schema='full29-R8-Bomberman-owned80-build-v1', source_inputs_unchanged=True,
         started_utc=datetime.fromtimestamp(started, timezone.utc).isoformat(),
         completed_utc=datetime.now(timezone.utc).isoformat(), rom=str(candidate), rom_sha256=digest(candidate),
-        rom_bytes=candidate.stat().st_size, symbols_sha256=digest(out/'symbols.log'), package_count=29,
+        rom_bytes=candidate.stat().st_size, symbols_sha256=digest(out/'symbols.log'), package_count=package_count,
         packages={p: ids[p.upper()] for p in packages}, tracked_package_files=len(before),
         package_inputs_unchanged=True, canonical_input_delay=True, append_exit=0, assemble_exit=0,
         css_regression_tests=79, css_regression_failures=0, boot=boot, save_profile='banked96',
-        actual_fighter_records=126, native_File_count=len(table), native_get_size_requests=heap['native_get_size_requests'],
+        actual_fighter_records=fighter_count, native_File_count=len(table), native_get_size_requests=heap['native_get_size_requests'],
         Bomberman_motion_heap_bytes=heap['complete_motion_heap_bytes'], Bomberman_owned80_included=True,
         Bomberman_profile_SHA256=BOM_GUARD.PUBLIC_PROFILE_SHA, Bomberman_manifest_SHA256=BOM_GUARD.PUBLIC_MANIFEST_SHA,
         old_saves_accessed=False, live_or_hardware_acceptance=False)
