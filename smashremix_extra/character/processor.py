@@ -12,7 +12,8 @@ from smashremix_extra.constants import (
 )
 from smashremix_extra.audio.bank import load_bank
 from smashremix_extra.audio.midi_to_bin import convert as convert_midi, MidiConversionError
-from smashremix_extra.image_appender import append_image, get_image_data, ImageMode
+from smashremix_extra.character import portrait_gen
+from smashremix_extra.image_appender import append_image, append_image_group, appended_pair_pointer, get_image_data, ImageMode
 from smashremix_extra.character.gen_datascreen import (
     generate_name_image, generate_bio_image, generate_works_image,
     generate_special_image, generate_blank_image,
@@ -753,7 +754,8 @@ class CharacterProcessor:
                 name=f"{character_folder}_anim_{animation.split('.')[0]}",
                 internal_file_table_offset=(offset*4),
                 internal_file_resource_offset=int("3FFFC", 16),
-                compression_level=0
+                compression_level=0,
+                dedupe=True  # only used through File.<CHAR>_ANIM_* constants
             )
 
         print(f"EXTRA FILES STR {extra_files_str}")
@@ -864,7 +866,8 @@ class CharacterProcessor:
                 "scripts/0011.bin",
                 pixels,
                 w, h,
-                ImageMode.IA8
+                ImageMode.IA8,
+                dedupe=True
             )
             name_texture = f"0x{name_texture:08X} + 0x10"
 
@@ -988,7 +991,8 @@ class CharacterProcessor:
                 "scripts/000C.bin",
                 pixels,
                 w, h,
-                ImageMode.I8
+                ImageMode.I8,
+                dedupe=True
             )
             name_texture_sp = f"0x{name_texture_sp:08X}"
 
@@ -1012,7 +1016,8 @@ class CharacterProcessor:
                 "scripts/000C.bin",
                 pixels,
                 w, h,
-                ImageMode.I8
+                ImageMode.I8,
+                dedupe=True
             )
             name_texture_boss_sp = f"0x{name_texture_boss_sp:08X}"
 
@@ -1065,7 +1070,8 @@ class CharacterProcessor:
                 "scripts/000B.bin",
                 pixels,
                 w, h,
-                ImageMode.RGBA5551
+                ImageMode.RGBA5551,
+                dedupe=True
             )
             icon_offset = f"0x{icon_offset:X} + 0x10"
 
@@ -1084,7 +1090,8 @@ class CharacterProcessor:
                 "scripts/000B.bin",
                 pixels,
                 w, h,
-                ImageMode.RGBA5551
+                ImageMode.RGBA5551,
+                dedupe=True
             )
             icon_offset = f"0x{icon_offset:X} + 0x10"
 
@@ -1171,6 +1178,10 @@ class CharacterProcessor:
                 internal_file_resource_offset=0x3FFFC,
                 compression_level=2
             )
+            # The game reads the top image as bottom id + 1: merge them as a pair
+            victory_image_bottom.dedupe = victory_image_top.dedupe = True
+            victory_image_bottom.dedupe_group = [victory_image_bottom, victory_image_top]
+            victory_image_top.dedupe_group = [victory_image_bottom, victory_image_top]
 
             self.ending_image_defs.append(
                 f"set_ending_image(Character.id.{character_folder.upper()}, "
@@ -1193,7 +1204,8 @@ class CharacterProcessor:
                 "scripts/0014.bin",
                 pixels,
                 w, h,
-                ImageMode.I8
+                ImageMode.I8,
+                dedupe=True
             )
             series_texture = series_texture + 16
 
@@ -1208,48 +1220,35 @@ class CharacterProcessor:
         portrait_texture = "portrait_offsets.MARIO"
 
         # If portrait override character exists, use their portrait
-        if config.get("dpad_original", "") in self.characters_exist and os.path.isfile(
-                f"extra_characters/{config.get("dpad_original", "")}/portrait.png"):
+        if config.get("dpad_original", "") in self.characters_exist and portrait_gen.has_portrait(
+                f"extra_characters/{config.get("dpad_original", "")}"):
             portrait_texture = f"portrait_offsets.{config.get("dpad_original", "").upper()}"
         # Otherwise, check for portrait image and use if found
-        elif os.path.isfile(f"{output_path}/portrait.png"):
-            if os.path.getsize("scripts/0A05.bin") + (0x860 * 2) < 0x3FFFC:
-                pixels, w, h = get_image_data(
-                    f"{output_path}/portrait.png"
-                )
-                portrait_texture = append_image(
-                    "scripts/0A05.bin",
-                    "scripts/0A05.bin",
-                    pixels,
-                    w, h,
-                    ImageMode.RGBA5551
-                )
+        elif portrait_gen.has_portrait(output_path):
+            # portrait.png (source picture) -> portrait_base.png + portrait_flash.png
+            portrait_gen.generate(output_path)
+            pixels, w, h = get_image_data(
+                f"{output_path}/portrait_base.png"
+            )
+            images = [(pixels, w, h)]
+            # Flash portrait (the regular one again if there is none). The
+            # game finds it right after the portrait, so the pair is one unit
+            # for dedupe.
+            if os.path.isfile(f"{output_path}/portrait_flash.png"):
+                images.append(get_image_data(
+                    f"{output_path}/portrait_flash.png"))
+            else:
+                images.append((pixels, w, h))
+
+            if appended_pair_pointer("scripts/0A05.bin", images,
+                                     ImageMode.RGBA5551) is not None \
+                    or os.path.getsize("scripts/0A05.bin") + (0x860 * 2) < 0x3FFFC:
+                portrait_texture = append_image_group(
+                    "scripts/0A05.bin", images, ImageMode.RGBA5551)
 
                 self.character_portrait_defs.append(
                     f"constant {character_folder.upper()}(0x{portrait_texture:08X} + 0x10)")
                 portrait_texture = f"portrait_offsets.{character_folder.upper()}"
-
-                # Check for flash portrait
-                if os.path.isfile(f"{output_path}/portrait_flash.png"):
-                    pixels, w, h = get_image_data(
-                        f"{output_path}/portrait_flash.png"
-                    )
-                    append_image(
-                        "scripts/0A05.bin",
-                        "scripts/0A05.bin",
-                        pixels,
-                        w, h,
-                        ImageMode.RGBA5551
-                    )
-                else:
-                    # If not found, append the regular portrait as the flash portrait
-                    append_image(
-                        "scripts/0A05.bin",
-                        "scripts/0A05.bin",
-                        pixels,
-                        w, h,
-                        ImageMode.RGBA5551
-                    )
 
         self.add_to_css_strings.append(
             f"add_to_css(Character.id.{character_folder.upper()}, "
@@ -1276,7 +1275,8 @@ class CharacterProcessor:
                 "scripts/0A06.bin",
                 pixels,
                 w, h,
-                ImageMode.RGBA5551
+                ImageMode.RGBA5551,
+                dedupe=True
             )
 
             self.css_dpad_icons[character_folder.upper()] = variant_icon
@@ -1575,6 +1575,7 @@ class CharacterProcessor:
                     pixels,
                     w, h,
                     ImageMode.I4,
+                    dedupe=True
                 )
                 bio_texture += 0x80000000
             except ValueError:
@@ -1583,7 +1584,7 @@ class CharacterProcessor:
                     path = self._get_bio_overflow_path(index)
                     try:
                         bio_texture = append_image(
-                            path, path, pixels, w, h, ImageMode.I4)
+                            path, path, pixels, w, h, ImageMode.I4, dedupe=True)
                         bio_texture += (0x81 + index) << 24
                         break
                     except ValueError:
@@ -1600,6 +1601,7 @@ class CharacterProcessor:
                 pixels,
                 w, h,
                 ImageMode.I4,
+                dedupe=True
             )
             name_texture += 0x80000000
             name_texture = f"0x{name_texture:08X}"
@@ -1614,6 +1616,7 @@ class CharacterProcessor:
                 pixels,
                 w, h,
                 ImageMode.I4,
+                dedupe=True
             )
             works_texture += 0x80000000
             works_texture = f"0x{works_texture:08X}"
@@ -1628,6 +1631,7 @@ class CharacterProcessor:
                 pixels,
                 w, h,
                 ImageMode.I4,
+                dedupe=True
             )
             usp_texture += 0x80000000
             usp_texture = f"0x{usp_texture:08X}"
@@ -1642,6 +1646,7 @@ class CharacterProcessor:
                 pixels,
                 w, h,
                 ImageMode.I4,
+                dedupe=True
             )
             nsp_texture += 0x80000000
             nsp_texture = f"0x{nsp_texture:08X}"
@@ -1656,6 +1661,7 @@ class CharacterProcessor:
                 pixels,
                 w, h,
                 ImageMode.I4,
+                dedupe=True
             )
             dsp_texture += 0x80000000
             dsp_texture = f"0x{dsp_texture:08X}"

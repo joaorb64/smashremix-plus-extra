@@ -1,4 +1,6 @@
+import hashlib
 import os
+import re
 from .constants import SMASHREMIX_PATH as smashremix_path
 from .hex_util import find_last_hex_id
 from .logger import logger
@@ -14,6 +16,16 @@ class ImportFile:
     reqlist_path: str = None
     compression_level: int = 0
     extend_reqlist: int = 0
+    # Opt-in: this file is only reached through reqlists or File.<NAME> asm
+    # constants (never via id+N arithmetic or ids printed at registration), so FileManager.dedupe() may replace it by
+    # a stub when another registered file is byte-identical.
+    dedupe: bool = False
+    stub: bool = False
+    # id the File.<NAME> constant should resolve to (the canonical duplicate)
+    canonical_id: int | None = None
+    # Files the game addresses as id+N from this one (victory image top/bottom):
+    # they only dedupe together, as a pair identical in all members.
+    dedupe_group: list = None
 
     def __post_init__(self):
         if self.name is None:
@@ -104,7 +116,8 @@ class FileManager:
     def add_file(
         path: str, name: str,
         internal_file_table_offset: int | str, internal_file_resource_offset: int | str,
-        reqlist_path: str = None, compression_level: int = 0, extend_reqlist: int = 0
+        reqlist_path: str = None, compression_level: int = 0, extend_reqlist: int = 0,
+        dedupe: bool = False
     ) -> ImportFile:
         file_id = FileManager.get_new_file_id()
 
@@ -123,11 +136,88 @@ class FileManager:
             internal_file_resource_offset=internal_file_resource_offset,
             reqlist_path=reqlist_path,
             compression_level=compression_level,
-            extend_reqlist=extend_reqlist
+            extend_reqlist=extend_reqlist,
+            dedupe=dedupe
         )
         FileManager._import_files.append(import_file)
         logger.info(f"Added file: {import_file}")
         return import_file
+
+    @staticmethod
+    def dedupe() -> dict[int, int]:
+        """Merge byte-identical files that opted in with dedupe=True.
+
+        File ids stay allocated (other code may do id+N arithmetic), but every
+        duplicate becomes a stub and each reqlist entry pointing at it is
+        rewritten to the canonical file's id. Returns {duplicate_id: canonical_id}.
+        Disabled with SMASHREMIX_NO_DEDUPE=1.
+        """
+        if os.environ.get("SMASHREMIX_NO_DEDUPE"):
+            return {}
+
+        def key(f):
+            h = hashlib.sha1()
+            with open(f.path, "rb") as _f:
+                h.update(_f.read())
+            if f.reqlist_path and os.path.exists(f.reqlist_path):
+                with open(f.reqlist_path, "rb") as _f:
+                    h.update(b"\0reqlist\0" + _f.read())
+            for g in (f.dedupe_group or []):
+                with open(g.path, "rb") as _f:
+                    h.update(b"\0group\0" + _f.read())
+            h.update(f"{f.internal_file_table_offset}/{f.internal_file_resource_offset}"
+                     f"/{f.compression_level}/{f.extend_reqlist}".encode())
+            return h.digest()
+
+        canonical = {}
+        remap = {}
+        saved = 0
+        for f in FileManager._import_files:
+            if not f.dedupe or f.stub:
+                continue
+            k = key(f)
+            first = canonical.setdefault(k, f)
+            if first is f:
+                continue
+            f.stub = True
+            f.canonical_id = first.id
+            remap[f.id] = first.id
+            saved += os.path.getsize(f.path)
+            logger.info(f"Dedupe: {f.name} (0x{f.id:04X}) -> {first.name} (0x{first.id:04X})")
+
+        if not remap:
+            return remap
+
+        # Pointer fixes: reqlist lines are "<hex id> <name>"
+        line_re = re.compile(r"^(\s*)([0-9A-Fa-f]{1,4})(\b.*)$", re.S)
+        for f in FileManager._import_files:
+            if not f.reqlist_path or not os.path.exists(f.reqlist_path):
+                continue
+            with open(f.reqlist_path, "r", encoding="utf-8") as _f:
+                lines = _f.readlines()
+            changed = False
+            for i, line in enumerate(lines):
+                m = line_re.match(line)
+                if not m or line.upper().startswith("END OF"):
+                    continue
+                new = remap.get(int(m.group(2), 16))
+                if new is not None:
+                    lines[i] = f"{m.group(1)}{new:04X}{m.group(3)}"
+                    changed = True
+            if changed:
+                with open(f.reqlist_path, "w", encoding="utf-8") as _f:
+                    _f.writelines(lines)
+
+        logger.info(f"Dedupe: {len(remap)} duplicate files stubbed, "
+                    f"~{saved} uncompressed bytes saved")
+        print(f"Dedupe: {len(remap)} duplicate files merged "
+              f"(~{saved // 1024} KiB uncompressed)")
+        return remap
+
+    @staticmethod
+    def asm_id(f: "ImportFile") -> int:
+        """Id that File.<NAME> must resolve to (canonical one for stubs)."""
+        return f.canonical_id if f.canonical_id is not None else f.id
 
     @staticmethod
     def get_import_files() -> list[ImportFile]:

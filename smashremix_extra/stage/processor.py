@@ -177,7 +177,8 @@ class StageProcessor:
             name=f"{stage_folder}_background",
             internal_file_table_offset=config['offsets']['background'][0],
             internal_file_resource_offset=config['offsets']['background'][1],
-            compression_level=2
+            compression_level=2,
+            dedupe=True  # only referenced by header_reqlist (${BACKGROUND})
         )
 
         # External bin/sound imports (mirrors the character pipeline). Populates
@@ -221,7 +222,8 @@ class StageProcessor:
             "scripts/153E.bin",
             pixels,
             w, h,
-            ImageMode.RGBA5551
+            ImageMode.RGBA5551,
+            dedupe=True
         )
         icon_texture += 16
         icon_texture += 0x01000000  # Flag to use 2nd file
@@ -239,7 +241,8 @@ class StageProcessor:
                 "scripts/0014.bin",
                 pixels,
                 w, h,
-                ImageMode.I8
+                ImageMode.I8,
+                dedupe=True
             )
             series_texture += 16
 

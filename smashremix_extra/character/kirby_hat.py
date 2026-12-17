@@ -295,7 +295,8 @@ class KirbyHats:
                 zeros += 1
             FileManager.add_file(path=path, name=f"{char_folder}_kirby_anim_{os.path.splitext(anim)[0]}",
                                  internal_file_table_offset=zeros * 4, internal_file_resource_offset=0x3FFFC,
-                                 compression_level=0)
+                                 compression_level=0,
+                                 dedupe=True)  # only File.<NAME>_KIRBY_ANIM_* constants
 
         # config.yaml kirby_hat_from: <character folder>: wear that character's hat (one hat file in
         # the ROM, in every sharer's req list; each still gets its own hat id and main.bin pointer)
@@ -322,6 +323,7 @@ class KirbyHats:
                 internal_file_table_offset=head,
                 internal_file_resource_offset=0x3FFFC,
                 compression_level=0,
+                dedupe=True,  # only in main reqlists
             )
         # its main file's req list: the hat file last (the processor adds its external pointer last
         # to main.bin's chain: main_slot()); after the template's entries, before append_files'

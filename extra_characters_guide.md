@@ -117,6 +117,18 @@ Tools (appender/scripts/series_logo.py):
 - `render extra_characters/<Name> OUT_DIR`: preview the generated
   series_logo.png, hud.png and 3D block.
 
+# CSS PORTRAIT AND FLASH PORTRAIT
+The game uses two 32x32 images per character: the portrait and the flash portrait (shown
+on selection: the same picture on white). The character folder can have them as:
+- `portrait_base.png` + `portrait_flash.png`: the finished images, used as they are.
+- `portrait.png`: a **source picture** instead, any size (resized to 28x28 by the build),
+  transparent where the background should show. The build composites it over the templates
+  in `templates/portraits/` (frame, fire background / white background) and writes both
+  finished images into the build folder.
+
+`portrait.png` wins when the folder has it together with the finished images. Both finished
+images go together in the ROM: a character whose pair is identical to another's shares it.
+
 # VICTORY THEME
 The match-won fanfare: put a standard MIDI file at `victory_theme.mid` in the character
 folder and the build converts it (no manual step). Without one, a prebuilt

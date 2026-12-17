@@ -244,7 +244,11 @@ class CharacterAppender:
             injector.modify(file_id, path, tbl_off, res_off,
                             compression_level=level)
 
+        file_manager.FileManager.dedupe()
         for import_file in file_manager.FileManager.get_import_files():
+            if import_file.stub:
+                injector.add_stub()
+                continue
             injector.add(
                 file_path=import_file.path,
                 tbl_offset=import_file.internal_file_table_offset,
@@ -421,7 +425,7 @@ class CharacterAppender:
         lineinfile.add_line_to_file(
             filepath="src/File.asm",
             line="\n".join(
-                [f"\tconstant {import_file.name.upper()}(0x{import_file.id:04X})" for import_file in file_manager.FileManager.get_import_files()]),
+                [f"\tconstant {import_file.name.upper()}(0x{file_manager.FileManager.asm_id(import_file):04X})" for import_file in file_manager.FileManager.get_import_files()]),
             inserter=lineinfile.AfterLast(r"constant")
         )
 

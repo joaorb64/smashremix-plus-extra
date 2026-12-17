@@ -1,3 +1,5 @@
+import os
+import hashlib
 from PIL import Image
 
 
@@ -184,13 +186,35 @@ def build_segmented_header(width, height, seg_data_ptrs, seg_heights,
     return header
 
 
+# (file, image digest, w, h, mode, interleave) -> pointer of an identical image
+# already appended to that file in this run (see append_image(dedupe=True)).
+_APPENDED_IMAGES = {}
+
+
 def append_image(input_file, output_file, _pixels, width, height, mode,
-                 do_interleave=True) -> int:
+                 do_interleave=True, dedupe=False) -> int:
     '''
         Appends _pixels data with width/height using mode to the input file
         and writes it to the output file
         Returns a pointer to the added image's data
+
+        dedupe=True: when input_file is output_file and an identical image
+        (pixels, size, mode) was already appended to it during this run, reuse
+        that image's pointer instead of appending another copy. Only for
+        callers that use the returned pointer on its own (not ones that assume
+        a second image sits right after the first).
     '''
+    dedupe_key = None
+    if dedupe and input_file == output_file and not os.environ.get("SMASHREMIX_NO_DEDUPE"):
+        dedupe_key = (os.path.normpath(output_file),
+                      hashlib.sha1(repr(_pixels).encode()).hexdigest(),
+                      width, height, str(mode), do_interleave)
+        hit = _APPENDED_IMAGES.get(dedupe_key)
+        if hit is not None:
+            print(f"Dedupe: reused identical {mode} image in {output_file} "
+                  f"({width}x{height}, 0x{hit:X})")
+            return hit
+
     with open(input_file, "rb") as f:
         current_file = bytearray(f.read())
 
@@ -283,7 +307,45 @@ def append_image(input_file, output_file, _pixels, width, height, mode,
     with open(output_file, "wb") as f:
         f.write(out)
 
+    if dedupe_key is not None:
+        _APPENDED_IMAGES[dedupe_key] = data_address
     return data_address
+
+
+def appended_pair_pointer(output_file, images, mode):
+    """Pointer of an identical image group already appended with
+    append_image_group(), or None."""
+    return _APPENDED_IMAGES.get(_group_key(output_file, images, mode))
+
+
+def _group_key(output_file, images, mode):
+    digest = hashlib.sha1()
+    for pixels, w, h in images:
+        digest.update(repr((pixels, w, h)).encode())
+    return ("group", os.path.normpath(output_file), digest.hexdigest(), str(mode))
+
+
+def append_image_group(output_file, images, mode, dedupe=True) -> int:
+    """Append images [(pixels, w, h), ...] one right after the other (the
+    game finds the later ones at a fixed distance from the first, like a
+    portrait and its flash image) and return the first one's pointer. An
+    identical group already in the file is reused as a whole."""
+    key = None
+    if dedupe and not os.environ.get("SMASHREMIX_NO_DEDUPE"):
+        key = _group_key(output_file, images, mode)
+        hit = _APPENDED_IMAGES.get(key)
+        if hit is not None:
+            print(f"Dedupe: reused identical {len(images)}-image group in "
+                  f"{output_file} (0x{hit:X})")
+            return hit
+    first = None
+    for pixels, w, h in images:
+        ptr = append_image(output_file, output_file, pixels, w, h, mode)
+        if first is None:
+            first = ptr
+    if key is not None:
+        _APPENDED_IMAGES[key] = first
+    return first
 
 
 # CLI Support

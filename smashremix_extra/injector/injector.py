@@ -140,6 +140,12 @@ class ROMInjector:
             self._pending_compression.append((self.entries[-1], raw))
         self._added += 1
 
+    def add_stub(self) -> None:
+        """Append a placeholder for a deduplicated file (its id stays valid;
+        every reference was rewritten to the canonical file)."""
+        self.entries.append(b"\0\0\0\0", b"", None, None)
+        self._added += 1
+
     def _calculate_min_rom_size(self) -> int:
         """
         Calculate the minimum ROM size needed for all entries and file table.
