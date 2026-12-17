@@ -16,7 +16,7 @@ if errorlevel 1 (
 )
 
 echo Running the patch...
-call "%~dp0patch_extra.bat"
+"%UV%" run --project "%APPDIR%" python "%~dp0scripts\build_rom.py" "%~dp0smashremix\assembler\bass.exe"
 if errorlevel 1 (
     echo(
     echo Patching Remix failed. Check output.log for in-depth information.

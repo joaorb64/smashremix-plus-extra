@@ -54,6 +54,15 @@ except ImportError:  # standalone use
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logger = logging.getLogger("midi_to_bin")
 
+try:
+    from smashremix_extra.buildlog import log_to
+except ImportError:  # standalone use
+    import contextlib
+
+    @contextlib.contextmanager
+    def log_to(path, *a, **k):
+        yield path
+
 
 
 # Per-channel controllers re-sent after the loop start when they change
@@ -614,7 +623,14 @@ def convert(midi_path: str, out_path: str, config: Optional[dict] = None,
     """Convert; raises MidiConversionError if the result would crash the game.
 
     bank: smashremix_extra.audio.bank.Bank to validate against (skipped if None).
+    What it does (and any error) is also written to <out_path without .bin>.log, next to
+    the converted song.
     """
+    with log_to(os.path.splitext(out_path)[0] + ".log"):
+        _convert(midi_path, out_path, config, bank)
+
+
+def _convert(midi_path, out_path, config, bank):
     config = config or {}
     with open(midi_path, "rb") as f:
         song = parse_midi(f.read())

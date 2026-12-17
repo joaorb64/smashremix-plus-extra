@@ -252,8 +252,6 @@ class FileManager:
         if remap:
             logger.info(f"Dedupe: {len(remap)} duplicate files stubbed, "
                         f"~{saved} uncompressed bytes saved")
-            print(f"Dedupe: {len(remap)} duplicate files merged "
-                  f"(~{saved // 1024} KiB uncompressed)")
         return remap
 
     @staticmethod

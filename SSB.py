@@ -178,7 +178,7 @@ class Patch():
         return rom
 
 
-def FinishROM(n64, pad=False):
+def FinishROM(n64, pad=False, align=0x400000):
     """Convenience for CIC correction and
         optionally padding the output file.
     Accepts an N64 object, modifying in-place.
@@ -204,10 +204,10 @@ def FinishROM(n64, pad=False):
     n64.rom[pos:e] = b[pos&15:]
     n64.rom = n64.rom[:e]
 
-    # If pad=True, pad the ROM up to the nearest 0x400000 boundry.
+    # If pad=True, pad the ROM up to the nearest <align> boundry (4MB by default).
     if pad:
-        p = e+0x3FFFFF
-        p&= ~0x3FFFFF
+        p = e+align-1
+        p&= ~(align-1)
         from itertools import repeat
         n64.rom.extend(repeat(255, p-e))
     # Recalcs the checksum in-place.

@@ -34,22 +34,6 @@ ROM=ssb64asm_extra.z64
 LOG=output.log
 ASM="$SCRIPT_DIR/smashremix/assembler"
 
-: > "$ROM"
-echo "Building \"$ROM\" with $BASS..."
-if ! "$BASS" -o "$ROM" main.asm -sym logfile.log > "$LOG" 2>&1; then
-    echo "BUILD FAILED"
-    echo
-    echo "==== Last 10 lines of $LOG ===="
-    tail -n 10 "$LOG"
-    exit 1
-fi
-echo "BUILD SUCCESS"
-
-# CRC update (native replacement for rn64crc.exe)
-if ! "${PY[@]}" "$SCRIPT_DIR/scripts/n64crc.py" -u "$ROM" >> "$LOG" 2>&1; then
-    echo "CRC UPDATE FAILED"
-    cat "$LOG"
-    exit 1
-fi
-
-echo "Build log exported to \"$LOG\""
+# Assemble with bass; the MIDI bank window is sized and the CRC fixed by build_rom.py
+# (same script on Windows).
+"${PY[@]}" "$SCRIPT_DIR/scripts/build_rom.py" "$BASS" "$ROM" || exit 1

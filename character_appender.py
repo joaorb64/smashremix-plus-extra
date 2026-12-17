@@ -17,6 +17,7 @@ from smashremix_extra.smashremix.kirbyshared import kirby_shared
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
 from smashremix_extra import file_manager
+from smashremix_extra import buildlog
 from smashremix_extra.character.processor import CharacterProcessor
 from smashremix_extra.character.bio_overflow import apply_bio_overflow_patches, write_bio_overflow_asm
 from smashremix_extra.stage.processor import StageProcessor
@@ -223,12 +224,15 @@ class CharacterAppender:
         # Their sound ids continue after the extra items' sounds.
         self.import_proc.LAST_SFX_ID = self.item_proc.LAST_SFX_ID
         self.import_proc.process_all()
+        print(buildlog.summary())
 
     def _process_character(self, character_folder):
-        self.char_proc.process(character_folder)
+        with buildlog.capture("extra_characters", character_folder):
+            self.char_proc.process(character_folder)
 
     def _process_stage(self, stage_folder):
-        self.stage_proc.process(stage_folder)
+        with buildlog.capture("extra_stages", stage_folder):
+            self.stage_proc.process(stage_folder)
 
     def inject_files_in_rom(self):
         if not self.char_folders and not self.stage_folders:
@@ -372,6 +376,28 @@ class CharacterAppender:
             line=f'origin 0x{original_size:08X}',
             regexp=r'origin\s+0x[0-9A-Fa-f]{8}'
         )
+
+        # Report the code size (build.sh sizes the MIDI window from it) and stop
+        # if the code reaches into the MIDI bank, which would corrupt the music.
+        lineinfile.add_line_to_file(
+            filepath="main.asm",
+            line=("print \"LAYOUT code_start=\"; OS.print_hex(0x%08X); print \" code_end=\"; "
+                  "OS.print_hex(origin()); print \" midi_bank=\"; OS.print_hex(MIDI.MIDI_BANK); print \"\\n\"\n"
+                  "if origin() > MIDI.MIDI_BANK {\n"
+                  "    error \"CODE_OVERRUN: code overlaps the MIDI bank (build.sh resizes the window and retries)\"\n"
+                  "}\n") % original_size,
+            inserter=lineinfile.BeforeFirst(r"// rom size = 64MB")
+        )
+
+        # Vanilla Remix pads its ROM to 64MB with "origin 0x3E7FFFF / db 0x00". The extra
+        # ROM is larger, so that byte lands inside the MIDI bank and zeroes a music byte.
+        lineinfile.add_line_to_file(
+            filepath="main.asm",
+            line="// (64MB size marker removed: the extra ROM is bigger than 64MB)",
+            regexp=r'origin\s+0x3E7FFFF'
+        )
+        lineinfile.remove_lines_from_file(
+            filepath="main.asm", regexp=r'^db\s+0x00\s*$')
 
         # Extend file table size
         lineinfile.add_line_to_file(

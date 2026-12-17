@@ -275,7 +275,9 @@ class ROMInjector:
             for ptr in NALEnum:
                 process(self.n64, ptr, count_delta)
 
-        FinishROM(self.n64, pad=True)
+        # 64KB is all the boot DMA needs (it loads the code from this address).
+        # 4MB steps here used to leave up to 4MB of 0xFF before the code.
+        FinishROM(self.n64, pad=True, align=0x10000)
 
         # Pad ROM to 4096-byte alignment (matching SSBFileInjector.exe behavior)
         rom_data = bytes(self.n64.rom)

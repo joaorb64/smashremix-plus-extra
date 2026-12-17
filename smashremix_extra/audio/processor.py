@@ -145,7 +145,6 @@ class AudioProcessor:
             old_digest, old_src = self._songs[song_key]
             if old_digest == digest:
                 logger.info(f"Music: {src_dir}/{midi_filename} is the same as {old_src}: shared")
-                print(f"Dedupe: music {song_key} shared ({src_dir} = {old_src})")
                 return
             raise SystemExit(
                 f"Music: {src_dir}/{midi_filename} and {old_src} are both {song_key} "
@@ -232,7 +231,8 @@ class AudioProcessor:
         char_volume_overrides: List[str],
     ) -> None:
         """Patch midi.asm: MIDI_BANK address, game series, tracks, and overrides."""
-        midi_bank_addr = original_size + int("0x400000", 16)
+        from .. import layout
+        midi_bank_addr = original_size + layout.read_window()
         lineinfile.add_line_to_file(
             filepath="src/midi.asm",
             line=f'\tconstant MIDI_BANK(0x{midi_bank_addr:07X})',

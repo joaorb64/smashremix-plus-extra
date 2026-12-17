@@ -43,6 +43,7 @@ from smashremix_extra.extra_import.processor import ExtraImportProcessor
 from smashremix_extra.item import attributes as itattr
 from smashremix_extra.item import name_images
 from smashremix_extra.logger import logger
+from smashremix_extra import buildlog
 
 BUILTIN_ITEMS_DIR = os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..", "extra_items"))
@@ -91,7 +92,8 @@ class ItemProcessor(ExtraImportProcessor):
 
     def process_all(self):
         for name, folder in self.list_items().items():
-            self.process_item(name, folder)
+            with buildlog.capture("extra_items", name):
+                self.process_item(name, folder)
         free = MAX_CUSTOM_ITEMS - self.remix_standard_items
         if len(self.items) > free:
             raise ValueError(f"{len(self.items)} extra items, but the item enable bits only have "

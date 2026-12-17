@@ -35,7 +35,7 @@ class StageProcessor:
         config = yaml.safe_load(open(
             f"extra_stages/{stage_folder}/config.yaml", encoding="utf-8"
         ))
-        print(config)
+        logger.info(config)
 
         output_path = f"build/extra_stages/{stage_folder}/"
         original_path = f"./extra_stages/{stage_folder}/"
@@ -587,7 +587,7 @@ class StageProcessor:
                 f"{output_path}/sounds/{name}.aifc", sample_rate, fgm_type,
                 reverb, length)
             if shared_id is not None:
-                print(f"Dedupe: sound {stage_folder}/{name} reuses 0x{shared_id:04X}")
+                logger.info(f"Dedupe: sound {stage_folder}/{name} reuses 0x{shared_id:04X}")
                 fgm_constants.append(
                     f"    constant {name.upper()}(0x{shared_id:04X})")
                 continue
@@ -633,7 +633,7 @@ class StageProcessor:
         if file_constants or fgm_constants:
             hazards_path = f"{output_path}/hazards.asm"
             if not os.path.exists(f"{original_path}/hazards.asm"):
-                print(
+                logger.info(
                     f"WARNING: {stage_folder} declares files/sounds but has no "
                     f"hazards.asm; the FILES./FGM. scopes will not be compiled.")
             existing = ""

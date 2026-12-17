@@ -4,6 +4,7 @@ import yaml
 
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.logger import logger
+from smashremix_extra import buildlog
 from smashremix_extra.stage.processor import StageProcessor
 
 # Generated file with ExtraImports.load_file_ / ExtraImports.load_files_ (included in main.asm)
@@ -89,7 +90,8 @@ class ExtraImportProcessor:
     def process_all(self):
         for name, folder in self.list_imports().items():
             if os.path.isfile(f"{folder}/{name}/config.yaml"):
-                self.process(name, folder)
+                with buildlog.capture("extra_imports", name):
+                    self.process(name, folder)
         self._write_extra_imports_asm()
 
     def process(self, name, folder="./extra_imports", output_root="build/extra_imports",
@@ -179,7 +181,7 @@ class ExtraImportProcessor:
                 settings.get('fgm_type', 'VOICE'), settings.get('reverb', 0),
                 settings.get('length', -1))
             if shared_id is not None:
-                print(f"Dedupe: sound {sname} reuses 0x{shared_id:04X}")
+                logger.info(f"Dedupe: sound {sname} reuses 0x{shared_id:04X}")
                 fgm_constants.append(f"        constant {sbase.upper()}(0x{shared_id:04X})")
                 continue
             self.LAST_SFX_ID += 1

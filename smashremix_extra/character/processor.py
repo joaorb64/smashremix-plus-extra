@@ -355,11 +355,11 @@ class CharacterProcessor:
 
     def process(self, character_folder: str) -> None:
         """Process one character folder and accumulate patch data into self."""
-        print(f"== {character_folder} ==")
+        logger.info(f"== {character_folder} ==")
         config = yaml.safe_load(open(
             f"extra_characters/{character_folder}/config.yaml"
         ))
-        print(config)
+        logger.info(config)
 
         # Fail if no base character is defined
         if "base_character" not in config.get("definitions", {}):
@@ -761,7 +761,7 @@ class CharacterProcessor:
                 dedupe=True  # only used through File.<CHAR>_ANIM_* constants
             )
 
-        print(f"EXTRA FILES STR {extra_files_str}")
+        logger.info(f"EXTRA FILES STR {extra_files_str}")
 
         self.character_defs.append(
             f"define_character("
@@ -875,7 +875,7 @@ class CharacterProcessor:
             name_texture = f"0x{name_texture:08X} + 0x10"
 
         # Generate model req file
-        print(f"To write on MODEL_REQ file: {character_file.id:4X}")
+        logger.info(f"To write on MODEL_REQ file: {character_file.id:4X}")
         char_hex_id_bytes = bytes.fromhex(f"{character_file.id:4X}")
 
         # Create the binary file and write the hex digits
@@ -946,7 +946,7 @@ class CharacterProcessor:
                     f"./{output_path}sounds/{s}", sample_rate, type, reverb,
                     length, loop)
                 if shared_id is not None:
-                    print(f"Dedupe: sound {character_folder}/{s} reuses 0x{shared_id:04X}")
+                    logger.info(f"Dedupe: sound {character_folder}/{s} reuses 0x{shared_id:04X}")
                     character_sound_add_list[s.rsplit('.', 1)[0]] = f"{shared_id:04X}"
                     continue
                 character_sound_add_list[s.rsplit('.', 1)[0]] = f"{
@@ -962,7 +962,7 @@ class CharacterProcessor:
                     self.sound_add_list.append(sound_loop_asm(
                         f"./{output_path}sounds/{s}"))
 
-        print(f"SOUND_ADD_LIST(character): {character_sound_add_list}")
+        logger.info(f"SOUND_ADD_LIST(character): {character_sound_add_list}")
 
         announcer_fgm = "FGM.announcer.names.BONUS_CHARACTER"
 
@@ -1322,7 +1322,7 @@ class CharacterProcessor:
                     vt_config.get("master_volume_override"))).encode()).hexdigest()
             shared = self.victory_theme_digests.get(digest)
             if shared:
-                print(f"Dedupe: victory theme of {character_folder} = {shared}'s")
+                logger.info(f"Dedupe: victory theme of {character_folder} = {shared}'s")
                 victory_theme = f'{{MIDI.id.{shared}_VICTORY}}'
             else:
                 self.victory_theme_digests[digest] = character_folder
@@ -2174,7 +2174,7 @@ class CharacterProcessor:
 
         for attr_name, attr_pos in attr_values.items():
             if attr_name in config.get("attributes", {}):
-                print(attr_name, config.get("attributes").get(
+                logger.info("attribute %s = %s (%s)", attr_name, config.get("attributes").get(
                     attr_name), hex_util.float_to_ieee754_hex(config.get("attributes").get(attr_name)))
                 # Replace value in final data
                 data[attr_offset+attr_pos:attr_offset +
@@ -2204,7 +2204,7 @@ class CharacterProcessor:
             # Print current hitboxes using the class
             for i in range(11):
                 offset = hurtbox_offset + i * (9 * 4)
-                print(Hurtbox.from_bytes(
+                logger.info(Hurtbox.from_bytes(
                     data[offset:offset + 9*4]
                 ).to_yaml())
 
@@ -2322,7 +2322,7 @@ class CharacterProcessor:
 
             if next_pos == 0xFFFF * 4:
                 # Found end of list
-                print(f"Last entry in the External file list: {pos:X}")
+                logger.info(f"Last entry in the External file list: {pos:X}")
 
                 # New entries, in req list order: extend_main_reqlist's, the Kirby hat file's, then the
                 # append_files {load: main} and the load-with-character GFX file (main_file.extend_reqlist
@@ -2401,7 +2401,7 @@ class CharacterProcessor:
 
             character_sword_trail_add_list[placeholder] = f"{
                 (self.SWORD_TRAIL_COUNT + 1)*4:2X}"
-        print(f"Sword trails to add: {character_sword_trail_add_list}")
+        logger.info(f"Sword trails to add: {character_sword_trail_add_list}")
 
         if os.path.exists(f"{original_path}/moveset/"):
             moveset_files = os.listdir(f"{original_path}/moveset/")
@@ -2445,7 +2445,7 @@ class CharacterProcessor:
 
         for moveset_folder, moveset_file in [("moveset", m) for m in moveset_files] + \
                 [("kirby_hat/moveset", m) for m in kirby_moveset_files]:
-            print(f"Compiling moveset file: {moveset_folder}/{moveset_file}")
+            logger.info(f"Compiling moveset file: {moveset_folder}/{moveset_file}")
 
             with open(f"{original_path}/{moveset_folder}/{moveset_file}", 'rb') as binary_file:
                 data = bytearray(binary_file.read())
@@ -2461,7 +2461,7 @@ class CharacterProcessor:
                     sfx = data[pos+2:pos+4].hex().upper()
 
                     if sfx in config.get("sounds", {}):
-                        print(
+                        logger.info(
                             f"REPLACING SFX: {command} - SOUND ID [{sfx}] -> [{config['sounds'][sfx]}](0x{character_sound_add_list.get(config['sounds'][sfx])})")
                         # Replace the original 4 digits with the new ones
                         new_sfx = bytes.fromhex(
