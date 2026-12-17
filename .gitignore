@@ -65,3 +65,6 @@ __pycache__
 *.tar.gz
 *.tar
 *.rar
+# Python environment (uv)
+.venv/
+.tools/

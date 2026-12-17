@@ -3,7 +3,7 @@
     "terminal.integrated.profiles.linux": {
         "pipenv": {
             "path": "bash",
-            "args": ["-c", "pipenv shell"]
+            "args": ["-c", "source .venv/bin/activate && exec bash -i"]
         }
     }
 }

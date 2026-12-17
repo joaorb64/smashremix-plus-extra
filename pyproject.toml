@@ -1,0 +1,15 @@
+[project]
+name = "smashremix-extra"
+version = "0.0.0"
+description = "Smash Remix +EXTRA build system"
+requires-python = ">=3.12"
+dependencies = [
+    "lineinfile",
+    "pyyaml",
+    "pillow",
+    "numpy",
+    "pandas",
+]
+
+[tool.uv]
+package = false

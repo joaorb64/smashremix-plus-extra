@@ -3,7 +3,15 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-python3 "$SCRIPT_DIR/character_appender.py" "$@"
+# Python is managed by uv (https://docs.astral.sh/uv/): it creates .venv and fetches the right Python if needed.
+if command -v uv >/dev/null 2>&1; then
+    PY=(uv run --project "$SCRIPT_DIR" python)
+else
+    echo "uv not found, falling back to python3 (install uv for a managed environment: https://docs.astral.sh/uv/)"
+    PY=(python3)
+fi
+
+"${PY[@]}" "$SCRIPT_DIR/character_appender.py" "$@"
 
 # A native bass is used when there is one ($BASS, the one bundled in tools/linux-x86_64/ or bass in PATH);
 # otherwise the bundled bass.exe runs through wine (patch_extra.bat). The CRC fix is native (scripts/n64crc.py).
@@ -38,7 +46,7 @@ fi
 echo "BUILD SUCCESS"
 
 # CRC update (native replacement for rn64crc.exe)
-if ! python3 "$SCRIPT_DIR/scripts/n64crc.py" -u "$ROM" >> "$LOG" 2>&1; then
+if ! "${PY[@]}" "$SCRIPT_DIR/scripts/n64crc.py" -u "$ROM" >> "$LOG" 2>&1; then
     echo "CRC UPDATE FAILED"
     cat "$LOG"
     exit 1
