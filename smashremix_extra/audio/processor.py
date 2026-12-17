@@ -1,3 +1,4 @@
+import hashlib
 import os
 import re
 import yaml
@@ -28,8 +29,8 @@ class AudioProcessor:
         self.midi_menu_toggle_strings: List[str] = []
         self.midi_menu_toggle_dw: List[str] = []
 
-    def load(self) -> None:
-        """Scan extra_music/ and populate all accumulated lists."""
+    def load(self, stage_folders=()) -> None:
+        """Scan extra_music/ and the stage folders' music/ and populate all accumulated lists."""
         num_menu_track = 0
         with open("src/Toggles.asm", 'r', encoding='utf-8') as f:
             for line in f:
@@ -39,14 +40,16 @@ class AudioProcessor:
                     num_menu_track = int(m.group(1)) - 4
                     break
 
+        self._num_menu_track = num_menu_track
+        self._songs = {}              # midi id name -> (digest, source) of what was added
+        self._games = set()
+
         for _dir in os.listdir("extra_music"):
             try:
                 config = yaml.safe_load(open(
                     f"extra_music/{_dir}/config.yaml", 'r', encoding='utf-8'
                 ))
-                self.midi_series_list.append(
-                    f'add_game({_dir}, "{config.get("game_name")}")'
-                )
+                self._add_game(_dir, config.get("game_name"))
 
                 midi_files = [
                     f for f in os.listdir(f"extra_music/{_dir}/")
@@ -54,92 +57,148 @@ class AudioProcessor:
                 ]
 
                 for midi_file in midi_files:
+                    midi_filename = midi_file.rsplit(".", 1)[0]
                     try:
                         midi_config = yaml.safe_load(open(
                             f"extra_music/{_dir}/{midi_file}", 'r', encoding='utf-8'
                         ))
-                        midi_filename = midi_file.rsplit(".", 1)[0]
-                        midi_name = midi_config.get("name", midi_filename)
-                        midi_id = f"{{MIDI.id.{_dir.upper()}_{midi_filename.upper()}}}"
-
-                        if midi_config.get('priority_overrides'):
-                            for override in midi_config.get('priority_overrides'):
-                                self.midi_priority_overrides.append(
-                                    f"add_priority_override({midi_id}, {override[0]}, {override[1]})"
-                                )
-
-                        if midi_config.get('bend_range_overrides'):
-                            for override in midi_config.get('bend_range_overrides'):
-                                self.midi_bend_range_overrides.append(
-                                    f"add_bend_range_override({midi_id}, {override[0]}, {override[1]})"
-                                )
-
-                        if midi_config.get('master_volume_override'):
-                            self.midi_master_volume_overrides.append(
-                                f"add_master_volume_override({midi_id}, {midi_config.get('master_volume_override')})"
-                            )
-
-                        if midi_config.get('is_menu_music') is True:
-                            num_menu_track += 1
-                            self.midi_menu_defs1.append(
-                                f"lli     t1, 0x{num_menu_track:04X}                  // t1 = {num_menu_track} ({midi_name.upper()})"
-                                f"\n\t\tbeql    t1, t0, _check_current_track// if {midi_name.upper()}, then use {midi_name.upper()} BGM"
-                                f"\n\t\taddiu   a1, r0, {midi_id}"
-                            )
-                            self.midi_menu_defs2.append(
-                                f"nop"
-                                f"\n\t\tlli     t1, {midi_id}   // t1 = {midi_id}"
-                                f"\n\t\tbeq     t0, t1, _check_music_toggle // if playing {midi_name.upper()}, then don't restart it"
-                            )
-                            self.midi_menu_defs3.append(
-                                f"nop"
-                                f"\n\t\tlli     t1, {midi_id}   // t1 = {midi_id}"
-                                f"\n\t\tbeq     t0, t1, _done               // if playing {midi_name.upper()}, then don't stop it"
-                            )
-                            self.midi_menu_defs4.append(
-                                f"lli     a0, {midi_id}"
-                                f"\n\t\tbeq     t1, a0, _reset_menu_music"
-                            )
-                            self.midi_menu_defs5.append(
-                                f"lli     t1, 0x{num_menu_track:04X}                  // t1 = 18 ({midi_name.upper()})"
-                                f"\n\t\tbeql    t1, t0, _play               // if {midi_name.upper()}, then use {midi_name.upper()} BGM"
-                                f"\n\t\taddiu   a1, r0, {midi_id}"
-                            )
-                            self.midi_menu_toggle_strings.append(
-                                f"menu_music_{midi_filename}:; db \"{midi_name.upper()}\", 0x00"
-                            )
-                            self.midi_menu_toggle_dw.append(
-                                f"dw menu_music_{midi_filename}"
-                            )
-
-                        # A .mid next to the yaml is converted at build time into
-                        # build/ (takes priority over a prebuilt .bin of the same name)
-                        bin_path = f"../extra_music/{_dir}/{midi_filename}"
-                        midi_path = f"extra_music/{_dir}/{midi_filename}.mid"
-                        if os.path.exists(midi_path):
-                            out = f"build/extra_music/{_dir}/{midi_filename}"
-                            try:
-                                convert_midi(midi_path, f"{out}.bin", midi_config, self._get_bank())
-                            except MidiConversionError as e:
-                                raise SystemExit(f"Music: {midi_path} {e}")
-                            bin_path = f"../{out}"
-
-                        self.midi_files_list.append(
-                            f"insert_external_midi("
-                            f"{_dir.upper()}_{midi_filename.upper()}, "
-                            f"{bin_path}, "
-                            f"{midi_config.get('random_tournament_profile', 'OS.TRUE')}, "
-                            f"{midi_config.get('random_netplay_profile', 'OS.TRUE')}, "
-                            f"{midi_config.get('can_toggle', 'OS.TRUE')}, "
-                            f"{midi_config.get('has_title', 'OS.TRUE')}, "
-                            f'"{midi_name}", '
-                            f"{_dir}, "
-                            f"{1000+len(self.midi_files_list)})"
-                        )
+                        self._add_song(_dir, midi_filename, midi_config,
+                                       f"extra_music/{_dir}", f"build/extra_music/{_dir}")
+                    except SystemExit:
+                        raise
                     except Exception as e:
                         logger.warning(f"Music: Error loading midi file {midi_file} for {_dir}: {e}")
+            except SystemExit:
+                raise
             except Exception as e:
                 logger.warning(f"Music: Error loading game config for {_dir}: {e}")
+
+        # Songs contained in stage folders: extra_stages/<Stage>/music/<song>.yaml
+        # (+ .mid or .bin). The yaml has the same keys as extra_music's, plus
+        #   game: <constant>        the game's constant (the id is <GAME>_<SONG>)
+        #   game_name: "<Name>"     its display name
+        # Stages with the same song (identical bytes and yaml) share one entry.
+        for stage in stage_folders:
+            music_dir = f"extra_stages/{stage}/music"
+            if not os.path.isdir(music_dir):
+                continue
+            for midi_file in sorted(os.listdir(music_dir)):
+                if not midi_file.endswith(".yaml"):
+                    continue
+                midi_filename = midi_file.rsplit(".", 1)[0]
+                midi_config = yaml.safe_load(open(
+                    f"{music_dir}/{midi_file}", 'r', encoding='utf-8')) or {}
+                game = midi_config.get("game")
+                if not game:
+                    raise SystemExit(f"Music: {music_dir}/{midi_file} needs a game: constant")
+                self._add_game(game, midi_config.get("game_name", game))
+                self._add_song(game, midi_filename, midi_config,
+                               music_dir, f"build/extra_stages/{stage}/music")
+
+    def _add_game(self, game, game_name):
+        if game in self._games:
+            return
+        self._games.add(game)
+        self.midi_series_list.append(f'add_game({game}, "{game_name}")')
+
+    def _add_song(self, _dir, midi_filename, midi_config, src_dir, out_dir):
+        midi_name = midi_config.get("name", midi_filename)
+        midi_id = f"{{MIDI.id.{_dir.upper()}_{midi_filename.upper()}}}"
+        song_key = f"{_dir.upper()}_{midi_filename.upper()}"
+
+        # A .mid next to the yaml is converted at build time into build/
+        # (takes priority over a prebuilt .bin of the same name)
+        bin_path = f"../{src_dir}/{midi_filename}"
+        midi_path = f"{src_dir}/{midi_filename}.mid"
+        built = f"{src_dir}/{midi_filename}.bin"
+        if os.path.exists(midi_path):
+            out = f"{out_dir}/{midi_filename}"
+            try:
+                convert_midi(midi_path, f"{out}.bin", midi_config, self._get_bank())
+            except MidiConversionError as e:
+                raise SystemExit(f"Music: {midi_path} {e}")
+            bin_path = f"../{out}"
+            built = f"{out}.bin"
+
+        # Same song in several stage folders (or a stage folder and extra_music):
+        # one entry when everything matches, otherwise it is a name clash.
+        digest = hashlib.sha1(
+            open(built, "rb").read() + repr(sorted(midi_config.items(), key=str)).encode()
+        ).hexdigest()
+        if song_key in self._songs:
+            old_digest, old_src = self._songs[song_key]
+            if old_digest == digest:
+                logger.info(f"Music: {src_dir}/{midi_filename} is the same as {old_src}: shared")
+                print(f"Dedupe: music {song_key} shared ({src_dir} = {old_src})")
+                return
+            raise SystemExit(
+                f"Music: {src_dir}/{midi_filename} and {old_src} are both {song_key} "
+                f"but differ (rename one, or make them identical)")
+        self._songs[song_key] = (digest, f"{src_dir}/{midi_filename}")
+
+        if midi_config.get('priority_overrides'):
+            for override in midi_config.get('priority_overrides'):
+                self.midi_priority_overrides.append(
+                    f"add_priority_override({midi_id}, {override[0]}, {override[1]})"
+                )
+
+        if midi_config.get('bend_range_overrides'):
+            for override in midi_config.get('bend_range_overrides'):
+                self.midi_bend_range_overrides.append(
+                    f"add_bend_range_override({midi_id}, {override[0]}, {override[1]})"
+                )
+
+        if midi_config.get('master_volume_override'):
+            self.midi_master_volume_overrides.append(
+                f"add_master_volume_override({midi_id}, {midi_config.get('master_volume_override')})"
+            )
+
+        if midi_config.get('is_menu_music') is True:
+            self._num_menu_track += 1
+            num_menu_track = self._num_menu_track
+            self.midi_menu_defs1.append(
+                f"lli     t1, 0x{num_menu_track:04X}                  // t1 = {num_menu_track} ({midi_name.upper()})"
+                f"\n\t\tbeql    t1, t0, _check_current_track// if {midi_name.upper()}, then use {midi_name.upper()} BGM"
+                f"\n\t\taddiu   a1, r0, {midi_id}"
+            )
+            self.midi_menu_defs2.append(
+                f"nop"
+                f"\n\t\tlli     t1, {midi_id}   // t1 = {midi_id}"
+                f"\n\t\tbeq     t0, t1, _check_music_toggle // if playing {midi_name.upper()}, then don't restart it"
+            )
+            self.midi_menu_defs3.append(
+                f"nop"
+                f"\n\t\tlli     t1, {midi_id}   // t1 = {midi_id}"
+                f"\n\t\tbeq     t0, t1, _done               // if playing {midi_name.upper()}, then don't stop it"
+            )
+            self.midi_menu_defs4.append(
+                f"lli     a0, {midi_id}"
+                f"\n\t\tbeq     t1, a0, _reset_menu_music"
+            )
+            self.midi_menu_defs5.append(
+                f"lli     t1, 0x{num_menu_track:04X}                  // t1 = 18 ({midi_name.upper()})"
+                f"\n\t\tbeql    t1, t0, _play               // if {midi_name.upper()}, then use {midi_name.upper()} BGM"
+                f"\n\t\taddiu   a1, r0, {midi_id}"
+            )
+            self.midi_menu_toggle_strings.append(
+                f"menu_music_{midi_filename}:; db \"{midi_name.upper()}\", 0x00"
+            )
+            self.midi_menu_toggle_dw.append(
+                f"dw menu_music_{midi_filename}"
+            )
+
+        self.midi_files_list.append(
+            f"insert_external_midi("
+            f"{_dir.upper()}_{midi_filename.upper()}, "
+            f"{bin_path}, "
+            f"{midi_config.get('random_tournament_profile', 'OS.TRUE')}, "
+            f"{midi_config.get('random_netplay_profile', 'OS.TRUE')}, "
+            f"{midi_config.get('can_toggle', 'OS.TRUE')}, "
+            f"{midi_config.get('has_title', 'OS.TRUE')}, "
+            f'"{midi_name}", '
+            f"{_dir}, "
+            f"{1000+len(self.midi_files_list)})"
+        )
 
     def _get_bank(self):
         """Instrument bank (vanilla from the ROM + Remix's midi.asm), loaded once."""

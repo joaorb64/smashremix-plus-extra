@@ -58,6 +58,36 @@ rebirth:
 # --- map collision - see the "collision:" section below ---
 ```
 
+## music/ (songs contained in the stage folder)
+`music:` in config.yaml names songs by id (`<GAME>_<SONG>`, a Remix song like `FORGONE`, or -1).
+A stage can carry its own songs in `extra_stages/<Stage>/music/`, so the folder is complete
+without anything in `extra_music/`:
+
+```
+extra_stages/MyStage/music/my_song.mid      (or my_song.bin: a prebuilt sequence)
+extra_stages/MyStage/music/my_song.yaml
+```
+
+`my_song.yaml` has the keys of an `extra_music/` song yaml (`name`, `can_toggle`,
+`priority_overrides`, ...) plus the game it belongs to in the sound test:
+
+```yaml
+game: mygame            # constant: the song's id is MYGAME_MY_SONG
+game_name: "My Game"
+name: "My Song"
+```
+
+and the stage uses it as `music: { main: "MYGAME_MY_SONG" }`. A variant stage (`MyStage/dl`)
+can use its base stage's songs, or carry its own.
+
+Several stages can carry the same song: when the song file and yaml are identical the build
+registers one song and shares it, so copy the folder content freely. Two different songs with
+the same id are an error (rename one). Songs written in LMMS (with the Smash Remix soundfont)
+can be exported with `python3 scripts/lmms_to_midi.py song.mmpz song.mid` (optional `--cut` and
+`--fade-from` to shorten and fade a ringing ending); put a `loop: {start: tick, end: tick}` in the
+song yaml to pick the loop points (192 ticks per bar). `extra_music/<game>/` still works for songs that no
+stage owns (menu music, sound test only).
+
 ## hazards.asm
 
 If a `hazards.asm` file is present, it is compiled into

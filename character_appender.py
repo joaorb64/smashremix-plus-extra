@@ -411,7 +411,7 @@ class CharacterAppender:
         )
 
     def _patch_audio_asm(self, original_size):
-        self.audio_proc.load()
+        self.audio_proc.load(self.stage_folders)
         self.audio_proc.patch_midi_asm(
             original_size,
             self.char_proc.victory_theme_strings,
