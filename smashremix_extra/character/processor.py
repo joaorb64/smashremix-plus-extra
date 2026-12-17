@@ -1,3 +1,4 @@
+import hashlib
 import os
 import sys
 import re
@@ -90,6 +91,7 @@ class CharacterProcessor:
         self.results_screen_defs = []
         self.add_to_css_strings = []
         self.victory_theme_strings = []
+        self.victory_theme_digests = {}    # sha1 of a theme -> character that inserted it
         self.singleplayer_additions = []
         self.singleplayer_name_width_defs = {
             "normal": [], "team": [], "giant": []
@@ -1299,6 +1301,22 @@ class CharacterProcessor:
                 raise SystemExit(f"Music: {midi_path} {e}")
 
         if os.path.exists(f"{output_path}/victory_theme.bin"):
+            # Identical theme (same bytes and overrides) as an earlier character's:
+            # reuse its entry instead of inserting another copy.
+            vt_config = config.get("victory_theme") or {}
+            digest = hashlib.sha1(
+                open(f"{output_path}/victory_theme.bin", "rb").read() + repr((
+                    vt_config.get("priority_overrides"),
+                    vt_config.get("bend_range_overrides"),
+                    vt_config.get("master_volume_override"))).encode()).hexdigest()
+            shared = self.victory_theme_digests.get(digest)
+            if shared:
+                print(f"Dedupe: victory theme of {character_folder} = {shared}'s")
+                victory_theme = f'{{MIDI.id.{shared}_VICTORY}}'
+            else:
+                self.victory_theme_digests[digest] = character_folder
+
+        if os.path.exists(f"{output_path}/victory_theme.bin") and not shared:
             self.victory_theme_strings.append(
                 f"insert_external_midi({character_folder}_VICTORY, "
                 f"../{output_path}victory_theme, "
