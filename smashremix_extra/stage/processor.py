@@ -531,7 +531,8 @@ class StageProcessor:
                 internal_file_resource_offset=res_off,
                 reqlist_path=(
                     f"{output_path}/{name}_reqlist.txt" if has_reqlist else None),
-                compression_level=1
+                compression_level=1,
+                dedupe=True   # reached through reqlists and FILES.<NAME>.id (resolved after dedupe)
             )
 
             imported_file_ids[name] = import_file.id
@@ -546,7 +547,7 @@ class StageProcessor:
             # FILES.<NAME>.<x>  - generic file bounds/table offsets, plus named
             #                     offsets discovered in recognized binary formats.
             lines = [f"    scope {up} {{",
-                     f"        constant id(0x{import_file.id:X})",
+                     f"        constant id({FileManager.asm_marker(import_file.id)})",
                      f"        OS.align(16)",
                      f"        ptr:",
                      f"        dw 0",
@@ -653,6 +654,7 @@ class StageProcessor:
                 _f.write("\n".join(blocks))
                 _f.write("\n\n")
                 _f.write(existing)
+            FileManager.register_asm(hazards_path)
 
         return imported_file_ids
 
