@@ -173,7 +173,17 @@ class ExtraImportProcessor:
             settings = settings or {}
             sdir, sbase = os.path.dirname(sname), os.path.basename(sname)
             spath = f"{output_path}/{sdir}/sounds/{sbase}" if sdir else f"{output_path}/sounds/{sbase}"
+            from smashremix_extra.audio import sound_registry
+            sound_key, shared_id = sound_registry.lookup(
+                f"{spath}.aifc", settings.get('sample_rate', 16000),
+                settings.get('fgm_type', 'VOICE'), settings.get('reverb', 0),
+                settings.get('length', -1))
+            if shared_id is not None:
+                print(f"Dedupe: sound {sname} reuses 0x{shared_id:04X}")
+                fgm_constants.append(f"        constant {sbase.upper()}(0x{shared_id:04X})")
+                continue
             self.LAST_SFX_ID += 1
+            sound_registry.remember(sound_key, self.LAST_SFX_ID)
             fgm_constants.append(f"        constant {sbase.upper()}(0x{self.LAST_SFX_ID:04X})")
             self.sound_add_list.append(
                 f"add_sound(../{spath}, "

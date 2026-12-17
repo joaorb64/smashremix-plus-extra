@@ -61,6 +61,7 @@ generates, inside scope GFX:
     }
 """
 
+import hashlib
 import os
 import re
 import struct
@@ -396,8 +397,21 @@ def _resolve_frame(frame, folder, gfx_root):
     frame = str(frame)
     local = os.path.normpath(os.path.join(folder, frame))
     if os.path.isfile(local):
-        return local
-    return os.path.normpath(os.path.join(gfx_root, frame))
+        return _canonical_image(local)
+    return _canonical_image(os.path.normpath(os.path.join(gfx_root, frame)))
+
+
+_IMAGE_BY_DIGEST = {}      # content digest -> first path seen with it
+
+
+def _canonical_image(path):
+    """Identical image files (a copy in every character's gfx/ folder) resolve to
+    one path, so their sprites dedupe into one texture block."""
+    if os.environ.get("SMASHREMIX_NO_DEDUPE") or not os.path.isfile(path):
+        return path
+    with open(path, "rb") as f:
+        digest = hashlib.sha1(f.read()).hexdigest()
+    return _IMAGE_BY_DIGEST.setdefault(digest, path)
 
 
 def _frame_image(value):
@@ -500,6 +514,9 @@ class GFXProcessor:
         self.dyn_blocks = {}      # texture block id -> (owner, [texture offsets in its file], info)
         self.char_file_ids = {}   # owner character -> game file id of its GFX texture file
         self.plan = []      # (scope, folder, first gfx number, script count, particles, burst)
+        self.alias = {}           # scope -> scope of an identical GFX it reuses
+        self.gfx_number = {}      # scope -> its GFX number (INSTRUCTION_ID is FIRST_INSTRUCTION_ID + it)
+        by_content = {}
         if not self.entries:
             return
         with open(GFX_ASM, encoding="utf-8") as f:
@@ -520,10 +537,25 @@ class GFXProcessor:
                     if texture_block_id > 0xFF:
                         raise ValueError("too many GFX texture blocks (particle texture ids are 8-bit)")
                     self.sprites[key] = texture_block_id
+            # An identical GFX (same config, same sprites) defined earlier is reused: this
+            # name just gets its ids. Load-with-character GFX carry their owner in the sprite
+            # keys, so they only merge within one character (the textures load with it).
+            content = hashlib.sha1(repr((
+                sorted((k, repr(v)) for k, v in cfg.items()),
+                [self._key(scope, particle, folder) for particle in particles])).encode()).hexdigest()
+            first = by_content.get(content)
+            if first is not None and not os.environ.get("SMASHREMIX_NO_DEDUPE"):
+                self.alias[scope] = first
+                self.ids[scope] = self.ids[first]
+                self.gfx_number[scope] = self.gfx_number[first]
+                print(f"Dedupe: GFX {scope} = {first}")
+                continue
+            by_content[content] = scope
             burst = cfg.get("emit") is not None
             scripts = len(particles) + (1 if burst else 0)
             self.plan.append((scope, folder, gfx_count + 1, scripts, particles, burst))
             gfx_count += scripts
+            self.gfx_number[scope] = gfx_count
             self.ids[scope] = FIRST_GFX_ID + gfx_count
             if self.ids[scope] > 0x1FF:
                 raise ValueError("too many GFX (moveset GFX ids are 9-bit)")
@@ -827,6 +859,13 @@ class GFXProcessor:
                     f"    }}\n")
             gfx_asm.append(asm)
             logger.info(f"GFX {scope}: id 0x{self.ids[scope]:X}, {len(particles)} particles")
+
+        for scope, canonical in self.alias.items():
+            gfx_asm.append(
+                f"    scope {scope} {{                    // same as {canonical}\n"
+                f"        constant ID(0x{self.ids[scope]:X})\n"
+                f"        constant INSTRUCTION_ID(0x{FIRST_INSTRUCTION_ID + self.gfx_number[scope]:X})\n"
+                f"    }}\n")
 
         blocks_asm.append(self._dynamic_asm())
         text = self._hook_dynamic(text)

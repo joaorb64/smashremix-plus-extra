@@ -581,7 +581,17 @@ class StageProcessor:
             reverb = settings.get("reverb", 0)
             length = settings.get("length", -1)
 
+            from smashremix_extra.audio import sound_registry
+            sound_key, shared_id = sound_registry.lookup(
+                f"{output_path}/sounds/{name}.aifc", sample_rate, fgm_type,
+                reverb, length)
+            if shared_id is not None:
+                print(f"Dedupe: sound {stage_folder}/{name} reuses 0x{shared_id:04X}")
+                fgm_constants.append(
+                    f"    constant {name.upper()}(0x{shared_id:04X})")
+                continue
             self.LAST_SFX_ID += 1
+            sound_registry.remember(sound_key, self.LAST_SFX_ID)
             fgm_constants.append(
                 f"    constant {name.upper()}(0x{self.LAST_SFX_ID:04X})")
             self.sound_add_list.append(

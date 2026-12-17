@@ -14,6 +14,7 @@ from smashremix_extra.constants import (
 from smashremix_extra.audio.bank import load_bank
 from smashremix_extra.audio.midi_to_bin import convert as convert_midi, MidiConversionError
 from smashremix_extra.character import portrait_gen
+from smashremix_extra.audio import sound_registry
 from smashremix_extra.image_appender import append_image, append_image_group, appended_pair_pointer, get_image_data, ImageMode
 from smashremix_extra.character.gen_datascreen import (
     generate_name_image, generate_bio_image, generate_works_image,
@@ -939,9 +940,19 @@ class CharacterProcessor:
                     if sound_list.get(config.get("announcer_fgm")) == s.rsplit('.', 1)[0]:
                         reverb = 40
 
+                # An identical sound added earlier (another character / stage)
+                # is reused: this name just maps to its FGM id.
+                sound_key, shared_id = sound_registry.lookup(
+                    f"./{output_path}sounds/{s}", sample_rate, type, reverb,
+                    length, loop)
+                if shared_id is not None:
+                    print(f"Dedupe: sound {character_folder}/{s} reuses 0x{shared_id:04X}")
+                    character_sound_add_list[s.rsplit('.', 1)[0]] = f"{shared_id:04X}"
+                    continue
                 character_sound_add_list[s.rsplit('.', 1)[0]] = f"{
                     (self.LAST_SFX_ID + 1):04X}"
                 self.LAST_SFX_ID += 1
+                sound_registry.remember(sound_key, self.LAST_SFX_ID)
                 self.sound_add_list.append(
                     f"add_sound(../{output_path}sounds/{
                         s.rsplit('.', 1)[0]}, "
