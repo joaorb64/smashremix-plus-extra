@@ -243,7 +243,7 @@ class Rom:
         self.blob = self.find_blob()
         # the relocated action array table (Kirby's entry is patched, so match the ones before it)
         original = self.data[ACTION_TABLE:ACTION_TABLE + 8 * 4]
-        at = self.data.find(original, REMIX_ROM_BLOB)
+        at = self.data.find(original, 0x100000)
         if at < 0:
             raise SystemExit('action array table not found: is this a Smash Remix build?')
         self.action_table = at
@@ -290,7 +290,7 @@ class Rom:
             p = self.u32(STRUCT_TABLE + 4 * cid)
             if p < BLOB_RAM:
                 continue
-            needle, at = struct.pack('>I', p + 0x80), REMIX_ROM_BLOB
+            needle, at = struct.pack('>I', p + 0x80), 0x100000
             while True:
                 at = self.data.find(needle, at + 1)
                 if at < 0:
