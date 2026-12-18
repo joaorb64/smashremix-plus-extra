@@ -2,7 +2,7 @@ import hashlib
 import os
 import re
 from .constants import SMASHREMIX_PATH as smashremix_path
-from .hex_util import find_last_hex_id
+from .hex_util import find_last_hex_id, human_size
 from .logger import logger
 from dataclasses import dataclass
 
@@ -251,7 +251,7 @@ class FileManager:
         FileManager._resolve_asm_markers(remap)
         if remap:
             logger.info(f"Dedupe: {len(remap)} duplicate files stubbed, "
-                        f"~{saved} uncompressed bytes saved")
+                        f"~{human_size(saved)} (uncompressed) saved")
         return remap
 
     @staticmethod

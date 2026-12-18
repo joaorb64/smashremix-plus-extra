@@ -44,7 +44,28 @@ The build consists of two parts:
 
 ### Faster rebuilds
 
-The appender caches its expensive, deterministic steps (VPK0 compression, VADPCM sound encoding and stage preview renders) in a per-user cache, keyed by the input content. Rebuilds that only touch part of the content reuse those results and are much faster. Run with `SMASHREMIX_NO_CACHE=1` to disable it, or set `SMASHREMIX_CACHE_DIR` to move the cache (default: `~/.cache/smashremix-extra` on Linux, `%LOCALAPPDATA%\smashremix-extra` on Windows). On a cold cache, VPK0 compression runs in parallel; set `SMASHREMIX_JOBS` to limit the worker count.
+The appender caches its expensive, deterministic steps (VPK0, LZ4 and aPLib compression, VADPCM sound encoding and stage preview renders) in a per-user cache, keyed by the input content. Rebuilds that only touch part of the content reuse those results and are much faster. Run with `SMASHREMIX_NO_CACHE=1` to disable it, or set `SMASHREMIX_CACHE_DIR` to move the cache (default: `~/.cache/smashremix-extra` on Linux, `%LOCALAPPDATA%\smashremix-extra` on Windows). On a cold cache, VPK0 compression runs in parallel; set `SMASHREMIX_JOBS` to limit the worker count.
+
+### Smaller ROM (64 MiB)
+Options live in `build_options.yaml` (command line flags of the same name add to it). The default build is about 58 MB.
+
+| Option | Effect |
+|---|---|
+| `lz4`, `aplib` (on) | Compress files, ~77 MB to ~62 MB. aPLib needs a C compiler once (falls back to LZ4) |
+| 1P clear images | RGBA16 by default, see below |
+| `no_dk_rap` | Remove the DK Rap voice instrument, 1.2 MB |
+| `no_opening_movie` | Empty the unused intro movie files, 0.7 MB |
+
+1P clear images, Vanilla + Remix only (82 images, the extra characters' images shrink the same way):
+
+| Format | Per image | 82 images | Option |
+|---|---|---|---|
+| RGBA32 | 67 KB | 5.3 MB | `rgba16_clear_images: false` |
+| RGBA16 (default) | 26 KB | 2.1 MB | `rgba16_clear_images` |
+| RGBA16, half resolution | 9 KB | 0.8 MB | `half_clear_images` (softer) |
+| Blank | ~1 KB | ~0.1 MB | `no_clear_images` |
+
+The title screen logo is replaced with `.github/sr-extra.png` at build time (`smashremix_extra/title_logo.py`).
 
 ## Modding Resources
 

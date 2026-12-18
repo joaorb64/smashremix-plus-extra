@@ -26,6 +26,11 @@ from smashremix_extra.item.processor import ItemProcessor, EXTRA_ITEMS_ASM
 from smashremix_extra.audio.processor import AudioProcessor
 from smashremix_extra.gfx.processor import GFXProcessor
 from smashremix_extra.injector import ROMInjector, MODIFIED_FILES
+from smashremix_extra import options
+from smashremix_extra.hex_util import human_size
+from smashremix_extra.character.gen_victory_image import (
+    generate_blank_victory_image, remix_victory_image_ids, decode_clear_sprite,
+    _build_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
 
 
 class CharacterAppender:
@@ -248,6 +253,11 @@ class CharacterAppender:
             injector.modify(file_id, path, tbl_off, res_off,
                             compression_level=level)
 
+        self._convert_remix_clear_images(injector)
+        self._replace_title_logo(injector)
+        if options.NO_OPENING_MOVIE:
+            self._empty_opening_movie(injector)
+
         file_manager.FileManager.dedupe()
         for import_file in file_manager.FileManager.get_import_files():
             if import_file.stub:
@@ -261,9 +271,132 @@ class CharacterAppender:
                 compression_level=import_file.compression_level,
             )
 
+        if options.LZ4_MIN_BYTES:
+            self._compress_raw_files(injector)
+
         # Kirby's character file: pointers to the extra characters' hat files
 
         injector.save(on_progress=print)
+
+    def _convert_remix_clear_images(self, injector):
+        """Every 1P clear image (Remix's 80 + the splash pair) is stored as an RGBA16
+        sprite instead of RGBA32 (about a third of the size once compressed; the N64
+        framebuffer is 16-bit anyway). The Sprite header moves, so the game's offsets
+        are patched in _patch_victory_asm. --no_clear_images blanks the Remix ones."""
+        if options.RGBA32_CLEAR_IMAGES:
+            if options.HALF_CLEAR_IMAGES:
+                raise SystemExit("half_clear_images needs rgba16_clear_images")
+            if options.STRIP_CLEAR_IMAGES:
+                self._blank_remix_clear_images(injector)
+            return
+        os.makedirs("build", exist_ok=True)
+        half = options.HALF_CLEAR_IMAGES
+        ids = remix_victory_image_ids(
+            os.path.join(smashremix_path, "src/File.asm"))
+        blank_path = "build/blank_victory_image.bin"
+        tbl_offset = generate_blank_victory_image(blank_path, half)
+        for file_id in ids + list(SPLASH_FILE_IDS):
+            if options.STRIP_CLEAR_IMAGES and file_id in ids:
+                path = blank_path
+            else:
+                raw = bytes(injector.entries[file_id].extract("data"))
+                path = f"build/clear_image_{file_id:X}.bin"
+                data, tbl_offset = _build_sprite(decode_clear_sprite(raw), half)
+                with open(path, "wb") as f:
+                    f.write(data)
+            injector.modify(file_id, path, tbl_offset, 0x3FFFC,
+                            compression_level=2)
+        what = "blanked" if options.STRIP_CLEAR_IMAGES else "converted to RGBA16"
+        print(f"1P clear images: {what} {len(ids)} Remix + {len(SPLASH_FILE_IDS)} splash"
+              f"{' (half size)' if half else ''}")
+
+    def _replace_title_logo(self, injector):
+        """Title screen: Smash Remix logo -> Smash Remix +Extra (.github/sr-extra.png)."""
+        from smashremix_extra import title_logo
+        png = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".github", "sr-extra.png")
+        if not os.path.isfile(png):
+            return
+        os.makedirs("build", exist_ok=True)
+        raw = bytes(injector.entries[title_logo.FILE_ID].extract("data"))
+        path = "build/title_logo.bin"
+        with open(path, "wb") as f:
+            f.write(title_logo.build(raw, png))
+        injector.modify(title_logo.FILE_ID, path, title_logo.FILE_TBL_OFFSET, 0x3FFFC,
+                        compression_level=2)
+        print("Title screen logo: Smash Remix +Extra")
+
+    def _blank_remix_clear_images(self, injector):
+        """--no_clear_images with rgba16_clear_images off: blank sprites in the original layout."""
+        os.makedirs("build", exist_ok=True)
+        blank_path = "build/blank_victory_image.bin"
+        tbl_offset = generate_blank_victory_image(blank_path, rgba32=True)
+        ids = remix_victory_image_ids(os.path.join(smashremix_path, "src/File.asm"))
+        for file_id in ids:
+            injector.modify(file_id, blank_path, tbl_offset, 0x3FFFC, compression_level=2)
+        print(f"--no_clear_images: blanked {len(ids)} Remix 1P clear images")
+
+    def _patch_victory_asm(self):
+        if options.RGBA32_CLEAR_IMAGES:
+            return                          # the game's own offsets already match
+        """The clear image sprites keep their Sprite header at a new fixed offset:
+        use it for every character (vanilla ones read it from a table)."""
+        path = os.path.join("src", "SinglePlayer.asm")
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+        offset = clear_sprite_offset(options.HALF_CLEAR_IMAGES)
+        for n in ("1", "2"):
+            old = f"constant VICTORY_OFFSET_{n}(0x00020718)"
+            assert old in content, old
+            content = content.replace(old, f"constant VICTORY_OFFSET_{n}(0x{offset:08X})")
+        # vanilla characters: offsets come from a table (0x2104 / 0x210C)
+        for reg, off in (("t6", "0x2104"), ("t5", "0x210C")):
+            old = f"lw      {reg}, {off}({reg})              // original line"
+            assert old in content, old
+            content = content.replace(
+                old, f"li      {reg}, 0x{offset:08X}              // clear image sprite offset")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+
+    def _empty_opening_movie(self, injector):
+        """--no_opening_movie: Remix never enters the intro movie scenes
+        (Boot.asm sends the N64 logo to the 1P splash), so their files are
+        never loaded; keep the ids but make them 4 bytes."""
+        os.makedirs("build", exist_ok=True)
+        empty_path = "build/empty_file.bin"
+        with open(empty_path, "wb") as f:
+            f.write(b"\0\0\0\0")
+        for file_id in options.OPENING_MOVIE_FILE_IDS:
+            injector.modify(file_id, empty_path, 0x3FFFC, 0x3FFFC)
+        print(f"--no_opening_movie: emptied {len(options.OPENING_MOVIE_FILE_IDS)} opening movie files")
+
+    def _compress_raw_files(self, injector):
+        """--lz4 / --aplib: every file still stored raw gets LZ4 (or aPLib where that is
+        smaller); with --aplib the VPK0 files are re-encoded as aPLib too. Both decode in
+        place with almost no stack, so they also work for the fighter animations that load
+        mid-match."""
+        done = injector.lz4_raw(options.LZ4_MIN_BYTES, options.APLIB)
+        print(f"--lz4: {done} files of {options.LZ4_MIN_BYTES}+ bytes stored as LZ4/aPLib")
+        if options.APLIB:
+            print(f"--aplib: {getattr(injector, 'aplib_files', 0)} of them as aPLib")
+            files, saved = injector.aplib_vpk0(512)
+            print(f"--aplib: {files} VPK0 files re-encoded as aPLib, {human_size(saved)} saved")
+
+    def _patch_dk_rap(self):
+        """--no_dk_rap: drop the DK Rap voice instrument's samples (lyrics and
+        sfx). The instrument keeps its number, so the song's other instruments
+        are untouched; it just plays nothing (one sample on key 127, which the
+        song never uses)."""
+        path = os.path.join("src", "midi.asm")
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+        start = content.index("add_instrument_sample(herewego,")
+        end = content.index("add_instrument(DK_Rap,")
+        silent = ("add_instrument_sample(sine-1, 14000, 0x0, 7530, 0x7F, 0x7F, 0x0, 0x7F, "
+                  "127, 127, 84, 0x0, 0x3F, 0x7E, OS.TRUE, 0, 948, 0xFFFFFFFF, OS.TRUE)\n    ")
+        content = content[:start] + silent + content[end:]
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        print("--no_dk_rap: DK Rap voice instrument removed")
 
     def copy_remix_src(self):
         # Walk through all directories and files in the root folder
@@ -311,6 +444,9 @@ class CharacterAppender:
         self._patch_character_asm()
         self._patch_stage_asm()
         self._patch_toggle_asm()
+        self._patch_victory_asm()
+        if options.NO_DK_RAP:
+            self._patch_dk_rap()
         # Extra GFX (extra_gfx/, extra_characters/<Char>/gfx/) -> src/GFX.asm
         self.gfx_proc.patch_gfx_asm()
 
@@ -1827,6 +1963,8 @@ class CharacterAppender:
         # generated FILES/FGM scope included right before it.
         extra_import_includes = [f'include "{EXTRA_IMPORTS_ASM}"', f'include "{EXTRA_ITEMS_ASM}"']
         for ei, ei_folder in ExtraImportProcessor.list_imports().items():
+            if ei in ("LZ4", "APL") and not options.LZ4_MIN_BYTES:
+                continue   # compressed-file decoders: only with --lz4
             if ei in self.import_proc.generated:
                 extra_import_includes.append(
                     f'include "build/extra_imports/{ei}/generated.asm"')
@@ -1938,5 +2076,75 @@ if __name__ == "__main__":
         nargs="?",
         help="Build with only a single stage (and its variants) added, no characters. Intended for faster stage development."
     )
+    parser.add_argument(
+        "--no_clear_images",
+        action="store_true",
+        help="Smaller ROM: blank every 1P clear image (vanilla, Remix's and the extra characters'), "
+             "about 5.4 MB."
+    )
+    parser.add_argument(
+        "--rgba16_clear_images",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Store the 1P clear images as RGBA16 (default, 3 MB smaller, no visible difference); "
+             "--no-rgba16_clear_images keeps the original RGBA32."
+    )
+    parser.add_argument(
+        "--half_clear_images",
+        action="store_true",
+        help="Smaller ROM: store the 1P clear images at half width/height (drawn at 2x scale), "
+             "another ~1.5 MB on top of the RGBA16 conversion; slightly softer."
+    )
+    parser.add_argument(
+        "--no_dk_rap",
+        action="store_true",
+        help="Smaller ROM: remove the DK Rap voice instrument (1.2 MB); the rest of the song stays."
+    )
+    parser.add_argument(
+        "--no_opening_movie",
+        action="store_true",
+        help="Smaller ROM: empty the intro movie files (0.7 MB). Remix doesn't play the movie."
+    )
+    parser.add_argument(
+        "--lz4",
+        nargs="?",
+        const=1024,
+        default=0,
+        type=int,
+        metavar="BYTES",
+        help="Smaller ROM: store every file of at least BYTES (default 1024) that --compress did not take "
+             "as LZ4, animations included. Installs the LZ4 decoder (LZ4.asm) in the ROM."
+    )
+    parser.add_argument(
+        "--aplib",
+        action="store_true",
+        help="With --lz4: use aPLib instead where it is smaller (about 20%% smaller than LZ4, about 2.5x "
+             "the decode time). Compiles tools/apultra with the system C compiler on first use."
+    )
+    # appender/build_options.yaml sets the same options without typing flags; flags given
+    # on the command line add to it.
+    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_options.yaml")
+    if os.path.isfile(config_path):
+        with open(config_path, encoding="utf-8") as f:
+            raw_config = yaml.safe_load(f) or {}
+        # options are grouped in sections (compression, clear_images, ...)
+        config = {}
+        for key, value in raw_config.items():
+            if isinstance(value, dict):
+                config.update(value)
+            else:
+                config[key] = value
+        known = {a.dest for a in parser._actions}
+        unknown = sorted(set(config) - known)
+        if unknown:
+            raise SystemExit(f"{os.path.relpath(config_path)}: unknown option(s): {', '.join(unknown)}")
+        # `lz4: true` means the default size limit; false/null/0 means off
+        if config.get("lz4") is True:
+            config["lz4"] = 1024
+        parser.set_defaults(**{k: (v if v is not None else False) for k, v in config.items()})
+        print(f"Build options from {os.path.relpath(config_path)}: "
+              + ", ".join(f"{k}={v}" for k, v in config.items() if v))
     args = parser.parse_args()
+    options.set_flags(args.no_clear_images, args.no_dk_rap, args.no_opening_movie,
+                      args.lz4, args.aplib, args.half_clear_images, not args.rgba16_clear_images)
     main(args)

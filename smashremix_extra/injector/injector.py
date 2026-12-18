@@ -5,12 +5,45 @@ from typing import Callable, Optional
 from SSB import N64, NALE, NALEnum, ReplaceData, SSBtbl, FinishROM, fetch, process
 from smashremix_extra import cache
 from . import vpk0 as _vpk0
-from .vpk0 import compress as vpk0_compress
+from . import vpk0_opt as _vpk0_opt
+from . import lz4 as _lz4
+from . import aplib_codec as _apl
+from .vpk0 import compress as _vpk0_one_sample
 from .file_appender import pad_rom_file
 
-# Cached VPK0 output is only reusable while the encoder is unchanged.
-_VPK0_FINGERPRINT = cache.fingerprint(_vpk0.__file__)
+# Cached VPK0 output is only reusable while the encoders are unchanged.
+_VPK0_FINGERPRINT = cache.fingerprint(_vpk0.__file__, _vpk0_opt.__file__)
+
+
+def vpk0_compress(raw: bytes) -> bytes:
+    """Smallest of the optimal two-sample parse (what vanilla files use) and
+    the quick one-sample encoder; both are decoded by the game."""
+    best = _vpk0_one_sample(raw)
+    if raw:
+        two = _vpk0_opt.compress(raw, 2)
+        if len(two) < len(best):
+            best = two
+    return best
 _MAX_COMPRESS_WORKERS = 8
+_APL_FINGERPRINT = cache.fingerprint(_apl.__file__) + "b"
+_LZ4_FINGERPRINT = cache.fingerprint(_lz4.__file__)
+
+
+def _apl_pack(pair):
+    return len(pair[0]).to_bytes(4, "big") + pair[0] + pair[1]
+
+
+def _apl_unpack(data):
+    n = int.from_bytes(data[:4], "big")
+    return data[4:4 + n], data[4 + n:]
+
+
+def _apl_worker(payload):
+    """(forward blob, backward blob or b"" when the forward one already fits in place)"""
+    key, raw = payload
+    fwd = _apl.compress(raw)
+    bwd = b"" if (fwd and _apl.in_place_ok(fwd)) else _apl.compress(raw, True)
+    return key, (fwd, bwd)
 
 
 def _compress_worker(payload):
@@ -140,6 +173,117 @@ class ROMInjector:
             self._pending_compression.append((self.entries[-1], raw))
         self._added += 1
 
+    def lz4_raw(self, min_bytes: int, use_aplib: bool = False) -> int:
+        """LZ4 (or, with use_aplib, aPLib when that is smaller) for every file still
+        stored raw. Files are only replaced when smaller
+        and when LZ4.asm can decode them in place (see lz4.in_place_ok)."""
+        todo = []
+        for file_id, entry in enumerate(self.entries):
+            raw = bytes(entry.data)
+            if len(raw) < min_bytes or raw[:4] in (b"vpk0", b"lz4 ") or raw[:3] == b"apl":
+                continue
+            todo.append((file_id, entry, raw))
+        apl, keys = {}, {}
+        if use_aplib and _apl.available():
+            apl, keys = self._aplib_blobs([(file_id, raw) for file_id, _e, raw in todo])
+            self.aplib_files = 0
+        done = 0
+        for file_id, entry, raw in todo:
+            packed = self._lz4_packed(raw)
+            if use_aplib and apl:
+                for blob in apl.get(keys[file_id], ()):
+                    if (blob and len(blob) < len(raw) and (packed is None or len(blob) < len(packed))
+                            and _apl.in_place_ok(blob)):
+                        packed = blob
+                        self.aplib_files += 1
+                        break
+            if packed is not None:
+                entry.data = packed
+                done += 1
+        return done
+
+    @staticmethod
+    def _lz4_packed(raw):
+        """LZ4 of `raw` if smaller and decodable in place, else None (cached on disk)."""
+        key = cache.digest("lz4", _LZ4_FINGERPRINT, raw) if cache.enabled() else None
+        if key is not None:
+            hit = cache.get("lz4", key)
+            if hit is not None:
+                return hit or None
+        packed = _lz4.compress(raw)
+        if not (len(packed) < len(raw) and _lz4.in_place_ok(packed)):
+            packed = None
+        if key is not None:
+            cache.put("lz4", key, packed or b"")
+        return packed
+
+    def _aplib_blobs(self, items):
+        """items: [(file_id, raw)] -> (blobs by key, key by file_id); a blob entry is the
+        (forward, backward) pair from _apl_worker. Cached on disk, compressed in parallel."""
+        apl, keys = {}, {}
+        use_cache = cache.enabled()
+        misses = []
+        for file_id, raw in items:
+            key = cache.digest("aplib", _APL_FINGERPRINT, raw) if use_cache else "%d" % file_id
+            keys[file_id] = key
+            cached = cache.get("aplib", key) if use_cache else None
+            if cached is not None:
+                apl[key] = _apl_unpack(cached)
+            elif key not in apl and all(key != m[0] for m in misses):
+                misses.append((key, raw))
+        if misses:
+            try:
+                with ProcessPoolExecutor(max_workers=_compress_jobs(len(misses))) as pool:
+                    for key, out in pool.map(_apl_worker, misses, chunksize=4):
+                        apl[key] = out
+            except Exception:
+                for key, raw in misses:
+                    if key not in apl:
+                        apl[key] = _apl_worker((key, raw))[1]
+            if use_cache:
+                for key, _raw in misses:
+                    cache.put("aplib", key, _apl_pack(apl[key]))
+        return apl, keys
+
+    def aplib_vpk0(self, min_saving: int) -> tuple:
+        """Re-encode the files the game stores as VPK0 as aPLib when that saves at least
+        min_saving bytes and the file can be decoded in place. Returns (files, bytes saved)."""
+        from SSB import VPK
+        if not _apl.available():
+            return 0, 0
+        use_cache = cache.enabled()
+        files = saved = 0
+        todo = []
+        for i, e in enumerate(self.entries):
+            if bytes(e.data[:4]) != b"vpk0":
+                continue
+            # the result only depends on the stored VPK0 bytes: cached, so the (slow)
+            # VPK0 decode and the compression are skipped for files that did not change
+            key = cache.digest("aplib-vpk0", _APL_FINGERPRINT, min_saving, e.data) if use_cache else None
+            hit = cache.get("aplib-vpk0", key) if key is not None else None
+            if hit is None:
+                todo.append((i, e, key))
+            elif hit:
+                saved += len(e.data) - len(hit)
+                e.data = hit
+                files += 1
+        decoded = [(i, e, bytes(VPK.dec_file(e.data))) for i, e, _k in todo]
+        apl, keys = self._aplib_blobs([(i, raw) for i, _e, raw in decoded])
+        for (file_id, entry, raw), (_i, _e, key) in zip(decoded, todo):
+            best = None
+            for blob in apl.get(keys[file_id], ()):
+                if blob and (best is None or len(blob) < len(best)) and _apl.in_place_ok(blob):
+                    best = blob
+            if best is not None and len(entry.data) - len(best) < min_saving:
+                best = None
+            if key is not None:
+                cache.put("aplib-vpk0", key, best or b"")
+            if best is not None:
+                saved += len(entry.data) - len(best)
+                entry.data = best
+                files += 1
+        return files, saved
+
     def add_stub(self) -> None:
         """Append a placeholder for a deduplicated file (its id stays valid;
         every reference was rewritten to the canonical file)."""
@@ -217,9 +361,12 @@ class ROMInjector:
         for key, (_raw, entries) in groups.items():
             data = results[key]
             for entry in entries:
-                entry.data = data
+                if len(data) < len(entry.data):   # never grow a file
+                    entry.data = data
         for entry, raw in unkeyed:
-            entry.data = vpk0_compress(raw)
+            data = vpk0_compress(raw)
+            if len(data) < len(entry.data):
+                entry.data = data
 
         self._pending_compression.clear()
 

@@ -1,0 +1,22 @@
+# Build options (command line flags of the same name add to these).
+# Default: ROM of ~58 MB, fits 64 MiB with nothing removed.
+
+compression:
+  # ~77 MB -> ~62 MB. aplib needs a C compiler once (falls back to LZ4).
+  lz4: true
+  aplib: true
+
+# 1P clear images. Sizes are Vanilla + Remix only (82 images); extra characters shrink the same way.
+#   format      per image   82 images
+#   RGBA32      67 KB       5.3 MB
+#   RGBA16      26 KB       2.1 MB
+#   half res    9 KB        0.8 MB   (softer)
+#   blank       ~1 KB       ~0.1 MB
+clear_images:
+  rgba16_clear_images: true # false = original RGBA32
+  half_clear_images: false # RGBA16 at half width/height, drawn at 2x
+  no_clear_images: false # blank images
+
+other:
+  no_dk_rap: false # remove the DK Rap voice instrument (1.2 MB)
+  no_opening_movie: false # empty the unused intro movie files (0.7 MB)

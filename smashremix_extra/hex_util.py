@@ -44,3 +44,14 @@ def float_to_ieee754_hex(value):
     # Convert the binary representation to a hexadecimal string
     hex_rep = ''.join(f'{byte:02X}' for byte in binary_rep)
     return hex_rep
+
+
+def human_size(num_bytes: int) -> str:
+    """12345678 -> "11.8 MB"; below 1 KB the exact byte count."""
+    if num_bytes < 1024:
+        return f"{num_bytes} bytes"
+    size = float(num_bytes)
+    for unit in ("KB", "MB", "GB"):
+        size /= 1024
+        if size < 1024 or unit == "GB":
+            return f"{size:.1f} {unit}"

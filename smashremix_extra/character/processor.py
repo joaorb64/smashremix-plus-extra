@@ -34,6 +34,7 @@ from smashremix_extra.character.file_offsets import generate_character_file_offs
 from smashremix_extra.smashremix.kirbyshared import kirby_shared, KirbyJumpConfig
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
+from smashremix_extra import options
 from smashremix_extra import hex_util, asm_util
 
 
@@ -58,6 +59,13 @@ def sound_loop_asm(aifc_path):
         f"dw 0, 0x{loop_end:X}, 0xFFFFFFFF; fill 0x20 "
         f"// loop: {os.path.basename(aifc_path)}"
     )
+
+
+
+def get_data_screen_image(path, *args, **kwargs):
+    """get_image_data() for the Data screen images (bio, name, works, special
+    move names)."""
+    return get_image_data(path, *args, **kwargs)
 
 
 class CharacterProcessor:
@@ -1169,11 +1177,14 @@ class CharacterProcessor:
 
         # 1P clear image: generate top (1p_p1.bin) and bottom (1p_p2.bin)
         # victory image files from a single 300x220 1p_clear.png
-        if os.path.isfile(f"{output_path}/1p_clear.png"):
+        if os.path.isfile(f"{output_path}/1p_clear.png") \
+                and not options.STRIP_CLEAR_IMAGES:
             reloc_offset = generate_victory_images(
                 f"{output_path}/1p_clear.png",
                 f"{output_path}/1p_p1.bin",
-                f"{output_path}/1p_p2.bin"
+                f"{output_path}/1p_p2.bin",
+                half=options.HALF_CLEAR_IMAGES,
+                rgba32=options.RGBA32_CLEAR_IMAGES
             )
 
             victory_image_bottom = FileManager.add_file(
@@ -1441,7 +1452,8 @@ class CharacterProcessor:
 
         # Add 1P clear image to the Gallery, using the victory theme as its
         # BGM unless a list is given in singleplayer.gallery_bgm
-        if os.path.isfile(f"{output_path}/1p_clear.png"):
+        if os.path.isfile(f"{output_path}/1p_clear.png") \
+                and not options.STRIP_CLEAR_IMAGES:
             self.gallery_entries.append({
                 "character": character_folder.upper(),
                 "name": character_name.replace("\"", ""),
@@ -1591,7 +1603,7 @@ class CharacterProcessor:
             # Bios are stored as three stacked I4 strips (51 + 51 + 13 rows);
             # the biography table pointer + 0x30 must land past exactly three
             # segment nodes, so the source image must be 160x115.
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/bio.png", 160, 115
             )
             # 10F5.bin overflows past enough characters - write to
@@ -1621,7 +1633,7 @@ class CharacterProcessor:
             bio_texture = f"0x{bio_texture:08X}"
 
         if os.path.exists(f"{output_path}/datascreen/name.png"):
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/name.png"
             )
             name_texture = append_image(
@@ -1636,7 +1648,7 @@ class CharacterProcessor:
             name_texture = f"0x{name_texture:08X}"
 
         if os.path.exists(f"{output_path}/datascreen/works.png"):
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/works.png"
             )
             works_texture = append_image(
@@ -1651,7 +1663,7 @@ class CharacterProcessor:
             works_texture = f"0x{works_texture:08X}"
 
         if os.path.exists(f"{output_path}/datascreen/special_u.png"):
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/special_u.png"
             )
             usp_texture = append_image(
@@ -1666,7 +1678,7 @@ class CharacterProcessor:
             usp_texture = f"0x{usp_texture:08X}"
 
         if os.path.exists(f"{output_path}/datascreen/special_n.png"):
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/special_n.png"
             )
             nsp_texture = append_image(
@@ -1681,7 +1693,7 @@ class CharacterProcessor:
             nsp_texture = f"0x{nsp_texture:08X}"
 
         if os.path.exists(f"{output_path}/datascreen/special_d.png"):
-            pixels, w, h = get_image_data(
+            pixels, w, h = get_data_screen_image(
                 f"{output_path}/datascreen/special_d.png"
             )
             dsp_texture = append_image(
