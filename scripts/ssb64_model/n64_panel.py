@@ -851,6 +851,10 @@ def ares_warnings(m):
         if two and sum(p == 1 or (mm == 1 and b in (0, 2)) for p, _, mm, b in cyc) > 1:
             out.append('Both blender cycles blend with the framebuffer: more transparent on '
                        'hardware (1-cycle mode on a fighter: use a fighter preset)')
+        if not rm & 0x40 and _blends_memory(rm, two):
+            out.append('Blends with the framebuffer but Read Framebuffer (IM_RD) is off: on '
+                       'hardware nothing is read, so the memory color is black and transparent '
+                       'areas draw black (emulators hide it). Use a preset with Read Framebuffer')
         if any(mm == 1 and b == 2 for _p, _, mm, b in cyc):
             out.append('Additive blend: on hardware a channel past 255 wraps around instead of '
                        'saturating (red / yellow over bright backgrounds)')
@@ -938,7 +942,9 @@ def _build_blender(m, nt, node, cmds, rm, two, comb_c, comb_a, shade_a, out, hex
     compare = next((b & 3 for a, b in cmds if a == 0xE2001E01), 0)
     keep = mop('GREATER_THAN', comb_a, bla) if compare == 1 else None
     cur = (comb_c, zero)                              # IN of cycle 1: the combiner's color
-    mem = (zero_c, one)
+    # IM_RD off: the RDP doesn't read the framebuffer, so the blender's memory color is 0 (black)
+    # on hardware (ares / HLE emulators read it anyway): blending toward memory darkens instead
+    mem = (zero_c, one if rm & 0x40 else zero)
     for p, a, mm, b in _rm_cycles(rm, two):
         cols = {0: cur, 1: mem, 2: (rgb(blc), zero), 3: (rgb(fogc), zero)}
         # A: combiner alpha / fog alpha / shade alpha (as a fog factor: none here) / 0
@@ -1218,7 +1224,7 @@ def decode_cc(w0, w1):
 
 RENDER_MODES = {0xC4112078: 'opaque (the game\'s)', 0xC41049D8: 'translucent, alpha blended (the game\'s cloak)',
                 0xC4113078: 'cut-out (texture edge)', 0xC4113878: 'cut-out (texture edge, GE)',
-                0x00504130: 'translucent, no fog', 0x00503878: 'translucent glow, no fog',
+                0x005049D8: 'translucent, no fog', 0x00504130: 'translucent, no fog (no Read Framebuffer: black on hardware)', 0x00503878: 'translucent glow, no fog',
                 0x441049D8: 'translucent (blend with fog color)',
                 0x0C1849D8: 'translucent, no fog (2-cycle: fighters)', 0x0C192078: 'opaque, no fog (2-cycle: fighters)'}
 STATE_PRESETS = [
@@ -1253,7 +1259,7 @@ STATE_PRESETS = [
     ('RM_XLU', 'Render Mode: Translucent', 'Alpha blended (the cloaking device then can\'t fade it: drawn last)',
      [(0xE200001C, 0xC41049D8)]),
     ('RM_NOFOG', 'Render Mode: Translucent, No Fog', 'Alpha blended, ignores the game\'s fog / flash colors',
-     [(0xE200001C, 0x00504130)]),
+     [(0xE200001C, 0x005049D8)]),
     ('ALPHA_CMP', 'Alpha Compare', 'Pixels with alpha under the blend color alpha aren\'t drawn',
      [(0xF9000000, 0x00000008), (0xE2001E01, 0x00000001)]),
     ('RAW', 'Raw Command', 'Any display list command (two hex words)', []),
@@ -1519,7 +1525,7 @@ RENDER_MODE_OPTIONS = [
     ('XLU', 'Translucent', 'Alpha blended, with the game\'s fog / flash colors (the cloaking device can\'t fade it)',
      0xC41049D8),
     ('XLU_NOFOG', 'Translucent, No Fog', 'Alpha blended, ignores the game\'s fog / flash colors (effects; '
-     '1-cycle: on fighters use Translucent, No Fog (fighter))', 0x00504130),
+     '1-cycle: on fighters use Translucent, No Fog (fighter))', 0x005049D8),
     ('GLOW', 'Glow', 'Alpha blended, no fog, depth tested but not written (trails, glows; 1-cycle: on fighters '
      'use Translucent, No Fog (fighter))', 0x00503878),
     ('XLU_FOGCOLOR', 'Translucent over Fog Color', 'Alpha blended against the fog color (flashes)', 0x441049D8),

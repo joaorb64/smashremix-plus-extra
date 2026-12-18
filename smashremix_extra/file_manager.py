@@ -140,6 +140,13 @@ class FileManager:
             extend_reqlist=extend_reqlist,
             dedupe=dedupe
         )
+        try:
+            from smashremix_extra.reloc_check import check_texture_alignment
+            for w in check_texture_alignment(path, internal_file_table_offset, name):
+                print(f"WARNING: {w}")
+                logger.warning(w)
+        except Exception:
+            pass
         FileManager._import_files.append(import_file)
         logger.info(f"Added file: {import_file}")
         return import_file
