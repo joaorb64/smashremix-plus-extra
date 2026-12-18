@@ -1,10 +1,27 @@
 # Build options (command line flags of the same name add to these).
-# Default: ROM of ~58 MB, fits 64 MiB with nothing removed.
+# Default: ROM of ~61 MB, fits 64 MiB with nothing removed.
 
+# Compression. Each group below gets one codec:
+#   none   leave the files uncompressed
+#   lz4    fast to decode, saves ~35%
+#   aplib  slow to decode (about like the game's own VPK0), saves ~48%. Uses the prebuilt tools/apultra (Linux/Windows x86-64; elsewhere a C compiler once).
+#
+# Animations are loaded in the middle of a match each time a fighter changes action, and the
+# time spent decoding counts against that frame, so they use lz4. The other files are loaded
+# on screen changes, where a slower decoder is fine.
+# Everything uncompressed would be ~78 MB, over the 64 MiB limit. This setup is ~61 MB.
 compression:
-  # ~77 MB -> ~62 MB. aplib needs a C compiler once (falls back to LZ4).
-  lz4: true
-  aplib: true
+  # fighters of the original game
+  vanilla_animations: lz4
+  # fighters added by Smash Remix
+  remix_animations: lz4
+  # this repo's extra characters
+  extra_animations: lz4
+  # everything that is not a fighter animation (models, textures, ...). Files under 1 KB, or
+  # that do not get smaller, stay as they are. aplib also re-converts the game's VPK0 files
+  # (when it saves 512 B or more); lz4 re-converts all of them, which makes the ROM ~1.5 MB
+  # bigger and too big for 64 MiB.
+  other_files: aplib
 
 # 1P clear images. Sizes are Vanilla + Remix only (82 images); extra characters shrink the same way.
 #   format      per image   82 images

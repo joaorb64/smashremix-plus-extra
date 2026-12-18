@@ -28,25 +28,34 @@ NO_OPENING_MOVIE = False
 OPENING_MOVIE_FILE_IDS = list(range(53, 75)) + [90]
 
 
-# --lz4[=BYTES]: every still-uncompressed file of at least BYTES (default 1024)
-# gets LZ4 (LZ4.asm decodes it in game; fast enough
-# for animations). Files are decoded in place in their destination buffer, with
-# almost no stack: compressed files loaded from the small game object threads
-# (fighter animations) overflowed the stack when VPK0 or a buffered decoder was used.
-LZ4_MIN_BYTES = 0
-# --aplib: with --lz4, files aPLib packs smaller than LZ4 use aPLib (APL.asm decodes it;
-# about 20% smaller than LZ4, ~2.5x its decode time). Needs a C compiler once (tools/apultra).
-APLIB = False
+# Compression of the files that are stored raw (LZ4.asm / APL.asm decode them in place, with
+# almost no stack: files loaded from the small game object threads (fighter animations)
+# overflowed the stack when VPK0 or a buffered decoder was used).
+#   none  leave the file as it is
+#   lz4   fast decode (~9 cycles/byte), about 35% smaller
+#   aplib slower decode (~25 cycles/byte, like VPK0), about 48% smaller. Needs a C compiler once.
+# Fighter animations load mid-match whenever a fighter changes action, so their decode time
+# can cost a frame; the other files load on screen/stage changes.
+CODECS = ("none", "lz4", "aplib")
+ANIM_CODEC = {"vanilla": "none", "remix": "none", "extra": "none"}
+OTHER_CODEC = "none"
+LZ4_MIN_BYTES = 0          # smallest file that is compressed (1024 when any codec is on)
+APLIB = False              # some group uses aPLib
 
 
 def set_flags(strip_clear_images=False, no_dk_rap=False,
-              no_opening_movie=False, lz4=0, aplib=False,
-              half_clear_images=False, rgba32_clear_images=False) -> None:
+              no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
+              vanilla_animations="none", remix_animations="none", extra_animations="none",
+              other_files="none") -> None:
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
+    global ANIM_CODEC, OTHER_CODEC
     RGBA32_CLEAR_IMAGES = bool(rgba32_clear_images)
     HALF_CLEAR_IMAGES = bool(half_clear_images)
     STRIP_CLEAR_IMAGES = bool(strip_clear_images)
     NO_DK_RAP = bool(no_dk_rap)
     NO_OPENING_MOVIE = bool(no_opening_movie)
-    LZ4_MIN_BYTES = int(lz4 or 0)
-    APLIB = bool(aplib)
+    ANIM_CODEC = {"vanilla": vanilla_animations, "remix": remix_animations, "extra": extra_animations}
+    OTHER_CODEC = other_files
+    used = set(ANIM_CODEC.values()) | {OTHER_CODEC}
+    LZ4_MIN_BYTES = 1024 if used - {"none"} else 0
+    APLIB = "aplib" in used

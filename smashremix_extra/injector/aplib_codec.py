@@ -44,15 +44,34 @@ MAGIC_B = b"aplb"
 HEADER = 16
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _SRC = os.path.normpath(os.path.join(_HERE, "..", "..", "tools", "apultra"))
-_EXE = os.path.join(_SRC, "apultra.exe" if os.name == "nt" else "apultra")
+# tools/apultra/apultra (Linux x86-64, static) and apultra.exe (Windows x86-64) are shipped
+# prebuilt; on any other system (macOS, ARM) it is compiled once into apultra.local.
+_PREBUILT = os.path.join(_SRC, "apultra.exe" if os.name == "nt" else "apultra")
+_LOCAL = os.path.join(_SRC, "apultra.local" + (".exe" if os.name == "nt" else ""))
+_EXE = _PREBUILT
 _BUILD_FAILED = False
 
 
+def _runs(exe: str) -> bool:
+    """True when the executable exists and can run on this machine (no arguments: it prints
+    its usage and exits)."""
+    if not os.path.isfile(exe):
+        return False
+    try:
+        subprocess.run([exe], capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return True
+
+
 def _build() -> bool:
-    """Compile tools/apultra once. Returns False when no C compiler is around."""
-    global _BUILD_FAILED
-    if os.path.isfile(_EXE):
-        return True
+    """The prebuilt apultra, else compile tools/apultra once. Returns False when neither
+    works (no C compiler)."""
+    global _BUILD_FAILED, _EXE
+    for exe in (_PREBUILT, _LOCAL):
+        if _runs(exe):
+            _EXE = exe
+            return True
     if _BUILD_FAILED:
         return False
     cc = next((c for c in (os.environ.get("CC"), "cc", "gcc", "clang") if c and shutil.which(c)), None)
@@ -64,12 +83,13 @@ def _build() -> bool:
     lib = os.path.join(src, "libdivsufsort", "lib")
     files += [os.path.join(lib, f) for f in ("divsufsort.c", "divsufsort_utils.c", "sssort.c", "trsort.c")]
     cmd = [cc, "-O3", "-fomit-frame-pointer", "-I" + os.path.join(src, "libdivsufsort", "include"),
-           "-I" + src] + files + ["-o", _EXE]
+           "-I" + src] + files + ["-o", _LOCAL]
     try:
         subprocess.run(cmd, check=True, capture_output=True)
     except (subprocess.CalledProcessError, OSError):
         _BUILD_FAILED = True
         return False
+    _EXE = _LOCAL
     return os.path.isfile(_EXE)
 
 

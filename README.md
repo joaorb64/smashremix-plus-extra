@@ -51,7 +51,7 @@ Options live in `build_options.yaml` (command line flags of the same name add to
 
 | Option | Effect |
 |---|---|
-| `lz4`, `aplib` (on) | Compress files, ~77 MB to ~62 MB. aPLib needs a C compiler once (falls back to LZ4) |
+| `vanilla_animations`, `remix_animations`, `extra_animations`, `other_files` (`none`/`lz4`/`aplib`) | Compression per group, ~77 MB to ~61 MB. Animations load mid-match, so lz4 (fast decode) is the default for them; aplib is ~25% smaller but ~2.7x slower to decode. aPLib uses prebuilt apultra binaries (Linux and Windows x86-64; other systems compile tools/apultra once, falling back to LZ4 without a C compiler) |
 | 1P clear images | RGBA16 by default, see below |
 | `no_dk_rap` | Remove the DK Rap voice instrument, 1.2 MB |
 | `no_opening_movie` | Empty the unused intro movie files, 0.7 MB |

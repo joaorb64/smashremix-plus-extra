@@ -173,24 +173,28 @@ class ROMInjector:
             self._pending_compression.append((self.entries[-1], raw))
         self._added += 1
 
-    def lz4_raw(self, min_bytes: int, use_aplib: bool = False) -> int:
-        """LZ4 (or, with use_aplib, aPLib when that is smaller) for every file still
-        stored raw. Files are only replaced when smaller
-        and when LZ4.asm can decode them in place (see lz4.in_place_ok)."""
+    def lz4_raw(self, min_bytes: int, default_codec: str = "lz4") -> int:
+        """LZ4 / aPLib for every file still stored raw. An entry's `codec` attribute
+        (none | lz4 | aplib) overrides default_codec. aPLib falls back to LZ4 when it is not
+        smaller or cannot be decoded in place; files are only replaced when smaller and when
+        LZ4.asm can decode them in place (see lz4.in_place_ok)."""
         todo = []
         for file_id, entry in enumerate(self.entries):
             raw = bytes(entry.data)
-            if len(raw) < min_bytes or raw[:4] in (b"vpk0", b"lz4 ") or raw[:3] == b"apl":
+            codec = getattr(entry, "codec", default_codec)
+            if (codec == "none" or len(raw) < min_bytes
+                    or raw[:4] in (b"vpk0", b"lz4 ") or raw[:3] == b"apl"):
                 continue
-            todo.append((file_id, entry, raw))
+            todo.append((file_id, entry, raw, codec))
         apl, keys = {}, {}
-        if use_aplib and _apl.available():
-            apl, keys = self._aplib_blobs([(file_id, raw) for file_id, _e, raw in todo])
-            self.aplib_files = 0
+        self.aplib_files = 0
+        if _apl.available():
+            apl, keys = self._aplib_blobs([(file_id, raw) for file_id, _e, raw, c in todo
+                                           if c == "aplib"])
         done = 0
-        for file_id, entry, raw in todo:
+        for file_id, entry, raw, codec in todo:
             packed = self._lz4_packed(raw)
-            if use_aplib and apl:
+            if codec == "aplib" and apl:
                 for blob in apl.get(keys[file_id], ()):
                     if (blob and len(blob) < len(raw) and (packed is None or len(blob) < len(packed))
                             and _apl.in_place_ok(blob)):
@@ -283,6 +287,27 @@ class ROMInjector:
                 entry.data = best
                 files += 1
         return files, saved
+
+    def lz4_vpk0(self) -> tuple:
+        """Re-encode every VPK0 file as LZ4 (faster to decode, but bigger than VPK0) when it can
+        be decoded in place. Returns (files, bytes added)."""
+        from SSB import VPK
+        use_cache = cache.enabled()
+        files = added = 0
+        for e in self.entries:
+            if bytes(e.data[:4]) != b"vpk0":
+                continue
+            key = cache.digest("lz4-vpk0", _LZ4_FINGERPRINT, e.data) if use_cache else None
+            hit = cache.get("lz4-vpk0", key) if key is not None else None
+            if hit is None:
+                hit = self._lz4_packed(bytes(VPK.dec_file(e.data))) or b""
+                if key is not None:
+                    cache.put("lz4-vpk0", key, hit)
+            if hit:
+                added += len(hit) - len(e.data)
+                e.data = hit
+                files += 1
+        return files, added
 
     def add_stub(self) -> None:
         """Append a placeholder for a deduplicated file (its id stays valid;

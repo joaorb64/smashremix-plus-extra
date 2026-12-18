@@ -270,8 +270,12 @@ class CharacterAppender:
                 reqlist_path=import_file.reqlist_path,
                 compression_level=import_file.compression_level,
             )
+            # fighter animations load mid-match: their codec is chosen separately
+            if "animations" in os.path.normpath(import_file.path).split(os.sep):
+                injector.entries[-1].codec = options.ANIM_CODEC["extra"]
 
         if options.LZ4_MIN_BYTES:
+            self._tag_vanilla_animations(injector)
             self._compress_raw_files(injector)
 
         # Kirby's character file: pointers to the extra characters' hat files
@@ -369,17 +373,48 @@ class CharacterAppender:
             injector.modify(file_id, empty_path, 0x3FFFC, 0x3FFFC)
         print(f"--no_opening_movie: emptied {len(options.OPENING_MOVIE_FILE_IDS)} opening movie files")
 
+    def _tag_vanilla_animations(self, injector):
+        """The base ROM's fighter animation files (every fighter's motion table) get their
+        own codec: vanilla fighters (ids 0-11) and Remix's (12-26) separately. A file the
+        vanilla fighters use counts as vanilla."""
+        scripts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "ssb64_model")
+        original = os.path.join(smashremix_path, "roms/original.z64")
+        if not os.path.exists(original):
+            return
+        sys.path.insert(0, scripts)
+        try:
+            import motions
+            van = motions.Vanilla(original)
+            groups = {"vanilla": set(), "remix": set()}
+            for cid in range(27):
+                if not 0 < van.struct(cid) < len(van.rom):
+                    continue
+                groups["vanilla" if cid < 12 else "remix"].update(f for f, _c, _fl in van.params(cid))
+        finally:
+            sys.path.remove(scripts)
+        groups["remix"] -= groups["vanilla"]
+        for name, ids in groups.items():
+            n = 0
+            for file_id in ids:
+                if 0 < file_id < len(injector.entries):
+                    injector.entries[file_id].codec = options.ANIM_CODEC[name]
+                    n += 1
+            print(f"compression: {n} {name} fighter animation files -> {options.ANIM_CODEC[name]}")
+
     def _compress_raw_files(self, injector):
-        """--lz4 / --aplib: every file still stored raw gets LZ4 (or aPLib where that is
-        smaller); with --aplib the VPK0 files are re-encoded as aPLib too. Both decode in
-        place with almost no stack, so they also work for the fighter animations that load
-        mid-match."""
-        done = injector.lz4_raw(options.LZ4_MIN_BYTES, options.APLIB)
-        print(f"--lz4: {done} files of {options.LZ4_MIN_BYTES}+ bytes stored as LZ4/aPLib")
-        if options.APLIB:
-            print(f"--aplib: {getattr(injector, 'aplib_files', 0)} of them as aPLib")
+        """Compression (build_options.yaml `compression:`): the files stored raw get LZ4 or
+        aPLib per group (see options.py); with aPLib or LZ4 for the other files, the VPK0 files are
+        re-encoded too. Both decode in place with almost no stack, so they also work
+        for the fighter animations that load mid-match."""
+        done = injector.lz4_raw(options.LZ4_MIN_BYTES, options.OTHER_CODEC)
+        print(f"compression: {done} files of {options.LZ4_MIN_BYTES}+ bytes stored as LZ4/aPLib "
+              f"({getattr(injector, 'aplib_files', 0)} as aPLib)")
+        if options.OTHER_CODEC == "aplib":
             files, saved = injector.aplib_vpk0(512)
-            print(f"--aplib: {files} VPK0 files re-encoded as aPLib, {human_size(saved)} saved")
+            print(f"compression: {files} VPK0 files re-encoded as aPLib, {human_size(saved)} saved")
+        elif options.OTHER_CODEC == "lz4":
+            files, added = injector.lz4_vpk0()
+            print(f"compression: {files} VPK0 files re-encoded as LZ4, {human_size(added)} bigger")
 
     def _patch_dk_rap(self):
         """--no_dk_rap: drop the DK Rap voice instrument's samples (lyrics and
@@ -2105,22 +2140,17 @@ if __name__ == "__main__":
         action="store_true",
         help="Smaller ROM: empty the intro movie files (0.7 MB). Remix doesn't play the movie."
     )
-    parser.add_argument(
-        "--lz4",
-        nargs="?",
-        const=1024,
-        default=0,
-        type=int,
-        metavar="BYTES",
-        help="Smaller ROM: store every file of at least BYTES (default 1024) that --compress did not take "
-             "as LZ4, animations included. Installs the LZ4 decoder (LZ4.asm) in the ROM."
-    )
-    parser.add_argument(
-        "--aplib",
-        action="store_true",
-        help="With --lz4: use aPLib instead where it is smaller (about 20%% smaller than LZ4, about 2.5x "
-             "the decode time). Compiles tools/apultra with the system C compiler on first use."
-    )
+    codec_help = ("none | lz4 (fast decode, ~35%% smaller) | aplib (~25 cycles/byte like VPK0, ~48%% smaller; "
+                  "compiles tools/apultra with the system C compiler on first use)")
+    for name, what in (("vanilla_animations", "the original game's fighter animations"),
+                       ("remix_animations", "Smash Remix's added fighters' animations"),
+                       ("extra_animations", "this repo's extra characters' animations"),
+                       ("other_files", "the other files of 1 KB or more that get smaller (models, textures, effects...; "
+                                       "with aplib or lz4 the VPK0 files are re-encoded too)")):
+        parser.add_argument("--" + name, choices=options.CODECS, default="none", help=f"Compress {what}: {codec_help}")
+    # legacy shortcuts: every group the same codec
+    parser.add_argument("--lz4", action="store_true", help="Same as every compression group = lz4")
+    parser.add_argument("--aplib", action="store_true", help="Same as every compression group = aplib")
     # appender/build_options.yaml sets the same options without typing flags; flags given
     # on the command line add to it.
     config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_options.yaml")
@@ -2138,13 +2168,15 @@ if __name__ == "__main__":
         unknown = sorted(set(config) - known)
         if unknown:
             raise SystemExit(f"{os.path.relpath(config_path)}: unknown option(s): {', '.join(unknown)}")
-        # `lz4: true` means the default size limit; false/null/0 means off
-        if config.get("lz4") is True:
-            config["lz4"] = 1024
         parser.set_defaults(**{k: (v if v is not None else False) for k, v in config.items()})
         print(f"Build options from {os.path.relpath(config_path)}: "
               + ", ".join(f"{k}={v}" for k, v in config.items() if v))
     args = parser.parse_args()
+    if args.lz4 or args.aplib:
+        for group in ("vanilla_animations", "remix_animations", "extra_animations", "other_files"):
+            setattr(args, group, "aplib" if args.aplib else "lz4")
     options.set_flags(args.no_clear_images, args.no_dk_rap, args.no_opening_movie,
-                      args.lz4, args.aplib, args.half_clear_images, not args.rgba16_clear_images)
+                      args.half_clear_images, not args.rgba16_clear_images,
+                      args.vanilla_animations, args.remix_animations, args.extra_animations,
+                      args.other_files)
     main(args)

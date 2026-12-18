@@ -68,3 +68,4 @@ __pycache__
 # Python environment (uv)
 .venv/
 .tools/
+tools/apultra/apultra.local*
