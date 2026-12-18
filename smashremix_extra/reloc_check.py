@@ -7,7 +7,8 @@ before the image data in a hand-edited file is enough to break it.
 
 check_texture_alignment() walks the file's pointer chain (each 32-bit cell: next cell's word
 index << 16 | target word index, 0xFFFF ends it, head at `head`) and warns about
-  * cells that are the operand of a G_SETTIMG (0xFD) whose target isn't 8-byte aligned,
+  * cells that are the operand of a G_SETTIMG (0xFD) / G_VTX / G_MTX / G_MOVEMEM whose target
+    isn't 8-byte aligned,
   * arrays of 3+ adjacent pointers spaced >= 0x80 bytes apart (sprite bitmap tables) whose
     targets aren't 8-byte aligned.
 It stays silent for files that don't look like such a chain."""
@@ -32,6 +33,18 @@ def _walk(d, head):
             return None
 
 
+def _is_rsp_dma(d, c):
+    """True if the word at c is the first word of an F3DEX2 G_VTX / G_MTX / G_MOVEMEM."""
+    w = struct.unpack('>I', d[c:c + 4])[0]
+    op = w >> 24
+    if op == 0x01:  # G_VTX: n vertices (1..32) loaded to slot (end - n)
+        n, end = (w >> 12) & 0xFF, (w & 0xFFF) >> 1
+        return 1 <= n <= 32 and n <= end <= 32 and not w & 1
+    if op == 0xDA:  # G_MTX
+        return (w >> 16) & 0xFF == 0x38
+    return False
+
+
 def check_texture_alignment(path, head, name=None):
     """-> list of warning strings (also empty when the file isn't a pointer-chain file)."""
     try:
@@ -47,6 +60,13 @@ def check_texture_alignment(path, head, name=None):
         if o >= 4 and d[o - 4] == 0xFD and t % 8:
             out.append(f'{label}: G_SETTIMG at 0x{o - 4:X} points to 0x{t:X} (not 8-byte aligned: '
                        'the texture draws shifted on hardware)')
+        # RSP DMAs (vertices / matrices / light data) also round the address down to 8 bytes:
+        # vertices come out shifted => garbage coordinates => the RSP's clipper can loop forever
+        # (the whole video freezes on hardware and in ares).
+        if o >= 4 and t % 8 and _is_rsp_dma(d, o - 4):
+            op = {0x01: 'G_VTX', 0xDA: 'G_MTX'}[d[o - 4]]
+            out.append(f'{label}: {op} at 0x{o - 4:X} points to 0x{t:X} (not 8-byte aligned: '
+                       'the RSP reads shifted data - garbage geometry / video freeze)')
     by_off = dict(cells)
     for o, t in cells:
         run = [t]
