@@ -573,10 +573,28 @@ def write_cseq(parts: List[Part], division: int, tempos, loop,
     struct.pack_into(">I", header, 0x40, division)
     body = bytearray()
 
+    all_events = []
     for track_num, part in enumerate(parts):
         bend_rpn = any((s & 0xF0) == 0xE0 for _, s, _ in part.events) and not any(
             (s & 0xF0) == 0xB0 and a[0] in (100, 101) for _, s, a in part.events)
-        events = _track_events(part, tempos, loop, track_num == 0, bend_rpn)
+        all_events.append(_track_events(part, tempos, loop, track_num == 0, bend_rpn))
+
+    # A note's length is stored in the note event, so a sequence whose last
+    # event comes before the last note-off would stop with notes still sounding
+    # and the game loses audio. Songs that already run on past their last
+    # note (e.g. a trailing controller reset) are left exactly as they are;
+    # otherwise the end waits for the last note-off plus a beat of release.
+    wait_until = 0
+    if not loop:
+        seq_end = max((ev[-1][0] for ev in all_events if ev), default=0)
+        notes_end = max((n.tick + n.duration for p in parts for n in p.notes), default=0)
+        if seq_end < notes_end:
+            wait_until = notes_end + division
+            logger.info(f"Music:   sequence ended at tick {seq_end}, before the last "
+                        f"note-off ({notes_end}); waiting until tick {wait_until}")
+
+    for track_num, part in enumerate(parts):
+        events = all_events[track_num]
 
         writer = _Compressor(compress)
         last_tick = 0
@@ -604,7 +622,8 @@ def write_cseq(parts: List[Part], division: int, tempos, loop,
             else:
                 writer.write(delta + data)
                 running = data[0]
-        writer.write(_varlen(0) + b"\xFF\x2F")
+        end_delta = max(0, wait_until - last_tick)
+        writer.write(_varlen(end_delta) + b"\xFF\x2F")
 
         struct.pack_into(">I", header, track_num * 4, 0x44 + len(body))
         body += writer.out
