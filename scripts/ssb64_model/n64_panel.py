@@ -2000,7 +2000,7 @@ class N64_OT_material_replace(bpy.types.Operator):
     bl_options = {'UNDO'}
 
     def execute(self, context):
-        m = context.material or (context.object.active_material if context.object else None)
+        m = getattr(context, 'material', None) or (context.object.active_material if context.object else None)
         if m is None:
             return {'CANCELLED'}
         root = m.get('n64_replaces') or re.sub(r'(_c\d+)?(\.\d+)?$', '', m.name)
