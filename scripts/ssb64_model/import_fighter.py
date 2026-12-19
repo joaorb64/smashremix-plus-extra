@@ -69,7 +69,9 @@ def load_gltf(path, one_joint=False):
         if 'mesh' not in nd:
             continue
         if 'skin' not in nd:
-            raise SystemExit(f"{nd.get('name')}: not skinned to the armature")
+            raise SystemExit(f"{nd.get('name')}: not skinned to the armature (a mesh made or rebuilt in Blender needs the "
+                             "armature modifier and a vertex group per joint, e.g. joint_NN / L<n>_joint_NN: "
+                             "its vertices weighted 1.0 to the joint that moves them)")
         jn = gl['skins'][nd['skin']]['joints']
         bone = []
         for j in jn:
@@ -170,13 +172,15 @@ class Materials:
             self.root = os.path.dirname(os.path.abspath(mp))
             want = self.manifest.get('character_sha1')
             if want and want != hashlib.sha1(bytes(base_char)).hexdigest():
-                raise SystemExit("the character folder's character.bin changed since the .blend was exported "
-                                 "(an earlier import?) and the export has no usable copy of it: export again, "
-                                 "or pass --main / --char with the exported files (new materials and textures "
-                                 "are fine: this is about the base file the model is rebuilt from)")
+                raise SystemExit("the folder's character.bin / stage.bin changed since the .blend was exported "
+                                 "(an earlier import?) and the export has no usable copy of it (exports made "
+                                 "before stage_base/): export again, or pass --main / --char with the exported "
+                                 "files (new materials and textures are fine: this is about the base file the "
+                                 "model is rebuilt from)")
         else:
             print('  warning: no export manifest found: every material is rebuilt as a new CI4 material')
             self.manifest, self.root = {'materials': {}}, None
+        self.apply_replacements()
         self.costumes, self.base = costumes, base_char
         # textures exported upside down to edit (export_model.TEX_FLIP_V): PNGs and V flipped back
         self.flip_v = bool(self.manifest.get('tex_flip_v'))
@@ -185,6 +189,27 @@ class Materials:
         self.cloak_safe = True
         self.lights = getattr(self, 'lights', {})
         self.mat = {}
+
+    def apply_replacements(self):
+        """Materials made with Blender's N64 Model > Replace With New Material (n64_replaces = the exported material
+        they replace): built as new materials (their own size, palettes, images) but they take the replaced one's
+        MObj slot and place in the draw order, so its material animation and the MObj indices scripts use stay."""
+        mats = self.manifest.get('materials') or {}
+        ren = {}
+        for new, p in sorted(self.props.items()):
+            old = p.get('n64_replaces')
+            if old and old in mats and new not in mats and old not in ren and new in self.table:
+                ren[old] = new
+        if not ren:
+            return
+        for det in (self.manifest.get('mobj_order') or {}).values():
+            for j, lst in det.items():
+                det[j] = [ren.get(m, m) for m in lst]
+        for o in (self.manifest.get('objects') or {}).values():
+            o['draw_order'] = [ren.get(m, m) for m in o.get('draw_order') or []]
+            for r in o.get('draw_runs') or []:
+                r['material'] = ren.get(r['material'], r['material'])
+        print('  replaced materials take their slot: ' + ', '.join(f'{o} -> {n}' for o, n in ren.items()))
 
     def image(self, info, textured):
         if info is None:
@@ -310,7 +335,13 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             if only_joint is not None:
                 js = [only_joint]
             name = base_mat(mat)
-            tex = textures.get(name)
+            if mat is None and not textures.has(name):
+                raise SystemExit(f"{o['name']}: triangles with no material (an empty material slot, e.g. after "
+                                 "deleting a material): give them one in Blender")
+            try:
+                tex = textures.get(name)
+            except SystemExit as err:
+                raise SystemExit(f"{o['name']}: {err}") from None
             keys = []
             for v in tri:
                 j = only_joint if only_joint is not None else int(o['joint'][v])

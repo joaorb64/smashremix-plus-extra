@@ -882,6 +882,21 @@ class Exporter:
             open(os.path.join(d, 'main_reqlist.txt'), 'wb').write(open(req, 'rb').read())
             self.manifest['fighter_files']['reqlist'] = 'fighter/main_reqlist.txt'
 
+    def save_stage_files(self, stage_dir, kw):
+        """The stage's header.bin / stage.bin / header_reqlist.txt as exported, next to the export (stage_base/,
+        manifest stage_files): importing again after an earlier import (which rewrote the folder's files) rebuilds
+        from these, like a fighter's fighter/ copies, so one export can be edited and imported any number of times."""
+        d = os.path.join(self.out, 'stage_base')
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'header.bin'), 'wb').write(bytes(self.f.main))
+        open(os.path.join(d, 'stage.bin'), 'wb').write(bytes(self.f.char))
+        info = dict(header='stage_base/header.bin', stage='stage_base/stage.bin', stage_int_head=kw['stage_int_head'])
+        req = os.path.join(stage_dir, 'header_reqlist.txt')
+        if os.path.exists(req):
+            open(os.path.join(d, 'header_reqlist.txt'), 'wb').write(open(req, 'rb').read())
+            info['reqlist'] = 'stage_base/header_reqlist.txt'
+        self.manifest['stage_files'] = info
+
     def run(self):
         f = self.f
         if (getattr(f, 'object', None) or {}).get('kind') == 'stage':
@@ -1156,6 +1171,8 @@ def main(argv=None):
                                                                 {} if a.rom else cfg)
         except Exception as e:     # (a stage whose geometry isn't found: the model still exports)
             print(f'  note: no collision exported ({e})')
+        if not a.rom and char_dir:
+            ex.save_stage_files(char_dir, stage_files(cfg, char_dir))
         ex.run()
         m = ex.manifest
         tris = sum(o['triangles'] for o in m['objects'].values())

@@ -987,6 +987,19 @@ updated (extra `header_reqlist.txt` lines after the pointer lines, e.g. imported
 files, stay last) and config.yaml `offsets: stage` gets the new chain head. The
 collision tools (`stage_collision.py`) read the rebuilt file the same way.
 
+**Importing the same export again.** The export keeps copies of `header.bin`, `stage.bin` and
+`header_reqlist.txt` in `OUT_DIR/stage_base/` (manifest `stage_files`). When the stage folder's
+`stage.bin` isn't the one the .blend was exported from (an earlier import rewrote it), the import
+rebuilds from those copies and says so, like a fighter's `fighter/` copies: export once, then
+edit and import as many times as you like (exports made before `stage_base/` existed ask for a new export).
+
+**Editing existing materials.** An edited texture PNG that has another size than the exported one
+rebuilds the material at the new size (warning `size changed`, wrap masks follow it) instead of being
+stretched to the old size. A `N64 Palette <p>` / `N64 Frame <i>` node pointed at another file than the
+export's takes that file's palette / image for entry `p` / `i`. A material deleted in Blender leaves an empty
+MObj slot (material scripts address MObjs by index; trailing empty slots are dropped), and triangles left
+with no material stop the import with the object's name. Changed triangle counts need no manifest edits.
+
 ## What is read (through main.bin's fighter attributes, decomp fttypes.h FTAttributes)
 
 - common parts (hi/lo): DObjDesc skeleton, display lists, MObjSub materials and

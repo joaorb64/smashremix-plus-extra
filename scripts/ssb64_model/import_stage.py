@@ -14,6 +14,7 @@ collision groups and hazard code address its joints by index). header.bin's poin
 updated, and the stage chain head in config.yaml (offsets: stage).
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -183,6 +184,37 @@ def remove_layers(f, header, ext_head, req, removed):
     return gone
 
 
+def export_base(a, kw):
+    """The export's own copies of header.bin / stage.bin (stage_base/) when the stage folder's stage.bin isn't the
+    one the .blend was exported from (an earlier import rewrote it): the import rebuilds the layers from the .blend
+    and keeps the rest (collision, animations...) from the files the export read. -> (load_stage args, the
+    header_reqlist.txt copy's lines or None), or None (the folder's files match, or the export saved none)."""
+    mp = a.manifest
+    if not mp:
+        try:
+            tab = json.load(open(os.path.join(a.work_dir, 'costumes.json')))
+        except (OSError, ValueError):
+            return None
+        root = tab.get('export_dir') if 'materials' in tab else None
+        mp = os.path.join(root, 'manifest.json') if root else None
+    if not mp or not os.path.exists(mp):
+        return None
+    man = json.load(open(mp))
+    want = man.get('character_sha1')
+    sf = man.get('stage_files') or {}
+    if not want or not sf or not os.path.exists(kw['stage_path']) or \
+            hashlib.sha1(open(kw['stage_path'], 'rb').read()).hexdigest() == want:
+        return None
+    root = os.path.dirname(os.path.abspath(mp))
+    hp, sp = os.path.join(root, sf['header']), os.path.join(root, sf['stage'])
+    if not (os.path.exists(hp) and os.path.exists(sp)) or hashlib.sha1(open(sp, 'rb').read()).hexdigest() != want:
+        return None
+    rp = os.path.join(root, sf['reqlist']) if sf.get('reqlist') else None
+    print(f"  base: the stage folder's stage.bin changed since the export (an earlier import?): rebuilding from "
+          f"the export's copies ({os.path.join(root, 'stage_base')})")
+    return dict(kw, header_path=hp, stage_path=sp, stage_int_head=sf['stage_int_head']), rp
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('stage_dir')
@@ -193,13 +225,17 @@ def main(argv=None):
 
     cfg_path = os.path.join(a.stage_dir, 'config.yaml')
     kw = EX.stage_files(EX.read_config(a.stage_dir), a.stage_dir)
+    base_req = None
+    saved = export_base(a, kw)
+    if saved:
+        kw, base_req = saved
     f = MF.load_stage(**kw)
     header = bytearray(f.main)
     ext_head = kw['header_ext_head']
     ext = MF.chain(bytes(header), ext_head)
     ext_fields = list(ext)
 
-    reqlist_path = os.path.join(a.stage_dir, 'header_reqlist.txt')
+    reqlist_path = base_req or os.path.join(a.stage_dir, 'header_reqlist.txt')
     req_raw = open(reqlist_path, 'rb').read()
     newline = '\r\n' if b'\r\n' in req_raw else '\n'
     req = req_raw.decode('utf-8').splitlines()
@@ -299,7 +335,7 @@ def main(argv=None):
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'stage.bin'), 'wb').write(new)
     open(os.path.join(out, 'header.bin'), 'wb').write(header)
-    if added or lines_gone:
+    if added or lines_gone or base_req:
         open(os.path.join(out, 'header_reqlist.txt'), 'w', encoding='utf-8', newline='').write(
             newline.join(req) + (newline if req_raw.endswith(b'\n') else ''))
     if a.out is None:

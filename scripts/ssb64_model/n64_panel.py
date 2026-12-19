@@ -1811,6 +1811,7 @@ class N64_PT_material(bpy.types.Panel):
         m = context.material
         if m is None:
             return
+        lay.operator('n64.material_replace', icon='DUPLICATE')
         base_name_ = re.sub(r'_c\d+$', '', m.name)
         if base_name_ in _TEX_STATS:
             draw_texture_stats(lay, base_name_)
@@ -1986,6 +1987,36 @@ class N64_OT_anim_add(bpy.types.Operator):
                 if tex is not None and tex.image is not None:        # its texture is entry 0
                     frame_node(m, kind, 0).image = tex.image
         update_view(m)
+        return {'FINISHED'}
+
+
+class N64_OT_material_replace(bpy.types.Operator):
+    bl_idname = 'n64.material_replace'
+    bl_label = 'Replace With New Material'
+    bl_description = ('A copy of this material on every object that uses it, built as a new material by the import '
+                      '(its own texture size, palettes and images) while it keeps the original\'s MObj slot and '
+                      'animation. Use it to redo a material (another texture size, another palette list) instead of '
+                      'editing the exported one')
+    bl_options = {'UNDO'}
+
+    def execute(self, context):
+        m = context.material or (context.object.active_material if context.object else None)
+        if m is None:
+            return {'CANCELLED'}
+        root = m.get('n64_replaces') or re.sub(r'(_c\d+)?(\.\d+)?$', '', m.name)
+        k = 1
+        while f'{root}_r{k}' in bpy.data.materials:
+            k += 1
+        new = m.copy()
+        new.name = f'{root}_r{k}'
+        new['n64_replaces'] = root
+        if new.animation_data and new.animation_data.action:       # (its own keys: the original's stay)
+            new.animation_data.action = new.animation_data.action.copy()
+        for ob in bpy.data.objects:
+            for slot in getattr(ob, 'material_slots', []):
+                if slot.material == m:
+                    slot.material = new
+        self.report({'INFO'}, f'{m.name} -> {new.name} (takes the place of {root})')
         return {'FINISHED'}
 
 
@@ -8198,7 +8229,7 @@ class N64_PT_stage_joint(bpy.types.Panel):
 
 
 CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_piece_add, N64_OT_skel_piece_remove,
-           N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT_textures_reload, N64_OT_joint_set_parent, N64_OT_copy_text, N64_OT_joint_add, N64_OT_joint_put_meshes, N64_OT_joint_remove, N64_OT_vs_view, N64_OT_joint_anim_set, N64_OT_joint_anim_remove, N64_PT_joint, N64_OT_anim_add, N64_OT_anim_remove, N64_OT_anim_settings, N64_OT_frame_add, N64_OT_frame_remove,
+           N64_OT_detail_show, N64_OT_costume_add, N64_OT_costume_remove, N64_OT_textures_reload, N64_OT_joint_set_parent, N64_OT_copy_text, N64_OT_joint_add, N64_OT_joint_put_meshes, N64_OT_joint_remove, N64_OT_vs_view, N64_OT_joint_anim_set, N64_OT_joint_anim_remove, N64_PT_joint, N64_OT_anim_add, N64_OT_material_replace, N64_OT_anim_remove, N64_OT_anim_settings, N64_OT_frame_add, N64_OT_frame_remove,
            N64_OT_texture_add, N64_OT_texture_remove, N64_OT_state_add, N64_OT_state_edit, N64_OT_state_remove, N64_PT_material, N64_PT_scene, N64_PT_gamedata,
            N64_OT_hurtbox_add, N64_OT_hurtbox_remove, N64_OT_hurtbox_select, N64_PT_bone_hurtboxes,
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,

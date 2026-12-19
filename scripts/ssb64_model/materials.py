@@ -249,12 +249,21 @@ class Material:
         self.fmt, self.siz = FORMATS[fmt_name]
         self.format = fmt_name
         self.ci = self.fmt == 2
+        resized = False
         if e.get('size'):
             self.w, self.h = e['size']
+            im0 = costume_imgs[0] if costume_imgs else None
+            if im0 is not None and im0.shape[:2] != (self.h, self.w) and len(self.frames) <= 1:
+                # its image was redrawn at another size (the N64 Image's size): the material is rebuilt at that
+                # size from its image(s), not stretched to the old one
+                self.warnings.append(f'size changed {self.w}x{self.h} -> {im0.shape[1]}x{im0.shape[0]}: '
+                                     'rebuilt from the costume images')
+                self.h, self.w = im0.shape[:2]
+                resized = self.new = True
         else:
             self.h, self.w = costume_imgs[0].shape[:2]
         w, h = self.w, self.h
-        self.tile_w, self.tile_h = e.get('tile_size', (w, h))
+        self.tile_w, self.tile_h = (w, h) if resized else e.get('tile_size', (w, h))
         if (w & (w - 1) or h & (h - 1)) and (w * BPP[self.siz] // 8) % 8:
             raise SystemExit(f'{name}: {w}x{h} {fmt_name}: sizes that aren\'t powers of two need rows of a multiple '
                              'of 8 bytes')
@@ -263,6 +272,8 @@ class Material:
         if nbytes > (2048 if self.ci else 4096):
             raise SystemExit(f'{name}: {w}x{h} {fmt_name} does not fit the texture memory')
         wrap = e.get('wrap') or {}
+        if resized:                                    # (the old size's masks / clamp extent no longer fit)
+            wrap = {k: v for k, v in wrap.items() if k in ('s', 't')}
         self.wrap_dict = wrap                          # as exported (costume PNGs: MF.clamp_fill)
         self.masks = (wrap['mask_s'], wrap['mask_t']) if 'mask_s' in wrap and 'mask_t' in wrap else None
         self.wrap_s = props.get('n64_wrap_s') or wrap.get('s', 'clamp')
@@ -367,9 +378,13 @@ class Material:
                     ti_ = int(m_.group(2))
                 self.costume_map[c] = [ti_, pi_]
 
-        # palette PNGs (drawn with the reference image)
+        # palette PNGs (drawn with the reference image); a 'N64 Palette <p>' node pointed at another file than the
+        # export's takes that file's colors (the way palettes past the list's end are added)
         for p, rel in enumerate((e.get('palettes') or [])[:len(pals)]):
             im = png(rel) if rel not in shown else None
+            if self._other_file(props.get('n64_palettes'), p, rel, root) and p < len(self.pal_frames) \
+                    and len(self.pal_frames) == len(props.get('n64_palettes') or []):
+                im = resize(self.pal_frames[p], w, h)
             if im is not None:
                 pals[p] = self._palette_from(im, imgs[ref_i], pals[p], f'palette {p}')
         # image PNGs (drawn with the reference palette)
@@ -377,6 +392,9 @@ class Material:
         self.pal_used = {int(k) for x in imgs if x is not None and self.ci for k in np.unique(x)}
         for i, rel in enumerate((e.get('images') or [])[:len(imgs)]):
             im = png(rel) if imgs[i] is not None and rel not in shown else None
+            if imgs[i] is not None and self._other_file(props.get('n64_frames'), i, rel, root) and \
+                    i < len(self.frames) and len(self.frames) == len(props.get('n64_frames') or []):
+                im = resize(self.frames[i], w, h)
             if im is not None:
                 imgs[i] = self._image_from(im, imgs[i], pals[ref_p] if self.ci else None, f'image {i}')
         # costume images from Blender: override the entries each costume uses
@@ -557,6 +575,13 @@ class Material:
             if props.get(key):
                 rgb = int(str(props[key]).lstrip('#'), 16) & 0xFFFFFF
                 self.state = [s for s in self.state if s[0] not in words] + [(w, (rgb << 8) | 0xFF) for w in words]
+
+    @staticmethod
+    def _other_file(paths, i, rel, root):
+        """Does Blender's i-th list node (paths: n64_palettes / n64_frames) show another file than the export's rel?"""
+        if not paths or i >= len(paths) or not paths[i] or not rel or not root:
+            return False
+        return os.path.normcase(os.path.abspath(paths[i])) != os.path.normcase(os.path.abspath(os.path.join(root, rel)))
 
     def _init_untextured(self, e, props, costume_imgs, costumes):
         """No texture: an MObj supplies its colors (prim / env / lights), per costume through

@@ -286,6 +286,14 @@ class ModelWriter:
         order = {int(j): v for j, v in (textures.manifest.get('mobj_order') or {}).get(detail, {}).items()}
         if d.get('joint_orig') is not None:          # (import_stage.apply_joint_map: joints renumbered)
             order = {j.index: order[j.orig] for j in joints if j.orig is not None and j.orig in order}
+        # materials the .blend no longer has (deleted / renamed in Blender): their MObj slot stays (scripts address
+        # MObjs by index) but empty; empty slots at the end go
+        in_blend = getattr(textures, 'table', None) or {}
+        if in_blend:
+            order = {j: [m if m is None or m in in_blend else None for m in lst] for j, lst in order.items()}
+            for lst in order.values():
+                while lst and lst[-1] is None:
+                    lst.pop()
         # one display list per DObjDLLink list (materials drawn from list 1 = translucent... keep it)
         man_mats = textures.manifest.get('materials') or {}
         link_of = lambda m: int((man_mats.get(IF.base_mat(m)) or {}).get('dl_link', 0))  # noqa: E731

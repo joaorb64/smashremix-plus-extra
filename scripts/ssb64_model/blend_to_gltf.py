@@ -190,7 +190,8 @@ for m in bpy.data.materials:
         continue
     p = {k: (m[k] if isinstance(m[k], str) else str(m[k])) for k in ('n64_format', 'n64_wrap_s', 'n64_wrap_t',
                                                                       'n64_cull', 'n64_lighting', 'n64_light_color',
-                                                                      'n64_shadow_color', 'n64_state', 'n64_filter')
+                                                                      'n64_shadow_color', 'n64_state', 'n64_filter',
+                                                                      'n64_replaces')
          if k in m.keys()}
     # culling: Blender's Backface Culling checkbox (on: back faces culled, off: double-sided);
     # n64_cull only for what it can't say (front / both)
@@ -680,6 +681,33 @@ for coll_name in EXPORTED_COLLECTIONS:
         if len(obs) > 1:
             print(f"  note: {coll_name}: {', '.join(sorted(obs))} are all {n!r} for the import: drawn together")
 
+def auto_skin_stage_meshes(objects, rig, layer):
+    """A stage mesh named like the export's (L<layer>_j<NN>) that was rebuilt or made in Blender without its skin (no
+    armature modifier / no vertex group: a script that cleared its geometry, a mesh joined in) is skinned to joint NN
+    of its layer: the armature modifier and the L<layer>_joint_NN group with every vertex at weight 1."""
+    if rig is None:
+        return
+    for ob in objects:
+        m = re.match(rf'L{layer}_j(\d+)', ob.name) if ob.type == 'MESH' else None
+        if not m:
+            continue
+        mod = next((md for md in ob.modifiers if md.type == 'ARMATURE' and md.object), None)
+        loose = [v.index for v in ob.data.vertices if not any(g.weight > 0 for g in v.groups)]
+        if mod is not None and not loose:
+            continue
+        group = f'L{layer}_joint_{int(m.group(1)):02d}'
+        if group not in rig.data.bones:
+            print(f'  note: {ob.name}: no bone {group} to skin it to')
+            continue
+        todo = loose if mod is not None else list(range(len(ob.data.vertices)))
+        if mod is None:
+            mod = ob.modifiers.new('Armature', 'ARMATURE')
+            mod.object = rig
+        vg = ob.vertex_groups.get(group) or ob.vertex_groups.new(name=group)
+        vg.add(todo, 1.0, 'REPLACE')
+        print(f'  note: {ob.name}: {len(todo)} vertices skinned to {group} (it had no skin: a rebuilt mesh)')
+
+
 arm = next((o for o in bpy.data.objects if o.type == 'ARMATURE' and not o.get('n64_reference')), None)
 LAYERS = []
 for c in bpy.data.collections:             # stages: one glTF per type/layer, containing its rooms
@@ -706,6 +734,7 @@ for coll_name, out in (('Costume 0', 'body.gltf'), ('Low detail', 'lo.gltf'), ('
         if stage_layer:
             collection_objects.append(arm)
     if stage_layer:
+        auto_skin_stage_meshes(collection_objects, arm, re.match(r'Layer (\d+)', coll_name).group(1))
         for ob in bpy.context.selected_objects:
             ob.select_set(False)
         for ob in collection_objects:
