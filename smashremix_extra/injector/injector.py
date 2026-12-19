@@ -24,7 +24,7 @@ def vpk0_compress(raw: bytes) -> bytes:
         if len(two) < len(best):
             best = two
     return best
-_MAX_COMPRESS_WORKERS = 8
+_MAX_COMPRESS_WORKERS = 32
 _APL_FINGERPRINT = cache.fingerprint(_apl.__file__) + "b"
 _LZ4_FINGERPRINT = cache.fingerprint(_lz4.__file__)
 
@@ -44,6 +44,42 @@ def _apl_worker(payload):
     fwd = _apl.compress(raw)
     bwd = b"" if (fwd and _apl.in_place_ok(fwd)) else _apl.compress(raw, True)
     return key, (fwd, bwd)
+
+
+def _lz4_worker(payload):
+    """(key, LZ4 of raw if smaller and decodable in place, else b"")"""
+    key, raw = payload
+    packed = _lz4.compress(raw)
+    if not (len(packed) < len(raw) and _lz4.in_place_ok(packed)):
+        packed = b""
+    return key, packed
+
+
+def _vpk0_dec_pair(payload):
+    from SSB import VPK
+    key, data = payload
+    return key, bytes(VPK.dec_file(data))
+
+
+def _pool_map(func, items, chunksize=1):
+    """Run func over items in a process pool (largest payloads first, for load balance);
+    returns {key: result} for (key, payload) items whose func returns (key, result). Falls
+    back to running serially when the pool cannot be used."""
+    items = sorted(items, key=lambda it: -len(it[1]))
+    out = {}
+    if len(items) > 1 and _compress_jobs(len(items)) > 1:
+        try:
+            with ProcessPoolExecutor(max_workers=_compress_jobs(len(items))) as pool:
+                for key, res in pool.map(func, items, chunksize=chunksize):
+                    out[key] = res
+            return out
+        except Exception:
+            pass
+    for it in items:
+        if it[0] not in out:
+            key, res = func(it)
+            out[key] = res
+    return out
 
 
 def _compress_worker(payload):
@@ -192,8 +228,8 @@ class ROMInjector:
             apl, keys = self._aplib_blobs([(file_id, raw) for file_id, _e, raw, c in todo
                                            if c == "aplib"])
         done = 0
-        for file_id, entry, raw, codec in todo:
-            packed = self._lz4_packed(raw)
+        lz4_blobs = self._lz4_blobs([raw for _f, _e, raw, _c in todo])
+        for (file_id, entry, raw, codec), packed in zip(todo, lz4_blobs):
             if codec == "aplib" and apl:
                 for blob in apl.get(keys[file_id], ()):
                     if (blob and len(blob) < len(raw) and (packed is None or len(blob) < len(packed))
@@ -205,6 +241,26 @@ class ROMInjector:
                 entry.data = packed
                 done += 1
         return done
+
+    @staticmethod
+    def _lz4_blobs(raws):
+        """_lz4_packed for many files: [raw] -> [packed or None], cached on disk, the misses
+        compressed in parallel."""
+        use_cache = cache.enabled()
+        keys = [cache.digest("lz4", _LZ4_FINGERPRINT, raw) if use_cache else str(i)
+                for i, raw in enumerate(raws)]
+        packed, misses = {}, {}
+        for key, raw in zip(keys, raws):
+            hit = cache.get("lz4", key) if use_cache else None
+            if hit is not None:
+                packed[key] = hit
+            elif key not in misses:
+                misses[key] = raw
+        for key, blob in _pool_map(_lz4_worker, list(misses.items()), 8).items():
+            packed[key] = blob
+            if use_cache:
+                cache.put("lz4", key, blob)
+        return [packed[key] or None for key in keys]
 
     @staticmethod
     def _lz4_packed(raw):
@@ -236,14 +292,7 @@ class ROMInjector:
             elif key not in apl and all(key != m[0] for m in misses):
                 misses.append((key, raw))
         if misses:
-            try:
-                with ProcessPoolExecutor(max_workers=_compress_jobs(len(misses))) as pool:
-                    for key, out in pool.map(_apl_worker, misses, chunksize=4):
-                        apl[key] = out
-            except Exception:
-                for key, raw in misses:
-                    if key not in apl:
-                        apl[key] = _apl_worker((key, raw))[1]
+            apl.update(_pool_map(_apl_worker, misses, 2))
             if use_cache:
                 for key, _raw in misses:
                     cache.put("aplib", key, _apl_pack(apl[key]))
@@ -252,7 +301,6 @@ class ROMInjector:
     def aplib_vpk0(self, min_saving: int) -> tuple:
         """Re-encode the files the game stores as VPK0 as aPLib when that saves at least
         min_saving bytes and the file can be decoded in place. Returns (files, bytes saved)."""
-        from SSB import VPK
         if not _apl.available():
             return 0, 0
         use_cache = cache.enabled()
@@ -271,7 +319,8 @@ class ROMInjector:
                 saved += len(e.data) - len(hit)
                 e.data = hit
                 files += 1
-        decoded = [(i, e, bytes(VPK.dec_file(e.data))) for i, e, _k in todo]
+        raws = _pool_map(_vpk0_dec_pair, [(i, bytes(e.data)) for i, e, _k in todo], 8)
+        decoded = [(i, e, raws[i]) for i, e, _k in todo]
         apl, keys = self._aplib_blobs([(i, raw) for i, _e, raw in decoded])
         for (file_id, entry, raw), (_i, _e, key) in zip(decoded, todo):
             best = None
@@ -291,18 +340,27 @@ class ROMInjector:
     def lz4_vpk0(self) -> tuple:
         """Re-encode every VPK0 file as LZ4 (faster to decode, but bigger than VPK0) when it can
         be decoded in place. Returns (files, bytes added)."""
-        from SSB import VPK
         use_cache = cache.enabled()
         files = added = 0
-        for e in self.entries:
+        todo = []
+        hits = {}
+        for i, e in enumerate(self.entries):
             if bytes(e.data[:4]) != b"vpk0":
                 continue
             key = cache.digest("lz4-vpk0", _LZ4_FINGERPRINT, e.data) if use_cache else None
             hit = cache.get("lz4-vpk0", key) if key is not None else None
             if hit is None:
-                hit = self._lz4_packed(bytes(VPK.dec_file(e.data))) or b""
-                if key is not None:
-                    cache.put("lz4-vpk0", key, hit)
+                todo.append((i, key))
+            else:
+                hits[i] = hit
+        raws = _pool_map(_vpk0_dec_pair, [(i, bytes(self.entries[i].data)) for i, _k in todo], 8)
+        blobs = self._lz4_blobs([raws[i] for i, _k in todo])
+        for (i, key), blob in zip(todo, blobs):
+            hits[i] = blob or b""
+            if key is not None:
+                cache.put("lz4-vpk0", key, hits[i])
+        for i in sorted(hits):
+            e, hit = self.entries[i], hits[i]
             if hit:
                 added += len(hit) - len(e.data)
                 e.data = hit
@@ -364,20 +422,8 @@ class ROMInjector:
                 results[key] = cached
 
         if misses:
-            if len(misses) > 1 and _compress_jobs(len(misses)) > 1:
-                try:
-                    with ProcessPoolExecutor(
-                            max_workers=_compress_jobs(len(misses))) as pool:
-                        for key, out in pool.map(_compress_worker, misses):
-                            results[key] = out
-                except Exception:
-                    # A broken/blocked process pool must never break the build.
-                    for key, raw in misses:
-                        if key not in results:
-                            results[key] = vpk0_compress(raw)
-            else:
-                for key, raw in misses:
-                    results[key] = vpk0_compress(raw)
+            # largest first; a broken/blocked pool falls back to serial (see _pool_map)
+            results.update(_pool_map(_compress_worker, misses))
 
             if use_cache:
                 for key, _raw in misses:
