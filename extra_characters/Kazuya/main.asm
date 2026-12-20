@@ -4,22 +4,26 @@ include "./KazuyaSpecial.asm"
 
 scope Kazuya {
 
-    insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
-    insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
-    insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
+    scope MovesetFile {
+        insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
+        insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
+        insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
 
-    CUSTOM_THROWF:; Moveset.THROW_DATA(THROWF_DATA); insert "moveset/THROWF.bin"
-    CUSTOM_THROWB:; Moveset.THROW_DATA(THROWB_DATA); insert "moveset/THROWB.bin"
+        CUSTOM_THROWF:; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); insert "moveset/THROWF.bin"
+        CUSTOM_THROWB:; Moveset.THROW_DATA(MovesetFile.THROWB_DATA); insert "moveset/THROWB.bin"
+
+        TAUNT:
+        Moveset.AFTER(80);
+        dw 0xC0000000
+        dw 0x58000001
+        dw 0
+
+        insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+    }
     // GRAB_:; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(GRAB)
 
 
-	TAUNT:
-	Moveset.AFTER(80);
-    dw 0xC0000000
-	dw 0x58000001
-	dw 0
 
-	insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
 
     // Modify Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_action_parameters(KAZUYA, Action.Entry, File.KAZUYA_ANIM_IDLE, -1, -1)
@@ -27,23 +31,23 @@ scope Kazuya {
     Character.edit_action_parameters(KAZUYA, Action.Idle, File.KAZUYA_ANIM_IDLE, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.Turn, File.KAZUYA_ANIM_TURN, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.Dash, File.KAZUYA_ANIM_DASH, -1, 0x00000000)
-    Character.edit_action_parameters(KAZUYA, Action.Run, File.KAZUYA_ANIM_RUN, RUN_, -1)
-    Character.edit_action_parameters(KAZUYA, Action.RunBrake, File.KAZUYA_ANIM_RUNBRAKE, RUNBRAKE, -1)
-    Character.edit_action_parameters(KAZUYA, Action.TurnRun, File.KAZUYA_ANIM_TURNRUN, turnRun, -1)
-    Character.edit_action_parameters(KAZUYA, Action.Jab1, File.KAZUYA_ANIM_JAB1, JAB1, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, Action.Jab2, File.KAZUYA_ANIM_JAB2, JAB2, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, 0xDC, File.KAZUYA_ANIM_JAB3, JAB3, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.Run, File.KAZUYA_ANIM_RUN, MovesetFile.RUN_, -1)
+    Character.edit_action_parameters(KAZUYA, Action.RunBrake, File.KAZUYA_ANIM_RUNBRAKE, MovesetFile.RUNBRAKE, -1)
+    Character.edit_action_parameters(KAZUYA, Action.TurnRun, File.KAZUYA_ANIM_TURNRUN, MovesetFile.turnRun, -1)
+    Character.edit_action_parameters(KAZUYA, Action.Jab1, File.KAZUYA_ANIM_JAB1, MovesetFile.JAB1, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.Jab2, File.KAZUYA_ANIM_JAB2, MovesetFile.JAB2, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, 0xDC, File.KAZUYA_ANIM_JAB3, MovesetFile.JAB3, 0x40000000)
     Character.edit_action_parameters(KAZUYA, Action.JumpSquat, File.KAZUYA_ANIM_JUMPSQUAT, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.ShieldJumpSquat, File.KAZUYA_ANIM_JUMPSQUAT, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.Fall, File.KAZUYA_ANIM_FALL, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.FallAerial, File.KAZUYA_ANIM_FALLAERIAL, -1, -1)
 
-    Character.edit_action_parameters(KAZUYA, 0xE0, File.KAZUYA_ANIM_ENTRYR, ENTRY, -1)
-    Character.edit_action_parameters(KAZUYA, 0xE1, File.KAZUYA_ANIM_ENTRYL, ENTRY, -1)
+    Character.edit_action_parameters(KAZUYA, 0xE0, File.KAZUYA_ANIM_ENTRYR, MovesetFile.ENTRY, -1)
+    Character.edit_action_parameters(KAZUYA, 0xE1, File.KAZUYA_ANIM_ENTRYL, MovesetFile.ENTRY, -1)
     Character.edit_action(KAZUYA, 0xE0, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // LEFT ENTRY
     Character.edit_action(KAZUYA, 0xE1, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // RIGHT ENTRY
 
-    Character.edit_action_parameters(KAZUYA, Action.Taunt, File.KAZUYA_ANIM_TAUNT, TAUNT, -1)
+    Character.edit_action_parameters(KAZUYA, Action.Taunt, File.KAZUYA_ANIM_TAUNT, MovesetFile.TAUNT, -1)
 
     Character.edit_action_parameters(KAZUYA, Action.Walk1, File.KAZUYA_ANIM_WALK1, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.Walk2, File.KAZUYA_ANIM_WALK2, -1, -1)
@@ -52,52 +56,52 @@ scope Kazuya {
     Character.edit_action_parameters(KAZUYA, Action.Grab, File.KAZUYA_ANIM_GRAB, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.GrabPull, File.KAZUYA_ANIM_GRABPULL, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.GrabWait, File.KAZUYA_ANIM_GRABPULL, -1, -1)
-    Character.edit_action_parameters(KAZUYA, Action.ThrowF, File.KAZUYA_ANIM_THROWF, CUSTOM_THROWF, 0x10000000)
-    Character.edit_action_parameters(KAZUYA, Action.ThrowB, File.KAZUYA_ANIM_THROWB, CUSTOM_THROWB, 0x50000000)
+    Character.edit_action_parameters(KAZUYA, Action.ThrowF, File.KAZUYA_ANIM_THROWF, MovesetFile.CUSTOM_THROWF, 0x10000000)
+    Character.edit_action_parameters(KAZUYA, Action.ThrowB, File.KAZUYA_ANIM_THROWB, MovesetFile.CUSTOM_THROWB, 0x50000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.DashAttack, File.KAZUYA_ANIM_DASHATTACK, DASHATTACK, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.DashAttack, File.KAZUYA_ANIM_DASHATTACK, MovesetFile.DASHATTACK, 0x40000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.Crouch, File.KAZUYA_ANIM_CROUCHSTART, EMPTY, -1)
-    Character.edit_action_parameters(KAZUYA, Action.CrouchIdle, File.KAZUYA_ANIM_CROUCHWAIT, EMPTY, -1)
-    Character.edit_action_parameters(KAZUYA, Action.CrouchEnd, File.KAZUYA_ANIM_CROUCHEND, EMPTY, -1)
+    Character.edit_action_parameters(KAZUYA, Action.Crouch, File.KAZUYA_ANIM_CROUCHSTART, MovesetFile.EMPTY, -1)
+    Character.edit_action_parameters(KAZUYA, Action.CrouchIdle, File.KAZUYA_ANIM_CROUCHWAIT, MovesetFile.EMPTY, -1)
+    Character.edit_action_parameters(KAZUYA, Action.CrouchEnd, File.KAZUYA_ANIM_CROUCHEND, MovesetFile.EMPTY, -1)
 
-    Character.edit_action_parameters(KAZUYA, Action.JumpF, File.KAZUYA_ANIM_JUMPF, JUMP, 0x00000000)
-    Character.edit_action_parameters(KAZUYA, Action.JumpB, File.KAZUYA_ANIM_JUMPF, JUMP, 0x00000000)
-    Character.edit_action_parameters(KAZUYA, Action.JumpAerialF, File.KAZUYA_ANIM_JUMPB, JUMP_AERIAL, 0x00000000)
-    Character.edit_action_parameters(KAZUYA, Action.JumpAerialB, File.KAZUYA_ANIM_JUMPB, JUMP_AERIAL, 0x00000000)
+    Character.edit_action_parameters(KAZUYA, Action.JumpF, File.KAZUYA_ANIM_JUMPF, MovesetFile.JUMP, 0x00000000)
+    Character.edit_action_parameters(KAZUYA, Action.JumpB, File.KAZUYA_ANIM_JUMPF, MovesetFile.JUMP, 0x00000000)
+    Character.edit_action_parameters(KAZUYA, Action.JumpAerialF, File.KAZUYA_ANIM_JUMPB, MovesetFile.JUMP_AERIAL, 0x00000000)
+    Character.edit_action_parameters(KAZUYA, Action.JumpAerialB, File.KAZUYA_ANIM_JUMPB, MovesetFile.JUMP_AERIAL, 0x00000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.UTilt, File.KAZUYA_ANIM_TILTU1, TILTU1, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.UTilt, File.KAZUYA_ANIM_TILTU1, MovesetFile.TILTU1, 0x40000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.FTilt, File.KAZUYA_ANIM_TILTF, TILTF, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.FTilt, File.KAZUYA_ANIM_TILTF, MovesetFile.TILTF, 0x40000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.FTiltLow, File.KAZUYA_ANIM_TSUNAMI1, TSUNAMI1, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.FTiltLow, File.KAZUYA_ANIM_TSUNAMI1, MovesetFile.TSUNAMI1, 0x40000000)
     Character.edit_action_parameters(KAZUYA, Action.FTiltMidLow, 0, 0x80000000, 0x00000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.FTiltHigh, File.KAZUYA_ANIM_RR3KICKS1, RR3KICKS1, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.FTiltHigh, File.KAZUYA_ANIM_RR3KICKS1, MovesetFile.RR3KICKS1, 0x40000000)
     Character.edit_action_parameters(KAZUYA, Action.FTiltMidHigh, 0, 0x80000000, 0x00000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.DTilt, File.KAZUYA_ANIM_TILTD, TILTD, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.DTilt, File.KAZUYA_ANIM_TILTD, MovesetFile.TILTD, 0x40000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.FSmash, File.KAZUYA_ANIM_SMASHF, SMASHF, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.FSmash, File.KAZUYA_ANIM_SMASHF, MovesetFile.SMASHF, 0x40000000)
     Character.edit_action_parameters(KAZUYA, Action.FSmashHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(KAZUYA, Action.FSmashLow, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(KAZUYA, Action.DSmash, File.KAZUYA_ANIM_SMASHD, SMASHD, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, Action.USmash, File.KAZUYA_ANIM_LEFT_SPLITS, SMASHU, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.DSmash, File.KAZUYA_ANIM_SMASHD, MovesetFile.SMASHD, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, Action.USmash, File.KAZUYA_ANIM_LEFT_SPLITS, MovesetFile.SMASHU, 0x40000000)
 
-    Character.edit_action_parameters(KAZUYA, Action.AttackAirF, File.KAZUYA_ANIM_AIRF, AIRF, -1)
-    Character.edit_action_parameters(KAZUYA, Action.AttackAirU, File.KAZUYA_ANIM_AIRU, AIRU, -1)
-    Character.edit_action_parameters(KAZUYA, Action.AttackAirN, File.KAZUYA_ANIM_AIRN, AIRN, -1)
-    Character.edit_action_parameters(KAZUYA, Action.AttackAirD, File.KAZUYA_ANIM_AIRD, AIRD, -1)
-    Character.edit_action_parameters(KAZUYA, Action.AttackAirB, File.KAZUYA_ANIM_AIRB, AIRB, -1)
+    Character.edit_action_parameters(KAZUYA, Action.AttackAirF, File.KAZUYA_ANIM_AIRF, MovesetFile.AIRF, -1)
+    Character.edit_action_parameters(KAZUYA, Action.AttackAirU, File.KAZUYA_ANIM_AIRU, MovesetFile.AIRU, -1)
+    Character.edit_action_parameters(KAZUYA, Action.AttackAirN, File.KAZUYA_ANIM_AIRN, MovesetFile.AIRN, -1)
+    Character.edit_action_parameters(KAZUYA, Action.AttackAirD, File.KAZUYA_ANIM_AIRD, MovesetFile.AIRD, -1)
+    Character.edit_action_parameters(KAZUYA, Action.AttackAirB, File.KAZUYA_ANIM_AIRB, MovesetFile.AIRB, -1)
 	
-    Character.edit_action_parameters(KAZUYA, Action.ShieldBreak, -1, SHIELDBREAK_, -1)
-    Character.edit_action_parameters(KAZUYA, Action.Stun, -1, STUN_, -1)
+    Character.edit_action_parameters(KAZUYA, Action.ShieldBreak, -1, MovesetFile.SHIELDBREAK_, -1)
+    Character.edit_action_parameters(KAZUYA, Action.Stun, -1, MovesetFile.STUN_, -1)
 	
-    Character.edit_action_parameters(KAZUYA, Action.Tech, -1, TECH, -1)
-    Character.edit_action_parameters(KAZUYA, Action.TechF, -1, TECHROLL, -1)
-    Character.edit_action_parameters(KAZUYA, Action.TechB, -1, TECHROLL, -1)
-    Character.edit_action_parameters(KAZUYA, Action.CliffAttackQuick2, -1, CLIFFATKQUICK, -1)
-    Character.edit_action_parameters(KAZUYA, Action.CliffAttackSlow2, -1, CLIFFATKSLOW, -1)
+    Character.edit_action_parameters(KAZUYA, Action.Tech, -1, MovesetFile.TECH, -1)
+    Character.edit_action_parameters(KAZUYA, Action.TechF, -1, MovesetFile.TECHROLL, -1)
+    Character.edit_action_parameters(KAZUYA, Action.TechB, -1, MovesetFile.TECHROLL, -1)
+    Character.edit_action_parameters(KAZUYA, Action.CliffAttackQuick2, -1, MovesetFile.CLIFFATKQUICK, -1)
+    Character.edit_action_parameters(KAZUYA, Action.CliffAttackSlow2, -1, MovesetFile.CLIFFATKSLOW, -1)
     Character.edit_action_parameters(KAZUYA, Action.Teeter, -1, -1, -1)
 
     Character.edit_action_parameters(KAZUYA, Action.DamageHigh1, File.KAZUYA_ANIM_DAMAGEHI1, -1, -1)
@@ -119,10 +123,10 @@ scope Kazuya {
     Character.edit_action_parameters(KAZUYA, Action.DamageFlyRoll, File.KAZUYA_ANIM_DAMAGEFLYROLL, -1, -1)
     Character.edit_action_parameters(KAZUYA, Action.Tumble, File.KAZUYA_ANIM_DAMAGEFALL, -1, -1)
 
-    Character.edit_action_parameters(KAZUYA, 0xE4, File.KAZUYA_ANIM_SPECIALN, NSP, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, 0xE5, File.KAZUYA_ANIM_SPECIALN_AIR, NSP_AIR, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, 0xE6, File.KAZUYA_ANIM_SPECIALD, DSP, 0x40000000)
-    Character.edit_action_parameters(KAZUYA, 0xE9, File.KAZUYA_ANIM_SPECIALD, DSP, 0x40000000) // aerial dsp
+    Character.edit_action_parameters(KAZUYA, 0xE4, File.KAZUYA_ANIM_SPECIALN, MovesetFile.NSP, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, 0xE5, File.KAZUYA_ANIM_SPECIALN_AIR, MovesetFile.NSP_AIR, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, 0xE6, File.KAZUYA_ANIM_SPECIALD, MovesetFile.DSP, 0x40000000)
+    Character.edit_action_parameters(KAZUYA, 0xE9, File.KAZUYA_ANIM_SPECIALD, MovesetFile.DSP, 0x40000000) // aerial dsp
 
     // Modify Actions // Action // Staling ID // Main ASM // Interrupt/Other ASM // Movement/Physics ASM // Collision ASM
     Character.edit_action(KAZUYA, 0xE4, -1, KazuyaSpecial.NSP.main, KazuyaSpecial.NSP.light_to_hard, 0x800D8C14, 0x800DDF44)
@@ -131,31 +135,31 @@ scope Kazuya {
     Character.edit_action(KAZUYA, 0xE9, -1, 0x800D94E8, 0, 0x800D91EC, KazuyaSpecial.DSP.air_collision)
 
     // Add Action Parameters // Action Name // Base Action // Animation // Moveset Data // Flags
-    Character.add_new_action_params(KAZUYA, WHILE_STAND, -1, File.KAZUYA_ANIM_WHILE_STAND, WHILE_STAND, 0x40000000)
-    Character.add_new_action_params(KAZUYA, WAVEDASH, -1, File.KAZUYA_ANIM_WAVEDASH, WAVEDASH, 0x40000000)
-    Character.add_new_action_params(KAZUYA, GODFIST, -1, File.KAZUYA_ANIM_GODFIST, GODFIST, 0x40000000)
-    Character.add_new_action_params(KAZUYA, CROUCH_JAB, -1, File.KAZUYA_ANIM_CROUCH_JAB, CROUCH_JAB, 0x40000000)
-    Character.add_new_action_params(KAZUYA, SWEEP1, -1, File.KAZUYA_ANIM_SWEEP1, SWEEP1, 0x40000000)
-    Character.add_new_action_params(KAZUYA, SWEEP2, -1, File.KAZUYA_ANIM_SWEEP2, SWEEP2, 0x40000000)
-    Character.add_new_action_params(KAZUYA, TILTU2, -1, File.KAZUYA_ANIM_TILTU2, TILTU2, 0x40000000)
-    Character.add_new_action_params(KAZUYA, CROUCH_TILT, -1, File.KAZUYA_ANIM_CROUCH_TILT, CROUCH_TILT, 0x40000000)
-    Character.add_new_action_params(KAZUYA, USP, -1, File.KAZUYA_ANIM_USP, USP, 0x00000000)
-    Character.add_new_action_params(KAZUYA, USP_LAND, -1, File.KAZUYA_ANIM_USP_LAND, USP_LAND, 0x00000000)
-    Character.add_new_action_params(KAZUYA, TSUNAMI2, -1, File.KAZUYA_ANIM_TSUNAMI2, TSUNAMI2, 0x40000000)
-    Character.add_new_action_params(KAZUYA, RR3KICKS2, -1, File.KAZUYA_ANIM_RR3KICKS2, RR3KICKS2, 0x40000000)
-    Character.add_new_action_params(KAZUYA, RR3KICKS3, -1, File.KAZUYA_ANIM_RR3KICKS3, RR3KICKS3, 0x40000000)
-    Character.add_new_action_params(KAZUYA, RR3KICKS4, -1, File.KAZUYA_ANIM_RR3KICKS4, RR3KICKS4, 0x40000000)
-    Character.add_new_action_params(KAZUYA, SPECIALN2, -1, File.KAZUYA_ANIM_SPECIALN2, NSP2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, WHILE_STAND, -1, File.KAZUYA_ANIM_WHILE_STAND, MovesetFile.WHILE_STAND, 0x40000000)
+    Character.add_new_action_params(KAZUYA, WAVEDASH, -1, File.KAZUYA_ANIM_WAVEDASH, MovesetFile.WAVEDASH, 0x40000000)
+    Character.add_new_action_params(KAZUYA, GODFIST, -1, File.KAZUYA_ANIM_GODFIST, MovesetFile.GODFIST, 0x40000000)
+    Character.add_new_action_params(KAZUYA, CROUCH_JAB, -1, File.KAZUYA_ANIM_CROUCH_JAB, MovesetFile.CROUCH_JAB, 0x40000000)
+    Character.add_new_action_params(KAZUYA, SWEEP1, -1, File.KAZUYA_ANIM_SWEEP1, MovesetFile.SWEEP1, 0x40000000)
+    Character.add_new_action_params(KAZUYA, SWEEP2, -1, File.KAZUYA_ANIM_SWEEP2, MovesetFile.SWEEP2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, TILTU2, -1, File.KAZUYA_ANIM_TILTU2, MovesetFile.TILTU2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, CROUCH_TILT, -1, File.KAZUYA_ANIM_CROUCH_TILT, MovesetFile.CROUCH_TILT, 0x40000000)
+    Character.add_new_action_params(KAZUYA, USP, -1, File.KAZUYA_ANIM_USP, MovesetFile.USP, 0x00000000)
+    Character.add_new_action_params(KAZUYA, USP_LAND, -1, File.KAZUYA_ANIM_USP_LAND, MovesetFile.USP_LAND, 0x00000000)
+    Character.add_new_action_params(KAZUYA, TSUNAMI2, -1, File.KAZUYA_ANIM_TSUNAMI2, MovesetFile.TSUNAMI2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, RR3KICKS2, -1, File.KAZUYA_ANIM_RR3KICKS2, MovesetFile.RR3KICKS2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, RR3KICKS3, -1, File.KAZUYA_ANIM_RR3KICKS3, MovesetFile.RR3KICKS3, 0x40000000)
+    Character.add_new_action_params(KAZUYA, RR3KICKS4, -1, File.KAZUYA_ANIM_RR3KICKS4, MovesetFile.RR3KICKS4, 0x40000000)
+    Character.add_new_action_params(KAZUYA, SPECIALN2, -1, File.KAZUYA_ANIM_SPECIALN2, MovesetFile.NSP2, 0x40000000)
 
-    Character.add_new_action_params(KAZUYA, JAB1, Action.Jab1, File.KAZUYA_ANIM_JAB1, JAB1, 0x40000000)
-    Character.add_new_action_params(KAZUYA, JAB2, Action.Jab2, File.KAZUYA_ANIM_JAB2, JAB2, 0x40000000)
-    Character.add_new_action_params(KAZUYA, JAB3, 0xDC, File.KAZUYA_ANIM_JAB3, JAB3, 0x40000000)
-    Character.add_new_action_params(KAZUYA, TILTU1, Action.UTilt, File.KAZUYA_ANIM_TILTU1, TILTU1, 0x40000000)
-    Character.add_new_action_params(KAZUYA, TSUNAMI1, Action.FTiltLow, File.KAZUYA_ANIM_TSUNAMI1, TSUNAMI1, 0x40000000)
-    Character.add_new_action_params(KAZUYA, RR3KICKS1, Action.FTiltHigh, File.KAZUYA_ANIM_RR3KICKS1, RR3KICKS1, 0x40000000)
-    Character.add_new_action_params(KAZUYA, SMASHD, Action.DSmash, File.KAZUYA_ANIM_SMASHD, SMASHD, 0x40000000)
-    Character.add_new_action_params(KAZUYA, DASH, Action.Dash, File.KAZUYA_ANIM_DASH, dash, 0x40000000)
-    Character.add_new_action_params(KAZUYA, TURN, Action.Turn, File.KAZUYA_ANIM_TURN, turn, 0x0)
+    Character.add_new_action_params(KAZUYA, JAB1, Action.Jab1, File.KAZUYA_ANIM_JAB1, MovesetFile.JAB1, 0x40000000)
+    Character.add_new_action_params(KAZUYA, JAB2, Action.Jab2, File.KAZUYA_ANIM_JAB2, MovesetFile.JAB2, 0x40000000)
+    Character.add_new_action_params(KAZUYA, JAB3, 0xDC, File.KAZUYA_ANIM_JAB3, MovesetFile.JAB3, 0x40000000)
+    Character.add_new_action_params(KAZUYA, TILTU1, Action.UTilt, File.KAZUYA_ANIM_TILTU1, MovesetFile.TILTU1, 0x40000000)
+    Character.add_new_action_params(KAZUYA, TSUNAMI1, Action.FTiltLow, File.KAZUYA_ANIM_TSUNAMI1, MovesetFile.TSUNAMI1, 0x40000000)
+    Character.add_new_action_params(KAZUYA, RR3KICKS1, Action.FTiltHigh, File.KAZUYA_ANIM_RR3KICKS1, MovesetFile.RR3KICKS1, 0x40000000)
+    Character.add_new_action_params(KAZUYA, SMASHD, Action.DSmash, File.KAZUYA_ANIM_SMASHD, MovesetFile.SMASHD, 0x40000000)
+    Character.add_new_action_params(KAZUYA, DASH, Action.Dash, File.KAZUYA_ANIM_DASH, MovesetFile.dash, 0x40000000)
+    Character.add_new_action_params(KAZUYA, TURN, Action.Turn, File.KAZUYA_ANIM_TURN, MovesetFile.turn, 0x0)
     Character.add_new_action_params(KAZUYA, DASHBACK, -1, File.KAZUYA_ANIM_DASHB, 0x80000000, 0x00000000)
     Character.add_new_action_params(KAZUYA, CROUCHSTART, Action.Crouch, File.KAZUYA_ANIM_CROUCHSTART, 0x80000000, 0x00000000)
     Character.add_new_action_params(KAZUYA, CROUCHWAIT, Action.CrouchIdle, File.KAZUYA_ANIM_CROUCHWAIT, 0x80000000, 0x00000000)
@@ -194,11 +198,11 @@ scope Kazuya {
 
     // Modify Menu Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_menu_action_parameters(KAZUYA, 0x0, File.KAZUYA_ANIM_IDLE, -1, -1)
-    Character.edit_menu_action_parameters(KAZUYA, 0x1, File.KAZUYA_ANIM_WIN1, EMPTY, -1)
-    Character.edit_menu_action_parameters(KAZUYA, 0x2, File.KAZUYA_ANIM_WIN1, EMPTY, -1)
-    Character.edit_menu_action_parameters(KAZUYA, 0x3, File.KAZUYA_ANIM_WIN1, EMPTY, -1)
-    Character.edit_menu_action_parameters(KAZUYA, 0x4, File.KAZUYA_ANIM_WIN1, EMPTY, -1)
-    Character.edit_menu_action_parameters(KAZUYA, 0xD, File.KAZUYA_ANIM_ONEPOSE, ONEPOSE, -1)
+    Character.edit_menu_action_parameters(KAZUYA, 0x1, File.KAZUYA_ANIM_WIN1, MovesetFile.EMPTY, -1)
+    Character.edit_menu_action_parameters(KAZUYA, 0x2, File.KAZUYA_ANIM_WIN1, MovesetFile.EMPTY, -1)
+    Character.edit_menu_action_parameters(KAZUYA, 0x3, File.KAZUYA_ANIM_WIN1, MovesetFile.EMPTY, -1)
+    Character.edit_menu_action_parameters(KAZUYA, 0x4, File.KAZUYA_ANIM_WIN1, MovesetFile.EMPTY, -1)
+    Character.edit_menu_action_parameters(KAZUYA, 0xD, File.KAZUYA_ANIM_ONEPOSE, MovesetFile.ONEPOSE, -1)
 
     // Action replacement map
     scope action_replace_map_: {

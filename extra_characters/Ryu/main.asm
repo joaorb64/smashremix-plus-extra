@@ -3,136 +3,144 @@ include "./RyuSpecial.asm"
 // This file contains file inclusions, action edits, and assembly for Ryu.
 
 scope Ryu {
-    CUSTOM_THROWB:; Moveset.THROW_DATA(THROWB_DATA); Moveset.GO_TO(THROWB)
-    CUSTOM_THROWF:; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(THROWF)
-    GRAB_: ; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(GRAB)
+    scope MovesetFile {
+        CUSTOM_THROWB:; Moveset.THROW_DATA(MovesetFile.THROWB_DATA); Moveset.GO_TO(MovesetFile.THROWB)
+        CUSTOM_THROWF:; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); Moveset.GO_TO(MovesetFile.THROWF)
 
-    // insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
-    insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
-    insert SHIELD_BREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
-    insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
-	
-    insert RUN_, "moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+        GRAB_: ; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); Moveset.GO_TO(MovesetFile.GRAB)
 
-    dspAirLoop:
-        insert "moveset/DSP_M.bin";
-        insert "moveset/DSP_M.bin";
-        Moveset.END()
+        // insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
+        insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
+        insert SHIELD_BREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
+        insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
+
+        insert RUN_, "moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+
+        // Item moveset definitions, copied from Cloud
+        LIGHT_ITEM_PICKUP:; dw 0xBC000003;  dw 0x08000004; dw 0x3800009D; dw 0x58000001; dw 0
+        ITEM_DROP:; dw 0xBC000003;  dw 0x08000009; dw 0x54000001; dw 0
+
+        ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
+        ITEM_THROW_F:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_D:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+        ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+        BEAMSWORD_JAB:; dw 0xBC000003; dw 0x08000003; dw 0xCC040000; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000004; dw 0x18000000; dw 0x04000004; dw 0xCC03FFFF; dw 0
+        BEAMSWORD_TILT:; dw 0xBC000003; dw 0x6000000A; dw 0x08000006; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000004; dw 0x18000000; dw 0xCC03FFFF; dw 0x08000026; dw 0xBC000003; dw 0
+        BEAMSWORD_SMASH:; dw 0xBC000003; dw 0x0800000D; dw 0xCC040000; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000004; dw 0x18000000; dw 0x04000005; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000003; dw 0
+        BEAMSWORD_DASH:; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000003; dw 0xCC03FFFF; dw 0x0400000F; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        BAT_JAB:; dw 0xBC000003; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000004; dw 0x18000000; dw 0
+        BAT_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x04000004; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
+        BAT_SMASH:; dw 0xC4000007; dw 0xBC000003; dw 0xB1300028; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        BAT_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        FAN_JAB:; dw 0xBC000003; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000004; dw 0x18000000; dw 0
+        FAN_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x04000004; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
+        FAN_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        FAN_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        STARROD_JAB:; dw 0xBC000003; dw 0xB12C0010; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000004; dw 0x18000000; dw 0
+        STARROD_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0xB12C000D; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000000; dw 0x18000000;  dw 0x08000026; dw 0xBC000003; dw 0
+        STARROD_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0xB12C0024; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x0800000F; dw 0x54000002; dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        STARROD_DASH:; dw 0xBC000004; dw 0xB12C0014; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        HAMMER:; dw 0xC4000007; dw 0xBC000004; dw 0xAC000001; dw 0xAC100001; Moveset.SUBROUTINE(Moveset.shared.HAMMER); dw 0x04000010; dw 0x18000000; Moveset.GO_TO(HAMMER)
+
+        dspAirLoop:
+                insert "moveset/DSP_M.bin";
+                insert "moveset/DSP_M.bin";
+            Moveset.END()
+
+        dspH:
+                insert "moveset/DSP_H.bin";
+                insert "moveset/DSP_H.bin";
+                insert "moveset/DSP_H.bin";
+            Moveset.END()
+    }
+
+
     
-    dspH:
-        insert "moveset/DSP_H.bin";
-        insert "moveset/DSP_H.bin";
-        insert "moveset/DSP_H.bin";
-        Moveset.END()
 
-    // Item moveset definitions, copied from Cloud
-    LIGHT_ITEM_PICKUP:; dw 0xBC000003;  dw 0x08000004; dw 0x3800009D; dw 0x58000001; dw 0
-    ITEM_DROP:; dw 0xBC000003;  dw 0x08000009; dw 0x54000001; dw 0
-    ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
-    ITEM_THROW_F:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_D:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000008; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
-    ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000008; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
-    BEAMSWORD_JAB:; dw 0xBC000003; dw 0x08000003; dw 0xCC040000; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000004; dw 0x18000000; dw 0x04000004; dw 0xCC03FFFF; dw 0
-    BEAMSWORD_TILT:; dw 0xBC000003; dw 0x6000000A; dw 0x08000006; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000004; dw 0x18000000; dw 0xCC03FFFF; dw 0x08000026; dw 0xBC000003; dw 0
-    BEAMSWORD_SMASH:; dw 0xBC000003; dw 0x0800000D; dw 0xCC040000; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000004; dw 0x18000000; dw 0x04000005; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000003; dw 0
-    BEAMSWORD_DASH:; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000003; dw 0xCC03FFFF; dw 0x0400000F; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    BAT_JAB:; dw 0xBC000003; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000004; dw 0x18000000; dw 0
-    BAT_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x04000004; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
-    BAT_SMASH:; dw 0xC4000007; dw 0xBC000003; dw 0xB1300028; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    BAT_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    FAN_JAB:; dw 0xBC000003; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000004; dw 0x18000000; dw 0
-    FAN_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x04000004; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
-    FAN_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    FAN_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    STARROD_JAB:; dw 0xBC000003; dw 0xB12C0010; dw 0x08000003; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000004; dw 0x18000000; dw 0
-    STARROD_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0xB12C000D; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000000; dw 0x18000000;  dw 0x08000026; dw 0xBC000003; dw 0
-    STARROD_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0xB12C0024; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x0800000F; dw 0x54000002; dw 0x04000004; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    STARROD_DASH:; dw 0xBC000004; dw 0xB12C0014; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    HAMMER:; dw 0xC4000007; dw 0xBC000004; dw 0xAC000001; dw 0xAC100001; Moveset.SUBROUTINE(Moveset.shared.HAMMER); dw 0x04000010; dw 0x18000000; Moveset.GO_TO(HAMMER)
 
     // Modify Action Parameters // Action // Animation // Moveset Data // Flags
-    Character.edit_action_parameters(RYU, Action.Entry, File.RYU_ANIM_IDLE, IDLE, -1)
-    Character.edit_action_parameters(RYU, 0x006, File.RYU_ANIM_IDLE, IDLE, -1)
-    Character.edit_action_parameters(RYU, Action.Idle, File.RYU_ANIM_IDLE, IDLE, -1)
+    Character.edit_action_parameters(RYU, Action.Entry, File.RYU_ANIM_IDLE, MovesetFile.IDLE, -1)
+    Character.edit_action_parameters(RYU, 0x006, File.RYU_ANIM_IDLE, MovesetFile.IDLE, -1)
+    Character.edit_action_parameters(RYU, Action.Idle, File.RYU_ANIM_IDLE, MovesetFile.IDLE, -1)
     Character.edit_action_parameters(RYU, Action.Revive1, File.RYU_ANIM_DOWNBOUNCED, -1, -1)
     Character.edit_action_parameters(RYU, Action.ReviveWait, File.RYU_ANIM_IDLE, -1, -1) 
     Character.edit_action_parameters(RYU, Action.Dash, File.RYU_ANIM_DASH, -1, -1)
     Character.edit_action_parameters(RYU, Action.Walk1, File.RYU_ANIM_WALK1, -1, -1)
     Character.edit_action_parameters(RYU, Action.Walk2, File.RYU_ANIM_WALK2, -1, -1)
     Character.edit_action_parameters(RYU, Action.Walk3, File.RYU_ANIM_WALK3, -1, -1)
-    Character.edit_action_parameters(RYU, Action.Teeter, File.RYU_ANIM_TEETER, IDLE, -1)
-    Character.edit_action_parameters(RYU, Action.TeeterStart, File.RYU_ANIM_TEETERSTART, IDLE, -1)
+    Character.edit_action_parameters(RYU, Action.Teeter, File.RYU_ANIM_TEETER, MovesetFile.IDLE, -1)
+    Character.edit_action_parameters(RYU, Action.TeeterStart, File.RYU_ANIM_TEETERSTART, MovesetFile.IDLE, -1)
     Character.edit_action_parameters(RYU, Action.Fall, File.RYU_ANIM_FALL, -1, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FallAerial, File.RYU_ANIM_FALLAERIAL, -1, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FallSpecial, File.RYU_ANIM_FALLSPECIAL, -1, -1)
-    Character.edit_action_parameters(RYU, Action.JumpF, File.RYU_ANIM_JUMPF, JUMP, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.JumpB, File.RYU_ANIM_JUMPB, JUMP, 0x80000000)
-    Character.edit_action_parameters(RYU, Action.Grab, File.RYU_ANIM_GRAB, GRAB_, -1)
+    Character.edit_action_parameters(RYU, Action.JumpF, File.RYU_ANIM_JUMPF, MovesetFile.JUMP, 0x00000000)
+    Character.edit_action_parameters(RYU, Action.JumpB, File.RYU_ANIM_JUMPB, MovesetFile.JUMP, 0x80000000)
+    Character.edit_action_parameters(RYU, Action.Grab, File.RYU_ANIM_GRAB, MovesetFile.GRAB_, -1)
     Character.edit_action_parameters(RYU, Action.GrabPull, File.RYU_ANIM_GRABPULL, -1, -1)
-    Character.edit_action_parameters(RYU, Action.ThrowF, File.RYU_ANIM_THROWF, CUSTOM_THROWF, 0x10000000)
-    Character.edit_action_parameters(RYU, Action.ThrowB, File.RYU_ANIM_THROWB, CUSTOM_THROWB, 0x50000000)
-    Character.edit_action_parameters(RYU, Action.JumpAerialF, File.RYU_ANIM_JUMPAIRF, JUMP_AERIAL, -1)
-    Character.edit_action_parameters(RYU, Action.JumpAerialB, File.RYU_ANIM_JUMPAIRB, JUMP_AERIAL, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.TechF, -1, TECHFROLL, -1)
-    Character.edit_action_parameters(RYU, Action.TechB, -1, TECHFROLL, -1)
-    Character.edit_action_parameters(RYU, Action.Tech, -1, TECHSTAND, -1)
-    Character.edit_action_parameters(RYU, Action.CliffCatch, -1, CLIFFCATCH, -1)
-    Character.edit_action_parameters(RYU, Action.CliffWait, -1, CLIFFWAIT, -1)
-    Character.edit_action_parameters(RYU, Action.CliffQuick, -1, CLIFFQUICK, -1)
-    Character.edit_action_parameters(RYU, Action.CliffSlow, -1, CLIFFSLOW, -1)
-    Character.edit_action_parameters(RYU, Action.CliffAttackQuick2, -1, EDGEATTACKF, -1)
-    Character.edit_action_parameters(RYU, Action.CliffAttackSlow2, -1, EDGEATTACKS, -1)
-    Character.edit_action_parameters(RYU, Action.Taunt, File.RYU_ANIM_TAUNT, TAUNT, -1)
-    Character.edit_action_parameters(RYU, Action.ShieldBreak, -1, SHIELD_BREAK_, -1)
-    Character.edit_action_parameters(RYU, Action.Stun, -1, STUN_, -1)
-    Character.edit_action_parameters(RYU, Action.Jab1, File.RYU_ANIM_JABH, ROUNDHOUSE, 0)
-    Character.edit_action_parameters(RYU, Action.DashAttack, File.RYU_ANIM_DASHATTACK, DASH_ATTACK, 0x40000000)
+    Character.edit_action_parameters(RYU, Action.ThrowF, File.RYU_ANIM_THROWF, MovesetFile.CUSTOM_THROWF, 0x10000000)
+    Character.edit_action_parameters(RYU, Action.ThrowB, File.RYU_ANIM_THROWB, MovesetFile.CUSTOM_THROWB, 0x50000000)
+    Character.edit_action_parameters(RYU, Action.JumpAerialF, File.RYU_ANIM_JUMPAIRF, MovesetFile.JUMP_AERIAL, -1)
+    Character.edit_action_parameters(RYU, Action.JumpAerialB, File.RYU_ANIM_JUMPAIRB, MovesetFile.JUMP_AERIAL, 0x00000000)
+    Character.edit_action_parameters(RYU, Action.TechF, -1, MovesetFile.TECHFROLL, -1)
+    Character.edit_action_parameters(RYU, Action.TechB, -1, MovesetFile.TECHFROLL, -1)
+    Character.edit_action_parameters(RYU, Action.Tech, -1, MovesetFile.TECHSTAND, -1)
+    Character.edit_action_parameters(RYU, Action.CliffCatch, -1, MovesetFile.CLIFFCATCH, -1)
+    Character.edit_action_parameters(RYU, Action.CliffWait, -1, MovesetFile.CLIFFWAIT, -1)
+    Character.edit_action_parameters(RYU, Action.CliffQuick, -1, MovesetFile.CLIFFQUICK, -1)
+    Character.edit_action_parameters(RYU, Action.CliffSlow, -1, MovesetFile.CLIFFSLOW, -1)
+    Character.edit_action_parameters(RYU, Action.CliffAttackQuick2, -1, MovesetFile.EDGEATTACKF, -1)
+    Character.edit_action_parameters(RYU, Action.CliffAttackSlow2, -1, MovesetFile.EDGEATTACKS, -1)
+    Character.edit_action_parameters(RYU, Action.Taunt, File.RYU_ANIM_TAUNT, MovesetFile.TAUNT, -1)
+    Character.edit_action_parameters(RYU, Action.ShieldBreak, -1, MovesetFile.SHIELD_BREAK_, -1)
+    Character.edit_action_parameters(RYU, Action.Stun, -1, MovesetFile.STUN_, -1)
+    Character.edit_action_parameters(RYU, Action.Jab1, File.RYU_ANIM_JABH, MovesetFile.ROUNDHOUSE, 0)
+    Character.edit_action_parameters(RYU, Action.DashAttack, File.RYU_ANIM_DASHATTACK, MovesetFile.DASH_ATTACK, 0x40000000)
     Character.edit_action_parameters(RYU, Action.FTiltHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FTiltMidHigh, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.FTilt, File.RYU_ANIM_TILTFH, FTILTH, 0x40000000)
+    Character.edit_action_parameters(RYU, Action.FTilt, File.RYU_ANIM_TILTFH, MovesetFile.FTILTH, 0x40000000)
     Character.edit_action_parameters(RYU, Action.FTiltMidLow, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FTiltLow, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.UTilt, File.RYU_ANIM_TILTUH, UTILTH, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.DTilt, File.RYU_ANIM_TILTDH, DTILTH, 0)
+    Character.edit_action_parameters(RYU, Action.UTilt, File.RYU_ANIM_TILTUH, MovesetFile.UTILTH, 0x00000000)
+    Character.edit_action_parameters(RYU, Action.DTilt, File.RYU_ANIM_TILTDH, MovesetFile.DTILTH, 0)
     Character.edit_action_parameters(RYU, Action.FSmashHigh, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.FSmash, File.RYU_ANIM_SMASHF, FSMASH, 0x40000000)
+    Character.edit_action_parameters(RYU, Action.FSmash, File.RYU_ANIM_SMASHF, MovesetFile.FSMASH, 0x40000000)
     Character.edit_action_parameters(RYU, Action.FSmashLow, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(RYU, Action.USmash, File.RYU_ANIM_SMASHU, USMASH, 0x40000000)
-    Character.edit_action_parameters(RYU, Action.DSmash, File.RYU_ANIM_SMASHD, DSMASH, -1)
-    Character.edit_action_parameters(RYU, Action.AttackAirN, File.RYU_ANIM_AIRN, NAIR, -1)
-    Character.edit_action_parameters(RYU, Action.AttackAirF, File.RYU_ANIM_AIRF, FAIR, -1)
-    Character.edit_action_parameters(RYU, Action.AttackAirB, File.RYU_ANIM_AIRB, BAIR, -1)
-    Character.edit_action_parameters(RYU, Action.AttackAirU, File.RYU_ANIM_AIRU, UAIR, -1)
-    Character.edit_action_parameters(RYU, Action.AttackAirD, File.RYU_ANIM_AIRD, DAIR, -1)
+    Character.edit_action_parameters(RYU, Action.USmash, File.RYU_ANIM_SMASHU, MovesetFile.USMASH, 0x40000000)
+    Character.edit_action_parameters(RYU, Action.DSmash, File.RYU_ANIM_SMASHD, MovesetFile.DSMASH, -1)
+    Character.edit_action_parameters(RYU, Action.AttackAirN, File.RYU_ANIM_AIRN, MovesetFile.NAIR, -1)
+    Character.edit_action_parameters(RYU, Action.AttackAirF, File.RYU_ANIM_AIRF, MovesetFile.FAIR, -1)
+    Character.edit_action_parameters(RYU, Action.AttackAirB, File.RYU_ANIM_AIRB, MovesetFile.BAIR, -1)
+    Character.edit_action_parameters(RYU, Action.AttackAirU, File.RYU_ANIM_AIRU, MovesetFile.UAIR, -1)
+    Character.edit_action_parameters(RYU, Action.AttackAirD, File.RYU_ANIM_AIRD, MovesetFile.DAIR, -1)
     Character.edit_action_parameters(RYU, Action.LandingAirF, 0, 0x80000000, -1)
     Character.edit_action_parameters(RYU, Action.LandingAirB, File.RYU_ANIM_LANDINGAIRB, -1, -1)
-    Character.edit_action_parameters(RYU, 0xE0, File.RYU_ANIM_ENTRYR, ENTRY, 0x40000009)
-    Character.edit_action_parameters(RYU, 0xE1, File.RYU_ANIM_ENTRYL, ENTRY, 0x40000009)
-    Character.edit_action_parameters(RYU, 0xE4, File.RYU_ANIM_HADOUKENGND, NSP_AIR, 0x40000000)
-    Character.edit_action_parameters(RYU, 0xE5, File.RYU_ANIM_HADOUKENGND, NSP_AIR, 0x40000000)
-    Character.edit_action_parameters(RYU, 0xE6, File.RYU_ANIM_DSPSTART, dspStart, 0x40000000)
-    Character.edit_action_parameters(RYU, 0xE9, File.RYU_ANIM_DSPAIRSTART, dspAirStart, 0x0) // aerial dsp
+    Character.edit_action_parameters(RYU, 0xE0, File.RYU_ANIM_ENTRYR, MovesetFile.ENTRY, 0x40000009)
+    Character.edit_action_parameters(RYU, 0xE1, File.RYU_ANIM_ENTRYL, MovesetFile.ENTRY, 0x40000009)
+    Character.edit_action_parameters(RYU, 0xE4, File.RYU_ANIM_HADOUKENGND, MovesetFile.NSP_AIR, 0x40000000)
+    Character.edit_action_parameters(RYU, 0xE5, File.RYU_ANIM_HADOUKENGND, MovesetFile.NSP_AIR, 0x40000000)
+    Character.edit_action_parameters(RYU, 0xE6, File.RYU_ANIM_DSPSTART, MovesetFile.dspStart, 0x40000000)
+    Character.edit_action_parameters(RYU, 0xE9, File.RYU_ANIM_DSPAIRSTART, MovesetFile.dspAirStart, 0x0) // aerial dsp
     Character.edit_action_parameters(RYU, Action.Crouch, File.RYU_ANIM_CROUCHSTART, -1, -1)
     Character.edit_action_parameters(RYU, Action.CrouchIdle, File.RYU_ANIM_CROUCHWAIT, -1, -1)
     Character.edit_action_parameters(RYU, Action.CrouchEnd, File.RYU_ANIM_CROUCHEND, -1, -1)
     
-    Character.edit_action_parameters(RYU, Action.Run, File.RYU_ANIM_RUN, RUN_, -1)
+    Character.edit_action_parameters(RYU, Action.Run, File.RYU_ANIM_RUN, MovesetFile.RUN_, -1)
     Character.edit_action_parameters(RYU, Action.RunBrake, File.RYU_ANIM_RUNBRAKE, -1, -1)
     Character.edit_action_parameters(RYU, Action.Turn, File.RYU_ANIM_TURN, -1, -1);
-    Character.edit_action_parameters(RYU, Action.TurnRun, File.RYU_ANIM_TURNRUN, RUNTURN, -1);
+    Character.edit_action_parameters(RYU, Action.TurnRun, File.RYU_ANIM_TURNRUN, MovesetFile.RUNTURN, -1);
 
     Character.edit_action_parameters(RYU, Action.DownBounceD, File.RYU_ANIM_DOWNBOUNCED, -1, -1)
     Character.edit_action_parameters(RYU, Action.DownBounceU, File.RYU_ANIM_DOWNBOUNCEU, -1, -1)
@@ -187,54 +195,54 @@ scope Ryu {
     Character.edit_action_parameters(RYU, Action.DownBackD, File.RYU_ANIM_DOWNBACKD, -1, -1)
     Character.edit_action_parameters(RYU, Action.DownBackU, File.RYU_ANIM_DOWNBACKU, -1, -1)
 
-    Character.edit_action_parameters(RYU, Action.LightItemPickup,    File.RYU_ANIM_LIGHTGET,        LIGHT_ITEM_PICKUP,       -1)
-    Character.edit_action_parameters(RYU, Action.ItemDrop,           File.RYU_ANIM_LIGHTDROP,       ITEM_DROP,                -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowDash,      File.RYU_ANIM_LIGHTTHROWDASH,  ITEM_THROW_DASH,          -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowF,         File.RYU_ANIM_LIGHTTHROWF,     ITEM_THROW_F,             -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowB,         File.RYU_ANIM_LIGHTTHROWF,     ITEM_THROW_B,             -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowU,         File.RYU_ANIM_LIGHTTHROWU,     ITEM_THROW_U,             -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowD,         File.RYU_ANIM_LIGHTTHROWD,     ITEM_THROW_D,             -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowSmashF,    File.RYU_ANIM_LIGHTTHROWF,     ITEM_THROW_SMASH_F,       -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowSmashB,    File.RYU_ANIM_LIGHTTHROWF,     ITEM_THROW_SMASH_B,       -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowSmashU,    File.RYU_ANIM_LIGHTTHROWU,     ITEM_THROW_SMASH_U,       -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowSmashD,    File.RYU_ANIM_LIGHTTHROWD,     ITEM_THROW_SMASH_D,       -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirF,      File.RYU_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_F,         -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirB,      File.RYU_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_B,         -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirU,      File.RYU_ANIM_LIGHTTHROWAIRU,  ITEM_THROW_AIR_U,         -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirD,      File.RYU_ANIM_LIGHTTHROWAIRD,  ITEM_THROW_AIR_D,         -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashF, File.RYU_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_SMASH_F,   -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashB, File.RYU_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_SMASH_B,   -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashU, File.RYU_ANIM_LIGHTTHROWAIRU,  ITEM_THROW_AIR_SMASH_U,   -1)
-    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashD, File.RYU_ANIM_LIGHTTHROWAIRD,  ITEM_THROW_AIR_SMASH_D,   -1)
+    Character.edit_action_parameters(RYU, Action.LightItemPickup,    File.RYU_ANIM_LIGHTGET,        MovesetFile.LIGHT_ITEM_PICKUP,       -1)
+    Character.edit_action_parameters(RYU, Action.ItemDrop,           File.RYU_ANIM_LIGHTDROP,       MovesetFile.ITEM_DROP,                -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowDash,      File.RYU_ANIM_LIGHTTHROWDASH,  MovesetFile.ITEM_THROW_DASH,          -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowF,         File.RYU_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_F,             -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowB,         File.RYU_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_B,             -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowU,         File.RYU_ANIM_LIGHTTHROWU,     MovesetFile.ITEM_THROW_U,             -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowD,         File.RYU_ANIM_LIGHTTHROWD,     MovesetFile.ITEM_THROW_D,             -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowSmashF,    File.RYU_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_SMASH_F,       -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowSmashB,    File.RYU_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_SMASH_B,       -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowSmashU,    File.RYU_ANIM_LIGHTTHROWU,     MovesetFile.ITEM_THROW_SMASH_U,       -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowSmashD,    File.RYU_ANIM_LIGHTTHROWD,     MovesetFile.ITEM_THROW_SMASH_D,       -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirF,      File.RYU_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_F,         -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirB,      File.RYU_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_B,         -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirU,      File.RYU_ANIM_LIGHTTHROWAIRU,  MovesetFile.ITEM_THROW_AIR_U,         -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirD,      File.RYU_ANIM_LIGHTTHROWAIRD,  MovesetFile.ITEM_THROW_AIR_D,         -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashF, File.RYU_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_SMASH_F,   -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashB, File.RYU_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_SMASH_B,   -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashU, File.RYU_ANIM_LIGHTTHROWAIRU,  MovesetFile.ITEM_THROW_AIR_SMASH_U,   -1)
+    Character.edit_action_parameters(RYU, Action.ItemThrowAirSmashD, File.RYU_ANIM_LIGHTTHROWAIRD,  MovesetFile.ITEM_THROW_AIR_SMASH_D,   -1)
 
     Character.edit_action_parameters(RYU, Action.RayGunShoot,        File.RYU_ANIM_ITEMSHOOT,       -1, 0x00000000)
     Character.edit_action_parameters(RYU, Action.RayGunShootAir,     File.RYU_ANIM_ITEMSHOOTAIR,    -1, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FireFlowerShoot,    File.RYU_ANIM_ITEMSHOOT,       -1, 0x00000000)
     Character.edit_action_parameters(RYU, Action.FireFlowerShootAir, File.RYU_ANIM_ITEMSHOOTAIR,    -1, 0x00000000)
 
-    Character.edit_action_parameters(RYU, Action.HammerIdle,         File.RYU_ANIM_HAMMER,          HAMMER, -1)
-    Character.edit_action_parameters(RYU, Action.HammerWalk,         File.RYU_ANIM_HAMMER,          HAMMER, -1)
-    Character.edit_action_parameters(RYU, Action.HammerTurn,         File.RYU_ANIM_HAMMER,          HAMMER, -1)
-    Character.edit_action_parameters(RYU, Action.HammerJumpSquat,    File.RYU_ANIM_HAMMER,          HAMMER, -1)
-    Character.edit_action_parameters(RYU, Action.HammerAir,          File.RYU_ANIM_HAMMER,          HAMMER, -1)
-    Character.edit_action_parameters(RYU, Action.HammerLanding,      File.RYU_ANIM_HAMMER,          HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerIdle,         File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerWalk,         File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerTurn,         File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerJumpSquat,    File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerAir,          File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(RYU, Action.HammerLanding,      File.RYU_ANIM_HAMMER,          MovesetFile.HAMMER, -1)
 
-    Character.edit_action_parameters(RYU, Action.BeamSwordNeutral,   File.RYU_ANIM_SWING1,          BEAMSWORD_JAB,   -1)
-    Character.edit_action_parameters(RYU, Action.BeamSwordTilt,      File.RYU_ANIM_SWING3,          BEAMSWORD_TILT,  -1)
-    Character.edit_action_parameters(RYU, Action.BeamSwordSmash,     File.RYU_ANIM_SWING4,          BEAMSWORD_SMASH, -1)
-    Character.edit_action_parameters(RYU, Action.BeamSwordDash,      File.RYU_ANIM_SWINGDASH,       BEAMSWORD_DASH,  -1)
-    Character.edit_action_parameters(RYU, Action.BatNeutral,         File.RYU_ANIM_SWING1,          BAT_JAB,         -1)
-    Character.edit_action_parameters(RYU, Action.BatTilt,            File.RYU_ANIM_SWING3,          BAT_TILT,        -1)
-    Character.edit_action_parameters(RYU, Action.BatSmash,           File.RYU_ANIM_SWING4,          BAT_SMASH,       -1)
-    Character.edit_action_parameters(RYU, Action.BatDash,            File.RYU_ANIM_SWINGDASH,       BAT_DASH,        -1)
-    Character.edit_action_parameters(RYU, Action.FanNeutral,         File.RYU_ANIM_SWING1,          FAN_JAB,         -1)
-    Character.edit_action_parameters(RYU, Action.FanTilt,            File.RYU_ANIM_SWING3,          FAN_TILT,        -1)
-    Character.edit_action_parameters(RYU, Action.FanSmash,           File.RYU_ANIM_SWING4,          FAN_SMASH,       -1)
-    Character.edit_action_parameters(RYU, Action.FanDash,            File.RYU_ANIM_SWINGDASH,       FAN_DASH,        -1)
-    Character.edit_action_parameters(RYU, Action.StarRodNeutral,     File.RYU_ANIM_SWING1,          STARROD_JAB,     -1)
-    Character.edit_action_parameters(RYU, Action.StarRodTilt,        File.RYU_ANIM_SWING3,          STARROD_TILT,    -1)
-    Character.edit_action_parameters(RYU, Action.StarRodSmash,       File.RYU_ANIM_SWING4,          STARROD_SMASH,   -1)
-    Character.edit_action_parameters(RYU, Action.StarRodDash,        File.RYU_ANIM_SWINGDASH,       STARROD_DASH,    -1)
+    Character.edit_action_parameters(RYU, Action.BeamSwordNeutral,   File.RYU_ANIM_SWING1,          MovesetFile.BEAMSWORD_JAB,   -1)
+    Character.edit_action_parameters(RYU, Action.BeamSwordTilt,      File.RYU_ANIM_SWING3,          MovesetFile.BEAMSWORD_TILT,  -1)
+    Character.edit_action_parameters(RYU, Action.BeamSwordSmash,     File.RYU_ANIM_SWING4,          MovesetFile.BEAMSWORD_SMASH, -1)
+    Character.edit_action_parameters(RYU, Action.BeamSwordDash,      File.RYU_ANIM_SWINGDASH,       MovesetFile.BEAMSWORD_DASH,  -1)
+    Character.edit_action_parameters(RYU, Action.BatNeutral,         File.RYU_ANIM_SWING1,          MovesetFile.BAT_JAB,         -1)
+    Character.edit_action_parameters(RYU, Action.BatTilt,            File.RYU_ANIM_SWING3,          MovesetFile.BAT_TILT,        -1)
+    Character.edit_action_parameters(RYU, Action.BatSmash,           File.RYU_ANIM_SWING4,          MovesetFile.BAT_SMASH,       -1)
+    Character.edit_action_parameters(RYU, Action.BatDash,            File.RYU_ANIM_SWINGDASH,       MovesetFile.BAT_DASH,        -1)
+    Character.edit_action_parameters(RYU, Action.FanNeutral,         File.RYU_ANIM_SWING1,          MovesetFile.FAN_JAB,         -1)
+    Character.edit_action_parameters(RYU, Action.FanTilt,            File.RYU_ANIM_SWING3,          MovesetFile.FAN_TILT,        -1)
+    Character.edit_action_parameters(RYU, Action.FanSmash,           File.RYU_ANIM_SWING4,          MovesetFile.FAN_SMASH,       -1)
+    Character.edit_action_parameters(RYU, Action.FanDash,            File.RYU_ANIM_SWINGDASH,       MovesetFile.FAN_DASH,        -1)
+    Character.edit_action_parameters(RYU, Action.StarRodNeutral,     File.RYU_ANIM_SWING1,          MovesetFile.STARROD_JAB,     -1)
+    Character.edit_action_parameters(RYU, Action.StarRodTilt,        File.RYU_ANIM_SWING3,          MovesetFile.STARROD_TILT,    -1)
+    Character.edit_action_parameters(RYU, Action.StarRodSmash,       File.RYU_ANIM_SWING4,          MovesetFile.STARROD_SMASH,   -1)
+    Character.edit_action_parameters(RYU, Action.StarRodDash,        File.RYU_ANIM_SWINGDASH,       MovesetFile.STARROD_DASH,    -1)
 
     // Modify Actions // Action // Staling ID // Main ASM // Interrupt/Other ASM // Movement/Physics ASM // Collision ASM
     Character.edit_action(RYU, 0xE0, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // LEFT ENTRY
@@ -247,27 +255,27 @@ scope Ryu {
     Character.edit_action(RYU, 0xE9, -1, RyuSpecial.DSP.Start.main, 0, RyuSpecial.DSP.Start.physics, 0x800DE978)
 
     // Add Action Parameters // Action Name // Base Action // Animation // Moveset Data // Flags
-    Character.add_new_action_params(RYU, JAB_H, -1, File.RYU_ANIM_JABH, ROUNDHOUSE, 0x0)
-    Character.add_new_action_params(RYU, DTILT_H, -1, File.RYU_ANIM_TILTDH, DTILTH, 0x00000000)
-    Character.add_new_action_params(RYU, UTILT_H, -1, File.RYU_ANIM_TILTUH, UTILTH, 0x00000000)
-    Character.add_new_action_params(RYU, FTILT_H, -1, File.RYU_ANIM_TILTFH, FTILTH, 0x40000000)
-    Character.add_new_action_params(RYU, USP_L, -1, File.RYU_ANIM_SHORYUKEN, USP_L, 0x40000000)
-    Character.add_new_action_params(RYU, USP_AIR_L, -1, File.RYU_ANIM_SHORYUKEN, USP_L, 0x40000000)
-    Character.add_new_action_params(RYU, JAB_L, -1, File.RYU_ANIM_JAB1, JAB_1, 0x00000000)
-    Character.add_new_action_params(RYU, JAB_L2, -1, File.RYU_ANIM_JAB2, JAB_2, 0x40000000)
-    Character.add_new_action_params(RYU, JAB_L3, -1, File.RYU_ANIM_JAB3, JAB_3, 0x40000000)
-    Character.add_new_action_params(RYU, DTILT_L, -1, File.RYU_ANIM_TILTD, DTILTL, 0x00000000)
-    Character.add_new_action_params(RYU, UTILT_L, -1, File.RYU_ANIM_TILTU, UTILTL, 0x00000000)
-    Character.add_new_action_params(RYU, FTILT_L, -1, File.RYU_ANIM_TILTF, FTILTL, 0x40000000)
-    Character.add_new_action_params(RYU, JAB_CLOSE, -1, File.RYU_ANIM_TILTUH, JAB_CLOSE, 0x00000000)
-    Character.add_new_action_params(RYU, FTILT_CLOSE, -1, File.RYU_ANIM_TILTFCLOSE, FTILTCLOSE, 0x00000000)
-    Character.add_new_action_params(RYU, DSP_L, 0xE6, File.RYU_ANIM_DSPLOOP, DSP_L, 0x0)
-    Character.add_new_action_params(RYU, DSP_H, 0xE6, File.RYU_ANIM_DSPLOOP, dspH, 0x0)
-    Character.add_new_action_params(RYU, DSP_AIR, 0xE6, File.RYU_ANIM_DSPLOOP, dspAirLoop, 0x0)
-    Character.add_new_action_params(RYU, DSP_END, 0xE6, File.RYU_ANIM_DSPEND, dspEnd, 0x0)
+    Character.add_new_action_params(RYU, JAB_H, -1, File.RYU_ANIM_JABH, MovesetFile.ROUNDHOUSE, 0x0)
+    Character.add_new_action_params(RYU, DTILT_H, -1, File.RYU_ANIM_TILTDH, MovesetFile.DTILTH, 0x00000000)
+    Character.add_new_action_params(RYU, UTILT_H, -1, File.RYU_ANIM_TILTUH, MovesetFile.UTILTH, 0x00000000)
+    Character.add_new_action_params(RYU, FTILT_H, -1, File.RYU_ANIM_TILTFH, MovesetFile.FTILTH, 0x40000000)
+    Character.add_new_action_params(RYU, USP_L, -1, File.RYU_ANIM_SHORYUKEN, MovesetFile.USP_L, 0x40000000)
+    Character.add_new_action_params(RYU, USP_AIR_L, -1, File.RYU_ANIM_SHORYUKEN, MovesetFile.USP_L, 0x40000000)
+    Character.add_new_action_params(RYU, JAB_L, -1, File.RYU_ANIM_JAB1, MovesetFile.JAB_1, 0x00000000)
+    Character.add_new_action_params(RYU, JAB_L2, -1, File.RYU_ANIM_JAB2, MovesetFile.JAB_2, 0x40000000)
+    Character.add_new_action_params(RYU, JAB_L3, -1, File.RYU_ANIM_JAB3, MovesetFile.JAB_3, 0x40000000)
+    Character.add_new_action_params(RYU, DTILT_L, -1, File.RYU_ANIM_TILTD, MovesetFile.DTILTL, 0x00000000)
+    Character.add_new_action_params(RYU, UTILT_L, -1, File.RYU_ANIM_TILTU, MovesetFile.UTILTL, 0x00000000)
+    Character.add_new_action_params(RYU, FTILT_L, -1, File.RYU_ANIM_TILTF, MovesetFile.FTILTL, 0x40000000)
+    Character.add_new_action_params(RYU, JAB_CLOSE, -1, File.RYU_ANIM_TILTUH, MovesetFile.JAB_CLOSE, 0x00000000)
+    Character.add_new_action_params(RYU, FTILT_CLOSE, -1, File.RYU_ANIM_TILTFCLOSE, MovesetFile.FTILTCLOSE, 0x00000000)
+    Character.add_new_action_params(RYU, DSP_L, 0xE6, File.RYU_ANIM_DSPLOOP, MovesetFile.DSP_L, 0x0)
+    Character.add_new_action_params(RYU, DSP_H, 0xE6, File.RYU_ANIM_DSPLOOP, MovesetFile.dspH, 0x0)
+    Character.add_new_action_params(RYU, DSP_AIR, 0xE6, File.RYU_ANIM_DSPLOOP, MovesetFile.dspAirLoop, 0x0)
+    Character.add_new_action_params(RYU, DSP_END, 0xE6, File.RYU_ANIM_DSPEND, MovesetFile.dspEnd, 0x0)
     Character.add_new_action_params(RYU, DSP_AIREND, 0xE6, File.RYU_ANIM_DSPAIREND, 0x0, 0x0)
-    Character.add_new_action_params(RYU, USP_H, -1, File.RYU_ANIM_SHORYUKEN, USP_H, 0x40000000)
-    Character.add_new_action_params(RYU, USP_AIR_H, -1, File.RYU_ANIM_SHORYUKEN, USP_H, 0x40000000)
+    Character.add_new_action_params(RYU, USP_H, -1, File.RYU_ANIM_SHORYUKEN, MovesetFile.USP_H, 0x40000000)
+    Character.add_new_action_params(RYU, USP_AIR_H, -1, File.RYU_ANIM_SHORYUKEN, MovesetFile.USP_H, 0x40000000)
     Character.add_new_action_params(RYU, USP_FALL, -1, File.RYU_ANIM_SPECIALHI2, -1, 0x0)
 
     // Add Actions // Action Name // Base Action //Parameters // Staling ID // Main ASM // Interrupt/Other ASM // Movement/Physics ASM // Collision ASM
@@ -328,13 +336,13 @@ scope Ryu {
 
     // Modify Menu Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_menu_action_parameters(RYU, 0x0, File.RYU_ANIM_IDLE, -1, -1)
-    Character.edit_menu_action_parameters(RYU, 0x1, File.RYU_ANIM_WIN1, VICTORY_POSE_1, -1)
-    Character.edit_menu_action_parameters(RYU, 0x2, File.RYU_ANIM_WIN1, VICTORY_POSE_1, -1)
-    Character.edit_menu_action_parameters(RYU, 0x3, File.RYU_ANIM_WIN1, VICTORY_POSE_1, -1)
-    Character.edit_menu_action_parameters(RYU, 0x4, File.RYU_ANIM_WIN1, VICTORY_POSE_1, -1)
+    Character.edit_menu_action_parameters(RYU, 0x1, File.RYU_ANIM_WIN1, MovesetFile.VICTORY_POSE_1, -1)
+    Character.edit_menu_action_parameters(RYU, 0x2, File.RYU_ANIM_WIN1, MovesetFile.VICTORY_POSE_1, -1)
+    Character.edit_menu_action_parameters(RYU, 0x3, File.RYU_ANIM_WIN1, MovesetFile.VICTORY_POSE_1, -1)
+    Character.edit_menu_action_parameters(RYU, 0x4, File.RYU_ANIM_WIN1, MovesetFile.VICTORY_POSE_1, -1)
     Character.edit_menu_action_parameters(RYU, 0x5, File.RYU_ANIM_CLAPS, -1, -1)
     // Character.edit_menu_action_parameters(RYU, 0xE, File.GND_1P_CPU, ONEP, -1)
-    Character.edit_menu_action_parameters(RYU, 0xD, File.RYU_ANIM_CLASSIC, ONEP, -1)
+    Character.edit_menu_action_parameters(RYU, 0xD, File.RYU_ANIM_CLASSIC, MovesetFile.ONEP, -1)
 
     Character.table_patch_start(air_usp, Character.id.RYU, 0x4)
     dw RyuSpecial.USP.air_initial_

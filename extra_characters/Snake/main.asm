@@ -4,49 +4,55 @@ include "./SnakeSpecial.asm"
 
 scope Snake {
 
-    insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
-    insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
-    insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
-    insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_)
-    CUSTOM_THROWB:; Moveset.THROW_DATA(throwBData); Moveset.GO_TO(throwB)
-    CUSTOM_THROWF:; Moveset.THROW_DATA(throwFData); Moveset.GO_TO(throwF)
-    GRAB_:; Moveset.THROW_DATA(throwFData); Moveset.GO_TO(grab)
+    scope MovesetFile {
+        insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
+        insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
+        insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
+        insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_)
+        CUSTOM_THROWB:; Moveset.THROW_DATA(MovesetFile.throwBData); Moveset.GO_TO(MovesetFile.throwB)
+        CUSTOM_THROWF:; Moveset.THROW_DATA(MovesetFile.throwFData); Moveset.GO_TO(MovesetFile.throwF)
+        GRAB_:; Moveset.THROW_DATA(MovesetFile.throwFData); Moveset.GO_TO(MovesetFile.grab)
 
-	insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+        insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+
+        ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
+        ITEM_THROW_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000B; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000B; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+        ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+
+        c4Detonate:
+            Moveset.HIDE_ITEM()
+            Moveset.AFTER(8);
+            Moveset.RANDOM_SFX(100, 0x1, 0x2, C4_VOICE_ARRAY);
+            Moveset.AFTER(22);
+            Moveset.CREATE_GFX(17, 31, 0, 0, 0, 0, 0, 0);
+            Moveset.END();
+
+        hide_item:
+            Moveset.HIDE_ITEM()
+            Moveset.END();
+
+        UAIR_LANDING:
+        dw 0x38000049, 0x98003400, 0x00000000, 0x00000000, 0x00000000, 0x00000000
+    }
 
     C4_VOICE_ARRAY:; dh Snake.FGM.NOW; dh Snake.FGM.THERE; OS.align(4);
-    c4Detonate:
-		Moveset.HIDE_ITEM()
-        Moveset.AFTER(8);
-        Moveset.RANDOM_SFX(100, 0x1, 0x2, C4_VOICE_ARRAY);
-        Moveset.AFTER(22);
-        Moveset.CREATE_GFX(17, 31, 0, 0, 0, 0, 0, 0);
-        Moveset.END();
 	
-	hide_item:
-		Moveset.HIDE_ITEM()
-	    Moveset.END();
 
-	UAIR_LANDING:
-	dw 0x38000049, 0x98003400, 0x00000000, 0x00000000, 0x00000000, 0x00000000
 
-    ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
-    ITEM_THROW_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000B; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000B; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
-    ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
 
     // Modify Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_action_parameters(SNAKE, Action.Entry, File.SNAKE_ANIM_IDLE, -1, -1)
@@ -55,7 +61,7 @@ scope Snake {
     Character.edit_action_parameters(SNAKE, Action.Revive2, File.SNAKE_ANIM_DOWNSTANDD, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.ReviveWait, File.SNAKE_ANIM_IDLE, -1, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.Taunt, File.SNAKE_ANIM_TAUNT, tauntColonel, 0x10000000)
+    Character.edit_action_parameters(SNAKE, Action.Taunt, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntColonel, 0x10000000)
 
     Character.edit_action_parameters(SNAKE, Action.Walk1, File.SNAKE_ANIM_WALK1, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.Walk2, File.SNAKE_ANIM_WALK2, -1, -1)
@@ -66,28 +72,28 @@ scope Snake {
     Character.edit_action_parameters(SNAKE, Action.CrouchEnd, File.SNAKE_ANIM_CROUCHEND, -1, -1)
 
     Character.edit_action_parameters(SNAKE, Action.Dash, File.SNAKE_ANIM_DASH, -1, -1)
-    Character.edit_action_parameters(SNAKE, Action.Run, File.SNAKE_ANIM_RUN, RUN_, -1)
+    Character.edit_action_parameters(SNAKE, Action.Run, File.SNAKE_ANIM_RUN, MovesetFile.RUN_, -1)
     Character.edit_action_parameters(SNAKE, Action.TurnRun, File.SNAKE_ANIM_TURNRUN, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.RunBrake, File.SNAKE_ANIM_RUNBRAKE, -1, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.JumpF, File.SNAKE_ANIM_JUMPF, jump, -1)
-    Character.edit_action_parameters(SNAKE, Action.JumpB, File.SNAKE_ANIM_JUMPB, jump, -1)
-    Character.edit_action_parameters(SNAKE, Action.JumpAerialF, File.SNAKE_ANIM_JUMPAERIALF, jumpAerial, -1)
-    Character.edit_action_parameters(SNAKE, Action.JumpAerialB, File.SNAKE_ANIM_JUMPAERIALB, jumpAerial, -1)
+    Character.edit_action_parameters(SNAKE, Action.JumpF, File.SNAKE_ANIM_JUMPF, MovesetFile.jump, -1)
+    Character.edit_action_parameters(SNAKE, Action.JumpB, File.SNAKE_ANIM_JUMPB, MovesetFile.jump, -1)
+    Character.edit_action_parameters(SNAKE, Action.JumpAerialF, File.SNAKE_ANIM_JUMPAERIALF, MovesetFile.jumpAerial, -1)
+    Character.edit_action_parameters(SNAKE, Action.JumpAerialB, File.SNAKE_ANIM_JUMPAERIALB, MovesetFile.jumpAerial, -1)
     Character.edit_action_parameters(SNAKE, Action.Fall, File.SNAKE_ANIM_FALL, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.FallAerial, File.SNAKE_ANIM_FALLAERIAL, -1, -1)
     
-    Character.edit_action_parameters(SNAKE, Action.Jab1, File.SNAKE_ANIM_JAB1, jab1, -1)
-    Character.edit_action_parameters(SNAKE, Action.Jab2, File.SNAKE_ANIM_JAB2, jab2, -1)
-    Character.edit_action_parameters(SNAKE, 0xDC, File.SNAKE_ANIM_JAB3, jab3, -1)
+    Character.edit_action_parameters(SNAKE, Action.Jab1, File.SNAKE_ANIM_JAB1, MovesetFile.jab1, -1)
+    Character.edit_action_parameters(SNAKE, Action.Jab2, File.SNAKE_ANIM_JAB2, MovesetFile.jab2, -1)
+    Character.edit_action_parameters(SNAKE, 0xDC, File.SNAKE_ANIM_JAB3, MovesetFile.jab3, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.DashAttack, File.SNAKE_ANIM_ATTACKDASH, attackDash, -1)
+    Character.edit_action_parameters(SNAKE, Action.DashAttack, File.SNAKE_ANIM_ATTACKDASH, MovesetFile.attackDash, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.AttackAirN, File.SNAKE_ANIM_AIRN, airN, -1)
-    Character.edit_action_parameters(SNAKE, Action.AttackAirF, File.SNAKE_ANIM_AIRF, airF, -1)
-    Character.edit_action_parameters(SNAKE, Action.AttackAirB, File.SNAKE_ANIM_AIRB, airB, -1)
-    Character.edit_action_parameters(SNAKE, Action.AttackAirU, File.SNAKE_ANIM_AIRU, airU, -1)
-    Character.edit_action_parameters(SNAKE, Action.AttackAirD, File.SNAKE_ANIM_AIRD, airD, -1)
+    Character.edit_action_parameters(SNAKE, Action.AttackAirN, File.SNAKE_ANIM_AIRN, MovesetFile.airN, -1)
+    Character.edit_action_parameters(SNAKE, Action.AttackAirF, File.SNAKE_ANIM_AIRF, MovesetFile.airF, -1)
+    Character.edit_action_parameters(SNAKE, Action.AttackAirB, File.SNAKE_ANIM_AIRB, MovesetFile.airB, -1)
+    Character.edit_action_parameters(SNAKE, Action.AttackAirU, File.SNAKE_ANIM_AIRU, MovesetFile.airU, -1)
+    Character.edit_action_parameters(SNAKE, Action.AttackAirD, File.SNAKE_ANIM_AIRD, MovesetFile.airD, -1)
 
     Character.edit_action_parameters(SNAKE, Action.FTiltHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(SNAKE, Action.FTiltMidHigh, 0, 0x80000000, 0x00000000)
@@ -97,25 +103,25 @@ scope Snake {
 
     Character.edit_action_parameters(SNAKE, Action.FSmashHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(SNAKE, Action.FSmashMidHigh, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(SNAKE, Action.FSmash, File.SNAKE_ANIM_SMASHF, smashF, 0x00000000)
+    Character.edit_action_parameters(SNAKE, Action.FSmash, File.SNAKE_ANIM_SMASHF, MovesetFile.smashF, 0x00000000)
     Character.edit_action_parameters(SNAKE, Action.FSmashMidLow, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(SNAKE, Action.FSmashLow, 0, 0x80000000, 0x00000000)
 
-    Character.edit_action_parameters(SNAKE, Action.USmash, File.SNAKE_ANIM_SMASHU, smashU, 0x00000000)
+    Character.edit_action_parameters(SNAKE, Action.USmash, File.SNAKE_ANIM_SMASHU, MovesetFile.smashU, 0x00000000)
 
-    Character.edit_action_parameters(SNAKE, Action.DSmash, File.SNAKE_ANIM_SMASHF, smashF, 0x00000000)
+    Character.edit_action_parameters(SNAKE, Action.DSmash, File.SNAKE_ANIM_SMASHF, MovesetFile.smashF, 0x00000000)
 
-    Character.edit_action_parameters(SNAKE, Action.DTilt, File.SNAKE_ANIM_TILTD, tiltD, -1)
-    Character.edit_action_parameters(SNAKE, Action.UTilt, File.SNAKE_ANIM_TILTU, tiltU, -1)
+    Character.edit_action_parameters(SNAKE, Action.DTilt, File.SNAKE_ANIM_TILTD, MovesetFile.tiltD, -1)
+    Character.edit_action_parameters(SNAKE, Action.UTilt, File.SNAKE_ANIM_TILTU, MovesetFile.tiltU, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.Grab, File.SNAKE_ANIM_GRAB, GRAB_, -1)
+    Character.edit_action_parameters(SNAKE, Action.Grab, File.SNAKE_ANIM_GRAB, MovesetFile.GRAB_, -1)
     Character.edit_action_parameters(SNAKE, Action.GrabPull, File.SNAKE_ANIM_GRABPULL, -1, -1)
-    Character.edit_action_parameters(SNAKE, Action.ThrowF, File.SNAKE_ANIM_THROWF, CUSTOM_THROWF, -1)
-    Character.edit_action_parameters(SNAKE, Action.ThrowB, File.SNAKE_ANIM_THROWB, CUSTOM_THROWB, -1)
+    Character.edit_action_parameters(SNAKE, Action.ThrowF, File.SNAKE_ANIM_THROWF, MovesetFile.CUSTOM_THROWF, -1)
+    Character.edit_action_parameters(SNAKE, Action.ThrowB, File.SNAKE_ANIM_THROWB, MovesetFile.CUSTOM_THROWB, -1)
 
-    Character.edit_action_parameters(SNAKE, Action.ShieldBreak, -1, SHIELDBREAK_, -1)
-    Character.edit_action_parameters(SNAKE, Action.Stun, -1, STUN_, -1)
-    Character.edit_action_parameters(SNAKE, Action.Sleep, -1, SLEEP_, -1)
+    Character.edit_action_parameters(SNAKE, Action.ShieldBreak, -1, MovesetFile.SHIELDBREAK_, -1)
+    Character.edit_action_parameters(SNAKE, Action.Stun, -1, MovesetFile.STUN_, -1)
+    Character.edit_action_parameters(SNAKE, Action.Sleep, -1, MovesetFile.SLEEP_, -1)
 
     Character.edit_action_parameters(SNAKE, Action.DamageHigh1, File.SNAKE_ANIM_DAMAGEHI1, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.DamageHigh2, File.SNAKE_ANIM_DAMAGEHI2, -1, -1)
@@ -142,12 +148,12 @@ scope Snake {
     Character.edit_action_parameters(SNAKE, Action.RollB, File.SNAKE_ANIM_ROLLB, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.RollF, File.SNAKE_ANIM_ROLLF, -1, -1)
 	
-    Character.edit_action_parameters(SNAKE, Action.Tech, File.SNAKE_ANIM_TECH, Tech, -1)
-    Character.edit_action_parameters(SNAKE, Action.TechF, File.SNAKE_ANIM_TECHF, TechRoll, -1)
-    Character.edit_action_parameters(SNAKE, Action.TechB, File.SNAKE_ANIM_TECHB, TechRoll, -1)
-    Character.edit_action_parameters(SNAKE, Action.CliffAttackQuick2, -1, CliffATKQuick, -1)
-    Character.edit_action_parameters(SNAKE, Action.CliffAttackSlow2, -1, CliffATKSlow, -1)
-    Character.edit_action_parameters(SNAKE, Action.Teeter, -1, Teeter, -1)
+    Character.edit_action_parameters(SNAKE, Action.Tech, File.SNAKE_ANIM_TECH, MovesetFile.Tech, -1)
+    Character.edit_action_parameters(SNAKE, Action.TechF, File.SNAKE_ANIM_TECHF, MovesetFile.TechRoll, -1)
+    Character.edit_action_parameters(SNAKE, Action.TechB, File.SNAKE_ANIM_TECHB, MovesetFile.TechRoll, -1)
+    Character.edit_action_parameters(SNAKE, Action.CliffAttackQuick2, -1, MovesetFile.CliffATKQuick, -1)
+    Character.edit_action_parameters(SNAKE, Action.CliffAttackSlow2, -1, MovesetFile.CliffATKSlow, -1)
+    Character.edit_action_parameters(SNAKE, Action.Teeter, -1, MovesetFile.Teeter, -1)
 
     Character.edit_action_parameters(SNAKE, Action.CapturePulled, File.SNAKE_ANIM_CAPTUREPULLED, -1, -1)
     Character.edit_action_parameters(SNAKE, Action.DownBounceD, File.SNAKE_ANIM_DOWNBOUNCED, -1, -1)
@@ -185,87 +191,87 @@ scope Snake {
     Character.edit_action_parameters(SNAKE, Action.LandingLight, File.SNAKE_ANIM_LANDING, -1, -1);
     Character.edit_action_parameters(SNAKE, Action.LandingHeavy, File.SNAKE_ANIM_LANDING, -1, -1);
     Character.edit_action_parameters(SNAKE, Action.LandingAirX, File.SNAKE_ANIM_LANDING, -1, -1);
-    Character.edit_action_parameters(SNAKE, Action.LandingAirU, File.SNAKE_ANIM_LANDINGAIRU, UAIR_LANDING, -1);
+    Character.edit_action_parameters(SNAKE, Action.LandingAirU, File.SNAKE_ANIM_LANDINGAIRU, MovesetFile.UAIR_LANDING, -1);
     Character.edit_action_parameters(SNAKE, Action.LandingAirF, File.SNAKE_ANIM_LANDINGAIRF, -1, -1);
     Character.edit_action_parameters(SNAKE, Action.LandingAirB, File.SNAKE_ANIM_LANDINGAIRB, -1, -1);
 
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowDash, File.SNAKE_ANIM_ITEMTHROWDASH, ITEM_THROW_DASH, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowF, File.SNAKE_ANIM_ITEMTHROWF, ITEM_THROW_F, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowB, File.SNAKE_ANIM_ITEMTHROWF, ITEM_THROW_B, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowU, File.SNAKE_ANIM_ITEMTHROWU, ITEM_THROW_U, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowD, File.SNAKE_ANIM_ITEMTHROWD, ITEM_THROW_D, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashF, File.SNAKE_ANIM_ITEMTHROWF, ITEM_THROW_SMASH_F, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashB, File.SNAKE_ANIM_ITEMTHROWF, ITEM_THROW_SMASH_B, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashU, File.SNAKE_ANIM_ITEMTHROWU, ITEM_THROW_SMASH_U, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashD, File.SNAKE_ANIM_ITEMTHROWD, ITEM_THROW_SMASH_D, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirF, File.SNAKE_ANIM_ITEMTHROWAIRF, ITEM_THROW_AIR_F, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirB, File.SNAKE_ANIM_ITEMTHROWAIRF, ITEM_THROW_AIR_B, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirU, File.SNAKE_ANIM_ITEMTHROWAIRU, ITEM_THROW_AIR_U, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirD, File.SNAKE_ANIM_ITEMTHROWAIRD, ITEM_THROW_AIR_D, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashF, File.SNAKE_ANIM_ITEMTHROWAIRF, ITEM_THROW_AIR_SMASH_F, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashB, File.SNAKE_ANIM_ITEMTHROWAIRF, ITEM_THROW_AIR_SMASH_B, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashU, File.SNAKE_ANIM_ITEMTHROWAIRU, ITEM_THROW_AIR_SMASH_U, -1)
-    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashD, File.SNAKE_ANIM_ITEMTHROWAIRD, ITEM_THROW_AIR_SMASH_D, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowDash, File.SNAKE_ANIM_ITEMTHROWDASH, MovesetFile.ITEM_THROW_DASH, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowF, File.SNAKE_ANIM_ITEMTHROWF, MovesetFile.ITEM_THROW_F, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowB, File.SNAKE_ANIM_ITEMTHROWF, MovesetFile.ITEM_THROW_B, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowU, File.SNAKE_ANIM_ITEMTHROWU, MovesetFile.ITEM_THROW_U, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowD, File.SNAKE_ANIM_ITEMTHROWD, MovesetFile.ITEM_THROW_D, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashF, File.SNAKE_ANIM_ITEMTHROWF, MovesetFile.ITEM_THROW_SMASH_F, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashB, File.SNAKE_ANIM_ITEMTHROWF, MovesetFile.ITEM_THROW_SMASH_B, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashU, File.SNAKE_ANIM_ITEMTHROWU, MovesetFile.ITEM_THROW_SMASH_U, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowSmashD, File.SNAKE_ANIM_ITEMTHROWD, MovesetFile.ITEM_THROW_SMASH_D, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirF, File.SNAKE_ANIM_ITEMTHROWAIRF, MovesetFile.ITEM_THROW_AIR_F, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirB, File.SNAKE_ANIM_ITEMTHROWAIRF, MovesetFile.ITEM_THROW_AIR_B, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirU, File.SNAKE_ANIM_ITEMTHROWAIRU, MovesetFile.ITEM_THROW_AIR_U, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirD, File.SNAKE_ANIM_ITEMTHROWAIRD, MovesetFile.ITEM_THROW_AIR_D, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashF, File.SNAKE_ANIM_ITEMTHROWAIRF, MovesetFile.ITEM_THROW_AIR_SMASH_F, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashB, File.SNAKE_ANIM_ITEMTHROWAIRF, MovesetFile.ITEM_THROW_AIR_SMASH_B, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashU, File.SNAKE_ANIM_ITEMTHROWAIRU, MovesetFile.ITEM_THROW_AIR_SMASH_U, -1)
+    Character.edit_action_parameters(SNAKE, Action.ItemThrowAirSmashD, File.SNAKE_ANIM_ITEMTHROWAIRD, MovesetFile.ITEM_THROW_AIR_SMASH_D, -1)
 
-    Character.edit_action_parameters(SNAKE, 0xE0, File.SNAKE_ANIM_ENTRYR, entry, 0x40000009)
-    Character.edit_action_parameters(SNAKE, 0xE1, File.SNAKE_ANIM_ENTRYL, entry, 0x40000009)
+    Character.edit_action_parameters(SNAKE, 0xE0, File.SNAKE_ANIM_ENTRYR, MovesetFile.entry, 0x40000009)
+    Character.edit_action_parameters(SNAKE, 0xE1, File.SNAKE_ANIM_ENTRYL, MovesetFile.entry, 0x40000009)
 
     // Modify Actions // Action // Staling ID // Main ASM // Interrupt/Other ASM // Movement/Physics ASM // Collision ASM
     Character.edit_action(SNAKE, 0xE0, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // LEFT ENTRY
     Character.edit_action(SNAKE, 0xE1, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // RIGHT ENTRY
 
     // Modify Menu Action Parameters // Action // Animation // Moveset Data // Flags
-    Character.edit_menu_action_parameters(SNAKE, 0x0, File.SNAKE_ANIM_IDLECSS, BOX, -1)
-    Character.edit_menu_action_parameters(SNAKE, 0x1, File.SNAKE_ANIM_VICTORY1, WIN1, -1)
-    Character.edit_menu_action_parameters(SNAKE, 0x2, File.SNAKE_ANIM_VICTORY2, WIN2, -1)
-    Character.edit_menu_action_parameters(SNAKE, 0x3, File.SNAKE_ANIM_VICTORY3, WIN3, -1)
-    Character.edit_menu_action_parameters(SNAKE, 0x4, File.SNAKE_ANIM_VICTORY1, CSS, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0x0, File.SNAKE_ANIM_IDLECSS, MovesetFile.BOX, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0x1, File.SNAKE_ANIM_VICTORY1, MovesetFile.WIN1, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0x2, File.SNAKE_ANIM_VICTORY2, MovesetFile.WIN2, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0x3, File.SNAKE_ANIM_VICTORY3, MovesetFile.WIN3, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0x4, File.SNAKE_ANIM_VICTORY1, MovesetFile.CSS, -1)
     Character.edit_menu_action_parameters(SNAKE, 0x5, File.SNAKE_ANIM_CLAPS, -1, -1)
     Character.edit_menu_action_parameters(SNAKE, 0xE, File.SNAKE_ANIM_IDLE, -1, -1)
-    Character.edit_menu_action_parameters(SNAKE, 0xD, File.SNAKE_ANIM_1PPOSE, BOX, -1)
+    Character.edit_menu_action_parameters(SNAKE, 0xD, File.SNAKE_ANIM_1PPOSE, MovesetFile.BOX, -1)
 
     // Add new actions
     // Jab 2 (with root motion)
-    Character.add_new_action_params(SNAKE, JAB2_, -1, File.SNAKE_ANIM_JAB2, jab2, 0x40000000)
+    Character.add_new_action_params(SNAKE, JAB2_, -1, File.SNAKE_ANIM_JAB2, MovesetFile.jab2, 0x40000000)
     Character.add_new_action(SNAKE, JAB2_, -1, ActionParams.JAB2_, -1, 0x8014E824, 0x8014E9B4, 0x800D8C14, 0x800DDF44)
 
     // Dash attack
-    Character.add_new_action_params(SNAKE, DASHATTACK, -1, File.SNAKE_ANIM_ATTACKDASH, attackDash, 0x40000000)
+    Character.add_new_action_params(SNAKE, DASHATTACK, -1, File.SNAKE_ANIM_ATTACKDASH, MovesetFile.attackDash, 0x40000000)
     Character.add_new_action(SNAKE, DASHATTACK, Action.DashAttack, ActionParams.DASHATTACK, -1, SnakeSpecial.DashAttack.main, 0, 0x800D8C14, 0x800DDF44)
 
     // Crouch, crawl
-    Character.add_new_action_params(SNAKE, CROUCH, -1, File.SNAKE_ANIM_CROUCH, crouch, 0x0)
+    Character.add_new_action_params(SNAKE, CROUCH, -1, File.SNAKE_ANIM_CROUCH, MovesetFile.crouch, 0x0)
     Character.add_new_action(SNAKE, CROUCH, Action.CrouchIdle, ActionParams.CROUCH, -1, 0x8014314C, SnakeSpecial.Crawl.interrupt, 0x800D8BB4, 0x800DDEC4)
 
-    Character.add_new_action_params(SNAKE, CROUCHF, -1, File.SNAKE_ANIM_CROUCHF, crouch, 0x0)
+    Character.add_new_action_params(SNAKE, CROUCHF, -1, File.SNAKE_ANIM_CROUCHF, MovesetFile.crouch, 0x0)
     Character.add_new_action(SNAKE, CROUCHF, Action.CrouchIdle, ActionParams.CROUCHF, -1, 0x8014314C, SnakeSpecial.Crawl.interrupt, SnakeSpecial.Crawl.physics, 0x800DDEC4)
 
-    Character.add_new_action_params(SNAKE, CROUCHB, -1, File.SNAKE_ANIM_CROUCHB, crouch, 0x0)
+    Character.add_new_action_params(SNAKE, CROUCHB, -1, File.SNAKE_ANIM_CROUCHB, MovesetFile.crouch, 0x0)
     Character.add_new_action(SNAKE, CROUCHB, Action.CrouchIdle, ActionParams.CROUCHB, -1, 0x8014314C, SnakeSpecial.Crawl.interrupt, SnakeSpecial.Crawl.physics, 0x800DDEC4)
 
     // Ftilt
-    Character.add_new_action_params(SNAKE, TILTF, -1, File.SNAKE_ANIM_TILTF, tiltF, 0x40000000)
+    Character.add_new_action_params(SNAKE, TILTF, -1, File.SNAKE_ANIM_TILTF, MovesetFile.tiltF, 0x40000000)
     Character.add_new_action(SNAKE, TILTF, Action.FTilt, ActionParams.TILTF, -1, SnakeSpecial.TiltF.main, 0, 0x800D8C14, 0x800DDF44)
-    Character.add_new_action_params(SNAKE, TILTF2, -1, File.SNAKE_ANIM_TILTF2, tiltF2, 0x40000000)
+    Character.add_new_action_params(SNAKE, TILTF2, -1, File.SNAKE_ANIM_TILTF2, MovesetFile.tiltF2, 0x40000000)
     Character.add_new_action(SNAKE, TILTF2, Action.FTilt, ActionParams.TILTF2, -1, 0x800D94C4, 0, 0x800D8C14, 0x800DDF44)
 
     // Grenade actions (grounded)
-    Character.add_new_action_params(SNAKE, GRENADESTART, -1, File.SNAKE_ANIM_SPECIALNSTART, grenadeStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADESTART, -1, File.SNAKE_ANIM_SPECIALNSTART, MovesetFile.grenadeStart, 0x00000000)
     Character.add_new_action(SNAKE, GRENADESTART, -1, ActionParams.GRENADESTART, -1, SnakeSpecial.Grenade.Start.main, 0, 0x800D8BB4, 0x800DDF44)
 
     Character.add_new_action_params(SNAKE, GRENADEWAIT, -1, File.SNAKE_ANIM_SPECIALNWAIT, 0, 0x00000000)
     Character.add_new_action(SNAKE, GRENADEWAIT, -1, ActionParams.GRENADEWAIT, -1, SnakeSpecial.Grenade.Wait.main, SnakeSpecial.Grenade.Walk.interrupt, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWN, -1, File.SNAKE_ANIM_SPECIALNTHROWN, grenadeThrowN, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWN, -1, File.SNAKE_ANIM_SPECIALNTHROWN, MovesetFile.grenadeThrowN, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWN, -1, ActionParams.GRENADETHROWN, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWEMPTY, -1, File.SNAKE_ANIM_SPECIALNTHROWN, grenadeThrowEmpty, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWEMPTY, -1, File.SNAKE_ANIM_SPECIALNTHROWN, MovesetFile.grenadeThrowEmpty, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWEMPTY, -1, ActionParams.GRENADETHROWEMPTY, -1, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWF, -1, File.SNAKE_ANIM_SPECIALNTHROWF, grenadeThrowF, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWF, -1, File.SNAKE_ANIM_SPECIALNTHROWF, MovesetFile.grenadeThrowF, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWF, -1, ActionParams.GRENADETHROWF, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWB, -1, File.SNAKE_ANIM_SPECIALNTHROWB, grenadeThrowB, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWB, -1, File.SNAKE_ANIM_SPECIALNTHROWB, MovesetFile.grenadeThrowB, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWB, -1, ActionParams.GRENADETHROWB, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D8BB4, 0x800DDF44)
 
     Character.add_new_action_params(SNAKE, GRENADEWALKF, -1, File.SNAKE_ANIM_SPECIALNWALKF, 0, 0x00000000)
@@ -278,57 +284,57 @@ scope Snake {
     Character.add_new_action(SNAKE, GRENADEJUMPSQUAT, -1, ActionParams.GRENADEJUMPSQUAT, -1, SnakeSpecial.Grenade.JumpSquat.main, 0, 0x800D8BB4, 0x800DDF44)
 
     // Grenade actions (aerial)
-    Character.add_new_action_params(SNAKE, GRENADESTARTAIR, -1, File.SNAKE_ANIM_SPECIALNSTARTAIR, grenadeStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADESTARTAIR, -1, File.SNAKE_ANIM_SPECIALNSTARTAIR, MovesetFile.grenadeStart, 0x00000000)
     Character.add_new_action(SNAKE, GRENADESTARTAIR, -1, ActionParams.GRENADESTARTAIR, -1, SnakeSpecial.Grenade.Start.main, 0, 0x800D90E0, SnakeSpecial.Grenade.Start.air_collision)
 
     Character.add_new_action_params(SNAKE, GRENADEWAITAIR, -1, File.SNAKE_ANIM_SPECIALNWAITAIR, 0, 0x00000000)
     Character.add_new_action(SNAKE, GRENADEWAITAIR, -1, ActionParams.GRENADEWAITAIR, -1, SnakeSpecial.Grenade.Wait.main, 0, 0x800D90E0, SnakeSpecial.Grenade.Wait.air_collision)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWNAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWNAIR, grenadeThrowN, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWNAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWNAIR, MovesetFile.grenadeThrowN, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWNAIR, -1, ActionParams.GRENADETHROWNAIR, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D90E0, SnakeSpecial.Grenade.Throw.air_collision)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWEMPTYAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWNAIR, grenadeThrowEmpty, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWEMPTYAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWNAIR, MovesetFile.grenadeThrowEmpty, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWEMPTYAIR, -1, ActionParams.GRENADETHROWEMPTYAIR, -1, 0x800D94E8, 0, 0x800D90E0, SnakeSpecial.Grenade.Throw.air_collision)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWFAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWFAIR, grenadeThrowF, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWFAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWFAIR, MovesetFile.grenadeThrowF, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWFAIR, -1, ActionParams.GRENADETHROWFAIR, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D90E0, SnakeSpecial.Grenade.Throw.air_collision)
 
-    Character.add_new_action_params(SNAKE, GRENADETHROWBAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWBAIR, grenadeThrowB, 0x00000000)
+    Character.add_new_action_params(SNAKE, GRENADETHROWBAIR, -1, File.SNAKE_ANIM_SPECIALNTHROWBAIR, MovesetFile.grenadeThrowB, 0x00000000)
     Character.add_new_action(SNAKE, GRENADETHROWBAIR, -1, ActionParams.GRENADETHROWBAIR, -1, SnakeSpecial.Grenade.Throw.main, 0, 0x800D90E0, SnakeSpecial.Grenade.Throw.air_collision)
 
     // grenadethrowbair
     // grenadethrowfair
 
     // C4 actions (grounded)
-    Character.add_new_action_params(SNAKE, C4START, -1, File.SNAKE_ANIM_C4START, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4START, -1, File.SNAKE_ANIM_C4START, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4START, -1, ActionParams.C4START, -1, SnakeSpecial.C4.Start.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, C4GROUND, -1, File.SNAKE_ANIM_C4GROUND, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4GROUND, -1, File.SNAKE_ANIM_C4GROUND, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4GROUND, -1, ActionParams.C4GROUND, -1, SnakeSpecial.C4.Ground.main_ground, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, C4WALL, -1, File.SNAKE_ANIM_C4WALL, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4WALL, -1, File.SNAKE_ANIM_C4WALL, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4WALL, -1, ActionParams.C4WALL, -1, SnakeSpecial.C4.Ground.main_ground, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, C4ENEMY, -1, File.SNAKE_ANIM_C4ENEMY, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4ENEMY, -1, File.SNAKE_ANIM_C4ENEMY, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4ENEMY, -1, ActionParams.C4ENEMY, -1, SnakeSpecial.C4.Ground.main_ground, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, C4DETONATE, -1, File.SNAKE_ANIM_C4DETONATE, c4Detonate, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4DETONATE, -1, File.SNAKE_ANIM_C4DETONATE, MovesetFile.c4Detonate, 0x00000000)
     Character.add_new_action(SNAKE, C4DETONATE, -1, ActionParams.C4DETONATE, -1, SnakeSpecial.C4.Detonate.main_ground, 0, 0x800D8BB4, 0x800DDF44)
 
     // C4 actions (air)
-    Character.add_new_action_params(SNAKE, C4AIRSTART, -1, File.SNAKE_ANIM_C4AIRSTART, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4AIRSTART, -1, File.SNAKE_ANIM_C4AIRSTART, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4AIRSTART, -1, ActionParams.C4AIRSTART, -1, SnakeSpecial.C4.Start.main, 0, 0x800D90E0, SnakeSpecial.C4.Start.air_collision)
 
-    Character.add_new_action_params(SNAKE, C4AIRGROUND, -1, File.SNAKE_ANIM_C4AIRGROUND, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4AIRGROUND, -1, File.SNAKE_ANIM_C4AIRGROUND, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4AIRGROUND, -1, ActionParams.C4AIRGROUND, -1, SnakeSpecial.C4.Ground.main_air, 0, 0x800D90E0, 0x800DE978)
 
-    Character.add_new_action_params(SNAKE, C4AIRWALL, -1, File.SNAKE_ANIM_C4AIRWALL, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4AIRWALL, -1, File.SNAKE_ANIM_C4AIRWALL, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4AIRWALL, -1, ActionParams.C4AIRWALL, -1, SnakeSpecial.C4.Ground.main_air, 0, 0x800D90E0, 0x800DE978)
 
-    Character.add_new_action_params(SNAKE, C4AIRENEMY, -1, File.SNAKE_ANIM_C4AIRENEMY, hide_item, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4AIRENEMY, -1, File.SNAKE_ANIM_C4AIRENEMY, MovesetFile.hide_item, 0x00000000)
     Character.add_new_action(SNAKE, C4AIRENEMY, -1, ActionParams.C4AIRENEMY, -1, SnakeSpecial.C4.Ground.main_air, 0, 0x800D90E0, 0x800DE978)
 
-    Character.add_new_action_params(SNAKE, C4AIRDETONATE, -1, File.SNAKE_ANIM_C4AIRDETONATE, c4Detonate, 0x00000000)
+    Character.add_new_action_params(SNAKE, C4AIRDETONATE, -1, File.SNAKE_ANIM_C4AIRDETONATE, MovesetFile.c4Detonate, 0x00000000)
     Character.add_new_action(SNAKE, C4AIRDETONATE, -1, ActionParams.C4AIRDETONATE, -1, SnakeSpecial.C4.Detonate.main_air, 0, 0x800D90E0, SnakeSpecial.C4.Detonate.air_collision)
 
     Character.table_patch_start(ground_dsp, Character.id.SNAKE, 0x4)
@@ -340,26 +346,26 @@ scope Snake {
     OS.patch_end()
 
     // Nikita actions (grounded)
-    Character.add_new_action_params(SNAKE, NIKITASTART, -1, File.SNAKE_ANIM_NIKITASTART, nikitaStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITASTART, -1, File.SNAKE_ANIM_NIKITASTART, MovesetFile.nikitaStart, 0x00000000)
     Character.add_new_action(SNAKE, NIKITASTART, -1, ActionParams.NIKITASTART, -1, SnakeSpecial.Nikita.Start.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, NIKITAOPERATION, -1, File.SNAKE_ANIM_NIKITAOPERATION, nikitaOperation, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITAOPERATION, -1, File.SNAKE_ANIM_NIKITAOPERATION, MovesetFile.nikitaOperation, 0x00000000)
     Character.add_new_action(SNAKE, NIKITAOPERATION, -1, ActionParams.NIKITAOPERATION, -1, SnakeSpecial.Nikita.Operation.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(SNAKE, NIKITAEND, -1, File.SNAKE_ANIM_NIKITAEND, nikitaEnd, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITAEND, -1, File.SNAKE_ANIM_NIKITAEND, MovesetFile.nikitaEnd, 0x00000000)
     Character.add_new_action(SNAKE, NIKITAEND, -1, ActionParams.NIKITAEND, -1, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
 
     Character.add_new_action_params(SNAKE, NIKITASUCCESS, -1, File.SNAKE_ANIM_NIKITASUCCESS, 0, 0x00000000)
     Character.add_new_action(SNAKE, NIKITASUCCESS, -1, ActionParams.NIKITASUCCESS, -1, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
 
     // Nikita actions (air)
-    Character.add_new_action_params(SNAKE, NIKITAAIRSTART, -1, File.SNAKE_ANIM_NIKITASTART, nikitaStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITAAIRSTART, -1, File.SNAKE_ANIM_NIKITASTART, MovesetFile.nikitaStart, 0x00000000)
     Character.add_new_action(SNAKE, NIKITAAIRSTART, -1, ActionParams.NIKITAAIRSTART, -1, SnakeSpecial.Nikita.Start.main, 0, 0x800D90E0, SnakeSpecial.Nikita.Start.air_collision)
 
-    Character.add_new_action_params(SNAKE, NIKITAAIROPERATION, -1, File.SNAKE_ANIM_NIKITAOPERATION, nikitaOperation, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITAAIROPERATION, -1, File.SNAKE_ANIM_NIKITAOPERATION, MovesetFile.nikitaOperation, 0x00000000)
     Character.add_new_action(SNAKE, NIKITAAIROPERATION, -1, ActionParams.NIKITAAIROPERATION, -1, SnakeSpecial.Nikita.Operation.main, 0, 0x800D90E0, SnakeSpecial.Nikita.Operation.air_collision)
 
-    Character.add_new_action_params(SNAKE, NIKITAAIREND, -1, File.SNAKE_ANIM_NIKITAEND, nikitaEnd, 0x00000000)
+    Character.add_new_action_params(SNAKE, NIKITAAIREND, -1, File.SNAKE_ANIM_NIKITAEND, MovesetFile.nikitaEnd, 0x00000000)
     Character.add_new_action(SNAKE, NIKITAAIREND, -1, ActionParams.NIKITAAIREND, -1, 0x800D94E8, 0, 0x800D90E0, SnakeSpecial.Nikita.End.air_collision)
 
     Character.add_new_action_params(SNAKE, NIKITAAIRSUCCESS, -1, File.SNAKE_ANIM_NIKITASUCCESS, 0, 0x00000000)
@@ -374,13 +380,13 @@ scope Snake {
     OS.patch_end()
 
     // Cypher actions
-    Character.add_new_action_params(SNAKE, CYPHERSTART, -1, File.SNAKE_ANIM_CYPHERSTART, cypherStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, CYPHERSTART, -1, File.SNAKE_ANIM_CYPHERSTART, MovesetFile.cypherStart, 0x00000000)
     Character.add_new_action(SNAKE, CYPHERSTART, -1, ActionParams.CYPHERSTART, -1, SnakeSpecial.Cypher.Start.main, 0, 0x800D8BB4, 0x800DDF44)
     
-    Character.add_new_action_params(SNAKE, CYPHERAIRSTART, -1, File.SNAKE_ANIM_CYPHERAIRSTART, cypherStart, 0x00000000)
+    Character.add_new_action_params(SNAKE, CYPHERAIRSTART, -1, File.SNAKE_ANIM_CYPHERAIRSTART, MovesetFile.cypherStart, 0x00000000)
     Character.add_new_action(SNAKE, CYPHERAIRSTART, -1, ActionParams.CYPHERAIRSTART, -1, SnakeSpecial.Cypher.Start.main, 0, 0x800D90E0, SnakeSpecial.Cypher.Start.air_collision)
     
-    Character.add_new_action_params(SNAKE, CYPHERAIRHANG, -1, File.SNAKE_ANIM_CYPHERAIRHANG, cypher, 0x00000000)
+    Character.add_new_action_params(SNAKE, CYPHERAIRHANG, -1, File.SNAKE_ANIM_CYPHERAIRHANG, MovesetFile.cypher, 0x00000000)
     Character.add_new_action(SNAKE, CYPHERAIRHANG, -1, ActionParams.CYPHERAIRHANG, -1, SnakeSpecial.Cypher.Hang.main, SnakeSpecial.Cypher.Hang.interrupt, 0x800D90E0, 0x800DE87C)
     
     Character.add_new_action_params(SNAKE, CYPHERAIRCUT, -1, File.SNAKE_ANIM_CYPHERAIRCUT, 0x0, 0x00000000)
@@ -395,23 +401,23 @@ scope Snake {
     OS.patch_end()
 
     // USmash
-    Character.add_new_action_params(SNAKE, SMASHU, -1, File.SNAKE_ANIM_SMASHU, smashU, 0x00000000)
+    Character.add_new_action_params(SNAKE, SMASHU, -1, File.SNAKE_ANIM_SMASHU, MovesetFile.smashU, 0x00000000)
     Character.add_new_action(SNAKE, SMASHU, Action.USmash, ActionParams.SMASHU, -1, SnakeSpecial.USmash.main, 0, 0x800D8BB4, 0x800DDF44)
 
     // Taunt
-    Character.add_new_action_params(SNAKE, TAUNT_COLONEL, -1, File.SNAKE_ANIM_TAUNT, tauntColonel, 0x10000000)
+    Character.add_new_action_params(SNAKE, TAUNT_COLONEL, -1, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntColonel, 0x10000000)
     Character.add_new_action(SNAKE, TAUNT_COLONEL, Action.Taunt, ActionParams.TAUNT_COLONEL, -1, SnakeSpecial.Taunt.main, 0x8014E6A0, 0x800D8BB4, 0x800DDEE8)
 
-    Character.add_new_action_params(SNAKE, TAUNT_MEILING, -1, File.SNAKE_ANIM_TAUNT, tauntMeiling, 0x10000000)
+    Character.add_new_action_params(SNAKE, TAUNT_MEILING, -1, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntMeiling, 0x10000000)
     Character.add_new_action(SNAKE, TAUNT_MEILING, Action.Taunt, ActionParams.TAUNT_MEILING, -1, 0x800D94C4, 0x8014E6A0, 0x800D8BB4, 0x800DDEE8)
 
-    Character.add_new_action_params(SNAKE, TAUNT_OTACON, -1, File.SNAKE_ANIM_TAUNT, tauntOtacon, 0x10000000)
+    Character.add_new_action_params(SNAKE, TAUNT_OTACON, -1, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntOtacon, 0x10000000)
     Character.add_new_action(SNAKE, TAUNT_OTACON, Action.Taunt, ActionParams.TAUNT_OTACON, -1, 0x800D94C4, 0x8014E6A0, 0x800D8BB4, 0x800DDEE8)
 
-    Character.add_new_action_params(SNAKE, TAUNT_FALCON, -1, File.SNAKE_ANIM_TAUNT, tauntFalcon, 0x10000000)
+    Character.add_new_action_params(SNAKE, TAUNT_FALCON, -1, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntFalcon, 0x10000000)
     Character.add_new_action(SNAKE, TAUNT_FALCON, Action.Taunt, ActionParams.TAUNT_FALCON, -1, 0x800D94C4, 0x8014E6A0, 0x800D8BB4, 0x800DDEE8)
 
-    Character.add_new_action_params(SNAKE, TAUNT_SLIPPY, -1, File.SNAKE_ANIM_TAUNT, tauntSlippy, 0x10000000)
+    Character.add_new_action_params(SNAKE, TAUNT_SLIPPY, -1, File.SNAKE_ANIM_TAUNT, MovesetFile.tauntSlippy, 0x10000000)
     Character.add_new_action(SNAKE, TAUNT_SLIPPY, Action.Taunt, ActionParams.TAUNT_SLIPPY, -1, 0x800D94C4, 0x8014E6A0, 0x800D8BB4, 0x800DDEE8)
 
     // Action replacement map

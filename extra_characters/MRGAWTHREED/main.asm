@@ -6,36 +6,38 @@ include "./GameAndWatchSpecial.asm"
 
 scope GameAndWatch {
     // THROWS
-    THROW_F_:; Moveset.THROW_DATA(THROW_F_DATA); Moveset.GO_TO(THROW_F)
-    THROW_B_:; Moveset.THROW_DATA(THROW_B_DATA); Moveset.GO_TO(THROW_B)
-    GRAB_:; Moveset.THROW_DATA(GRAB_RELEASE_DATA); Moveset.GO_TO(GRAB)
+    scope MovesetFile {
+        THROW_F_:; Moveset.THROW_DATA(MovesetFile.THROW_F_DATA); Moveset.GO_TO(MovesetFile.THROW_F)
+        THROW_B_:; Moveset.THROW_DATA(MovesetFile.THROW_B_DATA); Moveset.GO_TO(MovesetFile.THROW_B)
+        GRAB_:; Moveset.THROW_DATA(MovesetFile.GRAB_RELEASE_DATA); Moveset.GO_TO(MovesetFile.GRAB)
 
-	insert SLEEP_,"moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
-	insert SPARKLE_,"moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
-	insert SHIELDBREAK_,"moveset/SHIELDBREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
-	insert STUN_,"moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
+        insert SLEEP_,"moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
+        insert SPARKLE_,"moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
+        insert SHIELDBREAK_,"moveset/SHIELDBREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
+        insert STUN_,"moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
 
-	insert WALK1_,"moveset/WALK1.bin"; Moveset.GO_TO(WALK1_) // loops
-	insert WALK2_,"moveset/WALK2.bin"; Moveset.GO_TO(WALK2_) // loops
-	insert WALK3_,"moveset/WALK3.bin"; Moveset.GO_TO(WALK3_) // loops
-	insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
-	
-    BEAMSWORD_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xCC040000; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000005; dw 0xCC03FFFF; dw 0x04000004; dw 0x18000000; dw 0
-    BEAMSWORD_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0xCC040000; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000003; dw 0xCC03FFFF; dw 0x04000007; dw 0x18000000; dw 0
-    BEAMSWORD_SMASH:; dw 0xBC000004; dw 0xA0600002; dw 0x50000000; dw 0x08000014; dw 0xCC040000; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000007; dw 0x18000000; dw 0x04000002; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000004; dw 0
-    BEAMSWORD_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xCC040000; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000004; dw 0xCC03FFFF; dw 0x04000016; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    BAT_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000009; dw 0x18000000; dw 0
-    BAT_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
-    BAT_SMASH:; dw 0x50000000; dw 0xA0600002; dw 0xBC000004; dw 0xC4000007; dw 0xB1300028; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    BAT_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    FAN_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000005; dw 0x18000000; dw 0
-    FAN_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
-    FAN_SMASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    FAN_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    STARROD_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0xB12C0010; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000009; dw 0x18000000; dw 0
-    STARROD_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0xB12C000D; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000009; dw 0x18000000;  dw 0x08000026; dw 0xBC000004; dw 0
-    STARROD_SMASH:; dw 0x50000000; dw 0xA0600002; dw 0xBC000004; dw 0x08000014; dw 0xBC000004; dw 0xB12C0024; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x04000001; dw 0x54000002; dw 0x04000006; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    STARROD_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0xB12C0014; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        insert WALK1_,"moveset/WALK1.bin"; Moveset.GO_TO(WALK1_) // loops
+        insert WALK2_,"moveset/WALK2.bin"; Moveset.GO_TO(WALK2_) // loops
+        insert WALK3_,"moveset/WALK3.bin"; Moveset.GO_TO(WALK3_) // loops
+        insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+
+        BEAMSWORD_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xCC040000; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000005; dw 0xCC03FFFF; dw 0x04000004; dw 0x18000000; dw 0
+        BEAMSWORD_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0xCC040000; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000003; dw 0xCC03FFFF; dw 0x04000007; dw 0x18000000; dw 0
+        BEAMSWORD_SMASH:; dw 0xBC000004; dw 0xA0600002; dw 0x50000000; dw 0x08000014; dw 0xCC040000; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000007; dw 0x18000000; dw 0x04000002; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000004; dw 0
+        BEAMSWORD_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xCC040000; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000004; dw 0xCC03FFFF; dw 0x04000016; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        BAT_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000009; dw 0x18000000; dw 0
+        BAT_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
+        BAT_SMASH:; dw 0x50000000; dw 0xA0600002; dw 0xBC000004; dw 0xC4000007; dw 0xB1300028; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        BAT_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        FAN_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000005; dw 0x18000000; dw 0
+        FAN_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
+        FAN_SMASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        FAN_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        STARROD_JAB:; dw 0xBC000004; dw 0xA0600002; dw 0xB12C0010; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000009; dw 0x18000000; dw 0
+        STARROD_TILT:; dw 0xBC000004; dw 0xA0600002; dw 0x08000004; dw 0xBC000004; dw 0xB12C000D; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000009; dw 0x18000000;  dw 0x08000026; dw 0xBC000004; dw 0
+        STARROD_SMASH:; dw 0x50000000; dw 0xA0600002; dw 0xBC000004; dw 0x08000014; dw 0xBC000004; dw 0xB12C0024; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x04000001; dw 0x54000002; dw 0x04000006; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        STARROD_DASH:; dw 0xBC000004; dw 0xA0600002; dw 0xB12C0014; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+    }
 	
 	// @ Description
     // Game And Watch's extra actions
@@ -138,33 +140,33 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.Revive1,                File.MRGAWTHREED_ANIM_DOWNBOUNCED,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.Revive2,                File.MRGAWTHREED_ANIM_DOWNSTANDD,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ReviveWait,             File.MRGAWTHREED_ANIM_IDLE,                   -1,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Idle,                   File.MRGAWTHREED_ANIM_IDLE,                   IDLE,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Walk1,                  File.MRGAWTHREED_ANIM_WALK1,                 WALK1_,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Walk2,                  File.MRGAWTHREED_ANIM_WALK2,                 WALK2_,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Walk3,                  File.MRGAWTHREED_ANIM_WALK3,                 WALK3_,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, 0x00E,                         File.MRGAWTHREED_ANIM_WALKEND,               SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Dash,                   File.MRGAWTHREED_ANIM_DASH,                   DASH,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Run,                    File.MRGAWTHREED_ANIM_RUN,                    RUN_,                        -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Idle,                   File.MRGAWTHREED_ANIM_IDLE,                   MovesetFile.IDLE,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Walk1,                  File.MRGAWTHREED_ANIM_WALK1,                 MovesetFile.WALK1_,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Walk2,                  File.MRGAWTHREED_ANIM_WALK2,                 MovesetFile.WALK2_,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Walk3,                  File.MRGAWTHREED_ANIM_WALK3,                 MovesetFile.WALK3_,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, 0x00E,                         File.MRGAWTHREED_ANIM_WALKEND,               MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Dash,                   File.MRGAWTHREED_ANIM_DASH,                   MovesetFile.DASH,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Run,                    File.MRGAWTHREED_ANIM_RUN,                    MovesetFile.RUN_,                        -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.RunBrake,               File.MRGAWTHREED_ANIM_RUNBRAKE,              -1,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Turn,                   File.MRGAWTHREED_ANIM_TURN,                   TURN,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Turn,                   File.MRGAWTHREED_ANIM_TURN,                   MovesetFile.TURN,                       -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.TurnRun,                File.MRGAWTHREED_ANIM_TURNRUN,               -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.JumpSquat,              File.MRGAWTHREED_ANIM_LANDING,                -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ShieldJumpSquat,        File.MRGAWTHREED_ANIM_LANDING,                -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.JumpF,                  File.MRGAWTHREED_ANIM_JUMPF,                 JUMP,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.JumpB,                  File.MRGAWTHREED_ANIM_JUMPB,                 JUMP,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.JumpAerialF,            File.MRGAWTHREED_ANIM_JUMPAERIALF,          DOUBLEJUMP,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.JumpAerialB,            File.MRGAWTHREED_ANIM_JUMPAERIALB,          DOUBLEJUMP,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.JumpF,                  File.MRGAWTHREED_ANIM_JUMPF,                 MovesetFile.JUMP,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.JumpB,                  File.MRGAWTHREED_ANIM_JUMPB,                 MovesetFile.JUMP,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.JumpAerialF,            File.MRGAWTHREED_ANIM_JUMPAERIALF,          MovesetFile.DOUBLEJUMP,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.JumpAerialB,            File.MRGAWTHREED_ANIM_JUMPAERIALB,          MovesetFile.DOUBLEJUMP,                     -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.Fall,                   File.MRGAWTHREED_ANIM_FALL,                   -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.FallAerial,             File.MRGAWTHREED_ANIM_FALLAERIAL,            -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Crouch,                 File.MRGAWTHREED_ANIM_CROUCH,                 SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.CrouchIdle,             File.MRGAWTHREED_ANIM_CROUCHIDLE,            SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.CrouchEnd,              File.MRGAWTHREED_ANIM_CROUCHEND,             SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.LandingLight,           File.MRGAWTHREED_ANIM_LANDING,                SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.LandingHeavy,           File.MRGAWTHREED_ANIM_LANDING,                SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Crouch,                 File.MRGAWTHREED_ANIM_CROUCH,                 MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.CrouchIdle,             File.MRGAWTHREED_ANIM_CROUCHIDLE,            MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.CrouchEnd,              File.MRGAWTHREED_ANIM_CROUCHEND,             MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.LandingLight,           File.MRGAWTHREED_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.LandingHeavy,           File.MRGAWTHREED_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.Pass,                   File.MRGAWTHREED_ANIM_PLATFORMDROP,              -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ShieldDrop,             File.MRGAWTHREED_ANIM_PLATFORMDROP,              -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Teeter,                 File.MRGAWTHREED_ANIM_TEETER,                 SLOPES,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.TeeterStart,            File.MRGAWTHREED_ANIM_TEETERSTART,            SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Teeter,                 File.MRGAWTHREED_ANIM_TEETER,                 MovesetFile.SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.TeeterStart,            File.MRGAWTHREED_ANIM_TEETERSTART,            MovesetFile.SLOPES,                     -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DamageHigh1,            File.MRGAWTHREED_ANIM_DAMAGEHI1,             -1,                      -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DamageHigh2,            File.MRGAWTHREED_ANIM_DAMAGEHI2,             -1,                      -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DamageHigh3,            File.MRGAWTHREED_ANIM_DAMAGEHI3,             -1,                      -1)
@@ -187,7 +189,7 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.WallBounce,             File.MRGAWTHREED_ANIM_TUMBLE,                 -1,                      -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.Tumble,                 File.MRGAWTHREED_ANIM_TUMBLE,                 -1,                      -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.FallSpecial,            File.MRGAWTHREED_ANIM_FALLSPECIAL,           -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.LandingSpecial,         File.MRGAWTHREED_ANIM_LANDING,                SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.LandingSpecial,         File.MRGAWTHREED_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.EnterPipe,              File.MRGAWTHREED_ANIM_ENTERPIPE,             -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ExitPipe,               File.MRGAWTHREED_ANIM_EXITPIPE,              -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ExitPipeWalk,           File.MRGAWTHREED_ANIM_EXITPIPEWALK,         -1,                         -1)
@@ -196,16 +198,16 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.DownBounceU,            File.MRGAWTHREED_ANIM_DOWNBOUNCEU,            -1,                -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownStandD,             File.MRGAWTHREED_ANIM_DOWNSTANDD,            -1,                 -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownStandU,             File.MRGAWTHREED_ANIM_DOWNSTANDU,            -1,                 -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.TechF,                  File.MRGAWTHREED_ANIM_TECHF,                 TECHFB,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.TechB,                  File.MRGAWTHREED_ANIM_TECHB,                 TECHFB,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.TechF,                  File.MRGAWTHREED_ANIM_TECHF,                 MovesetFile.TECHFB,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.TechB,                  File.MRGAWTHREED_ANIM_TECHB,                 MovesetFile.TECHFB,                  -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownForwardD,           File.MRGAWTHREED_ANIM_DOWNFORWARDD,            -1,                  -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownForwardU,           File.MRGAWTHREED_ANIM_DOWNFORWARDU,            -1,                  -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownBackD,              File.MRGAWTHREED_ANIM_DOWNBACKD,              -1,                  -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.DownBackU,              File.MRGAWTHREED_ANIM_DOWNBACKU,              -1,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.DownAttackD,            File.MRGAWTHREED_ANIM_DOWNATTACKD,             DOWN_ATTACK,              -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.DownAttackU,            File.MRGAWTHREED_ANIM_DOWNATTACKU,             DOWN_ATTACK,              -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Tech,                   File.MRGAWTHREED_ANIM_TECH,                   TECH,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.ClangRecoil,            File.MRGAWTHREED_ANIM_CLANGRECOIL,           SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.DownAttackD,            File.MRGAWTHREED_ANIM_DOWNATTACKD,             MovesetFile.DOWN_ATTACK,              -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.DownAttackU,            File.MRGAWTHREED_ANIM_DOWNATTACKU,             MovesetFile.DOWN_ATTACK,              -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Tech,                   File.MRGAWTHREED_ANIM_TECH,                   MovesetFile.TECH,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.ClangRecoil,            File.MRGAWTHREED_ANIM_CLANGRECOIL,           MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffCatch,             File.MRGAWTHREED_ANIM_CLIFFCATCH,              -1,                -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffWait,              File.MRGAWTHREED_ANIM_CLIFFWAIT,               -1,                 -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffQuick,             File.MRGAWTHREED_ANIM_CLIFFQUICK,              -1,                         -1)
@@ -215,9 +217,9 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffClimbSlow1,        File.MRGAWTHREED_ANIM_CLIFFCLIMBSLOW1,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffClimbSlow2,        File.MRGAWTHREED_ANIM_CLIFFCLIMBSLOW2,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackQuick1,      File.MRGAWTHREED_ANIM_CLIFFATTACKQUICK1,            -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackQuick2,      File.MRGAWTHREED_ANIM_CLIFFATTACKQUICK2,            CLIFF_ATK_QUICK_2,          -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackQuick2,      File.MRGAWTHREED_ANIM_CLIFFATTACKQUICK2,            MovesetFile.CLIFF_ATK_QUICK_2,          -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackSlow1,       File.MRGAWTHREED_ANIM_CLIFFATTACKSLOW1,            -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackSlow2,       File.MRGAWTHREED_ANIM_CLIFFATTACKSLOW2,            CLIFF_ATK_SLOW_2,           -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.CliffAttackSlow2,       File.MRGAWTHREED_ANIM_CLIFFATTACKSLOW2,            MovesetFile.CLIFF_ATK_SLOW_2,           -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffEscapeQuick1,      File.MRGAWTHREED_ANIM_CLIFFESCAPEQUICK1,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffEscapeQuick2,      File.MRGAWTHREED_ANIM_CLIFFESCAPEQUICK2,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.CliffEscapeSlow1,       File.MRGAWTHREED_ANIM_CLIFFESCAPESLOW1,            -1,                         -1)
@@ -246,22 +248,22 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.HeavyItemThrowB,        File.MRGAWTHREED_ANIM_HEAVYITEMTHROW,        -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.HeavyItemThrowSmashF,   File.MRGAWTHREED_ANIM_HEAVYITEMTHROW,        -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.HeavyItemThrowSmashB,   File.MRGAWTHREED_ANIM_HEAVYITEMTHROW,        -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordNeutral,       File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            BEAMSWORD_JAB,              -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordTilt,          File.MRGAWTHREED_ANIM_ITEMTILT,               BEAMSWORD_TILT,             -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordSmash,         File.MRGAWTHREED_ANIM_ITEMSMASH,              BEAMSWORD_SMASH,            -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordDash,          File.MRGAWTHREED_ANIM_ITEMDASH,               BEAMSWORD_DASH,             -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BatNeutral,             File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            BAT_JAB,                    -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BatTilt,                File.MRGAWTHREED_ANIM_ITEMTILT,               BAT_TILT,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BatSmash,               File.MRGAWTHREED_ANIM_ITEMSMASH,              BAT_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.BatDash,                File.MRGAWTHREED_ANIM_ITEMDASH,               BAT_DASH,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.FanNeutral,             File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            FAN_JAB,                    -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.FanTilt,                File.MRGAWTHREED_ANIM_ITEMTILT,               FAN_TILT,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.FanSmash,               File.MRGAWTHREED_ANIM_ITEMSMASH,              FAN_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.FanDash,                File.MRGAWTHREED_ANIM_ITEMDASH,               FAN_DASH,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodNeutral,         File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            STARROD_JAB,                -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodTilt,            File.MRGAWTHREED_ANIM_ITEMTILT,               STARROD_TILT,               -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodSmash,           File.MRGAWTHREED_ANIM_ITEMSMASH,              STARROD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodDash,            File.MRGAWTHREED_ANIM_ITEMDASH,               STARROD_DASH,               -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordNeutral,       File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            MovesetFile.BEAMSWORD_JAB,              -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordTilt,          File.MRGAWTHREED_ANIM_ITEMTILT,               MovesetFile.BEAMSWORD_TILT,             -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordSmash,         File.MRGAWTHREED_ANIM_ITEMSMASH,              MovesetFile.BEAMSWORD_SMASH,            -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BeamSwordDash,          File.MRGAWTHREED_ANIM_ITEMDASH,               MovesetFile.BEAMSWORD_DASH,             -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BatNeutral,             File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            MovesetFile.BAT_JAB,                    -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BatTilt,                File.MRGAWTHREED_ANIM_ITEMTILT,               MovesetFile.BAT_TILT,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BatSmash,               File.MRGAWTHREED_ANIM_ITEMSMASH,              MovesetFile.BAT_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.BatDash,                File.MRGAWTHREED_ANIM_ITEMDASH,               MovesetFile.BAT_DASH,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.FanNeutral,             File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            MovesetFile.FAN_JAB,                    -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.FanTilt,                File.MRGAWTHREED_ANIM_ITEMTILT,               MovesetFile.FAN_TILT,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.FanSmash,               File.MRGAWTHREED_ANIM_ITEMSMASH,              MovesetFile.FAN_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.FanDash,                File.MRGAWTHREED_ANIM_ITEMDASH,               MovesetFile.FAN_DASH,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodNeutral,         File.MRGAWTHREED_ANIM_ITEMNEUTRAL,            MovesetFile.STARROD_JAB,                -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodTilt,            File.MRGAWTHREED_ANIM_ITEMTILT,               MovesetFile.STARROD_TILT,               -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodSmash,           File.MRGAWTHREED_ANIM_ITEMSMASH,              MovesetFile.STARROD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.StarRodDash,            File.MRGAWTHREED_ANIM_ITEMDASH,               MovesetFile.STARROD_DASH,               -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.RayGunShoot,            File.MRGAWTHREED_ANIM_ITEMSHOOT,              -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.RayGunShootAir,         File.MRGAWTHREED_ANIM_ITEMSHOOTAIR,          -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.FireFlowerShoot,        File.MRGAWTHREED_ANIM_ITEMSHOOT,              -1,                         -1)
@@ -276,18 +278,18 @@ scope GameAndWatch {
     Character.edit_action_parameters(MRGAWTHREED, Action.ShieldOff,              File.MRGAWTHREED_ANIM_SHIELDOFF,             -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.RollF,                  File.MRGAWTHREED_ANIM_ROLLF,                 -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.RollB,                  File.MRGAWTHREED_ANIM_ROLLB,                 -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.ShieldBreak,            File.MRGAWTHREED_ANIM_DAMAGEFLYTOP,           SHIELDBREAK_,                -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.ShieldBreak,            File.MRGAWTHREED_ANIM_DAMAGEFLYTOP,           MovesetFile.SHIELDBREAK_,                -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.ShieldBreakFall,        File.MRGAWTHREED_ANIM_TUMBLE,                 -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.StunLandD,              File.MRGAWTHREED_ANIM_DOWNBOUNCED,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.StunLandU,              File.MRGAWTHREED_ANIM_DOWNBOUNCEU,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.StunStartD,             File.MRGAWTHREED_ANIM_DOWNSTANDD,            -1,                         -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.StunStartU,             File.MRGAWTHREED_ANIM_DOWNSTANDU,            -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Stun,                   File.MRGAWTHREED_ANIM_STUN,                   STUN_,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Sleep,                  File.MRGAWTHREED_ANIM_STUN,                   SLEEP_,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.Grab,                   File.MRGAWTHREED_ANIM_GRAB,                   GRAB_,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Stun,                   File.MRGAWTHREED_ANIM_STUN,                   MovesetFile.STUN_,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Sleep,                  File.MRGAWTHREED_ANIM_STUN,                   MovesetFile.SLEEP_,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.Grab,                   File.MRGAWTHREED_ANIM_GRAB,                   MovesetFile.GRAB_,                       -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.GrabPull,               File.MRGAWTHREED_ANIM_GRABPULL,              -1,                         -1)
-    Character.edit_action_parameters(MRGAWTHREED, Action.ThrowF,                 File.MRGAWTHREED_ANIM_THROWF,                THROW_F_,                    -1)
-	Character.edit_action_parameters(MRGAWTHREED, Action.ThrowB,                 File.MRGAWTHREED_ANIM_THROWB,                THROW_B_,                    -1)
+    Character.edit_action_parameters(MRGAWTHREED, Action.ThrowF,                 File.MRGAWTHREED_ANIM_THROWF,                MovesetFile.THROW_F_,                    -1)
+	Character.edit_action_parameters(MRGAWTHREED, Action.ThrowB,                 File.MRGAWTHREED_ANIM_THROWB,                MovesetFile.THROW_B_,                    -1)
     Character.edit_action_parameters(MRGAWTHREED, Action.Tornado,                File.MRGAWTHREED_ANIM_TUMBLE,                 -1,                         -1)
     // Character.edit_action_parameters(MRGAWTHREED, Action.CapturePulled,       File.MRGAWTHREED_ANIM_CAPTURE_PULLED,         -1,                         -1)
     // Character.edit_action_parameters(MRGAWTHREED, Action.InhalePulled,        File.MRGAWTHREED_ANIM_TUMBLE,                 -1,                         -1)
@@ -305,42 +307,42 @@ scope GameAndWatch {
 
 
     // Modify Action Parameters             // Action               // Animation                // Moveset Data             // Flags
-    Character.edit_action_parameters(MRGAWTHREED,   Action.Taunt,           File.MRGAWTHREED_ANIM_TAUNT,             TAUNT,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.Jab1,            File.MRGAWTHREED_ANIM_JAB1,              JAB_1,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.Jab2,            File.MRGAWTHREED_ANIM_JAB2,              JAB_2,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.DashAttack,      File.MRGAWTHREED_ANIM_DASHATTACK,        DASH_ATTACK,                -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FTiltHigh,       File.MRGAWTHREED_ANIM_FTILT,             FORWARD_TILT,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FTilt,           File.MRGAWTHREED_ANIM_FTILT,             FORWARD_TILT,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FTiltLow,        File.MRGAWTHREED_ANIM_FTILT,             FORWARD_TILT,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.UTilt,           File.MRGAWTHREED_ANIM_UTILT,             UP_TILT,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.DTilt,           File.MRGAWTHREED_ANIM_DTILT,             DOWN_TILT,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashHigh,      File.MRGAWTHREED_ANIM_FSMASH,            FORWARD_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashMidHigh,   File.MRGAWTHREED_ANIM_FSMASH,            FORWARD_SMASH,                -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmash,          File.MRGAWTHREED_ANIM_FSMASH,            FORWARD_SMASH,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashMidLow,    File.MRGAWTHREED_ANIM_FSMASH,            FORWARD_SMASH,                -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashLow,       File.MRGAWTHREED_ANIM_FSMASH,            FORWARD_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.USmash,          File.MRGAWTHREED_ANIM_USMASH,            UP_SMASH,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.DSmash,          File.MRGAWTHREED_ANIM_DSMASH,            DOWN_SMASH,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirN,      File.MRGAWTHREED_ANIM_AIRN,              NEUTRAL_AERIAL,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirF,      File.MRGAWTHREED_ANIM_AIRF,              FORWARD_AERIAL,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirB,      File.MRGAWTHREED_ANIM_AIRB,              BACK_AERIAL,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirU,      File.MRGAWTHREED_ANIM_AIRU,              UP_AERIAL,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirD,      File.MRGAWTHREED_ANIM_AIRD,              DOWN_AERIAL,                       -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xDC,                   File.MRGAWTHREED_ANIM_JAB3,              JAB_3,                      -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xDD,                   File.MRGAWTHREED_ANIM_ENTRYR,            APPEAR,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xDE,                   File.MRGAWTHREED_ANIM_ENTRYL,            APPEAR,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xDF,                   File.MRGAWTHREED_ANIM_NSPGND,              NEUTRAL_SPECIAL,                 		-1)//0x40000000)
-    Character.edit_action_parameters(MRGAWTHREED,   0xE0,                   File.MRGAWTHREED_ANIM_NSPAIR,              NEUTRAL_SPECIAL,                    -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xE1,                   File.MRGAWTHREED_ANIM_USP,               UP_SPECIAL,                        0x50000000)
-    Character.edit_action_parameters(MRGAWTHREED,   0xE2,                   File.MRGAWTHREED_ANIM_USP,               UP_SPECIAL,                        0x50000000)
-    Character.edit_action_parameters(MRGAWTHREED,   0xE3,                   File.MRGAWTHREED_ANIM_DSPGND,              DOWN_SPECIAL_1,                 		-1)
-    Character.edit_action_parameters(MRGAWTHREED,   0xE4,                   File.MRGAWTHREED_ANIM_DSPAIR,              DOWN_SPECIAL_1,                    	-1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.Taunt,           File.MRGAWTHREED_ANIM_TAUNT,             MovesetFile.TAUNT,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.Jab1,            File.MRGAWTHREED_ANIM_JAB1,              MovesetFile.JAB_1,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.Jab2,            File.MRGAWTHREED_ANIM_JAB2,              MovesetFile.JAB_2,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.DashAttack,      File.MRGAWTHREED_ANIM_DASHATTACK,        MovesetFile.DASH_ATTACK,                -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FTiltHigh,       File.MRGAWTHREED_ANIM_FTILT,             MovesetFile.FORWARD_TILT,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FTilt,           File.MRGAWTHREED_ANIM_FTILT,             MovesetFile.FORWARD_TILT,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FTiltLow,        File.MRGAWTHREED_ANIM_FTILT,             MovesetFile.FORWARD_TILT,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.UTilt,           File.MRGAWTHREED_ANIM_UTILT,             MovesetFile.UP_TILT,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.DTilt,           File.MRGAWTHREED_ANIM_DTILT,             MovesetFile.DOWN_TILT,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashHigh,      File.MRGAWTHREED_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashMidHigh,   File.MRGAWTHREED_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,                -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmash,          File.MRGAWTHREED_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashMidLow,    File.MRGAWTHREED_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,                -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.FSmashLow,       File.MRGAWTHREED_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.USmash,          File.MRGAWTHREED_ANIM_USMASH,            MovesetFile.UP_SMASH,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.DSmash,          File.MRGAWTHREED_ANIM_DSMASH,            MovesetFile.DOWN_SMASH,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirN,      File.MRGAWTHREED_ANIM_AIRN,              MovesetFile.NEUTRAL_AERIAL,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirF,      File.MRGAWTHREED_ANIM_AIRF,              MovesetFile.FORWARD_AERIAL,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirB,      File.MRGAWTHREED_ANIM_AIRB,              MovesetFile.BACK_AERIAL,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirU,      File.MRGAWTHREED_ANIM_AIRU,              MovesetFile.UP_AERIAL,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED,   Action.AttackAirD,      File.MRGAWTHREED_ANIM_AIRD,              MovesetFile.DOWN_AERIAL,                       -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xDC,                   File.MRGAWTHREED_ANIM_JAB3,              MovesetFile.JAB_3,                      -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xDD,                   File.MRGAWTHREED_ANIM_ENTRYR,            MovesetFile.APPEAR,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xDE,                   File.MRGAWTHREED_ANIM_ENTRYL,            MovesetFile.APPEAR,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xDF,                   File.MRGAWTHREED_ANIM_NSPGND,              MovesetFile.NEUTRAL_SPECIAL,                 		-1)//0x40000000)
+    Character.edit_action_parameters(MRGAWTHREED,   0xE0,                   File.MRGAWTHREED_ANIM_NSPAIR,              MovesetFile.NEUTRAL_SPECIAL,                    -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xE1,                   File.MRGAWTHREED_ANIM_USP,               MovesetFile.UP_SPECIAL,                        0x50000000)
+    Character.edit_action_parameters(MRGAWTHREED,   0xE2,                   File.MRGAWTHREED_ANIM_USP,               MovesetFile.UP_SPECIAL,                        0x50000000)
+    Character.edit_action_parameters(MRGAWTHREED,   0xE3,                   File.MRGAWTHREED_ANIM_DSPGND,              MovesetFile.DOWN_SPECIAL_1,                 		-1)
+    Character.edit_action_parameters(MRGAWTHREED,   0xE4,                   File.MRGAWTHREED_ANIM_DSPAIR,              MovesetFile.DOWN_SPECIAL_1,                    	-1)
 	
-    Character.edit_action_parameters(MRGAWTHREED,   0x0D6,                  File.MRGAWTHREED_ANIM_LANDN,     SLOPES,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0x0D7,                  File.MRGAWTHREED_ANIM_LANDF,     FAIRLAND,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0x0D8,                  File.MRGAWTHREED_ANIM_LANDB,     BAIRLAND,                   -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0x0D9,                  File.MRGAWTHREED_ANIM_LANDU,     SLOPES,                     -1)
-    Character.edit_action_parameters(MRGAWTHREED,   0x0DA,                  File.MRGAWTHREED_ANIM_LANDD,     DAIRLAND,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0x0D6,                  File.MRGAWTHREED_ANIM_LANDN,     MovesetFile.SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0x0D7,                  File.MRGAWTHREED_ANIM_LANDF,     MovesetFile.FAIRLAND,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0x0D8,                  File.MRGAWTHREED_ANIM_LANDB,     MovesetFile.BAIRLAND,                   -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0x0D9,                  File.MRGAWTHREED_ANIM_LANDU,     MovesetFile.SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAWTHREED,   0x0DA,                  File.MRGAWTHREED_ANIM_LANDD,     MovesetFile.DAIRLAND,                   -1)
 	
     // Modify Actions           // Action          			// Staling ID   // Main ASM                             // Interrupt/Other ASM          	// Movement/Physics ASM         // Collision ASM
     Character.edit_action(MRGAWTHREED,  Action.Chef,              		-1,             GameAndWatchNSP.main,  			-1,                                     -1,                             -1)
@@ -351,26 +353,26 @@ scope GameAndWatch {
     Character.edit_action(MRGAWTHREED,  Action.JudgeBeginAir,   	        -1,             GameAndWatchDSP.main,          		-1,					0x800D90E0,			GameAndWatchDSP.air_collision_)
 	
 	// Add Action Parameters             // Action Name      // Base Action  // Animation                                   // Moveset Data        // Flags
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_1,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_1,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_1,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_1,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_2,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_2,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_2,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_2,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_3,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_3,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_3,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_3,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_4,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_4,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_4,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_4,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_5,   	 0xE3,           File.MRGAWTHREED_ANIM_DSPGND,   		        DOWN_SPECIAL_5,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_5,      	 0xE4,           File.MRGAWTHREED_ANIM_DSPAIR,   		        DOWN_SPECIAL_5,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_6,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_6,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_6,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_6,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_7,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_7,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_7,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_7,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_8,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_8,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_8,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_8,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_9,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			DOWN_SPECIAL_9,        -1)
-    Character.add_new_action_params(MRGAWTHREED, DSP_Air_9,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			DOWN_SPECIAL_9,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_1,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_1,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_1,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_1,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_2,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_2,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_2,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_2,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_3,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_3,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_3,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_3,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_4,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_4,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_4,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_4,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_5,   	 0xE3,           File.MRGAWTHREED_ANIM_DSPGND,   		        MovesetFile.DOWN_SPECIAL_5,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_5,      	 0xE4,           File.MRGAWTHREED_ANIM_DSPAIR,   		        MovesetFile.DOWN_SPECIAL_5,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_6,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_6,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_6,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_6,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_7,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_7,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_7,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_7,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_8,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_8,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_8,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_8,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Ground_9,   	 -1,             File.MRGAWTHREED_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_9,        -1)
+    Character.add_new_action_params(MRGAWTHREED, DSP_Air_9,      	 -1,             File.MRGAWTHREED_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_9,        -1)
 
-    Character.add_new_action_params(MRGAWTHREED, USP_Float,      	 -1,             File.MRGAWTHREED_ANIM_USPFLOAT,   			UP_SPECIAL_FLOAT,      0x00000000)
+    Character.add_new_action_params(MRGAWTHREED, USP_Float,      	 -1,             File.MRGAWTHREED_ANIM_USPFLOAT,   			MovesetFile.UP_SPECIAL_FLOAT,      0x00000000)
 	
     // Add Actions               // Action Name     // Base Action     //Parameters    // Staling ID   	// Main ASM    // Interrupt/Other ASM  // Movement/Physics ASM  // Collision ASM	
     Character.add_new_action(MRGAWTHREED, DSP_Ground_1,	-1, ActionParams.DSP_Ground_1, 0x1E, GameAndWatchDSP.attacks_main_, -1,	0x800D8BB4, GameAndWatchDSP.ground_collision_)
@@ -396,8 +398,8 @@ scope GameAndWatch {
 
     //GameAndWatchDSP.air_physics_ for all aerial versions
     // Modify Action Parameters               // Action             // Animation                // Moveset Data             // Flags
-	Character.edit_action_parameters(MRGAWTHREED,   0xE3,                 File.MRGAWTHREED_ANIM_DSPGND,              DOWN_SPECIAL_1,                    	-1)
-	Character.edit_action_parameters(MRGAWTHREED,   0xE4,                 File.MRGAWTHREED_ANIM_DSPAIR,              DOWN_SPECIAL_1,                    	-1)
+	Character.edit_action_parameters(MRGAWTHREED,   0xE3,                 File.MRGAWTHREED_ANIM_DSPGND,              MovesetFile.DOWN_SPECIAL_1,                    	-1)
+	Character.edit_action_parameters(MRGAWTHREED,   0xE4,                 File.MRGAWTHREED_ANIM_DSPAIR,              MovesetFile.DOWN_SPECIAL_1,                    	-1)
 	//Character.edit_action_parameters(MRGAWTHREED,   0xE5,                 File.MRGAWTHREED_ANIM_DSPA,              DSP_1,                    	-1)
 	//Character.edit_action_parameters(MRGAWTHREED,   0xE6,                 File.MRGAWTHREED_ANIM_DSPA,              DSP_1,                    	-1)
 	//Character.edit_action_parameters(MRGAWTHREED,   0xE7,                 File.MRGAWTHREED_ANIM_DSPA,              DSP_2,                    	-1)
@@ -418,11 +420,11 @@ scope GameAndWatch {
 	//Character.edit_action_parameters(MRGAWTHREED,   0xF6,                 File.MRGAWTHREED_ANIM_DSPA,              DSP_9,                    	-1)
 
 	Character.edit_menu_action_parameters(MRGAWTHREED, 0x0,             File.MRGAWTHREED_ANIM_IDLE,           -1,                        -1)     // CSS IDLE
-    Character.edit_menu_action_parameters(MRGAWTHREED, 0x1,             File.MRGAWTHREED_ANIM_VICTORY3,      VICTORY_3,                        -1)     // VICTORY 3
-    Character.edit_menu_action_parameters(MRGAWTHREED, 0x2,             File.MRGAWTHREED_ANIM_VICTORY2,      CSS,                  -1)     // CSS
-    Character.edit_menu_action_parameters(MRGAWTHREED, 0x3,             File.MRGAWTHREED_ANIM_VICTORY2,      VICTORY_2,                    -1)     // VICTORY 2
+    Character.edit_menu_action_parameters(MRGAWTHREED, 0x1,             File.MRGAWTHREED_ANIM_VICTORY3,      MovesetFile.VICTORY_3,                        -1)     // VICTORY 3
+    Character.edit_menu_action_parameters(MRGAWTHREED, 0x2,             File.MRGAWTHREED_ANIM_VICTORY2,      MovesetFile.CSS,                  -1)     // CSS
+    Character.edit_menu_action_parameters(MRGAWTHREED, 0x3,             File.MRGAWTHREED_ANIM_VICTORY2,      MovesetFile.VICTORY_2,                    -1)     // VICTORY 2
     // Character.edit_menu_action_parameters(MRGAWTHREED, 0x4,          File.MRGAWTHREED_ANIM_VICTORY_3,      VICTORY_3,                        -1)     // UNUSED
-    Character.edit_menu_action_parameters(MRGAWTHREED, 0x5,             File.MRGAWTHREED_ANIM_CLAP,           CLAP,                       -1)     // NO CONTEST
+    Character.edit_menu_action_parameters(MRGAWTHREED, 0x5,             File.MRGAWTHREED_ANIM_CLAP,           MovesetFile.CLAP,                       -1)     // NO CONTEST
     // Character.edit_menu_action_parameters(MRGAWTHREED, 0x9,          File.MRGAWTHREED_ANIM_CONTINUE_FALL,  -1,                         -1)
     // Character.edit_menu_action_parameters(MRGAWTHREED, 0xA,          File.MRGAWTHREED_ANIM_CONTINUE_UP,    -1,                         -1)
     Character.edit_menu_action_parameters(MRGAWTHREED, 0xD,             File.MRGAWTHREED_ANIM_1PPOSE,        	 -1,                       -1)     // 1P SCREEN POSE

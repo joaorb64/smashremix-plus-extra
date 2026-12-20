@@ -3,16 +3,19 @@ include "./TerrySpecial.asm"
 // This file contains file inclusions, action edits, and assembly for Terry.
 
 scope Terry {
-    THROW_B:; Moveset.THROW_DATA(THROWB_DATA); Moveset.GO_TO(THROWB)
-    THROW_F:; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(THROWF)
-    GRAB_: ; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(grab)
+    scope MovesetFile {
+        THROW_B:; Moveset.THROW_DATA(MovesetFile.THROWB_DATA); Moveset.GO_TO(MovesetFile.THROWB)
+        THROW_F:; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); Moveset.GO_TO(MovesetFile.THROWF)
 
-    insert SPARKLE_, "moveset/SPARKLE.bin" ; Moveset.GO_TO(SPARKLE_) // loops
-    insert SHIELD_BREAK_,"moveset/SHIELD_BREAK.bin" ; Moveset.GO_TO(SPARKLE_) // goes to sparkle
-    insert STUN_, "moveset/STUN.bin" ; Moveset.GO_TO(STUN_) // loops
-    insert SLEEP_, "moveset/SLEEP.bin" ; Moveset.GO_TO(SLEEP_) // loops
+        insert SPARKLE_, "moveset/SPARKLE.bin" ; Moveset.GO_TO(SPARKLE_) // loops
+        insert SHIELD_BREAK_,"moveset/SHIELD_BREAK.bin" ; Moveset.GO_TO(SPARKLE_) // goes to sparkle
+        insert STUN_, "moveset/STUN.bin" ; Moveset.GO_TO(STUN_) // loops
+        insert SLEEP_, "moveset/SLEEP.bin" ; Moveset.GO_TO(SLEEP_) // loops
 
-    insert RUN_, "moveset/RUN.bin" ; Moveset.GO_TO(RUN_) // loops
+        insert RUN_, "moveset/RUN.bin" ; Moveset.GO_TO(RUN_) // loops
+    }
+    GRAB_: ; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); Moveset.GO_TO(MovesetFile.grab)
+
 
     // Modify Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_action_parameters(TERRY, Action.DeadU, File.TERRY_ANIM_DAMAGEFALL, -1, -1)
@@ -23,8 +26,8 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.Revive2, File.TERRY_ANIM_DOWNSTANDD, -1, -1)
     Character.edit_action_parameters(TERRY, Action.ReviveWait, File.TERRY_ANIM_IDLE, -1, -1)
 
-    Character.edit_action_parameters(TERRY, 0xE0, File.TERRY_ANIM_ENTRYR, null, 0x40000009)
-    Character.edit_action_parameters(TERRY, 0xE1, File.TERRY_ANIM_ENTRYL, null, 0x40000009)
+    Character.edit_action_parameters(TERRY, 0xE0, File.TERRY_ANIM_ENTRYR, MovesetFile.null, 0x40000009)
+    Character.edit_action_parameters(TERRY, 0xE1, File.TERRY_ANIM_ENTRYL, MovesetFile.null, 0x40000009)
 
     Character.edit_action_parameters(TERRY, Action.Idle, File.TERRY_ANIM_IDLE, -1, -1)
 
@@ -36,11 +39,11 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.TeeterStart, File.TERRY_ANIM_TEETERSTART, 0x0, -1)
 
     Character.edit_action_parameters(TERRY, Action.Dash, File.TERRY_ANIM_DASH, -1, -1)
-    Character.edit_action_parameters(TERRY, Action.Run, File.TERRY_ANIM_RUN, RUN_, -1)
+    Character.edit_action_parameters(TERRY, Action.Run, File.TERRY_ANIM_RUN, MovesetFile.RUN_, -1)
 
     Character.edit_action_parameters(TERRY, Action.RunBrake, File.TERRY_ANIM_RUNBRAKE, -1, -1)
 
-    Character.edit_action_parameters(TERRY, Action.Taunt, File.TERRY_ANIM_TAUNT, taunt, -1)
+    Character.edit_action_parameters(TERRY, Action.Taunt, File.TERRY_ANIM_TAUNT, MovesetFile.taunt, -1)
 
     Character.edit_action_parameters(TERRY, Action.DamageMid1, File.TERRY_ANIM_DAMAGEN1, -1, -1)
     Character.edit_action_parameters(TERRY, Action.DamageMid2, File.TERRY_ANIM_DAMAGEN2, -1, -1)
@@ -74,12 +77,12 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.CliffWait, File.TERRY_ANIM_CLIFFWAIT, -1, -1)
     Character.edit_action_parameters(TERRY, Action.Turn, File.TERRY_ANIM_TURN, -1, -1);
     Character.edit_action_parameters(TERRY, Action.TurnRun, File.TERRY_ANIM_TURNRUN, -1, -1);
-    Character.edit_action_parameters(TERRY, Action.JumpF, File.TERRY_ANIM_JUMPF, jump, -1);
-    Character.edit_action_parameters(TERRY, Action.JumpB, File.TERRY_ANIM_JUMPB, jump, -1);
-    Character.edit_action_parameters(TERRY, Action.JumpAerialF, File.TERRY_ANIM_JUMPAERIALF, jumpAerial, -1);
-    Character.edit_action_parameters(TERRY, Action.JumpAerialB, File.TERRY_ANIM_JUMPAERIALB, jumpAerial, -1);
-    Character.edit_action_parameters(TERRY, Action.Fall, File.TERRY_ANIM_FALL, fall, -1);
-    Character.edit_action_parameters(TERRY, Action.FallAerial, File.TERRY_ANIM_FALLAERIAL, fall, -1);
+    Character.edit_action_parameters(TERRY, Action.JumpF, File.TERRY_ANIM_JUMPF, MovesetFile.jump, -1);
+    Character.edit_action_parameters(TERRY, Action.JumpB, File.TERRY_ANIM_JUMPB, MovesetFile.jump, -1);
+    Character.edit_action_parameters(TERRY, Action.JumpAerialF, File.TERRY_ANIM_JUMPAERIALF, MovesetFile.jumpAerial, -1);
+    Character.edit_action_parameters(TERRY, Action.JumpAerialB, File.TERRY_ANIM_JUMPAERIALB, MovesetFile.jumpAerial, -1);
+    Character.edit_action_parameters(TERRY, Action.Fall, File.TERRY_ANIM_FALL, MovesetFile.fall, -1);
+    Character.edit_action_parameters(TERRY, Action.FallAerial, File.TERRY_ANIM_FALLAERIAL, MovesetFile.fall, -1);
     Character.edit_action_parameters(TERRY, Action.Crouch, File.TERRY_ANIM_CROUCH, -1, -1);
     Character.edit_action_parameters(TERRY, Action.CrouchIdle, File.TERRY_ANIM_CROUCHIDLE, -1, -1);
     Character.edit_action_parameters(TERRY, Action.CrouchEnd, File.TERRY_ANIM_CROUCHEND, -1, -1);
@@ -91,9 +94,9 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.CeilingBonk, File.TERRY_ANIM_CEILINGBONK, -1, -1);
     Character.edit_action_parameters(TERRY, Action.DownStandD, File.TERRY_ANIM_DOWNSTANDD, -1, -1);
     Character.edit_action_parameters(TERRY, Action.DownStandU, File.TERRY_ANIM_DOWNSTANDU, -1, -1);
-    Character.edit_action_parameters(TERRY, Action.Tech, File.TERRY_ANIM_TECH, tech, -1);
-    Character.edit_action_parameters(TERRY, Action.TechF, File.TERRY_ANIM_TECHF, techRoll, -1)
-    Character.edit_action_parameters(TERRY, Action.TechB, File.TERRY_ANIM_TECHB, techRoll, -1)
+    Character.edit_action_parameters(TERRY, Action.Tech, File.TERRY_ANIM_TECH, MovesetFile.tech, -1);
+    Character.edit_action_parameters(TERRY, Action.TechF, File.TERRY_ANIM_TECHF, MovesetFile.techRoll, -1)
+    Character.edit_action_parameters(TERRY, Action.TechB, File.TERRY_ANIM_TECHB, MovesetFile.techRoll, -1)
     Character.edit_action_parameters(TERRY, Action.DownForwardD, File.TERRY_ANIM_DOWNFORWARDD, -1, -1)
     Character.edit_action_parameters(TERRY, Action.DownForwardU, File.TERRY_ANIM_DOWNFORWARDU, -1, -1)
     Character.edit_action_parameters(TERRY, Action.DownBackD, File.TERRY_ANIM_DOWNBACKD, -1, -1)
@@ -107,46 +110,46 @@ scope Terry {
 
     Character.edit_action_parameters(TERRY, Action.ShieldOn, File.TERRY_ANIM_SHIELDON, -1, 0xA0000000);
     Character.edit_action_parameters(TERRY, Action.ShieldOff, File.TERRY_ANIM_SHIELDOFF, -1, 0xA0000000);
-    Character.edit_action_parameters(TERRY, Action.RollF, File.TERRY_ANIM_ROLLF, rollF, -1)
-    Character.edit_action_parameters(TERRY, Action.RollB, File.TERRY_ANIM_ROLLB, rollB, -1)
+    Character.edit_action_parameters(TERRY, Action.RollF, File.TERRY_ANIM_ROLLF, MovesetFile.rollF, -1)
+    Character.edit_action_parameters(TERRY, Action.RollB, File.TERRY_ANIM_ROLLB, MovesetFile.rollB, -1)
     Character.edit_action_parameters(TERRY, Action.Grab, File.TERRY_ANIM_GRAB, GRAB_, -1)
     Character.edit_action_parameters(TERRY, Action.GrabPull, File.TERRY_ANIM_GRABPULL, -1, 0x10000000)
-    Character.edit_action_parameters(TERRY, Action.ThrowF, File.TERRY_ANIM_THROWF, THROW_F, 0x10000000)
-    Character.edit_action_parameters(TERRY, Action.ThrowB, File.TERRY_ANIM_THROWB, THROW_B, 0x10000000)
+    Character.edit_action_parameters(TERRY, Action.ThrowF, File.TERRY_ANIM_THROWF, MovesetFile.THROW_F, 0x10000000)
+    Character.edit_action_parameters(TERRY, Action.ThrowB, File.TERRY_ANIM_THROWB, MovesetFile.THROW_B, 0x10000000)
 
-    Character.edit_action_parameters(TERRY, Action.ShieldBreak, File.TERRY_ANIM_DAMAGEFLYTOP, SHIELD_BREAK_, -1)
+    Character.edit_action_parameters(TERRY, Action.ShieldBreak, File.TERRY_ANIM_DAMAGEFLYTOP, MovesetFile.SHIELD_BREAK_, -1)
     Character.edit_action_parameters(TERRY, Action.ShieldBreakFall, File.TERRY_ANIM_DAMAGEFALL, -1, -1)
     Character.edit_action_parameters(TERRY, Action.StunLandD, File.TERRY_ANIM_DOWNBOUNCED, -1, -1)
     Character.edit_action_parameters(TERRY, Action.StunLandU, File.TERRY_ANIM_DOWNBOUNCEU, -1, -1)
     Character.edit_action_parameters(TERRY, Action.StunStartD, File.TERRY_ANIM_DOWNSTANDD, -1, -1)
     Character.edit_action_parameters(TERRY, Action.StunStartU, File.TERRY_ANIM_DOWNSTANDU, -1, -1)
-    Character.edit_action_parameters(TERRY, Action.Stun, File.TERRY_ANIM_STUN, STUN_, -1)
-    Character.edit_action_parameters(TERRY, Action.Sleep, File.TERRY_ANIM_STUN, SLEEP_, -1)
+    Character.edit_action_parameters(TERRY, Action.Stun, File.TERRY_ANIM_STUN, MovesetFile.STUN_, -1)
+    Character.edit_action_parameters(TERRY, Action.Sleep, File.TERRY_ANIM_STUN, MovesetFile.SLEEP_, -1)
 
-    Character.edit_action_parameters(TERRY, Action.Jab1, File.TERRY_ANIM_JAB1, jab1, -1);
-    Character.edit_action_parameters(TERRY, Action.Jab2, File.TERRY_ANIM_JAB2, jab2, -1);
-    Character.edit_action_parameters(TERRY, 0xDC, File.TERRY_ANIM_JAB3, jab3, -1);
-    Character.edit_action_parameters(TERRY, Action.DashAttack, File.TERRY_ANIM_DASHATTACK, dashAttack, -1);
+    Character.edit_action_parameters(TERRY, Action.Jab1, File.TERRY_ANIM_JAB1, MovesetFile.jab1, -1);
+    Character.edit_action_parameters(TERRY, Action.Jab2, File.TERRY_ANIM_JAB2, MovesetFile.jab2, -1);
+    Character.edit_action_parameters(TERRY, 0xDC, File.TERRY_ANIM_JAB3, MovesetFile.jab3, -1);
+    Character.edit_action_parameters(TERRY, Action.DashAttack, File.TERRY_ANIM_DASHATTACK, MovesetFile.dashAttack, -1);
     Character.edit_action_parameters(TERRY, Action.FTiltHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(TERRY, Action.FTiltMidHigh, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(TERRY, Action.FTilt, File.TERRY_ANIM_FTILT, ftilt, 0x40000000);
+    Character.edit_action_parameters(TERRY, Action.FTilt, File.TERRY_ANIM_FTILT, MovesetFile.ftilt, 0x40000000);
     Character.edit_action_parameters(TERRY, Action.FTiltMidLow, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(TERRY, Action.FTiltLow, 0, 0x80000000, 0x00000000)
 
-    Character.edit_action_parameters(TERRY, Action.AttackAirB, File.TERRY_ANIM_AIRB, airB, -1);
-    Character.edit_action_parameters(TERRY, Action.AttackAirD, File.TERRY_ANIM_AIRD, airD, -1);
-    Character.edit_action_parameters(TERRY, Action.AttackAirF, File.TERRY_ANIM_AIRF, airF, -1);
-    Character.edit_action_parameters(TERRY, Action.AttackAirN, File.TERRY_ANIM_AIRN, airN, -1);
-    Character.edit_action_parameters(TERRY, Action.AttackAirU, File.TERRY_ANIM_AIRU, airU, -1);
+    Character.edit_action_parameters(TERRY, Action.AttackAirB, File.TERRY_ANIM_AIRB, MovesetFile.airB, -1);
+    Character.edit_action_parameters(TERRY, Action.AttackAirD, File.TERRY_ANIM_AIRD, MovesetFile.airD, -1);
+    Character.edit_action_parameters(TERRY, Action.AttackAirF, File.TERRY_ANIM_AIRF, MovesetFile.airF, -1);
+    Character.edit_action_parameters(TERRY, Action.AttackAirN, File.TERRY_ANIM_AIRN, MovesetFile.airN, -1);
+    Character.edit_action_parameters(TERRY, Action.AttackAirU, File.TERRY_ANIM_AIRU, MovesetFile.airU, -1);
 
-    Character.edit_action_parameters(TERRY, Action.FSmash, File.TERRY_ANIM_SMASHF, smashF, -1);
+    Character.edit_action_parameters(TERRY, Action.FSmash, File.TERRY_ANIM_SMASHF, MovesetFile.smashF, -1);
     Character.edit_action_parameters(TERRY, Action.FSmashHigh, 0, 0x80000000, 0x00000000)
     Character.edit_action_parameters(TERRY, Action.FSmashLow, 0, 0x80000000, 0x00000000)
-    Character.edit_action_parameters(TERRY, Action.DSmash, File.TERRY_ANIM_SMASHD, smashD, 0x40000000);
-    Character.edit_action_parameters(TERRY, Action.USmash, File.TERRY_ANIM_SMASHU, smashU, -1);
+    Character.edit_action_parameters(TERRY, Action.DSmash, File.TERRY_ANIM_SMASHD, MovesetFile.smashD, 0x40000000);
+    Character.edit_action_parameters(TERRY, Action.USmash, File.TERRY_ANIM_SMASHU, MovesetFile.smashU, -1);
 
-    Character.edit_action_parameters(TERRY, Action.DTilt, File.TERRY_ANIM_DTILT, dtilt, -1);
-    Character.edit_action_parameters(TERRY, Action.UTilt, File.TERRY_ANIM_UTILT, utilt, -1);
+    Character.edit_action_parameters(TERRY, Action.DTilt, File.TERRY_ANIM_DTILT, MovesetFile.dtilt, -1);
+    Character.edit_action_parameters(TERRY, Action.UTilt, File.TERRY_ANIM_UTILT, MovesetFile.utilt, -1);
 
     Character.edit_action_parameters(TERRY, Action.FallSpecial, File.TERRY_ANIM_FALLSPECIAL, -1, -1);
 
@@ -157,15 +160,15 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.EggLay, File.TERRY_ANIM_IDLE, -1, -1)
     Character.edit_action_parameters(TERRY, Action.FalconDivePulled, File.TERRY_ANIM_DAMAGEHI3, -1, -1)
 
-    Character.edit_action_parameters(TERRY, Action.DownAttackD, File.TERRY_ANIM_DOWNATTACKD, downAtkD, -1)
-    Character.edit_action_parameters(TERRY, Action.DownAttackU, File.TERRY_ANIM_DOWNATTACKU, downAtkU, -1)
+    Character.edit_action_parameters(TERRY, Action.DownAttackD, File.TERRY_ANIM_DOWNATTACKD, MovesetFile.downAtkD, -1)
+    Character.edit_action_parameters(TERRY, Action.DownAttackU, File.TERRY_ANIM_DOWNATTACKU, MovesetFile.downAtkU, -1)
 
     Character.edit_action_parameters(TERRY, Action.CliffQuick, File.TERRY_ANIM_CLIFFQUICK, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffSlow, File.TERRY_ANIM_CLIFFSLOW, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffClimbQuick1, File.TERRY_ANIM_CLIFFCLIMBQUICK1, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffClimbQuick2, File.TERRY_ANIM_CLIFFCLIMBQUICK2, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffAttackQuick1, File.TERRY_ANIM_CLIFFATTACKQUICK1, -1, -1)
-    Character.edit_action_parameters(TERRY, Action.CliffAttackQuick2, File.TERRY_ANIM_CLIFFATTACKQUICK2, cliffATK, -1)
+    Character.edit_action_parameters(TERRY, Action.CliffAttackQuick2, File.TERRY_ANIM_CLIFFATTACKQUICK2, MovesetFile.cliffATK, -1)
     Character.edit_action_parameters(TERRY, Action.CliffEscapeQuick1, File.TERRY_ANIM_CLIFFESCAPEQUICK1, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffEscapeQuick2, File.TERRY_ANIM_CLIFFESCAPEQUICK2, -1, -1)
 
@@ -233,14 +236,14 @@ scope Terry {
     Character.edit_action_parameters(TERRY, Action.CliffClimbSlow1, File.TERRY_ANIM_CLIFFCLIMBQUICK1, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffClimbSlow2, File.TERRY_ANIM_CLIFFCLIMBQUICK2, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffAttackSlow1, File.TERRY_ANIM_CLIFFATTACKQUICK1, -1, -1)
-    Character.edit_action_parameters(TERRY, Action.CliffAttackSlow2, File.TERRY_ANIM_CLIFFATTACKQUICK2, cliffATK, -1)
+    Character.edit_action_parameters(TERRY, Action.CliffAttackSlow2, File.TERRY_ANIM_CLIFFATTACKQUICK2, MovesetFile.cliffATK, -1)
     Character.edit_action_parameters(TERRY, Action.CliffEscapeSlow1, File.TERRY_ANIM_CLIFFESCAPEQUICK1, -1, -1)
     Character.edit_action_parameters(TERRY, Action.CliffEscapeSlow2, File.TERRY_ANIM_CLIFFESCAPEQUICK2, -1, -1)
 
-    Character.edit_action_parameters(TERRY, 0xE4, File.TERRY_ANIM_BK_GND_START, bkStart, 0x00000000)
-    Character.edit_action_parameters(TERRY, 0xE5, File.TERRY_ANIM_BK_AIR_START, bkStart, 0x00000000)
-    Character.edit_action_parameters(TERRY, 0xE6, File.TERRY_ANIM_DSP_GND_START, pdStart, 0x40000000)
-    Character.edit_action_parameters(TERRY, 0xE9, File.TERRY_ANIM_DSP_AIR_START, pdStart, 0x40000000)
+    Character.edit_action_parameters(TERRY, 0xE4, File.TERRY_ANIM_BK_GND_START, MovesetFile.bkStart, 0x00000000)
+    Character.edit_action_parameters(TERRY, 0xE5, File.TERRY_ANIM_BK_AIR_START, MovesetFile.bkStart, 0x00000000)
+    Character.edit_action_parameters(TERRY, 0xE6, File.TERRY_ANIM_DSP_GND_START, MovesetFile.pdStart, 0x40000000)
+    Character.edit_action_parameters(TERRY, 0xE9, File.TERRY_ANIM_DSP_AIR_START, MovesetFile.pdStart, 0x40000000)
 
     // Modify Actions // Action // Staling ID // Main ASM // Interrupt/Other ASM // Movement/Physics ASM // Collision ASM
     Character.edit_action(TERRY, 0xE4, -1, TerrySpecial.BK.begin_main_, 0, TerrySpecial.BK.begin_physics_, -1)
@@ -251,23 +254,23 @@ scope Terry {
     Character.edit_action(TERRY, 0xE1, -1, 0x8013DA94, 0, 0x8013DB2C, 0x800DE348) // RIGHT ENTRY
 
     // new Ftilt
-    Character.add_new_action_params(TERRY, TILTF, -1, File.TERRY_ANIM_FTILT, ftilt, 0x40000000)
+    Character.add_new_action_params(TERRY, TILTF, -1, File.TERRY_ANIM_FTILT, MovesetFile.ftilt, 0x40000000)
     Character.add_new_action(TERRY, TILTF, Action.FTilt, ActionParams.TILTF, -1, 0x800D94C4, TerrySpecial.SpecialCancel.interrupt, 0x800D8C14, 0x800DDF44)
 
     // new Dsmash
-    Character.add_new_action_params(TERRY, SMASHD, -1, File.TERRY_ANIM_SMASHD, smashD, 0x40000000)
+    Character.add_new_action_params(TERRY, SMASHD, -1, File.TERRY_ANIM_SMASHD, MovesetFile.smashD, 0x40000000)
     Character.add_new_action(TERRY, SMASHD, Action.DSmash, ActionParams.SMASHD, -1, 0x800D94C4, 0, 0x800D8C14, 0x800DDF44)
 
     // new Jab1
-    Character.add_new_action_params(TERRY, JAB1, -1, File.TERRY_ANIM_JAB1, jab1, 0x00000000)
+    Character.add_new_action_params(TERRY, JAB1, -1, File.TERRY_ANIM_JAB1, MovesetFile.jab1, 0x00000000)
     Character.add_new_action(TERRY, JAB1, Action.Jab1, ActionParams.JAB1, -1, 0x8014E7B0, TerrySpecial.Jab1.interrupt, 0x800D8BB4, 0x800DDF44)
 
     // new Jab2
-    Character.add_new_action_params(TERRY, JAB2, -1, File.TERRY_ANIM_JAB2, jab2, 0x00000000)
+    Character.add_new_action_params(TERRY, JAB2, -1, File.TERRY_ANIM_JAB2, MovesetFile.jab2, 0x00000000)
     Character.add_new_action(TERRY, JAB2, Action.Jab2, ActionParams.JAB2, -1, 0x8014E824, TerrySpecial.Jab2.interrupt, 0x800D8BB4, 0x800DDF44)
 
     // new Dtilt
-    Character.add_new_action_params(TERRY, DTILT, -1, File.TERRY_ANIM_DTILT, dtilt, 0x00000000)
+    Character.add_new_action_params(TERRY, DTILT, -1, File.TERRY_ANIM_DTILT, MovesetFile.dtilt, 0x00000000)
     Character.add_new_action(TERRY, DTILT, Action.DTilt, ActionParams.DTILT, -1, 0x8014FBF0, TerrySpecial.DTilt.interrupt, 0x800D8CCC, 0x800DDF44)
 
     // Action replacement map
@@ -287,70 +290,70 @@ scope Terry {
 
     // add new actions
     // USP
-    Character.add_new_action_params(TERRY, USP_L, -1, File.TERRY_ANIM_SPECIALUW, usp, 0x40000000)
+    Character.add_new_action_params(TERRY, USP_L, -1, File.TERRY_ANIM_SPECIALUW, MovesetFile.usp, 0x40000000)
     Character.add_new_action(TERRY, USP_L, -1, ActionParams.USP_L, -1, TerrySpecial.USP.main_, TerrySpecial.USP.change_direction_, TerrySpecial.USP.physics_, TerrySpecial.USP.collision_)
 
-    Character.add_new_action_params(TERRY, USP_H, -1, File.TERRY_ANIM_SPECIALUS, uspStrong, 0x40000000)
+    Character.add_new_action_params(TERRY, USP_H, -1, File.TERRY_ANIM_SPECIALUS, MovesetFile.uspStrong, 0x40000000)
     Character.add_new_action(TERRY, USP_H, -1, ActionParams.USP_H, -1, TerrySpecial.USP.main_, TerrySpecial.USP.change_direction_, TerrySpecial.USP.physics_, TerrySpecial.USP.collision_)
 
     // Burning Knuckle
-    Character.add_new_action_params(TERRY, BK_ATTACK_W, -1, File.TERRY_ANIM_BK_ATTACK, bkWeak, 0x0)
+    Character.add_new_action_params(TERRY, BK_ATTACK_W, -1, File.TERRY_ANIM_BK_ATTACK, MovesetFile.bkWeak, 0x0)
     Character.add_new_action(TERRY, BK_ATTACK_W, -1, ActionParams.BK_ATTACK_W, -1, TerrySpecial.BK.attack_main_, 0, TerrySpecial.BK.attack_physics_, TerrySpecial.BK.attack_collision_)
 
-    Character.add_new_action_params(TERRY, BK_ATTACK_S, -1, File.TERRY_ANIM_BK_ATTACK, bkStrong, 0x0)
+    Character.add_new_action_params(TERRY, BK_ATTACK_S, -1, File.TERRY_ANIM_BK_ATTACK, MovesetFile.bkStrong, 0x0)
     Character.add_new_action(TERRY, BK_ATTACK_S, -1, ActionParams.BK_ATTACK_S, -1, TerrySpecial.BK.attack_main_, 0, TerrySpecial.BK.attack_physics_, TerrySpecial.BK.attack_collision_)
 
-    Character.add_new_action_params(TERRY, BK_GND_END, -1, File.TERRY_ANIM_BK_GND_END, bkEnd, 0x0)
+    Character.add_new_action_params(TERRY, BK_GND_END, -1, File.TERRY_ANIM_BK_GND_END, MovesetFile.bkEnd, 0x0)
     Character.add_new_action(TERRY, BK_GND_END, -1, ActionParams.BK_GND_END, -1, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(TERRY, BK_AIR_END, -1, File.TERRY_ANIM_BK_AIR_END, null, 0x0)
+    Character.add_new_action_params(TERRY, BK_AIR_END, -1, File.TERRY_ANIM_BK_AIR_END, MovesetFile.null, 0x0)
     Character.add_new_action(TERRY, BK_AIR_END, -1, ActionParams.BK_AIR_END, -1, 0x800D94E8, 0, 0x800D90E0, TerrySpecial.BK.end_air_collision_)
 
     // Power Dunk
-    Character.add_new_action_params(TERRY, PD_RISE_W, -1, File.TERRY_ANIM_DSP_RISE_W, pdRiseWeak, 0x40000000)
+    Character.add_new_action_params(TERRY, PD_RISE_W, -1, File.TERRY_ANIM_DSP_RISE_W, MovesetFile.pdRiseWeak, 0x40000000)
     Character.add_new_action(TERRY, PD_RISE_W, -1, ActionParams.PD_RISE_W, -1, TerrySpecial.PD.rise_main_, 0, 0x800D93E4, TerrySpecial.PD.rise_collision_)
 
-    Character.add_new_action_params(TERRY, PD_RISE_S, -1, File.TERRY_ANIM_DSP_RISE_S, pdRiseStrong, 0x40000000)
+    Character.add_new_action_params(TERRY, PD_RISE_S, -1, File.TERRY_ANIM_DSP_RISE_S, MovesetFile.pdRiseStrong, 0x40000000)
     Character.add_new_action(TERRY, PD_RISE_S, -1, ActionParams.PD_RISE_S, -1, TerrySpecial.PD.rise_main_, 0, 0x800D93E4, TerrySpecial.PD.rise_collision_)
 
-    Character.add_new_action_params(TERRY, PD_FALL_W, -1, File.TERRY_ANIM_DSP_FALL, pdFallWeak, 0x40000000)
+    Character.add_new_action_params(TERRY, PD_FALL_W, -1, File.TERRY_ANIM_DSP_FALL, MovesetFile.pdFallWeak, 0x40000000)
     Character.add_new_action(TERRY, PD_FALL_W, -1, ActionParams.PD_FALL_W, -1, 0x800D94E8, 0, TerrySpecial.PD.fall_physics_, TerrySpecial.PD.fall_collision_)
 
-    Character.add_new_action_params(TERRY, PD_FALL_S, -1, File.TERRY_ANIM_DSP_FALL, pdFallStrong, 0x40000000)
+    Character.add_new_action_params(TERRY, PD_FALL_S, -1, File.TERRY_ANIM_DSP_FALL, MovesetFile.pdFallStrong, 0x40000000)
     Character.add_new_action(TERRY, PD_FALL_S, -1, ActionParams.PD_FALL_S, -1, 0x800D94E8, 0, TerrySpecial.PD.fall_physics_, TerrySpecial.PD.fall_collision_)
 
-    Character.add_new_action_params(TERRY, PD_LAND, -1, File.TERRY_ANIM_DSP_LAND, pdLand, 0x40000000)
+    Character.add_new_action_params(TERRY, PD_LAND, -1, File.TERRY_ANIM_DSP_LAND, MovesetFile.pdLand, 0x40000000)
     Character.add_new_action(TERRY, PD_LAND, -1, ActionParams.PD_LAND, -1, 0x800D94C4, 0, 0x800D8BB4, 0x800DDF44)
 
     // Power Wave
-    Character.add_new_action_params(TERRY, PWAVE_W, -1, File.TERRY_ANIM_PWAVEW, pwW, 0x00000000)
+    Character.add_new_action_params(TERRY, PWAVE_W, -1, File.TERRY_ANIM_PWAVEW, MovesetFile.pwW, 0x00000000)
     Character.add_new_action(TERRY, PWAVE_W, -1, ActionParams.PWAVE_W, -1, TerrySpecial.PW.main, 0, 0x800D8BB4, 0x800DDF44)
 
-    Character.add_new_action_params(TERRY, PWAVE_S, -1, File.TERRY_ANIM_PWAVES, pwS, 0x00000000)
+    Character.add_new_action_params(TERRY, PWAVE_S, -1, File.TERRY_ANIM_PWAVES, MovesetFile.pwS, 0x00000000)
     Character.add_new_action(TERRY, PWAVE_S, -1, ActionParams.PWAVE_S, -1, TerrySpecial.PW.main, 0, 0x800D8BB4, 0x800DDF44)
 
     // Crackshoot
-    Character.add_new_action_params(TERRY, CSHOOT_START, -1, File.TERRY_ANIM_CSHOOTSTART, cShootStart, 0x40000000)
+    Character.add_new_action_params(TERRY, CSHOOT_START, -1, File.TERRY_ANIM_CSHOOTSTART, MovesetFile.cShootStart, 0x40000000)
     Character.add_new_action(TERRY, CSHOOT_START, -1, ActionParams.CSHOOT_START, -1, TerrySpecial.CS.begin_main_, 0, 0x800D8C14, 0x800DDF44)
 
-    Character.add_new_action_params(TERRY, CSHOOT_AIRSTART, -1, File.TERRY_ANIM_CSHOOTAIRSTART, cShootStart, 0x40000000)
+    Character.add_new_action_params(TERRY, CSHOOT_AIRSTART, -1, File.TERRY_ANIM_CSHOOTAIRSTART, MovesetFile.cShootStart, 0x40000000)
     Character.add_new_action(TERRY, CSHOOT_AIRSTART, -1, ActionParams.CSHOOT_AIRSTART, -1, TerrySpecial.CS.begin_main_, 0, 0x800D8C14, TerrySpecial.CS.collision_)
 
-    Character.add_new_action_params(TERRY, CSHOOT_W, -1, File.TERRY_ANIM_CSHOOTW, cShootW, 0x40000000)
+    Character.add_new_action_params(TERRY, CSHOOT_W, -1, File.TERRY_ANIM_CSHOOTW, MovesetFile.cShootW, 0x40000000)
     Character.add_new_action(TERRY, CSHOOT_W, -1, ActionParams.CSHOOT_W, -1, 0x800D94E8, 0, 0x800D93E4, TerrySpecial.CS.collision_)
 
-    Character.add_new_action_params(TERRY, CSHOOT_S, -1, File.TERRY_ANIM_CSHOOTS, cShootS, 0x40000000)
+    Character.add_new_action_params(TERRY, CSHOOT_S, -1, File.TERRY_ANIM_CSHOOTS, MovesetFile.cShootS, 0x40000000)
     Character.add_new_action(TERRY, CSHOOT_S, -1, ActionParams.CSHOOT_S, -1, 0x800D94E8, 0, 0x800D93E4, TerrySpecial.CS.collision_)
 
-    Character.add_new_action_params(TERRY, CSHOOT_LAND, -1, File.TERRY_ANIM_CSHOOTLAND, bkEnd, 0x40000000)
+    Character.add_new_action_params(TERRY, CSHOOT_LAND, -1, File.TERRY_ANIM_CSHOOTLAND, MovesetFile.bkEnd, 0x40000000)
     Character.add_new_action(TERRY, CSHOOT_LAND, -1, ActionParams.CSHOOT_LAND, -1, 0x800D94C4, 0, 0x800D8C14, 0x800DDF44)
 
     // Modify Action Parameters // Action // Animation // Moveset Data // Flags
     Character.edit_menu_action_parameters(TERRY, 0x0, File.TERRY_ANIM_IDLE, -1, -1)
-    Character.edit_menu_action_parameters(TERRY, 0x1, File.TERRY_ANIM_SELECTED, selected, 0x10000000)
-    Character.edit_menu_action_parameters(TERRY, 0x2, File.TERRY_ANIM_WIN1, win1, 0x10000000)
-    Character.edit_menu_action_parameters(TERRY, 0x3, File.TERRY_ANIM_WIN1, win1, 0x10000000)
-    Character.edit_menu_action_parameters(TERRY, 0x4, File.TERRY_ANIM_WIN1, win1, 0x10000000)
+    Character.edit_menu_action_parameters(TERRY, 0x1, File.TERRY_ANIM_SELECTED, MovesetFile.selected, 0x10000000)
+    Character.edit_menu_action_parameters(TERRY, 0x2, File.TERRY_ANIM_WIN1, MovesetFile.win1, 0x10000000)
+    Character.edit_menu_action_parameters(TERRY, 0x3, File.TERRY_ANIM_WIN1, MovesetFile.win1, 0x10000000)
+    Character.edit_menu_action_parameters(TERRY, 0x4, File.TERRY_ANIM_WIN1, MovesetFile.win1, 0x10000000)
     Character.edit_menu_action_parameters(TERRY, 0x5, File.TERRY_ANIM_CLAPS, -1, -1)
     Character.edit_menu_action_parameters(TERRY, 0xD, File.TERRY_ANIM_1P, -1, -1)
 

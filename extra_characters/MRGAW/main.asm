@@ -6,39 +6,43 @@ scope GameAndWatch2D {
     // Insert Special Attacks
     include "GameAndWatchSpecial.asm"
 
-    // THROWS
-    THROW_F_:; Moveset.THROW_DATA(THROW_F_DATA); Moveset.GO_TO(THROW_F)
-    THROW_B_:; Moveset.THROW_DATA(THROW_B_DATA); Moveset.GO_TO(THROW_B)
-    GRAB_:; Moveset.THROW_DATA(GRAB_RELEASE_DATA); Moveset.GO_TO(GRAB)
+    scope MovesetFile {
+        // THROWS
+        THROW_F_:; Moveset.THROW_DATA(MovesetFile.THROW_F_DATA); Moveset.GO_TO(MovesetFile.THROW_F)
+        THROW_B_:; Moveset.THROW_DATA(MovesetFile.THROW_B_DATA); Moveset.GO_TO(MovesetFile.THROW_B)
+        GRAB_:; Moveset.THROW_DATA(MovesetFile.GRAB_RELEASE_DATA); Moveset.GO_TO(MovesetFile.GRAB)
 
-	insert SLEEP_,"moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
-	insert SPARKLE_,"moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
-	insert SHIELDBREAK_,"moveset/SHIELDBREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
-	insert STUN_,"moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
+        insert SLEEP_,"moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
+        insert SPARKLE_,"moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_) // loops
+        insert SHIELDBREAK_,"moveset/SHIELDBREAK.bin"; Moveset.GO_TO(SPARKLE_) // goes to sparkle
+        insert STUN_,"moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
 
-	insert WALK1_,"moveset/WALK1.bin"; Moveset.GO_TO(WALK1_) // loops
-	insert WALK2_,"moveset/WALK2.bin"; Moveset.GO_TO(WALK2_) // loops
-	insert WALK3_,"moveset/WALK3.bin"; Moveset.GO_TO(WALK3_) // loops
-	insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+        insert WALK1_,"moveset/WALK1.bin"; Moveset.GO_TO(WALK1_) // loops
+        insert WALK2_,"moveset/WALK2.bin"; Moveset.GO_TO(WALK2_) // loops
+        insert WALK3_,"moveset/WALK3.bin"; Moveset.GO_TO(WALK3_) // loops
+        insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
 
-	POSE1P:; dw 0xA0600001;dw 0xA0800001; dw 0
+        BEAMSWORD_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xCC040000; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000005; dw 0xCC03FFFF; dw 0x04000004; dw 0x18000000; dw 0
+        BEAMSWORD_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0xCC040000; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000003; dw 0xCC03FFFF; dw 0x04000007; dw 0x18000000; dw 0
+        BEAMSWORD_SMASH:; dw 0xBC000004; dw 0xA0600001; dw 0x50000000; dw 0x08000014; dw 0xCC040000; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000007; dw 0x18000000; dw 0x04000002; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000004; dw 0
+        BEAMSWORD_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xCC040000; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000004; dw 0xCC03FFFF; dw 0x04000016; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        BAT_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000009; dw 0x18000000; dw 0
+        BAT_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
+        BAT_SMASH:; dw 0x50000000; dw 0xA0600001; dw 0xBC000004; dw 0xC4000007; dw 0xB1300028; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        BAT_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        FAN_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000005; dw 0x18000000; dw 0
+        FAN_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
+        FAN_SMASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        FAN_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+        STARROD_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0xB12C0010; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000009; dw 0x18000000; dw 0
+        STARROD_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0xB12C000D; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000009; dw 0x18000000;  dw 0x08000026; dw 0xBC000004; dw 0
+        STARROD_SMASH:; dw 0x50000000; dw 0xA0600001; dw 0xBC000004; dw 0x08000014; dw 0xBC000004; dw 0xB12C0024; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x04000001; dw 0x54000002; dw 0x04000006; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
+        STARROD_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0xB12C0014; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
+
+        POSE1P:; dw 0xA0600001;dw 0xA0800001; dw 0
+    }
+
 	
-    BEAMSWORD_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xCC040000; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000005; dw 0xCC03FFFF; dw 0x04000004; dw 0x18000000; dw 0
-    BEAMSWORD_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0xCC040000; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000003; dw 0xCC03FFFF; dw 0x04000007; dw 0x18000000; dw 0
-    BEAMSWORD_SMASH:; dw 0xBC000004; dw 0xA0600001; dw 0x50000000; dw 0x08000014; dw 0xCC040000; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000007; dw 0x18000000; dw 0x04000002; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000004; dw 0
-    BEAMSWORD_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xCC040000; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000004; dw 0xCC03FFFF; dw 0x04000016; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    BAT_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000009; dw 0x18000000; dw 0
-    BAT_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
-    BAT_SMASH:; dw 0x50000000; dw 0xA0600001; dw 0xBC000004; dw 0xC4000007; dw 0xB1300028; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    BAT_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    FAN_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000005; dw 0x18000000; dw 0
-    FAN_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x0400000A; dw 0x18000000; dw 0x08000026; dw 0xBC000004; dw 0
-    FAN_SMASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000014; dw 0xBC000004; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000007; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    FAN_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
-    STARROD_JAB:; dw 0xBC000004; dw 0xA0600001; dw 0xB12C0010; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000009; dw 0x18000000; dw 0
-    STARROD_TILT:; dw 0xBC000004; dw 0xA0600001; dw 0x08000004; dw 0xBC000004; dw 0xB12C000D; dw 0x08000009; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000009; dw 0x18000000;  dw 0x08000026; dw 0xBC000004; dw 0
-    STARROD_SMASH:; dw 0x50000000; dw 0xA0600001; dw 0xBC000004; dw 0x08000014; dw 0xBC000004; dw 0xB12C0024; dw 0x08000016; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x04000001; dw 0x54000002; dw 0x04000006; dw 0x18000000; dw 0x0800002D; dw 0xBC000004; dw 0
-    STARROD_DASH:; dw 0xBC000004; dw 0xA0600001; dw 0xB12C0014; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x0400001A; dw 0x18000000; dw 0x08000020; dw 0xBC000004; dw 0
 	
 	// @ Description
     // Game And Watch's extra actions
@@ -138,56 +142,56 @@ scope GameAndWatch2D {
     Character.edit_action_parameters(MRGAW, Action.Revive1,                File.MRGAW_ANIM_DOWNBOUNCED,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.Revive2,                File.MRGAW_ANIM_DOWNSTANDD,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.ReviveWait,             File.MRGAW_ANIM_IDLE,                   -1,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.Idle,                   File.MRGAW_ANIM_IDLE,                   IDLE,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.Walk1,                  File.MRGAW_ANIM_WALK1,                 WALK1_,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Walk2,                  File.MRGAW_ANIM_WALK2,                 WALK2_,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Walk3,                  File.MRGAW_ANIM_WALK3,                 WALK3_,                         -1)
-    Character.edit_action_parameters(MRGAW, 0x00E,                         File.MRGAW_ANIM_WALKEND,               SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Dash,                   File.MRGAW_ANIM_DASH,                   DASH,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.Run,                    File.MRGAW_ANIM_RUN,                    RUN_,                        -1)
-    Character.edit_action_parameters(MRGAW, Action.RunBrake,               File.MRGAW_ANIM_RUNBRAKE,              SLOPES,                  -1)
-    Character.edit_action_parameters(MRGAW, Action.Turn,                   File.MRGAW_ANIM_TURN,                   TURN,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.Idle,                   File.MRGAW_ANIM_IDLE,                   MovesetFile.IDLE,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.Walk1,                  File.MRGAW_ANIM_WALK1,                 MovesetFile.WALK1_,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.Walk2,                  File.MRGAW_ANIM_WALK2,                 MovesetFile.WALK2_,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.Walk3,                  File.MRGAW_ANIM_WALK3,                 MovesetFile.WALK3_,                         -1)
+    Character.edit_action_parameters(MRGAW, 0x00E,                         File.MRGAW_ANIM_WALKEND,               MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.Dash,                   File.MRGAW_ANIM_DASH,                   MovesetFile.DASH,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.Run,                    File.MRGAW_ANIM_RUN,                    MovesetFile.RUN_,                        -1)
+    Character.edit_action_parameters(MRGAW, Action.RunBrake,               File.MRGAW_ANIM_RUNBRAKE,              MovesetFile.SLOPES,                  -1)
+    Character.edit_action_parameters(MRGAW, Action.Turn,                   File.MRGAW_ANIM_TURN,                   MovesetFile.TURN,                       -1)
     Character.edit_action_parameters(MRGAW, Action.TurnRun,                File.MRGAW_ANIM_TURNRUN,               -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.JumpSquat,              File.MRGAW_ANIM_LANDING,                -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.ShieldJumpSquat,        File.MRGAW_ANIM_LANDING,                -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.JumpF,                  File.MRGAW_ANIM_JUMPF,                 JUMP,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.JumpB,                  File.MRGAW_ANIM_JUMPB,                 JUMP,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.JumpAerialF,            File.MRGAW_ANIM_JUMPAERIALF,          DOUBLEJUMP,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.JumpAerialB,            File.MRGAW_ANIM_JUMPAERIALB,          DOUBLEJUMP,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.JumpF,                  File.MRGAW_ANIM_JUMPF,                 MovesetFile.JUMP,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.JumpB,                  File.MRGAW_ANIM_JUMPB,                 MovesetFile.JUMP,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.JumpAerialF,            File.MRGAW_ANIM_JUMPAERIALF,          MovesetFile.DOUBLEJUMP,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.JumpAerialB,            File.MRGAW_ANIM_JUMPAERIALB,          MovesetFile.DOUBLEJUMP,                     -1)
     Character.edit_action_parameters(MRGAW, Action.Fall,                   File.MRGAW_ANIM_FALL,                   -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.FallAerial,             File.MRGAW_ANIM_FALLAERIAL,            -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Crouch,                 File.MRGAW_ANIM_CROUCH,                 SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.CrouchIdle,             File.MRGAW_ANIM_CROUCHIDLE,            SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.CrouchEnd,              File.MRGAW_ANIM_CROUCHEND,             SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.LandingLight,           File.MRGAW_ANIM_LANDING,                SLOPES,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.LandingHeavy,           File.MRGAW_ANIM_LANDING,                SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.Crouch,                 File.MRGAW_ANIM_CROUCH,                 MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.CrouchIdle,             File.MRGAW_ANIM_CROUCHIDLE,            MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.CrouchEnd,              File.MRGAW_ANIM_CROUCHEND,             MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.LandingLight,           File.MRGAW_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.LandingHeavy,           File.MRGAW_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAW, Action.Pass,                   File.MRGAW_ANIM_PLATFORMDROP,              -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.ShieldDrop,             File.MRGAW_ANIM_PLATFORMDROP,              -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Teeter,                 File.MRGAW_ANIM_TEETER,                 SLOPES,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.TeeterStart,            File.MRGAW_ANIM_TEETERSTART,            SLOPES,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageHigh1,            File.MRGAW_ANIM_DAMAGEHI1,             MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageHigh2,            File.MRGAW_ANIM_DAMAGEHI2,             MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageHigh3,            File.MRGAW_ANIM_DAMAGEHI3,             MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageMid1,             File.MRGAW_ANIM_DAMAGEMID1,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageMid2,             File.MRGAW_ANIM_DAMAGEMID2,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageMid3,             File.MRGAW_ANIM_DAMAGEMID3,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageLow1,             File.MRGAW_ANIM_DAMAGELOW1,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageLow2,             File.MRGAW_ANIM_DAMAGELOW2,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageLow3,             File.MRGAW_ANIM_DAMAGELOW3,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageAir1,             File.MRGAW_ANIM_DAMAGEAIR1,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageAir2,             File.MRGAW_ANIM_DAMAGEAIR2,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageAir3,             File.MRGAW_ANIM_DAMAGEAIR3,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageElec1,            File.MRGAW_ANIM_DAMAGEELEC,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageElec2,            File.MRGAW_ANIM_DAMAGEELEC,            MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageFlyHigh,          File.MRGAW_ANIM_DAMAGEFLYHI,           MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageFlyMid,           File.MRGAW_ANIM_DAMAGEFLYMID,          MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageFlyLow,           File.MRGAW_ANIM_DAMAGEFLYLOW,          MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageFlyTop,           File.MRGAW_ANIM_DAMAGEFLYTOP,          MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.DamageFlyRoll,          File.MRGAW_ANIM_DAMAGEFLYROLL,         MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.WallBounce,             File.MRGAW_ANIM_TUMBLE,                MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.Tumble,                 File.MRGAW_ANIM_TUMBLE,                MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.FallSpecial,            File.MRGAW_ANIM_FALLSPECIAL,           MOUTH,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.LandingSpecial,         File.MRGAW_ANIM_LANDING,                SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.Teeter,                 File.MRGAW_ANIM_TEETER,                 MovesetFile.SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.TeeterStart,            File.MRGAW_ANIM_TEETERSTART,            MovesetFile.SLOPES,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageHigh1,            File.MRGAW_ANIM_DAMAGEHI1,             MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageHigh2,            File.MRGAW_ANIM_DAMAGEHI2,             MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageHigh3,            File.MRGAW_ANIM_DAMAGEHI3,             MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageMid1,             File.MRGAW_ANIM_DAMAGEMID1,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageMid2,             File.MRGAW_ANIM_DAMAGEMID2,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageMid3,             File.MRGAW_ANIM_DAMAGEMID3,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageLow1,             File.MRGAW_ANIM_DAMAGELOW1,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageLow2,             File.MRGAW_ANIM_DAMAGELOW2,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageLow3,             File.MRGAW_ANIM_DAMAGELOW3,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageAir1,             File.MRGAW_ANIM_DAMAGEAIR1,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageAir2,             File.MRGAW_ANIM_DAMAGEAIR2,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageAir3,             File.MRGAW_ANIM_DAMAGEAIR3,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageElec1,            File.MRGAW_ANIM_DAMAGEELEC,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageElec2,            File.MRGAW_ANIM_DAMAGEELEC,            MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageFlyHigh,          File.MRGAW_ANIM_DAMAGEFLYHI,           MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageFlyMid,           File.MRGAW_ANIM_DAMAGEFLYMID,          MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageFlyLow,           File.MRGAW_ANIM_DAMAGEFLYLOW,          MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageFlyTop,           File.MRGAW_ANIM_DAMAGEFLYTOP,          MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.DamageFlyRoll,          File.MRGAW_ANIM_DAMAGEFLYROLL,         MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.WallBounce,             File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.Tumble,                 File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.FallSpecial,            File.MRGAW_ANIM_FALLSPECIAL,           MovesetFile.MOUTH,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.LandingSpecial,         File.MRGAW_ANIM_LANDING,                MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAW, Action.EnterPipe,              File.MRGAW_ANIM_ENTERPIPE,             -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.ExitPipe,               File.MRGAW_ANIM_EXITPIPE,              -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.ExitPipeWalk,           File.MRGAW_ANIM_EXITPIPEWALK,         -1,                         -1)
@@ -196,16 +200,16 @@ scope GameAndWatch2D {
     Character.edit_action_parameters(MRGAW, Action.DownBounceU,            File.MRGAW_ANIM_DOWNBOUNCEU,            -1,                -1)
     Character.edit_action_parameters(MRGAW, Action.DownStandD,             File.MRGAW_ANIM_DOWNSTANDD,            -1,                 -1)
     Character.edit_action_parameters(MRGAW, Action.DownStandU,             File.MRGAW_ANIM_DOWNSTANDU,            -1,                 -1)
-    Character.edit_action_parameters(MRGAW, Action.TechF,                  File.MRGAW_ANIM_TECHF,                 TECHFB,                  -1)
-    Character.edit_action_parameters(MRGAW, Action.TechB,                  File.MRGAW_ANIM_TECHB,                 TECHFB,                  -1)
+    Character.edit_action_parameters(MRGAW, Action.TechF,                  File.MRGAW_ANIM_TECHF,                 MovesetFile.TECHFB,                  -1)
+    Character.edit_action_parameters(MRGAW, Action.TechB,                  File.MRGAW_ANIM_TECHB,                 MovesetFile.TECHFB,                  -1)
     Character.edit_action_parameters(MRGAW, Action.DownForwardD,           File.MRGAW_ANIM_DOWNFORWARDD,            -1,                  -1)
     Character.edit_action_parameters(MRGAW, Action.DownForwardU,           File.MRGAW_ANIM_DOWNFORWARDU,            -1,                  -1)
     Character.edit_action_parameters(MRGAW, Action.DownBackD,              File.MRGAW_ANIM_DOWNBACKD,              -1,                  -1)
     Character.edit_action_parameters(MRGAW, Action.DownBackU,              File.MRGAW_ANIM_DOWNBACKU,              -1,                  -1)
-    Character.edit_action_parameters(MRGAW, Action.DownAttackD,            File.MRGAW_ANIM_DOWNATTACKD,             DOWN_ATTACK,              -1)
-    Character.edit_action_parameters(MRGAW, Action.DownAttackU,            File.MRGAW_ANIM_DOWNATTACKU,             DOWN_ATTACK,              -1)
-    Character.edit_action_parameters(MRGAW, Action.Tech,                   File.MRGAW_ANIM_TECH,                   TECH,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.ClangRecoil,            File.MRGAW_ANIM_CLANGRECOIL,           SLOPES,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.DownAttackD,            File.MRGAW_ANIM_DOWNATTACKD,             MovesetFile.DOWN_ATTACK,              -1)
+    Character.edit_action_parameters(MRGAW, Action.DownAttackU,            File.MRGAW_ANIM_DOWNATTACKU,             MovesetFile.DOWN_ATTACK,              -1)
+    Character.edit_action_parameters(MRGAW, Action.Tech,                   File.MRGAW_ANIM_TECH,                   MovesetFile.TECH,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.ClangRecoil,            File.MRGAW_ANIM_CLANGRECOIL,           MovesetFile.SLOPES,                         -1)
     Character.edit_action_parameters(MRGAW, Action.CliffCatch,             File.MRGAW_ANIM_CLIFFCATCH,              -1,                -1)
     Character.edit_action_parameters(MRGAW, Action.CliffWait,              File.MRGAW_ANIM_CLIFFWAIT,               -1,                 -1)
     Character.edit_action_parameters(MRGAW, Action.CliffQuick,             File.MRGAW_ANIM_CLIFFQUICK,              -1,                         -1)
@@ -215,9 +219,9 @@ scope GameAndWatch2D {
     Character.edit_action_parameters(MRGAW, Action.CliffClimbSlow1,        File.MRGAW_ANIM_CLIFFCLIMBSLOW1,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.CliffClimbSlow2,        File.MRGAW_ANIM_CLIFFCLIMBSLOW2,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.CliffAttackQuick1,      File.MRGAW_ANIM_CLIFFATTACKQUICK1,            -1,                        0x50000000)
-    Character.edit_action_parameters(MRGAW, Action.CliffAttackQuick2,      File.MRGAW_ANIM_CLIFFATTACKQUICK2,            CLIFF_ATK_QUICK_2,         0x50000000)
+    Character.edit_action_parameters(MRGAW, Action.CliffAttackQuick2,      File.MRGAW_ANIM_CLIFFATTACKQUICK2,            MovesetFile.CLIFF_ATK_QUICK_2,         0x50000000)
     Character.edit_action_parameters(MRGAW, Action.CliffAttackSlow1,       File.MRGAW_ANIM_CLIFFATTACKSLOW1,            -1,                         0x50000000)
-    Character.edit_action_parameters(MRGAW, Action.CliffAttackSlow2,       File.MRGAW_ANIM_CLIFFATTACKSLOW2,            CLIFF_ATK_SLOW_2,           0x50000000)
+    Character.edit_action_parameters(MRGAW, Action.CliffAttackSlow2,       File.MRGAW_ANIM_CLIFFATTACKSLOW2,            MovesetFile.CLIFF_ATK_SLOW_2,           0x50000000)
     Character.edit_action_parameters(MRGAW, Action.CliffEscapeQuick1,      File.MRGAW_ANIM_CLIFFESCAPEQUICK1,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.CliffEscapeQuick2,      File.MRGAW_ANIM_CLIFFESCAPEQUICK2,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.CliffEscapeSlow1,       File.MRGAW_ANIM_CLIFFESCAPESLOW1,            -1,                         -1)
@@ -246,22 +250,22 @@ scope GameAndWatch2D {
     Character.edit_action_parameters(MRGAW, Action.HeavyItemThrowB,        File.MRGAW_ANIM_HEAVYITEMTHROW,        -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.HeavyItemThrowSmashF,   File.MRGAW_ANIM_HEAVYITEMTHROW,        -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.HeavyItemThrowSmashB,   File.MRGAW_ANIM_HEAVYITEMTHROW,        -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.BeamSwordNeutral,       File.MRGAW_ANIM_ITEMNEUTRAL,            BEAMSWORD_JAB,              -1)
-    Character.edit_action_parameters(MRGAW, Action.BeamSwordTilt,          File.MRGAW_ANIM_ITEMTILT,               BEAMSWORD_TILT,             -1)
-    Character.edit_action_parameters(MRGAW, Action.BeamSwordSmash,         File.MRGAW_ANIM_ITEMSMASH,              BEAMSWORD_SMASH,            -1)
-    Character.edit_action_parameters(MRGAW, Action.BeamSwordDash,          File.MRGAW_ANIM_ITEMDASH,               BEAMSWORD_DASH,             -1)
-    Character.edit_action_parameters(MRGAW, Action.BatNeutral,             File.MRGAW_ANIM_ITEMNEUTRAL,            BAT_JAB,                    -1)
-    Character.edit_action_parameters(MRGAW, Action.BatTilt,                File.MRGAW_ANIM_ITEMTILT,               BAT_TILT,                   -1)
-    Character.edit_action_parameters(MRGAW, Action.BatSmash,               File.MRGAW_ANIM_ITEMSMASH,              BAT_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAW, Action.BatDash,                File.MRGAW_ANIM_ITEMDASH,               BAT_DASH,                   -1)
-    Character.edit_action_parameters(MRGAW, Action.FanNeutral,             File.MRGAW_ANIM_ITEMNEUTRAL,            FAN_JAB,                    -1)
-    Character.edit_action_parameters(MRGAW, Action.FanTilt,                File.MRGAW_ANIM_ITEMTILT,               FAN_TILT,                   -1)
-    Character.edit_action_parameters(MRGAW, Action.FanSmash,               File.MRGAW_ANIM_ITEMSMASH,              FAN_SMASH,                  -1)
-    Character.edit_action_parameters(MRGAW, Action.FanDash,                File.MRGAW_ANIM_ITEMDASH,               FAN_DASH,                   -1)
-    Character.edit_action_parameters(MRGAW, Action.StarRodNeutral,         File.MRGAW_ANIM_ITEMNEUTRAL,            STARROD_JAB,                -1)
-    Character.edit_action_parameters(MRGAW, Action.StarRodTilt,            File.MRGAW_ANIM_ITEMTILT,               STARROD_TILT,               -1)
-    Character.edit_action_parameters(MRGAW, Action.StarRodSmash,           File.MRGAW_ANIM_ITEMSMASH,              STARROD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW, Action.StarRodDash,            File.MRGAW_ANIM_ITEMDASH,               STARROD_DASH,               -1)
+    Character.edit_action_parameters(MRGAW, Action.BeamSwordNeutral,       File.MRGAW_ANIM_ITEMNEUTRAL,            MovesetFile.BEAMSWORD_JAB,              -1)
+    Character.edit_action_parameters(MRGAW, Action.BeamSwordTilt,          File.MRGAW_ANIM_ITEMTILT,               MovesetFile.BEAMSWORD_TILT,             -1)
+    Character.edit_action_parameters(MRGAW, Action.BeamSwordSmash,         File.MRGAW_ANIM_ITEMSMASH,              MovesetFile.BEAMSWORD_SMASH,            -1)
+    Character.edit_action_parameters(MRGAW, Action.BeamSwordDash,          File.MRGAW_ANIM_ITEMDASH,               MovesetFile.BEAMSWORD_DASH,             -1)
+    Character.edit_action_parameters(MRGAW, Action.BatNeutral,             File.MRGAW_ANIM_ITEMNEUTRAL,            MovesetFile.BAT_JAB,                    -1)
+    Character.edit_action_parameters(MRGAW, Action.BatTilt,                File.MRGAW_ANIM_ITEMTILT,               MovesetFile.BAT_TILT,                   -1)
+    Character.edit_action_parameters(MRGAW, Action.BatSmash,               File.MRGAW_ANIM_ITEMSMASH,              MovesetFile.BAT_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAW, Action.BatDash,                File.MRGAW_ANIM_ITEMDASH,               MovesetFile.BAT_DASH,                   -1)
+    Character.edit_action_parameters(MRGAW, Action.FanNeutral,             File.MRGAW_ANIM_ITEMNEUTRAL,            MovesetFile.FAN_JAB,                    -1)
+    Character.edit_action_parameters(MRGAW, Action.FanTilt,                File.MRGAW_ANIM_ITEMTILT,               MovesetFile.FAN_TILT,                   -1)
+    Character.edit_action_parameters(MRGAW, Action.FanSmash,               File.MRGAW_ANIM_ITEMSMASH,              MovesetFile.FAN_SMASH,                  -1)
+    Character.edit_action_parameters(MRGAW, Action.FanDash,                File.MRGAW_ANIM_ITEMDASH,               MovesetFile.FAN_DASH,                   -1)
+    Character.edit_action_parameters(MRGAW, Action.StarRodNeutral,         File.MRGAW_ANIM_ITEMNEUTRAL,            MovesetFile.STARROD_JAB,                -1)
+    Character.edit_action_parameters(MRGAW, Action.StarRodTilt,            File.MRGAW_ANIM_ITEMTILT,               MovesetFile.STARROD_TILT,               -1)
+    Character.edit_action_parameters(MRGAW, Action.StarRodSmash,           File.MRGAW_ANIM_ITEMSMASH,              MovesetFile.STARROD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW, Action.StarRodDash,            File.MRGAW_ANIM_ITEMDASH,               MovesetFile.STARROD_DASH,               -1)
     Character.edit_action_parameters(MRGAW, Action.RayGunShoot,            File.MRGAW_ANIM_ITEMSHOOT,              -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.RayGunShootAir,         File.MRGAW_ANIM_ITEMSHOOTAIR,          -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.FireFlowerShoot,        File.MRGAW_ANIM_ITEMSHOOT,              -1,                         -1)
@@ -272,76 +276,76 @@ scope GameAndWatch2D {
     Character.edit_action_parameters(MRGAW, Action.HammerJumpSquat,        File.MRGAW_ANIM_HAMMERMOVE,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.HammerAir,              File.MRGAW_ANIM_HAMMERMOVE,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.HammerLanding,          File.MRGAW_ANIM_HAMMERMOVE,            -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.ShieldOn,               File.MRGAW_ANIM_SHIELDON,              SHIELDON,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.ShieldOff,              File.MRGAW_ANIM_SHIELDOFF,             SHIELDON,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.ShieldOn,               File.MRGAW_ANIM_SHIELDON,              MovesetFile.SHIELDON,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.ShieldOff,              File.MRGAW_ANIM_SHIELDOFF,             MovesetFile.SHIELDON,                         -1)
     Character.edit_action_parameters(MRGAW, Action.RollF,                  File.MRGAW_ANIM_ROLLF,                 -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.RollB,                  File.MRGAW_ANIM_ROLLB,                 -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.ShieldBreak,            File.MRGAW_ANIM_DAMAGEFLYTOP,           SHIELDBREAK_,                -1)
-    Character.edit_action_parameters(MRGAW, Action.ShieldBreakFall,        File.MRGAW_ANIM_TUMBLE,                 MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.ShieldBreak,            File.MRGAW_ANIM_DAMAGEFLYTOP,           MovesetFile.SHIELDBREAK_,                -1)
+    Character.edit_action_parameters(MRGAW, Action.ShieldBreakFall,        File.MRGAW_ANIM_TUMBLE,                 MovesetFile.MOUTH2,                         -1)
     Character.edit_action_parameters(MRGAW, Action.StunLandD,              File.MRGAW_ANIM_DOWNBOUNCED,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.StunLandU,              File.MRGAW_ANIM_DOWNBOUNCEU,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.StunStartD,             File.MRGAW_ANIM_DOWNSTANDD,            -1,                         -1)
     Character.edit_action_parameters(MRGAW, Action.StunStartU,             File.MRGAW_ANIM_DOWNSTANDU,            -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.Stun,                   File.MRGAW_ANIM_STUN,                   STUN_,                       -1)
-    Character.edit_action_parameters(MRGAW, Action.Sleep,                  File.MRGAW_ANIM_STUN,                   SLEEP_,                     -1)
-    Character.edit_action_parameters(MRGAW, Action.Grab,                   File.MRGAW_ANIM_GRAB,                   GRAB_,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.Stun,                   File.MRGAW_ANIM_STUN,                   MovesetFile.STUN_,                       -1)
+    Character.edit_action_parameters(MRGAW, Action.Sleep,                  File.MRGAW_ANIM_STUN,                   MovesetFile.SLEEP_,                     -1)
+    Character.edit_action_parameters(MRGAW, Action.Grab,                   File.MRGAW_ANIM_GRAB,                   MovesetFile.GRAB_,                       -1)
     Character.edit_action_parameters(MRGAW, Action.GrabPull,               File.MRGAW_ANIM_GRABPULL,              -1,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.ThrowF,                 File.MRGAW_ANIM_THROWF,                THROW_F_,                    -1)
-    Character.edit_action_parameters(MRGAW, Action.ThrowB,                 File.MRGAW_ANIM_THROWB,                THROW_B_,                    -1)
+    Character.edit_action_parameters(MRGAW, Action.ThrowF,                 File.MRGAW_ANIM_THROWF,                MovesetFile.THROW_F_,                    -1)
+    Character.edit_action_parameters(MRGAW, Action.ThrowB,                 File.MRGAW_ANIM_THROWB,                MovesetFile.THROW_B_,                    -1)
     Character.edit_action_parameters(MRGAW, Action.Tornado,                File.MRGAW_ANIM_TUMBLE,                 -1,                         -1)
 
-    Character.edit_action_parameters(MRGAW, Action.CapturePulled,       File.MRGAW_ANIM_CAPTUREPULLED,         MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.InhalePulled,        File.MRGAW_ANIM_TUMBLE,                MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.InhaleSpat,          File.MRGAW_ANIM_TUMBLE,                MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.InhaleCopied,        File.MRGAW_ANIM_TUMBLE,                MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.EggLayPulled,        File.MRGAW_ANIM_CAPTUREPULLED,         MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.EggLay,              File.MRGAW_ANIM_IDLE,                  MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, Action.FalconDivePulled,    File.MRGAW_ANIM_DAMAGEHI3,             MOUTH2,                         -1)
-    Character.edit_action_parameters(MRGAW, 0x0B4,                      File.MRGAW_ANIM_TUMBLE,                MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.ThrownDKPulled,      File.MRGAW_ANIM_THROWNDKPULLED,        MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.ThrownMarioBros,     File.MRGAW_ANIM_THROWNMARIOBROS,       MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.ThrownDK,            File.MRGAW_ANIM_THROWNDK,              MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.Thrown1,             File.MRGAW_ANIM_THROWN1,               MOUTH2,                      -1)
-    Character.edit_action_parameters(MRGAW, Action.Thrown2,             File.MRGAW_ANIM_THROWN2,               MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.CapturePulled,       File.MRGAW_ANIM_CAPTUREPULLED,         MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.InhalePulled,        File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.InhaleSpat,          File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.InhaleCopied,        File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.EggLayPulled,        File.MRGAW_ANIM_CAPTUREPULLED,         MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.EggLay,              File.MRGAW_ANIM_IDLE,                  MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, Action.FalconDivePulled,    File.MRGAW_ANIM_DAMAGEHI3,             MovesetFile.MOUTH2,                         -1)
+    Character.edit_action_parameters(MRGAW, 0x0B4,                      File.MRGAW_ANIM_TUMBLE,                MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.ThrownDKPulled,      File.MRGAW_ANIM_THROWNDKPULLED,        MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.ThrownMarioBros,     File.MRGAW_ANIM_THROWNMARIOBROS,       MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.ThrownDK,            File.MRGAW_ANIM_THROWNDK,              MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.Thrown1,             File.MRGAW_ANIM_THROWN1,               MovesetFile.MOUTH2,                      -1)
+    Character.edit_action_parameters(MRGAW, Action.Thrown2,             File.MRGAW_ANIM_THROWN2,               MovesetFile.MOUTH2,                      -1)
 
 
     // Modify Action Parameters             // Action                 // Animation                       // Moveset Data              // Flags
-    Character.edit_action_parameters(MRGAW,   Action.Taunt,           File.MRGAW_ANIM_TAUNT,             TAUNT,                      0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.Jab1,            File.MRGAW_ANIM_JAB1,              JAB_1,                      0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.Jab2,            File.MRGAW_ANIM_JAB2,              JAB_2,                      -1)
-    Character.edit_action_parameters(MRGAW,   Action.DashAttack,      File.MRGAW_ANIM_DASHATTACK,        DASH_ATTACK,                -1)
-    Character.edit_action_parameters(MRGAW,   Action.FTiltHigh,       File.MRGAW_ANIM_FTILT,             FORWARD_TILT,               0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.FTilt,           File.MRGAW_ANIM_FTILT,             FORWARD_TILT,               0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.FTiltLow,        File.MRGAW_ANIM_FTILT,             FORWARD_TILT,               0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.UTilt,           File.MRGAW_ANIM_UTILT,             UP_TILT,                    0x50000000)
-    Character.edit_action_parameters(MRGAW,   Action.DTilt,           File.MRGAW_ANIM_DTILT,             DOWN_TILT,                  0x50000000)
-    Character.edit_action_parameters(MRGAW,   Action.FSmashHigh,      File.MRGAW_ANIM_FSMASH,            FORWARD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW,   Action.FSmashMidHigh,   File.MRGAW_ANIM_FSMASH,            FORWARD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW,   Action.FSmash,          File.MRGAW_ANIM_FSMASH,            FORWARD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW,   Action.FSmashMidLow,    File.MRGAW_ANIM_FSMASH,            FORWARD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW,   Action.FSmashLow,       File.MRGAW_ANIM_FSMASH,            FORWARD_SMASH,              -1)
-    Character.edit_action_parameters(MRGAW,   Action.USmash,          File.MRGAW_ANIM_USMASH,            UP_SMASH,                   -1)
-    Character.edit_action_parameters(MRGAW,   Action.DSmash,          File.MRGAW_ANIM_DSMASH,            DOWN_SMASH,                 0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.AttackAirN,      File.MRGAW_ANIM_AIRN,              NEUTRAL_AERIAL,             0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.AttackAirF,      File.MRGAW_ANIM_AIRF,              FORWARD_AERIAL,             0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.AttackAirB,      File.MRGAW_ANIM_AIRB,              BACK_AERIAL,                -1)
-    Character.edit_action_parameters(MRGAW,   Action.AttackAirU,      File.MRGAW_ANIM_AIRU,              UP_AERIAL,                  0x10000000)
-    Character.edit_action_parameters(MRGAW,   Action.AttackAirD,      File.MRGAW_ANIM_AIRD,              DOWN_AERIAL,                0x10000000)
-    Character.edit_action_parameters(MRGAW,   0xDC,                   File.MRGAW_ANIM_JAB3,              JAB_3,                      -1)
-    Character.edit_action_parameters(MRGAW,   0xDD,                   File.MRGAW_ANIM_ENTRYR,            APPEAR,                     -1)
-    Character.edit_action_parameters(MRGAW,   0xDE,                   File.MRGAW_ANIM_ENTRYL,            APPEAR,                     -1)
-    Character.edit_action_parameters(MRGAW,   0xDF,                   File.MRGAW_ANIM_NSPGND,            NEUTRAL_SPECIAL,     	     -1)//0x40000000)
-    Character.edit_action_parameters(MRGAW,   0xE0,                   File.MRGAW_ANIM_NSPAIR,            NEUTRAL_SPECIAL,     	     -1)
-    Character.edit_action_parameters(MRGAW,   0xE1,                   File.MRGAW_ANIM_USP,               UP_SPECIAL,                 0x50000000)
-    Character.edit_action_parameters(MRGAW,   0xE2,                   File.MRGAW_ANIM_USP,               UP_SPECIAL,                 0x50000000)
-    Character.edit_action_parameters(MRGAW,   0xE3,                   File.MRGAW_ANIM_DSPGND,            DOWN_SPECIAL_1,             0x50000000)
-    Character.edit_action_parameters(MRGAW,   0xE4,                   File.MRGAW_ANIM_DSPAIR,            DOWN_SPECIAL_1,             0x50000000)
+    Character.edit_action_parameters(MRGAW,   Action.Taunt,           File.MRGAW_ANIM_TAUNT,             MovesetFile.TAUNT,                      0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.Jab1,            File.MRGAW_ANIM_JAB1,              MovesetFile.JAB_1,                      0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.Jab2,            File.MRGAW_ANIM_JAB2,              MovesetFile.JAB_2,                      -1)
+    Character.edit_action_parameters(MRGAW,   Action.DashAttack,      File.MRGAW_ANIM_DASHATTACK,        MovesetFile.DASH_ATTACK,                -1)
+    Character.edit_action_parameters(MRGAW,   Action.FTiltHigh,       File.MRGAW_ANIM_FTILT,             MovesetFile.FORWARD_TILT,               0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.FTilt,           File.MRGAW_ANIM_FTILT,             MovesetFile.FORWARD_TILT,               0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.FTiltLow,        File.MRGAW_ANIM_FTILT,             MovesetFile.FORWARD_TILT,               0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.UTilt,           File.MRGAW_ANIM_UTILT,             MovesetFile.UP_TILT,                    0x50000000)
+    Character.edit_action_parameters(MRGAW,   Action.DTilt,           File.MRGAW_ANIM_DTILT,             MovesetFile.DOWN_TILT,                  0x50000000)
+    Character.edit_action_parameters(MRGAW,   Action.FSmashHigh,      File.MRGAW_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW,   Action.FSmashMidHigh,   File.MRGAW_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW,   Action.FSmash,          File.MRGAW_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW,   Action.FSmashMidLow,    File.MRGAW_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW,   Action.FSmashLow,       File.MRGAW_ANIM_FSMASH,            MovesetFile.FORWARD_SMASH,              -1)
+    Character.edit_action_parameters(MRGAW,   Action.USmash,          File.MRGAW_ANIM_USMASH,            MovesetFile.UP_SMASH,                   -1)
+    Character.edit_action_parameters(MRGAW,   Action.DSmash,          File.MRGAW_ANIM_DSMASH,            MovesetFile.DOWN_SMASH,                 0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.AttackAirN,      File.MRGAW_ANIM_AIRN,              MovesetFile.NEUTRAL_AERIAL,             0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.AttackAirF,      File.MRGAW_ANIM_AIRF,              MovesetFile.FORWARD_AERIAL,             0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.AttackAirB,      File.MRGAW_ANIM_AIRB,              MovesetFile.BACK_AERIAL,                -1)
+    Character.edit_action_parameters(MRGAW,   Action.AttackAirU,      File.MRGAW_ANIM_AIRU,              MovesetFile.UP_AERIAL,                  0x10000000)
+    Character.edit_action_parameters(MRGAW,   Action.AttackAirD,      File.MRGAW_ANIM_AIRD,              MovesetFile.DOWN_AERIAL,                0x10000000)
+    Character.edit_action_parameters(MRGAW,   0xDC,                   File.MRGAW_ANIM_JAB3,              MovesetFile.JAB_3,                      -1)
+    Character.edit_action_parameters(MRGAW,   0xDD,                   File.MRGAW_ANIM_ENTRYR,            MovesetFile.APPEAR,                     -1)
+    Character.edit_action_parameters(MRGAW,   0xDE,                   File.MRGAW_ANIM_ENTRYL,            MovesetFile.APPEAR,                     -1)
+    Character.edit_action_parameters(MRGAW,   0xDF,                   File.MRGAW_ANIM_NSPGND,            MovesetFile.NEUTRAL_SPECIAL,     	     -1)//0x40000000)
+    Character.edit_action_parameters(MRGAW,   0xE0,                   File.MRGAW_ANIM_NSPAIR,            MovesetFile.NEUTRAL_SPECIAL,     	     -1)
+    Character.edit_action_parameters(MRGAW,   0xE1,                   File.MRGAW_ANIM_USP,               MovesetFile.UP_SPECIAL,                 0x50000000)
+    Character.edit_action_parameters(MRGAW,   0xE2,                   File.MRGAW_ANIM_USP,               MovesetFile.UP_SPECIAL,                 0x50000000)
+    Character.edit_action_parameters(MRGAW,   0xE3,                   File.MRGAW_ANIM_DSPGND,            MovesetFile.DOWN_SPECIAL_1,             0x50000000)
+    Character.edit_action_parameters(MRGAW,   0xE4,                   File.MRGAW_ANIM_DSPAIR,            MovesetFile.DOWN_SPECIAL_1,             0x50000000)
 	
-    Character.edit_action_parameters(MRGAW,   0x0D6,                  File.MRGAW_ANIM_LANDN,             NAIRLAND,                     -1)
-    Character.edit_action_parameters(MRGAW,   0x0D7,                  File.MRGAW_ANIM_LANDF,             FAIRLAND,                   0x10000000)
-    Character.edit_action_parameters(MRGAW,   0x0D8,                  File.MRGAW_ANIM_LANDB,             BAIRLAND,                   -1)
-    Character.edit_action_parameters(MRGAW,   0x0D9,                  File.MRGAW_ANIM_LANDU,             UAIRLAND,                   0x10000000)
-    Character.edit_action_parameters(MRGAW,   0x0DA,                  File.MRGAW_ANIM_LANDD,             DAIRLAND,                   0x10000000)
+    Character.edit_action_parameters(MRGAW,   0x0D6,                  File.MRGAW_ANIM_LANDN,             MovesetFile.NAIRLAND,                     -1)
+    Character.edit_action_parameters(MRGAW,   0x0D7,                  File.MRGAW_ANIM_LANDF,             MovesetFile.FAIRLAND,                   0x10000000)
+    Character.edit_action_parameters(MRGAW,   0x0D8,                  File.MRGAW_ANIM_LANDB,             MovesetFile.BAIRLAND,                   -1)
+    Character.edit_action_parameters(MRGAW,   0x0D9,                  File.MRGAW_ANIM_LANDU,             MovesetFile.UAIRLAND,                   0x10000000)
+    Character.edit_action_parameters(MRGAW,   0x0DA,                  File.MRGAW_ANIM_LANDD,             MovesetFile.DAIRLAND,                   0x10000000)
 	
     // Modify Actions             // Action          			// Staling ID   // Main ASM           			// Interrupt/Other ASM          	// Movement/Physics ASM         // Collision ASM
     Character.edit_action(MRGAW,  0xDF,              			-1,             GameAndWatchNSP.main,  			GameAndWatchNSP.chef_refresh_,          -1,                            -1)
@@ -352,24 +356,24 @@ scope GameAndWatch2D {
     Character.edit_action(MRGAW,  Action.JudgeBeginAir,   	        -1,             GameAndWatchDSP.main,          		-1,					0x800D90E0,			GameAndWatchDSP.air_collision_) 
 	
     // Add Action Parameters             // Action Name      // Base Action  // Animation               // Moveset Data        // Flags
-    Character.add_new_action_params(MRGAW, DSP_Ground_1,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_1,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_1,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_1,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_2,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_2,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_2,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_2,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_3,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_3,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_3,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_3,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_4,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_4,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_4,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_4,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_5,   	 0xE3,           File.MRGAW_ANIM_DSPGND,   		    	DOWN_SPECIAL_5,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_5,      	 0xE4,           File.MRGAW_ANIM_DSPAIR,   		    	DOWN_SPECIAL_5,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_6,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_6,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_6,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_6,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_7,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_7,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_7,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_7,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_8,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_8,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_8,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_8,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Ground_9,   	 -1,             File.MRGAW_ANIM_DSPGND,   			DOWN_SPECIAL_9,                 0x50000000)
-    Character.add_new_action_params(MRGAW, DSP_Air_9,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			DOWN_SPECIAL_9,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_1,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_1,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_1,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_1,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_2,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_2,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_2,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_2,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_3,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_3,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_3,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_3,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_4,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_4,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_4,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_4,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_5,   	 0xE3,           File.MRGAW_ANIM_DSPGND,   		    	MovesetFile.DOWN_SPECIAL_5,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_5,      	 0xE4,           File.MRGAW_ANIM_DSPAIR,   		    	MovesetFile.DOWN_SPECIAL_5,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_6,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_6,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_6,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_6,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_7,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_7,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_7,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_7,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_8,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_8,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_8,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_8,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Ground_9,   	 -1,             File.MRGAW_ANIM_DSPGND,   			MovesetFile.DOWN_SPECIAL_9,                 0x50000000)
+    Character.add_new_action_params(MRGAW, DSP_Air_9,      	 -1,             File.MRGAW_ANIM_DSPAIR,   			MovesetFile.DOWN_SPECIAL_9,                 0x50000000)
 	
     // Add Actions                // Action Name    // Base Action     //Parameters  // Staling ID   // Main ASM  // Interrupt/Other ASM      // Movement/Physics ASM    // Collision ASM	
     Character.add_new_action(MRGAW, DSP_Ground_1,   -1,     ActionParams.DSP_Ground_1,  0x1E,    GameAndWatchDSP.attacks_main_,    -1,    0x800D8BB4,                      GameAndWatchDSP.ground_collision_)
@@ -393,8 +397,8 @@ scope GameAndWatch2D {
 																																			
     //GameAndWatchDSP.air_physics_ for all aerial versions (used to be 0x800D90E0)
     // Modify Action Parameters               // Action             // Animation                // Moveset Data             // Flags
-	Character.edit_action_parameters(MRGAW,   0xE3,                 File.MRGAW_ANIM_DSPGND,              DOWN_SPECIAL_1,                    	-1)
-	Character.edit_action_parameters(MRGAW,   0xE4,                 File.MRGAW_ANIM_DSPAIRBEGIN,              DOWN_SPECIAL_1,                    	0x10000000)
+	Character.edit_action_parameters(MRGAW,   0xE3,                 File.MRGAW_ANIM_DSPGND,              MovesetFile.DOWN_SPECIAL_1,                    	-1)
+	Character.edit_action_parameters(MRGAW,   0xE4,                 File.MRGAW_ANIM_DSPAIRBEGIN,              MovesetFile.DOWN_SPECIAL_1,                    	0x10000000)
 	//Character.edit_action_parameters(MRGAW,   0xE5,                 File.MRGAW_ANIM_DSPA,              DSP_1,                    	0x10000000)
 	//Character.edit_action_parameters(MRGAW,   0xE6,                 File.MRGAW_ANIM_DSPA,              DSP_1,                    	0x10000000)
 	//Character.edit_action_parameters(MRGAW,   0xE7,                 File.MRGAW_ANIM_DSPA,              DSP_2,                    	0x10000000)
@@ -415,15 +419,15 @@ scope GameAndWatch2D {
 	//Character.edit_action_parameters(MRGAW,   0xF6,                 File.MRGAW_ANIM_DSPA,              DSP_9,                    	0x10000000)
 
     Character.edit_menu_action_parameters(MRGAW, 0x0,             File.MRGAW_ANIM_IDLE,           -1,                                       -1)     // CSS IDLE
-    Character.edit_menu_action_parameters(MRGAW, 0x1,             File.MRGAW_ANIM_VICTORY3,        VICTORY_3,                       0x10000000)     // VICTORY 3 and CSS animation
-    Character.edit_menu_action_parameters(MRGAW, 0x2,             File.MRGAW_ANIM_VICTORY2,        VICTORY_2,                               -1)     // VICTORY 2
-    Character.edit_menu_action_parameters(MRGAW, 0x3,             File.MRGAW_ANIM_VICTORY1,        VICTORY_1,                       0x10000000)     // VICTORY 1
+    Character.edit_menu_action_parameters(MRGAW, 0x1,             File.MRGAW_ANIM_VICTORY3,        MovesetFile.VICTORY_3,                       0x10000000)     // VICTORY 3 and CSS animation
+    Character.edit_menu_action_parameters(MRGAW, 0x2,             File.MRGAW_ANIM_VICTORY2,        MovesetFile.VICTORY_2,                               -1)     // VICTORY 2
+    Character.edit_menu_action_parameters(MRGAW, 0x3,             File.MRGAW_ANIM_VICTORY1,        MovesetFile.VICTORY_1,                       0x10000000)     // VICTORY 1
 
-    Character.edit_menu_action_parameters(MRGAW, 0x5,             File.MRGAW_ANIM_CLAP,            CLAP,                                    -1)     // NO CONTEST
+    Character.edit_menu_action_parameters(MRGAW, 0x5,             File.MRGAW_ANIM_CLAP,            MovesetFile.CLAP,                                    -1)     // NO CONTEST
     // Character.edit_menu_action_parameters(MRGAW, 0x9,          File.MRGAW_ANIM_CONTINUE_FALL,     -1,                                    -1)
     // Character.edit_menu_action_parameters(MRGAW, 0xA,          File.MRGAW_ANIM_CONTINUE_UP,       -1,                                    -1)
-    Character.edit_menu_action_parameters(MRGAW, 0xD,             File.MRGAW_ANIM_1PPOSE,        	 POSE1P,                                -1)     // 1P SCREEN POSE
-    Character.edit_menu_action_parameters(MRGAW, 0xE,             File.MRGAW_ANIM_1PPOSE,        	 POSE1P,                                -1)     // 1P SCREEN POSE
+    Character.edit_menu_action_parameters(MRGAW, 0xD,             File.MRGAW_ANIM_1PPOSE,        	 MovesetFile.POSE1P,                                -1)     // 1P SCREEN POSE
+    Character.edit_menu_action_parameters(MRGAW, 0xE,             File.MRGAW_ANIM_1PPOSE,        	 MovesetFile.POSE1P,                                -1)     // 1P SCREEN POSE
 
     // Modify Menu Action Parameters                // Action           // Animation                // Moveset Data             // Flags
     //Character.edit_menu_action_parameters(MRGAW,      0xE,                File.DRM_1P_CPU_POSE,       0x80000000,                 -1)

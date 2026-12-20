@@ -39,7 +39,7 @@ singleplayer:
 
   duo: # Duo support doesn't exist yet, adding parameters nonetheless
     anim: "File.MKNUCKLES_ANIM_DUO_POSE"
-    moveset: "MKnuckles.duo_moveset"
+    moveset: "MKnuckles.MovesetFile.duo_moveset"
     # flags: 0
 
   team:

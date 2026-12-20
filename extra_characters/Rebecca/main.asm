@@ -3,14 +3,16 @@ include "./RebeccaSpecial.asm"
 scope Rebecca {
     // insert _IDLE,"moveset/IDLE.bin"; Moveset.GO_TO(_IDLE) // loops
 
-    insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
-    insert SHIELD_BREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
-    insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
-    insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
+    scope MovesetFile {
+        insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
+        insert SHIELD_BREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
+        insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_) // loops
+        insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_) // loops
 
-    GRAB_:;    Moveset.THROW_DATA(GRAB_RELEASE_DATA); Moveset.GO_TO(GRAB)
-    THROW_F_:; Moveset.THROW_DATA(THROW_F_DATA); Moveset.GO_TO(THROW_F)
-    THROW_B_:;  Moveset.THROW_DATA(THROW_B_DATA); Moveset.GO_TO(THROW_B)
+        GRAB_:;    Moveset.THROW_DATA(MovesetFile.GRAB_RELEASE_DATA); Moveset.GO_TO(MovesetFile.GRAB)
+        THROW_F_:; Moveset.THROW_DATA(MovesetFile.THROW_F_DATA); Moveset.GO_TO(MovesetFile.THROW_F)
+        THROW_B_:;  Moveset.THROW_DATA(MovesetFile.THROW_B_DATA); Moveset.GO_TO(MovesetFile.THROW_B)
+    }
 
     // @ Description
     // Rebecca's extra actions
@@ -95,41 +97,41 @@ scope Rebecca {
     }
 
     // Modify Action Parameters               // Action                     // Animation                            // Moveset Data                     // Flags
-    Character.edit_action_parameters(REBECCA, Action.Taunt,                 -1,                                     TAUNT,                              -1)
-    Character.edit_action_parameters(REBECCA, Action.JumpAerialF,           -1,                                     JUMP_AIR,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.JumpAerialB,           -1,                                     JUMP_AIR,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.Tech,                  -1,                                     TECH,                               -1)
-    Character.edit_action_parameters(REBECCA, Action.TechF,                 -1,                                     TECH_FB,                            -1)
-    Character.edit_action_parameters(REBECCA, Action.TechB,                 -1,                                     TECH_FB,                            -1)
-    Character.edit_action_parameters(REBECCA, Action.RollF,                 -1,                                     ROLL_F,                             -1)
-    Character.edit_action_parameters(REBECCA, Action.RollB,                 -1,                                     ROLL_B,                             -1)
-    Character.edit_action_parameters(REBECCA, Action.Grab,                  -1,                                     GRAB_,                              -1)
-    Character.edit_action_parameters(REBECCA, Action.ThrowF,                -1,                                     THROW_F_,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.ThrowB,                -1,                                     THROW_B_,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.DTilt,                 File.WOLF_DTILT,                        DTILT,                              -1)
-    Character.edit_action_parameters(REBECCA, Action.Teeter,                -1,                                     TEETER,                             -1)
-    Character.edit_action_parameters(REBECCA, Action.AttackAirU,            File.PEPPY_UAIR,                        UAIR,                               -1)
-    Character.edit_action_parameters(REBECCA, Action.AttackAirF,            -1,                                     FAIR,                               -1)
+    Character.edit_action_parameters(REBECCA, Action.Taunt,                 -1,                                     MovesetFile.TAUNT,                              -1)
+    Character.edit_action_parameters(REBECCA, Action.JumpAerialF,           -1,                                     MovesetFile.JUMP_AIR,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.JumpAerialB,           -1,                                     MovesetFile.JUMP_AIR,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.Tech,                  -1,                                     MovesetFile.TECH,                               -1)
+    Character.edit_action_parameters(REBECCA, Action.TechF,                 -1,                                     MovesetFile.TECH_FB,                            -1)
+    Character.edit_action_parameters(REBECCA, Action.TechB,                 -1,                                     MovesetFile.TECH_FB,                            -1)
+    Character.edit_action_parameters(REBECCA, Action.RollF,                 -1,                                     MovesetFile.ROLL_F,                             -1)
+    Character.edit_action_parameters(REBECCA, Action.RollB,                 -1,                                     MovesetFile.ROLL_B,                             -1)
+    Character.edit_action_parameters(REBECCA, Action.Grab,                  -1,                                     MovesetFile.GRAB_,                              -1)
+    Character.edit_action_parameters(REBECCA, Action.ThrowF,                -1,                                     MovesetFile.THROW_F_,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.ThrowB,                -1,                                     MovesetFile.THROW_B_,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.DTilt,                 File.WOLF_DTILT,                        MovesetFile.DTILT,                              -1)
+    Character.edit_action_parameters(REBECCA, Action.Teeter,                -1,                                     MovesetFile.TEETER,                             -1)
+    Character.edit_action_parameters(REBECCA, Action.AttackAirU,            File.PEPPY_UAIR,                        MovesetFile.UAIR,                               -1)
+    Character.edit_action_parameters(REBECCA, Action.AttackAirF,            -1,                                     MovesetFile.FAIR,                               -1)
 
     Character.edit_action_parameters(REBECCA,    Action.FallSpecial,       File.WOLF_FALLSPECIAL,    -1,                       -1)
 
-    Character.edit_action_parameters(REBECCA,  0xE3,                       File.WOLF_USP_1,            USP_1,               			0x00000000)
-	Character.edit_action_parameters(REBECCA,  0xE8,                       File.WOLF_USP_2,            USP_2,               			0x00000000)
-    Character.edit_action_parameters(REBECCA,  0xE4,                       File.WOLF_USP_1,            USP_1,               			0x00000000)
-	Character.edit_action_parameters(REBECCA,  0xE6,                       File.WOLF_USP_2,            USP_2,               			0x00000000)
+    Character.edit_action_parameters(REBECCA,  0xE3,                       File.WOLF_USP_1,            MovesetFile.USP_1,               			0x00000000)
+	Character.edit_action_parameters(REBECCA,  0xE8,                       File.WOLF_USP_2,            MovesetFile.USP_2,               			0x00000000)
+    Character.edit_action_parameters(REBECCA,  0xE4,                       File.WOLF_USP_1,            MovesetFile.USP_1,               			0x00000000)
+	Character.edit_action_parameters(REBECCA,  0xE6,                       File.WOLF_USP_2,            MovesetFile.USP_2,               			0x00000000)
 
-    Character.edit_action_parameters(REBECCA, Action.ShieldBreak,           -1,                                     SHIELD_BREAK_,                      -1)
-    Character.edit_action_parameters(REBECCA, Action.ShieldBreakFall,       -1,                                     SPARKLE_,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.Stun,                  -1,                                     STUN_,                              -1)
-    Character.edit_action_parameters(REBECCA, Action.Sleep,                 -1,                                     SLEEP_,                             -1)
+    Character.edit_action_parameters(REBECCA, Action.ShieldBreak,           -1,                                     MovesetFile.SHIELD_BREAK_,                      -1)
+    Character.edit_action_parameters(REBECCA, Action.ShieldBreakFall,       -1,                                     MovesetFile.SPARKLE_,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.Stun,                  -1,                                     MovesetFile.STUN_,                              -1)
+    Character.edit_action_parameters(REBECCA, Action.Sleep,                 -1,                                     MovesetFile.SLEEP_,                             -1)
 
-    Character.edit_action_parameters(REBECCA, Action.Gun,                 -1,                                     LASER,                              -1)
-    Character.edit_action_parameters(REBECCA, Action.GunAir,              -1,                                     LASER_AIR,                          -1)
+    Character.edit_action_parameters(REBECCA, Action.Gun,                 -1,                                     MovesetFile.LASER,                              -1)
+    Character.edit_action_parameters(REBECCA, Action.GunAir,              -1,                                     MovesetFile.LASER_AIR,                          -1)
 
-    Character.edit_action_parameters(REBECCA, Action.ReflectorLoop,         -1,                                     DSP_LOOP,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.ReflectorTurn,         -1,                                     DSP_LOOP,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.ReflectorAir,          -1,                                     DSP_LOOP,                           -1)
-    Character.edit_action_parameters(REBECCA, Action.ReflectorTurnAir,      -1,                                     DSP_LOOP,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.ReflectorLoop,         -1,                                     MovesetFile.DSP_LOOP,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.ReflectorTurn,         -1,                                     MovesetFile.DSP_LOOP,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.ReflectorAir,          -1,                                     MovesetFile.DSP_LOOP,                           -1)
+    Character.edit_action_parameters(REBECCA, Action.ReflectorTurnAir,      -1,                                     MovesetFile.DSP_LOOP,                           -1)
 
     // Modify Actions                   // Action           // Staling ID   // Main ASM                 // Interrupt/Other ASM              // Movement/Physics ASM     // Collision ASM
     Character.edit_action(REBECCA,      Action.Gun,       0x12,           RebeccaNSP.main_,           0x8015BBD8,                         0x800D8BB4,                 0x800DDF44) // Gun
@@ -147,10 +149,10 @@ scope Rebecca {
 
     // Modify Menu Action Parameters               // Action    // Animation                        // Moveset Data         // Flags
     // Character.edit_menu_action_parameters(REBECCA, 0x0,         File.REBECCA_ANIM_IDLE,             _IDLE,                  -1)
-    Character.edit_menu_action_parameters(REBECCA, 0x1,         -1,                                 VICTORY1,               -1)
-    Character.edit_menu_action_parameters(REBECCA, 0x2,         -1,                                 VICTORY2,               -1)
-    Character.edit_menu_action_parameters(REBECCA, 0x3,         -1,                                 VICTORY3,               -1)
-    Character.edit_menu_action_parameters(REBECCA, 0x4,         -1,                                 SELECTED,               -1)
+    Character.edit_menu_action_parameters(REBECCA, 0x1,         -1,                                 MovesetFile.VICTORY1,               -1)
+    Character.edit_menu_action_parameters(REBECCA, 0x2,         -1,                                 MovesetFile.VICTORY2,               -1)
+    Character.edit_menu_action_parameters(REBECCA, 0x3,         -1,                                 MovesetFile.VICTORY3,               -1)
+    Character.edit_menu_action_parameters(REBECCA, 0x4,         -1,                                 MovesetFile.SELECTED,               -1)
     Character.edit_menu_action_parameters(REBECCA, 0x5,         -1,                                 0,                      -1) // Clap
     // Character.edit_menu_action_parameters(REBECCA, 0x9,         File.REBECCA_ANIM_PUPPET_FALL,      -1,                     -1)
     // Character.edit_menu_action_parameters(REBECCA, 0xA,         File.REBECCA_ANIM_PUPPET_REVIVE,    -1,                     -1)

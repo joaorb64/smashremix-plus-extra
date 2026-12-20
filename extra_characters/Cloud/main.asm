@@ -4,53 +4,57 @@ include "./CloudSpecial.asm"
 
 scope Cloud {
 
-    insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
-    insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
-    insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
-    insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_)
+    scope MovesetFile {
+        insert SPARKLE_, "moveset/SPARKLE.bin"; Moveset.GO_TO(SPARKLE_)
+        insert SHIELDBREAK_, "moveset/SHIELD_BREAK.bin"; Moveset.GO_TO(SPARKLE_)
+        insert STUN_, "moveset/STUN.bin"; Moveset.GO_TO(STUN_)
+        insert SLEEP_, "moveset/SLEEP.bin"; Moveset.GO_TO(SLEEP_)
 
-    CUSTOM_THROWB:; Moveset.THROW_DATA(THROWB_DATA); Moveset.GO_TO(THROWB)
-    CUSTOM_THROWF:; Moveset.THROW_DATA(THROWF_DATA); Moveset.GO_TO(THROWF)
-	
-	insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+        CUSTOM_THROWB:; Moveset.THROW_DATA(MovesetFile.THROWB_DATA); Moveset.GO_TO(MovesetFile.THROWB)
+        CUSTOM_THROWF:; Moveset.THROW_DATA(MovesetFile.THROWF_DATA); Moveset.GO_TO(MovesetFile.THROWF)
 
-    // Item moveset definitions, copied from Peach as a starting point for hand-tuning timings.
-    LIGHT_ITEM_PICKUP:; dw 0xBC000003;  dw 0x08000004; dw 0x3800009D; dw 0x58000001; dw 0
-    ITEM_DROP:; dw 0xBC000003;  dw 0x08000009; dw 0x54000001; dw 0
-    ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
-    ITEM_THROW_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_D:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
-    ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
-    ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
-    ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
-    BEAMSWORD_JAB:; dw 0xBC000003; dw 0x08000003; dw 0xCC040000; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000002; dw 0x18000000; dw 0x04000004; dw 0xCC03FFFF; dw 0
-    BEAMSWORD_TILT:; dw 0xBC000003; dw 0x6000000A; dw 0x08000006; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000006; dw 0x18000000; dw 0xCC03FFFF; dw 0x08000026; dw 0xBC000003; dw 0
-    BEAMSWORD_SMASH:; dw 0xBC000003; dw 0x0800000D; dw 0xCC040000; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000005; dw 0x18000000; dw 0x04000005; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000003; dw 0
-    BEAMSWORD_DASH:; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000003; dw 0xCC03FFFF; dw 0x0400000F; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    BAT_JAB:; dw 0xBC000003; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000002; dw 0x18000000; dw 0
-    BAT_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x04000006; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
-    BAT_SMASH:; dw 0xC4000007; dw 0xBC000003; dw 0xB1300028; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    BAT_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    FAN_JAB:; dw 0xBC000003; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000002; dw 0x18000000; dw 0
-    FAN_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x04000006; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
-    FAN_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    FAN_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    STARROD_JAB:; dw 0xBC000003; dw 0xB12C0010; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000002; dw 0x18000000; dw 0
-    STARROD_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0xB12C000D; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000002; dw 0x18000000;  dw 0x08000026; dw 0xBC000003; dw 0
-    STARROD_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0xB12C0024; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x0800000F; dw 0x54000002; dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
-    STARROD_DASH:; dw 0xBC000004; dw 0xB12C0014; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
-    HAMMER:; dw 0xC4000007; dw 0xBC000004; dw 0xAC000001; dw 0xAC100001; Moveset.SUBROUTINE(Moveset.shared.HAMMER); dw 0x04000010; dw 0x18000000; Moveset.GO_TO(HAMMER)
+        insert RUN_,"moveset/RUN.bin"; Moveset.GO_TO(RUN_) // loops
+
+        // Item moveset definitions, copied from Peach as a starting point for hand-tuning timings.
+        LIGHT_ITEM_PICKUP:; dw 0xBC000003;  dw 0x08000004; dw 0x3800009D; dw 0x58000001; dw 0
+        ITEM_DROP:; dw 0xBC000003;  dw 0x08000009; dw 0x54000001; dw 0
+
+        ITEM_THROW_DASH:; dw 0x08000005; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_DASH); dw 0
+        ITEM_THROW_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_D:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_B:; dw 0xBC000003; dw 0x60000008; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_SMASH_D:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_F:; dw 0xBC000003; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_B:; dw 0xBC000003; dw 0x60000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_U:; dw 0xBC000003; dw 0x0800000C; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_D:; dw 0xBC000003; dw 0x08000006; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW); dw 0
+        ITEM_THROW_AIR_SMASH_F:; dw 0xBC000003; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_B:; dw 0xBC000003; dw 0x60000006; dw 0x08000007; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_AIR_SMASH_FB); dw 0
+        ITEM_THROW_AIR_SMASH_U:; dw 0xBC000003; dw 0x0800000C; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+        ITEM_THROW_AIR_SMASH_D:; dw 0xBC000003; dw 0x08000006; dw 0x50000000; Moveset.SUBROUTINE(Moveset.shared.ITEM_THROW_SMASH_UD); dw 0
+        BEAMSWORD_JAB:; dw 0xBC000003; dw 0x08000003; dw 0xCC040000; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_JAB); dw 0x04000002; dw 0x18000000; dw 0x04000004; dw 0xCC03FFFF; dw 0
+        BEAMSWORD_TILT:; dw 0xBC000003; dw 0x6000000A; dw 0x08000006; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_TILT); dw 0x04000006; dw 0x18000000; dw 0xCC03FFFF; dw 0x08000026; dw 0xBC000003; dw 0
+        BEAMSWORD_SMASH:; dw 0xBC000003; dw 0x0800000D; dw 0xCC040000; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_SMASH); dw 0x04000005; dw 0x18000000; dw 0x04000005; dw 0xCC03FFFF; dw 0x0800002D; dw 0xBC000003; dw 0
+        BEAMSWORD_DASH:; dw 0xBC000004; dw 0xCC040000; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BEAMSWORD_DASH); dw 0x04000003; dw 0xCC03FFFF; dw 0x0400000F; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        BAT_JAB:; dw 0xBC000003; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.BAT_JAB); dw 0x04000002; dw 0x18000000; dw 0
+        BAT_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_TILT); dw 0x04000006; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
+        BAT_SMASH:; dw 0xC4000007; dw 0xBC000003; dw 0xB1300028; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.BAT_SMASH); dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        BAT_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.BAT_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        FAN_JAB:; dw 0xBC000003; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.FAN_JAB); dw 0x04000002; dw 0x18000000; dw 0
+        FAN_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_TILT); dw 0x04000006; dw 0x18000000; dw 0x08000026; dw 0xBC000003; dw 0
+        FAN_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.FAN_SMASH); dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        FAN_DASH:; dw 0xBC000004; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.FAN_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        STARROD_JAB:; dw 0xBC000003; dw 0xB12C0010; dw 0x08000004; Moveset.SUBROUTINE(Moveset.shared.STARROD_JAB); dw 0x04000002; dw 0x18000000; dw 0
+        STARROD_TILT:; dw 0xBC000003; dw 0x08000006; dw 0xBC000004; dw 0xB12C000D; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_TILT); dw 0x04000001; dw 0x54000001; dw 0x04000002; dw 0x18000000;  dw 0x08000026; dw 0xBC000003; dw 0
+        STARROD_SMASH:; dw 0xBC000003; dw 0x0800000E; dw 0xBC000004; dw 0xB12C0024; dw 0x50000000; dw 0x0800000E; Moveset.SUBROUTINE(Moveset.shared.STARROD_SMASH); dw 0x0800000F; dw 0x54000002; dw 0x04000005; dw 0x18000000; dw 0x0800002D; dw 0xBC000003; dw 0
+        STARROD_DASH:; dw 0xBC000004; dw 0xB12C0014; dw 0x08000007; Moveset.SUBROUTINE(Moveset.shared.STARROD_DASH); dw 0x04000012; dw 0x18000000; dw 0x08000020; dw 0xBC000003; dw 0
+        HAMMER:; dw 0xC4000007; dw 0xBC000004; dw 0xAC000001; dw 0xAC100001; Moveset.SUBROUTINE(Moveset.shared.HAMMER); dw 0x04000010; dw 0x18000000; Moveset.GO_TO(HAMMER)
+    }
+
 
     // Modify Action Parameters             // Action                 // Animation                      // Moveset Data // Flags
     Character.edit_action_parameters(CLOUD, Action.Entry,             File.CLOUD_ANIM_IDLE,             -1,             -1)
@@ -62,20 +66,20 @@ scope Cloud {
     Character.edit_action_parameters(CLOUD, Action.Walk3,             File.CLOUD_ANIM_WALK3,            -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.Turn,              File.CLOUD_ANIM_TURN,             -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.Dash,              File.CLOUD_ANIM_DASH,             -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.Run,               File.CLOUD_ANIM_RUN,              RUN_,           -1)
+    Character.edit_action_parameters(CLOUD, Action.Run,               File.CLOUD_ANIM_RUN,              MovesetFile.RUN_,           -1)
     Character.edit_action_parameters(CLOUD, Action.RunBrake,          File.CLOUD_ANIM_RUNBRAKE,         -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.TurnRun,           File.CLOUD_ANIM_RUNTURN,          -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.Taunt,             File.CLOUD_ANIM_TAUNT,            TAUNT,          -1)
+    Character.edit_action_parameters(CLOUD, Action.Taunt,             File.CLOUD_ANIM_TAUNT,            MovesetFile.TAUNT,          -1)
     Character.edit_action_parameters(CLOUD, Action.Crouch,            File.CLOUD_ANIM_CROUCHSTART,      -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.CrouchIdle,        File.CLOUD_ANIM_CROUCHWAIT,       -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.CrouchEnd,         File.CLOUD_ANIM_CROUCHEND,        -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.Fall,              File.CLOUD_ANIM_FALL,             -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.FallAerial,        File.CLOUD_ANIM_FALLAERIAL,       -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.FallSpecial,       File.CLOUD_ANIM_FALLSPECIAL,      -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.JumpF,             File.CLOUD_ANIM_JUMPF,            JUMP1,          0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.JumpAerialF,       File.CLOUD_ANIM_JUMPAERIALF,      JUMP2,          0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.JumpB,             File.CLOUD_ANIM_JUMPB,            JUMP1,          -1)
-    Character.edit_action_parameters(CLOUD, Action.JumpAerialB,       File.CLOUD_ANIM_JUMPAERIALB,      JUMP2,          0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.JumpF,             File.CLOUD_ANIM_JUMPF,            MovesetFile.JUMP1,          0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.JumpAerialF,       File.CLOUD_ANIM_JUMPAERIALF,      MovesetFile.JUMP2,          0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.JumpB,             File.CLOUD_ANIM_JUMPB,            MovesetFile.JUMP1,          -1)
+    Character.edit_action_parameters(CLOUD, Action.JumpAerialB,       File.CLOUD_ANIM_JUMPAERIALB,      MovesetFile.JUMP2,          0x00000000)
     Character.edit_action_parameters(CLOUD, Action.JumpSquat,         File.CLOUD_ANIM_JUMPSQUAT,        -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.ShieldJumpSquat,   File.CLOUD_ANIM_JUMPSQUAT,        -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.LandingLight,      File.CLOUD_ANIM_LANDINGLIGHT,     -1,             -1)
@@ -84,41 +88,41 @@ scope Cloud {
     Character.edit_action_parameters(CLOUD, Action.LandingAirF,       File.CLOUD_ANIM_LANDINGAIRF,      -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.LandingAirB,       File.CLOUD_ANIM_LANDINGAIRB,      -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.LandingAirU,       File.CLOUD_ANIM_LANDINGAIRU,      -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.LandingAirD,       File.CLOUD_ANIM_LANDINGAIRD,      LANDAIR,        -1)
-    Character.edit_action_parameters(CLOUD, Action.Grab,              File.CLOUD_ANIM_GRAB,             GRAB,           -1)
-    Character.edit_action_parameters(CLOUD, Action.GrabPull,          File.CLOUD_ANIM_GRABPULL,         GRABPULL,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ThrowF,            File.CLOUD_ANIM_THROWF,           CUSTOM_THROWF,  -1)
-    Character.edit_action_parameters(CLOUD, Action.ThrowB,            File.CLOUD_ANIM_THROWB,           CUSTOM_THROWB,  -1)
+    Character.edit_action_parameters(CLOUD, Action.LandingAirD,       File.CLOUD_ANIM_LANDINGAIRD,      MovesetFile.LANDAIR,        -1)
+    Character.edit_action_parameters(CLOUD, Action.Grab,              File.CLOUD_ANIM_GRAB,             MovesetFile.GRAB,           -1)
+    Character.edit_action_parameters(CLOUD, Action.GrabPull,          File.CLOUD_ANIM_GRABPULL,         MovesetFile.GRABPULL,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ThrowF,            File.CLOUD_ANIM_THROWF,           MovesetFile.CUSTOM_THROWF,  -1)
+    Character.edit_action_parameters(CLOUD, Action.ThrowB,            File.CLOUD_ANIM_THROWB,           MovesetFile.CUSTOM_THROWB,  -1)
     Character.edit_action_parameters(CLOUD, Action.ClangRecoil,       File.CLOUD_ANIM_CLANGREBOUND,     -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.TechF,             File.CLOUD_ANIM_TECHF,            TECHFROLL,      -1)
-    Character.edit_action_parameters(CLOUD, Action.TechB,             File.CLOUD_ANIM_TECHB,            TECHFROLL,      -1)
-    Character.edit_action_parameters(CLOUD, Action.Tech,              File.CLOUD_ANIM_TECH,             TECHSTAND,      -1)
-    Character.edit_action_parameters(CLOUD, Action.CliffAttackQuick2, -1,                               CLIFFATKQUICK,  -1)
-    Character.edit_action_parameters(CLOUD, Action.CliffAttackSlow2,  -1,                               CLIFFATKSLOW,   -1)
-    Character.edit_action_parameters(CLOUD, Action.Teeter,            File.CLOUD_ANIM_TEETERLOOP,       TEETER,         -1)
+    Character.edit_action_parameters(CLOUD, Action.TechF,             File.CLOUD_ANIM_TECHF,            MovesetFile.TECHFROLL,      -1)
+    Character.edit_action_parameters(CLOUD, Action.TechB,             File.CLOUD_ANIM_TECHB,            MovesetFile.TECHFROLL,      -1)
+    Character.edit_action_parameters(CLOUD, Action.Tech,              File.CLOUD_ANIM_TECH,             MovesetFile.TECHSTAND,      -1)
+    Character.edit_action_parameters(CLOUD, Action.CliffAttackQuick2, -1,                               MovesetFile.CLIFFATKQUICK,  -1)
+    Character.edit_action_parameters(CLOUD, Action.CliffAttackSlow2,  -1,                               MovesetFile.CLIFFATKSLOW,   -1)
+    Character.edit_action_parameters(CLOUD, Action.Teeter,            File.CLOUD_ANIM_TEETERLOOP,       MovesetFile.TEETER,         -1)
     Character.edit_action_parameters(CLOUD, Action.TeeterStart,       File.CLOUD_ANIM_TEETERSTART,      -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.Jab1,              File.CLOUD_ANIM_JAB1,             JAB1,           0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.Jab2,              File.CLOUD_ANIM_JAB2,             JAB2,           0x40000000)
-    Character.edit_action_parameters(CLOUD, 0xDC,                     File.CLOUD_ANIM_JAB3,             JAB3,           0x40000000)
-    Character.edit_action_parameters(CLOUD, Action.AttackAirN,        File.CLOUD_ANIM_AIRN,             AIRN,           -1)
-    Character.edit_action_parameters(CLOUD, Action.AttackAirU,        File.CLOUD_ANIM_AIRU,             AIRU,           -1)
-    Character.edit_action_parameters(CLOUD, Action.AttackAirD,        File.CLOUD_ANIM_AIRD,             AIRD,           -1)
-    Character.edit_action_parameters(CLOUD, Action.AttackAirF,        File.CLOUD_ANIM_AIRF,             AIRF,           -1)
-    Character.edit_action_parameters(CLOUD, Action.AttackAirB,        File.CLOUD_ANIM_AIRB,             AIRB,           -1)
-    Character.edit_action_parameters(CLOUD, Action.FTilt,             File.CLOUD_ANIM_TILTF,            TILTF,          0x40000000)
-    Character.edit_action_parameters(CLOUD, Action.UTilt,             File.CLOUD_ANIM_TILTU,            TILTU,          -1)
-    Character.edit_action_parameters(CLOUD, Action.DTilt,             File.CLOUD_ANIM_TILTD,            TILTD,          0x40000000)
-    Character.edit_action_parameters(CLOUD, Action.DashAttack,        File.CLOUD_ANIM_DASHATTACK,       DASHATTACK,     0x40000000)
-    Character.edit_action_parameters(CLOUD, Action.USmash,            File.CLOUD_ANIM_USMASH,           SMASHU,         0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.FSmash,            File.CLOUD_ANIM_FSMASH,           SMASHF,         0x40000000)
-    Character.edit_action_parameters(CLOUD, Action.DSmash,            File.CLOUD_ANIM_DSMASH,           SMASHD,         0x80000000)
+    Character.edit_action_parameters(CLOUD, Action.Jab1,              File.CLOUD_ANIM_JAB1,             MovesetFile.JAB1,           0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.Jab2,              File.CLOUD_ANIM_JAB2,             MovesetFile.JAB2,           0x40000000)
+    Character.edit_action_parameters(CLOUD, 0xDC,                     File.CLOUD_ANIM_JAB3,             MovesetFile.JAB3,           0x40000000)
+    Character.edit_action_parameters(CLOUD, Action.AttackAirN,        File.CLOUD_ANIM_AIRN,             MovesetFile.AIRN,           -1)
+    Character.edit_action_parameters(CLOUD, Action.AttackAirU,        File.CLOUD_ANIM_AIRU,             MovesetFile.AIRU,           -1)
+    Character.edit_action_parameters(CLOUD, Action.AttackAirD,        File.CLOUD_ANIM_AIRD,             MovesetFile.AIRD,           -1)
+    Character.edit_action_parameters(CLOUD, Action.AttackAirF,        File.CLOUD_ANIM_AIRF,             MovesetFile.AIRF,           -1)
+    Character.edit_action_parameters(CLOUD, Action.AttackAirB,        File.CLOUD_ANIM_AIRB,             MovesetFile.AIRB,           -1)
+    Character.edit_action_parameters(CLOUD, Action.FTilt,             File.CLOUD_ANIM_TILTF,            MovesetFile.TILTF,          0x40000000)
+    Character.edit_action_parameters(CLOUD, Action.UTilt,             File.CLOUD_ANIM_TILTU,            MovesetFile.TILTU,          -1)
+    Character.edit_action_parameters(CLOUD, Action.DTilt,             File.CLOUD_ANIM_TILTD,            MovesetFile.TILTD,          0x40000000)
+    Character.edit_action_parameters(CLOUD, Action.DashAttack,        File.CLOUD_ANIM_DASHATTACK,       MovesetFile.DASHATTACK,     0x40000000)
+    Character.edit_action_parameters(CLOUD, Action.USmash,            File.CLOUD_ANIM_USMASH,           MovesetFile.SMASHU,         0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.FSmash,            File.CLOUD_ANIM_FSMASH,           MovesetFile.SMASHF,         0x40000000)
+    Character.edit_action_parameters(CLOUD, Action.DSmash,            File.CLOUD_ANIM_DSMASH,           MovesetFile.SMASHD,         0x80000000)
     Character.edit_action_parameters(CLOUD, 0xE2,                     File.CLOUD_ANIM_SPECIALHI,        -1,             0x40000000)
     Character.edit_action_parameters(CLOUD, 0xE4,                     File.CLOUD_ANIM_SPECIALHI,        -1,             0x40000000)
     Character.edit_action_parameters(CLOUD, 0xE4,                     File.CLOUD_ANIM_SPECIALHI,        -1,             0x40000000)
-    Character.edit_action_parameters(CLOUD, 0xE5,                     File.CLOUD_ANIM_SPECIALN,         NSP,            -1)
-    Character.edit_action_parameters(CLOUD, 0xE8,                     File.CLOUD_ANIM_SPECIALN,         NSP,            -1)
-    Character.edit_action_parameters(CLOUD, 0x0EB,                    File.CLOUD_ANIM_SPECIALLW1,       SPECIALLW1,     0x40000000)
-    Character.edit_action_parameters(CLOUD, 0x0EC,                    File.CLOUD_ANIM_SPECIALLW1,       SPECIALLW1,     0x40000000)
+    Character.edit_action_parameters(CLOUD, 0xE5,                     File.CLOUD_ANIM_SPECIALN,         MovesetFile.NSP,            -1)
+    Character.edit_action_parameters(CLOUD, 0xE8,                     File.CLOUD_ANIM_SPECIALN,         MovesetFile.NSP,            -1)
+    Character.edit_action_parameters(CLOUD, 0x0EB,                    File.CLOUD_ANIM_SPECIALLW1,       MovesetFile.SPECIALLW1,     0x40000000)
+    Character.edit_action_parameters(CLOUD, 0x0EC,                    File.CLOUD_ANIM_SPECIALLW1,       MovesetFile.SPECIALLW1,     0x40000000)
     Character.edit_action_parameters(CLOUD, Action.Pass,              File.CLOUD_ANIM_PASSPLATFORMDROP, -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.ShieldDrop,        File.CLOUD_ANIM_PASSPLATFORMDROP, -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.DamageMid1,        File.CLOUD_ANIM_DAMAGEN1,         -1,             -1)
@@ -140,11 +144,11 @@ scope Cloud {
     Character.edit_action_parameters(CLOUD, Action.Tumble,            File.CLOUD_ANIM_DAMAGEFALL,       -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.DamageFlyRoll,     File.CLOUD_ANIM_DAMAGEFLYROLL,    -1,             -1)
     Character.edit_action_parameters(CLOUD, Action.DamageFlyTop,      File.CLOUD_ANIM_DAMAGEFLYTOP,     -1,             -1)
-    Character.edit_action_parameters(CLOUD, Action.ShieldBreak,       -1,                               SHIELDBREAK_,   -1)
-    Character.edit_action_parameters(CLOUD, Action.Stun,              File.CLOUD_ANIM_STUN,             STUN_,          -1)
-    Character.edit_action_parameters(CLOUD, Action.Sleep,             File.CLOUD_ANIM_STUN,             SLEEP_,         -1)
-    Character.edit_action_parameters(CLOUD, 0xE0,            File.CLOUD_ANIM_ENTRYR,           ENTRY,          0xC0000008)
-    Character.edit_action_parameters(CLOUD, 0xE1,            File.CLOUD_ANIM_ENTRYL,           ENTRY,          0xC0000008)
+    Character.edit_action_parameters(CLOUD, Action.ShieldBreak,       -1,                               MovesetFile.SHIELDBREAK_,   -1)
+    Character.edit_action_parameters(CLOUD, Action.Stun,              File.CLOUD_ANIM_STUN,             MovesetFile.STUN_,          -1)
+    Character.edit_action_parameters(CLOUD, Action.Sleep,             File.CLOUD_ANIM_STUN,             MovesetFile.SLEEP_,         -1)
+    Character.edit_action_parameters(CLOUD, 0xE0,            File.CLOUD_ANIM_ENTRYR,           MovesetFile.ENTRY,          0xC0000008)
+    Character.edit_action_parameters(CLOUD, 0xE1,            File.CLOUD_ANIM_ENTRYL,           MovesetFile.ENTRY,          0xC0000008)
     
 
     Character.edit_action_parameters(CLOUD, Action.DownAttackD, File.CLOUD_ANIM_DOWNATTACKD, -1, -1)
@@ -158,70 +162,70 @@ scope Cloud {
     Character.edit_action_parameters(CLOUD, Action.DownBackD, File.CLOUD_ANIM_DOWNBACKD, -1, -1)
     Character.edit_action_parameters(CLOUD, Action.DownBackU, File.CLOUD_ANIM_DOWNBACKU, -1, -1)
 
-    Character.edit_action_parameters(CLOUD, Action.LightItemPickup,    File.CLOUD_ANIM_LIGHTGET,        LIGHT_ITEM_PICKUP,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemDrop,           File.CLOUD_ANIM_LIGHTDROP,       ITEM_DROP,                -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowDash,      File.CLOUD_ANIM_LIGHTTHROWDASH,  ITEM_THROW_DASH,          -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowF,         File.CLOUD_ANIM_LIGHTTHROWF,     ITEM_THROW_F,             -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowB,         File.CLOUD_ANIM_LIGHTTHROWF,     ITEM_THROW_B,             -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowU,         File.CLOUD_ANIM_LIGHTTHROWU,     ITEM_THROW_U,             -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowD,         File.CLOUD_ANIM_LIGHTTHROWD,     ITEM_THROW_D,             -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashF,    File.CLOUD_ANIM_LIGHTTHROWF,     ITEM_THROW_SMASH_F,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashB,    File.CLOUD_ANIM_LIGHTTHROWF,     ITEM_THROW_SMASH_B,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashU,    File.CLOUD_ANIM_LIGHTTHROWU,     ITEM_THROW_SMASH_U,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashD,    File.CLOUD_ANIM_LIGHTTHROWD,     ITEM_THROW_SMASH_D,       -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirF,      File.CLOUD_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_F,         -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirB,      File.CLOUD_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_B,         -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirU,      File.CLOUD_ANIM_LIGHTTHROWAIRU,  ITEM_THROW_AIR_U,         -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirD,      File.CLOUD_ANIM_LIGHTTHROWAIRD,  ITEM_THROW_AIR_D,         -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashF, File.CLOUD_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_SMASH_F,   -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashB, File.CLOUD_ANIM_LIGHTTHROWAIRF,  ITEM_THROW_AIR_SMASH_B,   -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashU, File.CLOUD_ANIM_LIGHTTHROWAIRU,  ITEM_THROW_AIR_SMASH_U,   -1)
-    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashD, File.CLOUD_ANIM_LIGHTTHROWAIRD,  ITEM_THROW_AIR_SMASH_D,   -1)
+    Character.edit_action_parameters(CLOUD, Action.LightItemPickup,    File.CLOUD_ANIM_LIGHTGET,        MovesetFile.LIGHT_ITEM_PICKUP,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemDrop,           File.CLOUD_ANIM_LIGHTDROP,       MovesetFile.ITEM_DROP,                -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowDash,      File.CLOUD_ANIM_LIGHTTHROWDASH,  MovesetFile.ITEM_THROW_DASH,          -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowF,         File.CLOUD_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_F,             -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowB,         File.CLOUD_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_B,             -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowU,         File.CLOUD_ANIM_LIGHTTHROWU,     MovesetFile.ITEM_THROW_U,             -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowD,         File.CLOUD_ANIM_LIGHTTHROWD,     MovesetFile.ITEM_THROW_D,             -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashF,    File.CLOUD_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_SMASH_F,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashB,    File.CLOUD_ANIM_LIGHTTHROWF,     MovesetFile.ITEM_THROW_SMASH_B,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashU,    File.CLOUD_ANIM_LIGHTTHROWU,     MovesetFile.ITEM_THROW_SMASH_U,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowSmashD,    File.CLOUD_ANIM_LIGHTTHROWD,     MovesetFile.ITEM_THROW_SMASH_D,       -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirF,      File.CLOUD_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_F,         -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirB,      File.CLOUD_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_B,         -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirU,      File.CLOUD_ANIM_LIGHTTHROWAIRU,  MovesetFile.ITEM_THROW_AIR_U,         -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirD,      File.CLOUD_ANIM_LIGHTTHROWAIRD,  MovesetFile.ITEM_THROW_AIR_D,         -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashF, File.CLOUD_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_SMASH_F,   -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashB, File.CLOUD_ANIM_LIGHTTHROWAIRF,  MovesetFile.ITEM_THROW_AIR_SMASH_B,   -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashU, File.CLOUD_ANIM_LIGHTTHROWAIRU,  MovesetFile.ITEM_THROW_AIR_SMASH_U,   -1)
+    Character.edit_action_parameters(CLOUD, Action.ItemThrowAirSmashD, File.CLOUD_ANIM_LIGHTTHROWAIRD,  MovesetFile.ITEM_THROW_AIR_SMASH_D,   -1)
 
-    Character.edit_action_parameters(CLOUD, Action.RayGunShoot,        File.CLOUD_ANIM_SHOOT,           ITEM_SHOOT, 0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.RayGunShootAir,     File.CLOUD_ANIM_SHOOTAIR,        ITEM_SHOOT, 0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.FireFlowerShoot,    File.CLOUD_ANIM_SHOOT,           ITEM_SHOOT, 0x00000000)
-    Character.edit_action_parameters(CLOUD, Action.FireFlowerShootAir, File.CLOUD_ANIM_SHOOTAIR,        ITEM_SHOOT, 0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.RayGunShoot,        File.CLOUD_ANIM_SHOOT,           MovesetFile.ITEM_SHOOT, 0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.RayGunShootAir,     File.CLOUD_ANIM_SHOOTAIR,        MovesetFile.ITEM_SHOOT, 0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.FireFlowerShoot,    File.CLOUD_ANIM_SHOOT,           MovesetFile.ITEM_SHOOT, 0x00000000)
+    Character.edit_action_parameters(CLOUD, Action.FireFlowerShootAir, File.CLOUD_ANIM_SHOOTAIR,        MovesetFile.ITEM_SHOOT, 0x00000000)
 
-    Character.edit_action_parameters(CLOUD, Action.HammerIdle,         File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
-    Character.edit_action_parameters(CLOUD, Action.HammerWalk,         File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
-    Character.edit_action_parameters(CLOUD, Action.HammerTurn,         File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
-    Character.edit_action_parameters(CLOUD, Action.HammerJumpSquat,    File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
-    Character.edit_action_parameters(CLOUD, Action.HammerAir,          File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
-    Character.edit_action_parameters(CLOUD, Action.HammerLanding,      File.CLOUD_ANIM_HAMMERWALK,      HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerIdle,         File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerWalk,         File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerTurn,         File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerJumpSquat,    File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerAir,          File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
+    Character.edit_action_parameters(CLOUD, Action.HammerLanding,      File.CLOUD_ANIM_HAMMERWALK,      MovesetFile.HAMMER, -1)
 
-    Character.edit_action_parameters(CLOUD, Action.BeamSwordNeutral,   File.CLOUD_ANIM_SWING1,          BEAMSWORD_JAB,   -1)
-    Character.edit_action_parameters(CLOUD, Action.BeamSwordTilt,      File.CLOUD_ANIM_SWING3,          BEAMSWORD_TILT,  -1)
-    Character.edit_action_parameters(CLOUD, Action.BeamSwordSmash,     File.CLOUD_ANIM_SWING4,          BEAMSWORD_SMASH, -1)
-    Character.edit_action_parameters(CLOUD, Action.BeamSwordDash,      File.CLOUD_ANIM_SWINGDASH,       BEAMSWORD_DASH,  -1)
-    Character.edit_action_parameters(CLOUD, Action.BatNeutral,         File.CLOUD_ANIM_SWING1,          BAT_JAB,         -1)
-    Character.edit_action_parameters(CLOUD, Action.BatTilt,            File.CLOUD_ANIM_SWING3,          BAT_TILT,        -1)
-    Character.edit_action_parameters(CLOUD, Action.BatSmash,           File.CLOUD_ANIM_SWING4,          BAT_SMASH,       -1)
-    Character.edit_action_parameters(CLOUD, Action.BatDash,            File.CLOUD_ANIM_SWINGDASH,       BAT_DASH,        -1)
-    Character.edit_action_parameters(CLOUD, Action.FanNeutral,         File.CLOUD_ANIM_SWING1,          FAN_JAB,         -1)
-    Character.edit_action_parameters(CLOUD, Action.FanTilt,            File.CLOUD_ANIM_SWING3,          FAN_TILT,        -1)
-    Character.edit_action_parameters(CLOUD, Action.FanSmash,           File.CLOUD_ANIM_SWING4,          FAN_SMASH,       -1)
-    Character.edit_action_parameters(CLOUD, Action.FanDash,            File.CLOUD_ANIM_SWINGDASH,       FAN_DASH,        -1)
-    Character.edit_action_parameters(CLOUD, Action.StarRodNeutral,     File.CLOUD_ANIM_SWING1,          STARROD_JAB,     -1)
-    Character.edit_action_parameters(CLOUD, Action.StarRodTilt,        File.CLOUD_ANIM_SWING3,          STARROD_TILT,    -1)
-    Character.edit_action_parameters(CLOUD, Action.StarRodSmash,       File.CLOUD_ANIM_SWING4,          STARROD_SMASH,   -1)
-    Character.edit_action_parameters(CLOUD, Action.StarRodDash,        File.CLOUD_ANIM_SWINGDASH,       STARROD_DASH,    -1)
+    Character.edit_action_parameters(CLOUD, Action.BeamSwordNeutral,   File.CLOUD_ANIM_SWING1,          MovesetFile.BEAMSWORD_JAB,   -1)
+    Character.edit_action_parameters(CLOUD, Action.BeamSwordTilt,      File.CLOUD_ANIM_SWING3,          MovesetFile.BEAMSWORD_TILT,  -1)
+    Character.edit_action_parameters(CLOUD, Action.BeamSwordSmash,     File.CLOUD_ANIM_SWING4,          MovesetFile.BEAMSWORD_SMASH, -1)
+    Character.edit_action_parameters(CLOUD, Action.BeamSwordDash,      File.CLOUD_ANIM_SWINGDASH,       MovesetFile.BEAMSWORD_DASH,  -1)
+    Character.edit_action_parameters(CLOUD, Action.BatNeutral,         File.CLOUD_ANIM_SWING1,          MovesetFile.BAT_JAB,         -1)
+    Character.edit_action_parameters(CLOUD, Action.BatTilt,            File.CLOUD_ANIM_SWING3,          MovesetFile.BAT_TILT,        -1)
+    Character.edit_action_parameters(CLOUD, Action.BatSmash,           File.CLOUD_ANIM_SWING4,          MovesetFile.BAT_SMASH,       -1)
+    Character.edit_action_parameters(CLOUD, Action.BatDash,            File.CLOUD_ANIM_SWINGDASH,       MovesetFile.BAT_DASH,        -1)
+    Character.edit_action_parameters(CLOUD, Action.FanNeutral,         File.CLOUD_ANIM_SWING1,          MovesetFile.FAN_JAB,         -1)
+    Character.edit_action_parameters(CLOUD, Action.FanTilt,            File.CLOUD_ANIM_SWING3,          MovesetFile.FAN_TILT,        -1)
+    Character.edit_action_parameters(CLOUD, Action.FanSmash,           File.CLOUD_ANIM_SWING4,          MovesetFile.FAN_SMASH,       -1)
+    Character.edit_action_parameters(CLOUD, Action.FanDash,            File.CLOUD_ANIM_SWINGDASH,       MovesetFile.FAN_DASH,        -1)
+    Character.edit_action_parameters(CLOUD, Action.StarRodNeutral,     File.CLOUD_ANIM_SWING1,          MovesetFile.STARROD_JAB,     -1)
+    Character.edit_action_parameters(CLOUD, Action.StarRodTilt,        File.CLOUD_ANIM_SWING3,          MovesetFile.STARROD_TILT,    -1)
+    Character.edit_action_parameters(CLOUD, Action.StarRodSmash,       File.CLOUD_ANIM_SWING4,          MovesetFile.STARROD_SMASH,   -1)
+    Character.edit_action_parameters(CLOUD, Action.StarRodDash,        File.CLOUD_ANIM_SWINGDASH,       MovesetFile.STARROD_DASH,    -1)
 
     // Modify Menu Action Parameters             // Action // Animation             // Moveset Data // Flags
-    Character.edit_menu_action_parameters(CLOUD, 0x0,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x1,      File.CLOUD_ANIM_VICTORY, VICTORY,        -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x2,      File.CLOUD_ANIM_VICTORY, VICTORY,        -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x3,      File.CLOUD_ANIM_VICTORY, VICTORY,        -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x4,      File.CLOUD_ANIM_VICTORY, CSS,            -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x5,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x6,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x7,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x8,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0x9,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0xA,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0xB,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0xC,      File.CLOUD_ANIM_IDLE,    GRABPULL,       -1)
-    Character.edit_menu_action_parameters(CLOUD, 0xD,      File.CLOUD_ANIM_1P_POSE, GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x0,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x1,      File.CLOUD_ANIM_VICTORY, MovesetFile.VICTORY,        -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x2,      File.CLOUD_ANIM_VICTORY, MovesetFile.VICTORY,        -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x3,      File.CLOUD_ANIM_VICTORY, MovesetFile.VICTORY,        -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x4,      File.CLOUD_ANIM_VICTORY, MovesetFile.CSS,            -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x5,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x6,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x7,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x8,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0x9,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0xA,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0xB,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0xC,      File.CLOUD_ANIM_IDLE,    MovesetFile.GRABPULL,       -1)
+    Character.edit_menu_action_parameters(CLOUD, 0xD,      File.CLOUD_ANIM_1P_POSE, MovesetFile.GRABPULL,       -1)
 
     // Modify Actions            // Action // Staling ID // Main ASM    // Interrupt/Other ASM      // Movement/Physics ASM // Collision ASM
     Character.edit_action(CLOUD, 0xE5,     -1,           CloudNSP.main, CloudNSP.change_direction_, CloudNSP.physics_,      -1)
@@ -233,14 +237,14 @@ scope Cloud {
     Character.edit_action(CLOUD, 0xDC,     -1,           -1,            0,                          0x800D8C14,             0x800DDF44)
 
     // Add Action Parameters               // Action Name  // Base Action // Animation                   // Moveset Data // Flags
-    Character.add_new_action_params(CLOUD, JAB2_,          -1,            File.CLOUD_ANIM_JAB2,          JAB2,           0x40000000)
-    Character.add_new_action_params(CLOUD, USP,            -1,            File.CLOUD_ANIM_SPECIALHI,     SPECIALHI,      0x40000000)
-    Character.add_new_action_params(CLOUD, USP2,           -1,            File.CLOUD_ANIM_SPECIALHI2,    SPECIALHI2,     0x00000000)
-    Character.add_new_action_params(CLOUD, USP_LAND,       -1,            File.CLOUD_ANIM_SPECIALHILAND, SPECIALHI_LAND, 0x00000000)
-    Character.add_new_action_params(CLOUD, SPECIALLW2,     -1,            File.CLOUD_ANIM_SPECIALLW2,    SPECIALLW2,     0x40000000)
-    Character.add_new_action_params(CLOUD, SPECIALLW2_AIR, -1,            File.CLOUD_ANIM_SPECIALLW2,    SPECIALLW2,     0x40000000)
-    Character.add_new_action_params(CLOUD, SPECIALLW3,     -1,            File.CLOUD_ANIM_SPECIALLW3,    SPECIALLW3,     0x40000000)
-    Character.add_new_action_params(CLOUD, SPECIALLW3_AIR, -1,            File.CLOUD_ANIM_SPECIALLW3,    SPECIALLW3,     0x40000000)
+    Character.add_new_action_params(CLOUD, JAB2_,          -1,            File.CLOUD_ANIM_JAB2,          MovesetFile.JAB2,           0x40000000)
+    Character.add_new_action_params(CLOUD, USP,            -1,            File.CLOUD_ANIM_SPECIALHI,     MovesetFile.SPECIALHI,      0x40000000)
+    Character.add_new_action_params(CLOUD, USP2,           -1,            File.CLOUD_ANIM_SPECIALHI2,    MovesetFile.SPECIALHI2,     0x00000000)
+    Character.add_new_action_params(CLOUD, USP_LAND,       -1,            File.CLOUD_ANIM_SPECIALHILAND, MovesetFile.SPECIALHI_LAND, 0x00000000)
+    Character.add_new_action_params(CLOUD, SPECIALLW2,     -1,            File.CLOUD_ANIM_SPECIALLW2,    MovesetFile.SPECIALLW2,     0x40000000)
+    Character.add_new_action_params(CLOUD, SPECIALLW2_AIR, -1,            File.CLOUD_ANIM_SPECIALLW2,    MovesetFile.SPECIALLW2,     0x40000000)
+    Character.add_new_action_params(CLOUD, SPECIALLW3,     -1,            File.CLOUD_ANIM_SPECIALLW3,    MovesetFile.SPECIALLW3,     0x40000000)
+    Character.add_new_action_params(CLOUD, SPECIALLW3_AIR, -1,            File.CLOUD_ANIM_SPECIALLW3,    MovesetFile.SPECIALLW3,     0x40000000)
 
     // Add Actions                  // Action Name  // Base Action  //Parameters                 // Staling ID // Main ASM     // Interrupt/Other ASM      // Movement/Physics ASM // Collision ASM
     Character.add_new_action(CLOUD, JAB2_,          -1,             ActionParams.JAB2_,          -1,           0x8014E824,     0x8014E9B4,                 0x800D8C14,             0x800DDF44)
