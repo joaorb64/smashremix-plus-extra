@@ -33,6 +33,7 @@ import yaml
 
 import lineinfile
 
+from smashremix_extra import cache
 from smashremix_extra.constants import SMASHREMIX_PATH
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.logger import logger
@@ -172,6 +173,19 @@ _ARGS = r"\s*([^,()]+?)\s*"
 
 
 def check_animation_lengths(char_folder, original_path):
+    """Cached on disk (reads and plays many animations): see _check_animation_lengths."""
+    tools = os.path.join(os.path.dirname(SMASHREMIX_PATH), "scripts", "ssb64_model")
+    return cache.cached_step(
+        "kirby-anim-lengths",
+        ("kirby-anim-lengths", cache.fingerprint(__file__), char_folder,
+         cache.tree_digest(original_path, ("",), (".asm",)),
+         cache.tree_digest(original_path, ("animations", "kirby_hat/animations"), (".bin",)),
+         cache.tree_digest(tools, ("",), (".py",), recursive=False),
+         cache.file_digest_once(ROM)),
+        [], lambda: _check_animation_lengths(char_folder, original_path))
+
+
+def _check_animation_lengths(char_folder, original_path):
     """Kirby hat warnings: a Kirby copy action (add_new_action_params(KIRBY, ...)) whose
     kirby_hat/animations file isn't as long as the animation its timing comes from:
       - with its own moveset (kirby_<m>, kirby_hat/moveset/<m>.bin): the character's animation

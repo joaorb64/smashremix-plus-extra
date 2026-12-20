@@ -2,6 +2,9 @@
 Generate placeholder data-screen textures (name, bio, works, specials) for
 characters that don't ship hand-drawn PNGs in their datascreen/ folder.
 """
+import os as _os
+from smashremix_extra.cache import cached_outputs
+_BF = _os.path.join(_os.path.dirname(__file__), 'bitmap_font.py')
 from PIL import Image, ImageDraw, ImageFont
 
 from smashremix_extra.character.bitmap_font import BitmapFont, wrap_bitmap_text
@@ -50,6 +53,7 @@ def _render_name(lines, font_path, cap, max_width):
     return canvas, text_w
 
 
+@cached_outputs("datascreen", ("output_file",), ("font_path",), (_BF,))
 def generate_name_image(name, font_path, output_file, scale_x=1.0):
     """Returns the name's (x, y) on the data screen and its line count."""
     lines = name if isinstance(name, list) else [name]
@@ -78,6 +82,7 @@ def generate_name_image(name, font_path, output_file, scale_x=1.0):
     return x, y, len(lines)
 
 
+@cached_outputs("datascreen", ("output_file",), ("font_path",), (_BF,))
 def generate_bio_image(bio, font_path, output_file,
                        width=160, height=115, start_x=1, start_y=3,
                        line_pitch=10, letter_spacing=1, space_width=1):
@@ -113,6 +118,7 @@ def generate_bio_image(bio, font_path, output_file,
     image.save(output_file)
 
 
+@cached_outputs("datascreen", ("output_file",), ("font_path",), (_BF,))
 def generate_works_image(entries, font_path, output_file,
                          width=160, height=32, slots=3,
                          text_x=4, bullet_x=0, bullet_y0=3, text_y0=0,
@@ -195,6 +201,7 @@ def generate_works_image(entries, font_path, output_file,
     image.save(output_file)
 
 
+@cached_outputs("datascreen", ("output_file",), ("font_path",), (_BF,))
 def generate_special_image(text, font_path, output_file,
                            width=64, height=7, margin=1):
     """Special move name caption - single line, top-left aligned. A name
@@ -215,5 +222,6 @@ def generate_special_image(text, font_path, output_file,
     image.save(output_file)
 
 
+@cached_outputs("datascreen", ("output_file",))
 def generate_blank_image(output_file, width, height):
     Image.new("RGBA", (width, height), (0, 0, 0, 255)).save(output_file)

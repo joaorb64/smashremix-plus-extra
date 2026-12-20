@@ -28,6 +28,19 @@ from __future__ import annotations
 import struct
 from collections import namedtuple
 
+try:
+    from smashremix_extra import cache
+except ImportError:                      # loaded standalone: no cache
+    class cache:                         # noqa: N801
+        @staticmethod
+        def memo_json(namespace, key_parts, produce):
+            return produce()
+
+        @staticmethod
+        def fingerprint(*paths):
+            return ""
+_FINGERPRINT = cache.fingerprint(__file__)
+
 CHAIN_END = 0x3FFFC  # 0xFFFF * 4
 
 Node = namedtuple("Node", "field next target")   # next is None at the chain end
@@ -62,6 +75,12 @@ def walk_chain(d, head):
 
 
 def find_chain_head(d, min_nodes=8):
+    """Cached on disk (a brute-force scan): see _find_chain_head."""
+    return cache.memo_json("ge-chain-head", ("ge-chain-head", _FINGERPRINT, bytes(d), min_nodes),
+                           lambda: _find_chain_head(d, min_nodes))
+
+
+def _find_chain_head(d, min_nodes=8):
     """Brute-force the internal table offset: try every 4-aligned start, keep the
     one that walks the most in-range, properly-terminated nodes (ties -> lowest
     offset).  Returns None if nothing plausible.  Use when GE / config.yaml did
@@ -676,6 +695,14 @@ def _describe_effect_offsets(data, nodes):
 
 
 def describe_offsets(model_bytes, footer_bytes=None, table_offset=None):
+    """Cached on disk: see _describe_offsets."""
+    return cache.memo_json(
+        "ge-offsets", ("ge-offsets", _FINGERPRINT, bytes(model_bytes),
+                       None if footer_bytes is None else bytes(footer_bytes), table_offset),
+        lambda: _describe_offsets(model_bytes, footer_bytes, table_offset))
+
+
+def _describe_offsets(model_bytes, footer_bytes=None, table_offset=None):
     """Named byte offsets inside imported .bin files, for build-generated
     constants that a re-export regenerates cleanly.  -> {name: offset}:
 

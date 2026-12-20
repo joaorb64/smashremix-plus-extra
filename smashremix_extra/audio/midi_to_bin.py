@@ -63,7 +63,13 @@ except ImportError:  # standalone use
     def log_to(path, *a, **k):
         yield path
 
+try:
+    from smashremix_extra import cache
+except ImportError:  # standalone use: no cache
+    cache = None
 
+
+_FINGERPRINT = cache.fingerprint(__file__) if cache else ""
 
 # Per-channel controllers re-sent after the loop start when they change
 # inside the loop, so every loop iteration starts from the same state.
@@ -646,7 +652,21 @@ def convert(midi_path: str, out_path: str, config: Optional[dict] = None,
     the converted song.
     """
     with log_to(os.path.splitext(out_path)[0] + ".log"):
-        _convert(midi_path, out_path, config, bank)
+        if cache is None or not cache.enabled():
+            _convert(midi_path, out_path, config, bank)
+            return
+        import json
+        with open(midi_path, "rb") as f:
+            midi = f.read()
+        # the cached result (and the messages it logged) is only valid for the same MIDI
+        # file, yaml options, instrument bank and converter; the file name is in the log
+        cache.cached_step(
+            "midi-to-bin",
+            ("midi-to-bin", _FINGERPRINT, midi, midi_path.replace("\\", "/"),
+             out_path.replace("\\", "/"),
+             json.dumps(config or {}, sort_keys=True, default=str),
+             None if bank is None else repr(bank.instruments)),
+            [out_path], lambda: _convert(midi_path, out_path, config, bank))
 
 
 def _convert(midi_path, out_path, config, bank):

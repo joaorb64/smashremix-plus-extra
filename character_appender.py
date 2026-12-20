@@ -28,9 +28,10 @@ from smashremix_extra.gfx.processor import GFXProcessor
 from smashremix_extra.injector import ROMInjector, MODIFIED_FILES
 from smashremix_extra import options
 from smashremix_extra.hex_util import human_size
+from smashremix_extra import cache
 from smashremix_extra.character.gen_victory_image import (
     generate_blank_victory_image, remix_victory_image_ids, decode_clear_sprite,
-    _build_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
+    _build_sprite, build_clear_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
 
 
 class CharacterAppender:
@@ -305,7 +306,7 @@ class CharacterAppender:
             else:
                 raw = bytes(injector.entries[file_id].extract("data"))
                 path = f"build/clear_image_{file_id:X}.bin"
-                data, tbl_offset = _build_sprite(decode_clear_sprite(raw), half)
+                data, tbl_offset = build_clear_sprite(raw, half)
                 with open(path, "wb") as f:
                     f.write(data)
             injector.modify(file_id, path, tbl_offset, 0x3FFFC,
@@ -324,7 +325,10 @@ class CharacterAppender:
         raw = bytes(injector.entries[title_logo.FILE_ID].extract("data"))
         path = "build/title_logo.bin"
         with open(path, "wb") as f:
-            f.write(title_logo.build(raw, png))
+            f.write(cache.memo_bytes(
+                "title-logo", ("title-logo", cache.source_fingerprint(title_logo), raw,
+                               cache.file_digest(png)),
+                lambda: title_logo.build(raw, png)))
         injector.modify(title_logo.FILE_ID, path, title_logo.FILE_TBL_OFFSET, 0x3FFFC,
                         compression_level=2)
         print("Title screen logo: Smash Remix +Extra")

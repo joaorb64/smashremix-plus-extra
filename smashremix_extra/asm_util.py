@@ -1,7 +1,10 @@
 from __future__ import annotations
 import re
 from typing import List, Tuple
+from . import cache
 from .logger import logger
+
+_FINGERPRINT = cache.fingerprint(__file__)
 
 OPENERS = {
     "(": ")",
@@ -103,7 +106,16 @@ def validate_asm(asm_file: str) -> List[str]:
     with open(asm_file, "r", encoding="utf-8") as f:
         text = f.read()
 
-    errors.extend(find_unmatched_delimiters(text))
+    # only a clean result is cached (errors are logged and raised below, every time)
+    if cache.enabled():
+        key = cache.digest("asm-delimiters", _FINGERPRINT, text)
+        if cache.get("asm-delimiters", key) is not None:
+            return errors
+        errors.extend(find_unmatched_delimiters(text))
+        if not errors:
+            cache.put("asm-delimiters", key, b"1")
+    else:
+        errors.extend(find_unmatched_delimiters(text))
 
     if errors:
         logger.error(f"ASM syntax errors found in {asm_file}:")

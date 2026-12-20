@@ -361,6 +361,9 @@ class tblentry:
             out.extend(self.idx)
         return out
 
+_VPK_FINGERPRINT = None
+
+
 class VPK:
     def _grab(data):
         for i in data:
@@ -494,7 +497,20 @@ class VPK:
         return output
 
     def dec_file(data):
-        """Convenience, reading a header and calling the decompressor."""
+        """Convenience, reading a header and calling the decompressor. The pure Python
+        decoder is slow, so the result is cached on disk (see smashremix_extra/cache.py)."""
+        try:
+            from smashremix_extra import cache
+        except ImportError:
+            return VPK._dec_file(data)
+        global _VPK_FINGERPRINT
+        if _VPK_FINGERPRINT is None:
+            _VPK_FINGERPRINT = cache.fingerprint(__file__)
+        return bytearray(cache.memo_bytes(
+            "vpk0-decode", ("vpk0-decode", _VPK_FINGERPRINT, bytes(data)),
+            lambda: bytes(VPK._dec_file(data))))
+
+    def _dec_file(data):
         output = bytearray()
         h = VPK.header(data[0:8])
         p = 8

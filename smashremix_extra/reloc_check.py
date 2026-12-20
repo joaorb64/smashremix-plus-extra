@@ -45,12 +45,27 @@ def _is_rsp_dma(d, c):
     return False
 
 
+try:
+    from smashremix_extra import cache as _c
+    _FINGERPRINT = _c.fingerprint(__file__)
+except ImportError:
+    _FINGERPRINT = ''
+
+
 def check_texture_alignment(path, head, name=None):
-    """-> list of warning strings (also empty when the file isn't a pointer-chain file)."""
+    """-> list of warning strings (also empty when the file isn't a pointer-chain file).
+    Cached on disk by file content."""
     try:
         d = open(path, 'rb').read()
     except OSError:
         return []
+    from smashremix_extra import cache
+    return cache.memo_json("reloc-check", ("reloc-check", _FINGERPRINT, d, head, name or path),
+                           lambda: _check_texture_alignment(d, head, name or path))
+
+
+def _check_texture_alignment(d, head, name):
+    path = name
     cells = _walk(d, head) if head is not None else None
     if not cells or len(cells) < 2:
         return []

@@ -52,6 +52,16 @@ def generate(output_path, log=print):
     src = os.path.join(output_path, "portrait.png")
     if not os.path.isfile(src):
         return False
+    names = ("portrait_base.png", "portrait_flash.png")
+    outs = [os.path.join(output_path, n) for n in names]
+    from smashremix_extra import cache
+    return cache.cached_step(
+        "portrait", ("portrait", cache.fingerprint(__file__), cache.file_digest(src),
+                     cache.tree_digest(TEMPLATES, ("",), (".png",)), output_path.replace("\\", "/")),
+        outs, lambda: _generate(src, output_path, log))
+
+
+def _generate(src, output_path, log):
     picture = _picture(src)
     for name, tmpl in (("portrait_base.png", "portrait.png"),
                        ("portrait_flash.png", "portrait_flash.png")):

@@ -11,6 +11,7 @@ with a fixed pixel gap, then box-filtered down to the final resolution.
   extruded 2px down-left, caps 9px tall starting at x=5. The vanilla font
   isn't available; Rodin UB is the closest match.
 """
+from smashremix_extra.cache import cached_outputs
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -93,6 +94,7 @@ def _place(strip, cap_top, out_w, out_h, x, y):
     return canvas.reshape(out_h, SS, out_w, SS).mean(axis=(1, 3))
 
 
+@cached_outputs("nameplate", ("output_file",), ("font_path",))
 def generate_1p_name_image(text, output_file, font_path=DEFAULT_1P_FONT,
                            cap=8.25, stretch=1.33, gap=0.75, margin=1,
                            max_width=120, contrast=1.15):
@@ -124,6 +126,7 @@ def generate_1p_name_image(text, output_file, font_path=DEFAULT_1P_FONT,
     return visible
 
 
+@cached_outputs("nameplate", ("output_file",), ("font_path",))
 def generate_css_nameplate(text, output_file, font_path=DEFAULT_CSS_FONT,
                            cap=9.0, stretch=1.0, gap=0.5, bold=0.0, x=5,
                            right=63, width=72, height=16):

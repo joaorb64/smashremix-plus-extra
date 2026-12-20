@@ -29,6 +29,7 @@ from smashremix_extra.file_appender import append_file, get_pointer, update_poin
 from smashremix_extra.rom_util import get_attrib_offset
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.character.hurtbox import Hurtbox
+from smashremix_extra.character.moveset import compile_moveset_file
 from smashremix_extra.character import hud_icons, series_logo, sprites
 from smashremix_extra.character.file_offsets import generate_character_file_offsets
 from smashremix_extra.smashremix.kirbyshared import kirby_shared, KirbyJumpConfig
@@ -2458,62 +2459,12 @@ class CharacterProcessor:
         for moveset_folder, moveset_file in [("moveset", m) for m in moveset_files] + \
                 [("kirby_hat/moveset", m) for m in kirby_moveset_files]:
             logger.info(f"Compiling moveset file: {moveset_folder}/{moveset_file}")
-
-            with open(f"{original_path}/{moveset_folder}/{moveset_file}", 'rb') as binary_file:
-                data = bytearray(binary_file.read())
-
-            pos = 0
-
-            while pos < len(data):
-                command = data[pos:pos+1].hex().upper()
-                command_size = (COMMAND_SIZES.get(command) or 1) * 4
-
-                # Replace sounds
-                if command in ["38", "3C", "40", "44", "48", "4C", "50", "D8"]:
-                    sfx = data[pos+2:pos+4].hex().upper()
-
-                    if sfx in config.get("sounds", {}):
-                        logger.info(
-                            f"REPLACING SFX: {command} - SOUND ID [{sfx}] -> [{config['sounds'][sfx]}](0x{character_sound_add_list.get(config['sounds'][sfx])})")
-                        # Replace the original 4 digits with the new ones
-                        new_sfx = bytes.fromhex(
-                            character_sound_add_list.get(config['sounds'][sfx]))
-                        data[pos+2:pos+4] = new_sfx
-                    else:
-                        sfx_int = int(sfx, 16)
-
-                        if sfx_int > self.LAST_REMIX_SFX_ID and command != "D8":
-                            logger.error(
-                                f"Invalid SFX ID 0x{sfx} in {original_path}/{moveset_folder}/{moveset_file}. "
-                                f"SFX IDs greater than the last Remix SFX ID (0x{self.LAST_REMIX_SFX_ID:04X}) must be mapped through config['sounds']. "
-                                f"Otherwise, a different character order would cause the SFX ID to point to a different sound than intended."
-                            )
-
-                # Replace GFX placeholders (commands 98-9F: opcode 6 bits, joint 7, GFX id 9, flag 10)
-                if data[pos] & 0xF8 == 0x98 and character_gfx_map:
-                    word = int.from_bytes(data[pos:pos+4], "big")
-                    gfx_id = (word >> 10) & 0x1FF
-                    if gfx_id in character_gfx_map:
-                        word = (word & ~(0x1FF << 10)) | (
-                            character_gfx_map[gfx_id] << 10)
-                        data[pos:pos+4] = word.to_bytes(4, "big")
-                        logger.info(
-                            f"REPLACING GFX: 0x{gfx_id:X} -> 0x{character_gfx_map[gfx_id]:X}")
-
-                # Replace sword trails
-                if command in ["CC"]:
-                    trail = data[pos+1:pos+2].hex().upper()
-
-                    if trail in character_sword_trail_add_list:
-                        data[pos+1:pos+2] = bytes.fromhex(
-                            character_sword_trail_add_list[trail])
-
-                        logger.info(f"REPLACING SWORD_TRAIL: {
-                            trail} -> {character_sword_trail_add_list[trail]}")
-                pos += command_size
-
-            with open(f"{output_path}/{moveset_folder}/{moveset_file}", 'wb') as binary_file:
-                binary_file.write(data)
+            compile_moveset_file(
+                f"{original_path}/{moveset_folder}/{moveset_file}",
+                f"{output_path}/{moveset_folder}/{moveset_file}",
+                config.get("sounds", {}), character_sound_add_list,
+                character_gfx_map, character_sword_trail_add_list,
+                self.LAST_REMIX_SFX_ID)
 
         # Check main asm syntax
         asm_util.validate_asm(f"{original_path}/main.asm")

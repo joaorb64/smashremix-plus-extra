@@ -39,6 +39,8 @@ import subprocess
 import sys
 import tempfile
 
+from smashremix_extra import cache
+
 MAGIC = b"apl "
 MAGIC_B = b"aplb"
 HEADER = 16
@@ -206,7 +208,23 @@ def decompress(blob: bytes) -> bytes:
     return out
 
 
+_INPLACE_FINGERPRINT = cache.fingerprint(__file__)
+
+
 def in_place_ok(blob: bytes) -> bool:
+    """Cached on disk (decoding it in Python is slow): see _in_place_ok."""
+    if not cache.enabled():
+        return _in_place_ok(blob)
+    key = cache.digest("aplib-inplace", _INPLACE_FINGERPRINT, blob)
+    hit = cache.get("aplib-inplace", key)
+    if hit is not None:
+        return hit == b"1"
+    ok = _in_place_ok(blob)
+    cache.put("aplib-inplace", key, b"1" if ok else b"0")
+    return ok
+
+
+def _in_place_ok(blob: bytes) -> bool:
     """Forward: the game reads the file into the END of the destination (output end
     rounded up to 8) and decodes forwards: no write may reach unread input.
     Backward: the file is at the START and decoding runs from the end downwards."""

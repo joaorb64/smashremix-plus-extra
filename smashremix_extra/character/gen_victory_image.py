@@ -1,5 +1,7 @@
 import struct
 
+from smashremix_extra import cache as _cache
+
 from PIL import Image
 
 # 1P victory ("clear") image: two files (top/bottom), each a Sprite covering
@@ -16,6 +18,9 @@ SPLASH_FILE_IDS = (0x95E, 0x95F)  # 1P splash (bottom, top): same layout
 
 
 # Original RGBA32 layout (what Remix ships), kept for rgba16_clear_images: false
+_FINGERPRINT = _cache.fingerprint(__file__)
+
+
 def _swap_qwords(row: bytes) -> bytes:
     # RGBA32 TMEM interleave: odd rows have each pair of 8-byte words swapped
     return b"".join(row[i + 8:i + 16] + row[i:i + 8] for i in range(0, len(row), 16))
@@ -210,6 +215,7 @@ def decode_clear_sprite(raw: bytes) -> Image.Image:
     return Image.frombytes("RGBA", (WIDTH, HALF_HEIGHT), bytes(px))
 
 
+@_cache.cached_outputs("victory-images", ("top_path", "bottom_path"), ("png_path",))
 def generate_victory_images(png_path: str, top_path: str, bottom_path: str,
                             half: bool = False, rgba32: bool = False) -> int:
     """
@@ -253,3 +259,14 @@ def remix_victory_image_ids(file_asm_path: str) -> list[int]:
         for match in pattern.finditer(f.read()):
             ids.add(int(match.group(1), 16))
     return sorted(ids)
+
+
+def build_clear_sprite(raw: bytes, half: bool = False) -> tuple[bytes, int]:
+    """decode_clear_sprite + _build_sprite (RGBA16) for a Remix clear image file, cached on disk."""
+    import json
+    from smashremix_extra import cache
+    packed = cache.memo_bytes(
+        "clear-sprite", ("clear-sprite", _FINGERPRINT, bytes(raw), half),
+        lambda: (lambda r: r[1].to_bytes(4, "big") + r[0])(_build_sprite(decode_clear_sprite(raw), half)))
+    return packed[4:], int.from_bytes(packed[:4], "big")
+

@@ -7,6 +7,7 @@ Read-only: decodes the *built* stage.bin + header.bin and writes the YAML.
 """
 from __future__ import annotations
 
+import os
 import yaml
 
 from smashremix_extra.stage import collision, ground
@@ -45,6 +46,14 @@ def dump(stage_path, header_path, chain_head, groupdata_off):
 
 
 def dump_to(out_path, stage_path, header_path, chain_head, groupdata_off):
-    text = dump(stage_path, header_path, chain_head, groupdata_off)
+    from smashremix_extra import cache
+    here = os.path.dirname(__file__)
+    text = cache.memo_bytes(
+        "stage-attributes",
+        ("stage-attributes", cache.fingerprint(__file__, os.path.join(here, "collision.py"),
+                                               os.path.join(here, "ground.py")),
+         cache.file_digest(stage_path), cache.file_digest(header_path), chain_head, groupdata_off),
+        lambda: dump(stage_path, header_path, chain_head, groupdata_off).encode("utf-8")
+    ).decode("utf-8")
     open(out_path, "w", encoding="utf-8").write(text)
     return out_path
