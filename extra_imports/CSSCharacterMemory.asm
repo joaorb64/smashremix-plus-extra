@@ -23,6 +23,36 @@ scope CSSCharacterMemory {
     // Reserves the area, in place of Remix's fixed size slots. Called each time the screen opens.
     scope reserve_: {
         OS.routine_begin(0x20)
+
+        // The area of the previous visit was freed with its scene, but the characters loaded in it
+        // still have their main file pointer set. Forget those, so nothing treats them as loaded
+        // (or touches them) once the memory is reused.
+        li      t0, start
+        lw      t1, 0x0000(t0)              // t1 = previous start
+        beqz    t1, _stale_done             // first visit
+        lw      t2, 0x0004(t0)              // t2 = previous end
+        li      t3, 0x80116E10              // t3 = character struct table
+        lli     t4, Character.NUM_CHARACTERS
+        _stale_loop:
+        lw      t5, 0x0000(t3)              // t5 = character struct
+        beqz    t5, _stale_next
+        nop
+        lw      t6, 0x0028(t5)              // t6 = pointer to the main file pointer
+        beqz    t6, _stale_next
+        nop
+        lw      t7, 0x0000(t6)              // t7 = main file address
+        sltu    t8, t7, t1
+        bnez    t8, _stale_next             // below the old area
+        sltu    t8, t7, t2
+        beqz    t8, _stale_next             // above it
+        nop
+        sw      r0, 0x0000(t6)              // was in it: not loaded
+        _stale_next:
+        addiu   t4, t4, -0x0001
+        bnez    t4, _stale_loop
+        addiu   t3, t3, 0x0004
+        _stale_done:
+
         li      a0, SIZE
         jal     0x80004980                  // v0 = syTaskmanMalloc(size, align)
         lli     a1, 0x0010
