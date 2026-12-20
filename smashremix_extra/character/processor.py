@@ -2504,18 +2504,17 @@ class CharacterProcessor:
                         main_compiled_file.write(
                             '\tinclude "./file_offsets.asm"\n\n')
                     main_compiled_file.write(
-                        "\t// Moveset files, auto generated\n")
+                        "\t// Moveset files, auto generated (reference them as MovesetFile.<name>)\n")
+                    main_compiled_file.write("\tscope MovesetFile {\n")
                     for moveset_file in moveset_files:
                         moveset_file = moveset_file.split(".")[0]
                         main_compiled_file.write(
-                            f'\tmoveset_{moveset_file}:\n'
-                        )
-                        main_compiled_file.write(
-                            f'\tinsert {moveset_file},"moveset/{moveset_file}.bin"\n')
+                            f'\t\tinsert {moveset_file},"moveset/{moveset_file}.bin"\n')
                     for moveset_file in kirby_moveset_files:
                         moveset_file = moveset_file.split(".")[0]
                         main_compiled_file.write(
-                            f'\tinsert kirby_{moveset_file},"kirby_hat/moveset/{moveset_file}.bin"\n')
+                            f'\t\tinsert kirby_{moveset_file},"kirby_hat/moveset/{moveset_file}.bin"\n')
+                    main_compiled_file.write("\t}\n")
                     main_compiled_file.write("\n")
                     if has_sprites:
                         main_compiled_file.write(

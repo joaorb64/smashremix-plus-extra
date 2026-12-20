@@ -26,15 +26,17 @@ Animations will be imported as CHARACTER_ANIM_FILENAME. Example: Ryu/animations/
 main.asm will be compiled into
 
 scope Ryu {
-    insert filename "moveset/filename.bin"
-    ...for all files in moveset
+    scope MovesetFile {
+        insert filename, "moveset/filename.bin"
+        ...for all files in moveset
+    }
 
     // MAIN.ASM FILE CONTENT
 }
 
 This means that you'll have to adapt your main file where:
 - Animation files are named File.CHARNAME_ANIM_FILENAME (like in the File.RYU_ANIM_IDLE example)
-- Moveset files are named "filename". So if you have "Jab1.bin", reference it as Jab1.
+- Moveset files live in the character's MovesetFile scope. So if you have "Jab1.bin", reference it as MovesetFile.Jab1 (from other characters or files: Ryu.MovesetFile.Jab1). Kirby hat movesets are MovesetFile.kirby_<name>. (The global `Moveset` scope, Moveset.GO_TO etc., is unrelated.)
 
 # IMPORTED FILE OFFSETS
 Every binary declared in a character's `config.yaml` `files:` or `append_files:` gets a scoped
