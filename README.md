@@ -21,11 +21,10 @@
 
 ## Setting Up Your Own Build
 
-- Clone the repository using `git clone --recursive` (note the recursive here for it to clone the original smashremix repo as a submodule)
-  - If you cloned the repo non-recursively, run `git submodule update --init --recursive` in the clone directory to initialize and update the smashremix submodule
-  - If you don't have Git or downloaded this repository without it (i.e. Code -> Download ZIP), download the [Smash Remix source](https://github.com/JSsixtyfour/smashremix/archive/refs/heads/master.zip) manually and extract it's files into `smashremix`
+- Get the code: `git clone`, or Code -> Download ZIP
   - Clone into a local drive location and not somewhere like OneDrive to avoid potential issues
-- Copy your legal vanilla SSB64 ROM into `smashremix/roms/` as `ssb.rom`. If you have a `.z64`, just rename the extension
+- The first build downloads the [Smash Remix source](https://github.com/JSsixtyfour/smashremix) into `smashremix` if it isn't there
+- Copy your legal vanilla SSB64 (USA) ROM into `smashremix/roms/` as `ssb.rom`. If you have a `.z64`, just rename the extension. If the folder doesn't exist yet, run the build once: it downloads Smash Remix and then tells you where the ROM goes
 - The Python environment is set up automatically by the build scripts (manually: `uv sync`)
 
 ## Building

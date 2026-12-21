@@ -1,7 +1,5 @@
 import lineinfile
 import os
-import platform
-import subprocess
 import struct
 import sys
 import shutil
@@ -10,10 +8,16 @@ import re
 import argparse
 from pathlib import Path
 
+from smashremix_extra.setup_check import check_setup
+
+# Before the other imports: some of them read Smash Remix's source when loaded
+if __name__ == "__main__":
+    check_setup()
+
 from smashremix_extra.image_appender import append_image, get_image_data, ImageMode
 from smashremix_extra.constants import SMASHREMIX_PATH as smashremix_path, VARIANT_TYPES
 from smashremix_extra.asm_util import add_to_scope, add_to_scope_on_empty, add_to_label, add_to_label_on_empty
-from smashremix_extra.rom_util import run_windows_command, extract_files
+from smashremix_extra.rom_util import extract_files
 from smashremix_extra.smashremix.kirbyshared import kirby_shared
 from smashremix_extra.character.kirby_hat import kirby_hats
 from smashremix_extra.logger import logger
@@ -37,37 +41,6 @@ from smashremix_extra.character.gen_victory_image import (
 
 class CharacterAppender:
     def __init__(self, args):
-        if not os.path.exists(os.path.join(smashremix_path, "src/File.asm")):
-            print("\n"
-                  f"ERROR: Smash Remix source code not found in '{smashremix_path}' folder. "
-                  f"Initialize submodules (Git) or download source manually.")
-            sys.exit(1)
-
-        if not os.path.exists(os.path.join(smashremix_path, "roms/ssb.rom")):
-            print("\n"
-                  "ERROR: Vanilla SSB64 USA ROM titled 'ssb.rom' not in 'smashremix/roms' folder!")
-            sys.exit(1)
-
-        if not os.path.exists(os.path.join(smashremix_path, "roms/original.z64")):
-            print("original.z64 not found. Trying to apply patch...")
-            xdelta_exe = os.path.join(smashremix_path, "xdelta.exe")
-            ssb_rom = os.path.join(smashremix_path, "roms", "ssb.rom")
-            original_xdelta = os.path.join(smashremix_path, "original.xdelta")
-            original_z64 = os.path.join(
-                smashremix_path, "roms", "original.z64")
-            native_xdelta = shutil.which("xdelta3") if platform.system() != "Windows" else None
-            if native_xdelta:
-                result = subprocess.run(
-                    [native_xdelta, "-d", "-f", "-s", ssb_rom, original_xdelta, original_z64],
-                    capture_output=True, text=True)
-            else:
-                result = run_windows_command(
-                    f'{xdelta_exe} -d -f -s {ssb_rom} {original_xdelta} {original_z64}'
-                )
-            if result.returncode != 0:
-                print(result.stderr)
-            print("OK")
-
         extract_files(smashremix_path)
 
         default_nameplate_pixels, w, h = get_image_data(

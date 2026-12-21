@@ -60,11 +60,12 @@ def check_texture_alignment(path, head, name=None):
     except OSError:
         return []
     from smashremix_extra import cache
-    return cache.memo_json("reloc-check", ("reloc-check", _FINGERPRINT, d, head, name or path),
-                           lambda: _check_texture_alignment(d, head, name or path))
+    animation = 'animations' in path.replace('\\', '/').split('/')[:-1]
+    return cache.memo_json("reloc-check", ("reloc-check", _FINGERPRINT, d, head, name or path, animation),
+                           lambda: _check_texture_alignment(d, head, name or path, animation))
 
 
-def _check_texture_alignment(d, head, name):
+def _check_texture_alignment(d, head, name, animation=False):
     path = name
     cells = _walk(d, head) if head is not None else None
     if not cells or len(cells) < 2:
@@ -82,6 +83,10 @@ def _check_texture_alignment(d, head, name):
             op = {0x01: 'G_VTX', 0xDA: 'G_MTX'}[d[o - 4]]
             out.append(f'{label}: {op} at 0x{o - 4:X} points to 0x{t:X} (not 8-byte aligned: '
                        'the RSP reads shifted data - garbage geometry / video freeze)')
+    # Animations start with a table of per-joint track pointers, which looks like a bitmap list:
+    # they hold no images, and their tracks only need 2-byte alignment.
+    if animation:
+        return out
     by_off = dict(cells)
     for o, t in cells:
         run = [t]
