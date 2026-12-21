@@ -315,7 +315,7 @@ class tblentry:
         self.res = res
 
     def __str__(self):
-        if self.data[0:4] in (b'vpk0', b'lz4 ') or self.data[0:3] == b'apl':
+        if self.data[0:4] in (b'vpk0', b'lz4 ', b'shr ') or self.data[0:3] == b'apl':
             c = "VPK file: 0x{:X} bytes, 0x{:X} uncompressed".format(len(self.data), int.from_bytes(self.data[4:8], 'big'))
         else:
             c = "Binary file: 0x{:X} bytes".format(len(self.data))
@@ -328,7 +328,7 @@ class tblentry:
         from struct import Struct
         pat = Struct(">L4H")
         c = (len(self.data)+3)>>2
-        if self.data[0:4] in (b'vpk0', b'lz4 ') or self.data[0:3] == b'apl':
+        if self.data[0:4] in (b'vpk0', b'lz4 ', b'shr ') or self.data[0:3] == b'apl':
             d = (int.from_bytes(self.data[4:8], 'big')+3)>>2
             pos|= 0x80000000
         else:
@@ -352,6 +352,9 @@ class tblentry:
             elif self.data[0:4]==b'lz4 ':
                 from smashremix_extra.injector import lz4
                 out.extend(lz4.decompress(bytes(self.data)))
+            elif self.data[0:4]==b'shr ':
+                from smashremix_extra.injector import shrinkler_codec
+                out.extend(shrinkler_codec.decompress(bytes(self.data)))
             elif self.data[0:3]==b'apl':
                 from smashremix_extra.injector import aplib_codec
                 out.extend(aplib_codec.decompress(bytes(self.data)))

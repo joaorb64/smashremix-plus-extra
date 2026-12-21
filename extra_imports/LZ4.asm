@@ -60,6 +60,12 @@ scope LZ4 {
     li      t2, MAGIC
     beq     t1, t2, _lz4
     nop
+    li      t2, 0x73687220                      // "shr " (Shrinkler)
+    bne     t1, t2, _not_shr
+    nop
+    j       SHR.start_                          // t0 = header buffer
+    nop
+    _not_shr:
     li      t2, 0x61706C20                      // "apl "
     bne     t1, t2, _not_apl
     nop

@@ -36,9 +36,23 @@ OPENING_MOVIE_FILE_IDS = list(range(53, 75)) + [90]
 #   aplib slower decode (~25 cycles/byte, like VPK0), about 48% smaller. Needs a C compiler once.
 # Fighter animations load mid-match whenever a fighter changes action, so their decode time
 # can cost a frame; the other files load on screen/stage changes.
-CODECS = ("none", "lz4", "aplib")
+CODECS = ("none", "vpk0", "lz4", "aplib", "shrinkler")
 ANIM_CODEC = {"vanilla": "none", "remix": "none", "extra": "none"}
 OTHER_CODEC = "none"
+# Classes of the other files, most specific first (a file with an animation codec keeps it):
+#   images      1P clear / victory images (loaded once, any decode time is fine)
+#   characters  every fighter's main / model files: vanilla and Remix (ids from the fighter
+#               data structs and File.asm *_MAIN / *_CHARACTER) and the extra characters'
+#               (loaded on the character select)
+#   stage_headers  every stage's header file (the stage select reloads it on each hover: fast)
+#   stages      every other stage file: vanilla stage headers (table at 0xA7D20), Remix's
+#               STG_*_HEADER / _STAGE / _BG and the extra stages'
+#   large       any other file whose stored size is at least LARGE_FILE_BYTES (stage
+#               backgrounds, music banks, ...)
+# "none" keeps a VPK0 file as it is; a raw file with none stays raw (bigger ROM).
+CLASS_CODEC = {"images": "none", "characters": "none", "stage_headers": "none", "stages": "none",
+               "large": "none"}
+LARGE_FILE_BYTES = 131072
 LZ4_MIN_BYTES = 0          # smallest file that is compressed (1024 when any codec is on)
 APLIB = False              # some group uses aPLib
 
@@ -46,9 +60,10 @@ APLIB = False              # some group uses aPLib
 def set_flags(strip_clear_images=False, no_dk_rap=False,
               no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
               vanilla_animations="none", remix_animations="none", extra_animations="none",
-              other_files="none") -> None:
+              other_files="none", image_files="none", character_files="none", stage_files="none", stage_header_files="none",
+              large_files="none", large_file_bytes=131072) -> None:
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
-    global ANIM_CODEC, OTHER_CODEC
+    global ANIM_CODEC, OTHER_CODEC, CLASS_CODEC, LARGE_FILE_BYTES
     RGBA32_CLEAR_IMAGES = bool(rgba32_clear_images)
     HALF_CLEAR_IMAGES = bool(half_clear_images)
     STRIP_CLEAR_IMAGES = bool(strip_clear_images)
@@ -56,6 +71,10 @@ def set_flags(strip_clear_images=False, no_dk_rap=False,
     NO_OPENING_MOVIE = bool(no_opening_movie)
     ANIM_CODEC = {"vanilla": vanilla_animations, "remix": remix_animations, "extra": extra_animations}
     OTHER_CODEC = other_files
-    used = set(ANIM_CODEC.values()) | {OTHER_CODEC}
+    CLASS_CODEC = {"images": image_files, "characters": character_files, "stage_headers": stage_header_files,
+                   "stages": stage_files,
+                   "large": large_files}
+    LARGE_FILE_BYTES = int(large_file_bytes)
+    used = set(ANIM_CODEC.values()) | {OTHER_CODEC} | set(CLASS_CODEC.values())
     LZ4_MIN_BYTES = 1024 if used - {"none"} else 0
     APLIB = "aplib" in used

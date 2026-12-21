@@ -2,25 +2,41 @@
 # Default: ROM of ~61 MB, fits 64 MiB with nothing removed.
 
 # Compression. Each group below gets one codec:
-#   none   leave the files uncompressed
-#   lz4    fast to decode, saves ~35%
-#   aplib  slow to decode (about like the game's own VPK0), saves ~48%. Uses the prebuilt tools/apultra (Linux/Windows x86-64; elsewhere a C compiler once).
+#   none      leave the files as they are (a VPK0 file stays VPK0, a raw file stays raw)
+#   vpk0      raw files only: the game's own format (middle ground: decode ~ aplib speed, ~45% smaller)
+#   lz4       fast to decode (~9 cycles/byte), saves ~35-50%
+#   aplib     ~25 cycles/byte, saves ~48-60%. Uses the prebuilt tools/apultra.
+#   shrinkler smallest (~15% under aplib) but 10x+ slower to decode and needs 2 KB of stack:
+#             only for files loaded once on a screen change from a big thread (image_files).
+#             Uses the prebuilt tools/shrinkler. Falls back to aplib when not smaller / not in place.
 #
-# Animations are loaded in the middle of a match each time a fighter changes action, and the
-# time spent decoding counts against that frame, so they use lz4. The other files are loaded
-# on screen changes, where a slower decoder is fine.
-# Everything uncompressed would be ~78 MB, over the 64 MiB limit. This setup is ~61 MB.
+# A file gets the codec of its class: fighter animations (3 groups, they load mid-match),
+# image_files, character_files, stage_files, large_files (stored size >= large_file_bytes),
+# else other_files. Files under 1 KB, or that do not get smaller, stay as they are.
+# aplib / lz4 also re-convert the game's VPK0 files of that class (when it saves 512 B or more
+# for aplib; lz4 makes them bigger).
 compression:
-  # fighters of the original game
+  # fighters of the original game (loaded mid-match: fast decode)
   vanilla_animations: lz4
   # fighters added by Smash Remix
   remix_animations: lz4
   # this repo's extra characters
   extra_animations: lz4
-  # everything that is not a fighter animation (models, textures, ...). Files under 1 KB, or
-  # that do not get smaller, stay as they are. aplib also re-converts the game's VPK0 files
-  # (when it saves 512 B or more); lz4 re-converts all of them, which makes the ROM ~1.5 MB
-  # bigger and too big for 64 MiB.
+  # 1P clear / victory images (Remix's and the extra characters')
+  image_files: shrinkler
+  # every character's main / model files: vanilla, Remix and extra (the character select loads them on hover: aPLib is the balance of size and speed)
+  character_files: aplib
+  # every stage's header file (vanilla, Remix, extra). The stage select reloads it each time the cursor
+  # moves onto a stage: fast codec
+  stage_header_files: shrinkler
+  # every other stage file (stage data, backgrounds), loaded behind the loading screen
+  stage_files: shrinkler
+  # any other file of 128 KB or more stored (stage backgrounds, ...)
+  large_files: aplib
+  large_file_bytes: 131072
+  # everything else that is stored raw (models, textures, ...). The game's own VPK0 files of
+  # these classes stay VPK0. Do not use vpk0 here: files loaded from small threads (fighter
+  # threads) overflow the stack of its decoder and the match never starts.
   other_files: aplib
 
 # 1P clear images. Sizes are Vanilla + Remix only (82 images); extra characters shrink the same way.

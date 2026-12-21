@@ -2,6 +2,7 @@ import lineinfile
 import os
 import platform
 import subprocess
+import struct
 import sys
 import shutil
 import yaml
@@ -272,11 +273,26 @@ class CharacterAppender:
                 compression_level=import_file.compression_level,
             )
             # fighter animations load mid-match: their codec is chosen separately
-            if "animations" in os.path.normpath(import_file.path).split(os.sep):
+            parts = os.path.normpath(import_file.path).split(os.sep)
+            if "animations" in parts:
                 injector.entries[-1].codec = options.ANIM_CODEC["extra"]
+                injector.entries[-1].klass = "animations"
+            elif import_file.name.endswith(("_VICTORY_IMAGE_TOP", "_VICTORY_IMAGE_BOTTOM")):
+                injector.entries[-1].codec = options.CLASS_CODEC["images"]
+                injector.entries[-1].klass = "images"
+            elif import_file.name.endswith(("_MAIN", "_CHARACTER")) and "extra_characters" in parts:
+                injector.entries[-1].codec = options.CLASS_CODEC["characters"]
+                injector.entries[-1].klass = "characters"
+            elif "extra_stages" in parts:
+                kind = "stage_headers" if import_file.name.endswith("_HEADER") else "stages"
+                injector.entries[-1].codec = options.CLASS_CODEC[kind]
+                injector.entries[-1].klass = kind
+                self._extra_stage_files = getattr(self, "_extra_stage_files", 0) + 1
 
         if options.LZ4_MIN_BYTES:
             self._tag_vanilla_animations(injector)
+            self._tag_character_files(injector)
+            self._tag_stage_files(injector)
             self._compress_raw_files(injector)
 
         # Kirby's character file: pointers to the extra characters' hat files
@@ -311,6 +327,8 @@ class CharacterAppender:
                     f.write(data)
             injector.modify(file_id, path, tbl_offset, 0x3FFFC,
                             compression_level=2)
+            injector.entries[file_id].codec = options.CLASS_CODEC["images"]
+            injector.entries[file_id].klass = "images"
         what = "blanked" if options.STRIP_CLEAR_IMAGES else "converted to RGBA16"
         print(f"1P clear images: {what} {len(ids)} Remix + {len(SPLASH_FILE_IDS)} splash"
               f"{' (half size)' if half else ''}")
@@ -402,21 +420,98 @@ class CharacterAppender:
             for file_id in ids:
                 if 0 < file_id < len(injector.entries):
                     injector.entries[file_id].codec = options.ANIM_CODEC[name]
+                    injector.entries[file_id].klass = "animations"
                     n += 1
             print(f"compression: {n} {name} fighter animation files -> {options.ANIM_CODEC[name]}")
+
+    def _tag_character_files(self, injector):
+        """The base ROM's fighter main / model files (loaded when a character is picked or a
+        match starts) get the character_files codec: the vanilla and Remix fighters' ids come
+        from the fighter data structs (FTData: main, model), the Remix additions from
+        File.asm (*_MAIN / *_CHARACTER). Animation files keep their own codec."""
+        import re
+        ids = set()
+        original = os.path.join(smashremix_path, "roms/original.z64")
+        scripts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "ssb64_model")
+        if os.path.exists(original):
+            sys.path.insert(0, scripts)
+            try:
+                import motions
+                van = motions.Vanilla(original)
+                for cid in range(27):
+                    s = van.struct(cid)
+                    if 0 < s < len(van.rom) - 16:
+                        main_id, _mm, _sm, model_id = struct.unpack_from(">4I", van.rom, s)
+                        ids.update((main_id, model_id))
+            finally:
+                sys.path.remove(scripts)
+        file_asm = os.path.join(smashremix_path, "src/File.asm")
+        if os.path.exists(file_asm):
+            with open(file_asm, encoding="utf-8") as f:
+                for m in re.finditer(r"constant\s+\w+_(?:MAIN|CHARACTER)\s*\(\s*(0x[0-9A-Fa-f]+)\s*\)", f.read()):
+                    ids.add(int(m.group(1), 16))
+        n = 0
+        for file_id in ids:
+            if 0 < file_id < len(injector.entries) and not hasattr(injector.entries[file_id], "codec"):
+                injector.entries[file_id].codec = options.CLASS_CODEC["characters"]
+                injector.entries[file_id].klass = "characters"
+                n += 1
+        print(f"compression: {n} vanilla / Remix fighter main + model files -> {options.CLASS_CODEC['characters']}")
+
+    def _tag_stage_files(self, injector):
+        """The base ROM's stage files get the stage_files codec: the vanilla stages' header
+        files (table at 0xA7D20 in the original ROM, see Stages.asm) and the Remix stages'
+        File.asm constants STG_*_HEADER / _STAGE / _BG. (Anything else big falls in large_files.)"""
+        headers, others = set(), set()
+        original = os.path.join(smashremix_path, "roms/original.z64")
+        if os.path.exists(original):
+            with open(original, "rb") as f:
+                rom = f.read()
+            for i in range(41):                         # 0xFF..0x127: the 41 vanilla stage headers
+                headers.add(struct.unpack_from(">I", rom, 0xA7D20 + 8 * i)[0])
+        file_asm = os.path.join(smashremix_path, "src/File.asm")
+        if os.path.exists(file_asm):
+            with open(file_asm, encoding="utf-8") as f:
+                for m in re.finditer(r"constant\s+STG_\w+_(HEADER|STAGE|BG)\s*\(\s*(0x[0-9A-Fa-f]+)\s*\)", f.read()):
+                    (headers if m.group(1) == "HEADER" else others).add(int(m.group(2), 16))
+        n = {"stage_headers": 0, "stages": 0}
+        for kind, ids in (("stage_headers", headers), ("stages", others - headers)):
+            for file_id in ids:
+                if 0 < file_id < len(injector.entries) and not hasattr(injector.entries[file_id], "codec"):
+                    injector.entries[file_id].codec = options.CLASS_CODEC[kind]
+                    injector.entries[file_id].klass = kind
+                    n[kind] += 1
+        print(f"compression: vanilla / Remix stage headers {n['stage_headers']} -> {options.CLASS_CODEC['stage_headers']}, "
+              f"other stage files {n['stages']} -> {options.CLASS_CODEC['stages']} "
+              f"(+{getattr(self, '_extra_stage_files', 0)} extra stage files)")
 
     def _compress_raw_files(self, injector):
         """Compression (build_options.yaml `compression:`): the files stored raw get LZ4 or
         aPLib per group (see options.py); with aPLib or LZ4 for the other files, the VPK0 files are
         re-encoded too. Both decode in place with almost no stack, so they also work
         for the fighter animations that load mid-match."""
+        for entry in injector.entries:
+            if not hasattr(entry, "codec"):
+                if len(entry.data) >= options.LARGE_FILE_BYTES:
+                    entry.codec = options.CLASS_CODEC["large"]
+                    entry.klass = "large"
+                elif bytes(entry.data[:4]) == b"vpk0":
+                    entry.codec = "none"        # the game's own VPK0 files stay as they are
+                    entry.klass = "other (VPK0 original)"
+                else:
+                    entry.codec = options.OTHER_CODEC
+                    entry.klass = "other (raw)"
+        if os.environ.get("SIZE_REPORT"):
+            injector.report_sizes(os.environ["SIZE_REPORT"])
         done = injector.lz4_raw(options.LZ4_MIN_BYTES, options.OTHER_CODEC)
-        print(f"compression: {done} files of {options.LZ4_MIN_BYTES}+ bytes stored as LZ4/aPLib "
-              f"({getattr(injector, 'aplib_files', 0)} as aPLib)")
-        if options.OTHER_CODEC == "aplib":
+        print(f"compression: {done} files of {options.LZ4_MIN_BYTES}+ bytes stored as LZ4/aPLib/Shrinkler "
+              f"({getattr(injector, 'aplib_files', 0)} aPLib, {getattr(injector, 'shrinkler_files', 0)} Shrinkler)")
+        print(f"compression: {injector.vpk0_raw(options.LZ4_MIN_BYTES)} raw files stored as VPK0")
+        codecs = {getattr(e, "codec", None) for e in injector.entries}
+        if "aplib" in codecs:
             files, saved = injector.aplib_vpk0(512)
             print(f"compression: {files} VPK0 files re-encoded as aPLib, {human_size(saved)} saved")
-        elif options.OTHER_CODEC == "lz4":
+        if "lz4" in codecs:
             files, added = injector.lz4_vpk0()
             print(f"compression: {files} VPK0 files re-encoded as LZ4, {human_size(added)} bigger")
 
@@ -2002,7 +2097,7 @@ class CharacterAppender:
         # generated FILES/FGM scope included right before it.
         extra_import_includes = [f'include "{EXTRA_IMPORTS_ASM}"', f'include "{EXTRA_ITEMS_ASM}"']
         for ei, ei_folder in ExtraImportProcessor.list_imports().items():
-            if ei in ("LZ4", "APL") and not options.LZ4_MIN_BYTES:
+            if ei in ("LZ4", "APL", "Shrinkler") and not options.LZ4_MIN_BYTES:
                 continue   # compressed-file decoders: only with --lz4
             if ei in self.import_proc.generated:
                 extra_import_includes.append(
@@ -2144,15 +2239,22 @@ if __name__ == "__main__":
         action="store_true",
         help="Smaller ROM: empty the intro movie files (0.7 MB). Remix doesn't play the movie."
     )
-    codec_help = ("none | lz4 (fast decode, ~35%% smaller) | aplib (~25 cycles/byte like VPK0, ~48%% smaller; "
+    codec_help = ("none (VPK0 stays, raw stays raw) | vpk0 (raw files only) | lz4 (fast decode, ~35%% smaller) | shrinkler (~15%% smaller than aplib, very slow decode, 2 KB stack) | aplib (~25 cycles/byte like VPK0, ~48%% smaller; "
                   "compiles tools/apultra with the system C compiler on first use)")
     for name, what in (("vanilla_animations", "the original game's fighter animations"),
                        ("remix_animations", "Smash Remix's added fighters' animations"),
                        ("extra_animations", "this repo's extra characters' animations"),
+                       ("image_files", "the 1P clear / victory images (Shrinkler fits: slowest to decode, smallest)"),
+                       ("character_files", "every character's main / model files (vanilla, Remix, extra; loaded on the character select: use a fast codec)"),
+                       ("stage_header_files", "every stage's header file (vanilla, Remix, extra): the stage select reloads it on each hover, use a fast codec"),
+                       ("stage_files", "every other stage file (vanilla, Remix, extra)"),
+                       ("large_files", "other files whose stored size is at least large_file_bytes (stage backgrounds, ...)"),
                        ("other_files", "the other files of 1 KB or more that get smaller (models, textures, effects...; "
                                        "with aplib or lz4 the VPK0 files are re-encoded too)")):
         parser.add_argument("--" + name, choices=options.CODECS, default="none", help=f"Compress {what}: {codec_help}")
     # legacy shortcuts: every group the same codec
+    parser.add_argument("--large_file_bytes", type=int, default=131072,
+                        help="Stored size from which a file counts as large_files")
     parser.add_argument("--lz4", action="store_true", help="Same as every compression group = lz4")
     parser.add_argument("--aplib", action="store_true", help="Same as every compression group = aplib")
     # appender/build_options.yaml sets the same options without typing flags; flags given
@@ -2177,10 +2279,12 @@ if __name__ == "__main__":
               + ", ".join(f"{k}={v}" for k, v in config.items() if v))
     args = parser.parse_args()
     if args.lz4 or args.aplib:
-        for group in ("vanilla_animations", "remix_animations", "extra_animations", "other_files"):
+        for group in ("vanilla_animations", "remix_animations", "extra_animations", "other_files",
+                      "image_files", "character_files", "stage_header_files", "stage_files", "large_files"):
             setattr(args, group, "aplib" if args.aplib else "lz4")
     options.set_flags(args.no_clear_images, args.no_dk_rap, args.no_opening_movie,
                       args.half_clear_images, not args.rgba16_clear_images,
                       args.vanilla_animations, args.remix_animations, args.extra_animations,
-                      args.other_files)
+                      args.other_files, args.image_files, args.character_files, args.stage_files, args.stage_header_files,
+                      args.large_files, args.large_file_bytes)
     main(args)
