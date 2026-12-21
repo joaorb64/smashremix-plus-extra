@@ -510,6 +510,8 @@ scope DeferredLoad {
     // game's thread.
     // - mnPlayersVSMakeFighter, called for a character that isn't loaded: the port is marked pending instead.
     // - Each frame: once the character's files are in the buffer, make the fighter.
+    // - Building a fighter takes a few frames' worth of time even when it's loaded, so at most one is built per
+    //   frame: the other ports stay pending until their turn.
     // - While a port is pending, its old (hidden) fighter isn't updated or given the new character's costume.
     // - The game thread can be busy for the whole frame on this screen, so while a load runs it also sleeps for
     //   LOAD_SLICE each frame, which is when the loader is sure to run.
@@ -530,7 +532,10 @@ scope DeferredLoad {
     constant MAX_STAGED(16)
     constant MAX_IDS(64)
     constant OS_SET_TIMER(0x80037D10)       // (timer, pad, countdown hi, lo, interval hi, lo, queue, message)
-    constant LOAD_SLICE(234375)             // 5 ms in CPU count cycles
+    constant LOAD_SLICE(140625)              // 3 ms in CPU count cycles
+
+    made:; dw 0                             // a fighter was built this frame
+    keep:; dw 0                             // a port is waiting its turn for the files in the buffer
 
     OS.align(8)
     slice_timer:; fill 0x20
@@ -925,11 +930,16 @@ scope DeferredLoad {
         li      t0, pend
         sll     t1, a1, 0x0002
         addu    t0, t0, t1
-        bnez    v0, _now
+        beqz    v0, _defer                  // not loaded
         nop
-        bnez    a0, _defer                  // a port without a fighter gets one right away (other code expects it)
+        li      t1, made
+        lw      t1, 0x0000(t1)
+        bnez    t1, _defer                  // loaded, but another was built this frame
         nop
         _now:
+        li      t1, made
+        lli     t2, 0x0001
+        sw      t2, 0x0000(t1)
         addiu   t1, r0, -0x0001
         sw      t1, 0x0000(t0)              // not pending
         lw      a0, 0x0010(sp)
@@ -946,6 +956,7 @@ scope DeferredLoad {
         addu    t1, t1, t0
         sw      a3, 0x004C(t1)              // costume, as the function would
         lli     t1, 0x0001                  // GOBJ_FLAG_HIDDEN
+        bnezl   a0, pc() + 8                // the port may not have a fighter yet
         sw      t1, 0x007C(a0)
         lw      ra, 0x001C(sp)
         jr      ra
@@ -973,7 +984,11 @@ scope DeferredLoad {
         sw      s1, 0x0020(sp)
         sw      s2, 0x001C(sp)
 
-        // make the fighters that can be made, forget ports that moved on
+        // make one fighter that can be made, forget ports that moved on
+        li      t0, made
+        sw      r0, 0x0000(t0)
+        li      t0, keep
+        sw      r0, 0x0000(t0)
         or      s0, r0, r0                  // port
         li      s1, VS_SLOTS
         _port_loop:
@@ -1003,6 +1018,19 @@ scope DeferredLoad {
         beqz    v0, _port_next
         nop
         _make:
+        li      t0, made
+        lw      t0, 0x0000(t0)
+        beqz    t0, _turn
+        nop
+        li      t0, css_fkind
+        lw      t0, 0x0000(t0)
+        bne     t0, s2, _port_next          // next frame
+        nop
+        li      t0, keep
+        lli     t1, 0x0001
+        b       _port_next
+        sw      t1, 0x0000(t0)
+        _turn:
         li      t0, pend
         sll     t1, s0, 0x0002
         addu    t0, t0, t1
@@ -1013,6 +1041,14 @@ scope DeferredLoad {
         or      a2, s2, r0
         jal     VS_MAKE_FIGHTER
         lw      a3, 0x004C(s1)
+        // Tag Team cached the queue slot's stock icon from the fighter: skipped until now
+        OS.read_word(VsRemixMenu.vs_mode_flag, t0)
+        lli     t1, VsRemixMenu.mode.TAG_TEAM
+        bne     t0, t1, _port_next
+        nop
+        or      a0, s1, r0                  // port's panel
+        jal     TagTeam.css.update_slot_
+        or      a1, s0, r0                  // port
         b       _port_next
         nop
         _drop:
@@ -1032,6 +1068,10 @@ scope DeferredLoad {
         lw      t1, 0x0000(t0)
         lli     t2, 0x0002
         bne     t1, t2, _start
+        nop
+        li      t1, keep
+        lw      t1, 0x0000(t1)
+        bnez    t1, _start                  // still needed
         nop
         sw      r0, 0x0000(t0)
         li      t0, css_count
@@ -1141,6 +1181,95 @@ scope DeferredLoad {
         sw      s0, 0x0018(sp)              // original line 2
         j       0x8013A928
         nop
+    }
+
+    // @ Description
+    // Makes port a0's fighter now if it's pending (Tag Team, before the queue moves to its next slot)
+    scope flush_: {
+        addiu   sp, sp, -0x0020
+        sw      ra, 0x001C(sp)
+        li      t0, pend
+        sll     t1, a0, 0x0002
+        addu    t0, t0, t1
+        lw      a2, 0x0000(t0)              // a2 = character
+        bltz    a2, _end
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)
+        or      a1, a0, r0                  // port
+        lli     t0, 0x00BC
+        multu   a0, t0
+        mflo    t0
+        li      t1, VS_SLOTS
+        addu    t1, t1, t0
+        lw      a0, 0x0008(t1)              // old fighter
+        jal     VS_MAKE_FIGHTER
+        lw      a3, 0x004C(t1)              // costume
+        _end:
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0020
+    }
+
+    // @ Description
+    // flush_ for code that is about to use the fighter of the panel in a0. Nothing happens if a0 is not a
+    // VS panel. Keeps every register but ra.
+    scope flush_panel_: {
+        addiu   sp, sp, -0x0060
+        sw      ra, 0x001C(sp)
+        sw      at, 0x0020(sp)
+        sw      v0, 0x0024(sp)
+        sw      v1, 0x0028(sp)
+        sw      a0, 0x002C(sp)
+        sw      a1, 0x0030(sp)
+        sw      a2, 0x0034(sp)
+        sw      a3, 0x0038(sp)
+        sw      t0, 0x003C(sp)
+        sw      t1, 0x0040(sp)
+        sw      t2, 0x0044(sp)
+        sw      t3, 0x0048(sp)
+        sw      t4, 0x004C(sp)
+        sw      t5, 0x0050(sp)
+        sw      t6, 0x0054(sp)
+        sw      t7, 0x0058(sp)
+        sw      t8, 0x005C(sp)
+        sw      t9, 0x0018(sp)
+
+        li      t0, VS_SLOTS
+        lli     t1, 0x0000                  // t1 = port
+        _find:
+        beq     a0, t0, _found
+        nop
+        addiu   t1, t1, 0x0001
+        sltiu   t2, t1, 0x0004
+        bnez    t2, _find
+        addiu   t0, t0, 0x00BC
+        b       _end
+        nop
+        _found:
+        jal     flush_
+        or      a0, t1, r0
+
+        _end:
+        lw      t9, 0x0018(sp)
+        lw      at, 0x0020(sp)
+        lw      v0, 0x0024(sp)
+        lw      v1, 0x0028(sp)
+        lw      a0, 0x002C(sp)
+        lw      a1, 0x0030(sp)
+        lw      a2, 0x0034(sp)
+        lw      a3, 0x0038(sp)
+        lw      t0, 0x003C(sp)
+        lw      t1, 0x0040(sp)
+        lw      t2, 0x0044(sp)
+        lw      t3, 0x0048(sp)
+        lw      t4, 0x004C(sp)
+        lw      t5, 0x0050(sp)
+        lw      t6, 0x0054(sp)
+        lw      t7, 0x0058(sp)
+        lw      t8, 0x005C(sp)
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0060
     }
 
     // @ Description

@@ -266,6 +266,7 @@ class CharacterAppender:
             self._tag_vanilla_animations(injector)
             self._tag_character_files(injector)
             self._tag_stage_files(injector)
+            self._tag_character_externs(injector)
             self._compress_raw_files(injector)
 
         # Kirby's character file: pointers to the extra characters' hat files
@@ -461,6 +462,29 @@ class CharacterAppender:
         print(f"compression: vanilla / Remix stage headers {n['stage_headers']} -> {options.CLASS_CODEC['stage_headers']}, "
               f"other stage files {n['stages']} -> {options.CLASS_CODEC['stages']} "
               f"(+{getattr(self, '_extra_stage_files', 0)} extra stage files)")
+
+    def _tag_character_externs(self, injector):
+        """The files the fighters' main / model files pull in get aPLib: they load together on
+        the character select, where the background loader can't decode VPK0 and its buffer
+        doesn't hold every file, so the rest is decoded on the game thread (Shrinkler is too
+        slow for that)."""
+        if options.CLASS_CODEC["characters"] not in ("aplib", "shrinkler"):
+            return
+        todo = [i for i, e in enumerate(injector.entries) if getattr(e, "klass", None) == "characters"]
+        seen = set()
+        while todo:
+            idx = injector.entries[todo.pop()].idx or b""
+            for file_id, in struct.iter_unpack(">H", bytes(idx)):
+                if file_id in seen or not 0 < file_id < len(injector.entries):
+                    continue
+                seen.add(file_id)
+                todo.append(file_id)
+                entry = injector.entries[file_id]
+                if getattr(entry, "klass", None) not in (None, "characters"):
+                    continue
+                entry.codec = "aplib"
+                entry.klass = "characters"
+        print(f"compression: {len(seen)} files pulled in by fighter files -> aplib")
 
     def _compress_raw_files(self, injector):
         """Compression (build_options.yaml `compression:`): the files stored raw get LZ4 or
@@ -913,8 +937,86 @@ class CharacterAppender:
             "slot setup")
 
 
+        # The stock counter reads the icon from the port's fighter, which is the previous character's while
+        # the new one is loading (extra_imports/DeferredLoad.asm): show nothing until then
+        replace_once(
+            r"lw\s+s3, 0x0048\(s2\)[^\n]*selected character_id",
+            "\n".join([
+                "lw      s3, 0x0048(s2)              // s3 = selected character_id",
+                "        li      t6, DeferredLoad.pend",
+                "        sll     t7, s0, 0x0002",
+                "        addu    t6, t6, t7",
+                "        lw      t6, 0x0000(t6)              // t6 = character this port waits for, or -1",
+                "        bgezl   t6, pc() + 8",
+                "        lli     s3, Character.id.NONE"]),
+            "stock counter character")
+
         with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
             f.write(css)
+
+        # Tag Team's queue icons, for the same reason
+        with open("src/TagTeam.asm", 'r', encoding='utf-8') as f:
+            tag_team = f.read()
+        for pattern, new, what in [
+            # not cached while loading, DeferredLoad calls update_slot_ again afterwards
+            (r"(\n            _update_icon_cache:\n)",
+             "            li      t4, DeferredLoad.pend\n"
+             "            sll     t6, a1, 0x0002\n"
+             "            addu    t4, t4, t6\n"
+             "            lw      t4, 0x0000(t4)\n"
+             "            bgez    t4, _end\n"
+             "            nop\n", "icon cache"),
+            # confirming a slot moves the queue on: finish the load first
+            (r"(\n            _select_with_token:\n.*?bne\s+t0, t1, _end_select_with_token[^\n]*\n\s*nop\n)",
+             "            jal     DeferredLoad.flush_\n"
+             "            or      a0, s1, r0                  // a0 = held_port_id\n", "token select")]:
+            tag_team, count = re.subn(pattern, lambda m: m.group(1) + new, tag_team, flags=re.DOTALL)
+            if count != 1:
+                raise RuntimeError(f"TagTeam.asm: {what} not found")
+        # Remix's character swap puts the destroyed fighter struct's "next" link back before making the new
+        # fighter, which gets that struct again: the allocator then takes the old link as its next free
+        # struct, even when it's in use. In time the list of structs loops on itself and whatever walks it
+        # hangs. Put the link back after the new fighter is made instead.
+        for pattern, new, what in [
+            (r"\n\s*lw\s+t7, 0x00B4\(sp\)[^\n]*\n\s*sw\s+t7, 0x0000\(a1\)\s*// restore next player struct", "",
+             "early link restore"),
+            (r"(sw\s+a0, 0x00AC\(sp\)\s*// save player object\n\s*lw\s+a0, 0x00AC\(sp\)[^\n]*\n\s*lw\s+a1, 0x0084\(a0\)[^\n]*\n)",
+             r"\1        lw      t7, 0x00B4(sp)              // t7 = next player struct\n"
+             "        sw      t7, 0x0000(a1)              // restore it, now that the struct is in use again\n",
+             "link restore")]:
+            tag_team, count = re.subn(pattern, new, tag_team)
+            if count != 1:
+                raise RuntimeError(f"TagTeam.asm: {what} not found")
+        with open("src/TagTeam.asm", 'w', encoding='utf-8') as f:
+            f.write(tag_team)
+
+        # A port's first character loads in the background too, so it can be named before it has a fighter:
+        # finish the load before code that uses the fighter
+        for path, patches in [
+            ("src/Costumes.asm", [
+                (r"\n        _end:\n(?=\s*lw\s+a0, 0x0008\(s0\)\s*// a0 = player object\n\s*addu\s+a1, v0, r0)",
+                 "\n        _end:\n"
+                 "        addiu   sp, sp, -0x0020\n"
+                 "        sw      ra, 0x001C(sp)\n"
+                 "        jal     DeferredLoad.flush_panel_\n"
+                 "        or      a0, s0, r0                  // a0 = panel\n"
+                 "        lw      ra, 0x001C(sp)\n"
+                 "        addiu   sp, sp, 0x0020\n")]),
+            ("src/CharacterSelectDebugMenu.asm", [
+                (r"(?=\n        or      a0, r0, t1[^\n]*\n        lw      a3, 0x0040\(a1\))",
+                 "\n        jal     DeferredLoad.flush_panel_\n"
+                 "        lw      a0, 0x0040(a1)              // a0 = panel struct"),
+                (r"(?=\n        lw      t0, 0x004C\(t1\)[^\n]*\n        lw      a3, 0x0040\(t1\))",
+                 "\n        jal     DeferredLoad.flush_panel_\n"
+                 "        lw      a0, 0x0040(t1)              // a0 = panel struct")])]:
+            with open(path, 'r', encoding='utf-8') as f:
+                source = f.read()
+            for pattern, new in patches:
+                source, count = re.subn(pattern, lambda m: new, source)
+                if count != 1:
+                    raise RuntimeError(f"{path}: fighter use not found ({pattern})")
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(source)
 
         idStrings = []
         offsetStrings = []

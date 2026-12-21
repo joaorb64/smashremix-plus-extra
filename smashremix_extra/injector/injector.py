@@ -380,7 +380,9 @@ class ROMInjector:
 
     def aplib_vpk0(self, min_saving: int, default_codec: str = "aplib") -> tuple:
         """Re-encode the files the game stores as VPK0 as aPLib when that saves at least
-        min_saving bytes and the file can be decoded in place. Returns (files, bytes saved)."""
+        min_saving bytes and the file can be decoded in place. Returns (files, bytes saved).
+        Character files are re-encoded even when that saves nothing: the character select's
+        background loader (extra_imports/DeferredLoad.asm) can't use the game's VPK0 decoder."""
         if not _apl.available():
             return 0, 0
         use_cache = cache.enabled()
@@ -391,7 +393,8 @@ class ROMInjector:
                 continue
             # the result only depends on the stored VPK0 bytes: cached, so the (slow)
             # VPK0 decode and the compression are skipped for files that did not change
-            key = cache.digest("aplib-vpk0", _APL_FINGERPRINT, min_saving,
+            floor = -(1 << 30) if getattr(e, "klass", "") == "characters" else min_saving
+            key = cache.digest("aplib-vpk0", _APL_FINGERPRINT, floor,
                                _SHR_FINGERPRINT if getattr(e, "codec", "") == "shrinkler" else "",
                                e.data) if use_cache else None
             hit = cache.get("aplib-vpk0", key) if key is not None else None
@@ -414,7 +417,8 @@ class ROMInjector:
             for blob in (apl.get(keys[file_id], ()) if best is None else ()):
                 if blob and (best is None or len(blob) < len(best)) and _apl.in_place_ok(blob):
                     best = blob
-            if best is not None and len(entry.data) - len(best) < min_saving:
+            floor = -(1 << 30) if getattr(entry, "klass", "") == "characters" else min_saving
+            if best is not None and len(entry.data) - len(best) < floor:
                 best = None
             if key is not None:
                 cache.put("aplib-vpk0", key, best or b"")

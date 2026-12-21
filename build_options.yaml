@@ -26,13 +26,13 @@ compression:
   image_files: shrinkler
   # every character's main / model files: vanilla, Remix and extra (the character select loads them on hover: aPLib is the balance of size and speed)
   character_files: aplib
-  # every stage's header file (vanilla, Remix, extra). The stage select reloads it each time the cursor
-  # moves onto a stage: fast codec
+  # every stage's header file (vanilla, Remix, extra)
+  # The stage select reloads it each time the cursor moves
   stage_header_files: shrinkler
   # every other stage file (stage data, backgrounds), loaded behind the loading screen
   stage_files: shrinkler
   # any other file of 128 KB or more stored (stage backgrounds, ...)
-  large_files: aplib
+  large_files: shrinkler
   large_file_bytes: 131072
   # everything else that is stored raw (models, textures, ...). The game's own VPK0 files of
   # these classes stay VPK0. Do not use vpk0 here: files loaded from small threads (fighter
