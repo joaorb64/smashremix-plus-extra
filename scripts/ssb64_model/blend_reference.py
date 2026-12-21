@@ -31,6 +31,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kirby_hat_gltf as KG  # noqa: E402
 import blend_matprops as BM  # noqa: E402
+import gbi_text as GT  # noqa: E402
 
 C = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float)      # glTF (Y up) -> Blender (Z up)
 
@@ -140,15 +141,15 @@ def _item_state(m, entry):
     00000000 (the combiners lerp to env by env alpha: the white flash before an item disappears), and
     for the translucent list (DObjDLLink 1, e.g. the Beam Sword's blade) a blending render mode.
     Reference helpers only: they're never imported back."""
-    state = [c.strip() for c in str(m.get('n64_state', '')).split(';') if c.strip()]
-    if not any(c.startswith('FB') for c in state):
-        state.append('FB000000 00000000')
+    state = GT.from_text(m.get('n64_state', ''))
+    if not any(a >> 24 == 0xFB for a, _ in state):
+        state.append((0xFB000000, 0x00000000))
     m['n64_cycles'] = 1                             # an item's context (n64_panel.two_cycle)
-    if entry.get('dl_link') == 1 and not any(c.startswith('E200001C') for c in state):
-        m['n64_state'] = '; '.join(state)
+    if entry.get('dl_link') == 1 and not any(a == 0xE200001C for a, _ in state):
+        m['n64_state'] = GT.to_text(state)
         import n64_panel as PANEL                   # ColAnim items (2-cycle combiner): G_RM_PASS + XLU_SURF2
-        state.insert(0, XLU_MODE_2C if PANEL.two_cycle(m) else XLU_MODE)
-    m['n64_state'] = '; '.join(state)
+        state.insert(0, GT.parse_command(XLU_MODE_2C if PANEL.two_cycle(m) else XLU_MODE))
+    m['n64_state'] = GT.to_text(state)
 
 
 def _mesh(name, m, mats, coll):

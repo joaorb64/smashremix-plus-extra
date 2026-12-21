@@ -3,6 +3,8 @@ properties import_fighter.py reads and n64_panel.py draws (format, wrap, culling
 own light colors, filter, render state) and its flat / costume colors. Shared by build_blend.py
 (the model's materials) and blend_reference.py (the reference items and opponent)."""
 
+import gbi_text as GT
+
 
 def set_costume_lights(m, colors):
     """An MObj's own light colors for this costume (vanilla Mario's shoes are white, lit
@@ -32,8 +34,9 @@ def apply(m, entry):
       n64_lighting on / off (off: vertex colors instead of lighting, e.g. effects)
       n64_light_color / n64_shadow_color  this material's own light colors (hex RGB),
                    instead of the model's (scene properties of the same names)
-      n64_state    the material's render state, "w0 w1; w0 w1; ..." (blend mode,
-                   combiner, prim/env colors): copy one from another material to
+      n64_texgen   on / linear: UVs generated from the normals (reflective metal)
+      n64_state    the material's render state, GBI macros "gsDP...(...); ..." (blend
+                   mode, combiner, prim/env colors): copy one from another material to
                    get its look (e.g. an alpha-blended effect)"""
     if entry and entry.get('kind') in ('mobj', 'tex', 'prim'):
         if not entry.get('untextured') and entry.get('kind') != 'prim':
@@ -48,6 +51,8 @@ def apply(m, entry):
         cull = next((int(b, 16) for a, b in state if a.startswith('D9')), 0x400)
         m['n64_cull'] = {0: 'none', 0x400: 'back', 0x200: 'front', 0x600: 'both'}.get(cull & 0x600, 'back')
         m['n64_lighting'] = 'on' if cull & 0x20000 else 'off'
+        if cull & 0x40000:
+            m['n64_texgen'] = 'linear' if cull & 0x80000 else 'on'
         m.use_backface_culling = m['n64_cull'] in ('back', 'both')       # viewport shows it too
         own = {a: b for a, b in state if a.startswith('DB0A')}           # its own light colors
         if 'DB0A0000' in own:
@@ -57,7 +62,8 @@ def apply(m, entry):
         filt = next((b for a, b in state if a == 'E3001201'), None)
         if filt is not None:
             m['n64_filter'] = {0: 'point', 0x2000: 'bilinear', 0x3000: 'average'}.get(int(filt, 16), 'bilinear')
-        m['n64_state'] = '; '.join(f'{a} {b}' for a, b in state if not a.startswith(('D9', 'DB', 'E3001201', 'E3001001')))
+        m['n64_state'] = GT.to_text((int(a, 16), int(b, 16)) for a, b in state
+                                    if not a.startswith(('D9', 'DB', 'E3001201', 'E3001001')))
     if entry and entry.get('untextured') and m.node_tree and (entry.get('costume_colors') or [{}])[0].get('prim'):
         set_base_color(m, entry['costume_colors'][0]['prim'])
     if entry and entry.get('costume_colors'):

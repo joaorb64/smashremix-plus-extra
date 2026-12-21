@@ -589,7 +589,8 @@ Disk). The panel only edits these custom properties, which work without it too
 | `n64_lighting` | `on`, `off`. Off (effects): the vertex colors shade it instead of the lights (Blender's color attribute) |
 | `n64_light_color`, `n64_shadow_color` | this material's own light / shadow (ambient) colors, hex RGB (else the model's: scene properties of the same names) |
 | `n64_cull` | `back`, `front`, `none`, `both`: face culling (the original's; new materials: `back`, the game's default). The viewport's Backface Culling shows it |
-| `n64_state` | the render state, `"w0 w1; w0 w1; ..."` hex pairs: blend mode (E2), combiner (FC), prim / env colors (FA / FB). Copy it from another material to get its look (e.g. Meta Knight's tornado: an IA8 texture, alpha blended, tinted by the prim color) |
+| `n64_texgen` | `off`, `on`, `linear` (panel: Texture Gen): the UVs are made from the normals as the camera sees them (metal, chrome, e.g. Meta Crystal). The UV map is ignored, material scrolling still applies; needs lighting |
+| `n64_state` | the render state as GBI macros, `"gsDPSetRenderMode(...); gsDPSetCombineLERP(...); ..."`: blend mode, combiner, prim / env colors, texture-generation scale (`gsSPTexture`). Two hex words per command are read too. Copy it from another material to get its look (e.g. Meta Knight's tornado: an IA8 texture, alpha blended, tinted by the prim color) |
 
 Transparency: CI textures are transparent where a palette color's alpha is 0;
 IA / RGBA textures carry alpha (blended with a blending `n64_state`, else cut out).

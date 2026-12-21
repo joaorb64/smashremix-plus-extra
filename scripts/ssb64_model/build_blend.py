@@ -737,7 +737,8 @@ PROP_DESC = {
     'n64_lighting': 'on: lit by the light / shadow colors; off: shaded by the vertex colors (effects)',
     'n64_light_color': 'This material\'s own light color (hex RGB), instead of the model\'s',
     'n64_shadow_color': 'This material\'s own shadow (ambient) color (hex RGB), instead of the model\'s',
-    'n64_state': 'Render state, GBI commands "w0 w1; ...": blend mode (E2), combiner (FC), prim / env colors '
+    'n64_texgen': 'on / linear: UVs generated from the normals (reflective metal)',
+    'n64_state': 'Render state, GBI macros "gsDP...(...); ...": blend mode (E2), combiner (FC), prim / env colors '
                  '(FA / FB). Copy from another material to get its look',
 }
 for idb in list(bpy.data.materials) + [scene]:

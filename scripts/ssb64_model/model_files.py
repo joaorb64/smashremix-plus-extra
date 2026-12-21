@@ -28,7 +28,9 @@ A_MODELPARTS = 0x328
 A_TEXTUREPARTS = 0x330
 A_SKELETON = 0x344
 G_CULL_FRONT, G_CULL_BACK, G_LIGHTING = 0x200, 0x400, 0x20000
-GEOM_BITS = G_CULL_FRONT | G_CULL_BACK | G_LIGHTING        # what a material keeps of the geometry mode
+G_TEXTURE_GEN, G_TEXTURE_GEN_LINEAR = 0x40000, 0x80000
+# what a material keeps of the geometry mode
+GEOM_BITS = G_CULL_FRONT | G_CULL_BACK | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR
 GEOM_CMD = 0xD9000000 | (~GEOM_BITS & 0xFFFFFF)          # gSPGeometryMode: AND mask (clear those), then set w1
 GEOM_DEFAULT = G_LIGHTING | G_CULL_BACK                  # the game's fighter drawing: lit, back faces culled
 JOINT_COMMON_START = 4     # player joints[0..3]: TopN, TransN, XRotN, YRotN; DObjDesc i = joints[i + 4]
@@ -705,6 +707,7 @@ def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
                     st['tex_on'] = bool((w0 >> 1) & 0x7F)
                     if st['tex_on']:     # S/T scale (0.16; 0xFFFF = 1.0), applied by the RSP at vertex load
                         st['scale'] = tuple(1.0 if v == 0xFFFF else v / 65536 for v in (w1 >> 16, w1 & 0xFFFF))
+                        st['texscale'] = w1
                 elif op == 0x01:                                 # VTX
                     n = (w0 >> 12) & 0xFF
                     v0 = ((w0 & 0xFF) >> 1) - n
@@ -737,6 +740,13 @@ def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
                     tl = [[(w0 >> 16 & 0xFF) // 2, (w0 >> 8 & 0xFF) // 2, (w0 & 0xFF) // 2]]
                     if op == 0x06:
                         tl.append([(w1 >> 16 & 0xFF) // 2, (w1 >> 8 & 0xFF) // 2, (w1 & 0xFF) // 2])
+                    # texture generation: the scale sets the mapping's size (the vertices'
+                    # s, t are unused), so it's part of the material
+                    gen = st['tex_on'] and st['geom'] & G_TEXTURE_GEN
+                    if gen or (0xD7, 0) in st['state']:
+                        st['state'] = {k: v for k, v in st['state'].items() if k != (0xD7, 0)}
+                        if gen:
+                            st['state'][(0xD7, 0)] = (0xD7000002, st.get('texscale', 0xFFFFFFFF))
                     k = key()
                     if k not in geo.materials:
                         geo.materials[k] = dict(st)

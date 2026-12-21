@@ -12,11 +12,21 @@ add-on: Edit > Preferences > Add-ons > Install from Disk.
 """
 import os
 import re
+import sys
 import math
 import textwrap
 
 import bpy
 import mathutils
+
+# the panel also runs as a .blend's own text block: the tools folder holds the modules it uses
+for _dir in [sc.get('n64_tools_dir') for sc in getattr(bpy.data, 'scenes', [])] + [os.path.dirname(os.path.abspath(__file__))]:
+    if _dir and os.path.isfile(os.path.join(_dir, 'gbi_text.py')):
+        if _dir not in sys.path:
+            sys.path.append(_dir)
+        break
+import gbi_text as GT  # noqa: E402
+from gbi_text import CC_A, CC_B, CC_C, CC_D, AC_ABD, AC_C, encode_cc, command_text  # noqa: E402
 
 bl_info = {
     'name': 'N64 Model Materials',
@@ -99,6 +109,19 @@ def _cull_get(self):
 def _cull_set(self, i):
     self['n64_cull'] = CULLS[i]
     _sync_culling(self, CULLS[i])
+
+
+TEXGEN = ('off', 'on', 'linear')
+
+
+def _texgen_get(self):
+    v = self.get('n64_texgen', 'off')
+    return TEXGEN.index(v) if v in TEXGEN else 0
+
+
+def _texgen_set(self, i):
+    self['n64_texgen'] = TEXGEN[i]
+    update_view(self)
 
 
 def _lit_get(self):
@@ -337,8 +360,58 @@ def tex_flip_v(scene=None):
     return bool(scene is not None and scene.get('n64_tex_flip_v'))
 
 
+def _texgen_uv(m, nt, tex, x, y):
+    """G_TEXTURE_GEN: the RSP makes s, t from the normal against the camera's right / up
+    vectors, (dot + 1) / 2 of the gSPTexture scale / 64 texels (linear: acos(-dot) / pi)
+    -> Blender (u, v) sockets, or None."""
+    mode = m.get('n64_texgen', 'off')
+    for n in [n for n in nt.nodes if n.name.startswith('N64 TexGen')]:
+        nt.nodes.remove(n)
+    if mode == 'off' or tex.image is None or not all(tex.image.size):
+        return None
+    w, h = tex.image.size
+    scale = next((b for a, b in parse_state(m) if a >> 24 == 0xD7), None)
+    ss, st = (w * 64, h * 64) if scale is None else (scale >> 16, scale & 0xFFFF)
+
+    def node(kind, name, col, row, **kw):
+        n = _node(nt, f'N64 TexGen {name}', kind, x - 900 + 180 * col, y - 180 * row)
+        for k, v in kw.items():
+            setattr(n, k, v)
+        return n
+    geo = node('ShaderNodeNewGeometry', 'Geometry', 0, 0)
+    cam = node('ShaderNodeVectorTransform', 'Camera', 1, 0, vector_type='NORMAL', convert_from='WORLD',
+               convert_to='CAMERA')
+    nt.links.new(geo.outputs['Normal'], cam.inputs[0])
+    sep = node('ShaderNodeSeparateXYZ', 'Separate', 2, 0)
+    nt.links.new(cam.outputs[0], sep.inputs[0])
+    out = []
+    for i, (axis, texels) in enumerate((('X', ss / 64 / w), ('Y', st / 64 / h))):
+        src = sep.outputs[axis]
+        if mode == 'linear':
+            neg = node('ShaderNodeMath', f'Negate {axis}', 3, i, operation='MULTIPLY')
+            neg.inputs[1].default_value = -1.0
+            nt.links.new(src, neg.inputs[0])
+            acos = node('ShaderNodeMath', f'Acos {axis}', 4, i, operation='ARCCOSINE')
+            nt.links.new(neg.outputs[0], acos.inputs[0])
+            mul = node('ShaderNodeMath', f'Scale {axis}', 5, i, operation='MULTIPLY')
+            nt.links.new(acos.outputs[0], mul.inputs[0])
+            mul.inputs[1].default_value = texels / math.pi
+        else:
+            mul = node('ShaderNodeMath', f'Scale {axis}', 5, i, operation='MULTIPLY_ADD')
+            nt.links.new(src, mul.inputs[0])
+            mul.inputs[1].default_value = mul.inputs[2].default_value = texels / 2
+        res = mul.outputs[0]
+        if axis == 'Y' and not tex_flip_v():              # Blender's v = 1 - t / h
+            flip = node('ShaderNodeMath', 'Flip', 6, i, operation='SUBTRACT')
+            flip.inputs[0].default_value = 1.0
+            nt.links.new(res, flip.inputs[1])
+            res = flip.outputs[0]
+        out.append(res)
+    return out
+
+
 # bumped when the material view's nodes change: blends made before rebuild them once (register)
-VIEW_VERSION = 3
+VIEW_VERSION = 4
 
 
 def refresh_old_views():
@@ -376,10 +449,11 @@ def update_view(m, context=None):
         comb = _node(nt, 'N64 Combine UV', 'ShaderNodeCombineXYZ', x - 200, y)
         nt.links.new(uv.outputs['UV'], sep.inputs[0])
         offs = _offset_exprs(m)
+        gen = _texgen_uv(m, nt, tex, x - 900, y)
         _clear_drivers(nt, 'N64 Offset')
         for i, (axis, mode) in enumerate((('X', ws), ('Y', wt))):
             mth = _node(nt, f'N64 Wrap {axis}', 'ShaderNodeMath', x - 450, y + 120 - 240 * i)
-            src = sep.outputs[axis]
+            src = gen[i] if gen else sep.outputs[axis]
             if offs:                           # the MObj's tile offset (animated: scrolling)
                 off = _node(nt, f'N64 Offset {axis}', 'ShaderNodeMath', x - 900, y + 180 - 240 * i)
                 off.operation = 'ADD'
@@ -1185,27 +1259,8 @@ def build_combiner(m, nt, tex, out, bsdf):
 
 
 # ---------------------------------------------------------------- display list commands
-# A material's extra commands (n64_state: "w0 w1; w0 w1; ..."), drawn before its
+# A material's extra commands (n64_state: GBI macros, gbi_text.py), drawn before its
 # texture setup. Shown decoded, with presets to add.
-CC_A = {'COMBINED': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, '1': 6, 'NOISE': 7, '0': 15}
-CC_B = {'COMBINED': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, 'CENTER': 6, 'K4': 7, '0': 15}
-CC_C = {'COMBINED': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, 'SCALE': 6,
-        'COMBINED_ALPHA': 7, 'TEXEL0_ALPHA': 8, 'TEXEL1_ALPHA': 9, 'PRIM_ALPHA': 10, 'SHADE_ALPHA': 11,
-        'ENV_ALPHA': 12, 'LOD_FRACTION': 13, 'PRIM_LOD_FRAC': 14, 'K5': 15, '0': 31}
-CC_D = {'COMBINED': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, '1': 6, '0': 7}
-AC_ABD = {'COMBINED': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, '1': 6, '0': 7}
-AC_C = {'LOD_FRACTION': 0, 'TEXEL0': 1, 'TEXEL1': 2, 'PRIM': 3, 'SHADE': 4, 'ENV': 5, 'PRIM_LOD_FRAC': 6, '0': 7}
-
-
-def encode_cc(c1, a1, c2, a2):
-    """Color combiner (two cycles), each (a, b, c, d) = (a - b) * c + d -> (w0, w1)."""
-    w0 = (0xFC << 24 | CC_A[c1[0]] << 20 | CC_C[c1[2]] << 15 | AC_ABD[a1[0]] << 12 | AC_C[a1[2]] << 9 |
-          CC_A[c2[0]] << 5 | CC_C[c2[2]])
-    w1 = (CC_B[c1[1]] << 28 | CC_B[c2[1]] << 24 | AC_ABD[a2[0]] << 21 | AC_C[a2[2]] << 18 | CC_D[c1[3]] << 15 |
-          AC_ABD[a1[1]] << 12 | AC_ABD[a1[3]] << 9 | CC_D[c2[3]] << 6 | AC_ABD[a2[1]] << 3 | AC_ABD[a2[3]])
-    return w0, w1
-
-
 def decode_cc(w0, w1):
     inv = lambda d: {v: k for k, v in d.items()}  # noqa: E731
     a, b, c, d, aa, ac = inv(CC_A), inv(CC_B), inv(CC_C), inv(CC_D), inv(AC_ABD), inv(AC_C)
@@ -1262,24 +1317,16 @@ STATE_PRESETS = [
      [(0xE200001C, 0x005049D8)]),
     ('ALPHA_CMP', 'Alpha Compare', 'Pixels with alpha under the blend color alpha aren\'t drawn',
      [(0xF9000000, 0x00000008), (0xE2001E01, 0x00000001)]),
-    ('RAW', 'Raw Command', 'Any display list command (two hex words)', []),
+    ('RAW', 'Other Command', 'Any display list command (a GBI macro, or two hex words)', []),
 ]
 
 
 def parse_state(m):
-    out = []
-    for part in str(m.get('n64_state', '')).replace(',', ' ').split(';'):
-        w = part.split()
-        if len(w) == 2:
-            try:
-                out.append((int(w[0], 16), int(w[1], 16)))
-            except ValueError:
-                pass
-    return out
+    return GT.from_text(m.get('n64_state', ''))
 
 
 def write_state(m, cmds):
-    m['n64_state'] = '; '.join(f'{a:08X} {b:08X}' for a, b in cmds)
+    m['n64_state'] = GT.to_text(cmds)
     update_view(m)
 
 
@@ -1312,7 +1359,9 @@ def describe(w0, w1):
         return 'Other mode (low bits)'
     if op == 0xE3:
         return 'Other mode (high bits)'
-    return f'Command {op:02X}'
+    if op == 0xD7:
+        return f'Texture scale (texture gen): {(w1 >> 16) / 64:g} x {(w1 & 0xFFFF) / 64:g} texels'
+    return command_text(w0, w1)
 
 
 def color_cmd(op, name):
@@ -1345,26 +1394,25 @@ class N64_OT_state_add(bpy.types.Operator):
     bl_description = 'Add a display list command to this material'
     bl_options = {'UNDO'}
     preset: bpy.props.EnumProperty(items=[(p[0], p[1], p[2]) for p in STATE_PRESETS])
-    w0: bpy.props.StringProperty(name='Word 0', default='E7000000')
-    w1: bpy.props.StringProperty(name='Word 1', default='00000000')
+    command: bpy.props.StringProperty(name='Command', default='gsDPPipeSync()',
+                                      description='A GBI macro, or two hex words')
 
     def invoke(self, context, event):
         if self.preset == 'RAW':
-            return context.window_manager.invoke_props_dialog(self)
+            return context.window_manager.invoke_props_dialog(self, width=700)
         return self.execute(context)
 
     def draw(self, context):
-        self.layout.prop(self, 'w0')
-        self.layout.prop(self, 'w1')
+        self.layout.prop(self, 'command')
 
     def execute(self, context):
         m = context.material
         cmds = parse_state(m)
         if self.preset == 'RAW':
             try:
-                new = [(int(self.w0, 16), int(self.w1, 16))]
-            except ValueError:
-                self.report({'ERROR'}, 'Words are 8 hex digits')
+                new = [GT.parse_command(self.command)]
+            except ValueError as e:
+                self.report({'ERROR'}, str(e))
                 return {'CANCELLED'}
         else:
             new = next(p[3] for p in STATE_PRESETS if p[0] == self.preset)
@@ -1379,22 +1427,34 @@ class N64_OT_state_add(bpy.types.Operator):
 class N64_OT_state_edit(bpy.types.Operator):
     bl_idname = 'n64.state_edit'
     bl_label = 'Edit Command'
-    bl_description = 'Edit this command\'s two hex words'
+    bl_description = 'Edit this command (render mode / combiner: its fields; others: a GBI macro or two hex words)'
     bl_options = {'UNDO'}
     index: bpy.props.IntProperty()
-    w0: bpy.props.StringProperty(name='Word 0')
-    w1: bpy.props.StringProperty(name='Word 1')
+    command: bpy.props.StringProperty(name='Command')
+    fields: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     def invoke(self, context, event):
-        cmds = parse_state(context.material)
-        self.w0, self.w1 = f'{cmds[self.index][0]:08X}', f'{cmds[self.index][1]:08X}'
-        return context.window_manager.invoke_props_dialog(self)
+        w0, w1 = parse_state(context.material)[self.index]
+        self.command = command_text(w0, w1)
+        self.fields = 'rm' if w0 == 0xE200001C else 'cc' if w0 >> 24 == 0xFC else ''
+        return context.window_manager.invoke_props_dialog(self, width=700 if not self.fields else 500)
+
+    def draw(self, context):
+        if self.fields == 'rm':
+            draw_rm_fields(self.layout, context.material)
+        elif self.fields == 'cc':
+            draw_cc_fields(self.layout, context.material)
+        else:
+            self.layout.prop(self, 'command')
 
     def execute(self, context):
+        if self.fields:                       # the fields already wrote their changes
+            return {'FINISHED'}
         cmds = parse_state(context.material)
         try:
-            cmds[self.index] = (int(self.w0, 16), int(self.w1, 16))
-        except (ValueError, IndexError):
+            cmds[self.index] = GT.parse_command(self.command)
+        except (ValueError, IndexError) as e:
+            self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
         write_state(context.material, cmds)
         return {'FINISHED'}
@@ -1641,7 +1701,12 @@ def _rm_get(self):
 
 
 def _rm_set(self, value):
-    cmds = [(a, b) for a, b in parse_state(self) if a != 0xE200001C] + [(0xE200001C, value & 0xFFFFFFFF)]
+    cmds, cmd = parse_state(self), (0xE200001C, value & 0xFFFFFFFF)
+    i = next((k for k, (a, _) in enumerate(cmds) if a == 0xE200001C), None)
+    if i is None:
+        cmds.append(cmd)
+    else:
+        cmds[i] = cmd
     write_state(self, cmds)
 
 
@@ -1673,31 +1738,39 @@ ADV_PROPS['n64ui_show_rm'] = bpy.props.BoolProperty(name='Render Mode Settings',
                                                      description='The blender formula and flags of the render mode')
 
 
-def draw_advanced(lay, m):
+def draw_cc_fields(lay, m):
+    for cyc, title in ((1, 'Cycle 1'), (2, 'Cycle 2 (its input "Combined" = cycle 1)')):
+        lay.label(text=f'{title}: (A - B) x C + D')
+        for kind in ('c', 'a'):
+            row = lay.row(align=True)
+            row.label(text='Color' if kind == 'c' else 'Alpha')
+            for f in 'abcd':
+                row.prop(m, f'n64cc_{kind}{cyc}{f}', text='')
+
+
+def draw_rm_fields(lay, m):
+    """The render mode: a checkbox per flag bit, a dropdown per multi-value field."""
+    col = lay.column(align=True)
+    for n, _, lab, _ in RM_FLAGS:
+        col.prop(m, f'n64rm_{n}', text=lab)
+    lay.prop(m, 'n64rm_zmode', text='Z Mode')
+    lay.prop(m, 'n64rm_cvgdst', text='Coverage')
+    for cyc in (1, 2):
+        lay.label(text=f'Cycle {cyc} blend: (P x A + M x B) / (A + B)')
+        row = lay.row(align=True)
+        for f in 'pamb':
+            row.prop(m, f'n64rm_rm{cyc}{f}', text='')
+    lay.label(text="Cycle 1 is the game's fog; cycle 2 is the material's blend." if two_cycle(m) else
+              'Drawn in 1-cycle mode: cycle 1 is the one that runs.', icon='INFO')
+
+
+def draw_advanced(lay, m, prop, title, fields):
+    """A foldout (under its preset dropdown) with every field of a command."""
     box = lay.box()
-    box.prop(m, 'n64ui_show_cc', icon='TRIA_DOWN' if m.n64ui_show_cc else 'TRIA_RIGHT', emboss=False)
-    if m.n64ui_show_cc:
-        for cyc, title in ((1, 'Cycle 1'), (2, 'Cycle 2 (its input "Combined" = cycle 1)')):
-            box.label(text=f'{title}: (A - B) x C + D')
-            for kind in ('c', 'a'):
-                row = box.row(align=True)
-                row.label(text='Color' if kind == 'c' else 'Alpha')
-                for f in 'abcd':
-                    row.prop(m, f'n64cc_{kind}{cyc}{f}', text='')
-    box = lay.box()
-    box.prop(m, 'n64ui_show_rm', icon='TRIA_DOWN' if m.n64ui_show_rm else 'TRIA_RIGHT', emboss=False)
-    if m.n64ui_show_rm:
-        for cyc in (1, 2):
-            box.label(text=f'Cycle {cyc} blend: (P x A + M x B) / (A + B)')
-            row = box.row(align=True)
-            for f in 'pamb':
-                row.prop(m, f'n64rm_rm{cyc}{f}', text='')
-        col = box.column(align=True)
-        for n, _, lab, _ in RM_FLAGS:
-            col.prop(m, f'n64rm_{n}', text=lab)
-        box.prop(m, 'n64rm_zmode', text='Z Mode')
-        box.prop(m, 'n64rm_cvgdst', text='Coverage')
-        box.label(text="Cycle 1 is the game's fog; cycle 2 is the material's blend.", icon='INFO')
+    shown = getattr(m, prop)
+    box.prop(m, prop, text=title, icon='TRIA_DOWN' if shown else 'TRIA_RIGHT', emboss=False)
+    if shown:
+        fields(box, m)
 
 
 WRAP_DESC = {'clamp': 'Past the edge, the edge pixels repeat (the texture is shown once)',
@@ -1747,6 +1820,13 @@ PROPS = {
         get=_lit_get, set=_lit_set, name='Lit',
         description='On: shaded by the light and shadow colors. Off: shaded by the vertex colors (Color '
                     'Attribute) instead, like glows and effects'),
+    'n64ui_texgen': bpy.props.EnumProperty(
+        items=[('off', 'Off', 'The vertices\' UVs'),
+               ('on', 'Reflection', 'UVs made from the normals as seen by the camera (metal, chrome): the UV '
+                'map is ignored, scrolling still applies'),
+               ('linear', 'Reflection (linear)', 'The same, with linear spacing of the angle')],
+        get=_texgen_get, set=_texgen_set, name='Texture Gen',
+        description='G_TEXTURE_GEN: needs Lit (it reads the normals)'),
     'n64ui_own_light': own_flag('n64_light_color', 'FFFFFF', name='Own Light Color',
                                 description='Give this material its own light color instead of the model\'s '
                                             '(Scene > N64 Model)'),
@@ -1788,9 +1868,9 @@ class N64_PT_material(bpy.types.Panel):
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
     bl_context = 'material'
-    # first in the Material tab: header-less panels (like Blender's material slots) always
-    # come before the others; among them, the lowest order first
-    bl_order = -100
+    # right under Blender's material slots: header-less panels always come before the
+    # others; among them, the lowest order first (the slots' is 0)
+    bl_order = 1
     bl_options = {'HIDE_HEADER'}
 
     @classmethod
@@ -1802,12 +1882,6 @@ class N64_PT_material(bpy.types.Panel):
     def draw(self, context):
         lay = self.layout
         lay.label(text='N64 Model', icon='MATERIAL')
-        ob = context.object
-        if ob is not None and ob.type == 'MESH':             # which material (the object's slots)
-            row = lay.row()
-            row.template_list('MATERIAL_UL_matslots', 'n64', ob, 'material_slots', ob, 'active_material_index',
-                              rows=2)
-            lay.template_ID(ob, 'active_material', new='material.new')
         m = context.material
         if m is None:
             return
@@ -1839,7 +1913,9 @@ class N64_PT_material(bpy.types.Panel):
         else:
             col.label(text='No texture: the Base Color is the color', icon='INFO')
         col.prop(m, 'n64ui_render_mode', text='Render Mode')
+        draw_advanced(col, m, 'n64ui_show_rm', 'Render Mode Settings', draw_rm_fields)
         col.prop(m, 'n64ui_combiner', text='Combiner')
+        draw_advanced(col, m, 'n64ui_show_cc', 'Combiner Inputs', draw_cc_fields)
         for msg in ares_warnings(m):                 # hardware-accurate (ares) differences
             box = col.box()
             for i, line in enumerate(textwrap.wrap(msg, 48)):   # panels don't wrap labels
@@ -1851,9 +1927,10 @@ class N64_PT_material(bpy.types.Panel):
             col.prop(m, 'n64ui_prim', text='Prim Color')
         if any(a >> 24 == 0xFB for a, _ in parse_state(m)) or m.n64ui_combiner == 'CC_GRADIENT':
             col.prop(m, 'n64ui_env', text='Env Color')
-        draw_advanced(col, m)
         col.prop(m, 'n64ui_cull', text='Culling')
         col.prop(m, 'n64ui_lit', text='Lit')
+        if textured:
+            col.prop(m, 'n64ui_texgen', text='Texture Gen')
         row = col.row(heading='Own Light')
         row.prop(m, 'n64ui_own_light', text='')
         sub = row.row()
@@ -1873,9 +1950,7 @@ class N64_PT_material(bpy.types.Panel):
             box.label(text='None (the model\'s defaults)')
         for i, (a, b) in enumerate(cmds):
             row = box.row(align=True)
-            sub = row.column()
-            sub.label(text=describe(a, b))
-            sub.label(text=f'    {a:08X} {b:08X}')
+            row.label(text=describe(a, b))
             if a >> 24 in (0xFA, 0xFB, 0xF9):
                 row.prop(m, {0xFA: 'n64ui_prim', 0xFB: 'n64ui_env', 0xF9: 'n64ui_blend'}[a >> 24], text='')
             op = row.operator('n64.state_edit', text='', icon='GREASEPENCIL')

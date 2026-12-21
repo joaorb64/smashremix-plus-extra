@@ -29,6 +29,7 @@ import struct
 import numpy as np
 from PIL import Image
 
+import gbi_text as GT
 import model_files as MF
 import matanim as MA
 
@@ -38,6 +39,7 @@ WRAP_BITS = {'repeat': 0, 'mirror': 1, 'clamp': 2}
 CULL = {'none': 0, 'back': 0x400, 'front': 0x200, 'both': 0x600}
 FILTER = {'point': 0x0000, 'bilinear': 0x2000, 'average': 0x3000}     # G_SETOTHERMODE_H texture filter
 FILTER_CMD = 0xE3001201
+TEXGEN = {'off': 0, 'on': MF.G_TEXTURE_GEN, 'linear': MF.G_TEXTURE_GEN | MF.G_TEXTURE_GEN_LINEAR}
 BPP = (4, 8, 16, 32)
 TOL = 8                       # color difference still counted as "the same" (5-bit rounding)
 XLU_ON = [(0xE200001C, 0xC4113878), (0xFC121805, 0xFF17FFFF)]
@@ -542,8 +544,12 @@ class Material:
         name = self.name
         st = props.get('n64_state')
         if isinstance(st, str):
-            st = [s.split() for s in st.replace(',', ' ').split(';') if s.strip()]
-        self.state = [(int(a, 16), int(b, 16)) for a, b in (st if st is not None else e.get('state') or [])]
+            try:
+                self.state = GT.from_text(st, strict=True)
+            except ValueError as err:
+                raise SystemExit(f'{name}: n64_state: {err}') from None
+        else:
+            self.state = [(int(a, 16), int(b, 16)) for a, b in (st if st is not None else e.get('state') or [])]
         # geometry mode per material: culling + lighting (original's; n64_cull / n64_lighting change
         # them; new materials: back culling, lit = the game's defaults)
         cull = props.get('n64_cull')
@@ -559,6 +565,12 @@ class Material:
             geom = (geom & ~0x600) | CULL[cull]
         if lighting is not None:
             geom = (geom & ~MF.G_LIGHTING) | (MF.G_LIGHTING if lighting == 'on' else 0)
+        texgen = props.get('n64_texgen')
+        if texgen is not None:
+            if texgen not in TEXGEN:
+                raise SystemExit(f'{name}: n64_texgen {texgen!r} (use {", ".join(TEXGEN)})')
+            geom = (geom & ~(MF.G_TEXTURE_GEN | MF.G_TEXTURE_GEN_LINEAR)) | TEXGEN[texgen]
+        self.texgen = bool(geom & MF.G_TEXTURE_GEN)
         self.state = [s for s in self.state if s[0] >> 24 != 0xD9] + [(MF.GEOM_CMD, geom)]
         self.cull = next(k for k, v in CULL.items() if v == geom & 0x600)
         self.lit = bool(geom & MF.G_LIGHTING)
@@ -900,7 +912,10 @@ class Material:
         out.append(g(0xF5000000 | (fmt << 21) | (load_siz << 19), 0x07000000 | tile))       # load tile 7
         out.append(g(0xF5000000 | (fmt << 21) | (siz << 19) | (line << 9), tile))         # render tile 0
         out.append(g(0xE6000000))
-        out.append(g(0xD7000002, 0xFFFFFFFF))
+        scale = 0xFFFFFFFF
+        if self.texgen:          # the mapping's size: the original's, or the whole texture once
+            scale = next((b for a, b in self.state if a >> 24 == 0xD7), min(w * 64, 0xFFFF) << 16 | min(h * 64, 0xFFFF))
+        out.append(g(0xD7000002, scale))
         out.append(g(0xF2000000, ((self.tile_w - 1) << 2) << 12 | ((self.tile_h - 1) << 2)))
         def tlut():
             if self.palette_source != 'list':
@@ -935,7 +950,8 @@ class Material:
     def state_commands(self):
         """The render state this material draws with: [(w0, w1)] (blend mode, combiner, colors,
         geometry mode, lights). The DL writer emits only what differs from what's already set."""
-        st = [(a, b) for a, b in self.state if a != 0xE3001001]       # (the TLUT mode is the block's)
+        # (the TLUT mode and the texture scale are the block's)
+        st = [(a, b) for a, b in self.state if a != 0xE3001001 and a >> 24 != 0xD7]
         if self.cutout:
             st += ALPHA_COMPARE_ON
         if not any(a >> 24 == 0xFA for a, _ in st):
