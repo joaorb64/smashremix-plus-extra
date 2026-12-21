@@ -322,6 +322,10 @@ class CharacterAppender:
                 lambda: title_logo.build(raw, png)))
         injector.modify(title_logo.FILE_ID, path, title_logo.FILE_TBL_OFFSET, 0x3FFFC,
                         compression_level=2)
+        lineinfile.add_line_to_file(
+            filepath="src/Boot.asm",
+            line=f"    dw 0x{title_logo.boot_y(png):08X} // title logo y",
+            regexp=r"dw 0x[0-9A-Fa-f]{8} // (original 0x00000058 - y|title logo y)")
         print("Title screen logo: Smash Remix +Extra")
 
     def _blank_remix_clear_images(self, injector):

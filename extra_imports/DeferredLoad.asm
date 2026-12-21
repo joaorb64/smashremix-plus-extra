@@ -1,7 +1,8 @@
 // DeferredLoad.asm
 // Stage select: loads the preview model of the stage under the cursor in a low priority thread, so scrolling
-// over the stages doesn't wait for the stage file (and its decompression) to load. The old preview stays on
-// screen until the new one is ready.
+// over the stages doesn't wait for the stage file (and its decompression) to load. While it loads, the old
+// preview (wallpaper image and model) is hidden so it isn't mistaken for the stage under the cursor. The tiles
+// drawn behind the wallpaper stay.
 //
 // mnMapsMakePreview (0x801333B4) loads the stage's file (mnMapsLoadMapFile) and then builds the wallpaper and
 // the model. We take it over: the load is sent to the loader thread, and once it's done a hook at the start of
@@ -43,6 +44,8 @@ scope DeferredLoad {
     constant PREVIEW_COBJ(0x80134C14)
     constant WALLPAPER_0(0x80134BE4)
     constant WALLPAPER_1(0x80134BE8)
+    constant LAYERS_0(0x80134BF0)           // GObj*[4], the model's layers
+    constant LAYERS_1(0x80134C00)           // GObj*[4]
     constant MODEL_HEAP_0(0x80134E24)
     constant MODEL_HEAP_1(0x80134E28)
 
@@ -278,6 +281,43 @@ scope DeferredLoad {
 
 
     // @ Description
+    // Hides the preview on screen (wallpaper image and model). It's destroyed as usual once the new one is made.
+    scope hide_preview_: {
+        li      t0, HEAP_ID
+        lw      t0, 0x0000(t0)              // the heap mnMapsDestroyPreview is called with next
+        li      t1, LAYERS_0
+        li      t4, WALLPAPER_0
+        beqz    t0, _picked
+        nop
+        li      t1, LAYERS_1
+        li      t4, WALLPAPER_1
+        _picked:
+        addiu   t2, t1, 0x0010              // end of the array
+        lli     t3, 0x0001                  // GOBJ_FLAG_HIDDEN
+        lw      t0, 0x0000(t4)
+        beqz    t0, _loop                   // no wallpaper
+        nop
+        lw      t0, 0x0074(t0)              // gobj->obj: the first SObj (tiles), the image is the last one
+        _find_image:
+        lw      t4, 0x0008(t0)              // sobj->next
+        bnezl   t4, _find_image
+        or      t0, t4, r0
+        lhu     t4, 0x0024(t0)              // sobj->sprite.attr
+        ori     t4, t4, 0x0004              // SP_HIDDEN
+        sh      t4, 0x0024(t0)
+        _loop:
+        lw      t0, 0x0000(t1)
+        beqz    t0, _next                   // no layer
+        addiu   t1, t1, 0x0004
+        sw      t3, 0x007C(t0)              // gobj->flags
+        _next:
+        bne     t1, t2, _loop
+        nop
+        jr      ra
+        nop
+    }
+
+    // @ Description
     // mnMapsMakePreview
     scope make_preview_: {
         OS.patch_start(0x0014EF24, 0x801333B4)
@@ -305,6 +345,8 @@ scope DeferredLoad {
         beq     v0, at, _random
         nop
         sw      v0, 0x001C(sp)
+        jal     hide_preview_
+        nop
         jal     create_thread_
         nop
         li      t0, gen
