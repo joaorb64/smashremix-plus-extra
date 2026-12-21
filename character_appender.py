@@ -248,7 +248,7 @@ class CharacterAppender:
             # fighter animations load mid-match: their codec is chosen separately
             parts = os.path.normpath(import_file.path).split(os.sep)
             if "animations" in parts:
-                injector.entries[-1].codec = options.ANIM_CODEC["extra"]
+                injector.entries[-1].codec = options.ANIM_CODEC
                 injector.entries[-1].klass = "animations"
             elif import_file.name.endswith(("_VICTORY_IMAGE_TOP", "_VICTORY_IMAGE_BOTTOM")):
                 injector.entries[-1].codec = options.CLASS_CODEC["images"]
@@ -263,7 +263,7 @@ class CharacterAppender:
                 self._extra_stage_files = getattr(self, "_extra_stage_files", 0) + 1
 
         if options.LZ4_MIN_BYTES:
-            self._tag_vanilla_animations(injector)
+            self._tag_animations(injector)
             self._tag_character_files(injector)
             self._tag_stage_files(injector)
             self._tag_character_externs(injector)
@@ -373,10 +373,9 @@ class CharacterAppender:
             injector.modify(file_id, empty_path, 0x3FFFC, 0x3FFFC)
         print(f"--no_opening_movie: emptied {len(options.OPENING_MOVIE_FILE_IDS)} opening movie files")
 
-    def _tag_vanilla_animations(self, injector):
-        """The base ROM's fighter animation files (every fighter's motion table) get their
-        own codec: vanilla fighters (ids 0-11) and Remix's (12-26) separately. A file the
-        vanilla fighters use counts as vanilla."""
+    def _tag_animations(self, injector):
+        """The base ROM's fighter animation files (every vanilla and Remix fighter's motion
+        table) get the animations codec."""
         scripts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "ssb64_model")
         original = os.path.join(smashremix_path, "roms/original.z64")
         if not os.path.exists(original):
@@ -385,22 +384,20 @@ class CharacterAppender:
         try:
             import motions
             van = motions.Vanilla(original)
-            groups = {"vanilla": set(), "remix": set()}
+            ids = set()
             for cid in range(27):
                 if not 0 < van.struct(cid) < len(van.rom):
                     continue
-                groups["vanilla" if cid < 12 else "remix"].update(f for f, _c, _fl in van.params(cid))
+                ids.update(f for f, _c, _fl in van.params(cid))
         finally:
             sys.path.remove(scripts)
-        groups["remix"] -= groups["vanilla"]
-        for name, ids in groups.items():
-            n = 0
-            for file_id in ids:
-                if 0 < file_id < len(injector.entries):
-                    injector.entries[file_id].codec = options.ANIM_CODEC[name]
-                    injector.entries[file_id].klass = "animations"
-                    n += 1
-            print(f"compression: {n} {name} fighter animation files -> {options.ANIM_CODEC[name]}")
+        n = 0
+        for file_id in ids:
+            if 0 < file_id < len(injector.entries):
+                injector.entries[file_id].codec = options.ANIM_CODEC
+                injector.entries[file_id].klass = "animations"
+                n += 1
+        print(f"compression: {n} vanilla / Remix fighter animation files -> {options.ANIM_CODEC}")
 
     def _tag_character_files(self, injector):
         """The base ROM's fighter main / model files (loaded when a character is picked or a
@@ -2320,9 +2317,7 @@ if __name__ == "__main__":
     )
     codec_help = ("none (VPK0 stays, raw stays raw) | vpk0 (raw files only) | lz4 (fast decode, ~35%% smaller) | shrinkler (~15%% smaller than aplib, very slow decode, 2 KB stack) | aplib (~25 cycles/byte like VPK0, ~48%% smaller; "
                   "compiles tools/apultra with the system C compiler on first use)")
-    for name, what in (("vanilla_animations", "the original game's fighter animations"),
-                       ("remix_animations", "Smash Remix's added fighters' animations"),
-                       ("extra_animations", "this repo's extra characters' animations"),
+    for name, what in (("animations", "fighter animations (vanilla, Remix, extra; they load mid-match)"),
                        ("image_files", "the 1P clear / victory images (Shrinkler fits: slowest to decode, smallest)"),
                        ("character_files", "every character's main / model files (vanilla, Remix, extra; loaded on the character select: use a fast codec)"),
                        ("stage_header_files", "every stage's header file (vanilla, Remix, extra): the stage select reloads it on each hover, use a fast codec"),
@@ -2358,12 +2353,12 @@ if __name__ == "__main__":
               + ", ".join(f"{k}={v}" for k, v in config.items() if v))
     args = parser.parse_args()
     if args.lz4 or args.aplib:
-        for group in ("vanilla_animations", "remix_animations", "extra_animations", "other_files",
+        for group in ("animations", "other_files",
                       "image_files", "character_files", "stage_header_files", "stage_files", "large_files"):
             setattr(args, group, "aplib" if args.aplib else "lz4")
     options.set_flags(args.no_clear_images, args.no_dk_rap, args.no_opening_movie,
                       args.half_clear_images, not args.rgba16_clear_images,
-                      args.vanilla_animations, args.remix_animations, args.extra_animations,
+                      args.animations,
                       args.other_files, args.image_files, args.character_files, args.stage_files, args.stage_header_files,
                       args.large_files, args.large_file_bytes)
     main(args)

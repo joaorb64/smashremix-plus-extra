@@ -354,17 +354,16 @@ def gc(d, roots, drop=(), head=None):
                     f"kept fixup 0x{nd.field:X} -> 0x{nd.target:X} lands in "
                     f"drop 0x{ds:X}..0x{de:X}")
 
+    # Each region keeps its offset modulo 8: display lists and vertices are fetched
+    # by RSP DMA, which needs 8-byte alignment (a list 4 bytes off hangs the RSP).
     remap = {}
-    cur = 0
-    for s, e in merged:
-        for o in range(s, e):
-            remap[o] = cur + (o - s)
-        cur += e - s
-    new_len = cur
-
     out = bytearray()
     for s, e in merged:
+        out += bytes((s - len(out)) % 8)
+        for o in range(s, e):
+            remap[o] = len(out) + (o - s)
         out += d[s:e]
+    new_len = len(out)
 
     kept_nodes = sorted((remap[nd.field], remap[nd.target])
                         for nd in nodes if nd.field in remap)

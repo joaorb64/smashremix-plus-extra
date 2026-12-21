@@ -10,18 +10,14 @@
 #             only for files loaded once on a screen change from a big thread (image_files).
 #             Uses the prebuilt tools/shrinkler. Falls back to aplib when not smaller / not in place.
 #
-# A file gets the codec of its class: fighter animations (3 groups, they load mid-match),
+# A file gets the codec of its class: animations (fighter animations, they load mid-match),
 # image_files, character_files, stage_files, large_files (stored size >= large_file_bytes),
 # else other_files. Files under 1 KB, or that do not get smaller, stay as they are.
 # aplib / lz4 also re-convert the game's VPK0 files of that class (when it saves 512 B or more
 # for aplib; lz4 makes them bigger).
 compression:
-  # fighters of the original game (loaded mid-match: fast decode)
-  vanilla_animations: lz4
-  # fighters added by Smash Remix
-  remix_animations: lz4
-  # this repo's extra characters
-  extra_animations: lz4
+  # fighter animations: vanilla, Remix and extra (loaded mid-match: fast decode)
+  animations: aplib
   # 1P clear / victory images (Remix's and the extra characters')
   image_files: shrinkler
   # every character's main / model files: vanilla, Remix and extra (the character select loads them on hover: aPLib is the balance of size and speed)
@@ -32,7 +28,7 @@ compression:
   # every other stage file (stage data, backgrounds), loaded behind the loading screen
   stage_files: shrinkler
   # any other file of 128 KB or more stored (stage backgrounds, ...)
-  large_files: shrinkler
+  large_files: aplib
   large_file_bytes: 131072
   # everything else that is stored raw (models, textures, ...). The game's own VPK0 files of
   # these classes stay VPK0. Do not use vpk0 here: files loaded from small threads (fighter

@@ -37,7 +37,7 @@ OPENING_MOVIE_FILE_IDS = list(range(53, 75)) + [90]
 # Fighter animations load mid-match whenever a fighter changes action, so their decode time
 # can cost a frame; the other files load on screen/stage changes.
 CODECS = ("none", "vpk0", "lz4", "aplib", "shrinkler")
-ANIM_CODEC = {"vanilla": "none", "remix": "none", "extra": "none"}
+ANIM_CODEC = "none"
 OTHER_CODEC = "none"
 # Classes of the other files, most specific first (a file with an animation codec keeps it):
 #   images      1P clear / victory images (loaded once, any decode time is fine)
@@ -59,7 +59,7 @@ APLIB = False              # some group uses aPLib
 
 def set_flags(strip_clear_images=False, no_dk_rap=False,
               no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
-              vanilla_animations="none", remix_animations="none", extra_animations="none",
+              animations="none",
               other_files="none", image_files="none", character_files="none", stage_files="none", stage_header_files="none",
               large_files="none", large_file_bytes=131072) -> None:
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
@@ -69,12 +69,12 @@ def set_flags(strip_clear_images=False, no_dk_rap=False,
     STRIP_CLEAR_IMAGES = bool(strip_clear_images)
     NO_DK_RAP = bool(no_dk_rap)
     NO_OPENING_MOVIE = bool(no_opening_movie)
-    ANIM_CODEC = {"vanilla": vanilla_animations, "remix": remix_animations, "extra": extra_animations}
+    ANIM_CODEC = animations
     OTHER_CODEC = other_files
     CLASS_CODEC = {"images": image_files, "characters": character_files, "stage_headers": stage_header_files,
                    "stages": stage_files,
                    "large": large_files}
     LARGE_FILE_BYTES = int(large_file_bytes)
-    used = set(ANIM_CODEC.values()) | {OTHER_CODEC} | set(CLASS_CODEC.values())
+    used = {ANIM_CODEC} | {OTHER_CODEC} | set(CLASS_CODEC.values())
     LZ4_MIN_BYTES = 1024 if used - {"none"} else 0
     APLIB = "aplib" in used

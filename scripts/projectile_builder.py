@@ -485,6 +485,19 @@ def resize_frame_count(data, table_offset, new_n_frames, hitbox_targets):
         struct.pack_into(">f", data, pos + 4, frame_value)
         pos += 8
 
+    # The vertices and display list come after this point and must stay 8-byte
+    # aligned: the RSP fetches both by DMA, which ignores the low 3 address bits
+    # (a misaligned display list runs shifted by 4 bytes and hangs the RSP; HLE
+    # emulators don't show it). The resize moved them by 12 bytes per frame added
+    # or removed, so pad after the script's Jump command (+ its pointer).
+    if (array_delta + script_delta) % 8:
+        pad_at = anim_off + new_script_steps * 8 + 8
+        extras = list(hitbox_targets.values()) + [anim_off, sprite_data_start] + field_addrs
+        data, table_offset, extras = resize_region(data, table_offset, pad_at, 4, extras)
+        hitbox_targets = dict(zip(hitbox_targets.keys(), extras[:n_hb]))
+        anim_off, sprite_data_start = extras[n_hb:n_hb + 2]
+        field_addrs = extras[n_hb + 2:]
+
     print(f"Resized: sprite array {old_n_frames}->{new_n_frames} frames, "
           f"animation script {old_script_steps}->{new_script_steps} steps")
     return data, table_offset, field_addrs, frame_size, sprite_data_start, hitbox_targets
@@ -637,6 +650,7 @@ def build_gfx(spec):
                 struct.pack_into(">H", data, fa + 2, 0)
             data = strip_unused_tail(data, table_offset, sprite_data_start)
             frame_size = w * h // 2  # resized frames are always tightly packed, never padded
+            data += bytearray(-len(data) % 8)  # texture images: 8-byte aligned
             new_sprite_start = len(data)
             data += bytearray(frame_size * n_frames)
             for i, fa in enumerate(field_addrs):
@@ -775,6 +789,13 @@ def build_gfx(spec):
     # Always on: strip_unused_tail refuses to cut anything a live pointer still
     # reaches, so this is safe by construction -- no reason to make it optional.
     data = strip_unused_tail(data, table_offset, base_off + len(packed))
+
+    vtx_off, _ = find_vtx_block(bytes(data), table_offset)
+    dl_off = data.find(bytes.fromhex("e700000000000000e3001001"))
+    for what, off in (("vertices", vtx_off), ("display list", dl_off), ("frames", old_targets[0])):
+        if off is not None and off >= 0 and off % 8:
+            sys.exit(f"ERROR: {what} at 0x{off:X} not 8-byte aligned (hangs real hardware). "
+                     f"Delete {spec['output_gfx']} and {spec.get('output_hitbox')} and rebuild.")
 
     out_path = spec["output_gfx"]
     with open(out_path, "wb") as f:
