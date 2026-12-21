@@ -1,4 +1,8 @@
 // DeferredLoad.asm
+// VS character select: a character that isn't loaded yet is fetched and decompressed into a buffer by the loader
+// thread while the old preview is hidden. Then the preview fighter is made as usual, and the game's own load copies
+// those files from the buffer instead of decompressing them (see "VS character select" below).
+//
 // Stage select: loads the preview model of the stage under the cursor in a low priority thread, so scrolling
 // over the stages doesn't wait for the stage file (and its decompression) to load. While it loads, the old
 // preview (wallpaper image and model) is hidden so it isn't mistaken for the stage under the cursor. The tiles
@@ -98,6 +102,21 @@ scope DeferredLoad {
     li      a1, msg_out
     jal     OS_RECV_MESG                    // wait for a request
     lli     a2, 0x0001                      // OS_MESG_BLOCK
+    li      t0, css_state
+    lw      t0, 0x0000(t0)
+    lli     t1, 0x0001
+    bne     t0, t1, _stage
+    nop
+    jal     css_job_
+    nop
+    li      t0, css_state
+    lli     t1, 0x0002
+    sw      t1, 0x0000(t0)                  // done
+    li      t0, busy
+    sw      r0, 0x0000(t0)
+    b       _loop
+    nop
+    _stage:
     li      t0, ld_gkind
     lw      a0, 0x0000(t0)
     li      t0, ld_heap
@@ -127,6 +146,14 @@ scope DeferredLoad {
         sw      ra, 0x0024(sp)
         li      a0, req_queue
         li      a1, req_msgs
+        jal     OS_CREATE_MESG_QUEUE
+        lli     a2, 0x0001
+        li      a0, dma_queue
+        li      a1, dma_msgs
+        jal     OS_CREATE_MESG_QUEUE
+        lli     a2, 0x0001
+        li      a0, slice_queue
+        li      a1, slice_msgs
         jal     OS_CREATE_MESG_QUEUE
         lli     a2, 0x0001
         li      a0, thread
@@ -445,10 +472,26 @@ scope DeferredLoad {
         // (the patch replaced addiu t6, r0, 1 ; lui at, 0x8004)
         addiu   sp, sp, -0x0018
         sw      ra, 0x0014(sp)
+        li      t0, css_cancel
+        lli     t1, 0x0001
+        sw      t1, 0x0000(t0)              // don't load the rest of a character
         jal     wait_idle_
         nop
         li      t0, ready
         sw      r0, 0x0000(t0)
+        // the buffer is freed with the scene
+        li      t0, css_state
+        sw      r0, 0x0000(t0)
+        li      t0, css_count
+        sw      r0, 0x0000(t0)
+        li      t0, css_buffer
+        sw      r0, 0x0000(t0)
+        li      t0, pend
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)
+        sw      t1, 0x0004(t0)
+        sw      t1, 0x0008(t0)
+        sw      t1, 0x000C(t0)
         lw      ra, 0x0014(sp)
         addiu   sp, sp, 0x0018
 
@@ -456,6 +499,704 @@ scope DeferredLoad {
         addiu   t6, r0, 0x0001              // original line 1
         lui     at, 0x8004                  // original line 2
         j       0x80005C7C
+        nop
+    }
+
+    // ------------------------------------------------------------------------------------------------------------
+    // VS character select
+    //
+    // The loader thread only reads and decompresses: it uses its own DMA message queue, never allocates and never
+    // writes the game's file loading state. mnPlayersVSMakeFighter, mnPlayersVSFuncRun and the rest stay on the
+    // game's thread.
+    // - mnPlayersVSMakeFighter, called for a character that isn't loaded: the port is marked pending instead.
+    // - Each frame: once the character's files are in the buffer, make the fighter.
+    // - While a port is pending, its old (hidden) fighter isn't updated or given the new character's costume.
+    // - The game thread can be busy for the whole frame on this screen, so while a load runs it also sleeps for
+    //   LOAD_SLICE each frame, which is when the loader is sure to run.
+
+    constant SY_DMA_READ_ROM(0x80002CA0)
+    constant SY_DMA_READ_VPK0(0x80003690)
+    constant OS_EPI_START_DMA(0x80034300)
+    constant OS_INVAL_DCACHE(0x80034530)
+    constant ROM_HANDLE(0x80045040)
+    constant SY_TASKMAN_MALLOC(0x80004980)
+    constant LB(0x800D62E0)                 // lbReloc: 0x0 table, 0x8 data, 0x18 loaded count, 0x20 loaded list
+    constant FT_DATA(0x80116E10)
+    constant VS_SLOTS(0x8013BA88)           // sMNPlayersVSSlots, 0xBC each: 0x8 fighter, 0x48 fkind, 0x4C costume
+    constant VS_MAKE_FIGHTER(0x80134A8C)
+    constant VS_UPDATE_FIGHTER(0x80136128)
+    constant VS_UPDATE_FIGHTER_END(0x801361F8)
+    constant STAGE_SIZE(0x00020000)         // files of one character; what doesn't fit loads as usual
+    constant MAX_STAGED(16)
+    constant MAX_IDS(64)
+    constant OS_SET_TIMER(0x80037D10)       // (timer, pad, countdown hi, lo, interval hi, lo, queue, message)
+    constant LOAD_SLICE(234375)             // 5 ms in CPU count cycles
+
+    OS.align(8)
+    slice_timer:; fill 0x20
+    slice_queue:; fill 0x18
+    slice_msgs:; dw 0
+
+    css_state:; dw 0                        // 0 idle, 1 loading, 2 loaded
+    css_fkind:; dw 0                        // the character being loaded
+    css_cancel:; dw 0
+    css_count:; dw 0                        // entries in staged
+    css_used:; dw 0                         // bytes used in the buffer
+    css_buffer:; dw 0
+    css_ids_count:; dw 0
+    pend:; dw -1, -1, -1, -1                // character each port waits for
+    staged:; fill MAX_STAGED * 0x10         // ROM address, RAM address, size
+    css_ids:; fill MAX_IDS * 4
+    dma_queue:; fill 0x18
+    dma_msgs:; dw 0
+    OS.align(16)
+    entry_buffer:; fill 0x20                // two file table entries
+    header_buffer:; fill 0x10
+
+    // @ Description
+    // syDmaReadRom for the decoders (LZ4.asm, APL.asm, Shrinkler.asm): the loader thread can't share the game's
+    // message queue, so it has its own. Small pieces, so the game's reads (audio) don't wait long.
+    // a0 = ROM address, a1 = RAM address, a2 = size
+    scope read_rom_: {
+        li      t0, OS_RUNNING_THREAD
+        lw      t0, 0x0000(t0)
+        li      t1, thread
+        beq     t0, t1, _loader
+        nop
+        j       SY_DMA_READ_ROM
+        nop
+
+        _loader:
+        addiu   sp, sp, -0x0050
+        sw      ra, 0x001C(sp)
+        sw      s0, 0x0040(sp)
+        sw      s1, 0x0044(sp)
+        sw      s2, 0x0048(sp)
+        or      s0, a0, r0                  // s0 = ROM
+        or      s1, a1, r0                  // s1 = RAM
+        or      s2, a2, r0                  // s2 = size left
+        or      a0, a1, r0
+        jal     OS_INVAL_DCACHE
+        or      a1, a2, r0
+        _loop:
+        blez    s2, _end
+        sltiu   t0, s2, 0x1001
+        bnez    t0, _size                   // the rest
+        or      t1, s2, r0
+        lli     t1, 0x1000
+        _size:
+        sw      r0, 0x0020(sp)              // OSIoMesg: type, priority, status
+        li      t0, dma_queue
+        sw      t0, 0x0024(sp)              // return queue
+        sw      s1, 0x0028(sp)              // RAM
+        sw      s0, 0x002C(sp)              // ROM
+        sw      t1, 0x0030(sp)              // size
+        sw      r0, 0x0034(sp)
+        addu    s0, s0, t1
+        addu    s1, s1, t1
+        subu    s2, s2, t1
+        li      a0, ROM_HANDLE
+        lw      a0, 0x0000(a0)
+        addiu   a1, sp, 0x0020
+        jal     OS_EPI_START_DMA
+        or      a2, r0, r0                  // OS_READ
+        li      a0, dma_queue
+        or      a1, r0, r0
+        jal     OS_RECV_MESG
+        lli     a2, 0x0001                  // OS_MESG_BLOCK
+        b       _loop
+        nop
+        _end:
+        lw      s2, 0x0048(sp)
+        lw      s1, 0x0044(sp)
+        lw      s0, 0x0040(sp)
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0050
+    }
+
+    // @ Description
+    // Called by the decompression hook (LZ4.asm): if the file is in the buffer, copy it out.
+    // a0 = ROM address, a1 = destination. Returns v0 = 1 if copied. Uses no stack (animation threads).
+    scope take_staged_: {
+        li      t0, css_count
+        lw      t0, 0x0000(t0)
+        beqz    t0, _none
+        nop
+        li      t1, OS_RUNNING_THREAD
+        lw      t1, 0x0000(t1)
+        li      t2, thread
+        beq     t1, t2, _none
+        nop
+        li      t1, staged
+        _loop:
+        lw      t2, 0x0000(t1)
+        beq     t2, a0, _found
+        addiu   t0, t0, -0x0001
+        bnez    t0, _loop
+        addiu   t1, t1, 0x0010
+        _none:
+        jr      ra
+        or      v0, r0, r0
+        _found:
+        lw      t2, 0x0004(t1)              // source
+        lw      t3, 0x0008(t1)              // size
+        addu    t3, t2, t3                  // end
+        or      t4, a1, r0
+        _copy:
+        lw      t5, 0x0000(t2)
+        lw      t6, 0x0004(t2)
+        lw      t7, 0x0008(t2)
+        lw      t8, 0x000C(t2)
+        addiu   t2, t2, 0x0010
+        sw      t5, 0x0000(t4)
+        sw      t6, 0x0004(t4)
+        sw      t7, 0x0008(t4)
+        sw      t8, 0x000C(t4)
+        sltu    t5, t2, t3
+        bnez    t5, _copy
+        addiu   t4, t4, 0x0010
+        jr      ra
+        lli     v0, 0x0001
+    }
+
+    // @ Description
+    // Loader thread: reads and decompresses the files of character css_fkind into the buffer: its main file and
+    // everything it references that isn't loaded, like lbRelocLoadAndRelocFile does.
+    scope css_job_: {
+        // s0 = next id index, s1 = file's address in the buffer, s2 = extern reloc offset,
+        // s3 = ROM address of the next extern id, s4 = file data ROM address, s5 = file size
+        addiu   sp, sp, -0x0038
+        sw      ra, 0x0034(sp)
+        sw      s0, 0x0010(sp)
+        sw      s1, 0x0014(sp)
+        sw      s2, 0x0018(sp)
+        sw      s3, 0x001C(sp)
+        sw      s4, 0x0020(sp)
+        sw      s5, 0x0024(sp)
+
+        li      t0, css_fkind
+        lw      t0, 0x0000(t0)
+        sll     t0, t0, 0x0002
+        li      t1, FT_DATA
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        lw      t1, 0x0000(t1)              // main file id
+        li      t2, css_ids
+        sw      t1, 0x0000(t2)
+        li      t2, css_ids_count
+        lli     t1, 0x0001
+        sw      t1, 0x0000(t2)
+        or      s0, r0, r0
+
+        _file:
+        li      t0, css_cancel
+        lw      t0, 0x0000(t0)
+        bnez    t0, _end
+        nop
+        li      t0, css_ids_count
+        lw      t0, 0x0000(t0)
+        sltu    t0, s0, t0
+        beqz    t0, _end
+        sll     t0, s0, 0x0002
+        li      t1, css_ids
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)              // t1 = file id
+        addiu   s0, s0, 0x0001
+
+        // skip if already loaded
+        li      t0, LB
+        lw      t2, 0x0018(t0)              // count
+        lw      t3, 0x0020(t0)              // list of (id, address)
+        _loaded_loop:
+        blez    t2, _not_loaded
+        nop
+        lw      t4, 0x0000(t3)
+        beq     t4, t1, _file
+        addiu   t2, t2, -0x0001
+        b       _loaded_loop
+        addiu   t3, t3, 0x0008
+        _not_loaded:
+
+        // its table entry, and the next one
+        sll     t2, t1, 0x0001
+        addu    t2, t2, t1
+        sll     t2, t2, 0x0002              // id * 12
+        lw      a0, 0x0000(t0)
+        addu    a0, a0, t2
+        li      a1, entry_buffer
+        jal     read_rom_
+        lli     a2, 0x0018
+        li      t0, entry_buffer
+        lw      t1, 0x0000(t0)
+        sll     s4, t1, 0x0001
+        srl     s4, s4, 0x0001              // data offset
+        li      t2, LB
+        lw      t2, 0x0008(t2)
+        addu    s4, s4, t2                  // data ROM address
+        lhu     t3, 0x0006(t0)
+        sll     t3, t3, 0x0002
+        addu    s3, s4, t3                  // extern ids follow the data
+        lhu     s2, 0x0008(t0)
+        lhu     s5, 0x000A(t0)
+        sll     s5, s5, 0x0002              // size
+
+        // the character select reads the main file's extern ids from another list
+        lli     t3, 0x0001
+        bne     s0, t3, _size
+        nop
+        li      t3, css_fkind
+        lw      t3, 0x0000(t3)
+        sll     t3, t3, 0x0002
+        li      t4, CharacterSelect.alt_req_table
+        addu    t4, t4, t3
+        lw      t4, 0x0000(t4)
+        bnezl   t4, _size
+        or      s3, t4, r0
+
+        _size:
+        li      t0, css_used
+        lw      t0, 0x0000(t0)
+        addiu   t2, s5, 0x000F
+        srl     t2, t2, 0x0004
+        sll     t2, t2, 0x0004
+        addu    t2, t0, t2                  // used after this file
+        li      t3, STAGE_SIZE
+        sltu    t3, t3, t2
+        bnez    t3, _file                   // doesn't fit
+        nop
+        li      t3, css_buffer
+        lw      s1, 0x0000(t3)
+        addu    s1, s1, t0
+
+        li      t0, entry_buffer
+        lw      t0, 0x0000(t0)
+        bltz    t0, _compressed
+        nop
+        // stored raw: read it only to see what it references (the game reads it again itself)
+        li      t0, 0xFFFF
+        beq     s2, t0, _file
+        or      a0, s4, r0
+        or      a1, s1, r0
+        jal     read_rom_
+        or      a2, s5, r0
+        b       _externs
+        nop
+
+        _compressed:
+        li      t0, css_count
+        lw      t0, 0x0000(t0)
+        sltiu   t0, t0, MAX_STAGED
+        beqz    t0, _file
+        or      a0, s4, r0
+        li      a1, header_buffer
+        jal     read_rom_
+        lli     a2, 0x0010
+        li      t0, header_buffer
+        lw      t0, 0x0000(t0)
+        li      t1, 0x6C7A3420              // "lz4 "
+        beq     t0, t1, _decode
+        nop
+        li      t1, 0x73687220              // "shr "
+        beq     t0, t1, _decode
+        nop
+        li      t1, 0x61706C20              // "apl "
+        beq     t0, t1, _decode
+        nop
+        li      t1, 0x61706C62              // "aplb"
+        bne     t0, t1, _file               // VPK0: its decoder uses globals, leave it to the game
+        nop
+        _decode:
+        or      a0, s4, r0
+        jal     SY_DMA_READ_VPK0
+        or      a1, s1, r0
+
+        li      t0, css_count
+        lw      t1, 0x0000(t0)
+        sll     t2, t1, 0x0004
+        li      t3, staged
+        addu    t3, t3, t2
+        sw      s4, 0x0000(t3)
+        sw      s1, 0x0004(t3)
+        sw      s5, 0x0008(t3)
+        addiu   t1, t1, 0x0001
+        sw      t1, 0x0000(t0)              // count last
+        li      t0, css_used
+        lw      t1, 0x0000(t0)
+        addiu   t2, s5, 0x000F
+        srl     t2, t2, 0x0004
+        sll     t2, t2, 0x0004
+        addu    t1, t1, t2
+        sw      t1, 0x0000(t0)
+
+        // queue the files it references
+        _externs:
+        li      t0, 0xFFFF
+        beq     s2, t0, _file
+        sll     t0, s2, 0x0002
+        addu    t0, s1, t0
+        lhu     s2, 0x0000(t0)              // next in the chain
+        or      a0, s3, r0
+        li      a1, header_buffer
+        jal     read_rom_
+        lli     a2, 0x0002
+        addiu   s3, s3, 0x0002
+        li      t0, header_buffer
+        lhu     t0, 0x0000(t0)              // referenced id
+        li      t1, css_ids
+        li      t2, css_ids_count
+        lw      t3, 0x0000(t2)
+        _search:
+        beqz    t3, _add
+        nop
+        lw      t4, 0x0000(t1)
+        beq     t4, t0, _externs            // already queued
+        addiu   t3, t3, -0x0001
+        b       _search
+        addiu   t1, t1, 0x0004
+        _add:
+        lw      t3, 0x0000(t2)
+        sltiu   t4, t3, MAX_IDS
+        beqz    t4, _externs
+        nop
+        sw      t0, 0x0000(t1)
+        addiu   t3, t3, 0x0001
+        b       _externs
+        sw      t3, 0x0000(t2)
+
+        _end:
+        lw      s5, 0x0024(sp)
+        lw      s4, 0x0020(sp)
+        lw      s3, 0x001C(sp)
+        lw      s2, 0x0018(sp)
+        lw      s1, 0x0014(sp)
+        lw      s0, 0x0010(sp)
+        lw      ra, 0x0034(sp)
+        jr      ra
+        addiu   sp, sp, 0x0038
+    }
+
+    // @ Description
+    // v0 = 1 if character a0's files are loaded (or there's nothing to wait for). Uses t0 only.
+    scope is_loaded_: {
+        sll     t0, a0, 0x0002
+        lui     v0, 0x8011
+        addu    t0, v0, t0
+        lw      t0, 0x6E10(t0)
+        beqz    t0, _yes
+        nop
+        lw      t0, 0x0028(t0)
+        beqz    t0, _yes
+        nop
+        lw      t0, 0x0000(t0)
+        jr      ra
+        sltu    v0, r0, t0
+        _yes:
+        jr      ra
+        lli     v0, 0x0001
+    }
+
+    // @ Description
+    // Start of mnPlayersVSMakeFighter(gobj, port, fkind, costume)
+    scope make_fighter_: {
+        OS.patch_start(0x00132D0C, 0x80134A8C)
+        j       make_fighter_
+        nop
+        OS.patch_end()
+
+        // only defer calls from mnPlayersVSUpdateFighter (the screen's first fighters load right away)
+        li      t0, VS_UPDATE_FIGHTER
+        sltu    t1, ra, t0
+        bnez    t1, _original
+        nop
+        li      t0, VS_UPDATE_FIGHTER_END
+        sltu    t1, ra, t0
+        beqz    t1, _original
+        lli     t0, Character.id.NONE
+        beq     a2, t0, _original
+        nop
+
+        addiu   sp, sp, -0x0020
+        sw      ra, 0x001C(sp)
+        sw      a0, 0x0010(sp)
+        jal     is_loaded_
+        or      a0, a2, r0
+        lw      a0, 0x0010(sp)
+        li      t0, pend
+        sll     t1, a1, 0x0002
+        addu    t0, t0, t1
+        bnez    v0, _now
+        nop
+        bnez    a0, _defer                  // a port without a fighter gets one right away (other code expects it)
+        nop
+        _now:
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)              // not pending
+        lw      a0, 0x0010(sp)
+        lw      ra, 0x001C(sp)
+        b       _original
+        addiu   sp, sp, 0x0020
+
+        _defer:
+        sw      a2, 0x0000(t0)
+        lli     t0, 0x00BC
+        multu   a1, t0
+        mflo    t0
+        li      t1, VS_SLOTS
+        addu    t1, t1, t0
+        sw      a3, 0x004C(t1)              // costume, as the function would
+        lli     t1, 0x0001                  // GOBJ_FLAG_HIDDEN
+        sw      t1, 0x007C(a0)
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0020
+
+        _original:
+        addiu   sp, sp, -0x0068             // original line 1
+        lui     t7, 0x8011                  // original line 2
+        j       0x80134A94
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayersVSFuncRun (every frame)
+    scope css_poll_: {
+        OS.patch_start(0x00138BA0, 0x8013A920)
+        j       css_poll_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0030
+        sw      ra, 0x002C(sp)
+        sw      a0, 0x0028(sp)
+        sw      s0, 0x0024(sp)
+        sw      s1, 0x0020(sp)
+        sw      s2, 0x001C(sp)
+
+        // make the fighters that can be made, forget ports that moved on
+        or      s0, r0, r0                  // port
+        li      s1, VS_SLOTS
+        _port_loop:
+        li      t0, pend
+        sll     t1, s0, 0x0002
+        addu    t0, t0, t1
+        lw      s2, 0x0000(t0)              // s2 = awaited character
+        bltz    s2, _port_next
+        lw      t1, 0x0048(s1)
+        bne     t1, s2, _drop
+        lw      t1, 0x0084(s1)              // pkind
+        lli     t2, 0x0002                  // none
+        beq     t1, t2, _drop
+        nop
+        li      t0, css_state
+        lw      t0, 0x0000(t0)
+        lli     t1, 0x0002
+        bne     t0, t1, _check
+        nop
+        li      t0, css_fkind
+        lw      t0, 0x0000(t0)
+        beq     t0, s2, _make
+        _check:
+        nop
+        jal     is_loaded_
+        or      a0, s2, r0
+        beqz    v0, _port_next
+        nop
+        _make:
+        li      t0, pend
+        sll     t1, s0, 0x0002
+        addu    t0, t0, t1
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)
+        lw      a0, 0x0008(s1)              // old fighter
+        or      a1, s0, r0
+        or      a2, s2, r0
+        jal     VS_MAKE_FIGHTER
+        lw      a3, 0x004C(s1)
+        b       _port_next
+        nop
+        _drop:
+        li      t0, pend
+        sll     t1, s0, 0x0002
+        addu    t0, t0, t1
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)
+        _port_next:
+        addiu   s0, s0, 0x0001
+        sltiu   t0, s0, 0x0004
+        bnez    t0, _port_loop
+        addiu   s1, s1, 0x00BC
+
+        // the loaded files have been used
+        li      t0, css_state
+        lw      t1, 0x0000(t0)
+        lli     t2, 0x0002
+        bne     t1, t2, _start
+        nop
+        sw      r0, 0x0000(t0)
+        li      t0, css_count
+        sw      r0, 0x0000(t0)
+
+        // start the next load, or cancel one nobody waits for
+        _start:
+        li      t0, pend
+        lli     t1, 0x0004
+        addiu   s2, r0, -0x0001             // s2 = first awaited character
+        lli     s0, 0x0000                  // s0 = 1 if the one loading is awaited
+        li      t4, css_fkind
+        lw      t4, 0x0000(t4)
+        _find:
+        lw      t2, 0x0000(t0)
+        bltz    t2, _find_next
+        nop
+        bltzl   s2, _same
+        or      s2, t2, r0
+        _same:
+        beql    t2, t4, _find_next
+        lli     s0, 0x0001
+        _find_next:
+        addiu   t1, t1, -0x0001
+        bnez    t1, _find
+        addiu   t0, t0, 0x0004
+
+        li      t0, css_state
+        lw      t0, 0x0000(t0)
+        beqz    t0, _idle
+        nop
+        li      t0, css_cancel
+        xori    t1, s0, 0x0001
+        b       _end
+        sw      t1, 0x0000(t0)
+
+        _idle:
+        bltz    s2, _end
+        nop
+        li      t0, busy
+        lw      t0, 0x0000(t0)
+        bnez    t0, _end
+        nop
+        li      t0, css_buffer
+        lw      t1, 0x0000(t0)
+        bnez    t1, _send
+        nop
+        li      a0, STAGE_SIZE
+        jal     SY_TASKMAN_MALLOC
+        lli     a1, 0x0010
+        li      t0, css_buffer
+        sw      v0, 0x0000(t0)
+        _send:
+        jal     create_thread_
+        nop
+        li      t0, css_fkind
+        sw      s2, 0x0000(t0)
+        li      t0, css_used
+        sw      r0, 0x0000(t0)
+        li      t0, css_count
+        sw      r0, 0x0000(t0)
+        li      t0, css_cancel
+        sw      r0, 0x0000(t0)
+        lli     t1, 0x0001
+        li      t0, css_state
+        sw      t1, 0x0000(t0)
+        li      t0, busy
+        sw      t1, 0x0000(t0)
+        li      a0, req_queue
+        or      a1, r0, r0
+        jal     OS_SEND_MESG
+        or      a2, r0, r0                  // OS_MESG_NOBLOCK
+
+        _end:
+        // give the loader its time
+        li      t0, css_state
+        lw      t0, 0x0000(t0)
+        lli     t1, 0x0001
+        bne     t0, t1, _restore
+        nop
+        addiu   sp, sp, -0x0020
+        sw      r0, 0x0010(sp)              // interval (none)
+        sw      r0, 0x0014(sp)
+        li      t0, slice_queue
+        sw      t0, 0x0018(sp)
+        sw      r0, 0x001C(sp)              // message
+        li      a0, slice_timer
+        or      a2, r0, r0                  // countdown, high word
+        li      a3, LOAD_SLICE
+        jal     OS_SET_TIMER
+        nop
+        addiu   sp, sp, 0x0020
+        li      a0, slice_queue
+        or      a1, r0, r0
+        jal     OS_RECV_MESG
+        lli     a2, 0x0001                  // OS_MESG_BLOCK
+
+        _restore:
+        lw      s2, 0x001C(sp)
+        lw      s1, 0x0020(sp)
+        lw      s0, 0x0024(sp)
+        lw      a0, 0x0028(sp)
+        lw      ra, 0x002C(sp)
+        addiu   sp, sp, 0x0030
+
+        addiu   sp, sp, -0x0020             // original line 1
+        sw      s0, 0x0018(sp)              // original line 2
+        j       0x8013A928
+        nop
+    }
+
+    // @ Description
+    // mnPlayersVSFighterProcUpdate: a pending port's old fighter is left alone
+    scope fighter_proc_: {
+        OS.patch_start(0x00132BCC, 0x8013494C)
+        j       fighter_proc_
+        nop
+        OS.patch_end()
+
+        lw      t0, 0x0084(a0)              // fighter struct
+        lbu     t0, 0x000D(t0)              // port
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        bltz    t1, _original
+        nop
+        jr      ra
+        nop
+        _original:
+        addiu   sp, sp, -0x0020             // original line 1
+        sw      ra, 0x001C(sp)              // original line 2
+        j       0x80134954
+        nop
+    }
+
+    // @ Description
+    // ftParamInitAllParts(gobj, costume, shade): not for a pending port's old fighter, the costume is meant for the
+    // character being loaded (pending is only ever set on the VS character select)
+    scope init_parts_: {
+        OS.patch_start(0x00064A48, 0x800E9248)
+        j       init_parts_
+        nop
+        OS.patch_end()
+
+        li      t0, pend
+        li      t1, VS_SLOTS
+        lli     t2, 0x0004
+        _loop:
+        lw      t3, 0x0000(t0)
+        bltz    t3, _next
+        nop
+        lw      t3, 0x0008(t1)
+        bne     t3, a0, _next
+        nop
+        jr      ra
+        nop
+        _next:
+        addiu   t2, t2, -0x0001
+        addiu   t0, t0, 0x0004
+        bnez    t2, _loop
+        addiu   t1, t1, 0x00BC
+        addiu   sp, sp, -0x0058             // original line 1
+        sw      ra, 0x004C(sp)              // original line 2
+        j       0x800E9250
         nop
     }
 }

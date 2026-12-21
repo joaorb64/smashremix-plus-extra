@@ -25,7 +25,6 @@ define __LZ4__()
 print "included LZ4.asm\n"
 
 scope LZ4 {
-    constant SY_DMA_READ_ROM(0x80002CA0)    // syDmaReadRom(rom_src, ram_dst, size)
     constant SY_DMA_READ_VPK0_BODY(0x80003698) // third instruction of syDmaReadVpk0
     constant MAGIC(0x6C7A3420)              // "lz4 "
     constant FRAME(0x48)
@@ -47,13 +46,20 @@ scope LZ4 {
     sw      a0, 0x0040(sp)
     sw      a1, 0x003C(sp)
 
+    jal     DeferredLoad.take_staged_           // decompressed ahead of time (character select)?
+    nop
+    bnez    v0, _done
+    nop
+    lw      a0, 0x0040(sp)
+    lw      a1, 0x003C(sp)
+
     addiu   t0, sp, 0x001F
     addiu   t1, r0, -0x0010
     and     t0, t0, t1                          // t0 = 16 byte aligned buffer inside the frame
     sw      t0, 0x0038(sp)
     or      a1, t0, r0
     lli     a2, 0x0010
-    jal     SY_DMA_READ_ROM                     // read the header
+    jal     DeferredLoad.read_rom_                     // read the header
     nop
     lw      t0, 0x0038(sp)
     lw      t1, 0x0000(t0)
@@ -98,48 +104,69 @@ scope LZ4 {
     sw      t6, 0x0030(sp)                      // block start
     or      a1, t5, r0
     or      a2, t4, r0
-    jal     SY_DMA_READ_ROM                     // whole file to the end of the output buffer
+    jal     DeferredLoad.read_rom_                     // whole file to the end of the output buffer
     nop
 
     lw      t0, 0x0030(sp)                      // t0 = input (block)
     lw      t2, 0x003C(sp)                      // t2 = output
     lw      t3, 0x0034(sp)                      // t3 = output end
 
-    _sequence:
-    sltu    t7, t2, t3
-    beqz    t7, _done                           // output complete
-    nop
+    // Copies use 8 / 4 byte unaligned loads and stores but never write past the
+    // end of the literals or the match: in place, the next byte of output room
+    // can still be unread input.
     lbu     t4, 0x0000(t0)                      // token
+    _sequence:
     addiu   t0, t0, 0x0001
     srl     t5, t4, 4                           // t5 = literal length
+    beqz    t5, _after_literals
     andi    t4, t4, 0x000F                      // t4 = match length - 4
-    lli     t7, 0x000F
-    bne     t5, t7, _copy_literals
-    nop
+    sltiu   t7, t5, 0x000F
+    bnez    t7, _literals
+    lli     t7, 0x00FF
     _literal_extra:
     lbu     t8, 0x0000(t0)
     addiu   t0, t0, 0x0001
-    addu    t5, t5, t8
-    lli     t7, 0x00FF
     beq     t8, t7, _literal_extra
-    nop
+    addu    t5, t5, t8
 
-    _copy_literals:
+    _literals:                                  // output is never ahead of input here
+    sltiu   t7, t5, 0x0008
+    bnez    t7, _literal_tail
+    andi    t7, t5, 0x0004
+    _literal_8:
+    ldl     t8, 0x0000(t0)
+    ldr     t8, 0x0007(t0)
+    addiu   t0, t0, 0x0008
+    addiu   t5, t5, -0x0008
+    sdl     t8, 0x0000(t2)
+    sdr     t8, 0x0007(t2)
+    sltiu   t7, t5, 0x0008
+    beqz    t7, _literal_8
+    addiu   t2, t2, 0x0008
+    andi    t7, t5, 0x0004
+    _literal_tail:                              // 0..7 left
+    beqz    t7, _literal_bytes
+    andi    t5, t5, 0x0003
+    lwl     t8, 0x0000(t0)
+    lwr     t8, 0x0003(t0)
+    addiu   t0, t0, 0x0004
+    swl     t8, 0x0000(t2)
+    swr     t8, 0x0003(t2)
+    addiu   t2, t2, 0x0004
+    _literal_bytes:
     beqz    t5, _after_literals
     nop
     _literal_loop:
     lbu     t8, 0x0000(t0)
     addiu   t0, t0, 0x0001
-    sb      t8, 0x0000(t2)
-    addiu   t2, t2, 0x0001
     addiu   t5, t5, -0x0001
+    sb      t8, 0x0000(t2)
     bnez    t5, _literal_loop
-    nop
+    addiu   t2, t2, 0x0001
 
     _after_literals:
     sltu    t7, t2, t3
     beqz    t7, _done                           // last sequence has no match
-    nop
     lbu     t6, 0x0000(t0)                      // offset, little endian
     lbu     t8, 0x0001(t0)
     addiu   t0, t0, 0x0002
@@ -147,26 +174,75 @@ scope LZ4 {
     or      t6, t6, t8                          // t6 = offset
     lli     t7, 0x000F
     bne     t4, t7, _match_length_done
-    nop
+    addiu   t4, t4, 0x0004                      // t4 = match length
+    lli     t7, 0x00FF
     _match_extra:
     lbu     t8, 0x0000(t0)
     addiu   t0, t0, 0x0001
-    addu    t4, t4, t8
-    lli     t7, 0x00FF
     beq     t8, t7, _match_extra
-    nop
+    addu    t4, t4, t8
+
     _match_length_done:
-    addiu   t4, t4, 0x0004                      // t4 = match length
+    sltiu   t7, t6, 0x0008
+    bnez    t7, _match_near
     subu    t6, t2, t6                          // t6 = match source (may overlap the output)
+    sltiu   t7, t4, 0x0008
+    bnez    t7, _match_tail
+    andi    t7, t4, 0x0004
+    _match_8:                                   // offset >= 8
+    ldl     t8, 0x0000(t6)
+    ldr     t8, 0x0007(t6)
+    addiu   t6, t6, 0x0008
+    addiu   t4, t4, -0x0008
+    sdl     t8, 0x0000(t2)
+    sdr     t8, 0x0007(t2)
+    sltiu   t7, t4, 0x0008
+    beqz    t7, _match_8
+    addiu   t2, t2, 0x0008
+    andi    t7, t4, 0x0004
+    _match_tail:                                // 0..7 left, offset >= 4 if a word is copied
+    beqz    t7, _match_bytes
+    andi    t4, t4, 0x0003
+    _match_word:
+    lwl     t8, 0x0000(t6)
+    lwr     t8, 0x0003(t6)
+    addiu   t6, t6, 0x0004
+    swl     t8, 0x0000(t2)
+    swr     t8, 0x0003(t2)
+    addiu   t2, t2, 0x0004
+    _match_bytes:
+    beqz    t4, _match_done
+    nop
     _match_loop:
     lbu     t8, 0x0000(t6)
     addiu   t6, t6, 0x0001
-    sb      t8, 0x0000(t2)
-    addiu   t2, t2, 0x0001
     addiu   t4, t4, -0x0001
+    sb      t8, 0x0000(t2)
     bnez    t4, _match_loop
+    addiu   t2, t2, 0x0001
+    _match_done:
+    sltu    t7, t2, t3
+    bnez    t7, _sequence
+    lbu     t4, 0x0000(t0)                      // token
+    b       _done
     nop
-    b       _sequence
+
+    _match_near:                                // offset < 8: words while offset >= 4, else bytes
+    subu    t7, t2, t6
+    sltiu   t7, t7, 0x0004
+    bnez    t7, _match_loop                     // length is always >= 4
+    nop
+    _match_near_4:
+    lwl     t8, 0x0000(t6)
+    lwr     t8, 0x0003(t6)
+    addiu   t6, t6, 0x0004
+    addiu   t4, t4, -0x0004
+    swl     t8, 0x0000(t2)
+    swr     t8, 0x0003(t2)
+    sltiu   t7, t4, 0x0004
+    beqz    t7, _match_near_4
+    addiu   t2, t2, 0x0004
+    b       _match_bytes
     nop
 
     _done:

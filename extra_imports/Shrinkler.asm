@@ -11,7 +11,7 @@
 //
 // Registers:  a0 input   a2 output   t2 interval size   t3 interval value (64 bit)
 //             t4 bits left   t5 match offset   t6 previous was a match (sign bit)
-//             t7 literal bit counter / match length / number length   t8 context address
+//             t7 match length / number length   t8 context address
 //             v1 parity context   a1 literal context base / return address of number
 //             t0 t1 t9 temporaries   v0 value being decoded
 
@@ -41,7 +41,7 @@ scope SHR {
     sw      t6, 0x0030(sp)                      // stream start
     or      a1, t5, r0
     or      a2, t4, r0
-    jal     0x80002CA0                          // syDmaReadRom
+    jal     DeferredLoad.read_rom_              // syDmaReadRom
     nop
     lw      a0, 0x0030(sp)                      // a0 = stream
     lw      a2, 0x003C(sp)                      // a2 = output
@@ -75,14 +75,49 @@ scope SHR {
 
     _literal:
     lli     t6, 0                               // previous was not a match
-    lli     t7, 7
-    addu    a1, v1, sp
+    addu    a1, v1, sp                          // literal contexts
+    // 8 bits, _decode inlined (this is where most of the time goes)
     _literal_loop:
     sll     v0, v0, 1
-    jal     _decode
+    sll     t2, t2, 16
+    bltz    t2, _literal_prob
     addu    t8, a1, v0
+    _literal_renorm:
+    bnez    t4, _literal_bit
+    addiu   t4, t4, -1
+    lwu     t9, 0x0000(a0)
+    addiu   a0, a0, 4
+    or      t3, t3, t9
+    lli     t4, 31
+    _literal_bit:
+    sll     t2, t2, 1
+    bgez    t2, _literal_renorm
+    dsll    t3, t3, 1
+    _literal_prob:
+    lhu     t0, 0x0000(t8)
+    dsrl32  t9, t3, 16                          // top 16 bits of the value
+    multu   t2, t0
+    srl     t2, t2, 16
+    srl     t1, t0, 4
+    subu    t0, t0, t1                          // probability decayed
+    mfhi    t1
+    subu    t9, t9, t1
+    bgez    t9, _literal_0
+    sltiu   t7, v0, 0x0100                      // more bits after this one?
+    or      t2, t1, r0                          // bit 1
+    addiu   t0, t0, 0x0FFF
+    sh      t0, 0x0000(t8)
     bnez    t7, _literal_loop
-    addiu   t7, t7, -1
+    ori     v0, v0, 1
+    b       _literal_end
+    nop
+    _literal_0:
+    subu    t2, t2, t1
+    dsll32  t1, t1, 16
+    sh      t0, 0x0000(t8)
+    bnez    t7, _literal_loop
+    dsubu   t3, t3, t1
+    _literal_end:
     xori    v1, v1, 0x0200
     sb      v0, 0x0000(a2)
     b       _loop
@@ -111,13 +146,30 @@ scope SHR {
     sll     t0, t0, 9
     xor     v1, v1, t0
     lui     t6, 0x8000                          // previous was a match
+    sltiu   t0, t5, 4
+    bnez    t0, _copy_bytes
     subu    v0, a2, t5                          // match source
-    _copy:
+    sltiu   t0, t7, 4
+    bnez    t0, _copy_bytes
+    nop
+    _copy_word:                                 // offset >= 4; exactly t7 bytes are written
+    lwl     t0, 0x0000(v0)
+    lwr     t0, 0x0003(v0)
+    addiu   v0, v0, 4
+    addiu   t7, t7, -4
+    swl     t0, 0x0000(a2)
+    swr     t0, 0x0003(a2)
+    sltiu   t0, t7, 4
+    beqz    t0, _copy_word
+    addiu   a2, a2, 4
+    beqz    t7, _loop
+    nop
+    _copy_bytes:
     lbu     t0, 0x0000(v0)
     addiu   v0, v0, 1
     sb      t0, 0x0000(a2)
     addiu   t7, t7, -1
-    bgtz    t7, _copy
+    bgtz    t7, _copy_bytes
     addiu   a2, a2, 1
     b       _loop
     nop
@@ -168,12 +220,13 @@ scope SHR {
     dsrl32  t9, t3, 16                          // top 16 bits of the value
     multu   t2, t0
     srl     t2, t2, 16
+    srl     t1, t0, 4
+    subu    t0, t0, t1                          // probability decayed
     mfhi    t1
     subu    t9, t9, t1
     bgez    t9, _bit_0
-    srl     t9, t0, 4
+    nop
     or      t2, t1, r0                          // bit 1
-    subu    t0, t0, t9
     addiu   t0, t0, 0x0FFF
     sh      t0, 0x0000(t8)
     jr      ra
@@ -182,7 +235,6 @@ scope SHR {
     subu    t2, t2, t1
     dsll32  t1, t1, 16
     dsubu   t3, t3, t1
-    subu    t0, t0, t9
     jr      ra
     sh      t0, 0x0000(t8)
 }
