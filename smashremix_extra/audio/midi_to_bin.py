@@ -36,6 +36,8 @@ Optional key in the song's yaml (extra_music/<game>/<song>.yaml):
 
   loop: auto          # auto (default) | markers | false | {start: tick, end: tick}
 
+  volume: 1.0         # velocity multiplier applied to the built song (e.g. 1.5 boosts a quiet one)
+
 "markers" loops only if the file has loop markers (the default for a
 character's victory_theme.mid). bin_to_midi.py converts a .bin back to .mid.
 """
@@ -681,6 +683,16 @@ def _convert(midi_path, out_path, config, bank):
     fixed = fix_overlaps(parts)
     if fixed:
         logger.info(f"Music:   fixed {fixed} doubled/overlapping notes")
+    volume = config.get("volume", 1.0)
+    if volume != 1.0:
+        clipped = 0
+        for part in parts:
+            for note in part.notes:
+                v = round(note.velocity * float(volume))
+                clipped += v > 127
+                note.velocity = max(1, min(127, v))
+        logger.info(f"Music:   volume x{volume} applied to note velocities"
+                    + (f" ({clipped} notes clipped at 127)" if clipped else ""))
     if bank is not None:
         validate(parts, bank)
     loop = choose_loop(song, parts, config.get("loop", "auto"))
