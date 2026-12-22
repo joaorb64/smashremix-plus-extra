@@ -33,8 +33,75 @@ _BLAST = (220, 60, 60)
 _CAMERA = (210, 190, 70)
 _TEXT = (210, 213, 218)
 _MAPOBJ = (255, 255, 255)
-_START_KINDS = {0x00: "P1", 0x01: "P2", 0x02: "P3", 0x03: "P4",
-                0x20: "respawn", 0x04: "item"}
+_PORT_COLORS = [(235, 70, 70), (70, 130, 240), (240, 205, 60), (80, 205, 90)]
+_MAPOBJ_NAMES = {
+    0x04: "item spawn", 0x05: "scale L", 0x06: "scale R", 0x07: "pakkun L",
+    0x08: "pakkun R", 0x09: "power block", 0x0A: "pipe L", 0x0B: "pipe R",
+    0x0C: "acid", 0x0D: "twister", 0x0E: "monster", 0x13: "bumper",
+    0x14: "pipe wall", 0x20: "rebirth platform", 0x21: "1P player",
+    0x29: "taru bomb", 0x2B: "enemy team", 0x2C: "challenger",
+}
+
+
+def _mapobj_style(k):
+    """(label, shape, colour, filled) for a map-object kind."""
+    if 0x00 <= k <= 0x03:
+        return f"P{k + 1} start", "circle", _PORT_COLORS[k], True
+    if k == 0x04:
+        return "item spawn", "diamond", (255, 150, 40), True
+    if k == 0x20:
+        return "rebirth platform", "plat", (120, 225, 235), True
+    if 0x18 <= k <= 0x1F:
+        n = k - 0x18
+        return f"demo P{n + 1}", "circle", _PORT_COLORS[n % 4], False
+    if 0x15 <= k <= 0x17:
+        return f"movie player {k - 0x14}", "square", (200, 200, 200), False
+    if k == 0x21:
+        return "1P player", "star", (80, 205, 90), True
+    if 0x22 <= k <= 0x24:
+        return f"1P ally {k - 0x21}", "square", (70, 130, 240), True
+    if 0x25 <= k <= 0x28:
+        return f"1P enemy {k - 0x24}", "tri_down", (235, 70, 70), True
+    if k == 0x2B:
+        return "1P enemy team", "tri_down", (235, 120, 60), False
+    if k == 0x2C:
+        return "challenger", "star", (240, 205, 60), True
+    if k == 0x29:
+        return "taru bomb", "square", (190, 120, 60), True
+    if k in _MAPOBJ_NAMES:                       # stage hazards
+        return _MAPOBJ_NAMES[k], "tri_up", (225, 90, 220), True
+    return f"kind 0x{k:02X}", "cross", (170, 170, 170), False
+
+
+def _draw_mapobj(dr, sx, sy, shape, color, filled, r=5):
+    fill = color if filled else None
+    kw = dict(fill=fill, outline=(255, 255, 255) if filled else color)
+    if shape == "circle":
+        dr.ellipse([sx - r, sy - r, sx + r, sy + r], width=2, **kw)
+    elif shape == "square":
+        dr.rectangle([sx - r, sy - r, sx + r, sy + r], width=2, **kw)
+    elif shape == "diamond":
+        dr.polygon([(sx, sy - r - 1), (sx + r + 1, sy), (sx, sy + r + 1),
+                    (sx - r - 1, sy)], **kw)
+    elif shape == "plat":
+        dr.polygon([(sx - r - 4, sy + 3), (sx + r + 4, sy + 3),
+                    (sx + r, sy - 3), (sx - r, sy - 3)], **kw)
+    elif shape == "tri_up":
+        dr.polygon([(sx, sy - r - 1), (sx + r, sy + r - 2),
+                    (sx - r, sy + r - 2)], **kw)
+    elif shape == "tri_down":
+        dr.polygon([(sx, sy + r + 1), (sx + r, sy - r + 2),
+                    (sx - r, sy - r + 2)], **kw)
+    elif shape == "star":
+        pts = []
+        for i in range(10):
+            a = -math.pi / 2 + i * math.pi / 5
+            rr = (r + 2) if i % 2 == 0 else (r + 2) * 0.45
+            pts.append((sx + rr * math.cos(a), sy + rr * math.sin(a)))
+        dr.polygon(pts, **kw)
+    else:                                         # cross (unknown kind)
+        dr.line([(sx - r, sy - r), (sx + r, sy + r)], fill=color, width=3)
+        dr.line([(sx - r, sy + r), (sx + r, sy - r)], fill=color, width=3)
 
 
 def _font(sz=12):
@@ -48,7 +115,7 @@ def _font(sz=12):
 _SLAB_SIDE = {"floor": (0, 1), "ceil": (0, -1),
               "lwall": (1, 0), "rwall": (-1, 0)}
 _SLAB_DEPTH = 10
-_SLAB_ALPHA = 60
+_SLAB_ALPHA = 105
 
 
 def _slab_quad(ax, ay, bx, by, tname):
@@ -98,8 +165,9 @@ def _floor_continues_both_sides(segs, x, y):
 
 
 def render(stage_bytes, header_bytes, *, chain_head=None, groupdata_off=0x14,
-           width=2000, margin=90, only_group=None):
-    """only_group: if set, draw collision lines for just that yakumono id (the
+           width=2000, margin=90, only_group=None, objects="all"):
+    """objects: "all" (default), "none" (collision only) or "only" (map objects
+    only, no collision lines). only_group: if set, draw collision lines for just that yakumono id (the
     view bounds, grid, blast/camera boxes and map objects are unchanged, so a
     set of per-group images all share the same framing)."""
     geo = collision.decode(stage_bytes, chain_head)
@@ -189,7 +257,7 @@ def render(stage_bytes, header_bytes, *, chain_head=None, groupdata_off=0x14,
     labeled = set()   # screen positions already given an x,y label
     floor_segs = _floor_segments(geo)
     lines = [(yid, tn, ln, pts) for yid, tn, ln, pts in geo.iter_lines()
-             if only_group is None or yid == only_group]
+             if (only_group is None or yid == only_group) and objects != "only"]
 
     # pass 1: translucent mass-side slabs on their own RGBA layer, composited
     # under the strokes so the outline stays crisp.
@@ -260,30 +328,55 @@ def render(stage_bytes, header_bytes, *, chain_head=None, groupdata_off=0x14,
         my = (scr[i][1] + scr[i + 1][1]) / 2 if len(scr) > 1 else scr[0][1]
         dr.text((mx + 3, my - 12), f"L{line_id} g{yid}", fill=color, font=fs)
 
-    # map objects
-    for k, x, y in geo.mapobjs:
+    # map objects: one icon shape + colour per kind (player starts take the
+    # port colour), every kind named
+    seen = {}
+    for k, x, y in (geo.mapobjs if objects != "none" else ()):
         sx, sy = px(x, y)
-        dr.ellipse([sx - 3, sy - 3, sx + 3, sy + 3], outline=_MAPOBJ)
-        if k in _START_KINDS:
-            dr.text((sx + 4, sy - 6), _START_KINDS[k], fill=_MAPOBJ, font=fs)
+        label, shape, color, filled = _mapobj_style(k)
+        _draw_mapobj(dr, sx, sy, shape, color, filled)
+        short = {0x04: "item", 0x20: "rebirth"}.get(k, label)
+        tw = dr.textlength(short, font=fs)
+        if k in (0x04, 0x20):                     # item / rebirth: string above
+            tx, ty = sx - tw / 2, sy - 26
+        elif 0x18 <= k <= 0x1F:                   # demo: string on the left
+            tx, ty = sx - 10 - tw, sy - 8
+        else:                                     # players & the rest: right
+            tx, ty = sx + 10, sy - 8
+        dr.text((tx, ty), short, fill=color, font=fs,
+                stroke_width=2, stroke_fill=_BG)   # halo for overlaps
+        # crosshair on the exact point, over the icon
+        dr.line([(sx - 3, sy), (sx + 3, sy)], fill=(0, 0, 0), width=3)
+        dr.line([(sx, sy - 3), (sx, sy + 3)], fill=(0, 0, 0), width=3)
+        dr.line([(sx - 2, sy), (sx + 2, sy)], fill=(255, 255, 255), width=1)
+        dr.line([(sx, sy - 2), (sx, sy + 2)], fill=(255, 255, 255), width=1)
+        seen.setdefault(k, (label, shape, color, filled))
 
     # legend
     ly = 12
-    head = (f"group {only_group} only" if only_group is not None
+    head = ("map objects only" if objects == "only" else
+            f"group {only_group} only" if only_group is not None
             else f"{geo.group_count} groups")
     dr.text((12, ly), f"{head}   "
             f"light {gd['light_angle'][0]:.0f},{gd['light_angle'][1]:.0f}   "
             f"1000u grid", fill=_TEXT, font=f)
     for yid in sorted({y for y, *_ in geo.groups}):
-        if only_group is not None and yid != only_group:
+        if objects == "only" or (only_group is not None and yid != only_group):
             continue
         ly += 16
         c = _GROUP_COLORS[(yid - 1) % len(_GROUP_COLORS)]
         dr.line([(12, ly + 6), (30, ly + 6)], fill=c, width=3)
         dr.text((36, ly), f"group {yid}", fill=c, font=fs)
-    ly += 20
-    dr.text((12, ly), "shaded slab = solid-body side   dashed = drop-through "
-            "span   ring = grab-able ledge", fill=_TEXT, font=fs)
+    for k in sorted(seen):
+        label, shape, color, filled = seen[k]
+        ly += 18
+        _draw_mapobj(dr, 21, ly + 7, shape, color, filled)
+        dr.text((36, ly), label, fill=color, font=fs)
+    if objects != "only":
+        ly += 20
+        dr.text((12, ly), "shaded slab = solid-body side   dashed = "
+                "drop-through span   ring = grab-able ledge",
+                fill=_TEXT, font=fs)
     return img
 
 
@@ -295,7 +388,8 @@ def _render_png(stage_bytes, header_bytes, **kwargs):
         key = cache.digest(
             "stage-preview", _PREVIEW_FINGERPRINT, stage_bytes, header_bytes,
             kwargs.get("chain_head"), kwargs.get("groupdata_off"),
-            kwargs.get("only_group"), kwargs.get("width", 2000),
+            kwargs.get("only_group"), kwargs.get("objects", "all"),
+            kwargs.get("width", 2000),
             kwargs.get("margin", 90))
         data = cache.get("stage-preview", key)
         if data is not None:
@@ -322,7 +416,8 @@ def render_files(stage_path, header_path, out_path, *,
 
 def render_group_set(stage_path, header_path, out_path, *,
                      chain_head=None, groupdata_off=0x14):
-    """Write `out_path` (all groups) plus one `<stem>_groupN.<ext>` per group.
+    """Write `out_path` (all groups), `<stem>_noobjects` (collision only),
+    `<stem>_objects` (map objects only), plus one `<stem>_groupN.<ext>` per group.
     Returns the list of paths written."""
     import os
 
@@ -335,6 +430,11 @@ def render_group_set(stage_path, header_path, out_path, *,
     written = [out_path]
 
     stem, ext = os.path.splitext(out_path)
+    for mode, suffix in (("none", "noobjects"), ("only", "objects")):
+        p = f"{stem}_{suffix}{ext}"
+        with open(p, "wb") as f:
+            f.write(_render_png(sb, hb, objects=mode, **kw))
+        written.append(p)
     geo = collision.decode(sb, chain_head)
     for yid in sorted({y for y, *_ in geo.groups}):
         p = f"{stem}_group{yid}{ext}"

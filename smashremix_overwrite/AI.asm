@@ -4080,6 +4080,21 @@ scope AI {
             lw t9,0x1C(t7) // original line 2
         }
 
+        // @ Description
+        // mpCollisionGetLREdge (0x800F41EC, used by mpCollisionGetFloorEdgeL/R) hangs forever with
+        // "mpGetLREdge() no collision" when the line's yakumono group is turned off. The vanilla CPU
+        // (ftComputer, e.g. target_line_id = target fighter's floor line) calls it without checking
+        // mpCollisionCheckExistLineID, so stages that toggle collision at runtime (breakable towers)
+        // freeze the game. Always take the "line exists" path: the edge is still computed from the
+        // line's vertices (+ the group's translate), which is all the callers need.
+        scope get_lr_edge_no_hang: {
+            // 0x800F427C: bnez at, +9 (status < Off)  ->  b +9
+            OS.patch_start(0x6FA7C, 0x800F427C)
+            b       0x800F42A4
+            nop
+            OS.patch_end()
+        }
+
         scope improved_recovery: {
             // a0 = x
             // a1 = y
@@ -5137,32 +5152,6 @@ scope AI {
 
                 mov.s   f6, f20     // f6 = target X before clamping (used for JUMP_PADDING below)
 
-                // Exception: if we're in the air, moving up and still have our double jump,
-                // following the target offstage is safe, so skip the ledge clamp and the offstage
-                // JUMP_PADDING (s1 = this fp). t3 = 1 if the exception applies.
-                scope offstage_exception: {
-                    or      t3, r0, r0          // t3 = 0
-                    lw      at, 0x014C(s1)      // at = kinetic state (0 = grounded)
-                    beqz    at, _end
-                    lwc1    f2, 0x004C(s1)      // f2 = our y velocity
-                    mtc1    r0, f4
-                    c.lt.s  f4, f2              // moving up?
-                    nop
-                    bc1f    _end
-                    lb      at, 0x0148(s1)      // at = jumps used
-                    sltiu   at, at, 2
-                    beqz    at, _end            // already used a double jump
-                    lw      at, 0x09C8(s1)      // at = attributes
-                    lw      at, 0x0064(at)      // at = max jumps
-                    sltiu   at, at, 2
-                    bnez    at, _end            // no double jump at all
-                    nop
-                    lli     t3, 1
-                    _end:
-                }
-                bnez    t3, clamp_min_y     // exception: skip the ledge clamp
-                nop
-
                 lui     at, LEDGE_PADDING
                 mtc1    at, f4      // f4 = LEDGE_PADDING
 
@@ -5200,7 +5189,6 @@ scope AI {
                 // Consider target Y lower than it is using JUMP_PADDING, but only if the target is
                 // past a stage edge, so the CPU doesn't jump offstage after them. Over the stage,
                 // keep the real height so the CPU jumps for juggles.
-                bnez    t3, _skip_jump_padding // offstage exception (see above)
                 lwc1    f8, 0x28(s3)    // f8 = right edge X
                 c.lt.s  f8, f6          // code = 1 if past the right edge
                 nop
@@ -6282,8 +6270,8 @@ scope AI {
             addiu s1, s1, 1
 
             _end:
-            jal _custom_weight_table
-            nop
+            // non-lv10: vanilla computes the chance after this point, so the custom weight function
+            // is applied later, in apply_weight_after_store (end of the loop iteration)
             j _return
             nop
 
@@ -6314,6 +6302,73 @@ scope AI {
                 lw ra, 0x4(sp) // ~
                 jr ra
                 addiu sp, sp, 0x10 // restore ra
+            }
+
+            // @ Description
+            // Non-lv10 CPUs: apply the character's custom weight function (Character.cpu_attack_weight)
+            // after vanilla has stored the chance for this attack option, instead of before (when the
+            // slot still held garbage and vanilla then overwrote the result).
+            // Each iteration marks its chance slot with a sentinel (mark_chance_slot); if the sentinel is
+            // still in slot[s1] when the iteration ends, vanilla skipped the option and stored nothing.
+            scope apply_weight_after_store: {
+                // 80132EC8+B4C: addiu v0, -1 / b loop_start (+ addiu s2, s2, 28). The second line is also a
+                // branch target (from the start frame == 0 skip), which mark_chance_slot now handles itself.
+                OS.patch_start(0xAE454, 0x80133A14)
+                j apply_weight_after_store
+                nop
+                OS.patch_end()
+
+                slti at, s1, 20             // chance array has 20 slots
+                beqz at, _next
+                sll t0, s1, 2
+                addu t0, sp, t0             // t0 = sp + s1 * 4
+                lw t1, 0xBC(t0)             // t1 = slot[s1]
+                sw r0, 0xBC(t0)             // clear the sentinel (also stale ones from earlier calls)
+                lui t2, 0x7FC0
+                ori t2, t2, 0xDEAD
+                beq t1, t2, _next           // sentinel still there = no option stored this iteration
+                lbu t3, 0x0013(s0)          // t3 = cpu level
+                addiu t3, t3, -10
+                beqz t3, _next              // lv10 already weighted in weight_attack_options
+                nop
+                beqz s1, _next
+                addiu a0, s1, -1
+                sll a0, a0, 2               // a0 = offset of the option just stored
+                jal _custom_weight_table    // s0 = fp, s2 = current input config, f2 = chance
+                nop
+
+                _next:
+                addiu v0, r0, -1            // original line 1
+                j 0x8013316C                // original line 2: loop
+                addiu s2, s2, 28            // next input config
+            }
+
+            // @ Description
+            // Start of each loop iteration: skip entries with start frame 0 (as vanilla) and mark the
+            // chance slot with a sentinel, used by apply_weight_after_store.
+            scope mark_chance_slot: {
+                // 80132EC8+2B4: lw a0, 4(s2) / beq a0, r0, +B4C / nop
+                OS.patch_start(0xADBBC, 0x8013317C)
+                j mark_chance_slot
+                nop
+                OS.patch_end()
+
+                beqz a0, _skip
+                slti at, s1, 20
+                beqz at, _continue
+                sll t0, s1, 2
+                addu t0, sp, t0
+                lui at, 0x7FC0
+                ori at, at, 0xDEAD
+                sw at, 0xBC(t0)             // slot[s1] = sentinel
+
+                _continue:
+                j 0x80133184                // continue vanilla (fix_movement_prediction hook is here)
+                nop
+
+                _skip:
+                j 0x8013316C
+                addiu s2, s2, 28
             }
         }
 

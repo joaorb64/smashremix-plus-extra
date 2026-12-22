@@ -210,4 +210,5 @@ around any grab-able `ledge` point, plus blast zones, camera bounds, and map
 objects (player starts, item spawns). The library lives in
 `smashremix_extra/stage/` (`collision.py` / `ground.py` / `draw.py`); the script
 is a thin CLI over it. Every stage build also drops `collision_layout.png` + a
-per-group `collision_layout_groupN.png` next to the built stage files.
+`collision_layout_noobjects.png` (collision only), `collision_layout_objects.png`
+(map objects only) and a per-group `collision_layout_groupN.png` next to the built stage files.

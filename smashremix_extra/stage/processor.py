@@ -126,7 +126,7 @@ class StageProcessor:
                 chain_head=int(config['offsets']['stage'][0], 16),
                 groupdata_off=int(config['offsets']['header'][1], 16))
             logger.info(f"{stage_folder}: wrote {len(_pngs)} collision renders "
-                        f"(collision_layout.png + per-group)")
+                        f"(collision_layout.png + noobjects/objects + per-group)")
         except Exception as _e:                       # never fail a build over a preview
             logger.warning(f"{stage_folder}: collision_layout.png render "
                            f"skipped ({_e})")
