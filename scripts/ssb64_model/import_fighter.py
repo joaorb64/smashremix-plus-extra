@@ -366,7 +366,8 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             if shared:
                 js = sorted({wedge[k][0] for k in keys})
                 if only_joint not in js or js[-1] != only_joint:
-                    raise SystemExit(f"{o['name']}: a triangle with every vertex on another joint")
+                    raise SystemExit(f"{o['name']}: a triangle with every vertex on another joint (a model part's triangle needs at "
+                                 "least one vertex on its own joint)")
             if len(js) == 1:
                 per_joint.setdefault(js[0], {'own': {}, 'cross': {}})['own'].setdefault(name, []).append(keys)
                 if preserve_order:
@@ -378,7 +379,9 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             if len(js) in (1, 2):
                 note(js[-1], o, name)
             else:
-                raise SystemExit(f"{o['name']}: a triangle spans joints {js} (max two)")
+                raise SystemExit(f"{o['name']}: a triangle has vertices on {len(js)} joints {js}; the game allows at most two "
+                                 "(the joint drawing it plus one drawn BEFORE it, whose cached vertices it reuses, like "
+                                 "knees and elbows). Weight its vertices to one or two joints (vertex groups), or split it")
     dls, mats = {}, {}
     exports, waiting = {}, set()
     if shared:                                    # a model part: what the body's DLs cached for it
@@ -476,14 +479,16 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
         missing = [w for tris in cross.values() for tri in tris for w in tri
                    if not isinstance(w, tuple) or w[0] != 'slot']
         if any(wedge[w][0] != j for w in missing):
-            raise SystemExit(f'joint {j}: a triangle reaches a joint drawn after it')
+            raise SystemExit(f'joint {j}: a triangle reaches a joint drawn after it: the game draws joints in order and can only '
+                             'reuse vertices of joints drawn BEFORE (a parent / earlier joint), never later ones')
         if preserve_order:
             runs = []
             for name, tri, is_cross in ordered[j]:
                 if is_cross:
                     missing = [w for w in tri if w not in imp and wedge[w][0] != j]
                     if missing:
-                        raise SystemExit(f'joint {j}: a triangle reaches a joint drawn after it')
+                        raise SystemExit(f'joint {j}: a triangle reaches a joint drawn after it: the game draws joints in order and can only '
+                                         'reuse vertices of joints drawn BEFORE (a parent / earlier joint), never later ones')
                     tri = [('slot', imp[w]) if w in imp else w for w in tri]
                 if runs and runs[-1][0] == name:
                     runs[-1][1].append(tri)
@@ -505,9 +510,18 @@ def build_joints(objs, joints_W, textures, blob, prologue, store, only_joint=Non
             need = list(dict.fromkeys(w for tris in per_joint[later]['cross'].values()
                                       for tri in tris for w in tri if wedge[w][0] == j))
             if need:
-                v0 = free_below() - len(need)
-                if v0 < MIN_FREE_SLOTS:
-                    raise SystemExit(f'joint {j}: too many shared vertices for joint {later}')
+                # the highest free run of cache slots: a parent's vertices consumed by an earlier
+                # joint leave a hole above the exports still waiting (hips -> torso, then torso -> head
+                # above the hips' thigh vertices), so don't only look under the lowest waiting export
+                live = sorted((min(exports[c].values()), max(exports[c].values()) + 1) for c in waiting)
+                v0 = vtx_limit - len(need)
+                while v0 >= 0 and any(v0 < hi and lo < v0 + len(need) for lo, hi in live):
+                    v0 = min(lo for lo, hi in live if v0 < hi and lo < v0 + len(need)) - len(need)
+                if v0 < 0 or min([v0] + [lo for lo, _ in live]) < MIN_FREE_SLOTS:
+                    raise SystemExit(f'joint {j}: too many vertices shared with joint {later} ({len(need)}): the game keeps '
+                                     "them in its 32-slot vertex cache next to the other seams still waiting there (and "
+                                     f'{MIN_FREE_SLOTS} slots must stay free for the joint\'s own vertices): '
+                                     'shrink the seam between the two joints (fewer vertices where they join)')
                 dw.vtx([dw.wedges[w] for w in need], v0)
                 exports.setdefault(later, {}).update({w: v0 + i for i, w in enumerate(need)})
                 if exported is not None:
@@ -635,12 +649,14 @@ def export_base(a, char_path):
     ff = man.get('fighter_files') or {}
     root = os.path.dirname(os.path.abspath(mp))
     m_, c_ = (os.path.join(root, ff[k]) if ff.get(k) else None for k in ('main', 'char'))
-    if not (m_ and c_ and os.path.exists(m_) and os.path.exists(c_)) or ff.get('char_ext') or \
-            hashlib.sha1(open(c_, 'rb').read()).hexdigest() != want:
-        return None        # (a character.bin with an external chain: its saved copy has the vanilla files in)
+    ext = {int(k): v for k, v in (ff.get('char_ext') or {}).items()}
+    if not (m_ and c_ and os.path.exists(m_) and os.path.exists(c_)):
+        return None
+    if not ext and hashlib.sha1(open(c_, 'rb').read()).hexdigest() != want:
+        return None        # (with an external chain the saved copy has the vanilla files appended: no sha to compare)
     r_ = os.path.join(root, ff['reqlist']) if ff.get('reqlist') else None
     heads = (ff.get('main_int_head', 0x2CC), ff.get('main_ext_head', 0), ff.get('char_int_head', 4))
-    return m_, c_, heads, (r_ if r_ and os.path.exists(r_) else None)
+    return m_, c_, heads, (r_ if r_ and os.path.exists(r_) else None), ext
 
 
 def main(argv=None):
@@ -684,7 +700,7 @@ def main(argv=None):
     if not a.main and not a.char:
         base = export_base(a, char_path)
         if base:          # the folder's files changed since the export (an earlier import): the export's own
-            main_path, char_path, (mi_head, me_head, ci_head), req_ = base
+            main_path, char_path, (mi_head, me_head, ci_head), req_, saved_ext = base
             from_export = True
             if req_:
                 reqlist_path = req_
@@ -692,8 +708,11 @@ def main(argv=None):
                   f'rebuilding from the export\'s copies ({os.path.dirname(char_path)}: main.bin, character.bin'
                   + (', main_reqlist.txt' if req_ else '; main_reqlist.txt: the folder\'s, the export saved none')
                   + ')')
-    char_data, char_ext, ce_head = EX.folder_external_data(cfg, a.char_dir if not (a.char or from_export) else None,
-                                                           open(char_path, 'rb').read())
+    if from_export and saved_ext:      # (the export's copy already has the vanilla files appended)
+        char_data, char_ext, ce_head = open(char_path, 'rb').read(), saved_ext, None
+    else:
+        char_data, char_ext, ce_head = EX.folder_external_data(
+            cfg, a.char_dir if not (a.char or from_export) else None, open(char_path, 'rb').read())
     if char_ext:   # + the vanilla files its external chain points into, as the export read them
         import tempfile
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -1320,9 +1339,12 @@ def main(argv=None):
             nl = '\r\n' if '\r\n' in raw else '\n'
             text = GD.set_yaml(raw.replace('\r\n', '\n'), 'offsets.character', [line])
             open(cfg_path, 'w', encoding='utf-8', newline='').write(text.replace('\n', nl))
-            os.remove(os.path.join(a.char_dir, 'character_reqlist.txt'))
-            print(f'  config.yaml offsets: {line}; character_reqlist.txt removed '
-                  '(its files are copied into character.bin now)')
+            rq = os.path.join(a.char_dir, 'character_reqlist.txt')
+            removed = os.path.exists(rq)        # (not there on a repeat import: the first one removed it)
+            if removed:
+                os.remove(rq)
+            print(f'  config.yaml offsets: {line}' + ('; character_reqlist.txt removed '
+                  '(its files are copied into character.bin now)' if removed else ''))
         else:
             print(f'  config.yaml offsets needs (not updated: --out): {line}, and no '
                   'character_reqlist.txt (its files are copied into character.bin now)')

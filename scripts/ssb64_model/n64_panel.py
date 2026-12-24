@@ -10,6 +10,7 @@ build_blend.py embeds this file in the .blend as a text block that registers
 itself when Blender is allowed to run the file's scripts. It also installs as an
 add-on: Edit > Preferences > Add-ons > Install from Disk.
 """
+import json
 import os
 import re
 import sys
@@ -7423,6 +7424,30 @@ def _build_out(scene):
     return os.path.normpath(bpy.path.abspath(scene.get('n64_build_dir', '//to_project')))
 
 
+def _project_dir(scene):
+    """The character / stage / item folder this .blend was exported from (its manifest.json), or ''."""
+    try:
+        d = os.path.normpath(bpy.path.abspath(scene.get('n64_export_dir', '//')))
+        man = json.load(open(os.path.join(d, 'manifest.json'), encoding='utf-8'))
+        f = (man.get('source') or {}).get('folder') or (man.get('object') or {}).get('char_dir') or ''
+        return f if f and os.path.isdir(f) else ''
+    except (OSError, ValueError, AttributeError):
+        return ''
+
+
+def _to_project_get(self):
+    return bool(self.get('n64_to_project', True)) and bool(_project_dir(self))
+
+
+def _to_project_set(self, v):
+    self['n64_to_project'] = bool(v)
+
+
+def _snapshot(folder):
+    return {os.path.join(r, f): os.stat(os.path.join(r, f)).st_mtime_ns
+            for r, _, fs in os.walk(folder) for f in fs}
+
+
 def _build_dir_get(self):
     return self.get('n64_build_dir', '//to_project')
 
@@ -7463,8 +7488,12 @@ def _build_poll():
     b['log_fh'].close()
     out = b['out']
     if p.returncode == 0:
-        b['files'] = sorted(os.path.relpath(os.path.join(r, f), out) for r, _, fs in os.walk(out) for f in fs
-                            if f not in (BUILD_MARKER, 'import_log.txt'))
+        if b.get('snap') is not None:            # (written into the project folder: what changed in it)
+            now = _snapshot(out)
+            b['files'] = sorted(os.path.relpath(f, out) for f, t in now.items() if b['snap'].get(f) != t)
+        else:
+            b['files'] = sorted(os.path.relpath(os.path.join(r, f), out) for r, _, fs in os.walk(out) for f in fs
+                                if f not in (BUILD_MARKER, 'import_log.txt'))
         b['status'] = 'done'
     else:
         b['status'] = 'failed'
@@ -7516,30 +7545,37 @@ class N64_OT_write_game_files(bpy.types.Operator):
         if not _deps_ok():
             self.report({'ERROR'}, 'Install the tools first (Pillow, PyYAML for Blender\'s Python)')
             return {'CANCELLED'}
-        out = _build_out(sc)
-        if os.path.isdir(out) and os.listdir(out):
-            if not os.path.exists(os.path.join(out, BUILD_MARKER)):
-                self.report({'ERROR'}, f'{out} has other files: pick an empty folder (or one this button made)')
-                return {'CANCELLED'}
-            shutil.rmtree(out)                  # (this button's: the last run's files go)
-        os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, BUILD_MARKER), 'w').write('written by Blender > N64 > Write Game Files\n')
+        proj = _project_dir(sc) if sc.n64ui_to_project else ''
+        export_dir = os.path.normpath(bpy.path.abspath(sc.get('n64_export_dir', '//')))
+        if proj:                                # (straight into the folder the model was exported from)
+            out = proj
+            snap = _snapshot(proj)
+            log = os.path.join(export_dir, 'import_log.txt')
+        else:
+            snap = None
+            out = _build_out(sc)
+            if os.path.isdir(out) and os.listdir(out):
+                if not os.path.exists(os.path.join(out, BUILD_MARKER)):
+                    self.report({'ERROR'}, f'{out} has other files: pick an empty folder (or one this button made)')
+                    return {'CANCELLED'}
+                shutil.rmtree(out)                  # (this button's: the last run's files go)
+            os.makedirs(out, exist_ok=True)
+            open(os.path.join(out, BUILD_MARKER), 'w').write('written by Blender > N64 > Write Game Files\n')
+            log = os.path.join(out, 'import_log.txt')
         for img in bpy.data.images:             # (painted, not saved yet: the import reads the files)
             if img.is_dirty and img.filepath:
                 img.save()
         bpy.ops.wm.save_mainfile()
-        export_dir = os.path.normpath(bpy.path.abspath(sc.get('n64_export_dir', '//')))
         env = dict(os.environ)
         env['PYTHONPATH'] = os.pathsep.join([_deps_dir()] + ([env['PYTHONPATH']] if env.get('PYTHONPATH') else []))
         env['BLENDER'] = bpy.app.binary_path
-        cmd = [sys.executable, os.path.join(_tools_dir(sc), 'ssb64_model.py'), 'import', export_dir, '--out', out] \
-            + (['--all'] if self.everything else [])
-        log = os.path.join(out, 'import_log.txt')
+        cmd = [sys.executable, os.path.join(_tools_dir(sc), 'ssb64_model.py'), 'import', export_dir] \
+            + ([] if proj else ['--out', out]) + (['--all'] if self.everything else [])
         fh = open(log, 'w', encoding='utf-8')
         fh.write(' '.join(cmd) + '\n\n')
         fh.flush()
         _BUILD.update(proc=subprocess.Popen(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env), log=log,
-                      log_fh=fh, out=out, status='running', files=[], error='')
+                      log_fh=fh, out=out, status='running', files=[], error='', snap=snap)
         bpy.app.timers.register(_build_poll, first_interval=0.5)
         return {'FINISHED'}
 
@@ -7571,7 +7607,11 @@ class N64_PT_game_files(bpy.types.Panel):
         if not _deps_ok():
             lay.label(text='Blender\'s Python needs Pillow + PyYAML', icon='ERROR')
             lay.operator('n64.install_tools', icon='PLUGIN')
-        lay.prop(sc, 'n64ui_build_dir', text='Folder')
+        proj = _project_dir(sc)
+        if proj:
+            lay.prop(sc, 'n64ui_to_project', text='Write into ' + os.path.basename(proj))
+        if not proj or not sc.n64ui_to_project:
+            lay.prop(sc, 'n64ui_build_dir', text='Folder')
         col = lay.column(align=True)
         col.operator('n64.write_game_files', icon='FILE_TICK').everything = False
         col.operator('n64.write_game_files', text='Write All (Every Animation)', icon='PACKAGE').everything = True
@@ -7580,7 +7620,7 @@ class N64_PT_game_files(bpy.types.Panel):
             lay.label(text='Writing... (Blender reads the saved .blend)', icon='SORTTIME')
         elif b['status'] == 'done':
             box = lay.box()
-            box.label(text=f'{len(b["files"])} files to copy into the character / stage folder:', icon='CHECKMARK')
+            box.label(text=(f'{len(b["files"])} files written:' if b.get('snap') is not None else f'{len(b["files"])} files to copy into the character / stage folder:'), icon='CHECKMARK')
             for f in b['files'][:20]:
                 box.label(text=f)
             if len(b['files']) > 20:
@@ -8506,6 +8546,10 @@ def register():
     bpy.types.Scene.n64ui_build_dir = bpy.props.StringProperty(
         name='Game Files Folder', subtype='DIR_PATH', get=_build_dir_get, set=_build_dir_set,
         description='Where Write Game Files puts the files to copy (relative to the .blend: //to_project)')
+    bpy.types.Scene.n64ui_to_project = bpy.props.BoolProperty(
+        name='Write into the project folder', get=_to_project_get, set=_to_project_set,
+        description='Write the files straight into the folder this model was exported from (on by default). '
+                    'Off: into the Game Files Folder, to copy by hand')
     bpy.types.Scene.n64ui_opponent_action = bpy.props.EnumProperty(
         name='Opponent Animation', items=_opp_actions, get=_opp_action_get, set=_opp_action_set,
         description='The grabbed opponent\'s animation (its grabbed / thrown animations)')
@@ -8557,6 +8601,8 @@ def unregister():
             delattr(bpy.types.Scene, name)
     if hasattr(bpy.types.Scene, 'n64ui_build_dir'):
         delattr(bpy.types.Scene, 'n64ui_build_dir')
+    if hasattr(bpy.types.Scene, 'n64ui_to_project'):
+        delattr(bpy.types.Scene, 'n64ui_to_project')
     if hasattr(bpy.types.Scene, 'n64ui_opponent_action'):
         delattr(bpy.types.Scene, 'n64ui_opponent_action')
     for t, props in ((bpy.types.Bone, JOINT_BONE_PROPS), (bpy.types.Armature, ARMATURE_PROPS)):

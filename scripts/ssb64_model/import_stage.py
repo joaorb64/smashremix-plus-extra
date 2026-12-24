@@ -38,11 +38,16 @@ LAYER_FIELDS = {IO.DATA: 0x0, IO.MOBJSUBS: 0x8, IO.MATANIM: 0xC}
 
 
 def set_stage_head(cfg_path, head):
+    """offsets: stage: [head, 3FFFC]: the rebuilt stage.bin has no external pointers (its textures are inside)."""
     text = open(cfg_path, encoding='utf-8').read()
-    pat = re.compile(r'(\n\s*stage:\s*\[\s*")([0-9A-Fa-f]+)(")')
+    pat = re.compile(r'(\n\s*stage:\s*\[\s*")([0-9A-Fa-f]+)("(?:\s*,\s*")?)([0-9A-Fa-f]*)(")?')
     if not pat.search(text):
         raise SystemExit(f'{cfg_path}: no offsets: stage: ["HEAD", ...] to update')
-    open(cfg_path, 'w', encoding='utf-8').write(pat.sub(lambda m: m.group(1) + f'{head:04X}' + m.group(3), text, 1))
+    def rep(m):
+        if m.group(4) and m.group(4).upper() != '3FFFC':
+            return m.group(1) + f'{head:04X}' + m.group(3) + '3FFFC' + (m.group(5) or '')
+        return m.group(1) + f'{head:04X}' + m.group(3) + m.group(4) + (m.group(5) or '')
+    open(cfg_path, 'w', encoding='utf-8').write(pat.sub(rep, text, 1))
 
 
 def add_new_joints(f, layer_objs, work_dir):
@@ -102,7 +107,8 @@ def apply_joint_map(f, jmap):
             continue
         old = d['joints']
         if [r['orig'] for r in rows] == list(range(len(old))) and \
-                all(r['parent'] == old[i].parent for i, r in enumerate(rows)):
+                all(r['parent'] == (old[i].parent if old[i].parent is not None or i == 0 else 0)
+                    for i, r in enumerate(rows)):   # (a stray top-level joint hangs from joint 0 in Blender)
             continue
         if [r['index'] for r in rows] != list(range(len(rows))):
             raise SystemExit(f'{name}: joints {[r["index"] for r in rows]}: they must be numbered 0..{len(rows) - 1}')
@@ -200,7 +206,7 @@ def export_base(a, kw):
     if not mp or not os.path.exists(mp):
         return None
     man = json.load(open(mp))
-    want = man.get('character_sha1')
+    want = man.get('stage_raw_sha1') or man.get('character_sha1')
     sf = man.get('stage_files') or {}
     if not want or not sf or not os.path.exists(kw['stage_path']) or \
             hashlib.sha1(open(kw['stage_path'], 'rb').read()).hexdigest() == want:
@@ -212,6 +218,11 @@ def export_base(a, kw):
     rp = os.path.join(root, sf['reqlist']) if sf.get('reqlist') else None
     print(f"  base: the stage folder's stage.bin changed since the export (an earlier import?): rebuilding from "
           f"the export's copies ({os.path.join(root, 'stage_base')})")
+    kw = {k: v for k, v in kw.items() if k not in ('stage_data', 'stage_ext')}
+    if sf.get('stage_reqlist'):                  # stage.bin's external pointers: the files it pointed into
+        data, ext, _ = EX.folder_external_data({'offsets': {'stage': sf['stage_offsets']}}, os.path.join(root, 'stage_base'),
+                                               open(sp, 'rb').read(), 'stage', 'stage_reqlist.txt')
+        kw.update(stage_data=data, stage_ext=ext)
     return dict(kw, header_path=hp, stage_path=sp, stage_int_head=sf['stage_int_head']), rp
 
 
@@ -340,6 +351,9 @@ def main(argv=None):
             newline.join(req) + (newline if req_raw.endswith(b'\n') else ''))
     if a.out is None:
         set_stage_head(cfg_path, head)
+        sreq = os.path.join(out, 'stage_reqlist.txt')
+        if os.path.exists(sreq):
+            os.remove(sreq)
     # collision lines, map objects, spawn locations, bounds (the .blend's Collision / Stage objects)
     import gamedata as GD
     for msg in GD.apply_stage(a.work_dir, getattr(textures, 'manifest', None) or {}, os.path.join(out, 'stage.bin'),

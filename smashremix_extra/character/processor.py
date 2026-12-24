@@ -386,7 +386,7 @@ class CharacterProcessor:
         if "files" not in config:
             print(
                 "WARNING: No files defined in config.yaml. Setting all files to 0x0")
-            config["files"] = [0x0] * 4
+            config["files"] = ["0x0"] * 4
 
         output_path = f"build/extra_characters/{character_folder}/"
         original_path = f"extra_characters/{character_folder}/"

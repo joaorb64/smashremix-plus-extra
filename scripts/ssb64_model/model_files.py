@@ -32,6 +32,14 @@ G_TEXTURE_GEN, G_TEXTURE_GEN_LINEAR = 0x40000, 0x80000
 # what a material keeps of the geometry mode
 GEOM_BITS = G_CULL_FRONT | G_CULL_BACK | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR
 GEOM_CMD = 0xD9000000 | (~GEOM_BITS & 0xFFFFFF)          # gSPGeometryMode: AND mask (clear those), then set w1
+G_SHADING_SMOOTH = 0x200000      # (stage DLs set it per material; fighters' never do: kept only when a DL sets it)
+
+
+def geom_cmd(geom):
+    """gSPGeometryMode word 0 for a material's geometry mode: clears what it keeps (+ smooth shading if on)."""
+    return 0xD9000000 | (~(GEOM_BITS | (geom & G_SHADING_SMOOTH)) & 0xFFFFFF)
+
+
 GEOM_DEFAULT = G_LIGHTING | G_CULL_BACK                  # the game's fighter drawing: lit, back faces culled
 JOINT_COMMON_START = 4     # player joints[0..3]: TopN, TransN, XRotN, YRotN; DObjDesc i = joints[i + 4]
 # modelparts_container is indexed by fighter joint number directly (index 6 = joint 6)
@@ -328,12 +336,12 @@ GROUND_LAYERS = 4           # gr_desc[4]: {DObjDesc*, anim_joints, p_mobjsubs, p
 
 
 def load_stage(header_path, stage_path, header_int_head, header_ext_head, stage_int_head,
-               ground=GROUND_DATA, stage_ext=None, only_file=None):
+               ground=GROUND_DATA, stage_ext=None, only_file=None, stage_data=None):
     """A stage's geometry layers (MPGroundData.gr_desc[0..3] in header.bin, pointing into
     stage.bin through the header's external chain) -> a Fighter whose details are
     'L0'..'L3' (only the layers that have a model), each like an item's single model."""
     header = open(header_path, 'rb').read()
-    char = open(stage_path, 'rb').read()
+    char = stage_data if stage_data is not None else open(stage_path, 'rb').read()
     h_int = chain(header, header_int_head) if header_int_head < 0x3FFFC else {}
     h_ext = chain(header, header_ext_head) if header_ext_head < 0x3FFFC else {}
     char_int = chain(char, stage_int_head) if stage_int_head < 0x3FFFC else {}
@@ -699,7 +707,7 @@ def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
                 elif op == 0xD9:                                 # geometry mode: keep lighting + culling
                     st['geom'] = (st['geom'] & (w0 | 0xFF000000)) | w1
                     st['state'] = dict(st['state'])
-                    st['state'][(0xD9, 0)] = (GEOM_CMD, st['geom'] & GEOM_BITS)
+                    st['state'][(0xD9, 0)] = (geom_cmd(st['geom']), st['geom'] & (GEOM_BITS | G_SHADING_SMOOTH))
                 elif op == 0xDB and (w0 & 0xFFFF0000) == 0xDB0A0000:   # light colors (per material too)
                     st['state'] = dict(st['state'])
                     st['state'][(0xDB, w0 & 0xFFFF)] = (w0, w1)

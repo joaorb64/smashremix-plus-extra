@@ -179,11 +179,17 @@ class ItemProcessor(ExtraImportProcessor):
         src = lambda key: f"{output_path}/{images[key]}" if images.get(key) else None
         index = len(self.items)
         custom = self.remix_standard_items + index      # 0-based among custom items
+        imgs = {
+            "item_switch": name_images.item_switch_image(display, src("item_switch")),
+            "training": name_images.training_image(str(config.get("training_name", display)), src("training")),
+            "training_hud": name_images.training_hud_image(display, src("training_hud")),
+        }
+        for key, img in imgs.items():            # the generated name images, to look at (build/extra_items/<Name>/name_*.png)
+            img.save(f"{output_path}/name_{key}.png")
         sprites = [
-            name_images.sprite_asm("item_switch", name_images.item_switch_image(display, src("item_switch")), "i4"),
-            name_images.sprite_asm("training", name_images.training_image(str(config.get("training_name", display)), src("training")), "ia8"),
-            name_images.sprite_asm("training_hud", name_images.training_hud_image(display, src("training_hud")), "ia8",
-                                  name_images.TRAINING_HUD_TINT),
+            name_images.sprite_asm("item_switch", imgs["item_switch"], "i4"),
+            name_images.sprite_asm("training", imgs["training"], "ia8"),
+            name_images.sprite_asm("training_hud", imgs["training_hud"], "ia8", name_images.TRAINING_HUD_TINT),
         ]
         with open(f"{output_path}/generated.asm", "a", encoding="utf-8") as f:
             f.write("\n// Name sprites\nscope NAME {\n" + "\n".join(sprites) + "\n}\n")

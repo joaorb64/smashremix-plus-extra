@@ -648,6 +648,13 @@ reduced if there are more), with a palette per costume.
   import fixes both (white vertex colors; faces with no UVs in the first map take the
   other map's) and says so. Model parts don't need vertex groups (they're drawn on
   their joint); body meshes do.
+- **Seams between joints** (knees, elbows, neck): a triangle may have vertices on at most two
+  joints: the joint that draws it plus one drawn *before* it (usually its parent). The game keeps
+  the earlier joint's vertices in the RSP's 32-slot vertex cache and the later joint reuses them, so
+  the seam follows the earlier joint's pose. It never works the other way (the earlier joint is
+  drawn first), a triangle can't mix three joints, and a seam with many vertices runs out of cache
+  slots. The import stops with an error naming the case: weight those vertices to one or two joints,
+  or reduce the seam's vertex count.
 - **Object names**: the import reads `part3_hi_j08` and `part3_hi_j08.001` as one
   piece (drawn together). Meshes outside `Costume 0` / `Low detail` / `Model parts`
   are not imported (a warning lists the ones on the armature).

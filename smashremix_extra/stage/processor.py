@@ -169,6 +169,10 @@ class StageProcessor:
             name=f"{stage_folder}_stage",
             internal_file_table_offset=config['offsets']['stage'][0],
             internal_file_resource_offset=config['offsets']['stage'][1],
+            # stage_reqlist.txt: the files stage.bin's own external pointers go to (vanilla
+            # Dream Land / Yoshi's Island have some); most stages have none
+            reqlist_path=(f"{output_path}/stage_reqlist.txt"
+                          if os.path.isfile(f"{output_path}/stage_reqlist.txt") else None),
             compression_level=2
         )
 

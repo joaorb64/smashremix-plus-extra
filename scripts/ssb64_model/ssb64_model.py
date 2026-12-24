@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Edit Smash 64 models in Blender: fighters, items / projectiles and stages.
 
+    ssb64_model.py new-stage BASE FOLDER             a new stage folder from a vanilla stage (new_stage.py)
     ssb64_model.py new BASE FOLDER                   a new character folder from a vanilla fighter (new_character.py)
     ssb64_model.py export SOURCE [NAME] OUT_DIR     game files -> OUT_DIR/model.blend
     ssb64_model.py import OUT_DIR [TARGET]           edited model.blend -> game files
@@ -200,6 +201,10 @@ def cmd_import(a, extra):
                          f'{src.get("rom") or "loose files"}, not a folder)')
     if not os.path.isdir(target):
         raise SystemExit(f'{target}: no such folder')
+    if kind == 'fighter' and not a.out and not os.path.exists(os.path.join(target, 'character.bin')):
+        raise SystemExit(f'{target} is not a character folder (no character.bin). Make one with: '
+                         'ssb64_model.py new BASE FOLDER (for example: new MARIO extra_characters/MyMario), '
+                         'export that folder, and import back to it')
 
     work = os.path.abspath(a.work or os.path.join(out_dir, 'import_work'))
     if not a.no_blend:
@@ -256,6 +261,13 @@ def main(argv=None):
     p.add_argument('base', metavar='BASE', help='vanilla fighter (CAPTAIN, MARIO, FOX...)')
     p.add_argument('folder', metavar='FOLDER', help='extra_characters/<Name>')
     p.add_argument('--name', help='display name')
+    p.add_argument('--force', action='store_true', help='overwrite an existing folder\'s config.yaml')
+
+    p = sub.add_parser('new-stage', help='a new stage folder from a vanilla stage (then export it)')
+    p.add_argument('base', metavar='BASE', help='vanilla stage (DREAMLAND, CASTLE...)')
+    p.add_argument('folder', metavar='FOLDER', help='extra_stages/<Name>')
+    p.add_argument('--name', help='display name')
+    p.add_argument('--series', help='series logo constant')
     p.add_argument('--force', action='store_true', help='overwrite an existing folder\'s config.yaml')
 
     p = sub.add_parser('export', help='game files -> OUT_DIR/model.blend')
@@ -318,6 +330,10 @@ def main(argv=None):
         import new_character
         new_character.main([a.base, a.folder] + (['--name', a.name] if a.name else [])
                            + (['--force'] if a.force else []))
+    elif a.cmd == 'new-stage':
+        import new_stage
+        new_stage.main([a.base, a.folder] + (['--name', a.name] if a.name else [])
+                       + (['--series', a.series] if a.series else []) + (['--force'] if a.force else []))
     elif a.cmd == 'export':
         if len(a.rest) > 2:
             ap.error('export: SOURCE [NAME] OUT_DIR')

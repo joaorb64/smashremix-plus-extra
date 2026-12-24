@@ -274,7 +274,7 @@ class KirbyHats:
         self.extra_jkirby_actions = 0
         self.kirby_action_names = []    # [(action id constant, training mode string)], assembly order
         self.counts = {}                # {character folder: count_kirby_actions()}
-        self.files = {}                 # {hat owner's folder: its hat file} (shared: kirby_hat_from)
+        self.files = {}                 # {character folder: its hat file}
 
     # ---------------------------------------------------------------- per character
     def process_character(self, char_folder, original_path, output_path):
@@ -312,20 +312,10 @@ class KirbyHats:
                                  compression_level=0,
                                  dedupe=True)  # only File.<NAME>_KIRBY_ANIM_* constants
 
-        # config.yaml kirby_hat_from: <character folder>: wear that character's hat (one hat file in
-        # the ROM, in every sharer's req list; each still gets its own hat id and main.bin pointer)
+        # (identical hat files of different characters are stored once: FileManager.dedupe)
         path = os.path.join(output_path, "kirby_hat", "kirby_hat.bin")
         owner = char_folder
-        config = yaml.safe_load(open(os.path.join(original_path, "config.yaml"), encoding="utf-8")) or {}
-        share = config.get("kirby_hat_from")
-        if share:
-            if os.path.exists(path):
-                raise SystemExit(f"{char_folder}: kirby_hat_from: {share}, but it has its own kirby_hat/kirby_hat.bin")
-            owner = share
-            path = os.path.join(os.path.dirname(os.path.normpath(original_path)), share, "kirby_hat", "kirby_hat.bin")
-            if not os.path.exists(path):
-                raise SystemExit(f"{char_folder}: kirby_hat_from: {share}, but there is no {path}")
-        elif not os.path.exists(path):
+        if not os.path.exists(path):
             return False
         data = open(path, "rb").read()
         offsets, head = hat_file_offsets(data)

@@ -171,13 +171,20 @@ def object_files(cfg, char_dir, name):
 
 
 def stage_files(cfg, stage_dir):
-    """A stage folder's header.bin / stage.bin and chain heads (config.yaml offsets)."""
+    """A stage folder's header.bin / stage.bin and chain heads (config.yaml offsets). A stage.bin with an
+    external chain (vanilla Dream Land: stage_reqlist.txt) comes with the files it points into appended."""
     off = cfg.get('offsets') or {}
     if 'header' not in off or 'stage' not in off:
         raise SystemExit(f'{stage_dir}/config.yaml: offsets: header / stage missing')
-    return dict(header_path=os.path.join(stage_dir, 'header.bin'), stage_path=os.path.join(stage_dir, 'stage.bin'),
-                header_int_head=int(off['header'][0], 16), header_ext_head=int(off['header'][1], 16),
-                stage_int_head=int(off['stage'][0], 16))
+    out = dict(header_path=os.path.join(stage_dir, 'header.bin'), stage_path=os.path.join(stage_dir, 'stage.bin'),
+               header_int_head=int(off['header'][0], 16), header_ext_head=int(off['header'][1], 16),
+               stage_int_head=int(off['stage'][0], 16))
+    if len(off['stage']) > 1 and int(off['stage'][1], 16) < 0x3FFFC:
+        data, ext, _ = folder_external_data(cfg, stage_dir, open(out['stage_path'], 'rb').read(),
+                                            'stage', 'stage_reqlist.txt')
+        if ext:
+            out.update(stage_data=data, stage_ext=ext)
+    return out
 
 
 def read_config(char_dir):
@@ -889,8 +896,15 @@ class Exporter:
         d = os.path.join(self.out, 'stage_base')
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'header.bin'), 'wb').write(bytes(self.f.main))
-        open(os.path.join(d, 'stage.bin'), 'wb').write(bytes(self.f.char))
+        raw = open(kw['stage_path'], 'rb').read()         # (the folder's file: not the one with external files appended)
+        open(os.path.join(d, 'stage.bin'), 'wb').write(raw)
+        self.manifest['stage_raw_sha1'] = hashlib.sha1(raw).hexdigest()
         info = dict(header='stage_base/header.bin', stage='stage_base/stage.bin', stage_int_head=kw['stage_int_head'])
+        sreq = os.path.join(stage_dir, 'stage_reqlist.txt')
+        if 'stage_ext' in kw and os.path.exists(sreq):      # stage.bin's external pointers (vanilla Dream Land)
+            open(os.path.join(d, 'stage_reqlist.txt'), 'wb').write(open(sreq, 'rb').read())
+            info['stage_reqlist'] = 'stage_base/stage_reqlist.txt'
+            info['stage_offsets'] = list(((read_config(stage_dir).get('offsets') or {}).get('stage')) or [])
         req = os.path.join(stage_dir, 'header_reqlist.txt')
         if os.path.exists(req):
             open(os.path.join(d, 'header_reqlist.txt'), 'wb').write(open(req, 'rb').read())
@@ -1062,15 +1076,15 @@ def rom_external_data(entries, entry):
     return bytes(data), ext
 
 
-def folder_external_data(cfg, char_dir, char_bytes):
+def folder_external_data(cfg, char_dir, char_bytes, key='character', reqname='character_reqlist.txt'):
     """A character folder's character.bin followed by the vanilla files its EXTERNAL chain points
     into (config.yaml offsets: character [internal, external head]; character_reqlist.txt: one file
     ID per pointer, in chain order; files from motions.ORIGINAL_ROM), and {field offset: target
     offset} for those pointers - like rom_external_data. Ryu's electric skeleton takes its bone
     texture from vanilla file 0x12B this way. -> (data, ext, ext_head) (ext_head None: no chain)."""
-    off = (cfg.get('offsets') or {}).get('character') or []
+    off = (cfg.get('offsets') or {}).get(key) or []
     ext_head = int(off[1], 16) if len(off) > 1 else 0x3FFFC
-    req = os.path.join(char_dir, 'character_reqlist.txt') if char_dir else None
+    req = os.path.join(char_dir, reqname) if char_dir else None
     if ext_head >= 0x3FFFC or not req or not os.path.exists(req):
         return bytes(char_bytes), {}, None
     ids = []

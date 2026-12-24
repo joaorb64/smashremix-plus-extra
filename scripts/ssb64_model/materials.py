@@ -281,8 +281,23 @@ class Material:
         self.wrap_s = props.get('n64_wrap_s') or wrap.get('s', 'clamp')
         self.wrap_t = props.get('n64_wrap_t') or wrap.get('t', 'clamp')
         # tile clamped past the texture's size (vanilla fighters): keep the clamp bit
-        self.clamp_bits = tuple(2 if (props.get(f'n64_clamp_{a}') or wrap.get(f'clamp_{a}')) else 0
-                                for a in 'st')
+        def _clamped(a):          # (a tile clamped past its size: the property is the extent, 0 = none; read as text)
+            try:
+                return float(props.get(f'n64_clamp_{a}') or 0) != 0
+            except ValueError:
+                return False
+        self.clamp_bits = tuple(2 if (_clamped(a) or wrap.get(f'clamp_{a}')) else 0 for a in 'st')
+        if not e.get('tile_size'):      # (a new material copying a clamped tile, e.g. a mirrored half logo: the
+            for i, a in enumerate('st'):    # tile is the clamp extent (in texture widths) wide, not the texture)
+                try:
+                    ext = float(props.get(f'n64_clamp_{a}') or 0)
+                except ValueError:
+                    ext = 0
+                if ext > 1:
+                    if i == 0:
+                        self.tile_w = int(round(self.w * ext))
+                    else:
+                        self.tile_h = int(round(self.h * ext))
         for ax in (self.wrap_s, self.wrap_t):
             if ax not in WRAP_BITS:
                 raise SystemExit(f'{name}: wrap mode {ax!r} (use repeat, mirror or clamp)')
@@ -560,7 +575,7 @@ class Material:
             raise SystemExit(f'{name}: n64_lighting {lighting!r} (use on or off)')
         old_geom = next((b for a, b in self.state if a >> 24 == 0xD9),
                         next((int(b, 16) for a, b in e.get('state') or [] if a.startswith('D9')), None))
-        geom = MF.GEOM_DEFAULT if old_geom is None else old_geom & MF.GEOM_BITS
+        geom = MF.GEOM_DEFAULT if old_geom is None else old_geom & (MF.GEOM_BITS | MF.G_SHADING_SMOOTH)
         if cull is not None:
             geom = (geom & ~0x600) | CULL[cull]
         if lighting is not None:
@@ -571,7 +586,7 @@ class Material:
                 raise SystemExit(f'{name}: n64_texgen {texgen!r} (use {", ".join(TEXGEN)})')
             geom = (geom & ~(MF.G_TEXTURE_GEN | MF.G_TEXTURE_GEN_LINEAR)) | TEXGEN[texgen]
         self.texgen = bool(geom & MF.G_TEXTURE_GEN)
-        self.state = [s for s in self.state if s[0] >> 24 != 0xD9] + [(MF.GEOM_CMD, geom)]
+        self.state = [s for s in self.state if s[0] >> 24 != 0xD9] + [(MF.geom_cmd(geom), geom)]
         self.cull = next(k for k, v in CULL.items() if v == geom & 0x600)
         self.lit = bool(geom & MF.G_LIGHTING)
         # texture filtering: bilinear is the game's (not written); point / average are
