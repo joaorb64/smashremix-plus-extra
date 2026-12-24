@@ -589,6 +589,16 @@ def _recolored(src, pal0, palp, name):
     share a color in palette 0 take one of their palette-p colors). In memory only."""
     import numpy as np
 
+    def stamp(img):
+        try:
+            return os.path.getmtime(bpy.path.abspath(img.filepath, library=img.library)) if img.filepath else 0
+        except OSError:
+            return 0
+    sig = f'{src.name}|{pal0.name}|{palp.name}|{stamp(src)}|{stamp(pal0)}|{stamp(palp)}|{tuple(src.size)}'
+    cached = bpy.data.images.get(name)
+    if cached is not None and cached.get('n64_recolor_sig') == sig and tuple(cached.size) == tuple(src.size):
+        return cached                          # (same inputs: nothing to redo)
+
     def px(img):
         n = len(img.pixels)                    # (loads it)
         a = np.empty(n, np.float32)
@@ -599,8 +609,13 @@ def _recolored(src, pal0, palp, name):
     if not len(a) or not len(s_) or len(a) != len(b):
         return src
     key = lambda c: (np.round(c * 255).astype(np.int64) * [1 << 24, 1 << 16, 1 << 8, 1]).sum(-1)  # noqa: E731
-    lut = dict(zip(key(a).tolist(), b.tolist()))
-    out = np.array([lut.get(k, c) for k, c in zip(key(s_).tolist(), s_.tolist())], np.float32)
+    ka = key(a)[::-1]                          # (a color in two places: the last one's, like a dict)
+    uk, first = np.unique(ka, return_index=True)
+    ub = b[::-1][first]
+    ks = key(s_)
+    pos = np.minimum(np.searchsorted(uk, ks), len(uk) - 1)
+    hit = uk[pos] == ks
+    out = np.where(hit[:, None], ub[pos], s_).astype(np.float32)
     img = bpy.data.images.get(name)
     if img is None or tuple(img.size) != tuple(src.size):
         if img is not None:
@@ -609,6 +624,7 @@ def _recolored(src, pal0, palp, name):
     game_alpha(img)
     img.pixels.foreach_set(out.ravel())
     img.update()
+    img['n64_recolor_sig'] = sig
     try:
         img.pack()                       # (a generated image's pixels aren't saved otherwise)
     except RuntimeError:
@@ -1564,8 +1580,13 @@ def game_alpha_all():
         game_alpha(img)
 
 
+_VIEW_SUPPRESS = []
+
+
 def _image_changed(*_):
     """An image was picked / opened on a texture node: refresh those materials' N64 view."""
+    if _VIEW_SUPPRESS:                          # (a costume / expression switch: refreshed once after)
+        return
     for m in bpy.data.materials:
         tex = _tex_node(m)
         if tex is not None:
@@ -5494,14 +5515,24 @@ def _costume_shown(scene):
     return int(scene.get('n64_costume_shown', 0))
 
 
+_IMG_BY_PATH = {}
+
+
 def _load_image(path):
     if not path or not os.path.exists(path):
         return None
     want = os.path.normpath(path)
+    hit = bpy.data.images.get(_IMG_BY_PATH.get(want, ''))
+    if hit is not None and hit.filepath and \
+            os.path.normpath(bpy.path.abspath(hit.filepath, library=hit.library)) == want:
+        return hit
     for img in bpy.data.images:                 # (the .blend's own copy: a relative path)
         if img.filepath and os.path.normpath(bpy.path.abspath(img.filepath, library=img.library)) == want:
+            _IMG_BY_PATH[want] = img.name
             return game_alpha(img)
-    return game_alpha(bpy.data.images.load(path, check_existing=True))
+    img = game_alpha(bpy.data.images.load(path, check_existing=True))
+    _IMG_BY_PATH[want] = img.name
+    return img
 
 
 def costume_file(base_name, k, base_mat=None):
@@ -5810,6 +5841,15 @@ def _view_objects(coll_name):
 def apply_costume(scene, k):
     """Show costume k: its collection (the others hidden), and the parts' / low detail's
     materials in its colors (object-linked slots; costume 0 = the meshes' own)."""
+    _VIEW_SUPPRESS.append(1)
+    try:
+        _apply_costume(scene, k)
+    finally:
+        _VIEW_SUPPRESS.pop()
+    _image_changed()                            # (the materials whose image changed: one pass)
+
+
+def _apply_costume(scene, k):
     k = max(0, min(int(k), max(_costume_count() - 1, 0)))
     scene['n64_costume_shown'] = k
     vl = scene.view_layers[0] if bpy.context.view_layer is None else bpy.context.view_layer
@@ -5828,10 +5868,14 @@ def apply_costume(scene, k):
             if base is None:
                 continue
             if k == 0:
-                slot.link = 'DATA'
+                if slot.link != 'DATA':
+                    slot.link = 'DATA'
             else:
-                slot.link = 'OBJECT'
-                slot.material = _costume_mat(base, k)
+                if slot.link != 'OBJECT':
+                    slot.link = 'OBJECT'
+                want = _costume_mat(base, k)
+                if slot.material is not want:
+                    slot.material = want
         if k == 0:
             ob.pop('n64_costume_preview', None)
         else:
@@ -6708,7 +6752,7 @@ class N64_OT_costume_show(bpy.types.Operator):
     bl_idname = 'n64.costume_show'
     bl_label = 'Show Costume'
     bl_description = 'Show this costume (its collection; parts and low detail in its colors)'
-    bl_options = {'UNDO'}
+
     costume: bpy.props.IntProperty()
 
     def execute(self, context):
