@@ -1,0 +1,58 @@
+# New character based on MARIO (ssb64_model.py new): export this folder, edit it in Blender, import
+# [InternalFileTableOffsetBytes, InternalFileResourceOffsetBytes]
+offsets:
+  main: ["0114", "0000"]
+  character: ["0008", "3FFFC"]
+
+definitions:
+  base_character: MARIO
+  select_pose: 4
+  variant_type: NA
+
+name: "Clippy"
+num_costumes: 5
+
+# Charge Smashes option: the animation frame a held smash pauses on (forward = the checkmark reared
+# back; up / down = Mario's)
+charge_smash_frames:
+  forward: 10
+  up: 5
+  down: 4
+
+results:
+  name: "CLIPPY"
+
+# Files 6, 7, 8, 9 (MARIO's)
+# Neutral-B paper airplane: Mario's fireball files (0xCC data, 0x129 model), made his own
+files: [["airplane_hitbox", "3FFFC", "0000"], "0x164", "0x129", "0x0"]
+append_files: [["airplane_gfx", "05D4", "3FFFC"]]
+
+# Featherweight bouncy paperclip (Mario's value in comments): jumps high, a bit quicker,
+# but flies further when hit.
+attributes:
+  num_jumps: 3              # 2: an extra hop
+  base_jump_height: 32.0    # 26
+  aerial_jump_height: 1.1   # 0.9
+  gravity: 2.0              # 2.4: floatier
+  max_fall_speed: 38.0      # 44
+  fast_fall_speed: 62.0     # 70
+  weight: 0.7               # 1.0: launched much further
+  walk_speed_multi: 0.33    # 0.30
+  dash_speed: 60.0          # 54
+  run_speed: 50.0           # 44
+  aerial_speed_max_x: 34.0  # 30
+
+# The announcer saying "Clippy" (scripts/splice_announcer.py: "K" from Cloud + "lippy" from Slippy)
+sounds:
+  "FFF0": AnnouncerClippy
+  "FFF1": PaperThrow        # neutral-B throw swish (clippy-work scripts/make_paper_sfx.py)
+  "FFF2": CHANT             # crowd chant (ssb64-fighter-kit tools/make_chant.py)
+announcer_fgm: "FFF0"
+sounds_special:
+  "FFF2":
+    fgm_type: CHANT
+    length: 280
+
+# Results-screen jingle (clippy-work scripts/make_victory.py): played at full volume
+victory_theme:
+  master_volume_override: 127
