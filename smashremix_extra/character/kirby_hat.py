@@ -41,8 +41,10 @@ from smashremix_extra.logger import logger
 KIRBY_CHAR_FILE = 0x148
 ROM = os.path.join(SMASHREMIX_PATH, "roms/original.z64")
 KIRBY_HATS_ASM = "src/KirbyHats.asm"
+COSTUMES_ASM = "src/Costumes.asm"
 PART_SIZE = 0x14
 HEADER_SIZE = 4 * PART_SIZE
+KIRBY_COSTUMES = 5          # vanilla ones (Remix adds more in code: src/costumes/Kirby.asm)
 
 
 def hat_file_offsets(data):
@@ -85,7 +87,24 @@ def hat_file_offsets(data):
     off["grab_item" if grab else "left_item" if left else "item"] = item
     off["limbs"] = end if data[-4:] == b"KHPB" else -1
     off["extras"] = [part(hdr + 4 * PART_SIZE + 2 * PART_SIZE * k) for k in range(n_extra)]
+    for p in [off] + off["extras"]:
+        p["own_colors"] = _own_colors(data, ptrs, p)
     return off, head
+
+
+def _own_colors(data, ptrs, part):
+    """Whether a hat's body looks the same in all of Kirby's vanilla costumes (e.g. Mr. Game & Watch's,
+    all black): its face material has the same palette for each. Remix's added costumes then mustn't
+    put their own on it (KirbyHats._keep_colors)."""
+    for detail in ("hi", "lo"):
+        mobjsub = ptrs.get(part[f"ms_{detail}"])
+        palettes = ptrs.get(mobjsub + 0x2C) if mobjsub is not None else None    # MObjSub.palettes
+        if palettes is None:
+            return False
+        at = [ptrs.get(palettes + 4 * c) for c in range(KIRBY_COSTUMES)]
+        if None in at or len({bytes(data[a:a + 0x20]) for a in at}) != 1:       # (CI4: 16 colors)
+            return False
+    return True
 
 
 def _blank_comments(text):
@@ -341,7 +360,8 @@ class KirbyHats:
         self.hats.append(dict(char=char_folder, file=f, offsets=offsets, size=len(data), slot=None))
         print(f"Kirby hat: {char_folder} -> {len(data)} bytes" + (f" ({owner}'s, shared)" if owner != char_folder else "")
               + ", offsets "
-              + ", ".join(f"{k} 0x{v:X}" if v >= 0 else f"{k} -" for k, v in offsets.items() if k != "extras")
+              + ", ".join(f"{k} 0x{v:X}" if v >= 0 else f"{k} -" for k, v in offsets.items() if k not in ("extras", "own_colors"))
+              + (", keeps its colors" if offsets["own_colors"] else "")
               + (f", {len(offsets['extras'])} extra hat(s)" if offsets["extras"] else ""))
         return True
 
@@ -519,9 +539,52 @@ class KirbyHats:
         text = text[:last_add.end()] + "\n".join(lines) + "\n" + text[last_add.end():]
         if any(h["offsets"]["limbs"] >= 0 for h in self.hats):
             text = self._limbs_asm(text, entries, first)
+        if any(o["own_colors"] for _, _, o in entries):
+            text = self._keep_colors(text, entries, first)
         open(KIRBY_HATS_ASM, "w", encoding="utf-8").write(text)
 
         logger.info(f"Kirby hats: {[h['char'] for h in self.hats]} from id 0x{first:02X}")
+
+    def _keep_colors(self, text, entries, first):
+        """Remix's added Kirby costumes replace the palette / colors of his body part's materials, which
+        the hats share: skip that for hats with their own colors (the vanilla costume script then
+        holds its last costume's, the same as the others)."""
+        src = open(COSTUMES_ASM, encoding="utf-8").read()
+        anchor = re.search(r'\n[ \t]*// get the unique ID for this "image"[^\n]*\n', src)
+        if not anchor:
+            raise SystemExit("Costumes.asm: check_for_custom_costume_ not found (Remix changed it?)")
+        block = f"""
+        // smashremix-extra: hats with their own colors don't take the added costumes' (t1 = player struct)
+        lw      t6, 0x0008(t1)                  // t6 = character ID
+        lli     at, Character.id.KIRBY
+        beq     t6, at, _check_hat_colors
+        lli     at, Character.id.JKIRBY
+        bne     t6, at, _costume_colors
+        nop
+        _check_hat_colors:
+        lw      t6, 0x0900(t1)                  // t6 = Kirby's body (joint 6): the part with the hat
+        bne     t6, s4, _costume_colors         // if another part, skip
+        lb      t6, 0x0981(t1)                  // t6 = its current model part = hat ID
+        addiu   t6, t6, -0x{first:02X}                  // t6 = extra hat index
+        sltiu   at, t6, {len(entries)}                    // at = 0 if not an extra hat (unsigned: also below)
+        beqz    at, _costume_colors
+        nop
+        li      at, KirbyHats.extra_hat_own_colors
+        addu    at, at, t6
+        lbu     at, 0x0000(at)                  // at = 1 if the hat keeps its colors
+        bnez    at, _original_check
+        nop
+        _costume_colors:
+"""
+        src = src[:anchor.start()] + "\n" + block.strip("\n") + "\n" + src[anchor.start():]
+        open(COSTUMES_ASM, "w", encoding="utf-8").write(src)
+
+        after = re.search(r"\n[ \t]*extra_hat_slots:\n[ \t]*dw [^\n]*\n", text)
+        return (text[:after.end()]
+                + "    // our hats' (by hat id): 1 = same colors in all costumes (check_for_custom_costume_)\n"
+                + "    extra_hat_own_colors:\n"
+                + "    db " + ", ".join(str(int(o["own_colors"])) for _, _, o in entries) + "\n"
+                + "    OS.align(4)\n" + text[after.end():])
 
     def _limbs_asm(self, text, entries, first):
         """Arms / feet replaced by a hat: every fighter draw (ftDisplayMainProcDisplay), Kirby / J Kirby

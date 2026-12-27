@@ -1721,7 +1721,49 @@ class CharacterAppender:
         with open("src/Stages.asm", "w", encoding="utf-8") as f:
             f.write(stages)
 
+    def _patch_fighter_tint(self):
+        """CharEnvColor.fighter_tint: lets a stage give each fighter its own env color (hazards.asm).
+
+        While it's 1, a fighter's fog_color (player struct 0x0A8C, RGBA) is used instead of the stage's
+        light color, if its alpha is FF. Don't set is_use_fogcolor for this: the game then skips
+        Remix's env color hook, which also puts on the custom display lists of some models (Kazooie's
+        wings...) at every draw. Without it those parts are left with their cut original lists."""
+        path = "src/CharEnvColor.asm"
+        with open(path, 'r', encoding='utf-8') as f:
+            source = f.read()
+        for pattern, new, what in [
+            (r"(\n    scope state \{\n)",
+             "\n    // smashremix-extra: 1 while the stage tints each fighter (its fog_color), see\n"
+             "    // _patch_fighter_tint in character_appender.py. The stage sets it every frame.\n"
+             "    fighter_tint:\n"
+             "    dw 0\n"
+             r"\1", "tables"),
+            (r"(// t2 = moveset override value\n        beqz    t2, )_fix_parts( [^\n]*\n        nop\n)",
+             r"\1_fighter_tint\2", "moveset check"),
+            (r"(\n        _fix_parts:\n)",
+             "\n        b       _fix_parts\n"
+             "        nop\n\n"
+             "        // smashremix-extra: a2 = the fighter's own tint, if the stage gives one\n"
+             "        _fighter_tint:\n"
+             "        li      t9, fighter_tint\n"
+             "        lw      t9, 0x0000(t9)              // t9 = 1 if the stage tints fighters\n"
+             "        beqz    t9, _fix_parts\n"
+             "        lbu     t2, 0x0A8F(s8)              // t2 = tint alpha\n"
+             "        lli     t9, 0x00FF\n"
+             "        beql    t2, t9, _fix_parts          // if the fighter has a tint, use it\n"
+             "        addiu   a2, s8, 0x0A8C              // a2 = its address\n"
+             r"\1", "parts"),
+            (r"(scope reset_custom_display_lists_: \{\n)",
+             r"\1        li      a1, fighter_tint            // smashremix-extra: no tint until a stage sets it"
+             "\n        sw      r0, 0x0000(a1)              // ~\n", "reset")]:
+            source, count = re.subn(pattern, new, source)
+            if count != 1:
+                raise RuntimeError(f"{path}: fighter tint: {what} not found")
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(source)
+
     def _patch_stage_asm(self):
+        self._patch_fighter_tint()
         # Item.asm
         num_items = 0
 
