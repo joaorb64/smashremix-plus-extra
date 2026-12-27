@@ -3,6 +3,8 @@
 // thread while the old preview is hidden. Then the preview fighter is made as usual, and the game's own load copies
 // those files from the buffer instead of decompressing them (see "VS character select" below).
 //
+// The training, 1P game and bonus (BTT/BTP) character selects do the same with their own slots and functions.
+//
 // Stage select: loads the preview model of the stage under the cursor in a low priority thread, so scrolling
 // over the stages doesn't wait for the stage file (and its decompression) to load. While it loads, the old
 // preview (wallpaper image and model) is hidden so it isn't mistaken for the stage under the cursor. The tiles
@@ -503,7 +505,7 @@ scope DeferredLoad {
     }
 
     // ------------------------------------------------------------------------------------------------------------
-    // VS character select
+    // Character selects
     //
     // The loader thread only reads and decompresses: it uses its own DMA message queue, never allocates and never
     // writes the game's file loading state. mnPlayersVSMakeFighter, mnPlayersVSFuncRun and the rest stay on the
@@ -524,15 +526,26 @@ scope DeferredLoad {
     constant SY_TASKMAN_MALLOC(0x80004980)
     constant LB(0x800D62E0)                 // lbReloc: 0x0 table, 0x8 data, 0x18 loaded count, 0x20 loaded list
     constant FT_DATA(0x80116E10)
-    constant VS_SLOTS(0x8013BA88)           // sMNPlayersVSSlots, 0xBC each: 0x8 fighter, 0x48 fkind, 0x4C costume
-    constant VS_MAKE_FIGHTER(0x80134A8C)
     constant VS_UPDATE_FIGHTER(0x80136128)
     constant VS_UPDATE_FIGHTER_END(0x801361F8)
+    constant INIT_ALL_PARTS(0x800E9248)     // ftParamInitAllParts(gobj, costume, shade)
+    constant BONUS_GET_COSTUME(0x80133F5C)  // mnPlayers1PBonusGetCostume(fkind, button)
+    constant MAKE_STOCK_1P(0x8013419C)      // mnPlayers1PGameMakeStock(stocks, fkind)
+    constant STOCKS_1P(0x80138FB8)
+    constant STOCK_GOBJ_1P(0x80138FC0)
     constant STAGE_SIZE(0x00020000)         // files of one character; what doesn't fit loads as usual
     constant MAX_STAGED(16)
     constant MAX_IDS(64)
     constant OS_SET_TIMER(0x80037D10)       // (timer, pad, countdown hi, lo, interval hi, lo, queue, message)
     constant LOAD_SLICE(140625)              // 3 ms in CPU count cycles
+
+    // What each screen needs: player slots, slot size (0: one slot, whatever the port), fkind offset
+    // (costume follows it, the fighter is always at 0x8), pkind offset (-1: none), make fighter function
+    screen_vs:; dw 0x8013BA88, 0xBC, 0x48, 0x84, 0x80134A8C
+    screen_training:; dw 0x80138558, 0xB8, 0x48, 0x80, 0x801337BC
+    screen_1p:; dw 0x80138EE8, 0, 0x20, -1, 0x80135060
+    screen_bonus:; dw 0x80137648, 0, 0x20, -1, 0x80134108
+    screen:; dw screen_vs                   // the one the pending ports belong to, set when one is deferred
 
     made:; dw 0                             // a fighter was built this frame
     keep:; dw 0                             // a port is waiting its turn for the files in the buffer
@@ -948,16 +961,11 @@ scope DeferredLoad {
         addiu   sp, sp, 0x0020
 
         _defer:
-        sw      a2, 0x0000(t0)
-        lli     t0, 0x00BC
-        multu   a1, t0
-        mflo    t0
-        li      t1, VS_SLOTS
-        addu    t1, t1, t0
-        sw      a3, 0x004C(t1)              // costume, as the function would
-        lli     t1, 0x0001                  // GOBJ_FLAG_HIDDEN
-        bnezl   a0, pc() + 8                // the port may not have a fighter yet
-        sw      t1, 0x007C(a0)
+        li      t1, screen
+        li      t2, screen_vs
+        sw      t2, 0x0000(t1)
+        jal     defer_
+        nop
         lw      ra, 0x001C(sp)
         jr      ra
         addiu   sp, sp, 0x0020
@@ -970,6 +978,361 @@ scope DeferredLoad {
     }
 
     // @ Description
+    // Marks port a1 as waiting for character a2 with costume a3, and hides its old fighter a0.
+    // t0 = address of the port's pend entry. Uses t0 - t2.
+    scope defer_: {
+        sw      a2, 0x0000(t0)
+        li      t2, screen
+        lw      t2, 0x0000(t2)
+        lw      t0, 0x0004(t2)              // slot size
+        multu   a1, t0
+        mflo    t0
+        lw      t1, 0x0000(t2)
+        addu    t1, t1, t0                  // t1 = slot
+        lw      t2, 0x0008(t2)
+        addu    t1, t1, t2                  // t1 = &slot.fkind
+        sw      a3, 0x0004(t1)              // costume, as the make function would
+        lli     t1, 0x0001                  // GOBJ_FLAG_HIDDEN
+        bnezl   a0, pc() + 8                // the port may not have a fighter yet
+        sw      t1, 0x007C(a0)
+        jr      ra
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PTrainingMakeFighter(gobj, port, fkind, ...), as make_fighter_
+    scope training_make_fighter_: {
+        OS.patch_start(0x00142D9C, 0x801337BC)
+        j       training_make_fighter_
+        nop
+        OS.patch_end()
+
+        // only defer calls from the screen's UpdateFighter
+        li      t0, 0x80133E30
+        sltu    t1, ra, t0
+        bnez    t1, _original
+        nop
+        li      t0, 0x80133ED8
+        sltu    t1, ra, t0
+        beqz    t1, _original
+        lli     t0, Character.id.NONE
+        beq     a2, t0, _original
+        nop
+
+        addiu   sp, sp, -0x0028
+        sw      ra, 0x0024(sp)
+        sw      a0, 0x0010(sp)
+        jal     is_loaded_
+        or      a0, a2, r0
+        lw      a0, 0x0010(sp)
+        li      t0, pend
+        sll     t1, a1, 0x0002
+        addu    t0, t0, t1
+        beqz    v0, _defer                  // not loaded
+        nop
+        li      t1, made
+        lw      t1, 0x0000(t1)
+        bnez    t1, _defer                  // loaded, but another was built this frame
+        nop
+        li      t1, made
+        lli     t2, 0x0001
+        sw      t2, 0x0000(t1)
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)              // not pending
+        lw      ra, 0x0024(sp)
+        b       _original
+        addiu   sp, sp, 0x0028
+
+        _defer:
+        li      t1, screen
+        li      t2, screen_training
+        sw      t2, 0x0000(t1)
+        jal     defer_
+        nop
+        lw      ra, 0x0024(sp)
+        jr      ra
+        addiu   sp, sp, 0x0028
+
+        _original:
+        OS.copy_segment(0x00142D9C, 0x8)    // the two replaced instructions
+        j       0x801337BC + 0x8
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PGameMakeFighter(gobj, port, fkind, ...), as make_fighter_
+    scope game_1p_make_fighter_: {
+        OS.patch_start(0x0013D260, 0x80135060)
+        j       game_1p_make_fighter_
+        nop
+        OS.patch_end()
+
+        // only defer calls from the screen's UpdateFighter
+        li      t0, game_1p_update_fighter_
+        sltu    t1, ra, t0
+        bnez    t1, _original
+        nop
+        li      t0, game_1p_update_end
+        sltu    t1, ra, t0
+        beqz    t1, _original
+        lli     t0, Character.id.NONE
+        beq     a2, t0, _original
+        nop
+
+        addiu   sp, sp, -0x0028
+        sw      ra, 0x0024(sp)
+        sw      a0, 0x0010(sp)
+        jal     is_loaded_
+        or      a0, a2, r0
+        lw      a0, 0x0010(sp)
+        li      t0, pend
+        sll     t1, a1, 0x0002
+        addu    t0, t0, t1
+        beqz    v0, _defer                  // not loaded
+        nop
+        li      t1, made
+        lw      t1, 0x0000(t1)
+        bnez    t1, _defer                  // loaded, but another was built this frame
+        nop
+        li      t1, made
+        lli     t2, 0x0001
+        sw      t2, 0x0000(t1)
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)              // not pending
+        lw      ra, 0x0024(sp)
+        b       _original
+        addiu   sp, sp, 0x0028
+
+        _defer:
+        li      t1, screen
+        li      t2, screen_1p
+        sw      t2, 0x0000(t1)
+        jal     defer_
+        nop
+        lw      ra, 0x0024(sp)
+        jr      ra
+        addiu   sp, sp, 0x0028
+
+        _original:
+        OS.copy_segment(0x0013D260, 0x8)    // the two replaced instructions
+        j       0x80135060 + 0x8
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PBonusMakeFighter(gobj, port, fkind, ...), as make_fighter_
+    scope bonus_make_fighter_: {
+        OS.patch_start(0x0014A138, 0x80134108)
+        j       bonus_make_fighter_
+        nop
+        OS.patch_end()
+
+        // only defer calls from the screen's UpdateFighter
+        li      t0, bonus_update_fighter_
+        sltu    t1, ra, t0
+        bnez    t1, _original
+        nop
+        li      t0, bonus_update_end
+        sltu    t1, ra, t0
+        beqz    t1, _original
+        lli     t0, Character.id.NONE
+        beq     a2, t0, _original
+        nop
+
+        addiu   sp, sp, -0x0028
+        sw      ra, 0x0024(sp)
+        sw      a0, 0x0010(sp)
+        jal     is_loaded_
+        or      a0, a2, r0
+        lw      a0, 0x0010(sp)
+        li      t0, pend
+        sll     t1, a1, 0x0002
+        addu    t0, t0, t1
+        beqz    v0, _defer                  // not loaded
+        nop
+        li      t1, made
+        lw      t1, 0x0000(t1)
+        bnez    t1, _defer                  // loaded, but another was built this frame
+        nop
+        li      t1, made
+        lli     t2, 0x0001
+        sw      t2, 0x0000(t1)
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)              // not pending
+        lw      ra, 0x0024(sp)
+        b       _original
+        addiu   sp, sp, 0x0028
+
+        _defer:
+        li      t1, screen
+        li      t2, screen_bonus
+        sw      t2, 0x0000(t1)
+        // the bonus make function has no costume argument: defer_ stores the default one
+        sw      a1, 0x0014(sp)
+        sw      a2, 0x0018(sp)
+        sw      t0, 0x0020(sp)
+        or      a0, a2, r0
+        jal     BONUS_GET_COSTUME
+        or      a1, r0, r0
+        or      a3, v0, r0
+        lw      t0, 0x0020(sp)
+        lw      a2, 0x0018(sp)
+        lw      a1, 0x0014(sp)
+        lw      a0, 0x0010(sp)
+        jal     defer_
+        nop
+        lw      ra, 0x0024(sp)
+        jr      ra
+        addiu   sp, sp, 0x0028
+
+        _original:
+        OS.copy_segment(0x0014A138, 0x8)    // the two replaced instructions
+        j       0x80134108 + 0x8
+        nop
+    }
+
+    // @ Description
+    // mnPlayers1PGameUpdateFighter(port), replaced: the original uses the fighter right after making it, but a
+    // port's first one may still be loading
+    scope game_1p_update_fighter_: {
+        OS.patch_start(0x0013DA04, 0x80135804)
+        j       game_1p_update_fighter_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0020
+        sw      ra, 0x001C(sp)
+        sw      a0, 0x0018(sp)              // port
+        li      t0, 0x80138EE8              // t0 = slot
+        lw      t1, 0x0020(t0)              // fkind
+        lli     t2, Character.id.NONE
+        bne     t1, t2, _make
+        lw      t1, 0x002C(t0)              // is_selected
+        bnez    t1, _make
+        lw      t1, 0x0008(t0)              // fighter
+        lli     t2, 0x0001                  // GOBJ_FLAG_HIDDEN
+        bnezl   t1, pc() + 8
+        sw      t2, 0x007C(t1)
+        OS.read_word(STOCKS_1P, a0)
+        li      t0, 0x80138EE8
+        jal     MAKE_STOCK_1P
+        lw      a1, 0x0020(t0)
+        jal     0x80134B3C                  // mnPlayers1PGameMakeFighterRecord
+        nop
+        b       _end
+        nop
+
+        _make:
+        li      t0, 0x80138EE8
+        lw      a0, 0x0020(t0)
+        jal     0x80134EC0                  // mnPlayers1PGameGetFreeCostume(fkind, port 0)
+        or      a1, r0, r0
+        or      a3, v0, r0
+        li      t0, 0x80138EE8
+        lw      a2, 0x0020(t0)              // fkind
+        lw      a0, 0x0008(t0)              // fighter, 0 if none yet
+        jal     0x80135060
+        lw      a1, 0x0018(sp)              // port
+        OS.read_word(STOCKS_1P, a0)
+        li      t0, 0x80138EE8
+        jal     MAKE_STOCK_1P
+        lw      a1, 0x0020(t0)
+        jal     0x80134B3C                  // mnPlayers1PGameMakeFighterRecord
+        nop
+        lw      t0, 0x0018(sp)
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        li      t0, 0x80138EE8
+        bgez    t1, _status                 // still loading: stays hidden
+        lw      t1, 0x0008(t0)
+        bnezl   t1, pc() + 8
+        sw      r0, 0x007C(t1)              // shown
+        _status:
+        sw      r0, 0x005C(t0)              // is_status_selected
+
+        _end:
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0020
+    }
+    game_1p_update_end:
+
+    // @ Description
+    // mnPlayers1PBonusUpdateFighter(port), replaced: the original uses the fighter right after making it, but a
+    // port's first one may still be loading
+    scope bonus_update_fighter_: {
+        OS.patch_start(0x0014A79C, 0x8013476C)
+        j       bonus_update_fighter_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0020
+        sw      ra, 0x001C(sp)
+        sw      a0, 0x0018(sp)              // port
+        li      t0, 0x80137648              // t0 = slot
+        lw      t1, 0x0020(t0)              // fkind
+        lli     t2, Character.id.NONE
+        bne     t1, t2, _make
+        lw      t1, 0x002C(t0)              // is_selected
+        bnez    t1, _make
+        lw      t1, 0x0008(t0)              // fighter
+        lli     t2, 0x0001                  // GOBJ_FLAG_HIDDEN
+        bnezl   t1, pc() + 8
+        sw      t2, 0x007C(t1)
+        jal     0x80133BCC                  // mnPlayers1PBonusMakeHiScore
+        nop
+        b       _end
+        nop
+
+        _make:
+        li      t0, 0x80137648
+        lw      a2, 0x0020(t0)              // fkind
+        lw      a0, 0x0008(t0)              // fighter, 0 if none yet
+        jal     0x80134108
+        lw      a1, 0x0018(sp)              // port
+        jal     0x80133BCC                  // mnPlayers1PBonusMakeHiScore
+        nop
+        lw      t0, 0x0018(sp)
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        li      t0, 0x80137648
+        bgez    t1, _status                 // still loading: stays hidden
+        lw      t1, 0x0008(t0)
+        bnezl   t1, pc() + 8
+        sw      r0, 0x007C(t1)              // shown
+        _status:
+        sw      r0, 0x005C(t0)              // is_status_selected
+
+        _end:
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0020
+    }
+    bonus_update_end:
+
+    // @ Description
+    // mnPlayers1PGameMakeStock(stocks, fkind) reads the fighter: generic icons while there is none
+    scope game_1p_make_stock_: {
+        OS.patch_start(0x0013C39C, 0x8013419C)
+        j       game_1p_make_stock_
+        nop
+        OS.patch_end()
+
+        OS.read_word(0x80138EF0, t0)        // t0 = fighter
+        bnez    t0, _original
+        nop
+        lli     a1, Character.id.NONE
+        _original:
+        OS.copy_segment(0x0013C39C, 0x8)    // the two replaced instructions
+        j       MAKE_STOCK_1P + 0x8
+        nop
+    }
+
+    // @ Description
     // Start of mnPlayersVSFuncRun (every frame)
     scope css_poll_: {
         OS.patch_start(0x00138BA0, 0x8013A920)
@@ -977,6 +1340,82 @@ scope DeferredLoad {
         nop
         OS.patch_end()
 
+        addiu   sp, sp, -0x0018
+        sw      ra, 0x0014(sp)
+        jal     css_frame_
+        nop
+        lw      ra, 0x0014(sp)
+        addiu   sp, sp, 0x0018
+
+        addiu   sp, sp, -0x0020             // original line 1
+        sw      s0, 0x0018(sp)              // original line 2
+        j       0x8013A928
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PTrainingFuncRun (every frame)
+    scope training_poll_: {
+        OS.patch_start(0x00146CE0, 0x80137700)
+        j       training_poll_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0018
+        sw      ra, 0x0014(sp)
+        jal     css_frame_
+        nop
+        lw      ra, 0x0014(sp)
+        addiu   sp, sp, 0x0018
+
+        OS.copy_segment(0x00146CE0, 0x8)    // the two replaced instructions
+        j       0x80137700 + 0x8
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PGameFuncRun (every frame)
+    scope game_1p_poll_: {
+        OS.patch_start(0x001401CC, 0x80137FCC)
+        j       game_1p_poll_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0018
+        sw      ra, 0x0014(sp)
+        jal     css_frame_
+        nop
+        lw      ra, 0x0014(sp)
+        addiu   sp, sp, 0x0018
+
+        OS.copy_segment(0x001401CC, 0x8)    // the two replaced instructions
+        j       0x80137FCC + 0x8
+        nop
+    }
+
+    // @ Description
+    // Start of mnPlayers1PBonusFuncRun (every frame)
+    scope bonus_poll_: {
+        OS.patch_start(0x0014CA00, 0x801369D0)
+        j       bonus_poll_
+        nop
+        OS.patch_end()
+
+        addiu   sp, sp, -0x0018
+        sw      ra, 0x0014(sp)
+        jal     css_frame_
+        nop
+        lw      ra, 0x0014(sp)
+        addiu   sp, sp, 0x0018
+
+        OS.copy_segment(0x0014CA00, 0x8)    // the two replaced instructions
+        j       0x801369D0 + 0x8
+        nop
+    }
+
+    // @ Description
+    // Every frame: builds pending fighters and runs the loads. Keeps a0.
+    scope css_frame_: {
         addiu   sp, sp, -0x0030
         sw      ra, 0x002C(sp)
         sw      a0, 0x0028(sp)
@@ -990,19 +1429,43 @@ scope DeferredLoad {
         li      t0, keep
         sw      r0, 0x0000(t0)
         or      s0, r0, r0                  // port
-        li      s1, VS_SLOTS
         _port_loop:
         li      t0, pend
         sll     t1, s0, 0x0002
         addu    t0, t0, t1
         lw      s2, 0x0000(t0)              // s2 = awaited character
         bltz    s2, _port_next
-        lw      t1, 0x0048(s1)
+        li      t3, screen
+        lw      t3, 0x0000(t3)
+        lw      t0, 0x0004(t3)              // slot size
+        multu   s0, t0
+        mflo    t0
+        lw      s1, 0x0000(t3)
+        addu    s1, s1, t0                  // s1 = slot
+        lw      t0, 0x0008(t3)
+        addu    t0, s1, t0
+        lw      t1, 0x0000(t0)              // fkind
         bne     t1, s2, _drop
-        lw      t1, 0x0084(s1)              // pkind
+        lw      t0, 0x000C(t3)              // pkind offset
+        bltz    t0, _hide
+        addu    t0, s1, t0
+        lw      t1, 0x0000(t0)              // pkind
         lli     t2, 0x0002                  // none
         beq     t1, t2, _drop
         nop
+        _hide:
+        lw      t0, 0x0008(s1)              // old fighter: keep it hidden (some callers show it again)
+        lli     t1, 0x0001                  // GOBJ_FLAG_HIDDEN
+        bnezl   t0, pc() + 8
+        sw      t1, 0x007C(t0)
+        // 1P's stock icons are still the old fighter's: hidden until build_ redoes them
+        li      t0, screen_1p
+        bne     t3, t0, _stock_done
+        nop
+        OS.read_word(STOCK_GOBJ_1P, t0)
+        bnezl   t0, pc() + 8
+        sw      t1, 0x007C(t0)
+        _stock_done:
         li      t0, css_state
         lw      t0, 0x0000(t0)
         lli     t1, 0x0002
@@ -1031,17 +1494,15 @@ scope DeferredLoad {
         b       _port_next
         sw      t1, 0x0000(t0)
         _turn:
-        li      t0, pend
-        sll     t1, s0, 0x0002
-        addu    t0, t0, t1
-        addiu   t1, r0, -0x0001
-        sw      t1, 0x0000(t0)
-        lw      a0, 0x0008(s1)              // old fighter
-        or      a1, s0, r0
-        or      a2, s2, r0
-        jal     VS_MAKE_FIGHTER
-        lw      a3, 0x004C(s1)
+        or      a0, s0, r0
+        jal     build_
+        nop
         // Tag Team cached the queue slot's stock icon from the fighter: skipped until now
+        li      t0, screen
+        lw      t0, 0x0000(t0)
+        li      t1, screen_vs
+        bne     t0, t1, _port_next
+        nop
         OS.read_word(VsRemixMenu.vs_mode_flag, t0)
         lli     t1, VsRemixMenu.mode.TAG_TEAM
         bne     t0, t1, _port_next
@@ -1061,7 +1522,7 @@ scope DeferredLoad {
         addiu   s0, s0, 0x0001
         sltiu   t0, s0, 0x0004
         bnez    t0, _port_loop
-        addiu   s1, s1, 0x00BC
+        nop
 
         // the loaded files have been used
         li      t0, css_state
@@ -1176,43 +1637,90 @@ scope DeferredLoad {
         lw      a0, 0x0028(sp)
         lw      ra, 0x002C(sp)
         addiu   sp, sp, 0x0030
-
-        addiu   sp, sp, -0x0020             // original line 1
-        sw      s0, 0x0018(sp)              // original line 2
-        j       0x8013A928
+        jr      ra
         nop
+    }
+
+    // @ Description
+    // Makes the fighter port a0 is waiting for. Uses only temporary registers.
+    scope build_: {
+        addiu   sp, sp, -0x0030
+        sw      ra, 0x001C(sp)
+        sw      s0, 0x0020(sp)
+        sw      s1, 0x0024(sp)
+        sw      s2, 0x0028(sp)
+
+        li      t0, pend
+        sll     t1, a0, 0x0002
+        addu    t0, t0, t1
+        lw      a2, 0x0000(t0)              // a2 = character
+        addiu   t1, r0, -0x0001
+        sw      t1, 0x0000(t0)              // not pending
+        li      t0, screen
+        lw      t0, 0x0000(t0)
+        lw      t1, 0x0004(t0)              // slot size
+        multu   a0, t1
+        mflo    t1
+        lw      s0, 0x0000(t0)
+        addu    s0, s0, t1                  // s0 = slot
+        lw      s1, 0x0008(t0)
+        addu    s1, s0, s1                  // s1 = &slot.fkind
+        lw      s2, 0x0004(s1)              // s2 = costume
+        or      a1, a0, r0                  // port
+        lw      a0, 0x0008(s0)              // old fighter
+        lw      t0, 0x0010(t0)              // make function
+        jalr    t0
+        or      a3, s2, r0
+
+        // the bonus screen's make function sets the default costume: put the chosen one back
+        lw      t0, 0x0004(s1)
+        beq     t0, s2, _costume_done
+        nop
+        sw      s2, 0x0004(s1)
+        lw      a0, 0x0008(s0)
+        or      a1, s2, r0
+        jal     INIT_ALL_PARTS
+        or      a2, r0, r0
+        _costume_done:
+
+        // 1P's stock icons come from the fighter: redo them
+        li      t0, screen
+        lw      t0, 0x0000(t0)
+        li      t1, screen_1p
+        bne     t0, t1, _end
+        nop
+        OS.read_word(STOCKS_1P, a0)
+        jal     MAKE_STOCK_1P
+        lw      a1, 0x0000(s1)
+
+        _end:
+        lw      s2, 0x0028(sp)
+        lw      s1, 0x0024(sp)
+        lw      s0, 0x0020(sp)
+        lw      ra, 0x001C(sp)
+        jr      ra
+        addiu   sp, sp, 0x0030
     }
 
     // @ Description
     // Makes port a0's fighter now if it's pending (Tag Team, before the queue moves to its next slot)
     scope flush_: {
-        addiu   sp, sp, -0x0020
-        sw      ra, 0x001C(sp)
         li      t0, pend
         sll     t1, a0, 0x0002
         addu    t0, t0, t1
-        lw      a2, 0x0000(t0)              // a2 = character
-        bltz    a2, _end
-        addiu   t1, r0, -0x0001
-        sw      t1, 0x0000(t0)
-        or      a1, a0, r0                  // port
-        lli     t0, 0x00BC
-        multu   a0, t0
-        mflo    t0
-        li      t1, VS_SLOTS
-        addu    t1, t1, t0
-        lw      a0, 0x0008(t1)              // old fighter
-        jal     VS_MAKE_FIGHTER
-        lw      a3, 0x004C(t1)              // costume
+        lw      t0, 0x0000(t0)
+        bltz    t0, _end
+        nop
+        j       build_
+        nop
         _end:
-        lw      ra, 0x001C(sp)
         jr      ra
-        addiu   sp, sp, 0x0020
+        nop
     }
 
     // @ Description
     // flush_ for code that is about to use the fighter of the panel in a0. Nothing happens if a0 is not a
-    // VS panel. Keeps every register but ra.
+    // player slot. Keeps every register but ra.
     scope flush_panel_: {
         addiu   sp, sp, -0x0060
         sw      ra, 0x001C(sp)
@@ -1234,20 +1742,32 @@ scope DeferredLoad {
         sw      t8, 0x005C(sp)
         sw      t9, 0x0018(sp)
 
-        li      t0, VS_SLOTS
-        lli     t1, 0x0000                  // t1 = port
+        sw      s0, 0x0000(sp)
+        sw      s1, 0x0004(sp)
+        or      s0, a0, r0                  // s0 = panel
+        or      s1, r0, r0                  // s1 = port
         _find:
-        beq     a0, t0, _found
+        li      t0, screen
+        lw      t0, 0x0000(t0)
+        lw      t1, 0x0004(t0)              // slot size
+        multu   s1, t1
+        mflo    t1
+        lw      t0, 0x0000(t0)
+        addu    t0, t0, t1                  // t0 = port's slot (the same for all on 1P and bonus)
+        beq     s0, t0, _hit
+        addiu   t1, s0, 0x0028              // 1P and bonus panels start 0x28 before the slot
+        bne     t1, t0, _next
         nop
-        addiu   t1, t1, 0x0001
-        sltiu   t2, t1, 0x0004
-        bnez    t2, _find
-        addiu   t0, t0, 0x00BC
-        b       _end
-        nop
-        _found:
+        _hit:
         jal     flush_
-        or      a0, t1, r0
+        or      a0, s1, r0
+        _next:
+        addiu   s1, s1, 0x0001
+        sltiu   t0, s1, 0x0004
+        bnez    t0, _find
+        nop
+        lw      s0, 0x0000(sp)
+        lw      s1, 0x0004(sp)
 
         _end:
         lw      t9, 0x0018(sp)
@@ -1298,8 +1818,80 @@ scope DeferredLoad {
     }
 
     // @ Description
+    // mnPlayers1PTrainingFighterProcUpdate, as fighter_proc_
+    scope training_fighter_proc_: {
+        OS.patch_start(0x00142C5C, 0x8013367C)
+        j       training_fighter_proc_
+        nop
+        OS.patch_end()
+
+        lw      t0, 0x0084(a0)              // fighter struct
+        lbu     t0, 0x000D(t0)              // port
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        bltz    t1, _original
+        nop
+        jr      ra
+        nop
+        _original:
+        OS.copy_segment(0x00142C5C, 0x8)    // the two replaced instructions
+        j       0x8013367C + 0x8
+        nop
+    }
+
+    // @ Description
+    // mnPlayers1PGameFighterProcUpdate, as fighter_proc_
+    scope game_1p_fighter_proc_: {
+        OS.patch_start(0x0013D140, 0x80134F40)
+        j       game_1p_fighter_proc_
+        nop
+        OS.patch_end()
+
+        lw      t0, 0x0084(a0)              // fighter struct
+        lbu     t0, 0x000D(t0)              // port
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        bltz    t1, _original
+        nop
+        jr      ra
+        nop
+        _original:
+        OS.copy_segment(0x0013D140, 0x8)    // the two replaced instructions
+        j       0x80134F40 + 0x8
+        nop
+    }
+
+    // @ Description
+    // mnPlayers1PBonusFighterProcUpdate, as fighter_proc_
+    scope bonus_fighter_proc_: {
+        OS.patch_start(0x0014A018, 0x80133FE8)
+        j       bonus_fighter_proc_
+        nop
+        OS.patch_end()
+
+        lw      t0, 0x0084(a0)              // fighter struct
+        lbu     t0, 0x000D(t0)              // port
+        sll     t0, t0, 0x0002
+        li      t1, pend
+        addu    t1, t1, t0
+        lw      t1, 0x0000(t1)
+        bltz    t1, _original
+        nop
+        jr      ra
+        nop
+        _original:
+        OS.copy_segment(0x0014A018, 0x8)    // the two replaced instructions
+        j       0x80133FE8 + 0x8
+        nop
+    }
+
+    // @ Description
     // ftParamInitAllParts(gobj, costume, shade): not for a pending port's old fighter, the costume is meant for the
-    // character being loaded (pending is only ever set on the VS character select)
+    // character being loaded (pending is only ever set on the character selects)
     scope init_parts_: {
         OS.patch_start(0x00064A48, 0x800E9248)
         j       init_parts_
@@ -1307,7 +1899,10 @@ scope DeferredLoad {
         OS.patch_end()
 
         li      t0, pend
-        li      t1, VS_SLOTS
+        li      t1, screen
+        lw      t1, 0x0000(t1)
+        lw      t4, 0x0004(t1)              // slot size
+        lw      t1, 0x0000(t1)              // slots
         lli     t2, 0x0004
         _loop:
         lw      t3, 0x0000(t0)
@@ -1322,7 +1917,7 @@ scope DeferredLoad {
         addiu   t2, t2, -0x0001
         addiu   t0, t0, 0x0004
         bnez    t2, _loop
-        addiu   t1, t1, 0x00BC
+        addu    t1, t1, t4
         addiu   sp, sp, -0x0058             // original line 1
         sw      ra, 0x004C(sp)              // original line 2
         j       0x800E9250
