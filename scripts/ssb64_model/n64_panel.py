@@ -11,6 +11,7 @@ itself when Blender is allowed to run the file's scripts. It also installs as an
 add-on: Edit > Preferences > Add-ons > Install from Disk.
 """
 import json
+import hashlib
 import os
 import re
 import sys
@@ -412,7 +413,7 @@ def _texgen_uv(m, nt, tex, x, y):
 
 
 # bumped when the material view's nodes change: blends made before rebuild them once (register)
-VIEW_VERSION = 4
+VIEW_VERSION = 6
 
 
 def refresh_old_views():
@@ -427,6 +428,118 @@ def refresh_old_views():
             update_view(m)
 
 
+def _three_point(m, nt, axes, x, y):
+    """The RDP's bilinear filter is triangular: of the four texels around (s, t) it blends three,
+    those of the half of the square the point is in. Texel k is at s = k (not at its middle,
+    k + 0.5, as in Blender's Linear). The 'N64 Tri' node (a group, shared by the materials
+    sampled alike) gives where to point sample (UV A / B / C) and how much of B and C:
+    A + wb (B - A) + wc (C - A)."""
+    for n in [n for n in nt.nodes if n.name.startswith('N64 Tri')]:
+        nt.nodes.remove(n)
+    if m.get('n64_filter', 'bilinear') != 'bilinear':
+        return
+    n = nt.nodes.new('ShaderNodeGroup')
+    n.name = n.label = 'N64 Tri'
+    n.node_tree = _three_point_group(tuple((mode, float(clamp or 0), size, flip)
+                                           for _, mode, clamp, size, flip in axes))
+    n.location = (x - 420, y - 700)
+    for k, axis in enumerate(axes):
+        nt.links.new(axis[0], n.inputs[k])
+
+
+def _three_point_group(key):
+    """The group for axes (mode, clamp, size, flip), s then t."""
+    name = f'N64 3-Point {hashlib.md5(repr(key).encode()).hexdigest()[:8]}'
+    g = bpy.data.node_groups.get(name)
+    if g is not None:
+        return g
+    g = bpy.data.node_groups.new(name, 'ShaderNodeTree')
+    for sock in 'st':
+        g.interface.new_socket(sock, in_out='INPUT', socket_type='NodeSocketFloat')
+    for sock, kind in (('UV A', 'Vector'), ('UV B', 'Vector'), ('UV C', 'Vector'),
+                       ('Weight B', 'Float'), ('Weight C', 'Float')):
+        g.interface.new_socket(sock, in_out='OUTPUT', socket_type=f'NodeSocket{kind}')
+    gi, go = g.nodes.new('NodeGroupInput'), g.nodes.new('NodeGroupOutput')
+
+    def math(op, *inputs):
+        n = g.nodes.new('ShaderNodeMath')
+        n.operation = op
+        for k, v in enumerate(inputs):
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                g.links.new(v, n.inputs[k])
+        return n.outputs[0]
+
+    def pick(a, b, f):                               # a, or b where f = 1
+        return math('MULTIPLY_ADD', math('SUBTRACT', b, a), f, a)
+
+    def uv(u, v, out):
+        n = g.nodes.new('ShaderNodeCombineXYZ')
+        g.links.new(u, n.inputs['X'])
+        g.links.new(v, n.inputs['Y'])
+        g.links.new(n.outputs[0], go.inputs[out])
+    fracs, texels = [], []
+    for axis, (mode, clamp, size, flip) in enumerate(key):
+        src = gi.outputs[axis]
+        ext = clamp if clamp and (mode != 'clamp' or clamp < 1) else 1.0
+        if mode == 'clamp' or clamp:                 # the coordinate stops at the last texel
+            src = math('MINIMUM', math('MAXIMUM', src, 0.0), ext - 1.0 / size)
+        p = math('MULTIPLY', src, float(size))
+        k = math('FLOOR', p)
+        fracs.append(math('SUBTRACT', p, k))
+        pair = []
+        for d in (0.5, 1.5):                         # the texel and the next one (their middles)
+            c = math('ADD', k, d)
+            if mode == 'repeat':
+                c = math('WRAP', c, float(size), 0.0)
+            elif mode == 'mirror':
+                c = math('PINGPONG', c, float(size))
+            else:
+                c = math('MINIMUM', math('MAXIMUM', c, 0.5), ext * size - 0.5)
+            c = math('DIVIDE', c, float(size))
+            pair.append(math('SUBTRACT', 1.0, c) if flip else c)
+        texels.append(pair)
+    (s0, s1), (t0, t1) = texels
+    fs, ft = fracs
+    far = math('GREATER_THAN', math('ADD', fs, ft), 1.0)      # which half of the texel square
+    uv(pick(s0, s1, far), pick(t0, t1, far), 'UV A')
+    uv(s1, t0, 'UV B')
+    uv(s0, t1, 'UV C')
+    g.links.new(pick(fs, math('SUBTRACT', 1.0, ft), far), go.inputs['Weight B'])
+    g.links.new(pick(ft, math('SUBTRACT', 1.0, fs), far), go.inputs['Weight C'])
+    return g
+
+
+def _sample(nt, node, img_node, texel):
+    """The color / alpha the RDP reads through texture node img_node: texel(color, alpha) is one
+    texel as the hardware has it; bilinear materials blend three of them (_three_point)."""
+    tri = nt.nodes.get('N64 Tri')
+    if tri is None:
+        return texel(img_node.outputs['Color'], img_node.outputs['Alpha'])
+    taps = []
+    for k in 'ABC':
+        t = node('ShaderNodeTexImage')
+        t.image, t.interpolation, t.extension = img_node.image, 'Closest', 'EXTEND'
+        nt.links.new(tri.outputs[f'UV {k}'], t.inputs['Vector'])
+        taps.append(texel(t.outputs['Color'], t.outputs['Alpha']))
+
+    def blend(i, kind, scale):
+        def op(operation, *inputs):
+            n = node(kind, operation=operation)
+            for sock, v in zip(n.inputs if scale is None or operation != 'SCALE' else
+                               (n.inputs[0], n.inputs['Scale']), inputs):
+                nt.links.new(v, sock)
+            return n.outputs[0]
+        out = taps[0][i]
+        for tap, w in ((taps[1], 'B'), (taps[2], 'C')):
+            d = op('SUBTRACT', tap[i], taps[0][i])
+            d = op(scale or 'MULTIPLY', d, tri.outputs[f'Weight {w}'])
+            out = op('ADD', out, d)
+        return out
+    return blend(0, 'ShaderNodeVectorMath', 'SCALE'), blend(1, 'ShaderNodeMath', None)
+
+
 def update_view(m, context=None):
     """Make the material's look in Blender follow its n64_* settings."""
     if not isinstance(m, bpy.types.Material) or m.node_tree is None:
@@ -434,6 +547,7 @@ def update_view(m, context=None):
     m['_n64_view_ver'] = VIEW_VERSION
     nt = m.node_tree
     tex = _image_node(m)
+    m['_n64_image'] = tex.image.name if tex is not None else ''     # (what the view samples)
     out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
     bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if tex is not None:
@@ -450,6 +564,7 @@ def update_view(m, context=None):
         comb = _node(nt, 'N64 Combine UV', 'ShaderNodeCombineXYZ', x - 200, y)
         nt.links.new(uv.outputs['UV'], sep.inputs[0])
         offs = _offset_exprs(m)
+        axes = []                              # (coordinate in the N64's s / t, mode, clamp, size, flip)
         gen = _texgen_uv(m, nt, tex, x - 900, y)
         _clear_drivers(nt, 'N64 Offset')
         for i, (axis, mode) in enumerate((('X', ws), ('Y', wt))):
@@ -476,6 +591,8 @@ def update_view(m, context=None):
                 nt.links.new(src, fin.inputs[1])
                 src = fin.outputs[0]
             clamp = m.get('n64_clamp_' + 'st'[i])
+            axes.append((src, mode, clamp, tex.image.size[i] if tex.image is not None and tex.image.size[i] else 32,
+                         flip))
             # clamps stop at the edge texel's center (the N64's clamped coordinate): exactly at
             # the edge, the image node's repeat / mirror extension would read the other side
             size = tex.image.size[i] if tex.image is not None and tex.image.size[i] else 32
@@ -517,6 +634,7 @@ def update_view(m, context=None):
                 res = fout.outputs[0]
             nt.links.new(res, comb.inputs[axis])
         nt.links.new(comb.outputs[0], tex.inputs['Vector'])
+        _three_point(m, nt, axes, x, y)
         for kind in ('Frame', 'Palette'):      # the image / palette list entries: same sampling
             for n in frame_nodes(m, kind):
                 _use_file(n.image)
@@ -525,6 +643,8 @@ def update_view(m, context=None):
     if out is None or bsdf is None:
         return
     build_combiner(m, nt, tex, out, bsdf)
+    if SHADE_NODE in nt.nodes:
+        sync_vertex_light(only=m)
 
 
 def _srgb_lin(c):
@@ -632,17 +752,19 @@ def _recolored(src, pal0, palp, name):
     return img
 
 
-def _anim_texture(m, nt, tex, node, tex_c, tex_a):
+def _anim_texture(m, nt, tex, node, texel, tex_c, tex_a):
     """The texture's color / alpha as the animated Image (N64 Frame nodes) and Palette
     (N64 Palette nodes) properties pick it; both: image i recolored to palette p."""
     if tex is None:
         return tex_c, tex_a
+    def sample(t):
+        return _sample(nt, node, t, texel)
     frames = frame_nodes(m) if 'n64_tex_index' in m.keys() else []
     pals = frame_nodes(m, 'Palette') if 'n64_pal_index' in m.keys() else []
     frames = frames if len(frames) > 1 else []
     pals = pals if len(pals) > 1 and all(n.image is not None for n in pals) else []
     if not frames and not pals:
-        return tex_c, tex_a
+        return sample(tex)
     picks = {}
 
     def pick(prop, i):
@@ -671,7 +793,7 @@ def _anim_texture(m, nt, tex, node, tex_c, tex_a):
     else:
         prop = 'n64_tex_index' if frames else 'n64_pal_index'
         entries = [(n, [pick(prop, i)]) for i, n in enumerate(frames or pals)]
-    tex_c, tex_a = entries[0][0].outputs['Color'], entries[0][0].outputs['Alpha']
+    tex_c, tex_a = sample(entries[0][0])
     for t, sel in entries[1:]:
         f = sel[0]
         if len(sel) > 1:
@@ -682,11 +804,12 @@ def _anim_texture(m, nt, tex, node, tex_c, tex_a):
         mc = node('ShaderNodeMix', data_type='RGBA', blend_type='MIX')
         nt.links.new(f, mc.inputs['Factor'])
         nt.links.new(tex_c, mc.inputs['A'])
-        nt.links.new(t.outputs['Color'], mc.inputs['B'])
+        color, alpha = sample(t)
+        nt.links.new(color, mc.inputs['B'])
         ma = node('ShaderNodeMix', data_type='FLOAT')
         nt.links.new(f, ma.inputs['Factor'])
         nt.links.new(tex_a, ma.inputs['A'])
-        nt.links.new(t.outputs['Alpha'], ma.inputs['B'])
+        nt.links.new(alpha, ma.inputs['B'])
         tex_c, tex_a = mc.outputs['Result'], ma.outputs['Result']
     return tex_c, tex_a
 
@@ -705,13 +828,17 @@ def _hex_rgb(h, default):
     return [((v >> sh) & 255) / 255 for sh in (16, 8, 0)]
 
 
-def _game_shade(m, node, nt):
+def _light_colors(m):
+    """The material's (light, shadow) colors: its own, its costume's, else the model's."""
     scn = bpy.context.scene
-    light = _hex_rgb(m.get('n64_light_color') or m.get('n64_costume_light') or
-                     (scn.get('n64_light_color') if scn else None), 'FFFFFF')
-    shadow = _hex_rgb(m.get('n64_shadow_color') or m.get('n64_costume_shadow') or
-                      (scn.get('n64_shadow_color') if scn else None), '808080')
-    geo = node('ShaderNodeNewGeometry')
+    return tuple(_hex_rgb(m.get(f'n64_{k}_color') or m.get(f'n64_costume_{k}') or
+                          (scn.get(f'n64_{k}_color') if scn else None), default)
+                 for k, default in (('light', 'FFFFFF'), ('shadow', '808080')))
+
+
+def _light_dir(node, nt):
+    """A node holding the direction to the game's light (driven by the scene's n64_light_angle)."""
+    scn = bpy.context.scene
     ldir = node('ShaderNodeCombineXYZ')
     if scn is not None and 'n64_light_angle' not in scn.keys():
         scn['n64_light_angle'] = list(DEFAULT_LIGHT_ANGLE)
@@ -722,9 +849,125 @@ def _game_shade(m, node, nt):
         if scn is not None:
             _drive(ldir.inputs[i], 'default_value', scn, e,
                    {'ax': '["n64_light_angle"][0]', 'ay': '["n64_light_angle"][1]'}, id_type='SCENE')
+    return ldir.outputs[0]
+
+
+# The RSP lights (and clamps) each vertex, then the triangle interpolates those colors: a
+# geometry nodes modifier stores each lit material's shade per face corner (SHADE_ATTR, alpha
+# SHADE_MARK: it's there) for the shader to read. A mesh without it is shaded per pixel (brighter between
+# vertices: the interpolated normal is longer and clamped later).
+VLIGHT, SHADE_ATTR, SHADE_NODE = 'N64 Vertex Light', 'n64_shade', 'N64 CC Shade'
+SHADE_MARK = 0.5                     # the alpha stored with it (a missing attribute reads 0 or 1)
+
+
+def _vlight_group(key):
+    """The modifier's node group for these light colors: ((slot index, light, shadow), ...),
+    one entry with index None when the whole mesh has the same ones. Slots are picked by index:
+    a costume's material is linked to the object, which the nodes don't see."""
+    name = f'{VLIGHT} {hashlib.md5(repr(key).encode()).hexdigest()[:8]}'
+    g = bpy.data.node_groups.get(name)
+    if g is not None:
+        return g
+    g = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    g.is_modifier = True
+    g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    node = g.nodes.new
+
+    def op(kind, operation, *inputs):
+        n = node(kind)
+        n.operation = operation
+        for sock, v in zip(n.inputs, inputs):
+            if isinstance(v, bpy.types.NodeSocket):
+                g.links.new(v, sock)
+            elif v is not None:
+                sock.default_value = v
+        return n
+    # the light in the object's space (like the RSP: light into model space, dot the normals)
+    me = node('GeometryNodeSelfObject')
+    info = node('GeometryNodeObjectInfo')
+    g.links.new(me.outputs[0], info.inputs['Object'])
+    inv = node('FunctionNodeInvertRotation')
+    g.links.new(info.outputs['Rotation'], inv.inputs[0])
+    rot = node('FunctionNodeRotateVector')
+    g.links.new(_light_dir(node, g), rot.inputs['Vector'])
+    g.links.new(inv.outputs[0], rot.inputs['Rotation'])
+    dot = op('ShaderNodeVectorMath', 'DOT_PRODUCT', node('GeometryNodeInputNormal').outputs[0], rot.outputs[0])
+    ndl = op('ShaderNodeMath', 'MAXIMUM', dot.outputs['Value'], 0.0).outputs[0]
+    geo = node('NodeGroupInput').outputs[0]
+    for slot, light, shadow in key:
+        scale = node('ShaderNodeVectorMath')
+        scale.operation = 'SCALE'
+        scale.inputs[0].default_value = light
+        g.links.new(ndl, scale.inputs['Scale'])
+        add = op('ShaderNodeVectorMath', 'ADD', scale.outputs[0], shadow)
+        low = op('ShaderNodeVectorMath', 'MINIMUM', add.outputs[0], (1.0, 1.0, 1.0))
+        store = node('GeometryNodeStoreNamedAttribute')
+        store.data_type, store.domain = 'FLOAT_COLOR', 'CORNER'
+        store.inputs['Name'].default_value = SHADE_ATTR
+        color = node('FunctionNodeCombineColor')
+        sep = node('ShaderNodeSeparateXYZ')
+        g.links.new(low.outputs[0], sep.inputs[0])
+        for i in range(3):
+            g.links.new(sep.outputs[i], color.inputs[i])
+        color.inputs[3].default_value = SHADE_MARK
+        g.links.new(color.outputs[0], store.inputs['Value'])
+        if slot is not None:
+            index = node('GeometryNodeInputMaterialIndex')
+            eq = node('FunctionNodeCompare')
+            eq.data_type, eq.operation = 'INT', 'EQUAL'
+            a, b = [x for x in eq.inputs if x.enabled][:2]       # (the int A, B)
+            g.links.new(index.outputs[0], a)
+            b.default_value = slot
+            g.links.new(eq.outputs[0], store.inputs['Selection'])
+        g.links.new(geo, store.inputs['Geometry'])
+        geo = store.outputs['Geometry']
+    g.links.new(geo, node('NodeGroupOutput').inputs[0])
+    return g
+
+
+def sync_vertex_light(only=None):
+    """Every mesh with a lit material (only: of those using this material) has the vertex light
+    modifier for its materials' light colors, after the modifiers that move its vertices (also
+    meshes added since: joins, new parts, other materials)."""
+    colors = {}
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or ob.library is not None:
+            continue
+        mats = [s.material for s in ob.material_slots]
+        if only is not None and only not in mats:
+            continue
+        lit = []
+        for i, m in enumerate(mats):
+            if m is not None and m.node_tree is not None and SHADE_NODE in m.node_tree.nodes:
+                if m not in colors:
+                    colors[m] = tuple(tuple(c) for c in _light_colors(m))
+                lit.append((i, *colors[m]))
+        if not lit:
+            continue
+        if len({e[1:] for e in lit}) == 1:
+            lit = [(None, *lit[0][1:])]
+        g = _vlight_group(tuple(lit))
+        md = ob.modifiers.get(VLIGHT)
+        if md is None:
+            md = ob.modifiers.new(VLIGHT, 'NODES')
+            md.show_expanded = False
+        old = md.node_group
+        if old != g:
+            md.node_group = g
+            if old is not None and not old.users:
+                bpy.data.node_groups.remove(old)
+        at = list(ob.modifiers).index(md)
+        if at != len(ob.modifiers) - 1:
+            ob.modifiers.move(at, len(ob.modifiers) - 1)
+
+
+def _game_shade(m, node, nt):
+    light, shadow = _light_colors(m)
+    geo = node('ShaderNodeNewGeometry')
     dot = node('ShaderNodeVectorMath', operation='DOT_PRODUCT')
     nt.links.new(geo.outputs['Normal'], dot.inputs[0])
-    nt.links.new(ldir.outputs[0], dot.inputs[1])
+    nt.links.new(_light_dir(node, nt), dot.inputs[1])
     ndl = node('ShaderNodeMath', operation='MAXIMUM')
     nt.links.new(dot.outputs['Value'], ndl.inputs[0])
     ndl.inputs[1].default_value = 0.0
@@ -741,10 +984,19 @@ def _game_shade(m, node, nt):
     cl = node('ShaderNodeMix', data_type='RGBA', blend_type='MIX', clamp_result=True)
     cl.inputs['Factor'].default_value = 1.0
     nt.links.new(add.outputs[0], cl.inputs['B'])
+    att = node('ShaderNodeAttribute', attribute_name=SHADE_ATTR)
+    att.name = SHADE_NODE
+    mix = node('ShaderNodeMix', data_type='RGBA', blend_type='MIX')     # per vertex when it's there
+    there = node('ShaderNodeMath', operation='COMPARE')
+    nt.links.new(att.outputs['Alpha'], there.inputs[0])
+    there.inputs[1].default_value, there.inputs[2].default_value = SHADE_MARK, 0.1
+    nt.links.new(there.outputs[0], mix.inputs['Factor'])
+    nt.links.new(cl.outputs['Result'], mix.inputs['A'])
+    nt.links.new(att.outputs['Color'], mix.inputs['B'])
     if hw_colors():                               # the game's values, as they are
-        return cl.outputs['Result']
+        return mix.outputs['Result']
     gam = node('ShaderNodeGamma')                 # the game's values -> linear
-    nt.links.new(cl.outputs['Result'], gam.inputs['Color'])
+    nt.links.new(mix.outputs['Result'], gam.inputs['Color'])
     gam.inputs['Gamma'].default_value = 2.2
     return gam.outputs[0]
 
@@ -1158,10 +1410,9 @@ def build_combiner(m, nt, tex, out, bsdf):
     tex_c = tex.outputs['Color'] if tex is not None else one_c
     tex_a = tex.outputs['Alpha'] if tex is not None else one
     # material animation: the image list entry / palette its index properties pick
-    tex_c, tex_a = _anim_texture(m, nt, tex, node, tex_c, tex_a)
-    if tex is not None:
-        tex_c = encode(tex_c)                  # how the texture's format stores it (materials.encode_direct)
-        tex_c, tex_a = _format_view(m, node, nt, tex_c, tex_a)
+    def texel(c, a):     # how the texture's format stores it (materials.encode_direct), before filtering
+        return _format_view(m, node, nt, encode(c), a)
+    tex_c, tex_a = _anim_texture(m, nt, tex, node, texel, tex_c, tex_a)
     if lit:
         shade_c = _game_shade(m, node, nt)
         shade_a = one
@@ -2634,6 +2885,8 @@ def _sync_loops_on_update(scene, depsgraph):
         _follow_action_range(scene)
         _sync_bone_locks(scene)
         _sync_shield_collection(scene)
+    if depsgraph.id_type_updated('OBJECT') or depsgraph.id_type_updated('MATERIAL'):
+        sync_vertex_light()
 
 
 # ---- shield preview: the Shield collection (Shield Bubble + Shield Graphic, build_blend.py /
@@ -5573,6 +5826,7 @@ def _costume_mat(base, k):
         img = _load_image(path)
         if img is not None:
             tex.image = img
+            update_view(m)
     return m
 
 
@@ -5653,6 +5907,7 @@ def add_costume(context, source):
                 img = _load_image(files[base.name])
                 if img is not None:
                     tex.image = img
+                    update_view(mm)
             slot.link = 'OBJECT'
             slot.material = bpy.data.materials.get(f'{base.name}_c{n}') or mm
     for name, path in files.items():
@@ -6019,6 +6274,7 @@ def apply_expressions(scene):
                     if p0 is not None and pc is not None:
                         img = _recolored(img, p0, pc, f'{base} N64 expression{i} costume{c}')
                 _set_tex_image(m, img)
+    _image_changed()                            # (their views sample the new images)
 
 
 def reset_previews():
@@ -8553,6 +8809,7 @@ def register():
     _register_collision_draw_handler()
     game_alpha_all()                       # (blends made before: their images filter like the game's)
     refresh_old_views()
+    sync_vertex_light()
     for name, prop in {**PROPS, **ADV_PROPS}.items():
         setattr(bpy.types.Material, name, prop)
     bpy.types.Material.n64ui_anim_loop = bpy.props.BoolProperty(get=_mat_loop_get, set=_mat_loop_set,

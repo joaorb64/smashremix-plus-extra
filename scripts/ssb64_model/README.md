@@ -584,7 +584,7 @@ Disk). The panel only edits these custom properties, which work without it too
 | Property | Values |
 |---|---|
 | `n64_format` | `CI4`, `CI8`, `IA4`, `IA8`, `IA16`, `I4`, `I8`, `RGBA16` (changing it rebuilds the material from the costume images) |
-| `n64_filter` | `bilinear` (the game's default), `point`, `average`: texture filtering |
+| `n64_filter` | `bilinear` (the game's default), `point`, `average`: texture filtering. Blender shows `bilinear` as the console does it (3-point: a triangle of 3 texels, not all 4) |
 | `n64_wrap_s`, `n64_wrap_t` | `repeat`, `mirror`, `clamp`, per axis (X / Y) |
 | `n64_lighting` | `on`, `off`. Off (effects): the vertex colors shade it instead of the lights (Blender's color attribute) |
 | `n64_light_color`, `n64_shadow_color` | this material's own light / shadow (ambient) colors, hex RGB (else the model's: scene properties of the same names) |
@@ -637,7 +637,9 @@ reduced if there are more), with a palette per costume.
   back faces culled (the game's default), off = double-sided. `n64_cull` = `front` or
   `both` for the rare other cases. Faces point where Blender's normals point.
 - **Lighting**: lit by default; `n64_lighting` = `off` for effects colored by the
-  vertex colors (Color Attribute) instead.
+  vertex colors (Color Attribute) instead. Shaded per vertex like the console (lit and
+  clamped at each vertex, interpolated across the triangle) by the view-only `N64 Vertex
+  Light` modifier, which is added to meshes by itself and never exported.
 - **Normals**: imported models carry their original normals (custom normals); new
   meshes use Blender's. After reshaping existing ones: Mesh > Clean Up > Clear Custom
   Split Normals Data.

@@ -572,9 +572,10 @@ for m in bpy.data.materials:
     for n in [n for n in nt.nodes if n.name.startswith('N64 ')]:
         nt.nodes.remove(n)
 
-# (.blend files built with the old layer-order modifier: it only moved layers for viewing)
+# view-only modifiers (not to be applied): the per vertex lighting, and the layer-order one of
+# .blend files built before (it only moved layers)
 for ob in bpy.data.objects:
-    for md in [md for md in ob.modifiers if md.name == 'N64 Layer Order']:
+    for md in [md for md in ob.modifiers if md.name in ('N64 Vertex Light', 'N64 Layer Order')]:
         ob.modifiers.remove(md)
 
 def _export_zero_color_objects():

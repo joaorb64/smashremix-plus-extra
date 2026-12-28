@@ -728,6 +728,8 @@ for ob in bpy.data.objects:
     if ob.get('n64_gamedata') == 'collision_group':
         PANEL._set_collision_group_renderer(ob)
 
+PANEL.sync_vertex_light()                               # (meshes made after their materials' views)
+
 # tooltips on the raw custom properties (also without the panel)
 PROP_DESC = {
     'n64_format': 'Texture format: CI4, CI8, IA4, IA8, IA16, I4, I8, RGBA16',
