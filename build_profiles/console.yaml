@@ -1,4 +1,4 @@
-# Console build profile, the default (--profile console). Command line flags of the same name
+# Console build profile (--profile console). Command line flags of the same name
 # add to these options. See emulator.yaml for the other profile.
 # Everything is compressed so the ROM fits 64 MiB with nothing removed, and the character and
 # stage selects load in the background to hide the decompression time.

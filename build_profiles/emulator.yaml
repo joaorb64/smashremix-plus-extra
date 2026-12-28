@@ -1,4 +1,4 @@
-# Emulator build profile (--profile emulator). Command line flags of the same name add to these
+# Emulator build profile, the default (--profile emulator). Command line flags of the same name add to these
 # options. The options and codecs are described in console.yaml.
 # Files are stored as they are, so they load right away and nothing has to load in the
 # background. The ROM is bigger than 64 MiB: it is not meant for flash carts.

@@ -51,13 +51,13 @@ A profile is a set of build options, one file per profile in `build_profiles/`. 
 
 | Profile | ROM | For |
 |---|---|---|
-| `console` (default) | Under 64 MiB, everything compressed | Real N64 (flash carts). Character and stage select previews load in the background (deferred loading) |
-| `emulator` | Over 64 MiB, only the animations are compressed | Emulators. Previews load right away, with no deferred loading |
+| `console` | Under 64 MiB, everything compressed | Real N64 (flash carts). Character and stage select previews load in the background (deferred loading) |
+| `emulator` (default) | Over 64 MiB, only the animations are compressed | Emulators. Previews load right away, with no deferred loading |
 
-- Windows: `build.bat --profile emulator`
-- Linux: `./build.sh --profile emulator`
+- Windows: `build.bat --profile console`
+- Linux: `./build.sh --profile console`
 
-Both write `ssb64asm_extra.z64`, so rename the ROM before building the other one. Command line flags add to the profile's options (`--no-deferred_loading`, `--character_files lz4`, ...).
+Both write `ssb64asm_extra.z64`, so rename the ROM before building the other one. Command line flags add to the profile's options (`--deferred_loading`, `--character_files lz4`, ...).
 
 ### Smaller ROM (64 MiB)
 These are the options in the `console` profile that keep the ROM small.

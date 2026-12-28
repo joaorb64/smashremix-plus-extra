@@ -2318,7 +2318,7 @@ def main(args):
     ca.edit_src_files()
 
 
-DEFAULT_PROFILE = "console"
+DEFAULT_PROFILE = "emulator"
 
 
 if __name__ == "__main__":
@@ -2367,8 +2367,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--profile",
         default=DEFAULT_PROFILE,
-        help="Build profile: the options in build_profiles/<name>.yaml. console (default) = fully compressed, "
-             "under 64 MiB, deferred loading; emulator = bigger ROM, only the animations are compressed, "
+        help="Build profile: the options in build_profiles/<name>.yaml. console = fully compressed, "
+             "under 64 MiB, deferred loading; emulator (default) = bigger ROM, only the animations are compressed, "
              "no deferred loading."
     )
     parser.add_argument(
