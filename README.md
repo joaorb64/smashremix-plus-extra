@@ -14,6 +14,17 @@
   For Android, best emulator would be [Joey64](https://github.com/JoeysRetroHandhelds/Joey64/releases/latest)
 - For PC (Windows, Linux) it's recommended to use [RMG-K](https://github.com/Jay-Day/RMG-K/releases/latest) as this emulator supports online play AND rollback.
 
+## ROM Size
+
++EXTRA comes in two builds:
+
+- **Emulator (default):** over 64MB, for emulators that support large ROMs. It also runs on some flashcarts, such as the EverDrive-64 Pro and SummerCart64.
+- **Console:** under 64MB, for flashcarts limited to that size, such as the EverDrive-64 X7.
+
+To fit in 64MB, the console build compresses many files, which makes loading a bit slower. To hide some of that, character and stage select previews load in the background. Menus stay responsive, but a character or stage may take a second to appear.
+
+To make the console version, [build it yourself](#building) with `build_console.bat` (Windows) or `./build_console.sh` (Linux).
+
 ## Prerequisites For Building Your Own Build
 
 - Windows: run `build.bat`. It downloads [uv](https://docs.astral.sh/uv/) on first run, and uv fetches Python and the packages the build needs (an internet connection is required and the first run takes a few minutes). To start over, delete `.tools/` and `.venv/`
@@ -99,7 +110,7 @@ The title screen logo is replaced with `.github/sr-extra.png` at build time (`sm
 - **"What is the purpose of Smash Remix +EXTRA?"**  
   We wanted to design a project that will allow users to add their own custom content on top of Smash Remix. We added content across the community into +EXTRA as an example, and even added new additions. Smash Remix +EXTRA is packaged with tools to assist and ease that process of importing your own work into the game.
 - **"Will this work on the original N64?"**  
-  Because the filesize is over 64MB, most flash carts will not run it. As long as your flashcart is compatible with larger rom sizes, it can work, but no guarantee.
+  Yes, with a flashcart. The default ROM is over 64MB, so it only runs on flashcarts that support larger ROMs. For the others, use the console build (see [ROM Size](#rom-size)).
 - **"I found a crash?"**  
   Please create an issue on GitHub and we will try to fix it!
 - **"Can you add >Insert Character Here<"**  
