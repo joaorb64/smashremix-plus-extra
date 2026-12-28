@@ -11,7 +11,7 @@
 # How To Play
 
 - If you are on MOBILE, you need an emulator that will properly run ROMs over 64MB.  
-  For Android, best emulator would be [Mupen64Plus-AE NIGHTLY BUILD](https://github.com/mupen64plus-ae/mupen64plus-ae)
+  For Android, best emulator would be [Joey64](https://github.com/JoeysRetroHandhelds/Joey64/releases/latest)
 - For PC (Windows, Linux) it's recommended to use [RMG-K](https://github.com/Jay-Day/RMG-K/releases/latest) as this emulator supports online play AND rollback.
 
 ## Prerequisites For Building Your Own Build
