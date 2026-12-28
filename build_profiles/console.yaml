@@ -44,6 +44,13 @@ compression:
   # threads) overflow the stack of its decoder and the match never starts.
   other_files: aplib
 
+# Lossless cleanup of the stages' display lists: redundant render state and vertices no triangle
+# uses are removed. Same triangles, textures and draw order.
+stage_display_lists:
+  optimize_extra_stage_dls: true
+  optimize_remix_stage_dls: true
+  optimize_vanilla_stage_dls: true # small gain (under 1%)
+
 # 1P clear images. Sizes are Vanilla + Remix only (82 images); extra characters shrink the same way.
 #   format      per image   82 images
 #   RGBA32      67 KB       5.3 MB

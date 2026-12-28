@@ -21,6 +21,13 @@ compression:
   large_files: none
   other_files: none
 
+# Lossless cleanup of the stages' display lists: redundant render state and vertices no triangle
+# uses are removed. Same triangles, textures and draw order.
+stage_display_lists:
+  optimize_extra_stage_dls: true
+  optimize_remix_stage_dls: true
+  optimize_vanilla_stage_dls: true # small gain (under 1%)
+
 clear_images:
   rgba16_clear_images: true
   half_clear_images: false

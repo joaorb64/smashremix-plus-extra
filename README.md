@@ -70,6 +70,16 @@ A profile is a set of build options, one file per profile in `build_profiles/`. 
 
 Both write `ssb64asm_extra.z64`, so rename the ROM before building the other one. Command line flags add to the profile's options (`--deferred_loading`, `--character_files lz4`, ...).
 
+### Stage display list optimizations
+
+Removes render state that changes nothing and vertices that no triangle uses from stage display lists. Triangles, textures and draw order stay the same. Set it per group in the profile's `stage_display_lists:` section, or with the matching flag (`--no-optimize_remix_stage_dls`, `--no-optimize_vanilla_stage_dls`, ...).
+
+| Option | Default | Stages |
+|---|---|---|
+| `optimize_extra_stage_dls` | on | Extra stages (a stage can opt out with `optimize_display_lists: false` in its `config.yaml`) |
+| `optimize_remix_stage_dls` | on | Smash Remix stages |
+| `optimize_vanilla_stage_dls` | on | Original stages, including 1P and bonus ones |
+
 ### Smaller ROM (64 MiB)
 These are the options in the `console` profile that keep the ROM small.
 

@@ -10,6 +10,7 @@ from smashremix_extra.gen_stage_icon import create_stage_icon
 from smashremix_extra.file_manager import FileManager
 from smashremix_extra.logger import logger
 from smashremix_extra import hex_util
+from smashremix_extra import options
 
 
 class StageProcessor:
@@ -148,7 +149,7 @@ class StageProcessor:
         # Lossless cleanup of stage.bin's display lists (redundant state, unused vertices): less
         # work per frame, same picture (see displaylist.py). Last step on stage.bin: it can
         # move the head of the file's pointer chain.
-        if config.get("optimize_display_lists", True):
+        if options.OPTIMIZE_EXTRA_STAGE_DLS and config.get("optimize_display_lists", True):
             from smashremix_extra.stage import displaylist as _displaylist
             try:
                 with open(f"{output_path}/header.bin", "rb") as _f:

@@ -218,6 +218,21 @@ class ROMInjector:
             self._pending_compression.append((self.entries[-1], raw))
         self._added += 1
 
+    def replace_data(self, updates) -> None:
+        """New content for existing files: [(file_id, raw, tbl_offset)]. The reqlist and
+        external chain stay; a file that was VPK0 is VPK0 compressed again."""
+        later, self._pending_compression = self._pending_compression, []
+        for file_id, raw, tbl in updates:
+            entry = self.entries[file_id]
+            was_vpk0 = bytes(entry.data[:4]) == b"vpk0"
+            entry.data = raw
+            entry.tbl = tbl
+            if was_vpk0:
+                self._pending_compression.append((entry, raw))
+            self._modified += 1
+        self._compress_pending()
+        self._pending_compression = later
+
     def lz4_raw(self, min_bytes: int, default_codec: str = "lz4") -> int:
         """LZ4 / aPLib for every file still stored raw. An entry's `codec` attribute
         (none | lz4 | aplib) overrides default_codec. aPLib falls back to LZ4 when it is not

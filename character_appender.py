@@ -26,6 +26,7 @@ from smashremix_extra import buildlog
 from smashremix_extra.character.processor import CharacterProcessor
 from smashremix_extra.character.bio_overflow import apply_bio_overflow_patches, write_bio_overflow_asm
 from smashremix_extra.stage.processor import StageProcessor
+from smashremix_extra.stage import rom_displaylists
 from smashremix_extra.extra_import.processor import ExtraImportProcessor, EXTRA_IMPORTS_ASM
 from smashremix_extra.item.processor import ItemProcessor, EXTRA_ITEMS_ASM
 from smashremix_extra.audio.processor import AudioProcessor
@@ -232,6 +233,8 @@ class CharacterAppender:
         self._replace_title_logo(injector)
         if options.NO_OPENING_MOVIE:
             self._empty_opening_movie(injector)
+        if options.OPTIMIZE_REMIX_STAGE_DLS or options.OPTIMIZE_VANILLA_STAGE_DLS:
+            self._optimize_rom_stage_dls(injector)
 
         file_manager.FileManager.dedupe()
         for import_file in file_manager.FileManager.get_import_files():
@@ -276,6 +279,19 @@ class CharacterAppender:
         # Kirby's character file: pointers to the extra characters' hat files
 
         injector.save(on_progress=print)
+
+    def _optimize_rom_stage_dls(self, injector):
+        """stage_display_lists: clean the vanilla / Remix stages' display lists."""
+        totals = rom_displaylists.optimize_rom_stages(
+            injector,
+            os.path.join(smashremix_path, "src/File.asm"),
+            os.path.join(smashremix_path, "src/Stages.asm"),
+            vanilla=options.OPTIMIZE_VANILLA_STAGE_DLS,
+            remix=options.OPTIMIZE_REMIX_STAGE_DLS)
+        commands, vertices = totals["commands"], totals["vertices"]
+        print(f"display lists: {totals['files']} vanilla / Remix stage files cleaned "
+              f"({totals['failed']} left as they were) - commands {commands[0]} -> {commands[1]}, "
+              f"loaded vertices {vertices[0]} -> {vertices[1]}")
 
     def _convert_remix_clear_images(self, injector):
         """Every 1P clear image (Remix's 80 + the splash pair) is stored as an RGBA16
@@ -2407,6 +2423,13 @@ if __name__ == "__main__":
                                        "with aplib or lz4 the VPK0 files are re-encoded too)")):
         parser.add_argument("--" + name, choices=options.CODECS, default="none", help=f"Compress {what}: {codec_help}")
     # legacy shortcuts: every group the same codec
+    for group, default, what in (
+            ("extra", True, "the extra stages"),
+            ("remix", True, "Smash Remix's stages"),
+            ("vanilla", True, "the vanilla stages (little to gain)")):
+        parser.add_argument(
+            f"--optimize_{group}_stage_dls", action=argparse.BooleanOptionalAction, default=default,
+            help=f"Lossless display list cleanup of {what} (stage_display_lists in the profile)")
     parser.add_argument("--large_file_bytes", type=int, default=131072,
                         help="Stored size from which a file counts as large_files")
     parser.add_argument("--lz4", action="store_true", help="Same as every compression group = lz4")
@@ -2444,5 +2467,6 @@ if __name__ == "__main__":
                       args.animations,
                       args.other_files, args.image_files, args.character_files, args.stage_files, args.stage_header_files,
                       args.large_files, args.large_file_bytes, args.deferred_loading,
-                      args.non_vs_files)
+                      args.non_vs_files, args.optimize_extra_stage_dls,
+                      args.optimize_remix_stage_dls, args.optimize_vanilla_stage_dls)
     main(args)

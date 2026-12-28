@@ -65,12 +65,24 @@ LZ4_MIN_BYTES = 0          # smallest file that is compressed (1024 when any cod
 APLIB = False              # some group uses aPLib
 
 
+# stage_display_lists: (profiles / --optimize_*_stage_dls) lossless display list cleanup
+# (stage/displaylist.py), per group of stages
+OPTIMIZE_EXTRA_STAGE_DLS = True
+OPTIMIZE_REMIX_STAGE_DLS = True
+OPTIMIZE_VANILLA_STAGE_DLS = True
+
+
 def set_flags(strip_clear_images=False, no_dk_rap=False,
               no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
               animations="none",
               other_files="none", image_files="none", character_files="none", stage_files="none", stage_header_files="none",
               large_files="none", large_file_bytes=131072, deferred_loading=True,
-              non_vs_files="none") -> None:
+              non_vs_files="none", optimize_extra_stage_dls=True,
+              optimize_remix_stage_dls=True, optimize_vanilla_stage_dls=True) -> None:
+    global OPTIMIZE_EXTRA_STAGE_DLS, OPTIMIZE_REMIX_STAGE_DLS, OPTIMIZE_VANILLA_STAGE_DLS
+    OPTIMIZE_EXTRA_STAGE_DLS = bool(optimize_extra_stage_dls)
+    OPTIMIZE_REMIX_STAGE_DLS = bool(optimize_remix_stage_dls)
+    OPTIMIZE_VANILLA_STAGE_DLS = bool(optimize_vanilla_stage_dls)
     global DEFERRED_LOADING
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
     global ANIM_CODEC, OTHER_CODEC, CLASS_CODEC, LARGE_FILE_BYTES
