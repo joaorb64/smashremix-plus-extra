@@ -1,6 +1,7 @@
 import os
 import re
 import shutil
+import struct
 import yaml
 
 from smashremix_extra.constants import SMASHREMIX_PATH as smashremix_path
@@ -143,6 +144,25 @@ class StageProcessor:
             logger.info(f"{stage_folder}: wrote stage_attributes.yaml")
         except Exception as _e:                        # never fail a build over a dump
             logger.warning(f"{stage_folder}: stage_attributes.yaml skipped ({_e})")
+
+        # Lossless cleanup of stage.bin's display lists (redundant state, unused vertices): less
+        # work per frame, same picture (see displaylist.py). Last step on stage.bin: it can
+        # move the head of the file's pointer chain.
+        if config.get("optimize_display_lists", True):
+            from smashremix_extra.stage import displaylist as _displaylist
+            try:
+                with open(f"{output_path}/header.bin", "rb") as _f:
+                    _roots = _displaylist.stage_roots(_f.read(), _ground_off)
+                _res = _displaylist.optimize_file(
+                    f"{output_path}/stage.bin", int(config['offsets']['stage'][0], 16), _roots,
+                    int(config['offsets']['stage'][1], 16))
+                config['offsets']['stage'][0] = f"{_res.head:04X}"
+                logger.info(
+                    f"{stage_folder}: cleaned {_res.lists - _res.skipped} of {_res.lists} display "
+                    f"lists - commands {_res.commands[0]} -> {_res.commands[1]}, loaded vertices "
+                    f"{_res.vertices[0]} -> {_res.vertices[1]}")
+            except (ValueError, IndexError, struct.error) as _e:    # stage.bin is still the original
+                logger.warning(f"{stage_folder}: display lists not cleaned ({_e})")
 
         # header_reqlist.txt may reference imported files via ${NAME} tokens that
         # have no matching node in header.bin's resource linked list yet; count
