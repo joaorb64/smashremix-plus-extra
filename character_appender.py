@@ -256,6 +256,9 @@ class CharacterAppender:
             elif import_file.name.endswith(("_MAIN", "_CHARACTER")) and "extra_characters" in parts:
                 injector.entries[-1].codec = options.CLASS_CODEC["characters"]
                 injector.entries[-1].klass = "characters"
+            elif import_file.name.startswith("CHARACTER_BIOS_EXTENDED_EXTRA"):
+                injector.entries[-1].codec = options.CLASS_CODEC["non_vs"]
+                injector.entries[-1].klass = "non_vs"
             elif "extra_stages" in parts:
                 kind = "stage_headers" if import_file.name.endswith("_HEADER") else "stages"
                 injector.entries[-1].codec = options.CLASS_CODEC[kind]
@@ -267,6 +270,7 @@ class CharacterAppender:
             self._tag_character_files(injector)
             self._tag_stage_files(injector)
             self._tag_character_externs(injector)
+            self._tag_non_vs_files(injector)
             self._compress_raw_files(injector)
 
         # Kirby's character file: pointers to the extra characters' hat files
@@ -482,6 +486,18 @@ class CharacterAppender:
                 entry.codec = "aplib"
                 entry.klass = "characters"
         print(f"compression: {len(seen)} files pulled in by fighter files -> aplib")
+
+    def _tag_non_vs_files(self, injector):
+        """The files the VS menus and matches never load (options.NON_VS_FILE_IDS) get the
+        non_vs_files codec."""
+        n = 0
+        for file_id in options.NON_VS_FILE_IDS:
+            entry = injector.entries[file_id]
+            if not hasattr(entry, "codec") and bytes(entry.data[:4]) != b"vpk0":
+                entry.codec = options.CLASS_CODEC["non_vs"]
+                entry.klass = "non_vs"
+                n += 1
+        print(f"compression: {n} files not used in VS -> {options.CLASS_CODEC['non_vs']}")
 
     def _compress_raw_files(self, injector):
         """Compression (build_profiles/*.yaml `compression:`): the files stored raw get LZ4 or
@@ -2368,7 +2384,7 @@ if __name__ == "__main__":
         "--profile",
         default=DEFAULT_PROFILE,
         help="Build profile: the options in build_profiles/<name>.yaml. console = fully compressed, "
-             "under 64 MiB, deferred loading; emulator (default) = bigger ROM, only the animations are compressed, "
+             "under 64 MiB, deferred loading; emulator (default) = bigger ROM, what VS loads is not compressed except the animations, "
              "no deferred loading."
     )
     parser.add_argument(
@@ -2385,6 +2401,7 @@ if __name__ == "__main__":
                        ("character_files", "every character's main / model files (vanilla, Remix, extra; loaded on the character select: use a fast codec)"),
                        ("stage_header_files", "every stage's header file (vanilla, Remix, extra): the stage select reloads it on each hover, use a fast codec"),
                        ("stage_files", "every other stage file (vanilla, Remix, extra)"),
+                       ("non_vs_files", "files the VS menus and matches never load (1P icons and nameplates, data screen, credits, title logo)"),
                        ("large_files", "other files whose stored size is at least large_file_bytes (stage backgrounds, ...)"),
                        ("other_files", "the other files of 1 KB or more that get smaller (models, textures, effects...; "
                                        "with aplib or lz4 the VPK0 files are re-encoded too)")):
@@ -2420,11 +2437,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.lz4 or args.aplib:
         for group in ("animations", "other_files",
-                      "image_files", "character_files", "stage_header_files", "stage_files", "large_files"):
+                      "image_files", "character_files", "stage_header_files", "stage_files", "non_vs_files", "large_files"):
             setattr(args, group, "aplib" if args.aplib else "lz4")
     options.set_flags(args.no_clear_images, args.no_dk_rap, args.no_opening_movie,
                       args.half_clear_images, not args.rgba16_clear_images,
                       args.animations,
                       args.other_files, args.image_files, args.character_files, args.stage_files, args.stage_header_files,
-                      args.large_files, args.large_file_bytes, args.deferred_loading)
+                      args.large_files, args.large_file_bytes, args.deferred_loading,
+                      args.non_vs_files)
     main(args)

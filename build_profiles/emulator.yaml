@@ -1,7 +1,7 @@
 # Emulator build profile, the default (--profile emulator). Command line flags of the same name add to these
 # options. The options and codecs are described in console.yaml.
-# Files are stored as they are, so they load right away and nothing has to load in the
-# background. The ROM is bigger than 64 MiB: it is not meant for flash carts.
+# Whatever the VS menus and matches load is stored as it is (except the animations), so it loads
+# right away and nothing has to load in the background. The ROM is bigger than 64 MiB: it is not meant for flash carts.
 
 loading:
   # previews load the moment the cursor moves, as in Smash Remix
@@ -11,7 +11,9 @@ loading:
 compression:
   # small and quick to decode, so they stay compressed
   animations: aplib
-  image_files: none
+  # never loaded in the VS menus or matches
+  image_files: aplib
+  non_vs_files: aplib
   character_files: none
   stage_header_files: none
   stage_files: none

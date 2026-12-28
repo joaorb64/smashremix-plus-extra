@@ -33,6 +33,9 @@ compression:
   stage_header_files: shrinkler
   # every other stage file (stage data, backgrounds), loaded behind the loading screen
   stage_files: shrinkler
+  # files the VS menus and matches never load: 1P icons and nameplates, character data screen,
+  # credits, title screen logo
+  non_vs_files: aplib
   # any other file of 128 KB or more stored (stage backgrounds, ...)
   large_files: aplib
   large_file_bytes: 131072

@@ -52,7 +52,7 @@ A profile is a set of build options, one file per profile in `build_profiles/`. 
 | Profile | ROM | For |
 |---|---|---|
 | `console` | Under 64 MiB, everything compressed | Real N64 (flash carts). Character and stage select previews load in the background (deferred loading) |
-| `emulator` (default) | Over 64 MiB, only the animations are compressed | Emulators. Previews load right away, with no deferred loading |
+| `emulator` (default) | Over 64 MiB. Only animations and files VS never loads (1P clear images, data screen, credits, ...) are compressed | Emulators. Previews load right away, with no deferred loading |
 
 - Windows: `build.bat --profile console`
 - Linux: `./build.sh --profile console`

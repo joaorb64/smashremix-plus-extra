@@ -51,11 +51,15 @@ OTHER_CODEC = "none"
 #   stage_headers  every stage's header file (the stage select reloads it on each hover: fast)
 #   stages      every other stage file: vanilla stage headers (table at 0xA7D20), Remix's
 #               STG_*_HEADER / _STAGE / _BG and the extra stages'
+#   non_vs      files the VS menus and matches never load (NON_VS_FILE_IDS and the bio overflow files)
 #   large       any other file whose stored size is at least LARGE_FILE_BYTES (stage
 #               backgrounds, music banks, ...)
 # "none" keeps a VPK0 file as it is; a raw file with none stays raw (bigger ROM).
 CLASS_CODEC = {"images": "none", "characters": "none", "stage_headers": "none", "stages": "none",
-               "large": "none"}
+               "non_vs": "none", "large": "none"}
+# 1P icons, 1P nameplates, title screen logo, Remix credits, data screen bios, data screen names /
+# works / special attacks. Files that are stored as VPK0 in the base ROM are left alone.
+NON_VS_FILE_IDS = (0x000B, 0x000C, 0x00A7, 0x0DF1, 0x10F5, 0x10F6)
 LARGE_FILE_BYTES = 131072
 LZ4_MIN_BYTES = 0          # smallest file that is compressed (1024 when any codec is on)
 APLIB = False              # some group uses aPLib
@@ -65,7 +69,8 @@ def set_flags(strip_clear_images=False, no_dk_rap=False,
               no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
               animations="none",
               other_files="none", image_files="none", character_files="none", stage_files="none", stage_header_files="none",
-              large_files="none", large_file_bytes=131072, deferred_loading=True) -> None:
+              large_files="none", large_file_bytes=131072, deferred_loading=True,
+              non_vs_files="none") -> None:
     global DEFERRED_LOADING
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
     global ANIM_CODEC, OTHER_CODEC, CLASS_CODEC, LARGE_FILE_BYTES
@@ -78,7 +83,7 @@ def set_flags(strip_clear_images=False, no_dk_rap=False,
     ANIM_CODEC = animations
     OTHER_CODEC = other_files
     CLASS_CODEC = {"images": image_files, "characters": character_files, "stage_headers": stage_header_files,
-                   "stages": stage_files,
+                   "stages": stage_files, "non_vs": non_vs_files,
                    "large": large_files}
     LARGE_FILE_BYTES = int(large_file_bytes)
     used = {ANIM_CODEC} | {OTHER_CODEC} | set(CLASS_CODEC.values())
