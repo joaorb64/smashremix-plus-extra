@@ -54,8 +54,8 @@ A profile is a set of build options, one file per profile in `build_profiles/`. 
 | `console` | Under 64 MiB, everything compressed | Real N64 (flash carts). Character and stage select previews load in the background (deferred loading) |
 | `emulator` (default) | Over 64 MiB. Only animations and files VS never loads (1P clear images, data screen, credits, ...) are compressed | Emulators. Previews load right away, with no deferred loading |
 
-- Windows: `build.bat --profile console`
-- Linux: `./build.sh --profile console`
+- For emulators: `build.bat` (Windows) or `./build.sh` (Linux)
+- For a real N64: `build_console.bat` (Windows) or `./build_console.sh` (Linux), the same as `--profile console`
 
 Both write `ssb64asm_extra.z64`, so rename the ROM before building the other one. Command line flags add to the profile's options (`--deferred_loading`, `--character_files lz4`, ...).
 
