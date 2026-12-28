@@ -45,8 +45,22 @@ The build consists of two parts:
 
 The appender caches its expensive, deterministic steps (VPK0, LZ4 and aPLib compression, VADPCM sound encoding and stage preview renders) in a per-user cache, keyed by the input content. Rebuilds that only touch part of the content reuse those results and are much faster. Run with `SMASHREMIX_NO_CACHE=1` to disable it, or set `SMASHREMIX_CACHE_DIR` to move the cache (default: `~/.cache/smashremix-extra` on Linux, `%LOCALAPPDATA%\smashremix-extra` on Windows). On a cold cache, VPK0 compression runs in parallel; set `SMASHREMIX_JOBS` to limit the worker count.
 
+### Build profiles
+
+A profile is a set of build options, one file per profile in `build_profiles/`. Pick one with `--profile`:
+
+| Profile | ROM | For |
+|---|---|---|
+| `console` (default) | Under 64 MiB, everything compressed | Real N64 (flash carts). Character and stage select previews load in the background (deferred loading) |
+| `emulator` | Over 64 MiB, only the animations are compressed | Emulators. Previews load right away, with no deferred loading |
+
+- Windows: `build.bat --profile emulator`
+- Linux: `./build.sh --profile emulator`
+
+Both write `ssb64asm_extra.z64`, so rename the ROM before building the other one. Command line flags add to the profile's options (`--no-deferred_loading`, `--character_files lz4`, ...).
+
 ### Smaller ROM (64 MiB)
-Options live in `build_options.yaml` (command line flags of the same name add to it). The default build is about 58 MB.
+These are the options in the `console` profile that keep the ROM small.
 
 | Option | Effect |
 |---|---|

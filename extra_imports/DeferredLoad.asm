@@ -22,6 +22,28 @@
 // - Remix's patches use the stage under the cursor (Stages.get_stage_id_) instead of the argument; the same
 //   is done here, and the loader thread's mnMapsLoadMapFile reads it too.
 
+// With the deferred_loading build option off, main.asm defines __SYNC_LOADING__: no hooks are installed (the
+// screens load as in Remix) and only the routines the decoders call are left.
+
+if {defined __SYNC_LOADING__} {
+define __DEFERRED_LOAD__()              // skips the rest of this file
+print "included DeferredLoad.asm (deferred loading off)\n"
+
+scope DeferredLoad {
+    // syDmaReadRom
+    scope read_rom_: {
+        j       0x80002CA0
+        nop
+    }
+
+    // v0 = 0: no file is ever decompressed ahead of time
+    scope take_staged_: {
+        jr      ra
+        or      v0, r0, r0
+    }
+}
+}
+
 if !{defined __DEFERRED_LOAD__} {
 define __DEFERRED_LOAD__()
 print "included DeferredLoad.asm\n"

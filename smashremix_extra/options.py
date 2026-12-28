@@ -1,4 +1,8 @@
-"""Build options set from the command line (see character_appender.py)."""
+"""Build options set from the build profile and the command line (see character_appender.py)."""
+
+# deferred_loading: the character and stage selects load previews in a background thread
+# (extra_imports/DeferredLoad.asm). Off = they load the moment the cursor moves.
+DEFERRED_LOADING = True
 
 # --no_clear_images: every 1P clear image becomes blank (the 12 vanilla ones, the rest of
 # Remix's and the extra characters'). The game still loads the same files, they are
@@ -61,9 +65,11 @@ def set_flags(strip_clear_images=False, no_dk_rap=False,
               no_opening_movie=False, half_clear_images=False, rgba32_clear_images=False,
               animations="none",
               other_files="none", image_files="none", character_files="none", stage_files="none", stage_header_files="none",
-              large_files="none", large_file_bytes=131072) -> None:
+              large_files="none", large_file_bytes=131072, deferred_loading=True) -> None:
+    global DEFERRED_LOADING
     global STRIP_CLEAR_IMAGES, NO_DK_RAP, NO_OPENING_MOVIE, LZ4_MIN_BYTES, APLIB, HALF_CLEAR_IMAGES, RGBA32_CLEAR_IMAGES
     global ANIM_CODEC, OTHER_CODEC, CLASS_CODEC, LARGE_FILE_BYTES
+    DEFERRED_LOADING = bool(deferred_loading)
     RGBA32_CLEAR_IMAGES = bool(rgba32_clear_images)
     HALF_CLEAR_IMAGES = bool(half_clear_images)
     STRIP_CLEAR_IMAGES = bool(strip_clear_images)

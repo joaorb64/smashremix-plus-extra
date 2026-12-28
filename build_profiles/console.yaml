@@ -1,5 +1,11 @@
-# Build options (command line flags of the same name add to these).
-# Default: ROM of ~61 MB, fits 64 MiB with nothing removed.
+# Console build profile, the default (--profile console). Command line flags of the same name
+# add to these options. See emulator.yaml for the other profile.
+# Everything is compressed so the ROM fits 64 MiB with nothing removed, and the character and
+# stage selects load in the background to hide the decompression time.
+
+loading:
+  # character / stage select previews load in a background thread (extra_imports/DeferredLoad.asm)
+  deferred_loading: true
 
 # Compression. Each group below gets one codec:
 #   none      leave the files as they are (a VPK0 file stays VPK0, a raw file stays raw)

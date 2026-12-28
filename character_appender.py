@@ -484,7 +484,7 @@ class CharacterAppender:
         print(f"compression: {len(seen)} files pulled in by fighter files -> aplib")
 
     def _compress_raw_files(self, injector):
-        """Compression (build_options.yaml `compression:`): the files stored raw get LZ4 or
+        """Compression (build_profiles/*.yaml `compression:`): the files stored raw get LZ4 or
         aPLib per group (see options.py); with aPLib or LZ4 for the other files, the VPK0 files are
         re-encoded too. Both decode in place with almost no stack, so they also work
         for the fighter animations that load mid-match."""
@@ -934,42 +934,44 @@ class CharacterAppender:
             "slot setup")
 
 
-        # The stock counter reads the icon from the port's fighter, which is the previous character's while
-        # the new one is loading (extra_imports/DeferredLoad.asm): show nothing until then
-        replace_once(
-            r"lw\s+s3, 0x0048\(s2\)[^\n]*selected character_id",
-            "\n".join([
-                "lw      s3, 0x0048(s2)              // s3 = selected character_id",
-                "        li      t6, DeferredLoad.pend",
-                "        sll     t7, s0, 0x0002",
-                "        addu    t6, t6, t7",
-                "        lw      t6, 0x0000(t6)              // t6 = character this port waits for, or -1",
-                "        bgezl   t6, pc() + 8",
-                "        lli     s3, Character.id.NONE"]),
-            "stock counter character")
+        if options.DEFERRED_LOADING:
+            # The stock counter reads the icon from the port's fighter, which is the previous character's while
+            # the new one is loading (extra_imports/DeferredLoad.asm): show nothing until then
+            replace_once(
+                r"lw\s+s3, 0x0048\(s2\)[^\n]*selected character_id",
+                "\n".join([
+                    "lw      s3, 0x0048(s2)              // s3 = selected character_id",
+                    "        li      t6, DeferredLoad.pend",
+                    "        sll     t7, s0, 0x0002",
+                    "        addu    t6, t6, t7",
+                    "        lw      t6, 0x0000(t6)              // t6 = character this port waits for, or -1",
+                    "        bgezl   t6, pc() + 8",
+                    "        lli     s3, Character.id.NONE"]),
+                "stock counter character")
 
         with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
             f.write(css)
 
-        # Tag Team's queue icons, for the same reason
+        # Tag Team's queue icons, for the same reason as the stock counter
         with open("src/TagTeam.asm", 'r', encoding='utf-8') as f:
             tag_team = f.read()
-        for pattern, new, what in [
-            # not cached while loading, DeferredLoad calls update_slot_ again afterwards
-            (r"(\n            _update_icon_cache:\n)",
-             "            li      t4, DeferredLoad.pend\n"
-             "            sll     t6, a1, 0x0002\n"
-             "            addu    t4, t4, t6\n"
-             "            lw      t4, 0x0000(t4)\n"
-             "            bgez    t4, _end\n"
-             "            nop\n", "icon cache"),
-            # confirming a slot moves the queue on: finish the load first
-            (r"(\n            _select_with_token:\n.*?bne\s+t0, t1, _end_select_with_token[^\n]*\n\s*nop\n)",
-             "            jal     DeferredLoad.flush_\n"
-             "            or      a0, s1, r0                  // a0 = held_port_id\n", "token select")]:
-            tag_team, count = re.subn(pattern, lambda m: m.group(1) + new, tag_team, flags=re.DOTALL)
-            if count != 1:
-                raise RuntimeError(f"TagTeam.asm: {what} not found")
+        if options.DEFERRED_LOADING:
+            for pattern, new, what in [
+                # not cached while loading, DeferredLoad calls update_slot_ again afterwards
+                (r"(\n            _update_icon_cache:\n)",
+                 "            li      t4, DeferredLoad.pend\n"
+                 "            sll     t6, a1, 0x0002\n"
+                 "            addu    t4, t4, t6\n"
+                 "            lw      t4, 0x0000(t4)\n"
+                 "            bgez    t4, _end\n"
+                 "            nop\n", "icon cache"),
+                # confirming a slot moves the queue on: finish the load first
+                (r"(\n            _select_with_token:\n.*?bne\s+t0, t1, _end_select_with_token[^\n]*\n\s*nop\n)",
+                 "            jal     DeferredLoad.flush_\n"
+                 "            or      a0, s1, r0                  // a0 = held_port_id\n", "token select")]:
+                tag_team, count = re.subn(pattern, lambda m: m.group(1) + new, tag_team, flags=re.DOTALL)
+                if count != 1:
+                    raise RuntimeError(f"TagTeam.asm: {what} not found")
         # Remix's character swap puts the destroyed fighter struct's "next" link back before making the new
         # fighter, which gets that struct again: the allocator then takes the old link as its next free
         # struct, even when it's in use. In time the list of structs loops on itself and whatever walks it
@@ -987,33 +989,34 @@ class CharacterAppender:
         with open("src/TagTeam.asm", 'w', encoding='utf-8') as f:
             f.write(tag_team)
 
-        # A port's first character loads in the background too, so it can be named before it has a fighter:
-        # finish the load before code that uses the fighter
-        for path, patches in [
-            ("src/Costumes.asm", [
-                (r"\n        _end:\n(?=\s*lw\s+a0, 0x0008\(s0\)\s*// a0 = player object\n\s*addu\s+a1, v0, r0)",
-                 "\n        _end:\n"
-                 "        addiu   sp, sp, -0x0020\n"
-                 "        sw      ra, 0x001C(sp)\n"
-                 "        jal     DeferredLoad.flush_panel_\n"
-                 "        or      a0, s0, r0                  // a0 = panel\n"
-                 "        lw      ra, 0x001C(sp)\n"
-                 "        addiu   sp, sp, 0x0020\n")]),
-            ("src/CharacterSelectDebugMenu.asm", [
-                (r"(?=\n        or      a0, r0, t1[^\n]*\n        lw      a3, 0x0040\(a1\))",
-                 "\n        jal     DeferredLoad.flush_panel_\n"
-                 "        lw      a0, 0x0040(a1)              // a0 = panel struct"),
-                (r"(?=\n        lw      t0, 0x004C\(t1\)[^\n]*\n        lw      a3, 0x0040\(t1\))",
-                 "\n        jal     DeferredLoad.flush_panel_\n"
-                 "        lw      a0, 0x0040(t1)              // a0 = panel struct")])]:
-            with open(path, 'r', encoding='utf-8') as f:
-                source = f.read()
-            for pattern, new in patches:
-                source, count = re.subn(pattern, lambda m: new, source)
-                if count != 1:
-                    raise RuntimeError(f"{path}: fighter use not found ({pattern})")
-            with open(path, 'w', encoding='utf-8') as f:
-                f.write(source)
+        if options.DEFERRED_LOADING:
+            # A port's first character loads in the background too, so it can be named before it has a fighter:
+            # finish the load before code that uses the fighter
+            for path, patches in [
+                ("src/Costumes.asm", [
+                    (r"\n        _end:\n(?=\s*lw\s+a0, 0x0008\(s0\)\s*// a0 = player object\n\s*addu\s+a1, v0, r0)",
+                     "\n        _end:\n"
+                     "        addiu   sp, sp, -0x0020\n"
+                     "        sw      ra, 0x001C(sp)\n"
+                     "        jal     DeferredLoad.flush_panel_\n"
+                     "        or      a0, s0, r0                  // a0 = panel\n"
+                     "        lw      ra, 0x001C(sp)\n"
+                     "        addiu   sp, sp, 0x0020\n")]),
+                ("src/CharacterSelectDebugMenu.asm", [
+                    (r"(?=\n        or      a0, r0, t1[^\n]*\n        lw      a3, 0x0040\(a1\))",
+                     "\n        jal     DeferredLoad.flush_panel_\n"
+                     "        lw      a0, 0x0040(a1)              // a0 = panel struct"),
+                    (r"(?=\n        lw      t0, 0x004C\(t1\)[^\n]*\n        lw      a3, 0x0040\(t1\))",
+                     "\n        jal     DeferredLoad.flush_panel_\n"
+                     "        lw      a0, 0x0040(t1)              // a0 = panel struct")])]:
+                with open(path, 'r', encoding='utf-8') as f:
+                    source = f.read()
+                for pattern, new in patches:
+                    source, count = re.subn(pattern, lambda m: new, source)
+                    if count != 1:
+                        raise RuntimeError(f"{path}: fighter use not found ({pattern})")
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(source)
 
         idStrings = []
         offsetStrings = []
@@ -2213,7 +2216,8 @@ class CharacterAppender:
         # Insert extra imports in main asm before characters start (before "// METAL MARIO").
         # An import with a data folder (extra_imports/<Name>/config.yaml) gets its
         # generated FILES/FGM scope included right before it.
-        extra_import_includes = [f'include "{EXTRA_IMPORTS_ASM}"', f'include "{EXTRA_ITEMS_ASM}"']
+        extra_import_includes = [] if options.DEFERRED_LOADING else ["define __SYNC_LOADING__()"]
+        extra_import_includes += [f'include "{EXTRA_IMPORTS_ASM}"', f'include "{EXTRA_ITEMS_ASM}"']
         for ei, ei_folder in ExtraImportProcessor.list_imports().items():
             if ei in ("LZ4", "APL", "Shrinkler") and not options.LZ4_MIN_BYTES:
                 continue   # compressed-file decoders: only with --lz4
@@ -2314,6 +2318,9 @@ def main(args):
     ca.edit_src_files()
 
 
+DEFAULT_PROFILE = "console"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Appends extra files to Remix and prepare a base rom and source code for building."
@@ -2357,6 +2364,20 @@ if __name__ == "__main__":
         action="store_true",
         help="Smaller ROM: empty the intro movie files (0.7 MB). Remix doesn't play the movie."
     )
+    parser.add_argument(
+        "--profile",
+        default=DEFAULT_PROFILE,
+        help="Build profile: the options in build_profiles/<name>.yaml. console (default) = fully compressed, "
+             "under 64 MiB, deferred loading; emulator = bigger ROM, only the animations are compressed, "
+             "no deferred loading."
+    )
+    parser.add_argument(
+        "--deferred_loading",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Load the character and stage select previews in a background thread (default); "
+             "--no-deferred_loading loads them the moment the cursor moves."
+    )
     codec_help = ("none (VPK0 stays, raw stays raw) | vpk0 (raw files only) | lz4 (fast decode, ~35%% smaller) | shrinkler (~15%% smaller than aplib, very slow decode, 2 KB stack) | aplib (~25 cycles/byte like VPK0, ~48%% smaller; "
                   "compiles tools/apultra with the system C compiler on first use)")
     for name, what in (("animations", "fighter animations (vanilla, Remix, extra; they load mid-match)"),
@@ -2373,26 +2394,29 @@ if __name__ == "__main__":
                         help="Stored size from which a file counts as large_files")
     parser.add_argument("--lz4", action="store_true", help="Same as every compression group = lz4")
     parser.add_argument("--aplib", action="store_true", help="Same as every compression group = aplib")
-    # appender/build_options.yaml sets the same options without typing flags; flags given
-    # on the command line add to it.
-    config_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_options.yaml")
-    if os.path.isfile(config_path):
-        with open(config_path, encoding="utf-8") as f:
-            raw_config = yaml.safe_load(f) or {}
-        # options are grouped in sections (compression, clear_images, ...)
-        config = {}
-        for key, value in raw_config.items():
-            if isinstance(value, dict):
-                config.update(value)
-            else:
-                config[key] = value
-        known = {a.dest for a in parser._actions}
-        unknown = sorted(set(config) - known)
-        if unknown:
-            raise SystemExit(f"{os.path.relpath(config_path)}: unknown option(s): {', '.join(unknown)}")
-        parser.set_defaults(**{k: (v if v is not None else False) for k, v in config.items()})
-        print(f"Build options from {os.path.relpath(config_path)}: "
-              + ", ".join(f"{k}={v}" for k, v in config.items() if v))
+    # appender/build_profiles/<profile>.yaml sets the same options without typing flags; flags
+    # given on the command line add to it.
+    profiles_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_profiles")
+    config_path = os.path.join(profiles_dir, parser.parse_known_args()[0].profile + ".yaml")
+    if not os.path.isfile(config_path):
+        parser.error("unknown profile, choose from: "
+                     + ", ".join(sorted(f[:-5] for f in os.listdir(profiles_dir) if f.endswith(".yaml"))))
+    with open(config_path, encoding="utf-8") as f:
+        raw_config = yaml.safe_load(f) or {}
+    # options are grouped in sections (compression, clear_images, ...)
+    config = {}
+    for key, value in raw_config.items():
+        if isinstance(value, dict):
+            config.update(value)
+        else:
+            config[key] = value
+    known = {a.dest for a in parser._actions}
+    unknown = sorted(set(config) - known)
+    if unknown:
+        raise SystemExit(f"{os.path.relpath(config_path)}: unknown option(s): {', '.join(unknown)}")
+    parser.set_defaults(**{k: (v if v is not None else False) for k, v in config.items()})
+    print(f"Build options from {os.path.relpath(config_path)}: "
+          + ", ".join(f"{k}={v}" for k, v in config.items() if v))
     args = parser.parse_args()
     if args.lz4 or args.aplib:
         for group in ("animations", "other_files",
@@ -2402,5 +2426,5 @@ if __name__ == "__main__":
                       args.half_clear_images, not args.rgba16_clear_images,
                       args.animations,
                       args.other_files, args.image_files, args.character_files, args.stage_files, args.stage_header_files,
-                      args.large_files, args.large_file_bytes)
+                      args.large_files, args.large_file_bytes, args.deferred_loading)
     main(args)
