@@ -55,6 +55,8 @@ magnifying_glass_color:
 rebirth:
   [0, 2800] # [x, y]; the stage must already
   # have one (add in GE)
+# --- display list cleanup - on by default, see "Display list cleanup" below ---
+optimize_display_lists: true
 # --- map collision - see the "collision:" section below ---
 ```
 
@@ -212,3 +214,15 @@ objects (player starts, item spawns). The library lives in
 is a thin CLI over it. Every stage build also drops `collision_layout.png` + a
 `collision_layout_noobjects.png` (collision only), `collision_layout_objects.png`
 (map objects only) and a per-group `collision_layout_groupN.png` next to the built stage files.
+
+## Display list cleanup
+
+The build cleans the display lists in every stage's `stage.bin`
+(`smashremix_extra/stage/displaylist.py`): render state that is set twice or never used,
+extra pipe syncs, and vertices that are loaded but not drawn. It is lossless: the triangles,
+their order, the textures and the render state are the same, the console just has less to
+do per frame. The log has a line per stage with the commands and vertices before / after.
+
+Lists are rewritten inside their own space, so the other offsets in `stage.bin` don't
+change. Only turn it off (`optimize_display_lists: false`) if the stage's `hazards.asm`
+writes to commands inside a display list of `stage.bin`.
