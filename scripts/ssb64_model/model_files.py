@@ -123,10 +123,11 @@ def read_skeleton(char, char_int, arr):
     while u32(char, e) != DOBJDESC_END and len(joints) < 64:
         depth = u32(char, e)
         v = struct.unpack_from('>9f', char, e + 8)
-        parent = stack.get(depth - 1) if depth > 0 else None
+        level = depth & 0xFFF                   # (gcSetupCustomDObjs; the bits above are flags)
+        parent = stack.get(level - 1) if level > 0 else None
         j = Joint(len(joints), depth, parent, char_int.get(e + 4),
                   np.array(v[:3]), np.array(v[3:6]), np.array(v[6:]))
-        stack[depth] = j.index
+        stack[level] = j.index
         M = np.eye(4)
         M[:3, :3] = rot_zyx(*j.r) * j.s
         M[:3, 3] = j.t
@@ -628,33 +629,59 @@ class Geometry:
     materials: dict = field(default_factory=dict)   # key -> description
 
 
-def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
+def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False, xlu_mode=None):
     """Triangles of the given display lists, drawn in order with one shared RSP
     vertex cache (joints reuse their parent's cached vertices: knees, elbows...).
-    dls: [(joint index, dl offset)]."""
+    dls: [(joint index, dl offset)]. xlu_mode: the render mode the game sets before list 1 (the
+    translucent one), for the display lists in it that set none (a stage's shadows)."""
     char, ptrs = f.char, f.char_int
     link_of = {}
     for joint, dl in dls:
         for lid, target in (dl_links(char, ptrs, dl) or []) if dl is not None else []:
             link_of[target] = lid
-    dls = [(joint, target) for joint, dl in dls if dl is not None
-           for target in linked_display_lists(char, ptrs, dl)]
+    # the two-list form (vanilla Yoshi): the game draws the first list before the joint's matrix,
+    # so its vertices are in the parent's space (they join the joint's mesh to the parent's)
+    parents = {jt.index: jt.parent for jt in joints}
+    drawn = []
+    for joint, dl in dls:
+        if dl is None:
+            continue
+        pair = dl < len(char) and char[dl] not in DL_START_OPS and not dl_links(char, ptrs, dl)
+        for target in linked_display_lists(char, ptrs, dl):
+            src = joint
+            if pair and target == ptrs.get(dl) and parents.get(joint) is not None:
+                src = parents[joint]
+            drawn.append((joint, src, target))
+    dls = drawn
     geo = Geometry()
     cache = cache if cache is not None else [None] * 32
     st = None
-    for j, dl in dls:
+    lists = {}      # carry_state: each of the game's display lists (opaque, translucent) keeps its own
+    for j, src, dl in dls:
+        lid = link_of.get(dl, 0)
+        new_list = lid == 1 and lid not in lists
+        if carry_state and lid in lists:
+            st = lists[lid]
+        elif st is not None and carry_state:          # its first: starts from what's there
+            st = lists[lid] = dict(st, state=dict(st['state']))
         # geometry mode: the game draws fighters lit, with back-face culling on
         if st is None or not carry_state:
             st = dict(img=None, tile=(2, 0), size=(32, 32), ul=(0.0, 0.0), scale=(1.0, 1.0),
                       prim=(255, 255, 255, 255), tex_on=False,
                       mobj=None, pal=None, wrap=(0, 0, 0, 0), geom=GEOM_DEFAULT,
                       state={(0xD9, 0): (GEOM_CMD, GEOM_DEFAULT)})
+            lists[lid] = st
+            if xlu_mode is not None and lid == 1:
+                st['state'][(0xE2, 0)] = (0xE200001C, xlu_mode)
         else:
             # carry_state (stages, items): the game draws a model's joints one after the
             # other, so a joint's DL starts with what the previous one left set (vanilla
             # stages set texturing / the combiner once, in their first joint). Its MObjs
             # are its own.
             st['mobj'], st['drawn'] = None, False
+            if xlu_mode is not None and new_list:
+                st['state'] = dict(st['state'])
+                st['state'][(0xE2, 0)] = (0xE200001C, xlu_mode)
 
         def key():
             if not st['tex_on']:
@@ -676,7 +703,13 @@ def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
                     # a new material is being set up: an MObj called for the last one doesn't apply
                     st['mobj'], st['drawn'] = None, False
                 if op == 0xFD:                                   # SETTIMG
-                    st['img'] = ptrs.get(o + 4)
+                    st['img'] = st['timg'] = ptrs.get(o + 4)
+                    st['timg_bpp'] = 4 << ((w0 >> 19) & 3)
+                    st['timg_row'] = ((w0 & 0xFFF) + 1) * st['timg_bpp'] // 8
+                elif op == 0xF4 and st.get('timg') is not None:  # LOADTILE: part of a bigger image
+                    # (a picture drawn in strips, e.g. Yoshi's Island): the texture starts there
+                    uls, ult = ((w0 >> 12) & 0xFFF) // 4, (w0 & 0xFFF) // 4
+                    st['img'] = st['timg'] + ult * st['timg_row'] + uls * st['timg_bpp'] // 8
                 elif op == 0xF0:                                 # LOADTLUT
                     st['pal'] = st['img']
                     st['tlut_n'] = ((w1 >> 14) & 0x3FF) + 1      # colors loaded
@@ -728,7 +761,7 @@ def decode_model(f, joints, mobjs, dls, cache=None, carry_state=False):
                             nx, ny, nz = struct.unpack_from('>bbb', char, a + 16 * k + 12)
                             rgba = tuple(char[a + 16 * k + 12:a + 16 * k + 16])   # = color when unlit
                             ss, ts = st['scale']
-                            cache[v0 + k] = (j, (x, y, z), (nx, ny, nz), (s / 32.0 * ss, t / 32.0 * ts), rgba)
+                            cache[v0 + k] = (src, (x, y, z), (nx, ny, nz), (s / 32.0 * ss, t / 32.0 * ts), rgba)
                 elif op == 0x02:                                 # MODIFYVTX: edit a cached vertex
                     # vanilla fighters re-texture vertices they share with the parent joint
                     # (DK's belly / tie seams): G_MWO_POINT_ST (0x14) sets s,t (s10.5, written

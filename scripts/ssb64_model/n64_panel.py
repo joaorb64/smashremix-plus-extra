@@ -29,6 +29,7 @@ for _dir in [sc.get('n64_tools_dir') for sc in getattr(bpy.data, 'scenes', [])] 
         break
 import gbi_text as GT  # noqa: E402
 from gbi_text import CC_A, CC_B, CC_C, CC_D, AC_ABD, AC_C, encode_cc, command_text  # noqa: E402
+from blend_matprops import set_costume_lights  # noqa: E402
 
 bl_info = {
     'name': 'N64 Model Materials',
@@ -591,6 +592,10 @@ def update_view(m, context=None):
                 nt.links.new(src, fin.inputs[1])
                 src = fin.outputs[0]
             clamp = m.get('n64_clamp_' + 'st'[i])
+            info = m.get('n64_mobj')
+            if clamp and info and int(info.get('flags', 0)) & 0x20:
+                # the MObj sets tile 0's size itself, over the display list's
+                clamp = info['size0'][i] / (int(info.get('tex_size', (32, 32))[i]) or 32)
             axes.append((src, mode, clamp, tex.image.size[i] if tex.image is not None and tex.image.size[i] else 32,
                          flip))
             # clamps stop at the edge texel's center (the N64's clamped coordinate): exactly at
@@ -926,6 +931,65 @@ def _vlight_group(key):
     return g
 
 
+SURFACE_LIFT, LIFT = 'N64 Surface Lift', 3.0
+
+
+def _on_ground(m):
+    """A stage material painted over the surface it lies on: two textures blended (water) in a
+    texture edge mode that neither tests nor writes depth (Dream Land's ponds). Single textures
+    in that mode are cut-outs (trees, signs), which keep their soft edges."""
+    if 'n64_tex_next' not in m.keys() and 'n64_scroll2_x' not in m.keys():
+        return False
+    rm = next((b for a, b in parse_state(m) if a == 0xE200001C), None)
+    return rm is not None and rm & 0x3008 == 0x3008 and not rm & 0x4030 and (rm >> 16) & 3 != 0
+
+
+def sync_surface_lift():
+    """Blender depth tests everything, so such a pond fights with the ground under it: stage
+    meshes show those faces slightly raised (a view-only modifier, dropped on export)."""
+    if bpy.context.scene.get('n64_kind') != 'stage':
+        return
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or ob.library is not None:
+            continue
+        slots = tuple(i for i, s in enumerate(ob.material_slots) if s.material and _on_ground(s.material))
+        md = ob.modifiers.get(SURFACE_LIFT)
+        if not slots:
+            if md is not None:
+                ob.modifiers.remove(md)
+            continue
+        name = f'{SURFACE_LIFT} {"_".join(map(str, slots))}'
+        g = bpy.data.node_groups.get(name)
+        if g is None:
+            g = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+            g.is_modifier = True
+            for way in ('INPUT', 'OUTPUT'):
+                g.interface.new_socket('Geometry', in_out=way, socket_type='NodeSocketGeometry')
+            node = g.nodes.new
+            geo = node('NodeGroupInput').outputs[0]
+            up = node('ShaderNodeVectorMath')
+            up.operation = 'SCALE'
+            g.links.new(node('GeometryNodeInputNormal').outputs[0], up.inputs[0])
+            up.inputs['Scale'].default_value = LIFT
+            index = node('GeometryNodeInputMaterialIndex')
+            for slot in slots:
+                eq = node('FunctionNodeCompare')
+                eq.data_type, eq.operation = 'INT', 'EQUAL'
+                a, b = [x for x in eq.inputs if x.enabled][:2]       # (the int A, B)
+                g.links.new(index.outputs[0], a)
+                b.default_value = slot
+                move = node('GeometryNodeSetPosition')
+                g.links.new(geo, move.inputs['Geometry'])
+                g.links.new(eq.outputs[0], move.inputs['Selection'])
+                g.links.new(up.outputs[0], move.inputs['Offset'])
+                geo = move.outputs['Geometry']
+            g.links.new(geo, node('NodeGroupOutput').inputs[0])
+        if md is None:
+            md = ob.modifiers.new(SURFACE_LIFT, 'NODES')
+            md.show_expanded = False
+        md.node_group = g
+
+
 def sync_vertex_light(only=None):
     """Every mesh with a lit material (only: of those using this material) has the vertex light
     modifier for its materials' light colors, after the modifiers that move its vertices (also
@@ -1086,6 +1150,14 @@ def _edge_alpha(m, cmds, node, nt, alpha):
     thr = next(((b & 255) / 255 for a, b in cmds if a >> 24 == 0xF9), 0.0) if compare == 1 else None
     cvg_x_alpha = (rm is not None and rm & 0x1000) or any(a == 0xE2001300 and b & 0x1000 for a, b in cmds)
     soft = rm is not None and rm & 0x3008 == 0x3008
+    scn = bpy.context.scene
+    if scn is not None and scn.get('n64_kind') == 'stage' and _on_ground(m):
+        # coverage is already full over the ground it lies on, so the game shows every texel
+        # with any alpha solid
+        clip = node('ShaderNodeMath', operation='GREATER_THAN')
+        nt.links.new(alpha, clip.inputs[0])
+        clip.inputs[1].default_value = 0.06
+        return True, clip.outputs[0]
     if thr is not None:                              # alpha compare: nothing at or under the threshold
         keep = node('ShaderNodeMath', operation='GREATER_THAN')
         nt.links.new(alpha, keep.inputs[0])
@@ -1287,7 +1359,9 @@ def _build_blender(m, nt, node, cmds, rm, two, comb_c, comb_a, shade_a, out, hex
     cur = (comb_c, zero)                              # IN of cycle 1: the combiner's color
     # IM_RD off: the RDP doesn't read the framebuffer, so the blender's memory color is 0 (black)
     # on hardware (ares / HLE emulators read it anyway): blending toward memory darkens instead
-    mem = (zero_c, one if rm & 0x40 else zero)
+    # (still pictures set n64_emulator_memory: they match emulators instead, see render_device)
+    reads = rm & 0x40 or bpy.context.scene.get('n64_emulator_memory')
+    mem = (zero_c, one if reads else zero)
     for p, a, mm, b in _rm_cycles(rm, two):
         cols = {0: cur, 1: mem, 2: (rgb(blc), zero), 3: (rgb(fogc), zero)}
         # A: combiner alpha / fog alpha / shade alpha (as a fog factor: none here) / 0
@@ -5822,11 +5896,15 @@ def _costume_mat(base, k):
     m.name = name
     tex = _tex_node(m)
     path = costume_file(base.name, k, base)
-    if tex is not None and path:
-        img = _load_image(path)
-        if img is not None:
-            tex.image = img
-            update_view(m)
+    img = _load_image(path) if tex is not None and path else None
+    if img is not None:
+        tex.image = img
+    # an MObj's light colors follow the costume too (Link's hat)
+    colors = ((_manifest().get('materials') or {}).get(base.name) or {}).get('costume_colors') or []
+    if colors:
+        set_costume_lights(m, colors[min(k, len(colors) - 1)])
+    if img is not None or colors:
+        update_view(m)
     return m
 
 
@@ -6102,6 +6180,7 @@ def apply_costume(scene, k):
     finally:
         _VIEW_SUPPRESS.pop()
     _image_changed()                            # (the materials whose image changed: one pass)
+    sync_vertex_light()                         # (parts' copies made just now: their light colors)
 
 
 def _apply_costume(scene, k):
@@ -6262,17 +6341,22 @@ def apply_expressions(scene):
             mats = [bpy.data.materials.get(base if c == 0 else f'{base}_c{c}')]
             for m in [m for m in mats if m is not None]:
                 imgs = list_images(man, base)
-                if i is None or i >= len(imgs):
+                cmap = entry.get('costume_map') or []
+                pick = i
+                # nothing picked, and the costume's script leaves another frame (Bowser's eyes
+                # half shut): the game starts every face on its first one all the same
+                if pick is None and len(cmap) > c and cmap[c][0] != cmap[0][0]:
+                    pick = cmap[0][0]
+                if pick is None or pick >= len(imgs):
                     _set_tex_image(m, None)
                     continue
-                img = _load_image(imgs[i])
-                cmap = entry.get('costume_map') or []
+                img = _load_image(imgs[pick])
                 pals = entry.get('palettes') or []
                 if img is not None and pals and len(cmap) > c and cmap[c][1] != cmap[0][1] \
                         and max(cmap[c][1], cmap[0][1]) < len(pals):
                     p0, pc = _load_image(_export_path(pals[cmap[0][1]])), _load_image(_export_path(pals[cmap[c][1]]))
                     if p0 is not None and pc is not None:
-                        img = _recolored(img, p0, pc, f'{base} N64 expression{i} costume{c}')
+                        img = _recolored(img, p0, pc, f'{base} N64 expression{pick} costume{c}')
                 _set_tex_image(m, img)
     _image_changed()                            # (their views sample the new images)
 

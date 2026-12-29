@@ -123,10 +123,11 @@ scripts) using config.yaml `offsets:`. Meshes are `L<n>_j<joint>`, bones
 its DObj joints (rooms) are the meshes `L<n>_j<joint>` in its `Layer <n> - <type>` collection. Layer 0 is the
 background, layer 1 is the z-buffered stage/collision-group layer, and layers 2 and 3
 are foreground. Layer 1's joints are the groups the hazard code toggles, by index.
-`previews/stage.png`: the whole stage from the six sides; `previews/camera.png`: the whole stage
-through the game camera (the .blend's `Game Camera`: 38 degree perspective framing the camera
-bounds, tilted by `light_angle` z); `previews/layers.png`: each
-layer alone.
+The .blend has two cameras: `Game Camera` (the match camera: 38 degree perspective framing the
+camera bounds, tilted by `light_angle` z) and `Stage Select preview` (the game's 3D preview on the
+stage select screen, with the stage's zoom and position). `previews/stage_icon.png` is the Stage
+Select view, zoomed out a little (adjust that camera, save, and run `preview OUT_DIR` to re-render);
+`previews/stage_front.png` frames the floors from the match camera's angle.
 
 Layer types (decomp grdisplay.c), drawn in this order:
 

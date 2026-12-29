@@ -169,9 +169,19 @@ def export_argv(a):
     return kinds[0], ['--rom', src, flag, name, out]
 
 
+def stage_previews(cmd, out_dir):
+    """previews/stage_icon.png and stage_front.png of a stage export (needs its model.blend)."""
+    run_blender(cmd, 'stage_render.py', out_dir, find_blend(out_dir))
+    print(f'-> {os.path.join(out_dir, "previews")}')
+
+
 def cmd_export(a, extra):
     import export_model as EX
     kind, argv = export_argv(a)
+    # a stage's previews are renders of the .blend (stage_render.py), not the model sheets
+    renders = kind == 'stage' and not a.no_blend and not a.no_preview
+    if renders:
+        extra = ['--no-preview'] + extra
     print(f'exporting {kind}: {fmt_cmd(argv + extra)}')
     EX.main(argv + extra)
     if not a.no_blend:
@@ -180,6 +190,8 @@ def cmd_export(a, extra):
         # (the two .blends don't depend on each other: built side by side)
         run_blenders(blender_cmd(a.blender), 'build_blend.py', [a.out_dir] + ([kh] if has_kh else []))
         print(f'-> {os.path.join(a.out_dir, "model.blend")}')
+        if renders:
+            stage_previews(blender_cmd(a.blender), a.out_dir)
         if has_kh:
             print(f'-> {os.path.join(kh, "model.blend")} (Kirby with the hat)')
 
@@ -351,9 +363,15 @@ def main(argv=None):
     elif a.cmd == 'blend':
         run_blender(blender_cmd(a.blender), 'build_blend.py', a.out_dir)
     else:
-        import preview
-        for path in preview.save_sheets(a.out_dir, None, a.size):
-            print('wrote', path)
+        import json
+        with open(os.path.join(a.out_dir, 'manifest.json')) as f:
+            stage = (json.load(f).get('source') or {}).get('kind') == 'stage'
+        if stage:
+            stage_previews(blender_cmd(), a.out_dir)
+        else:
+            import preview
+            for path in preview.save_sheets(a.out_dir, None, a.size):
+                print('wrote', path)
 
 
 if __name__ == '__main__':

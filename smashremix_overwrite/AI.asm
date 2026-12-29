@@ -6311,11 +6311,12 @@ scope AI {
             // Each iteration marks its chance slot with a sentinel (mark_chance_slot); if the sentinel is
             // still in slot[s1] when the iteration ends, vanilla skipped the option and stored nothing.
             scope apply_weight_after_store: {
-                // 80132EC8+B4C: addiu v0, -1 / b loop_start (+ addiu s2, s2, 28). The second line is also a
-                // branch target (from the start frame == 0 skip), which mark_chance_slot now handles itself.
-                OS.patch_start(0xAE454, 0x80133A14)
+                // 80132EC8+B4C: addiu v0, -1 / +B50: b loop_start (delay slot: addiu s2, s2, 28)
+                // Only the branch is replaced: +B50 is where every skipped option (out of range etc.) lands,
+                // so a second patched instruction there would end the loop at the first skipped option.
+                // The original delay slot still advances s2.
+                OS.patch_start(0xAE458, 0x80133A18)
                 j apply_weight_after_store
-                nop
                 OS.patch_end()
 
                 slti at, s1, 20             // chance array has 20 slots
@@ -6338,9 +6339,8 @@ scope AI {
                 nop
 
                 _next:
-                addiu v0, r0, -1            // original line 1
-                j 0x8013316C                // original line 2: loop
-                addiu s2, s2, 28            // next input config
+                j 0x8013316C                // original branch: loop (s2 already advanced)
+                addiu v0, r0, -1
             }
 
             // @ Description

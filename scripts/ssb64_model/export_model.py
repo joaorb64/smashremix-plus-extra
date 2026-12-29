@@ -36,6 +36,7 @@ APPENDER_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..
 sys.path.insert(0, APPENDER_DIR)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model_files as MF  # noqa: E402
+import wallpaper  # noqa: E402
 import matanim as MA  # noqa: E402
 import jointanim as JA  # noqa: E402
 import gamedata as GD  # noqa: E402
@@ -241,6 +242,9 @@ TEX_FLIP_V = True
 
 
 class Exporter:
+    # set by a caller exporting costumes held outside the fighter's files (scripts/tsh_assets)
+    costume_hook = None
+
     def __init__(self, f, out_dir, costumes, flip_v=TEX_FLIP_V):
         self.f, self.out, self.costumes = f, out_dir, costumes
         self.flip_v = flip_v
@@ -464,15 +468,17 @@ class Exporter:
         if g + 0x74 <= len(f.main):
             self.manifest['stage_view'] = dict(
                 light_angle=[round(v, 6) for v in struct.unpack_from('>3f', f.main, g + 0x60)],
-                camera_bounds=list(struct.unpack_from('>4h', f.main, g + 0x6C)))     # top, bottom, right, left
+                camera_bounds=list(struct.unpack_from('>4h', f.main, g + 0x6C)),     # top, bottom, right, left
+                preview=getattr(self, 'stage_preview', None))
         anims = []                                    # (joint node, rest joint, [{track: value}])
         n_frames = 0
         for name, d in f.details.items():
             L = int(name[1:])
             self.skeleton(d['joints'], prefix=f'{name}_', name=f'Layer {L}')
             n_frames = max(n_frames, self.joint_animations(name, d, anims))
+            # (grdisplay.c: layer 1 draws list 1 G_RM_AA_ZB_XLU_SURF, the others G_RM_AA_XLU_SURF)
             geo, _ = MF.decode_model(f, d['joints'], d['mobjs'], [(j.index, j.dl) for j in d['joints']],
-                                     carry_state=True)
+                                     carry_state=True, xlu_mode=0x005049D8 if L == 1 else 0x005041C8)
             self.mesh(name, geo, extra=dict(detail=name, layer=L), preserve_order=True)
             self.manifest.setdefault('mobj_order', {})[name] = {
                 str(j): self.mobj_order(lst) for j, lst in d['mobjs'].items() if lst}
@@ -628,6 +634,8 @@ class Exporter:
                          state=[[f'{v[0]:08X}', f'{v[1]:08X}'] for k, v in key[7] if not self.model_light(v)],
                          costume_map=[[0, 0]] * self.costumes)
             entry['costume_colors'] = self.costume_colors(mobj)
+            if self.costume_hook:
+                self.costume_hook(entry, [], [], [[0, 0] for _ in range(self.costumes)], [])
             c0 = entry['costume_colors'][0].get('prim') if entry['costume_colors'] else None
             prim = int(c0, 16) if c0 else dict(key[7]).get((0xFA, 0), (0, 0xFFFFFFFF))[1]
             entry['color'] = [(prim >> sh) & 255 for sh in (24, 16, 8, 0)]
@@ -688,6 +696,8 @@ class Exporter:
                 ti = min(fr.get('tex', 0), len(imgs) - 1)
                 pi = min(fr.get('pal', 0), max(len(pals) - 1, 0))
                 cmap.append([ti, pi])
+            if key[0] == 'mobj' and self.costume_hook:     # (costumes the file's scripts don't hold:
+                self.costume_hook(entry, imgs, pals, cmap, frames)        # it changes these in place)
             entry['costume_map'] = cmap
             entry['image_addrs'] = [int(x) if x is not None else None for x in imgs]
             entry['palette_addrs'] = [int(x) if x is not None else None for x in pals]
@@ -985,12 +995,21 @@ class Exporter:
                     # a part's DL may draw with vertices the joints drawn before it left cached for
                     # its joint (the body's seams): start from the cache the body has at that point
                     body = f.details.get(detail) or hi
+                    # parts swapped in together share a variant number (Link's pose head and hat
+                    # tail): the joints above this one are drawn as that variant when they have it
+                    parents = {j.index: j.parent for j in self.joints}
+                    over, up = {}, parents.get(joint)
+                    while up is not None:
+                        others = f.modelparts.get(up) or []
+                        if v < len(others) and others[v][k]['dl'] is not None:
+                            over[(detail, up)] = others[v][k]['dl']
+                        up = parents.get(up)
+                    over.update(getattr(f, 'part_cache_dls', None) or {})
                     try:
                         _, cache = MF.decode_model(f, body['joints'], body['mobjs'],
                                                    # (limb parts replaced together: a later one reuses
                                                    # the earlier one's vertices, not the body's)
-                                                   [(j.index, (getattr(f, 'part_cache_dls', None) or {})
-                                                     .get((detail, j.index), j.dl))
+                                                   [(j.index, over.get((detail, j.index), j.dl))
                                                     for j in body['joints'] if j.index < joint])
                         geo, _ = MF.decode_model(f, self.joints, {joint: lst}, [(joint, part['dl'])],
                                                  cache=cache, carry_state=bool(getattr(f, 'object', None)))
@@ -1179,6 +1198,8 @@ def main(argv=None):
         ex = Exporter(f, out_dir, 1, config_tex_flip_v(cfg))
         ex.manifest['object'] = f.object
         ex.manifest['source'] = source_info('stage', char_dir, a, a.stage if isinstance(a.stage, str) else None)
+        # how the Stage Select screen shows it: [zoom, position] (stage_render.py)
+        preview_view = (rom_stage_preview(a.rom, f.object['rom_header']) if a.rom else [float(cfg.get('sss_zoom', 0.5)), None])
         try:                       # collision lines, map objects, spawns, bounds (Blender: 'Collision')
             head = None if a.rom else stage_files(cfg, char_dir)['stage_int_head']
             ex.manifest['stage_collision'] = GD.stage_collision(f.char, head, f.main, f.object['ground'],
@@ -1187,6 +1208,9 @@ def main(argv=None):
             print(f'  note: no collision exported ({e})')
         if not a.rom and char_dir:
             ex.save_stage_files(char_dir, stage_files(cfg, char_dir))
+            f.wallpaper = folder_wallpaper(cfg, char_dir, f.object['ground'])
+        save_wallpaper(ex, getattr(f, 'wallpaper', None))
+        ex.stage_preview = preview_view
         ex.run()
         m = ex.manifest
         tris = sum(o['triangles'] for o in m['objects'].values())
@@ -1617,6 +1641,75 @@ def source_info(kind, folder, a, name=None):
                 rom=os.path.abspath(a.rom) if a.rom else None, name=name)
 
 
+def folder_wallpaper(cfg, stage_dir, ground):
+    """(background.bin, the Sprite's offset in it) of a stage folder, or None: header.bin's
+    external pointer at MPGroundData.wallpaper says where."""
+    path = os.path.join(stage_dir, 'background.bin')
+    if not os.path.exists(path):
+        return None
+    kw = stage_files(cfg, stage_dir)
+    header = open(kw['header_path'], 'rb').read()
+    head = kw['header_ext_head']
+    target = MF.chain(header, head).get(ground + wallpaper.FIELD) if head < 0x3FFFC else None
+    return None if target is None else (open(path, 'rb').read(), target)
+
+
+def save_wallpaper(ex, source):
+    """wallpaper.png next to the export (Blender: behind the model in the Game Camera's view)."""
+    path = os.path.join(ex.out, 'wallpaper.png')
+    if os.path.exists(path):
+        os.remove(path)
+    if source is None:
+        return
+    try:
+        wallpaper.decode_sprite(*source).save(path)
+    except (struct.error, IndexError, ValueError) as e:
+        print(f'  note: no wallpaper ({e})')
+        return
+    ex.manifest['wallpaper'] = 'wallpaper.png'
+
+
+def rom_block_delta(data):
+    """RAM address - ROM offset of Smash Remix's 0x80400000 block (None: not a Remix ROM), from its
+    training menu's character name table: pointers to "Mario", "Fox", "Donkey Kong" ... "Kirby"."""
+    mario, kirby = data.find(b'Mario\0Fox\0Donkey Kong\0'), 0
+    kirby = data.find(b'Kirby\0', mario)
+    if mario < 0 or kirby < 0:
+        return None
+    words = struct.unpack(f'>{len(data) // 4}I', data[:len(data) // 4 * 4])
+    for i, w in enumerate(words[:-8]):
+        if (0x80400000 <= w < 0x80800000 and words[i + 1] - w == 6 and words[i + 2] - w == 10
+                and words[i + 8] - (w - mario) == kirby):
+            return w - mario
+    return None
+
+
+def rom_stage_preview(rom_path, header):
+    """[zoom, position or None] of a ROM stage on the Stage Select screen: Stages.asm's zoom_table /
+    position_table, indexed by the stage id that uses its header file."""
+    data = open(rom_path, 'rb').read()
+    u32 = lambda o: int.from_bytes(data[o:o + 4], 'big')
+    delta = rom_block_delta(data)
+    if delta is None or header is None:
+        return [0.5, None]
+    blob = 0x80400000 - delta
+    zooms = data.find(struct.pack('>9f', 0.5, 0.2, 0.6, 0.5, 0.3, 0.6, 0.5, 0.4, 0.2), blob)
+    files = data.find(struct.pack('>I', 0x103), blob)            # (the stage file table's start)
+    while files >= 0 and not (files % 4 == 0 and u32(files + 8) == 0x106 and u32(files + 16) == 0x105):
+        files = data.find(struct.pack('>I', 0x103), files + 1)
+    if zooms < 0 or files < 0:
+        return [0.5, None]
+    count = 0
+    while u32(zooms + 4 * count):                        # (position_table follows; its id 0 is unset)
+        count += 1
+    sid = next((i for i in range(count) if u32(files + 8 * i) == header), None)
+    if sid is None:
+        return [0.5, None]
+    p = u32(zooms + 4 * count + 4 * sid)
+    return [struct.unpack_from('>f', data, zooms + 4 * sid)[0],
+            list(struct.unpack_from('>3f', data, p - delta)) if p else None]
+
+
 def load_rom_stage(rom, name, ap):
     """A stage's header file (decomp: Map file; MPGroundData at 0x14) from the ROM, and the file its geometry
     layers point into (its external chain: which file each pointer goes to is the
@@ -1647,9 +1740,13 @@ def load_rom_stage(rom, name, ap):
     entry = entries[header_id]
     header = entry.extract('data')
     ids = [int.from_bytes(entry.idx[i:i + 2], 'big') for i in range(0, len(entry.idx or b''), 2)]
-    links = list(MF.chain(header, entry.res).keys()) if entry.res is not None else []
-    layer_files = {ids[links.index(MF.GROUND_DATA + 0x10 * L)] for L in range(MF.GROUND_LAYERS)
-                   if MF.GROUND_DATA + 0x10 * L in links}
+    targets = MF.chain(header, entry.res) if entry.res is not None else {}
+    links = list(targets)
+    # Remix's headers have a 0x14-byte preamble, the original game's (Final Destination) don't:
+    # MPGroundData.map_geometry (+0x40) is a pointer in either
+    ground = MF.GROUND_DATA if MF.GROUND_DATA + 0x40 in links else 0
+    layer_files = {ids[links.index(ground + 0x10 * L)] for L in range(MF.GROUND_LAYERS)
+                   if ground + 0x10 * L in links}
     if not layer_files:
         raise SystemExit(f'stage header file 0x{header_id:X}: no geometry layers')
     stage_id = min(layer_files)
@@ -1664,8 +1761,11 @@ def load_rom_stage(rom, name, ap):
         f = MF.load_stage(hp, sp, entry.tbl if entry.tbl is not None else 0x3FFFC,
                           entry.res if entry.res is not None else 0x3FFFC,
                           entries[stage_id].tbl if entries[stage_id].tbl is not None else 0x3FFFC,
-                          stage_ext=stage_ext, only_file=(ids, links, stage_id))
+                          ground=ground, stage_ext=stage_ext, only_file=(ids, links, stage_id))
     f.object.update(rom_header=header_id, rom_stage=stage_id, name=name)
+    field = ground + wallpaper.FIELD
+    if field in links:
+        f.wallpaper = (entries[ids[links.index(field)]].extract('data'), targets[field])
     return f
 
 

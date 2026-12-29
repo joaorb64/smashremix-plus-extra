@@ -84,10 +84,16 @@ def move(ob, c):
 def image(rel):
     """The image datablock of an export PNG (one per file: nodes and painting share it)."""
     img = next((i for i in bpy.data.images if i.filepath == '//' + rel), None)
-    if img is None:
+    new = img is None
+    if new:
         img = bpy.data.images.load(os.path.join(DIR, rel), check_existing=True)
-        img.filepath = '//' + rel
-    img.alpha_mode = 'CHANNEL_PACKED'      # filtered like the game (n64_panel.game_alpha)
+    if img.alpha_mode != 'CHANNEL_PACKED':     # filtered like the game (n64_panel.game_alpha)
+        img.alpha_mode = 'CHANNEL_PACKED'
+    if new:
+        # read it now (after the alpha mode, which drops what was read): the relative path only
+        # resolves once the .blend is saved, and the materials need the size before that
+        img.pixels[0]
+        img.filepath_raw = '//' + rel
     return img
 
 
@@ -583,6 +589,14 @@ if side:
     cam.location = (dist * math.cos(tilt), cx, cy + dist * math.sin(tilt))
     cam.rotation_euler = (math.radians(90.0) - tilt, 0.0, math.radians(90.0))
 
+# the stage's background picture, behind the model when looking through that camera
+if man.get('wallpaper'):
+    bg = cam_data.background_images.new()
+    bg.image = bpy.data.images.load(os.path.join(DIR, man['wallpaper']))
+    bg.image.filepath = '//' + man['wallpaper']
+    bg.alpha, bg.display_depth, bg.frame_method = 1.0, 'BACK', 'CROP'
+    cam_data.show_background_images = True
+
 # ---- stage renders (F12): one view layer per stage layer, composited in the game's order
 # (grdisplay.c: layer 0 painted first without depth, then the z-buffered layer 1, then 2 and 3
 # over everything). Each layer depth-tests only itself; the later one is laid over the earlier.
@@ -711,6 +725,11 @@ for screen in bpy.data.screens:
             if r3d:
                 r3d.view_location = (0, 0, height / 2)
                 r3d.view_distance = height * 2.5
+if IS_STAGE:                                  # the Stage Select screen's view, to adjust against
+    import stage_views
+    stage_views.preview_camera(scene, man)
+    scene.render.resolution_x, scene.render.resolution_y = 960, 720          # (its 4:3 window)
+
 # the settings, visible in Blender too (wrap per axis, unlit effects, own light color, animation)
 if not os.environ.get('N64_NO_VIEW'):
     for m in bpy.data.materials:
@@ -729,6 +748,7 @@ for ob in bpy.data.objects:
         PANEL._set_collision_group_renderer(ob)
 
 PANEL.sync_vertex_light()                               # (meshes made after their materials' views)
+PANEL.sync_surface_lift()
 
 # tooltips on the raw custom properties (also without the panel)
 PROP_DESC = {

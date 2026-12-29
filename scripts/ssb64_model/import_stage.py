@@ -82,7 +82,7 @@ def add_new_joints(f, layer_objs, work_dir):
             if p not in chain:
                 raise SystemExit(f'{name} joint {i}: its parent {p} must be joint {i - 1} or one of its '
                                  f'ancestors {chain[1:]} (joints are stored depth first)')
-            j = MF.Joint(i, js[p].depth + 1, p, None, np.zeros(3), np.zeros(3), np.ones(3))
+            j = MF.Joint(i, (js[p].depth & 0xFFF) + 1, p, None, np.zeros(3), np.zeros(3), np.ones(3))
             j.world = js[p].world.copy()
             js.append(j)
         print(f'  layer {name[1:]}: {len(js) - d["orig_joints"]} new joints ({d["orig_joints"]}..{len(js) - 1})')
@@ -136,7 +136,9 @@ def apply_joint_map(f, jmap):
                     raise SystemExit(f'{name} joint {i}: its parent {p} must be joint {i - 1} or one of its '
                                      f'ancestors {chain[1:]} (joints are stored depth first)')
             par = js[p] if p is not None else None
-            depth = par.depth + 1 if par is not None else 0
+            depth = (par.depth & 0xFFF) + 1 if par is not None else 0
+            if o is not None:                # (the joint's own flag bits stay)
+                depth |= old[o].depth & ~0xFFF
             if o is not None:
                 src = old[o]
                 same = (p is None and src.parent is None) or (p is not None and rows[p]['orig'] == src.parent)
