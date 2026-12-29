@@ -186,7 +186,7 @@ def vanilla_order(boxes, joints):
 
     def key(b):
         j = b['joint']
-        d = by_index[j].depth if j in by_index else 0
+        d = by_index[j].depth & 0xFFF if j in by_index else 0
         if b['placement'] == 'high':
             cat = 1
         elif b['placement'] == 'low':

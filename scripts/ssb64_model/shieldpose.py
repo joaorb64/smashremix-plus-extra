@@ -78,9 +78,9 @@ def tree_data(f):
     for i, j in enumerate(joints):
         w = words[0] if i < 32 else words[1]
         if (w >> (31 - i % 32)) & 1:
-            setup.append([i + MF.JOINT_COMMON_START, j.depth])
+            setup.append([i + MF.JOINT_COMMON_START, j.depth & 0xFFF])   # (upper bits: matrix flags)
     hidden = [[root, parent, kind] for root, parent, _, kind in hidden_parts(f)]
-    every = [[i + MF.JOINT_COMMON_START, j.depth] for i, j in enumerate(joints)]   # (setup bits edited)
+    every = [[i + MF.JOINT_COMMON_START, j.depth & 0xFFF] for i, j in enumerate(joints)]   # (setup bits edited)
     return dict(setup=setup, hidden=hidden, all=every)
 
 

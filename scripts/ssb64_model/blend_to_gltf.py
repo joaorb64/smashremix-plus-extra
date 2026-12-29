@@ -545,7 +545,10 @@ def shield_pose():
 
 # hurtboxes / stage collision (gamedata.py applies them)
 open(os.path.join(OUT, 'gamedata.json'), 'w').write(json.dumps(GDB.collect(), indent=1))
-json.dump(dict(export_dir=export_dir, materials=costumes, props=props, lights=lights, anims=anims,
+joint_flags = {b.name: int(b['n64_joint_flags'])
+               for o in bpy.data.objects if o.type == 'ARMATURE' and not o.get('n64_reference')
+               for b in o.data.bones if 'n64_joint_flags' in b.keys() and re.search(r'joint_\d+$', b.name)}
+json.dump(dict(export_dir=export_dir, joint_flags=joint_flags, materials=costumes, props=props, lights=lights, anims=anims,
                joint_anims=joint_anims(), new_joints=new_joints(), joint_map=joint_map(), fighter_joints=fighter_joints(),
                fighter_anims=fighter_anims(), costume_count=COSTUME_COUNT,
                # model part variants renumbered in Blender (removed / moved): object -> its export variant

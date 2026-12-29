@@ -275,7 +275,12 @@ def pick_flags(f, data, candidates):
     def best(cands):
         fit = [c for c in cands if 0 < len(joint_order(f, c)) <= n]
         if len(fit) > 1:
-            score = {c: rest_mismatch(f, data, c) for c in fit}
+            def mismatch(c):
+                try:
+                    return rest_mismatch(f, data, c)
+                except (struct.error, IndexError):        # read with these flags, its scripts run off the file
+                    return float('inf')
+            score = {c: mismatch(c) for c in fit}
             exact = [c for c in fit if len(joint_order(f, c)) == n]
             spare = [c for c in fit if c not in exact]
             low = min(score[c] for c in spare) if spare else None

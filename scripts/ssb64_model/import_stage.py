@@ -299,6 +299,7 @@ def main(argv=None):
     textures.cloak_safe = False                       # stages keep their own render modes
     writer = IO.ModelWriter(f, textures, blob,      # (materials shared by layers stored once)
                             {ms: remap[sc] for ms, sc in scripts.items()})
+    writer.work_dir = a.work_dir
     targets, tris = {}, {}
     for name, objs in layer_objs.items():
         d = f.details[name]

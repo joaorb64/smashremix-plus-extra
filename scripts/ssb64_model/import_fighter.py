@@ -34,6 +34,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))     # appender root
 import model_files as MF  # noqa: E402
 import materials as MAT  # noqa: E402
+import jointflags as JF  # noqa: E402
 import gbi_writer as GW  # noqa: E402
 from smashremix_extra import ge_bin as ge  # noqa: E402
 
@@ -983,7 +984,7 @@ def main(argv=None):
                 def entry(x, k):
                     if x < len(d['joints']):
                         e = bytearray(arr[MF.DOBJDESC_SIZE * x:MF.DOBJDESC_SIZE * (x + 1)])
-                        struct.pack_into('>I', e, 0, jm.depth[k])             # (moved branches: new depths)
+                        struct.pack_into('>I', e, 0, (MF.u32(e, 0) & ~0xFFF) | jm.depth[k])   # (new depths; flags kept)
                         if x in jm.moved:                                    # its rest under the new parent
                             r_ = jm.moved_rest[x]
                             struct.pack_into('>9f', e, 8, r_['tx'], r_['ty'], r_['tz'], r_['rx'], r_['ry'], r_['rz'],
@@ -1385,6 +1386,7 @@ def main(argv=None):
         import moveset_remap
         moveset_remap.apply(a.char_dir, out, cfg, jm)
     built = MF.load(os.path.join(out, 'main.bin'), os.path.join(out, 'character.bin'), mi_head, me_head, ci_head)
+    apply_joint_flags(built, a.work_dir, os.path.join(out, 'character.bin'))
     check_cloaking(cfg, built)
     if a.preview:                     # what was built, read back like any fighter: export it, render that
         import shutil
@@ -1399,6 +1401,25 @@ def main(argv=None):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+
+
+def apply_joint_flags(built, work_dir, char_path):
+    """Bone > N64 Joint Flags (billboards) into both details' DObjDescs of the written character.bin
+    (built: it, loaded; updated too)."""
+    flags = JF.load(work_dir)
+    data = bytearray(built.char)
+    for d in built.details.values():
+        for j in d['joints']:
+            o = d['dobjdesc'] + MF.DOBJDESC_SIZE * j.index
+            word = JF.apply(MF.u32(data, o), flags, f'joint_{j.index:02d}')
+            struct.pack_into('>I', data, o, word)
+            j.depth = word
+    if data != built.char:
+        print('joint flags: ' + (', '.join(f'joint_{j.index:02d} 0x{j.depth & JF.MASK:04X}'
+                                           for j in built.details['hi']['joints'] if j.depth & JF.MASK) or 'none'))
+        built.char = bytes(data)
+        with open(char_path, 'wb') as fh:
+            fh.write(data)
 
 
 def apply_shield_pose(f, main, cfg, a, out, me_head, reqlist_lines, jm=None, rest_moved=()):

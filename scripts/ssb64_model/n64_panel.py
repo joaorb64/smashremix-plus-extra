@@ -5349,7 +5349,36 @@ def _armature_props():
     return d
 
 
+# the DObjDesc id word's matrix flags (jointflags.py), one bit each of the bone's n64_joint_flags
+JOINT_FLAGS = (
+    ('n64_flag_billboard', 0x8000, 'Billboard',
+     'The joint faces the camera (no rotation or scale from its parents). Model it flat in the side view plane: '
+     'Blender +Z is screen right, -Y is screen up. On a fighter the joint\'s own translation is ignored too: it '
+     'is drawn at its parent\'s joint'),
+    ('n64_flag_billboard_spin', 0x4000, 'Billboard, Spinning',
+     'Faces the camera and turns about the view axis with the joint\'s own rotation; scales with it. '
+     'Items and stages only'),
+    ('n64_flag_billboard_mod1', 0x2000, 'Camera Yaw Only',
+     'Follows the camera\'s left-right turn but not its tilt. Items and stages only, in scenes whose camera '
+     'computes it (untested)'),
+    ('n64_flag_billboard_mod2', 0x1000, 'Camera Pitch Only',
+     'Follows the camera\'s tilt but not its left-right turn. Items and stages only, in scenes whose camera '
+     'computes it (untested)'),
+)
+
+
+def _joint_flag_prop(bit, name, description):
+    def get(self):
+        return bool(int(self.get('n64_joint_flags', 0)) & bit)
+
+    def set_(self, on):
+        v = int(self.get('n64_joint_flags', 0))
+        self['n64_joint_flags'] = v | bit if on else v & ~bit
+    return bpy.props.BoolProperty(name=name, description=description, get=get, set=set_)
+
+
 JOINT_BONE_PROPS = _joint_bone_props()
+JOINT_BONE_PROPS.update({p: _joint_flag_prop(bit, n, d) for p, bit, n, d in JOINT_FLAGS})
 ARMATURE_PROPS = _armature_props()
 
 
@@ -5748,6 +5777,28 @@ class N64_PT_bone_joint(bpy.types.Panel):
             r.operator('n64.joint_set_parent', icon='CON_CHILDOF')
             r.operator('n64.joint_remove', icon='TRASH')
             lay.operator('n64.joint_put_meshes', icon='MESH_DATA')
+
+
+class N64_PT_joint_flags(bpy.types.Panel):
+    bl_label = 'N64 Joint Flags'
+    bl_space_type = 'PROPERTIES'
+    bl_region_type = 'WINDOW'
+    bl_context = 'bone'
+
+    @classmethod
+    def poll(cls, context):
+        bone = _context_bone(context)
+        return bone is not None and re.match(r'(L\d+_)?joint_\d+$', bone.name) is not None
+
+    def draw(self, context):
+        arm = context.object
+        b = arm.data.bones[_context_bone(context).name]
+        col = self.layout.column()
+        col.enabled = arm.mode != 'EDIT'
+        for prop, bit, _, _ in JOINT_FLAGS:
+            col.prop(b, prop)
+        if _has_joint_attrs(arm) and int(b.get('n64_joint_flags', 0)) & 0x7000:
+            col.label(text='Fighters only read Billboard', icon='ERROR')
 
 
 class N64_PT_fighter_joints(bpy.types.Panel):
@@ -8734,7 +8785,7 @@ CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_pi
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,
            N64_PT_motion_flags, N64_OT_anim_load_bin, N64_OT_anim_save_bin, N64_OT_rest_pose,
            N64_OT_generate_pipe_anims,
-           N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_fighter_joints,
+           N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_joint_flags, N64_PT_fighter_joints,
            N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_part_sync,
            N64_OT_costume_show,
            N64_OT_expression_show, N64_OT_alt_texture_add, N64_OT_alt_texture_edit, N64_OT_alt_texture_slot,

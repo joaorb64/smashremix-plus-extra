@@ -30,6 +30,7 @@ import model_files as MF  # noqa: E402
 import materials as MAT  # noqa: E402
 import matanim as MA  # noqa: E402
 import jointanim as JA  # noqa: E402
+import jointflags as JF  # noqa: E402
 import gbi_writer as GW  # noqa: E402
 import gamedata as GD  # noqa: E402
 import import_fighter as IF  # noqa: E402
@@ -120,6 +121,7 @@ class ModelWriter:
     def __init__(self, f, textures, blob, kept_scripts=None):
         """kept_scripts: {original MObjSub: its material script, already in the new file}."""
         self.f, self.textures, self.blob = f, textures, blob
+        self.work_dir = None                  # (set: the joints' flags from its costumes.json)
         self.kept_scripts = kept_scripts or {}
         self.template_ms = next((ms for d in f.details.values() for lst in d['mobjs'].values() for ms in lst
                                  if MF.u16(f.char, ms + 0x30) & 0x0005 == 0x0005), None)
@@ -383,7 +385,13 @@ class ModelWriter:
                 for j in joints[n0:]:                 # {u32 depth, dl, translate, rotate, scale}
                     arr += struct.pack('>II9f', j.depth, 0, *j.t, *j.r, *j.s)
                 arr += f.char[base + size * n0:base + size * n0 + 4]
+            joint_flags = JF.load(self.work_dir) if self.work_dir else {}
             for j in range(n):
+                o_ = MF.DOBJDESC_SIZE * j
+                for bone in (f'{name}_joint_{j:02d}', f'joint_{j:02d}'):     # (stages: the layer's prefix)
+                    if bone in joint_flags:
+                        struct.pack_into('>I', arr, o_, JF.apply(MF.u32(arr, o_), joint_flags, bone))
+                        break
                 struct.pack_into('>I', arr, MF.DOBJDESC_SIZE * j + 4, 0)
             do = blob.add(bytes(arr), 8)
             for j in dls:
@@ -558,6 +566,7 @@ def main(argv=None):
         raise SystemExit(f'{path}: not found (run blend_to_gltf.py on the .blend first)')
     objs = IF.load_gltf(path)
     writer = ModelWriter(f, textures, blob, {ms: remap[sc] for ms, sc in scripts.items()})
+    writer.work_dir = a.work_dir
     ft = f.object.get('frame_table')
     if ft:                       # (first: the table is read at the file's start)
         n_frames = write_frame_table(f, ft, a.work_dir, textures, writer)

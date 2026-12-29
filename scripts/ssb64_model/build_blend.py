@@ -341,6 +341,12 @@ if FIGHTER_ANIMS and arm is not None:
         ad.action = None
     for pb in arm.pose.bones:
         pb.location, pb.rotation_quaternion, pb.scale = (0, 0, 0), (1, 0, 0, 0), (1, 1, 1)
+# the joints' DObjDesc matrix flags (billboards), on their bones (Bone > N64 Joint Flags; jointflags.py)
+for j in man.get('joints') or []:
+    for a in [o for o in scene.objects if o.type == 'ARMATURE' and not o.get('n64_reference')]:
+        b = a.data.bones.get(f"{j.get('prefix', '')}joint_{j['index']:02d}")
+        if b is not None:
+            b['n64_joint_flags'] = j.get('depth', 0) & 0xF000
 if arm is not None and not IS_STAGE and not man.get('object'):
     # (fighters, with or without animations: the N64 Animation panel, Load Animation .bin)
     arm['n64_hidden_parts'] = list(man.get('hidden_parts') or [])

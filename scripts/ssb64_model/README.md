@@ -899,6 +899,20 @@ Load / Save Animation .bin.
 
 #### Adding joints
 
+**Bone > N64 Joint Flags** (any joint bone, fighters, items and stages) sets the matrix flags of the
+joint's DObjDesc; export reads them, import writes them into both details.
+
+| Flag | Bit | Effect |
+|---|---|---|
+| Billboard | 0x8000 | faces the camera. The only one fighters read |
+| Billboard, Spinning | 0x4000 | faces the camera, turns with its own rotation, scales |
+| Camera Yaw Only | 0x2000 | follows the camera's left-right turn only (untested) |
+| Camera Pitch Only | 0x1000 | follows the camera's tilt only (untested) |
+
+Model a billboard flat in the side view plane: Blender +Z is screen right, -Y is screen up. On a
+fighter a billboard joint ignores its own translation and is drawn at its parent's joint, so place it
+with a parent joint. The Blender view doesn't turn it toward the camera.
+
 **Bone > N64 Joint > Add Joint** adds a joint under the selected one, stored after that joint's
 other descendants (joints are kept depth first), so the joints after it move up one (same
 dialog for the special joints after it). It starts at its parent's head: move it in Edit Mode
