@@ -6,6 +6,7 @@ import shutil
 import yaml
 import re
 import argparse
+import hashlib
 from pathlib import Path
 
 from smashremix_extra.setup_check import check_setup
@@ -38,6 +39,292 @@ from smashremix_extra import cache
 from smashremix_extra.character.gen_victory_image import (
     generate_blank_victory_image, remix_victory_image_ids, decode_clear_sprite,
     _build_sprite, build_clear_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
+
+
+# Replace Character.asm's REMIX_1P / ALLSTAR SRAM.block lines: RAM keeps 32-byte
+# records, SRAM gets 16 (see rec_pack_ in BONUS_PACKED_BLOCK_ASM).
+ONEP_PACKED_BLOCK_ASM = """\
+    {name}_HIGH_SCORE_TABLE_BLOCK:
+    dw      SRAM.address
+    dw      pc() + 0xC
+    dw      NUM_CHARACTERS * 0x10
+    dw      0
+    fill    NUM_CHARACTERS * 0x20
+    SRAM.address = SRAM.address + (NUM_CHARACTERS * 0x10)"""
+
+# Replaces Bonus.asm's REMIX_BONUS_HIGH_SCORE_TABLE_BLOCK line; see
+# CharacterAppender._patch_bonus_sram_packing(). Same block header as
+# SRAM.block(), but the RAM table keeps 6-byte entries while SRAM gets 5.
+BONUS_PACKED_BLOCK_ASM = """\
+    constant BONUS_ENTRIES(NUM_BONUS_STAGES * Character.NUM_CHARACTERS)
+    constant BONUS_PACKED_SIZE(((BONUS_ENTRIES * 5 + 0xF) / 0x10) * 0x10)
+    REMIX_BONUS_HIGH_SCORE_TABLE_BLOCK:
+    dw      SRAM.address
+    dw      pc() + 0xC
+    dw      BONUS_PACKED_SIZE
+    dw      0
+    fill    BONUS_ENTRIES * 6
+    SRAM.address = SRAM.address + BONUS_PACKED_SIZE
+    OS.align(4)
+
+    // @ Description
+    // SRAM.write_ wrapper: packed tables (Remix Bonus, Remix 1P, All-Star) are packed in
+    // place, written, then unpacked again; everything else is a plain write.
+    // a0 - RAM source, a1 - SRAM destination, a2 - size
+    scope sram_write_packed_: {
+        li      t0, remix_bonus_high_score_table
+        beq     a0, t0, _packed
+        lli     t1, 0x0000                  // t1 = 0: Bonus layout
+        li      t0, Character.REMIX_1P_HIGH_SCORE_TABLE
+        beq     a0, t0, _packed
+        lli     t1, 0x0001                  // t1 = 1: 1P record layout
+        li      t0, Character.ALLSTAR_HIGH_SCORE_TABLE
+        beq     a0, t0, _packed
+        nop
+        j       SRAM.write_                 // not a packed table: plain write
+        nop
+
+        _packed:
+        addiu   sp, sp, -0x0020             // allocate stack space
+        sw      ra, 0x0014(sp)              // save registers
+        sw      a0, 0x0004(sp)              // ~
+        sw      a1, 0x0008(sp)              // ~
+        sw      a2, 0x000C(sp)              // ~
+        jal     pack_table_                 // a0 = table, t1 = layout
+        sw      t1, 0x0010(sp)              // ~
+        lw      a0, 0x0004(sp)              // restore arguments
+        lw      a1, 0x0008(sp)              // ~
+        jal     SRAM.write_
+        lw      a2, 0x000C(sp)              // ~
+        lw      a0, 0x0004(sp)              // a0 = table
+        jal     unpack_table_               // restore the RAM layout
+        lw      t1, 0x0010(sp)              // t1 = layout
+        lw      ra, 0x0014(sp)              // restore registers
+        jr      ra
+        addiu   sp, sp, 0x0020              // deallocate stack space
+    }
+
+    // @ Description
+    // SRAM.read_ wrapper: packed tables are unpacked in place after reading.
+    // a0 - SRAM source, a1 - RAM destination, a2 - size
+    scope sram_read_packed_: {
+        li      t0, remix_bonus_high_score_table
+        beq     a1, t0, _packed
+        lli     t1, 0x0000                  // t1 = 0: Bonus layout
+        li      t0, Character.REMIX_1P_HIGH_SCORE_TABLE
+        beq     a1, t0, _packed
+        lli     t1, 0x0001                  // t1 = 1: 1P record layout
+        li      t0, Character.ALLSTAR_HIGH_SCORE_TABLE
+        beq     a1, t0, _packed
+        nop
+        j       SRAM.read_                  // not a packed table: plain read
+        nop
+
+        _packed:
+        addiu   sp, sp, -0x0020             // allocate stack space
+        sw      ra, 0x0014(sp)              // save registers
+        sw      a1, 0x0008(sp)              // ~
+        jal     SRAM.read_
+        sw      t1, 0x0010(sp)              // ~
+        lw      a0, 0x0008(sp)              // a0 = table
+        jal     unpack_table_
+        lw      t1, 0x0010(sp)              // t1 = layout
+        lw      ra, 0x0014(sp)              // restore registers
+        jr      ra
+        addiu   sp, sp, 0x0020              // deallocate stack space
+    }
+
+    // a0 = table, t1 = layout (0 = Bonus, 1 = 1P record)
+    scope pack_table_: {
+        beqz    t1, bonus_pack_
+        nop
+        b       rec_pack_
+        nop
+    }
+
+    scope unpack_table_: {
+        beqz    t1, bonus_unpack_
+        nop
+        b       rec_unpack_
+        nop
+    }
+
+    // @ Description
+    // Packs Character.NUM_CHARACTERS 32-byte 1P records at a0 into 16 bytes each, front to back.
+    // Only bytes 0x00-0x0C and 0x1D are ever written (vanilla's 1P record writer at 0x800D6738);
+    // the rest stay 0. Keep 0x00-0x0E and carry 0x1D in the always-zero byte 0x0F.
+    scope rec_pack_: {
+        or      t0, a0, r0                  // t0 = 32-byte read cursor
+        or      t1, a0, r0                  // t1 = 16-byte write cursor
+        lli     t2, Character.NUM_CHARACTERS // t2 = records left
+        _loop:
+        lw      t3, 0x0000(t0)
+        lw      t4, 0x0004(t0)
+        lw      t5, 0x0008(t0)
+        lw      t6, 0x000C(t0)
+        lbu     t7, 0x001D(t0)
+        srl     t6, t6, 8
+        sll     t6, t6, 8
+        or      t6, t6, t7                  // byte 0x0F = byte 0x1D
+        sw      t3, 0x0000(t1)
+        sw      t4, 0x0004(t1)
+        sw      t5, 0x0008(t1)
+        sw      t6, 0x000C(t1)
+        addiu   t0, t0, 0x0020
+        addiu   t2, t2, -0x0001
+        bnez    t2, _loop
+        addiu   t1, t1, 0x0010
+        jr      ra
+        nop
+    }
+
+    // @ Description
+    // Inverse of rec_pack_, back to front so unpacked records never overwrite unread packed ones.
+    scope rec_unpack_: {
+        lli     t2, Character.NUM_CHARACTERS // t2 = records left
+        addiu   t0, t2, -0x0001
+        sll     t1, t0, 5
+        addu    t1, a0, t1                  // t1 = last 32-byte record
+        sll     t0, t0, 4
+        addu    t0, a0, t0                  // t0 = last 16-byte record
+        _loop:
+        lw      t3, 0x0000(t0)
+        lw      t4, 0x0004(t0)
+        lw      t5, 0x0008(t0)
+        lw      t6, 0x000C(t0)
+        andi    t7, t6, 0x00FF              // t7 = byte 0x1D
+        srl     t6, t6, 8
+        sll     t6, t6, 8                   // byte 0x0F back to 0
+        sw      t3, 0x0000(t1)
+        sw      t4, 0x0004(t1)
+        sw      t5, 0x0008(t1)
+        sw      t6, 0x000C(t1)
+        sw      r0, 0x0010(t1)
+        sw      r0, 0x0014(t1)
+        sw      r0, 0x0018(t1)
+        sw      r0, 0x001C(t1)
+        sb      t7, 0x001D(t1)
+        addiu   t0, t0, -0x0010
+        addiu   t2, t2, -0x0001
+        bnez    t2, _loop
+        addiu   t1, t1, -0x0020
+        jr      ra
+        nop
+    }
+
+    // @ Description
+    // Packs each 6-byte entry (two 3-byte fields) into 5 bytes (two 20-bit fields), front to back.
+    // Field: bit 19 = count flag (first byte 0x0A), bits 18-16 = first byte (time, <= 7), bits 15-0 = last two bytes.
+    // Uses t0-t7 and at only (no mult/div: a caller keeps v0 in LO).
+    scope bonus_pack_: {
+        li      t0, remix_bonus_high_score_table // t0 = 6-byte read cursor
+        or      t1, t0, r0                  // t1 = 5-byte write cursor (never passes t0)
+        li      t2, BONUS_ENTRIES           // t2 = entries left
+
+        _loop:
+        // targets field -> t6
+        lbu     t3, 0x0000(t0)
+        lbu     t4, 0x0001(t0)
+        lbu     t5, 0x0002(t0)
+        sll     t4, t4, 8
+        or      t4, t4, t5                  // t4 = last two bytes
+        lli     at, 0x000A
+        beq     t3, at, _t_flag             // count form
+        sltiu   at, t3, 0x0008              // at = 1 if first byte fits in 3 bits
+        bnez    at, _t_done                 // time form
+        sll     t6, t3, 16                  // t6 = first byte << 16
+        or      t4, r0, r0                  // out of range: store as an empty record
+        _t_flag:
+        lui     t6, 0x0008                  // t6 = count flag (bit 19)
+        _t_done:
+        or      t6, t6, t4                  // t6 = 20-bit targets value
+
+        // platforms field -> t7
+        lbu     t3, 0x0003(t0)
+        lbu     t4, 0x0004(t0)
+        lbu     t5, 0x0005(t0)
+        sll     t4, t4, 8
+        or      t4, t4, t5
+        lli     at, 0x000A
+        beq     t3, at, _p_flag
+        sltiu   at, t3, 0x0008
+        bnez    at, _p_done
+        sll     t7, t3, 16
+        or      t4, r0, r0
+        _p_flag:
+        lui     t7, 0x0008
+        _p_done:
+        or      t7, t7, t4                  // t7 = 20-bit platforms value
+
+        srl     t3, t6, 12
+        sb      t3, 0x0000(t1)              // targets bits 19-12
+        srl     t3, t6, 4
+        sb      t3, 0x0001(t1)              // targets bits 11-4
+        sll     t3, t6, 4                   // targets bits 3-0 -> high nibble
+        srl     t4, t7, 16                  // platforms bits 19-16 -> low nibble
+        or      t3, t3, t4
+        sb      t3, 0x0002(t1)
+        srl     t3, t7, 8
+        sb      t3, 0x0003(t1)              // platforms bits 15-8
+        sb      t7, 0x0004(t1)              // platforms bits 7-0
+
+        addiu   t0, t0, 0x0006
+        addiu   t2, t2, -0x0001
+        bnez    t2, _loop
+        addiu   t1, t1, 0x0005
+        jr      ra
+        nop
+    }
+
+    // @ Description
+    // Inverse of bonus_pack_, back to front so unpacked entries never overwrite unread packed ones.
+    scope bonus_unpack_: {
+        li      t0, remix_bonus_high_score_table + ((BONUS_ENTRIES - 1) * 5) // t0 = last packed entry
+        li      t1, remix_bonus_high_score_table + ((BONUS_ENTRIES - 1) * 6) // t1 = last unpacked entry
+        li      t2, BONUS_ENTRIES           // t2 = entries left
+
+        _loop:
+        lbu     t3, 0x0000(t0)
+        lbu     t4, 0x0001(t0)
+        lbu     t5, 0x0002(t0)
+        lbu     t6, 0x0003(t0)
+        lbu     t7, 0x0004(t0)
+        sll     t8, t3, 12
+        sll     t4, t4, 4
+        or      t8, t8, t4
+        srl     t4, t5, 4
+        or      t8, t8, t4                  // t8 = 20-bit targets value
+        andi    t5, t5, 0x000F
+        sll     t9, t5, 16
+        sll     t6, t6, 8
+        or      t9, t9, t6
+        or      t9, t9, t7                  // t9 = 20-bit platforms value
+
+        srl     t3, t8, 16                  // t3 = first byte, or 8 if count flag
+        sltiu   at, t3, 0x0008
+        beqzl   at, pc() + 8                // if count flag, first byte = 0x0A
+        lli     t3, 0x000A
+        sb      t3, 0x0000(t1)
+        srl     t3, t8, 8
+        sb      t3, 0x0001(t1)
+        sb      t8, 0x0002(t1)
+
+        srl     t3, t9, 16
+        sltiu   at, t3, 0x0008
+        beqzl   at, pc() + 8
+        lli     t3, 0x000A
+        sb      t3, 0x0003(t1)
+        srl     t3, t9, 8
+        sb      t3, 0x0004(t1)
+        sb      t9, 0x0005(t1)
+
+        addiu   t0, t0, -0x0005
+        addiu   t2, t2, -0x0001
+        bnez    t2, _loop
+        addiu   t1, t1, -0x0006
+        jr      ra
+        nop
+    }"""
 
 
 def check_menu_actions(char_folders):
@@ -637,6 +924,132 @@ class CharacterAppender:
             self._patch_dk_rap()
         # Extra GFX (extra_gfx/, extra_characters/<Char>/gfx/) -> src/GFX.asm
         self.gfx_proc.patch_gfx_asm()
+        self._patch_bonus_sram_packing()
+        self._patch_sram_revision()
+
+    def _patch_bonus_sram_packing(self):
+        """
+        Keep the save inside the cartridge's 32 KB SRAM.
+
+        Bonus.REMIX_BONUS_HIGH_SCORE_TABLE holds NUM_BONUS_STAGES x
+        NUM_CHARACTERS records of two 3-byte fields (targets, platforms), so it
+        grows ~198 bytes per character and pushes the save past 0x8000 with more
+        than one extra character. Data past 0x8000 is lost or written out of
+        bounds by the emulator, which crashed the game on launch.
+
+        Each field is either a count (first byte 0x0A) or a time <= 0x34BBF, so
+        it fits in 20 bits: bit 19 = count flag, bits 18-16 = first byte, bits
+        15-0 = last two bytes. The RAM table keeps its 6-byte layout (so none of
+        the code that reads it changes); only SRAM holds the 5-byte packing,
+        converted in place around SRAM.write_/read_.
+
+        The Remix 1P and All-Star tables (32-byte vanilla-format records per
+        character) get the same treatment: only bytes 0x00-0x0C and 0x1D are
+        ever written to them, so SRAM keeps 16 bytes per record.
+        """
+        def sub_once(path, pattern, repl):
+            with open(path, "r", encoding="utf-8") as f:
+                content = f.read()
+            content, n = re.subn(pattern, lambda _: repl, content, flags=re.M)
+            if n != 1:
+                print(f"ERROR: expected one match for {pattern!r} in {path}, found {n}.")
+                sys.exit(1)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(content)
+
+        sub_once("src/Bonus.asm", r"^\s*REMIX_BONUS_HIGH_SCORE_TABLE_BLOCK:; SRAM\.block\(.*\)\s*$", BONUS_PACKED_BLOCK_ASM)
+        for name in ("REMIX_1P", "ALLSTAR"):
+            sub_once("src/Character.asm", rf"^\s*{name}_HIGH_SCORE_TABLE_BLOCK:; SRAM\.block\(.*\).*$",
+                     ONEP_PACKED_BLOCK_ASM.format(name=name))
+        sub_once("src/SRAM.asm", r"^\s*jal\s+read_\s+// read\s*$",
+                 "        jal     Bonus.sram_read_packed_     // read (+EXTRA: unpacks the Remix Bonus table)")
+        sub_once("src/SRAM.asm", r"^\s*jal\s+write_\s+// write\s*$",
+                 "        jal     Bonus.sram_write_packed_    // write (+EXTRA: packs the Remix Bonus table)")
+
+        # Remix's reset leaves the Remix Bonus 3 table and the toggles unwritten but marks the
+        # save as valid, so the next boot would load the old save's bytes from them.
+        sub_once("src/SRAM.asm", r"^\s*jal\s+SRAM\.mark_saved_\s+// mark save file present\s*$", """\
+        li      a0, Bonus.REMIX_BONUS3_HIGH_SCORE_TABLE_BLOCK
+        jal     SRAM.save_
+        nop
+
+        jal     Toggles.save_               // +EXTRA: write default toggles
+        nop
+
+        jal     SRAM.mark_saved_            // mark save file present""")
+
+        # Remix only prints a warning when SRAM overflows; fail the build instead.
+        with open("main.asm", "a", encoding="utf-8") as f:
+            f.write(
+                "\n// +EXTRA: save data must fit the cartridge's 32 KB SRAM\n"
+                'print "+EXTRA: SRAM uses ", SRAM.address, " of 32768 bytes\\n"\n'
+                "if SRAM.address > 0x8000 {\n"
+                '    error "Save data exceeds 32 KB SRAM: remove characters, stages or music"\n'
+                "}\n"
+            )
+
+    def _patch_sram_revision(self):
+        """
+        Derive SRAM.REVISION from the built content selection.
+
+        src/SRAM.asm says REVISION must be incremented whenever a stage, a MIDI,
+        or a toggle is added, or the toggle order changes. This build does all of
+        those: menu-music toggles are appended and Toggles.asm's MAX_VALUE is
+        rewritten, which resizes block_music and therefore SHIFTS the SRAM
+        offsets of every block after it (block_stages, block_pokemon,
+        block_tags -- see the SRAM.block chain in src/Toggles.asm).
+
+        REVISION is what tells check_saved_() to distrust an old save. Leaving it
+        at Remix's stock value means a save written by a different content
+        selection is treated as valid, and the game reads toggle/tag data from
+        offsets that have moved -- garbage that can crash on boot. That matches
+        the observed symptom: fresh save works, second launch crashes.
+
+        Hashing the selection (rather than incrementing) means any change to the
+        roster, stages, or music automatically invalidates stale saves, and the
+        same selection keeps a stable revision so saves survive rebuilds.
+        """
+        selection = repr([
+            sorted(self.char_folders),
+            sorted(self.stage_folders),
+            sorted(self.audio_proc.midi_files_list),
+        ]).encode("utf-8")
+        # The final Toggles.asm defines the SRAM block layout (gameplay and
+        # menu-music toggles included) and SRAM.asm still holds Remix's stock
+        # REVISION, so a change to either must also invalidate saves.
+        for path in ("src/Toggles.asm", "src/SRAM.asm"):
+            with open(path, "r", encoding="utf-8") as f:  # text mode: same hash for LF and CRLF
+                selection += f.read().encode("utf-8")
+        # The high-score tables are sized by these counts.
+        for path, name in (("src/Character.asm", "NUM_VANILLA_CHARACTERS"),
+                           ("src/Character.asm", "ADD_CHARACTERS"),
+                           ("src/Character.asm", "NUM_CHARACTERS"),
+                           ("src/Bonus.asm", "NUM_BONUS_STAGES")):
+            with open(path, "r", encoding="utf-8") as f:
+                found = re.findall(rf"^\s*constant {name}\((.*)\)", f.read(), flags=re.M)
+            if len(found) != 1:
+                print(f"ERROR: expected one {name} in {path}, found {len(found)}.")
+                sys.exit(1)
+            selection += f"{name}={found[0]};".encode("utf-8")
+        # ...and so must a change to how the high-score tables are packed.
+        selection += (BONUS_PACKED_BLOCK_ASM + ONEP_PACKED_BLOCK_ASM).encode("utf-8")
+
+        # REVISION is read with `lli`, a 16-bit immediate, so it must fit in
+        # 0x0000-0xFFFF. Stay clear of stock values to avoid colliding with a
+        # save written by upstream Remix.
+        revision = 0x1000 + (int(hashlib.sha256(selection).hexdigest(), 16) % 0xF000)
+
+        print(
+            f"SRAM revision: 0x{revision:04X} "
+            f"({len(self.char_folders)} characters, {len(self.stage_folders)} stages, "
+            f"{len(self.audio_proc.midi_files_list)} extra MIDIs)"
+        )
+
+        lineinfile.add_line_to_file(
+            filepath="src/SRAM.asm",
+            line=f'    constant REVISION(0x{revision:04X})',
+            regexp=r'.*constant REVISION\(.*\)'
+        )
 
     def _patch_src_paths(self, original_size):
         # main.asm
