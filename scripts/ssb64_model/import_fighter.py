@@ -807,10 +807,12 @@ def main(argv=None):
     # model part variants: joints whose variant count changed (or whose list the import already
     # moved to character.bin) get a new list in character.bin; the others keep theirs, re-pointed
     part_counts = {}
+    part_names = []                 # the variant objects with a mesh
     if os.path.exists(os.path.join(a.work_dir, 'parts.gltf')):
         for nd in json.load(open(os.path.join(a.work_dir, 'parts.gltf'))).get('nodes', []):
             m_ = re.match(r'part(\d+)_(hi|lo)_j(\d+)$', nd.get('name', ''))
             if m_ and 'mesh' in nd:
+                part_names.append(nd['name'])
                 part_counts[int(m_.group(3))] = max(part_counts.get(int(m_.group(3)), 0), int(m_.group(1)) + 1)
     # variants renumbered in Blender (removed / moved): object name -> the export's variant (its
     # material order, flags); such a joint gets a new list
@@ -823,9 +825,25 @@ def main(argv=None):
         m_ = re.match(r'part(\d+)_(hi|lo)_j(\d+)$', name_)
         if m_ and int(m_.group(1)) != int(v0):
             part_moved.add(int(m_.group(3)))
+    # exported variant objects that are gone: their joint gets a new list, so nothing of theirs is
+    # kept. A joint with every object deleted keeps its variant count (moveset events pick a variant by
+    # number): each variant draws the joint's body piece, or nothing on a joint without one
+    part_cleared = set()
+    part_gone = set()
+    if os.path.exists(os.path.join(a.work_dir, 'parts.gltf')):
+        present_ = set()
+        for name_ in part_names:
+            m_ = re.match(r'part(\d+)_(hi|lo)_j(\d+)$', name_)
+            present_.add((int(m_.group(3)), int(part_origins.get(name_, m_.group(1))), m_.group(2)))
+        for p_ in textures.manifest.get('model_parts') or []:
+            if (p_['joint'], p_['variant'], p_['detail']) not in present_ and f.modelparts.get(p_['joint']):
+                part_gone.add(p_['joint'])
+        for j_ in part_gone - set(part_counts):
+            part_counts[j_] = len(f.modelparts[j_])
+            part_cleared.add(j_)
     mp_ = f.ptr_main(f.attr + MF.A_MODELPARTS)
     part_rebuild = {j for j, n in part_counts.items()
-                    if len(f.modelparts.get(j, [])) != n or j in part_moved or
+                    if len(f.modelparts.get(j, [])) != n or j in part_moved or j in part_gone or
                     any(p['field'] is None for pair in f.modelparts.get(j, []) for p in pair)}
     if part_rebuild and (mp_ is None or mp_[0] != 'main'):
         raise SystemExit('model parts: the fighter has no model part container in main.bin; new variants '
@@ -961,6 +979,7 @@ def main(argv=None):
                 blob.ptr(p_an + 4 * j, an)
             return p_ms, p_an
 
+        body_pieces = {}                                     # (joint, detail) -> (dl, mobjsubs, scripts)
         cp = f.ptr_main(f.attr + MF.A_COMMONPARTS)[1]
         for k, (detail, gltf) in enumerate((('hi', 'body.gltf'), ('lo', 'lo.gltf'))):
             path = os.path.join(a.work_dir, gltf)
@@ -975,6 +994,19 @@ def main(argv=None):
                                      exported=body_shared.setdefault(detail, {}))
             p_ms, p_an = lists_for(mats, len(d['joints']))
             body_mats[detail] = mats
+            for j in part_cleared & set(dls):
+                names_ = mats.get(j) or []
+                lst_ = an_ = None
+                if names_:
+                    lst_ = blob.add(b'\0' * (4 * (len(names_) + 1)), 4)
+                    for i, n_ in enumerate(names_):
+                        blob.ptr(lst_ + 4 * i, mobjsub(n_))
+                    if any(script_of[n_] is not None for n_ in names_):
+                        an_ = blob.add(b'\0' * (4 * len(names_)), 4)
+                        for i, n_ in enumerate(names_):
+                            if script_of[n_] is not None:
+                                blob.ptr(an_ + 4 * i, script_of[n_])
+                body_pieces[(j, detail)] = (dls[j], lst_, an_)
             arr = bytearray(f.char[d['dobjdesc']:d['dobjdesc'] + MF.DOBJDESC_SIZE * len(d['joints']) + 4])
             for j in range(len(d['joints'])):
                 struct.pack_into('>I', arr, MF.DOBJDESC_SIZE * j + 4, 0)
@@ -1079,9 +1111,18 @@ def main(argv=None):
                         src = slots[v0][k] if 0 <= v0 < len(slots) else (slots[0][k] if slots else None)
                         raw[MF.MODELPART_SIZE * (2 * v + k) + 0x10] = src['flags'] if src else 0
                 desc = blob.add(bytes(raw), 4)
+                if joint in part_cleared:
+                    for v in range(n):
+                        for d_ in ('hi', 'lo'):
+                            if (joint, d_) in body_pieces:
+                                built_parts[(joint, v, d_)] = body_pieces[(joint, d_)]
+                    say(f'  joint {joint}: every variant object deleted: the {n} variants now draw '
+                        + ('the body piece' if (joint, 'hi') in body_pieces else 'nothing'))
                 for v in range(n):
                     empty_ = not any((joint, v, d_) in built_parts for d_ in ('hi', 'lo'))
-                    if empty_:
+                    if empty_ and joint in part_cleared:
+                        built_parts[(joint, v, 'hi')] = (store(bytes.fromhex('DF00000000000000'), 8), None, None)
+                    elif empty_:
                         # an empty variant: a list has no length, a pair without display lists ends it
                         # (the tools would lose the variants after it): a display list drawing nothing
                         built_parts[(joint, v, 'hi')] = (store(bytes.fromhex('DF00000000000000'), 8), None, None)

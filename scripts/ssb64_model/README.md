@@ -819,6 +819,11 @@ external pointer, the old list's pointers leave main.bin's external chain and
 main.bin's internal pointer chain, config.yaml `offsets: main` gets the new start (with
 `--out`: printed). Moveset events that pick a removed variant need changing by hand.
 
+Deleting variant objects in Blender removes their data too: the joint gets a new list, and a
+variant left without objects draws nothing. Deleting **every** object of a joint keeps the variant
+count, so moveset events stay valid: each variant then draws the joint's body piece, or nothing
+on a joint that has none (a held prop).
+
 #### Joint attributes
 
 The fighter attributes that name joints (`jointattrs.py`, decomp `FTAttributes`) are edited on

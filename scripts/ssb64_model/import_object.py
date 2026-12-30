@@ -388,7 +388,7 @@ class ModelWriter:
             joint_flags = JF.load(self.work_dir) if self.work_dir else {}
             for j in range(n):
                 o_ = MF.DOBJDESC_SIZE * j
-                for bone in (f'{name}_joint_{j:02d}', f'joint_{j:02d}'):     # (stages: the layer's prefix)
+                for bone in (f'{detail}_joint_{j:02d}', f'joint_{j:02d}'):     # (stages: the layer's prefix)
                     if bone in joint_flags:
                         struct.pack_into('>I', arr, o_, JF.apply(MF.u32(arr, o_), joint_flags, bone))
                         break
