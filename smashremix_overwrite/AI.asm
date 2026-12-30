@@ -6355,14 +6355,13 @@ scope AI {
 
                 beqz a0, _skip
                 slti at, s1, 20
-                beqz at, _continue
+                beqz at, _skip              // a 21st chance would overwrite the first input ID
                 sll t0, s1, 2
                 addu t0, sp, t0
                 lui at, 0x7FC0
                 ori at, at, 0xDEAD
                 sw at, 0xBC(t0)             // slot[s1] = sentinel
 
-                _continue:
                 j 0x80133184                // continue vanilla (fix_movement_prediction hook is here)
                 nop
 
