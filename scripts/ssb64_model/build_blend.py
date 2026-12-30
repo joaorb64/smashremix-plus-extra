@@ -522,6 +522,7 @@ for m in list(bpy.data.materials):
 lights = man.get('lights') or {}
 scene['n64_light_color'] = lights.get('light', 'FFFFFF')    # directional light color (hex RGB)
 scene['n64_shadow_color'] = lights.get('shadow', '808080')
+scene['n64_model_lights'] = bool(lights)     # False: the two above are only the preview's defaults
 anims = man.get('animations') or {}
 if anims or anim_frames:                      # stages: their joint animations (glTF 'Stage'), and
     scene.render.fps = 60                     # material animations; 60 fps like the game

@@ -40,6 +40,28 @@ from smashremix_extra.character.gen_victory_image import (
     _build_sprite, build_clear_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
 
 
+def check_menu_actions(char_folders):
+    """A new character's menu array holds actions 0-14 and its size word comes right after: a line
+    for action 15 or higher overwrites it, and the game then doesn't boot (bass doesn't complain)."""
+    errors = []
+    for folder in char_folders:
+        for path in sorted(Path("extra_characters", folder).rglob("*.asm")):
+            for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                for name, action in re.findall(r"edit_menu_action_parameters\(\s*(\w+)\s*,\s*(\w+)",
+                                               line.split("//")[0]):
+                    try:
+                        index = int(action, 0)
+                    except ValueError:
+                        continue
+                    if index >= 15:
+                        errors.append(f"{path.as_posix()}:{number}: menu action {index} of {name} "
+                                      "(only 0-14 exist)")
+    if errors:
+        for error in errors:
+            logger.error(error)
+        sys.exit("Invalid menu actions would make the ROM unbootable:\n  " + "\n  ".join(errors))
+
+
 class CharacterAppender:
     def __init__(self, args):
         extract_files(smashremix_path)
@@ -94,6 +116,8 @@ class CharacterAppender:
             ]
             self.stage_folders = [args.single_stage] + variants
             self.char_folders = []
+
+        check_menu_actions(self.char_folders)
 
         print(f"Extra characters: {len(self.char_folders)}")
         print(f"Extra stages: {len(self.stage_folders)}")

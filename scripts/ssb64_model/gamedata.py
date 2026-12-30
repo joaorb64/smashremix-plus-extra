@@ -233,6 +233,9 @@ def apply_hurtboxes(f, main, cfg, work, man, cfg_path, write_cfg, jm=None):
         boxes.append(b)
     if len(boxes) > HURTBOX_MAX:
         raise SystemExit(f'{len(boxes)} hurtboxes: the game has room for {HURTBOX_MAX}')
+    if not boxes:                             # (the game also sets the shield button in its
+        raise SystemExit('no hurtboxes: the fighter could not be hit, shield or grab. The .blend\'s '
+                         "'Hurtboxes' collection is empty: export again or restore the boxes")   # hurtbox loop)
 
     def tup(b):
         return (b['joint'], b['placement'], b['grabbable'], b['offset'], b['size'])

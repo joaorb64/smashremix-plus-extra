@@ -833,9 +833,52 @@ def _hex_rgb(h, default):
     return [((v >> sh) & 255) / 255 for sh in (16, 8, 0)]
 
 
-def _light_colors(m):
-    """The material's (light, shadow) colors: its own, its costume's, else the model's."""
+def _sets_lights(m):
+    return any(m.get(f'n64_{k}_color') or m.get(f'n64_costume_{k}') for k in ('light', 'shadow'))
+
+
+def inherited_lights(m):
+    """A fighter material that sets no light colors (and the model sets none) is lit by whatever was
+    set last. -> None: not such a material; else (the earlier material in the game's joint order it
+    takes them from, or None if nothing of the fighter set any)."""
     scn = bpy.context.scene
+    if scn is None or _sets_lights(m):
+        return None
+    model = scn.get('n64_model_lights')
+    if model is None:                           # (an older blend: colors other than the defaults)
+        model = (str(scn.get('n64_light_color', 'FFFFFF')).upper(),
+                 str(scn.get('n64_shadow_color', '808080')).upper()) != ('FFFFFF', '808080')
+    if model:
+        return None
+    costumes = {}                               # object name suffix (a costume's copy) -> joint -> mesh
+    for o in bpy.data.objects:
+        found = re.match(r'(part0_)?hi_j(\d+)(.*)$', o.name)
+        if found and o.type == 'MESH':
+            drawn = costumes.setdefault(found[3], {})
+            if not found[1] or int(found[2]) not in drawn:
+                drawn[int(found[2])] = o
+    for drawn in costumes.values():
+        last = None
+        for joint in sorted(drawn):
+            for slot in drawn[joint].material_slots:
+                if slot.material is None:
+                    continue
+                if slot.material == m:
+                    return (last,)
+                if _sets_lights(slot.material):
+                    last = slot.material
+    return None                                 # (not drawn by a fighter: items, stages)
+
+
+def _light_colors(m):
+    """The material's (light, shadow) colors: its own, its costume's, else the model's; a fighter
+    material with none of those gets what the game would (inherited_lights)."""
+    scn = bpy.context.scene
+    got = inherited_lights(m)
+    if got is not None:
+        if got[0] is None:                      # whatever was drawn before the fighter: usually dark
+            return _hex_rgb('404040', '404040'), _hex_rgb('333333', '333333')
+        m = got[0]
     return tuple(_hex_rgb(m.get(f'n64_{k}_color') or m.get(f'n64_costume_{k}') or
                           (scn.get(f'n64_{k}_color') if scn else None), default)
                  for k, default in (('light', 'FFFFFF'), ('shadow', '808080')))
@@ -1248,6 +1291,9 @@ def ares_warnings(m):
     cmds = parse_state(m)
     two = two_cycle(m, cmds)
     out = []
+    if inherited_lights(m) == (None,):
+        out.append('No light colors: in game it is lit by whatever was drawn before the fighter (usually '
+                   'near black; shown dim here). Set the light and shadow colors')
     fc = next(((a, b) for a, b in cmds if a >> 24 == 0xFC), None)
     if fc is not None:
         w0, w1 = fc

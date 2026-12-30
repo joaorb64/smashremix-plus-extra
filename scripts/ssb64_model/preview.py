@@ -31,6 +31,8 @@ from PIL import Image, ImageDraw
 
 LIGHT = np.array([0.3, 0.5, 0.8]) / np.linalg.norm([0.3, 0.5, 0.8])
 LIGHT_COLOR = np.ones(3)            # the model's (set per folder from manifest.json 'lights')
+# light / shadow of a fighter material that gets none set (approximation of what the console shows)
+UNSET_LIGHT, UNSET_SHADOW = 0x40404000, 0x33333300
 AMBIENT = np.full(3, 0.5)
 
 
@@ -46,6 +48,29 @@ class Model:
         AMBIENT = np.array([int(lights.get('shadow', '808080')[i:i + 2], 16) / 255 for i in (0, 2, 4)])
         self.mats = [m['name'] for m in self.gl['materials']]
         self.tex_cache = {}
+        self.inherit = self.inherited_lights()
+
+    def inherited_lights(self):
+        """A fighter material that sets no light colors is lit by whatever was set last. -> {material:
+        the earlier material (in the game's joint order) whose colors it gets, or None: none did}"""
+        if 'fighter_files' not in self.man or self.man.get('lights'):
+            return {}
+        objs = self.man.get('objects') or []
+        objs = objs if isinstance(objs, list) else [dict(name=k, **v) for k, v in objs.items()]
+        out = {}
+        for detail in ('hi', 'lo'):
+            drawn = {o['joint']: o for o in objs if o['name'].startswith(f'part0_{detail}_j')}
+            drawn.update({o['joint']: o for o in objs if o['name'].startswith(f'{detail}_j')})
+            last = None
+            for joint in sorted(drawn):
+                for mat in drawn[joint].get('draw_order') or []:
+                    e = self.man['materials'].get(mat, {})
+                    if (any(a.startswith('DB0A') for a, _ in e.get('state') or [])
+                            or any('light1' in c for c in e.get('costume_colors') or [])):
+                        last = mat
+                    else:
+                        out.setdefault(mat, last)
+        return out
 
     def acc(self, i):
         a = self.gl['accessors'][i]
@@ -69,6 +94,16 @@ class Model:
         # projectiles fade toward env by its alpha (flashing), drawn with alpha 0
         env0 = 0x00000000 if self.man.get('object') else 0xFFFFFFFF
         prim, env = color(state.get(0xFA, 0xFFFFFFFF)), color(state.get(0xFB, env0))
+        if mat in self.inherit:                   # no colors of its own (see inherited_lights)
+            src = self.man['materials'].get(self.inherit[mat]) if self.inherit[mat] else None
+            if src is None:                       # whatever was drawn before the fighter: usually dark
+                light, amb = color(UNSET_LIGHT)[:3], color(UNSET_SHADOW)[:3]
+            else:
+                st = {a: int(b, 16) for a, b in src.get('state') or [] if a.startswith('DB0A')}
+                sc = src.get('costume_colors') or []
+                cur = sc[min(costume, len(sc) - 1)] if sc else {}
+                light = color(int(cur['light1'], 16) if 'light1' in cur else st.get('DB0A0000', 0xFFFFFFFF))[:3]
+                amb = color(int(cur['light2'], 16) if 'light2' in cur else st.get('DB0A0018', 0x80808000))[:3]
         cc = e.get('costume_colors') or []
         if cc:                                    # the MObj's colors for this costume
             cur = cc[min(costume, len(cc) - 1)]

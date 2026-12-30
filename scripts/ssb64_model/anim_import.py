@@ -174,6 +174,10 @@ def apply(char_dir, out_dir, changed, manifest, cfg, f, jm=None):
         fl = '-1' if quiet else f'0x{written:08X}'       # (unedited: each action keeps its own flags)
         for label in info.get('actions') or []:
             kind, ref = _action_ref(label, scope)
+            if kind == 'menu' and int(str(ref), 0) >= 15:
+                # a new character's menu array holds 15 actions; its size word comes right after,
+                # so a line for action 15 would overwrite it (the game then doesn't boot)
+                continue
             if kind == 'menu':
                 lines.append(f'    Character.edit_menu_action_parameters({char.upper()}, {ref}, {const}, -1, '
                              f'{fl})')
