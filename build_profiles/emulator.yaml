@@ -9,8 +9,8 @@ loading:
 
 # "none" adds no compression: raw files stay raw, the game's own VPK0 files stay VPK0.
 compression:
-  # small and quick to decode, so they stay compressed
-  animations: aplib
+  # leaving animations untouched to avoid gameplay hitches
+  animations: none
   # never loaded in the VS menus or matches
   image_files: aplib
   non_vs_files: aplib
