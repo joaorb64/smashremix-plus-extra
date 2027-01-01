@@ -48,54 +48,50 @@ scope CBMKnuckles {
         Moveset.RETURN()
 
         THROW_B_CONCURRENT:
-        dw 0x04000010                                   // wait 16 frames
-        dw 0x3800002B                                   // Play Attack FGM
-        dw 0x04000014                                   // wait 16 frames
-        dw 0x3800002B                                   // Play Attack FGM
-        dw 0                                            // terminate moveset commands
+        dw 0x04000010   // wait 16 frames
+        dw 0x3800002B   // Play Attack FGM
+        dw 0x04000014   // wait 20 frames
+        dw 0x3800002B   // Play Attack FGM
+        dw 0            // terminate moveset commands
 
         DSMASH_CONCURRENT:
-        dw 0xBC000000                                   // slope contour
-        dw 0x04000005                                   // wait 5 frames
-        dw 0x380003D8                                   // Spindash SFX
-        dw 0x04000007                                   // wait 7 frames
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000004     // show ball model and wait 4 frames
+        dw 0xBC000000                                               // slope contour
+        dw 0x04000005                                               // wait 5 frames
+        dw 0x380003D8                                               // Spindash SFX
+        dw 0x04000007                                               // wait 7 frames
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000004                 // show ball model and wait 4 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000002   // show full model and wait 2 frames
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000004     // show ball model and wait 4 frames
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000004                 // show ball model and wait 4 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000002   // show full model and wait 2 frames
-        dw 0xBC000004                                   // slope contour
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000004     // show ball model and wait 4 frames
+        dw 0xBC000004                                               // slope contour
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000004                 // show ball model and wait 4 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000002   // show full model and wait 2 frames
-        dw 0xBC000000                                   // slope contour
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000004     // show ball model and wait 4 frames
+        dw 0xBC000000                                               // slope contour
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000004                 // show ball model and wait 4 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000002   // show full model and wait 2 frames
-        dw 0                                            // terminate moveset commands
+        dw 0                                                        // terminate moveset commands
 
         DSP_CHARGE_HITBOX:
-        dw 0x04000001                                   // wait 1 frames
+        dw 0x04000001                                               // wait 1 frames
         dw 0x0C000053, 0x00B40000, 0x00C80000, 0x1186407B, 0x002A0000 // create hitbox
-        dw 0x04000004                                   // wait 4 frames
-        dw 0x18000000                                   // end hitboxes
-        Moveset.GO_TO(DSP_CHARGE_HITBOX)                // loops
+        dw 0x04000004                                               // wait 4 frames
+        dw 0x18000000                                               // end hitboxes
+        Moveset.GO_TO(DSP_CHARGE_HITBOX)                            // loops
 
         DSP_FLICKER_LOOP:
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000003     // show ball model and wait 3 frames
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000003                 // show ball model and wait 3 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000003   // show full model and wait 3 frames
-        Moveset.GO_TO(DSP_FLICKER_LOOP)                 // loops
+        Moveset.GO_TO(DSP_FLICKER_LOOP)                             // loops
 
         DSP_FLICKER_END:
-        Moveset.SUBROUTINE(BALL_HURTBOX_ON)             // enabled ball hurtboxes
-        dw 0x80000006                                   // begin a loop with 6 iterations
-        dw 0xA8000000; dw 0xA0300001; dw 0x04000003     // show ball model and wait 3 frames
+        Moveset.SUBROUTINE(BALL_HURTBOX_ON)                         // enabled ball hurtboxes
+        dw 0x80000006                                               // begin a loop with 6 iterations
+        dw 0xA8000000; dw 0xA0300001; dw 0x04000003                 // show ball model and wait 3 frames
         Moveset.SUBROUTINE(MovesetFile.SHOW_MODEL); dw 0x04000003   // show full model and wait 3 frames
-        dw 0x84000000                                   // end loop
-        Moveset.SUBROUTINE(BALL_HURTBOX_OFF)            // disable ball hurtboxes
+        dw 0x84000000                                               // end loop
+        Moveset.SUBROUTINE(BALL_HURTBOX_OFF)                        // disable ball hurtboxes
         dw 0
     }
-
-
-
-
 
 
     // @ Description
