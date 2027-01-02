@@ -12,9 +12,9 @@ print "included CSSCharacterMemory.asm\n"
 // spot clear of those (the highest if it's large, to keep the two apart) and whatever else was
 // there is dropped.
 // Sonic is the exception: he's far bigger than the others (0x50000, with his Classic model) and
-// wouldn't fit between them reliably, so he loads into the main heap when first hovered and stays.
+// wouldn't fit between them reliably, so he loads into the main heap when the screen opens, before the area is reserved.
 scope CSSCharacterMemory {
-    constant SIZE(0x000D0000)
+    constant SIZE(0x000A0000)
 
     start:; dw 0
     end:; dw 0

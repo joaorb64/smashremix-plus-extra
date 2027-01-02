@@ -895,6 +895,48 @@ class CharacterAppender:
         with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
             f.write(css)
 
+        # Kirby's copy hats (KIRBY_CUSTOM_HATS, 254 KB) are only used in matches, but the character
+        # select screens loaded them with him, as soon as the screen opened, which left too little
+        # memory for Sonic. Their list (used by those screens only) gets a tiny file in their place.
+        with open("src/Req/KIRBY_MODEL.req", 'rb') as f:
+            req = f.read()
+        if not req.endswith(bytes.fromhex("0A8D")):
+            raise RuntimeError("Req/KIRBY_MODEL.req: custom hats are no longer the last file")
+        with open("src/Req/KIRBY_MODEL.req", 'wb') as f:
+            f.write(req[:-2] + bytes.fromhex("115B"))
+        with open("src/CharacterSelect.asm", 'r', encoding='utf-8') as f:
+            css = f.read()
+        css, count = re.subn(r"(?m)^(\s*dw\s.*?) \+ 0x3F980(.*// 0x08 - KIRBY)$", r"\1\2", css)
+        if count != 1:
+            raise RuntimeError("CharacterSelect.asm: alt_malloc_table entry 0x08 - KIRBY not found")
+        with open("src/CharacterSelect.asm", 'w', encoding='utf-8') as f:
+            f.write(css)
+
+        # So on those screens there's nothing to preview for the hats in that file (the debug menu's
+        # "Kirby Hat"): show no hat. Matches load the file and show it as usual.
+        with open("src/KirbyHats.asm", 'r', encoding='utf-8') as f:
+            hats = f.read()
+        hats, count = re.subn(
+            r"(sltiu\s+t2, v1, 0x000F[^\n]*\n\s*bnez\s+t2, _end[^\n]*\n\s*nop[^\n]*\n)",
+            lambda m: m.group(1) + "\n".join([
+                "",
+                "        OS.read_byte(Global.current_screen, t4)",
+                "        addiu   t4, t4, -Global.screen.VS_CSS // VS, 1P, Training, BTT, BTP CSS are consecutive",
+                "        sltiu   t4, t4, 0x0005",
+                "        beqz    t4, _hats_loaded             // not on a character select screen",
+                "        addiu   t2, v1, -0x000F",
+                "        sll     t2, t2, 0x0005",
+                "        li      t4, extended_special_parts",
+                "        addu    t4, t4, t2",
+                "        lw      t4, 0x001C(t4)               // t4 = hat file index, 0 = KIRBY_CUSTOM_HATS",
+                "        beqzl   t4, _end                     // not loaded here: no hat",
+                "        or      v1, r0, r0",
+                "        _hats_loaded:", ""]), hats)
+        if count != 1:
+            raise RuntimeError("KirbyHats.asm: custom hat check not found")
+        with open("src/KirbyHats.asm", 'w', encoding='utf-8') as f:
+            f.write(hats)
+
         # Increase dynamic css heap size (on the CSS, only characters bigger than this are placed
         # from the top of the shared area)
         lineinfile.add_line_to_file(
@@ -951,10 +993,15 @@ class CharacterAppender:
             regexp=r'\s*jal\s+load_additional_characters_\._loop'
         )
 
-        # Characters too big to have been loaded dynamically before are no longer loaded up front
+        # Characters too big to have been loaded dynamically before are no longer loaded up front, except
+        # Sonic: he's too big for the shared area, and the main heap only has room for him at first
         lineinfile.add_line_to_file(
             filepath="src/CharacterSelect.asm",
-            line='\t\tb       _next                       // large characters load when first hovered',
+            line='\t\t' + '\n\t\t'.join([
+                'lli     a0, Character.id.SONIC',
+                'beq     a0, s0, _load                // Sonic: loaded now, later there is no room for him',
+                'nop',
+                'b       _next                       // other large characters load when first hovered']),
             regexp=r'\s*b\s+_load\s+// otherwise, load this large character'
         )
 
