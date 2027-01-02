@@ -25,6 +25,7 @@ from smashremix_extra import file_manager
 from smashremix_extra import buildlog
 from smashremix_extra.character.processor import CharacterProcessor
 from smashremix_extra.character.bio_overflow import apply_bio_overflow_patches, write_bio_overflow_asm
+from smashremix_extra.character.portrait_overflow import apply_portrait_overflow_patches
 from smashremix_extra.stage.processor import StageProcessor
 from smashremix_extra.stage import rom_displaylists
 from smashremix_extra.extra_import.processor import ExtraImportProcessor, EXTRA_IMPORTS_ASM
@@ -2368,6 +2369,7 @@ def main(args):
     ca.copy_remix_src()
     ca.overwrite_files()
     ca.prepare_files()
+    apply_portrait_overflow_patches(ca.char_proc.portrait_names)
     apply_bio_overflow_patches()
     write_bio_overflow_asm(ca.char_proc.bio_overflow_names)
     ca.inject_files_in_rom()

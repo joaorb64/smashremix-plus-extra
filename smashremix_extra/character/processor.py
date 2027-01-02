@@ -14,6 +14,7 @@ from smashremix_extra.constants import (
 from smashremix_extra.audio.bank import load_bank
 from smashremix_extra.audio.midi_to_bin import convert as convert_midi, MidiConversionError
 from smashremix_extra.character import portrait_gen
+from smashremix_extra.character.portrait_overflow import BANK_SHIFT
 from smashremix_extra.audio import sound_registry
 from smashremix_extra.image_appender import append_image, append_image_group, appended_pair_pointer, get_image_data, ImageMode
 from smashremix_extra.character.gen_datascreen import (
@@ -95,6 +96,10 @@ class CharacterProcessor:
         # files get created via _get_bio_overflow_path() as needed.
         self.bio_overflow_paths = []
         self.bio_overflow_names = []
+
+        # portraits: 0A05.bin, then as many extra files as they need
+        self.portrait_paths = ["scripts/0A05.bin"]
+        self.portrait_names = []
 
         self.bonus_chars = []
         self.character_defs = []
@@ -339,6 +344,39 @@ class CharacterProcessor:
         hud_icons.extract(icons, char, output_path,
                           num_costumes, luts)
         return result
+
+    def _append_portrait(self, images) -> int:
+        """Append a portrait + flash pair to the first portrait file with room,
+        adding a file when all are full. Returns its bank-encoded offset."""
+        mode = ImageMode.RGBA5551
+        paths = self.portrait_paths
+        bank = next((i for i, path in enumerate(paths)
+                     if appended_pair_pointer(path, images, mode) is not None), None)
+        if bank is None:
+            bank = next((i for i, path in enumerate(paths)
+                         if os.path.getsize(path) + 0x860 * len(images) < 0x3FFFC), None)
+        if bank is None:
+            bank = len(paths)
+            paths.append(self._new_portrait_file(bank))
+        return (bank << BANK_SHIFT) | append_image_group(paths[bank], images, mode)
+
+    def _new_portrait_file(self, index: int) -> str:
+        """Create and register extra portrait file `index` (1-based)."""
+        path = f"scripts/0A05_extra{index}.bin"
+        name = f"CHARACTER_PORTRAITS_EXTRA{index}"
+        stub = bytearray(0x18)
+        stub[0x0C:0x10] = b"\xFF\xFF\x00\x00"
+        with open(path, "wb") as f:
+            f.write(bytes(stub))
+        FileManager.add_file(
+            path=path,
+            name=name,
+            internal_file_table_offset=0x0C,
+            internal_file_resource_offset=0x3FFFC,
+            compression_level=2,
+        )
+        self.portrait_names.append(name)
+        return path
 
     def _get_bio_overflow_path(self, index: int) -> str:
         """Path for bio overflow file `index` (0-based), creating and
@@ -1265,15 +1303,10 @@ class CharacterProcessor:
             else:
                 images.append((pixels, w, h))
 
-            if appended_pair_pointer("scripts/0A05.bin", images,
-                                     ImageMode.RGBA5551) is not None \
-                    or os.path.getsize("scripts/0A05.bin") + (0x860 * 2) < 0x3FFFC:
-                portrait_texture = append_image_group(
-                    "scripts/0A05.bin", images, ImageMode.RGBA5551)
-
-                self.character_portrait_defs.append(
-                    f"constant {character_folder.upper()}(0x{portrait_texture:08X} + 0x10)")
-                portrait_texture = f"portrait_offsets.{character_folder.upper()}"
+            portrait_texture = self._append_portrait(images)
+            self.character_portrait_defs.append(
+                f"constant {character_folder.upper()}(0x{portrait_texture:08X} + 0x10)")
+            portrait_texture = f"portrait_offsets.{character_folder.upper()}"
 
         self.add_to_css_strings.append(
             f"add_to_css(Character.id.{character_folder.upper()}, "
