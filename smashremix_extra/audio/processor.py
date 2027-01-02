@@ -29,8 +29,8 @@ class AudioProcessor:
         self.midi_menu_toggle_strings: List[str] = []
         self.midi_menu_toggle_dw: List[str] = []
 
-    def load(self, stage_folders=()) -> None:
-        """Scan extra_music/ and the stage folders' music/ and populate all accumulated lists."""
+    def load(self, stage_folders=(), item_music=()) -> None:
+        """Scan extra_music/ and the stage and item folders' music/ and populate all accumulated lists."""
         num_menu_track = 0
         with open("src/Toggles.asm", 'r', encoding='utf-8') as f:
             for line in f:
@@ -79,8 +79,10 @@ class AudioProcessor:
         #   game: <constant>        the game's constant (the id is <GAME>_<SONG>)
         #   game_name: "<Name>"     its display name
         # Stages with the same song (identical bytes and yaml) share one entry.
-        for stage in stage_folders:
-            music_dir = f"extra_stages/{stage}/music"
+        # Item folders (extra_items/<Name>/music/) work the same way.
+        folder_music = [(f"extra_stages/{s}/music", f"build/extra_stages/{s}/music")
+                        for s in stage_folders] + list(item_music)
+        for music_dir, out_dir in folder_music:
             if not os.path.isdir(music_dir):
                 continue
             for midi_file in sorted(os.listdir(music_dir)):
@@ -97,7 +99,7 @@ class AudioProcessor:
                         f"Music: {music_dir}/{midi_file} needs game_name: (and optionally game:)")
                 self._add_game(game, game_name or game)
                 self._add_song(game, midi_filename, midi_config,
-                               music_dir, f"build/extra_stages/{stage}/music")
+                               music_dir, out_dir)
 
     def _add_game(self, game, game_name):
         """Register a game for the sound test. The same game_name always maps

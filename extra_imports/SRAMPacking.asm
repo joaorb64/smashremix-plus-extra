@@ -609,12 +609,15 @@ scope SRAMPacking {
     // Marks the layout of the save as a whole. It keeps saves apart from those of builds from before the high
     // scores were packed, whatever their revision. Raise it when a format above changes.
     constant LAYOUT(0x0100)
+    // The records' positions depend on the content, so the revision does too: a save from a build with other
+    // characters, bonus stages, tags or settings is reset instead of being read at the wrong places
+    constant REVISION((SRAM.REVISION ^ LAYOUT ^ (Character.NUM_CHARACTERS * 0x09E5) ^ (Bonus.NUM_BONUS_STAGES * 0x3B1) ^ (old_address * 7) ^ address) & 0xFFFF)
     Hook.start(SRAM.mark_saved_.true + 0x4)
-    dw      SRAM.REVISION | LAYOUT
+    dw      REVISION
     OS.patch_end()
     Hook.expect(SRAM.check_saved_, SRAM.check_saved_._end, 0x54)
     Hook.start(SRAM.check_saved_ + 0x3C)
-    lli     a0, SRAM.REVISION | LAYOUT
+    lli     a0, REVISION
     OS.patch_end()
 
     // @ Description

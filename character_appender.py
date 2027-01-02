@@ -41,6 +41,15 @@ from smashremix_extra.character.gen_victory_image import (
     _build_sprite, build_clear_sprite, clear_sprite_offset, SPLASH_FILE_IDS)
 
 
+def is_stage_editor_slot(stage_folder):
+    """Whether config.yaml says `stage_editor_slot: true`: a place for a stage made in game."""
+    path = f"extra_stages/{stage_folder}/config.yaml"
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        return bool((yaml.safe_load(f) or {}).get("stage_editor_slot"))
+
+
 def check_menu_actions(char_folders):
     """A new character's menu array holds actions 0-14 and its size word comes right after: a line
     for action 15 or higher overwrites it, and the game then doesn't boot (bass doesn't complain)."""
@@ -93,6 +102,10 @@ class CharacterAppender:
         self.stage_folders = os.listdir("extra_stages")
         self.stage_folders = [
             sf for sf in self.stage_folders if not sf.startswith("_")]
+
+        if not args.stage_editor:
+            # the stage editor's slots (the project's StageEditor.asm skips itself without them)
+            self.stage_folders = [sf for sf in self.stage_folders if not is_stage_editor_slot(sf)]
 
         # Check for stage variants
         self.stage_variants = []
@@ -762,7 +775,9 @@ class CharacterAppender:
         )
 
     def _patch_audio_asm(self, original_size):
-        self.audio_proc.load(self.stage_folders)
+        self.audio_proc.load(self.stage_folders, [
+            (f"{folder}/{name}/music", f"build/item_music/{name}")
+            for name, folder in ItemProcessor.list_items().items()])
         self.audio_proc.patch_midi_asm(
             original_size,
             self.char_proc.victory_theme_strings,
@@ -2275,6 +2290,10 @@ class CharacterAppender:
         # generated FILES/FGM scope included right before it.
         extra_import_includes = [] if options.DEFERRED_LOADING else ["define __SYNC_LOADING__()"]
         extra_import_includes += [f'include "{EXTRA_IMPORTS_ASM}"', f'include "{EXTRA_ITEMS_ASM}"']
+        # Items' code that can't live in their Item scope (extra_items/<Name>/global.asm)
+        extra_import_includes += [f'include "{path}"' for path in (
+            f"{folder}/{name}/global.asm".replace("\\", "/")
+            for name, folder in ItemProcessor.list_items().items()) if os.path.isfile(path)]
         for ei, ei_folder in ExtraImportProcessor.list_imports().items():
             if ei in ("LZ4", "APL", "Shrinkler") and not options.LZ4_MIN_BYTES:
                 continue   # compressed-file decoders: only with --lz4
@@ -2305,15 +2324,19 @@ class CharacterAppender:
             f.write(render)
 
         # Add CSS debug menu toggles
-        css_toggles = [i for i in os.listdir(
-            "./extra_toggles/css/") if i.endswith(".asm")]
+        # the project's, then items' (extra_items/<Name>/css_toggles/)
+        css_toggle_dirs = ["./extra_toggles/css"] + [
+            f"{folder}/{name}/css_toggles" for name, folder in ItemProcessor.list_items().items()]
+        css_toggle_paths = {i: f"{d}/{i}" for d in css_toggle_dirs if os.path.isdir(d)
+                            for i in sorted(os.listdir(d)) if i.endswith(".asm")}
+        css_toggles = list(css_toggle_paths)
 
         css_toggle_scope_strings = []
 
         for css_toggle in css_toggles:
             css_toggle_scope_strings.append(
                 f"\tscope {css_toggle.split('.')[0]} {{\n"
-                f'\t\tinclude "../extra_toggles/css/{css_toggle}"\n'
+                f'\t\tinclude "{os.path.relpath(css_toggle_paths[css_toggle], "src").replace(os.sep, "/")}"\n'
                 f"\t}}"
             )
 
@@ -2421,6 +2444,12 @@ if __name__ == "__main__":
         "--no_opening_movie",
         action="store_true",
         help="Smaller ROM: empty the intro movie files (0.7 MB). Remix doesn't play the movie."
+    )
+    parser.add_argument(
+        "--stage_editor",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Include the in-game stage editor and its stage slots, in projects that have them (default)."
     )
     parser.add_argument(
         "--profile",

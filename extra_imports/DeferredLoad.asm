@@ -7,8 +7,8 @@
 //
 // Stage select: loads the preview model of the stage under the cursor in a low priority thread, so scrolling
 // over the stages doesn't wait for the stage file (and its decompression) to load. While it loads, the old
-// preview (wallpaper image and model) is hidden so it isn't mistaken for the stage under the cursor. The tiles
-// drawn behind the wallpaper stay.
+// preview (wallpaper image and model) is hidden so it isn't mistaken for the stage under the cursor, and the
+// stage's icon is shown in its place. The tiles drawn behind the wallpaper stay.
 //
 // mnMapsMakePreview (0x801333B4) loads the stage's file (mnMapsLoadMapFile) and then builds the wallpaper and
 // the model. We take it over: the load is sent to the loader thread, and once it's done a hook at the start of
@@ -332,8 +332,12 @@ scope DeferredLoad {
 
 
     // @ Description
-    // Hides the preview on screen (wallpaper image and model). It's destroyed as usual once the new one is made.
+    // Hides the preview on screen (wallpaper image and model) and shows the icon of the stage under the cursor
+    // in its place. It's all destroyed as usual once the new preview is made.
     scope hide_preview_: {
+        constant TEXTURE_INIT(0x800CCFDC)   // (GObj, sprite) -> new SObj
+        constant ICON_SCALE(0x4000)         // 2.0
+
         li      t0, HEAP_ID
         lw      t0, 0x0000(t0)              // the heap mnMapsDestroyPreview is called with next
         li      t1, LAYERS_0
@@ -345,17 +349,6 @@ scope DeferredLoad {
         _picked:
         addiu   t2, t1, 0x0010              // end of the array
         lli     t3, 0x0001                  // GOBJ_FLAG_HIDDEN
-        lw      t0, 0x0000(t4)
-        beqz    t0, _loop                   // no wallpaper
-        nop
-        lw      t0, 0x0074(t0)              // gobj->obj: the first SObj (tiles), the image is the last one
-        _find_image:
-        lw      t4, 0x0008(t0)              // sobj->next
-        bnezl   t4, _find_image
-        or      t0, t4, r0
-        lhu     t4, 0x0024(t0)              // sobj->sprite.attr
-        ori     t4, t4, 0x0004              // SP_HIDDEN
-        sh      t4, 0x0024(t0)
         _loop:
         lw      t0, 0x0000(t1)
         beqz    t0, _next                   // no layer
@@ -364,6 +357,117 @@ scope DeferredLoad {
         _next:
         bne     t1, t2, _loop
         nop
+
+        lw      t1, 0x0000(t4)              // t1 = wallpaper GObj
+        beqz    t1, _return                 // no wallpaper
+        nop
+        lw      t0, 0x0074(t1)              // gobj->obj: the first SObj (tiles), then the image, then our icon
+        or      t5, r0, r0                  // t5 = previous SObj
+        _find_last:
+        lw      t4, 0x0008(t0)              // sobj->next
+        beqz    t4, _found_last
+        nop
+        or      t5, t0, r0
+        b       _find_last
+        or      t0, t4, r0
+        _found_last:
+        or      t6, r0, r0                  // t6 = icon SObj (0 = not made yet)
+        beqz    t5, _hide_image
+        nop
+        lhu     t4, 0x0024(t5)              // sobj->sprite.attr
+        andi    t4, t4, 0x0004              // SP_HIDDEN: only the image is hidden, so the last one is our icon
+        beqz    t4, _hide_image
+        nop
+        or      t6, t0, r0
+        or      t0, t5, r0                  // t0 = image SObj
+        _hide_image:
+        lhu     t4, 0x0024(t0)
+        ori     t4, t4, 0x0004              // SP_HIDDEN
+        sh      t4, 0x0024(t0)
+
+        addiu   sp, sp, -0x0050
+        sw      ra, 0x0044(sp)
+        sw      t0, 0x0040(sp)              // image SObj
+        sw      t6, 0x003C(sp)              // icon SObj
+        sw      t1, 0x0038(sp)              // wallpaper GObj
+
+        jal     Stages.get_index_           // v0 = cursor position on the page
+        nop
+        li      t0, Stages.image_table_pointer
+        lw      t0, 0x0000(t0)
+        sll     v0, v0, 0x0002
+        addu    t0, t0, v0
+        lw      a1, 0x0000(t0)              // a1 = the stage's icon sprite
+        beqz    a1, _done
+        lw      v0, 0x003C(sp)              // v0 = icon SObj
+        beqz    v0, _make
+        nop
+
+        // the cursor moved again: give the icon SObj the new sprite
+        addiu   t0, v0, 0x0010              // sobj->sprite
+        addiu   t1, a1, 0x0044              // end of the Sprite struct
+        _copy:
+        lw      t2, 0x0000(a1)
+        addiu   a1, a1, 0x0004
+        sw      t2, 0x0000(t0)
+        bne     a1, t1, _copy
+        addiu   t0, t0, 0x0004
+        b       _place
+        nop
+
+        _make:
+        jal     TEXTURE_INIT
+        lw      a0, 0x0038(sp)
+
+        _place:
+        lli     t0, 0x0201                  // SP_TRANSPARENT | SP_TEXSHUF
+        sh      t0, 0x0024(v0)              // attr
+        addiu   t0, r0, -0x0001
+        sw      t0, 0x0028(v0)              // color
+        lui     t0, ICON_SCALE
+        sw      t0, 0x0018(v0)              // scale x
+        sw      t0, 0x001C(v0)              // scale y
+
+        // center it where the image was
+        lw      t1, 0x0040(sp)              // image SObj
+        mtc1    t0, f16                     // icon scale
+        lui     t0, 0x3F00
+        mtc1    t0, f18                     // 0.5
+
+        lh      t0, 0x0014(t1)              // image width
+        mtc1    t0, f4
+        cvt.s.w f4, f4
+        lwc1    f6, 0x0018(t1)              // image scale x
+        mul.s   f4, f4, f6
+        lh      t0, 0x0014(v0)              // icon width
+        mtc1    t0, f8
+        cvt.s.w f8, f8
+        mul.s   f8, f8, f16
+        sub.s   f4, f4, f8
+        mul.s   f4, f4, f18
+        lwc1    f6, 0x0058(t1)              // image x
+        add.s   f4, f4, f6
+        swc1    f4, 0x0058(v0)
+
+        lh      t0, 0x0016(t1)              // image height
+        mtc1    t0, f4
+        cvt.s.w f4, f4
+        lwc1    f6, 0x001C(t1)              // image scale y
+        mul.s   f4, f4, f6
+        lh      t0, 0x0016(v0)              // icon height
+        mtc1    t0, f8
+        cvt.s.w f8, f8
+        mul.s   f8, f8, f16
+        sub.s   f4, f4, f8
+        mul.s   f4, f4, f18
+        lwc1    f6, 0x005C(t1)              // image y
+        add.s   f4, f4, f6
+        swc1    f4, 0x005C(v0)
+
+        _done:
+        lw      ra, 0x0044(sp)
+        addiu   sp, sp, 0x0050
+        _return:
         jr      ra
         nop
     }

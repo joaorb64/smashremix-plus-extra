@@ -65,3 +65,6 @@ clear_images:
 other:
   no_dk_rap: false # remove the DK Rap voice instrument (1.2 MB)
   no_opening_movie: false # empty the unused intro movie files (0.7 MB)
+
+content:
+  stage_editor: true # the in-game stage editor and its stage slots (--no-stage_editor)

@@ -36,3 +36,6 @@ clear_images:
 other:
   no_dk_rap: false
   no_opening_movie: false
+
+content:
+  stage_editor: true # the in-game stage editor and its stage slots (--no-stage_editor)

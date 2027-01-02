@@ -180,3 +180,14 @@ extra_items/ExtraItem/
 - `src/Stages.asm`: the item's `rate` in the per-stage custom item rate macro.
 - `build/extra_items/ExtraItems.asm`: file loading, Item Switch name rows and Training mode
   sprite tables, used by hooks in `smashremix_overwrite/Item.asm`.
+
+## Code, toggles and music outside the item
+
+Optional, so that everything an item needs stays in its folder:
+
+- `global.asm`: top-level code (patches, scopes other files refer to). `<Name>.asm` is
+  assembled inside `scope Item.<Name>`; this one isn't. It's included before `extra_imports/`.
+- `css_toggles/<Toggle>.asm`: character select menu items, as in `extra_toggles/css/`.
+- `music/<song>.yaml` (+ `.mid` or `.bin`): as a stage's `music/`, with `game:` and `game_name:`.
+
+Don't name other files or sub-folders `<sub>/<sub>.asm`: those are [parts](#parts-sub-folders).
