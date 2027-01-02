@@ -184,4 +184,6 @@ def sample_action(gs, act):
             prev[b] = v
             for k in JA.EDITABLE:
                 vals[b][k].append(float(v[k]))
+    import skipframe
+    skipframe.lock(act, vals)                       # (the frame the game never draws)
     return f1 - f0 + 1, vals, {b: sorted(k) for b, k in keys.items()}

@@ -351,6 +351,7 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
     status = {27: 1, 29: 1}       # hit status of all parts / the fighter (1 = can be hit)
     anim, script_speed, anim_speed = 0.0, speed, speed
     next_script, next_anim = speed, speed
+    current = 0
 
     def thread(data, pos):
         return dict(data=data, pos=pos, stack=[], loops=[], wait=0.0, done=False)
@@ -360,6 +361,22 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
     def resolve(data, pos, word):
         """Where the pointer after the command at pos leads."""
         return script.resolve(word, data, pos + 4)
+
+    def same_frame_speed(value, animation_only):
+        """0xDF: like 0xD0, but the step into the current frame also uses the new speed."""
+        nonlocal anim, script_speed, anim_speed, next_script, next_anim
+        if frame:                       # nothing has advanced yet on the first update
+            anim += value - anim_speed
+            result['anim_frames'][-1] = anim
+            if not animation_only:
+                for i, other in enumerate(threads[:current + 1]):
+                    if other['done'] or other['wait'] == float('inf'):
+                        continue
+                    wait = other['wait'] - (value - script_speed)
+                    other['wait'] = min(wait, 0.0) if i == current else wait
+        anim_speed = next_anim = value
+        if not animation_only:
+            script_speed = next_script = value
 
     def step(t):
         """Run a thread's commands that are due this frame."""
@@ -374,10 +391,12 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
             word = struct.unpack_from('>I', data, pos)[0]
             byte, op = word >> 24, word >> 26
             if byte >= 0xD0:
-                if byte in (0xD0, 0xD1):
+                if byte in (0xD0, 0xD1, 0xDF):
                     value = struct.unpack('>f', struct.pack('>I', (word & 0xFFFF) << 16))[0]
                     if byte == 0xD1:
                         result['armor'] = max(result['armor'], value)
+                    elif byte == 0xDF and value > 0:
+                        same_frame_speed(value, (word >> 16) & 0xFF)
                     elif value > 0:
                         next_anim = value
                         if not (word >> 16) & 0xFF:
@@ -469,12 +488,14 @@ def run_script(script, anim_frames, speed=1.0, limit=600, skip_first=False):
         if frame:
             for t in threads:
                 t['wait'] -= script_speed
-        # a speed change takes effect from the frame after the command
-        script_speed, anim_speed = next_script, next_anim
         i = 0
         while i < len(threads):
+            current = i
             step(threads[i])
             i += 1
+        # the frame that runs a speed command (0xD0) has already been stepped at the old speed: the
+        # new speed applies from the next step
+        script_speed, anim_speed = next_script, next_anim
         if skip_first and frame == 0:
             pass                    # replaced by the second update before anything is tested
         elif boxes:

@@ -335,6 +335,208 @@ scope Command {
     }
 
     // @ Description
+    // same as fsm_, but the new speed also applies to the frame that runs the command (like SSBU's motion
+    // rate), while fsm_ only applies from the following frame. Used by command_table (the live script pass)
+    // only: the fast-forward passes don't step the animation, so they use fsm_.
+    // The animation has already been stepped at the old speed when scripts run, so this steps the joints
+    // again by (new speed - old speed) and moves the script timers by the same amount. Backwards, the
+    // animation is attached again at the earlier frame and read forwards to it.
+    // CCYYXXXX (same parameters as fsm_)
+    // s0 = motion script struct, s2 = player struct, v0 = command
+    scope fsm_now_: {
+        constant COMMAND_LENGTH(0x4)
+        constant NUM_JOINTS(37)
+
+        addiu   sp, sp,-0x0030              // allocate stack space (0x00 - 0x0F is for callees)
+        sw      ra, 0x0014(sp)              // store ra
+
+        lw      t0, 0x0004(s2)              // t0 = fighter object
+        lw      t1, 0x0074(t0)              // t1 = first bone struct (script speed)
+        lw      t2, 0x0010(t1)              // t2 = its child (animation speed)
+        lhu     t3, 0x0002(v0)              // ~
+        sll     t3, t3, 0x0010              // ~
+        mtc1    t3, f8                      // f8 = new speed
+        lwc1    f4, 0x0078(t2)              // f4 = old animation speed
+        sub.s   f4, f8, f4                  // f4 = animation delta
+        swc1    f4, 0x0018(sp)              // ~
+
+        // on the first step of an action nothing has advanced yet: only set the speed
+        lw      t7, 0x0078(t0)              // t7 = current animation frame
+        sll     t7, t7, 0x0001              // ignore the sign (-0.0)
+        bnez    t7, _timers
+        nop
+        b       _set_speed
+        sw      r0, 0x0018(sp)              // animation delta = 0, so nothing is stepped again
+
+        _timers:
+        lbu     t4, 0x0001(v0)              // t4 = execution speed flag
+        sb      t4, 0x0020(sp)              // save flag
+        bnez    t4, _set_speed              // don't touch script timers if script speed doesn't change
+        lwc1    f6, 0x0078(t1)              // f6 = old script speed
+        sub.s   f6, f8, f6                  // f6 = script delta
+        li      t5, 0x7F7FFFFF              // t5 = F32_MAX (paused script)
+        mtc1    r0, f0                      // f0 = 0
+
+        // current script: its timer has already been decremented by the old speed
+        lw      t6, 0x0000(s0)              // t6 = script_wait
+        beq     t6, t5, _other_script       // skip if paused
+        lwc1    f10, 0x0000(s0)             // f10 = script_wait
+        sub.s   f10, f10, f6                // apply delta
+        c.le.s  f10, f0                     // ~
+        nop
+        bc1t    _store_wait                 // when slowing down, don't let the timer go positive, so the
+        nop                                 // commands following this one still run on this frame
+        mov.s   f10, f0
+        _store_wait:
+        swc1    f10, 0x0000(s0)
+
+        _other_script:
+        // if this is the second (parallel) script, the first one has already been updated this frame
+        addiu   t7, s2, 0x0888              // t7 = second script struct
+        bne     s0, t7, _set_speed
+        lw      t6, 0x086C(s2)              // t6 = first script's command pointer
+        beqz    t6, _set_speed              // skip if not running
+        lw      t6, 0x0868(s2)              // t6 = first script's script_wait
+        beq     t6, t5, _set_speed          // skip if paused
+        lwc1    f10, 0x0868(s2)
+        sub.s   f10, f10, f6
+        swc1    f10, 0x0868(s2)
+
+        _set_speed:
+        jal     fsm_                        // set the new speed (uses s2 and v0)
+        nop
+
+        // now step the animation by the difference
+        lwc1    f4, 0x0018(sp)              // f4 = animation delta
+        mtc1    r0, f0                      // f0 = 0
+        c.eq.s  f4, f0
+        lw      t0, 0x0004(s2)              // t0 = fighter object
+        bc1t    _end                        // skip if speed didn't change (or nothing has advanced)
+        lw      t1, 0x0028(s2)              // t1 = motion id
+        addiu   at, r0, -0x0002
+        beq     t1, at, _end                // skip if there's no animation
+        nop
+
+        // slowing down: figatree scripts can only be read forwards, and stepping a joint back extrapolates
+        // its current segment (a wrong pose for one frame). Attach the animation again at the target frame,
+        // as ftMainSetStatus does; the loop below then reads it from the start up to there.
+        lwc1    f4, 0x0018(sp)              // f4 = animation delta
+        mtc1    r0, f0                      // f0 = 0
+        c.lt.s  f4, f0
+        lw      t0, 0x0004(s2)              // t0 = fighter object
+        bc1f    _joints                     // speeding up just reads further
+        nop
+        lwc1    f6, 0x0078(t0)              // f6 = current animation frame
+        add.s   f6, f6, f4                  // f6 = target frame
+        c.lt.s  f6, f0                      // the animation has just looped: leave the pose as it is
+        lw      t1, 0x09CC(s2)              // t1 = fp->figatree
+        bc1t    _end
+        nop
+        beqz    t1, _end
+        swc1    f6, 0x0024(sp)              // save target frame
+
+        // TransN motions: after attaching, the game moves TransN from above its child to beside it, and the
+        // animation's array is in the order from before that. Undo it, attach, redo it.
+        lw      t3, 0x08E8(s2)              // t3 = TopN joint
+        lw      t4, 0x08EC(s2)              // t4 = TransN joint
+        beqz    t4, _attach
+        sw      r0, 0x0028(sp)              // saved child (0 = order unchanged)
+        lw      t5, 0x000C(t4)              // t5 = TransN sib_prev (the former child)
+        beqz    t5, _attach
+        lw      t6, 0x0010(t4)              // t6 = TransN child
+        bnez    t6, _attach
+        nop
+        sw      t5, 0x0028(sp)
+        sw      t4, 0x0010(t3)              // TopN child = TransN
+        sw      r0, 0x000C(t4)              // TransN sib_prev = none
+        sw      t5, 0x0010(t4)              // TransN child = former child
+        sw      t4, 0x0014(t5)              // its parent = TransN
+        sw      r0, 0x0008(t5)              // its sib_next = none
+
+        _attach:
+        lw      a0, 0x0010(t3)              // a0 = TopN child
+        lw      a1, 0x09CC(s2)              // a1 = figatree
+        jal     0x800C87F4                  // lbCommonAddFighterPartsFigatree (also sets the object's frame)
+        lw      a2, 0x0024(sp)              // a2 = target frame
+
+        lw      t5, 0x0028(sp)              // t5 = former child
+        beqz    t5, _joints
+        lw      t3, 0x08E8(s2)              // t3 = TopN joint
+        lw      t4, 0x08EC(s2)              // t4 = TransN joint
+        sw      t5, 0x0010(t3)              // TopN child = former child
+        sw      t3, 0x0014(t5)              // its parent = TopN
+        sw      t4, 0x0008(t5)              // its sib_next = TransN
+        sw      t5, 0x000C(t4)              // TransN sib_prev = former child
+        sw      t3, 0x0014(t4)              // TransN parent = TopN
+        sw      r0, 0x0010(t4)              // TransN child = none
+
+        _joints:
+        or      s3, r0, r0                  // s3 = joint index
+        or      s4, s2, r0                  // s4 = player struct + (joint index * 4)
+        lw      s5, 0x09C8(s2)              // s5 = attributes
+        lw      s5, 0x0324(s5)              // s5 = translate scales
+
+        _loop:
+        bnez    s3, _joint
+        lbu     t0, 0x0020(sp)              // t0 = execution speed flag
+        bnez    t0, _next                   // first joint keeps its speed when only the animation changes
+        nop
+        _joint:
+        lw      s1, 0x08E8(s4)              // s1 = joint
+        beqz    s1, _next
+        nop
+        lwc1    f4, 0x0078(s1)              // ~
+        swc1    f4, 0x001C(sp)              // save joint speed
+        lwc1    f4, 0x0018(sp)              // ~
+        swc1    f4, 0x0078(s1)              // joint speed = delta
+
+        lw      t0, 0x0198(s2)              // t0 = animation flags
+        andi    t0, t0, 0x0008              // is_anim_joint
+        beqz    t0, _figatree
+        nop
+        jal     0x8000BFE8                  // gcParseDObjAnimJoint
+        or      a0, s1, r0
+        b       _play
+        nop
+        _figatree:
+        jal     0x800EC238                  // ftAnimParseDObjFigatree
+        or      a0, s1, r0
+
+        _play:
+        lw      t0, 0x018C(s2)              // ~
+        andi    t0, t0, 0x0004              // is_have_translate_scale
+        beqz    t0, _play_normal
+        or      a0, s1, r0
+        jal     0x800C9488                  // lbCommonPlayTranslateScaledDObjAnim
+        or      a1, s5, r0
+        b       _restore
+        nop
+        _play_normal:
+        jal     0x8000CCBC                  // gcPlayDObjAnimJoint
+        nop
+
+        _restore:
+        lwc1    f4, 0x001C(sp)              // ~
+        swc1    f4, 0x0078(s1)              // restore joint speed
+
+        _next:
+        addiu   s3, s3, 0x0001
+        addiu   s4, s4, 0x0004
+        sltiu   at, s3, NUM_JOINTS
+        bnez    at, _loop
+        addiu   s5, s5, 0x000C
+
+        jal     0x800EB648                  // ftParamsUpdateFighterPartsTransform
+        lw      a0, 0x08E8(s2)              // a0 = first joint
+
+        _end:
+        lw      ra, 0x0014(sp)              // load ra
+        addiu   sp, sp, 0x0030              // deallocate stack space
+        jr      ra                          // return
+        ori     t8, r0, COMMAND_LENGTH      // set command length
+    }
+
+    // @ Description
     // sets the character's armour value to a given value
     // armour is a floating point value which is subtracted from the knockback value on hit
     // CC00XXXX
@@ -1443,7 +1645,7 @@ scope Command {
     dw      L_voice_sfx                     // 0xDC
     dw      set_hitbox_hitlag_mul           // 0xDD
     dw      set_hitbox_di_mul               // 0xDE
-    dw      OS.NULL                         // 0xDF
+    dw      fsm_now_                        // 0xDF SET FRAME SPEED MULTIPLIER (THIS FRAME)
     dw      OS.NULL                         // 0xE0
     dw      OS.NULL                         // 0xE1
     dw      OS.NULL                         // 0xE2
@@ -1493,7 +1695,7 @@ scope Command {
     dw      skip_size_8_                    // 0xDC
     dw      set_hitbox_hitlag_mul           // 0xDD
     dw      set_hitbox_di_mul               // 0xDE
-    dw      OS.NULL                         // 0xDF
+    dw      fsm_                            // 0xDF SET FRAME SPEED MULTIPLIER (THIS FRAME)
     dw      OS.NULL                         // 0xE0
     dw      OS.NULL                         // 0xE1
     dw      OS.NULL                         // 0xE2

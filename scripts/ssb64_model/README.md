@@ -298,6 +298,14 @@ box changes the hex value and the other way around. They're stored on the action
   (`0x1`), the guard animations stored in the shield-pose file (`0x2`); the import doesn't write
   animations yet.
 
+**The first frame is never drawn** by most actions: the game plays frame 0 when it sets the
+status and again before drawing (decomp `ftMainPlayAnimEventsAll`). The **N64 Animation** panel
+says which of an animation's actions do that. **Add Skipped First Frame** moves every key one
+frame later and holds the first pose at frame 0 (marker `never drawn`), so frame N is the pose the
+source has at frame N. While **Frame 0 = frame 1 on export** is on, edits to the first pose are
+copied to frame 0 on save; turn it off to pose something else there (idle, fall). The animation
+gets one frame longer. Specials depend on the character's code and are not listed.
+
 ### Shield pose (fighters)
 
 How the body leans while shielding, per stick direction (decomp `ftcommonguard1.c`; attributes

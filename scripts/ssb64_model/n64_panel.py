@@ -3529,6 +3529,50 @@ class N64_OT_generate_pipe_anims(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def _skipframe(context):
+    import sys
+    d = context.scene.get('n64_tools_dir') or os.path.dirname(os.path.abspath(__file__))
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    try:
+        import skipframe
+    except ImportError:
+        return None
+    return skipframe
+
+
+def _draw_skip_frame(lay, context, act):
+    sf = _skipframe(context)
+    if sf is None:
+        return
+    if act.get('n64_skip_frame'):
+        lay.prop(act, '["n64_skip_lock"]', text='Frame 0 = frame 1 on export', icon='LOCKED')
+        return
+    names = sf.skipped(act.get('n64_actions'))
+    if names:
+        col = lay.column(align=True)
+        col.label(text='Frame 0 is never drawn in:', icon='ERROR')
+        col.label(text='   ' + ', '.join(names))
+        col.operator('n64.skip_frame_add', icon='DECORATE_KEYFRAME')
+
+
+class N64_OT_skip_frame_add(bpy.types.Operator):
+    """The game never draws this animation's first frame: move every key one frame later and
+    hold the first pose at frame 0, so frame N shows the pose the source has at frame N"""
+    bl_idname = 'n64.skip_frame_add'
+    bl_label = 'Add Skipped First Frame'
+    bl_options = {'UNDO'}
+
+    def execute(self, context):
+        _, act = _flags_owner(context)
+        sf = _skipframe(context)
+        if act is None or sf is None:
+            return {'CANCELLED'}
+        sf.add(act)
+        context.scene.frame_end = int(act.frame_end)
+        return {'FINISHED'}
+
+
 def draw_motion_flags(lay, context):
     row = lay.row(align=True)
     row.operator('n64.anim_load_bin', icon='FILE_FOLDER')
@@ -3540,6 +3584,7 @@ def draw_motion_flags(lay, context):
         lay.label(text='Pick a fighter animation in the Action Editor', icon='INFO')
         return
     lay.label(text=act.name, icon='ACTION')
+    _draw_skip_frame(lay, context, act)
     lay.prop(context.scene, 'n64ui_lock_unused_bones')
     if act.get('n64_actions'):
         col = lay.column(align=True)
@@ -8830,7 +8875,7 @@ CLASSES = (N64_OT_skel_show, N64_OT_skel_add, N64_OT_skel_remove, N64_OT_skel_pi
            N64_OT_hurtbox_add, N64_OT_hurtbox_remove, N64_OT_hurtbox_select, N64_PT_bone_hurtboxes,
            N64_OT_coll_apply, N64_OT_coll_group, N64_OT_coll_add, N64_PT_collision_tools,
            N64_PT_motion_flags, N64_OT_anim_load_bin, N64_OT_anim_save_bin, N64_OT_rest_pose,
-           N64_OT_generate_pipe_anims,
+           N64_OT_generate_pipe_anims, N64_OT_skip_frame_add,
            N64_OT_hidden_part_add, N64_OT_hidden_part_remove, N64_PT_bone_joint, N64_PT_joint_flags, N64_PT_fighter_joints,
            N64_OT_part_show, N64_OT_part_select, N64_OT_part_add, N64_OT_part_remove, N64_OT_part_move, N64_OT_part_lo_from_hi, N64_OT_part_sync,
            N64_OT_costume_show,
